@@ -589,6 +589,31 @@ export const sources: Record<string, Source> = {
     note: "Pozycje 1–7 obowiązkowe (rozdz. 5.1–5.7), stan krawędzi i kierunek posuwu opcjonalne (rozdz. 6.2–6.3); wartości tolerancji, wielkości i grubości w tabelach i załącznikach A–B normy.",
     internal: "Tekstu normy nie czytano. Zakres i spis treści: strona ISO i spis treści DIN ISO 1832 udostępniony przez DIN (din.de, plik toc-2649995). Litery i wartości z katalogów producentów (kennametal-plytki-oznaczenie, iscar-poradnik-narzedzia, kyocera-plytki-oznaczenie).",
   },
+  // V3.2f — oznaczenie oprawek ISO 5608 (wpisy obok ISO 1832, żeby nie zderzać się z końcem rejestru)
+  iso5608: {
+    id: "iso5608", short: "ISO 5608", author: "ISO",
+    title: "ISO 5608:1995 — Turning and copying tool holders and cartridges for indexable inserts — Designation",
+    url: "https://www.iso.org/standard/21905.html", accessed: "11/2026",
+    note: "Pozycje 1–9 obowiązkowe, 10 (tolerancje specjalne) opcjonalna; producent może dodać do trzech znaków po kresce. Wytaczaki — ISO 6261.",
+    internal: "Czytano próbkę normy (iteh, rozdz. 1–4.8). Tabela 3 (odmiany) w próbce częściowo nieczytelna dla liter M i Q–Y; tabela 6 (długości) poza próbką.",
+  },
+  "mmc-oprawki-oznaczenie": {
+    id: "mmc-oprawki-oznaczenie", short: "Mitsubishi Materials — oznaczenie oprawek zewnętrznych", author: "Mitsubishi Materials",
+    title: "Identification — ISO codes key, turning tools for external machining (informacja producenta)",
+    url: "https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html", accessed: "11/2026",
+    note: "Długości oprawki: D 60 … U 350 mm; wielkość płytki według kształtu.",
+  },
+  "mmc-pclnr-2525m12": {
+    id: "mmc-pclnr-2525m12", short: "Mitsubishi Materials — oprawka PCLNR2525M12", author: "Mitsubishi Materials",
+    title: "PCLNR2525M12 — karta produktu (KAPR 95°, LF 150 mm, H i B 25 mm, płytka CN..1204)",
+    url: "https://mitsubishicarbide.net/mht/enuk/small_tools/10000027/20054128", accessed: "11/2026",
+  },
+  "tungaloy-oprawki-oznaczenie": {
+    id: "tungaloy-oprawki-oznaczenie", short: "Tungaloy — klucz oznaczeń oprawek zewnętrznych", author: "Tungaloy",
+    title: "General Catalogue 2021–2022, rozdział C External turning — identification system (litery odmian z kątami)",
+    url: "https://tungaloy.com/wpdata/wp-content/uploads/GC_2021-2022_US_C_Ex.Turning.pdf", accessed: "11/2026",
+    internal: "Tekst katalogu wyciągnięty z układu graficznego; kąty liter K, N, V, L odczytane z wyniku wyszukiwarki.",
+  },
   "kennametal-plytki-oznaczenie": {
     id: "kennametal-plytki-oznaczenie", short: "Kennametal — system oznaczania płytek", author: "Kennametal",
     title: "Kennametal Milling Insert Identification System — kształt, kąt przyłożenia, klasy tolerancji, otwór i łamacz, grubość, naroże, krawędź (wyciąg katalogu)",
