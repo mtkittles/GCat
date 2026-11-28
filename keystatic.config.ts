@@ -56,6 +56,18 @@ export const komponenty = {
     schema: { id: fields.select({ label: "Widżet", options: [{ label: "zamiana R ↔ I, J", value: "rij" }, { label: "łuk", value: "arc" }, { label: "ręczny przesuw (jog)", value: "jog" }], defaultValue: "rij" }) },
   }),
   DekoderISO: block({ label: "Dekoder ISO 1832 (oznaczenie płytki)", schema: { kod: fields.text({ label: "Oznaczenie, np. CNMG 120408" }) } }),
+  WzorSuwaki: block({
+    label: "Wzór z suwakami (wynik na żywo)",
+    schema: {
+      f: fields.text({ label: "Wzór (LaTeX)" }),
+      wynik: fields.text({ label: "Symbol wyniku (LaTeX), np. h" }),
+      jednostka: fields.text({ label: "Jednostka wyniku" }),
+      oblicz: fields.text({ label: "Obliczenie, np. f^2 / (8 * r) * 1000" }),
+      zmienne: fields.text({ label: "Suwaki: nazwa: symbol [jednostka] od–do co krok = start; …", multiline: true }),
+      cyfry: fields.text({ label: "Miejsca po przecinku (0–6)" }),
+      caption: fields.text({ label: "Podpis nad wzorem" }),
+    },
+  }),
   Table: wrapper({ label: "Tabela z podpisem", schema: { caption: fields.text({ label: "Podpis" }) } }),
   Wzor: block({
     label: "Wzór (LaTeX) / obliczenie",

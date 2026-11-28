@@ -108,6 +108,7 @@ const ATOMS: Record<string, { type: string; attrs: string[] }> = {
   Widget: { type: "widget", attrs: ["id"] },
   Wzor: { type: "wzor", attrs: ["f", "legend", "caption", "kind"] },
   DekoderISO: { type: "dekoderIso", attrs: ["kod"] },
+  WzorSuwaki: { type: "wzorSuwaki", attrs: ["f", "wynik", "jednostka", "oblicz", "zmienne", "cyfry", "caption"] },
 };
 
 const slice = (n: Nodes, src: string) => src.slice(n.position!.start.offset!, n.position!.end.offset!);
@@ -293,6 +294,7 @@ function toMdast(n: JSONContent): RootContent | null {
     case "widget": return jsxBlock("Widget", [["id", a.id]]);
     case "wzor": return jsxBlock("Wzor", [["f", a.f], ["legend", a.legend], ["caption", a.caption], ["kind", a.kind]]);
     case "dekoderIso": return jsxBlock("DekoderISO", [["kod", a.kod]]);
+    case "wzorSuwaki": return jsxBlock("WzorSuwaki", [["f", a.f], ["wynik", a.wynik], ["jednostka", a.jednostka], ["oblicz", a.oblicz], ["zmienne", a.zmienne], ["cyfry", a.cyfry], ["caption", a.caption]]);
     default: return null;
   }
 }

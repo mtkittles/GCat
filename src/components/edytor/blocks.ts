@@ -96,6 +96,7 @@ export const NEW: Record<string, () => JSONContent> = {
   obraz: () => ({ type: "obraz", attrs: { src: "", alt: "", caption: "" } }),
   widget: () => ({ type: "widget", attrs: { id: "rij" } }),
   dekoderIso: () => ({ type: "dekoderIso", attrs: { kod: "CNMG 120408" } }),
+  wzorSuwaki: () => ({ type: "wzorSuwaki", attrs: { f: "n = \\frac{1000 \\cdot V_c}{\\pi \\cdot D}", wynik: "n", jednostka: "obr/min", oblicz: "1000 * Vc / (pi * D)", zmienne: "Vc: V_c [m/min] 50–300 co 10 = 150; D: D [mm] 4–40 co 1 = 10", cyfry: "0", caption: "" } }),
   wzor: () => ({ type: "wzor", attrs: { f: "n = \\frac{1000 \\cdot V_c}{\\pi \\cdot D}", legend: "n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica [mm]", caption: "" } }),
 };
 
