@@ -1,0 +1,112 @@
+---
+title: Oznaczenie oprawek tokarskich (ISO 5608)
+slug: oznaczenie-oprawek-iso-5608
+dzial: plytki-iso
+typ: temat
+order: 60
+short: >-
+  Jak czytać oznaczenie oprawki tokarskiej, np. PCLNR 2525M12: sposób mocowania,
+  kształt płytki, odmiana i kąt przystawienia, kąt przyłożenia, kierunek,
+  wymiary trzonka, długość i wielkość płytki.
+obrobka:
+  - toczenie
+poziom: 1
+normy:
+  - ISO 5608
+stan: szkic
+plan: free
+dodano: 2026-11-28
+sources:
+  - id: iso5608
+    where: >-
+      zakres: oprawki i kasety z trzonkiem prostokątnym do płytek wymiennych,
+      wytaczaki w ISO 6261; dziesięć pozycji, 1–9 obowiązkowe, 10 opcjonalna;
+      producent może dodać do trzech znaków po kresce; tabela 1 — C, M, P, S;
+      tabela 2 — kształty płytek; tabela 3 — odmiany A, B, D, E, F, G, H, J, K,
+      L, N, P z kątem przystawienia; kąt przyłożenia jak w ISO 1832 (N — 0°);
+      kierunek R, L, N; wysokość i szerokość trzonka w mm, dwie cyfry; przykład
+      CTGNR 3225M16Q
+    loc: rozdz. 3–4, tab. 1–5
+  - id: mmc-oprawki-oznaczenie
+    where: >-
+      klucz oznaczeń PCLNR 2525M16: D i M — podwójny docisk (Mitsubishi), P —
+      dźwignia, S — śruba; długości D 60, E 70, F 80, H 100, K 125, M 150, N
+      160, P 170, R 200, S 250, T 300, U 350 mm; wielkość płytki C 12 — okrąg
+      wpisany 12,7 mm
+  - id: mmc-pclnr-2525m12
+    where: PCLNR2525M12 — KAPR 95°, LF 150 mm, H 25 mm, B 25 mm, płytka CN..1204
+  - id: tungaloy-oprawki-oznaczenie
+    where: "kąty odmian w kluczu oznaczeń: K 75°, L 95°, N 63°, V 72,5°, J 93°"
+  - id: mmc-oznaczenie-plytek
+    where: wielkość płytki w oznaczeniu jako długość krawędzi skrawającej
+powiazane:
+  kody: []
+  lekcje: []
+  hasla:
+    - płytka-skrawająca
+    - kąt-przystawienia
+  artykuly:
+    - plytki-iso/oznaczenie-plytek-tokarskich
+    - narzedzia/noz-tokarski-zewnetrzny
+    - narzedzia/geometria-ostrza
+  kalkulator: false
+---
+Oprawka tokarska ma własne oznaczenie, niezależne od płytki. Norma ISO 5608 opisuje oznaczenie oprawek i kaset z trzonkiem prostokątnym do płytek wymiennych. Wytaczaki opisuje osobna norma, ISO 6261. Oznaczenie ma dziewięć pozycji obowiązkowych i jedną opcjonalną.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-oprawka-oznaczenie" />
+
+Przykład z karty produktu Mitsubishi Materials: **PCLNR 2525M12**. Kolejne pozycje według ISO 5608:
+
+<Table caption="Pozycje oznaczenia oprawki według ISO 5608 na przykładzie PCLNR 2525M12">
+  | Poz. | Znak | Znaczenie               | W przykładzie                   |
+  | ---- | ---- | ----------------------- | ------------------------------- |
+  | 1    | P    | sposób mocowania płytki | przez otwór (dźwignia)          |
+  | 2    | C    | kształt płytki          | romb 80°                        |
+  | 3    | L    | odmiana oprawki         | kąt przystawienia 95°           |
+  | 4    | N    | kąt przyłożenia płytki  | 0°, płytka negatywowa           |
+  | 5    | R    | kierunek                | prawa                           |
+  | 6    | 25   | wysokość trzonka h      | 25 mm                           |
+  | 7    | 25   | szerokość trzonka b     | 25 mm                           |
+  | 8    | M    | długość oprawki l₁      | 150 mm                          |
+  | 9    | 12   | wielkość płytki         | krawędź 12 mm (płytka CN..1204) |
+  | 10   | —    | tolerancje specjalne    | brak (pozycja opcjonalna)       |
+</Table>
+
+**Sposób mocowania (1).** ISO 5608 przewiduje cztery litery. C to docisk od góry płytki bez otworu, a M docisk od góry i przez otwór. P to mocowanie przez otwór, a S śruba przez otwór. Mitsubishi Materials stosuje też własną literę D dla podwójnego docisku.
+
+**Kształt płytki (2) i kąt przyłożenia (4).** Litery są te same co w oznaczeniu płytki według ISO 1832: C to romb 80°, D romb 55°, V romb 35°, N kąt przyłożenia 0°. Oprawka z literą N przyjmuje płytkę negatywową, np. CNMG.
+
+**Odmiana oprawki (3).** Litera określa kąt przystawienia, trzonek (prosty albo odsadzony) i rodzaj pracy. Tabela podaje odmiany odczytane z normy i katalogu Tungaloy:
+
+<Table caption="Odmiany oprawek według ISO 5608 (tab. 3) i katalogu Tungaloy">
+  | Litera | Kąt przystawienia | Trzonek   | Praca                          |
+  | ------ | ----------------- | --------- | ------------------------------ |
+  | A      | 90°               | prosty    | toczenie wzdłużne              |
+  | B      | 75°               | prosty    | toczenie wzdłużne              |
+  | D      | 45°               | prosty    | toczenie wzdłużne              |
+  | E      | 60°               | prosty    | toczenie wzdłużne              |
+  | F      | 90°               | odsadzony | planowanie                     |
+  | G      | 90°               | odsadzony | toczenie wzdłużne              |
+  | H      | 107,5°            | odsadzony | toczenie wzdłużne              |
+  | J      | 93°               | odsadzony | toczenie wzdłużne              |
+  | K      | 75°               | odsadzony | planowanie                     |
+  | L      | 95°               | odsadzony | toczenie wzdłużne i planowanie |
+  | N      | 63°               | prosty    | toczenie wzdłużne              |
+  | P      | 117,5°            | odsadzony | toczenie wzdłużne              |
+  | V      | 72,5°             | odsadzony | toczenie wzdłużne              |
+</Table>
+
+**Kierunek (5).** R oznacza oprawkę prawą, L lewą, a N oprawkę do pracy w obu kierunkach.
+
+**Wymiary trzonka (6, 7) i długość (8).** Wysokość i szerokość trzonka podaje się w milimetrach, dwiema cyframi (8 mm to 08). Długość koduje litera. Według Mitsubishi Materials: H to 100 mm, K 125 mm, M 150 mm, P 170 mm, R 200 mm.
+
+**Wielkość płytki (9).** Dwie cyfry, jak pierwsza liczba w oznaczeniu płytki. W PCLNR 2525M12 liczba 12 odpowiada płytce CN..1204, o okręgu wpisanym 12,7 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Oprawka i płytka muszą do siebie pasować:** kształt (2), kąt przyłożenia (4) i wielkość (9) w oznaczeniu oprawki odpowiadają pozycjom 1, 2 i 5 w oznaczeniu płytki. PCLNR 2525M12 przyjmie CNMG 120408, ale nie CCMT 120408.
+* **Kąt przystawienia wynika z oprawki:** ta sama płytka w oprawce L pracuje pod kątem 95°, a w oprawce N pod kątem 63°. Kąt przystawienia zmienia grubość wióra i kierunek sił (artykuł o geometrii ostrza).
+* **Litery spoza tabeli:** w próbce normy część liter tabeli 3 (m.in. M, Q, R, S, T) jest nieczytelna, a producenci stosują własne. Kąt sprawdzaj w katalogu konkretnej oprawki.
+* **Znaki po kresce:** producent może dopisać po kresce do trzech własnych znaków. Ich znaczenie podaje katalog, nie norma.
