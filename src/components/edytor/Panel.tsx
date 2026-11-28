@@ -17,6 +17,7 @@ import { TermPicker } from "./Toolbar";
 import WzorPole from "./WzorPole";
 import { captionError } from "@/components/Wzor";
 import { dekoduj } from "@/lib/iso1832";
+import { bladSuwakow } from "@/lib/wyrazenie";
 
 /*
   Panel po prawej (jak w rysowniku): Blok — właściwości bloku pod kursorem; Karta — wszystkie pola karty;
@@ -56,7 +57,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
     selector: ({ editor: e }) => {
       const sel = e.state.selection;
       const node = sel instanceof NodeSelection ? sel.node : null;
-      const ctx = node && ["term", "diagram", "rys", "obraz", "widget", "wzor", "dekoderIso", "raw"].includes(node.type.name) ? { node, pos: sel.from }
+      const ctx = node && ["term", "diagram", "rys", "obraz", "widget", "wzor", "dekoderIso", "wzorSuwaki", "raw"].includes(node.type.name) ? { node, pos: sel.from }
         : around(e, ["codeFig", "simFig", "demoFig", "table", "note", "heading"]);
       const top = topBlock(e);
       return { ctx: ctx ? { type: ctx.node.type.name, attrs: ctx.node.attrs as Record<string, unknown>, pos: ctx.pos, text: ctx.node.textContent } : null, top: top ? top.node.type.name : null, inTable: e.isActive("table") };
@@ -140,6 +141,19 @@ function BlockPanel({ editor }: { editor: Editor }) {
   else if (c?.type === "dekoderIso") body = (
     <Group title="Dekoder ISO">
       <Text label="Oznaczenie płytki" mono value={String(a.kod ?? "")} placeholder="CNMG 120408" onChange={(v) => set({ kod: v })} hint={dekoduj(String(a.kod ?? "")).blad ?? "Zapis metryczny ISO 1832, np. CNMG 120408, DCMT 11T304, CNMG 120408-MP."} />
+    </Group>
+  );
+  else if (c?.type === "wzorSuwaki") body = (
+    <Group title="Wzór z suwakami">
+      <WzorPole value={String(a.f ?? "")} onChange={(v) => set({ f: v })} />
+      <Text label="Podpis nad wzorem" value={String(a.caption ?? "")} onChange={(v) => set({ caption: v || null })} />
+      <Text label="Wynik (symbol)" mono value={String(a.wynik ?? "")} placeholder="h" onChange={(v) => set({ wynik: v || null })} />
+      <Text label="Jednostka wyniku" value={String(a.jednostka ?? "")} placeholder="µm" onChange={(v) => set({ jednostka: v || null })} />
+      <Text label="Obliczenie" mono value={String(a.oblicz ?? "")} placeholder="f^2 / (8 * r) * 1000" onChange={(v) => set({ oblicz: v })}
+        hint={bladSuwakow({ oblicz: String(a.oblicz ?? ""), zmienne: String(a.zmienne ?? ""), cyfry: a.cyfry ? String(a.cyfry) : undefined }) ?? "Działania + − * / ^, nawiasy, sqrt, sin, cos, tan (stopnie), pi. Nazwy zmiennych jak w polu Suwaki."} />
+      <Text label="Suwaki" mono rows={4} value={String(a.zmienne ?? "")} placeholder="f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2; r: r_\varepsilon [mm] 0,4 | 0,8 | 1,2 = 0,8" onChange={(v) => set({ zmienne: v })}
+        hint="Wpisy rozdzielone średnikiem: nazwa: symbol [jednostka] od–do co krok = start, albo lista w1 | w2 | w3 = start." />
+      <Text label="Miejsca po przecinku" mono value={String(a.cyfry ?? "")} placeholder="2" onChange={(v) => set({ cyfry: v || null })} />
     </Group>
   );
   else if (c?.type === "wzor") body = (

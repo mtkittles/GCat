@@ -3479,6 +3479,16 @@ a.rys-btn { text-decoration: none; }
 .wzor-leg dd { margin: 0; line-height: 1.5; }
 .wzor-unit { margin-left: .45em; font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); }
 .wzor-unit::before { content: "["; } .wzor-unit::after { content: "]"; }
+/* wzór z suwakami (V3.3a): suwaki zmiennych i wynik na żywo pod wzorem; suwak jak w kalkulatorze (.kn) */
+.wzor-suwaki .ws-rows { display: grid; gap: .55rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.ws-row { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) 6.8rem; align-items: center; gap: .7rem; }
+.ws-sym { color: var(--ink); font-size: var(--fs-text); }
+.ws-sym .katex .mathnormal { font-size: var(--fs-math-var); }
+.ws-val { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--ink-2); text-align: right; white-space: nowrap; }
+.ws-wynik { display: flex; justify-content: center; align-items: baseline; gap: .5rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: var(--fs-h3); color: var(--ink); }
+.ws-wynik .katex .mathnormal { font-size: var(--fs-math-var); }
+.ws-wynik b { font-family: var(--font-mono); font-weight: 600; }
+.ws-eq { color: var(--muted); }
 
 /* lista oznaczeń pod rysunkiem: numer w kółku jak znacznik na rysunku (.fig .step), bez kropek listy */
 .article ul.oznaczenia { list-style: none; padding-left: 0; display: grid; gap: .55rem; }

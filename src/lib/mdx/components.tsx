@@ -4,6 +4,7 @@ import ArcCalc from "@/components/ArcCalc";
 import { diagrams } from "@/components/diagrams";
 import WzorView from "@/components/Wzor";
 import DekoderIsoView from "@/components/DekoderISO";
+import WzorSuwakiView, { type WzorSuwakiProps } from "@/components/WzorSuwaki";
 import { progHash } from "@/lib/progHash";
 import { FigEdit } from "@/components/edycja/EditMode";
 import JogDemo from "@/components/lesson/JogDemo";
@@ -99,6 +100,11 @@ export function DekoderISO({ kod }: { kod?: string }) {
   return <DekoderIsoView kod={kod} />;
 }
 
+/** <WzorSuwaki f oblicz zmienne …> — wzór z suwakami i wynikiem na żywo (blok `wzorSuwaki`, V3.3a). */
+export function WzorSuwaki(p: WzorSuwakiProps) {
+  return <WzorSuwakiView {...p} />;
+}
+
 /** <Widget id="rij|arc|jog" /> (blok `widget`). */
 export function Widget({ id }: { id: "rij" | "arc" | "jog" }) {
   return id === "jog" ? <JogDemo /> : <div id="kalkulator-zamiany-r-i-j">{id === "arc" ? <ArcCalc /> : <RijCalc />}</div>;
@@ -115,6 +121,6 @@ export function Kolor({ k, children }: { k: "g00" | "g01" | "g02" | "akcent" | "
   return <span className={`kolor kolor-${k}`}>{children}</span>;
 }
 
-export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO } satisfies MDXComponents;
+export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO, WzorSuwaki } satisfies MDXComponents;
 
 export { componentNames, diagramIds } from "./names";

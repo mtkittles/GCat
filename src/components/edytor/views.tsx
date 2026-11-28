@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { diagrams } from "@/components/diagrams";
 import Rys from "@/components/rys/Rys";
 import SimClient from "@/components/simulator/SimClient";
-import { DekoderISO, Widget } from "@/lib/mdx/components";
+import { DekoderISO, Widget, WzorSuwaki } from "@/lib/mdx/components";
 import WzorBlock from "@/components/Wzor";
 import { gcatExtensions, NOTE_LABEL, WIDGET_LABEL, type NoteKind } from "@/lib/edytor/schema";
 import { moveBlock } from "./blocks";
@@ -134,6 +134,16 @@ function DekoderIsoView({ node, selected }: V) {
   );
 }
 
+function WzorSuwakiView({ node, selected }: V) {
+  const a = node.attrs as Record<string, string | undefined>;
+  return (
+    <NodeViewWrapper className={`ed-atom ed-wzor${selected ? " is-sel" : ""}`} data-drag-handle>
+      <Tag>Wzór z suwakami</Tag>
+      <div contentEditable={false}><WzorSuwaki f={a.f ?? ""} wynik={a.wynik || undefined} jednostka={a.jednostka || undefined} oblicz={a.oblicz ?? ""} zmienne={a.zmienne ?? ""} cyfry={a.cyfry || undefined} caption={a.caption || undefined} /></div>
+    </NodeViewWrapper>
+  );
+}
+
 function WzorView({ node, selected }: V) {
   const a = node.attrs as { f?: string; legend?: string; caption?: string; kind?: string };
   return (
@@ -160,7 +170,7 @@ function TermView({ node, selected }: V) {
 
 const VIEWS: Record<string, (p: V) => React.ReactNode> = {
   note: NoteView, codeFig: ProgramView, simFig: ProgramView, demoFig: ProgramView,
-  diagram: DiagramView, rys: RysView, obraz: ObrazView, widget: WidgetView, dekoderIso: DekoderIsoView, wzor: WzorView, raw: RawView, term: TermView,
+  diagram: DiagramView, rys: RysView, obraz: ObrazView, widget: WidgetView, dekoderIso: DekoderIsoView, wzorSuwaki: WzorSuwakiView, wzor: WzorView, raw: RawView, term: TermView,
 };
 
 /* Kotwice nagłówków: nowy nagłówek (pusta kotwica) dostaje kotwicę z tekstu i śledzi tekst, dopóki autor jej nie zmieni. */

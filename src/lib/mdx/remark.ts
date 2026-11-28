@@ -9,6 +9,7 @@ import { parseProgram } from "@/lib/parser";
 import { normLine, progHash } from "@/lib/progHash";
 import { WZOR_KINDS, captionError, parseLegend, texError, texPlain } from "@/components/Wzor";
 import { dekoduj } from "@/lib/iso1832";
+import { bladSuwakow, parsujZmienne } from "@/lib/wyrazenie";
 
 /*
   Plugin remark dla treści GCat (MDX):
@@ -226,6 +227,17 @@ export function remarkGcat(opts: GcatRemarkOptions) {
           if (k !== undefined && !(WZOR_KINDS as readonly unknown[]).includes(k)) at(n, `<Wzor kind="${String(k)}"> — dozwolone: ${WZOR_KINDS.join(", ")} (albo bez kind: ramka z legendą)`);
           const lg = strAttr(el, "legend");
           if (typeof lg === "string") for (const it of parseLegend(lg)) { const e = texError(it.sym); if (e) at(n, `<Wzor> legenda „${it.sym}”: błąd zapisu symbolu — ${e}`); }
+        }
+        if (el.name === "WzorSuwaki") {
+          const f = strAttr(el, "f"), ob = strAttr(el, "oblicz"), zm = strAttr(el, "zmienne"), cy = strAttr(el, "cyfry"), wy = strAttr(el, "wynik");
+          if (typeof f !== "string" || !f.trim()) at(n, `<WzorSuwaki> wymaga f="…" (zapis LaTeX wzoru)`);
+          else { const e = texError(f); if (e) at(n, `<WzorSuwaki>: błąd zapisu wzoru — ${e}`); }
+          if (typeof wy === "string") { const e = texError(wy); if (e) at(n, `<WzorSuwaki wynik="${wy}">: błąd zapisu symbolu — ${e}`); }
+          if (typeof ob !== "string" || typeof zm !== "string") at(n, `<WzorSuwaki> wymaga oblicz="…" i zmienne="…"`);
+          else {
+            const e = bladSuwakow({ oblicz: ob, zmienne: zm, cyfry: typeof cy === "string" ? cy : undefined }); if (e) at(n, `<WzorSuwaki>: ${e}`);
+            else for (const x of parsujZmienne(zm)) { const t = texError(x.sym); if (t) at(n, `<WzorSuwaki> symbol „${x.sym}”: ${t}`); }
+          }
         }
         if (el.name === "DekoderISO") {
           const kod = strAttr(el, "kod");
