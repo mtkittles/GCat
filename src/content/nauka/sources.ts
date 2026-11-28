@@ -675,6 +675,30 @@ export const sources: Record<string, Source> = {
     url: "https://api.dgisupply.ca/uploads/literature/0F05F3n1r0r00cFjfpG1mVHh5bNAluN3Ddh1FdO0.pdf", accessed: "11/2026",
     internal: "Kopia PDF u dystrybutora; przykład hex ≈ fn · 0,71 przy kącie przystawienia 45° potwierdzony wynikiem wyszukiwarki.",
   },
+  // V3.2e — gatunki i powłoki
+  "mmc-powloki": {
+    id: "mmc-powloki", short: "Mitsubishi Materials — powłoki CVD i PVD (kurs)", author: "Mitsubishi Materials",
+    title: "Tool grades — kurs e-learningowy producenta, rozdziały Coating, CVD Coating, PVD Coating",
+    url: "https://mmc-carbide.com/permanent/courses/91/coating.html", accessed: "11/2026",
+    note: "Rozdziały: coating.html, cvd-coating.html, pvd-coating.html.",
+  },
+  "sandvik-gatunki-toczenie-stal": {
+    id: "sandvik-gatunki-toczenie-stal", short: "Sandvik Coromant — gatunki do toczenia stali", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for steel — gatunki CVD i PVD, obszar zastosowania (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb i en-us).",
+  },
+  "seco-gatunki-toczenie": {
+    id: "seco-gatunki-toczenie", short: "Seco Tools — dobór gatunków do toczenia", author: "Seco Tools",
+    title: "How to select the right turning grades according to materials and solutions — mapa gatunków (artykuł producenta)",
+    url: "https://www.secotools.com/article/126457", accessed: "11/2026",
+    internal: "Zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "ceratizit-powloki": {
+    id: "ceratizit-powloki", short: "CERATIZIT — powłoki narzędzi skrawających", author: "CERATIZIT",
+    title: "Cutting tools — which is the right coating? (poradnik producenta, toczenie)",
+    url: "https://cuttingtools.ceratizit.com/tr/en/machining-know-how/turning/advisor/cutting-tool-coating.html", accessed: "11/2026",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

@@ -258,6 +258,61 @@ export function BreakerAreas() {
   );
 }
 
+/* ================= powłoka CVD i PVD na krawędzi płytki (Sandvik, Mitsubishi) ================= */
+export function CoatingEdges() {
+  const panel = (x: number, label: string, sub: string, t: number, r: number, layers: string[]) => {
+    const y0 = 62, w = 130, h = 92;
+    // podłoże: narożnik krawędzi skrawającej w lewym górnym rogu
+    const body = `M ${x + r} ${y0} L ${x + w} ${y0} L ${x + w} ${y0 + h} L ${x} ${y0 + h} L ${x} ${y0 + r} Q ${x} ${y0} ${x + r} ${y0} Z`;
+    const coat = `M ${x + w} ${y0 - t / 2} L ${x + r} ${y0 - t / 2} Q ${x - t / 2} ${y0 - t / 2} ${x - t / 2} ${y0 + r} L ${x - t / 2} ${y0 + h}`;
+    return (
+      <g key={label}>
+        <T x={x} y={22} cls="t-b">{label}</T>
+        <T x={x} y={38} cls="t-sm t-mut">{sub}</T>
+        <path d={body} className="holder" />
+        <path d={coat} className="p-acc" fill="none" strokeWidth={t} />
+        <T x={x + w / 2 + 6} y={y0 + h / 2 + 6} anchor="middle" cls="t-sm t-mut">podłoże</T>
+        <T x={x} y={y0 + h + 22} cls="t-sm t-acc">{layers.join(" / ")}</T>
+      </g>
+    );
+  };
+  return (
+    <Fig id="tcv" code="CVD/PVD" title="Powłoka CVD i PVD na krawędzi" h={196}
+      legend={[["acc", "powłoka"]]}
+      caption={<>Przekrój przez krawędź skrawającą płytki; grubości i promienie poglądowe.</>}>
+      {() => (
+        <g>
+          {panel(26, "CVD", "700–1050 °C, kilka warstw", 7, 9, ["TiN", "Al₂O₃", "MT-TiCN"])}
+          {panel(206, "PVD", "400–600 °C, cienka warstwa", 3, 1.5, ["(Al,Ti)N"])}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= gatunek: odporność na ścieranie a ciągliwość (Seco, Sandvik) ================= */
+export function GradeScale() {
+  const x0 = 30, x1 = 330, y = 44;
+  return (
+    <Fig id="tgd" code="gatunek" title="Gatunek: twardość a ciągliwość" h={118}
+      legend={[["acc", "kierunek doboru"]]}
+      caption={<>Twardszy gatunek lepiej znosi zużycie i ciepło, ciągliwszy lepiej znosi uderzenia; wybór zależy od warunków skrawania.</>}>
+      {(c) => (
+        <g>
+          <line x1={170} y1={y} x2={x0} y2={y} className="p-acc" markerEnd={c.a("acc")} />
+          <line x1={190} y1={y} x2={x1} y2={y} className="p-acc" markerEnd={c.a("acc")} />
+          <T x={x0} y={y - 14} cls="t-sm t-acc t-b">twardszy</T>
+          <T x={x1} y={y - 14} anchor="end" cls="t-sm t-acc t-b">ciągliwszy</T>
+          <T x={x0} y={y + 22} cls="t-sm t-mut">większa prędkość,</T>
+          <T x={x0} y={y + 38} cls="t-sm t-mut">skrawanie ciągłe</T>
+          <T x={x1} y={y + 22} anchor="end" cls="t-sm t-mut">skrawanie przerywane,</T>
+          <T x={x1} y={y + 38} anchor="end" cls="t-sm t-mut">trudne warunki</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const plytkiFigs: Record<string, () => ReactNode> = {
   "tech-plytka-wymiary": () => <InsertDims />,
   "tech-plytki-ksztalty": () => <InsertShapes />,
@@ -266,4 +321,6 @@ export const plytkiFigs: Record<string, () => ReactNode> = {
   "tech-grupy-zastosowan": () => <ApplicationScale />,
   "tech-lamacz-przekroj": () => <BreakerSections />,
   "tech-lamacz-obszar": () => <BreakerAreas />,
+  "tech-powloki-krawedz": () => <CoatingEdges />,
+  "tech-gatunek-skala": () => <GradeScale />,
 };
