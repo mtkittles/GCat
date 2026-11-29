@@ -24,7 +24,7 @@ export const WIDGETS = ["rij", "arc", "jog", "materialy"] as const;
 export const WIDGET_LABEL: Record<(typeof WIDGETS)[number], string> = { rij: "Kalkulator R ↔ I, J", arc: "Kalkulator łuku", jog: "Ręczny przesuw osi", materialy: "Wybór materiału obrabianego" };
 
 /** Bloki najwyższego poziomu, które pamiętają swoje źródło (oid). */
-export const TOP_TYPES = ["paragraph", "heading", "bulletList", "orderedList", "table", "note", "codeFig", "simFig", "demoFig", "diagram", "rys", "obraz", "widget", "dekoderIso", "wzorSuwaki", "raw"];
+export const TOP_TYPES = ["paragraph", "heading", "bulletList", "orderedList", "table", "note", "codeFig", "simFig", "demoFig", "diagram", "rys", "obraz", "widget", "dekoderIso", "wzorSuwaki", "narzedzie3d", "raw"];
 
 const str = (name: string, def: string | null = "") => ({ default: def, parseHTML: (el: HTMLElement) => el.getAttribute(`data-${name}`) ?? def, renderHTML: (a: Record<string, unknown>) => (a[name] == null ? {} : { [`data-${name}`]: a[name] }) });
 
@@ -100,6 +100,8 @@ export const WidgetNode = atomBlock("widget", { id: str("id", "rij"), grupa: str
 export const WzorNode = atomBlock("wzor", { f: str("f"), legend: str("legend"), caption: str("caption"), kind: str("kind") });
 /** <DekoderISO kod> — oznaczenie płytki wg ISO 1832 z objaśnieniem znaków (V3.2a) */
 export const DekoderIsoNode = atomBlock("dekoderIso", { kod: str("kod", "CNMG 120408") });
+/** <Narzedzie3D id caption> — obracany model narzędzia (V3.5c) */
+export const Narzedzie3DNode = atomBlock("narzedzie3d", { id: str("id", "noz-tokarski-zewnetrzny"), caption: str("caption") });
 /** <WzorSuwaki f wynik jednostka oblicz zmienne cyfry caption> — wzór z suwakami i wynikiem na żywo (V3.3a) */
 export const WzorSuwakiNode = atomBlock("wzorSuwaki", { f: str("f"), wynik: str("wynik"), jednostka: str("jednostka"), oblicz: str("oblicz"), zmienne: str("zmienne"), cyfry: str("cyfry"), caption: str("caption") });
 /** Blok, którego edytor nie zna — zostaje w pliku bez zmian (źródło MDX widoczne i edytowalne jako tekst). */
@@ -160,6 +162,7 @@ export function gcatExtensions(o: { placeholder?: string } = {}): AnyExtension[]
     WidgetNode,
     WzorNode,
     DekoderIsoNode,
+    Narzedzie3DNode,
     WzorSuwakiNode,
     RawNode,
     GfmTable,

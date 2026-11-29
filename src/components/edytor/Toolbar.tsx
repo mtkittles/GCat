@@ -144,6 +144,7 @@ export default function Toolbar({ editor, right }: { editor: Editor; right?: Rea
         <Btn icon="wzor" label="Wzór" onClick={() => insertBlock(editor, NEW.wzor())} title="Wzór w ramce z legendą symboli" />
         <Btn icon="widget" label="Kalkulator" onClick={() => insertBlock(editor, NEW.widget())} title="Narzędzie interaktywne (kalkulator)" />
         <Btn icon="widget" label="Dekoder ISO" onClick={() => insertBlock(editor, NEW.dekoderIso())} title="Oznaczenie płytki wg ISO 1832 z objaśnieniem znaków" />
+        <Btn icon="widget" label="Model 3D" onClick={() => insertBlock(editor, NEW.narzedzie3d())} title="Obracany model narzędzia z parametrami i przekrojem" />
         <Btn icon="wzor" label="Wzór z suwakami" onClick={() => insertBlock(editor, NEW.wzorSuwaki())} title="Wzór z suwakami zmiennych i wynikiem liczonym na żywo" />
       </div>
       <div className="rys-tools">

@@ -8,6 +8,7 @@ import { rysunki } from "@/components/rys/registry";
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { NOTE_KINDS, NOTE_LABEL, WIDGET_LABEL, WIDGETS } from "@/lib/edytor/schema";
 import { GRUPY, ZAKLADKI } from "@/lib/materialy";
+import { MODELE } from "@/components/narzedzie3d/Narzedzie3D";
 import type { Problem } from "@/lib/edytor/walidacja";
 import { gcodes } from "@/lib/gcodes";
 import { simHref } from "@/lib/simLink";
@@ -58,7 +59,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
     selector: ({ editor: e }) => {
       const sel = e.state.selection;
       const node = sel instanceof NodeSelection ? sel.node : null;
-      const ctx = node && ["term", "diagram", "rys", "obraz", "widget", "wzor", "dekoderIso", "wzorSuwaki", "raw"].includes(node.type.name) ? { node, pos: sel.from }
+      const ctx = node && ["term", "diagram", "rys", "obraz", "widget", "wzor", "dekoderIso", "wzorSuwaki", "narzedzie3d", "raw"].includes(node.type.name) ? { node, pos: sel.from }
         : around(e, ["codeFig", "simFig", "demoFig", "table", "note", "heading"]);
       const top = topBlock(e);
       return { ctx: ctx ? { type: ctx.node.type.name, attrs: ctx.node.attrs as Record<string, unknown>, pos: ctx.pos, text: ctx.node.textContent } : null, top: top ? top.node.type.name : null, inTable: e.isActive("table") };
@@ -151,6 +152,12 @@ function BlockPanel({ editor }: { editor: Editor }) {
   else if (c?.type === "dekoderIso") body = (
     <Group title="Dekoder ISO">
       <Text label="Oznaczenie płytki" mono value={String(a.kod ?? "")} placeholder="CNMG 120408" onChange={(v) => set({ kod: v })} hint={dekoduj(String(a.kod ?? "")).blad ?? "Zapis metryczny ISO 1832, np. CNMG 120408, DCMT 11T304, CNMG 120408-MP."} />
+    </Group>
+  );
+  else if (c?.type === "narzedzie3d") body = (
+    <Group title="Model 3D">
+      <Seg label="Model" value={String(a.id)} options={MODELE.map((m) => [m, m === "noz-tokarski-zewnetrzny" ? "Nóż tokarski zewnętrzny" : m] as [string, string])} onChange={(v) => set({ id: v })} />
+      <Text label="Podpis" value={String(a.caption ?? "")} onChange={(v) => set({ caption: v })} hint="1–2 zdania. Numery części na modelu odpowiadają liście oznaczeń w artykule." />
     </Group>
   );
   else if (c?.type === "wzorSuwaki") body = (

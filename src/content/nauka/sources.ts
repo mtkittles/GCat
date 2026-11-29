@@ -872,6 +872,12 @@ export const sources: Record<string, Source> = {
     title: "PCLNR2525M12 — karta produktu (KAPR 95°, LF 150 mm, H i B 25 mm, płytka CN..1204)",
     url: "https://mitsubishicarbide.net/mht/enuk/small_tools/10000027/20054128", accessed: "11/2026",
   },
+  "kyocera-oprawki-zewnetrzne": {
+    id: "kyocera-oprawki-zewnetrzne", short: "Kyocera — oprawki do toczenia zewnętrznego", author: "Kyocera",
+    title: "Katalog narzędzi skrawających, rozdział D External Toolholders (2021) — oprawka PCLN (dźwignia), płytki CN..1204",
+    url: "https://asia.kyocera.com/products/cuttingtools/wp-content/uploads/2021/05/D_compressed.pdf", accessed: "11/2026",
+    internal: "S. D9: dla PCLN kąt natarcia bocznego −6° i kąt pochylenia −6°; części mocowania: dźwignia LL-2N, śruba LS-2N, podkładka LC-42N, kołek podkładki LSP-2. Odczyt przez WebFetch z PDF (kolumny tabeli wymiarów nieprzypisane — wymiarów nie użyto).",
+  },
   "tungaloy-oprawki-oznaczenie": {
     id: "tungaloy-oprawki-oznaczenie", short: "Tungaloy — klucz oznaczeń oprawek zewnętrznych", author: "Tungaloy",
     title: "General Catalogue 2021–2022, rozdział C External turning — identification system (litery odmian z kątami)",

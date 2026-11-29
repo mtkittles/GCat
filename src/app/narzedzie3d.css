@@ -1,0 +1,20 @@
+/* <Narzedzie3D> — model 3D narzędzia w artykule (V3.5c). Okno modelu na papierze technicznym jak rysunki (.fig);
+   kontrolki jako pigułki (.pill-f), numery części jak na rysunkach (kółko, Mono). */
+.n3d { display: grid; gap: .6rem; max-width: 40rem; margin: 1.25rem 0; padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); container-type: inline-size; }
+.n3d-bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.n3d-grp { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.n3d-grp .pill-f { min-height: 36px; font-size: var(--fs-small); }
+.n3d-grp .pill-f:disabled { opacity: .5; cursor: default; }
+.n3d-l { font-size: var(--fs-small); color: var(--muted); margin-right: .15rem; }
+.n3d-view { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); background: var(--paper); overflow: hidden; touch-action: none; }
+@container (min-width: 560px) { .n3d-view { aspect-ratio: 16 / 10; } }
+.n3d-view canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.n3d-view canvas:active { cursor: grabbing; }
+.n3d-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; font-size: var(--fs-small); color: var(--muted); }
+.n3d-nums { position: absolute; inset: 0; pointer-events: none; }
+.n3d-num { position: absolute; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem; border-radius: 50%; border: 1px solid var(--ink-2); background: var(--surface-2); color: var(--ink); font: 700 var(--fs-label)/1 var(--font-mono); }
+.n3d-info { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 0; font-size: var(--fs-small); }
+.n3d-info div { display: grid; gap: .1rem; }
+.n3d-info dt { color: var(--muted); }
+.n3d-info dd { margin: 0; font-family: var(--font-mono); color: var(--ink); }
+.n3d-help { margin: 0; font-size: var(--fs-small); color: var(--muted); }

@@ -17,6 +17,7 @@ import SortTable from "@/components/ui/SortTable";
 import Term from "@/components/ui/Term";
 import { simHref, type SimLink } from "@/lib/simLink";
 import FragmentMaterialu from "@/components/materialy/FragmentMaterialu";
+import Narzedzie3DView, { type ModelId } from "@/components/narzedzie3d/Narzedzie3D";
 import WyborMaterialu, { type ZrodloSkrot } from "@/components/materialy/WyborMaterialu";
 import { GRUPY, ZAKLADKI, zrodlaGrupy } from "@/lib/materialy";
 import { sources } from "@/content/nauka/sources";
@@ -137,6 +138,11 @@ export function Kolor({ k, children }: { k: "g00" | "g01" | "g02" | "akcent" | "
   return <span className={`kolor kolor-${k}`}>{children}</span>;
 }
 
-export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO, WzorSuwaki } satisfies MDXComponents;
+/** <Narzedzie3D id="noz-tokarski-zewnetrzny" caption="…" /> — obracany model narzędzia z parametrami, przekrojem i numerami części (blok `narzedzie3d`, V3.5c). */
+export function Narzedzie3D({ id, caption }: { id: ModelId; caption?: string }) {
+  return <Narzedzie3DView id={id}>{caption ? rich(caption) : null}</Narzedzie3DView>;
+}
+
+export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO, WzorSuwaki, Narzedzie3D } satisfies MDXComponents;
 
 export { componentNames, diagramIds } from "./names";
