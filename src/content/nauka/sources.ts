@@ -946,6 +946,32 @@ export const sources: Record<string, Source> = {
     note: "Ta sama tabela w katalogu Multi-Master 2018, s. 86 (flipbook, strona 88).",
     internal: "Tekst tabeli wyciągnięty bez nagłówków kolumn; przypisanie liczb do kolumn Rm i kc1 dla grup 12–41 wywnioskowane z układu. Do sprawdzenia z wydrukiem.",
   },
+  // V3.5b1 — materiały obrabiane: stale (P) i stale nierdzewne (M)
+  "iscar-vc-frezowanie": {
+    id: "iscar-vc-frezowanie", short: "ISCAR — zalecane początkowe parametry frezowania (karta 4557)", author: "ISCAR",
+    title: "Recommended initial metric cutting parameters — Vc, fz i fz na start dla grup 1–41 według ISO 513 i VDI 3323 (karta danych 4557)",
+    url: "https://www.iscar.com/eCatalog/Ecat/datafileENM/INFO/4557.pdf", accessed: "11/2026",
+    note: "Posuw podany jako krotność średnicy freza (fz = … × D).",
+    internal: "Karta nie podaje nazwy rodziny narzędzi ani gatunku. Tekst PDF wyciągnięty z przestawionymi kolumnami; Vc grup 1–14 przypisane według numeru grupy, grupa 14 potwierdzona fragmentem z wyszukiwarki (60–110, fz 0,002–0,007 × D, start 0,003 × D).",
+  },
+  "iscar-ic8250": {
+    id: "iscar-ic8250", short: "ISCAR — gatunek IC8250 (toczenie stali)", author: "ISCAR",
+    title: "Grade IC8250 — zalecana prędkość skrawania dla grup 1–13 (e-katalog, płytka WNMG 080416-M3P)",
+    url: "https://www.iscar.com/eCatalog/Grade.aspx?grade=IC8250&item=5569365&fnum=3543&mapp=IS", accessed: "11/2026",
+    note: "Gatunek CVD, zakres P10–P35 i M05–M20.",
+  },
+  "iscar-ic6025": {
+    id: "iscar-ic6025", short: "ISCAR — gatunki IC6015 i IC6025 (toczenie stali nierdzewnej)", author: "ISCAR",
+    title: "IC6025 (M20-M35) — opis gatunku i tabela Vc dla IC807, IC808, IC3028, IC6015, IC6025 (grupy 12–14)",
+    url: "https://www.iscar.com/products.aspx/countryid/1/productid/5389", accessed: "11/2026",
+    internal: "Wiersz grupy 14 potwierdzony wynikiem wyszukiwarki z wersji iscar.de (countryid/5). Strona e-katalogu IC6015 dla płytki DNMG 150408-M3M podaje dla grupy 14 140–300 m/min, tabela na tej stronie 140–250.",
+  },
+  "iscar-ic908-wiertla": {
+    id: "iscar-ic908-wiertla", short: "ISCAR — wiertła pełnowęglikowe IC908, parametry", author: "ISCAR",
+    title: "Machining Data for Solid Carbide Drills — IC908, D = 3,0–20,0 mm (Threading catalog 62, 2023, s. 431)",
+    url: "https://iscar.com/Catalogs/publication-2023/english-1/THREADING-CATALOG-62-ver-3-3431159/flipview-THREADING-CATALOG-62-ver-3-3431159/files/basic-html/page431.html", accessed: "11/2026",
+    internal: "Wyciąg tekstu flipbooka częściowo przestawiony: Vc grup 4–6 nieczytelne (wartość 70–100 stoi tylko przy grupie 3). Grupy 1, 2, 7–14 czytelne.",
+  },
   // V3.2d — łamacze wióra
   // V3.4a — proces skrawania: wiór, zużycie ostrza, trwałość
   "sandvik-zuzycie-ostrza": {

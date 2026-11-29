@@ -1,0 +1,148 @@
+---
+title: Stale nierdzewne (grupa M) — umocnienie, ciepło i dobór Vc
+slug: stale-nierdzewne
+dzial: materialy
+typ: temat
+order: 30
+short: >-
+  Stal austenityczna i duplex: dlaczego umacnia się pod ostrzem, jak zużywa
+  płytkę i od jakiej prędkości skrawania zacząć frezowanie, toczenie i
+  wiercenie.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy:
+  - ISO 513
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-materialy-obrabiane
+    where: >-
+      M — stal z co najmniej 12% chromu, ciepło, wyszczerbienie w kształcie
+      karbu i narost; stal nierdzewna ferrytyczna i martenzytyczna należy do P
+  - id: sandvik-toczenie-materialy
+    where: >-
+      stal nierdzewna ferrytyczna i martenzytyczna sklasyfikowana jako P5;
+      austenityczna to M1 i M2
+  - id: mmc-grupy-materialow
+    where: >-
+      M — umacnianie, mała przewodność cieplna, zgrzewanie, wyszczerbienie w
+      kształcie karbu daje zadzior, ostra krawędź i duży kąt natarcia
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 stali nierdzewnej 1875–2150 N/mm²; stal ferrytyczna i martenzytyczna w
+      grupach 12–13, austenityczna i duplex w grupie 14
+  - id: iscar-ic6025
+    where: >-
+      Vc toczenia grupy 14: IC807 100–200, IC808 90–200, IC3028 50–120, IC6015
+      140–250, IC6025 120–180 m/min; IC6015 do szybkiej obróbki ciągłej, IC6025
+      do skrawania przerywanego
+  - id: iscar-vc-frezowanie
+    where: "grupa 14: Vc 60–110 m/min, fz 0,002–0,007 × D, fz na start 0,003 × D"
+  - id: iscar-ic908-wiertla
+    where: >-
+      grupy 12–14: Vc 25–75 m/min; przy stali austenitycznej chłodziwo przez
+      narzędzie; przy chłodziwie tylko zewnętrznym Vc mniejsze o 10%; na start
+      środek zakresu
+    loc: s. 431
+  - id: sandvik-wzory-frezowanie
+    where: >-
+      n = vc · 1000 / (π · Dcap); vf = fz × n × zc, zc — liczba ostrzy
+      skrawających
+powiazane:
+  kody:
+    - g43-g49
+  lekcje: []
+  hasla:
+    - vc-prędkość-skrawania
+    - kc-właściwy-opór-skrawania
+    - wiór
+  artykuly:
+    - materialy/stale
+    - plytki-iso/grupy-materialowe-iso-513
+    - plytki-iso/gatunki-i-powloki
+    - proces/zuzycie-ostrza
+    - proces/chlodzenie
+  kalkulator: true
+---
+Stal nierdzewna wygląda jak zwykła stal, ale skrawa się inaczej. Stal austenityczna 1.4301 (304) i 1.4404 (316L) należy do grupy M według ISO 513, a duplex 1.4462 ISCAR liczy razem z nią. Ten artykuł zbiera, skąd biorą się kłopoty z tą grupą i od jakiej prędkości skrawania zacząć.
+
+## Teoria \{#teoria}
+
+**Co należy do grupy M.** Według Sandvik Coromant grupa M to stal z co najmniej 12% chromu. Stal nierdzewna ferrytyczna i martenzytyczna należy jednak do grupy P (u Sandvik Coromant P5), a stal austenityczna do grupy M (M1 i M2). W tabelach ISCAR według VDI 3323 ferrytyczna i martenzytyczna stoją w grupach 12–13, a austenityczna i duplex w grupie 14.
+
+**Umocnienie i ciepło.** Mitsubishi Materials opisuje cztery cechy tej grupy: stal umacnia się podczas skrawania, słabo przewodzi ciepło, zgrzewa się z ostrzem i wyszczerbia krawędź w kształcie karbu. Karb zostawia na detalu zadzior. Sandvik Coromant dodaje narost na ostrzu i dużo ciepła w strefie skrawania. Mitsubishi Materials zaleca ostrą krawędź i duży kąt natarcia.
+
+**Siła skrawania.** W tabeli ISCAR kc1 stali nierdzewnej wynosi 1875–2150 N/mm². Stal austenityczna z grupy 14 ma górną wartość, 2150 N/mm². To więcej niż w stali konstrukcyjnej z grupy 1 (1350 N/mm²). W modelu P = Q · kc z kalkulatora GCat ta sama wydajność wymaga więc większej mocy.
+
+**Gatunek decyduje o zakresie.** ISCAR podaje dla grupy 14 pięć gatunków tokarskich o różnych zakresach Vc. IC6015 przeznaczono do szybkiej obróbki ciągłej, a IC6025 do skrawania przerywanego.
+
+<Diagram id="tech-vc-nierdzewne" />
+
+<Table caption="Vc na start dla stali austenitycznej i duplex według ISCAR (grupa 14) [m/min]">
+  | Obróbka    | Narzędzie i źródło                     | Vc      | Na start |
+  | ---------- | -------------------------------------- | ------- | -------- |
+  | frezowanie | karta 4557                             | 60–110  | 85       |
+  | toczenie   | płytka IC6025                          | 120–180 | 150      |
+  | toczenie   | płytka IC6015                          | 140–250 | 195      |
+  | wiercenie  | wiertło pełnowęglikowe IC908, ⌀3–20 mm | 25–75   | 50       |
+</Table>
+
+Kolumna „Na start” to środek zakresu, jak w zaleceniu ISCAR dla wierteł IC908. ISCAR nie rozdziela w tych tabelach stali austenitycznej i duplex. Kalkulator GCat przyjmuje dla 304, 316L i duplex te same zakresy grupy 14 (toczenie według IC6025).
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Obroty i posuw minutowy przy frezowaniu liczy się ze wzorów Sandvik Coromant:
+
+<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_c} \qquad v_f = f_z \cdot n \cdot z_c" legend="n — obroty [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica freza [mm]; v_f — posuw minutowy [mm/min]; f_z — posuw na ostrze [mm]; z_c — liczba ostrzy" caption="Obroty i posuw minutowy" />
+
+Karta ISCAR 4557 podaje dla grupy 14 posuw na ostrze jako krotność średnicy freza: 0,002–0,007 × D, na start 0,003 × D. Przykład rachunkowy dla 316L (frez ⌀10 z czterema ostrzami przyjęty do rachunku):
+
+<Wzor f="V_c = \frac{60 + 110}{2} = 85\ \text{m/min} \\ n = \frac{85 \cdot 1000}{\pi \cdot 10} = 2706\ \text{obr/min} \\ f_z = 0,003 \cdot 10 = 0,03\ \text{mm} \\ v_f = 0,03 \cdot 2706 \cdot 4 = 325\ \text{mm/min}" caption="316L, frez ⌀10, z = 4" kind="obliczenie" />
+
+<WzorSuwaki f="v_f = \frac{f_z}{D_c} \cdot D_c \cdot \frac{V_c \cdot 1000}{\pi \cdot D_c} \cdot z_c" wynik="v_f" jednostka="mm/min" oblicz="k * d * vc * 1000 / (pi * d) * z" zmienne="vc: V_c [m/min] 40–150 co 5 = 85; d: D_c [mm] 2–32 co 1 = 10; k: f_z/D 0,002–0,007 co 0,001 = 0,003; z: z_c 2–8 co 1 = 4" cyfry="0" caption="Posuw minutowy w stali austenitycznej: przelicz sam" />
+
+Program poniżej obrabia obrys bloku 40 × 30 mm z tymi parametrami. Tor środka freza biegnie 5 mm od konturu, więc program obywa się bez korekcji promienia.
+
+<Sim mode="mill" caption="316L, blok 40 × 30: obrys na głębokość 2 mm, n = 2706 obr/min, F = 325 mm/min.">
+  ```
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  (POLFABRYKAT 40X30X10)
+  T1 M06 (FREZ FI10)
+  G00 G43 H1 Z50.
+  S2706 M03
+  M08
+  G00 X-15. Y-5.
+  Z2.
+  G01 Z-2. F150
+  X45. F325
+  Y35.
+  X-5.
+  Y-5.
+  X-15.
+  G00 Z50.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `S2706 M03` włącza obroty policzone dla Vc = 85 m/min, środka zakresu z karty 4557.
+2. `G01 Z-2. F150` zagłębia frez obok materiału, w punkcie X-15 Y-5.
+3. `X45. F325` zaczyna obrys z posuwem 325 mm/min, czyli fz = 0,03 mm na ostrze.
+4. `Y35.`, `X-5.` i `Y-5.` zamykają obrys; frez skrawa bokiem przez cały czas, bez postoju w materiale.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Chłodzenie przez narzędzie przy wierceniu.** Dla stali austenitycznej ISCAR zaleca wiertło z chłodziwem doprowadzanym przez narzędzie. Przy chłodziwie tylko zewnętrznym Vc mniejsze o 10%.
+* **Gatunek i wersja katalogu.** Dwie strony ISCAR podają dla IC6015 różne górne granice Vc w grupie 14: 250 m/min w tabeli gatunków i 300 m/min w e-katalogu płytki DNMG. Przed obróbką sprawdź tabelę dla wybranej płytki.
+* **Ferrytyczna i martenzytyczna to nie grupa M.** Sandvik Coromant liczy je w grupie P, a ISCAR w grupach 12–13. Zakresy z tej tabeli dotyczą grupy 14.
+* **Karb i zadzior.** Wyszczerbienie krawędzi w kształcie karbu zostawia zadzior na detalu (Mitsubishi Materials). Formy zużycia opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+* **Kalkulator GCat** podstawia środek zakresu grupy 14 dla 304, 316L i duplex. Duplex ma w nim te same Vc co stal austenityczna, bo tak podaje tabela ISCAR.

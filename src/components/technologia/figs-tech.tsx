@@ -5,6 +5,7 @@ import { frezyFigs } from "./figs-frezy";
 import { mocowanieFigs } from "./figs-mocowanie";
 import { otworyFigs } from "./figs-otwory";
 import { strategieFigs } from "./figs-strategie";
+import { materialyFigs } from "./figs-materialy";
 import { nozeFigs } from "./figs-noze";
 import { drganiaFigs } from "./figs-drgania";
 import { plytkiFigs } from "./figs-plytki";
@@ -111,6 +112,7 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...mocowanieFigs,
   ...otworyFigs,
   ...strategieFigs,
+  ...materialyFigs,
   ...nozeFigs,
   ...drganiaFigs,
   ...plytkiFigs,
