@@ -1,0 +1,90 @@
+---
+title: Trwałość ostrza
+slug: trwalosc-ostrza
+dzial: proces
+typ: temat
+order: 30
+short: >-
+  Czym jest trwałość ostrza, jak przebiega zużycie w czasie i jak równanie
+  Taylora wiąże trwałość z prędkością skrawania.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 3685
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: iso3685
+    where: >-
+      kryterium trwałości — ustalona wartość miary zużycia albo wystąpienie
+      zjawiska; trwałość — czas skrawania potrzebny do osiągnięcia kryterium
+    loc: rozdz. 3.3, 3.4, 8.1
+  - id: ksu-zuzycie-trwalosc
+    where: >-
+      trzy okresy krzywej zużycia przyłożenia: szybki przyrost na początku,
+      przyrost w stałym tempie, gwałtowny wzrost aż do zniszczenia krawędzi;
+      wymiana narzędzia, gdy pogarsza się powierzchnia, rosną siły albo
+      temperatura
+  - id: johansson-trwalosc
+    where: >-
+      równanie Taylora vc · T^m = CT; stałe m i CT wyznacza się z pomiarów;
+      model ma dwie stałe i nie uwzględnia grubości wióra; średni błąd 17,9%;
+      stosować ostrożnie, w wąskim zakresie parametrów
+  - id: sandvik-zuzycie-ostrza
+    where: zużycie przyłożenia daje przewidywalną i stabilną trwałość
+powiazane:
+  kody: []
+  lekcje: []
+  hasla:
+    - vc-prędkość-skrawania
+    - tc-czas-skrawania
+  artykuly:
+    - proces/zuzycie-ostrza
+    - obliczenia/predkosc-skrawania
+    - obliczenia/czas-maszynowy
+  kalkulator: false
+---
+Trwałość ostrza mówi, jak długo narzędzie skrawa, zanim trzeba je wymienić albo obrócić płytkę. Według normy ISO 3685 to czas skrawania potrzebny do osiągnięcia kryterium trwałości. Trwałość zależy przede wszystkim od prędkości skrawania, a zależność opisuje równanie Taylora.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-krzywa-zuzycia" />
+
+Zużycie przyłożenia rośnie w czasie w trzech okresach:
+
+* **I — docieranie:** zużycie szybko rośnie, bo wygładzają się nierówności świeżej krawędzi.
+* **II — zużycie ustalone:** zużycie rośnie w stałym tempie. Tempo zależy od prędkości, geometrii, materiału i chłodziwa.
+* **III — zużycie przyspieszone:** zużycie gwałtownie rośnie, aż krawędź się zniszczy.
+
+Kryterium trwałości to według ISO 3685 ustalona wartość miary zużycia, np. szerokości pasma VB, albo wystąpienie zjawiska, np. wykruszenia. Narzędzie wymienia się przed okresem III. Sygnałem do wymiany bywa też gorsza powierzchnia, wzrost sił skrawania albo temperatury.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="V_c \cdot T^m = C" legend="V_c — prędkość skrawania [m/min]; T — trwałość [min]; m — wykładnik; C — stała [m/min]" caption="Równanie Taylora" />
+
+Stałe m i C wyznacza się z pomiarów dla danego materiału, narzędzia, posuwu i głębokości. Z dwóch prób przy różnych prędkościach wynika m, a potem C. Przykład z wartościami przyjętymi do rachunku: przy 200 m/min ostrze wytrzymało 20 min, przy 250 m/min 8 min.
+
+<Wzor f="m = \frac{\ln(200/250)}{\ln(8/20)} \approx 0,24 \\ C = 200 \cdot 20^{0,24} \approx 410\ \text{m/min}" caption="Wykładnik z dwóch prób; Stała" kind="obliczenie" />
+
+Z równania wynika, jak zmienia się trwałość, gdy zmienia się prędkość skrawania:
+
+<Wzor f="\frac{T_2}{T_1} = \left(\frac{V_{c1}}{V_{c2}}\right)^{1/m}" legend="T_1, T_2 — trwałość przed zmianą i po zmianie [min]; V_{c1}, V_{c2} — prędkość przed zmianą i po zmianie [m/min]" caption="Trwałość po zmianie prędkości" />
+
+Przy m = 0,25 (wartość przyjęta do rachunku) prędkość większa o 20% daje trwałość mniejszą o ponad połowę:
+
+<Wzor f="\frac{T_2}{T_1} = \left(\frac{1}{1,2}\right)^{4} \approx 0,48" caption="Prędkość większa o 20%" kind="obliczenie" />
+
+Suwakami można sprawdzić, jak trwałość zmienia się z prędkością (wartości przyjęte do rachunku):
+
+<WzorSuwaki f="\frac{T_2}{T_1} = \left(\frac{V_{c1}}{V_{c2}}\right)^{1/m}" wynik="T_2/T_1" oblicz="1 / k ^ (1 / m)" zmienne="k: V_{c2}/V_{c1} 0,5–1,5 co 0,05 = 1,2; m: m 0,1–0,6 co 0,05 = 0,25" cyfry="2" caption="Trwałość po zmianie prędkości: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Stałe tylko z pomiarów.** Równanie ma dwie stałe i nie uwzględnia grubości wióra. Według Johanssona i współautorów średni błąd modelu wyniósł 17,9%. Stosuje się je ostrożnie, w wąskim zakresie parametrów.
+* **Kryterium dobiera się do zadania.** Przy obróbce wykańczającej narzędzie wymienia się wcześniej, bo liczy się powierzchnia i wymiar.
+* **Zużycie nienormalne skraca trwałość nagle.** Równanie opisuje zużycie stopniowe. Narost, wykruszenie albo pęknięcie trzeba usunąć zmianą parametrów lub gatunku, opisaną w artykule [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+* **Trwałość to minuty skrawania.** Liczbę detali na jedno ostrze dostaje się, dzieląc trwałość przez czas skrawania jednego detalu z artykułu [Czas maszynowy](/technologia/obliczenia/czas-maszynowy).

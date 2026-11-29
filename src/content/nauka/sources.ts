@@ -703,6 +703,48 @@ export const sources: Record<string, Source> = {
     internal: "Tekst tabeli wyciągnięty bez nagłówków kolumn; przypisanie liczb do kolumn Rm i kc1 dla grup 12–41 wywnioskowane z układu. Do sprawdzenia z wydrukiem.",
   },
   // V3.2d — łamacze wióra
+  // V3.4a — proces skrawania: wiór, zużycie ostrza, trwałość
+  "sandvik-zuzycie-ostrza": {
+    id: "sandvik-zuzycie-ostrza", short: "Sandvik Coromant — zużycie krawędzi skrawającej", author: "Sandvik Coromant",
+    title: "Wear on cutting edges — formy zużycia ostrza i ich przyczyny (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/wear-on-cutting-edges", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Zdania potwierdzone wynikiem wyszukiwarki (11/2026): zużycie przyłożenia — najczęstsze i pożądane, przewidywalna trwałość, ścieranie twardymi składnikami; nadmierny krater osłabia krawędź; narost — zgrzewanie wióra, materiały lepkie (stal niskowęglowa, nierdzewna, aluminium), mała prędkość sprzyja; karb — adhezja i umocniona warstwa na linii głębokości, częsty w nierdzewnych i HRSA; odkształcenie plastyczne — zbyt wysoka temperatura dla gatunku, twardsze gatunki i grubsze powłoki pomagają; pęknięcia termiczne — skrawanie przerywane, chłodziwo nasila; wykruszenie — przeciążenie mechaniczne.",
+  },
+  "mmc-uszkodzenia-ostrza": {
+    id: "mmc-uszkodzenia-ostrza", short: "Mitsubishi Materials — uszkodzenia ostrza i środki zaradcze", author: "Mitsubishi Materials",
+    title: "Advanced workpiece materials — kurs: Types of cutting edge damage and solutions",
+    url: "https://www.mmc-carbide.com/permanent/courses/78/causes-of-tool-damage.html", accessed: "11/2026",
+  },
+  "iso3685": {
+    id: "iso3685", short: "ISO 3685 — badanie trwałości noży tokarskich", author: "ISO",
+    title: "ISO 3685:1993 Tool-life testing with single-point turning tools",
+    edition: "2. wydanie, 1993-11-15",
+    url: "https://cdn.standards.iteh.ai/samples/9151/fa7bcfc3345a409091210d0fafe0676d/ISO-3685-1993.pdf", accessed: "11/2026",
+    internal: "Czytana tylko próbka (spis treści, rozdz. 1–8.1): definicje 3.3 (kryterium trwałości), 3.4 (trwałość), 8.1; wartości kryteriów (rozdz. 8.2, załącznik C) nieczytane — w treści bez liczb.",
+  },
+  "johansson-trwalosc": {
+    id: "johansson-trwalosc", short: "Johansson i in. — modele trwałości ostrza", author: "D. Johansson, S. Hägglund, V. Bushlya, J.-E. Ståhl",
+    title: "Assessment of Commonly used Tool Life Models in Metal Cutting, Procedia Manufacturing 11 (2017) 602–609",
+    url: "https://lup.lub.lu.se/search/files/61985840/Assessment_of_different_tool_life_models_submitted_manuscript.pdf", accessed: "11/2026",
+    note: "Wersja autorska (submitted manuscript) w repozytorium Uniwersytetu w Lund.",
+  },
+  "ksu-zuzycie-trwalosc": {
+    id: "ksu-zuzycie-trwalosc", short: "King Saud University — wykład: zużycie i trwałość", author: "King Saud University",
+    title: "Lecture 02, Part 2 — Tool wear and tool life (slajdy wykładu na podstawie podręcznika, rozdz. 21)",
+    url: "https://faculty.ksu.edu.sa/sites/default/files/Lecture-02-Part-2-Tool%20wear%20and%20tool%20life.pdf", accessed: "11/2026",
+    internal: "Slajdy wykładu; podręcznik bez autora i wydania na slajdach (Pearson 2010, rozdz. 21). Użyte tylko: trzy okresy krzywej zużycia przyłożenia, VB jako średnia szerokość pasma, KT w miejscu najwyższej temperatury.",
+  },
+  "sumitomo-wior": {
+    id: "sumitomo-wior", short: "Sumitomo Electric — rodzaje wióra i kontrola wióra", author: "Sumitomo Electric Hardmetal",
+    title: "General Catalog 2025–2026 — Technical Guidance: Chip Control and Countermeasures, Turning Edition",
+    url: "https://online.flippingbook.com/view/410142785/1245/", accessed: "11/2026",
+    internal: "Flipbook; tekst tabeli czytany bez grafik. Przyporządkowanie warunków (Large/Small) do typów nieczytelne — w treści pominięte.",
+  },
+  "mmc-wiory-wiercenie": {
+    id: "mmc-wiory-wiercenie", short: "Mitsubishi Materials — wióry przy wierceniu", author: "Mitsubishi Materials",
+    title: "Drill features and specification — drilling chips: rodzaje wiórów przy wierceniu (informacja techniczna producenta)",
+    url: "https://www.mitsubishicarbide.net/contents/mhg/de/html/product/technical_information/information/drill_terminology_chips.html", accessed: "11/2026",
+  },
   "mmc-kontrola-wiora": {
     id: "mmc-kontrola-wiora", short: "Mitsubishi Materials — kontrola wióra (kurs)", author: "Mitsubishi Materials",
     title: "Advanced Turning — kurs e-learningowy producenta, rozdziały Chip control, Factors affecting chip control, Functions of chip breakers, Basics of designing chip breakers",
