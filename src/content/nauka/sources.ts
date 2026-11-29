@@ -527,6 +527,38 @@ export const sources: Record<string, Source> = {
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/face-milling", accessed: "11/2026",
     internal: "Strona renderowana skryptem — narzędzie do pobierania stron nie czyta treści. Zdania potwierdzone w wynikach wyszukiwarki z tej strony (11/2026): 45° najczęściej, 90° do ścianek cienkich i słabo zamocowanych, średnica 20–50% większa od przedmiotu, wtoczenie w materiał (roll into cut), położenie poza osią przy krawędziach cienkich ścianek. Do sprawdzenia w przeglądarce.",
   },
+  // ── Technologia (V3.5a cz. 1): strategie — zgrubna i wykańczająca, wejście w materiał ──
+  "seco-naddatek": {
+    id: "seco-naddatek", short: "Seco Tools — naddatek na wykańczanie", author: "J. Ball (Seco Tools)",
+    title: "Jay's Seco TechTalk: How much stock should you leave prior to your finish pass with Solid End Mills?",
+    url: "https://www.secotools.com/article/finish_stock_allowance_with_solid_end_mills", accessed: "11/2026",
+  },
+  "fraisa-naddatki": {
+    id: "fraisa-naddatki", short: "FRAISA — naddatki w kieszeni", author: "FRAISA",
+    title: "NX face-finishing milling cutter — przykładowy przebieg obróbki kieszeni (prospekt, s. 5)",
+    url: "https://www.fraisa.com/assets/media/blaetterprospekt/nx-stirnschlichtfraeser/en/5", accessed: "11/2026",
+  },
+  "sandvik-rampowanie": {
+    id: "sandvik-rampowanie", short: "Sandvik Coromant — wejście po rampie i helisie", author: "Sandvik Coromant",
+    title: "Ramping: two axis linear and circular (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/milling-holes-cavities-pockets/ramping", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania o przewadze rampy kołowej (łagodniej, współbieżnie, lepszy odpływ wióra) i Dm max = 2 × D3 z czopem na dnie potwierdzone wynikami wyszukiwarki (wersje en-gb i th-th).",
+  },
+  "tungaloy-helisa": {
+    id: "tungaloy-helisa", short: "Tungaloy — frezowanie po helisie", author: "Tungaloy",
+    title: "Mastering Helical Milling: Complete Guide to Tool Selection, Ramping Angle Calculation, and Cutting Parameter Optimization",
+    url: "https://tungaloy.com/?p=747457", accessed: "11/2026",
+  },
+  "iscar-helisa": {
+    id: "iscar-helisa", short: "ISCAR — helisa i rampa (obróbka ciężka)", author: "ISCAR",
+    title: "ISCAR's solutions for Heavy Machining 2022 — Milling hole by helical interpolation, ramp down milling (s. 27)",
+    url: "https://www.iscar.com/Catalogs/publication-2022/english-1/ISCARs-solutions-for-Heavy-Machining-2022/flipview-ISCARs-solutions-for-Heavy-Machining-2022/files/basic-html/page27.html", accessed: "11/2026",
+  },
+  "seco-helisa": {
+    id: "seco-helisa", short: "Seco Tools — interpolacja helikalna", author: "J. Ball (Seco Tools)",
+    title: "Helical Interpolate Like A Pro (Seco TechTalk)",
+    url: "https://secotools.com/article/125931", accessed: "11/2026",
+  },
   "sandvik-tor-freza": {
     id: "sandvik-tor-freza", short: "Sandvik Coromant — tor freza i tworzenie wióra", author: "Sandvik Coromant",
     title: "Cutter path and chip formation in milling — wejście, łuk przyporu i wyjście ostrza, położenie freza (strona producenta)",
@@ -537,7 +569,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-frezowanie-kopiowe", short: "Sandvik Coromant — frezowanie kopiowe", author: "Sandvik Coromant",
     title: "Profile milling — frezowanie kopiowe: płytki okrągłe, frezy z promieniem i frezy kuliste (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/profile-milling", accessed: "11/2026",
-    internal: "Strona renderowana skryptem — zdanie o płytkach okrągłych i promieniu (zgrubnie) i frezach kulistych (wykańczająco) potwierdzone w wyniku wyszukiwarki (11/2026).",
+    internal: "Strona renderowana skryptem — zdanie o płytkach okrągłych i promieniu (zgrubnie) i frezach kulistych (wykańczająco) potwierdzone w wyniku wyszukiwarki (11/2026); podział na co najmniej trzy etapy i stały naddatek — wynik wyszukiwarki 11/2026 (V3.5a).",
   },
   "sandvik-rowki": {
     id: "sandvik-rowki", short: "Sandvik Coromant — frezowanie rowków", author: "Sandvik Coromant",

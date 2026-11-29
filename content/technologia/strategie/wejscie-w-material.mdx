@@ -1,0 +1,137 @@
+---
+title: Wejście w materiał — rampa i helisa
+slug: wejscie-w-material
+dzial: strategie
+typ: temat
+order: 20
+short: >-
+  Cztery sposoby zejścia freza na głębokość kieszeni: otwór wiercony wcześniej,
+  helisa, rampa i wejście pionowe. Kąt rampy, skok helisy i korekta posuwu.
+obrobka:
+  - frezowanie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: helical-guidebook
+    where: >-
+      otwór wiercony wcześniej na pełną głębokość, 5–10% większy od średnicy
+      freza — sposób najbezpieczniejszy; helisa — bezpieczna przy materiałach
+      żelaznych, średnica helisy powyżej 110–120% średnicy freza; rampa — kąt na
+      start 1–3° dla stali i materiałów twardych, 3–10° dla nieżelaznych;
+      wejście pionowe — najmniej zalecane, frez musi skrawać czołem, trudny
+      odpływ wióra, duży nacisk; wjazd po łuku — posuw o 50% mniejszy
+    loc: s. 4–7
+  - id: sandvik-rampowanie
+    where: >-
+      rampa kołowa (helisa) lepsza od liniowej: łagodniejsze skrawanie, mniejsze
+      zagłębienie promieniowe, frezowanie współbieżne, lepszy odpływ wióra;
+      największy otwór w jednej spirali Dm = 2 × D3, zostaje czop na dnie
+  - id: iscar-helisa
+    where: >-
+      skok helisy nie większy od APMX, kąt nie większy od RMPX; preferowane
+      frezowanie współbieżne; fz mniejsze o 30–40%; przy rampie liniowej
+      głębokość na przejście nie większa od APMX, kąt nie większy od RMPX
+    loc: s. 27
+  - id: seco-helisa
+    where: kąt helisy przy interpolacji helikalnej 0,5–1°
+  - id: tungaloy-helisa
+    where: >-
+      L = (Dh − Dc) · π, kąt = atan(Ph / L), Ph = L · tan(kąt), posuw środka
+      narzędzia = posuw na krawędzi · (Dh − Dc) / Dh; przykład Dh 50, Dc 10, Ph
+      5 — 125,7 mm i ok. 2,3°; sprawdzić zakres średnic, skok i kąt w danych
+      narzędzia
+powiazane:
+  kody:
+    - g02
+    - g17-g19
+    - g40-g42
+  lekcje:
+    - F6.3
+    - F6.2
+  hasla: []
+  artykuly:
+    - strategie/zgrubna-i-wykanczajaca
+    - narzedzia/frez-trzpieniowy-walcowy
+    - proces/wior
+  kalkulator: false
+---
+Frez, który ma wyfrezować kieszeń, musi najpierw zejść na jej głębokość. Helical Solutions zalicza wejście w materiał do operacji, które mocno obciążają frez. Ostrza czołowe wchodzą w pełny materiał, a wiór ma mało miejsca na odpływ.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-wejscie-w-material" />
+
+**Otwór wiercony wcześniej.** Według Helical Solutions ten sposób najmniej obciąża frez. Wiertło robi otwór na pełną głębokość kieszeni, o 5–10% większy od średnicy freza. Frez opuszcza się w otwór i zaczyna pracę bokiem.
+
+**Helisa.** Frez krąży po okręgu i jednocześnie schodzi w dół. Według Sandvik Coromant to lepszy sposób niż rampa liniowa. Skrawanie jest łagodniejsze, frez może pracować współbieżnie, a wiór lepiej odpływa. Helical Solutions zaleca średnicę helisy większą niż 110–120% średnicy freza. Sandvik Coromant podaje, że jedną spiralą da się zrobić otwór najwyżej o średnicy 2 × D3. Wtedy na dnie zostaje czop, który trzeba zebrać dojazdem do środka.
+
+**Rampa.** Frez schodzi po linii nachylonej pod kątem α. Helical Solutions proponuje na start 1–3° dla stali i materiałów twardych, a 3–10° dla materiałów nieżelaznych. ISCAR zaznacza, że kąt rampy nie może przekroczyć kąta dopuszczalnego dla narzędzia (RMPX w katalogu), a głębokość na przejście — dopuszczalnej głębokości skrawania APMX.
+
+**Wejście pionowe.** Helical Solutions uznaje je za najmniej zalecane, bo może złamać narzędzie. Frez musi skrawać czołem, wiór nie ma gdzie odpłynąć, a nacisk jest duży. Do wejścia pionowego lepiej użyć wiertła.
+
+**Kąt helisy.** Seco Tools zaleca przy interpolacji helikalnej kąt 0,5–1°, czyli mniejszy niż kąty rampy z Helical Solutions. ISCAR zaleca przy helisie posuw na ząb mniejszy o 30–40% i ten sam limit kąta i skoku co przy rampie. O ostatecznym kącie decydują dane narzędzia.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Tungaloy liczy helisę z drogi środka freza w jednym obrocie:
+
+<Wzor f="L = (D_h - D_c) \cdot \pi \\ \theta = \arctan\frac{P_h}{L} \\ F_{s} = F \cdot \frac{D_h - D_c}{D_h}" legend="L — droga środka freza w jednym obrocie [mm]; D_h — średnica otworu [mm]; D_c — średnica freza [mm]; \theta — kąt helisy [°]; P_h — skok helisy, zejście w Z na jeden obrót [mm]; F — posuw na krawędzi freza [mm/min]; F_{s} — posuw zaprogramowany dla środka freza [mm/min]" caption="Droga środka freza w jednym obrocie; Kąt helisy; Posuw środka freza" />
+
+Przykład Tungaloy: otwór ⌀50 mm, frez ⌀10 mm, skok 5 mm.
+
+<Wzor f="L = (50 - 10) \cdot 3,14 \approx 125,7\ \text{mm} \\ \theta = \arctan\frac{5}{125,7} \approx 2,3^\circ" caption="Droga środka freza; Kąt helisy" kind="obliczenie" />
+
+Program niżej robi kieszeń ⌀18 mm frezem ⌀10 mm ze skokiem 0,4 mm. Posuw na krawędzi 600 mm/min przyjęto do rachunku.
+
+<Wzor f="L = (18 - 10) \cdot 3,14 \approx 25,1\ \text{mm} \\ \theta = \arctan\frac{0,4}{25,1} \approx 0,9^\circ \\ F_{s} = 600 \cdot \frac{18 - 10}{18} \approx 267\ \text{mm/min}" caption="Droga środka freza; Kąt helisy; Posuw środka freza" kind="obliczenie" />
+
+Kąt 0,9° mieści się w zakresie Seco Tools. Otwór ⌀18 mm jest mniejszy od 2 × 10 mm, więc na dnie nie zostaje czop.
+
+<WzorSuwaki f="P_h = (D_h - D_c) \cdot \pi \cdot \tan\theta" wynik="P_h" jednostka="mm" oblicz="(dh - dc) * pi * tan(t)" zmienne="dh: D_h [mm] 12–60 co 1 = 18; dc: D_c [mm] 4–25 co 1 = 10; t: \theta [°] 0,5–5 co 0,1 = 0,9" cyfry="2" caption="Skok helisy dla zadanego kąta: przelicz sam" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Helisę programuje się kodem G02 albo G03 w płaszczyźnie G17 z dopisanym Z. Każdy blok to pełny obrót wokół środka podanego przez I i J, o skok niżej. Opisuje to karta [G02](/kody/g02) i lekcja F6.3.
+
+<Sim mode="mill" caption="Kieszeń ⌀18 × 2 mm frezem ⌀10: pięć zwojów helisy po 0,4 mm i okrąg na dnie.">
+  ```
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  (POLFABRYKAT 70X50X20)
+  T1 M06 (FREZ FI10)
+  G00 G43 H1 Z50.
+  S4777 M03
+  G00 X39. Y25.
+  G00 Z1.
+  G01 Z0. F200
+  G03 X39. Y25. Z-0.4 I-4. J0. F267
+  G03 X39. Y25. Z-0.8 I-4. J0.
+  G03 X39. Y25. Z-1.2 I-4. J0.
+  G03 X39. Y25. Z-1.6 I-4. J0.
+  G03 X39. Y25. Z-2. I-4. J0.
+  G03 X39. Y25. I-4. J0.
+  G01 X35. Y25.
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G00 X39. Y25.` ustawia środek freza 4 mm od środka kieszeni (X35 Y25), czyli na okręgu o średnicy 18 − 10 = 8 mm.
+2. `G01 Z0. F200` dojeżdża do powierzchni detalu.
+3. `G03 X39. Y25. Z-0.4 I-4. J0. F267` robi pierwszy zwój: pełny okrąg przeciwnie do ruchu wskazówek zegara, 0,4 mm niżej, z posuwem środka freza 267 mm/min. Wewnątrz kieszeni ten kierunek daje frezowanie współbieżne.
+4. `G03 X39. Y25. Z-0.8 I-4. J0.` i kolejne bloki schodzą po 0,4 mm, aż `G03 X39. Y25. Z-2. I-4. J0.` osiąga dno.
+5. `G03 X39. Y25. I-4. J0.` bez Z obchodzi okrąg na dnie i wyrównuje dno po ostatnim zwoju.
+6. `G01 X35. Y25.` odsuwa frez do środka, od ściany, przed wyjazdem w górę.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Frez bez ostrzy czołowych do środka.** Helical Solutions zaznacza, że przy wejściu pionowym frez musi skrawać czołem. Przy helisie i rampie trzeba sprawdzić w danych narzędzia, czy pozwala ono na takie wejście.
+* **Posuw z kalkulatora dla krawędzi.** Sterowanie prowadzi środek freza, więc w otworze posuw na krawędzi jest większy od zaprogramowanego. Tungaloy koryguje go mnożnikiem (Dh − Dc) / Dh.
+* **Otwór za duży na jedną spiralę.** Powyżej 2 × D3 zostaje czop na dnie (Sandvik Coromant). Trzeba go zebrać kolejnym przejściem.
