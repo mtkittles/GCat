@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MATERIALS } from "@/lib/machining";
-import { GRUPY, GRUPY_OPIS, MATERIALY, MATERIALY_OPIS, OBROBKI, vcOf, zrodlaMaterialu } from "@/lib/materialy";
+import { GRUPY, GRUPY_OPIS, MATERIALY, MATERIALY_OPIS, OBROBKI, vcOf, zrodlaGrupy, zrodlaMaterialu } from "@/lib/materialy";
 import { sources } from "@/content/nauka/sources";
 
 describe("materiały obrabiane (dział Materiały, M1)", () => {
@@ -16,6 +16,17 @@ describe("materiały obrabiane (dział Materiały, M1)", () => {
   });
   it("każde źródło karty istnieje w rejestrze", () => {
     for (const m of MATERIALY) for (const id of zrodlaMaterialu(m)) expect(sources[id], `${m.id}: ${id}`).toBeDefined();
+  });
+  it("każda grupa ma dobór narzędzia dla trzech obróbek, problemy i rysunek; każde zalecenie ma źródło z rejestru", () => {
+    for (const g of GRUPY) {
+      const o = GRUPY_OPIS[g];
+      for (const x of OBROBKI) expect(o.narzedzie[x.k].length, `${g} ${x.k}`).toBeGreaterThan(0);
+      expect(o.problemy.length, g).toBeGreaterThanOrEqual(3);
+      expect(o.fig).toMatch(/^tech-/);
+      const wiersze = [...OBROBKI.flatMap((x) => o.narzedzie[x.k]), ...o.problemy];
+      for (const w of wiersze) expect(w.src.length, `${g}: ${"k" in w ? w.k : w.objaw}`).toBeGreaterThan(0);
+      for (const id of zrodlaGrupy(g)) expect(sources[id], `${g}: ${id}`).toBeDefined();
+    }
   });
   it("każda grupa ISO ma opis ze źródłem, a każdy zakres Vc ma źródło albo opis braku", () => {
     for (const g of GRUPY) expect(GRUPY_OPIS[g].zakres.src.length).toBeGreaterThan(0);

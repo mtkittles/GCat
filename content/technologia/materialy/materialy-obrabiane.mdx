@@ -1,12 +1,12 @@
 ---
-title: Materiały obrabiane — grupy ISO, Vc na start i profil skrawania
+title: Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start
 slug: materialy-obrabiane
 dzial: materialy
 typ: temat
 order: 20
 short: >-
-  Szesnaście materiałów od stali po stal hartowaną: wybierz materiał, zobacz Vc
-  na start dla frezowania, toczenia i wiercenia, kc1 i profil skrawania grupy.
+  Grupy ISO P, M, K, N, S, H: porównanie, dobór narzędzia według Sandvik i
+  ISCAR, Vc na start dla 16 materiałów i typowe problemy z rozwiązaniem.
 obrobka:
   - frezowanie
   - toczenie
@@ -24,8 +24,11 @@ sources:
       ciepło; stal powyżej około 48 HRC i żeliwo zabielone 400–600 HB w grupie H
   - id: sandvik-toczenie-materialy
     where: >-
-      stal niskowęglowa — trudne łamanie wióra i narost; stal nierdzewna
-      ferrytyczna i martenzytyczna P5, austenityczna M1 i M2
+      stal niestopowa — duża Vc, ostre krawędzie i lekka geometria przeciw
+      narostowi; powyżej 450 HB twardszy materiał ostrza; stal nierdzewna —
+      zawsze chłodziwo, duplex — mały kąt przystawienia; żeliwo — przy ceramice
+      fazka wstępna; aluminium — płytki pozytywowe z ostrymi krawędziami,
+      powyżej 13% Si PCD, chłodziwo do odprowadzania wióra
   - id: mmc-grupy-materialow
     where: >-
       wiór i zużycie w grupach P, M, K, N, S, H; umacnianie, karb, ciepło w
@@ -76,10 +79,47 @@ sources:
   - id: sandvik-precyzyjne-chlodziwo
     where: >-
       chłodziwo 100–1000 bar w narzędziach do materiałów trudnoobrabialnych;
-      trwałość często dłuższa o 50%
+      trwałość często dłuższa o 50%; prędkość skrawania wpływa na temperaturę
+      bardziej niż inne czynniki
   - id: bigdaishowa-pcd
     where: PCD nie nadaje się do stali i żeliwa — węgiel reaguje z żelazem
     loc: s. 32
+  - id: sandvik-tmax-p
+    where: >-
+      gatunki toczenia wg warunków obróbki i geometrie wg operacji dla grup P,
+      M, K, S, H
+  - id: sandvik-toczenie-nierdzewne-gatunki
+    where: GC2220 do stali austenitycznej i duplex; GC2025
+  - id: sandvik-toczenie-niezelazne-gatunki
+    where: H10 pierwszy wybór do aluminium; CD10 i CD05 (PCD)
+  - id: sandvik-toczenie-hrsa-gatunki
+    where: S205 (CVD) do półwykańczania i wykańczania HRSA
+  - id: sandvik-hrsa-msc
+    where: >-
+      HRSA — karb na maksymalnej głębokości skrawania; płytki okrągłe, geometria
+      pozytywowa, ceramika
+  - id: sandvik-nierdzewne-amtil
+    where: >-
+      stal austenityczna — ostre krawędzie, cięcie pod warstwą umocnioną, stała
+      głębokość skrawania
+  - id: sandvik-frez-gatunki-stal
+    where: GC4330, GC4340, GC1130
+  - id: sandvik-frez-gatunki-nierdzewne
+    where: GC1040, GC2030, CT530
+  - id: sandvik-frez-gatunki-zeliwo
+    where: GC3330 pierwszy wybór do żeliwa szarego i mieszanej grupy K
+  - id: sandvik-frez-gatunki-niezelazne
+    where: CD10 (PCD); twardy gatunek bez powłoki z ostrymi krawędziami
+  - id: sandvik-frez-gatunki-hrsa
+    where: S30T (PVD) do tytanu
+  - id: sandvik-frez-gatunki-hartowane
+    where: GC1010 (PVD) pierwszy wybór do stali hartowanej od 36 HRC
+  - id: sandvik-corodrill-860
+    where: geometrie -PM (stal), -NM (nieżelazne), -SM (tytan), -GM (P, K, M, H)
+  - id: sandvik-corodrill-870-dane
+    where: GC4334 -PM (P), GC2334 -MM (M), GC3334 -KM (K)
+  - id: sandvik-cbn-hartowane
+    where: CB7015 do cięcia ciągłego i lekko przerywanego
 powiazane:
   kody:
     - g96-g97
@@ -97,53 +137,19 @@ powiazane:
     - proces/chlodzenie
   kalkulator: true
 ---
-Wybierz materiał z listy, żeby zobaczyć prędkość skrawania na start dla frezowania, toczenia i wiercenia, kc1 oraz profil skrawania jego grupy. Każda liczba ma źródło. Przycisk na karcie otwiera kalkulator z tym materiałem.
+Sześć grup materiałów według ISO 513 w jednym miejscu. Macierz na górze porównuje grupy. Panel grupy pokazuje opis skrawania, dobór narzędzia według Sandvik Coromant i ISCAR, prędkość skrawania na start dla konkretnych materiałów i typowe problemy z rozwiązaniem. Każda liczba i zalecenie ma źródło.
 
 <Widget id="materialy" />
 
 ## Teoria \{#teoria}
 
-**Grupy ISO 513.** Norma dzieli materiały obrabiane na sześć grup. Są to P (stal), M (stal nierdzewna), K (żeliwo), N (metale nieżelazne), S (stopy żaroodporne i tytan) i H (materiały hartowane). Na liście każda grupa ma kolorowy znacznik przy literze. Więcej o samej normie w artykule [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
+**Grupy ISO 513.** Norma dzieli materiały obrabiane na sześć grup. Są to P (stal), M (stal nierdzewna), K (żeliwo), N (metale nieżelazne), S (stopy żaroodporne i tytan) i H (materiały hartowane). Każda grupa ma kolorowy znacznik przy literze. Więcej o samej normie w artykule [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
 
-**Grupy ISCAR.** Tabele ISCAR dzielą materiały dokładniej, na grupy 1–41 według VDI 3323. O grupie decydują skład, stan (wyżarzony, ulepszony, utwardzony) i twardość. Numer grupy stoi na karcie przy twardości.
+<Diagram id="tech-grupy-kc" />
 
-**Jak czytać kartę.** Zakres Vc pochodzi z tabeli jednego narzędzia, opisanego pod paskiem. ISCAR zaleca zacząć od środka zakresu i poprawiać Vc według zużycia ostrza; to zalecenie dotyczy wierteł IC908, karta stosuje je też do frezowania i toczenia. Obroty z Vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
+**Grupy ISCAR.** Tabele ISCAR dzielą materiały dokładniej, na grupy 1–41 według VDI 3323. O grupie decydują skład, stan (wyżarzony, ulepszony, utwardzony) i twardość. Numer grupy stoi w zakładce „Parametry” przy twardości.
 
-## P: stal \{#grupa-p}
-
-Grupa P obejmuje stal od niestopowej do wysokostopowej, staliwo oraz stal nierdzewną ferrytyczną i martenzytyczną (Sandvik Coromant). Stal daje wiór ciągły. Stal poniżej 0,25% C źle łamie wiór i tworzy narost, a średnio- i wysokowęglowa zużywa ostrze głównie kraterowo (Mitsubishi Materials). W tabelach ISCAR stal ulepszana i wysokostopowa ma większe kc1 i niższe Vc niż stal niestopowa wyżarzona.
-
-<Diagram id="tech-vc-stale" />
-
-## M: stal nierdzewna \{#grupa-m}
-
-Grupa M to stal z co najmniej 12% chromu: austenityczna i duplex (Sandvik Coromant). Stal nierdzewna ferrytyczna i martenzytyczna należy do grupy P, a w tabelach ISCAR do grup 12–13. Materiał umacnia się pod ostrzem, słabo przewodzi ciepło i wyszczerbia krawędź w kształcie karbu, który zostawia zadzior (Mitsubishi Materials). Zakres Vc mocno zależy od gatunku płytki.
-
-<Diagram id="tech-vc-nierdzewne" />
-
-## K: żeliwo \{#grupa-k}
-
-Żeliwo daje wiór łamliwy, a grafit tłumi drgania; żeliwo sferoidalne daje wiór ciągły (Mitsubishi Materials). Węglik krzemu w żeliwie ściera ostrze (Sandvik Coromant). ISCAR porównuje skrawalność rodzajów żeliwa z żeliwem szarym perlitycznym i wiąże chłodzenie na mokro z szokiem termicznym, który skraca trwałość ostrza.
-
-<Diagram id="tech-zeliwo-skrawalnosc" />
-
-## N: metale nieżelazne \{#grupa-n}
-
-Grupa N to aluminium, miedź i mosiądz. Ostre krawędzie pozwalają na duże Vc i długą trwałość; aluminium z około 13% krzemu silnie ściera ostrze (Sandvik Coromant). Aluminium jest miękkie i tworzy narost (Mitsubishi Materials). Ostrze PCD ma zakresy Vc przesunięte ku większym prędkościom niż węglik, ale nie nadaje się do stali i żeliwa (BIG DAISHOWA).
-
-<Diagram id="tech-vc-niezelazne" />
-
-## S: stopy żaroodporne i tytan \{#grupa-s}
-
-Grupa S obejmuje stopy na bazie żelaza, niklu i kobaltu oraz tytan. Stopy są lepkie, tworzą narost i umacniają się podczas skrawania (Sandvik Coromant), a ciepło zostaje w ostrzu (Mitsubishi Materials). Sandvik Coromant stosuje w narzędziach do tych materiałów chłodziwo pod ciśnieniem 100–1000 bar; trwałość rośnie wtedy często o 50%. Stan materiału zmienia zakres: utwardzony stop niklu ma w tabeli IC806 30–40 m/min, a wyżarzony 50–80 m/min.
-
-<Diagram id="tech-vc-zaroodporne" />
-
-## H: materiały hartowane \{#grupa-h}
-
-Grupa H to stal o twardości 45–65 HRC i żeliwo zabielone 400–600 HB (Sandvik Coromant). Właściwa siła skrawania kc1 wynosi 4500–4700 N/mm², ponad trzy razy więcej niż w stali konstrukcyjnej (ISCAR). Według przewodnika ISCAR węglik pracuje do 45 HRC, ceramika w zakresie 45–60 HRC, a PCBN 55–70 HRC. Dla płytki CBN IB05H ISCAR podaje 100–300 m/min przy cięciu ciągłym i 30–120 m/min dla IB90 przy cięciu mocno przerywanym.
-
-<Diagram id="tech-twardosc-ostrza" />
+**Jak czytać panel.** Zakładka „Narzędzie” podaje pierwszy wybór producentów osobno dla toczenia, frezowania i wiercenia. W zakładce „Parametry” zakres Vc pochodzi z tabeli jednego narzędzia, opisanego pod paskiem. ISCAR zaleca zacząć od środka zakresu i poprawiać Vc według zużycia ostrza; to zalecenie dotyczy wierteł IC908, karta stosuje je też do frezowania i toczenia. Obroty z Vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
 
 ## Na co uważać \{#na-co-uważać}
 
@@ -151,4 +157,4 @@ Grupa H to stal o twardości 45–65 HRC i żeliwo zabielone 400–600 HB (Sandv
 * **Środek zakresu to start.** ISCAR każe poprawiać Vc według zużycia ostrza; formy zużycia opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
 * **Chłodziwo przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
 * **Limit obrotów.** Vc aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i narzędzia.
-* **Braki w źródłach.** Tabela wierteł IC908 nie podaje Vc dla stopów miedzi i stopów żaroodpornych; karta pokazuje wtedy „brak danych w źródle”.
+* **Braki w źródłach.** Tabela wierteł IC908 nie podaje Vc dla stopów miedzi i stopów żaroodpornych; panel pokazuje wtedy „brak danych w źródle”.

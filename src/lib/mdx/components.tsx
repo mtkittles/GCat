@@ -17,7 +17,7 @@ import SortTable from "@/components/ui/SortTable";
 import Term from "@/components/ui/Term";
 import { simHref, type SimLink } from "@/lib/simLink";
 import WyborMaterialu, { type ZrodloSkrot } from "@/components/materialy/WyborMaterialu";
-import { MATERIALY, zrodlaMaterialu } from "@/lib/materialy";
+import { GRUPY, zrodlaGrupy } from "@/lib/materialy";
 import { sources } from "@/content/nauka/sources";
 
 /*
@@ -110,7 +110,7 @@ export function WzorSuwaki(p: WzorSuwakiProps) {
 
 /** Skróty i adresy źródeł kart materiałów — liczone na serwerze, żeby rejestr źródeł nie trafiał do klienta. */
 function zrodlaMaterialow(): Record<string, ZrodloSkrot> {
-  const ids = new Set(MATERIALY.flatMap(zrodlaMaterialu));
+  const ids = new Set(GRUPY.flatMap(zrodlaGrupy));
   return Object.fromEntries([...ids].map((id) => [id, { short: sources[id]?.short ?? id, url: sources[id]?.url }]));
 }
 
