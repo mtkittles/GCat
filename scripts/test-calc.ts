@@ -1,7 +1,8 @@
 /* Testy celowane: kalkulator łuku (R ↔ I/J) i walidacja pól kalkulatora skrawania.
    Uruchomienie: npm run test:calc */
 import { arcGeometry } from "../src/components/ArcCalc";
-import { check, cutPower, drillRate, turnRate } from "../src/app/kalkulator/Calc";
+import { check, cutPower, drillRate, spindleTorque, turnRate } from "../src/app/kalkulator/Calc";
+import { MATERIALS, hmDrill, hmMill, hmTurn, kcOf } from "../src/lib/machining";
 
 let fails = 0;
 const ok = (name: string, cond: boolean, got?: unknown) => { if (!cond) { fails++; console.log("FAIL", name, got ?? ""); } else console.log("ok  ", name); };
@@ -39,6 +40,21 @@ ok("toczenie: P = Q·kc/60000 → 3,36 kW", near(cutPower(turnRate(240, 2, 0.28)
   ok("wiercenie: P = kc·D·f·Vc/240000 → 0,62 kW", near(cutPower(drillRate(D, vf), kc), (kc * D * f * vc) / 240000, 1e-9) && near(cutPower(drillRate(D, vf), kc), 0.62));
 }
 ok("frezowanie: P = ap·ae·Vf·kc/(60·10⁶) → 1,24 kW", near(cutPower((5 * 5 * 1986) / 1000, 1500), (5 * 5 * 1986 * 1500) / 60e6, 1e-9));
+
+// --- grubość wióra i kc = kc1 · hm^(−mc) (V3.3c: kc1 i mc z tabeli ISCAR)
+ok("hm frezowania: rowek (ae = D) → 2·fz/π", near(hmMill(0.1, 10, 10), (2 * 0.1) / Math.PI, 1e-9));
+ok("hm frezowania: ae = D/2 → fz/(π/2)", near(hmMill(0.1, 5, 10), 0.1 / (Math.PI / 2), 1e-9));
+ok("hm toczenia: κr 90° → f", near(hmTurn(0.25), 0.25, 1e-9));
+ok("hm wiercenia: f/2 · sin 70°", near(hmDrill(0.2), 0.1 * Math.sin((70 * Math.PI) / 180), 1e-9));
+ok("kc: 1500 · 0,1^(−0,22) ≈ 2490 N/mm²", near(kcOf({ kc1: 1500, mc: 0.22 }, 0.1), 2490, 1));
+ok("kc bez mc = kc1", kcOf({ kc1: 4600 }, 0.1) === 4600);
+ok("kc przy hm = 1 mm = kc1", near(kcOf({ kc1: 1350, mc: 0.21 }, 1), 1350, 1e-9));
+ok("każdy materiał ma kc1 i grupę ISCAR", MATERIALS.every((m) => m.kc1 > 0 && m.iscar >= 1 && m.iscar <= 41));
+
+// --- moment na wrzecionie: M = P · 30 · 10³ / (π · n) (Sandvik Coromant)
+ok("moment: 2,26 kW przy 2387 obr/min → 9,04 Nm", near(spindleTorque(2.26, 2387), 9.04));
+ok("moment: M = P / ω (ω = 2πn/60)", near(spindleTorque(5, 1000), (5000 / ((2 * Math.PI * 1000) / 60)), 1e-9));
+ok("moment: n = 0 → 0", spindleTorque(3, 0) === 0);
 
 // --- walidacja pól
 const D = { min: 0, max: 200 };

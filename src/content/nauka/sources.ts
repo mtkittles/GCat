@@ -136,6 +136,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-wzory-toczenie", short: "Sandvik Coromant — wzory toczenia", author: "Sandvik Coromant",
     title: "Turning formulas and definitions — wzory i definicje dla toczenia (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions", accessed: "11/2026",
+    internal: "Strona renderowana skryptem, wzory obrazkami. Wzory Q = vc · ap · fn, Pc = vc · ap · fn · kc / (60 · 10³) i Tc = lm / (fn · n) potwierdzone wynikiem wyszukiwarki z tej strony (11/2026).",
   },
   "sandvik-wzory-frezowanie": {
     id: "sandvik-wzory-frezowanie", short: "Sandvik Coromant — wzory frezowania", author: "Sandvik Coromant",
@@ -171,6 +172,13 @@ export const sources: Record<string, Source> = {
     id: "sandvik-kc", short: "Sandvik Coromant — właściwa siła skrawania", author: "Sandvik Coromant",
     title: "Specific cutting force — właściwa siła skrawania kc1 (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/specific-cutting-force", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Treść potwierdzona wynikiem wyszukiwarki (11/2026): kc1 — siła w kierunku skrawania dla wióra o przekroju 1 mm² i grubości 1 mm, różna dla sześciu grup materiałów i w grupie; kc1 dla płytki o kącie natarcia 0°; bardziej dodatni kąt natarcia zmniejsza kc; cieńszy wiór — większe kc.",
+  },
+  "iscar-obliczenia": {
+    id: "iscar-obliczenia", short: "ISCAR — obliczenia skrawania (Q, siła, moc)", author: "ISCAR",
+    title: "Machining Calculations — wydajność Q przy toczeniu, frezowaniu i wierceniu, siła styczna, kc z korektą kąta natarcia, moc (ISCAR Learning Center)",
+    url: "https://www.iscar.com/lms/?p=25405", accessed: "11/2026",
+    internal: "Strona bez autora i daty. Przykład siły stycznej (142 kN) pominięty — wynik nie pasuje do przekroju wióra; użyte: wzory (1)–(3a), (6), (7), (10a), przykłady Q frezowania i mocy frezowania.",
   },
   "sandvik-rampa": {
     id: "sandvik-rampa", short: "Sandvik Coromant — wejście po rampie i helisie", author: "Sandvik Coromant",

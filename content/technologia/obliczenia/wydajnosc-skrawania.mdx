@@ -1,0 +1,78 @@
+---
+title: Wydajność skrawania Q
+slug: wydajnosc-skrawania
+dzial: obliczenia
+typ: temat
+order: 50
+short: >-
+  Ile materiału zamienia się w wiór w ciągu minuty: wzory na Q przy toczeniu,
+  frezowaniu i wierceniu z przykładami.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-wzory-toczenie
+    where: Q = vc · ap · fn [cm³/min]
+  - id: sandvik-wzory-frezowanie
+    where: Q = ap × ae × vf / 1000 [cm³/min]
+  - id: iscar-obliczenia
+    where: >-
+      Q przy toczeniu, frezowaniu i wierceniu; wiertło dwuostrzowe Q = π · d² /
+      4 · vf; spójne jednostki; przykład: frez ⌀250, 12 ostrzy, ap 5 mm, ae 180
+      mm, vc 120 m/min, fz 0,25 mm — n 153 obr/min, vf 459 mm/min, Q 413,1
+      cm³/min; im większe Q, tym wydajniejsza obróbka
+powiazane:
+  kody: []
+  lekcje: []
+  hasla:
+    - q-wydajność-skrawania
+    - ap-głębokość-skrawania
+    - ae-szerokość-skrawania
+    - posuw-minutowy
+  artykuly:
+    - obliczenia/posuw
+    - obliczenia/moc-i-moment
+  kalkulator: true
+---
+Wydajność skrawania Q to objętość materiału, którą narzędzie zamienia w wiór w ciągu minuty, w cm³/min. Służy do porównania wariantów obróbki zgrubnej. Z niej liczy się też moc skrawania, opisaną w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
+
+## Teoria \{#teoria}
+
+Wydajność to pole przekroju warstwy skrawanej pomnożone przez prędkość, z jaką ten przekrój się przesuwa.
+
+* **Frezowanie:** przekrój ma wymiary ap × ae i przesuwa się z posuwem minutowym vf.
+* **Toczenie:** przekrój ma wymiary ap × fn i przesuwa się z prędkością skrawania vc.
+* **Wiercenie:** przekrojem jest pole otworu, które przesuwa się z posuwem minutowym vf.
+
+<Diagram id="tech-wydajnosc-frezowanie" />
+
+Według ISCAR wszystkie wielkości we wzorze muszą mieć spójne jednostki. Wzory niżej dają wynik w cm³/min, gdy wymiary są w mm, posuw minutowy w mm/min, a prędkość skrawania w m/min.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000} \\ Q = V_c \cdot a_p \cdot f_n \\ Q = \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000}" legend="Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; V_c — prędkość skrawania [m/min]; f_n — posuw na obrót [mm/obr]; D — średnica wiertła [mm]" caption="Frezowanie; Toczenie; Wiercenie wiertłem dwuostrzowym" />
+
+Przykład ISCAR: głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, fz = 0,25 mm. Najpierw obroty i posuw minutowy, potem wydajność.
+
+<Wzor f="n = \frac{1000 \cdot 120}{3,14 \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty głowicy; Posuw minutowy; Wydajność" kind="obliczenie" />
+
+Toczenie z danymi z przykładu mocy Mitsubishi Materials: Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Wiercenie wiertłem ⌀10 mm z posuwem minutowym 200 mm/min (wartości przyjęte do rachunku).
+
+<Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ Q = \frac{3,14 \cdot 10^2}{4} \cdot \frac{200}{1000} \approx 15,7\ \text{cm}^3\text{/min}" caption="Toczenie; Wiercenie" kind="obliczenie" />
+
+Suwakami można sprawdzić wydajność frezowania (wartości przyjęte do rachunku):
+
+<WzorSuwaki f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000}" wynik="Q" jednostka="cm³/min" oblicz="ap * ae * vf / 1000" zmienne="ap: a_p [mm] 0,5–20 co 0,5 = 5; ae: a_e [mm] 1–200 co 1 = 180; vf: v_f [mm/min] 50–3000 co 10 = 460" cyfry="1" caption="Wydajność frezowania: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Jednostki.** Wymiary w mm, posuw minutowy w mm/min, prędkość skrawania w m/min. Mieszanie jednostek daje wynik błędny o rzędy wielkości.
+* **Większa wydajność to większa moc.** Moc skrawania rośnie proporcjonalnie do Q. Przed zwiększeniem ap, ae albo posuwu sprawdź moc i moment wrzeciona.
+* **Q opisuje obróbkę zgrubną.** Przy obróbce wykańczającej o parametrach decyduje jakość powierzchni, a nie objętość wióra.
+* **Kalkulator.** Kalkulator GCat pokazuje Q dla frezowania, toczenia i wiercenia razem z mocą i momentem.

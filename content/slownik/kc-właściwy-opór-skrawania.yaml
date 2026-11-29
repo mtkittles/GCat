@@ -9,8 +9,8 @@ aliases:
 def: >-
   Siła skrawania przypadająca na 1 mm² przekroju warstwy skrawanej, w N/mm².
   Zależy od materiału i od grubości wióra: im cieńszy wiór, tym większe kc.
-  Kalkulator GCat przyjmuje kc1 bez przeliczenia na grubość wióra, więc przy
-  wiórze cieńszym niż 1 mm podaje moc zaniżoną.
+  Kalkulator GCat bierze kc1 i mc z tabeli ISCAR i przelicza kc na grubość
+  wióra.
 formulas:
   - expr: kc = kc1 · hm^(−mc)
     where:
@@ -33,3 +33,5 @@ sources:
     where: >-
       kc1 — siła w kierunku skrawania potrzebna do zebrania wióra o przekroju 1
       mm² i grubości 1 mm
+  - id: iscar-grupy-materialow
+    where: kc1 i mc dla grup materiałowych 1–41 (kalkulator)
