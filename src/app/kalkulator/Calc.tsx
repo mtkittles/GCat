@@ -197,7 +197,7 @@ export default function Calc() {
   const [dD, setDD] = useState(8);
   const [fD, setFD] = useState(0);
   const [vcD, setVcD] = useState(0);
-  const vcDrill = vcD || r0(mid(mat.vcDrill) * (tm.id.startsWith("hss") ? 1 : 2.2));
+  const vcDrill = vcD || r0(mid(mat.vcDrill) * tm.f);
   const fDrill = fD || r3(Math.min(0.3, dD * 0.02));
   const nDrill = (vcDrill * 1000) / (Math.PI * dD);
   const vfDrill = nDrill * fDrill;
@@ -325,7 +325,7 @@ export default function Calc() {
       {tab === "drill" && (
         <section className="grid gap-3 calc-section">
           <div className="calc-card calc-in"><h2 className="calc-h">Dane</h2>{matBox(mat.vcDrill)}<div className="calc-grid">
-            <Field id="d-vc" label="Prędkość skrawania Vc" unit="m/min" value={vcDrill} onChange={setVcD} rule={{ min: 0, max: 500 }} preset={!vcD} table={r0(mid(mat.vcDrill) * (tm.id.startsWith("hss") ? 1 : 2.2))} onValid={onValid} />
+            <Field id="d-vc" label="Prędkość skrawania Vc" unit="m/min" value={vcDrill} onChange={setVcD} rule={{ min: 0, max: 500 }} preset={!vcD} table={r0(mid(mat.vcDrill) * tm.f)} onValid={onValid} />
             <Field id="d-d" label="Średnica wiertła D" unit="mm" value={dD} onChange={setDD} rule={{ min: 0, max: 100 }} onValid={onValid} />
             <Field id="d-f" label="Posuw f" unit="mm/obr" value={fDrill} onChange={setFD} rule={{ min: 0, max: 2 }} preset={!fD} table={r3(Math.min(0.3, dD * 0.02))} onValid={onValid} />
           </div></div>
@@ -417,13 +417,14 @@ export default function Calc() {
         </section>
         <section className="calc-card calc-src ls-src" aria-labelledby="calc-zrodla">
           <details className="ls-src-more">
-            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">6</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
+            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">7</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
           <ul>
             <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i Vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
             <li>Wydajność Q i moc netto przy frezowaniu i toczeniu — Sandvik Coromant, <i>Milling formulas and definitions</i> oraz <i>Turning formulas and definitions</i> (sandvik.coromant.com, dostęp 2026-11-14). Wiercenie liczone tym samym modelem P = Q · kc, gdzie Q to pole przekroju otworu razy posuw minutowy.</li>
             <li>kc1 i mc materiałów — ISCAR, <i>Material groups according to DIN / ISO 513 and VDI 3323</i> (tabela grup 1–41); kc = kc1 · hm^(−mc) — Sandvik Coromant, <i>Metalcutting Technical Guide</i>, część D, s. D 23. Średnia grubość wióra przy frezowaniu — Tungaloy, <i>Slot Mills as a Machining Option</i>, rozdz. 6; przy toczeniu i wierceniu — Sandvik Coromant.</li>
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
+            <li>Vc stali (P) i stali nierdzewnych (M) — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania), toczenie według stron gatunków IC8250 i IC6025, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Na start środek zakresu (zalecenie ISCAR dla wierteł IC908, przyjęte też dla frezowania i toczenia). Opis: <Link href="/technologia/materialy/stale">Stale</Link>, <Link href="/technologia/materialy/stale-nierdzewne">Stale nierdzewne</Link>. Vc pozostałych grup — źródło do uzupełnienia.</li>
             <li>Rt i otwór pod gwint — źródło do uzupełnienia.</li>
           </ul>
           </details>

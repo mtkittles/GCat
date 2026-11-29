@@ -1,0 +1,145 @@
+---
+title: Stale (grupa P) — skrawalność i prędkość skrawania na start
+slug: stale
+dzial: materialy
+typ: temat
+order: 20
+short: >-
+  Stal niestopowa, niskostopowa i ulepszana: jaki daje wiór, jak zużywa ostrze i
+  od jakiej prędkości skrawania zacząć frezowanie, toczenie i wiercenie.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy:
+  - ISO 513
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-materialy-obrabiane
+    where: >-
+      P — od stali niestopowej do wysokostopowej, ze staliwem i stalami
+      nierdzewnymi ferrytycznymi i martenzytycznymi; stal powyżej około 48 HRC
+      należy do H
+  - id: sandvik-toczenie-materialy
+    where: >-
+      stal niskowęglowa poniżej 0,25% C — trudne łamanie wióra i narost, duże Vc
+      i ostre krawędzie
+  - id: mmc-grupy-materialow
+    where: >-
+      P — wiór ciągły, stal niskowęglowa skłonna do zgrzewania, średnio- i
+      wysokowęglowa do zużycia kraterowego
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 stali niestopowej 1350–1900, niskostopowej 1675–1800, wysokostopowej i
+      narzędziowej 2450–2500 N/mm²; podział stali na grupy 1–11 według VDI 3323
+  - id: iscar-ic8250
+    where: >-
+      Vc toczenia gatunkiem IC8250: grupa 1 250–380, grupa 2 240–340, grupa 6
+      170–300, grupa 8 190–260, grupa 9 150–250, grupa 11 120–220 m/min
+  - id: iscar-vc-frezowanie
+    where: >-
+      Vc frezowania: grupa 1 210–300, grupa 2 200–250, grupa 6 160–240, grupa 8
+      130–200, grupa 11 70–130 m/min
+  - id: iscar-ic908-wiertla
+    where: >-
+      Vc wierteł pełnowęglikowych IC908 ⌀3–20: grupa 1 80–120, grupa 2 80–110,
+      grupa 7 70–90, grupa 8 60–80, grupa 9 50–70 m/min; na start środek
+      zakresu, potem korekta według zużycia; przy chłodziwie tylko zewnętrznym
+      Vc mniejsze o 10%
+    loc: s. 431
+  - id: sandvik-wzory-toczenie
+    where: n = Vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
+powiazane:
+  kody:
+    - g96-g97
+    - g50
+  lekcje: []
+  hasla:
+    - vc-prędkość-skrawania
+    - kc-właściwy-opór-skrawania
+    - wiór
+  artykuly:
+    - plytki-iso/grupy-materialowe-iso-513
+    - materialy/stale-nierdzewne
+    - obliczenia/predkosc-skrawania
+    - plytki-iso/gatunki-i-powloki
+  kalkulator: true
+---
+Stal to grupa P według ISO 513: od stali konstrukcyjnej S235, przez C45, po ulepszaną 42CrMo4. Ten artykuł zbiera, czym te stale różnią się przy skrawaniu i od jakiej prędkości skrawania zacząć.
+
+## Teoria \{#teoria}
+
+**Co należy do grupy P.** Według Sandvik Coromant grupa P obejmuje stal od niestopowej do wysokostopowej, staliwo oraz stal nierdzewną ferrytyczną i martenzytyczną. Stal zahartowana powyżej około 48 HRC przechodzi do grupy H.
+
+**Wiór i zużycie.** Stal daje wiór ciągły (Mitsubishi Materials). Stal niskowęglowa, poniżej 0,25% C, źle łamie wiór i tworzy narost na ostrzu. Sandvik Coromant zaleca dla niej dużą prędkość skrawania i ostre krawędzie. Według Mitsubishi Materials stal średnio- i wysokowęglowa zużywa ostrze głównie kraterowo.
+
+**Siła skrawania.** W tabeli ISCAR kc1 stali niestopowej wynosi 1350–1900 N/mm², niskostopowej 1675–1800 N/mm², a wysokostopowej i narzędziowej 2450–2500 N/mm². W tabelach ISCAR stal ulepszana i wysokostopowa ma większe kc1 i niższe zakresy Vc niż stal niestopowa wyżarzona.
+
+**Grupy ISCAR.** ISCAR dzieli stal na grupy 1–11 według normy VDI 3323: najpierw według zawartości węgla i dodatków stopowych, potem według stanu (wyżarzona albo ulepszona) i twardości. Numer grupy stoi w tabelach parametrów ISCAR.
+
+<Diagram id="tech-vc-stale" />
+
+<Table caption="Vc na start według ISCAR [m/min]: frezowanie (karta 4557), toczenie (IC8250), wiercenie (wiertło pełnowęglikowe IC908)">
+  | Stal (przykład)             | Grupa ISCAR | Frezowanie | Toczenie | Wiercenie |
+  | --------------------------- | ----------- | ---------- | -------- | --------- |
+  | S235, do 0,25% C, wyżarzona | 1           | 210–300    | 250–380  | 80–120    |
+  | C45, od 0,25% C, wyżarzona  | 2           | 200–250    | 240–340  | 80–110    |
+  | 16MnCr5, niskostopowa       | 6           | 160–240    | 170–300  | —         |
+  | 42CrMo4 ulepszana, 300 HB   | 8           | 130–200    | 190–260  | 60–80     |
+</Table>
+
+W wyciągu tabeli wierteł IC908 wartość dla grupy 6 jest nieczytelna. Kalkulator GCat przyjmuje dla 16MnCr5 zakres grupy 7 (70–90 m/min), bo to sąsiednia, twardsza grupa stali niskostopowej. Przypisanie stali do grup to przykład; dokładna grupa zależy od stanu i twardości materiału.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Zakres z tabeli to prędkość skrawania. Obroty wrzeciona liczy się ze wzoru Sandvik Coromant:
+
+<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D_m — obrabiana średnica [mm]" caption="Obroty z prędkości skrawania" />
+
+W tabeli wierteł IC908 ISCAR zaleca zacząć od środka zakresu i poprawiać Vc według zużycia ostrza. Ten artykuł przyjmuje środek zakresu na start także przy toczeniu i frezowaniu. Dla C45 i toczenia gatunkiem IC8250 środek zakresu 240–340 m/min to 290 m/min. Przykład rachunkowy (średnica przyjęta do rachunku):
+
+<Wzor f="V_c = \frac{240 + 340}{2} = 290\ \text{m/min} \\ n = \frac{290 \cdot 1000}{\pi \cdot 50} = 1846\ \text{obr/min}" caption="C45, wałek ⌀50 mm" kind="obliczenie" />
+
+<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c [m/min] 50–400 co 10 = 290; d: D_m [mm] 5–200 co 1 = 50" cyfry="0" caption="Obroty dla dowolnej średnicy: przelicz sam" />
+
+Na tokarce nie trzeba liczyć obrotów dla każdej średnicy. `G96` utrzymuje stałą prędkość skrawania, a `G50` ogranicza obroty, gdy nóż zbliża się do osi. Przy ⌀20 mm i 290 m/min wzór daje 4615 obr/min, więc w programie poniżej obroty zatrzymają się na limicie 2500 obr/min.
+
+<Sim mode="lathe" caption="C45, pręt ⌀50: planowanie czoła i toczenie walca ⌀46 przy stałej prędkości skrawania 290 m/min.">
+  ```
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ CNMG 120408)
+  (SUROWKA: PRET FI50, WYSIEG 60)
+  G50 S2500
+  G96 S290 M03
+  M08
+  G00 X54. Z0.
+  G01 X-1. F0.15
+  G00 X54. Z2.
+  X46.
+  G01 Z-40. F0.25
+  X54.
+  G00 X100. Z100.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G50 S2500` ogranicza obroty wrzeciona do 2500 obr/min, zanim włączy się stała prędkość skrawania.
+2. `G96 S290 M03` ustala Vc = 290 m/min, środek zakresu IC8250 dla grupy 2.
+3. `G01 X-1. F0.15` planuje czoło do osi; obroty rosną, aż dojdą do limitu z `G50`.
+4. `G01 Z-40. F0.25` toczy walec ⌀46. Przy tej średnicy sterowanie liczy około 2007 obr/min.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Tabela dotyczy gatunku.** Zakresy z tego artykułu pochodzą z tabel konkretnych gatunków i narzędzi ISCAR. Inny gatunek albo inny producent ma inne liczby, co pokazuje artykuł [Stale nierdzewne](/technologia/materialy/stale-nierdzewne).
+* **Środek zakresu to start, nie wynik.** W tabeli wierteł IC908 ISCAR każe poprawiać Vc według zużycia ostrza. Opis form zużycia: [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+* **Chłodziwo zewnętrzne przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%.
+* **Hartowanie zmienia grupę.** Stal powyżej około 48 HRC liczy się według grupy H (Sandvik Coromant), a nie według tabeli stali.
+* **Kalkulator GCat** podstawia środek zakresu z tej tabeli. Dla HSS mnoży go przez współczynnik materiału narzędzia.
