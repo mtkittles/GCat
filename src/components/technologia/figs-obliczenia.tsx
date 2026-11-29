@@ -88,7 +88,68 @@ export function FaceMillPath() {
   );
 }
 
+/* ================= wydajność Q: objętość warstwy zebranej w minutę ================= */
+export function RemovalRate() {
+  const x0 = 70, x1 = 250, yb = 150, ap = 50, ox = 40, oy = -28;
+  const A: [number, number] = [x0, yb], B: [number, number] = [x1, yb], C: [number, number] = [x1, yb - ap], D: [number, number] = [x0, yb - ap];
+  const add = (p: [number, number]): [number, number] => [p[0] + ox, p[1] + oy];
+  return (
+    <Fig id="twq" title="Wydajność skrawania przy frezowaniu" h={214}
+      legend={[["acc", "warstwa zebrana w ciągu minuty"], "dim"]}
+      caption={<>Frez w ciągu minuty przesuwa się o vf i zbiera warstwę o przekroju ap × ae; proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          <path d={P([A, B, C, D])} className="p-fill-acc" />
+          <path d={P([D, C, add(C), add(D)])} className="p-fill-acc" />
+          <path d={P([B, add(B), add(C), C])} className="p-fill-acc" />
+          <path d={P([A, B, C, D])} className="p-acc" />
+          <path d={P([D, C, add(C), add(D)])} className="p-acc" />
+          <path d={P([B, add(B), add(C), C])} className="p-acc" />
+          <Dim c={c} x1={x0 - 14} y1={yb - ap} x2={x0 - 14} y2={yb} label="ap" />
+          <Dim c={c} x1={x0 - 10} y1={yb - ap - 10} x2={x0 - 10 + ox} y2={yb - ap - 10 + oy} label="ae" lside={-1} />
+          <line x1={x0} y1={yb + 4} x2={x0} y2={yb + 24} className="p-ext" />
+          <line x1={x1} y1={yb + 4} x2={x1} y2={yb + 24} className="p-ext" />
+          <Dim c={c} x1={x0} y1={yb + 18} x2={x1} y2={yb + 18} label="vf · 1 min" />
+          <line x1={x1 + 54} y1={yb - 30} x2={x1 + 90} y2={yb - 30} className="p-cut thick" markerEnd={c.a("cut")} />
+          <T x={x1 + 72} y={yb - 40} anchor="middle" cls="t-sm t-mut">posuw</T>
+          <T x={180} y={yb + 52} anchor="middle" cls="t-mono t-b">Q = ap · ae · vf / 1000</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= wydajność skrawania przy frezowaniu Q = ap · ae · vf ================= */
+export function RemovalVolume() {
+  const x0 = 54, y0 = 104, w = 62, h = 44, dx = 190, dy = -62;
+  const A: [number, number] = [x0, y0], B: [number, number] = [x0 + w, y0], C: [number, number] = [x0 + w, y0 + h], D: [number, number] = [x0, y0 + h];
+  const sh = (p: [number, number]): [number, number] => [p[0] + dx, p[1] + dy];
+  return (
+    <Fig id="tqf" title="Wydajność skrawania przy frezowaniu" h={206}
+      legend={[["acc", "materiał zebrany w ciągu minuty"], "dim"]}
+      caption={<>Przekrój ap × ae przesuwa się w ciągu minuty o drogę vf; proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          <path d={P([A, B, sh(B), sh(A)])} className="p-fill-acc" />
+          <path d={P([B, C, sh(C), sh(B)])} className="p-fill-acc" />
+          <path d={P([A, B, C, D])} className="p-fill-acc" />
+          <path d={P([A, B, sh(B), sh(A)])} className="p-acc" />
+          <path d={P([B, C, sh(C), sh(B)])} className="p-acc" />
+          <path d={P([A, B, C, D])} className="p-acc thick" />
+          <Dim c={c} x1={x0 - 14} y1={y0} x2={x0 - 14} y2={y0 + h} label="ap" lside={1} />
+          <Dim c={c} x1={x0} y1={y0 + h + 16} x2={x0 + w} y2={y0 + h + 16} label="ae" lside={1} />
+          <line x1={C[0] + 8} y1={C[1] + 6} x2={sh(C)[0] + 8} y2={sh(C)[1] + 6} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={(C[0] + sh(C)[0]) / 2 + 22} y={(C[1] + sh(C)[1]) / 2 + 22} cls="t-mono t-dim">vf · 1 min</T>
+          <T x={180} y={196} anchor="middle" cls="t-mono">Q = ap · ae · vf / 1000</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const obliczeniaFigs: Record<string, () => ReactNode> = {
   "tech-kat-grubosc-wiora": () => <KrChip />,
   "tech-droga-czolowe": () => <FaceMillPath />,
+  "tech-wydajnosc-frezowanie": () => <RemovalVolume />,
+  "tech-wydajnosc-q": () => <RemovalRate />,
 };

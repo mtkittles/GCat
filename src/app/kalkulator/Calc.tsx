@@ -7,7 +7,7 @@ import { Copy } from "lucide-react";
 import CalcFig from "./CalcFig";
 import GcodeLine from "@/components/pulpit/gcodeTokens";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
-import { GROUPS, MATERIALS, THREADS, TOOL_MATERIAL, mid } from "@/lib/machining";
+import { GROUPS, MATERIALS, THREADS, TOOL_MATERIAL, hmDrill, hmMill, hmTurn, kcOf, mid } from "@/lib/machining";
 import PageHead from "@/components/ui/PageHead";
 import { tex } from "@/components/Wzor";
 
@@ -27,6 +27,8 @@ const pl = (v: number | string) => String(v).replace(".", ",");
 
 /** Moc skrawania [kW] z wydajności Q [cm³/min] i oporu właściwego kc [N/mm²]. */
 export const cutPower = (q: number, kc: number) => (q * kc) / 60000;
+/** Moment na wrzecionie [Nm] z mocy [kW] i obrotów [obr/min]: M = P · 30 · 10³ / (π · n) (Sandvik Coromant). */
+export const spindleTorque = (p: number, n: number) => (n > 0 ? (p * 30000) / (Math.PI * n) : 0);
 /** Wydajność wiercenia [cm³/min]: pole przekroju otworu [mm²] · posuw minutowy [mm/min] / 1000. */
 export const drillRate = (d: number, vf: number) => (Math.PI * d * d * vf) / 4000;
 /** Wydajność toczenia [cm³/min] = Vc [m/min] · ap [mm] · f [mm/obr]. */
@@ -172,7 +174,9 @@ export default function Calc() {
   const fzCorr = fz * thin;
   const vfMill = nMill * z * fzCorr;
   const qMill = (ap * ae * vfMill) / 1000; // cm³/min
-  const pMill = cutPower(qMill, mat.kc);
+  const hMill = hmMill(fzCorr, ae, d), kcMill = kcOf(mat, hMill);
+  const pMill = cutPower(qMill, kcMill);
+  const mMill = spindleTorque(pMill, nMill);
 
   // toczenie
   const [dT, setDT] = useState(50);
@@ -184,7 +188,9 @@ export default function Calc() {
   const fTurn = fT || r2(mid(mat.fTurn));
   const nTurn = (vcTurn * 1000) / (Math.PI * dT);
   const qTurn = turnRate(vcTurn, apT, fTurn);
-  const pTurn = cutPower(qTurn, mat.kc);
+  const hTurn = hmTurn(fTurn), kcTurn = kcOf(mat, hTurn);
+  const pTurn = cutPower(qTurn, kcTurn);
+  const mTurn = spindleTorque(pTurn, nTurn);
   const rz = ((fTurn * fTurn) / (8 * re)) * 1000;
 
   // wiercenie
@@ -196,7 +202,9 @@ export default function Calc() {
   const nDrill = (vcDrill * 1000) / (Math.PI * dD);
   const vfDrill = nDrill * fDrill;
   const qDrill = drillRate(dD, vfDrill);
-  const pDrill = cutPower(qDrill, mat.kc); // ten sam model co przy frezowaniu i toczeniu: P = Q · kc
+  const hDrill = hmDrill(fDrill), kcDrill = kcOf(mat, hDrill);
+  const pDrill = cutPower(qDrill, kcDrill); // ten sam model co przy frezowaniu i toczeniu: P = Q · kc
+  const mDrill = spindleTorque(pDrill, nDrill);
 
   // gwintowanie
   const [thr, setThr] = useState("M10");
@@ -224,7 +232,7 @@ export default function Calc() {
           </select></label>
       </div>
       <p className="calc-range">
-        Zakres Vc (węglik z powłoką) <b>{range[0]}–{range[1]} m/min</b> · <Link href="/slownik#kc-właściwy-opór-skrawania">opór właściwy</Link> kc1 <b>{mat.kc} N/mm²</b>
+        Zakres Vc (węglik z powłoką) <b>{range[0]}–{range[1]} m/min</b> · <Link href="/slownik#kc-właściwy-opór-skrawania">właściwa siła skrawania</Link> kc1 <b>{mat.kc1} N/mm²</b>{mat.mc ? <>, mc <b>{pl(mat.mc)}</b></> : null} (ISCAR, grupa {mat.iscar}). Moc liczona z kc dla grubości wióra, przy kącie natarcia 0°
         {mat.note && <span className="calc-matnote">{mat.note}</span>}
       </p>
     </>
@@ -256,6 +264,7 @@ export default function Calc() {
             <Out big label="Posuw F" value={r0(vfMill)} unit="mm/min" stale={staleOf("m-")} />
             <Out label="Wydajność Q" value={r2(qMill)} unit="cm³/min" stale={staleOf("m-")} />
             <Out label="Szacowana moc skrawania" value={r2(pMill)} unit="kW" stale={staleOf("m-")} />
+            <Out label="Moment na wrzecionie" value={r2(mMill)} unit="Nm" stale={staleOf("m-")} />
           </div>
           <CodeOut text={`S${r0(nMill)} M03\nG01 X_ Y_ F${r0(vfMill)}`} stale={staleOf("m-")} />
           </div>
@@ -269,7 +278,10 @@ export default function Calc() {
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcMill)}}{\pi \cdot ${pl(d)}} = \mathbf{${pl(r0(nMill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot z \cdot f_z`} sub={String.raw`&= ${pl(r0(nMill))} \cdot ${pl(z)} \cdot ${pl(r3(fzCorr))} = \mathbf{${pl(r0(vfMill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{a_p \cdot a_e \cdot v_f}{1000}`} sub={String.raw`&= \frac{${pl(ap)} \cdot ${pl(ae)} \cdot ${pl(r0(vfMill))}}{1000} = \mathbf{${pl(r2(qMill))}}\ \text{cm}^3\text{/min}`} />
-            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qMill))} \cdot ${pl(mat.kc)}}{60\,000} = \mathbf{${pl(r2(pMill))}}\ \text{kW}`} />
+            <Wz label="Średnia grubość wióra" f={String.raw`h_m &= \frac{2 \cdot f_z \cdot a_e / D}{\arccos(1 - 2 \cdot a_e / D)}`} sub={String.raw`&= \frac{2 \cdot ${pl(r3(fzCorr))} \cdot ${pl(ae)} / ${pl(d)}}{${pl(r3(Math.acos(1 - 2 * Math.min(ae / d, 1))))}} = \mathbf{${pl(r3(hMill))}}\ \text{mm}`} />
+            <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hMill))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcMill))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
+            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qMill))} \cdot ${pl(r0(kcMill))}}{60\,000} = \mathbf{${pl(r2(pMill))}}\ \text{kW}`} />
+            <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pMill))} \cdot 30\,000}{\pi \cdot ${pl(r0(nMill))}} = \mathbf{${pl(r2(mMill))}}\ \text{Nm}`} />
           </div>
           
         </section>
@@ -292,13 +304,17 @@ export default function Calc() {
             <Out big label="Chropowatość Rt (teoret.)" value={r2(rz)} unit="µm" stale={staleOf("t-")} />
             <Out label="Wydajność Q" value={r2(qTurn)} unit="cm³/min" stale={staleOf("t-")} />
             <Out label="Szacowana moc skrawania" value={r2(pTurn)} unit="kW" stale={staleOf("t-")} />
+            <Out label="Moment na wrzecionie" value={r2(mTurn)} unit="Nm" stale={staleOf("t-")} />
           </div>
           <CodeOut stale={staleOf("t-")} text={`G50 S${Math.min(4000, r0(nTurn * 2))}   (LIMIT OBROTOW - DOBIERZ DO UCHWYTU)\nG96 S${vcTurn} M03\nG99   (MM/OBR: FANUC SYSTEM A; SINUMERIK I FANUC B/C: G95)\nG01 X_ Z_ F${fTurn}`} />
           </div>
           <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcTurn)}}{\pi \cdot ${pl(dT)}} = \mathbf{${pl(r0(nTurn))}}\ \text{obr/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= V_c \cdot a_p \cdot f`} sub={String.raw`&= ${pl(vcTurn)} \cdot ${pl(apT)} \cdot ${pl(fTurn)} = \mathbf{${pl(r2(qTurn))}}\ \text{cm}^3\text{/min}`} />
-            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qTurn))} \cdot ${pl(mat.kc)}}{60\,000} = \mathbf{${pl(r2(pTurn))}}\ \text{kW}`} />
+            <Wz label="Średnia grubość wióra" f={String.raw`h_m &= f \cdot \sin \kappa_r`} sub={String.raw`&= ${pl(fTurn)} \cdot \sin 90^{\circ} = \mathbf{${pl(r3(hTurn))}}\ \text{mm}`} />
+            <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hTurn))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcTurn))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
+            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qTurn))} \cdot ${pl(r0(kcTurn))}}{60\,000} = \mathbf{${pl(r2(pTurn))}}\ \text{kW}`} />
+            <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pTurn))} \cdot 30\,000}{\pi \cdot ${pl(r0(nTurn))}} = \mathbf{${pl(r2(mTurn))}}\ \text{Nm}`} />
             <Wz label="Wysokość nierówności (teoretyczna)" f={String.raw`R_t &\approx \frac{f^2}{8 \cdot r_{\varepsilon}} \cdot 1000`} sub={String.raw`&= \frac{(${pl(fTurn)})^2}{8 \cdot ${pl(re)}} \cdot 1000 = \mathbf{${pl(r2(rz))}}\ \mu\text{m}`} />
           </div>
           <p className="text-sm text-muted max-w-prose">W tym modelu teoretyczna wysokość nierówności Rt zależy tylko od posuwu i promienia naroża — obroty we wzorze nie występują. Rzeczywista chropowatość zależy też od drgań, zużycia ostrza i materiału; potwierdza ją pomiar. Ra wynosi orientacyjnie ok. Rt / 4 (lekcja T2.3).</p>
@@ -321,6 +337,7 @@ export default function Calc() {
             <Out big label="Posuw F" value={r0(vfDrill)} unit="mm/min" stale={staleOf("d-")} />
             <Out label="Wydajność Q" value={r2(qDrill)} unit="cm³/min" stale={staleOf("d-")} />
             <Out label="Szacowana moc skrawania" value={r2(pDrill)} unit="kW" stale={staleOf("d-")} />
+            <Out label="Moment na wrzecionie" value={r2(mDrill)} unit="Nm" stale={staleOf("d-")} />
           </div>
           <CodeOut stale={staleOf("d-")} text={`S${r0(nDrill)} M03\nG99 G83 X_ Y_ Z_ R2 Q${Math.max(1, Math.round(dD * 0.7))} F${r0(vfDrill)}\nG80`} />
           </div>
@@ -328,7 +345,10 @@ export default function Calc() {
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcDrill)}}{\pi \cdot ${pl(dD)}} = \mathbf{${pl(r0(nDrill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot f`} sub={String.raw`&= ${pl(r0(nDrill))} \cdot ${pl(fDrill)} = \mathbf{${pl(r0(vfDrill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000}`} sub={String.raw`&= \frac{\pi \cdot (${pl(dD)})^2}{4} \cdot \frac{${pl(r0(vfDrill))}}{1000} = \mathbf{${pl(r2(qDrill))}}\ \text{cm}^3\text{/min}`} />
-            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qDrill))} \cdot ${pl(mat.kc)}}{60\,000} = \mathbf{${pl(r2(pDrill))}}\ \text{kW}`} />
+            <Wz label="Średnia grubość wióra" f={String.raw`h_m &= \frac{f}{2} \cdot \sin \kappa_r`} sub={String.raw`&= \frac{${pl(fDrill)}}{2} \cdot \sin 70^{\circ} = \mathbf{${pl(r3(hDrill))}}\ \text{mm}`} />
+            <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hDrill))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcDrill))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
+            <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qDrill))} \cdot ${pl(r0(kcDrill))}}{60\,000} = \mathbf{${pl(r2(pDrill))}}\ \text{kW}`} />
+            <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pDrill))} \cdot 30\,000}{\pi \cdot ${pl(r0(nDrill))}} = \mathbf{${pl(r2(mDrill))}}\ \text{Nm}`} />
           </div>
           <p className="text-sm text-muted max-w-prose">Przy otworach głębszych niż ok. 3 × D stosuje się zwykle wiercenie z wycofaniem (G83, lekcja F5.2) — granicę podaje producent wiertła. Orientacyjny posuw na start: ok. 2% średnicy wiertła na obrót.</p>
           
@@ -383,7 +403,7 @@ export default function Calc() {
         </section>
         <section className="calc-card">
           <h2 className="calc-h">Moc skrawania a moc wrzeciona</h2>
-          <p>Szacowana moc skrawania to moc zużywana na samo skrawanie: P = Q · kc. Wymagana moc napędu wrzeciona jest większa: P / η, gdzie η to sprawność napędu z danych maszyny.</p>
+          <p>Szacowana moc skrawania to moc zużywana na samo skrawanie: P = Q · kc. Wymagana moc napędu wrzeciona jest większa: P / η, gdzie η to sprawność napędu z danych maszyny. Moment na wrzecionie można porównać z momentem wrzeciona z dokumentacji maszyny przy tych samych obrotach.</p>
         </section>
         <section className="calc-card">
           <h2 className="calc-h">W lekcjach</h2>
@@ -401,6 +421,8 @@ export default function Calc() {
             <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i Vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
             <li>Wydajność Q i moc netto przy frezowaniu i toczeniu — Sandvik Coromant, <i>Milling formulas and definitions</i> oraz <i>Turning formulas and definitions</i> (sandvik.coromant.com, dostęp 2026-11-14). Wiercenie liczone tym samym modelem P = Q · kc, gdzie Q to pole przekroju otworu razy posuw minutowy.</li>
+            <li>kc1 i mc materiałów — ISCAR, <i>Material groups according to DIN / ISO 513 and VDI 3323</i> (tabela grup 1–41); kc = kc1 · hm^(−mc) — Sandvik Coromant, <i>Metalcutting Technical Guide</i>, część D, s. D 23. Średnia grubość wióra przy frezowaniu — Tungaloy, <i>Slot Mills as a Machining Option</i>, rozdz. 6; przy toczeniu i wierceniu — Sandvik Coromant.</li>
+            <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
             <li>Rt i otwór pod gwint — źródło do uzupełnienia.</li>
           </ul>
         </section>
