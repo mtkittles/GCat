@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
+import { mocowanieFigs } from "./figs-mocowanie";
 import { otworyFigs } from "./figs-otwory";
 import { nozeFigs } from "./figs-noze";
 import { plytkiFigs } from "./figs-plytki";
 import { oprawkiFigs } from "./figs-oprawki";
 import { obliczeniaFigs } from "./figs-obliczenia";
-import { mocowanieFigs } from "./figs-mocowanie";
 
 /*
   Rysunki działu Technologia (V3.0) — ten sam styl co reszta serwisu (fig.tsx): szerokość 360, tekst 11 px,
@@ -105,10 +105,10 @@ export const techFigs: Record<string, () => ReactNode> = {
   "tech-frez-budowa": () => <EndMillParts />,
   "tech-twardosc": () => <ToolHardness />,
   ...frezyFigs,
+  ...mocowanieFigs,
   ...otworyFigs,
   ...nozeFigs,
   ...plytkiFigs,
   ...oprawkiFigs,
   ...obliczeniaFigs,
-  ...mocowanieFigs,
 };
