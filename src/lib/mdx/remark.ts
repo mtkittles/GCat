@@ -40,12 +40,14 @@ const ENUMS: Record<string, Record<string, string[]>> = {
   Widget: { id: ["rij", "arc", "jog", "materialy"], grupa: ["p", "m", "k", "n", "s", "h"], zakladka: ["opis", "narzedzie", "parametry", "problemy"] },
   /** kolor wyróżnienia w tekście — gotowy zestaw jak kolory ruchów (rysownik, symulator) */
   Kolor: { k: ["g00", "g01", "g02", "akcent", "blad"] },
+  /** model 3D narzędzia (V3.5c) — lista modeli w components/narzedzie3d/Narzedzie3D.tsx (MODELE) */
+  Narzedzie3D: { id: ["noz-tokarski-zewnetrzny"] },
   /** sort="true" — tabela sortowana kliknięciem w nagłówek (porównania w Technologii) */
   Table: { sort: ["true"] },
 };
 const WITH_SRC = new Set(["Code", "Sim", "Demo"]);
 /** atrybut obowiązkowy komponentu z listą wartości */
-const REQUIRED: Record<string, string> = { Note: "kind", Widget: "id", Kolor: "k" };
+const REQUIRED: Record<string, string> = { Note: "kind", Widget: "id", Kolor: "k", Narzedzie3D: "id" };
 
 export interface GcatMeta {
   headings: { id: string; label: string }[];

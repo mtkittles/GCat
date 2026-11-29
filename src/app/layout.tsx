@@ -23,6 +23,7 @@ import "./globals.css";
 import "./tactile.css";
 import "./technologia.css";
 import "./materialy.css";
+import "./narzedzie3d.css";
 import "./obszary.css";
 import "./pulpit.css";
 

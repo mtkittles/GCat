@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { diagrams } from "@/components/diagrams";
 import Rys from "@/components/rys/Rys";
 import SimClient from "@/components/simulator/SimClient";
-import { DekoderISO, Widget, WzorSuwaki } from "@/lib/mdx/components";
+import { DekoderISO, Narzedzie3D, Widget, WzorSuwaki } from "@/lib/mdx/components";
 import WzorBlock from "@/components/Wzor";
 import { gcatExtensions, NOTE_LABEL, WIDGET_LABEL, type NoteKind } from "@/lib/edytor/schema";
 import { moveBlock } from "./blocks";
@@ -125,6 +125,15 @@ function WidgetView({ node, selected }: V) {
   );
 }
 
+function Narzedzie3DView({ node, selected }: V) {
+  return (
+    <NodeViewWrapper className={`ed-atom ed-widget${selected ? " is-sel" : ""}`} data-drag-handle>
+      <Tag>Model 3D</Tag>
+      <div contentEditable={false}><Narzedzie3D id="noz-tokarski-zewnetrzny" caption={String(node.attrs.caption ?? "")} /></div>
+    </NodeViewWrapper>
+  );
+}
+
 function DekoderIsoView({ node, selected }: V) {
   return (
     <NodeViewWrapper className={`ed-atom ed-widget${selected ? " is-sel" : ""}`} data-drag-handle>
@@ -170,7 +179,7 @@ function TermView({ node, selected }: V) {
 
 const VIEWS: Record<string, (p: V) => React.ReactNode> = {
   note: NoteView, codeFig: ProgramView, simFig: ProgramView, demoFig: ProgramView,
-  diagram: DiagramView, rys: RysView, obraz: ObrazView, widget: WidgetView, dekoderIso: DekoderIsoView, wzorSuwaki: WzorSuwakiView, wzor: WzorView, raw: RawView, term: TermView,
+  diagram: DiagramView, rys: RysView, obraz: ObrazView, widget: WidgetView, dekoderIso: DekoderIsoView, narzedzie3d: Narzedzie3DView, wzorSuwaki: WzorSuwakiView, wzor: WzorView, raw: RawView, term: TermView,
 };
 
 /* Kotwice nagłówków: nowy nagłówek (pusta kotwica) dostaje kotwicę z tekstu i śledzi tekst, dopóki autor jej nie zmieni. */
