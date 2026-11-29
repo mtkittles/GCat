@@ -426,6 +426,73 @@ export const sources: Record<string, Source> = {
     title: "End milling — Length of cut: Flute length and overhang (kurs techniczny)",
     url: "https://www.mmc-carbide.com/permanent/courses/70/length-of-cut.html", accessed: "11/2026",
   },
+  // ── Technologia (V3.4b cz. 2): uchwyty tokarskie i kieł ──
+  "schunk-rota-g": {
+    id: "schunk-rota-g", short: "SCHUNK — uchwyt ROTA-G, siła zacisku", author: "SCHUNK",
+    title: "ROTA-G — Montage- und Betriebsanleitung (instrukcja uchwytu ręcznego): siła zacisku i siła odśrodkowa wg VDI 3106",
+    url: "https://www.manualslib.de/manual/838898/Schunk-Rota-G.html?page=14", accessed: "11/2026",
+    note: "Kopia instrukcji w serwisie ManualsLib (s. 14–15), bez numeru wydania.",
+    internal: "Tekst strony zniekształcony przy odczycie; wzory i przykład (3000 N, 2,668 kgm, 42 131 N) potwierdzone wynikiem wyszukiwarki z tej strony.",
+  },
+  "optimum-uchwyt": {
+    id: "optimum-uchwyt", short: "OPTIMUM — tokarka TU 2506V, uchwyt K11", author: "OPTIMUM Maschinen",
+    title: "Optiturn TU 2506V — instrukcja obsługi: siła odśrodkowa szczęk uchwytu (DIN EN 1550)",
+    url: "https://www.manualslib.de/manual/928968/Optimum-Optiturn-Tu-2506Vb.html?page=116", accessed: "11/2026",
+    note: "Kopia instrukcji w serwisie ManualsLib.",
+  },
+  "vdi3106": {
+    id: "vdi3106", short: "VDI 3106", author: "VDI",
+    title: "VDI 3106 — Ermittlung der zulässigen Drehzahl von Drehfuttern (Backenfuttern)",
+    edition: "2004-04",
+    url: "https://www.din.de/en/wdc-beuth:din21:71770471/toc-9555184/download", accessed: "11/2026",
+    internal: "Czytany tylko spis treści; wzory i współczynniki bezpieczeństwa z instrukcji SCHUNK, która się na niego powołuje.",
+  },
+  "ats-uchwyt-tulejkowy": {
+    id: "ats-uchwyt-tulejkowy", short: "ATS Workholding — kiedy uchwyt tulejkowy", author: "M. Minton, M. Sullivan (ATS Workholding), Modern Machine Shop",
+    title: "When To Use A Collet Chuck",
+    url: "https://mmsonline.com/articles/when-to-use-a-collet-chuck", accessed: "11/2026",
+  },
+  "mms-szczeki": {
+    id: "mms-szczeki", short: "Modern Machine Shop — mocowanie szczęk", author: "Modern Machine Shop",
+    title: "Accurately Mounting Jaws On Three-Jaw Chucks",
+    url: "https://mmsonline.com/columns/accurately-mounting-jaws-on-three-jaw-chucks", accessed: "11/2026",
+  },
+  "cnccookbook-uchwyty": {
+    id: "cnccookbook-uchwyty", short: "CNCCookbook — mocowanie na tokarce", author: "CNCCookbook",
+    title: "Lathe Workholding — porównanie uchwytów (dokładność, powtarzalność, wygoda)",
+    url: "https://s3.amazonaws.com/s3.cnccookbook.com/MTLatheHolding.htm", accessed: "11/2026",
+  },
+  "haas-pierscien-szczeki": {
+    id: "haas-pierscien-szczeki", short: "Haas — pierścień do toczenia szczęk", author: "Haas Automation",
+    title: "HJB Jaw Boring Ring — technical details (PDF)",
+    url: "https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_workholding/lathe-boring-rings/technical-details/(05-0510%20to%2005-0515)%20HJB%20jaw%20boring%20ring%20tech%20details.pdf", accessed: "11/2026",
+  },
+  "cim-dlugie-walki": {
+    id: "cim-dlugie-walki", short: "Canadian Metalworking — podparcie długich wałków", author: "L. Luminoso, Canadian Metalworking",
+    title: "Finding the right support in long-part turning",
+    edition: "2024-01-04",
+    url: "https://cimindustry.com/canadianmetalworking/article/metalworking/finding-the-right-support-in-long-part-turning", accessed: "11/2026",
+    note: "Reguła L/D 2,5 to wypowiedź S. Askariego (DMG MORI Canada), podana jako reguła kciuka.",
+  },
+  "nait-ld": {
+    id: "nait-ld", short: "Cooper, DeRuntz — L/D a chropowatość", author: "J. Cooper, B. DeRuntz",
+    title: "The Relationship Between the Workpiece Extension Length/Diameter Ratio and Surface Roughness in Turning Applications, Journal of Industrial Technology (NAIT)",
+    edition: "2007",
+    url: "https://iastatedigitalpress.com/jtmae/article/14213/galley/12977/view", accessed: "11/2026",
+    note: "Reguła 3–5:1 przytoczona w pracy z informacji Kennametal (2005).",
+  },
+  "sandvik-toczenie-ustawienie": {
+    id: "sandvik-toczenie-ustawienie", short: "Sandvik Coromant — ustawienie narzędzia przy toczeniu", author: "Sandvik Coromant",
+    title: "Turning tool set-up (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/tool-set-up", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zalecenie podparcia przeciwwrzecionem albo konikiem potwierdzone wynikiem wyszukiwarki z tej strony.",
+  },
+  "haas-m21-m22": {
+    id: "haas-m21-m22", short: "Haas — M21/M22 konik", author: "Haas Automation",
+    title: "M21 / M22 Tailstock Advance/Retract (Optional) — opis kodu M tokarki",
+    url: "https://www.haascnc.com/service/codes-settings.type=mcode.machine=lathe.value=M21.html", accessed: "11/2026",
+    internal: "Strona z menu przed treścią; treść (ostrzeżenie o M21 przy koniku ustawionym ręcznie, ustawienia 105, 341, 342) potwierdzona wynikiem wyszukiwarki z tej strony i strony M22.",
+  },
   "helical-guidebook": {
     id: "helical-guidebook", short: "Helical Solutions — Machining Guidebook", author: "Helical Solutions",
     title: "Machining Guidebook — poradnik obróbki frezami trzpieniowymi",

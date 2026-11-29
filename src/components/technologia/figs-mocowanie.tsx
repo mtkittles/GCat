@@ -189,8 +189,46 @@ export function RunoutOverhang() {
   );
 }
 
+/* ================= uchwyt szczękowy i kieł ================= */
+export function ChuckTailstock() {
+  const ax = 92, r = 14, xJ = 84, xEnd = 292;
+  return (
+    <Fig id="tuc" title="Wałek w uchwycie podparty kłem" h={196}
+      legend={[["acc", "siła odśrodkowa Fc"], "dim"]}
+      marks={[<>Korpus uchwytu.</>, <>Szczęka: siła zacisku Fsp działa do osi, siła odśrodkowa Fc na zewnątrz.</>, <>Przedmiot o średnicy D i długości wysunięcia L.</>, <>Kieł obrotowy w otworze nakiełka.</>, <>Tuleja konika.</>]}
+      caption={<>Wałek zamocowany w uchwycie trzyszczękowym i podparty kłem konika; proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          <line x1={4} y1={ax} x2={356} y2={ax} className="axis-c" />
+          <path d={P([[10, ax - 62], [60, ax - 62], [60, ax + 62], [10, ax + 62]])} className="holder" />
+          <path d={P([[60, ax - 40], [xJ, ax - 40], [xJ, ax - r], [60, ax - r]])} className="cutter" />
+          <path d={P([[60, ax + 40], [xJ, ax + 40], [xJ, ax + r], [60, ax + r]])} className="cutter" />
+          <path d={P([[54, ax - r], [xEnd, ax - r], [xEnd, ax + r], [54, ax + r]])} fill={c.hatch} className="p-con" />
+          <path d={P([[xEnd + 8, ax], [xEnd + 22, ax - 9], [xEnd + 22, ax + 9]])} className="cutter" />
+          <path d={P([[xEnd + 22, ax - 14], [352, ax - 14], [352, ax + 14], [xEnd + 22, ax + 14]])} className="holder" />
+          <path d={P([[xEnd, ax - 5], [xEnd + 8, ax], [xEnd, ax + 5]])} className="p-con" fill="none" />
+          <line x1={66} y1={ax - 64} x2={66} y2={ax - 44} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={62} y={ax - 68} anchor="end" cls="t-sm">Fsp</T>
+          <line x1={78} y1={ax - 44} x2={78} y2={ax - 66} className="p-acc" markerEnd={c.a("acc")} />
+          <T x={82} y={ax - 68} cls="t-sm t-acc">Fc</T>
+          <line x1={xJ} y1={ax + 44} x2={xJ} y2={ax + 70} className="p-ext" />
+          <line x1={xEnd} y1={ax + r + 4} x2={xEnd} y2={ax + 70} className="p-ext" />
+          <Dim c={c} x1={xJ} y1={ax + 64} x2={xEnd} y2={ax + 64} label="L" />
+          <Dim c={c} x1={200} y1={ax - r} x2={200} y2={ax + r} label="D" lside={1} />
+          <Step x={30} y={ax - 74} n={1} />
+          <line x1={xJ - 6} y1={ax + 40} x2={xJ + 14} y2={ax + 52} className="p-ext" /><Step x={xJ + 20} y={ax + 54} n={2} />
+          <line x1={150} y1={ax - r} x2={140} y2={ax - 34} className="p-ext" /><Step x={136} y={ax - 40} n={3} />
+          <line x1={xEnd + 14} y1={ax - 6} x2={xEnd + 6} y2={ax - 34} className="p-ext" /><Step x={xEnd + 2} y={ax - 40} n={4} />
+          <line x1={336} y1={ax - 14} x2={336} y2={ax - 34} className="p-ext" /><Step x={336} y={ax - 40} n={5} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-oprawki-przekroj": () => <ChuckTypes />,
   "tech-zlacza-wrzeciona": () => <SpindleInterfaces />,
   "tech-bicie-wysieg": () => <RunoutOverhang />,
+  "tech-uchwyt-kiel": () => <ChuckTailstock />,
 };

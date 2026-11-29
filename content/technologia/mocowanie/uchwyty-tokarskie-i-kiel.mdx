@@ -1,0 +1,131 @@
+---
+title: Uchwyty tokarskie, tuleje zaciskowe i kieł
+slug: uchwyty-tokarskie-i-kiel
+dzial: mocowanie
+typ: temat
+order: 40
+short: >-
+  Jak uchwyt szczękowy, uchwyt tulejkowy i kieł konika trzymają przedmiot na
+  tokarce, dlaczego siła zacisku maleje z obrotami i kiedy wałek trzeba
+  podeprzeć.
+obrobka:
+  - toczenie
+poziom: 2
+normy:
+  - VDI 3106
+  - DIN EN 1550
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: ats-uchwyt-tulejkowy
+    where: >-
+      uchwyt trzyszczękowy z napędem to standard tokarki CNC; siła odśrodkowa
+      rośnie z kwadratem obrotów i odciąga szczęki, w uchwycie tulejkowym nie ma
+      istotnego wpływu; szczęki miękkie powtarzają 0,0006–0,0012″ TIR, uchwyt
+      tulejkowy 0,0005″ TIR lub lepiej; uchwyt tulejkowy ma węższy zakres
+      średnic, najlepiej do 3″, jest dłuższy i zabiera drogę w Z, szybciej się
+      otwiera i zamyka
+  - id: cnccookbook-uchwyty
+    where: >-
+      uchwyt trzyszczękowy ze szczękami twardymi — mała dokładność i
+      powtarzalność, duża wygoda; ze szczękami miękkimi — duża dokładność i
+      powtarzalność; przy szczękach twardych całą obróbkę w jednym zamocowaniu
+  - id: mms-szczeki
+    where: >-
+      szczęki ustawia się tak, żeby zaciskały przedmiot w połowie skoku; przy
+      szczękach miękkich trzeba uwzględnić materiał zdjęty przy ich toczeniu
+  - id: haas-pierscien-szczeki
+    where: >-
+      pierścień do toczenia szczęk miękkich; zacisk zewnętrzny i wewnętrzny,
+      dokładne ustawienie szczęk
+  - id: schunk-rota-g
+    where: >-
+      Fsp = Fspz · Sz, Fsp0 = Ssp · (Fsp ± Fc), Fc = ΣMc · (π · n / 30)², Mc =
+      mB · rs; Sz ≥ 1,5 i Ssp ≥ 1,5 wg VDI 3106; + przy zacisku z zewnątrz, − od
+      wewnątrz; Fsp0 nie większa od siły wybitej na uchwycie; przykład 3000 N,
+      2,668 kgm, 1200 obr/min — 4500 N, 42 131 N
+    loc: s. 14–15
+  - id: optimum-uchwyt
+    where: >-
+      DIN EN 1550 — siła odśrodkowa najwyżej 67% siły zacisku na postoju;
+      przykład uchwytu K11-125 — 17 kN na postoju, 4,4 kN siły odśrodkowej przy
+      3800 obr/min, zostaje 12,6 kN
+  - id: vdi3106
+    where: >-
+      tytuł i zakres: wyznaczanie dopuszczalnych obrotów uchwytów szczękowych,
+      statyczna i dynamiczna siła zacisku
+  - id: cim-dlugie-walki
+    where: >-
+      przy L/D ponad 2,5 może być potrzebne podparcie (DMG MORI), niektórzy
+      dopuszczają do 5:1; konik podpiera koniec, kieł obrotowy obraca się z
+      przedmiotem i pozwala na większe obroty; podtrzymka przeszkadza w toczeniu
+      zewnętrznym na długości; konik programowany sterowany z programu
+  - id: nait-ld
+    where: reguła 3–5:1 przy toczeniu wzdłużnym bez podparcia (Kennametal)
+  - id: sandvik-toczenie-ustawienie
+    where: >-
+      krótki wysięg narzędzia przeciw drganiom; podparcie przeciwwrzecionem albo
+      konikiem, jeśli maszyna je ma
+  - id: haas-m21-m22
+    where: >-
+      M21 i M22 — konik do przodu i do tyłu (opcja); nie używać M21, gdy konik
+      ustawiono ręcznie, bo odjedzie i wróci, a przedmiot może wypaść; docisk
+      ustawia się na zaworach albo w ustawieniu maszyny
+powiazane:
+  kody:
+    - g50
+    - g96-g97
+    - m03-m05
+  lekcje: []
+  hasla:
+    - wysięg-narzędzia
+  artykuly:
+    - mocowanie/bicie-i-wysieg
+    - proces/drgania
+    - narzedzia/noz-tokarski-zewnetrzny
+  kalkulator: false
+---
+Na tokarce przedmiot obraca się razem z wrzecionem, więc mocowanie musi go wycentrować i przenieść moment skrawania. Musi go też utrzymać mimo siły odśrodkowej. Do tego służą uchwyt szczękowy, uchwyt tulejkowy i kieł konika, który podpiera drugi koniec długiego wałka.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-uchwyt-kiel" />
+
+**Uchwyt szczękowy.** Według ATS Workholding standardem tokarki CNC jest uchwyt trzyszczękowy z napędem. Trzy szczęki przesuwają się razem, więc uchwyt sam centruje wałek. Na szczękach bazowych mocuje się szczęki nakładane, twarde albo miękkie.
+
+**Szczęki twarde i miękkie.** CNCCookbook ocenia szczęki twarde jako wygodne, ale mało dokładne i mało powtarzalne. Przy nich całą obróbkę robi się w jednym zamocowaniu. Szczęki miękkie toczy się na tokarce pod średnicę przedmiotu, co daje dużą dokładność. ATS Workholding podaje dla nich powtarzalność 0,0006–0,0012″ (ok. 15–30 µm). Przy toczeniu szczęki trzyma pierścień zaciśnięty w uchwycie, np. pierścień Haas. Szczęki ustawia się tak, żeby zaciskały przedmiot w połowie skoku (Modern Machine Shop).
+
+**Siła odśrodkowa.** Szczęki mają masę, więc przy obrotach siła odśrodkowa odciąga je od osi. Według ATS Workholding rośnie ona z kwadratem obrotów i zmniejsza siłę zacisku. Wytyczna VDI 3106 opisuje, jak wyznaczyć dopuszczalne obroty uchwytu. Według instrukcji OPTIMUM norma DIN EN 1550 dopuszcza siłę odśrodkową najwyżej 67% siły zacisku na postoju. W przykładzie tej instrukcji uchwyt ⌀125 mm zaciska 17 kN na postoju. Przy 3800 obr/min siła odśrodkowa szczęk wynosi 4,4 kN, więc zostaje 12,6 kN.
+
+**Uchwyt tulejkowy.** Tuleja ściska wałek na całym obwodzie. Według ATS Workholding siła odśrodkowa nie ma w nim istotnego wpływu, a powtarzalność wynosi 0,0005″ (ok. 13 µm) albo lepiej. Tuleja zaciska tylko wąski zakres średnic, więc uchwyt tulejkowy pasuje do wałków do ok. 3″ (76 mm) i do pręta z podajnika. Jest dłuższy od uchwytu szczękowego i zabiera część drogi w osi Z.
+
+**Kieł i konik.** Długi wałek ugina się pod siłą skrawania. Według S. Askariego (DMG MORI) podparcie może być potrzebne, gdy stosunek L/D przekracza 2,5. Kennametal podaje regułę 3–5:1 dla toczenia wzdłużnego bez podparcia. Kieł konika wchodzi w nakiełek na czole wałka. Kieł obrotowy obraca się razem z przedmiotem i pozwala na większe obroty. Sandvik Coromant zaleca podparcie konikiem albo przeciwwrzecionem, jeśli maszyna je ma.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Instrukcja SCHUNK liczy siłę zacisku według VDI 3106:
+
+<Wzor f="F_{sp} = S_z \cdot F_{spz} \\ F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2 \\ F_{sp0} = S_{sp} \cdot (F_{sp} \pm F_c)" legend="F_{sp} — siła zacisku potrzebna podczas obróbki [N]; F_{spz} — siła skrawania [N]; S_z — współczynnik bezpieczeństwa siły skrawania, ≥ 1,5; F_c — siła odśrodkowa wszystkich szczęk [N]; \sum M_c — suma momentów odśrodkowych szczęk, masa razy promień środka ciężkości [kg·m]; n — obroty [obr/min]; F_{sp0} — siła zacisku na postoju [N]; S_{sp} — współczynnik bezpieczeństwa siły zacisku, ≥ 1,5; ± — plus przy zacisku z zewnątrz, minus od wewnątrz" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Siła zacisku na postoju" />
+
+Przykład z instrukcji SCHUNK: siła skrawania 3000 N, suma momentów odśrodkowych 2,668 kg·m, obroty 1200 obr/min, zacisk z zewnątrz.
+
+<Wzor f="F_{sp} = 1,5 \cdot 3000 = 4500\ \text{N} \\ F_c = 2,668 \cdot \left(\frac{3,14 \cdot 1200}{30}\right)^2 \approx 42\,131\ \text{N} \\ F_{sp0} = 1,5 \cdot (4500 + 42\,131) \approx 69\,947\ \text{N}" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Siła zacisku na postoju" kind="obliczenie" />
+
+Przy tych obrotach siła odśrodkowa jest prawie dziesięć razy większa od potrzebnej siły zacisku. Siła na postoju nie może przekroczyć wartości wybitej na uchwycie (SCHUNK).
+
+<WzorSuwaki f="F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2" wynik="F_c" jednostka="N" oblicz="m * (pi * n / 30)^2" zmienne="m: \sum M_c [kg·m] 0,1–5 co 0,1 = 2,7; n: n [obr/min] 100–4000 co 100 = 1200" cyfry="0" caption="Siła odśrodkowa szczęk: przelicz sam" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Na tokarce Fanuc obroty przy stałej prędkości skrawania ogranicza G50 S. Opisuje to karta [G50](/kody/g50), a stałą prędkość skrawania — karta [G96 i G97](/kody/g96-g97). Granica w G50 nie może przekroczyć obrotów dopuszczalnych dla uchwytu i zamocowania.
+
+Konikiem steruje się kodami M, które ustala producent maszyny. W tokarkach Haas M21 dosuwa konik, a M22 go cofa. Haas ostrzega, żeby nie używać M21, gdy konik ustawiono ręcznie. Konik najpierw odjedzie, a potem wróci do przedmiotu, który może wtedy wypaść. Na innej maszynie kody i docisk konika podaje jej dokumentacja.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Siła zacisku maleje z obrotami.** Zacisk sprawdzony ręką na postoju nie mówi, ile zostanie przy dużych obrotach. Liczy się go według danych producenta uchwytu.
+* **Duże szczęki nakładane.** Większa masa i większy promień środka ciężkości zwiększają moment odśrodkowy, więc siła odśrodkowa rośnie.
+* **Szczęki twarde przy przemocowaniu.** Po przełożeniu przedmiotu oś nie wraca w to samo miejsce. Do dokładnych współosiowości stosuje się szczęki miękkie albo tulejki.
+* **Długi wałek bez podparcia.** Powyżej L/D około 2,5–5 wałek ugina się pod siłą skrawania. Wtedy podpiera się go kłem.
+* **Ręczny konik i program.** Ruch konika z programu i ustawienie ręczne nie mogą się mieszać, jak w ostrzeżeniu Haas dla M21.
