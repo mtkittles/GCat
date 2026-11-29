@@ -1022,6 +1022,97 @@ export const sources: Record<string, Source> = {
     url: "https://www.iscar.com/newarticles.aspx/countryid/5/newarticleid/2358", accessed: "11/2026",
     internal: "Tabela renderowana skryptem; WebFetch widzi tylko menu. Wartości (IB05H 100–300 m/min cięcie ciągłe, f 0,03–0,18, ap 0,05–0,30; IB90 30–120 m/min cięcie mocno przerywane) z wyników wyszukiwarki tej strony.",
   },
+  // Materiały M1b — dobór narzędzia wg grup ISO (Sandvik Coromant)
+  "sandvik-tmax-p": {
+    id: "sandvik-tmax-p", short: "Sandvik Coromant — T-Max P, dobór gatunku i geometrii", author: "Sandvik Coromant",
+    title: "How to use T-Max P — gatunki płytek wg warunków obróbki (dobre, średnie, trudne) i geometrie wg operacji dla grup P, M, K, S, H",
+    url: "https://www.sandvik.coromant.com/en-us/tools/turning-tools/external-turning-tools/t-max-p/how-to-use-t-max-p", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-toczenie-nierdzewne-gatunki": {
+    id: "sandvik-toczenie-nierdzewne-gatunki", short: "Sandvik Coromant — gatunki do toczenia stali nierdzewnej", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for stainless steel (GC2220, GC2025)",
+    url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-stainless-steel", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-toczenie-niezelazne-gatunki": {
+    id: "sandvik-toczenie-niezelazne-gatunki", short: "Sandvik Coromant — gatunki do toczenia metali nieżelaznych", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for non ferrous materials (H10, CD10, CD05)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-non-ferrous-materia", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-toczenie-hrsa-gatunki": {
+    id: "sandvik-toczenie-hrsa-gatunki", short: "Sandvik Coromant — gatunki do toczenia tytanu i HRSA", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for titanium and HRSA (S205, GC1205, GC1210)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-for-titanium-hrsa", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-hrsa-msc": {
+    id: "sandvik-hrsa-msc", short: "Sandvik Coromant — dobór płytki do HRSA (MSC)", author: "Sandvik Coromant",
+    title: "Selecting the Right Turning Insert for HRSA Materials — artykuł Sandvik Coromant w serwisie MSC (2018)",
+    url: "https://mscdirect.com/betterMRO/metalworking/selecting-right-turning-insert-hrsa-materials", accessed: "11/2026",
+    internal: "Artykuł producenta opublikowany u dystrybutora; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-nierdzewne-amtil": {
+    id: "sandvik-nierdzewne-amtil", short: "Sandvik Coromant — toczenie stali nierdzewnej (AMTIL)", author: "Sandvik Coromant",
+    title: "How to optimise stainless steel turning — artykuł Sandvik Coromant w AMTIL",
+    url: "https://amtil.com.au/how-to-optimise-stainless-steel-turning/", accessed: "11/2026",
+    internal: "Artykuł producenta w czasopiśmie branżowym; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-stal": {
+    id: "sandvik-frez-gatunki-stal", short: "Sandvik Coromant — gatunki do frezowania stali", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for steel (GC4330, GC4340, GC1130)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-steel", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-nierdzewne": {
+    id: "sandvik-frez-gatunki-nierdzewne", short: "Sandvik Coromant — gatunki do frezowania stali nierdzewnej", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for stainless steel (GC1040, GC2030, CT530)",
+    url: "https://sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-stainless-steel", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-zeliwo": {
+    id: "sandvik-frez-gatunki-zeliwo", short: "Sandvik Coromant — gatunki do frezowania żeliwa", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for cast iron (GC3330)",
+    url: "https://sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-cast-iron", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-niezelazne": {
+    id: "sandvik-frez-gatunki-niezelazne", short: "Sandvik Coromant — gatunki do frezowania metali nieżelaznych", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for non ferrous materials (CD10)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-non-ferrous-materia", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-hrsa": {
+    id: "sandvik-frez-gatunki-hrsa", short: "Sandvik Coromant — gatunki do frezowania tytanu i HRSA", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for titanium and HRSA (S30T)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-titanium-hrsa", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-frez-gatunki-hartowane": {
+    id: "sandvik-frez-gatunki-hartowane", short: "Sandvik Coromant — gatunki do frezowania stali hartowanej", author: "Sandvik Coromant",
+    title: "Milling inserts and grades for hardened steel (GC1010)",
+    url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-hardened-steel", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-corodrill-860": {
+    id: "sandvik-corodrill-860", short: "Sandvik Coromant — CoroDrill 860, geometrie", author: "Sandvik Coromant",
+    title: "CoroDrill 860 — wiertła pełnowęglikowe, geometrie -PM, -NM, -SM, -GM",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/drilling-tools/solid-carbide-drills/corodrill-860", accessed: "11/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-corodrill-870-dane": {
+    id: "sandvik-corodrill-870-dane", short: "Sandvik Coromant — CoroDrill 870, gatunki wg grup", author: "Sandvik Coromant",
+    title: "Cutting data recommendations CoroDrill 870, metric < 6×D — gatunki i geometrie dla grup P, M, K, N, S (PDF)",
+    url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/b5d45529-dbf3-4d55-942d-6933ede3e23a/cutting-data-recommendations-corodrill-870-metric-lt-6xd.pdf", accessed: "11/2026",
+    internal: "PDF producenta; przypisanie gatunków do grup potwierdzone wynikiem wyszukiwarki (wersje < 6×D i > 6×D).",
+  },
+  "sandvik-cbn-hartowane": {
+    id: "sandvik-cbn-hartowane", short: "Sandvik Coromant — CBN do stali nawęglanej", author: "Sandvik Coromant",
+    title: "Broszura CBN do toczenia wykańczającego stali nawęglanej — gatunki CB7015, CB7025, geometria i przygotowanie krawędzi",
+    url: "https://learn.ztu.edu.ua/mod/resource/view.php?id=222243", accessed: "11/2026",
+    internal: "Kopia broszury producenta na serwerze uczelni; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
   // V3.2d — łamacze wióra
   // V3.4a — proces skrawania: wiór, zużycie ostrza, trwałość
   "sandvik-zuzycie-ostrza": {

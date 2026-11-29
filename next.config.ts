@@ -27,6 +27,11 @@ const ARCHIVE_REDIRECTS: Record<string, string> = {
   "12-uruchomienie": "/nauka/frezowanie"
 };
 
+/* Dział Materiały (paczka M1, 2026-11-29): sześć artykułów grup ISO połączonych w jeden — stare adresy na sekcje. */
+const MATERIALY_REDIRECTS: Record<string, string> = {
+  stale: "p", "stale-nierdzewne": "m", zeliwo: "k", "aluminium-i-metale-niezelazne": "n", "stopy-zaroodporne-i-tytan": "s", "materialy-hartowane": "h",
+};
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
@@ -35,6 +40,7 @@ const nextConfig: NextConfig = {
       { source: "/kody/g03", destination: "/kody/g02", permanent: true },
       // pojedynczy kod z karty zbiorczej (/kody/g81 → /kody/g81-g83); g03 jest wyżej
       ...Object.entries(codeRedirects(CODE_CARDS)).filter(([from]) => from !== "g03").map(([from, to]) => ({ source: `/kody/${from}`, destination: `/kody/${to}`, permanent: true })),
+      ...Object.entries(MATERIALY_REDIRECTS).map(([from, g]) => ({ source: `/technologia/materialy/${from}`, destination: `/technologia/materialy/materialy-obrabiane#grupa-${g}`, permanent: true })),
       ...Object.entries(PROGRAM_REDIRECTS).map(([from, to]) => ({ source: `/programy/${from}`, destination: `/programy/${to}`, permanent: true })),
     ];
   },

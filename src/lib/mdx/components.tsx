@@ -16,6 +16,9 @@ import SimClient from "@/components/simulator/SimClient";
 import SortTable from "@/components/ui/SortTable";
 import Term from "@/components/ui/Term";
 import { simHref, type SimLink } from "@/lib/simLink";
+import WyborMaterialu, { type ZrodloSkrot } from "@/components/materialy/WyborMaterialu";
+import { GRUPY, zrodlaGrupy } from "@/lib/materialy";
+import { sources } from "@/content/nauka/sources";
 
 /*
   Komponenty dostępne w treści MDX (karty kodów). Każdy renderuje ten sam HTML co odpowiadający mu blok
@@ -105,8 +108,15 @@ export function WzorSuwaki(p: WzorSuwakiProps) {
   return <WzorSuwakiView {...p} />;
 }
 
-/** <Widget id="rij|arc|jog" /> (blok `widget`). */
-export function Widget({ id }: { id: "rij" | "arc" | "jog" }) {
+/** Skróty i adresy źródeł kart materiałów — liczone na serwerze, żeby rejestr źródeł nie trafiał do klienta. */
+function zrodlaMaterialow(): Record<string, ZrodloSkrot> {
+  const ids = new Set(GRUPY.flatMap(zrodlaGrupy));
+  return Object.fromEntries([...ids].map((id) => [id, { short: sources[id]?.short ?? id, url: sources[id]?.url }]));
+}
+
+/** <Widget id="rij|arc|jog|materialy" /> (blok `widget`). `materialy` — wybór materiału obrabianego (dział Materiały, M1). */
+export function Widget({ id }: { id: "rij" | "arc" | "jog" | "materialy" }) {
+  if (id === "materialy") return <WyborMaterialu zrodla={zrodlaMaterialow()} />;
   return id === "jog" ? <JogDemo /> : <div id="kalkulator-zamiany-r-i-j">{id === "arc" ? <ArcCalc /> : <RijCalc />}</div>;
 }
 

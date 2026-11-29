@@ -120,7 +120,7 @@ function WidgetView({ node, selected }: V) {
   return (
     <NodeViewWrapper className={`ed-atom ed-widget${selected ? " is-sel" : ""}`} data-drag-handle>
       <Tag>{WIDGET_LABEL[id as keyof typeof WIDGET_LABEL] ?? id}</Tag>
-      <div contentEditable={false}>{id === "rij" || id === "arc" || id === "jog" ? <Widget id={id} /> : <Empty>Nieznane narzędzie „{id}”</Empty>}</div>
+      <div contentEditable={false}>{id === "rij" || id === "arc" || id === "jog" || id === "materialy" ? <Widget id={id} /> : <Empty>Nieznane narzędzie „{id}”</Empty>}</div>
     </NodeViewWrapper>
   );
 }
