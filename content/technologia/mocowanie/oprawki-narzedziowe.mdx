@@ -1,0 +1,119 @@
+---
+title: Oprawki do narzędzi z chwytem walcowym
+slug: oprawki-narzedziowe
+dzial: mocowanie
+typ: temat
+order: 10
+short: >-
+  Jak oprawka tulejkowa ER, Weldon, hydrauliczna i termokurczliwa trzyma chwyt
+  narzędzia i którą wybrać do wiercenia, frezowania zgrubnego i wykańczania.
+obrobka:
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 15488
+  - DIN 1835
+  - DIN 6535
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-wybor-oprawki
+    where: >-
+      tabela: pewność trzymania i przenoszenie momentu — hydrauliczna i
+      termokurczliwa bardzo dobre, mechaniczna dobre, ER dopuszczalne, Weldon
+      bardzo dobre; termokurczliwa — dobry dostęp, małe bicie, średnia do dużej
+      siła zacisku, do produkcji z ustawialnią narzędzi; ER (DIN 6499) — bicie i
+      siła zacisku gorsze niż w hydraulicznej i termokurczliwej, ekonomiczna
+      oprawka do wiercenia i lekkiego frezowania; Weldon — płaszczyzny chwytu
+      przenoszą moment i nie pozwalają wysunąć narzędzia
+  - id: sandvik-corochuck-930
+    where: >-
+      oprawka hydrauliczna zaciskana kluczem dynamometrycznym, bicie poniżej 4
+      µm przy 2,5 × DC
+  - id: seco-oprawki
+    where: >-
+      Weldon — sztywna, duży moment, do frezowania zgrubnego, bez dokładnej
+      współosiowości, z natury niewyważona; ER — do lekkiego frezowania i
+      wiercenia, precyzyjne poniżej 5 µm na końcu narzędzia; hydrauliczna —
+      smukła, małe bicie, rozwiercanie, wiercenie i lekkie frezowanie przy
+      dużych obrotach, wrażliwa na duże siły promieniowe, sprawdzać ciśnienie
+      oleju; termokurczliwa — duża siła zacisku, 3 µm przy 3 × D, dobre
+      wyważenie, dostęp do wąskich miejsc, nagrzewnica, osobna oprawka na każdą
+      średnicę; mechaniczna — rzędy igiełek, duża siła zacisku, bicie większe
+      niż w tulejkowych, większy korpus; wyważenie G2,5 przy 25 000 obr/min
+  - id: regofix-tulejki-er
+    where: >-
+      DIN 6499-B / ISO 15488, zakres zacisku 1 mm, bicie tulejki standardowej 10
+      µm; nie zaciskać chwytu większego od zakresu (⌀12,2 mm w tulejce 12–11
+      mm), chwyt wsunięty co najmniej na 2/3 długości tulejki
+  - id: kennametal-tulejki-er
+    where: zakres zacisku ER8 i ER11 0,5 mm, ER16–ER40 1 mm
+  - id: schunk-weldon
+    where: >-
+      chwyt walcowy z boczną płaszczyzną wg DIN 1835 B i DIN 6535 HB, śruba
+      zaciskowa nie pozwala narzędziu obrócić się ani wysunąć
+  - id: iscar-termo
+    where: >-
+      chwyt h6; zakres węglik 3–32 mm, HSS i stal 6–32 mm; rozszerzanie ok. 5–12
+      s, chłodzenie ok. 30–90 s
+  - id: sandvik-frez-problemy
+    where: "bicie narzędzia: zmniejszyć poniżej 0,02 mm, sprawdzić uchwyt i tulejkę"
+powiazane:
+  kody:
+    - g43-g49
+    - m06
+  lekcje:
+    - F4.1
+  hasla:
+    - bicie-narzędzia
+    - wysięg-narzędzia
+    - korekcja-długości
+  artykuly:
+    - mocowanie/zlacza-wrzeciona
+    - mocowanie/bicie-i-wysieg
+    - narzedzia/frez-trzpieniowy-walcowy
+  kalkulator: false
+---
+Oprawka łączy narzędzie z wrzecionem. Od strony maszyny ma stożek pasujący do wrzeciona, opisany w artykule [Złącza oprawki z wrzecionem](/technologia/mocowanie/zlacza-wrzeciona). Od strony narzędzia ma gniazdo na chwyt walcowy. Od sposobu zacisku zależy bicie ostrzy, pewność trzymania narzędzia i dostęp do detalu.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-oprawki-przekroj" />
+
+**Tulejkowa ER.** Tulejka ma nacięcia i ściska chwyt, gdy nakrętka wciska ją w stożek korpusu. Tulejki ER (DIN 6499, ISO 15488) zaciskają chwyt w zakresie 1 mm, na przykład 11–12 mm; w ER8 i ER11 zakres wynosi 0,5 mm (REGO-FIX, Kennametal). Według Sandvik Coromant bicie i siła zacisku są gorsze niż w oprawce hydraulicznej i termokurczliwej. Jeden korpus z kompletem tulejek obsługuje za to wiele średnic, dlatego ER to ekonomiczna oprawka do wiercenia i lekkiego frezowania. Seco Tools podaje dla precyzyjnych oprawek ER bicie poniżej 5 µm na końcu narzędzia, a REGO-FIX dla swojej tulejki standardowej 10 µm.
+
+**Weldon.** Chwyt ma boczną płaszczyznę (DIN 1835 B, DIN 6535 HB), na którą naciska śruba. Według SCHUNK śruba nie pozwala narzędziu obrócić się ani wysunąć, a Sandvik Coromant ocenia pewność trzymania i przenoszenie momentu wysoko. Seco Tools zwraca uwagę na wady: chwyt nie leży dokładnie w osi, a oprawka jest z natury niewyważona i nie nadaje się do dużych obrotów. Typowe zastosowanie to frezowanie zgrubne.
+
+**Hydrauliczna.** Kluczem wkręca się śrubę, która podnosi ciśnienie oleju w komorze. Cienka ścianka tulei ugina się i ściska chwyt równo na obwodzie. Sandvik Coromant podaje dla oprawki CoroChuck 930 bicie poniżej 4 µm, mierzone w odległości 2,5 średnicy narzędzia. Seco Tools opisuje oprawki hydrauliczne jako smukłe, z małym biciem, do rozwiercania, wiercenia i lekkiego frezowania przy dużych obrotach.
+
+**Termokurczliwa.** Otwór oprawki jest nieco mniejszy od chwytu. Nagrzewnica rozszerza go, narzędzie wsuwa się, a stygnąca oprawka zaciska chwyt wciskiem. Chwyt musi mieć tolerancję h6 (ISCAR). Seco Tools podaje bicie 3 µm przy 3 × D, dużą siłę zacisku i dobre wyważenie, a smukła końcówka daje dostęp do wąskich miejsc. Wymiana trwa dłużej: dla nagrzewnicy ISCAR rozszerzanie zajmuje 5–12 s, a chłodzenie 30–90 s. Każda średnica chwytu wymaga osobnej oprawki. Według Sandvik Coromant oprawka termokurczliwa pasuje do produkcji z ustawialnią narzędzi.
+
+**Mechaniczna (power chuck).** Seco Tools opisuje ją jako oprawkę z rzędami igiełek pod tuleją. Daje dużą siłę zacisku i sztywność do ciężkiego frezowania, ale bicie bywa większe niż w oprawce tulejkowej, a korpus jest większy.
+
+<Table caption="Oprawki według Sandvik Coromant (pewność trzymania) i Seco Tools (bicie, zastosowanie)" sort="true">
+  | Oprawka        | Pewność trzymania i moment | Bicie                                | Zastosowanie                               |
+  | -------------- | -------------------------- | ------------------------------------ | ------------------------------------------ |
+  | Hydrauliczna   | wysoka                     | \< 4 µm przy 2,5 × D (CoroChuck 930) | rozwiercanie, wiercenie, lekkie frezowanie |
+  | Termokurczliwa | wysoka                     | 3 µm przy 3 × D                      | wykańczanie, wąskie miejsca, produkcja     |
+  | Mechaniczna    | dobra                      | większe niż w tulejkowej             | ciężkie frezowanie                         |
+  | Tulejkowa ER   | dopuszczalna               | \< 5 µm (precyzyjna)                 | wiercenie, lekkie frezowanie               |
+  | Weldon         | wysoka                     | większe, oprawka niewyważona         | frezowanie zgrubne                         |
+</Table>
+
+## Dobór oprawki \{#dobór-oprawki}
+
+* **Wiercenie i różne średnice w małej serii:** tulejkowa ER, jeden korpus i komplet tulejek.
+* **Rozwiercanie i wykańczanie:** hydrauliczna albo termokurczliwa, bo dają małe bicie.
+* **Frezowanie zgrubne z dużym obciążeniem:** Weldon albo mechaniczna, przy umiarkowanych obrotach.
+* **Duże obroty:** oprawka wyważona. Seco Tools podaje dla dobrej oprawki wyważenie G2,5 przy 25 000 obr/min.
+* **Wysięg:** możliwie krótki. Ugięcie narzędzia opisuje artykuł [Bicie i wysięg](/technologia/mocowanie/bicie-i-wysieg).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Chwyt spoza zakresu tulejki.** REGO-FIX: chwytu ⌀12,2 mm nie zaciska się w tulejce 11–12 mm, tylko w następnej. Chwyt wsuwa się co najmniej na 2/3 długości tulejki.
+* **Bicie ponad normę.** Sandvik Coromant zaleca przy frezowaniu bicie poniżej 0,02 mm. Przy większym sprawdza się oprawkę i tulejkę.
+* **Oprawka hydrauliczna przy dużej sile promieniowej.** Seco Tools pisze, że jest na nią wrażliwa, i zaleca regularne sprawdzanie ciśnienia oleju.
+* **Weldon przy wykańczaniu.** Większe bicie i niewyważenie pogarszają powierzchnię i ograniczają obroty.
+* **Nowa oprawka to nowa długość.** Po przezbrojeniu narzędzia długość trzeba zmierzyć ponownie i wpisać do korektora H (G43). Opisuje to lekcja F4.1.

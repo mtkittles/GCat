@@ -1,0 +1,111 @@
+---
+title: Bicie i wysięg narzędzia
+slug: bicie-i-wysieg
+dzial: mocowanie
+typ: temat
+order: 30
+short: >-
+  Jak bicie rozkłada pracę na ostrza i skraca trwałość oraz jak wysięg i
+  średnica narzędzia zmieniają jego ugięcie pod siłą skrawania.
+obrobka:
+  - frezowanie
+  - wiercenie
+  - toczenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: bigdaishowa-bicie
+    where: >-
+      przy biciu jedno ostrze pracuje więcej, pozostałe mniej — frez
+      sześcioostrzowy pracuje jak trzyostrzowy; węglik bardziej wrażliwy niż
+      HSS; zasada: 0,0001″ bicia zmienia trwałość o ok. 10%; przy narzędziach
+      3/4″ i większych 0,0005″ może nie szkodzić, mniejsze wymagają mniejszego
+      bicia
+  - id: bigdaishowa-bicie-frezy
+    where: >-
+      frez VHM ⌀10, 4 ostrza: bicie z 0,0006″ do 0,00008″ — droga skrawania
+      dłuższa o ok. 30%
+  - id: sandvik-frez-problemy
+    where: >-
+      bicie: nierówne zużycie naroży, krótka trwałość, zła powierzchnia;
+      zmniejszyć poniżej 0,02 mm, sprawdzić uchwyt i tulejkę
+  - id: sandvik-corochuck-930
+    where: bicie oprawki podane w odległości 2,5 × DC
+  - id: seco-oprawki
+    where: bicie oprawki termokurczliwej podane przy 3 × D
+  - id: mmc-sztywnosc-frez
+    where: >-
+      ugięcie y = W · ℓ³ / (3 · E · I), I = π · D⁴ / 64, D = (0,7–0,8) · D1;
+      ugięcie odwrotnie proporcjonalne do czwartej potęgi średnicy, dwa razy
+      większa średnica — 1/16; przykład 25 µm → ok. 1,5 µm
+    loc: rozdz. Cutting edge classification
+  - id: mmc-wysieg-frez
+    where: >-
+      ugięcie proporcjonalne do sześcianu wysięgu, dwa razy dłuższy wysięg — 8
+      razy większe ugięcie, przykład frez HSS 0,2 mm → 1,6 mm; część robocza
+      tylko trochę dłuższa od obrabianej głębokości
+    loc: rozdz. Length of cut
+  - id: sandvik-drgania
+    where: od wysięgu 4 × D skłonność do drgań rośnie; najkrótsze narzędzie
+  - id: sandvik-wytaczaki-wysieg
+    where: >-
+      wytaczak węglikowy ma ok. 2,5 razy większą sztywność statyczną niż stalowy
+      przy tym samym wysięgu; największy wysięg przy toczeniu: stalowy 4 × BD,
+      węglikowy 6 × BD
+powiazane:
+  kody:
+    - g43-g49
+  lekcje:
+    - F5.4
+  hasla:
+    - bicie-narzędzia
+    - wysięg-narzędzia
+  artykuly:
+    - mocowanie/oprawki-narzedziowe
+    - mocowanie/zlacza-wrzeciona
+    - narzedzia/noz-tokarski-wewnetrzny
+  kalkulator: false
+---
+Po zamocowaniu narzędzia dwie wielkości decydują o pracy ostrzy. Bicie mówi, czy wszystkie ostrza krążą po tym samym okręgu. Wysięg decyduje, o ile narzędzie ugnie się pod siłą skrawania. Obie zależą od oprawki i od tego, jak głęboko wsunięto narzędzie.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-bicie-wysieg" />
+
+**Bicie.** Gdy oś narzędzia jest przesunięta o e względem osi wrzeciona, ostrza krążą na promieniach od R − e do R + e. Według BIG DAISHOWA jedno ostrze zbiera wtedy większość materiału, a pozostałe skrawają mniej. Frez sześcioostrzowy pracuje jak trzyostrzowy. Narzędzia z węglika są bardziej wrażliwe na bicie niż narzędzia z HSS. Sandvik Coromant wymienia skutki: nierówne zużycie naroży, krótką trwałość i złą powierzchnię.
+
+**Ile bicia szkodzi.** BIG DAISHOWA podaje zasadę doświadczalną: każde 0,0001″ (ok. 2,5 µm) bicia zmienia trwałość o około 10%. W próbie tego producenta frez z węglika ⌀10 mm o 4 ostrzach po zmniejszeniu bicia z 0,0006″ do 0,00008″ (z ok. 15 do ok. 2 µm) przeszedł drogę dłuższą o około 30%. Sandvik Coromant zaleca przy frezowaniu bicie poniżej 0,02 mm. Producenci oprawek podają bicie razem z miejscem pomiaru: Sandvik Coromant w odległości 2,5 średnicy, Seco Tools przy 3 średnicach narzędzia.
+
+**Wysięg.** Mitsubishi Materials traktuje frez jak pręt utwierdzony w oprawce i obciążony siłą na końcu. Ugięcie rośnie z trzecią potęgą wysięgu i maleje z czwartą potęgą średnicy. Dwa razy dłuższy wysięg daje osiem razy większe ugięcie, a dwa razy większa średnica — szesnaście razy mniejsze. Dlatego część robocza freza powinna być tylko trochę dłuższa od obrabianej głębokości. Sandvik Coromant podaje, że od wysięgu około 4 × D skłonność do drgań wyraźnie rośnie.
+
+**Materiał narzędzia.** Na ugięcie wpływa też moduł Younga E. Według Sandvik Coromant wytaczak z węglika ma około 2,5 razy większą sztywność statyczną niż stalowy przy tym samym wysięgu. Dlatego przy toczeniu wewnętrznym stalowy wytaczak pracuje do wysięgu 4 × BD, a węglikowy do 6 × BD.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="y = \frac{W \cdot l^3}{3 \cdot E \cdot I} \\ I = \frac{\pi \cdot D^4}{64}" legend="y — ugięcie [mm]; W — siła skrawania [N]; l — wysięg [mm]; E — moduł Younga materiału narzędzia [N/mm²]; I — moment bezwładności przekroju [mm⁴]; D — średnica pręta zastępczego, (0,7–0,8) · średnica freza [mm]" caption="Ugięcie pręta utwierdzonego (Mitsubishi Materials); Moment bezwładności przekroju koła" />
+
+Przy tej samej sile i tym samym materiale narzędzia z obu wzorów zostaje stosunek ugięć. Średnicę pręta zastępczego można wtedy zastąpić średnicą freza.
+
+<Wzor f="\frac{y_2}{y_1} = \left(\frac{l_2}{l_1}\right)^3 \cdot \left(\frac{D_{c1}}{D_{c2}}\right)^4" legend="y_1, y_2 — ugięcie w wariancie 1 i 2 [mm]; l_1, l_2 — wysięg [mm]; D_{c1}, D_{c2} — średnica freza [mm]" caption="Stosunek ugięć dwóch wariantów zamocowania" />
+
+Przykłady Mitsubishi Materials: frez HSS ugina się o 0,2 mm, a wysięg rośnie dwa razy. Frez z węglika ugina się o 25 µm, a średnica rośnie dwa razy.
+
+<Wzor f="y_2 = 0,2 \cdot 2^3 = 1,6\ \text{mm} \\ y_2 = 25 \cdot \left(\frac{1}{2}\right)^4 \approx 1,5\ \mu\text{m}" caption="Dwa razy dłuższy wysięg; Dwa razy większa średnica" kind="obliczenie" />
+
+Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z wysięgiem 30 mm trzeba wysunąć do 40 mm. Drugi wariant to frez ⌀12 mm z wysięgiem 40 mm.
+
+<Wzor f="\frac{y_2}{y_1} = \left(\frac{40}{30}\right)^3 \approx 2,37 \\ \frac{y_2}{y_1} = \left(\frac{40}{30}\right)^3 \cdot \left(\frac{10}{12}\right)^4 \approx 1,14" caption="Frez ⌀10 mm wysunięty z 30 do 40 mm; Frez ⌀12 mm z wysięgiem 40 mm" kind="obliczenie" />
+
+Dłuższy wysięg zwiększa ugięcie ponad dwa razy. Większa średnica prawie to kompensuje.
+
+<WzorSuwaki f="\frac{y_2}{y_1} = \left(\frac{l_2}{l_1}\right)^3 \cdot \left(\frac{D_{c1}}{D_{c2}}\right)^4" wynik="y_2/y_1" jednostka="×" oblicz="(l2 / l1)^3 * (d1 / d2)^4" zmienne="l1: l_1 [mm] 10–150 co 5 = 30; l2: l_2 [mm] 10–150 co 5 = 40; d1: D_{c1} [mm] 2–32 co 1 = 10; d2: D_{c2} [mm] 2–32 co 1 = 12" cyfry="2" caption="Stosunek ugięć: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Bicie mierzone w złym miejscu.** Wartość bicia ma sens razem z odległością pomiaru od oprawki. Producenci podają ją dla 2,5 albo 3 średnic narzędzia.
+* **Małe narzędzie, to samo bicie.** BIG DAISHOWA pisze, że bicie nieszkodliwe dla narzędzia 3/4″ może być za duże dla małego.
+* **Wysięg na zapas.** Narzędzie wysunięte dalej, niż wymaga głębokość, ugina się bardziej bez żadnej korzyści. Wysięg dobiera się do kolizji oprawki z detalem, jak w lekcji F5.4.
+* **Wzór daje proporcje.** Siła skrawania i średnica zastępcza są szacunkami, więc wzór dobrze porównuje warianty, ale nie podaje dokładnego ugięcia.
