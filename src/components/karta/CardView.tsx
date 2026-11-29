@@ -144,7 +144,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
     </section>
   );
 
-  const sourcesSec = edit("sources", g.sources?.length ? <SourceList items={g.sources} fold="mobile" /> : (
+  const sourcesSec = edit("sources", g.sources?.length ? <SourceList items={g.sources} /> : (
     <section className="ls-src" aria-labelledby="zrodla">
       <h2 id="zrodla">Źródła</h2>
       <p className="ls-src-note">Do uzupełnienia — tej karty nie sprawdzono jeszcze w dokumentacji producenta sterowania. Opis dotyczy profilu podanego wyżej; na konkretnej maszynie obowiązuje jej dokumentacja.</p>

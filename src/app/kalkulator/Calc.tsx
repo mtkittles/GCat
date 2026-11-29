@@ -415,8 +415,9 @@ export default function Calc() {
             <li><Link href="/nauka/toczenie/t2-3-posuw-na-obrot">T2.3 Posuw na obrót i Rt</Link></li>
           </ul>
         </section>
-        <section className="calc-card calc-src">
-          <h2 className="calc-h">Źródła</h2>
+        <section className="calc-card calc-src ls-src" aria-labelledby="calc-zrodla">
+          <details className="ls-src-more">
+            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">6</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
           <ul>
             <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i Vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
@@ -425,6 +426,7 @@ export default function Calc() {
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
             <li>Rt i otwór pod gwint — źródło do uzupełnienia.</li>
           </ul>
+          </details>
         </section>
       </div>
     </div>
