@@ -20,8 +20,8 @@ export const NOTE_LABEL: Record<NoteKind, string> = { tip: "Wskazówka", warn: "
 export const KOLORY = ["g00", "g01", "g02", "akcent", "blad"] as const;
 export type KolorK = (typeof KOLORY)[number];
 export const KOLOR_LABEL: Record<KolorK, string> = { g00: "G00 — ruch szybki", g01: "G01 — ruch roboczy", g02: "G02/G03 — łuk", akcent: "Akcent", blad: "Błąd / kolizja" };
-export const WIDGETS = ["rij", "arc", "jog"] as const;
-export const WIDGET_LABEL: Record<(typeof WIDGETS)[number], string> = { rij: "Kalkulator R ↔ I, J", arc: "Kalkulator łuku", jog: "Ręczny przesuw osi" };
+export const WIDGETS = ["rij", "arc", "jog", "materialy"] as const;
+export const WIDGET_LABEL: Record<(typeof WIDGETS)[number], string> = { rij: "Kalkulator R ↔ I, J", arc: "Kalkulator łuku", jog: "Ręczny przesuw osi", materialy: "Wybór materiału obrabianego" };
 
 /** Bloki najwyższego poziomu, które pamiętają swoje źródło (oid). */
 export const TOP_TYPES = ["paragraph", "heading", "bulletList", "orderedList", "table", "note", "codeFig", "simFig", "demoFig", "diagram", "rys", "obraz", "widget", "dekoderIso", "wzorSuwaki", "raw"];

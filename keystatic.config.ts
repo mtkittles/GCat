@@ -53,7 +53,7 @@ export const komponenty = {
   Demo: wrapper({ label: "Animacja programu", schema: { mode, title: fields.text({ label: "Tytuł" }), caption: fields.text({ label: "Podpis" }) } }),
   Widget: block({
     label: "Kalkulator / widżet",
-    schema: { id: fields.select({ label: "Widżet", options: [{ label: "zamiana R ↔ I, J", value: "rij" }, { label: "łuk", value: "arc" }, { label: "ręczny przesuw (jog)", value: "jog" }], defaultValue: "rij" }) },
+    schema: { id: fields.select({ label: "Widżet", options: [{ label: "zamiana R ↔ I, J", value: "rij" }, { label: "łuk", value: "arc" }, { label: "ręczny przesuw (jog)", value: "jog" }, { label: "wybór materiału obrabianego", value: "materialy" }], defaultValue: "rij" }) },
   }),
   DekoderISO: block({ label: "Dekoder ISO 1832 (oznaczenie płytki)", schema: { kod: fields.text({ label: "Oznaczenie, np. CNMG 120408" }) } }),
   WzorSuwaki: block({

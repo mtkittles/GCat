@@ -36,7 +36,7 @@ const ENUMS: Record<string, Record<string, string[]>> = {
   Note: { kind: ["tip", "warn", "info"] },
   Sim: { mode: ["mill", "lathe"] },
   Demo: { mode: ["mill", "lathe"] },
-  Widget: { id: ["rij", "arc", "jog"] },
+  Widget: { id: ["rij", "arc", "jog", "materialy"] },
   /** kolor wyróżnienia w tekście — gotowy zestaw jak kolory ruchów (rysownik, symulator) */
   Kolor: { k: ["g00", "g01", "g02", "akcent", "blad"] },
   /** sort="true" — tabela sortowana kliknięciem w nagłówek (porównania w Technologii) */

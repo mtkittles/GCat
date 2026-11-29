@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
@@ -158,6 +158,11 @@ export default function Calc() {
   const [toolMatId, setToolMatId] = useState("carbide");
   const mat = MATERIALS.find((m) => m.id === matId)!;
   const tm = TOOL_MATERIAL.find((t) => t.id === toolMatId)!;
+  // ?mat=<id> — materiał ustawiony z karty materiału (Technologia → Materiały obrabiane)
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("mat");
+    if (id && MATERIALS.some((m) => m.id === id)) setMatId(id); // eslint-disable-line react-hooks/set-state-in-effect -- jednorazowo z adresu
+  }, []);
 
   // frezowanie
   const [d, setD] = useState(10);
@@ -424,7 +429,7 @@ export default function Calc() {
             <li>Wydajność Q i moc netto przy frezowaniu i toczeniu — Sandvik Coromant, <i>Milling formulas and definitions</i> oraz <i>Turning formulas and definitions</i> (sandvik.coromant.com, dostęp 2026-11-14). Wiercenie liczone tym samym modelem P = Q · kc, gdzie Q to pole przekroju otworu razy posuw minutowy.</li>
             <li>kc1 i mc materiałów — ISCAR, <i>Material groups according to DIN / ISO 513 and VDI 3323</i> (tabela grup 1–41); kc = kc1 · hm^(−mc) — Sandvik Coromant, <i>Metalcutting Technical Guide</i>, część D, s. D 23. Średnia grubość wióra przy frezowaniu — Tungaloy, <i>Slot Mills as a Machining Option</i>, rozdz. 6; przy toczeniu i wierceniu — Sandvik Coromant.</li>
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
-            <li>Vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Na start środek zakresu (zalecenie ISCAR dla wierteł IC908, przyjęte też dla frezowania i toczenia). Opis: <Link href="/technologia/materialy/stale">Stale</Link>, <Link href="/technologia/materialy/stale-nierdzewne">Stale nierdzewne</Link>, <Link href="/technologia/materialy/zeliwo">Żeliwo</Link>, <Link href="/technologia/materialy/aluminium-i-metale-niezelazne">Aluminium i metale nieżelazne</Link>, <Link href="/technologia/materialy/stopy-zaroodporne-i-tytan">Stopy żaroodporne i tytan</Link>, <Link href="/technologia/materialy/materialy-hartowane">Materiały hartowane</Link>. Źródło do uzupełnienia: wiercenie mosiądzu, miedzi i Inconelu.</li>
+            <li>Vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Na start środek zakresu (zalecenie ISCAR dla wierteł IC908, przyjęte też dla frezowania i toczenia). Opis i karty materiałów: <Link href="/technologia/materialy/materialy-obrabiane">Materiały obrabiane</Link>. Źródło do uzupełnienia: wiercenie mosiądzu, miedzi i Inconelu.</li>
             <li>Rt i otwór pod gwint — źródło do uzupełnienia.</li>
           </ul>
           </details>

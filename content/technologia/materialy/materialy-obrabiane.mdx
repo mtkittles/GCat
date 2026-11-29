@@ -1,0 +1,154 @@
+---
+title: Materiały obrabiane — grupy ISO, Vc na start i profil skrawania
+slug: materialy-obrabiane
+dzial: materialy
+typ: temat
+order: 20
+short: >-
+  Szesnaście materiałów od stali po stal hartowaną: wybierz materiał, zobacz Vc
+  na start dla frezowania, toczenia i wiercenia, kc1 i profil skrawania grupy.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy:
+  - ISO 513
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-materialy-obrabiane
+    where: >-
+      opisy grup P, M, K, N, S, H: zakres materiałów, wiór, narost, ścieranie,
+      ciepło; stal powyżej około 48 HRC i żeliwo zabielone 400–600 HB w grupie H
+  - id: sandvik-toczenie-materialy
+    where: >-
+      stal niskowęglowa — trudne łamanie wióra i narost; stal nierdzewna
+      ferrytyczna i martenzytyczna P5, austenityczna M1 i M2
+  - id: mmc-grupy-materialow
+    where: >-
+      wiór i zużycie w grupach P, M, K, N, S, H; umacnianie, karb, ciepło w
+      ostrzu, sztywność przy materiałach twardych; wióry magnezu
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 i mc dla grup 1–41 według VDI 3323; kc1 stali niestopowej 1350–1900,
+      nierdzewnej 1875–2150, żeliwa 1150–1420, aluminium 700–800, stopów
+      żaroodpornych 2600–3300, tytanu 1700–2110, materiałów hartowanych
+      4500–4700 N/mm²
+  - id: iscar-vc-frezowanie
+    where: Vc frezowania grup 1–20 i 31–41 (P, M, K, S, H)
+  - id: iscar-vc-frezy-vhm
+    where: Vc frezów pełnowęglikowych dla grup 21–28 (N)
+    loc: s. 86
+  - id: iscar-ic8250
+    where: Vc toczenia stali, grupy 1–13
+  - id: iscar-ic6025
+    where: >-
+      Vc toczenia grupy 14 dla pięciu gatunków: IC807 100–200, IC808 90–200,
+      IC3028 50–120, IC6015 140–250, IC6025 120–180 m/min
+  - id: iscar-ic5010
+    where: Vc toczenia żeliwa, grupy 15–20
+  - id: iscar-ic20
+    where: Vc toczenia aluminium i stopów miedzi, grupy 21–28
+  - id: iscar-pcd-toczenie
+    where: Vc toczenia PCD, grupy 21–28
+    loc: s. 33
+  - id: iscar-ic806
+    where: Vc toczenia stopów żaroodpornych, tytanu i stali hartowanej, grupy 31–39
+  - id: iscar-ic908-wiertla
+    where: >-
+      Vc wierteł pełnowęglikowych IC908 ⌀3–20; na start środek zakresu, potem
+      korekta według zużycia; przy chłodziwie zewnętrznym Vc mniejsze o 10%;
+      stal austenityczna — chłodziwo przez narzędzie
+    loc: s. 431
+  - id: iscar-world-zeliwo
+    where: >-
+      skrawalność rodzajów żeliwa względem szarego perlitycznego; szok termiczny
+      przy chłodzeniu na mokro
+    loc: s. 18–19
+  - id: iscar-twarde-materialy
+    where: węglik do 45 HRC, ceramika 45–60 HRC, PCBN 55–70 HRC
+  - id: iscar-cbn-hartowane
+    where: >-
+      stal 50–65 HRC: IB05H cięcie ciągłe 100–300 m/min; IB90 cięcie mocno
+      przerywane 30–120 m/min
+  - id: sandvik-precyzyjne-chlodziwo
+    where: >-
+      chłodziwo 100–1000 bar w narzędziach do materiałów trudnoobrabialnych;
+      trwałość często dłuższa o 50%
+  - id: bigdaishowa-pcd
+    where: PCD nie nadaje się do stali i żeliwa — węgiel reaguje z żelazem
+    loc: s. 32
+powiazane:
+  kody:
+    - g96-g97
+  lekcje: []
+  hasla:
+    - vc-prędkość-skrawania
+    - kc-właściwy-opór-skrawania
+    - wiór
+  artykuly:
+    - materialy/materialy-narzedziowe
+    - plytki-iso/grupy-materialowe-iso-513
+    - obliczenia/predkosc-skrawania
+    - plytki-iso/gatunki-i-powloki
+    - proces/zuzycie-ostrza
+    - proces/chlodzenie
+  kalkulator: true
+---
+Wybierz materiał z listy, żeby zobaczyć prędkość skrawania na start dla frezowania, toczenia i wiercenia, kc1 oraz profil skrawania jego grupy. Każda liczba ma źródło. Przycisk na karcie otwiera kalkulator z tym materiałem.
+
+<Widget id="materialy" />
+
+## Teoria \{#teoria}
+
+**Grupy ISO 513.** Norma dzieli materiały obrabiane na sześć grup. Są to P (stal), M (stal nierdzewna), K (żeliwo), N (metale nieżelazne), S (stopy żaroodporne i tytan) i H (materiały hartowane). Na liście każda grupa ma kolorowy znacznik przy literze. Więcej o samej normie w artykule [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
+
+**Grupy ISCAR.** Tabele ISCAR dzielą materiały dokładniej, na grupy 1–41 według VDI 3323. O grupie decydują skład, stan (wyżarzony, ulepszony, utwardzony) i twardość. Numer grupy stoi na karcie przy twardości.
+
+**Jak czytać kartę.** Zakres Vc pochodzi z tabeli jednego narzędzia, opisanego pod paskiem. ISCAR zaleca zacząć od środka zakresu i poprawiać Vc według zużycia ostrza; to zalecenie dotyczy wierteł IC908, karta stosuje je też do frezowania i toczenia. Obroty z Vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
+
+## P: stal \{#grupa-p}
+
+Grupa P obejmuje stal od niestopowej do wysokostopowej, staliwo oraz stal nierdzewną ferrytyczną i martenzytyczną (Sandvik Coromant). Stal daje wiór ciągły. Stal poniżej 0,25% C źle łamie wiór i tworzy narost, a średnio- i wysokowęglowa zużywa ostrze głównie kraterowo (Mitsubishi Materials). W tabelach ISCAR stal ulepszana i wysokostopowa ma większe kc1 i niższe Vc niż stal niestopowa wyżarzona.
+
+<Diagram id="tech-vc-stale" />
+
+## M: stal nierdzewna \{#grupa-m}
+
+Grupa M to stal z co najmniej 12% chromu: austenityczna i duplex (Sandvik Coromant). Stal nierdzewna ferrytyczna i martenzytyczna należy do grupy P, a w tabelach ISCAR do grup 12–13. Materiał umacnia się pod ostrzem, słabo przewodzi ciepło i wyszczerbia krawędź w kształcie karbu, który zostawia zadzior (Mitsubishi Materials). Zakres Vc mocno zależy od gatunku płytki.
+
+<Diagram id="tech-vc-nierdzewne" />
+
+## K: żeliwo \{#grupa-k}
+
+Żeliwo daje wiór łamliwy, a grafit tłumi drgania; żeliwo sferoidalne daje wiór ciągły (Mitsubishi Materials). Węglik krzemu w żeliwie ściera ostrze (Sandvik Coromant). ISCAR porównuje skrawalność rodzajów żeliwa z żeliwem szarym perlitycznym i wiąże chłodzenie na mokro z szokiem termicznym, który skraca trwałość ostrza.
+
+<Diagram id="tech-zeliwo-skrawalnosc" />
+
+## N: metale nieżelazne \{#grupa-n}
+
+Grupa N to aluminium, miedź i mosiądz. Ostre krawędzie pozwalają na duże Vc i długą trwałość; aluminium z około 13% krzemu silnie ściera ostrze (Sandvik Coromant). Aluminium jest miękkie i tworzy narost (Mitsubishi Materials). Ostrze PCD ma zakresy Vc przesunięte ku większym prędkościom niż węglik, ale nie nadaje się do stali i żeliwa (BIG DAISHOWA).
+
+<Diagram id="tech-vc-niezelazne" />
+
+## S: stopy żaroodporne i tytan \{#grupa-s}
+
+Grupa S obejmuje stopy na bazie żelaza, niklu i kobaltu oraz tytan. Stopy są lepkie, tworzą narost i umacniają się podczas skrawania (Sandvik Coromant), a ciepło zostaje w ostrzu (Mitsubishi Materials). Sandvik Coromant stosuje w narzędziach do tych materiałów chłodziwo pod ciśnieniem 100–1000 bar; trwałość rośnie wtedy często o 50%. Stan materiału zmienia zakres: utwardzony stop niklu ma w tabeli IC806 30–40 m/min, a wyżarzony 50–80 m/min.
+
+<Diagram id="tech-vc-zaroodporne" />
+
+## H: materiały hartowane \{#grupa-h}
+
+Grupa H to stal o twardości 45–65 HRC i żeliwo zabielone 400–600 HB (Sandvik Coromant). Właściwa siła skrawania kc1 wynosi 4500–4700 N/mm², ponad trzy razy więcej niż w stali konstrukcyjnej (ISCAR). Według przewodnika ISCAR węglik pracuje do 45 HRC, ceramika w zakresie 45–60 HRC, a PCBN 55–70 HRC. Dla płytki CBN IB05H ISCAR podaje 100–300 m/min przy cięciu ciągłym i 30–120 m/min dla IB90 przy cięciu mocno przerywanym.
+
+<Diagram id="tech-twardosc-ostrza" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Tabela dotyczy narzędzia.** Ten sam materiał ma u innego producenta albo dla innej płytki inny zakres. Strony płytek do rowków podają dla tych samych gatunków węższe zakresy niż płytki tokarskie.
+* **Środek zakresu to start.** ISCAR każe poprawiać Vc według zużycia ostrza; formy zużycia opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+* **Chłodziwo przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
+* **Limit obrotów.** Vc aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i narzędzia.
+* **Braki w źródłach.** Tabela wierteł IC908 nie podaje Vc dla stopów miedzi i stopów żaroodpornych; karta pokazuje wtedy „brak danych w źródle”.
