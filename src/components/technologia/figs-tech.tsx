@@ -6,6 +6,7 @@ import { otworyFigs } from "./figs-otwory";
 import { nozeFigs } from "./figs-noze";
 import { plytkiFigs } from "./figs-plytki";
 import { oprawkiFigs } from "./figs-oprawki";
+import { obliczeniaFigs } from "./figs-obliczenia";
 
 /*
   Rysunki działu Technologia (V3.0) — ten sam styl co reszta serwisu (fig.tsx): szerokość 360, tekst 11 px,
@@ -107,4 +108,5 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...nozeFigs,
   ...plytkiFigs,
   ...oprawkiFigs,
+  ...obliczeniaFigs,
 };

@@ -52,6 +52,10 @@ describe("wyrażenia (lib/wyrazenie)", () => {
     expect(formatuj(6.0)).toBe("6");
     expect(formatuj(4777.07, 0)).toBe("4777");
     expect(formatuj(31847.1, 0)).toBe("31 847");
+    expect(formatuj(960, 0)).toBe("960"); // zera liczby całkowitej zostają
+    expect(formatuj(1000, 0)).toBe("1000");
+    expect(formatuj(100, 2)).toBe("100");
+    expect(formatuj(20.5, 2)).toBe("20,5");
     expect(formatuj(-0.5)).toBe("−0,5");
     expect(formatuj(Infinity)).toBe("—");
   });

@@ -162,7 +162,7 @@ export function parsujZmienne(src: string): Suwak[] {
 /** Liczba w zapisie polskim: przecinek, spacja tysięcy od 10 000, `cyfry` miejsc po przecinku (bez zbędnych zer). */
 export function formatuj(v: number, cyfry = 2): string {
   if (!Number.isFinite(v)) return "—";
-  const s = v.toFixed(cyfry).replace(/\.?0+$/, "");
+  const t = v.toFixed(cyfry), s = t.includes(".") ? t.replace(/\.?0+$/, "") : t;
   const [c, u] = s.split(".");
   const neg = c.startsWith("-"), cc = neg ? c.slice(1) : c;
   const cal = cc.length >= 5 ? cc.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : cc;

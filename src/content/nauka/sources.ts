@@ -159,6 +159,13 @@ export const sources: Record<string, Source> = {
     id: "sandvik-kat-frezowanie", short: "Sandvik Coromant — kąt przystawienia i grubość wióra", author: "Sandvik Coromant",
     title: "Entering angle and chip thickness in milling — kąt przystawienia i grubość wióra przy frezowaniu (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/entering-angle-and-chip-thickness", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Treść potwierdzona wynikami wyszukiwarki z tej strony (11/2026): przy kącie 90° fz = hex; tabela współczynników kąta przystawienia (90° 1,0; 75° 1,0; 65° 1,1; 45° 1,4; 10° 5,8); przy ae/DC poniżej 50% hex mniejsze niż fz; przykład DC 20 mm, ae 2 mm (10%), hex 0,1 mm → fz 0,17 mm; za cienki wiór — najczęstsza przyczyna słabej wydajności.",
+  },
+  "tungaloy-grubosc-wiora": {
+    id: "tungaloy-grubosc-wiora", short: "Tungaloy — grubość wióra przy frezowaniu bokiem", author: "Tungaloy",
+    title: "Slot Mills as a Machining Option — rozdz. 6: grubość wióra (hex, hm, ae/DC) i kalkulator (strona producenta)",
+    url: "https://tungaloy.com/whats-new/slotmill_tips/", accessed: "11/2026",
+    note: "Wzory przybliżone dla frezowania obwodowego przy ae < DC.",
   },
   "sandvik-kc": {
     id: "sandvik-kc", short: "Sandvik Coromant — właściwa siła skrawania", author: "Sandvik Coromant",
@@ -515,6 +522,11 @@ export const sources: Record<string, Source> = {
     title: "Formula for turning — prędkość skrawania, posuw, czas skrawania, teoretyczna chropowatość (informacja techniczna producenta)",
     url: "https://www.mmc-carbide.com/en_jp/technical_information/formula/tec_turning_formula", accessed: "11/2026",
     note: "Chropowatość teoretyczna — wysokość nierówności z geometrii naroża; zmierzona zależy też od drgań, zużycia i materiału.",
+  },
+  "mmc-wzory-frezowanie": {
+    id: "mmc-wzory-frezowanie", short: "Mitsubishi Materials — wzory frezowania", author: "Mitsubishi Materials",
+    title: "Formula for face milling — prędkość skrawania, posuw na ostrze, posuw stołu, czas skrawania (informacja techniczna producenta)",
+    url: "https://www.mmc-carbide.com/us/technical_information/formula/tec_milling_formula", accessed: "11/2026",
   },
   "sandvik-przecinanie": {
     id: "sandvik-przecinanie", short: "Sandvik Coromant — przecinanie", author: "Sandvik Coromant",
