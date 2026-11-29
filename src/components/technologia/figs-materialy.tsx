@@ -138,9 +138,67 @@ export function NonFerrousVc() {
   );
 }
 
+/* ================= stopy żaroodporne i tytan (S): toczenie IC806 ================= */
+export function HeatResistantVc() {
+  const rows: Row[] = [
+    { g: "gr. 31", n: "Fe, wyżarzone", bars: [{ k: "acc", a: 50, b: 80 }] },
+    { g: "gr. 33", n: "Ni/Co, wyżarzone", bars: [{ k: "acc", a: 50, b: 80 }] },
+    { g: "gr. 34", n: "Ni/Co, utwardzone", bars: [{ k: "acc", a: 30, b: 40 }] },
+    { g: "gr. 36", n: "tytan czysty", bars: [{ k: "acc", a: 150, b: 200 }] },
+    { g: "gr. 37", n: "tytan α+β", bars: [{ k: "acc", a: 50, b: 100 }] },
+  ];
+  return (
+    <Fig id="tsr" code="S" title="Toczenie grupy S gatunkiem IC806" h={232}
+      legend={[["acc", "zakres Vc, IC806"]]}
+      caption={<>Zakresy Vc z jednej tabeli ISCAR: utwardzone stopy niklu mają kilka razy niższe Vc niż czysty tytan.</>}>
+      {() => <RangeBars rows={rows} max={250} step={50} dy={30} />}
+    </Fig>
+  );
+}
+
+/* ================= materiały hartowane (H): materiał ostrza a twardość (ISCAR) ================= */
+export function HardnessScale() {
+  const x0 = 118, x1 = 344, lo = 30, hi = 70, sx = (v: number) => x0 + ((x1 - x0) * (v - lo)) / (hi - lo);
+  const rows = [
+    { n: "węglik", a: lo, b: 45, open: true },
+    { n: "ceramika", a: 45, b: 60, open: false },
+    { n: "PCBN", a: 55, b: 70, open: false },
+  ];
+  const y0 = 40, dy = 34, yb = y0 + dy * rows.length - 10;
+  return (
+    <Fig id="thh" code="H" title="Materiał ostrza a twardość według ISCAR" h={190}
+      legend={[["acc", "zakres twardości obrabianego materiału"]]}
+      caption={<>Węglik do 45 HRC, ceramika 45–60 HRC, PCBN 55–70 HRC; zakresy ceramiki i PCBN zachodzą na siebie.</>}>
+      {() => (
+        <g>
+          {[30, 40, 45, 50, 55, 60, 65, 70].map((v) => (
+            <g key={v}>
+              <line x1={sx(v)} y1={y0 - 16} x2={sx(v)} y2={yb} className="p-ext" />
+              <T x={sx(v)} y={yb + 14} anchor="middle" cls="t-sm t-mut">{v}</T>
+            </g>
+          ))}
+          <T x={x1} y={yb + 30} anchor="end" cls="t-sm t-mut">HRC</T>
+          {rows.map((r, i) => {
+            const y = y0 + i * dy;
+            return (
+              <g key={r.n}>
+                <T x={12} y={y + 4} cls="t-b">{r.n}</T>
+                <rect x={sx(r.a)} y={y - 6} width={sx(r.b) - sx(r.a)} height={12} className="holder" />
+                <line x1={sx(r.a) + 1} y1={y} x2={sx(r.b) - 1} y2={y} className="p-acc thick" strokeDasharray={r.open ? "4 3" : undefined} />
+              </g>
+            );
+          })}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const materialyFigs: Record<string, () => ReactNode> = {
   "tech-vc-stale": () => <SteelVc />,
   "tech-vc-nierdzewne": () => <StainlessGrades />,
   "tech-zeliwo-skrawalnosc": () => <CastIronRating />,
   "tech-vc-niezelazne": () => <NonFerrousVc />,
+  "tech-vc-zaroodporne": () => <HeatResistantVc />,
+  "tech-twardosc-ostrza": () => <HardnessScale />,
 };
