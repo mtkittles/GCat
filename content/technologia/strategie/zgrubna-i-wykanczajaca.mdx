@@ -1,0 +1,183 @@
+---
+title: Obróbka zgrubna i wykańczająca
+slug: zgrubna-i-wykanczajaca
+dzial: strategie
+typ: temat
+order: 10
+short: >-
+  Dlaczego obróbkę dzieli się na zgrubną i wykańczającą, ile naddatku zostawić
+  na wykańczanie i jak to zapisać w programie frezarki i tokarki.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-frezowanie-kopiowe
+    where: >-
+      obróbkę dzieli się co najmniej na zgrubną (i wstępnie zgrubną), wstępnie
+      wykańczającą i wykańczającą, czasem dokładną; stały naddatek to podstawa
+      wydajności; płytki okrągłe i frezy z promieniem zgrubnie, frezy kuliste na
+      gotowo
+  - id: seco-naddatek
+    where: >-
+      naddatek na wykańczanie 1–2% średnicy freza wykańczającego, frez ½″ — nie
+      więcej niż 0,005–0,010″; za duży naddatek pogarsza powierzchnię i
+      trwałość; równy naddatek dzięki przejściom resztkowym i wstępnie
+      wykańczającym; narzędzia poniżej ⌀3 mm — średnio 2%
+  - id: fraisa-naddatki
+    where: >-
+      kieszeń: po obróbce zgrubnej 0,25 mm na ścianie i dnie, po wstępnie
+      wykańczającej 0,10 mm; dno wykańcza się przed ścianą
+    loc: s. 5
+  - id: sandvik-jakosc-toczenie
+    where: przy wykańczaniu chropowatość zależy od posuwu i promienia naroża
+powiazane:
+  kody:
+    - g40-g42
+    - g71-g70
+    - g43-g49
+  lekcje:
+    - F4.2
+    - T5.1
+  hasla: []
+  artykuly:
+    - strategie/wejscie-w-material
+    - plytki-iso/ksztalt-i-promien-naroza
+    - plytki-iso/lamacze-wiora
+    - obliczenia/wydajnosc-skrawania
+  kalkulator: true
+---
+Obróbkę detalu dzieli się na etapy o różnych celach. Obróbka zgrubna szybko usuwa większość materiału. Obróbka wykańczająca nadaje wymiar i powierzchnię. Między nimi zostaje naddatek: warstwa, którą zdejmie przejście wykańczające.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-naddatek" />
+
+**Etapy.** Sandvik Coromant dzieli frezowanie kopiowe co najmniej na trzy etapy: zgrubny, wstępnie wykańczający i wykańczający. Czasem dochodzi obróbka dokładna. Do etapu zgrubnego producent stosuje płytki okrągłe i frezy z promieniem, a na gotowo frezy kuliste. Przy obróbce zgrubnej liczy się wydajność, opisana w artykule [Wydajność skrawania](/technologia/obliczenia/wydajnosc-skrawania). Przy wykańczaniu liczy się wymiar i chropowatość. Na tokarce chropowatość po wykańczaniu zależy od posuwu i promienia naroża (Sandvik Coromant). Opisuje to artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+
+**Stały naddatek.** Według Sandvik Coromant równy naddatek jest podstawą wydajnej obróbki. Seco Tools zwraca uwagę, że nierówny naddatek pogarsza wynik wykańczania. Na złożonych powierzchniach Seco Tools dokłada przejście resztkowe i wstępnie wykańczające, żeby naddatek był wszędzie taki sam.
+
+**Ile zostawić.** Seco Tools podaje dla frezów pełnowęglikowych naddatek 1–2% średnicy freza wykańczającego. Dla freza ½″ to nie więcej niż 0,005–0,010″ (ok. 0,13–0,25 mm). Za duży naddatek wydłuża obróbkę, pogarsza powierzchnię i skraca trwałość. Dla frezów poniżej ⌀3 mm Seco Tools zaleca średnio 2%, żeby ostrze miało co skrawać. FRAISA w przykładowej kieszeni zostawia 0,25 mm po obróbce zgrubnej i 0,10 mm po wstępnie wykańczającej. Dno wykańcza przed ścianą.
+
+<Table caption="Etapy obróbki kieszeni w przykładzie FRAISA">
+  | Etap                              | Naddatek na ścianie | Naddatek na dnie |
+  | --------------------------------- | ------------------- | ---------------- |
+  | po obróbce zgrubnej               | 0,25 mm             | 0,25 mm          |
+  | po obróbce wstępnie wykańczającej | 0,10 mm             | 0,10 mm          |
+</Table>
+
+**Toczenie.** Cykl G71 toczy zgrubnie i zostawia naddatek U w osi X i W w osi Z. Cykl G70 wykonuje przejście wykańczające po tym samym konturze. U podaje się w średnicy, jak opisuje karta [G71 i G70](/kody/g71-g70). Do wykańczania stosuje się płytkę z łamaczem wykańczającym, który łamie cienki wiór (artykuł [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora)).
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="a_w \approx (0,01 \ldots 0,02) \cdot D_c" legend="a_w — naddatek na wykańczanie [mm]; D_c — średnica freza wykańczającego [mm]" caption="Naddatek na wykańczanie frezem pełnowęglikowym (Seco Tools)" />
+
+Dla freza ⌀10 mm i górnej granicy 2%. Na tokarce naddatek na stronę to połowa U, bo U jest w średnicy.
+
+<Wzor f="a_w = 0,02 \cdot 10 = 0,2\ \text{mm} \\ a_X = \frac{U}{2} = \frac{0,4}{2} = 0,2\ \text{mm}" caption="Naddatek na wykańczanie frezem ⌀10; Naddatek na stronę z U0.4 w G71" kind="obliczenie" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Na frezarce zgrubny i wykańczający obrys różnią się o naddatek. W programie poniżej frez zgrubny T1 obchodzi obrys powiększony o 0,2 mm na stronę. Frez wykańczający T2 przechodzi po wymiarze 60 × 40 mm. Wartości skrawania przyjęto do rachunku.
+
+<Sim mode="mill" caption="Obrys 60 × 40 × 5 mm: frez zgrubny zostawia 0,2 mm, frez wykańczający idzie po wymiarze.">
+  ```
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  (POLFABRYKAT 70X50X20)
+  T1 M06 (FREZ FI10)
+  G00 G43 H1 Z50.
+  S4777 M03
+  G00 X-10. Y-10.
+  G00 Z5.
+  G01 Z-5. F300
+  G41 D1 X4.8 Y4.8 F955
+  G01 Y45.2
+  G01 X65.2
+  G01 Y4.8
+  G01 X4.8
+  G40 G00 X-10. Y-10.
+  G00 Z50.
+  M05
+  T2 M06 (FREZ FI10)
+  G00 G43 H2 Z50.
+  S6000 M03
+  G00 X-10. Y-10.
+  G00 Z5.
+  G01 Z-5. F300
+  G41 D2 X5. Y5. F600
+  G01 Y45.
+  G01 X65.
+  G01 Y5.
+  G01 X5.
+  G40 G00 X-10. Y-10.
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `T1 M06` wymienia narzędzie na frez zgrubny, a `G00 G43 H1 Z50.` włącza korekcję długości H1.
+2. `G01 Z-5. F300` schodzi na głębokość obok detalu, poza materiałem.
+3. `G41 D1 X4.8 Y4.8 F955` włącza korekcję promienia i dojeżdża do narożnika obrysu powiększonego o 0,2 mm.
+4. `G01 Y45.2`, `G01 X65.2`, `G01 Y4.8` i `G01 X4.8` obchodzą obrys zgrubny zgodnie z ruchem wskazówek zegara. Frez pracuje współbieżnie.
+5. `T2 M06` wymienia narzędzie na frez wykańczający, a `G00 G43 H2 Z50.` włącza jego korekcję długości.
+6. `G41 D2 X5. Y5. F600` dojeżdża do narożnika obrysu na wymiar. Bloki `G01 Y45.`, `G01 X65.`, `G01 Y5.` i `G01 X5.` zbierają naddatek 0,2 mm.
+7. `G40 G00 X-10. Y-10.` wyłącza korekcję i odjeżdża od detalu.
+
+Na tokarce ten sam podział dają cykle G71 i G70. Nóż zgrubny T01 zostawia U0.4 i W0.1, a nóż wykańczający T03 z płytką o mniejszym promieniu naroża toczy kontur na gotowo z korekcją G42.
+
+<Sim mode="lathe" caption="Czop ⌀26 i walec ⌀38: G71 nożem zgrubnym, G70 osobnym nożem wykańczającym.">
+  ```
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ CNMG 120408)
+  (SUROWKA: PRET FI40, WYSIEG 60)
+  G50 S3000
+  G96 S200 M03
+  M08
+  G00 X42. Z2.
+  G71 U2. R0.5
+  G71 P10 Q20 U0.4 W0.1 F0.25
+  N10 G00 X22.
+  G01 X26. Z-2. F0.1
+  Z-25.
+  X36.
+  X38. Z-26.
+  Z-45.
+  N20 X42.
+  G00 X100. Z100.
+  T0303 (NOZ DNMG 110404)
+  G96 S250 M03
+  G42 G00 X42. Z2.
+  G70 P10 Q20
+  G40 G00 X100. Z100.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg przejść tokarki \{#przebieg-przejsc-tokarki}
+
+1. `T0101` wybiera nóż zgrubny z płytką CNMG 120408.
+2. `G71 U2. R0.5` ustala głębokość przejścia 2 mm na stronę i odskok 0,5 mm.
+3. `G71 P10 Q20 U0.4 W0.1 F0.25` toczy zgrubnie kontur z bloków N10–N20 i zostawia 0,4 mm w średnicy oraz 0,1 mm w Z.
+4. `G01 X26. Z-2. F0.1` w opisie konturu ustala posuw wykańczania 0,1 mm/obr. G71 go pomija, a G70 używa.
+5. `T0303` wybiera nóż wykańczający z płytką DNMG 110404, a `G96 S250 M03` podnosi prędkość skrawania.
+6. `G42 G00 X42. Z2.` włącza korekcję promienia ostrza przed przejściem wykańczającym.
+7. `G70 P10 Q20` toczy kontur na gotowo i zbiera naddatek.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Za mały naddatek.** Ostrze wykańczające nie ma czego skrawać. Seco Tools zaleca dla małych frezów średnio 2% średnicy, żeby ostrze miało co skrawać.
+* **Za duży naddatek.** Przejście wykańczające staje się drugim zgrubnym. Seco Tools wskazuje dłuższy czas, gorszą powierzchnię i krótszą trwałość.
+* **Nierówny naddatek w narożach.** Frez zgrubny o dużym promieniu zostawia w narożach więcej materiału. Według Seco Tools wyrównuje to przejście resztkowe.
+* **Ten sam frez do obu etapów.** Ostrze zużyte zgrubnie gorzej wykańcza. Seco Tools zaleca do wykańczania nowy frez, a zużyty frez wykańczający może dalej pracować wstępnie wykańczająco.
