@@ -1,0 +1,90 @@
+---
+title: Zużycie ostrza
+slug: zuzycie-ostrza
+dzial: proces
+typ: temat
+order: 20
+short: >-
+  Formy zużycia i uszkodzeń ostrza, ich przyczyny i środki zaradcze:
+  przyłożenie, krater, narost, karb, odkształcenie, pęknięcia, wykruszenie.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 3685
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-zuzycie-ostrza
+    where: >-
+      zużycie przyłożenia — najczęstsze i pożądane, przewidywalna trwałość;
+      krater osłabia krawędź; narost — zgrzewanie wióra, materiały lepkie, mała
+      prędkość sprzyja; karb — adhezja i umocniona warstwa na linii głębokości,
+      nierdzewne i HRSA; odkształcenie plastyczne — za wysoka temperatura dla
+      gatunku; pęknięcia termiczne — skrawanie przerywane, chłodziwo nasila;
+      wykruszenie — przeciążenie mechaniczne
+  - id: mmc-uszkodzenia-ostrza
+    where: >-
+      zużycie normalne (przyłożenie i natarcie, ścieranie) i nienormalne
+      (nagłe); przyczyny i środki zaradcze: przyłożenie, krater, narost, karb,
+      wykruszenie, pęknięcie, odkształcenie plastyczne, pęknięcia termiczne,
+      łuszczenie
+  - id: ksu-zuzycie-trwalosc
+    where: >-
+      VB — średnia szerokość pasma zużycia przyłożenia; największa głębokość
+      krateru KT w miejscu najwyższej temperatury styku wiór–narzędzie
+  - id: iso3685
+    where: >-
+      kryterium trwałości — ustalona wartość miary zużycia albo wystąpienie
+      zjawiska; miary zużycia i kryteria w załączniku C
+    loc: rozdz. 3.3; zał. C
+powiazane:
+  kody: []
+  lekcje: []
+  hasla:
+    - wiór
+  artykuly:
+    - proces/wior
+    - proces/trwalosc-ostrza
+    - plytki-iso/gatunki-i-powloki
+  kalkulator: false
+---
+Każde ostrze się zużywa. Pytanie brzmi, czy zużywa się powoli i przewidywalnie, czy nagle. Po wyglądzie krawędzi można rozpoznać formę zużycia, jej przyczynę i to, co zmienić: prędkość, posuw, gatunek płytki albo geometrię.
+
+## Teoria \{#teoria}
+
+Mitsubishi Materials dzieli uszkodzenia ostrza na dwie grupy:
+
+* **Zużycie normalne:** ścieranie powierzchni przyłożenia i natarcia przez materiał obrabiany. Postępuje stopniowo.
+* **Zużycie nienormalne:** uszkodzenie, które pojawia się nagle. Narzędzie i parametry dobiera się tak, żeby go uniknąć.
+
+<Diagram id="tech-formy-zuzycia" />
+
+Szerokość pasma zużycia przyłożenia oznacza się VB, a głębokość krateru KT. Według Sandvik Coromant zużycie przyłożenia jest pożądane, bo daje przewidywalną i stabilną trwałość. Pozostałe formy skracają ją w sposób trudny do przewidzenia.
+
+## Formy zużycia \{#formy-zużycia}
+
+<Table caption="Formy zużycia ostrza według Sandvik Coromant i Mitsubishi Materials">
+  | Forma                    | Przyczyna                                               | Co zmienić                                                                      |
+  | ------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+  | zużycie przyłożenia      | ścieranie przez twarde składniki materiału, ciepło      | gatunek odporny na ścieranie, mniejsza Vc; przy małym posuwie większy posuw     |
+  | krater                   | wiór wyrywa cząstki natarcia, wysoka temperatura        | gatunek powlekany, mniejsza Vc i posuw, większy kąt natarcia                    |
+  | narost                   | materiał przywiera do krawędzi, za niska temperatura    | większa Vc, większy kąt natarcia, chłodziwo smarujące, cermetal albo powłoka    |
+  | karb                     | warstwa umocniona albo naskórek odlewu na linii ap      | mniejszy kąt przystawienia, większy promień naroża, płytka okrągła              |
+  | odkształcenie plastyczne | za wysoka temperatura i obciążenie dla gatunku          | twardszy gatunek, mniejsza Vc i posuw, większy promień naroża                   |
+  | pęknięcia termiczne      | szybkie zmiany temperatury, skrawanie przerywane        | gatunek odporny na szok cieplny, nadmuch powietrza albo stałe, obfite chłodziwo |
+  | wykruszenie i pęknięcie  | uderzenia, drgania, przeciążenie krawędzi               | ciągliwszy gatunek, większy promień naroża, mniejszy posuw                      |
+  | łuszczenie               | naprężenia ściskające, np. przy materiałach hartowanych | mniejszy posuw i Vc, mniejszy promień naroża                                    |
+</Table>
+
+Według Sandvik Coromant narost powstaje głównie przy materiałach lepkich: stali niskowęglowej, stali nierdzewnej i aluminium. Mała prędkość skrawania mu sprzyja. Karb jest częsty przy stalach nierdzewnych i stopach żaroodpornych.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Narost zmienia wymiar.** Według Mitsubishi Materials narost wystaje z krawędzi i sam skrawa, więc głębokość skrawania i wymiar detalu się zmieniają. Gdy narost się odrywa, zabiera fragmenty krawędzi.
+* **Chłodziwo a pęknięcia termiczne.** Według Sandvik Coromant chłodziwo nasila pęknięcia termiczne przy skrawaniu przerywanym, typowym dla frezowania.
+* **Łuszczenie przy materiałach hartowanych.** Mitsubishi Materials ostrzega, że mniejsze zaokrąglenie krawędzi albo większy kąt natarcia osłabiają krawędź. Przy łuszczeniu nie są dobrym rozwiązaniem.
+* **Zużycie ocenia się po kryterium.** Norma ISO 3685 określa kryterium trwałości jako ustaloną wartość miary zużycia, np. VB, albo wystąpienie zjawiska. Wartość kryterium przyjmuje się do zadania. Opisuje to artykuł [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).

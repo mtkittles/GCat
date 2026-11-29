@@ -1,0 +1,93 @@
+---
+title: Wiór i jego rodzaje
+slug: wior
+dzial: proces
+typ: temat
+order: 10
+short: >-
+  Jak powstaje wiór, jakie są jego rodzaje i co kształt wióra mówi o warunkach
+  skrawania przy toczeniu i wierceniu.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sumitomo-wior
+    where: >-
+      rodzaje powstawania wióra: ciągły (flowing) — wiór ciągły, dobra
+      powierzchnia, toczenie stali i stopów lekkich; ścinany (shearing) — wiór
+      ścinany i oddzielany pod kątem ścinania, stal i stal nierdzewna przy małej
+      prędkości; rwany (tearing) — wiór oderwany od powierzchni, stal i żeliwo
+      przy bardzo małej prędkości i posuwie; pękający (cracking) — wiór pęka
+      przed ostrzem, żeliwo i węgiel; kształty A–E: A owija się wokół narzędzia
+      i detalu, B kłopot w przenośniku wiórów, C i D dobre, E rozprysk, drgania,
+      wykruszenia, duża siła i temperatura
+    loc: s. 1245
+  - id: mmc-kontrola-wiora-toczenie
+    where: >-
+      typy wióra A–E przy toczeniu stali; większa prędkość zawęża obszar łamania
+      wióra; chłodziwo zmienia obszar łamania
+  - id: sandvik-jakosc-toczenie
+    where: "trzy sposoby łamania wióra: samoczynnie, o narzędzie, o przedmiot"
+  - id: mmc-wiory-wiercenie
+    where: >-
+      wióry przy wierceniu: stożkowy spiralny (materiał ciągliwy, mały posuw),
+      długi (owija się wokół wiertła), wachlarzowy (duży posuw), segmentowy
+      (dobre odprowadzenie), zygzakowaty (zapycha rowki), igłowy (drgania albo
+      materiał kruchy, może się zbijać)
+powiazane:
+  kody: []
+  lekcje: []
+  hasla:
+    - wiór
+  artykuly:
+    - plytki-iso/lamacze-wiora
+    - proces/zuzycie-ostrza
+    - obliczenia/grubosc-wiora
+  kalkulator: false
+---
+Wiór to warstwa materiału, którą ostrze oddziela od przedmiotu. Jego kształt widać od razu, bez pomiarów, dlatego wiór jest pierwszą informacją o tym, czy parametry skrawania pasują do materiału i narzędzia.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-tworzenie-wiora" />
+
+Ostrze wciska się w materiał. Warstwa przed krawędzią odkształca się w wąskiej strefie, ścina i oddziela jako wiór. Wiór spływa po powierzchni natarcia, zwija się i łamie samoczynnie, na narzędziu albo na przedmiocie. To, jak się złamie, zależy od materiału, geometrii płytki i parametrów skrawania.
+
+Katalog Sumitomo Electric dzieli wióry według sposobu powstawania na cztery rodzaje.
+
+<Table caption="Rodzaje wióra według sposobu powstawania (Sumitomo Electric)">
+  | Rodzaj   | Jak powstaje                                 | Typowo                                                |
+  | -------- | -------------------------------------------- | ----------------------------------------------------- |
+  | ciągły   | spływa w sposób ciągły, powierzchnia gładka  | toczenie stali i stopów lekkich                       |
+  | ścinany  | jest ścinany i oddzielany w strefie ścinania | stal i stal nierdzewna przy małej prędkości           |
+  | rwany    | wygląda na oderwany od powierzchni           | stal i żeliwo przy skrajnie małej prędkości i posuwie |
+  | pękający | pęka, zanim dotrze do ostrza                 | żeliwo i węgiel                                       |
+</Table>
+
+## Kształt wióra przy toczeniu \{#kształt-wióra-przy-toczeniu}
+
+Przy toczeniu stali Mitsubishi Materials i Sumitomo Electric opisują kształt wióra literami od A do E. Dobre są typy C i D: krótkie zwoje, które same odpadają od strefy skrawania. Typ A to wiór splątany, który owija się wokół narzędzia i detalu. Typ E to drobne kawałki, rozprysk wióra, drgania i wykruszenia. Opis wszystkich typów i obszaru pracy łamacza jest w artykule [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
+
+## Wióry przy wierceniu \{#wióry-przy-wierceniu}
+
+Wiór w wiertle musi wyjść rowkiem z otworu. Mitsubishi Materials opisuje sześć kształtów:
+
+* **Stożkowy spiralny:** zwijany przez rowek, powstaje przy materiale ciągliwym i małym posuwie. Dobrze, gdy łamie się po kilku zwojach.
+* **Długi:** wychodzi bez zwijania i łatwo owija się wokół wiertła.
+* **Wachlarzowy:** łamany przez rowek i ściankę otworu przy dużym posuwie.
+* **Segmentowy:** wiór spiralny złamany o ściankę otworu. Odprowadza się dobrze.
+* **Zygzakowaty:** zgięty i złożony przez kształt rowka. Łatwo zapycha rowek.
+* **Igłowy:** łamany przez drgania albo przy materiale kruchym. Łamie się dobrze, ale może się zbijać w rowku.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Wiór owinięty wokół narzędzia** niszczy obrobioną powierzchnię i jest niebezpieczny dla operatora. Sumitomo Electric zalicza go do typu A.
+* **Wiór rozdrobniony** to nie zawsze dobry znak. Według Sumitomo Electric typ E wiąże się z drganiami, wykruszeniami, dużą siłą skrawania i wysoką temperaturą.
+* **Zmiana prędkości zmienia wiór.** Według Mitsubishi Materials przy większej prędkości obszar łamania wióra się zawęża. Po zmianie parametrów sprawdź wiór jeszcze raz.
+* **Zapychanie rowków przy wierceniu.** Wiór zygzakowaty i igłowy może się zbić w rowku wiertła. Kształt wióra sprawdź po pierwszych otworach.
