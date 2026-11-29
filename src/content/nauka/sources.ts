@@ -970,7 +970,7 @@ export const sources: Record<string, Source> = {
     id: "iscar-ic908-wiertla", short: "ISCAR — wiertła pełnowęglikowe IC908, parametry", author: "ISCAR",
     title: "Machining Data for Solid Carbide Drills — IC908, D = 3,0–20,0 mm (Threading catalog 62, 2023, s. 431)",
     url: "https://iscar.com/Catalogs/publication-2023/english-1/THREADING-CATALOG-62-ver-3-3431159/flipview-THREADING-CATALOG-62-ver-3-3431159/files/basic-html/page431.html", accessed: "11/2026",
-    internal: "Wyciąg tekstu flipbooka częściowo przestawiony: Vc grup 4–6 nieczytelne (wartość 70–100 stoi tylko przy grupie 3); grupy 17–20 mają jedną wartość przy wierszach 18 i 19 (przyjęta dla 18). Grupy 1, 2, 7–16, 21–25 czytelne; dla miedzi i mosiądzu (26–28) brak wartości.",
+    internal: "Wyciąg tekstu flipbooka częściowo przestawiony: Vc grup 4–6 nieczytelne (wartość 70–100 stoi tylko przy grupie 3); grupy 17–20 mają jedną wartość przy wierszach 18 i 19 (przyjęta dla 18). Grupy 1, 2, 7–16, 21–25, 37, 38 czytelne; brak wartości dla grup 26–36 i 39–41.",
   },
   // V3.5b2 — żeliwo (K), aluminium i metale nieżelazne (N)
   "iscar-ic5010": {
@@ -1002,6 +1002,25 @@ export const sources: Record<string, Source> = {
     id: "iscar-world-zeliwo", short: "ISCAR World 2021 — obróbka żeliwa", author: "ISCAR",
     title: "ISCAR World 2021 — artykuł o obróbce żeliwa, tabela skrawalności rodzajów żeliwa (s. 18–19)",
     url: "https://iscar.com/Catalogs/flipview/flipview2021/ISCAR_WORLD_2021/files/basic-html/page19.html", accessed: "11/2026",
+  },
+  // V3.5b3 — stopy żaroodporne i tytan (S), materiały hartowane (H)
+  "iscar-ic806": {
+    id: "iscar-ic806", short: "ISCAR — gatunek IC806 (toczenie stopów żaroodpornych i tytanu)", author: "ISCAR",
+    title: "Grade IC806 — zalecana prędkość skrawania dla grup 14–39 (e-katalog, płytka CNGG 120408-PP)",
+    url: "https://www.iscar.com/eCatalog/Grade.aspx?grade=IC806&item=5550566&fnum=59&mapp=IS", accessed: "11/2026",
+    note: "Gatunek PVD (AlTiN), zakres S15–S25.",
+  },
+  "iscar-twarde-materialy": {
+    id: "iscar-twarde-materialy", short: "ISCAR — Turning with advanced materials", author: "ISCAR",
+    title: "Turning with advanced materials — przewodnik ISCAR (ceramika, PCBN, skala twardości)",
+    url: "https://iscar.com/ITC/UserGuide/Turning%20with%20advanced%20materials.pdf", accessed: "11/2026",
+    internal: "PDF nie dał się pobrać (robots.txt). Zdanie o skali twardości (węglik do 45 HRC, ceramika 45–60, PCBN 55–70) potwierdzone wynikiem wyszukiwarki z tego pliku.",
+  },
+  "iscar-cbn-hartowane": {
+    id: "iscar-cbn-hartowane", short: "ISCAR — płytki CBN do stali hartowanej", author: "ISCAR",
+    title: "ISCAR PCBN Grades — zalecane warunki skrawania stali hartowanej 50–65 HRC (artykuł ISCAR)",
+    url: "https://www.iscar.com/newarticles.aspx/countryid/5/newarticleid/2358", accessed: "11/2026",
+    internal: "Tabela renderowana skryptem; WebFetch widzi tylko menu. Wartości (IB05H 100–300 m/min cięcie ciągłe, f 0,03–0,18, ap 0,05–0,30; IB90 30–120 m/min cięcie mocno przerywane) z wyników wyszukiwarki tej strony.",
   },
   // V3.2d — łamacze wióra
   // V3.4a — proces skrawania: wiór, zużycie ostrza, trwałość
