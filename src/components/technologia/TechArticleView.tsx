@@ -83,7 +83,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
     </section>
   );
 
-  const sourcesSec = edit("sources", a.sources.length ? <SourceList items={a.sources} fold="mobile" /> : (
+  const sourcesSec = edit("sources", a.sources.length ? <SourceList items={a.sources} /> : (
     <section className="ls-src" aria-labelledby="zrodla">
       <h2 id="zrodla">Źródła</h2>
       <p className="ls-src-note">Do uzupełnienia — artykuł nie ma jeszcze wskazanych źródeł. Wartości liczbowe traktuj jako orientacyjne; obowiązuje katalog producenta narzędzia.</p>

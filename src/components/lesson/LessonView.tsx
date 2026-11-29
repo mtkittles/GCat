@@ -197,7 +197,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
         <ul className="ls-sum">{doc.summary.map((s) => <li key={s}>{rich(s)}</li>)}</ul>
       </Sec>
 
-      <SourceList items={doc.sources} fold />
+      <SourceList items={doc.sources} />
 
       <LessonStatus track={track} id={doc.id} inline />
       <LessonPager pos={idx + 1} total={all.length} prev={prevLink} next={nextLink} />

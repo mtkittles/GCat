@@ -100,7 +100,8 @@ describe("standard UI — strony robocze (UI-8)", () => {
   });
   it("numery sekcji i nagłówki bez pomarańczu, „Następna” zostaje pomarańczowa", () => {
     expect(rule(".ls-h i")).not.toMatch(/--accent/);
-    expect(rule(".code-card .article h2::before, .code-card .ls-src h2::before")).toMatch(/display: none/);
+    expect(rule(".code-card .article h2::before")).toMatch(/display: none/);
+    expect(rule(".ls-src h2")).not.toMatch(/--accent/);
     expect(rule(".pager-btn.is-next")).toMatch(/var\(--accent\)/);
   });
   it("tabela danych .tbl ma styl", () => { expect(rule(".tbl th")).toMatch(/border-bottom/); });
