@@ -1,0 +1,128 @@
+---
+title: Frezowanie trochoidalne
+slug: frezowanie-trochoidalne
+dzial: strategie
+typ: temat
+order: 30
+short: >-
+  Rowek szerszy od freza wycinany pętlami: mała szerokość skrawania, duża
+  głębokość, większy posuw dzięki pocienieniu wióra. Wzór na posuw i program z
+  podprogramem.
+obrobka:
+  - frezowanie
+poziom: 3
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: seco-trochoidalne
+    where: >-
+      tor spiralny z małą szerokością i dużą głębokością skrawania, rowek
+      szerszy od freza — co najmniej o 60%; cienki wiór pozwala zwiększyć posuw;
+      dokładność i trwałość lepsze niż przy frezowaniu pełną szerokością, ciepło
+      rozkłada się na długość krawędzi; nadal obróbka zgrubna; frez z większą
+      liczbą płytszych rowków; oprawka termokurczliwa lub hydrauliczna; maszyna
+      z szybkim przyspieszaniem i program CAM; jeden frez do rowków różnej
+      szerokości
+  - id: helical-guidebook
+    where: >-
+      obróbka wysokowydajna — szerokość 7–30% średnicy, przy rowkach 10–15%,
+      głębokość do 2 × D; stałe obciążenie narzędzia; praca i ciepło rozłożone
+      na długość krawędzi; pocienienie wióra przy szerokości poniżej 50% D, wzór
+      na posuw na ząb; przy torze po łuku wewnętrznym posuw zmniejsza się
+    loc: s. 22, 24, 31–36, 53
+  - id: sandvik-tor-freza
+    where: >-
+      przy frezowaniu rowka łuk przyporu 180° (ae = 100% DC); większy łuk —
+      więcej ciepła w ostrzu, duże siły promieniowe
+  - id: sandvik-rowki
+    where: >-
+      frezowanie trochoidalne rowków jako sposób na materiały trudnoobrabialne
+      (stale twarde, stopy żaroodporne)
+powiazane:
+  kody:
+    - g02
+    - m98-m99
+    - g90-g91
+  lekcje:
+    - F7.1
+  hasla: []
+  artykuly:
+    - obliczenia/grubosc-wiora
+    - strategie/wejscie-w-material
+    - mocowanie/oprawki-narzedziowe
+  kalkulator: true
+---
+Rowek frezem o średnicy równej szerokości rowka to skrawanie pełną średnicą. Według Sandvik Coromant łuk przyporu ma wtedy 180°, siły promieniowe są duże, a do ostrza trafia dużo ciepła. Frezowanie trochoidalne robi ten sam rowek mniejszym frezem. Środek freza krąży po pętlach przesuwanych o mały krok, więc ostrza zbierają tylko wąski sierp materiału.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-trochoida" />
+
+**Zasada.** Seco Tools opisuje frezowanie trochoidalne jako tor spiralny z małą szerokością i dużą głębokością skrawania. Rowek musi być szerszy od freza co najmniej o 60%. Zapas daje miejsce na pętlę i na odpływ wióra. Sandvik Coromant poleca tę metodę do rowków w materiałach trudnoobrabialnych, np. w stalach twardych i stopach żaroodpornych.
+
+**Szerokość i głębokość.** Helical Solutions podaje dla obróbki wysokowydajnej szerokość skrawania 7–30% średnicy freza, a dla rowków 10–15%. Głębokość może sięgać 2 × D, czyli większej części długości ostrzy. Praca i ciepło rozkładają się wtedy na całą krawędź, a nie na jej koniec. Według Seco Tools wydłuża to trwałość.
+
+**Posuw.** Przy małej szerokości skrawania wiór jest cieńszy od posuwu na ząb. Helical Solutions zaleca zwiększać posuw, gdy szerokość jest mniejsza niż połowa średnicy. Ten sam efekt opisuje artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora). Seco Tools dodaje, że cienki wiór pozwala użyć freza z większą liczbą płytszych rowków, który ma mocniejszy rdzeń.
+
+**Wymagania.** Seco Tools wymienia trzy warunki. Oprawka musi być sztywna; Seco Tools wskazuje termokurczliwą albo hydrauliczną (artykuł [Oprawki](/technologia/mocowanie/oprawki-narzedziowe)). Maszyna musi szybko przyspieszać przy wielu krótkich ruchach. Tor liczy zwykle program CAM. Frezowanie trochoidalne to nadal obróbka zgrubna, po której przychodzi wykańczanie.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="B \geq 1,6 \cdot D_c \\ f_z = \frac{h_{max} \cdot D_c}{2 \cdot \sqrt{D_c \cdot a_e - a_e^2}}" legend="B — szerokość rowka [mm]; D_c — średnica freza [mm]; f_z — posuw na ząb [mm]; h_{max} — zamierzona największa grubość wióra [mm]; a_e — szerokość skrawania, krok pętli [mm]" caption="Najmniejsza szerokość rowka (Seco Tools); Posuw na ząb z pocienieniem wióra (Helical Solutions)" />
+
+Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z 4 ostrzami, rowek 16 mm, krok 1,5 mm (15% średnicy), h_max 0,05 mm, 4777 obr/min.
+
+<Wzor f="B = 1,6 \cdot 10 = 16\ \text{mm} \\ f_z = \frac{0,05 \cdot 10}{2 \cdot \sqrt{10 \cdot 1,5 - 1,5^2}} \approx 0,07\ \text{mm} \\ v_f = 0,07 \cdot 4 \cdot 4777 \approx 1340\ \text{mm/min}" caption="Szerokość rowka; Posuw na ząb; Posuw minutowy" kind="obliczenie" />
+
+Helical Solutions zaznacza, że na łuku wewnętrznym posuw na krawędzi jest większy niż w środku freza, więc posuw trzeba jeszcze zmniejszyć. Korektę dla łuku opisuje artykuł [Wejście w materiał](/technologia/strategie/wejscie-w-material).
+
+<WzorSuwaki f="f_z = \frac{h_{max} \cdot D_c}{2 \cdot \sqrt{D_c \cdot a_e - a_e^2}}" wynik="f_z" jednostka="mm" oblicz="h * d / (2 * sqrt(d * ae - ae^2))" zmienne="h: h_{max} [mm] 0,02–0,15 co 0,01 = 0,05; d: D_c [mm] 4–25 co 1 = 10; ae: a_e [mm] 0,5–5 co 0,1 = 1,5" cyfry="3" caption="Posuw na ząb przy małej szerokości skrawania: przelicz sam" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Program niżej robi rowek 16 mm frezem ⌀10 na głębokości 10 mm. Jedna pętla to podprogram O1000 w trybie przyrostowym G91: dwa łuki G03, z których drugi przesuwa środek pętli o 1,5 mm. M98 wywołuje go 12 razy. Podprogramy opisuje karta [M98 i M99](/kody/m98-m99) i lekcja F7.1.
+
+<Sim mode="mill" caption="Rowek 16 mm frezem ⌀10: 12 pętli po 1,5 mm na głębokości 10 mm.">
+  ```
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  (POLFABRYKAT 70X50X20)
+  T1 M06 (FREZ FI10)
+  G00 G43 H1 Z50.
+  S4777 M03
+  G00 X-4.5 Y20.
+  G00 Z2.
+  G01 Z-10. F300
+  M98 P1000 L12
+  G01 Y23.
+  G00 Z50.
+  M05
+  M30
+  O1000 (PETLA TROCHOIDY)
+  G91
+  G03 X0. Y6. I0. J3. F1340
+  G03 X1.5 Y-6. I0.75 J-3.
+  G90
+  M99
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G00 X-4.5 Y20.` ustawia środek freza przed detalem, na dolnym punkcie pierwszej pętli. Środek rowka leży na Y23.
+2. `G01 Z-10. F300` schodzi na pełną głębokość poza materiałem.
+3. `M98 P1000 L12` wywołuje podprogram pętli 12 razy.
+4. `G03 X0. Y6. I0. J3. F1340` to przednia połowa pętli: półokrąg o promieniu 3 mm od Y20 do Y26. Ostrza zbierają sierp materiału przy czole rowka.
+5. `G03 X1.5 Y-6. I0.75 J-3.` wraca tylną połową do dołu pętli i przesuwa środek o 1,5 mm w X.
+6. `G90` i `M99` przywracają tryb bezwzględny i wracają do programu głównego.
+7. `G01 Y23.` po ostatniej pętli odsuwa frez na środek rowka, od ścian.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Rowek za wąski.** Seco Tools wymaga rowka szerszego od freza co najmniej o 60%. W węższym rowku pętla się nie mieści.
+* **Posuw bez pocienienia wióra.** Zostawienie posuwu ze zwykłego frezowania daje wiór cieńszy od zamierzonego. Helical Solutions zaleca przeliczyć posuw, gdy szerokość jest mniejsza niż połowa średnicy.
+* **Krótkie ruchy i maszyna.** Seco Tools zaznacza, że maszyna musi mieć prędkość, moment i przyspieszenie do wielu krótkich ruchów.
+* **Tor ręczny a CAM.** Program z pętlami kołowymi pokazuje zasadę. Tory, które utrzymują stałe obciążenie narzędzia (Helical Solutions), liczy program CAM.

@@ -972,6 +972,25 @@ export const sources: Record<string, Source> = {
     url: "https://lup.lub.lu.se/search/files/61985840/Assessment_of_different_tool_life_models_submitted_manuscript.pdf", accessed: "11/2026",
     note: "Wersja autorska (submitted manuscript) w repozytorium Uniwersytetu w Lund.",
   },
+  // ── Technologia (V3.5a cz. 2): frezowanie trochoidalne, kolejność operacji ──
+  "seco-trochoidalne": {
+    id: "seco-trochoidalne", short: "Seco Tools — frezowanie trochoidalne rowków", author: "Seco Tools",
+    title: "Trochoidal Slot Milling (Seco TechTalk)",
+    url: "https://secotools.com/article/125986", accessed: "11/2026",
+  },
+  "ksu-planowanie-procesu": {
+    id: "ksu-planowanie-procesu", short: "A. M. El-Sherbeeny — planowanie procesu", author: "A. M. El-Sherbeeny (King Saud University)",
+    title: "Manual Process Planning — Manufacturing Processes (2), IE-352 (slajdy wykładu)",
+    edition: "2015",
+    url: "https://faculty.ksu.edu.sa/sites/default/files/7-manual_process_planning_ams_may06_14_0.pdf", accessed: "11/2026",
+  },
+  "nadp-dokumentacja-technologiczna": {
+    id: "nadp-dokumentacja-technologiczna", short: "NDAP — definicje dokumentacji technologicznej", author: "Naczelny Dyrektor Archiwów Państwowych",
+    title: "Decyzja nr 3 NDAP z 12 czerwca 2002 r. — instrukcja w sprawie oceny dokumentacji konstrukcyjnej i technologicznej, § 13 (definicje)",
+    edition: "2002",
+    url: "https://www.gov.pl/attachment/2bbefe90-ab85-4b59-9c28-e5395430072a", accessed: "11/2026",
+    note: "Definicje z instrukcji archiwalnej; norm zakładowych na wzór karty nie zastępują.",
+  },
   "ksu-zuzycie-trwalosc": {
     id: "ksu-zuzycie-trwalosc", short: "King Saud University — wykład: zużycie i trwałość", author: "King Saud University",
     title: "Lecture 02, Part 2 — Tool wear and tool life (slajdy wykładu na podstawie podręcznika, rozdz. 21)",
