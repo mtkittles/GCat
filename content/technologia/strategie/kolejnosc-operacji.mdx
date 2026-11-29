@@ -1,0 +1,168 @@
+---
+title: Kolejność operacji i karta technologiczna
+slug: kolejnosc-operacji
+dzial: strategie
+typ: temat
+order: 40
+short: >-
+  W jakiej kolejności obrabiać powierzchnie detalu, co zapisuje karta
+  technologiczna i karta instrukcyjna. Przykład płytki: planowanie, obrys,
+  nawiercanie, wiercenie.
+obrobka:
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: ksu-planowanie-procesu
+    where: >-
+      plan procesu (karta operacji, karta marszrutowa): marszruta, procesy,
+      parametry, obrabiarki, narzędzia, uchwyty; kolejność — najpierw
+      powierzchnie bazowe, gdy jest kilka zamocowań, potem większe powierzchnie,
+      unikać kolizji cech; przykład: planowanie góry, obrys zgrubnie i na
+      gotowo, nawiercanie, wiercenie trzech otworów
+    loc: slajdy 8–10, 17–19
+  - id: nadp-dokumentacja-technologiczna
+    where: >-
+      dokumentacja technologiczna — zbiór dokumentów określających sposób
+      wykonania wyrobu i środki; karta technologiczna — podstawowy dokument
+      opisujący proces obróbki: nazwa i oznaczenie części, materiał lub
+      półfabrykat, wykaz operacji w kolejności z oznaczeniem stanowisk, normy
+      czasu; karta instrukcyjna — szczegółowy opis sposobu wykonania operacji i
+      potrzebne środki
+    loc: § 13
+  - id: sandvik-frezowanie-kopiowe
+    where: obróbka zgrubna, wstępnie wykańczająca i wykańczająca jako kolejne etapy
+powiazane:
+  kody:
+    - g81-g83
+    - g82
+    - m06
+    - g43-g49
+  lekcje:
+    - F4.1
+  hasla: []
+  artykuly:
+    - strategie/zgrubna-i-wykanczajaca
+    - narzedzia/nawiertak
+    - narzedzia/wiertlo-krete
+    - narzedzia/glowica-frezowa
+  kalkulator: false
+---
+Program na obrabiarkę to ostatnie ogniwo planu. Wcześniej technolog ustala, co obrabiać po kolei, na jakich maszynach i w ilu zamocowaniach. Zapisuje to w dokumentacji technologicznej, której podstawą jest karta technologiczna.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-kolejnosc-zabiegow" />
+
+**Zasady kolejności.** A. M. El-Sherbeeny podaje w wykładzie o planowaniu procesu trzy zasady:
+
+* **Najpierw bazy.** Gdy detal wymaga kilku zamocowań, najpierw obrabia się powierzchnie, od których mierzy się i ustala detal w kolejnych zamocowaniach.
+* **Większe powierzchnie wcześniej.** Duże powierzchnie lepiej znoszą zakłócenia od późniejszej obróbki.
+* **Bez kolizji cech.** Obróbka jednej cechy nie może utrudnić albo uniemożliwić obróbki innej.
+
+Do tego dochodzi podział na etapy: najpierw obróbka zgrubna, potem wstępnie wykańczająca i wykańczająca (Sandvik Coromant). Opisuje to artykuł [Obróbka zgrubna i wykańczająca](/technologia/strategie/zgrubna-i-wykanczajaca).
+
+**Przykład z wykładu.** El-Sherbeeny rozpisuje płytkę z czopem i trzema otworami tak: planowanie górnej powierzchni, obrys zgrubnie, obrys na gotowo, nawiercanie i wiercenie trzech otworów. Nawiertak ustala położenie otworu przed wiertłem, co opisuje artykuł [Nawiertak](/technologia/narzedzia/nawiertak).
+
+**Karta technologiczna.** Według definicji z instrukcji Naczelnego Dyrektora Archiwów Państwowych to podstawowy dokument opisujący proces obróbki. Zawiera:
+
+* nazwę i oznaczenie części,
+* materiał albo półfabrykat,
+* wykaz wszystkich operacji w kolejności wykonania, ze stanowiskami pracy,
+* normy czasu operacji.
+
+**Karta instrukcyjna** opisuje szczegółowo sposób wykonania jednej operacji i środki do tego potrzebne. Dla operacji na obrabiarce CNC zawiera m.in. narzędzia, parametry skrawania i mocowanie. El-Sherbeeny wymienia w planie operacji narzędzia, obrabiarki, parametry i czas obróbki.
+
+<Table caption="Przykładowa karta technologiczna płytki — układ według definicji NDAP, treść przyjęta do przykładu">
+  | Nr | Operacja                                              | Stanowisko             | Uwagi                               |
+  | -- | ----------------------------------------------------- | ---------------------- | ----------------------------------- |
+  | 10 | Cięcie półfabrykatu 80 × 50 × 20                      | piła                   | materiał wg rysunku                 |
+  | 20 | Frezowanie: planowanie, obrys, nawiercanie, wiercenie | centrum frezarskie CNC | program poniżej, karta instrukcyjna |
+  | 30 | Usuwanie zadziorów                                    | stanowisko ślusarskie  |                                     |
+  | 40 | Kontrola                                              | stanowisko kontroli    | wymiary wg rysunku                  |
+</Table>
+
+## W G-kodzie \{#w-g-kodzie}
+
+Operacja 20 z karty to jeden program i jedno zamocowanie. Kolejność narzędzi idzie za przykładem z wykładu: głowica, frez, nawiertak, wiertło. Każde narzędzie ma własną korekcję długości. Wartości skrawania przyjęto do rachunku.
+
+<Sim mode="mill" caption="Płytka 80 × 50: planowanie głowicą, obrys czopa 60 × 30, nawiercanie i wiercenie trzech otworów ⌀8.">
+  ```
+  (POLFABRYKAT 80X50X20)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T1 M06 (GLOWICA FI63)
+  G00 G43 H1 Z50.
+  S1500 M03
+  G00 X-40. Y15.
+  G00 Z2.
+  G01 Z-0.5 F300
+  G01 X120. F800
+  G00 Y45.
+  G01 X-40.
+  G00 Z50.
+  M05
+  T2 M06 (FREZ FI10)
+  G00 G43 H2 Z50.
+  S4777 M03
+  G00 X-5. Y-5.
+  G00 Z2.
+  G01 Z-5.5 F300
+  G41 D2 X9.8 Y9.8 F955
+  G01 Y40.2
+  G01 X70.2
+  G01 Y9.8
+  G01 X9.8
+  G01 X10. Y10.
+  G01 Y40.
+  G01 X70.
+  G01 Y10.
+  G01 X10.
+  G40 G00 X-5. Y-5.
+  G00 Z50.
+  M05
+  T3 M06 (NAWIERTAK FI10 142ST)
+  G00 G43 H3 Z50.
+  S2000 M03
+  G00 X25. Y25.
+  G00 Z10.
+  G99 G82 Z-1.5 R1.5 P200 F150
+  X40.
+  X55.
+  G80
+  G00 Z50.
+  M05
+  T4 M06 (WIERTLO FI8)
+  G00 G43 H4 Z50.
+  S2400 M03
+  G00 X25. Y25.
+  G00 Z10.
+  G99 G81 Z-12.5 R1.5 F240
+  X40.
+  X55.
+  G80
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `T1 M06` bierze głowicę. `G01 Z-0.5 F300` schodzi obok detalu, a `G01 X120. F800` i `G01 X-40.` planują górną powierzchnię w dwóch przejściach.
+2. `T2 M06` bierze frez ⌀10. `G01 Z-5.5 F300` schodzi 5 mm poniżej splanowanej powierzchni.
+3. `G41 D2 X9.8 Y9.8 F955` zaczyna obrys zgrubny powiększony o 0,2 mm, a `G01 X10. Y10.` przechodzi na obrys na gotowo.
+4. `T3 M06` bierze nawiertak. `G99 G82 Z-1.5 R1.5 P200 F150` nawierca pierwszy otwór z postojem na dnie, a bloki `X40.` i `X55.` dwa kolejne.
+5. `T4 M06` bierze wiertło ⌀8. `G99 G81 Z-12.5 R1.5 F240` wierci otwory w miejscach nawierconych.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Baza po przemocowaniu.** Przy drugim zamocowaniu detal ustala się na powierzchniach obrobionych wcześniej. El-Sherbeeny zaleca obrobić je jako pierwsze.
+* **Kolizja cech.** El-Sherbeeny zaleca unikać kolejności, w której obróbka jednej cechy utrudnia obróbkę innej.
+* **Korekcja długości.** Każde narzędzie z karty instrukcyjnej ma własny korektor H. Opisuje to lekcja F4.1.
+* **Karta a program.** Zmiana kolejności w programie zmienia proces. Karta technologiczna i karta instrukcyjna muszą się z nim zgadzać.

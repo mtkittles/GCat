@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Fig, T } from "@/components/fig";
+import { Dim, Fig, Step, T } from "@/components/fig";
 
 /*
   Rysunki V3.5a cz. 1 (dział Strategie obróbki): naddatek na wykańczanie, sposoby wejścia w materiał.
@@ -50,7 +50,7 @@ export function EntryMethods() {
   const tool = (cx: number, yb: number) => <path d={P([[cx - 10, yb - 34], [cx + 10, yb - 34], [cx + 10, yb], [cx - 10, yb]])} className="cutter" />;
   return (
     <Fig id="twe" title="Wejście freza w materiał" h={236}
-      legend={["cut", ["acc", "kąt rampy α"]]}
+      legend={["cut", "arc", ["acc", "kąt rampy α"]]}
       caption={<>Cztery sposoby zejścia freza na głębokość kieszeni; proporcje poglądowe.</>}>
       {(c) => {
         const mat = (x0: number, top: number, hole?: [number, number, number]) => {
@@ -77,7 +77,7 @@ export function EntryMethods() {
                 <g>
                   {mat(180, top)}
                   {tool(cx, top - 14)}
-                  <path d={pts.join(" ")} className="p-cut" fill="none" />
+                  <path d={pts.join(" ")} className="p-arc" fill="none" />
                 </g>
               );
             })}
@@ -106,7 +106,67 @@ export function EntryMethods() {
   );
 }
 
+/* ================= frezowanie trochoidalne rowka (widok z góry) ================= */
+export function Trochoid() {
+  const k = 5, yc = 92, rl = 3 * k, R = 5 * k, s = 1.5 * k, xs = 50, n = 20, xe = xs + n * s;
+  const y0 = yc - rl - R, y1 = yc + rl + R, front = xe + rl + R;
+  const pts: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = xs + i * s;
+    for (let j = 0; j <= 12; j++) { const a = -Math.PI / 2 + (j / 12) * Math.PI; pts.push(`${(x + rl * Math.cos(a)).toFixed(1)} ${(yc - rl * Math.sin(a)).toFixed(1)}`); }
+    const cx = x + s / 2, rb = Math.hypot(s / 2, rl), a0 = Math.atan2(rl, -s / 2), a1 = Math.atan2(-rl, s / 2) + 2 * Math.PI;
+    for (let j = 1; j <= 12; j++) { const a = a0 + (j / 12) * (a1 - a0); pts.push(`${(cx + rb * Math.cos(a)).toFixed(1)} ${(yc - rb * Math.sin(a)).toFixed(1)}`); }
+  }
+  return (
+    <Fig id="ttr" title="Frezowanie trochoidalne rowka" h={196}
+      legend={["arc", "tool", "dim"]}
+      caption={<>Widok z góry: środek freza krąży po pętlach przesuwanych o krok s, a ostrza zbierają wąski sierp materiału przy czole rowka.</>}>
+      {(c) => (
+        <g>
+          <path d={P([[20, y0 - 30], [340, y0 - 30], [340, y0], [20, y0]])} fill={c.hatch} className="p-con" />
+          <path d={P([[20, y1], [340, y1], [340, y1 + 30], [20, y1 + 30]])} fill={c.hatch} className="p-con" />
+          <path d={P([[front, y0], [340, y0], [340, y1], [front, y1]])} fill={c.hatch} className="p-con" />
+          <path d={"M " + pts.join(" L ")} className="p-arc" fill="none" />
+          <circle cx={xe + rl} cy={yc} r={R} className="cutter" />
+          <Dim c={c} x1={xe + rl - R} y1={yc + 6} x2={xe + rl + R} y2={yc + 6} label="Dc" />
+          <Dim c={c} x1={34} y1={y0} x2={34} y2={y1} label="B" lside={1} />
+          <line x1={xs + 10 * s} y1={yc - rl - 2} x2={xs + 10 * s} y2={y0 - 8} className="p-ext" />
+          <line x1={xs + 11 * s} y1={yc - rl - 2} x2={xs + 11 * s} y2={y0 - 8} className="p-ext" />
+          <T x={xs + 10.5 * s} y={y0 - 12} anchor="middle" cls="t-sm t-acc">s</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= kolejność zabiegów na płytce ================= */
+export function OperationOrder() {
+  const x0 = 40, y0 = 30, W = 280, H = 160, bx = x0 + 30, by = y0 + 30, bw = W - 60, bh = H - 60;
+  const holes = [0.25, 0.5, 0.75].map((f) => [bx + bw * f, by + bh / 2] as Pt);
+  return (
+    <Fig id="tko" title="Kolejność zabiegów na płytce" h={214}
+      legend={[["cons", "obrys półfabrykatu"]]}
+      marks={[<>Planowanie górnej powierzchni głowicą.</>, <>Obrys czopa: zgrubnie, potem na gotowo.</>, <>Nawiercanie trzech otworów.</>, <>Wiercenie trzech otworów.</>]}
+      caption={<>Widok z góry na płytkę; numery pokazują kolejność zabiegów w jednym zamocowaniu.</>}>
+      {(c) => (
+        <g>
+          <path d={P([[x0, y0], [x0 + W, y0], [x0 + W, y0 + H], [x0, y0 + H]])} fill={c.hatch} className="p-cons" />
+          <path d={P([[bx, by], [bx + bw, by], [bx + bw, by + bh], [bx, by + bh]])} className="holder" />
+          {holes.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} className="p-con" fill="none" />)}
+          {holes.map(([x, y], i) => <circle key={"c" + i} cx={x} cy={y} r={2.5} className="pt" />)}
+          <Step x={x0 + 14} y={y0 + 14} n={1} />
+          <line x1={bx + bw} y1={by + 20} x2={bx + bw + 22} y2={by + 6} className="p-ext" /><Step x={bx + bw + 30} y={by + 2} n={2} />
+          <line x1={holes[0][0]} y1={holes[0][1] - 3} x2={holes[0][0] - 10} y2={by - 8} className="p-ext" /><Step x={holes[0][0] - 14} y={by - 14} n={3} />
+          <line x1={holes[2][0] + 7} y1={holes[2][1] + 6} x2={holes[2][0] + 22} y2={by + bh + 14} className="p-ext" /><Step x={holes[2][0] + 28} y={by + bh + 18} n={4} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const strategieFigs: Record<string, () => ReactNode> = {
   "tech-naddatek": () => <StockAllowance />,
   "tech-wejscie-w-material": () => <EntryMethods />,
+  "tech-trochoida": () => <Trochoid />,
+  "tech-kolejnosc-zabiegow": () => <OperationOrder />,
 };
