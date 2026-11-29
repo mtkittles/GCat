@@ -5,8 +5,8 @@ dzial: plytki-iso
 typ: temat
 order: 40
 short: >-
-  Sześć grup materiałów obrabianych według ISO 513: co do nich należy, jaki daje
-  wiór, jak zużywa ostrze i ile mocy potrzeba do skrawania.
+  Sześć grup materiałów obrabianych według ISO 513: litery i kolory, materiały w
+  grupach, numery grup zastosowań i moc skrawania stali i żeliwa.
 obrobka:
   - toczenie
   - frezowanie
@@ -20,39 +20,19 @@ dodano: 2026-11-28
 sources:
   - id: iso513
     where: >-
-      grupy zastosowań P, M, K, N, S, H i ich zakres materiałów; numery grup
-      zastosowań (P01–P50, M01–M40) — wyższy numer, większa ciągliwość i
+      grupy zastosowań P, M, K, N, S, H, ich kolory i zakres materiałów; numery
+      grup zastosowań (P01–P50, M01–M40) — wyższy numer, większa ciągliwość i
       mniejsza odporność na ścieranie; norma klasyfikuje zastosowanie, nie
       gatunki
     loc: rozdz. 3, tab. 5
   - id: sandvik-materialy-obrabiane
     where: >-
-      sześć grup ISO o różnej skrawalności; P — od stali niestopowej do
-      wysokostopowej, ze staliwem i stalami nierdzewnymi ferrytycznymi i
-      martenzytycznymi; M — stal z co najmniej 12% chromu, ciepło,
-      wyszczerbienie w kształcie karbu i narost; K — wiór krótki, SiC ściera
-      ostrze, GCI i MCI łatwe, NCI, CGI i ADI trudniejsze; N — aluminium, miedź,
-      mosiądz, Si około 13% silnie ściera, ostre krawędzie i duże Vc; S — stopy
-      żaroodporne Fe, Ni, Co i Ti, lepkie, narost, umacnianie, ciepło; H — stal
-      45–65 HRC i żeliwo zabielone 400–600 HB; stal powyżej około 48 HRC należy
-      do H
+      sześć grup ISO o różnej skrawalności; H — stal 45–65 HRC i żeliwo
+      zabielone 400–600 HB; stal powyżej około 48 HRC należy do H
   - id: sandvik-toczenie-materialy
     where: >-
-      stal niskowęglowa poniżej 0,25% C — trudne łamanie wióra i narost, duże Vc
-      i ostre krawędzie; stal nierdzewna ferrytyczna i martenzytyczna
-      sklasyfikowana jako P5; austenityczna to M1 i M2
-  - id: mmc-grupy-materialow
-    where: >-
-      P — wiór ciągły, stal niskowęglowa skłonna do zgrzewania, średnio- i
-      wysokowęglowa do zużycia kraterowego; M — umacnianie, mała przewodność
-      cieplna, zgrzewanie, wyszczerbienie w kształcie karbu daje zadzior, ostra
-      krawędź i duży kąt natarcia, stopy powyżej 50% dodatków należą do S; K —
-      wiór łamliwy, mniejszy opór niż w stali, grafit łamie wiór i tłumi
-      drgania, żeliwo sferoidalne daje wiór ciągły; N — aluminium miękkie,
-      narost, krzem twarde cząstki; wióry magnezu mogą się zapalić — obfite
-      chłodziwo wodne i wentylacja; S — duży opór skrawania, ciepło w ostrzu,
-      ostra geometria i gatunek odporny na ciepło; H — twardość decyduje o
-      trwałości ostrza, sztywność narzędzia, uchwytu i maszyny
+      stal nierdzewna ferrytyczna i martenzytyczna sklasyfikowana jako P5;
+      austenityczna to M1 i M2
   - id: iscar-grupy-materialow
     where: >-
       kc1 dla grup 1–41: stal niestopowa 1350–1900, niskostopowa 1675–1800,
@@ -85,16 +65,20 @@ Litera P, M, K, N, S albo H przy płytce w katalogu mówi, do jakiego materiału
 
 ## Teoria \{#teoria}
 
-Sandvik Coromant dzieli materiały obrabiane na sześć grup o różnej skrawalności. Opisy grup według Sandvik Coromant i Mitsubishi Materials:
+ISO 513 dzieli materiały obrabiane na sześć grup i każdej przypisuje kolor:
 
-* **P (stal):** od stali niestopowej do wysokostopowej, ze staliwem. Daje wiór ciągły. Stal niskowęglowa (poniżej 0,25% C) źle łamie wiór i tworzy narost na ostrzu. Według Mitsubishi Materials stal średnio- i wysokowęglowa zużywa ostrze głównie kraterowo.
-* **M (stal nierdzewna):** stal z co najmniej 12% chromu, często z niklem i molibdenem. Umacnia się podczas skrawania i słabo przewodzi ciepło. Typowe są narost i wyszczerbienie krawędzi w kształcie karbu, po którym na detalu zostaje zadzior. Mitsubishi Materials zaleca ostrą krawędź i duży kąt natarcia.
-* **K (żeliwo):** daje wiór krótki, łamliwy. Opór skrawania jest mniejszy niż w stali. Grafit w żeliwie szarym łamie wiór i tłumi drgania. Żeliwo sferoidalne daje wiór ciągły i pracuje się z nim podobnie jak ze stalą. Węglik krzemu w żeliwie ściera ostrze.
-* **N (metale nieżelazne):** aluminium, miedź, mosiądz i materiały niemetalowe. Według Sandvik Coromant ostre krawędzie pozwalają na duże prędkości skrawania i długą trwałość ostrza. Aluminium z około 13% krzemu silnie ściera ostrze.
-* **S (stopy żaroodporne i tytan):** stopy na bazie żelaza, niklu, kobaltu i tytanu. Są lepkie, tworzą narost, umacniają się i wytwarzają dużo ciepła. Ciepło zostaje w ostrzu, bo materiał słabo je przewodzi. Mitsubishi Materials zaleca ostrą geometrię i gatunek odporny na wysoką temperaturę.
-* **H (materiały hartowane):** stal o twardości 45–65 HRC i żeliwo zabielone o twardości 400–600 HB (Sandvik Coromant). Materiał silnie ściera ostrze i wytwarza ciepło. Mitsubishi Materials podkreśla sztywność narzędzia, uchwytu i maszyny.
+<Table caption="Grupy materiałów obrabianych i ich kolory według ISO 513">
+  | Grupa | Kolor     | Materiał obrabiany                                                     |
+  | ----- | --------- | ---------------------------------------------------------------------- |
+  | P     | niebieski | stal i staliwo, bez austenitycznych stali nierdzewnych                 |
+  | M     | żółty     | stale nierdzewne austenityczne i austenityczno-ferrytyczne, staliwo    |
+  | K     | czerwony  | żeliwo szare, sferoidalne i ciągliwe                                   |
+  | N     | zielony   | metale nieżelazne (np. aluminium) i materiały niemetalowe              |
+  | S     | brązowy   | stopy żaroodporne na bazie żelaza, niklu i kobaltu, tytan i jego stopy |
+  | H     | szary     | stal hartowana, żeliwo hartowane i zabielone                           |
+</Table>
 
-<Diagram id="tech-grupy-kc" />
+Sandvik Coromant zalicza do grupy H stal o twardości 45–65 HRC i żeliwo zabielone o twardości 400–600 HB. Jaki wiór daje każda grupa, jak zużywa ostrze i jakie narzędzie do niej dobrać, pokazuje przewodnik [Materiały obrabiane](/technologia/materialy/materialy-obrabiane). Są tam też gatunki Sandvik Coromant i ISCAR do toczenia, frezowania i wiercenia.
 
 **Siła skrawania w grupach.** Właściwa siła skrawania kc1 to siła potrzebna do zebrania wióra o przekroju 1 mm × 1 mm. Według tabeli ISCAR metale nieżelazne mają kc1 700–800 N/mm², a materiały hartowane 4500–4700 N/mm². W grupie S rozrzut jest duży: tytan ma 1700–2110 N/mm², a stopy na bazie niklu i kobaltu 3300 N/mm².
 
@@ -120,6 +104,5 @@ Przy tych samych parametrach żeliwo szare wymaga około 40% mniej mocy niż sta
 
 * **Ta sama stal w dwóch grupach:** po zahartowaniu stal przechodzi z grupy P do H. Sandvik Coromant podaje granicę około 48 HRC.
 * **Stal nierdzewna ferrytyczna i martenzytyczna:** ISO 513 i Sandvik Coromant zaliczają ją do grupy P (u Sandvik P5). W tabeli ISCAR według VDI 3323 stoi w grupach 12–13, razem ze stalą austenityczną. Przed doborem sprawdź, którą klasyfikację stosuje katalog.
-* **Grupa to nie gatunek:** litera i numer zawężają wybór, ale gatunek, łamacz wióra i parametry pochodzą z katalogu producenta.
-* **Wióry magnezu:** według Mitsubishi Materials mogą się zapalić. Producent zaleca obfite chłodziwo wodne i dobrą wentylację, bo w reakcji powstaje wodór.
+* **Grupa to nie gatunek:** litera i numer zawężają wybór, ale gatunek, łamacz wióra i parametry pochodzą z katalogu producenta. Pierwszy wybór producentów dla każdej grupy zebrano w przewodniku [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=p\&t=narzedzie).
 * **Kc i kc1 to nie to samo:** Mitsubishi Materials podaje Kc dla konkretnego posuwu, a ISCAR kc1 dla wióra grubości 1 mm. Cieńszy wiór daje większą wartość (hasło „kc — właściwy opór skrawania”).

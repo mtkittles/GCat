@@ -22,6 +22,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./tactile.css";
 import "./technologia.css";
+import "./materialy.css";
 import "./obszary.css";
 import "./pulpit.css";
 

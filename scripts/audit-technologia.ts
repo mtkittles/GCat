@@ -4,7 +4,9 @@
    • treść nie przechodzi loadera (schemat, dział, slug, kotwice, markery [[…]], rysunki <Diagram>/<Rys>, powiązania),
    • źródło spoza rejestru albo bez opisu „co potwierdza”, artykuł z wartościami liczbowymi bez źródeł,
    • program z <Sim>/<Demo> z błędem parsera albo z ostrzeżeniem walidatora,
-   • odnośnik wewnętrzny [tekst](/…) do strony, której nie ma (artykuły, działy, kody, słownik, lekcje).
+   • odnośnik wewnętrzny [tekst](/…) do strony, której nie ma (artykuły, działy, kody, słownik, lekcje); parametry ?g=&t= tylko
+     do przewodnika po materiałach i tylko z dozwolonymi wartościami,
+   • nazwa gatunku z przewodnika po materiałach (GC…, IC…, CB…) w innym artykule — tabele doboru są tylko w przewodniku.
   Raport (bez błędu): sekcje szablonu, których brakuje, artykuły bez rysunku, szkice do weryfikacji, artykuły Pro,
   źródła z rejestru bez wydania lub adresu, liczba wartości liczbowych do sprawdzenia ze źródłem.
 */
@@ -16,6 +18,7 @@ import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 import { sources } from "@/content/nauka/sources";
 import { pl } from "@/lib/plural";
+import { GRUPY, PRZEWODNIK, ZAKLADKI, gatunkiW } from "@/lib/materialy";
 
 /** Sekcje szablonów (src/lib/edytor/szablony.ts) — kotwice, których szukamy w artykule danego typu. */
 const SEKCJE: Record<string, string[]> = {
@@ -68,10 +71,19 @@ async function main() {
     }
     // odnośniki wewnętrzne
     for (const m of body.matchAll(/\]\((\/[^)\s]*)\)/g)) {
-      const [path, hash] = m[1].split("#");
+      const [pq, hash] = m[1].replace(/\\(.)/g, "$1").split("#"); // zapis edytora: \& w adresie
+      const [path, query] = pq.split("?");
+      if (query !== undefined) {
+        // parametry adresu tylko w przewodniku po materiałach: ?g=p…h&t=opis|narzedzie|parametry|problemy
+        const q = new URLSearchParams(query), g = q.get("g"), t = q.get("t");
+        if (path !== PRZEWODNIK) err(`odnośnik ${m[1]} — parametry adresu (?…) obsługuje tylko ${PRZEWODNIK}`);
+        else if ([...q.keys()].some((k) => k !== "g" && k !== "t" && k !== "m") || (g !== null && !GRUPY.some((x) => x.toLowerCase() === g)) || (t !== null && !ZAKLADKI.some((x) => x.k === t))) err(`odnośnik ${m[1]} — zła grupa albo zakładka (g=p…h, t=${ZAKLADKI.map((x) => x.k).join("|")})`);
+      }
       if (path === "/slownik" && hash) { if (!anchors.has(decodeURIComponent(hash))) err(`odnośnik ${m[1]} — nie ma takiego hasła`); }
       else if (!known.has(path.replace(/\/$/, ""))) err(`odnośnik ${m[1]} — nie ma takiej strony`);
     }
+    // gatunki producentów tylko w przewodniku po materiałach (inne artykuły wstawiają fragment <Widget id="materialy" grupa zakladka />)
+    if (`/technologia/${key}` !== PRZEWODNIK) { const g = gatunkiW(prose); if (g.length) err(`nazwy gatunków z przewodnika po materiałach (${g.join(", ")}) — wstaw fragment <Widget id="materialy" grupa="…" zakladka="narzedzie" /> albo odnośnik zamiast tabeli`); }
     // raport
     const ids = new Set(a.meta.headings.map((h) => h.id));
     const brak = (SEKCJE[a.data.typ] ?? []).filter((s) => !ids.has(s));

@@ -1,0 +1,90 @@
+/* Przewodnik po grupach materiałów obrabianych (dział Materiały: M1b, porządki 2026-11-29).
+   Własny plik, żeby kolejne paczki (M3, V3.5c, imadła) nie zderzały się na końcu technologia.css.
+   Komponenty: src/components/materialy/ (pełny przewodnik i fragment <Widget id="materialy" grupa zakladka />). */
+/* ── przewodnik po grupach materiałów obrabianych (dział Materiały, M1b) ──
+   Kolor grupy ISO 513 tylko jako mały znacznik przy literze (decyzja Łukasza 2026-11-29); reszta w szarościach.
+   Barwy jak w tab. 5 ISO 513 (P niebieski, M żółty, K czerwony, N zielony, S brązowy, H szary); odcienie hex dobrane w GCat. */
+.mt-wyb { --iso-p: #2563EB; --iso-m: #EAB308; --iso-k: #DC2626; --iso-n: #16A34A; --iso-s: #9A5B2E; --iso-h: #8A8F98; display: grid; gap: .75rem; margin: 1.25rem 0; scroll-margin-top: 5rem; min-width: 0; }
+.mt-dot { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--iso-h); }
+.mt-dot[data-g="P"] { background: var(--iso-p); } .mt-dot[data-g="M"] { background: var(--iso-m); } .mt-dot[data-g="K"] { background: var(--iso-k); }
+.mt-dot[data-g="N"] { background: var(--iso-n); } .mt-dot[data-g="S"] { background: var(--iso-s); } .mt-dot[data-g="H"] { background: var(--iso-h); }
+.mt-note { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+/* macierz grup: przewijana w bok, pierwsza kolumna przyklejona */
+.mt-mx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.mt-mx-wrap:focus-visible { outline: 2px solid var(--line-strong); outline-offset: 2px; }
+.mt-mx { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-small); }
+.mt-mx th, .mt-mx td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.35; }
+.mt-mx tbody tr:last-child > * { border-bottom: 0; }
+.mt-mx thead th { padding: 0; }
+.mt-mx thead button { display: grid; gap: .1rem; width: 100%; padding: .5rem; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.mt-mx thead button > span { display: inline-flex; align-items: center; gap: .35rem; font: 600 var(--fs-aux)/1.2 var(--font-mono); }
+.mt-mx thead small { font: 400 var(--fs-label)/1.25 var(--font-sans); color: var(--muted); }
+.mt-mx tbody th, .mt-mx > thead td { width: 6.5rem; }
+.mt-mx tbody th { position: sticky; left: 0; z-index: 1; background: var(--card); font-weight: 500; color: var(--muted); white-space: nowrap; }
+.mt-mx > thead td { position: sticky; left: 0; z-index: 1; background: var(--card); }
+.mt-mx td { color: var(--ink-2); }
+.mt-mx .is-sel { background: var(--surface-2); color: var(--ink); }
+.mt-groups, .mt-sub { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mt-groups .pill-f { gap: .4rem; font-family: var(--font-mono); }
+/* panel grupy */
+.mt-card { display: grid; gap: .9rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); min-width: 0; }
+.mt-card-head { display: grid; gap: .4rem; }
+.mt-card-head h3 { margin: 0; font: 600 var(--fs-h3)/1.25 var(--font-display); letter-spacing: -.01em; }
+.mt-chip { display: inline-flex; align-items: center; gap: .4rem; justify-self: start; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; font: 500 var(--fs-small)/1.2 var(--font-sans); color: var(--ink-2); }
+.mt-meta { margin: 0; font-size: var(--fs-aux); line-height: 1.45; color: var(--ink-2); }
+.mt-stats { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mt-stats > span { display: grid; gap: .1rem; padding: .45rem .7rem; border-radius: var(--radius-sm); background: var(--surface-2); font: 400 var(--fs-small)/1.2 var(--font-mono); color: var(--muted); }
+.mt-stats small { font: 400 var(--fs-label)/1.2 var(--font-sans); }
+.mt-stats b { font-size: var(--fs-text); font-weight: 600; color: var(--ink); }
+.mt-tabs { display: flex; gap: .1rem; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.mt-tabs button { flex: none; min-height: 44px; padding: .5rem .75rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 var(--fs-aux)/1 var(--font-sans); cursor: pointer; }
+.mt-tabs button:hover { color: var(--ink); }
+.mt-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.mt-panel { display: grid; gap: .75rem; min-width: 0; }
+.mt-panel h4 { margin: .2rem 0 0; font: 600 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink); }
+.mt-prof { display: grid; gap: .55rem; margin: 0; }
+.mt-prof div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem; }
+.mt-prof dt { font: 500 var(--fs-aux)/1.45 var(--font-sans); color: var(--muted); }
+.mt-prof dd { margin: 0; font-size: var(--fs-aux); line-height: 1.45; color: var(--ink); }
+.mt-fig { min-width: 0; }
+.mt-ntbl { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); }
+.mt-ntbl th, .mt-ntbl td { padding: .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.45; }
+.mt-ntbl th { width: 9.5rem; padding-right: .75rem; font-weight: 500; color: var(--muted); }
+.mt-ntbl td { color: var(--ink); }
+.mt-prob { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.mt-prob li { display: grid; gap: .2rem; padding: .6rem .75rem; border-left: 2px solid var(--line-strong); border-radius: 0; background: var(--surface-2); font-size: var(--fs-aux); line-height: 1.45; }
+.mt-prob b { font-weight: 600; color: var(--ink); }
+.mt-prob span { color: var(--ink-2); }
+.mt-vc { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.mt-vc li { display: grid; grid-template-columns: auto 1fr; gap: .25rem .6rem; align-items: baseline; }
+.mt-vc-l { font: 500 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink-2); }
+.mt-vc-v { justify-self: end; font: 400 var(--fs-aux)/1.3 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mt-vc-v b { font-weight: 600; font-size: var(--fs-text); }
+.mt-vc .mt-bar { grid-column: 1 / -1; }
+.mt-vc-n, .mt-vc-none { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--muted); }
+.mt-vc-none { font-style: italic; }
+.mt-mut { color: var(--muted); }
+.mt-bar { position: relative; display: block; height: 10px; border-radius: 999px; background: var(--surface-2); }
+.mt-bar-r { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 38%, transparent); }
+.mt-bar-s { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+.mt-kc-t { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--ink) 28%, transparent); }
+.mt-axis { position: relative; height: 1.1rem; font: 400 var(--fs-label)/1 var(--font-mono); color: var(--muted); }
+.mt-axis span { position: absolute; top: .25rem; transform: translateX(-50%); }
+.mt-axis span:first-child { transform: none; } .mt-axis span:last-child { transform: translateX(-100%); }
+.mt-kc { margin: 0; font: 400 var(--fs-aux)/1.3 var(--font-mono); color: var(--ink-2); }
+.mt-kc b { font-size: var(--fs-text); color: var(--ink); }
+.mt-uwaga { margin: 0; padding: .55rem .7rem; border-left: 2px solid var(--line-strong); background: var(--surface-2); border-radius: 0; font-size: var(--fs-aux); line-height: 1.45; }
+.mt-ref { margin-left: 1px; font: 500 var(--fs-label)/1 var(--font-mono); color: var(--muted); }
+.mt-act { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mt-src { padding-top: .7rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.mt-src summary { display: flex; align-items: center; gap: .5rem; min-height: 32px; cursor: pointer; font-weight: 500; color: var(--ink-2); }
+.mt-src ol { display: grid; gap: .2rem; margin: .4rem 0 0; padding-left: 1.4rem; }
+.mt-src li::marker { font-family: var(--font-mono); }
+.mt-src a { color: var(--ink-2); }
+
+/* „Więcej w Technologii” pod zakładką i odnośnik fragmentu do pełnego przewodnika (porządki 2026-11-29) */
+.mt-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.mt-more a, .mt-full a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+.mt-more a:hover, .mt-full a:hover { color: var(--ink); }
+.mt-full { margin: 0; font-size: var(--fs-aux); }
+.mt-frag { margin: 1rem 0; }

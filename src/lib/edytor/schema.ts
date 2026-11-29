@@ -94,7 +94,8 @@ const atomBlock = (name: string, attrs: Record<string, ReturnType<typeof str>>) 
 export const DiagramNode = atomBlock("diagram", { id: str("id") });
 export const RysNode = atomBlock("rys", { id: str("id"), /** rysunek z biblioteki, który ten zastąpił (przywrócenie w panelu; nie trafia do pliku) */ was: { default: "", rendered: false } as unknown as ReturnType<typeof str> });
 export const ObrazNode = atomBlock("obraz", { src: str("src"), alt: str("alt"), caption: str("caption") });
-export const WidgetNode = atomBlock("widget", { id: str("id", "rij") });
+/** grupa + zakladka — fragment przewodnika po materiałach (tylko id „materialy”) */
+export const WidgetNode = atomBlock("widget", { id: str("id", "rij"), grupa: str("grupa"), zakladka: str("zakladka") });
 /** <Wzor f legend caption kind> — wzór w ramce z legendą albo obliczenie (kind="obliczenie"); standard treści 2026-11-22 */
 export const WzorNode = atomBlock("wzor", { f: str("f"), legend: str("legend"), caption: str("caption"), kind: str("kind") });
 /** <DekoderISO kod> — oznaczenie płytki wg ISO 1832 z objaśnieniem znaków (V3.2a) */

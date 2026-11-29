@@ -304,3 +304,51 @@ export function zrodlaMaterialu(m: Material): string[] {
   const ids = ["iscar-grupy-materialow", ...OBROBKI.map((o) => m.vc[o.k].src), ...[g.zakres, g.wior, g.zuzycie, g.ostrze, g.chlodzenie, m.uwaga].flatMap((z) => z?.src ?? [])];
   return [...new Set(ids.filter((x): x is string => !!x))];
 }
+
+/* ── Podział ról (porządki 2026-11-29, decyzje Łukasza) ──
+   Przewodnik odpowiada na „mam materiał — co wybrać”; artykuły objaśniają pojęcia i nie powtarzają tabel doboru.
+   Gatunki, geometrie i materiał ostrza grup są tylko tutaj; inne artykuły wstawiają fragment
+   <Widget id="materialy" grupa="m" zakladka="narzedzie" /> albo linkują do przewodnika (`przewodnikHref`). */
+
+export type Zakladka = "opis" | "narzedzie" | "parametry" | "problemy";
+export const ZAKLADKI: { k: Zakladka; label: string }[] = [
+  { k: "opis", label: "Opis" }, { k: "narzedzie", label: "Narzędzie" }, { k: "parametry", label: "Parametry" }, { k: "problemy", label: "Problemy" },
+];
+export const PRZEWODNIK = "/technologia/materialy/materialy-obrabiane";
+/** Adres przewodnika z wybraną grupą i zakładką (stan czyta WyborMaterialu z ?g=&t=). */
+export const przewodnikHref = (g: Grupa, t: Zakladka = "opis") => `${PRZEWODNIK}?g=${g.toLowerCase()}&t=${t}`;
+
+/** Artykuły, które objaśniają pojęcia danej zakładki — „Więcej w Technologii” pod panelem (adresy sprawdza test). */
+export const WIECEJ: Record<Zakladka, { href: string; label: string }[]> = {
+  opis: [
+    { href: "/technologia/proces/wior", label: "Wiór" },
+    { href: "/technologia/proces/zuzycie-ostrza", label: "Zużycie ostrza" },
+    { href: "/technologia/proces/chlodzenie", label: "Chłodzenie" },
+    { href: "/technologia/plytki-iso/grupy-materialowe-iso-513", label: "Grupy ISO 513" },
+  ],
+  narzedzie: [
+    { href: "/technologia/materialy/materialy-narzedziowe", label: "Materiały narzędziowe" },
+    { href: "/technologia/plytki-iso/gatunki-i-powloki", label: "Gatunki i powłoki" },
+    { href: "/technologia/plytki-iso/lamacze-wiora", label: "Łamacze wióra" },
+  ],
+  parametry: [
+    { href: "/technologia/obliczenia/predkosc-skrawania", label: "Prędkość skrawania" },
+    { href: "/technologia/proces/trwalosc-ostrza", label: "Trwałość ostrza" },
+  ],
+  problemy: [
+    { href: "/technologia/proces/zuzycie-ostrza", label: "Zużycie ostrza" },
+    { href: "/technologia/proces/drgania", label: "Drgania" },
+    { href: "/technologia/proces/chlodzenie", label: "Chłodzenie" },
+  ],
+};
+
+/** Nazwy gatunków producentów w doborze narzędzia (GC4325, IC8250, CB7115…). Prefiksy bez dwuznaczności —
+    S15 albo H10 to też numery grup zastosowań ISO 513, więc nie wchodzą do kontroli. */
+const GATUNEK_RE = /\b(?:GC|CT|CB|CD|IC|IB|ID)\d{1,4}[A-Z]?\b|\bS30T\b|\bS205\b/g;
+const tekstDoboru = () => GRUPY.flatMap((g) => {
+  const o = GRUPY_OPIS[g];
+  return [...OBROBKI.flatMap((x) => o.narzedzie[x.k].map((w) => w.v)), ...o.problemy.map((p) => p.rada), o.ostrze?.t ?? ""];
+}).join(" ");
+export const GATUNKI: string[] = [...new Set(tekstDoboru().match(GATUNEK_RE) ?? [])].sort();
+/** Nazwy gatunków z przewodnika, które pojawiają się w tekście (kontrola: tabele doboru tylko w przewodniku). */
+export const gatunkiW = (tekst: string) => [...new Set((tekst.match(GATUNEK_RE) ?? []).filter((x) => GATUNKI.includes(x)))];

@@ -16,8 +16,9 @@ import SimClient from "@/components/simulator/SimClient";
 import SortTable from "@/components/ui/SortTable";
 import Term from "@/components/ui/Term";
 import { simHref, type SimLink } from "@/lib/simLink";
+import FragmentMaterialu from "@/components/materialy/FragmentMaterialu";
 import WyborMaterialu, { type ZrodloSkrot } from "@/components/materialy/WyborMaterialu";
-import { GRUPY, zrodlaGrupy } from "@/lib/materialy";
+import { GRUPY, ZAKLADKI, zrodlaGrupy } from "@/lib/materialy";
 import { sources } from "@/content/nauka/sources";
 
 /*
@@ -114,9 +115,14 @@ function zrodlaMaterialow(): Record<string, ZrodloSkrot> {
   return Object.fromEntries([...ids].map((id) => [id, { short: sources[id]?.short ?? id, url: sources[id]?.url }]));
 }
 
-/** <Widget id="rij|arc|jog|materialy" /> (blok `widget`). `materialy` — wybór materiału obrabianego (dział Materiały, M1). */
-export function Widget({ id }: { id: "rij" | "arc" | "jog" | "materialy" }) {
-  if (id === "materialy") return <WyborMaterialu zrodla={zrodlaMaterialow()} />;
+/** <Widget id="rij|arc|jog|materialy" /> (blok `widget`). `materialy` — przewodnik po materiałach obrabianych (dział Materiały);
+    z `grupa` i `zakladka` — fragment: jedna zakładka jednej grupy z tych samych danych (porządki 2026-11-29). */
+export function Widget({ id, grupa, zakladka }: { id: "rij" | "arc" | "jog" | "materialy"; grupa?: string; zakladka?: string }) {
+  if (id === "materialy") {
+    const g = GRUPY.find((x) => x === grupa?.toUpperCase());
+    const t = ZAKLADKI.find((x) => x.k === zakladka)?.k;
+    return g && t ? <FragmentMaterialu g={g} tab={t} zrodla={zrodlaMaterialow()} /> : <WyborMaterialu zrodla={zrodlaMaterialow()} />;
+  }
   return id === "jog" ? <JogDemo /> : <div id="kalkulator-zamiany-r-i-j">{id === "arc" ? <ArcCalc /> : <RijCalc />}</div>;
 }
 

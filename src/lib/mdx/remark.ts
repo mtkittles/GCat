@@ -36,13 +36,16 @@ const ENUMS: Record<string, Record<string, string[]>> = {
   Note: { kind: ["tip", "warn", "info"] },
   Sim: { mode: ["mill", "lathe"] },
   Demo: { mode: ["mill", "lathe"] },
-  Widget: { id: ["rij", "arc", "jog", "materialy"] },
+  /** grupa + zakladka — fragment przewodnika po materiałach (tylko id="materialy", oba atrybuty razem) */
+  Widget: { id: ["rij", "arc", "jog", "materialy"], grupa: ["p", "m", "k", "n", "s", "h"], zakladka: ["opis", "narzedzie", "parametry", "problemy"] },
   /** kolor wyróżnienia w tekście — gotowy zestaw jak kolory ruchów (rysownik, symulator) */
   Kolor: { k: ["g00", "g01", "g02", "akcent", "blad"] },
   /** sort="true" — tabela sortowana kliknięciem w nagłówek (porównania w Technologii) */
   Table: { sort: ["true"] },
 };
 const WITH_SRC = new Set(["Code", "Sim", "Demo"]);
+/** atrybut obowiązkowy komponentu z listą wartości */
+const REQUIRED: Record<string, string> = { Note: "kind", Widget: "id", Kolor: "k" };
 
 export interface GcatMeta {
   headings: { id: string; label: string }[];
@@ -252,7 +255,12 @@ export function remarkGcat(opts: GcatRemarkOptions) {
         for (const [name, values] of Object.entries(ENUMS[el.name] ?? {})) {
           const v = strAttr(el, name);
           if (v !== undefined && !values.includes(String(v))) at(n, `<${el.name} ${name}="${v}">: dozwolone ${values.join(" | ")}`);
-          if (v === undefined && (el.name === "Note" || el.name === "Widget" || el.name === "Kolor")) at(n, `<${el.name}> wymaga ${name}="…" (${values.join(" | ")})`);
+          if (v === undefined && REQUIRED[el.name] === name) at(n, `<${el.name}> wymaga ${name}="…" (${values.join(" | ")})`);
+        }
+        if (el.name === "Widget") {
+          const gr = strAttr(el, "grupa"), za = strAttr(el, "zakladka");
+          if ((gr !== undefined || za !== undefined) && strAttr(el, "id") !== "materialy") at(n, `<Widget> grupa i zakladka tylko przy id="materialy" (fragment przewodnika po materiałach)`);
+          else if ((gr === undefined) !== (za === undefined)) at(n, `<Widget id="materialy">: fragment wymaga obu atrybutów — grupa="p…h" i zakladka="opis|narzedzie|parametry|problemy"`);
         }
         // markery w podpisach i tytułach (renderowane przez rich() w komponencie)
         for (const name of ["caption", "title"]) {
