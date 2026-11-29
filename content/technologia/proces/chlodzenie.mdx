@@ -1,0 +1,95 @@
+---
+title: Chłodzenie i obróbka na sucho
+slug: chlodzenie
+dzial: proces
+typ: temat
+order: 50
+short: >-
+  Kiedy ciecz obróbkowa pomaga, a kiedy szkodzi: chłodziwo precyzyjne przy
+  toczeniu, frezowanie na sucho i pęknięcia termiczne.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-chlodziwo-toczenie
+    where: >-
+      chłodziwo precyzyjne nad płytką obniża temperaturę i poprawia kontrolę
+      wióra, przy wysokim ciśnieniu pomaga łamać wiór; pod płytką skuteczne już
+      przy niskim ciśnieniu, wyższe ciśnienie bardziej wydłuża trwałość; obróbka
+      na sucho bywa korzystna ze względu na środowisko i koszt
+  - id: sandvik-precyzyjne-chlodziwo
+    where: >-
+      strumienie cieczy 100–1000 bar w narzędziach do materiałów
+      trudnoobrabialnych; często 50% dłuższa trwałość; prędkość skrawania wpływa
+      na temperaturę bardziej niż inne czynniki
+  - id: sandvik-frezowanie-na-sucho
+    where: >-
+      frezowanie przerywane, temperatura ostrza zmienia się od ok. 1000 °C do
+      stanu zimnego; frezowanie na sucho wydłuża trwałość krawędzi; zgrubnie na
+      sucho, na mokro — obficie
+  - id: sandvik-frezowanie-materialy
+    where: >-
+      stal austenityczna i duplex: zgrubnie na sucho przeciw pęknięciom
+      termicznym; wykańczająco ciecz albo mgła / minimalne smarowanie bywa
+      potrzebne dla powierzchni
+  - id: sandvik-frez-problemy
+    where: >-
+      narost przy frezowaniu — większa vc, wyłączyć ciecz; pęknięcia termiczne —
+      skrawanie przerywane i zmienne doprowadzenie cieczy
+  - id: sandvik-problemy-toczenie
+    where: >-
+      pęknięcia termiczne — wyłączyć chłodziwo albo podawać je obficie, żeby
+      temperatura była równa
+  - id: iscar-zuzycie-frezowanie
+    where: >-
+      pęknięcia termiczne — zmiany temperatury, skrawanie przerywane, zmienne
+      podawanie cieczy; zwiększyć wyraźnie podawanie cieczy albo ją wyłączyć
+powiazane:
+  kody:
+    - m08-m09
+  lekcje:
+    - F2.4
+  hasla: []
+  artykuly:
+    - proces/drgania
+    - plytki-iso/gatunki-i-powloki
+  kalkulator: false
+---
+Ciecz obróbkowa obniża temperaturę ostrza i pomaga kontrolować wiór. Nie zawsze jednak pomaga. Przy frezowaniu bywa przyczyną pęknięć ostrza, a przy toczeniu decyduje o tym, jak łamie się wiór. Dlatego o chłodzeniu decyduje rodzaj obróbki, a nie przyzwyczajenie.
+
+## Teoria \{#teoria}
+
+**Toczenie.** Sandvik Coromant opisuje dwa strumienie chłodziwa precyzyjnego. Strumień nad płytką trafia w strefę skrawania od strony natarcia. Obniża temperaturę i poprawia kontrolę wióra, a pod wysokim ciśnieniem pomaga go łamać. Strumień pod płytką chłodzi powierzchnię przyłożenia. Działa już przy niskim ciśnieniu, a wyższe ciśnienie bardziej wydłuża trwałość.
+
+<Diagram id="tech-chlodziwo-dysze" />
+
+W narzędziach do materiałów trudnoobrabialnych Sandvik Coromant stosuje strumienie pod ciśnieniem 100–1000 bar i podaje, że trwałość rośnie często o 50%.
+
+**Frezowanie.** Frezowanie jest przerywane: ostrze na przemian nagrzewa się do około 1000 °C i stygnie. Według Sandvik Coromant ciecz sprzyja wtedy pęknięciom termicznym. Według Sandvik Coromant frezowanie na sucho wydłuża trwałość krawędzi, a obróbkę zgrubną prowadzi się na sucho. Gdy frezuje się na mokro, ciecz podaje się obficie.
+
+<Table caption="Ciecz obróbkowa według Sandvik Coromant i ISCAR">
+  | Sytuacja                                  | Zalecenie                                                            |
+  | ----------------------------------------- | -------------------------------------------------------------------- |
+  | toczenie, kłopot z wiórem                 | chłodziwo precyzyjne nad płytką, wyższe ciśnienie                    |
+  | toczenie, krótka trwałość                 | chłodziwo pod płytką                                                 |
+  | frezowanie zgrubne                        | na sucho                                                             |
+  | frezowanie wykańczające stali nierdzewnej | ciecz albo mgła / minimalne smarowanie, gdy wymaga tego powierzchnia |
+  | pęknięcia termiczne                       | wyłączyć ciecz albo podawać ją obficie i bez przerw                  |
+  | narost przy frezowaniu                    | wyłączyć ciecz i zwiększyć prędkość skrawania                        |
+</Table>
+
+## W G-kodzie \{#w-g-kodzie}
+
+Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M09](/kody/m08-m09) i lekcja F2.4. Przy frezowaniu na sucho program nie zawiera M08. Ciśnienie i rodzaj chłodzenia zależą od maszyny.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Przerywany strumień jest gorszy niż brak cieczy.** Sandvik Coromant i ISCAR wymieniają zmienne podawanie cieczy jako przyczynę pęknięć termicznych.
+* **Temperaturę ustala głównie prędkość skrawania.** Według Sandvik Coromant działa silniej niż inne parametry. Chłodzenie nie zastąpi doboru prędkości.
+* **Obróbka na sucho wymaga dobranego narzędzia.** Sandvik Coromant przy toczeniu na sucho zaleca dobrać narzędzie, geometrię i gatunek płytki z producentem.
+* **Narost przy frezowaniu.** Sandvik Coromant zaleca wtedy wyłączyć ciecz i zwiększyć prędkość skrawania, żeby podnieść temperaturę w strefie skrawania.

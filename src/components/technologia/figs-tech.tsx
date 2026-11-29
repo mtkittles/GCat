@@ -4,6 +4,7 @@ import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
 import { otworyFigs } from "./figs-otwory";
 import { nozeFigs } from "./figs-noze";
+import { drganiaFigs } from "./figs-drgania";
 import { plytkiFigs } from "./figs-plytki";
 import { oprawkiFigs } from "./figs-oprawki";
 import { obliczeniaFigs } from "./figs-obliczenia";
@@ -107,6 +108,7 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...frezyFigs,
   ...otworyFigs,
   ...nozeFigs,
+  ...drganiaFigs,
   ...plytkiFigs,
   ...oprawkiFigs,
   ...obliczeniaFigs,

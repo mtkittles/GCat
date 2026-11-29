@@ -206,11 +206,49 @@ export const sources: Record<string, Source> = {
     id: "sandvik-frez-problemy", short: "Sandvik Coromant — rozwiązywanie problemów przy frezowaniu", author: "Sandvik Coromant",
     title: "Milling troubleshooting — drgania, bicie, zużycie (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/troubleshooting-milling", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): drgania — słabe mocowanie, długi wysięg: skrócić wysięg, podziałka rzadka i nierówna, kąt 45° lub płytki okrągłe, mniejsze ap; narost — większa vc, wyłączyć ciecz; pęknięcia termiczne — skrawanie przerywane, zmienne doprowadzenie cieczy, gatunek odporny na szok cieplny.",
   },
   "sandvik-drgania": {
     id: "sandvik-drgania", short: "Sandvik Coromant — drgania przy frezowaniu", author: "Sandvik Coromant",
     title: "How to reduce vibration in milling — wysięg, sztywność mocowania, kierunek sił (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/vibration", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): drgania z narzędzia, oprawki, maszyny, przedmiotu lub mocowania; lekki frez; najkrótsze narzędzie; przy wysięgu ponad 4 × średnica — frezy tłumione; Dc o 20–50% większe od ae; podziałka rzadka lub nierówna; długi wysięg — mały kąt przystawienia (siła osiowa); cienkie ścianki — duży kąt przystawienia; słabe mocowanie — frezowanie przeciwbieżne.",
+  },
+  // V3.4a cz. 2 — drgania i chłodzenie
+  "shamoto-drgania": {
+    id: "shamoto-drgania", short: "E. Shamoto — mechanizm i tłumienie drgań przy skrawaniu", author: "E. Shamoto (Nagoya University)",
+    title: "Mechanism and Suppression of Chatter Vibrations in Cutting — Denki Seiko (Electric Furnace Steel) 82 (2011), nr 2",
+    url: "https://www.daido.co.jp/common/pdf/pages/technology/journal/backno/2011/82_2/06_technical_review.pdf", accessed: "11/2026",
+    note: "Artykuł przeglądowy w czasopiśmie technicznym Daido Steel (po japońsku, tytuły i rysunki po angielsku).",
+  },
+  "sandvik-chlodziwo-toczenie": {
+    id: "sandvik-chlodziwo-toczenie", short: "Sandvik Coromant — chłodziwo przy toczeniu", author: "Sandvik Coromant",
+    title: "How to apply coolant and cutting fluid in turning — chłodziwo precyzyjne nad i pod płytką, obróbka na sucho (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-apply-coolant-and-cutting-fluid-in-turning", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): obróbka na sucho bywa korzystna ze względu na środowisko i koszt; chłodziwo precyzyjne nad płytką (dysza na strefę skrawania od strony natarcia) obniża temperaturę i poprawia kontrolę wióra, przy wysokim ciśnieniu pomaga łamać wiór; chłodziwo pod płytką skuteczne już przy niskim ciśnieniu, wyższe ciśnienie bardziej wydłuża trwałość.",
+  },
+  "sandvik-frezowanie-na-sucho": {
+    id: "sandvik-frezowanie-na-sucho", short: "Sandvik Coromant — frezowanie na sucho czy z cieczą", author: "Sandvik Coromant",
+    title: "Dry milling or with cutting fluid — pęknięcia termiczne, frezowanie na sucho (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/dry-milling-or-with-cutting-fluid", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): frezowanie jest przerywane, temperatura ostrza zmienia się między ok. 1000 °C a zimnym stanem; frezowanie na sucho wydłuża trwałość krawędzi; obróbkę zgrubną prowadzić na sucho; gdy na mokro — obficie.",
+  },
+  "sandvik-frezowanie-materialy": {
+    id: "sandvik-frezowanie-materialy", short: "Sandvik Coromant — frezowanie różnych materiałów", author: "Sandvik Coromant",
+    title: "How to do milling in different materials — stal nierdzewna: pęknięcia termiczne, narost, frezowanie na sucho (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/milling-different-materials", accessed: "11/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): stal austenityczna i duplex — wykruszenia od pęknięć termicznych, karb, narost; zgrubnie na sucho; wykańczająco ciecz albo mgła / minimalne smarowanie bywa potrzebne dla powierzchni.",
+  },
+  "sandvik-precyzyjne-chlodziwo": {
+    id: "sandvik-precyzyjne-chlodziwo", short: "Sandvik Coromant — chłodziwo precyzyjne (lotnictwo)", author: "Sandvik Coromant",
+    title: "Precision coolant advantages for machining aerospace materials (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-us/industry-solutions/aerospace/aero-knowledge/precision-coolant-advantages-for-aerospace", accessed: "11/2026",
+    internal: "Potwierdzone wyszukiwarką (11/2026): strumienie cieczy pod ciśnieniem 100–1000 bar w narzędziach do materiałów trudnoobrabialnych; chłodziwo nad płytką — kontrola wióra, pod płytką — trwałość; często 50% dłuższa trwałość; prędkość skrawania wpływa na temperaturę i zużycie bardziej niż inne czynniki.",
+  },
+  "iscar-zuzycie-frezowanie": {
+    id: "iscar-zuzycie-frezowanie", short: "ISCAR — zużycie płytek frezarskich", author: "ISCAR",
+    title: "Milling Inserts Wear Problems and Solutions — przyczyny i środki zaradcze (strona producenta)",
+    url: "https://www.iscar.com/products.aspx/countryid/1/productid/12356", accessed: "11/2026",
   },
   "iscar-gwintowniki": {
     id: "iscar-gwintowniki", short: "ISCAR — formy nakroju gwintowników (DIN 2197)", author: "ISCAR",
