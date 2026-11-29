@@ -1,0 +1,125 @@
+---
+title: Czas maszynowy
+slug: czas-maszynowy
+dzial: obliczenia
+typ: temat
+order: 40
+short: >-
+  Czas skrawania przy toczeniu i frezowaniu z drogi i posuwu minutowego: jaką
+  drogę przyjąć i czego ten czas nie obejmuje.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: mmc-wzory-toczenie
+    where: >-
+      Tc = lm ÷ l, l = f × n; przykład: lm 100 mm, n 1000 obr/min, f 0,2 mm/obr
+      daje l 200 mm/min i Tc 0,5 min = 30 s
+  - id: mmc-wzory-frezowanie
+    where: >-
+      Tc = L ÷ vf, L = l + DC (długość przedmiotu plus średnica freza); przykład
+      żeliwo FC200: frez ⌀200, 16 płytek, 200 obr/min, fz 0,25 mm, długość 300
+      mm — vf 800 mm/min, L 500 mm, Tc 0,625 min
+  - id: sandvik-tg-d
+    where: Tc = lm / vf — czas skrawania przy frezowaniu
+    loc: Ogólne wzory frezowania, s. D 23
+  - id: sandvik-wzory-toczenie
+    where: Tc = lm / (fn · n) — czas skrawania przy toczeniu
+  - id: fanuc
+    where: >-
+      G96 S_ i G97 S_ — stała prędkość skrawania i stałe obroty; G50 S_ —
+      ograniczenie prędkości wrzeciona w systemie A
+    loc: rozdz. 3.2, tab. 3.2, s. 76 i 78; rozdz. 4, s. 86 i 92
+powiazane:
+  kody:
+    - g94-g95
+    - g96-g97
+  lekcje:
+    - F2.3
+    - T2.3
+  hasla:
+    - tc-czas-skrawania
+    - posuw-minutowy
+    - posuw-na-obrót
+  artykuly:
+    - obliczenia/posuw
+    - obliczenia/predkosc-skrawania
+    - narzedzia/glowica-frezowa
+  kalkulator: true
+---
+Czas maszynowy, nazywany też czasem skrawania Tc, to czas, przez który narzędzie pracuje z posuwem roboczym. Liczy się go z drogi narzędzia i posuwu minutowego. Służy do porównania parametrów skrawania i do szacowania czasu detalu. Czas wykonania detalu jest dłuższy o ruchy szybkie, wymiany narzędzi i postoje.
+
+## Teoria \{#teoria}
+
+Czas skrawania to droga podzielona przez posuw minutowy. Przy toczeniu posuw minutowy to posuw na obrót razy obroty. Przy frezowaniu to posuw na ostrze razy liczba ostrzy i obroty. Przeliczenia opisuje artykuł [Posuw](/technologia/obliczenia/posuw).
+
+Którą drogę przyjąć:
+
+* **toczenie:** długość toczenia lm wzdłuż osi, razem z dobiegiem, jeśli nóż zaczyna przed materiałem,
+* **frezowanie czołowe:** długość przedmiotu l plus średnica freza Dc, bo głowica zaczyna przed materiałem i kończy, gdy cała z niego wyjdzie (rysunek niżej),
+* **kilka przejść:** czas każdego przejścia liczy się osobno i dodaje.
+
+<Diagram id="tech-droga-czolowe" />
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="T_c = \frac{l_m}{f_n \cdot n}" legend="T_c — czas skrawania [min]; l_m — długość toczenia [mm]; f_n — posuw na obrót [mm/obr]; n — obroty wrzeciona [obr/min]" caption="Czas skrawania przy toczeniu" />
+
+Przykład Mitsubishi Materials: długość 100 mm, 1000 obr/min, posuw 0,2 mm/obr. Wynik w minutach razy 60 daje sekundy.
+
+<Wzor f="T_c = \frac{100}{0,2 \cdot 1000} = 0,5\ \text{min} = 30\ \text{s}" caption="Toczenie wzdłużne" kind="obliczenie" />
+
+<Wzor f="T_c = \frac{L}{v_f} \\ L = l + D_c" legend="T_c — czas skrawania [min]; L — droga freza [mm]; v_f — posuw minutowy [mm/min]; l — długość przedmiotu [mm]; D_c — średnica freza [mm]" caption="Czas skrawania przy frezowaniu; Droga przy frezowaniu czołowym" />
+
+Przykład Mitsubishi Materials: żeliwo, głowica ⌀200 mm z 16 płytkami, 200 obr/min, posuw na ostrze 0,25 mm, przedmiot długości 300 mm.
+
+<Wzor f="v_f = 0,25 \cdot 16 \cdot 200 = 800\ \text{mm/min} \\ L = 300 + 200 = 500\ \text{mm} \\ T_c = \frac{500}{800} = 0,625\ \text{min} = 37,5\ \text{s}" caption="Posuw minutowy; Droga głowicy; Czas skrawania" kind="obliczenie" />
+
+Suwakami można sprawdzić czas jednego przejścia toczenia (wartości przyjęte do rachunku):
+
+<WzorSuwaki f="T_c = \frac{l_m}{f_n \cdot n} \cdot 60" wynik="T_c" jednostka="s" oblicz="l / (f * n) * 60" zmienne="l: l_m [mm] 10–300 co 5 = 100; f: f_n [mm/obr] 0,05–0,5 co 0,01 = 0,2; n: n [obr/min] 200–4000 co 50 = 1000" cyfry="1" caption="Czas toczenia w sekundach: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Droga to nie długość detalu.** Przy frezowaniu czołowym dochodzi średnica głowicy, przy toczeniu dobieg przed materiałem.
+* **Jednostki.** Wzór daje minuty. Na sekundy przelicza się, mnożąc przez 60.
+* **Stała prędkość skrawania (G96).** Obroty zmieniają się ze średnicą, więc wzór ze stałym n pasuje do toczenia wzdłużnego na jednej średnicy. Przy planowaniu na G96 obroty rosną ku osi aż do limitu, a wzór daje tylko przybliżenie.
+* **Czas skrawania to nie czas cyklu.** Ruchy szybkie, wymiany narzędzi i postoje liczy się osobno. Symulator w statystykach programu sumuje czas wszystkich ruchów, także szybkich, więc pokazuje więcej niż wzór.
+
+## W G-kodzie \{#w-g-kodzie}
+
+Program toczy jedno przejście wzdłużne na stałych obrotach. Obroty 1200 obr/min i posuw 0,25 mm/obr to wartości przyjęte do rachunku. Nóż zaczyna 2 mm przed czołem, więc droga wynosi 62 mm.
+
+<Wzor f="T_c = \frac{62}{0,25 \cdot 1200} \approx 0,21\ \text{min} \approx 12,4\ \text{s}" caption="Przejście wzdłużne z dobiegiem 2 mm" kind="obliczenie" />
+
+<Sim mode="lathe" caption="Jedno przejście wzdłużne na ⌀36 mm, długość toczenia 60 mm plus dobieg 2 mm.">
+  ```
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ CNMG 120408)
+  (SUROWKA: PRET FI40, WYSIEG 80)
+  G97 S1200 M03
+  G00 X42. Z2.
+  G00 X36.
+  G01 Z-60. F0.25
+  G01 X42.
+  G00 Z2.
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G18 G21 G40 G80 G99` ustawia płaszczyznę tokarki, milimetry i posuw na obrót.
+2. `T0101` wybiera nóż z korekcją 1. `G97 S1200 M03` włącza stałe obroty 1200 obr/min.
+3. `G00 X42. Z2.` i `G00 X36.` ustawiają nóż ruchem szybkim 2 mm przed czołem, na średnicy 36 mm.
+4. `G01 Z-60. F0.25` toczy przejście wzdłużne. Tej linii dotyczy rachunek czasu.
+5. `G01 X42.` wyprowadza nóż ponad materiał, `G00 Z2.` odsuwa go od detalu.
+6. `G00 X100. Z50.` odjeżdża ruchem szybkim, `M05` zatrzymuje wrzeciono, `M30` kończy program.

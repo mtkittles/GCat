@@ -1,0 +1,131 @@
+---
+title: Posuw na ostrze, na obrót i minutowy
+slug: posuw
+dzial: obliczenia
+typ: temat
+order: 20
+short: >-
+  Posuw na ostrze, na obrót i minutowy: jak przeliczać jeden na drugi i jak
+  zapisać posuw w programie (G94, G95, G98, G99).
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: mmc-wzory-frezowanie
+    where: >-
+      vf = fz × z × n i fz = vf ÷ (z × n); przykład: fz 0,1 mm, 10 płytek, 500
+      obr/min daje vf 500 mm/min
+  - id: mmc-wzory-toczenie
+    where: >-
+      f = l ÷ n, gdzie l — droga skrawania na minutę; przykład: 500 obr/min i
+      120 mm/min daje f 0,24 mm/obr
+  - id: sandvik-wzory-frezowanie
+    where: vf = fz × n × zc; zc — liczba ostrzy skrawających
+  - id: sandvik-wzory-wiercenie
+    where: posuw minutowy przy wierceniu vf = fn · n
+  - id: fanuc
+    where: >-
+      G94 i G95 na frezarce; G98 i G99 na tokarce w systemie A, G94 i G95 w
+      systemach B i C; na frezarce G98 i G99 to poziom powrotu w cyklach
+    loc: >-
+      frezarka — rozdz. 3.1, tab. 3.1, s. 73; rozdz. 4, s. 92; tokarka — rozdz.
+      3.2, tab. 3.2, s. 78 (system A — G98/G99, B i C — G94/G95)
+powiazane:
+  kody:
+    - g94-g95
+  lekcje:
+    - F2.3
+    - T2.3
+  hasla:
+    - fz-posuw-na-ostrze
+    - posuw-na-obrót
+    - posuw-minutowy
+  artykuly:
+    - obliczenia/predkosc-skrawania
+    - obliczenia/grubosc-wiora
+    - obliczenia/czas-maszynowy
+  kalkulator: true
+---
+Posuw mówi, jak szybko narzędzie przesuwa się względem materiału. Katalog narzędzi podaje go w jednostce związanej z ostrzem: przy frezowaniu na jedno ostrze, przy toczeniu i wierceniu na jeden obrót. Sterowanie potrzebuje posuwu w jednostce wybranej kodem G, czyli w mm/min albo w mm/obr. Dlatego posuw z katalogu prawie zawsze trzeba przeliczyć.
+
+## Teoria \{#teoria}
+
+<Diagram id="f23-fz" />
+
+W obliczeniach występują trzy wielkości:
+
+* **Posuw na ostrze fz, mm:** droga freza między pracą dwóch kolejnych ostrzy. Od niego zależy obciążenie jednego ostrza.
+* **Posuw na obrót fn, mm/obr:** droga narzędzia w czasie jednego obrotu wrzeciona. Przy frezie to posuw na ostrze razy liczba ostrzy.
+* **Posuw minutowy vf, mm/min:** droga narzędzia w ciągu minuty. Tę wartość wpisuje się jako F przy posuwie na minutę.
+
+<Diagram id="feeds" />
+
+Przy frezowaniu posuw minutowy liczy się z posuwu na ostrze, liczby ostrzy i obrotów. Przy toczeniu i wierceniu wystarczy posuw na obrót i obroty. W arkuszu wzorów Sandvik Coromant liczbę ostrzy oznacza się zc i nazywa liczbą ostrzy skrawających.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="v_f = f_z \cdot z \cdot n \\ f_z = \frac{v_f}{z \cdot n}" legend="v_f — posuw minutowy [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]" caption="Posuw minutowy przy frezowaniu; Posuw na ostrze" />
+
+Przykład Mitsubishi Materials: głowica z 10 płytkami, 500 obr/min, posuw na ostrze 0,1 mm.
+
+<Wzor f="v_f = 0,1 \cdot 10 \cdot 500 = 500\ \text{mm/min}" caption="Posuw minutowy głowicy" kind="obliczenie" />
+
+Przy toczeniu i wierceniu narzędzie przesuwa się o posuw na obrót w każdym obrocie wrzeciona.
+
+<Wzor f="v_f = f_n \cdot n \\ f_n = \frac{v_f}{n}" legend="v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]; n — obroty wrzeciona [obr/min]" caption="Posuw minutowy przy toczeniu i wierceniu; Posuw na obrót" />
+
+Przykład Mitsubishi Materials: wrzeciono 500 obr/min, narzędzie przesuwa się o 120 mm na minutę.
+
+<Wzor f="f_n = \frac{120}{500} = 0,24\ \text{mm/obr}" caption="Posuw na obrót" kind="obliczenie" />
+
+Suwakami można sprawdzić, jak posuw minutowy freza zależy od posuwu na ostrze, liczby ostrzy i obrotów (wartości przyjęte do rachunku):
+
+<WzorSuwaki f="v_f = f_z \cdot z \cdot n" wynik="v_f" jednostka="mm/min" oblicz="fz * z * n" zmienne="fz: f_z [mm] 0,02–0,3 co 0,01 = 0,05; z: z 1–12 co 1 = 4; n: n [obr/min] 500–12000 co 100 = 4800" cyfry="0" caption="Posuw minutowy freza: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Jednostka F zależy od kodu G.** Na frezarce Fanuc F przy G94 to mm/min, a przy G95 to mm/obr. Na tokarce Fanuc w systemie A te same tryby wybierają G98 i G99.
+* **G98 i G99 na frezarce znaczą co innego.** Tam to poziom powrotu w cyklach wiercenia, a nie jednostka posuwu.
+* **Zmiana obrotów zmienia posuw na ostrze.** Przy G94 posuw minutowy zostaje taki sam. Gdy obroty rosną, a F zostaje, każde ostrze zbiera cieńszy wiór.
+* **Posuw na ostrze to nie grubość wióra.** Przy kącie przystawienia mniejszym niż 90° i przy frezowaniu bokiem wiór jest cieńszy niż fz. Opisuje to artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+
+## W G-kodzie \{#w-g-kodzie}
+
+Program frezuje rowek frezem ⌀8 mm o trzech ostrzach. Prędkość skrawania 120 m/min i posuw na ostrze 0,04 mm to wartości przyjęte do rachunku, a nie zalecenie. Najpierw obroty, potem posuw minutowy:
+
+<Wzor f="n = \frac{1000 \cdot 120}{3,14 \cdot 8} \approx 4777\ \text{obr/min} \\ v_f = 0,04 \cdot 3 \cdot 4777 \approx 573\ \text{mm/min}" caption="Obroty freza ⌀8 mm; Posuw minutowy" kind="obliczenie" />
+
+<Sim mode="mill" caption="Rowek szerokości 8 mm i głębokości 2 mm, F z przeliczenia posuwu na ostrze.">
+  ```
+  (POLFABRYKAT 80X40X20)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T2 M06 (FREZ FI8)
+  G00 G43 H2 Z50.
+  S4777 M03
+  G00 X-10. Y20.
+  G00 Z5.
+  G01 Z-2. F200
+  G01 X90. F573
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G21 G90 G94 G17` ustawia milimetry, wymiary absolutne, posuw w mm/min i płaszczyznę XY.
+2. `T2 M06` wymienia narzędzie na frez ⌀8. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2.
+3. `S4777 M03` włącza obroty z rachunku, w prawo.
+4. `G00 X-10. Y20.` i `G00 Z5.` ustawiają frez ruchem szybkim przed materiałem, w osi rowka.
+5. `G01 Z-2. F200` opuszcza frez na głębokość rowka poza materiałem.
+6. `G01 X90. F573` frezuje rowek na całej długości z posuwem minutowym z rachunku.
+7. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono, `M30` kończy program.
