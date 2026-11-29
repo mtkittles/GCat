@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 
 /*
-  Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania z tabel ISCAR.
+  Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania i skrawalność z publikacji ISCAR.
   Pasek = zakres Vc z tabeli, kreska w środku = wartość na start (środek zakresu, zalecenie ISCAR).
 */
 
@@ -79,7 +79,68 @@ export function StainlessGrades() {
   );
 }
 
+/* ================= żeliwo (K): skrawalność względem żeliwa szarego perlitycznego (ISCAR World 2021) ================= */
+export function CastIronRating() {
+  const rows = [
+    { g: "15", n: "szare ferrytyczne", v: 130 },
+    { g: "16", n: "szare perlityczne", v: 100 },
+    { g: "19", n: "ciągliwe ferrytyczne", v: 115 },
+    { g: "20", n: "ciągliwe perlityczne", v: 93 },
+    { g: "17", n: "sferoidalne ferr.-perl.", v: 75 },
+    { g: "18", n: "sferoidalne perlityczne", v: 70 },
+  ];
+  const x0 = 150, x1 = 344, max = 140, sx = (v: number) => x0 + ((x1 - x0) * v) / max, y0 = 34, dy = 26;
+  const yb = y0 + dy * rows.length - 10;
+  return (
+    <Fig id="tzl" code="K" title="Skrawalność żeliwa według ISCAR" h={226}
+      legend={[["acc", "skrawalność, szare perlityczne = 100%"]]}
+      caption={<>Średnia skrawalność rodzajów żeliwa względem żeliwa szarego perlitycznego; liczba przy nazwie to grupa VDI 3323.</>}>
+      {() => (
+        <g>
+          {[0, 50, 100].map((v) => (
+            <g key={v}>
+              <line x1={sx(v)} y1={y0 - 14} x2={sx(v)} y2={yb} className={v === 100 ? "p-cons" : "p-ext"} />
+              <T x={sx(v)} y={yb + 14} anchor="middle" cls="t-sm t-mut">{v}%</T>
+            </g>
+          ))}
+          {rows.map((r, i) => {
+            const y = y0 + i * dy;
+            return (
+              <g key={r.g}>
+                <T x={12} y={y + 4} cls="t-b">{r.g}</T>
+                <T x={34} y={y + 4} cls="t-sm t-mut">{r.n}</T>
+                <rect x={sx(0)} y={y - 6} width={sx(r.v) - sx(0)} height={12} className="holder" />
+                <line x1={sx(0) + 1} y1={y} x2={sx(r.v) - 1} y2={y} className="p-acc thick" />
+                <T x={sx(r.v) + 4} y={y + 4} cls="t-sm">{r.v}</T>
+              </g>
+            );
+          })}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= aluminium i miedź (N): toczenie węglikiem IC20 a PCD ================= */
+export function NonFerrousVc() {
+  const rows: Row[] = [
+    { g: "gr. 22", n: "Al do obr. plast.", bars: [{ k: "acc", a: 300, b: 1000 }, { k: "dim", a: 600, b: 2500 }] },
+    { g: "gr. 23", n: "Al odlew., ≤12% Si", bars: [{ k: "acc", a: 300, b: 1000 }, { k: "dim", a: 600, b: 2500 }] },
+    { g: "gr. 27", n: "mosiądz", bars: [{ k: "acc", a: 180, b: 400 }, { k: "dim", a: 600, b: 800 }] },
+    { g: "gr. 28", n: "miedź elektrolit.", bars: [{ k: "acc", a: 150, b: 300 }, { k: "dim", a: 600, b: 800 }] },
+  ];
+  return (
+    <Fig id="tal" code="N" title="Toczenie aluminium i miedzi — węglik a PCD" h={206}
+      legend={[["acc", "węglik IC20"], ["dim", "PCD"]]}
+      caption={<>Zakresy Vc z tabel ISCAR dla tych samych grup materiałowych; ostrze PCD ma zakresy przesunięte ku większym prędkościom.</>}>
+      {() => <RangeBars rows={rows} max={2500} step={500} />}
+    </Fig>
+  );
+}
+
 export const materialyFigs: Record<string, () => ReactNode> = {
   "tech-vc-stale": () => <SteelVc />,
   "tech-vc-nierdzewne": () => <StainlessGrades />,
+  "tech-zeliwo-skrawalnosc": () => <CastIronRating />,
+  "tech-vc-niezelazne": () => <NonFerrousVc />,
 };

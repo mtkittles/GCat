@@ -1,0 +1,150 @@
+---
+title: Aluminium i metale nieżelazne (grupa N) — Vc, obroty i PCD
+slug: aluminium-i-metale-niezelazne
+dzial: materialy
+typ: temat
+order: 50
+short: >-
+  Stopy aluminium, mosiądz i miedź: ostre krawędzie, narost, krzem w odlewach,
+  duże prędkości skrawania i limit obrotów wrzeciona.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy:
+  - ISO 513
+stan: szkic
+plan: free
+dodano: 2026-11-29
+sources:
+  - id: sandvik-materialy-obrabiane
+    where: >-
+      N — aluminium, miedź, mosiądz; ostre krawędzie pozwalają na duże Vc i
+      długą trwałość; aluminium z około 13% krzemu silnie ściera ostrze
+  - id: mmc-grupy-materialow
+    where: >-
+      N — aluminium miękkie, narost, krzem tworzy twarde cząstki; wióry magnezu
+      mogą się zapalić — obfite chłodziwo wodne i wentylacja
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 aluminium 700–800, miedzi i mosiądzu 700 N/mm²; grupy 21–28 według VDI
+      3323
+  - id: iscar-vc-frezy-vhm
+    where: >-
+      Vc frezów pełnowęglikowych: grupa 22 800–900, 23 700–800, 26 400–450, 27 i
+      28 500–550 m/min
+    loc: s. 86
+  - id: iscar-ic20
+    where: >-
+      Vc toczenia gatunkiem IC20 (TCMW 16T308): grupa 21 1000–2500, 22 i 23
+      300–1000, 24 200–600, 26 250–600, 27 180–400, 28 150–300 m/min
+  - id: iscar-pcd-toczenie
+    where: >-
+      Vc toczenia PCD: grupy 21–24 600–2500, 26 600–1000, 27 i 28 600–800 m/min
+    loc: s. 33
+  - id: iscar-ic908-wiertla
+    where: >-
+      Vc wierteł pełnowęglikowych IC908 ⌀3–20: grupa 21 70–300, 22 70–200, 23
+      70–300 m/min; dla grup 26–28 brak wartości
+    loc: s. 431
+  - id: bigdaishowa-pcd
+    where: >-
+      PCD nie nadaje się do materiałów żelaznych (stal, żeliwo) — węgiel reaguje
+      z żelazem
+    loc: s. 32
+  - id: sandvik-wzory-frezowanie
+    where: vc = π · Dcap · n / 1000 i n = vc · 1000 / (π · Dcap); vf = fz × n × zc
+powiazane:
+  kody:
+    - g43-g49
+  lekcje: []
+  hasla:
+    - vc-prędkość-skrawania
+    - kc-właściwy-opór-skrawania
+    - wiór
+  artykuly:
+    - materialy/materialy-narzedziowe
+    - plytki-iso/grupy-materialowe-iso-513
+    - materialy/stale
+    - obliczenia/predkosc-skrawania
+  kalkulator: true
+---
+Grupa N według ISO 513 obejmuje aluminium, miedź i mosiądz. Te materiały są miękkie i potrzebują małej siły skrawania, ale tabele podają dla nich Vc kilka razy większe niż dla stali. Przy małych frezach obroty z tabeli mogą przekroczyć limit wrzeciona.
+
+## Teoria \{#teoria}
+
+**Ostra krawędź i narost.** Według Sandvik Coromant ostre krawędzie pozwalają w grupie N na duże prędkości skrawania i długą trwałość ostrza. Mitsubishi Materials opisuje aluminium jako miękkie i skłonne do tworzenia narostu na ostrzu.
+
+**Krzem w odlewach.** Krzem tworzy w aluminium twarde cząstki (Mitsubishi Materials). Według Sandvik Coromant aluminium z około 13% krzemu silnie ściera ostrze. ISCAR dzieli odlewy na grupy do 12% Si (23–24) i powyżej 12% Si (25).
+
+**Grupy ISCAR.** Stopy aluminium do obróbki plastycznej to grupy 21 (nieutwardzalne) i 22 (utwardzalne, np. 6061). Odlewy to grupy 23–25. Stopy miedzi to grupy 26 (z ołowiem powyżej 1%), 27 (mosiądz) i 28 (miedź elektrolityczna). W tabeli ISCAR kc1 aluminium wynosi 700–800 N/mm², a miedzi i mosiądzu 700 N/mm².
+
+**Węglik i PCD.** ISCAR podaje dla toczenia aluminium węglikiem IC20 300–1000 m/min, a ostrzem PCD 600–2500 m/min. PCD nie nadaje się do stali i żeliwa, bo węgiel reaguje z żelazem (BIG DAISHOWA).
+
+<Diagram id="tech-vc-niezelazne" />
+
+<Table caption="Vc na start według ISCAR [m/min]: frezowanie (frezy pełnowęglikowe), toczenie (IC20), wiercenie (wiertło pełnowęglikowe IC908)">
+  | Materiał (przykład)           | Grupa ISCAR | Frezowanie | Toczenie | Wiercenie |
+  | ----------------------------- | ----------- | ---------- | -------- | --------- |
+  | Al utwardzalne, 6061          | 22          | 800–900    | 300–1000 | 70–200    |
+  | Al odlewnicze ≤12% Si         | 23          | 700–800    | 300–1000 | 70–300    |
+  | mosiądz z ołowiem, CuZn39Pb3  | 26          | 400–450    | 250–600  | —         |
+  | miedź elektrolityczna, Cu-ETP | 28          | 500–550    | 150–300  | —         |
+</Table>
+
+Tabela wierteł IC908 nie podaje Vc dla stopów miedzi. Kalkulator GCat ma dla mosiądzu i miedzi zakres wiercenia bez źródła i tak go opisuje.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Obroty i prędkość skrawania łączy wzór Sandvik Coromant:
+
+<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_c} \qquad V_c = \frac{\pi \cdot D_c \cdot n}{1000}" legend="n — obroty [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica freza [mm]" caption="Obroty i prędkość skrawania" />
+
+Środek zakresu dla 6061 to 850 m/min. Frez ⌀10 potrzebowałby wtedy ponad 27 000 obr/min. Przykład rachunkowy dla wrzeciona o limicie 12 000 obr/min (wartość przyjęta do rachunku):
+
+<Wzor f="n = \frac{850 \cdot 1000}{\pi \cdot 10} = 27\,056\ \text{obr/min} \\ V_c = \frac{\pi \cdot 10 \cdot 12\,000}{1000} = 377\ \text{m/min}" caption="Obroty potrzebne dla Vc = 850 m/min; Vc osiągalne przy 12 000 obr/min" kind="obliczenie" />
+
+<WzorSuwaki f="V_c = \frac{\pi \cdot D_c \cdot n}{1000}" wynik="V_c" jednostka="m/min" oblicz="pi * d * n / 1000" zmienne="d: D_c [mm] 2–32 co 1 = 10; n: n [obr/min] 1000–30000 co 500 = 12000" cyfry="0" caption="Jaką Vc da twoje wrzeciono: przelicz sam" />
+
+Program poniżej obrabia obrys bloku z 6061 na maksymalnych obrotach przyjętego wrzeciona. Posuw 1800 mm/min to fz = 0,05 mm przy trzech ostrzach, wartość przyjęta do rachunku.
+
+<Sim mode="mill" caption="6061, blok 60 × 40: obrys na głębokość 3 mm, n = 12 000 obr/min, F = 1800 mm/min.">
+  ```
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  (POLFABRYKAT 60X40X10)
+  T1 M06 (FREZ FI10)
+  G00 G43 H1 Z50.
+  S12000 M03
+  M08
+  G00 X-15. Y-5.
+  Z2.
+  G01 Z-3. F600
+  X65. F1800
+  Y45.
+  X-5.
+  Y-5.
+  X-15.
+  G00 Z50.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `S12000 M03` włącza obroty na limicie przyjętego wrzeciona; Vc wynosi wtedy 377 m/min.
+2. `G01 Z-3. F600` zagłębia frez obok materiału, w punkcie X-15 Y-5.
+3. `X65. F1800` zaczyna obrys z posuwem 12 000 · 3 · 0,05 = 1800 mm/min.
+4. `Y45.`, `X-5.` i `Y-5.` zamykają obrys bloku 60 × 40 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Limit obrotów.** Vc z tabeli dla aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i maksymalne obroty podane dla narzędzia.
+* **Krzem.** Odlewy z dużą zawartością krzemu ścierają ostrze (Sandvik Coromant). ISCAR wydziela je w osobną grupę 25.
+* **PCD tylko do grupy N.** Ostrze PCD nie nadaje się do stali i żeliwa (BIG DAISHOWA).
+* **Magnez.** Według Mitsubishi Materials wióry magnezu mogą się zapalić. Producent zaleca obfite chłodziwo wodne i dobrą wentylację.
+* **Wiercenie stopów miedzi.** Tabela IC908 nie podaje dla nich Vc, więc zakres w kalkulatorze GCat jest bez źródła.

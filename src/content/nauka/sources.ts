@@ -970,7 +970,38 @@ export const sources: Record<string, Source> = {
     id: "iscar-ic908-wiertla", short: "ISCAR — wiertła pełnowęglikowe IC908, parametry", author: "ISCAR",
     title: "Machining Data for Solid Carbide Drills — IC908, D = 3,0–20,0 mm (Threading catalog 62, 2023, s. 431)",
     url: "https://iscar.com/Catalogs/publication-2023/english-1/THREADING-CATALOG-62-ver-3-3431159/flipview-THREADING-CATALOG-62-ver-3-3431159/files/basic-html/page431.html", accessed: "11/2026",
-    internal: "Wyciąg tekstu flipbooka częściowo przestawiony: Vc grup 4–6 nieczytelne (wartość 70–100 stoi tylko przy grupie 3). Grupy 1, 2, 7–14 czytelne.",
+    internal: "Wyciąg tekstu flipbooka częściowo przestawiony: Vc grup 4–6 nieczytelne (wartość 70–100 stoi tylko przy grupie 3); grupy 17–20 mają jedną wartość przy wierszach 18 i 19 (przyjęta dla 18). Grupy 1, 2, 7–16, 21–25 czytelne; dla miedzi i mosiądzu (26–28) brak wartości.",
+  },
+  // V3.5b2 — żeliwo (K), aluminium i metale nieżelazne (N)
+  "iscar-ic5010": {
+    id: "iscar-ic5010", short: "ISCAR — gatunek IC5010 (toczenie żeliwa)", author: "ISCAR",
+    title: "Grade IC5010 — zalecana prędkość skrawania dla grup 15–20 (e-katalog, płytka TNMG 160408-GN)",
+    url: "https://www.iscar.com/ecatalog/Grade.aspx?grade=IC5010&item=5591057&fnum=445&mapp=IS&app=28", accessed: "11/2026",
+    note: "Gatunek CVD (TiCN + Al₂O₃ + TiN), zakres K10–K25.",
+    internal: "Dla płytek do rowków (HFPL) ta sama strona gatunku podaje węższe zakresy, np. grupa 16 125–180 m/min.",
+  },
+  "iscar-ic20": {
+    id: "iscar-ic20", short: "ISCAR — gatunek IC20 (toczenie aluminium i miedzi)", author: "ISCAR",
+    title: "Grade IC20 — zalecana prędkość skrawania dla grup 21–37 (e-katalog, płytka TCMW 16T308)",
+    url: "https://www.iscar.pl/eCatalog/Grade.aspx?grade=IC20&item=5501324&fnum=433&mapp=IT&app=0", accessed: "11/2026",
+    note: "Węglik bez powłoki, zakres N05–N25.",
+    internal: "Dla płytek do rowków (GFN, GIM) strony IC20 podają inne zakresy, np. grupa 22 265–755 m/min.",
+  },
+  "iscar-pcd-toczenie": {
+    id: "iscar-pcd-toczenie", short: "ISCAR — toczenie PCD, aluminium i miedź", author: "ISCAR",
+    title: "Machining Data and Speed Recommendations for Turning ISOTURN — PCD (Aluminum Machining catalog 2023, s. 33)",
+    url: "https://iscar.com/Catalogs/publication-2023/english-1/Aluminum_Machining_catalog_2023/flipview-Aluminum_Machining_catalog_2023/files/basic-html/page33.html", accessed: "11/2026",
+  },
+  "iscar-vc-frezy-vhm": {
+    id: "iscar-vc-frezy-vhm", short: "ISCAR — frezy pełnowęglikowe i MULTI-MASTER, Vc", author: "ISCAR",
+    title: "Machining Data for Solid Carbide and MULTI-MASTER Endmills (Milling catalog 38, 2021, s. 86)",
+    url: "https://iscar.com/Catalogs/flipview/flipview2022/english-1/MILLING-CATALOG-38_2021-p095-186/files/basic-html/page86.html", accessed: "11/2026",
+    internal: "Wyciąg flipbooka: kolumny gatunków (IC900/IC608, IC903, IC300, IC08) przestawione; dla grup 21–28 jedna wartość przy numerze grupy, kolumna gatunku nieustalona. Do sprawdzenia z wydrukiem.",
+  },
+  "iscar-world-zeliwo": {
+    id: "iscar-world-zeliwo", short: "ISCAR World 2021 — obróbka żeliwa", author: "ISCAR",
+    title: "ISCAR World 2021 — artykuł o obróbce żeliwa, tabela skrawalności rodzajów żeliwa (s. 18–19)",
+    url: "https://iscar.com/Catalogs/flipview/flipview2021/ISCAR_WORLD_2021/files/basic-html/page19.html", accessed: "11/2026",
   },
   // V3.2d — łamacze wióra
   // V3.4a — proces skrawania: wiór, zużycie ostrza, trwałość
