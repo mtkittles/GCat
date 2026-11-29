@@ -7,6 +7,7 @@ import { diagrams } from "@/components/diagrams";
 import { rysunki } from "@/components/rys/registry";
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { NOTE_KINDS, NOTE_LABEL, WIDGET_LABEL, WIDGETS } from "@/lib/edytor/schema";
+import { GRUPY, ZAKLADKI } from "@/lib/materialy";
 import type { Problem } from "@/lib/edytor/walidacja";
 import { gcodes } from "@/lib/gcodes";
 import { simHref } from "@/lib/simLink";
@@ -137,7 +138,16 @@ function BlockPanel({ editor }: { editor: Editor }) {
       <Text label="Podpis" value={String(a.caption ?? "")} onChange={(v) => set({ caption: v })} />
     </Group>
   );
-  else if (c?.type === "widget") body = <Group title="Narzędzie"><Seg label="Narzędzie" value={String(a.id)} options={WIDGETS.map((w) => [w, WIDGET_LABEL[w]] as [string, string])} onChange={(v) => set({ id: v })} /></Group>;
+  else if (c?.type === "widget") body = (
+    <Group title="Narzędzie">
+      <Seg label="Narzędzie" value={String(a.id)} options={WIDGETS.map((w) => [w, WIDGET_LABEL[w]] as [string, string])} onChange={(v) => set({ id: v, grupa: "", zakladka: "" })} />
+      {a.id === "materialy" && <>
+        <Seg label="Grupa" value={String(a.grupa ?? "")} options={[["", "cały przewodnik"], ...GRUPY.map((g) => [g.toLowerCase(), g] as [string, string])]} onChange={(v) => set({ grupa: v, zakladka: v ? String(a.zakladka || "narzedzie") : "" })} />
+        {a.grupa ? <Seg label="Zakładka" value={String(a.zakladka || "narzedzie")} options={ZAKLADKI.map((t) => [t.k, t.label] as [string, string])} onChange={(v) => set({ zakladka: v })} /> : null}
+        <p className="rys-tip">Fragment pokazuje jedną zakładkę jednej grupy z danych przewodnika — tabel doboru nie przepisuj ręcznie.</p>
+      </>}
+    </Group>
+  );
   else if (c?.type === "dekoderIso") body = (
     <Group title="Dekoder ISO">
       <Text label="Oznaczenie płytki" mono value={String(a.kod ?? "")} placeholder="CNMG 120408" onChange={(v) => set({ kod: v })} hint={dekoduj(String(a.kod ?? "")).blad ?? "Zapis metryczny ISO 1832, np. CNMG 120408, DCMT 11T304, CNMG 120408-MP."} />

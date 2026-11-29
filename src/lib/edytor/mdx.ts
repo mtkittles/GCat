@@ -105,7 +105,7 @@ const ATOMS: Record<string, { type: string; attrs: string[] }> = {
   Diagram: { type: "diagram", attrs: ["id"] },
   Rys: { type: "rys", attrs: ["id"] },
   Obraz: { type: "obraz", attrs: ["src", "alt", "caption"] },
-  Widget: { type: "widget", attrs: ["id"] },
+  Widget: { type: "widget", attrs: ["id", "grupa", "zakladka"] },
   Wzor: { type: "wzor", attrs: ["f", "legend", "caption", "kind"] },
   DekoderISO: { type: "dekoderIso", attrs: ["kod"] },
   WzorSuwaki: { type: "wzorSuwaki", attrs: ["f", "wynik", "jednostka", "oblicz", "zmienne", "cyfry", "caption"] },
@@ -291,7 +291,7 @@ function toMdast(n: JSONContent): RootContent | null {
     case "diagram": return jsxBlock("Diagram", [["id", a.id]]);
     case "rys": return jsxBlock("Rys", [["id", a.id]]);
     case "obraz": return jsxBlock("Obraz", [["src", a.src], ["alt", a.alt], ["caption", a.caption]]);
-    case "widget": return jsxBlock("Widget", [["id", a.id]]);
+    case "widget": return jsxBlock("Widget", [["id", a.id], ["grupa", a.id === "materialy" ? a.grupa : ""], ["zakladka", a.id === "materialy" ? a.zakladka : ""]]);
     case "wzor": return jsxBlock("Wzor", [["f", a.f], ["legend", a.legend], ["caption", a.caption], ["kind", a.kind]]);
     case "dekoderIso": return jsxBlock("DekoderISO", [["kod", a.kod]]);
     case "wzorSuwaki": return jsxBlock("WzorSuwaki", [["f", a.f], ["wynik", a.wynik], ["jednostka", a.jednostka], ["oblicz", a.oblicz], ["zmienne", a.zmienne], ["cyfry", a.cyfry], ["caption", a.caption]]);
