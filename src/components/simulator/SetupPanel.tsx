@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { defaultTip } from "./compensation";
 import type { Kin } from "@/lib/parser";
+import { JAKOSCI, MATERIALY_POLF, useJakosc3d, type Jakosc, type MaterialPolf } from "./wyglad3d";
 import { FIELD_LABEL, INSERT_LABEL, type InsertShape, LATHE_TOOLS, MILL_TOOLS, TOOL_FIELDS, TOOL_LABEL, makeTool, type Setup, type Tool, type ToolKind } from "./setup";
 
 function Num({ l, v, on, min = 0, suffix, w = "5rem" }: { l: string; v: number; on: (n: number) => void; step?: number; min?: number; suffix?: string; w?: string }) {
@@ -79,7 +80,8 @@ function ToolRow({ n, tool, mode, active, onChange, onRemove }: { n: number; too
 
 const KIN_LABEL: Record<Kin, string> = { A: "4 osie — stół obrotowy A", AC: "5 osi — stół A + C", BC: "5 osi — stół B + C" };
 
-export default function SetupPanel({ mode, setup, onChange, activeTool, defaultOpen = false, kin = "auto", kinAuto = "AC", onKin }: { mode: "mill" | "lathe"; setup: Setup; onChange: (s: Setup) => void; activeTool: number | null; defaultOpen?: boolean; kin?: Kin | "auto"; kinAuto?: Kin; onKin?: (k: Kin | "auto") => void }) {
+export default function SetupPanel({ mode, setup, onChange, activeTool, defaultOpen = false, kin = "auto", kinAuto = "AC", onKin, matProgramu = null }: { mode: "mill" | "lathe"; setup: Setup; onChange: (s: Setup) => void; activeTool: number | null; defaultOpen?: boolean; kin?: Kin | "auto"; kinAuto?: Kin; onKin?: (k: Kin | "auto") => void; /** materiał z komentarza programu (wygląd 3D) */ matProgramu?: MaterialPolf | null }) {
+  const [jakosc, setJakosc] = useJakosc3d();
   const { stock, tools } = setup;
   const s = (p: Partial<Setup["stock"]>) => onChange({ ...setup, stock: { ...stock, ...p } });
   const nums = Object.keys(tools).map(Number).sort((a, b) => a - b);
@@ -151,6 +153,21 @@ export default function SetupPanel({ mode, setup, onChange, activeTool, defaultO
               <p className="setup-hint">Zero: oś obrotu (X0) i czoło gotowego detalu (Z0). Materiał rozciąga się w stronę ujemnych Z.</p>
             </>
           )}
+        </fieldset>
+
+        <fieldset><legend>Wygląd 3D</legend>
+          <label className="setup-field"><span>Materiał półfabrykatu</span>
+            <select value={stock.mat ?? ""} onChange={(e) => s({ mat: (e.target.value || undefined) as MaterialPolf | undefined })}>
+              <option value="">z programu — {MATERIALY_POLF.find((m) => m.k === (matProgramu ?? "stal"))!.label}</option>
+              {MATERIALY_POLF.map((m) => <option key={m.k} value={m.k}>{m.label}</option>)}
+            </select>
+          </label>
+          <label className="setup-field"><span>Jakość grafiki</span>
+            <select value={jakosc} onChange={(e) => setJakosc(e.target.value as Jakosc)}>
+              {JAKOSCI.map((j) => <option key={j.k} value={j.k}>{j.label}</option>)}
+            </select>
+          </label>
+          <p className="setup-hint">Materiał zmienia tylko kolor i połysk bryły. W programie podaj go komentarzem, np. <code>(MATERIAL: AL 6061)</code>. Jakość „automatycznie” wyłącza obrysy krawędzi i obniża rozdzielczość na słabszym telefonie; wybór zapamiętuje przeglądarka.</p>
         </fieldset>
 
         {mode === "mill" && stock.shape !== "cylX" && onKin && (

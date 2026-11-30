@@ -1,5 +1,6 @@
 "use client";
 
+import { jakoscDla, materialZProgramu, urzadzenie, useJakosc3d } from "./wyglad3d";
 import { mono } from "./canvasFont";
 import { useLightTheme } from "./simTheme";
 import { SIM_DARK, SIM_LIGHT } from "./simPalette";
@@ -294,6 +295,11 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const plan = account.profile?.plan ?? "free";
   const proExports = can(plan, "exports");
   const comp = useMemo(() => applyCompensation(program, setup, mode), [program, setup, mode]);
+  // wygląd 3D: materiał półfabrykatu (ustawienie albo komentarz programu) i jakość grafiki urządzenia
+  const matProgramu = useMemo(() => materialZProgramu(program), [program]);
+  const [jakoscPref] = useJakosc3d();
+  const jakosc3d = jakoscDla(jakoscPref, urzadzenie());
+  const material3d = setup.stock.mat ?? matProgramu ?? "stal";
   const segments: Segment[] = partSegs ?? (showComp && comp.active ? comp.segments : program.segments);
   // kadr 2D: przy 4/5 osiach z toru w układzie detalu, nie z osi maszyny
   const viewBounds = useMemo(() => {
@@ -1797,7 +1803,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             <canvas ref={canvasRef} className={`sim-canvas sim-canvas-2d${measure ? " is-measure" : ""}`} style={{ height: compact ? 220 : tall ? "62vh" : 380, touchAction: "none" }} {...canvasEvents} />
             {view !== "3d" && zoomTools}
           </div>
-          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={light ? "paper" : "dark"} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary></div>}
+          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary></div>}
           {asideOver && stateAside}
         </div>
         {asideRight && stateAside}
@@ -1830,7 +1836,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           </div>
         )}
 
-        {!compact && <div className="wb-aside-inline m-tools"><SetupPanel mode={mode} setup={setup} onChange={setSetup} activeTool={activeToolNo} defaultOpen={appLayout} kin={kinSel} kinAuto={kinAuto} onKin={setKinSel} /></div>}
+        {!compact && <div className="wb-aside-inline m-tools"><SetupPanel mode={mode} setup={setup} onChange={setSetup} activeTool={activeToolNo} defaultOpen={appLayout} matProgramu={matProgramu} kin={kinSel} kinAuto={kinAuto} onKin={setKinSel} /></div>}
         {!compact && <div className="wb-aside-inline m-sim"><StatsPanel program={program} setup={setup} mode={mode} /></div>}
         {appLayout && !compact && (
           <div className="m-settings m-set m-only">
@@ -1904,7 +1910,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             title={mode === "lathe" ? "Toczenie" : "Frezowanie"}
             toolbar={viewSwitch}
             view={show3d
-              ? <Sim3DBoundary><Sim3D key={light ? "paper" : "dark"} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary>
+              ? <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary>
               : <div className="c2d c2d-fs"><canvas ref={fsCanvasRef} className={`fs-canvas${measure ? " is-measure" : ""}`} style={{ touchAction: "none" }} {...canvasEvents} />{zoomTools}</div>}
             status={statusStrip}
             transport={transportBar}
