@@ -1,3 +1,5 @@
+import type { MaterialPolf } from "./wyglad3d";
+
 export type ToolKind =
   | "endmill" | "ballnose" | "bullnose" | "chamfer" | "vbit" | "facemill" | "tslot"
   | "drill" | "spotdrill" | "reamer" | "tap" | "threadmill"
@@ -35,6 +37,8 @@ export interface Stock {
   grip?: number;
   /** Walec: kieł konika podpiera prawe czoło. Brak = nie. */
   tailstock?: boolean;
+  /** Materiał — tylko wygląd w 3D (kolor, połysk). Brak = z komentarza programu, a bez niego stal (wyglad3d.ts). */
+  mat?: MaterialPolf;
 }
 
 export interface Setup { tools: Record<number, Tool>; stock: Stock }

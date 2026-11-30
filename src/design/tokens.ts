@@ -257,6 +257,6 @@ export const simulatorDuplicates: { what: string; value: string; file: string; s
   { what: "tor G01 w 3D", value: "#22C55E", file: "src/components/simulator/Sim3D.tsx", same: "--path-g01" },
   { what: "tor G02/G03 w 3D", value: "#38BDF8", file: "src/components/simulator/Sim3D.tsx", same: "--path-g02" },
   { what: "wymiary (pomiar 2D i 3D)", value: "#FACC15", file: "src/components/simulator/measure2d.ts, Sim3D.tsx" },
-  { what: "materiał półfabrykatu w 3D", value: "0x8a94a3", file: "src/components/simulator/Sim3D.tsx" },
+  { what: "materiał półfabrykatu w 3D (stal; pozostałe materiały obok)", value: "0x9aa1aa", file: "src/components/simulator/wyglad3d.ts" },
   { what: "tło sceny 3D", value: "0x12161c", file: "src/components/simulator/Sim3D.tsx" },
 ];

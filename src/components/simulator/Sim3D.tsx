@@ -2,7 +2,7 @@
 
 import { mono } from "./canvasFont";
 import { ink, isLight } from "./simTheme";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { initLatheProfile, latheProfileCached, type LatheCache, type LatheProfile, latheChuck } from "./latheStock";
 import { latheOutline } from "./latheInsert";
@@ -18,9 +18,11 @@ import { angleAt, carveCyl, cylInit, cylMesh, cylMeta, cylUpdate, fixtureOf, isC
 import type { SimMode } from "./Simulator";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { parametryJakosci, WYGLAD, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, type MaterialPolf } from "./wyglad3d";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
-interface Props { source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
+interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
 
 
 /**
@@ -39,7 +41,7 @@ function gridMax() {
   return 400;
 } // rozdzielczość mapy wysokości (frezowanie) / profilu (toczenie)
 
-export default function Sim3D({ source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move" }: Props) {
+export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move" }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const showStockRef = useRef(showStock);
   const showPathRef = useRef(showPath);
@@ -80,6 +82,33 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
   const voxRef = useRef<{ key: string; f: Float32Array; meta: VoxMeta; progress: number; dirty: Set<number>; meshes: Map<number, THREE.Mesh>; group: THREE.Group | null; fx: Trunnion | null } | null>(null);
   const cylRef = useRef<{ key: string; h: Float32Array; meta: CylMeta; progress: number; geo: THREE.BufferGeometry | null; group: THREE.Group | null } | null>(null);
   const lastMeshT = useRef(0);
+  // obrysy krawędzi półfabrykatu: liczone po zatrzymaniu zmian bryły (gęsta siatka — nie w każdej klatce animacji)
+  const obrysT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const planujObrys = useCallback((st: { stock: THREE.Object3D | null; stockMat: THREE.Material; obrysMat: THREE.LineBasicMaterial; render: () => void }, wokselki: boolean) => {
+    const p = parametryJakosci(jakosc);
+    if (!st.stock) return;
+    const doLiczenia: THREE.Mesh[] = [];
+    st.stock.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      if (m.material !== st.stockMat) { if (!m.userData.obrys) obrysuj(m, st.obrysMat, 30); return; }
+      if (!p.obrysPolf || wokselki) return; // lekka jakość i bryła z wokseli (4/5 osi, schodkowa) — bez obrysu półfabrykatu
+      const pos = m.geometry.getAttribute("position");
+      const ver = `${m.geometry.uuid}:${(pos as THREE.BufferAttribute | undefined)?.version ?? 0}`;
+      if (m.userData.obrysVer === ver) return;
+      m.userData.obrysVer = ver;
+      const stary = m.userData.obrys as THREE.LineSegments | undefined;
+      if (stary) stary.visible = false;
+      doLiczenia.push(m);
+    });
+    if (!doLiczenia.length) return;
+    if (obrysT.current) clearTimeout(obrysT.current);
+    obrysT.current = setTimeout(() => {
+      obrysT.current = null;
+      for (const m of doLiczenia) if (m.parent) obrysuj(m, st.obrysMat, p.katObrysu);
+      st.render();
+    }, 350);
+  }, [jakosc]);
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
   const threadKey = useRef("");
@@ -115,7 +144,7 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
   const toolRef = useRef<Tool>(tool);
   const programRef = useRef(program);
   useEffect(() => { toolRef.current = tool; programRef.current = program; }, [tool, program]);
-  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: THREE.LineSegments | null; tool: THREE.Mesh; render: () => void; stockMat: THREE.MeshStandardMaterial } | null>(null);
+  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: THREE.LineSegments | null; tool: THREE.Mesh; render: () => void; stockMat: THREE.MeshStandardMaterial; obrysMat: THREE.LineBasicMaterial } | null>(null);
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
     if (!webglAvailable()) { queueMicrotask(() => setFailed("no-webgl")); return; }
@@ -129,13 +158,20 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
     }
     // Utrata kontekstu GPU (np. przy przełączeniu karty) nie może wywracać strony.
     renderer.domElement.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); queueMicrotask(() => setFailed("error")); });
-    renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio)); renderer.setSize(W, H); renderer.setClearColor(isLight() ? 0xF4EFE4 : 0x12161c); // jasny motyw: papier techniczny (UI-9)
+    renderer.setPixelRatio(Math.min(parametryJakosci(jakosc).pikseleMax, window.devicePixelRatio)); renderer.setSize(W, H); renderer.setClearColor(isLight() ? 0xF4EFE4 : 0x12161c); // jasny motyw: papier techniczny (UI-9)
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 5000);
     const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.9));
-    const dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(60, 120, 80); scene.add(dl);
+    // odbicia: mapa otoczenia z „pokoju” (RoomEnvironment) — metal półfabrykatu i narzędzia odbija światło jak w modelu noża
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    scene.environment = envTex; scene.environmentIntensity = 0.9;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.35));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(60, 120, 80); scene.add(dl);
+    // obrysy krawędzi brył (rysunek techniczny) — wspólny materiał linii
+    const obrysMat = new THREE.LineBasicMaterial({ color: isLight() ? 0x2a2e34 : 0x000000, transparent: true, opacity: isLight() ? 0.55 : 0.7 });
     const grid = isLight() ? new THREE.GridHelper(400, 40, 0xB9AD95, 0xDDD3C0) : new THREE.GridHelper(400, 40, 0x3a4454, 0x232a35);
     scene.add(grid);
     gridRef.current = grid;
@@ -158,19 +194,20 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
       toolGeo = new THREE.CylinderGeometry(toolD / 2 || 3, toolD / 2 || 3, toolLen, 20);
       toolGeo.translate(0, toolLen / 2, 0);
     }
-    const toolMesh = new THREE.Mesh(toolGeo, new THREE.MeshStandardMaterial({ color: 0xd6dae0, metalness: 0.65, roughness: 0.28 }));
+    const toolMesh = new THREE.Mesh(toolGeo, new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }));
+    obrysuj(toolMesh, obrysMat, parametryJakosci(jakosc).katObrysu + 10);
     if (mode === "mill") {
       toolMesh.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
       toolMesh.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
     }
     scene.add(toolMesh);
 
-    const stockMat = new THREE.MeshStandardMaterial({ color: 0x8a94a3, metalness: 0.3, roughness: 0.55, side: THREE.DoubleSide });
+    const stockMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material], side: THREE.DoubleSide });
     stockMat.visible = showStockRef.current;
     // Renderowanie na żądanie: klatka powstaje tylko po zmianie (ruch kamery, postęp, widok).
     // Bezczynna scena nie obciąża karty graficznej ani wątku strony.
     let dirty = true;
-    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as THREE.LineSegments | null, tool: toolMesh, render: () => { dirty = true; }, stockMat };
+    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as THREE.LineSegments | null, tool: toolMesh, render: () => { dirty = true; }, stockMat, obrysMat };
     sceneRef.current = st;
 
     // kamera na obszar + gotowe ustawienia widoku
@@ -280,6 +317,8 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
       renderer.domElement.removeEventListener("pointerup", onUp);
       ro?.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
+      envTex.dispose(); obrysMat.dispose();
+      if (obrysT.current) clearTimeout(obrysT.current);
       renderer.dispose();
       el.innerHTML = "";
       sceneRef.current = null;
@@ -294,12 +333,13 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
       const geo = buildToolGeometry(tool, cuttingRadius(tool) * 2, 30, mode);
       st.tool.geometry.dispose();
       st.tool.geometry = geo;
+      obrysuj(st.tool, st.obrysMat, parametryJakosci(jakosc).katObrysu + 10);
       if (mode === "mill") {
         st.tool.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
         st.tool.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
       }
     } catch { /* wadliwa geometria nie może gasić podglądu */ }
-  }, [tool, mode, failed]);
+  }, [tool, mode, failed, jakosc]);
 
   // Przebudowa toru narzędzia po zmianie programu, G00 albo kolorów. Każdy kawałek toru zna swoje
   // położenie na drodze programu (pathAt) — zakres widoczny (wykonany, ślad, narzędzie) to zakres rysowania.
@@ -432,7 +472,7 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
         geo.setAttribute("position", attr); geo.setIndex(mg.idx); geo.computeVertexNormals(); geo.userData.map = mg.map;
         const g = new THREE.Group(); g.add(new THREE.Mesh(geo, st.stockMat));
         // uchwyt: korpus i trzy szczęki obracają się razem z detalem
-        const fx = fixtureOf(setup), chuckMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.5, roughness: 0.45 });
+        const fx = fixtureOf(setup), chuckMat = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD });
         const body = new THREE.Mesh(new THREE.CylinderGeometry(fx.jawR + 13, fx.jawR + 13, fx.x0 - fx.bodyX0, 48), chuckMat);
         body.rotation.z = Math.PI / 2; body.position.x = (fx.bodyX0 + fx.x0) / 2; g.add(body);
         if (fx.grip > 0) for (let k = 0; k < 3; k++) {
@@ -447,7 +487,7 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
         // kieł konika nie obraca się ze stołem — osobny obiekt w grupie zewnętrznej
         const outer = new THREE.Group(); outer.add(g);
         if (fx.tail) {
-          const tm = new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.5, roughness: 0.4 });
+          const tm = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD, color: 0x6b7280 });
           const cone = new THREE.Mesh(new THREE.ConeGeometry(fx.tail.r * 0.6, 14, 32), tm);
           cone.rotation.z = Math.PI / 2; cone.position.set(fx.x1 + 7, c.meta.axisZ, 0); outer.add(cone);
           const quill = new THREE.Mesh(new THREE.CylinderGeometry(fx.tail.r, fx.tail.r, fx.tail.x1 - fx.tail.x0 - 14, 32), tm);
@@ -563,11 +603,20 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
         if (tg) { st.threads = tg; st.part.add(tg); }
       }
     } else if (st.threads) { st.part.remove(st.threads); disposeTree(st.threads); st.threads = null; threadKey.current = ""; }
+    planujObrys(st, multi);
     st.render();
     } catch { broke = true; }
     if (broke) queueMicrotask(() => setFailed("error"));
-  }, [program, lengths, progress, mode, toolD, setup, tool, failed, source, meshTick, multi, machineView, kin]);
+  }, [program, lengths, progress, mode, toolD, setup, tool, failed, source, meshTick, multi, machineView, kin, planujObrys]);
   useEffect(() => () => { if (trailT.current) clearTimeout(trailT.current); }, []);
+
+  // Materiał półfabrykatu (ustawienie albo komentarz programu) — kolor i połysk bez przebudowy sceny.
+  useEffect(() => {
+    const st = sceneRef.current; if (!st) return;
+    const w = WYGLAD[material];
+    st.stockMat.color.setHex(w.color); st.stockMat.metalness = w.metalness; st.stockMat.roughness = w.roughness;
+    st.render();
+  }, [material]);
 
   // Eksport bryły półfabrykatu po obróbce (mapa wysokości / profil) do STL w milimetrach.
   useEffect(() => {
@@ -648,7 +697,7 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
       const pr = initLatheProfile(program, program.segments, setup);
       if (pr) {
         const ch = latheChuck(pr, program.segments, setup.stock.auto), g = new THREE.Group(); g.name = "chuck";
-        const mat = new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.5, roughness: 0.45 });
+        const mat = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD });
         const body = new THREE.Mesh(new THREE.CylinderGeometry(ch.bodyR, ch.bodyR, ch.bodyLen, 48), mat);
         body.rotation.z = Math.PI / 2; body.position.x = ch.zFace - ch.jawLen - ch.bodyLen / 2; g.add(body);
         for (let k = 0; k < 3; k++) {
@@ -658,6 +707,7 @@ export default function Sim3D({ source, mode, progress, setup, segments: segs, f
           jaw.rotation.x = -(ang - Math.PI / 2);
           g.add(jaw);
         }
+        g.traverse((o) => { if ((o as THREE.Mesh).isMesh) obrysuj(o as THREE.Mesh, st.obrysMat, 30); });
         st.scene.add(g);
       }
     }
@@ -1026,7 +1076,7 @@ type Trunnion = { fixed: THREE.Group; cradle: THREE.Group | null; table: THREE.G
  * tarcza obraca się z detalem (dodana do `part`).
  */
 function makeTrunnion(kin: Kin, box: { x0: number; x1: number; y0: number; y1: number; top: number; bottom: number }, part: THREE.Group): Trunnion {
-  const steel = new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.5, roughness: 0.45 });
+  const steel = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD });
   const dark = new THREE.MeshStandardMaterial({ color: 0x2f3742, metalness: 0.4, roughness: 0.6 });
   const fixed = new THREE.Group(); fixed.name = "fx-fixed";
   // u — wzdłuż osi pochylania, v — w poprzek, w — w górę (oś Z maszyny)
@@ -1144,7 +1194,7 @@ function threadHoles(program: ReturnType<typeof parseProgram>, lengths: number[]
 
 function threadGroup(holes: ThreadHole[]) {
   const group = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0x9aa4b2, metalness: 0.45, roughness: 0.5, side: THREE.DoubleSide });
+  const mat = new THREE.MeshStandardMaterial({ ...WYGLAD.stal, side: THREE.DoubleSide });
   // Ścianka gwintu: zarys piłowy 60° na obwodzie otworu, wtopiony w ściankę (od średnicy
   // rdzenia do średnicy nominalnej), z fazą linii śrubowej — wygląda jak prawdziwy gwint.
   for (const h of holes) {
@@ -1284,4 +1334,17 @@ function screenLabel(text: string, pos: THREE.Vector3) {
   sp.position.copy(pos); sp.scale.set(h * (w / 64), h, 1); sp.center.set(0.5, -0.25);
   sp.renderOrder = 1001;
   return sp;
+}
+
+/** Obrys krawędzi bryły (krawędzie, przy których ściany schodzą się pod kątem ≥ `kat`) jako linie w dziecku siatki. */
+function obrysuj(mesh: THREE.Mesh, mat: THREE.LineBasicMaterial, kat: number) {
+  const stary = mesh.userData.obrys as THREE.LineSegments | undefined;
+  if (stary) { mesh.remove(stary); stary.geometry.dispose(); }
+  try {
+    const lines = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, kat), mat);
+    lines.raycast = () => {}; // pomiar 3D trafia w bryłę, nie w obrys
+    lines.renderOrder = 1;
+    mesh.add(lines);
+    mesh.userData.obrys = lines;
+  } catch { mesh.userData.obrys = undefined; }
 }

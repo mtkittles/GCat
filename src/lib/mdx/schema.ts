@@ -312,6 +312,8 @@ export const programSchema = z.strictObject({
     ox: z.number().optional(), oy: z.number().optional(), oz: z.number().optional(),
     d: z.number().optional(), len: z.number().optional(), perWcs: z.boolean().optional(),
     shape: z.enum(["box", "cylX"]).optional(), grip: z.number().optional(), tailstock: z.boolean().optional(),
+    /** materiał — wygląd w 3D (components/simulator/wyglad3d.ts) */
+    mat: z.enum(["stal", "nierdzewna", "zeliwo", "aluminium", "mosiadz", "tytan"]).optional(),
   }).optional(),
   /** klucz = numer narzędzia T */
   tools: z.record(z.string().regex(/^\d+$/, "klucz narzędzia = numer T"), libTool),
