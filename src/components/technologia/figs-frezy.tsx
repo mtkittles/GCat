@@ -267,6 +267,35 @@ export function FaceMillPosition() {
   );
 }
 
+/* ================= głowica frezowa: budowa (widok z boku) ================= */
+export function FaceMillParts() {
+  // korpus z gniazdami w narożach, płytki wystające poza korpus w dół i na zewnątrz, śruby, trzpień
+  const L = 70, R = 290, T0 = 62, B = 150, g = 24, w = 20;
+  return (
+    <Fig id="tgb" code="głowica" title="Głowica frezowa — budowa" h={196} legend={[["acc", "krawędź skrawająca"]]}
+      caption={<>Widok z boku na głowicę z płytkami wymiennymi; kształt gniazd i płytek poglądowy.</>}>
+      {() => (
+        <g>
+          <rect x={152} y={14} width={56} height={T0 - 14} className="holder" />
+          <path d={P([[L, T0], [R, T0], [R, B - g], [R - w, B - g], [R - w, B], [L + w, B], [L + w, B - g], [L, B - g]])} className="holder" />
+          <line x1={180} y1={8} x2={180} y2={B + 26} className="axis-c" />
+          {/* płytki w gniazdach: lewa i prawa */}
+          <rect x={L - 4} y={B - g + 2} width={w + 2} height={g + 4} rx={1} className="cutter" />
+          <rect x={R - w + 2} y={B - g + 2} width={w + 2} height={g + 4} rx={1} className="cutter" />
+          <line x1={L - 4} y1={B - g + 2} x2={L - 4} y2={B + 6} className="p-acc thick" /><line x1={L - 4} y1={B + 6} x2={L + w - 2} y2={B + 6} className="p-acc thick" />
+          <line x1={R + 4} y1={B - g + 2} x2={R + 4} y2={B + 6} className="p-acc thick" /><line x1={R + 4} y1={B + 6} x2={R - w + 2} y2={B + 6} className="p-acc thick" />
+          <circle cx={L + 7} cy={B - g / 2 + 4} r={4} className="holder" /><circle cx={R - 7} cy={B - g / 2 + 4} r={4} className="holder" />
+          {/* oznaczenia */}
+          <line x1={R} y1={80} x2={316} y2={80} className="p-ext" /><Step x={324} y={80} n={1} />
+          <line x1={R - w} y1={B - g} x2={312} y2={B - g - 14} className="p-ext" /><Step x={320} y={B - g - 18} n={2} />
+          <line x1={L - 4} y1={B} x2={40} y2={B + 14} className="p-ext" /><Step x={32} y={B + 18} n={3} />
+          <line x1={L + 4} y1={B - g / 2 + 2} x2={40} y2={B - g - 8} className="p-ext" /><Step x={32} y={B - g - 12} n={4} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 /* ================= frez tarczowy i frez teowy ================= */
 export function DiscTSlot() {
   return (
@@ -332,6 +361,9 @@ export function ChamferMill() {
           <Dim c={c} x1={ax - rm} y1={ym} x2={ax + rm} y2={ym} label="De" lside={-1} />
           <T x={60} y={190} cls="t-sm">detal</T>
           <T x={ax + rMax + 8} y={56} cls="t-sm">frez fazowy</T>
+          <line x1={ax - rMax} y1={40} x2={158} y2={34} className="p-ext" /><Step x={150} y={32} n={1} />
+          <line x1={ax + (rMax + rt) / 2 + 2} y1={(coneTop + tip) / 2 - 6} x2={266} y2={84} className="p-ext" /><Step x={272} y={78} n={2} />
+          <line x1={ax + rt - 2} y1={tip + 1} x2={244} y2={148} className="p-ext" /><Step x={251} y={153} n={3} />
         </g>
       )}
     </Fig>
@@ -377,6 +409,7 @@ export const frezyFigs: Record<string, () => ReactNode> = {
   "tech-katy-rzut": () => <PlanAngles />,
   "tech-frez-kulisty": () => <BallBullDe />,
   "tech-grzbiety": () => <Scallops />,
+  "tech-glowica-budowa": () => <FaceMillParts />,
   "tech-glowica-katy": () => <EnteringAngles />,
   "tech-glowica-pozycja": () => <FaceMillPosition />,
   "tech-frez-tarczowy": () => <DiscTSlot />,

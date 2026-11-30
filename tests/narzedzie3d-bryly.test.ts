@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { fazowy, glowica, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { MODELE_CFG } from "@/components/narzedzie3d/modele";
 import { czoloFreza } from "@/components/narzedzie3d/czolo";
+import { OPISY } from "@/components/narzedzie3d/opisy";
 import { MODELE } from "@/components/narzedzie3d/Narzedzie3D";
 
 function pudlo(b: Bryla) {
@@ -97,7 +98,7 @@ describe("bryły narzędzi frezarki (S3a)", () => {
       expect(cfg, id).toBeTruthy();
       const b = cfg.buduj(cfg.start);
       pudlo(b);
-      if (cfg.czesci) for (const nr of Object.keys(b.punkty).map(Number)) expect(nr).toBeLessThanOrEqual(cfg.czesci.length);
+      if (cfg.lista) for (const nr of Object.keys(b.punkty).map(Number)) expect(nr).toBeLessThanOrEqual(OPISY[cfg.lista].length);
       for (const par of cfg.parametry) expect(par.opcje.some((o) => o.v === cfg.start[par.k]), `${id}.${par.k}`).toBe(true);
     }
   });

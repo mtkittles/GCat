@@ -5,9 +5,11 @@
   jak w liście oznaczeń artykułu. three.js ładuje się dynamicznie, gdy model wchodzi w widok (scena.ts).
   Bez WebGL zostaje opis i odnośnik do rysunku. Geometria i jej źródła: src/lib/narzedzie3d/noz.ts.
 */
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CZESCI, NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from "@/lib/narzedzie3d/noz";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from "@/lib/narzedzie3d/noz";
 import ModelNarzedzia from "./ModelNarzedzia";
+import NumeryCzesci from "./NumeryCzesci";
+import { OPISY } from "./opisy";
 import type { Kotwica, Pomiar, Scena, Widok } from "./scena";
 
 export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa"] as const;
@@ -44,6 +46,8 @@ function NozModel({ children }: { children?: ReactNode }) {
   const [numery, setNumery] = useState(true);
   const [kotwice, setKotwice] = useState<Kotwica[]>([]);
   const [pomiar, setPomiar] = useState<Pomiar | null>(null);
+  const [szer, setSzer] = useState(0);
+  const wybor = useCallback((nr: number | null) => scena.current?.podswietl(nr), []);
   const opcja = PLYTKI[ki];
   // stan dla sceny tworzonej asynchronicznie (pierwszy obraz z bieżącymi parametrami)
   const biezacy = useRef({ opcja, r, przekroj });
@@ -58,7 +62,7 @@ function NozModel({ children }: { children?: ReactNode }) {
       setStan("laduje");
       import("./scena").then(({ utworz }) => {
         if (!zywy) return;
-        const s = utworz(el, biezacy.current, () => { setKotwice(s?.kotwice() ?? []); setPomiar(s?.pomiar() ?? null); });
+        const s = utworz(el, biezacy.current, () => { setKotwice(s?.kotwice() ?? []); setPomiar(s?.pomiar() ?? null); setSzer(el.clientWidth); });
         if (!s) { setStan("brak"); return; }
         scena.current = s; setStan("gotowa");
       }).catch(() => zywy && setStan("brak"));
@@ -98,13 +102,7 @@ function NozModel({ children }: { children?: ReactNode }) {
             {stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Budowę noża pokazuje rysunek wyżej." : "Model 3D ładuje się po przewinięciu do niego."}
           </p>
         )}
-        {stan === "gotowa" && numery && (
-          <div className="n3d-nums" aria-hidden>
-            {kotwice.filter((k) => k.widoczna).map((k) => (
-              <span key={k.nr} className="n3d-num" style={{ left: k.x, top: k.y }} title={CZESCI.find((c) => c.nr === k.nr)?.nazwa}>{k.nr}</span>
-            ))}
-          </div>
-        )}
+        {stan === "gotowa" && numery && <NumeryCzesci kotwice={kotwice} czesci={OPISY["noz-tokarski-zewnetrzny"]} szer={szer} onWybor={wybor} />}
       </div>
 
       <div className="n3d-bar">
@@ -125,7 +123,7 @@ function NozModel({ children }: { children?: ReactNode }) {
         <div><dt>κr · εr · κr′</dt><dd>{opcja.kr}° · {er}° · {krp}°</dd></div>
         {przekroj && pomiar && <div><dt>γ · α w przekroju modelu</dt><dd>{fmt(Math.round(pomiar.gamma * 10) / 10)}° · {fmt(Math.round(pomiar.alfa * 10) / 10)}°</dd></div>}
       </dl>
-      <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają. {przekroj ? "Przekrój prostopadły do krawędzi głównej: kreska pionowa to kierunek prędkości skrawania, linia w kolorze — powierzchnia przyłożenia." : null}</p>
+      <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają. Najedź na numer albo go dotknij, żeby podświetlić część. {przekroj ? "Przekrój prostopadły do krawędzi głównej: kreska pionowa to kierunek prędkości skrawania, linia w kolorze — powierzchnia przyłożenia." : null}</p>
       {children ? <figcaption className="cap">{children}</figcaption> : null}
     </figure>
   );
