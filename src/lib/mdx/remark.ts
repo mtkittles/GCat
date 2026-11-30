@@ -41,7 +41,7 @@ const ENUMS: Record<string, Record<string, string[]>> = {
   /** kolor wyróżnienia w tekście — gotowy zestaw jak kolory ruchów (rysownik, symulator) */
   Kolor: { k: ["g00", "g01", "g02", "akcent", "blad"] },
   /** model 3D narzędzia (V3.5c) — lista modeli w components/narzedzie3d/Narzedzie3D.tsx (MODELE) */
-  Narzedzie3D: { id: ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa"] },
+  Narzedzie3D: { id: ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "plytka-iso", "plytka-ksztalt"] },
   /** sort="true" — tabela sortowana kliknięciem w nagłówek (porównania w Technologii) */
   Table: { sort: ["true"] },
 };

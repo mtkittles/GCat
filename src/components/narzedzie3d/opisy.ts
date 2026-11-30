@@ -211,5 +211,31 @@ export const OPISY: Record<string, OpisCzesci[]> = {
       "nazwa": "Śruba",
       "opis": "mocuje płytkę w gnieździe."
     }
+  ],
+  "plytki-iso/oznaczenie-plytek-tokarskich": [
+    {
+      "nazwa": "Powierzchnia natarcia",
+      "opis": "górna powierzchnia płytki. Po niej spływa wiór."
+    },
+    {
+      "nazwa": "Powierzchnia przyłożenia",
+      "opis": "boczna powierzchnia pod krawędzią skrawającą. W płytce pozytywowej jest pochylona o kąt przyłożenia α."
+    },
+    {
+      "nazwa": "Krawędź skrawająca",
+      "opis": "linia, w której powierzchnia natarcia styka się z powierzchnią przyłożenia."
+    },
+    {
+      "nazwa": "Naroże",
+      "opis": "łuk o promieniu rε między dwiema krawędziami skrawającymi."
+    },
+    {
+      "nazwa": "Otwór",
+      "opis": "służy do mocowania płytki w oprawce. Jego rodzaj podaje czwarta litera oznaczenia."
+    },
+    {
+      "nazwa": "Łamacz wióra",
+      "opis": "ukształtowanie powierzchni natarcia, które zwija i łamie wiór."
+    }
   ]
 };
