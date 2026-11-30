@@ -11,7 +11,21 @@ import { frezGeometria, oprawkaER, type Czolo } from "./geometria-frez";
 import { czoloBiegunowe, wOstrzu, type CzoloP } from "./czolo";
 
 export type Mat = "ostrze" | "korpus" | "plytka";
-export interface Bryla { czesci: [THREE.BufferGeometry, Mat][]; punkty: Record<number, THREE.Vector3[]>; wysokosc: number; /** średnica chwytu — do oprawki w symulatorze */ dChwytu?: number }
+/** strefa części do podświetlenia: punkt bryły (układ narzędzia) i numer części siatki w `czesci` */
+export type Strefa = (p: THREE.Vector3, czesc: number) => boolean;
+/**
+  Wymiar PMI w układzie narzędzia (płaszczyzna z = 0): liniowy — linie pomocnicze p1→q1, p2→q2 i linia wymiarowa q1–q2;
+  kątowy — dwie tworzące przez wierzchołek s (z punktów p1, p2) i łuk o promieniu r po drugiej stronie wierzchołka.
+*/
+export type Wymiar =
+  | { typ: "lin"; p1: THREE.Vector3; q1: THREE.Vector3; p2: THREE.Vector3; q2: THREE.Vector3; tekst: string }
+  | { typ: "kat"; s: THREE.Vector3; p1: THREE.Vector3; p2: THREE.Vector3; r: number; tekst: string };
+export interface Bryla {
+  czesci: [THREE.BufferGeometry, Mat][]; punkty: Record<number, THREE.Vector3[]>; wysokosc: number;
+  /** średnica chwytu — do oprawki w symulatorze */ dChwytu?: number;
+  /** strefy podświetlenia części (numer jak na liście oznaczeń) */ strefy?: Record<number, Strefa>;
+  /** wymiary PMI */ wymiary?: Wymiar[];
+}
 
 interface Obrotowa {
   ys: number[]; N: number; r: (th: number, y: number) => number; obrot?: (y: number) => number; dol: "plaskie" | "punkt";
@@ -92,6 +106,19 @@ function naCzole(z: number, u: number, t: number, rim: (th: number) => number, c
   return Array.from({ length: z }, (_, k) => { const th = ((k + u) * Math.PI * 2) / z, rr = t * rim(th); return new THREE.Vector3(Math.cos(th) * rr, y0 + c.h(th, t), Math.sin(th) * rr); });
 }
 
+/* ───────────── strefy i wymiary ───────────── */
+const V = (x: number, y: number) => new THREE.Vector3(x, y, 0);
+const rXZ = (p: THREE.Vector3) => Math.hypot(p.x, p.z);
+const liczba = (v: number) => String(Math.round(v * 100) / 100).replace(".", ",");
+/** wymiar liniowy wzdłuż osi narzędzia (od y1 do y2) po stronie +x, linia wymiarowa w odległości x */
+const wzdluz = (y1: number, x1: number, y2: number, x2: number, x: number, tekst: string): Wymiar => ({ typ: "lin", p1: V(x1, y1), q1: V(x, y1), p2: V(x2, y2), q2: V(x, y2), tekst });
+/** średnica: linie pomocnicze z punktów (±R, y) do linii wymiarowej na wysokości yl */
+const srednica = (R: number, y: number, yl: number, tekst: string): Wymiar => ({ typ: "lin", p1: V(-R, y), q1: V(-R, yl), p2: V(R, y), q2: V(R, yl), tekst });
+/** kąt wierzchołkowy stożka (pełny kąt φ) z wierzchołkiem w s, łuk po stronie przeciwnej do stożka */
+const katStozka = (s: THREE.Vector3, R: number, h: number, r: number, tekst: string): Wymiar => ({ typ: "kat", s, p1: V(-R, s.y + h), p2: V(R, s.y + h), r, tekst });
+/** kąt położenia punktu w obrębie ostrza (z obrotem linii śrubowej w danym miejscu) */
+const uPunktu = (p: THREE.Vector3, z: number, obrot = 0) => wOstrzu(Math.atan2(p.z, p.x) - obrot, z);
+
 /* ───────────── wiertło kręte ───────────── */
 export interface WiertloP { d: number; kat: number; lc?: number; beta?: number }
 /** Wiertło kręte: dwa rowki śrubowe, łysinki, rdzeń, ostrze stożkowe o kącie wierzchołkowym φ z przyłożeniem i ścinem. */
@@ -118,6 +145,20 @@ export function wiertlo(p: WiertloP): Bryla {
   const yC = L + wybieg, lch = 3 * p.d;
   return {
     czesci: [[g, "ostrze"], [chwyt(yC - 0.01, lch, R), "korpus"]], wysokosc: yC + lch, dChwytu: p.d,
+    strefy: {
+      1: (_, i) => i === 1,
+      2: (q, i) => i === 0 && q.y > hTop - 1e-6,
+      3: (q, i) => i === 0 && q.y > hTop && q.y < L && rXZ(q) < 0.9 * R && rXZ(q) > (rw + 0.08) * R,
+      4: (q, i) => i === 0 && q.y < hTop + 1e-6 && uPunktu(q, 2) < 0.1 && rXZ(q) > 0.15 * R,
+      5: (q, i) => i === 0 && q.y < 0.3 * hTop && rXZ(q) < 0.22 * R,
+      6: (q, i) => i === 0 && q.y > hTop && q.y < L + wybieg && rXZ(q) > 0.97 * R,
+      7: (q, i) => i === 0 && q.y > hTop && q.y < L && rXZ(q) < (rw + 0.08) * R,
+    },
+    wymiary: [
+      srednica(R, hTop, -0.9 * R, `⌀${liczba(p.d)}`),
+      katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(p.kat / 2)), 1.6 * R, `φ ${p.kat}°`),
+      wzdluz(0, 0, yC, R, 2.2 * R, "lc"), wzdluz(0, 0, yC + lch, R, 3.4 * R, "L"),
+    ],
     punkty: {
       1: naObwodzie(yC + lch * 0.5, R), 2: naOstrzach(2, L * 0.55, 0.3, () => 0.94 * R, obr(L * 0.55)),
       3: naOstrzach(2, L * 0.4, 0.67, () => 0.45 * R, obr(L * 0.4)), 4: naCzole(2, 0.01, 0.65, rim, cz),
@@ -146,6 +187,12 @@ export function nawiertak(p: NawiertakP): Bryla {
   const lch = 2.5 * p.d;
   return {
     czesci: [[g, "ostrze"], [chwyt(L - 0.01, lch, R), "korpus"]], wysokosc: L + lch, dChwytu: p.d,
+    strefy: { 1: (q, i) => i === 0 && q.y <= kp + lp + 1e-6, 2: (q, i) => i === 0 && q.y > kp + lp - 1e-6 && q.y < L - 1e-6 },
+    wymiary: [
+      srednica(rp, kp + lp * 0.5, -0.8 * R, `⌀${liczba(2 * rp)}`),
+      katStozka(new THREE.Vector3(0, kp + lp - rp / Math.tan(rad(30)), 0), R, R / Math.tan(rad(30)), 1.3 * R, "60°"),
+      srednica(R, L, L + lch + 0.9 * R, `⌀${liczba(p.d)}`),
+    ],
     punkty: { 1: naObwodzie(kp + lp * 0.5, rp), 2: naObwodzie(kp + lp + hc * 0.5, (rp + R) / 2) },
   };
 }
@@ -160,7 +207,10 @@ function wiertloKrotkie(d: number, kat: number): Bryla {
     const t = gladko((y - lc) / (0.5 * d)); return Math.max(rim(th) / R, 0.3 + 0.7 * t) * R;
   } });
   const y0 = lc + 0.5 * d, lch = 2.5 * d;
-  return { czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: d, punkty: {} };
+  return {
+    czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: d, punkty: {},
+    wymiary: [srednica(R, hTop, -0.9 * R, `⌀${liczba(d)}`), katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(kat / 2)), 1.5 * R, `φn ${kat}°`)],
+  };
 }
 
 /* ───────────── rozwiertak ───────────── */
@@ -178,6 +228,8 @@ export function rozwiertak(p: RozwiertakP): Bryla {
   const y0 = lc + 0.5 * p.d, lch = 2.5 * p.d;
   return {
     czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R * 0.95), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d * 0.95,
+    strefy: { 1: (_, i) => i === 1, 2: (q, i) => i === 0 && q.y > ch && q.y < lc, 3: (q, i) => i === 0 && q.y <= ch + 1e-6 && rXZ(q) > 0.6 * R },
+    wymiary: [srednica(R, ch, -0.8 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, lc, R, 2 * R, "lc"), wzdluz(0, R, y0 + lch, R * 0.95, 3 * R, "L")],
     punkty: { 1: naObwodzie(y0 + lch * 0.5, R * 0.95), 2: naOstrzach(p.z, lc * 0.5, 0.04, () => R), 3: naOstrzach(p.z, ch * 0.4, 0.04, () => R - ch * 0.6) },
   };
 }
@@ -200,7 +252,7 @@ export function gwint(p: GwintP): Bryla {
   const rdz = p.rodzaj === "frez" ? 0.55 : 0.6;
   const r = (th: number, y: number) => {
     if (y > lc) return Math.max(rm * 0.98, rm + (R * 0.85 - rm) * gladko((y - lc) / (0.4 * p.d)));
-    const fi = th - (Math.min(y, lc) * tg) / R;          // kąt w układzie zwojów (zwoje nie skręcają z rowkiem)
+    const fi = th + (Math.min(y, lc) * tg) / R;          // kąt w przestrzeni (θ + obrót rowka): zwoje mają skok P niezależnie od rowków
     const zwoj = p.rodzaj === "gwintownik" ? trojkat(y / P - fi / (Math.PI * 2)) : trojkat(y / P);
     let rr = rm + h * Math.min(1, zwoj * 1.15);
     if (nakroj && y < nakroj) rr = Math.min(rr, rm - h * 0.15 + (y / nakroj) * h * 1.15);
@@ -210,7 +262,19 @@ export function gwint(p: GwintP): Bryla {
   const y0 = lc + 0.4 * p.d, lch = 2.5 * p.d;
   return {
     czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, Math.max(rm, R * 0.8)), "korpus"]], wysokosc: y0 + lch, dChwytu: 2 * Math.max(rm, R * 0.8),
-    punkty: {},
+    strefy: p.rodzaj === "gwintownik"
+      ? { 1: (_, i) => i === 1, 2: (q, i) => i === 0 && q.y >= nakroj && q.y < lc, 3: (q, i) => i === 0 && q.y < nakroj + 1e-6, 4: (q, i) => i === 0 && q.y < lc && rXZ(q) < rm - 0.15 * h }
+      : { 1: (q, i) => i === 0 && q.y < lc, 2: (q, i) => i === 0 && q.y < lc && rXZ(q) < rm - 0.15 * h, 3: (_, i) => i === 1 },
+    wymiary: [
+      srednica(R, lc * 0.5, -0.9 * R, p.rodzaj === "gwintownik" ? `M${liczba(p.d)}` : `⌀${liczba(p.d)}`),
+      wzdluz(P * 4.5, R, P * 5.5, R, 1.7 * R, `P ${liczba(P)}`),
+      wzdluz(0, R, lc, R, 2.6 * R, "lc"), wzdluz(0, R, y0 + lch, R, 3.5 * R, "L"),
+    ],
+    punkty: {
+      ...(p.rodzaj === "gwintownik"
+        ? { 1: naObwodzie(y0 + lch * 0.5, Math.max(rm, R * 0.8)), 2: naObwodzie(lc * 0.6, R), 3: naObwodzie(nakroj * 0.5, rm), 4: naObwodzie(lc * 0.4, rm * 0.75, 12) }
+        : { 1: naObwodzie(lc * 0.6, R), 2: naObwodzie(lc * 0.4, rm * 0.7, 12), 3: naObwodzie(y0 + lch * 0.5, Math.max(rm, R * 0.8)) }),
+    },
   };
 }
 
@@ -233,7 +297,17 @@ export function fazowy(p: FazowyP): Bryla {
     return Math.max(prof(th), rc + (1 - rc) * gladko((y - lc) / wybieg)) * R;   // rowek wybiega w chwyt
   } });
   const y0 = lc + wybieg, lch = 2 * p.d;
-  return { czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d, punkty: {} };
+  const sw = -rt / Math.tan(rad(p.kat / 2));             // wierzchołek stożka (przy czole ściętym — pod czołem)
+  return {
+    czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d,
+    strefy: { 1: (_, i) => i === 1, 2: (q, i) => i === 0 && q.y <= hTop + 1e-6 && rXZ(q) > rt + 0.04 * R, 3: (q, i) => i === 0 && q.y < 0.02 * R + 1e-6 && rXZ(q) <= rt + 0.04 * R },
+    wymiary: [
+      srednica(R, hTop, -1.2 * R, `⌀${liczba(p.d)}`),
+      katStozka(new THREE.Vector3(0, sw, 0), R, R / Math.tan(rad(p.kat / 2)), 1.1 * R, `α ${p.kat}°`),
+      wzdluz(0, 0, y0 + lch, R, 2.4 * R, "L"),
+    ],
+    punkty: Object.assign({ 1: naObwodzie(y0 + lch * 0.5, R), 2: naCzole(p.z, 0.15, 0.7, rim, cz) }, rt > 0 ? { 3: [new THREE.Vector3(0, 0, 0)] } : {}) as Record<number, THREE.Vector3[]>,
+  };
 }
 
 /* ───────────── frez tarczowy i teowy ───────────── */
@@ -249,6 +323,8 @@ export function tarczowy(p: TarczowyP): Bryla {
     const rch = Math.max(rn * 1.4, R * 0.55), ch = chwyt(b + ln - 0.01, lch, rch);
     return {
       czesci: [[tarcza, "ostrze"], [szyjka, "korpus"], [ch, "korpus"]], wysokosc: b + ln + lch, dChwytu: 2 * rch,
+      strefy: { 1: (_, i) => i === 0, 2: (q, i) => i === 0 && rXZ(q) > 0.97 * R, 3: (q, i) => i === 0 && (q.y < 0.01 || q.y > b - 0.01) && rXZ(q) > 0.86 * R, 5: (_, i) => i === 1 },
+      wymiary: [srednica(R, b, b + ln + lch + 0.6 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, b, R, 1.5 * R, `b ${liczba(b)}`)],
       punkty: { 1: naObwodzie(b, R * 0.7), 2: naOstrzach(z, b / 2, 0.05, () => R), 3: naObwodzie(0, R * 0.8), 5: naObwodzie(b + ln * 0.5, rn) },
     };
   }
@@ -257,6 +333,8 @@ export function tarczowy(p: TarczowyP): Bryla {
   const piasta = obrotowa({ ys: [-3, b + 3], N: 48, r: () => rt * 1.6, dol: "plaskie" });
   return {
     czesci: [[tarcza, "ostrze"], [piasta, "korpus"], [trzpien, "korpus"]], wysokosc: lt,
+    strefy: { 1: (_, i) => i === 0, 2: (q, i) => i === 0 && rXZ(q) > 0.97 * R, 3: (q, i) => i === 0 && (q.y < 0.01 || q.y > b - 0.01) && rXZ(q) > 0.86 * R, 4: (_, i) => i === 2 },
+    wymiary: [srednica(R, b, lt / 2 + b / 2 + 0.3 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, b, R, 1.3 * R, `b ${liczba(b)}`)],
     punkty: { 1: naObwodzie(b, R * 0.6), 2: naOstrzach(z, b / 2, 0.05, () => R), 3: naObwodzie(0, R * 0.85), 4: naObwodzie(-lt / 2 + b / 2 + 4, rt) },
   };
 }
@@ -316,7 +394,23 @@ export function glowica(p: GlowicaP): Bryla {
   for (const g of [...plytki, ...sruby]) g.translate(0, -dol, 0);
   return {
     czesci: [[korpus, "korpus"], ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
-    wysokosc: H, punkty: {},
+    wysokosc: H,
+    strefy: {
+      1: (_, i) => i === 0,
+      2: (q, i) => {
+        if (i !== 0 || q.y > yK + 1 || rXZ(q) > R - wp + 1.5) return false;
+        const th = Math.atan2(q.z, q.x), kat0 = (q.y - y0) * Math.tan(sruba) / R;
+        const u = ((((th - kat0) / (Math.PI * 2)) * p.z) % 1 + 1) % 1, kat = (u < 0.5 ? u : u - 1) * ((Math.PI * 2) / p.z);
+        return kat > -za - 0.02 && kat < 0.08;
+      },
+      3: (_, i) => i >= 1 && i <= p.z,
+      4: (_, i) => i > p.z,
+    },
+    wymiary: [srednica(R, 0, -0.35 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, H, R * 0.74, 1.35 * R, "H")],
+    punkty: Object.fromEntries([1, 2, 3, 4].map((nr) => [nr, Array.from({ length: p.z }, (_, k) => {
+      const a = (k / p.z) * Math.PI * 2, c = Math.cos(-a), sn = Math.sin(-a), at = (x: number, y: number, z: number) => new THREE.Vector3(x * c - z * sn, y, x * sn + z * c);
+      return nr === 1 ? at(R - 2.2, H * 0.4, -gr - 6) : nr === 2 ? at(R - wp - 0.2, yK - 2, -gr - 0.5) : nr === 3 ? at(R - 1, hp * 0.5, 0.5) : at(R - wp * 0.5, hp * 0.5, 0.8);
+    })])),
   };
 }
 
@@ -324,7 +418,22 @@ export function glowica(p: GlowicaP): Bryla {
 export function frez(p: { d: number; z: number; beta: number; czolo: Czolo; re?: number; lc?: number }): Bryla {
   const f = frezGeometria({ d: p.d, z: p.z, beta: p.beta, czolo: p.czolo, re: p.re ?? Math.max(0.5, Math.round(p.d * 0.1 * 2) / 2), lc: p.lc ?? 2 * p.d, szyjka: 0.5 * p.d, chwyt: 2.5 * p.d });
   const k = f.punkty;
-  return { czesci: [[f.geometria, "ostrze"]], wysokosc: f.wysokosc, dChwytu: p.d, punkty: { 1: k.chwyt, 2: k.szyjka, 3: k.robocza, 4: k.obwodowe, 5: k.czolowe, 6: k.rowek, 7: k.linia } };
+  const R = p.d / 2, lc = p.lc ?? 2 * p.d, yW = lc + 0.45 * p.d, yC = yW + 0.5 * p.d, tgb = Math.tan(rad(p.beta)), s = (Math.PI * 2) / p.z;
+  const kulisty = p.czolo === "kuliste";
+  return {
+    czesci: [[f.geometria, "ostrze"]], wysokosc: f.wysokosc, dChwytu: p.d,
+    strefy: {
+      1: (q) => q.y > yC + 1e-6,
+      2: (q) => q.y > yW + 1e-6 && q.y < yC - 1e-6,
+      3: (q) => q.y <= yW + 1e-6,
+      4: (q) => q.y < lc && q.y > (kulisty ? R : 0.4 * R) && rXZ(q) > 0.975 * R,
+      5: (q) => (kulisty ? q.y < R * 0.98 : q.y < 0.4 * R) && rXZ(q) < 0.99 * R,
+      6: (q) => q.y < lc && rXZ(q) < 0.8 * R && q.y > (kulisty ? 0.6 * R : 0.4 * R),
+      7: (q) => { if (q.y > lc || rXZ(q) < 0.975 * R) return false; const th = Math.atan2(q.z, q.x) - (q.y * tgb) / R; return ((th % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) < s * 0.25; },
+    },
+    wymiary: [srednica(R, lc * 0.5, -0.8 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, lc, R, 2 * R, "lc"), wzdluz(0, R, f.wysokosc, R, 3 * R, "L")],
+    punkty: { 1: k.chwyt, 2: k.szyjka, 3: k.robocza, 4: k.obwodowe, 5: k.czolowe, 6: k.rowek, 7: k.linia },
+  };
 }
 
 export { oprawkaER };

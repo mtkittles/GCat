@@ -13,8 +13,8 @@ export interface ModelCfg {
   parametry: Parametr[];
   start: Record<string, Wartosc>;
   buduj: (p: Record<string, Wartosc>) => Bryla;
-  /** nazwy numerów 1…n (lista oznaczeń artykułu); brak — model bez numerów */
-  czesci?: string[];
+  /** artykuł z listą oznaczeń (nazwy i opisy numerów: opisy.ts); brak — model bez numerów */
+  lista?: string;
   info: (p: Record<string, Wartosc>) => [string, string][];
   pomoc?: string;
 }
@@ -35,7 +35,7 @@ const frezCfg = (czolo: "plaskie" | "kuliste"): ModelCfg => ({
   ],
   start: { d: 10, z: 3, beta: 30, czolo },
   buduj: (p) => frez({ d: num(p, "d"), z: num(p, "z"), beta: num(p, "beta"), czolo: p.czolo as "plaskie" }),
-  czesci: czolo === "plaskie" ? ["Chwyt", "Szyjka", "Część robocza", "Ostrze obwodowe", "Ostrze czołowe", "Rowki wiórowe", "Kąt pochylenia linii śrubowej"] : undefined,
+  lista: czolo === "plaskie" ? "frez-trzpieniowy-walcowy" : undefined,
   info: (p) => [["D · z · β", `⌀${p.d} · ${p.z} · ${p.beta}°`], ["Skok linii śrubowej", `${fmt(skok(num(p, "d"), num(p, "beta")))} mm`],
     ...(p.czolo === "naroze" ? [["rε", `${fmt(Math.max(0.5, Math.round(num(p, "d") * 0.1 * 2) / 2))} mm`] as [string, string]] : [])],
   pomoc: "Skok linii śrubowej: π · D / tg β.",
@@ -52,7 +52,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { d: 10, kat: 118 },
     buduj: (p) => wiertlo({ d: num(p, "d"), kat: num(p, "kat") }),
-    czesci: ["Chwyt", "Część robocza", "Rowek wiórowy", "Krawędź skrawająca", "Ścin", "Łysinka", "Rdzeń"],
+    lista: "wiertlo-krete",
     info: (p) => [["D · φ", `⌀${p.d} · ${p.kat}°`], ["Wysokość stożka ostrza", `${fmt(num(p, "d") / 2 / Math.tan((num(p, "kat") * Math.PI) / 360))} mm`]],
     pomoc: "Wysokość stożka ostrza: (D / 2) / tg(φ / 2).",
   },
@@ -65,7 +65,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { rodzaj: "nakielek", kat: 90, d: 10 },
     buduj: (p) => nawiertak({ rodzaj: p.rodzaj as "nc", d: num(p, "d"), kat: num(p, "kat") }),
-    czesci: ["Część prowadząca", "Stożek 60°"],
+    lista: "nawiertak",
     info: (p) => [["Rodzaj", p.rodzaj === "nc" ? `NC · φn ${p.kat}°` : "do nakiełków · stożek 60°"], ["D", `⌀${p.d}`]],
   },
   rozwiertak: {
@@ -76,7 +76,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { d: 10, z: 6 },
     buduj: (p) => rozwiertak({ d: num(p, "d"), z: num(p, "z") }),
-    czesci: ["Chwyt", "Część prowadząca", "Nakrój"],
+    lista: "rozwiertak",
     info: (p) => [["D · z", `⌀${p.d} · ${p.z}`], ["Nakrój", "45°"]],
   },
   gwintownik: {
@@ -87,6 +87,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { g: "M10", rowki: "srubowe" },
     buduj: (p) => gwint({ rodzaj: "gwintownik", d: gw(p.g).d, skok: gw(p.g).P, rowki: p.rowki as "proste" }),
+    lista: "gwintownik",
     info: (p) => [["Gwint", gw(p.g).label], ["Wiertło pod gwint ≈ D − P", `⌀${fmt(gw(p.g).d - gw(p.g).P)} mm`]],
   },
   "frez-do-gwintow": {
@@ -97,6 +98,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { d: 8, P: 1.5 },
     buduj: (p) => gwint({ rodzaj: "frez", d: num(p, "d"), skok: num(p, "P") }),
+    lista: "frez-do-gwintow",
     info: (p) => [["D · P", `⌀${p.d} · ${fmt(num(p, "P"))} mm`], ["Zwoje", "pierścieniowe — skok daje G02/G03"]],
   },
   "frez-fazowy": {
@@ -108,6 +110,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { kat: 90, z: 2, d: 10 },
     buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z") }),
+    lista: "frez-fazowy",
     info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Faza 45° przy α", "90°"]],
   },
   "frez-tarczowy-i-teowy": {
@@ -115,7 +118,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     parametry: [{ k: "rodzaj", label: "Rodzaj", opis: "Rodzaj freza", opcje: [{ v: "teowy", label: "teowy" }, { v: "tarczowy", label: "tarczowy" }] }],
     start: { rodzaj: "teowy" },
     buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: 25, b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
-    czesci: ["Tarcza", "Ostrza na obwodzie", "Ostrza boczne", "Trzpień frezarski", "Szyjka"],
+    lista: "frez-tarczowy-i-teowy",
     info: (p) => (p.rodzaj === "teowy" ? [["D · b", "⌀25 · 6 mm"], ["Mocowanie", "chwyt walcowy"]] : [["D · b", "⌀80 · 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
   },
   "glowica-frezowa": {
@@ -127,6 +130,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     ],
     start: { d: 63, z: 5, kr: 45 },
     buduj: (p) => glowica({ d: num(p, "d"), z: num(p, "z"), kr: num(p, "kr") as 45 }),
+    lista: "glowica-frezowa",
     info: (p) => [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka (poglądowo)", num(p, "kr") === 45 ? "kwadratowa" : "prostokątna"]],
   },
 };

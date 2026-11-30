@@ -2,16 +2,23 @@
   Scena three.js modelu narzędzia frezarki w artykule (S2, S3a). Bryła z bryly.ts — ta sama co w symulatorze.
   Ładowana dynamicznie w widoku; render na żądanie; obrysy krawędzi przez krawedzie() (obrysy.ts).
   Narzędzie leży poziomo (oś wzdłuż x), wierzchołek po lewej; numery części wybierają punkt widoczny z kamery.
+  Paczka A: podświetlenie części (strefy bryły → nakładka w kolorze akcentu) i wymiary PMI (linie + etykiety HTML).
 */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { krawedzie } from "@/components/simulator/obrysy";
-import type { Bryla, Mat } from "./bryly";
+import type { Bryla, Mat, Wymiar } from "./bryly";
 
 export type WidokModelu = "izo" | "bok" | "czolo";
 export interface KotwicaM { nr: number; x: number; y: number; widoczna: boolean }
-export interface ScenaModelu { ustaw(b: Bryla): void; widok(w: WidokModelu): void; kotwice(): KotwicaM[]; motyw(): void; zwolnij(): void }
+export interface EtykietaM { tekst: string; x: number; y: number; widoczna: boolean }
+export interface ScenaModelu {
+  ustaw(b: Bryla): void; widok(w: WidokModelu): void; kotwice(): KotwicaM[]; motyw(): void; zwolnij(): void;
+  /** podświetla część o numerze z listy oznaczeń (null — bez podświetlenia) */ podswietl(nr: number | null): void;
+  /** pokazuje albo ukrywa wymiary PMI */ wymiary(pokaz: boolean): void;
+  /** etykiety wymiarów w pikselach okna (puste, gdy wymiary ukryte) */ etykiety(): EtykietaM[];
+}
 
 const isLight = () => document.documentElement.dataset.theme === "light";
 const tloStrony = () => {
@@ -49,12 +56,79 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
 
   const mats = Object.fromEntries((Object.keys(MAT) as Mat[]).map((k) => [k, new THREE.MeshStandardMaterial({ ...MAT[k], polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })])) as Record<Mat, THREE.MeshStandardMaterial>;
   const lin = new THREE.LineBasicMaterial({ color: 0x2a2e34, transparent: true, opacity: 0.6 });
+  const akcent = () => { const v = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); return /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : 0xf97316; };
+  const matPodsw = new THREE.MeshStandardMaterial({ color: akcent(), emissive: akcent(), emissiveIntensity: 0.35, metalness: 0.3, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const matPmi = new THREE.LineBasicMaterial({ color: 0x3b4048, depthTest: false, transparent: true });
   const grupa = new THREE.Group();
   grupa.rotation.z = Math.PI / 2; // oś narzędzia poziomo
   scene.add(grupa);
   let b = start;
   let siatki: THREE.Mesh[] = [];
   let rozmiar = 50, promien = 5;
+  let nakladka: THREE.Group | null = null, aktywny: number | null = null;
+  let pmi: THREE.LineSegments | null = null, pokazPmi = false;
+  let etyk: { tekst: string; p: THREE.Vector3 }[] = [];
+
+  /** nakładka na trójkąty, których wszystkie wierzchołki leżą w strefie części (kopie atrybutów — bryła bez zmian) */
+  function zbudujNakladke() {
+    if (nakladka) { grupa.remove(nakladka); nakladka.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); nakladka = null; }
+    const f = aktywny ? b.strefy?.[aktywny] : undefined;
+    if (!f) return;
+    const g = new THREE.Group(), v = new THREE.Vector3();
+    siatki.forEach((m, i) => {
+      const geo = m.geometry, pos = geo.getAttribute("position") as THREE.BufferAttribute, nor = geo.getAttribute("normal") as THREE.BufferAttribute;
+      const ok = new Uint8Array(pos.count);
+      for (let k = 0; k < pos.count; k++) ok[k] = f(v.fromBufferAttribute(pos, k), i) ? 1 : 0;
+      const idx = geo.index ? geo.index.array : null, n = idx ? idx.length : pos.count, out: number[] = [];
+      for (let t = 0; t + 2 < n; t += 3) {
+        const a = idx ? idx[t] : t, bb = idx ? idx[t + 1] : t + 1, c = idx ? idx[t + 2] : t + 2;
+        if (ok[a] && ok[bb] && ok[c]) out.push(a, bb, c);
+      }
+      if (!out.length) return;
+      const hg = new THREE.BufferGeometry();
+      hg.setAttribute("position", pos.clone()); if (nor) hg.setAttribute("normal", nor.clone());
+      hg.setIndex(out);
+      const hm = new THREE.Mesh(hg, matPodsw); hm.raycast = () => {}; hm.renderOrder = 2; g.add(hm);
+    });
+    nakladka = g; grupa.add(g);
+  }
+
+  /** linie wymiarów PMI: pomocnicze, wymiarowe ze strzałkami, łuki kątów; etykiety jako punkty do rzutowania */
+  function zbudujPmi() {
+    if (pmi) { grupa.remove(pmi); pmi.geometry.dispose(); pmi = null; }
+    etyk = [];
+    if (!pokazPmi || !b.wymiary?.length) return;
+    const box = new THREE.Box3(); for (const m of siatki) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox!); }
+    const sk = Math.max(box.getSize(new THREE.Vector3()).length() * 0.016, 0.6);  // wielkość grotu i wydłużenie linii pomocniczych
+    const p: number[] = [], seg = (a: THREE.Vector3, c: THREE.Vector3) => p.push(a.x, a.y, a.z, c.x, c.y, c.z);
+    const grot = (czubek: THREE.Vector3, kier: THREE.Vector3, bok: THREE.Vector3) => {
+      for (const sg of [1, -1]) seg(czubek, czubek.clone().addScaledVector(kier, sk).addScaledVector(bok, sg * sk * 0.35));
+    };
+    for (const w of b.wymiary as Wymiar[]) {
+      if (w.typ === "lin") {
+        for (const [a, q] of [[w.p1, w.q1], [w.p2, w.q2]] as const) {
+          const d = q.clone().sub(a); const len = d.length();
+          if (len > 1e-6) seg(a, q.clone().addScaledVector(d.normalize(), sk * 0.8));
+        }
+        seg(w.q1, w.q2);
+        const k = w.q2.clone().sub(w.q1).normalize(), bok = new THREE.Vector3(-k.y, k.x, 0);
+        grot(w.q1, k, bok); grot(w.q2, k.clone().negate(), bok);
+        const off = w.q1.clone().sub(w.p1); off.z = 0; if (off.lengthSq() > 1e-9) off.normalize(); else off.set(0, 0, 0);
+        etyk.push({ tekst: w.tekst, p: w.q1.clone().add(w.q2).multiplyScalar(0.5).addScaledVector(off, sk * 1.6) });
+      } else {
+        const k1 = w.s.clone().sub(w.p1).normalize(), k2 = w.s.clone().sub(w.p2).normalize();
+        seg(w.p1, w.s.clone().addScaledVector(k1, w.r + sk)); seg(w.p2, w.s.clone().addScaledVector(k2, w.r + sk));
+        const a1 = Math.atan2(k1.y, k1.x); let a2 = Math.atan2(k2.y, k2.x); if (a2 < a1) a2 += Math.PI * 2;
+        let prev: THREE.Vector3 | null = null;
+        for (let i = 0; i <= 32; i++) { const a = a1 + ((a2 - a1) * i) / 32, q = w.s.clone().add(new THREE.Vector3(Math.cos(a) * w.r, Math.sin(a) * w.r, 0)); if (prev) seg(prev, q); prev = q; }
+        const dw = k1.clone().add(k2).normalize();
+        etyk.push({ tekst: w.tekst, p: w.s.clone().addScaledVector(dw, w.r + sk * 2.2) });
+      }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+    pmi = new THREE.LineSegments(g, matPmi); pmi.renderOrder = 5; pmi.raycast = () => {};
+    grupa.add(pmi);
+  }
 
   function buduj() {
     for (const m of siatki) { grupa.remove(m); m.geometry.dispose(); (m.children[0] as THREE.LineSegments | undefined)?.geometry.dispose(); }
@@ -98,12 +172,27 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   ro.observe(el);
   const ray = new THREE.Raycaster();
 
-  function motyw() { renderer.setClearColor(tloStrony()); lin.color.setHex(isLight() ? 0x2a2e34 : 0x000000); render(); }
+  function motyw() {
+    renderer.setClearColor(tloStrony()); lin.color.setHex(isLight() ? 0x2a2e34 : 0x000000);
+    matPmi.color.setHex(isLight() ? 0x2f343b : 0xd4d6da); matPodsw.color.setHex(akcent()); matPodsw.emissive.setHex(akcent());
+    render();
+  }
   motyw(); buduj(); widok("izo");
 
   return {
-    ustaw(nb) { b = nb; buduj(); render(); },
+    ustaw(nb) { b = nb; buduj(); zbudujNakladke(); zbudujPmi(); render(); },
     widok, motyw,
+    podswietl(nr) { if (nr === aktywny) return; aktywny = nr; zbudujNakladke(); render(); },
+    wymiary(pokaz) { pokazPmi = pokaz; zbudujPmi(); render(); },
+    etykiety() {
+      if (!pokazPmi) return [];
+      grupa.updateMatrixWorld();
+      const w = el.clientWidth, h = el.clientHeight;
+      return etyk.map(({ tekst, p }) => {
+        const v = p.clone().applyMatrix4(grupa.matrixWorld).project(camera);
+        return { tekst, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, widoczna: v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02 };
+      });
+    },
     kotwice() {
       grupa.updateMatrixWorld();
       const w = el.clientWidth, h = el.clientHeight;
@@ -126,6 +215,6 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
           return { nr, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, widoczna: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 };
         });
     },
-    zwolnij() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); for (const m of siatki) m.geometry.dispose(); Object.values(mats).forEach((m) => m.dispose()); lin.dispose(); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+    zwolnij() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); for (const m of siatki) m.geometry.dispose(); Object.values(mats).forEach((m) => m.dispose()); lin.dispose(); matPodsw.dispose(); matPmi.dispose(); nakladka?.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); pmi?.geometry.dispose(); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
   };
 }

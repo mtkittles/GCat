@@ -18,6 +18,8 @@ export interface Scena {
   widok(w: Widok): void;
   kotwice(): Kotwica[];
   pomiar(): Pomiar;
+  /** podświetla część o numerze z listy oznaczeń (null — bez podświetlenia); paczka A */
+  podswietl(nr: number | null): void;
   motyw(): void;
   zwolnij(): void;
 }
@@ -95,7 +97,36 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
 
   const pochyl = () => new THREE.Euler(deg(POCHYLENIE.lambda), 0, deg(-POCHYLENIE.gamma), "XYZ");
 
+  // podświetlenie części (paczka A): całe bryły w kolorze akcentu, naroże (5) jako nakładka na płytce
+  let aktywny: number | null = null;
+  let podmienione: { m: THREE.Mesh; mat: THREE.Material | THREE.Material[] }[] = [];
+  let nakladka: THREE.Mesh | null = null;
+  const akcent = () => { const v = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); return /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : 0xf97316; };
+  /** numer z listy oznaczeń → indeksy brył w kolejności budowy: łeb, ścianka, trzonek, płytka, podkładka, docisk */
+  const BRYLY_CZESCI: Record<number, number[]> = { 1: [0, 1, 2], 2: [3], 3: [5], 4: [4] };
+  function zastosujPodswietlenie() {
+    for (const { m, mat: mm } of podmienione) m.material = mm;
+    podmienione = [];
+    if (nakladka) { nakladka.parent?.remove(nakladka); nakladka = null; }
+    if (!aktywny) return;
+    const a = akcent(), planes = stan.przekroj ? [ciecie] : [];
+    const mp = mat(a, { emissive: a, emissiveIntensity: 0.35 }); mp.clippingPlanes = planes;
+    for (const i of BRYLY_CZESCI[aktywny] ?? []) { const m = bryly[i]; if (!m) continue; podmienione.push({ m, mat: m.material }); m.material = mp; }
+    if (aktywny === 5 && bryly[3]) {
+      // naroże: trójkąty płytki w promieniu 3 · rε od wierzchołka naroża (początek układu płytki)
+      const g = bryly[3].geometry, pos = g.getAttribute("position") as THREE.BufferAttribute, idx = g.index?.array, n = idx ? idx.length : pos.count;
+      const ok = (k: number) => Math.hypot(pos.getX(k), pos.getZ(k)) < 3 * u.r + 0.8, out: number[] = [];
+      for (let t = 0; t + 2 < n; t += 3) { const tri = [0, 1, 2].map((q) => (idx ? idx[t + q] : t + q)); if (tri.every(ok)) out.push(...tri); }
+      const hg = new THREE.BufferGeometry(); hg.setAttribute("position", pos.clone()); if (g.getAttribute("normal")) hg.setAttribute("normal", (g.getAttribute("normal") as THREE.BufferAttribute).clone());
+      hg.setIndex(out); geos.push(hg);
+      const mo = mat(a, { emissive: a, emissiveIntensity: 0.35, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); mo.clippingPlanes = planes;
+      nakladka = new THREE.Mesh(hg, mo); nakladka.raycast = () => {};
+      bryly[3].parent?.add(nakladka);
+    }
+  }
+
   function buduj() {
+    podmienione = []; nakladka = null;
     for (const c of [...root.children]) root.remove(c);
     mats.splice(0).forEach((m) => m.dispose());
     geos.splice(0).forEach((g) => g.dispose());
@@ -196,16 +227,17 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
   ro.observe(el);
   renderer.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault());
 
-  function motyw() { renderer.setClearColor(tloStrony(KOLORY().tlo)); buduj(); render(); }
+  function motyw() { renderer.setClearColor(tloStrony(KOLORY().tlo)); buduj(); zastosujPodswietlenie(); render(); }
 
   renderer.setClearColor(tloStrony(KOLORY().tlo));
   buduj();
   widok("izo");
 
   return {
+    podswietl(nr) { if (nr === aktywny) return; aktywny = nr; zastosujPodswietlenie(); render(); },
     ustaw(s) {
       const zmianaKsztaltu = s.opcja.k !== stan.opcja.k || s.przekroj !== stan.przekroj;
-      stan = s; buduj();
+      stan = s; buduj(); zastosujPodswietlenie();
       if (zmianaKsztaltu) widok("izo"); else render();
     },
     widok,

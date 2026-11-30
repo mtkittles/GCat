@@ -201,6 +201,11 @@ export function TapTypes() {
           <line x1={230 + 30} y1={150} x2={230 + 30} y2={50} className="p-acc" markerEnd={c.a("acc")} />
           <T x={320} y={102} anchor="middle" cls="t-sm t-mut">bez</T>
           <T x={320} y={114} anchor="middle" cls="t-sm t-mut">wióra</T>
+          {/* oznaczenia na gwintowniku z rowkami prostymi */}
+          <line x1={41} y1={28} x2={22} y2={28} className="p-ext" /><Step x={14} y={28} n={1} />
+          <line x1={32} y1={90} x2={22} y2={90} className="p-ext" /><Step x={14} y={90} n={2} />
+          <line x1={28} y1={150} x2={22} y2={150} className="p-ext" /><Step x={14} y={150} n={3} />
+          <line x1={54} y1={100} x2={88} y2={100} className="p-ext" /><Step x={95} y={100} n={4} />
           <T x={50} y={196} anchor="middle" cls="t-sm">rowki proste</T>
           <T x={140} y={196} anchor="middle" cls="t-sm">ostrze śrubowe</T>
           <T x={140} y={208} anchor="middle" cls="t-sm t-mut">(wiór do przodu)</T>
@@ -254,6 +259,11 @@ export function ThreadMill() {
           ))}
           <line x1={(tl + tr) / 2} y1={yt + 14} x2={(tl + tr) / 2} y2={yb - 10} className="axis-c" />
           <Dim c={c} x1={wr + 30} y1={yt + 6 + 4 * P0} x2={wr + 30} y2={yt + 6 + 5 * P0} label="P" lside={1} />
+          {/* rowek wiórowy w przekroju i oznaczenia części */}
+          <rect x={(tl + tr) / 2 + 6} y={yt + 26} width={8} height={yb - yt - 52} className="holder" />
+          <line x1={tl - dep} y1={yt + 34 + P0 * 3} x2={tl - 30} y2={yt + 22 + P0 * 3} className="p-ext" /><Step x={tl - 36} y={yt + 18 + P0 * 3} n={1} />
+          <line x1={(tl + tr) / 2 + 14} y1={120} x2={tr + 14} y2={120} className="p-ext" /><Step x={tr + 22} y={120} n={2} />
+          <line x1={tl + 34} y1={28} x2={tr + 14} y2={28} className="p-ext" /><Step x={tr + 22} y={28} n={3} />
         </g>
       )}
     </Fig>

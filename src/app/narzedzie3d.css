@@ -12,9 +12,16 @@
 .n3d-view canvas:active { cursor: grabbing; }
 .n3d-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1rem; text-align: center; font-size: var(--fs-small); color: var(--muted); }
 .n3d-nums { position: absolute; inset: 0; pointer-events: none; }
-.n3d-num { position: absolute; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem; border-radius: 50%; border: 1px solid var(--ink-2); background: var(--surface-2); color: var(--ink); font: 700 var(--fs-label)/1 var(--font-mono); }
+.n3d-num { position: absolute; pointer-events: auto; padding: 0; cursor: pointer; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin: -.75rem 0 0 -.75rem; border-radius: 50%; border: 1px solid var(--ink-2); background: var(--surface-2); color: var(--ink); font: 700 var(--fs-label)/1 var(--font-mono); }
 .n3d-info { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 0; font-size: var(--fs-small); }
 .n3d-info div { display: grid; gap: .1rem; }
 .n3d-info dt { color: var(--muted); }
 .n3d-info dd { margin: 0; font-family: var(--font-mono); color: var(--ink); }
 .n3d-help { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+/* paczka A: wybrany numer, dymek z nazwą i opisem części, etykiety wymiarów PMI */
+.n3d-num[aria-pressed="true"], .n3d-num:hover, .n3d-num:focus-visible { border-color: var(--accent); background: var(--accent); color: #fff; }
+.n3d-num:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.n3d-dymek { position: absolute; z-index: 2; transform: translateX(-50%); width: max-content; max-width: min(16rem, 80%); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font-size: var(--fs-small); line-height: 1.35; pointer-events: none; }
+.n3d-dymek b { font-weight: 600; }
+.n3d-pmi { position: absolute; inset: 0; pointer-events: none; }
+.n3d-pmi span { position: absolute; transform: translate(-50%, -50%); padding: 0 .25rem; border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: 600 var(--fs-label)/1.3 var(--font-mono); white-space: nowrap; }
