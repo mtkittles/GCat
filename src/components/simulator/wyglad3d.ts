@@ -70,6 +70,8 @@ export const urzadzenie = (): Urzadzenie => typeof window === "undefined" ? { sz
   pamiec: (navigator as Navigator & { deviceMemory?: number }).deviceMemory,
   rdzenie: navigator.hardwareConcurrency,
 };
+/** Ekran dotykowy (telefon, tablet): niższa gęstość pikseli podczas obracania palcami. */
+export const dotyk = () => typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches;
 /** Ustawienia jakości dla renderera: gęstość pikseli i obrysy krawędzi półfabrykatu. */
 export const parametryJakosci = (j: "pelna" | "lekka") => j === "pelna"
   ? { pikseleMax: 2, obrysPolf: true, katObrysu: 30 }

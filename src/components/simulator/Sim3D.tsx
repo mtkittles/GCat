@@ -19,7 +19,8 @@ import type { SimMode } from "./Simulator";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { parametryJakosci, WYGLAD, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, type MaterialPolf } from "./wyglad3d";
+import { krawedzie } from "./obrysy";
+import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, type MaterialPolf } from "./wyglad3d";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
 interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
@@ -84,6 +85,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const lastMeshT = useRef(0);
   // obrysy krawędzi półfabrykatu: liczone po zatrzymaniu zmian bryły (gęsta siatka — nie w każdej klatce animacji)
   const obrysT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** palec albo mysz obraca widok — obrysy półfabrykatu czekają, żeby nie blokować ruchu */
+  const ruchKamery = useRef(false);
   const planujObrys = useCallback((st: { stock: THREE.Object3D | null; stockMat: THREE.Material; obrysMat: THREE.LineBasicMaterial; render: () => void }, wokselki: boolean) => {
     const p = parametryJakosci(jakosc);
     if (!st.stock) return;
@@ -103,11 +106,13 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     });
     if (!doLiczenia.length) return;
     if (obrysT.current) clearTimeout(obrysT.current);
-    obrysT.current = setTimeout(() => {
+    const licz = () => {
+      if (ruchKamery.current) { obrysT.current = setTimeout(licz, 300); return; }
       obrysT.current = null;
       for (const m of doLiczenia) if (m.parent) obrysuj(m, st.obrysMat, p.katObrysu);
       st.render();
-    }, 350);
+    };
+    obrysT.current = setTimeout(licz, 350);
   }, [jakosc]);
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
@@ -158,7 +163,10 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     }
     // Utrata kontekstu GPU (np. przy przełączeniu karty) nie może wywracać strony.
     renderer.domElement.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); queueMicrotask(() => setFailed("error")); });
-    renderer.setPixelRatio(Math.min(parametryJakosci(jakosc).pikseleMax, window.devicePixelRatio)); renderer.setSize(W, H); renderer.setClearColor(isLight() ? 0xF4EFE4 : 0x12161c); // jasny motyw: papier techniczny (UI-9)
+    // gęstość pikseli: pełna w spoczynku, niższa podczas obracania i przybliżania (telefon liczy wtedy kilka razy mniej pikseli)
+    const pikseleSpoczynek = Math.min(parametryJakosci(jakosc).pikseleMax, window.devicePixelRatio);
+    const pikseleRuch = Math.min(pikseleSpoczynek, dotyk() ? 1 : 1.25);
+    renderer.setPixelRatio(pikseleSpoczynek); renderer.setSize(W, H); renderer.setClearColor(isLight() ? 0xF4EFE4 : 0x12161c); // jasny motyw: papier techniczny (UI-9)
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 5000);
@@ -281,7 +289,11 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     renderer.domElement.addEventListener("pointerup", onUp);
     // dopóki użytkownik nie obrócił widoku, zmiana proporcji okna kadruje detal od nowa
     let touched = false;
-    controls.addEventListener("start", () => { touched = true; });
+    controls.addEventListener("start", () => {
+      touched = true; ruchKamery.current = true;
+      if (renderer.getPixelRatio() !== pikseleRuch) renderer.setPixelRatio(pikseleRuch);
+    });
+    controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; });
     viewApi.current = (v) => { touched = false; apply(v); };
     // 4/5 osi: kadr obejmuje cały stół uchylny, nie tylko tor
     frameRef.current = (bb: THREE.Box3) => {
@@ -292,9 +304,12 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     apply("iso");
 
     let raf = 0;
+    let koniecRuchu = false;
     const loop = () => {
       try {
         const moved = controls.update();
+        // po puszczeniu i wygaszeniu bezwładności — z powrotem pełna gęstość pikseli, jedna ostra klatka
+        if (koniecRuchu && !moved && !ruchKamery.current) { koniecRuchu = false; if (renderer.getPixelRatio() !== pikseleSpoczynek) { renderer.setPixelRatio(pikseleSpoczynek); dirty = true; } }
         if (dirty || moved) { dirty = false; renderer.render(scene, camera); }
       } catch { queueMicrotask(() => setFailed("error")); return; }
       raf = requestAnimationFrame(loop);
@@ -1341,7 +1356,7 @@ function obrysuj(mesh: THREE.Mesh, mat: THREE.LineBasicMaterial, kat: number) {
   const stary = mesh.userData.obrys as THREE.LineSegments | undefined;
   if (stary) { mesh.remove(stary); stary.geometry.dispose(); }
   try {
-    const lines = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, kat), mat);
+    const lines = new THREE.LineSegments(krawedzie(mesh.geometry, kat), mat);
     lines.raycast = () => {}; // pomiar 3D trafia w bryłę, nie w obrys
     lines.renderOrder = 1;
     mesh.add(lines);
