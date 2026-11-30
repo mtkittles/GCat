@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { fazowy, glowica, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { MODELE_CFG } from "@/components/narzedzie3d/modele";
+import { czoloFreza } from "@/components/narzedzie3d/czolo";
 import { MODELE } from "@/components/narzedzie3d/Narzedzie3D";
 
 function pudlo(b: Bryla) {
@@ -78,6 +79,16 @@ describe("bryły narzędzi frezarki (S3a)", () => {
     const { box } = pudlo(gl);
     expect(box.max.x).toBeLessThanOrEqual(31.5 + 0.01);
     expect(box.min.y).toBeCloseTo(0, 3);
+  });
+
+  it("czoło freza: ostrza czołowe z przyłożeniem i wrębem, oś w jednym punkcie", () => {
+    const c = czoloFreza(5, 3);
+    const wOsi = [0, 1, 2, 3, 4, 5].map((th) => c.h(th, 0));
+    for (const v of wOsi) expect(v).toBeCloseTo(wOsi[0], 9);
+    // na krawędzi (u = 0) czoło jest najniżej, za nią rośnie przyłożenie, przed nią przy osi jest wrąb
+    const s = (Math.PI * 2) / 3;
+    expect(c.h(0.001, 1)).toBeLessThan(c.h(0.3 * s, 1));
+    expect(c.h(0.9 * s, 0.2)).toBeGreaterThan(c.h(0.1 * s, 0.2) + 0.5);
   });
 
   it("każdy model frezarki z MODELE ma konfigurację; numery mieszczą się w liście części", () => {

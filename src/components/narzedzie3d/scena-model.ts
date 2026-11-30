@@ -54,7 +54,7 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   scene.add(grupa);
   let b = start;
   let siatki: THREE.Mesh[] = [];
-  let rozmiar = 50;
+  let rozmiar = 50, promien = 5;
 
   function buduj() {
     for (const m of siatki) { grupa.remove(m); m.geometry.dispose(); (m.children[0] as THREE.LineSegments | undefined)?.geometry.dispose(); }
@@ -63,27 +63,31 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
       const e = new THREE.LineSegments(krawedzie(g, 40), lin); e.raycast = () => {}; m.add(e);
       grupa.add(m); return m;
     });
+  }
+  /** kadr do bieżącej bryły — tylko przy starcie i po wyborze widoku; zmiana parametru nie rusza kamery ani położenia wierzchołka */
+  function dopasuj() {
     const box = new THREE.Box3();
     for (const m of siatki) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox!); }
-    const c = box.getCenter(new THREE.Vector3());
-    grupa.position.set(c.y, 0, 0); // po obrocie oś y bryły leży wzdłuż −x
-    grupa.position.x = (box.min.y + box.max.y) / 2;
-    rozmiar = Math.max(box.getSize(new THREE.Vector3()).length(), 20); // przekątna: mieszczą się też narzędzia szerokie (tarcza, głowica)
+    grupa.position.set((box.min.y + box.max.y) / 2, 0, 0); // po obrocie oś y bryły leży wzdłuż −x
+    rozmiar = Math.max(box.getSize(new THREE.Vector3()).length(), 20);
+    promien = Math.max(box.max.x, -box.min.x, box.max.z, -box.min.z); // przekątna: mieszczą się też narzędzia szerokie (tarcza, głowica)
   }
   let biezacy: WidokModelu = "izo";
   function widok(w: WidokModelu) {
     biezacy = w;
+    dopasuj();
     const d = rozmiar * 1.7;
     const c = new THREE.Vector3(0, 0, 0);
     camera.up.set(0, 1, 0);
     if (w === "izo") camera.position.set(-d * 0.25, d * 0.45, -d * 0.85);
     if (w === "bok") camera.position.set(0, 0, -d);
     if (w === "czolo") {
-      // wierzchołek narzędzia leży po lewej (−x): patrzymy od strony czoła
+      // wierzchołek narzędzia leży w +x świata (w kadrze izometrii po lewej): kamera przed czołem, lekko z ukosa
+      grupa.updateMatrixWorld();
       const tip = new THREE.Vector3(0, 0, 0).applyMatrix4(grupa.matrixWorld);
-      grupa.updateMatrixWorld(); tip.set(0, 0, 0).applyMatrix4(grupa.matrixWorld);
-      c.copy(tip); const r = Math.max(10, rozmiar * 0.35);
-      camera.position.set(tip.x - r * 2.2, r * 0.4, -r * 0.4);
+      const r = Math.max(4, promien);
+      c.copy(tip).add(new THREE.Vector3(-r * 0.4, 0, 0));
+      camera.position.set(tip.x + r * 4.6, r * 1.6, -r * 2.2);
     }
     controls.target.copy(c); camera.lookAt(c); controls.update(); render();
   }
@@ -98,7 +102,7 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   motyw(); buduj(); widok("izo");
 
   return {
-    ustaw(nb) { const staryRozmiar = rozmiar; b = nb; buduj(); if (Math.abs(rozmiar - staryRozmiar) > 1) widok(biezacy); else render(); },
+    ustaw(nb) { b = nb; buduj(); render(); },
     widok, motyw,
     kotwice() {
       grupa.updateMatrixWorld();

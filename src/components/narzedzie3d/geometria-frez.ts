@@ -9,6 +9,7 @@
   Wymiary rdzenia, łysinki, szyjki i oprawki są poglądowe (model, nie rysunek wykonawczy).
 */
 import * as THREE from "three";
+import { czoloBiegunowe, czoloFreza } from "./czolo";
 
 export type Czolo = "plaskie" | "kuliste" | "naroze";
 export interface FrezParam {
@@ -75,16 +76,18 @@ export function frezGeometria(p: FrezParam) {
   const szyjka = Math.max(0, p.szyjka ?? 0);
   const rSzyjki = Math.max(rc * 1.05, R * 0.9);
   const pos: number[] = [];
-  const pierscien = (y: number, r: (th: number) => number, obrot: number) => {
+  // czoło płaskie i z narożem: ostrza czołowe z przyłożeniem i wrębami (czolo.ts); pierwszy pierścień leży na czole
+  const cz = p.czolo === "kuliste" ? null : czoloFreza(p.czolo === "naroze" ? R - Math.min(R * 0.95, p.re ?? R * 0.2) : R, z);
+  const pierscien = (y: number, r: (th: number) => number, obrot: number, dy?: (th: number) => number) => {
     for (let i = 0; i < N; i++) {
       const th = (i / N) * Math.PI * 2;
       const rr = r(th);
       const a = th + obrot;
-      pos.push(Math.cos(a) * rr, y, Math.sin(a) * rr);
+      pos.push(Math.cos(a) * rr, y + (dy ? dy(th) : 0), Math.sin(a) * rr);
     }
   };
   const ys = wysokosci(p);
-  for (const y of ys) { const lim = promienCzola(p, y); pierscien(y, (th) => Math.min(profil(th, z) * R, lim), (y * tgb) / R); }
+  ys.forEach((y, k) => { const lim = promienCzola(p, y); pierscien(y, (th) => Math.min(profil(th, z) * R, lim), (y * tgb) / R, k === 0 && cz && p.czolo === "plaskie" ? (th) => cz.h(th, 1) : undefined); });
   // wybieg rowków: dno rowka wychodzi płynnie do pełnej średnicy
   for (let i = 1; i <= 12; i++) {
     const y = p.lc + (wybieg * i) / 12, t = i / 12, dno = rc + (R - rc) * (1 - Math.cos(t * Math.PI)) / 2;
@@ -102,18 +105,12 @@ export function frezGeometria(p: FrezParam) {
     const a = k * N + i, b = k * N + ((i + 1) % N), c = (k + 1) * N + i, d = (k + 1) * N + ((i + 1) % N);
     idx.push(a, c, b, b, c, d);
   }
-  // czoło: płaskie i z narożem — wielokąt przekroju przy y = 0 (triangulacja); kuliste — wachlarz do osi
+  // czoło: kuliste — wachlarz do osi; płaskie i z narożem — siatka biegunowa z ostrzami czołowymi (osobne wierzchołki)
   const dodajSrodek = (y: number) => { pos.push(0, y, 0); return pos.length / 3 - 1; };
-  if (p.czolo === "kuliste") {
+  if (!cz) {
     const c = dodajSrodek(0);
     for (let i = 0; i < N; i++) idx.push(c, i, (i + 1) % N);
-  } else {
-    // osobne wierzchołki czoła — płaska powierzchnia ma własne normalne (bez cieniowania przejętego z boków)
-    const pts = Array.from({ length: N }, (_, i) => new THREE.Vector2(pos[i * 3], pos[i * 3 + 2]));
-    const b0 = pos.length / 3;
-    for (let i = 0; i < N; i++) pos.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
-    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(pts, [])) idx.push(b0 + a, b0 + b, b0 + c);
-  }
+  } else czoloBiegunowe(pos, idx, N, 0, cz);
   const top0 = (pierscienie - 1) * N, top = pos.length / 3;
   for (let i = 0; i < N; i++) pos.push(pos[(top0 + i) * 3], pos[(top0 + i) * 3 + 1], pos[(top0 + i) * 3 + 2]);
   const ct = dodajSrodek(yC + p.chwyt);
