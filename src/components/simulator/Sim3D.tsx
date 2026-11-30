@@ -22,6 +22,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { krawedzie } from "./obrysy";
 import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, type MaterialPolf } from "./wyglad3d";
 import { frezGeometria, oprawkaER } from "@/components/narzedzie3d/geometria-frez";
+import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
@@ -946,27 +947,7 @@ function buildToolGeometryRaw(tool: Tool, toolD: number, defLen: number, mode: S
   if (mode === "lathe") return latheToolGeo(tool);
   const r = Math.max(0.15, safe(toolD, 10) / 2);
   const cut = Math.max(2, safe(tool.len, 30, 1, 400));
-  const shankLen = 26;
   const k = tool.kind;
-
-  // stożek wierzchołkiem w dół: czubek w punkcie narzędzia (y = 0), podstawa o promieniu rr na wysokości h
-  const tipCone = (rr: number, h: number, seg = 24, rTip = 0) => { const g = new THREE.CylinderGeometry(rr, rTip, h, seg); g.translate(0, h / 2, 0); return g; };
-  const shank = (rr: number, from: number, len = shankLen) => {
-    const g = new THREE.CylinderGeometry(rr, rr, len, 20); g.translate(0, from + len / 2, 0); return g;
-  };
-  const helix = (g: THREE.BufferGeometry, rr: number, height: number, z: number, thick: number, y0 = 0) => {
-    const n = Math.max(1, Math.min(8, Math.round(z)));
-    for (let i = 0; i < n; i++) {
-      const a0 = (i / n) * Math.PI * 2;
-      const pts: THREE.Vector3[] = [];
-      for (let t = 0; t <= 1.0001; t += 0.08) {
-        const th = a0 + t * 1.5;
-        pts.push(new THREE.Vector3(Math.cos(th) * rr, y0 + t * height, Math.sin(th) * rr));
-      }
-      g = mergeGeo(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, thick, 4, false));
-    }
-    return g;
-  };
 
   // frezy trzpieniowe (S2): bryła z rowkami wiórowymi wspólna z modelem w artykule, w oprawce ER (poglądowej)
   if (k === "endmill" || k === "ballnose" || k === "bullnose") {
@@ -979,81 +960,34 @@ function buildToolGeometryRaw(tool: Tool, toolD: number, defLen: number, mode: S
     op.geometria.translate(0, fr.wysokosc, 0);
     return zGrupami([[fr.geometria, 0], [op.geometria, 1]]);
   }
-
+  // pozostałe narzędzia frezarki (S3a): bryły z bryly.ts — te same co w artykułach
+  const d = r * 2, z = (lo: number, hi: number, def: number) => Math.max(lo, Math.min(hi, Math.round(safe(tool.flutes, def, lo, hi))));
+  const kat = (def: number) => Math.min(170, Math.max(30, safe(tool.angle, def, 30, 179)));
+  let b: Bryla;
   switch (k) {
-    case "chamfer": {
-      const ang = safe(tool.angle, 90, 10, 179) * Math.PI / 180;
-      const tipR = r * 0.15;
-      const h = (r - tipR) / Math.tan(ang / 2);
-      const cone = new THREE.CylinderGeometry(r, tipR, h, 24); cone.translate(0, h / 2, 0);
-      return mergeGeo(cone, shank(r, h));
-    }
-    case "vbit": {
-      const ang = safe(tool.angle, 60, 10, 179) * Math.PI / 180;
-      const h = r / Math.tan(ang / 2);
-      return mergeGeo(tipCone(r, h), shank(r, h));
-    }
-    case "facemill": {
-      const body = new THREE.CylinderGeometry(r, r * 0.92, 12, 28); body.translate(0, 6, 0);
-      let g: THREE.BufferGeometry = body;
-      const z = Math.max(2, Math.min(10, Math.round(tool.flutes)));
-      for (let i = 0; i < z; i++) {
-        const a = (i / z) * Math.PI * 2;
-        const ins = new THREE.BoxGeometry(r * 0.28, 3, r * 0.2);
-        ins.translate(r * 0.82, 1.4, 0); ins.rotateY(a);
-        g = mergeGeo(g, ins);
-      }
-      return mergeGeo(g, shank(r * 0.45, 12, shankLen));
-    }
-    case "tslot": {
-      const disc = new THREE.CylinderGeometry(r, r, Math.max(1.5, safe(tool.len, 6, 0.5, 60)), 28);
-      disc.translate(0, safe(tool.len, 6, 0.5, 60) / 2, 0);
-      return mergeGeo(disc, shank(r * 0.42, safe(tool.len, 6, 0.5, 60)));
-    }
-    case "drill": case "spotdrill": {
-      const angDeg = Math.min(179, Math.max(30, safe(tool.angle, k === "drill" ? 118 : 90, 30, 179)));
-      // ostrze stożkowe (118° wiertło, 90° nawiertak) wierzchołkiem w dół, dwie krawędzie skrawające
-      const tip = Math.max(0.2, r / Math.tan((angDeg * Math.PI / 180) / 2));
-      let g: THREE.BufferGeometry = tipCone(r, tip, 28);
-      for (const a of [0, Math.PI]) {
-        const edge = new THREE.LineCurve3(new THREE.Vector3(0, 0.02, 0), new THREE.Vector3(r * 1.01 * Math.cos(a), tip + 0.02, r * 1.01 * Math.sin(a)));
-        g = mergeGeo(g, new THREE.TubeGeometry(edge, 1, Math.max(0.05, r * 0.06), 4, false));
-      }
-      const bodyLen = k === "drill" ? Math.max(cut - tip, r) : Math.max(4, r);
-      g = mergeGeo(g, shank(r, tip, bodyLen));
-      if (k === "drill") g = helix(g, r, bodyLen, 2, r * 0.13, tip);
-      return mergeGeo(g, shank(r * 0.95, tip + bodyLen));
-    }
-    case "reamer": {
-      // stożek wejściowy rozwiertaka: ścięty, 45°
-      const lead = tipCone(r, r * 0.25, 20, r * 0.75);
-      let g: THREE.BufferGeometry = mergeGeo(lead, shank(r, r * 0.25, cut));
-      g = helix(g, r, cut, Math.min(8, tool.flutes), r * 0.05, r * 0.25);
-      return mergeGeo(g, shank(r * 0.9, cut + r * 0.8));
-    }
-    case "tap": case "threadmill": {
-      const pitch = Math.max(0.3, safe(tool.flutes, 1.5, 0.2, 12));
-      const coreR = k === "tap" ? r * 0.78 : r * 0.8;
-      const leadH = k === "tap" ? r * 1.3 : 0;
-      let g: THREE.BufferGeometry = shank(coreR, leadH, Math.max(1, cut - leadH));
-      const turns = Math.max(2, Math.min(16, Math.floor(cut / pitch)));
-      const path: THREE.Vector3[] = [];
-      for (let i = 0; i <= turns * 14; i++) {
-        const t = i / 14;
-        path.push(new THREE.Vector3(Math.cos(t * Math.PI * 2) * r * 0.95, t * pitch, Math.sin(t * Math.PI * 2) * r * 0.95));
-      }
-      g = mergeGeo(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), Math.min(240, turns * 10), r * 0.15, 5, false));
-      // gwintownik: nakrój stożkowy u dołu (ścięty czubek)
-      if (k === "tap") g = mergeGeo(g, tipCone(coreR, leadH, 18, coreR * 0.55));
-      return mergeGeo(g, shank(coreR, cut));
-    }
-    default: {
-      // frez walcowy
-      let g: THREE.BufferGeometry = shank(r, 0, cut);
-      g = helix(g, r, cut, tool.flutes, r * 0.1);
-      return mergeGeo(g, shank(r * 0.98, cut));
-    }
+    case "chamfer": b = fazowy({ d, kat: kat(90), z: z(1, 4, 2) }); break;
+    case "vbit": b = fazowy({ d, kat: kat(60), z: z(1, 4, 2), ostry: true }); break;
+    case "facemill": b = glowica({ d: Math.max(20, d), z: z(2, 10, 5), kr: 45 }); break;
+    case "tslot": b = tarczowy({ rodzaj: "teowy", d, b: Math.max(1, safe(tool.len, 6, 0.5, 60)), z: z(4, 12, 6) }); break;
+    case "drill": b = wiertlo({ d, kat: kat(118), lc: cut }); break;
+    case "spotdrill": b = nawiertak({ rodzaj: "nc", d, kat: kat(90) }); break;
+    case "reamer": b = rozwiertak({ d, z: z(3, 8, 6), lc: cut }); break;
+    case "tap": b = gwint({ rodzaj: "gwintownik", d, skok: Math.max(0.2, safe(tool.flutes, 1.5, 0.2, 12)), lc: cut, rowki: "srubowe" }); break;
+    case "threadmill": b = gwint({ rodzaj: "frez", d, skok: Math.max(0.2, safe(tool.flutes, 1.5, 0.2, 12)), lc: cut }); break;
+    default: b = frez({ d, z: z(1, 8, 4), beta: 30, czolo: "plaskie", lc: cut });
   }
+  const MAT_IDX = { ostrze: 0, korpus: 1, plytka: 2 } as const;
+  const czesci: [THREE.BufferGeometry, number][] = b.czesci.map(([g, m]) => [g, MAT_IDX[m]]);
+  if (k === "facemill") {
+    // trzpień frezarski nad korpusem głowicy (poglądowo)
+    const t = new THREE.CylinderGeometry(r * 0.3, r * 0.3, 40, 32); t.translate(0, b.wysokosc + 20, 0);
+    czesci.push([t, 1]);
+  } else if (b.dChwytu) {
+    const op = oprawkaER(b.dChwytu);
+    op.geometria.translate(0, b.wysokosc, 0);
+    czesci.push([op.geometria, 1]);
+  }
+  return zGrupami(czesci);
 }
 
 function mergeGeo(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {

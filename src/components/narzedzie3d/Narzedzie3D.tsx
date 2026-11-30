@@ -7,12 +7,16 @@
 */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CZESCI, NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from "@/lib/narzedzie3d/noz";
-import FrezModel from "./FrezModel";
+import ModelNarzedzia from "./ModelNarzedzia";
 import type { Kotwica, Pomiar, Scena, Widok } from "./scena";
 
-export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty"] as const;
+export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa"] as const;
 export type ModelId = (typeof MODELE)[number];
-export const MODEL_LABEL: Record<ModelId, string> = { "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem" };
+export const MODEL_LABEL: Record<ModelId, string> = {
+  "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem",
+  "wiertlo-krete": "Wiertło kręte", nawiertak: "Nawiertak", rozwiertak: "Rozwiertak", gwintownik: "Gwintownik", "frez-do-gwintow": "Frez do gwintów",
+  "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i teowy", "glowica-frezowa": "Głowica frezowa",
+};
 
 const WIDOKI: { k: Widok; label: string; opis: string }[] = [
   { k: "izo", label: "Izometria", opis: "widok ukośny" },
@@ -24,9 +28,8 @@ const fmt = (v: number) => String(v).replace(".", ",");
 
 /** `children` — podpis (rich() liczony na serwerze w components.tsx, żeby słownik nie trafiał do paczki klienta). */
 export default function Narzedzie3D({ id = "noz-tokarski-zewnetrzny", children }: { id?: ModelId; children?: ReactNode }) {
-  // frezy (S2): osobny interfejs i scena, ta sama ramka i style
-  if (id === "frez-trzpieniowy-walcowy") return <FrezModel czoloStart="plaskie" numeryStart>{children}</FrezModel>;
-  if (id === "frez-kulisty") return <FrezModel czoloStart="kuliste" numeryStart={false}>{children}</FrezModel>;
+  // narzędzia frezarki (S2, S3a): wspólny interfejs z rejestru modele.ts, ta sama ramka i style
+  if (id !== "noz-tokarski-zewnetrzny") return <ModelNarzedzia id={id}>{children}</ModelNarzedzia>;
   return <NozModel>{children}</NozModel>;
 }
 

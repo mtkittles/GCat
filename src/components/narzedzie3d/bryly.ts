@@ -1,0 +1,330 @@
+/*
+  Bryły narzędzi frezarki (S3a, decyzje Łukasza 2026-11-30) — wspólne dla symulatora (Sim3D) i modeli w artykułach.
+  Oś narzędzia +y, wierzchołek w y = 0. Każda bryła to lista części z materiałem (ostrze, korpus, płytka) i punkty numerów.
+
+  Generator `obrotowa()`: pierścienie przekroju na wysokościach ys, promień r(θ, y) i obrót φ(y) (linia śrubowa);
+  czoło dolne płaskie albo zbiegające się do punktu, górne zamknięte. Profile przekroju (rowki, łysinki, gwint)
+  i proporcje są poglądowe; kąty wierzchołkowe, nakrój 45°, stożek 60°, kąty przystawienia — z parametrów narzędzia.
+*/
+import * as THREE from "three";
+import { frezGeometria, oprawkaER, type Czolo } from "./geometria-frez";
+import { czoloBiegunowe, wOstrzu, type CzoloP } from "./czolo";
+
+export type Mat = "ostrze" | "korpus" | "plytka";
+export interface Bryla { czesci: [THREE.BufferGeometry, Mat][]; punkty: Record<number, THREE.Vector3[]>; wysokosc: number; /** średnica chwytu — do oprawki w symulatorze */ dChwytu?: number }
+
+interface Obrotowa {
+  ys: number[]; N: number; r: (th: number, y: number) => number; obrot?: (y: number) => number; dol: "plaskie" | "punkt";
+  /** czoło biegunowe (ostrza czołowe, stożek ostrza) zamiast płaskiego dna; pierwszy pierścień leży na ys[0] + h(θ, 1) */
+  czolo?: CzoloP;
+}
+export function obrotowa({ ys, N, r, obrot = () => 0, dol, czolo }: Obrotowa): THREE.BufferGeometry {
+  const pos: number[] = [];
+  ys.forEach((y, k) => {
+    const o = obrot(y);
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2, rr = Math.max(0, r(th, y));
+      pos.push(Math.cos(th + o) * rr, y + (k === 0 && czolo ? czolo.h(th, 1) : 0), Math.sin(th + o) * rr);
+    }
+  });
+  const R = ys.length, idx: number[] = [];
+  for (let k = 0; k < R - 1; k++) for (let i = 0; i < N; i++) {
+    const a = k * N + i, b = k * N + ((i + 1) % N), c = (k + 1) * N + i, d = (k + 1) * N + ((i + 1) % N);
+    idx.push(a, c, b, b, c, d);
+  }
+  const srodek = (y: number) => { pos.push(0, y, 0); return pos.length / 3 - 1; };
+  if (czolo) czoloBiegunowe(pos, idx, N, ys[0], czolo);
+  else if (dol === "punkt") { const c = srodek(ys[0]); for (let i = 0; i < N; i++) idx.push(c, i, (i + 1) % N); }
+  else {
+    const pts = Array.from({ length: N }, (_, i) => new THREE.Vector2(pos[i * 3], pos[i * 3 + 2]));
+    const b0 = pos.length / 3;
+    for (let i = 0; i < N; i++) pos.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(pts, [])) idx.push(b0 + a, b0 + b, b0 + c);
+  }
+  const t0 = (R - 1) * N, t = pos.length / 3;
+  for (let i = 0; i < N; i++) pos.push(pos[(t0 + i) * 3], pos[(t0 + i) * 3 + 1], pos[(t0 + i) * 3 + 2]);
+  const ct = srodek(ys[R - 1]);
+  for (let i = 0; i < N; i++) idx.push(ct, t + ((i + 1) % N), t + i);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const zakres = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+const gladko = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+/** Przekrój z rowkami: łysinka (land), grzbiet (rel), rowek do rdzenia (rc), powierzchnia natarcia. Wartości względne do R. */
+function rowki(th: number, z: number, rc: number, land = 0.08, grzbiet = 0.97, koniecRowka = 0.8) {
+  const s = (Math.PI * 2) / z, u = (((th % s) + s) % s) / s;
+  if (u < land) return 1;
+  if (u < koniecRowka) { const t = (u - land) / (koniecRowka - land); const k = Math.sin((t * Math.PI) / 2); return grzbiet - (grzbiet - rc) * k * k; }
+  return rc + (1 - rc) * Math.pow((u - koniecRowka) / (1 - koniecRowka), 0.55);
+}
+/** punkty numeru na każdym ostrzu (u — położenie w obrębie ostrza), z obrotem linii śrubowej */
+function naOstrzach(z: number, y: number, u: number, r: (th: number) => number, obrot = 0) {
+  return Array.from({ length: z }, (_, k) => { const th = ((k + u) * Math.PI * 2) / z; const rr = r(th); return new THREE.Vector3(Math.cos(th + obrot) * rr, y, Math.sin(th + obrot) * rr); });
+}
+const naObwodzie = (y: number, r: number, n = 8) => Array.from({ length: n }, (_, k) => new THREE.Vector3(Math.cos((k * Math.PI * 2) / n) * r, y, Math.sin((k * Math.PI * 2) / n) * r));
+/** chwyt walcowy od y0, długość l, promień r — z fazką na końcu */
+function chwyt(y0: number, l: number, r: number) {
+  return obrotowa({ ys: [y0, y0 + l - 0.6, y0 + l], N: 48, r: (_, y) => (y > y0 + l - 0.6 ? r - 0.5 : r), dol: "plaskie" });
+}
+
+/* ───────────── czoło: stożek ostrza i nakiełek ───────────── */
+/**
+  Stożek ostrza (wiertło, nawiertak, frez fazowy): punkt o promieniu ρ leży ρ / tg(φ/2) nad wierzchołkiem (ponad
+  ścięciem rt), a za każdą krawędzią skrawającą dochodzi przyłożenie α — krawędzie wychodzą jako proste od osi do obwodu.
+*/
+function czoloStozka(rim: (th: number) => number, z: number, polKata: number, alfa = 10, rt = 0, uMax = 0.45): CzoloP {
+  const tgk = Math.tan(polKata), tga = Math.tan(rad(alfa)), s = (Math.PI * 2) / z;
+  return { M: 16, h: (th, t) => { const rho = t * rim(th); return Math.max(0, rho - rt) / tgk + tga * Math.min(wOstrzu(th, z), uMax) * s * rho; } };
+}
+/** Nakiełek w czole (gwintownik, rozwiertak, frez do gwintów): stożkowe wgłębienie 60° o promieniu ro w osi. */
+function czoloNakielek(rim: (th: number) => number, ro: number): CzoloP {
+  const tg = Math.tan(rad(60));
+  return { M: 10, h: (th, t) => Math.max(0, ro - t * rim(th)) * tg };
+}
+/** najwyższy punkt brzegu czoła — od niego zaczyna się bok bryły */
+const brzegMax = (c: CzoloP) => { let m = 0; for (let i = 0; i < 360; i++) m = Math.max(m, c.h((i / 360) * Math.PI * 2, 1)); return m; };
+/** punkty numeru na czole (u — położenie w obrębie ostrza, t — ułamek promienia brzegu) */
+function naCzole(z: number, u: number, t: number, rim: (th: number) => number, c: CzoloP, y0 = 0) {
+  return Array.from({ length: z }, (_, k) => { const th = ((k + u) * Math.PI * 2) / z, rr = t * rim(th); return new THREE.Vector3(Math.cos(th) * rr, y0 + c.h(th, t), Math.sin(th) * rr); });
+}
+
+/* ───────────── wiertło kręte ───────────── */
+export interface WiertloP { d: number; kat: number; lc?: number; beta?: number }
+/** Wiertło kręte: dwa rowki śrubowe, łysinki, rdzeń, ostrze stożkowe o kącie wierzchołkowym φ z przyłożeniem i ścinem. */
+export function wiertlo(p: WiertloP): Bryla {
+  const R = p.d / 2, lc = p.lc ?? 4 * p.d, tg = Math.tan(rad(p.beta ?? 30)), rw = 0.18;
+  // przekrój na pół obrotu (dwa ostrza): łysinka, grzbiet za łysinką, rowek do rdzenia, powierzchnia natarcia
+  const profil = (th: number) => { const u = wOstrzu(th, 2);
+    if (u < 0.06) return 1;
+    if (u < 0.42) return 0.94;
+    if (u < 0.92) { const k = Math.sin(((u - 0.42) / 0.5) * Math.PI); return 0.94 - (0.94 - rw) * Math.pow(k, 0.7); }
+    return rw + (1 - rw) * Math.pow((u - 0.92) / 0.08, 0.6); };
+  const rim = (th: number) => profil(th) * R;
+  const cz = czoloStozka(rim, 2, rad(p.kat / 2), 10);
+  const hTop = brzegMax(cz) + 0.03 * p.d;
+  const n = Math.min(360, Math.max(16, Math.ceil(lc / (p.d * 0.15))));
+  const L = Math.max(lc, hTop + 1), wybieg = 0.6 * p.d;
+  const ys = [0, ...zakres(hTop, L, n)];
+  for (let i = 1; i <= 10; i++) ys.push(L + (wybieg * i) / 10);
+  const obr = (y: number) => (Math.min(y, L + wybieg) * tg) / R;
+  const g = obrotowa({ ys, N: 128, dol: "punkt", obrot: (y) => (y < hTop ? 0 : obr(y)), czolo: cz, r: (th, y) => {
+    if (y <= L) return rim(th);
+    return Math.max(profil(th), rw + (1 - rw) * gladko((y - L) / wybieg)) * R;
+  } });
+  const yC = L + wybieg, lch = 3 * p.d;
+  return {
+    czesci: [[g, "ostrze"], [chwyt(yC - 0.01, lch, R), "korpus"]], wysokosc: yC + lch, dChwytu: p.d,
+    punkty: {
+      1: naObwodzie(yC + lch * 0.5, R), 2: naOstrzach(2, L * 0.55, 0.3, () => 0.94 * R, obr(L * 0.55)),
+      3: naOstrzach(2, L * 0.4, 0.67, () => 0.45 * R, obr(L * 0.4)), 4: naCzole(2, 0.01, 0.65, rim, cz),
+      5: [new THREE.Vector3(0, 0, 0)], 6: naOstrzach(2, L * 0.75, 0.03, () => R, obr(L * 0.75)), 7: naOstrzach(2, L * 0.25, 0.67, () => rw * R, obr(L * 0.25)),
+    },
+  };
+}
+
+/* ───────────── nawiertak ───────────── */
+export interface NawiertakP { rodzaj: "nc" | "nakielek"; d: number; kat?: number }
+/** NC: krótki, dwa ostrza, stożek o kącie φn. Do nakiełków (DIN 333 forma A): część prowadząca, stożek 60°, chwyt. */
+export function nawiertak(p: NawiertakP): Bryla {
+  const R = p.d / 2;
+  if (p.rodzaj === "nc") return wiertloKrotkie(p.d, p.kat ?? 90);
+  const rp = R * 0.4, lp = rp * 2.2, hc = (R - rp) / Math.tan(rad(30)); // część prowadząca z ostrzem 118°, stożek 60°
+  const rim = (th: number) => rowki(th, 2, 0.35, 0.2, 0.99, 0.7) * rp;
+  const cz = czoloStozka(rim, 2, rad(59), 10);
+  const kp = brzegMax(cz) + 0.03 * p.d;
+  const ys = [0, ...zakres(kp, kp + lp, 8), ...zakres(kp + lp, kp + lp + hc, 14).slice(1)];
+  const L = kp + lp + hc;
+  const g = obrotowa({ ys, N: 96, dol: "punkt", czolo: cz, r: (th, y) => {
+    if (y <= kp + lp) return rim(th);
+    const lim = rp + (y - kp - lp) * Math.tan(rad(30)), prof = rowki(th, 2, 0.35, 0.2, 0.99, 0.7);
+    return y < kp + lp + hc * 0.6 ? Math.min(lim, prof * lim) : lim;
+  } });
+  const lch = 2.5 * p.d;
+  return {
+    czesci: [[g, "ostrze"], [chwyt(L - 0.01, lch, R), "korpus"]], wysokosc: L + lch, dChwytu: p.d,
+    punkty: { 1: naObwodzie(kp + lp * 0.5, rp), 2: naObwodzie(kp + lp + hc * 0.5, (rp + R) / 2) },
+  };
+}
+function wiertloKrotkie(d: number, kat: number): Bryla {
+  const R = d / 2;
+  const rim = (th: number) => rowki(th, 2, 0.3, 0.12, 0.97, 0.82) * R;
+  const cz = czoloStozka(rim, 2, rad(kat / 2), 8);
+  const hTop = brzegMax(cz) + 0.03 * d, lc = hTop + 0.8 * d;
+  const ys = [0, ...zakres(hTop, lc, 10), ...zakres(lc, lc + 0.5 * d, 8).slice(1)];
+  const g = obrotowa({ ys, N: 96, dol: "punkt", czolo: cz, obrot: (y) => (y < hTop ? 0 : Math.min(y, lc) * 0.08 / R), r: (th, y) => {
+    if (y <= lc) return rim(th);
+    const t = gladko((y - lc) / (0.5 * d)); return Math.max(rim(th) / R, 0.3 + 0.7 * t) * R;
+  } });
+  const y0 = lc + 0.5 * d, lch = 2.5 * d;
+  return { czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: d, punkty: {} };
+}
+
+/* ───────────── rozwiertak ───────────── */
+export interface RozwiertakP { d: number; z: number; lc?: number }
+/** Rozwiertak maszynowy: z ostrzy prostych z łysinkami, nakrój 45° na czole, duży rdzeń, nakiełek w czole. */
+export function rozwiertak(p: RozwiertakP): Bryla {
+  const R = p.d / 2, lc = p.lc ?? 3 * p.d, ch = Math.max(0.3, 0.06 * p.d);
+  const prof = (th: number) => rowki(th, p.z, 0.72, 0.1, 0.985, 0.85);
+  const ys = [...zakres(0, ch, 6), ...zakres(ch, lc, Math.min(200, Math.max(24, Math.ceil(lc / p.d * 6)))).slice(1), ...zakres(lc, lc + 0.5 * p.d, 6).slice(1)];
+  const g = obrotowa({ ys, N: p.z * 24, dol: "plaskie", czolo: czoloNakielek((th) => Math.min(prof(th) * R, R - ch), 0.18 * R), r: (th, y) => {
+    const lim = y < ch ? R - ch + y : R;                  // nakrój 45°
+    if (y <= lc) return Math.min(prof(th) * R, lim);
+    return Math.max(prof(th), 0.72 + 0.28 * gladko((y - lc) / (0.5 * p.d))) * R;
+  } });
+  const y0 = lc + 0.5 * p.d, lch = 2.5 * p.d;
+  return {
+    czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R * 0.95), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d * 0.95,
+    punkty: { 1: naObwodzie(y0 + lch * 0.5, R * 0.95), 2: naOstrzach(p.z, lc * 0.5, 0.04, () => R), 3: naOstrzach(p.z, ch * 0.4, 0.04, () => R - ch * 0.6) },
+  };
+}
+
+/* ───────────── gwintownik i frez do gwintów ───────────── */
+const trojkat = (t: number) => 1 - Math.abs(2 * (t - Math.floor(t)) - 1); // 0…1…0 na skok
+export interface GwintP { d: number; skok: number; rodzaj: "gwintownik" | "frez"; lc?: number; z?: number; rowki?: "proste" | "srubowe" }
+/**
+  Gwintownik: zwoje śrubowe (zarys 60°: wysokość ≈ 0,54 · P), nakrój stożkowy na 3 zwojach, rowki proste albo śrubowe.
+  Frez do gwintów: zwoje pierścieniowe (bez skoku linii śrubowej) — gwint powstaje z interpolacji śrubowej G02/G03.
+*/
+export function gwint(p: GwintP): Bryla {
+  const R = p.d / 2, P = p.skok, h = 0.54 * P, rm = R - h, z = p.z ?? 3;
+  const lc = p.lc ?? (p.rodzaj === "frez" ? 2 * p.d : 2.2 * p.d), nakroj = p.rodzaj === "gwintownik" ? 3 * P : 0;
+  const tg = p.rowki === "srubowe" ? Math.tan(rad(40)) : p.rodzaj === "frez" ? Math.tan(rad(10)) : 0;
+  const ys: number[] = [];
+  const krok = Math.max(P / 10, lc / 900);          // limit pierścieni przy drobnym skoku i długiej części roboczej
+  for (let y = 0; y <= lc + 1e-6; y += krok) ys.push(y);
+  for (let i = 1; i <= 8; i++) ys.push(lc + (0.4 * p.d * i) / 8);
+  const rdz = p.rodzaj === "frez" ? 0.55 : 0.6;
+  const r = (th: number, y: number) => {
+    if (y > lc) return Math.max(rm * 0.98, rm + (R * 0.85 - rm) * gladko((y - lc) / (0.4 * p.d)));
+    const fi = th - (Math.min(y, lc) * tg) / R;          // kąt w układzie zwojów (zwoje nie skręcają z rowkiem)
+    const zwoj = p.rodzaj === "gwintownik" ? trojkat(y / P - fi / (Math.PI * 2)) : trojkat(y / P);
+    let rr = rm + h * Math.min(1, zwoj * 1.15);
+    if (nakroj && y < nakroj) rr = Math.min(rr, rm - h * 0.15 + (y / nakroj) * h * 1.15);
+    return Math.min(rr, rowki(th, z, rdz, 0.36, 1, 0.75) * R);
+  };
+  const g = obrotowa({ ys, N: z * 56, dol: "plaskie", obrot: (y) => (Math.min(y, lc) * tg) / R, r, czolo: czoloNakielek((th) => r(th, 0), 0.2 * rm) });
+  const y0 = lc + 0.4 * p.d, lch = 2.5 * p.d;
+  return {
+    czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, Math.max(rm, R * 0.8)), "korpus"]], wysokosc: y0 + lch, dChwytu: 2 * Math.max(rm, R * 0.8),
+    punkty: {},
+  };
+}
+
+/* ───────────── frez fazowy ───────────── */
+export interface FazowyP { d: number; kat: number; z: number; ostry?: boolean }
+/**
+  Frez fazowy: proste ostrza na stożku o kącie α z przyłożeniem, głębokie rowki prowadzące wiór w górę i wybiegające
+  w chwyt; czubek ścięty (rt) albo ostry (frez grawerski V).
+*/
+export function fazowy(p: FazowyP): Bryla {
+  const R = p.d / 2, rt = p.ostry ? 0 : 0.12 * R;
+  const prof = (th: number) => rowki(th, p.z, p.z <= 2 ? 0.32 : 0.45, 0.06, 0.96, 0.7);
+  const rim = (th: number) => prof(th) * R;
+  const cz = czoloStozka(rim, p.z, rad(p.kat / 2), 12, rt, 0.35);
+  const hTop = brzegMax(cz) + 0.02 * p.d, wybieg = 1.2 * p.d, lc = hTop + 0.25 * p.d;
+  const ys = [0, ...zakres(hTop, lc, 4), ...zakres(lc, lc + wybieg, 16).slice(1)];
+  const rc = p.z <= 2 ? 0.32 : 0.45;
+  const g = obrotowa({ ys, N: Math.max(144, p.z * 48), dol: "plaskie", czolo: cz, r: (th, y) => {
+    if (y <= lc) return rim(th);
+    return Math.max(prof(th), rc + (1 - rc) * gladko((y - lc) / wybieg)) * R;   // rowek wybiega w chwyt
+  } });
+  const y0 = lc + wybieg, lch = 2 * p.d;
+  return { czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d, punkty: {} };
+}
+
+/* ───────────── frez tarczowy i teowy ───────────── */
+export interface TarczowyP { rodzaj: "teowy" | "tarczowy"; d: number; b: number; z?: number }
+/** Teowy: tarcza na szyjce i chwycie. Tarczowy: tarcza z otworem na trzpieniu frezarskim. Ostrza na obwodzie i po bokach. */
+export function tarczowy(p: TarczowyP): Bryla {
+  const R = p.d / 2, b = p.b, z = p.z ?? (p.rodzaj === "teowy" ? 8 : 16);
+  const tarcza = obrotowa({ ys: zakres(0, b, 6), N: z * 24, dol: "plaskie", r: (th) => rowki(th, z, 0.84, 0.04, 0.985, 0.9) * R });
+  // ostrza boczne: naprzemiennie ząbki wystające z obu stron tarczy (poglądowo — krótkie żebra)
+  if (p.rodzaj === "teowy") {
+    const rn = 0.42 * R, ln = 1.2 * b + 4, lch = Math.max(2.5 * 2 * rn, 20);
+    const szyjka = obrotowa({ ys: [b - 0.01, b + 0.6, b + ln], N: 48, r: (_, y) => (y < b + 0.6 ? rn * 1.25 : rn), dol: "plaskie" });
+    const rch = Math.max(rn * 1.4, R * 0.55), ch = chwyt(b + ln - 0.01, lch, rch);
+    return {
+      czesci: [[tarcza, "ostrze"], [szyjka, "korpus"], [ch, "korpus"]], wysokosc: b + ln + lch, dChwytu: 2 * rch,
+      punkty: { 1: naObwodzie(b, R * 0.7), 2: naOstrzach(z, b / 2, 0.05, () => R), 3: naObwodzie(0, R * 0.8), 5: naObwodzie(b + ln * 0.5, rn) },
+    };
+  }
+  const rt = Math.max(8, R * 0.22), lt = b + 2 * R * 0.5;
+  const trzpien = obrotowa({ ys: [-lt / 2 + b / 2, lt / 2 + b / 2], N: 48, r: () => rt, dol: "plaskie" });
+  const piasta = obrotowa({ ys: [-3, b + 3], N: 48, r: () => rt * 1.6, dol: "plaskie" });
+  return {
+    czesci: [[tarcza, "ostrze"], [piasta, "korpus"], [trzpien, "korpus"]], wysokosc: lt,
+    punkty: { 1: naObwodzie(b, R * 0.6), 2: naOstrzach(z, b / 2, 0.05, () => R), 3: naObwodzie(0, R * 0.85), 4: naObwodzie(-lt / 2 + b / 2 + 4, rt) },
+  };
+}
+
+/* ───────────── głowica frezowa ───────────── */
+export interface GlowicaP { d: number; z: number; kr: 45 | 90 }
+/** Głowica z płytkami: korpus, z gniazd na obwodzie, płytka kwadratowa (κr 45°) albo prostokątna (κr 90°), śruba mocująca. */
+export function glowica(p: GlowicaP): Bryla {
+  const R = p.d / 2, H = Math.max(36, 0.65 * p.d), gr = 4.76, y0 = 2;
+  // płytka: κr 90° — rombowa 85° (główna krawędź wzdłuż osi), κr 45° — kwadratowa obrócona o 45° ze ścięciem (wygładzające)
+  const L = p.kr === 45 ? 12.7 : 15, W = p.kr === 45 ? 12.7 : 9.5;
+  const hp = p.kr === 45 ? L * Math.SQRT2 - 0.8 : L, wp = p.kr === 45 ? L * Math.SQRT2 : W;   // wysokość i szerokość obrysu płytki
+  const yDol = 0;                                         // naroże płytki — najniższy punkt narzędzia
+  const kieszen = 0.5, za = (gr + 2) / R, sruba = rad(14); // kieszeń przed płytką, gniazdo pod płytkę (grubość + luz) [rad], skręt kieszeni
+  const yK = y0 + hp + 3;                                 // wysokość gniazda płytki
+  const korpus = obrotowa({
+    ys: [y0, y0 + 1.2, ...zakres(y0 + 2, H * 0.58, 44), H * 0.62, H * 0.66, H * 0.7, H * 0.74, H], N: 480, dol: "plaskie",
+    r: (th, y) => {
+      // korpus: szeroki przy płytkach, zwęża się ku mocowaniu, rowek, walec mocowania
+      const rk = y < y0 + 1.2 ? R - 4.5 : y <= H * 0.58 ? R - 2.2 - (y - y0) * 0.12 : y < H * 0.64 ? R * 0.74 : y < H * 0.72 ? R * 0.7 : R * 0.74;
+      if (y > H * 0.58) return rk;
+      const kat0 = (y - y0) * Math.tan(sruba) / R;        // kieszeń wiórowa skręca ku tyłowi jak rowek śrubowy
+      const u = ((((th - kat0) / (Math.PI * 2)) * p.z) % 1 + 1) % 1, kat = (u < 0.5 ? u : u - 1) * ((Math.PI * 2) / p.z);
+      if (kat <= -za || kat >= kieszen) return rk;
+      // gniazdo płytki (za krawędzią natarcia) i kieszeń wiórowa przed nią — przejścia wygładzone, bez schodków siatki
+      const wg = gladko((kat + za) / 0.05) * (1 - gladko((y - yK) / 2.5));
+      const gniazdo = rk - (rk - (R - wp - 0.4)) * wg;
+      if (kat <= 0) return gniazdo;
+      const wk = 1 - gladko(kat / kieszen), wy = 1 - gladko((y - y0 - hp * 0.6) / (H * 0.55 - y0 - hp * 0.6));
+      return Math.min(rk - (rk - (R - wp - 2)) * wk * wy, rk - (rk - (R - wp - 0.4)) * (1 - gladko(kat / 0.05)) * (1 - gladko((y - yK) / 2.5)));
+    },
+  });
+  const plytki: THREE.BufferGeometry[] = [], sruby: THREE.BufferGeometry[] = [];
+  // obrys w układzie płytki: x — w głąb od naroża (ujemne), y — w górę od naroża
+  const s2 = Math.SQRT1_2 * L, sc = 0.8;
+  const obrys: [number, number][] = p.kr === 45
+    ? [[0, s2 - sc], [-s2, 2 * s2 - sc], [-2 * s2, s2 - sc], [-s2 - sc, 0], [-s2 + sc, 0]].map(([x, y]) => [x, y] as [number, number])
+    : [[0, 0.8], [0, L], [-W, L - W * Math.tan(rad(5))], [-W, 0], [-0.8, 0]];
+  const ksztalt = new THREE.Shape(obrys.map(([x, y]) => new THREE.Vector2(x, y)));
+  const cx = obrys.reduce((m, q) => m + q[0], 0) / obrys.length, cy = obrys.reduce((m, q) => m + q[1], 0) / obrys.length;
+  ksztalt.holes.push(new THREE.Path().absarc(cx, cy, L * 0.14, 0, Math.PI * 2, true));
+  const osiowy = rad(-8), promieniowy = rad(6);           // pochylenie płytki w gnieździe: osiowe 8°, tył płytki odchylony do osi o 6° (przyłożenie na obwodzie) — poglądowo
+  for (let i = 0; i < p.z; i++) {
+    const a = (i / p.z) * Math.PI * 2;
+    const m = new THREE.Matrix4().makeRotationY(-a)
+      .multiply(new THREE.Matrix4().makeTranslation(R, yDol, 0))
+      .multiply(new THREE.Matrix4().makeRotationY(promieniowy))
+      .multiply(new THREE.Matrix4().makeRotationX(osiowy));
+    const pl = new THREE.ExtrudeGeometry(ksztalt, { depth: gr, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 1, curveSegments: 16 });
+    pl.translate(-0.35, 0.35, -gr - 0.25);                  // fazka nie wychodzi poza naroże
+    pl.applyMatrix4(m); plytki.push(pl);
+    const sr = new THREE.CylinderGeometry(L * 0.13, L * 0.13, 1.2, 24); sr.rotateX(Math.PI / 2); sr.translate(cx - 0.35, cy + 0.35, -0.2);
+    sr.applyMatrix4(m); sruby.push(sr);
+  }
+  // najniższy punkt płytki po pochyleniu wypada w y = 0 (wierzchołek narzędzia)
+  const dol = Math.min(...plytki.map((g) => { g.computeBoundingBox(); return g.boundingBox!.min.y; }));
+  for (const g of [...plytki, ...sruby]) g.translate(0, -dol, 0);
+  return {
+    czesci: [[korpus, "korpus"], ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
+    wysokosc: H, punkty: {},
+  };
+}
+
+/* ───────────── frez trzpieniowy (S2) w tym samym formacie ───────────── */
+export function frez(p: { d: number; z: number; beta: number; czolo: Czolo; re?: number; lc?: number }): Bryla {
+  const f = frezGeometria({ d: p.d, z: p.z, beta: p.beta, czolo: p.czolo, re: p.re ?? Math.max(0.5, Math.round(p.d * 0.1 * 2) / 2), lc: p.lc ?? 2 * p.d, szyjka: 0.5 * p.d, chwyt: 2.5 * p.d });
+  const k = f.punkty;
+  return { czesci: [[f.geometria, "ostrze"]], wysokosc: f.wysokosc, dChwytu: p.d, punkty: { 1: k.chwyt, 2: k.szyjka, 3: k.robocza, 4: k.obwodowe, 5: k.czolowe, 6: k.rowek, 7: k.linia } };
+}
+
+export { oprawkaER };
