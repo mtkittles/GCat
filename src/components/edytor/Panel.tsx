@@ -8,7 +8,7 @@ import { rysunki } from "@/components/rys/registry";
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { NOTE_KINDS, NOTE_LABEL, WIDGET_LABEL, WIDGETS } from "@/lib/edytor/schema";
 import { GRUPY, ZAKLADKI } from "@/lib/materialy";
-import { MODELE } from "@/components/narzedzie3d/Narzedzie3D";
+import { MODEL_LABEL, MODELE } from "@/components/narzedzie3d/Narzedzie3D";
 import type { Problem } from "@/lib/edytor/walidacja";
 import { gcodes } from "@/lib/gcodes";
 import { simHref } from "@/lib/simLink";
@@ -156,7 +156,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
   );
   else if (c?.type === "narzedzie3d") body = (
     <Group title="Model 3D">
-      <Seg label="Model" value={String(a.id)} options={MODELE.map((m) => [m, m === "noz-tokarski-zewnetrzny" ? "Nóż tokarski zewnętrzny" : m] as [string, string])} onChange={(v) => set({ id: v })} />
+      <Seg label="Model" value={String(a.id)} options={MODELE.map((m) => [m, MODEL_LABEL[m]] as [string, string])} onChange={(v) => set({ id: v })} />
       <Text label="Podpis" value={String(a.caption ?? "")} onChange={(v) => set({ caption: v })} hint="1–2 zdania. Numery części na modelu odpowiadają liście oznaczeń w artykule." />
     </Group>
   );

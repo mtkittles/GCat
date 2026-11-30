@@ -7,10 +7,12 @@
 */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CZESCI, NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from "@/lib/narzedzie3d/noz";
+import FrezModel from "./FrezModel";
 import type { Kotwica, Pomiar, Scena, Widok } from "./scena";
 
-export const MODELE = ["noz-tokarski-zewnetrzny"] as const;
+export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty"] as const;
 export type ModelId = (typeof MODELE)[number];
+export const MODEL_LABEL: Record<ModelId, string> = { "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem" };
 
 const WIDOKI: { k: Widok; label: string; opis: string }[] = [
   { k: "izo", label: "Izometria", opis: "widok ukośny" },
@@ -21,7 +23,14 @@ const WIDOKI: { k: Widok; label: string; opis: string }[] = [
 const fmt = (v: number) => String(v).replace(".", ",");
 
 /** `children` — podpis (rich() liczony na serwerze w components.tsx, żeby słownik nie trafiał do paczki klienta). */
-export default function Narzedzie3D({ children }: { id?: ModelId; children?: ReactNode }) {
+export default function Narzedzie3D({ id = "noz-tokarski-zewnetrzny", children }: { id?: ModelId; children?: ReactNode }) {
+  // frezy (S2): osobny interfejs i scena, ta sama ramka i style
+  if (id === "frez-trzpieniowy-walcowy") return <FrezModel czoloStart="plaskie" numeryStart>{children}</FrezModel>;
+  if (id === "frez-kulisty") return <FrezModel czoloStart="kuliste" numeryStart={false}>{children}</FrezModel>;
+  return <NozModel>{children}</NozModel>;
+}
+
+function NozModel({ children }: { children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const scena = useRef<Scena | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");

@@ -29,6 +29,9 @@ export const WYGLAD: Record<MaterialPolf, { color: number; metalness: number; ro
 /** ostrze narzędzia (węglik, stal szybkotnąca) i oprzyrządowanie (uchwyt, szczęki, stół) */
 export const WYGLAD_OSTRZE = { color: 0xc6cbd2, metalness: 0.9, roughness: 0.24 };
 export const WYGLAD_OPRZYRZAD = { color: 0x4d535c, metalness: 0.7, roughness: 0.45 };
+/** oprawka narzędzia (stal, jaśniejsza od stołu i uchwytu) i płytka wymienna (węglik powlekany, ciemny) — S2 */
+export const WYGLAD_OPRAWKA = { color: 0x8a9099, metalness: 0.8, roughness: 0.35 };
+export const WYGLAD_PLYTKA = { color: 0x33373d, metalness: 0.6, roughness: 0.4 };
 
 /** Słowa kluczowe w komentarzu z materiałem (kolejność: najpierw nazwy szczegółowe). */
 const SLOWA: [MaterialPolf, RegExp][] = [

@@ -129,7 +129,7 @@ function Narzedzie3DView({ node, selected }: V) {
   return (
     <NodeViewWrapper className={`ed-atom ed-widget${selected ? " is-sel" : ""}`} data-drag-handle>
       <Tag>Model 3D</Tag>
-      <div contentEditable={false}><Narzedzie3D id="noz-tokarski-zewnetrzny" caption={String(node.attrs.caption ?? "")} /></div>
+      <div contentEditable={false}><Narzedzie3D id={(String(node.attrs.id) || "noz-tokarski-zewnetrzny") as "noz-tokarski-zewnetrzny"} caption={String(node.attrs.caption ?? "")} /></div>
     </NodeViewWrapper>
   );
 }
