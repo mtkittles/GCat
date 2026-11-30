@@ -24,6 +24,7 @@ import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGL
 import { frezGeometria, oprawkaER } from "@/components/narzedzie3d/geometria-frez";
 import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
+import { nozGwint, przecinak, wytaczak } from "@/components/narzedzie3d/noze";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
 interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
@@ -1044,6 +1045,14 @@ function latheToolGeo(tool: Tool): THREE.BufferGeometry {
     const trzonek = bryla([h0, h1, h2, h3], -25, 0);
     return zGrupami([[plytka, 2], [podkl, 1], [pin, 0], [leb, 1], [trzonek, 1]]);
   }
+  // C1: wytaczak, przecinak i nóż do gwintów — bryły z modeli artykułów (noze.ts); obrys płytki wytaczaka z latheOutline
+  const MAT_IDX = { ostrze: 0, korpus: 1, plytka: 2 } as const;
+  const ksz = tool.shape ?? "D";
+  const bryla = tool.kind === "boring" && (ksz === "C" || ksz === "D") ? wytaczak({ ksztalt: ksz, re: Math.max(0.05, tool.d), kr: tool.angle || 93, D: 12, L: 36 })
+    : tool.kind === "grooving" ? przecinak({ w: tool.d > 0 ? tool.d : 3 })
+      : tool.kind === "threading" ? nozGwint({ wewn: tool.tip === 6, kat: tool.angle || 60, pelny: false, P: 1.5, hV: 3 })
+        : null;
+  if (bryla) return zGrupami(bryla.czesci.map(([g, m]) => [g, MAT_IDX[m]]));
   // Płytka na przedzie, oprawka (trzonek albo wytaczak) cofnięta za płytkę — nie zasłania jej kształtu.
   const ins = extrude(o.insert, 4.8);
   if (!o.holder) return ins;

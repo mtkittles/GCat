@@ -7,12 +7,15 @@
 */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { POCHYLENIE, uklad, type PlytkaOpcja, type Pt, type Uklad } from "@/lib/narzedzie3d/noz";
+import { katNaroza, POCHYLENIE, uklad, type PlytkaOpcja, type Pt, type Uklad } from "@/lib/narzedzie3d/noz";
+import type { Wymiar } from "./bryly";
+import { liniePmi, type EtykietaPmi } from "./pmi";
 
 export type Widok = "izo" | "gora" | "bok" | "czolo";
 export interface Stan { opcja: PlytkaOpcja; r: number; przekroj: boolean }
 export interface Kotwica { nr: number; x: number; y: number; widoczna: boolean }
 export interface Pomiar { gamma: number; alfa: number }
+export interface EtykietaN { tekst: string; x: number; y: number; widoczna: boolean }
 export interface Scena {
   ustaw(s: Stan): void;
   widok(w: Widok): void;
@@ -22,6 +25,9 @@ export interface Scena {
   podswietl(nr: number | null): void;
   motyw(): void;
   zwolnij(): void;
+  /** wymiary PMI (C1): κr, εr, rε, przekrój trzonka */
+  wymiary(pokaz: boolean): void;
+  etykiety(): EtykietaN[];
 }
 
 const isLight = () => document.documentElement.dataset.theme === "light";
@@ -125,6 +131,35 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
     }
   }
 
+  // wymiary PMI (C1): linie bez przycinania przekrojem i bez testu głębokości, etykiety HTML w komponencie
+  const matPmi = new THREE.LineBasicMaterial({ color: 0x3b4048, depthTest: false, transparent: true });
+  let pokazPmi = false, etyk: EtykietaPmi[] = [];
+  function wymiaryNoza(): Wymiar[] {
+    const v = u.wierz, l = Math.hypot(v[1][0], v[1][1]), er = katNaroza(u.opcja.k), T = u.trzonek;
+    const P = (x: number, z: number) => new THREE.Vector3(x, 0.05, z).applyEuler(pochyl());
+    const e1: Pt = [v[1][0] / l, v[1][1] / l], ost = v[v.length - 1], l2 = Math.hypot(ost[0], ost[1]), e2: Pt = [ost[0] / l2, ost[1] / l2];
+    const b = new THREE.Vector2(e1[0] + e2[0], e1[1] + e2[1]).normalize();
+    const dm = u.r / Math.sin(((er / 2) * Math.PI) / 180) - u.r, mid = P(b.x * dm, b.y * dm), lid = P(b.x * (dm - 0.25 * l), b.y * (dm - 0.25 * l));
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    const zb = T.z0 + 12, zh = T.z0 + 22;
+    return [
+      { typ: "kat", s: P(0, 0), p1: P(e1[0] * 0.75 * l, e1[1] * 0.75 * l), p2: P(-0.75 * l, 0), r: 0.55 * l, tekst: `κr ${u.opcja.kr}°`, wewnatrz: true },
+      { typ: "kat", s: P(0, 0), p1: P(e1[0] * 0.6 * l, e1[1] * 0.6 * l), p2: P(e2[0] * 0.6 * l, e2[1] * 0.6 * l), r: 0.32 * l, tekst: `εr ${er}°`, wewnatrz: true },
+      { typ: "lin", p1: mid, q1: mid, p2: lid, q2: lid, tekst: `rε ${String(u.r).replace(".", ",")}` },
+      { typ: "lin", p1: V(T.x0, 0, zb), q1: V(T.x0, 6, zb), p2: V(T.x1, 0, zb), q2: V(T.x1, 6, zb), tekst: "b 25" },
+      { typ: "lin", p1: V(T.x0, 0, zh), q1: V(T.x0 - 6, 0, zh), p2: V(T.x0, -25, zh), q2: V(T.x0 - 6, -25, zh), tekst: "h 25" },
+    ];
+  }
+  function zbudujPmi() {
+    etyk = [];
+    if (!pokazPmi) return;
+    const { pozycje, etykiety } = liniePmi(wymiaryNoza(), 1.1);
+    etyk = etykiety;
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pozycje, 3)); geos.push(g);
+    const ls = new THREE.LineSegments(g, matPmi); ls.renderOrder = 5; ls.raycast = () => {};
+    root.add(ls);
+  }
+
   function buduj() {
     podmienione = []; nakladka = null;
     for (const c of [...root.children]) root.remove(c);
@@ -169,6 +204,7 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
     const flank = new THREE.Line(new THREE.BufferGeometry().setFromPoints([M, M.clone().add(fl.multiplyScalar(12))]), new THREE.LineBasicMaterial({ color: k.krawedz }));
     for (const l of [pion, flank]) { geos.push(l.geometry); mats.push(l.material as THREE.Material); refLinie.add(l); }
     zastosujPrzekroj();
+    zbudujPmi();
   }
 
   /** Punkt przekroju na krawędzi głównej (świat): 25% jej długości od naroża — płaszczyzna omija otwór płytki. */
@@ -227,9 +263,10 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
   ro.observe(el);
   renderer.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault());
 
-  function motyw() { renderer.setClearColor(tloStrony(KOLORY().tlo)); buduj(); zastosujPodswietlenie(); render(); }
+  function motyw() { renderer.setClearColor(tloStrony(KOLORY().tlo)); matPmi.color.setHex(isLight() ? 0x2f343b : 0xd4d6da); buduj(); zastosujPodswietlenie(); render(); }
 
   renderer.setClearColor(tloStrony(KOLORY().tlo));
+  matPmi.color.setHex(isLight() ? 0x2f343b : 0xd4d6da);
   buduj();
   widok("izo");
 
@@ -242,6 +279,12 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
     },
     widok,
     motyw,
+    wymiary(pokaz) { if (pokaz === pokazPmi) return; pokazPmi = pokaz; buduj(); zastosujPodswietlenie(); render(); },
+    etykiety() {
+      if (!pokazPmi) return [];
+      const w = el.clientWidth, h = el.clientHeight;
+      return etyk.map(({ tekst, p }) => { const v = p.clone().project(camera); return { tekst, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, widoczna: v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02 }; });
+    },
     kotwice() {
       const T = u.trzonek, s = u.grubosc, t = u.podkladkaGrubosc;
       const pk = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyEuler(pochyl());
@@ -286,7 +329,7 @@ export function utworz(el: HTMLElement, start: Stan, onRender: () => void): Scen
     },
     zwolnij() {
       cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
-      mats.forEach((m) => m.dispose()); geos.forEach((g) => g.dispose());
+      mats.forEach((m) => m.dispose()); geos.forEach((g) => g.dispose()); matPmi.dispose();
       renderer.dispose(); renderer.domElement.remove();
     },
   };

@@ -10,15 +10,16 @@ import { NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from 
 import ModelNarzedzia from "./ModelNarzedzia";
 import NumeryCzesci from "./NumeryCzesci";
 import { OPISY } from "./opisy";
-import type { Kotwica, Pomiar, Scena, Widok } from "./scena";
+import type { EtykietaN, Kotwica, Pomiar, Scena, Widok } from "./scena";
 
-export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "plytka-iso", "plytka-ksztalt"] as const;
+export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "plytka-iso", "plytka-ksztalt", "noz-tokarski-wewnetrzny", "przecinak", "noz-do-gwintow"] as const;
 export type ModelId = (typeof MODELE)[number];
 export const MODEL_LABEL: Record<ModelId, string> = {
   "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem",
   "wiertlo-krete": "Wiertło kręte", nawiertak: "Nawiertak", rozwiertak: "Rozwiertak", gwintownik: "Gwintownik", "frez-do-gwintow": "Frez do gwintów",
   "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i teowy", "glowica-frezowa": "Głowica frezowa",
   "plytka-iso": "Płytka wymienna (ISO 1832)", "plytka-ksztalt": "Płytka — kształt i naroże",
+  "noz-tokarski-wewnetrzny": "Nóż tokarski wewnętrzny (wytaczak)", przecinak: "Przecinak", "noz-do-gwintow": "Nóż do gwintów",
 };
 
 const WIDOKI: { k: Widok; label: string; opis: string }[] = [
@@ -48,6 +49,8 @@ function NozModel({ children }: { children?: ReactNode }) {
   const [kotwice, setKotwice] = useState<Kotwica[]>([]);
   const [pomiar, setPomiar] = useState<Pomiar | null>(null);
   const [szer, setSzer] = useState(0);
+  const [pmi, setPmi] = useState(false);
+  const [etykiety, setEtykiety] = useState<EtykietaN[]>([]);
   const wybor = useCallback((nr: number | null) => scena.current?.podswietl(nr), []);
   const opcja = PLYTKI[ki];
   // stan dla sceny tworzonej asynchronicznie (pierwszy obraz z bieżącymi parametrami)
@@ -63,7 +66,7 @@ function NozModel({ children }: { children?: ReactNode }) {
       setStan("laduje");
       import("./scena").then(({ utworz }) => {
         if (!zywy) return;
-        const s = utworz(el, biezacy.current, () => { setKotwice(s?.kotwice() ?? []); setPomiar(s?.pomiar() ?? null); setSzer(el.clientWidth); });
+        const s = utworz(el, biezacy.current, () => { setKotwice(s?.kotwice() ?? []); setPomiar(s?.pomiar() ?? null); setEtykiety(s?.etykiety() ?? []); setSzer(el.clientWidth); });
         if (!s) { setStan("brak"); return; }
         scena.current = s; setStan("gotowa");
       }).catch(() => zywy && setStan("brak"));
@@ -75,6 +78,7 @@ function NozModel({ children }: { children?: ReactNode }) {
   }, []);
 
   useEffect(() => { biezacy.current = { opcja, r, przekroj }; scena.current?.ustaw({ opcja, r, przekroj }); }, [opcja, r, przekroj]);
+  useEffect(() => { scena.current?.wymiary(pmi); }, [pmi, stan]);
 
   const pokaz = (w: Widok) => { setWidok(w); scena.current?.widok(w); };
   const krp = katPomocniczy(opcja);
@@ -103,6 +107,11 @@ function NozModel({ children }: { children?: ReactNode }) {
             {stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Budowę noża pokazuje rysunek wyżej." : "Model 3D ładuje się po przewinięciu do niego."}
           </p>
         )}
+        {stan === "gotowa" && pmi && (
+          <div className="n3d-pmi" aria-hidden>
+            {etykiety.filter((e) => e.widoczna).map((e, i) => <span key={i} style={{ left: e.x, top: e.y }}>{e.tekst}</span>)}
+          </div>
+        )}
         {stan === "gotowa" && numery && <NumeryCzesci kotwice={kotwice} czesci={OPISY["noz-tokarski-zewnetrzny"]} szer={szer} onWybor={wybor} />}
       </div>
 
@@ -115,6 +124,7 @@ function NozModel({ children }: { children?: ReactNode }) {
         <div className="n3d-grp" role="group" aria-label="Pokaż">
           <button type="button" className="pill-f" aria-pressed={przekroj} disabled={stan !== "gotowa"} onClick={() => { setPrzekroj(!przekroj); setWidok("izo"); }}>Przekrój</button>
           <button type="button" className="pill-f" aria-pressed={numery} disabled={stan !== "gotowa"} onClick={() => setNumery(!numery)}>Numery</button>
+          <button type="button" className="pill-f" aria-pressed={pmi} disabled={stan !== "gotowa"} onClick={() => setPmi(!pmi)}>Wymiary</button>
         </div>
       </div>
 

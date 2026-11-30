@@ -71,6 +71,12 @@ sources:
       zapis dwublokowy G76 Fanuc — P(m)(r)(a) Q(dmin) R(d), X Z P(k) Q(d) F;
       przy a = 60 nóż wchodzi pod kątem 30°, skrawając jedną stroną; G76 sam
       zmniejsza kolejne wejścia, wyrównując ilość zdejmowanego materiału
+  - id: iso68-1
+    where: >-
+      model noża: wysokość zarysu gwintu zewnętrznego około 0,614 · P i średnica
+      podziałowa d2 = d − 0,6495 · P do kąta wzniosu
+  - id: boltscience-whitworth
+    where: "model noża: zarys 55° — wysokość zarysu 0,6403 · P"
   - id: fanuc
     where: >-
       G76 — format dwóch bloków (system A); G32 — gwintowanie ze stałym skokiem
@@ -117,6 +123,8 @@ Według Sandvik Coromant płytkę nachyla się o kąt równy kątowi wzniosu, ż
 <Wzor f="\varphi = \arctan \frac{2,5}{3,14 \cdot 18,376} \approx 2,48^\circ" caption="Kąt wzniosu w przykładzie ISCAR" kind="obliczenie" />
 
 Kąt 2,48° jest wyraźnie większy niż 1° standardowej podkładki, więc podkładkę dobiera się z tabeli producenta.
+
+<Narzedzie3D id="noz-do-gwintow" caption="Model poglądowy płytki leżącej na podkładce pochylonej o kąt wzniosu φ. Wysokość zarysu według ISO 68-1 (60°) i gwintu Whitwortha (55°), numery części jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 

@@ -844,6 +844,21 @@ export const sources: Record<string, Source> = {
     url: "https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCGCodeG76LatheThreadingCycle.htm", accessed: "11/2026",
     note: "Poradnik, nie instrukcja sterowania; zakres kątów i działanie cyklu podaje instrukcja maszyny.",
   },
+  // C1 — model noża do gwintów: wysokość zarysu i średnica podziałowa
+  "iso68-1": {
+    id: "iso68-1", short: "ISO 68-1", author: "ISO",
+    title: "ISO 68-1:1998 — ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
+    url: "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+68-1-1998.pdf", accessed: "11/2026",
+    note: "Zarys podstawowy gwintu metrycznego: kąt 60°, H = 0,866 · P, d2 = d − 0,6495 · P; głębokość gwintu zewnętrznego około 0,614 · P.",
+    internal: "Tekstu normy nie czytano (strona tytułowa podglądu ANSI). Wartości: Engineers Edge „ISO 68-1 Metric Thread Profile” (głębokość 0,614 × P, ścięcie 1/8 i 1/4 H) i tabela LBL threadtech.pdf (H = 0,866025P, d2 = d − 0,649519P).",
+  },
+  "boltscience-whitworth": {
+    id: "boltscience-whitworth", short: "Bolt Science — gwint Whitwortha", author: "Bolt Science",
+    title: "Information on Screw Threads — British Standard Whitworth (BSW): kąt 55°, głębokość i promień zarysu",
+    url: "https://www.boltscience.com/pages/screw4.htm", accessed: "11/2026",
+    note: "Głębokość zarysu 0,640327 · P, promień wierzchołka i dna 0,137329 · P.",
+    internal: "Średnica podziałowa d2 = d − 0,640327 · P — RoyMech „Pipe Threads” (BS EN ISO 228), sprawdzone w wyszukiwarce.",
+  },
   // V3.2a — oznaczenie płytek ISO 1832
   iso1832: {
     id: "iso1832", short: "ISO 1832", author: "ISO",

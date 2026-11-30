@@ -9,6 +9,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { krawedzie } from "@/components/simulator/obrysy";
 import type { Bryla, Mat, Wymiar } from "./bryly";
+import { liniePmi, punktyKadru } from "./pmi";
 
 export type WidokModelu = "izo" | "bok" | "czolo" | "gora";
 export interface KotwicaM { nr: number; x: number; y: number; widoczna: boolean }
@@ -100,36 +101,8 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
     if (!pokazPmi || !b.wymiary?.length) return;
     const box = new THREE.Box3(); for (const m of siatki) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox!); }
     const sk = Math.max(box.getSize(new THREE.Vector3()).length() * 0.016, 0.6);  // wielkość grotu i wydłużenie linii pomocniczych
-    const p: number[] = [], seg = (a: THREE.Vector3, c: THREE.Vector3) => p.push(a.x, a.y, a.z, c.x, c.y, c.z);
-    const grot = (czubek: THREE.Vector3, kier: THREE.Vector3, bok: THREE.Vector3) => {
-      for (const sg of [1, -1]) seg(czubek, czubek.clone().addScaledVector(kier, sk).addScaledVector(bok, sg * sk * 0.35));
-    };
-    for (const w of b.wymiary as Wymiar[]) {
-      if (w.typ === "lin") {
-        for (const [a, q] of [[w.p1, w.q1], [w.p2, w.q2]] as const) {
-          const d = q.clone().sub(a); const len = d.length();
-          if (len > 1e-6) seg(a, q.clone().addScaledVector(d.normalize(), sk * 0.8));
-        }
-        seg(w.q1, w.q2);
-        const k = w.q2.clone().sub(w.q1).normalize(), bok = new THREE.Vector3(-k.y, k.x, 0);
-        grot(w.q1, k, bok); grot(w.q2, k.clone().negate(), bok);
-        const off = w.q1.clone().sub(w.p1); off.z = 0; if (off.lengthSq() > 1e-9) off.normalize(); else off.set(0, 0, 0);
-        etyk.push({ tekst: w.tekst, p: w.q1.clone().add(w.q2).multiplyScalar(0.5).addScaledVector(off, sk * 1.6) });
-      } else {
-        // ramiona kąta: na zewnątrz — przedłużenia tworzących za wierzchołkiem; wewnątrz — odcinki od wierzchołka do p1, p2
-        const zn = w.wewnatrz ? -1 : 1;
-        const k1 = w.s.clone().sub(w.p1).normalize().multiplyScalar(zn), k2 = w.s.clone().sub(w.p2).normalize().multiplyScalar(zn);
-        if (w.wewnatrz) { seg(w.s, w.p1); seg(w.s, w.p2); }
-        else { seg(w.p1, w.s.clone().addScaledVector(k1, w.r + sk)); seg(w.p2, w.s.clone().addScaledVector(k2, w.r + sk)); }
-        // łuk w płaszczyźnie ramion: e1 = k1, e2 ⟂ e1 w stronę k2
-        const kat = Math.acos(Math.min(1, Math.max(-1, k1.dot(k2))));
-        const e2 = k2.clone().addScaledVector(k1, -k1.dot(k2)).normalize();
-        let prev: THREE.Vector3 | null = null;
-        for (let i = 0; i <= 32; i++) { const a = (kat * i) / 32, q = w.s.clone().addScaledVector(k1, Math.cos(a) * w.r).addScaledVector(e2, Math.sin(a) * w.r); if (prev) seg(prev, q); prev = q; }
-        const dw = k1.clone().add(k2).normalize();
-        etyk.push({ tekst: w.tekst, p: w.s.clone().addScaledVector(dw, w.r + sk * 2.2) });
-      }
-    }
+    const { pozycje: p, etykiety } = liniePmi(b.wymiary as Wymiar[], sk);
+    etyk = etykiety;
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
     pmi = new THREE.LineSegments(g, matPmi); pmi.renderOrder = 5; pmi.raycast = () => {};
     grupa.add(pmi);
@@ -149,12 +122,10 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
     for (const m of siatki) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox!); }
     const bryla = box.clone();
     // kadr obejmuje też wymiary PMI (włączenie wymiarów nie przesuwa kamery, a etykiety mieszczą się w oknie)
-    for (const w of b.wymiary ?? []) {
-      if (w.typ === "lin") { box.expandByPoint(w.q1); box.expandByPoint(w.q2); continue; }
-      const zn = w.wewnatrz ? -1 : 1;
-      for (const p of [w.p1, w.p2]) box.expandByPoint(w.s.clone().addScaledVector(w.s.clone().sub(p).normalize(), zn * w.r * 1.3));
-    }
-    grupa.position.set((box.min.y + box.max.y) / 2, 0, 0); // po obrocie oś y bryły leży wzdłuż −x
+    for (const q of punktyKadru(b.wymiary ?? [])) box.expandByPoint(q);
+    // środek kadru w środku bryły: po obrocie oś y bryły leży wzdłuż −x, x wzdłuż +y (narzędzia obrotowe: x, z ≈ 0)
+    const c = box.getCenter(new THREE.Vector3());
+    grupa.position.set(c.y, -c.x, -c.z);
     rozmiar = Math.max(box.getSize(new THREE.Vector3()).length(), 20);
     promien = Math.max(bryla.max.x, -bryla.min.x, bryla.max.z, -bryla.min.z); // przekątna: mieszczą się też narzędzia szerokie (tarcza, głowica)
   }
@@ -165,7 +136,7 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
     const d = rozmiar * 1.7;
     const c = new THREE.Vector3(0, 0, 0);
     camera.up.set(0, 1, 0);
-    if (w === "izo") camera.position.set(-d * 0.25, d * 0.45, -d * 0.85);
+    if (w === "izo") { const k = new THREE.Vector3(...(b.izo ?? [-0.25, 0.45, -0.85])).normalize(); camera.position.copy(k.multiplyScalar(d)); }
     if (w === "bok") camera.position.set(0, 0, -d);
     if (w === "gora") { camera.up.set(1, 0, 0); camera.position.set(0, d, 0); }
     if (w === "czolo") {

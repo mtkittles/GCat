@@ -13,7 +13,8 @@ export interface Outline { insert: [number, number][]; holder?: [number, number]
 const EDGE: Record<string, number> = { C: 12.9, D: 15.5, V: 16.6, T: 16.5, W: 8.7, S: 12.7 };
 const rad = (d: number) => (d * Math.PI) / 180;
 
-export function latheOutline(t: Tool): Outline {
+/** `opcje.L` — długość krawędzi płytki noża z płytką (model w artykule z inną wielkością płytki niż symulator). */
+export function latheOutline(t: Tool, opcje: { L?: number } = {}): Outline {
   if (t.kind === "grooving") {
     const w = t.d > 0 ? t.d : 3;
     return {
@@ -53,7 +54,7 @@ export function latheOutline(t: Tool): Outline {
   const cd = r / Math.sin(eps / 2);
   const N: [number, number] = [C[0] - b[0] * cd, C[1] - b[1] * cd];
   // Wytaczak ma mniejszą płytkę (np. DCMT 07) niż nóż zewnętrzny — mieści się w otworze.
-  const L = t.kind === "boring" ? Math.min(7.5, (EDGE[shape] ?? 13) * 0.5) : EDGE[shape] ?? 13;
+  const L = opcje.L ?? (t.kind === "boring" ? Math.min(7.5, (EDGE[shape] ?? 13) * 0.5) : EDGE[shape] ?? 13);
   const tl = r / Math.tan(eps / 2);
   const Tm: [number, number] = [N[0] + em[0] * tl, N[1] + em[1] * tl];
   const Ts: [number, number] = [N[0] + es[0] * tl, N[1] + es[1] * tl];
