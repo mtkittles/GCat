@@ -10,7 +10,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { krawedzie } from "@/components/simulator/obrysy";
 import type { Bryla, Mat, Wymiar } from "./bryly";
 
-export type WidokModelu = "izo" | "bok" | "czolo";
+export type WidokModelu = "izo" | "bok" | "czolo" | "gora";
 export interface KotwicaM { nr: number; x: number; y: number; widoczna: boolean }
 export interface EtykietaM { tekst: string; x: number; y: number; widoczna: boolean }
 export interface ScenaModelu {
@@ -116,11 +116,16 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
         const off = w.q1.clone().sub(w.p1); off.z = 0; if (off.lengthSq() > 1e-9) off.normalize(); else off.set(0, 0, 0);
         etyk.push({ tekst: w.tekst, p: w.q1.clone().add(w.q2).multiplyScalar(0.5).addScaledVector(off, sk * 1.6) });
       } else {
-        const k1 = w.s.clone().sub(w.p1).normalize(), k2 = w.s.clone().sub(w.p2).normalize();
-        seg(w.p1, w.s.clone().addScaledVector(k1, w.r + sk)); seg(w.p2, w.s.clone().addScaledVector(k2, w.r + sk));
-        const a1 = Math.atan2(k1.y, k1.x); let a2 = Math.atan2(k2.y, k2.x); if (a2 < a1) a2 += Math.PI * 2;
+        // ramiona kąta: na zewnątrz — przedłużenia tworzących za wierzchołkiem; wewnątrz — odcinki od wierzchołka do p1, p2
+        const zn = w.wewnatrz ? -1 : 1;
+        const k1 = w.s.clone().sub(w.p1).normalize().multiplyScalar(zn), k2 = w.s.clone().sub(w.p2).normalize().multiplyScalar(zn);
+        if (w.wewnatrz) { seg(w.s, w.p1); seg(w.s, w.p2); }
+        else { seg(w.p1, w.s.clone().addScaledVector(k1, w.r + sk)); seg(w.p2, w.s.clone().addScaledVector(k2, w.r + sk)); }
+        // łuk w płaszczyźnie ramion: e1 = k1, e2 ⟂ e1 w stronę k2
+        const kat = Math.acos(Math.min(1, Math.max(-1, k1.dot(k2))));
+        const e2 = k2.clone().addScaledVector(k1, -k1.dot(k2)).normalize();
         let prev: THREE.Vector3 | null = null;
-        for (let i = 0; i <= 32; i++) { const a = a1 + ((a2 - a1) * i) / 32, q = w.s.clone().add(new THREE.Vector3(Math.cos(a) * w.r, Math.sin(a) * w.r, 0)); if (prev) seg(prev, q); prev = q; }
+        for (let i = 0; i <= 32; i++) { const a = (kat * i) / 32, q = w.s.clone().addScaledVector(k1, Math.cos(a) * w.r).addScaledVector(e2, Math.sin(a) * w.r); if (prev) seg(prev, q); prev = q; }
         const dw = k1.clone().add(k2).normalize();
         etyk.push({ tekst: w.tekst, p: w.s.clone().addScaledVector(dw, w.r + sk * 2.2) });
       }
@@ -142,9 +147,16 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   function dopasuj() {
     const box = new THREE.Box3();
     for (const m of siatki) { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox!); }
+    const bryla = box.clone();
+    // kadr obejmuje też wymiary PMI (włączenie wymiarów nie przesuwa kamery, a etykiety mieszczą się w oknie)
+    for (const w of b.wymiary ?? []) {
+      if (w.typ === "lin") { box.expandByPoint(w.q1); box.expandByPoint(w.q2); continue; }
+      const zn = w.wewnatrz ? -1 : 1;
+      for (const p of [w.p1, w.p2]) box.expandByPoint(w.s.clone().addScaledVector(w.s.clone().sub(p).normalize(), zn * w.r * 1.3));
+    }
     grupa.position.set((box.min.y + box.max.y) / 2, 0, 0); // po obrocie oś y bryły leży wzdłuż −x
     rozmiar = Math.max(box.getSize(new THREE.Vector3()).length(), 20);
-    promien = Math.max(box.max.x, -box.min.x, box.max.z, -box.min.z); // przekątna: mieszczą się też narzędzia szerokie (tarcza, głowica)
+    promien = Math.max(bryla.max.x, -bryla.min.x, bryla.max.z, -bryla.min.z); // przekątna: mieszczą się też narzędzia szerokie (tarcza, głowica)
   }
   let biezacy: WidokModelu = "izo";
   function widok(w: WidokModelu) {
@@ -155,6 +167,7 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
     camera.up.set(0, 1, 0);
     if (w === "izo") camera.position.set(-d * 0.25, d * 0.45, -d * 0.85);
     if (w === "bok") camera.position.set(0, 0, -d);
+    if (w === "gora") { camera.up.set(1, 0, 0); camera.position.set(0, d, 0); }
     if (w === "czolo") {
       // wierzchołek narzędzia leży w +x świata (w kadrze izometrii po lewej): kamera przed czołem, lekko z ukosa
       grupa.updateMatrixWorld();

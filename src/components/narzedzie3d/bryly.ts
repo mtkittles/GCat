@@ -19,7 +19,7 @@ export type Strefa = (p: THREE.Vector3, czesc: number) => boolean;
 */
 export type Wymiar =
   | { typ: "lin"; p1: THREE.Vector3; q1: THREE.Vector3; p2: THREE.Vector3; q2: THREE.Vector3; tekst: string }
-  | { typ: "kat"; s: THREE.Vector3; p1: THREE.Vector3; p2: THREE.Vector3; r: number; tekst: string };
+  | { typ: "kat"; s: THREE.Vector3; p1: THREE.Vector3; p2: THREE.Vector3; r: number; tekst: string; /** łuk między ramionami (od strony p1, p2), nie po drugiej stronie wierzchołka */ wewnatrz?: boolean };
 export interface Bryla {
   czesci: [THREE.BufferGeometry, Mat][]; punkty: Record<number, THREE.Vector3[]>; wysokosc: number;
   /** średnica chwytu — do oprawki w symulatorze */ dChwytu?: number;
@@ -155,8 +155,8 @@ export function wiertlo(p: WiertloP): Bryla {
       7: (q, i) => i === 0 && q.y > hTop && q.y < L && rXZ(q) < (rw + 0.08) * R,
     },
     wymiary: [
-      srednica(R, hTop, -0.9 * R, `⌀${liczba(p.d)}`),
-      katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(p.kat / 2)), 1.6 * R, `φ ${p.kat}°`),
+      srednica(R, hTop, -0.45 * R, `⌀${liczba(p.d)}`),
+      katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(p.kat / 2)), 2.4 * R, `φ ${p.kat}°`),
       wzdluz(0, 0, yC, R, 2.2 * R, "lc"), wzdluz(0, 0, yC + lch, R, 3.4 * R, "L"),
     ],
     punkty: {
@@ -209,7 +209,7 @@ function wiertloKrotkie(d: number, kat: number): Bryla {
   const y0 = lc + 0.5 * d, lch = 2.5 * d;
   return {
     czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: d, punkty: {},
-    wymiary: [srednica(R, hTop, -0.9 * R, `⌀${liczba(d)}`), katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(kat / 2)), 1.5 * R, `φn ${kat}°`)],
+    wymiary: [srednica(R, hTop, -0.45 * R, `⌀${liczba(d)}`), katStozka(new THREE.Vector3(0, 0, 0), R, R / Math.tan(rad(kat / 2)), 2.4 * R, `φn ${kat}°`)],
   };
 }
 
@@ -302,8 +302,8 @@ export function fazowy(p: FazowyP): Bryla {
     czesci: [[g, "ostrze"], [chwyt(y0 - 0.01, lch, R), "korpus"]], wysokosc: y0 + lch, dChwytu: p.d,
     strefy: { 1: (_, i) => i === 1, 2: (q, i) => i === 0 && q.y <= hTop + 1e-6 && rXZ(q) > rt + 0.04 * R, 3: (q, i) => i === 0 && q.y < 0.02 * R + 1e-6 && rXZ(q) <= rt + 0.04 * R },
     wymiary: [
-      srednica(R, hTop, -1.2 * R, `⌀${liczba(p.d)}`),
-      katStozka(new THREE.Vector3(0, sw, 0), R, R / Math.tan(rad(p.kat / 2)), 1.1 * R, `α ${p.kat}°`),
+      srednica(R, hTop, -0.45 * R, `⌀${liczba(p.d)}`),
+      katStozka(new THREE.Vector3(0, sw, 0), R, R / Math.tan(rad(p.kat / 2)), 2.2 * R, `α ${p.kat}°`),
       wzdluz(0, 0, y0 + lch, R, 2.4 * R, "L"),
     ],
     punkty: Object.assign({ 1: naObwodzie(y0 + lch * 0.5, R), 2: naCzole(p.z, 0.15, 0.7, rim, cz) }, rt > 0 ? { 3: [new THREE.Vector3(0, 0, 0)] } : {}) as Record<number, THREE.Vector3[]>,

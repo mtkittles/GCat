@@ -12,12 +12,13 @@ import NumeryCzesci from "./NumeryCzesci";
 import { OPISY } from "./opisy";
 import type { Kotwica, Pomiar, Scena, Widok } from "./scena";
 
-export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa"] as const;
+export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "plytka-iso", "plytka-ksztalt"] as const;
 export type ModelId = (typeof MODELE)[number];
 export const MODEL_LABEL: Record<ModelId, string> = {
   "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem",
   "wiertlo-krete": "Wiertło kręte", nawiertak: "Nawiertak", rozwiertak: "Rozwiertak", gwintownik: "Gwintownik", "frez-do-gwintow": "Frez do gwintów",
   "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i teowy", "glowica-frezowa": "Głowica frezowa",
+  "plytka-iso": "Płytka wymienna (ISO 1832)", "plytka-ksztalt": "Płytka — kształt i naroże",
 };
 
 const WIDOKI: { k: Widok; label: string; opis: string }[] = [

@@ -6,7 +6,7 @@ import { MODELE_CFG } from "@/components/narzedzie3d/modele";
 
 /** lista oznaczeń „* **(n) Nazwa:** opis” z artykułu, z odnośnikami zamienionymi na sam tekst (jak w dymku) */
 function lista(slug: string) {
-  const src = readFileSync(`content/technologia/narzedzia/${slug}.mdx`, "utf8");
+  const src = readFileSync(`content/technologia/${slug.includes("/") ? slug : `narzedzia/${slug}`}.mdx`, "utf8");
   const czysc = (t: string) => t
     .replace(/\\\[\\\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\\\[\\\[([^\]]*)\]\]/g, "$1")
     .replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1")

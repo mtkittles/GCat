@@ -11,7 +11,7 @@ import { MODELE_CFG, type Wartosc } from "./modele";
 import { OPISY } from "./opisy";
 import type { EtykietaM, KotwicaM, ScenaModelu, WidokModelu } from "./scena-model";
 
-const WIDOKI: { k: WidokModelu; label: string }[] = [{ k: "izo", label: "Izometria" }, { k: "bok", label: "Z boku" }, { k: "czolo", label: "Od czoła" }];
+const WIDOKI: { k: WidokModelu; label: string }[] = [{ k: "izo", label: "Izometria" }, { k: "gora", label: "Z góry" }, { k: "bok", label: "Z boku" }, { k: "czolo", label: "Od czoła" }];
 
 export default function ModelNarzedzia({ id, children }: { id: string; children?: ReactNode }) {
   const cfg = MODELE_CFG[id];
@@ -72,7 +72,7 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
       </div>
       <div className="n3d-bar">
         <div className="n3d-grp" role="group" aria-label="Widok">
-          {WIDOKI.map((w) => <button key={w.k} type="button" className="pill-f" aria-pressed={widok === w.k} disabled={stan !== "gotowa"} onClick={() => { setWidok(w.k); scena.current?.widok(w.k); }}>{w.label}</button>)}
+          {WIDOKI.filter((w) => (cfg.widoki ?? ["izo", "bok", "czolo"]).includes(w.k)).map((w) => <button key={w.k} type="button" className="pill-f" aria-pressed={widok === w.k} disabled={stan !== "gotowa"} onClick={() => { setWidok(w.k); scena.current?.widok(w.k); }}>{w.label}</button>)}
         </div>
         <div className="n3d-grp" role="group" aria-label="Pokaż">
           {czesci && <button type="button" className="pill-f" aria-pressed={numery} disabled={stan !== "gotowa"} onClick={() => setNumery(!numery)}>Numery</button>}

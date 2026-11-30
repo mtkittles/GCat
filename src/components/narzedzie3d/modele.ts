@@ -5,6 +5,9 @@
 */
 import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "./bryly";
 import { skok } from "./geometria-frez";
+import { dlugoscBoku, katyNaroza, kodModelu, okragWpisany, plytka, type KsztaltP, type PlytkaP } from "./plytka";
+import { PRZYLOZENIA } from "@/lib/iso1832";
+import type { WidokModelu } from "./scena-model";
 
 export type Wartosc = string | number;
 export interface Parametr { k: string; label: string; opis: string; opcje: { v: Wartosc; label: string; aria?: string }[]; gdy?: (p: Record<string, Wartosc>) => boolean }
@@ -17,6 +20,8 @@ export interface ModelCfg {
   lista?: string;
   info: (p: Record<string, Wartosc>) => [string, string][];
   pomoc?: string;
+  /** przyciski widoku (domyślnie izometria, z boku, od czoła) */
+  widoki?: WidokModelu[];
 }
 
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
@@ -40,6 +45,17 @@ const frezCfg = (czolo: "plaskie" | "kuliste"): ModelCfg => ({
     ...(p.czolo === "naroze" ? [["rε", `${fmt(Math.max(0.5, Math.round(num(p, "d") * 0.1 * 2) / 2))} mm`] as [string, string]] : [])],
   pomoc: "Skok linii śrubowej: π · D / tg β.",
 });
+
+const KSZTALTY_PL: { v: KsztaltP; label: string; aria: string }[] = [
+  { v: "C", label: "C", aria: "Romb 80°" }, { v: "D", label: "D", aria: "Romb 55°" }, { v: "T", label: "T", aria: "Trójkąt" }, { v: "S", label: "S", aria: "Kwadrat" },
+  { v: "V", label: "V", aria: "Romb 35°" }, { v: "W", label: "W", aria: "Trygon 80°" }, { v: "R", label: "R", aria: "Płytka okrągła" },
+];
+const NAROZA_PL = [0.4, 0.8, 1.2].map((v) => ({ v, label: fmt(v), aria: `Promień naroża ${fmt(v)} mm` }));
+const plytkaZ = (p: Record<string, Wartosc>): PlytkaP => ({
+  k: p.k as KsztaltP, re: num(p, "re"), alfa: (p.alfa ?? "N") as PlytkaP["alfa"],
+  typ: ((p.alfa ?? "N") === "N" ? p.typN : p.typP) as PlytkaP["typ"],
+});
+const katNaroza = (k: KsztaltP) => (k === "R" ? "—" : `${katyNaroza(k)[0]}°`);
 
 export const MODELE_CFG: Record<string, ModelCfg> = {
   "frez-trzpieniowy-walcowy": frezCfg("plaskie"),
@@ -132,5 +148,36 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     buduj: (p) => glowica({ d: num(p, "d"), z: num(p, "z"), kr: num(p, "kr") as 45 }),
     lista: "glowica-frezowa",
     info: (p) => [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka (poglądowo)", num(p, "kr") === 45 ? "kwadratowa" : "prostokątna"]],
+  },
+  "plytka-iso": {
+    nazwa: "Płytka wymienna",
+    parametry: [
+      { k: "k", label: "Kształt", opis: "Kształt płytki", opcje: KSZTALTY_PL },
+      { k: "alfa", label: "α", opis: "Kąt przyłożenia", opcje: (["N", "B", "C", "P"] as const).map((v) => ({ v, label: `${v} ${PRZYLOZENIA[v]}°`, aria: `${v}, kąt przyłożenia ${PRZYLOZENIA[v]}°` })) },
+      { k: "typN", label: "Otwór, łamacz", opis: "Mocowanie i łamacz wióra", opcje: [{ v: "N", label: "N", aria: "N, bez otworu i łamacza" }, { v: "A", label: "A", aria: "A, otwór bez łamacza" }, { v: "M", label: "M", aria: "M, otwór, łamacz z jednej strony" }, { v: "G", label: "G", aria: "G, otwór, łamacz z obu stron" }], gdy: (p) => p.alfa === "N" },
+      // płytka pozytywowa ma przyłożenie tylko pod jedną stroną — w modelu bez łamacza dwustronnego (G)
+      { k: "typP", label: "Otwór, łamacz", opis: "Mocowanie i łamacz wióra", opcje: [{ v: "N", label: "N", aria: "N, bez otworu i łamacza" }, { v: "A", label: "A", aria: "A, otwór bez łamacza" }, { v: "M", label: "M", aria: "M, otwór, łamacz z jednej strony" }], gdy: (p) => p.alfa !== "N" },
+      { k: "re", label: "rε", opis: "Promień naroża", opcje: NAROZA_PL, gdy: (p) => p.k !== "R" },
+    ],
+    start: { k: "C", alfa: "N", typN: "G", typP: "M", re: 0.8 },
+    buduj: (p) => plytka(plytkaZ(p)),
+    lista: "plytki-iso/oznaczenie-plytek-tokarskich",
+    widoki: ["izo", "gora", "bok"],
+    info: (p) => {
+      const k = p.k as KsztaltP;
+      return [["Oznaczenie", kodModelu(plytkaZ(p))], ["d · l · s", `${fmt(okragWpisany(k))} · ${fmt(dlugoscBoku(k))} · 4,76 mm`], ["ε · α", `${katNaroza(k)} · ${PRZYLOZENIA[String(p.alfa)]}°`]];
+    },
+    pomoc: "Łamacz wióra w modelu jest poglądowy — kształt rowka zależy od producenta.",
+  },
+  "plytka-ksztalt": {
+    nazwa: "Płytka wymienna — kształt i naroże",
+    parametry: [
+      { k: "k", label: "Kształt", opis: "Kształt płytki", opcje: KSZTALTY_PL },
+      { k: "re", label: "rε", opis: "Promień naroża", opcje: NAROZA_PL, gdy: (p) => p.k !== "R" },
+    ],
+    start: { k: "C", re: 0.8, alfa: "N", typN: "G", typP: "M" },
+    buduj: (p) => plytka(plytkaZ(p)),
+    widoki: ["izo", "gora", "bok"],
+    info: (p) => { const k = p.k as KsztaltP; return [["Oznaczenie", kodModelu(plytkaZ(p))], ["Kąt naroża ε", katNaroza(k)], ["d · l", `${fmt(okragWpisany(k))} · ${fmt(dlugoscBoku(k))} mm`]]; },
   },
 };
