@@ -61,7 +61,7 @@ export const komponenty = {
   DekoderISO: block({ label: "Dekoder ISO 1832 (oznaczenie płytki)", schema: { kod: fields.text({ label: "Oznaczenie, np. CNMG 120408" }) } }),
   Narzedzie3D: block({
     label: "Model 3D narzędzia",
-    schema: { id: fields.select({ label: "Model", options: [{ label: "nóż tokarski zewnętrzny", value: "noz-tokarski-zewnetrzny" }], defaultValue: "noz-tokarski-zewnetrzny" }), caption: fields.text({ label: "Podpis" }) },
+    schema: { id: fields.select({ label: "Model", options: [{ label: "nóż tokarski zewnętrzny", value: "noz-tokarski-zewnetrzny" }, { label: "frez trzpieniowy walcowy", value: "frez-trzpieniowy-walcowy" }, { label: "frez kulisty i z narożem", value: "frez-kulisty" }], defaultValue: "noz-tokarski-zewnetrzny" }), caption: fields.text({ label: "Podpis" }) },
   }),
   WzorSuwaki: block({
     label: "Wzór z suwakami (wynik na żywo)",

@@ -20,7 +20,9 @@ import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { krawedzie } from "./obrysy";
-import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, type MaterialPolf } from "./wyglad3d";
+import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, type MaterialPolf } from "./wyglad3d";
+import { frezGeometria, oprawkaER } from "@/components/narzedzie3d/geometria-frez";
+import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
 interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
@@ -202,7 +204,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       toolGeo = new THREE.CylinderGeometry(toolD / 2 || 3, toolD / 2 || 3, toolLen, 20);
       toolGeo.translate(0, toolLen / 2, 0);
     }
-    const toolMesh = new THREE.Mesh(toolGeo, new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }));
+    // materiały narzędzia: 0 — ostrze (węglik, stal szybkotnąca), 1 — oprawka, 2 — płytka wymienna (ciemny węglik)
+    const toolMesh = new THREE.Mesh(toolGeo, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }), new THREE.MeshStandardMaterial({ ...WYGLAD_OPRAWKA }), new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA })]);
     obrysuj(toolMesh, obrysMat, parametryJakosci(jakosc).katObrysu + 10);
     if (mode === "mill") {
       toolMesh.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
@@ -914,6 +917,32 @@ function safe(v: number, fallback: number, min = 0.01, max = 1e4) {
 
 /** Bryły narzędzi odwzorowujące rzeczywistą geometrię. */
 function buildToolGeometry(tool: Tool, toolD: number, defLen: number, mode: SimMode): THREE.BufferGeometry {
+  const g = buildToolGeometryRaw(tool, toolD, defLen, mode);
+  // każda bryła ma grupy materiałów (0 — ostrze, 1 — oprawka, 2 — płytka): siatka narzędzia ma tablicę materiałów
+  if (!g.groups.length) g.addGroup(0, g.index ? g.index.count : g.getAttribute("position").count, 0);
+  return g;
+}
+
+/** Bryły z przypisanym materiałem → jedna siatka nieindeksowana z grupami (normalne zachowane). */
+function zGrupami(czesci: [THREE.BufferGeometry, number][]): THREE.BufferGeometry {
+  const ng = czesci.map(([g, m]) => { const n = g.index ? g.toNonIndexed() : g; if (!n.getAttribute("normal")) n.computeVertexNormals(); return [n, m] as const; });
+  let cnt = 0; for (const [g] of ng) cnt += g.getAttribute("position").count;
+  const pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3);
+  const out = new THREE.BufferGeometry();
+  let o = 0;
+  for (const [g, m] of ng) {
+    const c = g.getAttribute("position").count;
+    pos.set(g.getAttribute("position").array as Float32Array, o * 3);
+    nor.set(g.getAttribute("normal").array as Float32Array, o * 3);
+    out.addGroup(o, c, m);
+    o += c;
+  }
+  out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  return out;
+}
+
+function buildToolGeometryRaw(tool: Tool, toolD: number, defLen: number, mode: SimMode): THREE.BufferGeometry {
   if (mode === "lathe") return latheToolGeo(tool);
   const r = Math.max(0.15, safe(toolD, 10) / 2);
   const cut = Math.max(2, safe(tool.len, 30, 1, 400));
@@ -939,25 +968,19 @@ function buildToolGeometry(tool: Tool, toolD: number, defLen: number, mode: SimM
     return g;
   };
 
+  // frezy trzpieniowe (S2): bryła z rowkami wiórowymi wspólna z modelem w artykule, w oprawce ER (poglądowej)
+  if (k === "endmill" || k === "ballnose" || k === "bullnose") {
+    const fr = frezGeometria({
+      d: r * 2, z: Math.max(1, Math.min(8, Math.round(safe(tool.flutes, 3, 1, 8)))), beta: 30,
+      czolo: k === "ballnose" ? "kuliste" : k === "bullnose" ? "naroze" : "plaskie",
+      re: safe(tool.corner, 1, 0.01, 50), lc: cut, szyjka: 0, chwyt: Math.max(8, r * 1.6),
+    });
+    const op = oprawkaER(r * 2);
+    op.geometria.translate(0, fr.wysokosc, 0);
+    return zGrupami([[fr.geometria, 0], [op.geometria, 1]]);
+  }
+
   switch (k) {
-    case "ballnose": {
-      const ball = new THREE.SphereGeometry(r, 28, 18, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-      ball.translate(0, r, 0);
-      let g: THREE.BufferGeometry = mergeGeo(ball, shank(r, r, cut - r));
-      g = helix(g, r, cut, tool.flutes, r * 0.09);
-      return mergeGeo(g, shank(r * 0.98, cut));
-    }
-    case "bullnose": {
-      const cr = Math.min(r * 0.95, Math.max(0.05, safe(tool.corner, 1, 0.01, 50)));
-      // torus naroża + walec wewnętrzny + płaszcz
-      const torus = new THREE.TorusGeometry(r - cr, cr, 12, 28, Math.PI * 2);
-      torus.rotateX(Math.PI / 2); torus.translate(0, cr, 0);
-      const inner = new THREE.CylinderGeometry(r - cr, r - cr, cr, 24); inner.translate(0, cr / 2, 0);
-      let g: THREE.BufferGeometry = mergeGeo(torus, inner);
-      g = mergeGeo(g, shank(r, cr, cut - cr));
-      g = helix(g, r, cut, tool.flutes, r * 0.08);
-      return mergeGeo(g, shank(r * 0.98, cut));
-    }
     case "chamfer": {
       const ang = safe(tool.angle, 90, 10, 179) * Math.PI / 180;
       const tipR = r * 0.15;
@@ -1064,12 +1087,35 @@ function latheToolGeo(tool: Tool): THREE.BufferGeometry {
     g.translate(0, 0, -depth / 2);
     return g;
   };
+  if (tool.kind === "turning" && o.holder) {
+    // S2: nóż zewnętrzny jak model z artykułu — płytka z otworem (powierzchnia natarcia w z = 0), podkładka, dźwignia w otworze,
+    // łeb oprawki pod gniazdem i trzonek 25 mm w głąb (pod osią, poza przedmiotem). Wymiary poza płytką poglądowe.
+    const s = 4.76, t = 3.2;
+    const naroza = o.insert.length > 6 ? o.insert.slice(-3) : o.insert;
+    const ctr: [number, number] = [0, 0];
+    for (const p of [o.insert[4] ?? o.insert[0], ...naroza]) { ctr[0] += p[0] / (naroza.length + 1); ctr[1] += p[1] / (naroza.length + 1); }
+    const otw = 2.4;
+    const bryla = (pts: [number, number][], z0: number, z1: number, hole?: number) => {
+      const sh = new THREE.Shape(pts.map(([zz, xx]) => new THREE.Vector2(zz, xx)));
+      if (hole) { const h = new THREE.Path(); h.absarc(ctr[0], ctr[1], hole, 0, Math.PI * 2, true); sh.holes.push(h); }
+      const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false, curveSegments: 20 });
+      g.translate(0, 0, z0);
+      return g;
+    };
+    const plytka = bryla(o.insert, -s, 0, otw);
+    const podkl = bryla(odsun(o.insert, -0.6), -s - t, -s, otw * 0.8);
+    const pin = new THREE.CylinderGeometry(otw * 0.72, otw * 0.72, s + t - 0.6, 20); pin.rotateX(Math.PI / 2); pin.translate(ctr[0], ctr[1], -(s + t) / 2 - 0.3);
+    const [h0, h1, h2, h3] = o.holder;
+    const leb = bryla(otoczka([...odsun(o.insert, -1), h0, h1]), -25, -s - t - 0.4);
+    const trzonek = bryla([h0, h1, h2, h3], -25, 0);
+    return zGrupami([[plytka, 2], [podkl, 1], [pin, 0], [leb, 1], [trzonek, 1]]);
+  }
   // Płytka na przedzie, oprawka (trzonek albo wytaczak) cofnięta za płytkę — nie zasłania jej kształtu.
   const ins = extrude(o.insert, 4.8);
   if (!o.holder) return ins;
   const hold = extrude(o.holder, 7);
   hold.translate(0, 0, -6);
-  return mergeGeo(ins, hold);
+  return zGrupami([[ins, 2], [hold, 1]]);
 }
 
 /** Obrót stołu (macierz w osiach maszyny) jako kwaternion sceny: świat = T·R·Tᵀ, T: (x, y, z) → (x, z, −y). */
