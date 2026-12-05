@@ -328,7 +328,7 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
 .rp-dro dd { margin: 0; font: 600 var(--fs-num)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.02em; }
 
 /* nagłówek sekcji */
-.pz { display: grid; gap: 1rem; }
+.pz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .pz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
 .pz-title { margin: 0; font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.025em; }
 
@@ -405,11 +405,11 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
    ========================================================================== */
 /* UI-6: szkielet podstrony — tytuł Sora 600 jak sekcje strony głównej, liczba szarym tekstem przy tytule,
    opis wyciszony; bez napisów wersalikami nad tytułem (docs/standard-ui.md). */
-.ph { display: grid; gap: .55rem; padding-bottom: .25rem; }
+.ph { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; padding-bottom: .25rem; }
 .ph.has-aside { gap: 1rem; }
 @media (min-width: 900px) { .ph.has-aside { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 2rem; } }
 .ph.has-icon { grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-items: start; }
-.ph-main { display: grid; gap: .55rem; min-width: 0; }
+.ph-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; min-width: 0; }
 .ph-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-top: .1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
 .ph-ico svg { width: 22px; height: 22px; stroke-width: 1.6; }
 .ph-k { font: 500 var(--fs-aux)/1.3 var(--font-sans); color: var(--muted); }
@@ -552,7 +552,7 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
 /* ==========================================================================
    9. Nauka: plan ścieżki, nagłówek lekcji, spis na telefonie, bloki G-kodu, Code Peek
    ========================================================================== */
-.tl { display: grid; gap: 1rem; }
+.tl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .tl-head {
   display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: .85rem 1rem;
   border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface);
@@ -568,10 +568,10 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
 .tl-go svg { width: 16px; height: 16px; }
 .tl-done { display: inline-flex; align-items: center; gap: .5rem; font: 500 var(--fs-small)/1 var(--font-sans); color: var(--green-ink); }
 .tl-profile { margin: 0; font-size: var(--fs-aux); line-height: 1.5; color: var(--muted); }
-.tl-body { display: grid; gap: 1.25rem; }
+.tl-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 @media (min-width: 1100px) { .tl-body { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 2rem; } .tl-side { position: sticky; top: 4.5rem; } }
-.tl-mods { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
-.tl-mod { display: grid; gap: .45rem; }
+.tl-mods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.tl-mod { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
 .tl-mod-h { display: flex; align-items: center; gap: .65rem; padding: 0 .15rem; }
 .tl-mod-h h2 { margin: 0; font-size: var(--fs-text); font-weight: 650; letter-spacing: -.015em; }
 .tl-mid { min-width: 2.1rem; padding: .28rem .4rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); text-align: center; font: 600 var(--fs-label)/1 var(--font-mono); color: var(--ink-2); }
@@ -607,7 +607,7 @@ a.tl-row:hover { background: var(--surface-2); color: var(--ink); }
   .tl-head .tsc { width: 100%; }
   .tl-head .tsc-btn { flex: 1; }
 }
-.tl-side { display: grid; gap: .8rem; align-content: start; }
+.tl-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; align-content: start; }
 .tl-card { display: grid; gap: .55rem; padding: .95rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
 .tl-card p { margin: 0; }
 .tl-card p:not(.cp-k) { font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
@@ -1778,3 +1778,7 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 [data-theme="light"] :is(.showcase-ctrl, .fs-transport) .knob-tick:not(.is-lit) { stroke: var(--line-strong); }
 [data-theme="light"] :is(.showcase-ctrl, .fs-transport) .knob-val { color: var(--ink); }
 [data-theme="light"] :is(.showcase-ctrl, .fs-transport) .knob-tick.is-100.is-lit { stroke: var(--ink); }
+
+/* Pakiet C (audyt 12.2026): główna siatka podstrony z jedną kolumną ma szerokość okna, nie min-content treści.
+   Kolumna auto po zwężeniu okna zostawała przy szerokości z dużego ekranu (/nauka: 695 px przy 390). */
+.page-vt > .grid:not([class*="grid-cols"]) { grid-template-columns: minmax(0, 1fr); }
