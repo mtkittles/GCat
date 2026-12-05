@@ -17,7 +17,8 @@ export default function PrivacyPage() {
 
       <article className="article grid gap-4">
         <p>Ten dokument wyjaśnia, jakie dane osobowe przetwarza serwis GCat, po co, na jakiej podstawie i jakie prawa Ci przysługują zgodnie z RODO (rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679).</p>
-        <p><strong>Bez konta nie zbieramy żadnych danych osobowych.</strong> Lekcje, karty kodów, symulator, zadania i kalkulatory działają bez logowania, a Twój postęp zostaje wtedy tylko w Twojej przeglądarce.</p>
+        <p><strong>Bez konta nie zbieramy żadnych danych osobowych</strong>, chyba że sam wyślesz uwagę przez formularz „Zgłoś uwagę”. Lekcje, karty kodów, symulator, zadania i kalkulatory działają bez logowania, a Twój postęp zostaje wtedy tylko w Twojej przeglądarce.</p>
+        <p>Formularz „Zgłoś uwagę” zapisuje opis, który wpiszesz, adres strony, oznaczenie elementu (np. rysunku), wersję strony i — tylko jeśli go podasz — adres e‑mail, żebyśmy mogli odpowiedzieć. Zgłoszenia trafiają do bazy Supabase i służą wyłącznie do poprawiania serwisu.</p>
 
         <h2>1. Administrator danych</h2>
         <p>Administratorem danych osobowych jest: {LEGAL.admin}. We wszystkich sprawach dotyczących danych możesz pisać na podany adres.</p>
@@ -56,6 +57,7 @@ export default function PrivacyPage() {
         <h2>5. Jak długo przechowujemy dane</h2>
         <ul>
           <li><strong>Dane konta</strong> (e‑mail, nazwa, postęp, wyniki, programy) — do czasu usunięcia konta. Konto usuniesz sam na stronie <Link href="/konto">Konto</Link> przyciskiem „Usuń konto”; dane znikają z bazy od razu.</li>
+          <li><strong>Zgłoszenia uwag</strong> — do czasu rozpatrzenia zgłoszenia, nie dłużej niż 12 miesięcy.</li>
           <li><strong>Dzienniki techniczne</strong> — przez krótki okres określony przez dostawców (Supabase, Vercel), potrzebny do działania i bezpieczeństwa serwisu.</li>
           <li><strong>Korespondencja</strong> — przez czas potrzebny do załatwienia sprawy, a potem do upływu okresu przedawnienia ewentualnych roszczeń.</li>
         </ul>

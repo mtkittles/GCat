@@ -1821,3 +1821,49 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
    (2560 px: odstęp tekst–panel z 682 px do ok. 48 px). Symulator bez limitu: nadwyżka idzie na rysunek. */
 .ls-layout, .article-layout.cc { max-width: 1600px; }
 /* Strona główna na dużym ekranie: patrz .h3-row w pulpit.css (pakiet F) */
+
+/* ==========================================================================
+   GCat Labs (pakiet I): lista doświadczeń i doświadczenie R10
+   ========================================================================== */
+.labs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: .9rem; }
+.labs-card > a, .labs-card > div { display: grid; gap: .35rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
+.labs-card > a:hover { border-color: var(--accent); }
+.labs-card b { font: 600 var(--fs-text)/1.3 var(--font-sans); }
+.labs-card span { font-size: var(--fs-aux); color: var(--muted); }
+.labs-card em { justify-self: start; font: 500 var(--fs-label)/1 var(--font-mono); font-style: normal; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .5rem; }
+.labs-card.is-soon > div { opacity: .75; }
+
+.lab { --pv-g1: #22C55E; --pv-g2: #38BDF8; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; max-width: 960px; }
+[data-theme="light"] .lab { --pv-g1: #15803D; --pv-g2: #0369A1; }
+.lab-ctl { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.lab-fig { margin: 0; display: grid; gap: .6rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper, var(--card)); }
+.lab-fig svg { width: 100%; height: auto; max-height: 460px; }
+.lab-part { fill: color-mix(in srgb, var(--ink) 7%, transparent); stroke: var(--ink-2); stroke-width: .45; stroke-dasharray: 2 1.4; }
+.lab-g01, .lab-g02 { fill: none; stroke-width: .8; stroke-linecap: round; }
+.lab-g01 { stroke: var(--pv-g1); } .lab-g02 { stroke: var(--pv-g2); }
+.lab-dot { fill: var(--muted); }
+.lab-dim { stroke: var(--ink-2); stroke-width: .3; } .lab-dim.is-path { stroke: var(--pv-g2); }
+.lab-tool { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: .5; }
+.lab-tool-c { fill: var(--accent); }
+.lab-t { font-family: var(--font-mono); font-weight: 600; fill: var(--ink); }
+.lab-t.is-path { fill: var(--pv-g2); } .lab-t.is-tool { fill: var(--accent); } .lab-t.is-muted { fill: var(--muted); font-weight: 500; }
+.lab-fig figcaption { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: var(--fs-aux); color: var(--muted); }
+.lab-fig figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
+.lab-k { display: inline-block; width: 16px; flex: none; }
+.lab-k.is-part { border-top: 1.5px dashed var(--ink-2); }
+.lab-k.is-path { height: 2px; background: linear-gradient(90deg, var(--pv-g1) 50%, var(--pv-g2) 50%); }
+.lab-k.is-tool { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.lab-h { margin: 0; font: 600 var(--fs-h3)/1.35 var(--font-sans); color: var(--ink); }
+.lab-q, .lab-code { display: grid; gap: .75rem; }
+.lab-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lab-opt { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); font: 600 var(--fs-text)/1 var(--font-mono); color: var(--ink); cursor: pointer; }
+.lab-opt:hover { border-color: var(--ink-2); }
+.lab-opt svg { width: 16px; height: 16px; }
+.lab-opt.is-ok { border-color: var(--green); color: var(--green-ink, var(--green)); }
+.lab-opt.is-bad { border-color: var(--red-ink); color: var(--red-ink); }
+.lab-fb { margin: 0; padding: .7rem .9rem; border-left: 3px solid var(--line); background: var(--card); font-size: var(--fs-aux); color: var(--ink-2); max-width: 70ch; }
+.lab-fb.is-ok { border-left-color: var(--green); } .lab-fb.is-bad { border-left-color: var(--red-ink); }
+.lab-fb b { color: var(--ink); }
+.lab-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.lab-p { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); max-width: 70ch; }
+.lab-code .btn svg { width: 16px; height: 16px; }
