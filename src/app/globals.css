@@ -3580,3 +3580,29 @@ body { --keyboard-zindex: 1300; --suggestion-zindex: 1310; }
 .uw-note { margin: 0; font-size: var(--fs-small); color: var(--muted); }
 .uw-err { margin: 0; font-size: var(--fs-aux); color: var(--red-ink); }
 .uw-act { display: flex; justify-content: flex-end; gap: .6rem; }
+
+/* /edytor/uwagi — przegląd zgłoszeń */
+.uwp { display: grid; gap: 1rem; min-width: 0; }
+.uwp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.uwp-tab { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: 0 .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink-2); font: 500 var(--fs-aux)/1 var(--font-sans); cursor: pointer; }
+.uwp-tab span { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); }
+.uwp-tab[aria-selected="true"] { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+.uwp-odswiez { margin-left: auto; }
+.uwp-err { margin: 0; padding: .7rem .9rem; border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); border-radius: var(--radius-sm); color: var(--ink); font-size: var(--fs-aux); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.uwp-pusto { margin: 0; color: var(--muted); font-size: var(--fs-aux); }
+.uwp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.uwp-item { display: grid; gap: .6rem; min-width: 0; padding: .9rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); }
+.uwp-item[data-status="w toku"] { border-left-color: var(--amber); }
+.uwp-item[data-status="zamkniete"] { border-left-color: var(--line-strong); opacity: .75; }
+.uwp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--fs-small); color: var(--muted); }
+.uwp-id { margin-left: auto; font-family: var(--font-mono); }
+.uwp-opis { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); font-size: var(--fs-text); }
+.uwp-ctx { margin: 0; display: grid; gap: .2rem; font-size: var(--fs-aux); }
+.uwp-ctx div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
+.uwp-ctx dt { color: var(--muted); }
+.uwp-ctx dd { margin: 0; overflow-wrap: anywhere; color: var(--ink-2); }
+.uwp-ctx code { font-family: var(--font-mono); font-size: var(--fs-code); }
+.uwp-st { display: flex; flex-wrap: wrap; gap: .35rem; }
+.uwp-st button { min-height: 36px; padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: transparent; color: var(--ink-2); font: 500 var(--fs-aux)/1 var(--font-sans); cursor: pointer; }
+.uwp-st button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.uwp-st button:disabled { opacity: .6; cursor: wait; }

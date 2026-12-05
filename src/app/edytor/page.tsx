@@ -46,6 +46,7 @@ export default function EdytorIndex() {
       <section className="grid gap-2">
         <h2 className="card-h">Inne treści</h2>
         <div className="ed-index-grid">
+          <Link href="/edytor/uwagi"><code>Uwagi czytelników</code><span>Zgłoszenia z formularza i ich status</span></Link>
           <Link href="/rysownik"><code>Rysownik</code><span>Rysunki w stylu strony</span></Link>
           <a href={panelUrl()}><code>Panel Keystatic</code><span>Zapasowo: dotychczasowy panel treści</span></a>
         </div>
