@@ -5,8 +5,13 @@ import type { LibProgram } from "@/lib/programLibrary";
 import { TOOL_LABEL } from "@/components/simulator/setup";
 import { pl } from "@/lib/plural";
 import PageHead from "@/components/ui/PageHead";
+import { meta } from "@/lib/seo";
 
-export const metadata = { title: "Gotowe programy CNC — frezowanie i toczenie — GCat" };
+export const metadata = meta({
+  tytul: "Gotowe programy CNC — frezowanie i toczenie — GCat",
+  opis: "Gotowe programy do symulatora: frezowanie i toczenie, zapis Fanuc i Sinumerik — od płytki z kieszeniami po wałek z gwintem i programy z CAM.",
+  sciezka: "/programy",
+});
 
 /* Profil zapisu — jak na karcie programu (/programy/[slug]). */
 function profile(p: LibProgram) {

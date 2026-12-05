@@ -3,11 +3,13 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { LEGAL } from "@/lib/legal";
 import PageHead from "@/components/ui/PageHead";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Polityka prywatności — GCat",
-  description: "Jakie dane przetwarza GCat, w jakim celu, komu je powierzamy i jakie masz prawa (RODO).",
-};
+export const metadata: Metadata = meta({
+  tytul: "Polityka prywatności — GCat",
+  opis: "Jakie dane przetwarza GCat, w jakim celu, komu je powierzamy i jakie masz prawa (RODO).",
+  sciezka: "/polityka-prywatnosci",
+});
 
 export default function PrivacyPage() {
   return (

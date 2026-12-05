@@ -3,10 +3,12 @@ import { gcodes } from "@/lib/gcodes";
 import { pl } from "@/lib/plural";
 import PageHead from "@/components/ui/PageHead";
 
-export const metadata = {
-  title: "Lista kodów G i M — GCat",
-  description: "Karty kodów G i M frezarki i tokarki: składnia Fanuc i Sinumerik, przykład programu, typowe błędy i różnice sterowań — po polsku.",
-};
+import { meta } from "@/lib/seo";
+export const metadata = meta({
+  tytul: "Lista kodów G i M — GCat",
+  opis: "Karty kodów G i M frezarki i tokarki: składnia Fanuc i Sinumerik, przykład programu, typowe błędy i różnice sterowań — po polsku.",
+  sciezka: "/kody",
+});
 
 export default function KodyPage() {
   return (

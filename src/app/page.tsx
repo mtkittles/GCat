@@ -12,6 +12,13 @@ import { gcodes } from "@/lib/gcodes";
 import { PROGRAMS } from "@/content/programy";
 import { sources } from "@/content/nauka/sources";
 import { pl, plural } from "@/lib/plural";
+import { meta } from "@/lib/seo";
+
+export const metadata = meta({
+  tytul: "GCat — nauka G-kodu po polsku",
+  opis: "Piszesz program z rysunku i od razu widzisz tor narzędzia w 2D i 3D. Lekcje frezowania i toczenia, karty kodów G i M, zadania i kalkulator.",
+  sciezka: "/",
+});
 
 /*
   Strona startowa (V3.1, „w duchu Framera”, czerń): krótki nagłówek z mottem, okno programu z trzema detalami,

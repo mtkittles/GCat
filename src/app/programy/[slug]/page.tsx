@@ -7,12 +7,13 @@ import { PROGRAMS, programBySlug } from "@/content/programy";
 import { parseProgram } from "@/lib/parser";
 import { TOOL_LABEL } from "@/components/simulator/setup";
 import Shared, { vtName } from "@/components/ui/Shared";
+import { meta, tytul } from "@/lib/seo";
 
 export function generateStaticParams() { return PROGRAMS.map((p) => ({ slug: p.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = programBySlug((await params).slug);
-  return { title: p ? `${p.title} — gotowy program — GCat` : "Program — GCat" };
+  return p ? meta({ tytul: tytul(p.title, "gotowy program", "GCat"), opis: p.summary, sciezka: `/programy/${p.slug}` }) : { title: "Program — GCat" };
 }
 
 /* Profil zapisu programu — jak nad lekcjami; osie obrotowe zależą od kinematyki maszyny. */

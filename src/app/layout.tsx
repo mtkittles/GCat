@@ -42,7 +42,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "GCat", statusBarStyle: "black" },
   // iOS zamienia ciągi cyfr na linki tel: przed hydratacją — niezgodność drzewa i przebudowa <html> przez Reacta.
   formatDetection: { telephone: false, date: false, address: false, email: false },
-  openGraph: { title: "GCat — nauka G-kodu po polsku", description: "Ucz się. Programuj. Skrawaj. Lekcje, symulator 2D/3D, walidator, kalkulator.", siteName: "GCat" },
+  // Strony nadpisują openGraph w całości (meta() w src/lib/seo.ts); tu zostaje zapas dla stron roboczych.
+  openGraph: { title: "GCat — nauka G-kodu po polsku", description: "Ucz się. Programuj. Skrawaj. Lekcje, symulator 2D/3D, walidator, kalkulator.", siteName: "GCat", locale: "pl_PL", type: "website" },
 };
 
 export const viewport: Viewport = {

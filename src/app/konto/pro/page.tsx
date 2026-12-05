@@ -4,7 +4,8 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { FEATURES, type Feature } from "@/lib/entitlements";
 import PageHead from "@/components/ui/PageHead";
 
-export const metadata: Metadata = { title: "GCat Pro — GCat", description: "Co daje plan Pro w GCat: certyfikaty, symulator 4 i 5 osi, eksporty, fiszki." };
+import { meta } from "@/lib/seo";
+export const metadata: Metadata = meta({ tytul: "GCat Pro — GCat", opis: "Co daje plan Pro w GCat: certyfikaty, symulator 4 i 5 osi, eksporty, fiszki.", sciezka: "/konto/pro" });
 
 export default function ProPage() {
   const keys = (Object.keys(FEATURES) as Feature[]).filter((k) => !FEATURES[k].hidden);

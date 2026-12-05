@@ -4,8 +4,9 @@ import { START7 } from "@/content/nauka/start7";
 import { flat, lessonHref } from "@/lib/course";
 import StartPlan from "./StartPlan";
 import { pl } from "@/lib/plural";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "7 dni do pierwszego programu — GCat", description: "Plan dzienny z lekcji frezowania: od osi maszyny do korekcji długości i pierwszych otworów cyklem G81." };
+export const metadata: Metadata = meta({ tytul: "7 dni do pierwszego programu — GCat", opis: "Plan dzienny z lekcji frezowania: od osi maszyny do korekcji długości i pierwszych otworów cyklem G81.", sciezka: "/nauka/start" });
 
 export default function StartPage() {
   const all = flat("frezowanie");

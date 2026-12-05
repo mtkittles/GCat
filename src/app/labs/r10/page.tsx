@@ -2,10 +2,12 @@ import PageHead from "@/components/ui/PageHead";
 import SourceList from "@/components/lesson/SourceList";
 import R10Lab from "@/components/labs/R10Lab";
 
-export const metadata = {
-  title: "Labs R10: obrys detalu a tor środka freza — GCat",
-  description: "Naroże R10 i frez Ø6 albo Ø10: zobacz, czym różni się obrys detalu od toru środka narzędzia i jaki promień łuku wpisać bez korekcji G40.",
-};
+import { meta } from "@/lib/seo";
+export const metadata = meta({
+  tytul: "Labs R10: obrys detalu a tor środka freza — GCat",
+  opis: "Naroże R10 i frez Ø6 albo Ø10: zobacz, czym różni się obrys detalu od toru środka narzędzia i jaki promień łuku wpisać bez korekcji G40.",
+  sciezka: "/labs/r10",
+});
 
 export default function Page() {
   return (
