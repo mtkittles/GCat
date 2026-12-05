@@ -1,20 +1,27 @@
-/* Program pokazowy strony głównej: płytka mocująca 80 × 50, dwa narzędzia, cztery operacje. */
+/*
+  Program pokazowy strony głównej: płytka mocująca 80 × 50 z narożami R10, dwa narzędzia, cztery operacje.
+  Kontur bez kompensacji (G40): współrzędne to tor środka freza Ø10, odsunięty od krawędzi detalu o 5 mm —
+  proste w X−5 / X85 / Y−5 / Y55, naroża R10 + 5 = R15. Ten sam tor i kierunek (G02, współbieżnie) co w lekcji F3.3.
+  Półfabrykat w oknie strony głównej: 90 × 60 (naddatek 5 mm na stronę, heroData.ts).
+*/
 export const HOME_DEMO = `(PLYTKA MOCUJACA 80 x 50)
-G21 G90 G17 G54 G40 G80
+(DETAL 80 x 50 R10, ZERO W LEWYM DOLNYM NAROZU DETALU)
+G21 G90 G94 G17 G54 G40 G80
 T01 M06 (FREZ FI10)
 G00 G43 H01 Z50.
 S2400 M03
-(KONTUR ZEWNETRZNY Z ZAOKRAGLENIAMI R10)
-G00 X10 Y0 Z5
+(KONTUR 80 x 50 R10 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM)
+G00 X-20 Y10 Z5
 G01 Z-3 F120
-G01 X70 F400
-G03 X80 Y10 R10
+G01 X-5 F400
 G01 Y40
-G03 X70 Y50 R10
-G01 X10
-G03 X0 Y40 R10
+G02 X10 Y55 R15
+G01 X70
+G02 X85 Y40 R15
 G01 Y10
-G03 X10 Y0 R10
+G02 X70 Y-5 R15
+G01 X10
+G02 X-5 Y10 R15
 G00 Z5
 (KIESZEN OKRAGLA FI30 W SRODKU - DWA PRZEJSCIA WOKOL X40 Y25)
 G00 X40 Y25
@@ -58,22 +65,24 @@ export const HOME_DEMO_OPS = ["(KONTUR", "(KIESZEN", "(DWA ROWKI", "(CZTERY OTWO
   Tylko do pokazu: symulator czyta zapis ISO (Fanuc), więc „Otwórz w symulatorze” wysyła HOME_DEMO.
 */
 export const HOME_DEMO_SINUMERIK = `; PLYTKA MOCUJACA 80 x 50
-G17 G90 G54 G40 G71
+; DETAL 80 x 50 R10, ZERO W LEWYM DOLNYM NAROZU DETALU
+G17 G90 G94 G54 G40 G71
 T1 D1 ; FREZ FI10
 M6
 G0 Z50
 S2400 M3
-; KONTUR ZEWNETRZNY Z ZAOKRAGLENIAMI R10
-G0 X10 Y0 Z5
+; KONTUR 80 x 50 R10 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM
+G0 X-20 Y10 Z5
 G1 Z-3 F120
-G1 X70 F400
-G3 X80 Y10 CR=10
+G1 X-5 F400
 G1 Y40
-G3 X70 Y50 CR=10
-G1 X10
-G3 X0 Y40 CR=10
+G2 X10 Y55 CR=15
+G1 X70
+G2 X85 Y40 CR=15
 G1 Y10
-G3 X10 Y0 CR=10
+G2 X70 Y-5 CR=15
+G1 X10
+G2 X-5 Y10 CR=15
 G0 Z5
 ; KIESZEN OKRAGLA FI30 W SRODKU - DWA PRZEJSCIA WOKOL X40 Y25
 G0 X40 Y25
