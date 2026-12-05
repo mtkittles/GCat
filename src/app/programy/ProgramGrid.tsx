@@ -36,10 +36,10 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
   return (
     <>
       {groups.map((g) => (
-        <section key={g.key} id={g.key} className="grid gap-5">
+        <section key={g.key} id={g.key} className="grid grid-cols-[minmax(0,1fr)] gap-5">
           <h2 className="pg-h">{g.title} <span className="pg-count">{g.count}</span></h2>
           {g.cats.map((c) => (
-            <div key={c.id} id={c.id} className="grid gap-3 pgx-cat">
+            <div key={c.id} id={c.id} className="grid grid-cols-[minmax(0,1fr)] gap-3 pgx-cat">
               <h3 className="kc-h">{c.c} <small>{c.items.length}</small></h3>
               <ul className="pgx-grid">
                 {c.items.map((p) => (

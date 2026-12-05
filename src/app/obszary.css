@@ -237,7 +237,7 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
   transition: flex-grow .55s cubic-bezier(.2, .9, .2, 1), border-color .2s;
 }
 .ob-ttl { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; }
-.ob-tt { display: grid; gap: .3rem; min-width: 0; }
+.ob-tt { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; min-width: 0; }
 .ob-ttl h3 { margin: 0; font: 600 var(--fs-h2)/1.15 var(--font-display); letter-spacing: -.02em; }
 .ob-sel { all: unset; cursor: pointer; }
 .ob-sel::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }

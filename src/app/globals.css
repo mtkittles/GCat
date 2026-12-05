@@ -338,7 +338,7 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .setup > summary { padding: .65rem .9rem; font-weight: 600; font-size: var(--fs-aux); cursor: pointer; }
 .setup-grid { display: grid; gap: .85rem; padding: 0 .9rem .9rem; }
 @media (min-width: 640px) { .setup-grid { grid-template-columns: 1fr 1fr; } }
-.setup fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .75rem; display: grid; gap: .4rem; }
+.setup fieldset { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .75rem; display: grid; gap: .4rem; }
 .setup legend { font: 600 var(--fs-label)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 .3rem; }
 .setup-field { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: var(--fs-small); }
 .setup-field > span:first-child { color: var(--muted); }
@@ -1298,8 +1298,11 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 /* plan ścieżki */
 
 /* szablon lekcji */
-.ls { display: grid; gap: 1.75rem; }
-.ls-goal { display: grid; gap: .3rem; padding: 1rem 1.1rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line-strong); }
+/* Siatki lekcji z jedną kolumną: minmax(0, 1fr), bo kolumna auto rośnie do min-content najszerszego dziecka
+   (szeroki rysunek, blok kodu) i wypycha cały tekst lekcji poza ekran telefonu (audyt 12.2026: FP.1 643 px przy 390). */
+.ls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.ls-main.grid { grid-template-columns: minmax(0, 1fr); }
+.ls-goal { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: 1rem 1.1rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line-strong); }
 .ls-goal h2 { font-size: var(--fs-small); font-family: var(--font-sans); font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .ls-goal p { font-family: var(--font-sans); font-size: var(--fs-lesson); font-weight: 600; line-height: 1.45; color: var(--ink); letter-spacing: -.005em; }
 .ls-sec { display: grid; gap: .9rem; scroll-margin-top: 5rem; }
@@ -2669,7 +2672,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
    ============================================================ */
 .calc-page { gap: 1rem; }
 .calc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; }
-.calc-card { display: grid; gap: .7rem; align-content: start; min-width: 0; margin: 0; padding: .85rem 1rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.calc-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; align-content: start; min-width: 0; margin: 0; padding: .85rem 1rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .calc-h { font: 600 var(--fs-aux)/1.25 var(--font-sans); color: var(--muted); }
 .calc-range { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
 .calc-range b { color: var(--ink); font-weight: 600; white-space: nowrap; }
