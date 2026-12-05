@@ -94,6 +94,8 @@ interface Props {
   appLayout?: boolean;
   /** Program wzorcowy (zadanie, rozwiązanie) do nałożenia na tor jako przerywana linia. */
   reference?: string;
+  /** Zadanie (pakiet G): odchyłki toru od wzorca z sprawdzarki — rysowane na czerwono, bloki podświetlone w edytorze. */
+  deviation?: { miss: Vec3[][]; out: Vec3[][]; lines: number[] } | null;
   /** Zadanie w lekcji: widoczne tylko edycja, widok i start/krok; narzędzia stanowiska pod „Więcej”. */
   lesson?: boolean;
 }
@@ -112,7 +114,7 @@ const ZMIN = 0.5, ZMAX = 80;
 /** Paleta bieżąca kanwy 2D — rysowanie przepisuje do niej SIM_DARK albo SIM_LIGHT (simPalette.ts). */
 const COLORS = { ...SIM_DARK };
 
-export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, lesson = false }: Props) {
+export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, deviation = null, lesson = false }: Props) {
   const [units, setUnits] = useState<"auto" | "mm" | "inch">("auto");
   // Kinematyka frezarki 4/5-osiowej: „auto” — z liter osi w programie (B → B/C, inaczej A/C).
   const [kinSel, setKinSel] = useState<Kin | "auto">("auto");
@@ -224,7 +226,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     return extra.length ? [...base, ...extra].sort((a, b) => a.line - b.line) : base;
   }, [program, dialect, stockBox, compR, setup, mode]);
   const errorLines = useMemo(() => issues.filter((i) => i.level === "error").map((i) => i.line), [issues]);
-  const warnLines = useMemo(() => issues.filter((i) => i.level === "warn").map((i) => i.line), [issues]);
+  const warnLines = useMemo(() => [...new Set([...issues.filter((i) => i.level === "warn").map((i) => i.line), ...(deviation?.lines ?? [])])], [issues, deviation]);
 
   // narzędzia użyte w programie -> uzupełnij tabelę
   const { usedTools, toolNotes } = useMemo(() => {
@@ -1027,6 +1029,16 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       ctx.restore();
     }
 
+    // protokół zadania: brakujący fragment wymaganego toru (gruba linia) i tor poza wymaganym (przerywana)
+    if (deviation && mode === "mill" && !compact && !showcase) {
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      const poly = (pts: Vec3[]) => { ctx.beginPath(); pts.forEach((q, i) => { const [x, y] = P(q); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.stroke(); };
+      ctx.strokeStyle = COLORS.devMiss; ctx.lineWidth = 4; ctx.globalAlpha = 0.9;
+      for (const r of deviation.miss) if (r.length > 1) poly(r);
+      ctx.strokeStyle = COLORS.devOut; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.globalAlpha = 1;
+      for (const r of deviation.out) if (r.length > 1) poly(r);
+      ctx.restore();
+    }
     // narzędzie
     const [tx, ty] = P(currentPos);
     // Narzędzie: obrys o rzeczywistej średnicy plus krzyż w osi wrzeciona.
@@ -1110,7 +1122,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       ctx.restore();
     }
 
-  }, [light, program, segments, progress, lengths, total, mode, compact, showcase, currentPos, setup, activeTool, activeLine, activeToolNo, probe, resizeTick, fs, showStock, comp, showComp, latheStockBox, appLayout, layout.hud, layout.zero, showRef, refSegments, refProgram, stockBox, zeroMark, viewBounds, multi, partSegs, kin, source, showPath, showRapid, showGrid, pv, cutZs, zoom, meas, picks, placing, pending, hover, measure, mTool]);
+  }, [light, program, segments, progress, lengths, total, mode, compact, showcase, currentPos, setup, activeTool, activeLine, activeToolNo, probe, resizeTick, fs, showStock, comp, showComp, latheStockBox, appLayout, layout.hud, layout.zero, showRef, refSegments, refProgram, deviation, stockBox, zeroMark, viewBounds, multi, partSegs, kin, source, showPath, showRapid, showGrid, pv, cutZs, zoom, meas, picks, placing, pending, hover, measure, mTool]);
 
   const st = activeLine !== null ? program.lines[activeLine]?.state : program.lines.at(-1)?.state;
   /** Bieżący punkt we współrzędnych programu (po odjęciu przesunięć układu i obrotu). */
