@@ -237,5 +237,59 @@ export const OPISY: Record<string, OpisCzesci[]> = {
       "nazwa": "Łamacz wióra",
       "opis": "ukształtowanie powierzchni natarcia, które zwija i łamie wiór."
     }
-  ]
+  ],
+  "noz-tokarski-wewnetrzny": [
+    {
+      "nazwa": "Trzonek",
+      "opis": "okrągły pręt stalowy, węglikowy albo z tłumikiem drgań. Od jego średnicy D i wysięgu L zależy sztywność."
+    },
+    {
+      "nazwa": "Płytka wymienna",
+      "opis": "zwykle pozytywowa, z małym kątem naroża i małym promieniem naroża."
+    },
+    {
+      "nazwa": "Kanał chłodziwa",
+      "opis": "doprowadza chłodziwo przez trzonek do ostrza i pomaga wypłukać wiór z otworu."
+    },
+    {
+      "nazwa": "Tuleja mocująca",
+      "opis": "trzyma trzonek w głowicy. Wysięg L liczy się od tulei do ostrza."
+    }
+  ],
+  przecinak: [
+    {
+      "nazwa": "Oprawka",
+      "opis": "trzyma ostrze nożowe w głowicy."
+    },
+    {
+      "nazwa": "Ostrze nożowe",
+      "opis": "wąska, wysoka płyta z gniazdem na płytkę. W systemie Seco 150.10 jest ze stali szybkotnącej. Jej wysokość decyduje o sztywności przy dużym wysięgu."
+    },
+    {
+      "nazwa": "Płytka",
+      "opis": "szerokość w wyznacza szerokość rowka albo nacięcia przy przecinaniu."
+    },
+    {
+      "nazwa": "Czop",
+      "opis": "resztka materiału przy osi, która zostaje na odciętym detalu albo na pręcie."
+    }
+  ],
+  "noz-do-gwintow": [
+    {
+      "nazwa": "Oprawka",
+      "opis": "trzyma płytkę i podkładkę, do gwintu zewnętrznego albo wewnętrznego."
+    },
+    {
+      "nazwa": "Płytka gwintowa",
+      "opis": "ma zarys gwintu, np. 60° dla gwintu metrycznego. Płytka z pełnym zarysem toczy też wierzchołki zarysu, płytka V — tylko bruzdę."
+    },
+    {
+      "nazwa": "Podkładka",
+      "opis": "nachyla płytkę wzdłuż osi o kąt wzniosu gwintu φ."
+    },
+    {
+      "nazwa": "Docisk płytki",
+      "opis": "śruba albo docisk od góry."
+    }
+  ],
 };

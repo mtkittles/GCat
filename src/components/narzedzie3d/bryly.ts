@@ -25,6 +25,7 @@ export interface Bryla {
   /** średnica chwytu — do oprawki w symulatorze */ dChwytu?: number;
   /** strefy podświetlenia części (numer jak na liście oznaczeń) */ strefy?: Record<number, Strefa>;
   /** wymiary PMI */ wymiary?: Wymiar[];
+  /** kierunek kamery izometrii w układzie sceny (od środka bryły); brak — jak dla narzędzi obrotowych */ izo?: [number, number, number];
 }
 
 interface Obrotowa {

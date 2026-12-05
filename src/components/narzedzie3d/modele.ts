@@ -1,5 +1,5 @@
 /*
-  Rejestr modeli 3D narzędzi frezarki w artykułach (S2 frezy, S3a pozostałe): parametry do przełączania, budowa bryły
+  Rejestr modeli 3D narzędzi w artykułach (S2 frezy, S3a frezarka, B płytki, C1 noże tokarskie): parametry do przełączania, budowa bryły
   (bryly.ts — ta sama co w symulatorze), nazwy numerów części (jak w liście oznaczeń artykułu) i wiersze pod modelem.
   Nowy model: wpis tutaj + id w MODELE (Narzedzie3D.tsx) i w remark ENUMS. Proporcje brył są poglądowe.
 */
@@ -7,6 +7,8 @@ import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo,
 import { skok } from "./geometria-frez";
 import { dlugoscBoku, katyNaroza, kodModelu, okragWpisany, plytka, type KsztaltP, type PlytkaP } from "./plytka";
 import { PRZYLOZENIA } from "@/lib/iso1832";
+import { dlugoscKrawedzi } from "@/lib/narzedzie3d/noz";
+import { doModelu, icWytaczaka, katWzniosu, KR_WYT, kodWytaczaka, nozGwint, przecinak, wysokoscZarysu, wytaczak, type KsztaltWyt } from "./noze";
 import type { WidokModelu } from "./scena-model";
 
 export type Wartosc = string | number;
@@ -27,6 +29,12 @@ export interface ModelCfg {
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
 const D = (opcje: number[]) => opcje.map((v) => ({ v, label: String(v), aria: `Średnica ${v} mm` }));
 const num = (p: Record<string, Wartosc>, k: string) => Number(p[k]);
+/** kąt wzniosu gwintu ⌀20 o skoku P (d2 = d − 0,6495 · P dla 60°, d − 0,6403 · P dla 55°); płytka V — podkładka 1° */
+const phiGw = (p: Record<string, Wartosc>) => {
+  if (p.pl !== "pelny") return 1;
+  const P = Number(p.P), d2 = 20 - (Number(p.kat) === 55 ? 0.6403 : 0.6495) * P;
+  return Math.round(katWzniosu(P, d2) * 100) / 100;
+};
 const GWINTY = [{ v: "M6", label: "M6×1", d: 6, P: 1 }, { v: "M10", label: "M10×1,5", d: 10, P: 1.5 }, { v: "M16", label: "M16×2", d: 16, P: 2 }];
 const gw = (v: Wartosc) => GWINTY.find((g) => g.v === v) ?? GWINTY[1];
 
@@ -179,5 +187,52 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     buduj: (p) => plytka(plytkaZ(p)),
     widoki: ["izo", "gora", "bok"],
     info: (p) => { const k = p.k as KsztaltP; return [["Oznaczenie", kodModelu(plytkaZ(p))], ["Kąt naroża ε", katNaroza(k)], ["d · l", `${fmt(okragWpisany(k))} · ${fmt(dlugoscBoku(k))} mm`]]; },
+  },
+  "noz-tokarski-wewnetrzny": {
+    nazwa: "Nóż tokarski wewnętrzny",
+    parametry: [
+      { k: "k", label: "Płytka", opis: "Kształt płytki", opcje: (["C", "D"] as const).map((v) => ({ v, label: v, aria: `Płytka ${v}, kąt przystawienia ${KR_WYT[v]}°` })) },
+      { k: "re", label: "rε", opis: "Promień naroża", opcje: [0.4, 0.8].map((v) => ({ v, label: fmt(v), aria: `Promień naroża ${fmt(v)} mm` })) },
+      { k: "d", label: "D", opis: "Średnica trzonka", opcje: D([10, 16, 25]) },
+      { k: "ld", label: "L/D", opis: "Wysięg jako wielokrotność średnicy", opcje: [2.5, 4].map((v) => ({ v, label: fmt(v), aria: `Wysięg ${fmt(v)} średnicy` })) },
+    ],
+    start: { k: "C", re: 0.4, d: 16, ld: 2.5 },
+    buduj: (p) => { const k = p.k as KsztaltWyt, d = num(p, "d"); return doModelu(wytaczak({ ksztalt: k, re: num(p, "re"), D: d, L: num(p, "ld") * d, l: dlugoscKrawedzi(k, icWytaczaka(d)) })); },
+    lista: "noz-tokarski-wewnetrzny",
+    widoki: ["izo", "gora", "bok", "czolo"],
+    info: (p) => [["Płytka", kodWytaczaka(p.k as KsztaltWyt, num(p, "d"), num(p, "re"))], ["D · L", `⌀${p.d} · ${fmt(num(p, "ld") * num(p, "d"))} mm (L/D ${fmt(num(p, "ld"))})`], ["κr", `${KR_WYT[p.k as KsztaltWyt]}°`]],
+    pomoc: "Wysięg L liczy się od tulei do ostrza; dla trzonka stalowego przy toczeniu L/D ≤ 4 (tabela wyżej).",
+  },
+  przecinak: {
+    nazwa: "Przecinak",
+    parametry: [
+      { k: "w", label: "w", opis: "Szerokość płytki", opcje: [2, 3, 4].map((v) => ({ v, label: String(v), aria: `Szerokość ${v} mm` })) },
+      { k: "kr", label: "Krawędź", opis: "Krawędź płytki", opcje: [{ v: "plaska", label: "płaska" }, { v: "promien", label: "pełny promień" }] },
+    ],
+    start: { w: 3, kr: "plaska" },
+    buduj: (p) => doModelu(przecinak({ w: num(p, "w"), krawedz: p.kr as "plaska" })),
+    lista: "przecinak",
+    widoki: ["izo", "gora", "bok", "czolo"],
+    info: (p) => [["Szerokość płytki w", `${p.w} mm`], ["Krawędź", p.kr === "plaska" ? "płaska — przecinanie i rowki" : `pełny promień ${fmt(num(p, "w") / 2)} mm`]],
+    pomoc: "Czop (4) zostaje na przedmiocie — pokazuje go rysunek wyżej.",
+  },
+  "noz-do-gwintow": {
+    nazwa: "Nóż do gwintów",
+    parametry: [
+      { k: "wyk", label: "Gwint", opis: "Wykonanie noża", opcje: [{ v: "zewn", label: "zewnętrzny" }, { v: "wewn", label: "wewnętrzny" }] },
+      { k: "kat", label: "Zarys", opis: "Kąt zarysu", opcje: [60, 55].map((v) => ({ v, label: `${v}°`, aria: `Kąt zarysu ${v}°` })) },
+      { k: "pl", label: "Płytka", opis: "Rodzaj płytki", opcje: [{ v: "pelny", label: "pełny zarys" }, { v: "V", label: "V" }] },
+      { k: "P", label: "P", opis: "Skok płytki z pełnym zarysem", opcje: [1, 1.5, 2].map((v) => ({ v, label: fmt(v), aria: `Skok ${fmt(v)} mm` })), gdy: (p) => p.pl === "pelny" },
+    ],
+    start: { wyk: "zewn", kat: 60, pl: "pelny", P: 1.5 },
+    buduj: (p) => doModelu(nozGwint({ wewn: p.wyk === "wewn", kat: num(p, "kat"), pelny: p.pl === "pelny", P: num(p, "P"), phi: phiGw(p) })),
+    lista: "noz-do-gwintow",
+    widoki: ["izo", "gora", "bok", "czolo"],
+    info: (p) => [
+      ["Zarys · płytka", `${p.kat}° · ${p.pl === "pelny" ? `pełny zarys P ${fmt(num(p, "P"))} mm` : "V"}`],
+      ...(p.pl === "pelny" ? [["Wysokość zarysu h", `${fmt(wysokoscZarysu(num(p, "kat"), num(p, "P")))} mm`] as [string, string]] : []),
+      ["Pochylenie φ", p.pl === "pelny" ? `${fmt(phiGw(p))}° (gwint ⌀20 × ${fmt(num(p, "P"))})` : "1° (podkładka standardowa)"],
+    ],
+    pomoc: "Podkładka pochyla płytkę o kąt wzniosu φ; ząb płytki V w modelu ma wysokość poglądową.",
   },
 };
