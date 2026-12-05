@@ -46,7 +46,7 @@ export const f3_3: LessonDoc = {
     { t: "diagram", id: "g02" },
 
     { t: "h", x: "Znak R", id: "znak-r" },
-    { t: "p", x: "Między dwoma punktami przechodzą dwa łuki o tym samym promieniu i kierunku: krótki i długi. W profilu kursu (Fanuc) dodatnie R wybiera łuk do 180°, ujemne — ponad 180°." },
+    { t: "p", x: "Między dwoma różnymi punktami, oddalonymi o mniej niż 2·|R|, przechodzą dwa łuki o tym samym promieniu i kierunku: krótki i długi. W profilu kursu (Fanuc) dodatnie R wybiera łuk do 180°, ujemne — ponad 180°. Gdy odległość punktów równa się 2·|R|, oba środki wypadają w połowie odcinka i zostaje jeden łuk — półokrąg." },
     { t: "diagram", id: "f33-rsign" },
     { t: "p", x: "Jeśli odległość między punktami jest większa niż 2·|R|, takiego łuku nie ma — sterowanie powinno zgłosić błąd zgodnie ze swoją tolerancją i diagnostyką. Pełnego okręgu przez R zapisać się nie da, bo start i koniec są w tym samym miejscu. Do tego służą I i J (lekcja F3.4)." },
 
@@ -95,6 +95,7 @@ export const f3_3: LessonDoc = {
         { kind: "choice", q: "Obieg konturu zewnętrznego zgodnie z zegarem. Którym kodem zaprogramujesz naroża wypukłe?", options: ["G02", "G03", "raz G02, raz G03", "G01"], answer: 0, why: "Przy obiegu zgodnym z zegarem łuki wypukłe też idą zgodnie z zegarem." },
         { kind: "gap", q: "Naroże detalu R6, frez Ø8, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["10"]], why: "6 + 4 = 10." },
         { kind: "choice", q: "W przykładzie wpisano `G03 X10. Y55. R15.` zamiast G02. Co zrobi frez?", options: ["pojedzie łukiem wygiętym w stronę detalu i podetnie naroże", "obejdzie naroże jak przy G02", "alarm — zły kierunek", "pojedzie po prostej"], answer: 0, why: "Te same punkty i promień, ale przeciwny kierunek: środek łuku wypada w X−5 Y55, po drugiej stronie cięciwy. Łuk przechodzi przez obszar naroża, a frez Ø10 wcina się w materiał." },
+        { kind: "choice", q: "Narzędzie stoi w X0 Y0. Blok `G02 X20. Y0. R10.` Ile łuków o tym promieniu i kierunku łączy te punkty?", options: ["jeden — półokrąg ze środkiem w X10 Y0", "dwa: krótki i długi", "żaden — sterowanie zgłosi błąd", "pełny okrąg"], answer: 0, why: "Odległość punktów to 20 mm, czyli dokładnie 2R. Oba możliwe środki wypadają w połowie odcinka, więc dla G02 zostaje jeden łuk 180°." },
         { kind: "choice", q: "Łuk ma 270°. Jaki znak R na Fanucu?", options: ["dodatni", "ujemny", "bez znaczenia", "łuku ponad 180° nie da się zapisać"], answer: 1, why: "Ujemne R wybiera łuk dłuższy niż 180°." },
       ],
     },

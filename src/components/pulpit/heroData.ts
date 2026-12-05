@@ -30,6 +30,8 @@ export interface HOp { name: string; tool: string; line: number }
 export interface HDetal {
   key: string; name: string; sub: string; mode: "mill" | "lathe";
   stock: { x0: number; y0: number; x1: number; y1: number };
+  /** frezowanie: obrys gotowego detalu (krawędź), rysowany przerywaną linią obok toru środka narzędzia */
+  part?: { x0: number; y0: number; x1: number; y1: number; r: number };
   ops: HOp[];
   code: CodeLine[];
   /** indeks linii Sinumerik odpowiadający linii Fanuc */
@@ -84,7 +86,7 @@ function opIndex(lines: string[], starts: string[]) {
 
 function build(o: {
   key: string; name: string; sub: string; mode: "mill" | "lathe"; fanuc: string;
-  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"];
+  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"]; part?: HDetal["part"];
 }): HDetal {
   const lathe = o.mode === "lathe";
   const prog = parseProgram(o.fanuc, { diameterX: lathe });
@@ -124,7 +126,7 @@ function build(o: {
   }
 
   return {
-    key: o.key, name: o.name, sub: o.sub, mode: o.mode, stock: o.stock,
+    key: o.key, name: o.name, sub: o.sub, mode: o.mode, stock: o.stock, part: o.part,
     ops: fStart.map((line, k) => ({ name: o.opNames[k], tool: o.opTools[k], line })),
     code: colorize(o.fanuc, o.ops),
     segs,
@@ -138,7 +140,8 @@ export function heroDetale(): HDetal[] {
       key: "plytka", name: "Płytka mocująca 80 × 50", sub: "frezowanie · 2 narzędzia", mode: "mill",
       fanuc: HOME_DEMO, ops: HOME_DEMO_OPS,
       opNames: ["Kontur R10", "Kieszeń ⌀30", "Rowki", "Otwory G81"], opTools: ["frez ⌀10", "frez ⌀10", "frez ⌀10", "wiertło ⌀6"],
-      stock: { x0: 0, y0: 0, x1: 80, y1: 50 },
+      stock: { x0: -5, y0: -5, x1: 85, y1: 55 },
+      part: { x0: 0, y0: 0, x1: 80, y1: 50, r: 10 },
     }),
     build({
       key: "walek", name: "Wałek stopniowany ⌀50", sub: "toczenie · nóż zewnętrzny", mode: "lathe",

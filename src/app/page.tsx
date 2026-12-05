@@ -41,7 +41,7 @@ export default function Home() {
       <section className="h3" aria-labelledby="pw-title">
         <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
         <p className="h3-lead">
-          Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania oraz kompendium wiedzy o narzędziach i pomiarach.
+          Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania i kompendium wiedzy o narzędziach. Dział Pomiar i jakość — wkrótce.
         </p>
         <HeroCta lessons={LESSONS} />
         <p className="h3-stats">

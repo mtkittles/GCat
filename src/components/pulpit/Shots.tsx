@@ -4,6 +4,7 @@
   Tylko ozdoba karty (aria-hidden); liczby z tych samych wzorów co kalkulator.
 */
 import { Check, CircleAlert, Play, Rotate3d, SlidersHorizontal } from "lucide-react";
+import { f3_3 } from "@/content/nauka/f3-3";
 
 const VC = 150, D = 10, FZ = 0.05, Z = 3;
 const N = Math.round((1000 * VC) / (Math.PI * D));
@@ -12,13 +13,13 @@ const VF = Math.round(N * FZ * Z);
 export function ShotLesson() {
   return (
     <div className="sh sh-lesson" aria-hidden>
-      <div className="sh-bar"><b>F2.3</b><span>Interpolacja kołowa</span><em>4 / 9</em></div>
+      <div className="sh-bar"><b>{f3_3.id}</b><span>{f3_3.title}</span><em>1 / {f3_3.quiz.length}</em></div>
       <div className="sh-body">
-        <p className="sh-q">Który blok zatoczy łuk przeciwnie do ruchu wskazówek zegara?</p>
+        <p className="sh-q">Naroże detalu R10, frez Ø10. Który blok poprowadzi środek freza wokół naroża?</p>
         <ul className="sh-opts">
-          <li><code>G02 X80. Y10. R10.</code></li>
-          <li className="is-ok"><code><i className="k-arc">G03</i> X80. Y10. R10.</code><Check /></li>
-          <li><code>G01 X80. Y10. F200</code></li>
+          <li><code>G02 X10. Y55. R10.</code></li>
+          <li className="is-ok"><code><i className="k-arc">G02</i> X10. Y55. R15.</code><Check /></li>
+          <li><code>G01 X10. Y55. F400</code></li>
         </ul>
       </div>
     </div>

@@ -18,10 +18,10 @@ describe("storyPath — program strony głównej", () => {
     for (let i = 1; i < story.segs.length; i++) expect(story.segs[i].a).toBeGreaterThanOrEqual(story.segs[i - 1].a - 1e-9);
   });
 
-  it("kontur: cztery łuki G03 o promieniu 10, przeciwnie do ruchu wskazówek zegara", () => {
+  it("kontur: tor środka freza Ø10 — cztery łuki G02 o promieniu 15 (naroże R10 + 5), zgodnie z ruchem wskazówek zegara", () => {
     const arcs = story.segs.filter((s) => s.ch === 0 && s.kind === "arc");
     expect(arcs).toHaveLength(4);
-    for (const a of arcs) { expect(a.r).toBeCloseTo(10, 6); expect(a.da).toBeCloseTo(Math.PI / 2, 6); expect(a.d).toMatch(/A10 10 0 0 0 /); }
+    for (const a of arcs) { expect(a.r).toBeCloseTo(15, 6); expect(a.da).toBeCloseTo(-Math.PI / 2, 6); expect(a.d).toMatch(/A15 15 0 0 1 /); }
   });
 
   it("kieszeń: dwa pełne okręgi G02 (promień 6 i 10) rysowane dwiema połówkami", () => {
@@ -40,9 +40,9 @@ describe("storyPath — program strony głównej", () => {
   });
 
   it("pointAt: początek, koniec i środek prostej", () => {
-    const line = story.segs.find((s) => s.ch === 0 && s.kind === "linear" && s.d && s.to[0] === 70)!; // G01 X70
-    near(pointAt(story.segs, line.a), 10, 0);
-    near(pointAt(story.segs, line.a + line.w / 2), 40, 0);
+    const line = story.segs.find((s) => s.ch === 0 && s.kind === "linear" && s.d && s.to[0] === 70)!; // G01 X70 (górna krawędź toru, Y55)
+    near(pointAt(story.segs, line.a), 10, 55);
+    near(pointAt(story.segs, line.a + line.w / 2), 40, 55);
     near(pointAt(story.segs, 1), ...story.segs.at(-1)!.to);
     expect(segAt(story.segs, 0)).toBe(0);
   });

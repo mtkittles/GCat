@@ -172,6 +172,12 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
                 })}
               </g>
 
+              {/* krawędź gotowego detalu — tor środka freza biegnie obok niej, o promień narzędzia dalej */}
+              {!lathe && d.part && (
+                <rect x={d.part.x0 - vx0} y={vy1 - d.part.y1} width={d.part.x1 - d.part.x0} height={d.part.y1 - d.part.y0}
+                  rx={d.part.r} className="hw-part" />
+              )}
+
               {/* tor środka narzędzia */}
               {d.segs.map((s, i) => {
                 const pts = shown(i);
@@ -195,6 +201,13 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
             </svg>
             <div className="hw-dro" aria-hidden>{dro.map(([a, v]) => <span key={a}><b>{a}</b>{v}</span>)}</div>
             <p className="hw-name"><b>{d.name}</b><span>{d.sub}</span></p>
+            {!lathe && d.part && (
+              <ul className="hw-leg" aria-label="Legenda rysunku">
+                <li><i className="hw-leg-part" aria-hidden />krawędź detalu</li>
+                <li><i className="hw-leg-path" aria-hidden />tor środka freza</li>
+                <li><i className="hw-leg-tool" aria-hidden />średnica freza</li>
+              </ul>
+            )}
           </div>
         </div>
 

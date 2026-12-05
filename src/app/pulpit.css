@@ -91,6 +91,16 @@
 .hw-path { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hw-path.is-rapid { stroke-dasharray: 5 4; stroke-width: 1.4; }
 .hw-path.is-hot { stroke-width: 4; }
+.hw-part { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.hw-leg {
+  position: absolute; right: 1rem; bottom: .8rem; margin: 0; padding: 0; list-style: none; display: flex; gap: .9rem;
+  font: 500 var(--fs-label)/1 var(--font-sans); color: var(--muted);
+}
+.hw-leg li { display: inline-flex; align-items: center; gap: .4rem; }
+.hw-leg i { flex: none; display: inline-block; }
+.hw-leg-part { width: 16px; border-top: 1.5px dashed var(--ink-2); }
+.hw-leg-path { width: 16px; border-top: 2px solid var(--pv-g1); }
+.hw-leg-tool { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .hw-tool { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .hw-tool * { vector-effect: non-scaling-stroke; }
 .hw-tool.is-up { opacity: .55; }
@@ -136,6 +146,7 @@
   .hw-name span { display: none; }
   .hw-ops li span { display: none; }
   .hw-open { font-size: 0; gap: 0; } .hw-open svg { width: 18px; height: 18px; }
+  .hw-leg { top: .85rem; right: .8rem; bottom: auto; flex-direction: column; align-items: flex-end; gap: .35rem; }
 }
 
 /* ---------- 3. pas działów ---------- */
