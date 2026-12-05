@@ -3535,3 +3535,9 @@ body { --keyboard-zindex: 1300; --suggestion-zindex: 1310; }
 .ed-wzor-err { color: var(--red-ink); }
 .ed-panel .ed-wzor-pole textarea.is-mono { font-size: var(--fs-small); line-height: 1.5; }
 .ed-wzor-pal button:disabled { opacity: .45; }
+
+/* F8.1 (pakiet H): program detalu przewodniego jako zwinięty „Wcześniejszy projekt kursowy” */
+.ls-archive { border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .9rem; }
+.ls-archive > summary { cursor: pointer; font-weight: 500; color: var(--ink-2); }
+.ls-archive[open] > summary { color: var(--ink); }
+.ls-archive[open] > * + * { margin-top: .8rem; }

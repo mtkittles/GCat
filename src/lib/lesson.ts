@@ -144,6 +144,8 @@ export interface LessonDoc {
   /** danger: kolizja, uszkodzenie narzędzia albo zagrożenie dla operatora — czerwona karta; reszta neutralna. */
   pitfalls: { title: string; x: string; fig?: string; danger?: boolean }[];
   controllers?: { rows: [string, string, string][]; note?: string };
+  /** Lekcja z własnym detalem (zadanie końcowe): program detalu przewodniego ścieżki pokazany jako zwinięty „Wcześniejszy projekt kursowy”, żeby nie mieszał się z nowym rysunkiem (audyt 12.2026, F8.1). */
+  programArchive?: boolean;
   quiz: Question[];
   summary: string[];
   /** where — co źródło potwierdza; loc — rozdział i strona; url — odnośnik do konkretnej strony. */

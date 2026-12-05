@@ -86,7 +86,7 @@ example:
 
 ## Jak sterowanie ustala kierunek \{#jak-sterownik-ustala-kierunek}
 
-Kierunek określa się, **patrząc na płaszczyznę roboczą od strony dodatniej osi do niej prostopadłej**. Dla płaszczyzny XY (\[\[G17]]) patrzysz z góry, wzdłuż osi Z w kierunku ujemnym, tak jak stojąc przy frezarce patrzysz na stół. Dla płaszczyzny ZX (\[\[G18]]), typowej dla tokarki, patrzysz od strony dodatniej osi Y, czyli od operatora.
+Kierunek określa się, **patrząc na płaszczyznę roboczą od strony dodatniej osi do niej prostopadłej**. Dla płaszczyzny XY (\[\[G17]]) patrzysz z góry, wzdłuż osi Z w kierunku ujemnym, tak jak stojąc przy frezarce patrzysz na stół. Dla płaszczyzny ZX (\[\[G18]]), typowej dla tokarki, patrzysz od strony dodatniej osi Y: na rysunku programu oś X idzie w górę, a Z w prawo. Czy ten widok pokrywa się z widokiem z miejsca operatora, zależy od budowy tokarki (głowica przed osią czy za nią), więc kierunek łuku oceniaj na rysunku, nie z miejsca przy maszynie.
 
 <Note kind="warn">
   Na tokarce nie ma reguły „wklęsłe = G02, wypukłe = G03”. Kierunek wynika z czterech rzeczy: **płaszczyzny** (tokarka: ZX, G18), **kierunku patrzenia**, **punktu początkowego i końcowego** oraz **kierunku przejścia po konturze**. Patrzy się od strony dodatniej osi Y. Na rysunku programu to widok z osią X w górę i Z w prawo, niezależnie od tego, czy głowica stoi przed osią, czy za nią. Ten sam łuk przejechany w drugą stronę zmienia G02 na G03. Przykład: zaokrąglenie R1 w narożu stopnia z Ø30 na Ø32, przechodzone od czoła w stronę uchwytu (od Z−39 do Z−40), to łuk zgodny z ruchem wskazówek zegara, czyli G02. Ten sam łuk przechodzony od uchwytu w stronę czoła to G03.
