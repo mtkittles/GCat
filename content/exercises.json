@@ -1,5 +1,47 @@
 [
   {
+    "slug": "pierwszy-ruch",
+    "title": "Pierwszy ruch: popraw jeden wymiar",
+    "level": 1,
+    "mode": "mill",
+    "brief": "Program prowadzi środek freza Ø10 po prostokącie 80 × 50 mm na głębokości 3 mm. Jeden blok ma zły wymiar. Sprawdź program, znajdź ten blok i popraw go.",
+    "goal": "Popraw jeden blok tak, żeby środek freza obszedł cały prostokąt 80 × 50 mm.",
+    "steps": [
+      "Kliknij „Sprawdź program” i zobacz, którego fragmentu toru brakuje.",
+      "Znajdź blok, który kończy ruch w górę wzdłuż prawego boku.",
+      "Zmień ten wymiar na Y50. i sprawdź program jeszcze raz."
+    ],
+    "hints": [
+      "Prawy bok zaczyna się w X80. Y0. — sprawdź, w którym Y się kończy.",
+      "Blok G01 Y45. zatrzymuje frez 5 mm za nisko."
+    ],
+    "lessons": [
+      "F3.2"
+    ],
+    "starter": "O3000 (PIERWSZY RUCH - TOR SRODKA 80X50)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2000 M03\nM08\nG00 X0. Y0.\nG00 Z5.\nG01 Z-3. F100\nG01 X80. F400\nG01 Y45.\nG01 X0.\nG01 Y0.\nG00 Z50.\nM09\nM05\nM30",
+    "reference": "O3000 (PIERWSZY RUCH - TOR SRODKA 80X50)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2000 M03\nM08\nG00 X0. Y0.\nG00 Z5.\nG01 Z-3. F100\nG01 X80. F400\nG01 Y50.\nG01 X0.\nG01 Y0.\nG00 Z50.\nM09\nM05\nM30",
+    "tolerance": 0.05,
+    "requireCodes": [
+      "G01"
+    ],
+    "maxCutLength": 20,
+    "stock": {
+      "x": 100,
+      "y": 70,
+      "z": 20,
+      "ox": 10,
+      "oy": 10,
+      "oz": 20
+    },
+    "tools": {
+      "1": {
+        "kind": "endmill",
+        "name": "Frez walcowy Ø10",
+        "d": 10
+      }
+    }
+  },
+  {
     "slug": "prostokat",
     "title": "Prostokąt 80×50",
     "level": 1,
