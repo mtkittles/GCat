@@ -1782,3 +1782,34 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 /* Pakiet C (audyt 12.2026): główna siatka podstrony z jedną kolumną ma szerokość okna, nie min-content treści.
    Kolumna auto po zwężeniu okna zostawała przy szerokości z dużego ekranu (/nauka: 695 px przy 390). */
 .page-vt > .grid:not([class*="grid-cols"]) { grid-template-columns: minmax(0, 1fr); }
+
+/* ==========================================================================
+   Pakiet D (audyt wizualny 12.2026): sterowanie symulatora przy rysunku na laptopie
+   ========================================================================== */
+/* ≥1100: panel „Stan sterowania” nie wyznacza wysokości wiersza — wiersz ma wysokość podglądu (--stage-h),
+   panel przewija się w środku. Wcześniej przy 1366 × 768 wiersz miał 638 px przy podglądzie 486 px
+   i „Następny ruch” wypadał pod ekranem (y = 779). */
+@media (min-width: 1100px) {
+  .wb-main.has-aside > .sim-aside { contain: size; }
+}
+/* 768–1099: bez kolumny bocznej 15,5rem — panel stanu pod odtwarzaczem (wcześniej przy 768 po zwężeniu 808 px) */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .wb-main.has-aside { grid-template-columns: minmax(0, 1fr); }
+  .wb-main.has-aside > .sim-aside { grid-column: 1 / -1; order: 1; max-height: 24rem; }
+}
+/* 900–1099: kod obok podglądu; podgląd i odtwarzacz mieszczą się w oknie (1024 × 768: wcześniej krok na y = 1641) */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  .workbench.is-app {
+    --stage-h: max(300px, calc(100vh - 330px));
+    grid-template-columns: minmax(280px, 38%) minmax(0, 1fr); column-gap: .75rem; align-items: start;
+  }
+  .workbench.is-app > .panel.m-code { position: sticky; top: 68px; min-width: 0; }
+  .workbench.is-app .gcode-editor .cm-editor { height: calc(var(--stage-h) + 74px); max-height: none; }
+  .workbench.is-app .stage-view { height: var(--stage-h); grid-template-rows: minmax(0, 1fr); }
+  .workbench.is-app .stage-view > .c2d { height: 100%; min-height: 0; }
+  .workbench.is-app .stage-view > .c2d > .sim-canvas-2d { height: 100% !important; min-height: 0; }
+  .workbench.is-app .stage-view.v-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .workbench.is-app .stage-view > .sim3d-wrap { height: 100%; min-height: 0; }
+  .workbench.is-app .stage-view > .sim3d-wrap > div, .workbench.is-app .stage-view .view3d { height: 100%; }
+  .workbench.is-app .stage-view .sim-canvas-3d { height: 100% !important; }
+}
