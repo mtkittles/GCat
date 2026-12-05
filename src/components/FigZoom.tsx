@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { zglosUwage } from "@/lib/uwagi";
 
 /*
   Powiększenie rysunku (#80 §5, Z a — audyt kart cz. 2 §4.5): okno startuje dopasowane do szerokości
@@ -22,6 +23,9 @@ export default function FigZoom({ title, caption, marks, marksFrom = 1, children
       {children}
       <button type="button" className="fz-btn" aria-label={`Powiększ rysunek: ${title}`} title="Powiększ rysunek" onClick={() => { setK(0); setOpen(true); }}>
         <svg viewBox="0 0 16 16" aria-hidden><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" /></svg>
+      </button>
+      <button type="button" className="fz-btn fz-uw" aria-label={`Zgłoś uwagę do rysunku: ${title}`} title="Zgłoś uwagę do tego rysunku" onClick={() => zglosUwage({ element: `rysunek: ${title}`, typ: "rysunek" })}>
+        <svg viewBox="0 0 16 16" aria-hidden><path d="M8 4.5v4M8 11v.5" /><path d="M2.5 13.5V3.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5z" /></svg>
       </button>
       {open && (
         <dialog ref={dlg} className="fz-dlg" aria-label={title} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === dlg.current) close(); }}>

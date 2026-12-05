@@ -11,7 +11,7 @@ Klucz `anon` jest publiczny z założenia — dane chroni RLS (polityki w migrac
 ## Uruchomienie
 
 1. Nowy projekt na supabase.com.
-2. SQL Editor → wklej `migrations/0001_konto.sql` → Run.
+2. SQL Editor → wklej `migrations/0001_konto.sql` → Run, potem `migrations/0002_uwagi.sql` (formularz „Zgłoś uwagę”) → Run.
 3. Authentication → Providers: **Email** (magic link) włączony; opcjonalnie **Google** (Client ID/Secret z Google Cloud).
 4. Authentication → URL Configuration: Site URL = adres produkcyjny, Redirect URLs = `https://<domena>/konto`, `http://localhost:3000/konto`.
 5. Zmienne środowiskowe jak wyżej, redeploy.
@@ -19,3 +19,8 @@ Klucz `anon` jest publiczny z założenia — dane chroni RLS (polityki w migrac
 ## Plan Pro
 
 Kolumna `profiles.plan` (`free` / `pro`). Użytkownik nie może jej zmienić (polityka RLS). Do czasu płatności ustawia ją właściciel ręcznie w tabeli; po wdrożeniu Stripe zrobi to webhook z kluczem `service_role`.
+
+## Zgłoszenia uwag
+
+Tabela `public.uwagi` (`migrations/0002_uwagi.sql`): formularz na stronie tylko dopisuje wiersze (RLS, brak odczytu dla `anon`).
+Przegląd: Table Editor → `uwagi`; kolumnę `status` (`nowe` / `w toku` / `zamkniete`) zmieniasz ręcznie.
