@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Simulator from "@/components/simulator/Simulator";
 import SplitHandle from "@/components/simulator/SplitHandle";
 import StatusLed from "@/components/tactile/StatusLed";
@@ -8,6 +8,7 @@ import { checkExercise, type CheckResult } from "@/lib/checker";
 import type { Exercise } from "@/lib/content";
 import { exerciseTools } from "@/lib/programLibrary";
 import { markExerciseDone } from "@/lib/exercisesDone";
+import Protokol from "@/components/zadania/Protokol";
 
 /*
   Strona zadania: po lewej treść zadania (z serwera, jako children), przyciski, podpowiedzi i wynik,
@@ -28,6 +29,10 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
   useEffect(() => {
     if (res || hintsShown > 0 || showRef) tail.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [res, hintsShown, showRef]);
+
+  // protokół (pakiet G): czerwone fragmenty toru na rysunku i podświetlone bloki — do czasu edycji programu
+  const deviation = useMemo(() => (res?.geo && !res.passed ? { miss: res.geo.miss.runs.map((r) => r.pts), out: res.geo.out.runs.map((r) => r.pts), lines: res.geo.lines } : null), [res]);
+  const noCut = res != null && !res.geo;
 
   const run = () => {
     const r = checkExercise(src, { mode: ex.mode, reference: ex.reference, tolerance: ex.tolerance, requireCodes: ex.requireCodes, forbidCodes: ex.forbidCodes, maxCutLength: ex.maxCutLength });
@@ -54,9 +59,11 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
         <div ref={tail} className="task-tail">
         {res && (
           <div className={`result ${res.passed ? "ok" : "bad"}`} role="status">
-            <div className="result-head"><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : `Jeszcze nie — ${res.score}%`}</div>
+            <div className="result-head"><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : noCut ? "Jeszcze nie — brak ruchu roboczego" : `Jeszcze nie — ${res.score}%`}</div>
+            {noCut && <p className="prot-hint">Program nie ma jeszcze ruchu roboczego. Następny krok: dosuń narzędzie na głębokość (<code>G01 Z…</code>) i dopisz pierwszy ruch <code>G01</code> wzdłuż toru z rysunku.</p>}
+            <Protokol res={res} source={src} />
             <ul>
-              {res.checks.map((c, i) => (
+              {res.checks.filter((c) => !/^(Tor roboczy nie wychodzi|Pokryto cały|Tor nie jest nadmiernie)/.test(c.label)).map((c, i) => (
                 <li key={i} className={c.ok ? "ok" : "bad"}>
                   <span aria-hidden>{c.ok ? "✓" : "✗"}</span> {c.label}{c.detail ? ` — ${c.detail}` : ""}
                 </li>
@@ -83,7 +90,7 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
         {/* telefon / tablet: sprawdzenie bez przechodzenia do zakładki z treścią */}
         <div className="task-shop-check"><button className="btn" onClick={run}>Sprawdź program</button>{res && <span className={`zx-state${res.passed ? " is-ok" : ""}`}><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : `${res.score}%`}</span>}</div>
         <SplitHandle scope=".task-grid" first=":scope > .task-brief" cssVar="--brief-w" storageKey="gcat:task:briefw" min={260} maxFrac={0.5} label="Szerokość kolumny z treścią zadania" />
-        <Simulator lesson source={src} onSourceChange={(v) => { setSrc(v); setRes(null); }} mode={ex.mode} stock={ex.stock} tools={tools} reference={ex.reference} />
+        <Simulator lesson source={src} onSourceChange={(v) => { setSrc(v); setRes(null); }} mode={ex.mode} stock={ex.stock} tools={tools} reference={ex.reference} deviation={deviation} />
       </div>
     </div>
   );

@@ -404,6 +404,24 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .result li.ok { color: var(--ink-2); }
 .result li.bad { color: var(--red-ink); }
 .result li span { font-family: var(--font-mono); margin-right: .3rem; }
+/* protokół toru w zadaniu (pakiet G) */
+.prot { display: grid; gap: .5rem; min-width: 0; }
+.prot-t { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); }
+.prot-t caption { text-align: left; padding-bottom: .35rem; font: 600 var(--fs-label)/1.3 var(--font-mono); color: var(--muted); }
+.prot-t { table-layout: auto; }
+.prot-t th, .prot-t td { padding: .4rem .45rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prot-t thead th { font: 500 var(--fs-label)/1.2 var(--font-sans); color: var(--muted); border-top: 0; }
+.prot-t tbody th { width: 36%; font-weight: 500; color: var(--ink); }
+.prot-t td { overflow-wrap: anywhere; }
+.prot-t td:last-child { width: 1%; white-space: nowrap; }
+.prot-t td b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+.prot-c { font-family: var(--font-mono); font-size: var(--fs-code); }
+.prot-v { display: inline-block; min-width: 3.2em; padding: .1rem .4rem; border-radius: var(--radius-sm); text-align: center; font: 600 var(--fs-label)/1.4 var(--font-mono); letter-spacing: .04em; }
+.prot-t tr.is-ok .prot-v { color: var(--green-ink, var(--green)); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.prot-t tr.is-nok .prot-v { color: var(--red-ink); background: color-mix(in srgb, var(--red-ink) 14%, transparent); }
+.prot-t tr.is-nok td b { color: var(--red-ink); }
+.prot-hint { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
+.prot-hint code { font-family: var(--font-mono); font-size: var(--fs-code); color: var(--ink); }
 
 /* ---------- słownik ---------- */
 
