@@ -1820,7 +1820,4 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 /* Lekcja i karta kodu: wspólny kontener do 1600 px — panel boczny przylega do kolumny tekstu
    (2560 px: odstęp tekst–panel z 682 px do ok. 48 px). Symulator bez limitu: nadwyżka idzie na rysunek. */
 .ls-layout, .article-layout.cc { max-width: 1600px; }
-/* Strona główna: pokaz programu w tej samej linii co nagłówek (wcześniej przy 1920+ pokaz odsuwał się do środka) */
-@media (min-width: 1500px) {
-  .pv3 > .hw { width: 100%; max-width: 1040px; }
-}
+/* Strona główna na dużym ekranie: patrz .h3-row w pulpit.css (pakiet F) */

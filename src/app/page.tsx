@@ -38,22 +38,27 @@ export default function Home() {
   return (
     <div className="pulpit pv3">
       <Reveal />
-      <section className="h3" aria-labelledby="pw-title">
-        <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
-        <p className="h3-lead">
-          Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania i kompendium wiedzy o narzędziach. Dział Pomiar i jakość — wkrótce.
-        </p>
-        <HeroCta lessons={LESSONS} />
-        <p className="h3-stats">
-          <Link href="/nauka"><b>{LESSONS.length}</b> {plural(LESSONS.length, "lekcja", "lekcje", "lekcji")}</Link>
-          <span aria-hidden>·</span>
-          <Link href="/kody"><b>{gcodes.length}</b> {plural(gcodes.length, "karta kodu", "karty kodów", "kart kodów")}</Link>
-          <span aria-hidden>·</span>
-          <Link href="/programy"><b>{PROGRAMS.length}</b> {plural(PROGRAMS.length, "gotowy program", "gotowe programy", "gotowych programów")}</Link>
-        </p>
-      </section>
+      {/* Pierwszy ekran (pakiet F, audyt 12.2026): od 1200 px tekst po lewej, pokaz programu po prawej; liczniki pod pokazem */}
+      <div className="h3-row">
+        <section className="h3" aria-labelledby="pw-title">
+          <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
+          <p className="h3-lead">
+            Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania i kompendium wiedzy o narzędziach. Dział Pomiar i jakość — wkrótce.
+          </p>
+          <HeroCta lessons={LESSONS} />
+        </section>
 
-      <HeroWindow detale={DETALE} />
+        <div className="h3-demo">
+          <HeroWindow detale={DETALE} />
+          <p className="h3-stats">
+            <Link href="/nauka"><b>{LESSONS.length}</b> {plural(LESSONS.length, "lekcja", "lekcje", "lekcji")}</Link>
+            <span aria-hidden>·</span>
+            <Link href="/kody"><b>{gcodes.length}</b> {plural(gcodes.length, "karta kodu", "karty kodów", "kart kodów")}</Link>
+            <span aria-hidden>·</span>
+            <Link href="/programy"><b>{PROGRAMS.length}</b> {plural(PROGRAMS.length, "gotowy program", "gotowe programy", "gotowych programów")}</Link>
+          </p>
+        </div>
+      </div>
 
       <CategoryMarquee />
 
