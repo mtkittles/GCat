@@ -23,4 +23,6 @@ Kolumna `profiles.plan` (`free` / `pro`). Użytkownik nie może jej zmienić (po
 ## Zgłoszenia uwag
 
 Tabela `public.uwagi` (`migrations/0002_uwagi.sql`): formularz na stronie tylko dopisuje wiersze (RLS, brak odczytu dla `anon`).
-Przegląd: Table Editor → `uwagi`; kolumnę `status` (`nowe` / `w toku` / `zamkniete`) zmieniasz ręcznie.
+Przegląd na stronie: **/edytor/uwagi** (tylko konto GitHub z prawem zapisu) — lista zgłoszeń i przyciski statusu (`nowe` / `w toku` / `zamkniete`).
+Wymaga: migracji `migrations/0003_uwagi_panel.sql` i zmiennej `SUPABASE_SECRET_KEY` w Vercel (klucz `sb_secret_…`, typ **Secret**, bez `NEXT_PUBLIC_` — używany tylko na serwerze, `src/app/api/uwagi/route.ts`).
+Zapasowo: Table Editor → `uwagi`.
