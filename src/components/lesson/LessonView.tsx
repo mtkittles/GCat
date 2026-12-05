@@ -74,7 +74,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
     { id: "bledy", label: "Typowe błędy" },
     ...(doc.controllers ? [{ id: "sterowania", label: "Fanuc i Sinumerik" }] : []),
     { id: "test", label: "Test" },
-    ...(hasProgram ? [{ id: "program", label: "Program detalu" }] : []),
+    ...(hasProgram ? [{ id: "program", label: doc.programArchive ? "Wcześniejszy projekt" : "Program detalu" }] : []),
     { id: "podsumowanie", label: "Podsumowanie" },
   ];
   let n = 0;
@@ -186,11 +186,22 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
       <Sec id="test" n={++n} title="Test"><Quiz questions={doc.quiz} figs={quizFigs} progressKey={`${track}/${doc.id}`} /></Sec>
 
       {hasProgram && (
+        doc.programArchive ? (
+          <Sec id="program" n={++n} title="Wcześniejszy projekt kursowy">
+            <details className="ls-archive">
+              <summary>Program detalu przewodniego: {T.part.toLowerCase()} — pokaż</summary>
+              <p className="ls-p">To detal, który budowałeś w poprzednich lekcjach. To zadanie ma własny rysunek i program — ten zostaje do porównania.</p>
+              <PartState track={track} lessonId={doc.id} />
+              <Buildup title={bu.title} lines={lines} lessonId={doc.id} mode={T.mode} />
+            </details>
+          </Sec>
+        ) : (
         <Sec id="program" n={++n} title="Program detalu">
           <p className="ls-p">Detal przewodni ścieżki: {T.part.toLowerCase()}. Każda lekcja dopisuje do programu to, czego właśnie się nauczyłeś. Wybierz linię, żeby zobaczyć, co robi.</p>
           <PartState track={track} lessonId={doc.id} />
           <Buildup title={bu.title} lines={lines} lessonId={doc.id} mode={T.mode} />
         </Sec>
+        )
       )}
 
       <Sec id="podsumowanie" n={++n} title="Podsumowanie">

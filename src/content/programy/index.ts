@@ -24,7 +24,7 @@ export const PROGRAMS: LibProgram[] = [
     lesson: L("frezowanie", "F7.1"),
     ops: [
       { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica Ø63, G01 na Z0" },
-      { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03" },
+      { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03; współrzędne to kontur detalu (R10), środek freza odsuwa sterowanie. Pokaz na stronie głównej zapisuje ten sam kontur bez korekcji: torem środka, z łukami R15" },
       { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa wahadłowa, zygzak, obwiednia z G41" },
       { t: 1, op: "Kieszeń okrągła Ø20, gł. 4", how: "spirala: podprogram O2000 M98 P2000 L4" },
       { t: 2, op: "Nawiercanie otworów", how: "G82 z postojem" },

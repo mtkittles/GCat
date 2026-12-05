@@ -49,6 +49,7 @@ M30`;
 const story = solution;
 
 export const f8_1: LessonDoc = {
+  programArchive: true,
   id: "F8.1",
   slug: "f8-1-zadanie-koncowe-plytka",
   title: "Zadanie końcowe: nowa płytka",
