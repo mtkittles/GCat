@@ -400,12 +400,61 @@ function plytkaPryzma(w: P2[], s: number, an: number): THREE.BufferGeometry {
 }
 
 /**
+  Proporcje korpusu do średnicy D z kart katalogowych Mitsubishi (`mmc-asx445`: ASX445-063A05R — DC 63, LF 40, DCON 22, CBDP 20,
+  DAH 11, DCSFMS 50, KWW 10,4, L8 6,3; `mmc-apx3000`: APX3000R08009CA — DC 80, LF 50, DCON 25,4, CBDP 26, DAH 13, KWW 9,5, L8 6,
+  DHUB 70). Gniazdo łba śruby od spodu, fazka do piasty i kieszenie — poglądowo.
+*/
+export const GLOWICA_KORPUS = {
+  45: { lf: 40 / 63, dcon: 22 / 63, cbdp: 20 / 63, dah: 11 / 63, piasta: 50 / 63, kww: 10.4 / 63, l8: 6.3 / 63 },
+  90: { lf: 50 / 80, dcon: 25.4 / 80, cbdp: 26 / 80, dah: 13 / 80, piasta: 70 / 80, kww: 9.5 / 80, l8: 6 / 80 },
+} as const;
+
+/** bryła obrotowa z otworem: powierzchnia zewnętrzna rOut(θ, y), wewnętrzna rIn(θ, y), pierścienie den u dołu i u góry */
+function rura({ ys, N, rOut, rIn }: { ys: number[]; N: number; rOut: (th: number, y: number) => number; rIn: (th: number, y: number) => number }): THREE.BufferGeometry {
+  const pos: number[] = [], idx: number[] = [], K = ys.length;
+  for (const f of [rOut, rIn]) ys.forEach((y) => {
+    for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2, rr = f(th, y); pos.push(Math.cos(th) * rr, y, Math.sin(th) * rr); }
+  });
+  const o = (kk: number, i: number) => kk * N + (i % N), w = (kk: number, i: number) => K * N + kk * N + (i % N);
+  for (let kk = 0; kk < K - 1; kk++) for (let i = 0; i < N; i++) {
+    idx.push(o(kk, i), o(kk + 1, i), o(kk, i + 1), o(kk, i + 1), o(kk + 1, i), o(kk + 1, i + 1));   // zewnątrz
+    idx.push(w(kk, i), w(kk, i + 1), w(kk + 1, i), w(kk, i + 1), w(kk + 1, i + 1), w(kk + 1, i));   // otwór
+  }
+  for (let i = 0; i < N; i++) {
+    idx.push(o(0, i), o(0, i + 1), w(0, i), o(0, i + 1), w(0, i + 1), w(0, i));                     // spód
+    const t = K - 1; idx.push(o(t, i), w(t, i), o(t, i + 1), o(t, i + 1), w(t, i), w(t, i + 1));    // góra
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+/** dwa występy piasty po bokach rowka zabieraka (szerokość wRow, głębokość gRow), między otworem rOtw a piastą rh */
+function wystepyZabieraka(rh: number, rOtw: number, wRow: number, gRow: number, y0: number): THREE.BufferGeometry[] {
+  const h = wRow / 2, a0 = Math.asin(Math.min(1, h / rh)), b0 = Math.asin(Math.min(1, h / rOtw));
+  const ksz = new THREE.Shape();
+  ksz.moveTo(Math.cos(a0) * rh, h);
+  ksz.absarc(0, 0, rh, a0, Math.PI - a0, false);
+  ksz.lineTo(-Math.cos(b0) * rOtw, h);
+  ksz.absarc(0, 0, rOtw, Math.PI - b0, b0, true);
+  ksz.closePath();
+  return [0, Math.PI].map((obr) => {
+    const g = new THREE.ExtrudeGeometry(ksz, { depth: gRow, bevelEnabled: false, curveSegments: 48 });
+    g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); g.rotateY(obr);
+    return g;
+  });
+}
+
+/**
   Głowica z płytkami w gniazdach: płytka stoi powierzchnią natarcia w kierunku obrotu (M03), pochylona o osiowy (A.R.) i promieniowy (R.R.)
   kąt natarcia, naroże skrawające jest najniższym i najdalszym od osi punktem narzędzia. Korpus ma szczelinę dokładnie pod płytkę
   (gniazdo) i przed nią kieszeń wiórową. Proporcje korpusu poglądowe.
 */
 export function glowica(p: GlowicaP): Bryla {
-  const R = p.d / 2, H = Math.max(36, 0.65 * p.d), k = Math.min(1, p.d / 50), pl = GLOWICA_PLYTKI[p.kr];
+  const pl = GLOWICA_PLYTKI[p.kr], kp = GLOWICA_KORPUS[p.kr];
+  const R = p.d / 2, H = kp.lf * p.d, k = Math.min(1, p.d / 50);
+  const rh = (kp.piasta * p.d) / 2, rOtw = (kp.dcon * p.d) / 2, gOtw = kp.cbdp * p.d, rDah = (kp.dah * p.d) / 2;
+  const wRow = kp.kww * p.d, gRow = kp.l8 * p.d, rLeb = 1.6 * rDah, gLeb = Math.max(2, H - gOtw - 0.12 * p.d);   // rowek zabieraka; gniazdo łba śruby od spodu
   const s = pl.s * k;
   // obrys płytki w płaszczyźnie natarcia: x ≤ 0 do osi, y ≥ 0 w górę, naroże skrawające przy (0, 0); wierzchołki przeciwnie do zegara
   let obrys: P2[];
@@ -437,8 +486,10 @@ export function glowica(p: GlowicaP): Bryla {
   const kraw = obrys.map((a, i) => { const b = obrys[(i + 1) % obrys.length], t = norm2([b[0] - a[0], b[1] - a[1]]); return { a, n: [t[1], -t[0]] as P2 }; });
   const wPlytce = (q: THREE.Vector3, m: number) => q.z <= m && q.z >= -s - m && kraw.every(({ a, n }) => (q.x - a[0]) * n[0] + (q.y - a[1]) * n[1] <= m);
   const yb = 1.5 * k, rb = R - 2 * k;                        // dno korpusu nad narożem płytki, promień korpusu
+  const yZw = H * 0.52, rZw = rb - (yZw - yb) * 0.05, yPi = yZw + Math.max(0, rZw - rh);   // fazka 45° od korpusu do piasty
   const rk = (y: number) => {
-    if (y > H * 0.58) return y < H * 0.64 ? R * 0.74 : y < H * 0.72 ? R * 0.7 : R * 0.74;
+    if (y > yPi) return y > H - 0.6 ? rh - (y - (H - 0.6)) : rh;                 // piasta z fazką krawędzi
+    if (y > yZw) return Math.max(rh, rZw - (y - yZw));
     const fz = p.kr === 45 ? R + xMin * 0.5 - 1.5 * k + (y - yb) : rb - 1 * k + (y - yb);   // fazka korpusu od spodu (przy 45° wzdłuż krawędzi głównej)
     return Math.min(rb - (y - yb) * 0.05, fz);
   };
@@ -470,8 +521,13 @@ export function glowica(p: GlowicaP): Bryla {
     }
     return r;
   };
-  const ys = [yb, ...zakres(yb + 0.25 * k, yTop + 4 * k, Math.ceil((yTop + 4 * k - yb) / (0.35 * k))), ...zakres(yTop + 5 * k, H * 0.58, 8), H * 0.62, H * 0.66, H * 0.7, H * 0.74, H];
-  const korpus = obrotowa({ ys, N: 720, dol: "plaskie", r: promien });
+  // promień wewnętrzny: gniazdo łba śruby od spodu, otwór śruby (DAH), otwór trzpienia (DCON) od góry
+  const rWew = (y: number) => (y < gLeb ? rLeb : y < H - gOtw ? rDah : rOtw);
+  const yTopK = H - gRow;                                      // nad nim tylko dwa występy obok rowka zabieraka
+  const ysBaz = [yb, ...zakres(yb + 0.25 * k, yTop + 4 * k, Math.ceil((yTop + 4 * k - yb) / (0.35 * k))), ...zakres(yTop + 5 * k, yZw, 6), yZw + 0.02, yPi, yPi + 0.02, gLeb - 0.01, gLeb, H - gOtw - 0.01, H - gOtw, yTopK];   // pary pierścieni = ostre krawędzie przy cieniowaniu
+  const ys = [...new Set(ysBaz.filter((y) => y >= yb && y <= yTopK))].sort((a, b) => a - b);
+  const korpus = rura({ ys, N: 720, rOut: (th, y) => Math.max(rWew(y) + 1, promien(th, y)), rIn: (_, y) => rWew(y) });
+  const wystepy = wystepyZabieraka(rh, rOtw, wRow, gRow, yTopK);
   const plytki: THREE.BufferGeometry[] = [], sruby: THREE.BufferGeometry[] = [];
   const rs = pl.otw * 0.6 * k;
   for (const m of Mi) {
@@ -483,18 +539,18 @@ export function glowica(p: GlowicaP): Bryla {
   const lok = (i: number, x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyMatrix4(Mi[i]);
   const naKorpusie = (v: THREE.Vector3, d = 0.4) => { const th = Math.atan2(v.z, v.x), r = promien(th, v.y) + d; return new THREE.Vector3(Math.cos(th) * r, v.y, Math.sin(th) * r); };
   return {
-    czesci: [[korpus, "korpus"], ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
+    czesci: [[korpus, "korpus"], ...wystepy.map((g) => [g, "korpus"] as [THREE.BufferGeometry, Mat]), ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
     wysokosc: H,
     strefy: {
-      1: (_, i) => i === 0,
+      1: (_, i) => i <= 2,
       2: (v, i) => {
         if (i !== 0 || v.y > yTop + 3 * k) return false;
         return odwr.some((m) => { const w = v.clone().applyMatrix4(m); return wPlytce(w, 1.2 * k) || (w.z > 0 && w.z < kieszen && w.x > xMin - 2 * k && w.x < 2 * k); });
       },
-      3: (_, i) => i >= 1 && i <= p.z,
-      4: (_, i) => i > p.z,
+      3: (_, i) => i >= 3 && i < 3 + p.z,
+      4: (_, i) => i >= 3 + p.z,
     },
-    wymiary: [srednica(R, 0, -0.35 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, H, R * 0.74, 1.35 * R, "H")],
+    wymiary: [srednica(R, 0, -0.35 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, H, rh, 1.35 * R, "H"), srednica(rOtw, H, H + 0.3 * R, "DCON")],
     punkty: {
       1: katy.map((a) => { const b = a + Math.PI / p.z; return new THREE.Vector3(Math.cos(b) * rk(H * 0.4), H * 0.4, Math.sin(b) * rk(H * 0.4)); }),
       2: katy.map((_, i) => naKorpusie(lok(i, xMin * 0.5, yMax * 0.75, kieszen * 0.75))),

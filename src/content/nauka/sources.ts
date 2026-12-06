@@ -525,7 +525,7 @@ export const sources: Record<string, Source> = {
     id: "mmc-asx445", short: "Mitsubishi Materials — głowica ASX445", author: "Mitsubishi Materials",
     title: "ASX445 — głowica frezowa 45° na płytki SEMT13T3: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
     url: "https://mmusec.mmc-carbide.com/products/156283", accessed: "12/2026",
-    internal: "ASX445R0405E: KAPR 45, GAMP 20, GAMF −10; mniejsze średnice GAMF −13, większe GAMP 23 (karty 408356, 156241).",
+    internal: "ASX445R0405E: KAPR 45, GAMP 20, GAMF −10; mniejsze średnice GAMF −13, większe GAMP 23 (karty 408356, 156241). Proporcje korpusu w modelu: tabela ASX445-063A05R (DC 63, LF 40, DCON 22, CBDP 20, DAH 11, DCSFMS 50, KWW 10,4, L8 6,3) z katalogu MISUMI s. 1352, jp.c.misumi-ec.com/book/MME1_T02/pdf/1352.pdf.",
   },
   "mmc-semt13t3": {
     id: "mmc-semt13t3", short: "Mitsubishi Materials — płytka SEMT13T3", author: "Mitsubishi Materials",
@@ -537,7 +537,7 @@ export const sources: Record<string, Source> = {
     id: "mmc-apx3000", short: "Mitsubishi Materials — frez APX3000", author: "Mitsubishi Materials",
     title: "APX3000 — frez 90° na płytki AOMT1236: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
     url: "https://mmusec.mmc-carbide.com/products/351548", accessed: "12/2026",
-    internal: "APX3000R2506B: KAPR 90, GAMP 22, GAMF 27 — bez znaku (ASX445 na tej samej stronie ma znak minus). W modelu R.R. −27°: przy +27° obwód płytki o AN 11° nie miałby przyłożenia. Do weryfikacji w katalogu PDF.",
+    internal: "APX3000R2506B: KAPR 90, GAMP 22, GAMF 27 — bez znaku (ASX445 na tej samej stronie ma znak minus). W modelu R.R. −27° (decyzja Łukasza 2026-12-06): przy +27° obwód płytki o AN 11° nie miałby przyłożenia. Proporcje korpusu: APX3000R08009CA (DC 80, LF 50, DCON 25,4, CBDP 26, DAH 13, KWW 9,5, L8 6, DHUB 70), mmc-carbide.com/us/webcatalog/product/20065911.",
   },
   "mmc-aomt1236": {
     id: "mmc-aomt1236", short: "Mitsubishi Materials — płytka AOMT1236", author: "Mitsubishi Materials",
