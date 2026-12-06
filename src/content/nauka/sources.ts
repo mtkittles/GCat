@@ -521,6 +521,30 @@ export const sources: Record<string, Source> = {
     title: "Function of each cutting edge angle in face milling — kąty natarcia osiowy i promieniowy, kąt przystawienia, kąt pochylenia (informacja techniczna producenta)",
     url: "https://mitsubishicarbide.net/contents/mmus/enus/html/product/technical_information/information/f_shoumen.html", accessed: "11/2026",
   },
+  "mmc-asx445": {
+    id: "mmc-asx445", short: "Mitsubishi Materials — głowica ASX445", author: "Mitsubishi Materials",
+    title: "ASX445 — głowica frezowa 45° na płytki SEMT13T3: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
+    url: "https://mmusec.mmc-carbide.com/products/156283", accessed: "12/2026",
+    internal: "ASX445R0405E: KAPR 45, GAMP 20, GAMF −10; mniejsze średnice GAMF −13, większe GAMP 23 (karty 408356, 156241).",
+  },
+  "mmc-semt13t3": {
+    id: "mmc-semt13t3", short: "Mitsubishi Materials — płytka SEMT13T3", author: "Mitsubishi Materials",
+    title: "SEMT13T3AGSN-JM — płytka do głowicy 45°: okrąg wpisany, grubość, kąt przyłożenia, ścinek wygładzający, promień naroża (karta produktu)",
+    url: "https://www.mitsubishicarbide.net/mmus/enus/rotating_inserts/no_srs/20091918", accessed: "12/2026",
+    internal: "Wymiary w calach: IC .528 (13,4 mm), S .156 (3,97), AN 20°, BS .075 (1,9), RE .059 (1,5), D1 .169 (4,3), KRINS 45°.",
+  },
+  "mmc-apx3000": {
+    id: "mmc-apx3000", short: "Mitsubishi Materials — frez APX3000", author: "Mitsubishi Materials",
+    title: "APX3000 — frez 90° na płytki AOMT1236: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
+    url: "https://mmusec.mmc-carbide.com/products/351548", accessed: "12/2026",
+    internal: "APX3000R2506B: KAPR 90, GAMP 22, GAMF 27 — bez znaku (ASX445 na tej samej stronie ma znak minus). W modelu R.R. −27°: przy +27° obwód płytki o AN 11° nie miałby przyłożenia. Do weryfikacji w katalogu PDF.",
+  },
+  "mmc-aomt1236": {
+    id: "mmc-aomt1236", short: "Mitsubishi Materials — płytka AOMT1236", author: "Mitsubishi Materials",
+    title: "AOMT123608PEER — płytka do frezu APX3000: długość, szerokość, grubość, kąt przyłożenia, promień naroża (karta produktu)",
+    url: "https://mitsubishicarbide.net/mmus/enus/rotating_inserts/no_srs/20091960", accessed: "12/2026",
+    internal: "L 12, LE 10, W1 6,6, S 3,6, AN 11°, BS 1,2, RE 0,8, D1 2,95 mm.",
+  },
   "sandvik-frezowanie-czolowe": {
     id: "sandvik-frezowanie-czolowe", short: "Sandvik Coromant — frezowanie czołowe", author: "Sandvik Coromant",
     title: "Face milling — frezowanie czołowe: kąt przystawienia, średnica i położenie głowicy, wejście w materiał (strona producenta)",

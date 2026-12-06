@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { fazowy, glowica, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
+import { fazowy, glowica, GLOWICA_PLYTKI, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { MODELE_CFG } from "@/components/narzedzie3d/modele";
 import { czoloFreza } from "@/components/narzedzie3d/czolo";
 import { OPISY } from "@/components/narzedzie3d/opisy";
@@ -80,6 +80,24 @@ describe("bryły narzędzi frezarki (S3a)", () => {
     const { box } = pudlo(gl);
     expect(box.max.x).toBeLessThanOrEqual(31.5 + 0.01);
     expect(box.min.y).toBeCloseTo(0, 3);
+  });
+
+  it("głowica: płytki w gniazdach — naroże na średnicy i najniżej, korpus nie wchodzi w płytkę, kąty z katalogu", () => {
+    expect(GLOWICA_PLYTKI[45]).toMatchObject({ ar: 20, rr: -10, an: 20 });
+    expect(GLOWICA_PLYTKI[90]).toMatchObject({ ar: 22, an: 11 });
+    for (const [d, kr] of [[50, 45], [80, 45], [63, 90], [20, 45]] as const) {
+      const gl = glowica({ d, z: 5, kr });
+      const R = d / 2, pl = gl.czesci.filter(([, m]) => m === "plytka").map(([g]) => g);
+      expect(pl).toHaveLength(5);
+      let rMax = 0, yMin = Infinity;
+      for (const g of pl) { const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) { rMax = Math.max(rMax, Math.hypot(p.getX(i), p.getZ(i))); yMin = Math.min(yMin, p.getY(i)); } }
+      expect(rMax, `${d}/${kr}`).toBeGreaterThan(R - 0.05);
+      expect(rMax).toBeLessThanOrEqual(R + 0.01);
+      expect(yMin).toBeCloseTo(0, 3);
+      // korpus: żaden punkt powierzchni nie wystaje poza średnicę i nie schodzi poniżej naroży płytek
+      const k = gl.czesci[0][0].getAttribute("position");
+      for (let i = 0; i < k.count; i++) { expect(Math.hypot(k.getX(i), k.getZ(i))).toBeLessThan(R); expect(k.getY(i)).toBeGreaterThan(0); }
+    }
   });
 
   it("czoło freza: ostrza czołowe z przyłożeniem i wrębem, oś w jednym punkcie", () => {
