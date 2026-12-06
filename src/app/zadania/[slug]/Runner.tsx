@@ -9,6 +9,7 @@ import type { Exercise } from "@/lib/content";
 import { exerciseTools } from "@/lib/programLibrary";
 import { markExerciseDone } from "@/lib/exercisesDone";
 import Protokol from "@/components/zadania/Protokol";
+import { zapisz } from "@/lib/zdarzenia";
 
 /*
   Strona zadania: po lewej treść zadania (z serwera, jako children), przyciski, podpowiedzi i wynik,
@@ -21,6 +22,9 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
   const [res, setRes] = useState<CheckResult | null>(null);
   const [showRef, setShowRef] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
+  // anonimowy dziennik kroków (lib/zdarzenia.ts): otwarcie zadania, każda próba sprawdzenia, podpowiedź, rozwiązanie
+  const proba = useRef(0);
+  useEffect(() => { zapisz({ typ: "zadanie_start", zadanie: ex.slug }); }, [ex.slug]);
   // telefon i tablet: zakładki Zadanie | Program (na komputerze obie kolumny naraz)
   const [tab, setTab] = useState<"brief" | "shop">("brief");
 
@@ -38,6 +42,8 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
     const r = checkExercise(src, { mode: ex.mode, reference: ex.reference, tolerance: ex.tolerance, requireCodes: ex.requireCodes, forbidCodes: ex.forbidCodes, maxCutLength: ex.maxCutLength });
     setRes(r);
     if (r.passed) markExerciseDone(ex.slug);
+    proba.current += 1;
+    zapisz({ typ: "zadanie_sprawdz", zadanie: ex.slug, wynik: r.passed ? "ok" : "nok", procent: r.score, proba: proba.current });
     setTab("brief");
   };
 
@@ -51,8 +57,8 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
         {children}
         <div className="task-actions">
           <button className="btn" onClick={run}>Sprawdź program</button>
-          {hintsShown < ex.hints.length && <button onClick={() => setHintsShown((n) => n + 1)}>Podpowiedź {hintsShown + 1}/{ex.hints.length}</button>}
-          <button onClick={() => setShowRef((v) => !v)}>{showRef ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
+          {hintsShown < ex.hints.length && <button onClick={() => { setHintsShown((n) => n + 1); zapisz({ typ: "podpowiedz", zadanie: ex.slug }); }}>Podpowiedź {hintsShown + 1}/{ex.hints.length}</button>}
+          <button onClick={() => { if (!showRef) zapisz({ typ: "rozwiazanie", zadanie: ex.slug }); setShowRef((v) => !v); }}>{showRef ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
           <button onClick={() => { setSrc(ex.starter); setRes(null); }}>Od nowa</button>
         </div>
 

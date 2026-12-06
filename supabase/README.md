@@ -26,3 +26,9 @@ Tabela `public.uwagi` (`migrations/0002_uwagi.sql`): formularz na stronie tylko 
 Przegląd na stronie: **/edytor/uwagi** (tylko konto GitHub z prawem zapisu) — lista zgłoszeń i przyciski statusu (`nowe` / `w toku` / `zamkniete`).
 Wymaga: migracji `migrations/0003_uwagi_panel.sql` i zmiennej `SUPABASE_SECRET_KEY` w Vercel (klucz `sb_secret_…`, typ **Secret**, bez `NEXT_PUBLIC_` — używany tylko na serwerze, `src/app/api/uwagi/route.ts`).
 Zapasowo: Table Editor → `uwagi`.
+
+## Dziennik kroków w zadaniach
+
+Tabela `public.zdarzenia` (`migrations/0004_zdarzenia.sql`): strona zadania dopisuje anonimowe zdarzenia (otwarcie, sprawdzenie z wynikiem i numerem próby, podpowiedź, rozwiązanie). `anon` ma tylko INSERT, bez odczytu.
+Przegląd: **/edytor/zdarzenia** (konto GitHub z prawem zapisu) — tabela zadań, przebiegi i licznik bramki 2 pilotażu. Uczestnik pilotażu wchodzi z linku `?pilot=<kod>`.
+Wymaga tej samej zmiennej `SUPABASE_SECRET_KEY` co panel uwag. Retencja w polityce prywatności: do 12 miesięcy — starsze wiersze usuwa się w SQL Editor: `delete from public.zdarzenia where created_at < now() - interval '12 months';`.

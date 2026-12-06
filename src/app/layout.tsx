@@ -2,6 +2,7 @@ import UwagiHost, { UwagaLink } from "@/components/uwagi/UwagiHost";
 import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Odslony from "@/components/zdarzenia/Odslony";
 import { SITE_URL } from "@/lib/site";
 import AppToaster from "@/components/shell/AppToaster";
 import SmoothScroll from "@/components/shell/SmoothScroll";
@@ -106,6 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppToaster />
         <SmoothScroll />
         <ShortcutsHelp />
+        {/* Statystyki odwiedzin Vercel Web Analytics (bez ciasteczek) — tylko na produkcji; trzeba je włączyć w panelu Vercel. */}
+        {process.env.VERCEL_ENV === "production" && <Odslony />}
       </body>
     </html>
   );

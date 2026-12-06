@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
       <article className="article grid gap-4">
         <p>Ten dokument wyjaśnia, jakie dane osobowe przetwarza serwis GCat, po co, na jakiej podstawie i jakie prawa Ci przysługują zgodnie z RODO (rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679).</p>
-        <p><strong>Bez konta nie zbieramy żadnych danych osobowych</strong>, chyba że sam wyślesz uwagę przez formularz „Zgłoś uwagę”. Lekcje, karty kodów, symulator, zadania i kalkulatory działają bez logowania, a Twój postęp zostaje wtedy tylko w Twojej przeglądarce.</p>
+        <p><strong>Bez konta nie zbieramy danych, które pozwalają Cię zidentyfikować</strong>, chyba że sam wyślesz uwagę przez formularz „Zgłoś uwagę”. Zbieramy natomiast anonimowe statystyki odwiedzin i anonimowy dziennik kroków w zadaniach (punkt 2). Lekcje, karty kodów, symulator, zadania i kalkulatory działają bez logowania, a Twój postęp zostaje wtedy tylko w Twojej przeglądarce.</p>
         <p>Formularz „Zgłoś uwagę” zapisuje opis, który wpiszesz, adres strony, oznaczenie elementu (np. rysunku), wersję strony i — tylko jeśli go podasz — adres e‑mail, żebyśmy mogli odpowiedzieć. Zgłoszenia trafiają do bazy Supabase i służą wyłącznie do poprawiania serwisu.</p>
 
         <h2>1. Administrator danych</h2>
@@ -38,9 +38,17 @@ export default function PrivacyPage() {
           <li><strong>Dane techniczne</strong> — adres IP, typ przeglądarki i czas żądania zapisywane w dziennikach serwera i usługi logowania, potrzebne do działania i bezpieczeństwa serwisu.</li>
         </ul>
 
+        <p>Bez logowania, u każdego odwiedzającego:</p>
+        <ul>
+          <li><strong>Statystyki odwiedzin (Vercel Web Analytics)</strong> — adres odwiedzonej strony, strona, z której przyszedłeś, kraj, rodzaj urządzenia, system i przeglądarka. Vercel rozpoznaje kolejne odsłony tej samej wizyty po skrócie (hashu) obliczanym z żądania; skrót nie jest zapisywany na Twoim urządzeniu i wygasa po 24 godzinach. Nie używamy przy tym ciasteczek.</li>
+          <li><strong>Dziennik kroków w zadaniach</strong> — przy zadaniach programistycznych zapisujemy: które zadanie otwarto, wynik i numer próby sprawdzenia, czy otwarto podpowiedź lub rozwiązanie, rodzaj ekranu (telefon, tablet, komputer), czas zdarzenia i losowy identyfikator ważny do przeładowania strony. Nie zapisujemy treści Twojego programu, adresu IP ani niczego, co łączy wpis z kontem.</li>
+          <li><strong>Kod uczestnika pilotażu</strong> — tylko jeśli wejdziesz z linku z dopiskiem <code>?pilot=…</code>, który dostajesz, zgadzając się na udział w badaniu. Wtedy kod i losowy identyfikator zostają w Twojej przeglądarce, żeby łączyć Twoje próby między wizytami. Link z <code>?pilot=0</code> je usuwa.</li>
+        </ul>
+
         <h2>3. Cele i podstawy prawne</h2>
         <ul>
           <li><strong>Prowadzenie konta i synchronizacja postępu między urządzeniami</strong> — wykonanie umowy o świadczenie usługi drogą elektroniczną (art. 6 ust. 1 lit. b RODO), na zasadach z <Link href="/regulamin">regulaminu</Link>.</li>
+          <li><strong>Statystyki odwiedzin i dziennik kroków w zadaniach</strong> — sprawdzanie, które materiały są używane i gdzie uczący się utykają, żeby poprawiać lekcje i zadania — prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO). Dane z dziennika uczestników pilotażu — zgoda wyrażona przy zapisie na badanie (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać.</li>
           <li><strong>Bezpieczeństwo serwisu</strong>, w tym wykrywanie nadużyć i obsługa błędów — prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO).</li>
           <li><strong>Odpowiedzi na Twoje wiadomości i wnioski dotyczące danych</strong> — wypełnienie obowiązku prawnego (art. 6 ust. 1 lit. c RODO) oraz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
         </ul>
@@ -49,8 +57,8 @@ export default function PrivacyPage() {
         <h2>4. Komu powierzamy dane</h2>
         <p>Korzystamy z dostawców, którzy przetwarzają dane w naszym imieniu (podmioty przetwarzające) na podstawie umów powierzenia:</p>
         <ul>
-          <li><strong>Supabase Inc.</strong> — baza danych i logowanie. Dane konta są przechowywane w regionie {LEGAL.supabaseRegion}.</li>
-          <li><strong>Vercel Inc.</strong> — hosting strony i obsługa żądań, w tym dzienniki serwera.</li>
+          <li><strong>Supabase Inc.</strong> — baza danych (w tym dziennik kroków w zadaniach) i logowanie. Dane konta są przechowywane w regionie {LEGAL.supabaseRegion}.</li>
+          <li><strong>Vercel Inc.</strong> — hosting strony i obsługa żądań, w tym dzienniki serwera, oraz statystyki odwiedzin (Vercel Web Analytics).</li>
         </ul>
         <p><strong>Google Ireland Ltd.</strong> uczestniczy w logowaniu tylko wtedy, gdy wybierzesz „Zaloguj przez Google”. Google przetwarza wtedy dane jako odrębny administrator, na zasadach własnej polityki prywatności.</p>
         <p>Supabase i Vercel to firmy z USA. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, odbywa się to na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji o odpowiednim stopniu ochrony (EU‑US Data Privacy Framework), zgodnie z umowami tych dostawców.</p>
@@ -60,6 +68,8 @@ export default function PrivacyPage() {
         <ul>
           <li><strong>Dane konta</strong> (e‑mail, nazwa, postęp, wyniki, programy) — do czasu usunięcia konta. Konto usuniesz sam na stronie <Link href="/konto">Konto</Link> przyciskiem „Usuń konto”; dane znikają z bazy od razu.</li>
           <li><strong>Zgłoszenia uwag</strong> — do czasu rozpatrzenia zgłoszenia, nie dłużej niż 12 miesięcy.</li>
+          <li><strong>Dziennik kroków w zadaniach</strong> — nie dłużej niż 12 miesięcy.</li>
+          <li><strong>Statystyki odwiedzin</strong> — w zbiorczej postaci w panelu Vercel, przez okres zależny od planu usługi Vercel.</li>
           <li><strong>Dzienniki techniczne</strong> — przez krótki okres określony przez dostawców (Supabase, Vercel), potrzebny do działania i bezpieczeństwa serwisu.</li>
           <li><strong>Korespondencja</strong> — przez czas potrzebny do załatwienia sprawy, a potem do upływu okresu przedawnienia ewentualnych roszczeń.</li>
         </ul>
@@ -78,11 +88,12 @@ export default function PrivacyPage() {
         <p>Pozostałe wnioski wyślij na adres administratora z punktu 1. Odpowiemy bez zbędnej zwłoki, najpóźniej w ciągu miesiąca.</p>
 
         <h2>7. Pamięć przeglądarki i ciasteczka</h2>
-        <p>GCat <strong>nie używa ciasteczek reklamowych ani analitycznych</strong> i nie śledzi Cię między stronami. Nie ma tu reklam, pikseli śledzących ani narzędzi statystyk odwiedzin. Czcionki są serwowane z naszej domeny, bez zapytań do zewnętrznych serwerów.</p>
+        <p>GCat <strong>nie używa ciasteczek reklamowych ani analitycznych</strong> i nie śledzi Cię między stronami. Nie ma tu reklam ani pikseli śledzących. Statystyki odwiedzin (Vercel Web Analytics) działają bez ciasteczek i bez zapisu czegokolwiek na Twoim urządzeniu. Czcionki są serwowane z naszej domeny, bez zapytań do zewnętrznych serwerów.</p>
         <p>W pamięci przeglądarki (localStorage) zapisujemy tylko dane potrzebne do działania strony. Zostają na Twoim urządzeniu, dopóki ich nie usuniesz:</p>
         <ul>
           <li>postęp nauki, zaliczone zadania, zapisane programy i fiszki,</li>
           <li>ustawienia: motyw jasny/ciemny, układ symulatora, filtry listy kodów,</li>
+          <li>u uczestników pilotażu — kod uczestnika i losowy identyfikator (punkt 2); zapisują się tylko po wejściu z linku pilotażu, czyli za Twoją zgodą,</li>
           <li>po zalogowaniu — token sesji logowania (Supabase), żeby nie trzeba było logować się przy każdej wizycie.</li>
         </ul>
         <p>To przechowywanie jest niezbędne do świadczenia usługi, o którą prosisz, więc zgodnie z ustawą Prawo komunikacji elektronicznej nie wymaga osobnej zgody. Dane usuniesz, czyszcząc dane witryny w ustawieniach przeglądarki.</p>

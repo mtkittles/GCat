@@ -3606,3 +3606,14 @@ body { --keyboard-zindex: 1300; --suggestion-zindex: 1310; }
 .uwp-st button { min-height: 36px; padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: transparent; color: var(--ink-2); font: 500 var(--fs-aux)/1 var(--font-sans); cursor: pointer; }
 .uwp-st button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .uwp-st button:disabled { opacity: .6; cursor: wait; }
+
+/* Dziennik zadań (/edytor/zdarzenia) — panel jak uwagi, tabele przewijane w bok na telefonie */
+.zdp h2 { margin: 0 0 .5rem; font: 600 var(--fs-h3)/1.3 var(--font-display); color: var(--ink); }
+.zdp .uwp-tab[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+.zdp-check { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-aux); color: var(--ink-2); }
+.zdp-bramka { display: grid; gap: .5rem; padding: .9rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--card); }
+.zdp-sel { font-size: var(--fs-aux); color: var(--ink-2); }
+.zdp-sel select { margin-left: .4rem; min-height: 36px; font: 500 var(--fs-aux)/1 var(--font-mono); }
+.zdp-wynik { margin: 0; color: var(--ink); font-size: var(--fs-text); }
+.zdp-scroll { overflow-x: auto; min-width: 0; }
+

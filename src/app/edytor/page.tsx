@@ -47,6 +47,7 @@ export default function EdytorIndex() {
         <h2 className="card-h">Inne treści</h2>
         <div className="ed-index-grid">
           <Link href="/edytor/uwagi"><code>Uwagi czytelników</code><span>Zgłoszenia z formularza i ich status</span></Link>
+          <Link href="/edytor/zdarzenia"><code>Dziennik zadań</code><span>Kroki w zadaniach i bramka 2 pilotażu</span></Link>
           <Link href="/rysownik"><code>Rysownik</code><span>Rysunki w stylu strony</span></Link>
           <a href={panelUrl()}><code>Panel Keystatic</code><span>Zapasowo: dotychczasowy panel treści</span></a>
         </div>
