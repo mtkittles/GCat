@@ -96,7 +96,10 @@ describe("bryły narzędzi frezarki (S3a)", () => {
       expect(yMin).toBeCloseTo(0, 3);
       // korpus: żaden punkt powierzchni nie wystaje poza średnicę i nie schodzi poniżej naroży płytek
       const k = gl.czesci[0][0].getAttribute("position");
-      for (let i = 0; i < k.count; i++) { expect(Math.hypot(k.getX(i), k.getZ(i))).toBeLessThan(R); expect(k.getY(i)).toBeGreaterThan(0); }
+      let rK = 0, yK = Infinity;
+      for (let i = 0; i < k.count; i++) { rK = Math.max(rK, Math.hypot(k.getX(i), k.getZ(i))); yK = Math.min(yK, k.getY(i)); }
+      expect(rK).toBeLessThan(R);
+      expect(yK).toBeGreaterThan(0);
     }
   });
 

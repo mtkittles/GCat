@@ -500,7 +500,7 @@ export function glowica(p: GlowicaP): Bryla {
     obrys.forEach((a, i) => { const b = obrys[(i + 1) % obrys.length]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) m = Math.min(m, a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])); });
     return y > yMax ? xMin : m;
   };
-  const q = new THREE.Vector3();
+  const q = new THREE.Vector3(), kier = new THREE.Vector3();
   const promien = (th: number, y: number) => {
     let r = rk(y);
     if (y > yTop + 4 * k) return r;
@@ -508,10 +508,16 @@ export function glowica(p: GlowicaP): Bryla {
       let da = th - katy[i]; da = ((da % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
       if (da < -0.5 || da > (kieszen + 4) / R + 0.2) continue;
       // gniazdo: promień, na którym promień wodzący (θ, y) wchodzi w płytkę z luzem 0,15 mm
-      for (let t = R - Math.abs(xMin) - 6 * k; t < r; t += 0.2) {
-        q.set(Math.cos(th) * t, y, Math.sin(th) * t).applyMatrix4(odwr[i]);
-        if (wPlytce(q, 0.15)) { r = Math.min(r, t - 0.05); break; }
-      }
+      // (przecięcie promienia z pryzmą płytki w jej układzie — półprzestrzenie: natarcie, spód, krawędzie obrysu)
+      const o = q.set(0, y, 0).applyMatrix4(odwr[i]).clone(), dr = kier.set(Math.cos(th), 0, Math.sin(th)).transformDirection(odwr[i]);
+      let t0 = R - Math.abs(xMin) - 6 * k, t1 = r;
+      const tnij = (a: number, b: number) => {   // a + b·t ≤ 0
+        if (Math.abs(b) < 1e-12) { if (a > 0) t1 = -Infinity; return; }
+        const t = -a / b; if (b > 0) t1 = Math.min(t1, t); else t0 = Math.max(t0, t);
+      };
+      tnij(o.z - 0.15, dr.z); tnij(-o.z - s - 0.15, -dr.z);
+      for (const { a, n } of kraw) tnij((o.x - a[0]) * n[0] + (o.y - a[1]) * n[1] - 0.15, dr.x * n[0] + dr.y * n[1]);
+      if (t0 <= t1) r = Math.min(r, t0 - 0.05);
       // kieszeń wiórowa: przed powierzchnią natarcia, do wewnętrznej krawędzi płytki, zamknięta nad płytką
       q.set(Math.cos(th) * r, y, Math.sin(th) * r).applyMatrix4(odwr[i]);
       if (q.z > 0 && q.z < kieszen && q.y < yTop + 3 * k) {
