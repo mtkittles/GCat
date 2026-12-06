@@ -2,8 +2,13 @@ import ExerciseList from "./ExerciseList";
 import ProgramPreview from "@/components/ProgramPreview";
 import { exercises } from "@/lib/content";
 import type { LibProgram } from "@/lib/programLibrary";
+import { meta } from "@/lib/seo";
 
-export const metadata = { title: "Zadania z G-kodu — GCat" };
+export const metadata = meta({
+  tytul: "Zadania z G-kodu — GCat",
+  opis: "Zadania z G-kodu ze sprawdzaniem toru: piszesz program, symulator porównuje go z wzorcem i pokazuje protokół odchyłki OK albo NOK.",
+  sciezka: "/zadania",
+});
 
 /* Miniatury liczone przy budowie strony: detal z rozwiązania wzorcowego. */
 export default function Page() {

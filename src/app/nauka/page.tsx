@@ -9,8 +9,13 @@ import { gcodes } from "@/lib/gcodes";
 import { artsOf, dzialy as techDzialy, publicArts } from "@/lib/technologia";
 import { pl } from "@/lib/plural";
 import PageHead from "@/components/ui/PageHead";
+import { meta } from "@/lib/seo";
 
-export const metadata = { title: "Nauka G-kodu krok po kroku — GCat" };
+export const metadata = meta({
+  tytul: "Nauka G-kodu krok po kroku — GCat",
+  opis: "Lekcje G-kodu krok po kroku: ścieżki frezowania i toczenia, ćwiczenia w symulatorze i plan 7 dni do pierwszego programu.",
+  sciezka: "/nauka",
+});
 
 const N = readyLessons("frezowanie").length + readyLessons("toczenie").length;
 /* Centrum nauki (V3.1): obszary nauki i mapa nauki przeniesione ze strony startowej. */

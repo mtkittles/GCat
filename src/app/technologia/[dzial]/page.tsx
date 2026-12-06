@@ -6,13 +6,14 @@ import TechDzialList from "@/components/technologia/TechDzialList";
 import TechThumb from "@/components/technologia/TechThumb";
 import { artsOf, artykulow, dzialBySlug, dzialy } from "@/lib/technologia";
 import PageHead from "@/components/ui/PageHead";
+import { meta, tytul } from "@/lib/seo";
 
 export function generateStaticParams() { return dzialy.map((d) => ({ dzial: d.slug })); }
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ dzial: string }> }): Promise<Metadata> {
   const d = dzialBySlug((await params).dzial);
-  return d ? { title: `${d.title} — Technologia — GCat`, description: d.short } : { title: "Technologia — GCat" };
+  return d ? meta({ tytul: tytul(d.title, "Technologia", "GCat"), opis: d.short, sciezka: `/technologia/${d.slug}` }) : { title: "Technologia — GCat" };
 }
 
 /* /technologia/<dział> — lista artykułów z miniaturą rysunku i filtrami (obróbka, poziom). */

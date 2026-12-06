@@ -1,10 +1,12 @@
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 
-export const metadata = {
-  title: "GCat Labs — krótkie doświadczenia z G-kodem",
-  description: "Krótkie doświadczenia: zmieniasz jedną wartość i od razu widzisz skutek na torze narzędzia.",
-};
+import { meta } from "@/lib/seo";
+export const metadata = meta({
+  tytul: "GCat Labs — krótkie doświadczenia z G-kodem",
+  opis: "Krótkie doświadczenia: zmieniasz jedną wartość i od razu widzisz skutek na torze narzędzia.",
+  sciezka: "/labs",
+});
 
 /* GCat Labs (pakiet I): podmarka doświadczeń. Kolejność z audytu produktu 01.12.2026. */
 const LABS = [

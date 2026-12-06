@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import ProGate from "@/components/technologia/ProGate";
 import TechArticleView from "@/components/technologia/TechArticleView";
 import { artykulMdx } from "@/lib/mdx/technologia";
-import { artByKey, artsOf, artykuly, dzialBySlug } from "@/lib/technologia";
+import { artByKey, artHref, artsOf, artykuly, dzialBySlug } from "@/lib/technologia";
+import { meta, tytul } from "@/lib/seo";
 
 export function generateStaticParams() { return artykuly.map((a) => ({ dzial: a.dzial, slug: a.slug })); }
 export const dynamicParams = false;
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { dzial, slug } = await params;
   const a = artByKey(`${dzial}/${slug}`);
   if (!a) return { title: "Technologia — GCat" };
-  return { title: `${a.title} — ${dzialBySlug(a.dzial)?.title ?? "Technologia"} — GCat`, description: a.short, ...(a.plan === "pro" ? { robots: { index: false, follow: true } } : {}) };
+  return meta({ tytul: tytul(a.title, dzialBySlug(a.dzial)?.title ?? "Technologia", "GCat"), opis: a.short, sciezka: artHref(a), noindex: a.plan === "pro" });
 }
 
 /* Układ: src/components/technologia/TechArticleView.tsx (ten sam widok w edytorze treści). */

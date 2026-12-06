@@ -3,11 +3,13 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { LEGAL } from "@/lib/legal";
 import PageHead from "@/components/ui/PageHead";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Regulamin — GCat",
-  description: "Zasady korzystania z serwisu edukacyjnego GCat: konto, plany Free i Pro, odpowiedzialność, reklamacje.",
-};
+export const metadata: Metadata = meta({
+  tytul: "Regulamin — GCat",
+  opis: "Zasady korzystania z serwisu edukacyjnego GCat: konto, plany Free i Pro, odpowiedzialność, reklamacje.",
+  sciezka: "/regulamin",
+});
 
 export default function TermsPage() {
   return (

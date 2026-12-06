@@ -1,11 +1,12 @@
 import LessonView from "@/components/lesson/LessonView";
-import { lessonDoc, readyLessons } from "@/lib/course";
+import { lessonDoc, lessonHref, readyLessons } from "@/lib/course";
+import { meta, tytul } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return readyLessons("frezowanie").map((l) => ({ slug: l.slug! })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const l = lessonDoc("frezowanie", (await params).slug);
-  return { title: l ? `${l.id} ${l.title} — GCat` : "Lekcja — GCat", description: l?.doc?.goal };
+  const slug = (await params).slug, l = lessonDoc("frezowanie", slug);
+  return l ? meta({ tytul: tytul(`${l.id} ${l.title}`, "GCat"), opis: l.doc?.goal, sciezka: lessonHref("frezowanie", slug) }) : { title: "Lekcja — GCat" };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   return <LessonView track="frezowanie" slug={(await params).slug} />;

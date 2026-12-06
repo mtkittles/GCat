@@ -8,10 +8,12 @@ import { flat, lessonHref, type Track } from "@/lib/course";
 import { EXERCISE_FIGS } from "@/components/zadania/figs";
 import Shared, { vtName } from "@/components/ui/Shared";
 import { motionClass } from "@/lib/motionClass";
+import { meta, tytul } from "@/lib/seo";
 
 export function generateStaticParams() { return exercises.map((e) => ({ slug: e.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const e = exerciseBySlug((await params).slug); return { title: e ? `${e.title} — zadanie — GCat` : "Zadanie" };
+  const e = exerciseBySlug((await params).slug);
+  return e ? meta({ tytul: tytul(e.title, "zadanie", "GCat"), opis: e.brief, sciezka: `/zadania/${e.slug}` }) : { title: "Zadanie — GCat" };
 }
 
 const LEVEL = { 1: "podstawy", 2: "średni", 3: "zaawansowany" } as const;

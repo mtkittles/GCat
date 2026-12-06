@@ -3,11 +3,12 @@ import CardView from "@/components/karta/CardView";
 import { bySlug, gcodes } from "@/lib/gcodes";
 import { kartaMdx } from "@/lib/mdx/kody";
 
+import { meta, tytul } from "@/lib/seo";
 export function generateStaticParams() { return gcodes.map((g) => ({ slug: g.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = bySlug((await params).slug);
-  return g ? { title: `${g.code} — ${g.name} — GCat`, description: g.short } : { title: "Kod — GCat" };
+  return g ? meta({ tytul: tytul(`${g.code} — ${g.name}`, "GCat"), opis: g.short, sciezka: `/kody/${g.slug}` }) : { title: "Kod — GCat" };
 }
 
 /* Układ karty: src/components/karta/CardView.tsx (ten sam widok w edytorze treści). */
