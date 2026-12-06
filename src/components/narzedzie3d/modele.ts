@@ -3,7 +3,7 @@
   (bryly.ts — ta sama co w symulatorze), nazwy numerów części (jak w liście oznaczeń artykułu) i wiersze pod modelem.
   Nowy model: wpis tutaj + id w MODELE (Narzedzie3D.tsx) i w remark ENUMS. Proporcje brył są poglądowe.
 */
-import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "./bryly";
+import { fazowy, frez, glowica, GLOWICA_PLYTKI, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "./bryly";
 import { skok } from "./geometria-frez";
 import { dlugoscBoku, katyNaroza, kodModelu, okragWpisany, plytka, type KsztaltP, type PlytkaP } from "./plytka";
 import { PRZYLOZENIA } from "@/lib/iso1832";
@@ -155,7 +155,10 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     start: { d: 63, z: 5, kr: 45 },
     buduj: (p) => glowica({ d: num(p, "d"), z: num(p, "z"), kr: num(p, "kr") as 45 }),
     lista: "glowica-frezowa",
-    info: (p) => [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka (poglądowo)", num(p, "kr") === 45 ? "kwadratowa" : "prostokątna"]],
+    info: (p) => {
+      const pl = GLOWICA_PLYTKI[num(p, "kr") === 45 ? 45 : 90], zn = (v: number) => (v > 0 ? `+${v}°` : `−${-v}°`);
+      return [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka", pl.nazwa], ["A.R. · R.R.", `${zn(pl.ar)} · ${zn(pl.rr)}`]];
+    },
   },
   "plytka-iso": {
     nazwa: "Płytka wymienna",

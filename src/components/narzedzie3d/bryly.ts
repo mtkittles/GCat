@@ -342,76 +342,227 @@ export function tarczowy(p: TarczowyP): Bryla {
 
 /* ───────────── głowica frezowa ───────────── */
 export interface GlowicaP { d: number; z: number; kr: 45 | 90 }
-/** Głowica z płytkami: korpus, z gniazd na obwodzie, płytka kwadratowa (κr 45°) albo prostokątna (κr 90°), śruba mocująca. */
-export function glowica(p: GlowicaP): Bryla {
-  const R = p.d / 2, H = Math.max(36, 0.65 * p.d), gr = 4.76, y0 = 2;
-  // płytka: κr 90° — rombowa 85° (główna krawędź wzdłuż osi), κr 45° — kwadratowa obrócona o 45° ze ścięciem (wygładzające)
-  const L = p.kr === 45 ? 12.7 : 15, W = p.kr === 45 ? 12.7 : 9.5;
-  const hp = p.kr === 45 ? L * Math.SQRT2 - 0.8 : L, wp = p.kr === 45 ? L * Math.SQRT2 : W;   // wysokość i szerokość obrysu płytki
-  const yDol = 0;                                         // naroże płytki — najniższy punkt narzędzia
-  const kieszen = 0.5, za = (gr + 2) / R, sruba = rad(14); // kieszeń przed płytką, gniazdo pod płytkę (grubość + luz) [rad], skręt kieszeni
-  const yK = y0 + hp + 3;                                 // wysokość gniazda płytki
-  const korpus = obrotowa({
-    ys: [y0, y0 + 1.2, ...zakres(y0 + 2, H * 0.58, 44), H * 0.62, H * 0.66, H * 0.7, H * 0.74, H], N: 480, dol: "plaskie",
-    r: (th, y) => {
-      // korpus: szeroki przy płytkach, zwęża się ku mocowaniu, rowek, walec mocowania
-      const rk = y < y0 + 1.2 ? R - 4.5 : y <= H * 0.58 ? R - 2.2 - (y - y0) * 0.12 : y < H * 0.64 ? R * 0.74 : y < H * 0.72 ? R * 0.7 : R * 0.74;
-      if (y > H * 0.58) return rk;
-      const kat0 = (y - y0) * Math.tan(sruba) / R;        // kieszeń wiórowa skręca ku tyłowi jak rowek śrubowy
-      const u = ((((th - kat0) / (Math.PI * 2)) * p.z) % 1 + 1) % 1, kat = (u < 0.5 ? u : u - 1) * ((Math.PI * 2) / p.z);
-      if (kat <= -za || kat >= kieszen) return rk;
-      // gniazdo płytki (za krawędzią natarcia) i kieszeń wiórowa przed nią — przejścia wygładzone, bez schodków siatki
-      const wg = gladko((kat + za) / 0.05) * (1 - gladko((y - yK) / 2.5));
-      const gniazdo = rk - (rk - (R - wp - 0.4)) * wg;
-      if (kat <= 0) return gniazdo;
-      const wk = 1 - gladko(kat / kieszen), wy = 1 - gladko((y - y0 - hp * 0.6) / (H * 0.55 - y0 - hp * 0.6));
-      return Math.min(rk - (rk - (R - wp - 2)) * wk * wy, rk - (rk - (R - wp - 0.4)) * (1 - gladko(kat / 0.05)) * (1 - gladko((y - yK) / 2.5)));
-    },
+/**
+  Płytki i kąty natarcia wg katalogu Mitsubishi Materials (źródła `mmc-asx445`, `mmc-semt13t3`, `mmc-apx3000`, `mmc-aomt1236`):
+  κr 45° — głowica ASX445, płytka SEMT13T3 (kwadrat 13,4 mm, s 3,97, α 20°, ścinek wygładzający 1,9, rε 1,5); A.R. +20°, R.R. −10°.
+  κr 90° — głowica APX3000, płytka AOMT1236 (równoległobok 85°, 12 × 6,6 mm, s 3,6, α 11°, rε 0,8); A.R. +22°, R.R. 27° (katalog bez znaku;
+  przyjęte −27°, bo przy dodatnim kącie obwód płytki o α 11° nie miałby przyłożenia — do weryfikacji).
+*/
+export const GLOWICA_PLYTKI = {
+  45: { nazwa: "SEMT13T3", s: 3.97, an: 20, re: 1.5, otw: 4.3, ar: 20, rr: -10 },
+  90: { nazwa: "AOMT1236", s: 3.6, an: 11, re: 0.8, otw: 2.95, ar: 22, rr: -27 },
+} as const;
+
+type P2 = [number, number];
+/** zaokrąglenie wierzchołka wielokąta łukiem o promieniu r (n odcinków) */
+function zaokraglij(w: P2[], r: number, n = 4): P2[] {
+  const out: P2[] = [];
+  w.forEach((c, i) => {
+    const a = w[(i + w.length - 1) % w.length], b = w[(i + 1) % w.length];
+    const u1 = norm2([a[0] - c[0], a[1] - c[1]]), u2 = norm2([b[0] - c[0], b[1] - c[1]]);
+    const kat = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1])));
+    if (r <= 0 || kat > Math.PI - 0.05) { out.push(c); return; }
+    const t = r / Math.tan(kat / 2), p1: P2 = [c[0] + u1[0] * t, c[1] + u1[1] * t], p2: P2 = [c[0] + u2[0] * t, c[1] + u2[1] * t];
+    const bis = norm2([u1[0] + u2[0], u1[1] + u2[1]]), dS = r / Math.sin(kat / 2), sr: P2 = [c[0] + bis[0] * dS, c[1] + bis[1] * dS];
+    const a1 = Math.atan2(p1[1] - sr[1], p1[0] - sr[0]); let a2 = Math.atan2(p2[1] - sr[1], p2[0] - sr[0]);
+    let da = a2 - a1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; a2 = a1 + da;
+    for (let k = 0; k <= n; k++) { const q = a1 + (da * k) / n; out.push([sr[0] + r * Math.cos(q), sr[1] + r * Math.sin(q)]); }
   });
-  const plytki: THREE.BufferGeometry[] = [], sruby: THREE.BufferGeometry[] = [];
-  // obrys w układzie płytki: x — w głąb od naroża (ujemne), y — w górę od naroża
-  const s2 = Math.SQRT1_2 * L, sc = 0.8;
-  const obrys: [number, number][] = p.kr === 45
-    ? [[0, s2 - sc], [-s2, 2 * s2 - sc], [-2 * s2, s2 - sc], [-s2 - sc, 0], [-s2 + sc, 0]].map(([x, y]) => [x, y] as [number, number])
-    : [[0, 0.8], [0, L], [-W, L - W * Math.tan(rad(5))], [-W, 0], [-0.8, 0]];
-  const ksztalt = new THREE.Shape(obrys.map(([x, y]) => new THREE.Vector2(x, y)));
-  const cx = obrys.reduce((m, q) => m + q[0], 0) / obrys.length, cy = obrys.reduce((m, q) => m + q[1], 0) / obrys.length;
-  ksztalt.holes.push(new THREE.Path().absarc(cx, cy, L * 0.14, 0, Math.PI * 2, true));
-  const osiowy = rad(-8), promieniowy = rad(6);           // pochylenie płytki w gnieździe: osiowe 8°, tył płytki odchylony do osi o 6° (przyłożenie na obwodzie) — poglądowo
-  for (let i = 0; i < p.z; i++) {
-    const a = (i / p.z) * Math.PI * 2;
-    const m = new THREE.Matrix4().makeRotationY(-a)
-      .multiply(new THREE.Matrix4().makeTranslation(R, yDol, 0))
-      .multiply(new THREE.Matrix4().makeRotationY(promieniowy))
-      .multiply(new THREE.Matrix4().makeRotationX(osiowy));
-    const pl = new THREE.ExtrudeGeometry(ksztalt, { depth: gr, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 1, curveSegments: 16 });
-    pl.translate(-0.35, 0.35, -gr - 0.25);                  // fazka nie wychodzi poza naroże
-    pl.applyMatrix4(m); plytki.push(pl);
-    const sr = new THREE.CylinderGeometry(L * 0.13, L * 0.13, 1.2, 24); sr.rotateX(Math.PI / 2); sr.translate(cx - 0.35, cy + 0.35, -0.2);
-    sr.applyMatrix4(m); sruby.push(sr);
+  return out;
+}
+const norm2 = (v: P2): P2 => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+/** pole ze znakiem (dodatnie — wierzchołki przeciwnie do ruchu wskazówek zegara) */
+const pole = (w: P2[]) => w.reduce((s, a, i) => { const b = w[(i + 1) % w.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
+/** wielokąt wypukły (CCW) odsunięty o d do środka — przecięcia przesuniętych krawędzi */
+function odsun(w: P2[], d: number): P2[] {
+  const n = w.length, lin = w.map((a, i) => { const b = w[(i + 1) % n], t = norm2([b[0] - a[0], b[1] - a[1]]), nn: P2 = [-t[1], t[0]]; return { a: [a[0] + nn[0] * d, a[1] + nn[1] * d] as P2, t }; });
+  return lin.map((l1, i) => {
+    const l0 = lin[(i + n - 1) % n], det = l0.t[0] * l1.t[1] - l0.t[1] * l1.t[0];
+    if (Math.abs(det) < 1e-9) return l1.a;
+    const k = ((l1.a[0] - l0.a[0]) * l1.t[1] - (l1.a[1] - l0.a[1]) * l1.t[0]) / det;
+    return [l0.a[0] + l0.t[0] * k, l0.a[1] + l0.t[1] * k];
+  });
+}
+/** płytka: powierzchnia natarcia w z = 0 (obrys w), spód w z = −s, boki z przyłożeniem α (płytka pozytywowa) */
+function plytkaPryzma(w: P2[], s: number, an: number): THREE.BufferGeometry {
+  const dol = odsun(w, s * Math.tan(rad(an))), n = w.length, pos: number[] = [];
+  const tri = (a: number[], b: number[], c: number[]) => pos.push(...a, ...b, ...c);
+  const gora = THREE.ShapeUtils.triangulateShape(w.map(([x, y]) => new THREE.Vector2(x, y)), []);
+  for (const [a, b, c] of gora) { tri([...w[a], 0], [...w[b], 0], [...w[c], 0]); tri([...dol[a], -s], [...dol[c], -s], [...dol[b], -s]); }
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, a = [...w[i], 0], b = [...w[j], 0], c = [...dol[j], -s], d = [...dol[i], -s];
+    tri(a, d, b); tri(b, d, c);
   }
-  // najniższy punkt płytki po pochyleniu wypada w y = 0 (wierzchołek narzędzia)
-  const dol = Math.min(...plytki.map((g) => { g.computeBoundingBox(); return g.boundingBox!.min.y; }));
-  for (const g of [...plytki, ...sruby]) g.translate(0, -dol, 0);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+  Proporcje korpusu do średnicy D z kart katalogowych Mitsubishi (`mmc-asx445`: ASX445-063A05R — DC 63, LF 40, DCON 22, CBDP 20,
+  DAH 11, DCSFMS 50, KWW 10,4, L8 6,3; `mmc-apx3000`: APX3000R08009CA — DC 80, LF 50, DCON 25,4, CBDP 26, DAH 13, KWW 9,5, L8 6,
+  DHUB 70). Gniazdo łba śruby od spodu, fazka do piasty i kieszenie — poglądowo.
+*/
+export const GLOWICA_KORPUS = {
+  45: { lf: 40 / 63, dcon: 22 / 63, cbdp: 20 / 63, dah: 11 / 63, piasta: 50 / 63, kww: 10.4 / 63, l8: 6.3 / 63 },
+  90: { lf: 50 / 80, dcon: 25.4 / 80, cbdp: 26 / 80, dah: 13 / 80, piasta: 70 / 80, kww: 9.5 / 80, l8: 6 / 80 },
+} as const;
+
+/** bryła obrotowa z otworem: powierzchnia zewnętrzna rOut(θ, y), wewnętrzna rIn(θ, y), pierścienie den u dołu i u góry */
+function rura({ ys, N, rOut, rIn }: { ys: number[]; N: number; rOut: (th: number, y: number) => number; rIn: (th: number, y: number) => number }): THREE.BufferGeometry {
+  const pos: number[] = [], idx: number[] = [], K = ys.length;
+  for (const f of [rOut, rIn]) ys.forEach((y) => {
+    for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2, rr = f(th, y); pos.push(Math.cos(th) * rr, y, Math.sin(th) * rr); }
+  });
+  const o = (kk: number, i: number) => kk * N + (i % N), w = (kk: number, i: number) => K * N + kk * N + (i % N);
+  for (let kk = 0; kk < K - 1; kk++) for (let i = 0; i < N; i++) {
+    idx.push(o(kk, i), o(kk + 1, i), o(kk, i + 1), o(kk, i + 1), o(kk + 1, i), o(kk + 1, i + 1));   // zewnątrz
+    idx.push(w(kk, i), w(kk, i + 1), w(kk + 1, i), w(kk, i + 1), w(kk + 1, i + 1), w(kk + 1, i));   // otwór
+  }
+  for (let i = 0; i < N; i++) {
+    idx.push(o(0, i), o(0, i + 1), w(0, i), o(0, i + 1), w(0, i + 1), w(0, i));                     // spód
+    const t = K - 1; idx.push(o(t, i), w(t, i), o(t, i + 1), o(t, i + 1), w(t, i), w(t, i + 1));    // góra
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+/** dwa występy piasty po bokach rowka zabieraka (szerokość wRow, głębokość gRow), między otworem rOtw a piastą rh */
+function wystepyZabieraka(rh: number, rOtw: number, wRow: number, gRow: number, y0: number): THREE.BufferGeometry[] {
+  const h = wRow / 2, a0 = Math.asin(Math.min(1, h / rh)), b0 = Math.asin(Math.min(1, h / rOtw));
+  const ksz = new THREE.Shape();
+  ksz.moveTo(Math.cos(a0) * rh, h);
+  ksz.absarc(0, 0, rh, a0, Math.PI - a0, false);
+  ksz.lineTo(-Math.cos(b0) * rOtw, h);
+  ksz.absarc(0, 0, rOtw, Math.PI - b0, b0, true);
+  ksz.closePath();
+  return [0, Math.PI].map((obr) => {
+    const g = new THREE.ExtrudeGeometry(ksz, { depth: gRow, bevelEnabled: false, curveSegments: 48 });
+    g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); g.rotateY(obr);
+    return g;
+  });
+}
+
+/**
+  Głowica z płytkami w gniazdach: płytka stoi powierzchnią natarcia w kierunku obrotu (M03), pochylona o osiowy (A.R.) i promieniowy (R.R.)
+  kąt natarcia, naroże skrawające jest najniższym i najdalszym od osi punktem narzędzia. Korpus ma szczelinę dokładnie pod płytkę
+  (gniazdo) i przed nią kieszeń wiórową. Proporcje korpusu poglądowe.
+*/
+export function glowica(p: GlowicaP): Bryla {
+  const pl = GLOWICA_PLYTKI[p.kr], kp = GLOWICA_KORPUS[p.kr];
+  const R = p.d / 2, H = kp.lf * p.d, k = Math.min(1, p.d / 50);
+  const rh = (kp.piasta * p.d) / 2, rOtw = (kp.dcon * p.d) / 2, gOtw = kp.cbdp * p.d, rDah = (kp.dah * p.d) / 2;
+  const wRow = kp.kww * p.d, gRow = kp.l8 * p.d, rLeb = 1.6 * rDah, gLeb = Math.max(2, H - gOtw - 0.12 * p.d);   // rowek zabieraka; gniazdo łba śruby od spodu
+  const s = pl.s * k;
+  // obrys płytki w płaszczyźnie natarcia: x ≤ 0 do osi, y ≥ 0 w górę, naroże skrawające przy (0, 0); wierzchołki przeciwnie do zegara
+  let obrys: P2[];
+  if (p.kr === 45) {
+    const h = (13.4 * k) / Math.SQRT2, c = (1.9 * k) / 2;     // kwadrat obrócony o 45°, dolne naroże ścięte ścinkiem wygładzającym bs
+    obrys = zaokraglij([[-h + c, c], [0, h], [-h, 2 * h], [-2 * h, h], [-h - c, c]], pl.re * k).map(([x, y]) => [x, y - c]);
+  } else {
+    const L = 12 * k, W = 6.6 * k, dy = W / Math.tan(rad(85));   // równoległobok 85°: krawędź główna wzdłuż osi, pomocnicza wznosi się do środka
+    obrys = zaokraglij([[0, 0], [0, L], [-W, L + dy], [-W, dy]], pl.re * k);
+  }
+  if (pole(obrys) < 0) obrys.reverse();
+  const xMin = Math.min(...obrys.map((q) => q[0])), yMax = Math.max(...obrys.map((q) => q[1]));
+  const cx = obrys.reduce((m, q) => m + q[0], 0) / obrys.length, cy = obrys.reduce((m, q) => m + q[1], 0) / obrys.length;
+  // ustawienie płytki 0: pochylenia, potem dosunięcie naroża do y = 0 i promienia R
+  const M0 = new THREE.Matrix4().makeRotationY(-rad(pl.rr)).multiply(new THREE.Matrix4().makeRotationX(-rad(pl.ar)));
+  const wzor = plytkaPryzma(obrys, s, pl.an).applyMatrix4(M0);
+  wzor.computeBoundingBox();
+  const pz = wzor.getAttribute("position");
+  // przesunięcie wzdłuż x, przy którym najdalszy punkt płytki leży dokładnie na promieniu R (bisekcja)
+  const rMaxPrzy = (dx: number) => { let m = 0; for (let i = 0; i < pz.count; i++) m = Math.max(m, Math.hypot(pz.getX(i) + dx, pz.getZ(i))); return m; };
+  let lo = R - 30, hi = R + 5;
+  for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (rMaxPrzy(mid) > R) hi = mid; else lo = mid; }
+  const przes = new THREE.Matrix4().makeTranslation(lo, -wzor.boundingBox!.min.y, 0).multiply(M0);
+  const katy = Array.from({ length: p.z }, (_, i) => (i / p.z) * Math.PI * 2);
+  const Mi = katy.map((a) => new THREE.Matrix4().makeRotationY(-a).multiply(przes));
+  const odwr = Mi.map((m) => m.clone().invert());
+  const yTop = yMax + 1.5 * k;                               // górna krawędź gniazda (nad płytką)
+  // krawędzie obrysu jako półpłaszczyzny (normalna na zewnątrz) — test „w gnieździe” w układzie płytki
+  const kraw = obrys.map((a, i) => { const b = obrys[(i + 1) % obrys.length], t = norm2([b[0] - a[0], b[1] - a[1]]); return { a, n: [t[1], -t[0]] as P2 }; });
+  const wPlytce = (q: THREE.Vector3, m: number) => q.z <= m && q.z >= -s - m && kraw.every(({ a, n }) => (q.x - a[0]) * n[0] + (q.y - a[1]) * n[1] <= m);
+  const yb = 1.5 * k, rb = R - 2 * k;                        // dno korpusu nad narożem płytki, promień korpusu
+  const yZw = H * 0.52, rZw = rb - (yZw - yb) * 0.05, yPi = yZw + Math.max(0, rZw - rh);   // fazka 45° od korpusu do piasty
+  const rk = (y: number) => {
+    if (y > yPi) return y > H - 0.6 ? rh - (y - (H - 0.6)) : rh;                 // piasta z fazką krawędzi
+    if (y > yZw) return Math.max(rh, rZw - (y - yZw));
+    const fz = p.kr === 45 ? R + xMin * 0.5 - 1.5 * k + (y - yb) : rb - 1 * k + (y - yb);   // fazka korpusu od spodu (przy 45° wzdłuż krawędzi głównej)
+    return Math.min(rb - (y - yb) * 0.05, fz);
+  };
+  const kieszen = Math.max(5, 0.6 * yMax);                   // długość kieszeni wiórowej przed płytką (po obwodzie) [mm]
+  // wewnętrzna krawędź płytki na wysokości y (układ płytki) — do niej sięga kieszeń
+  const wewn = (y: number) => {
+    let m = 0;
+    obrys.forEach((a, i) => { const b = obrys[(i + 1) % obrys.length]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) m = Math.min(m, a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])); });
+    return y > yMax ? xMin : m;
+  };
+  const q = new THREE.Vector3(), kier = new THREE.Vector3();
+  const promien = (th: number, y: number) => {
+    let r = rk(y);
+    if (y > yTop + 4 * k) return r;
+    for (let i = 0; i < p.z; i++) {
+      let da = th - katy[i]; da = ((da % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+      if (da < -0.5 || da > (kieszen + 4) / R + 0.2) continue;
+      // gniazdo: promień, na którym promień wodzący (θ, y) wchodzi w płytkę z luzem 0,15 mm
+      // (przecięcie promienia z pryzmą płytki w jej układzie — półprzestrzenie: natarcie, spód, krawędzie obrysu)
+      const o = q.set(0, y, 0).applyMatrix4(odwr[i]).clone(), dr = kier.set(Math.cos(th), 0, Math.sin(th)).transformDirection(odwr[i]);
+      let t0 = R - Math.abs(xMin) - 6 * k, t1 = r;
+      const tnij = (a: number, b: number) => {   // a + b·t ≤ 0
+        if (Math.abs(b) < 1e-12) { if (a > 0) t1 = -Infinity; return; }
+        const t = -a / b; if (b > 0) t1 = Math.min(t1, t); else t0 = Math.max(t0, t);
+      };
+      tnij(o.z - 0.15, dr.z); tnij(-o.z - s - 0.15, -dr.z);
+      for (const { a, n } of kraw) tnij((o.x - a[0]) * n[0] + (o.y - a[1]) * n[1] - 0.15, dr.x * n[0] + dr.y * n[1]);
+      if (t0 <= t1) r = Math.min(r, t0 - 0.05);
+      // kieszeń wiórowa: przed powierzchnią natarcia, do wewnętrznej krawędzi płytki, zamknięta nad płytką
+      q.set(Math.cos(th) * r, y, Math.sin(th) * r).applyMatrix4(odwr[i]);
+      if (q.z > 0 && q.z < kieszen && q.y < yTop + 3 * k) {
+        const glebokosc = R + wewn(Math.max(0, q.y)) - 1 * k, wz = gladko(q.z / kieszen), wy = gladko((q.y - yTop) / (3 * k));
+        r = Math.min(r, glebokosc + (r - glebokosc) * Math.max(wz, wy));
+      }
+    }
+    return r;
+  };
+  // promień wewnętrzny: gniazdo łba śruby od spodu, otwór śruby (DAH), otwór trzpienia (DCON) od góry
+  const rWew = (y: number) => (y < gLeb ? rLeb : y < H - gOtw ? rDah : rOtw);
+  const yTopK = H - gRow;                                      // nad nim tylko dwa występy obok rowka zabieraka
+  const ysBaz = [yb, ...zakres(yb + 0.25 * k, yTop + 4 * k, Math.ceil((yTop + 4 * k - yb) / (0.35 * k))), ...zakres(yTop + 5 * k, yZw, 6), yZw + 0.02, yPi, yPi + 0.02, gLeb - 0.01, gLeb, H - gOtw - 0.01, H - gOtw, yTopK];   // pary pierścieni = ostre krawędzie przy cieniowaniu
+  const ys = [...new Set(ysBaz.filter((y) => y >= yb && y <= yTopK))].sort((a, b) => a - b);
+  const korpus = rura({ ys, N: 720, rOut: (th, y) => Math.max(rWew(y) + 1, promien(th, y)), rIn: (_, y) => rWew(y) });
+  const wystepy = wystepyZabieraka(rh, rOtw, wRow, gRow, yTopK);
+  const plytki: THREE.BufferGeometry[] = [], sruby: THREE.BufferGeometry[] = [];
+  const rs = pl.otw * 0.6 * k;
+  for (const m of Mi) {
+    plytki.push(plytkaPryzma(obrys, s, pl.an).applyMatrix4(m));
+    const sr = new THREE.CylinderGeometry(rs, rs * 0.9, 0.5, 24); sr.rotateX(Math.PI / 2); sr.translate(cx, cy, 0.05);
+    sruby.push(sr.applyMatrix4(m));
+  }
+  const wierz = obrys.reduce((m, q) => (q[0] > m[0] + 0.3 || (Math.abs(q[0] - m[0]) <= 0.3 && q[1] > m[1]) ? q : m), obrys[0]);   // naroże zewnętrzne u góry krawędzi głównej
+  const lok = (i: number, x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyMatrix4(Mi[i]);
+  const naKorpusie = (v: THREE.Vector3, d = 0.4) => { const th = Math.atan2(v.z, v.x), r = promien(th, v.y) + d; return new THREE.Vector3(Math.cos(th) * r, v.y, Math.sin(th) * r); };
   return {
-    czesci: [[korpus, "korpus"], ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
+    czesci: [[korpus, "korpus"], ...wystepy.map((g) => [g, "korpus"] as [THREE.BufferGeometry, Mat]), ...plytki.map((g) => [g, "plytka"] as [THREE.BufferGeometry, Mat]), ...sruby.map((g) => [g, "ostrze"] as [THREE.BufferGeometry, Mat])],
     wysokosc: H,
     strefy: {
-      1: (_, i) => i === 0,
-      2: (q, i) => {
-        if (i !== 0 || q.y > yK + 1 || rXZ(q) > R - wp + 1.5) return false;
-        const th = Math.atan2(q.z, q.x), kat0 = (q.y - y0) * Math.tan(sruba) / R;
-        const u = ((((th - kat0) / (Math.PI * 2)) * p.z) % 1 + 1) % 1, kat = (u < 0.5 ? u : u - 1) * ((Math.PI * 2) / p.z);
-        return kat > -za - 0.02 && kat < 0.08;
+      1: (_, i) => i <= 2,
+      2: (v, i) => {
+        if (i !== 0 || v.y > yTop + 3 * k) return false;
+        return odwr.some((m) => { const w = v.clone().applyMatrix4(m); return wPlytce(w, 1.2 * k) || (w.z > 0 && w.z < kieszen && w.x > xMin - 2 * k && w.x < 2 * k); });
       },
-      3: (_, i) => i >= 1 && i <= p.z,
-      4: (_, i) => i > p.z,
+      3: (_, i) => i >= 3 && i < 3 + p.z,
+      4: (_, i) => i >= 3 + p.z,
     },
-    wymiary: [srednica(R, 0, -0.35 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, H, R * 0.74, 1.35 * R, "H")],
-    punkty: Object.fromEntries([1, 2, 3, 4].map((nr) => [nr, Array.from({ length: p.z }, (_, k) => {
-      const a = (k / p.z) * Math.PI * 2, c = Math.cos(-a), sn = Math.sin(-a), at = (x: number, y: number, z: number) => new THREE.Vector3(x * c - z * sn, y, x * sn + z * c);
-      return nr === 1 ? at(R - 2.2, H * 0.4, -gr - 6) : nr === 2 ? at(R - wp - 0.2, yK - 2, -gr - 0.5) : nr === 3 ? at(R - 1, hp * 0.5, 0.5) : at(R - wp * 0.5, hp * 0.5, 0.8);
-    })])),
+    wymiary: [srednica(R, 0, -0.35 * R, `⌀${liczba(p.d)}`), wzdluz(0, R, H, rh, 1.35 * R, "H"), srednica(rOtw, H, H + 0.3 * R, "DCON")],
+    punkty: {
+      1: katy.map((a) => { const b = a + Math.PI / p.z; return new THREE.Vector3(Math.cos(b) * rk(H * 0.4), H * 0.4, Math.sin(b) * rk(H * 0.4)); }),
+      2: katy.map((_, i) => naKorpusie(lok(i, xMin * 0.5, yMax * 0.75, kieszen * 0.75))),
+      3: katy.map((_, i) => lok(i, wierz[0] + 0.3, cy + (wierz[1] - cy) * 0.5, -s * 0.5)),   // na obwodowej powierzchni przyłożenia
+      4: katy.map((_, i) => lok(i, cx, cy, 0.6)),
+    },
   };
 }
 
