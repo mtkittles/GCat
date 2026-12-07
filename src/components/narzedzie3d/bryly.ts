@@ -409,24 +409,56 @@ export const GLOWICA_KORPUS = {
   90: { lf: 50 / 80, dcon: 25.4 / 80, cbdp: 26 / 80, dah: 13 / 80, piasta: 70 / 80, kww: 9.5 / 80, l8: 6 / 80 },
 } as const;
 
-/** bryła obrotowa z otworem: powierzchnia zewnętrzna rOut(θ, y), wewnętrzna rIn(θ, y), pierścienie den u dołu i u góry */
-function rura({ ys, N, rOut, rIn }: { ys: number[]; N: number; rOut: (th: number, y: number) => number; rIn: (th: number, y: number) => number }): THREE.BufferGeometry {
-  const pos: number[] = [], idx: number[] = [], K = ys.length;
-  for (const f of [rOut, rIn]) ys.forEach((y) => {
-    for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2, rr = f(th, y); pos.push(Math.cos(th) * rr, y, Math.sin(th) * rr); }
-  });
-  const o = (kk: number, i: number) => kk * N + (i % N), w = (kk: number, i: number) => K * N + kk * N + (i % N);
-  for (let kk = 0; kk < K - 1; kk++) for (let i = 0; i < N; i++) {
-    idx.push(o(kk, i), o(kk + 1, i), o(kk, i + 1), o(kk, i + 1), o(kk + 1, i), o(kk + 1, i + 1));   // zewnątrz
-    idx.push(w(kk, i), w(kk, i + 1), w(kk + 1, i), w(kk, i + 1), w(kk + 1, i + 1), w(kk + 1, i));   // otwór
+/**
+  bryła obrotowa z otworem: powierzchnia zewnętrzna rOut(θ, y) na kątach `th` (mogą być nierówno rozłożone — gęsto tylko przy płytkach),
+  wewnętrzna rIn(y) na Nin równych kątach; pierścienie den u dołu i u góry zszyte po kątach
+*/
+function rura({ ys, th, Nin, rOut, rIn, dno = true, wieko = true, osiowa = false }: { ys: number[]; th: number[]; Nin: number; rOut: (th: number, y: number) => number; rIn: (y: number) => number; dno?: boolean; wieko?: boolean; osiowa?: boolean }): THREE.BufferGeometry {
+  const pos: number[] = [], idx: number[] = [], K = ys.length, No = th.length;
+  const thIn = Array.from({ length: Nin }, (_, i) => (i / Nin) * Math.PI * 2);
+  ys.forEach((y) => th.forEach((t) => { const rr = rOut(t, y); pos.push(Math.cos(t) * rr, y, Math.sin(t) * rr); }));
+  ys.forEach((y) => { const rr = rIn(y); thIn.forEach((t) => pos.push(Math.cos(t) * rr, y, Math.sin(t) * rr)); });
+  const o = (kk: number, i: number) => kk * No + (i % No), w = (kk: number, i: number) => K * No + kk * Nin + (i % Nin);
+  for (let kk = 0; kk < K - 1; kk++) {
+    for (let i = 0; i < No; i++) idx.push(o(kk, i), o(kk + 1, i), o(kk, i + 1), o(kk, i + 1), o(kk + 1, i), o(kk + 1, i + 1));   // zewnątrz
+    for (let i = 0; i < Nin; i++) idx.push(w(kk, i), w(kk, i + 1), w(kk + 1, i), w(kk, i + 1), w(kk + 1, i + 1), w(kk + 1, i)); // otwór
   }
-  for (let i = 0; i < N; i++) {
-    idx.push(o(0, i), o(0, i + 1), w(0, i), o(0, i + 1), w(0, i + 1), w(0, i));                     // spód
-    const t = K - 1; idx.push(o(t, i), w(t, i), o(t, i + 1), o(t, i + 1), w(t, i), w(t, i + 1));    // góra
-  }
+  // dna: zszycie pierścienia zewnętrznego (No) z wewnętrznym (Nin) po rosnącym kącie
+  const zszyj = (kk: number, gora: boolean) => {
+    let i = 0, j = 0;
+    const kat = (a: number[], n: number, k: number) => (k < n ? a[k] : a[k - n] + Math.PI * 2);
+    while (i < No || j < Nin) {
+      const tri = (a: number, b: number, c: number) => (gora ? idx.push(a, c, b) : idx.push(a, b, c));
+      if (j >= Nin || (i < No && kat(th, No, i + 1) <= kat(thIn, Nin, j + 1))) { tri(o(kk, i), o(kk, i + 1), w(kk, j)); i++; }
+      else { tri(o(kk, i), w(kk, j + 1), w(kk, j)); j++; }
+    }
+  };
+  if (dno) zszyj(0, false);
+  if (wieko) zszyj(K - 1, true);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setIndex(idx); g.computeVertexNormals();
+  if (osiowa) {
+    // powierzchnia czysto obrotowa: składowa pozioma normalnej dokładnie promieniowa (bez szumu po kącie)
+    const nr = g.getAttribute("normal") as THREE.BufferAttribute;
+    for (let i = 0; i < nr.count; i++) {
+      const x = pos[i * 3], z = pos[i * 3 + 2], l = Math.hypot(x, z) || 1, hz = Math.hypot(nr.getX(i), nr.getZ(i));
+      const sx = (x * nr.getX(i) + z * nr.getZ(i)) >= 0 ? 1 : -1;
+      nr.setXYZ(i, (sx * hz * x) / l, nr.getY(i), (sx * hz * z) / l);
+    }
+  }
+  return g;
+}
+/** połączenie dwóch siatek z indeksami (normalne zostają) */
+function polacz(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {
+  const pa = a.getAttribute("position").array as Float32Array, pb = b.getAttribute("position").array as Float32Array;
+  const na = a.getAttribute("normal").array as Float32Array, nb = b.getAttribute("normal").array as Float32Array;
+  const n0 = pa.length / 3, ia = Array.from(a.index!.array), ib = Array.from(b.index!.array, (i) => i + n0);
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(pa.length + pb.length); pos.set(pa); pos.set(pb, pa.length);
+  const nor = new Float32Array(na.length + nb.length); nor.set(na); nor.set(nb, na.length);
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  g.setIndex([...ia, ...ib]);
   return g;
 }
 /** dwa występy piasty po bokach rowka zabieraka (szerokość wRow, głębokość gRow), między otworem rOtw a piastą rh */
@@ -530,9 +562,25 @@ export function glowica(p: GlowicaP): Bryla {
   // promień wewnętrzny: gniazdo łba śruby od spodu, otwór śruby (DAH), otwór trzpienia (DCON) od góry
   const rWew = (y: number) => (y < gLeb ? rLeb : y < H - gOtw ? rDah : rOtw);
   const yTopK = H - gRow;                                      // nad nim tylko dwa występy obok rowka zabieraka
-  const ysBaz = [yb, ...zakres(yb + 0.25 * k, yTop + 4 * k, Math.ceil((yTop + 4 * k - yb) / (0.35 * k))), ...zakres(yTop + 5 * k, yZw, 6), yZw + 0.02, yPi, yPi + 0.02, gLeb - 0.01, gLeb, H - gOtw - 0.01, H - gOtw, yTopK];   // pary pierścieni = ostre krawędzie przy cieniowaniu
+  const ysBaz = [yb, ...zakres(yb + 0.25 * k, yTop + 4 * k, Math.ceil((yTop + 4 * k - yb) / (0.5 * k))), ...zakres(yTop + 5 * k, yZw, 6), yZw + 0.02, yPi, yPi + 0.02, gLeb - 0.01, gLeb, H - gOtw - 0.01, H - gOtw, yTopK];   // pary pierścieni = ostre krawędzie przy cieniowaniu
   const ys = [...new Set(ysBaz.filter((y) => y >= yb && y <= yTopK))].sort((a, b) => a - b);
-  const korpus = rura({ ys, N: 720, rOut: (th, y) => Math.max(rWew(y) + 1, promien(th, y)), rIn: (_, y) => rWew(y) });
+  // kąty próbek: gęsto (0,25 mm) przy szczelinie płytki, średnio w kieszeni, rzadko na gładkim obwodzie
+  const rWn = Math.max(R * 0.5, R + xMin / 2), th: number[] = [];
+  const krok = (a: number) => {
+    for (const k0 of katy) {
+      let d = a - k0; d = ((d % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+      if (d > -(s + 3 * k) / rWn && d < 3 * k / rWn) return 0.35 / R;
+      if (d > 0 && d < (kieszen + 3) / rWn) return 1 / R;
+    }
+    return Math.min(1.5 / R, rad(1.5));
+  };
+  for (let a = 0; a < Math.PI * 2 - 1e-9; a += krok(a)) th.push(a);
+  // część z płytkami na kątach nierównych, nad nią (fazka, piasta) zwykła bryła obrotowa — bez smug w cieniowaniu
+  const yC = yTop + 4 * k, rO = (t: number, y: number) => Math.max(rWew(y) + 1, promien(t, y));
+  const thR = Array.from({ length: 360 }, (_, i) => (i / 360) * Math.PI * 2);
+  const korpusDol = rura({ ys: ys.filter((y) => y <= yC), th, Nin: 96, rOut: rO, rIn: rWew, wieko: false });
+  const korpusGora = rura({ ys: ys.filter((y) => y >= yC), th: thR, Nin: 96, rOut: rO, rIn: rWew, dno: false, osiowa: true });
+  const korpus = polacz(korpusDol, korpusGora);
   const wystepy = wystepyZabieraka(rh, rOtw, wRow, gRow, yTopK);
   const plytki: THREE.BufferGeometry[] = [], sruby: THREE.BufferGeometry[] = [];
   const rs = pl.otw * 0.6 * k;
