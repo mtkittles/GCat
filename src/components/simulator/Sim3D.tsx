@@ -27,7 +27,7 @@ import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
 import { nozGwint, przecinak, wytaczak } from "@/components/narzedzie3d/noze";
 
 export interface Sim3DApi { exportStl: () => Blob | null }
-interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy }
+interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy; /** start z materiałem przezroczystym (pokaz wiercenia: widać otwór i tor w środku) */ ghostStart?: boolean; /** podpis „Obracaj palcem…” pod widokiem (w pokazie bez niego) */ hint?: boolean }
 
 
 /**
@@ -46,7 +46,7 @@ function gridMax() {
   return 400;
 } // rozdzielczość mapy wysokości (frezowanie) / profilu (toczenie)
 
-export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move" }: Props) {
+export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const showStockRef = useRef(showStock);
   const showPathRef = useRef(showPath);
@@ -75,7 +75,9 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
 
   // scena
   const [failed, setFailed] = useState<null | "no-webgl" | "error">(null);
-  const [ghost, setGhost] = useState(false);
+  const [ghost, setGhost] = useState(ghostStart);
+  const ghostRef = useRef(ghostStart);
+  useEffect(() => { ghostRef.current = ghost; }, [ghost]);
   // Bufor mapy wysokości — pozwala dokładać tylko nowe odcinki zamiast liczyć
   // cały program przy każdej klatce.
   const latheRef = useRef<LatheCache | null>(null);
@@ -216,6 +218,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     scene.add(toolMesh);
 
     const stockMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material], side: THREE.DoubleSide });
+    // materiał przezroczysty od startu (ghostStart) i po przebudowie sceny — jak przełącznik „Materiał przezroczysty”
+    if (ghostRef.current) { stockMat.transparent = true; stockMat.opacity = 0.28; stockMat.depthWrite = false; }
     stockMat.visible = showStockRef.current;
     // Renderowanie na żądanie: klatka powstaje tylko po zmianie (ruch kamery, postęp, widok).
     // Bezczynna scena nie obciąża karty graficznej ani wątku strony.
@@ -880,7 +884,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           </div>
         )}
       </div>
-      {!fill && <p className="text-xs text-muted">Obracaj palcem lub myszą, przybliżaj szczypcami. Widok jest zsynchronizowany z symulacją 2D — sterowanie znajdziesz powyżej.</p>}
+      {!fill && hint && <p className="text-xs text-muted">Obracaj palcem lub myszą, przybliżaj szczypcami. Widok jest zsynchronizowany z symulacją 2D — sterowanie znajdziesz powyżej.</p>}
     </div>
   );
 }

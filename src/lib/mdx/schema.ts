@@ -121,6 +121,20 @@ const sourcesField = z.array(z.strictObject({ id: text, where: text, loc: z.stri
 /** odnośnik do artykułu: <dział>/<slug> */
 export const artykulRef = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/, "artykuł: <dział>/<slug>");
 
+/** Powiązania artykułu Technologii i wpisu Labs z kartami, lekcjami, hasłami i artykułami. */
+const powiazaneField = z.strictObject({
+  /** slugi kart kodów */
+  kody: z.array(slug).default([]),
+  /** id lekcji, np. F4.2 */
+  lekcje: z.array(z.string().regex(/^[FT](\d+|P)\.\d+$/, "id lekcji: F3.2, T1.4 albo FP.1")).default([]),
+  /** kotwice haseł słownika */
+  hasla: z.array(anchor).default([]),
+  /** inne artykuły: <dział>/<slug> */
+  artykuly: z.array(artykulRef).default([]),
+  /** odnośnik do kalkulatora parametrów skrawania */
+  kalkulator: z.boolean().default(false),
+}).default({ kody: [], lekcje: [], hasla: [], artykuly: [], kalkulator: false });
+
 export const artykulSchema = z.strictObject({
   title: text,
   /** = nazwa pliku; adres /technologia/<dzial>/<slug> */
@@ -143,20 +157,35 @@ export const artykulSchema = z.strictObject({
   dodano: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "dodano: RRRR-MM-DD"),
   /** źródła jak w kartach (src/content/nauka/sources.ts) */
   sources: sourcesField,
-  powiazane: z.strictObject({
-    /** slugi kart kodów */
-    kody: z.array(slug).default([]),
-    /** id lekcji, np. F4.2 */
-    lekcje: z.array(z.string().regex(/^[FT](\d+|P)\.\d+$/, "id lekcji: F3.2, T1.4 albo FP.1")).default([]),
-    /** kotwice haseł słownika */
-    hasla: z.array(anchor).default([]),
-    /** inne artykuły: <dział>/<slug> */
-    artykuly: z.array(artykulRef).default([]),
-    /** odnośnik do kalkulatora parametrów skrawania */
-    kalkulator: z.boolean().default(false),
-  }).default({ kody: [], lekcje: [], hasla: [], artykuly: [], kalkulator: false }),
+  powiazane: powiazaneField,
 });
 export type Artykul = z.infer<typeof artykulSchema>;
+
+// ───────────── wpis Labs (laboratorium): content/labs/<slug>.mdx ─────────────
+
+/** Kategorie wpisów; „doswiadczenie” (interaktywne strony w kodzie, np. /labs/r10) nie ma pliku MDX — src/lib/labs.ts. */
+export const LABS_KATEGORIE = ["studium", "porownanie", "dobor"] as const;
+/** Adresy /labs/<slug> zajęte przez strony w kodzie. */
+export const LABS_ZAJETE = ["r10"] as const;
+export const wpisLabsSchema = z.strictObject({
+  title: text,
+  /** = nazwa pliku; adres /labs/<slug> */
+  slug,
+  kategoria: z.enum(LABS_KATEGORIE, { error: "kategoria: studium, porownanie albo dobor" }),
+  /** obliczeniowe = dane przyjęte do rachunku ze źródeł; produkcja = obserwacje z prawdziwej obróbki */
+  rodzaj: z.enum(["obliczeniowe", "produkcja"], { error: "rodzaj: obliczeniowe albo produkcja" }).default("obliczeniowe"),
+  /** data publikacji RRRR-MM-DD (kolejność na liście, Article JSON-LD) */
+  data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data: RRRR-MM-DD"),
+  autor: text.default("Łukasz Kot"),
+  /** lead pod tytułem (lista, opis w wyszukiwarce) */
+  short: text,
+  obrobka: z.array(z.enum(OBROBKI)).min(1),
+  poziom: level123,
+  stan: z.enum(["szkic", "sprawdzony"]).default("szkic"),
+  sources: sourcesField,
+  powiazane: powiazaneField,
+});
+export type WpisLabs = z.infer<typeof wpisLabsSchema>;
 
 // ───────────── rysunek z rysownika: content/rysunki/<slug>.yaml ─────────────
 

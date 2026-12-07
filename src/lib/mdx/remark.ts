@@ -210,6 +210,8 @@ export function remarkGcat(opts: GcatRemarkOptions) {
         const el = n as MdxJsxTextElement;
         if (!el.name || !allowed.has(el.name)) { at(n, `nieznany komponent <${el.name ?? ""}> (dozwolone: ${[...allowed].join(", ")})`); return; }
         for (const a of el.attributes) if (a.type !== "mdxJsxAttribute" || (a.value !== null && typeof a.value !== "string")) at(n, `<${el.name}>: atrybuty tylko jako tekst w cudzysłowie`);
+        if (el.name === "Table") { const u = strAttr(el, "uklad"); if (u !== undefined && u !== "" && u !== "liczby") at(n, `<Table uklad="${u}"> — dozwolone: liczby (albo brak atrybutu)`); }
+        if (el.name === "Sim" || el.name === "Demo") { const w = strAttr(el, "widok"); if (w !== undefined && w !== "" && w !== "3d") at(n, `<${el.name} widok="${w}"> — dozwolone: 3d (albo brak atrybutu = 2D)`); }
         if (el.name === "Diagram") {
           meta.diagrams++;
           const id = strAttr(el, "id");
@@ -290,7 +292,10 @@ export function remarkGcat(opts: GcatRemarkOptions) {
     // 2b. Tabele: <Table> (figure), klasy (tableClass — układ na telefonie wg liczby kolumn, Z a) i data-label jak w Article.tsx.
     visit(tree, "table", (t: Table, index, parent) => {
       const cols = t.children[0]?.children.length ?? 0;
-      const kind = tableClass(cols, t.children.slice(1).map((r) => r.children.map((c) => plain(c))));
+      // <Table uklad="liczby"> — tabela liczb: na telefonie zostaje tabelą (mniejsza czcionka, przewijanie w bok, stała 1. kolumna)
+      const pt = parent as unknown as MdxJsxFlowElement | undefined;
+      const uklad = pt?.type === "mdxJsxFlowElement" && pt.name === "Table" ? strAttr(pt, "uklad") : undefined;
+      const kind = uklad === "liczby" ? "tbl-num" : tableClass(cols, t.children.slice(1).map((r) => r.children.map((c) => plain(c))));
       t.data = { ...t.data, hProperties: { ...(t.data?.hProperties ?? {}), className: ["code-table", kind] } };
       // data-label = surowy tekst nagłówka bez ** i ` (jak `head.replace(/\*\*|`/g, "")`); escape'y Markdown (\[ \| …,
       // zapis Keystatic) zdjęte jak w treści komórki

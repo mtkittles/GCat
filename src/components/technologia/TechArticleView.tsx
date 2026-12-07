@@ -26,7 +26,7 @@ function H({ id, children }: { id: string; children: ReactNode }) {
 }
 
 /** Powiązania z rozwiązanymi tytułami (nieznane klucze pomija — build i tak je zgłasza). */
-export function relatedOf(a: TechArt) {
+export function relatedOf(a: Pick<TechArt, "powiazane">) {
   const p = a.powiazane;
   return {
     kody: p.kody.map(bySlug).filter((g): g is NonNullable<typeof g> => !!g).map((g) => ({ href: `/kody/${g.slug}`, tag: g.code, label: g.name })),

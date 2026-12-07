@@ -178,6 +178,16 @@ describe("błędy: czytelny komunikat z nazwą pliku", () => {
     expect(out).toContain('<td data-label="Otwór [mm]">4,2</td><td data-label="A | B">1</td>');
   });
 
+  it("<Table uklad=\"liczby\">: klasa tbl-num, przewijany obszar dostępny z klawiatury; zła wartość = błąd", async () => {
+    const out = await html(await md('<Table uklad="liczby" caption="Wiertła [[G84]]">\n  | Gwint | P |\n  | - | - |\n  | M8 | 1,25 |\n</Table>\n'));
+    expect(out).toContain('<div class="tbl-num-wrap" tabindex="0" role="region" aria-label="Wiertła G84"><table class="code-table tbl-num">');
+    await expect(md('<Table uklad="karty">\n  | a | b |\n  | - | - |\n  | 1 | 2 |\n</Table>\n')).rejects.toThrow('<Table uklad="karty"> — dozwolone: liczby');
+  });
+
+  it("<Sim widok>: tylko 3d (albo brak = 2D)", async () => {
+    await expect(md('<Sim mode="mill" widok="xz">\n  ```\n  G00 X0\n  ```\n</Sim>\n')).rejects.toThrow('<Sim widok="xz"> — dozwolone: 3d');
+  });
+
   it("<Obraz>: plik z public/rysunki/ → figure z img i podpisem; brak pliku lub zła ścieżka = błąd", async () => {
     const dir = "public/rysunki/test-mdx";
     mkdirSync(dir, { recursive: true });

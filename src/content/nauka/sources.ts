@@ -892,6 +892,30 @@ export const sources: Record<string, Source> = {
     note: "Pozycje 1–7 obowiązkowe (rozdz. 5.1–5.7), stan krawędzi i kierunek posuwu opcjonalne (rozdz. 6.2–6.3); wartości tolerancji, wielkości i grubości w tabelach i załącznikach A–B normy.",
     internal: "Tekstu normy nie czytano. Zakres i spis treści: strona ISO i spis treści DIN ISO 1832 udostępniony przez DIN (din.de, plik toc-2649995). Litery i wartości z katalogów producentów (kennametal-plytki-oznaczenie, iscar-poradnik-narzedzia, kyocera-plytki-oznaczenie).",
   },
+  // Labs (2026-12-07) — wiertło pod gwint: wymiary nominalne i granice średnicy wewnętrznej gwintu 6H
+  iso724: {
+    id: "iso724", short: "ISO 724", author: "ISO",
+    title: "ISO 724:2023 — ISO general purpose metric screw threads — Basic dimensions",
+    edition: "2023 (wydanie 3)",
+    url: "https://standards.iteh.ai/catalog/standards/iso/e95db92c-4080-4105-9dd6-5d42b9923765/iso-724-2023", accessed: "12/2026",
+    note: "Wzory na średnicę podziałową i wewnętrzną z rozdz. 5; tabela 1 podaje wartości zaokrąglone do 0,001 mm.",
+    internal: "Czytano próbkę normy (iteh, rozdz. 4–5): D1 = d − 1,082 532 P.",
+  },
+  "iso965-2": {
+    id: "iso965-2", short: "ISO 965-2", author: "ISO",
+    title: "ISO 965-2:1998 — ISO general purpose metric screw threads — Tolerances — Part 2: Limits of sizes for general purpose external and internal screw threads — Medium quality",
+    edition: "1998",
+    url: "https://cdn.standards.iteh.ai/samples/23594/74d3eec3e0d04d999a1680f11b4f04ec/ISO-965-2-1998.pdf", accessed: "12/2026",
+    note: "Granice wymiarów gwintów o jakości średniej (6H/6g). W 2025 r. ISO wydało ISO 965-6 z granicami wymiarów — przy odbiorze sprawdzaj wydanie wskazane na rysunku.",
+    internal: "Czytano próbkę normy (iteh, tab. 3 — gwinty drobnozwojne 6H: M8×1, M10×1, M10×1,25, M12×1,25). Wartości dla gwintów zwykłych potwierdzone w wyciągu z DIN 13 (ganter-din13) i ISO/R 965-2:1969 (próbka iteh: M4–M10).",
+  },
+  "ganter-din13": {
+    id: "ganter-din13", short: "Ganter Norm — wyciąg z DIN 13", author: "Otto Ganter GmbH",
+    title: "Specifications and extracts from DIN/ISO standards — Metric ISO threads, DIN 13 extract, tolerance fields 6g/6H (informacja producenta)",
+    url: "https://www.ganternorm.com/fileadmin/user_upload/downloads/technischer%20anhang/technical_information/13_gewinde.pdf", accessed: "12/2026",
+    note: "Wyciąg z normy przygotowany przez producenta części znormalizowanych — nie zastępuje tekstu normy.",
+    internal: "Tabela gwintów zwykłych 6H: D1 min/max dla M3–M20 zgodne z ISO 724 (D1 min) i ISO 965-2.",
+  },
   // V3.2f — oznaczenie oprawek ISO 5608 (wpisy obok ISO 1832, żeby nie zderzać się z końcem rejestru)
   iso5608: {
     id: "iso5608", short: "ISO 5608", author: "ISO",

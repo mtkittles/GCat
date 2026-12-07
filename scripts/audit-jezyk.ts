@@ -2,7 +2,7 @@
   audit:jezyk — miary języka w Nauce, w kartach kodów i w Technologii (audyt Kody G i M, cz. 2, §3.2, §3.5, §9).
   Raport, nie bramka: liczy zdania > 25 słów, pauzy „ — ” i ozdobniki na 1000 słów, formy „zostaje/zostanie”.
   Kryterium paczki X2 dla kart: ozdobniki ≤ 3 i pauzy ≤ 10 na 1000 słów. `--karty` wypisuje karty powyżej progu,
-  `--technologia` — każdy artykuł Technologii osobno.
+  `--technologia` — każdy artykuł Technologii i wpis Labs osobno.
 */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { parse } from "yaml";
@@ -86,6 +86,21 @@ if (existsSync(TDIR)) for (const d of readdirSync(TDIR).filter((x) => statSync(`
     tech.set(`${d}/${f.slice(0, -4)}`, st);
     for (const k of Object.keys(st) as (keyof Stat)[]) techAll[k] += st[k];
   }
+
+// Labs: wpisy content/labs/*.mdx — liczone razem z Technologią, w szczegółach jako „labs/<slug>”
+if (existsSync("content/labs")) for (const f of readdirSync("content/labs").filter((x) => x.endsWith(".mdx"))) {
+  const fm = splitFrontmatter(readFileSync(`content/labs/${f}`, "utf8"))!;
+  const st = zero();
+  add(st, String(parse(fm.yaml).short ?? ""));
+  let code = false;
+  for (const l of fm.body.split("\n")) {
+    if (/^\s*```/.test(l)) { code = !code; continue; }
+    if (code || /^\s*(<|\|)/.test(l) || !l.trim()) continue;
+    add(st, l.replace(/^#+\s*|^\s*[*-]\s+/, "").replace(/\\\{#.*\}/, ""));
+  }
+  tech.set(`labs/${f.slice(0, -4)}`, st);
+  for (const k of Object.keys(st) as (keyof Stat)[]) techAll[k] += st[k];
+}
 
 console.log(line("Nauka", nauka));
 console.log(line("Kody G i M", kodyAll));

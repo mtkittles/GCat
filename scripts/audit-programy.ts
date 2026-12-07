@@ -39,6 +39,9 @@ const techProgs = existsSync("content/technologia") ? readdirSync("content/techn
   .flatMap((d) => readdirSync(`content/technologia/${d}`).filter((f) => f.endsWith(".mdx")).sort()
     .flatMap((f) => mdxPrograms(readFileSync(`content/technologia/${d}/${f}`, "utf8")).map((p, i) => ({ where: `technologia/${d}/${f.slice(0, -4)} program ${i}`, ...p })))) : [];
 for (const p of techProgs) add(p.where, p.src, p.mode);
+// Labs: programy z <Sim>/<Demo> we wpisach content/labs/<slug>.mdx
+if (existsSync("content/labs")) for (const f of readdirSync("content/labs").filter((x) => x.endsWith(".mdx")).sort())
+  mdxPrograms(readFileSync(`content/labs/${f}`, "utf8")).forEach((p, i) => add(`labs/${f.slice(0, -4)} program ${i}`, p.src, p.mode));
 const home = readFileSync("src/content/homeDemo.ts", "utf8").match(/const HOME_DEMO = `([\s\S]*?)`;/);
 if (home) add("strona główna DEMO", home[1], "mill");
 
