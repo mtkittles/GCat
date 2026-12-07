@@ -1,3 +1,4 @@
+import { dekodujOprawke, toOprawka } from "../src/lib/iso5608";
 import { getSchema, type JSONContent } from "@tiptap/core";
 import { Node as PMNode } from "@tiptap/pm/model";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -63,5 +64,39 @@ describe("<DekoderISO> w treści i edytorze", () => {
   it("kompilacja odrzuca brak kodu i zły zapis", async () => {
     await expect(compileContent(`<DekoderISO />`, opts)).rejects.toThrow(/wymaga kod/);
     await expect(compileContent(`<DekoderISO kod="CNMG12" />`, opts)).rejects.toThrow(/ISO 1832/);
+  });
+});
+
+describe("ISO 5608 — oprawki", () => {
+  it("PCLNR 2525M12: wszystkie pozycje i pasująca płytka", () => {
+    const d = dekodujOprawke("PCLNR 2525M12");
+    expect(d.blad).toBeUndefined();
+    expect(d.znaki.map((z) => z.s)).toEqual(["P", "C", "L", "N", "R", "25", "25", "M", "12"]);
+    expect(d.znaki.every((z) => z.odczyt)).toBe(true);
+    expect(d.znaki[2].odczyt).toMatch(/95°/);
+    expect(d.znaki[7].odczyt).toMatch(/150 mm/);
+    expect(d.plytka).toBe("CN·· 12··");
+  });
+
+  it("SVJBR 2020K16: oprawka pozytywowa 93°, płytka V", () => {
+    const d = dekodujOprawke("SVJBR 2020K16");
+    expect(d.znaki[0].odczyt).toMatch(/śruba/);
+    expect(d.znaki[2].odczyt).toMatch(/93°/);
+    expect(d.znaki[3].odczyt).toMatch(/5°.*pozytywowa/);
+    expect(d.znaki[7].odczyt).toMatch(/125 mm/);
+    expect(d.plytka).toBe("VB·· 16··");
+  });
+
+  it("CTGNR 3225M16Q (przykład z normy): pozycja 10 opcjonalna, znaki producenta po kresce", () => {
+    const d = dekodujOprawke("CTGNR 3225M16Q");
+    expect(d.znaki.at(-1)).toMatchObject({ poz: "opcja", s: "Q" });
+    expect(dekodujOprawke("PCLNR 2525M12-X").znaki.at(-1)).toMatchObject({ poz: "producent", s: "X" });
+  });
+
+  it("rozpoznanie: płytka a oprawka; błędny zapis", () => {
+    expect(toOprawka("PCLNR 2525M12")).toBe(true);
+    expect(toOprawka("CNMG 120408")).toBe(false);
+    expect(toOprawka("CNMG 120408-MP")).toBe(false);
+    expect(dekodujOprawke("PCLNR 25M12").blad).toBeTruthy();
   });
 });

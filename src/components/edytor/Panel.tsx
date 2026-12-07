@@ -19,6 +19,7 @@ import { TermPicker } from "./Toolbar";
 import WzorPole from "./WzorPole";
 import { captionError } from "@/components/Wzor";
 import { dekoduj } from "@/lib/iso1832";
+import { dekodujOprawke, toOprawka } from "@/lib/iso5608";
 import { bladSuwakow } from "@/lib/wyrazenie";
 
 /*
@@ -151,7 +152,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
   );
   else if (c?.type === "dekoderIso") body = (
     <Group title="Dekoder ISO">
-      <Text label="Oznaczenie płytki" mono value={String(a.kod ?? "")} placeholder="CNMG 120408" onChange={(v) => set({ kod: v })} hint={dekoduj(String(a.kod ?? "")).blad ?? "Zapis metryczny ISO 1832, np. CNMG 120408, DCMT 11T304, CNMG 120408-MP."} />
+      <Text label="Oznaczenie płytki albo oprawki" mono value={String(a.kod ?? "")} placeholder="CNMG 120408" onChange={(v) => set({ kod: v })} hint={(toOprawka(String(a.kod ?? "")) ? dekodujOprawke(String(a.kod ?? "")) : dekoduj(String(a.kod ?? ""))).blad ?? "Płytka ISO 1832 (CNMG 120408, DCMT 11T304) albo oprawka ISO 5608 (PCLNR 2525M12, SVJBR 2020K16)."} />
     </Group>
   );
   else if (c?.type === "narzedzie3d") body = (
