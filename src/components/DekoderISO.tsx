@@ -2,9 +2,11 @@
 
 import { useId, useState } from "react";
 import { dekoduj, GRUBOSCI, KSZTALTY, pozycja, PRZYLOZENIA, TYPY, type PozId } from "@/lib/iso1832";
+import { toOprawka } from "@/lib/iso5608";
+import DekoderOprawki from "./DekoderOprawki";
 
 /*
-  <DekoderISO kod="CNMG 120408" /> — oznaczenie płytki wg ISO 1832: klik w znak → nazwa pozycji, odczyt i rysunek
+  <DekoderISO kod="CNMG 120408" /> — oznaczenie płytki wg ISO 1832 (kod oprawki ISO 5608 → DekoderOprawki.tsx): klik w znak → nazwa pozycji, odczyt i rysunek
   (widok z góry i przekrój, element pozycji w kolorze parametru). Proporcje rysunku poglądowe.
   Dane: src/lib/iso1832.ts. Styl: .dekoder w src/app/technologia.css, rysunek w ramie .fig (papier techniczny).
 */
@@ -95,7 +97,13 @@ function Rysunek({ znaki, poz, idp }: { znaki: Record<PozId, string | undefined>
   );
 }
 
+/** Płytka (ISO 1832, np. CNMG 120408) albo oprawka (ISO 5608, np. PCLNR 2525M12) — rozpoznanie po zapisie. */
 export default function DekoderISO({ kod = "CNMG 120408" }: { kod?: string }) {
+  if (toOprawka(kod)) return <DekoderOprawki kod={kod} />;
+  return <DekoderPlytki kod={kod} />;
+}
+
+function DekoderPlytki({ kod }: { kod: string }) {
   const d = dekoduj(kod);
   const [sel, setSel] = useState(0);
   const idp = useId().replace(/:/g, "");

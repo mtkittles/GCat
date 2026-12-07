@@ -137,7 +137,7 @@ function Narzedzie3DView({ node, selected }: V) {
 function DekoderIsoView({ node, selected }: V) {
   return (
     <NodeViewWrapper className={`ed-atom ed-widget${selected ? " is-sel" : ""}`} data-drag-handle>
-      <Tag>Dekoder ISO 1832</Tag>
+      <Tag>Dekoder ISO (płytka 1832 / oprawka 5608)</Tag>
       <div contentEditable={false}><DekoderISO kod={String(node.attrs.kod ?? "")} /></div>
     </NodeViewWrapper>
   );

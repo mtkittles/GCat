@@ -9,6 +9,7 @@ import { parseProgram } from "@/lib/parser";
 import { normLine, progHash } from "@/lib/progHash";
 import { WZOR_KINDS, captionError, parseLegend, texError, texPlain } from "@/components/Wzor";
 import { dekoduj } from "@/lib/iso1832";
+import { dekodujOprawke, toOprawka } from "@/lib/iso5608";
 import { bladSuwakow, parsujZmienne } from "@/lib/wyrazenie";
 
 /*
@@ -246,8 +247,8 @@ export function remarkGcat(opts: GcatRemarkOptions) {
         }
         if (el.name === "DekoderISO") {
           const kod = strAttr(el, "kod");
-          if (typeof kod !== "string" || !kod.trim()) at(n, `<DekoderISO> wymaga kod="…" (np. CNMG 120408)`);
-          else { const e = dekoduj(kod).blad; if (e) at(n, `<DekoderISO kod="${kod}">: ${e}`); }
+          if (typeof kod !== "string" || !kod.trim()) at(n, `<DekoderISO> wymaga kod="…" (płytka CNMG 120408 albo oprawka PCLNR 2525M12)`);
+          else { const e = (toOprawka(kod) ? dekodujOprawke(kod) : dekoduj(kod)).blad; if (e) at(n, `<DekoderISO kod="${kod}">: ${e}`); }
         }
         if (el.name === "Obraz") {
           const src = strAttr(el, "src");

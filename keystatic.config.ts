@@ -58,7 +58,7 @@ export const komponenty = {
       zakladka: fields.text({ label: "Fragment: zakładka opis, narzedzie, parametry albo problemy" }),
     },
   }),
-  DekoderISO: block({ label: "Dekoder ISO 1832 (oznaczenie płytki)", schema: { kod: fields.text({ label: "Oznaczenie, np. CNMG 120408" }) } }),
+  DekoderISO: block({ label: "Dekoder ISO (płytka ISO 1832 / oprawka ISO 5608)", schema: { kod: fields.text({ label: "Oznaczenie, np. CNMG 120408 albo PCLNR 2525M12" }) } }),
   Narzedzie3D: block({
     label: "Model 3D narzędzia",
     schema: { id: fields.select({ label: "Model", options: [{ label: "nóż tokarski zewnętrzny", value: "noz-tokarski-zewnetrzny" }, { label: "frez trzpieniowy walcowy", value: "frez-trzpieniowy-walcowy" }, { label: "frez kulisty i z narożem", value: "frez-kulisty" }, { label: "wiertło kręte", value: "wiertlo-krete" }, { label: "nawiertak", value: "nawiertak" }, { label: "rozwiertak", value: "rozwiertak" }, { label: "gwintownik", value: "gwintownik" }, { label: "frez do gwintów", value: "frez-do-gwintow" }, { label: "frez fazowy", value: "frez-fazowy" }, { label: "frez tarczowy i teowy", value: "frez-tarczowy-i-teowy" }, { label: "głowica frezowa", value: "glowica-frezowa" }, { label: "płytka wymienna (ISO 1832)", value: "plytka-iso" }, { label: "płytka — kształt i naroże", value: "plytka-ksztalt" }, { label: "nóż tokarski wewnętrzny (wytaczak)", value: "noz-tokarski-wewnetrzny" }, { label: "przecinak", value: "przecinak" }, { label: "nóż do gwintów", value: "noz-do-gwintow" }], defaultValue: "noz-tokarski-zewnetrzny" }), caption: fields.text({ label: "Podpis" }) },
