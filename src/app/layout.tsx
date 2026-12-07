@@ -107,8 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppToaster />
         <SmoothScroll />
         <ShortcutsHelp />
-        {/* Statystyki odwiedzin Vercel Web Analytics (bez ciasteczek) — tylko na produkcji; trzeba je włączyć w panelu Vercel. */}
-        {process.env.VERCEL_ENV === "production" && <Odslony />}
+        {/* Statystyki odwiedzin Vercel Web Analytics (bez ciasteczek) — w buildzie produkcyjnym (też podgląd Vercel); trzeba je włączyć w panelu Vercel. */}
+        <Odslony />
       </body>
     </html>
   );
