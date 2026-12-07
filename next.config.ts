@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PROGRAM_REDIRECTS } from "./src/content/programy/redirects";
 import { codeRedirects } from "./src/lib/codeRedirects";
+import { naglowkiBezpieczenstwa, srodowiskoZProcesu } from "./src/lib/security-headers";
 
 /* Karty kodów: slug i pole `code` z frontmattera MDX — do przekierowań z pojedynczych kodów (src/lib/codeRedirects.ts). */
 const KODY_DIR = join(process.cwd(), "content/kody");
@@ -33,6 +34,16 @@ const MATERIALY_REDIRECTS: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // CSP, nosniff, ramki, Referrer-Policy, Permissions-Policy — opis w src/lib/security-headers.ts
+  async headers() {
+    const env = srodowiskoZProcesu();
+    return [
+      { source: "/:path*", headers: naglowkiBezpieczenstwa(env) },
+      // późniejsza reguła nadpisuje ten sam nagłówek (docs: headers → Header Overriding Behavior)
+      { source: "/keystatic/:path*", headers: naglowkiBezpieczenstwa({ ...env, keystatic: true }) },
+      { source: "/keystatic", headers: naglowkiBezpieczenstwa({ ...env, keystatic: true }) },
+    ];
+  },
   async redirects() {
     return [
       ...Object.entries(ARCHIVE_REDIRECTS).map(([from, to]) => ({ source: `/nauka/${from}`, destination: to, permanent: true })),
