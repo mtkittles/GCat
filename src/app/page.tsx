@@ -13,6 +13,7 @@ import { PROGRAMS } from "@/content/programy";
 import { sources } from "@/content/nauka/sources";
 import { pl, plural } from "@/lib/plural";
 import { meta } from "@/lib/seo";
+import { jsonLdMarka, jsonLdTekst } from "@/lib/jsonld";
 
 export const metadata = meta({
   tytul: "GCat — nauka G-kodu po polsku",
@@ -44,6 +45,8 @@ const N_SOURCES = Object.keys(sources).length;
 export default function Home() {
   return (
     <div className="pulpit pv3">
+      {/* dane marki dla wyszukiwarek (WebSite + Organization) — src/lib/jsonld.ts */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(jsonLdMarka()) }} />
       <Reveal />
       {/* Pierwszy ekran (pakiet F, audyt 12.2026): od 1200 px tekst po lewej, pokaz programu po prawej; liczniki pod pokazem */}
       <div className="h3-row">
