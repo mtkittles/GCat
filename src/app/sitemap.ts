@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { KONTA_WLACZONE } from "@/lib/funkcje";
 import { gcodes } from "@/lib/gcodes";
 import { exercises } from "@/lib/content";
 import { lessonHref, readyLessons } from "@/lib/course";
@@ -11,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     u("/", 1, "weekly"),
     u("/nauka", 0.9, "weekly"), u("/nauka/frezowanie", 0.9), u("/nauka/toczenie", 0.9),
-    u("/nauka/start", 0.8), u("/fiszki", 0.6), u("/labs", 0.6), u("/labs/r10", 0.6), u("/konto/pro", 0.4), u("/regulamin", 0.3), u("/polityka-prywatnosci", 0.3),
+    u("/nauka/start", 0.8), u("/fiszki", 0.6), u("/labs", 0.6), u("/labs/r10", 0.6), ...(KONTA_WLACZONE ? [u("/konto/pro", 0.4)] : []), u("/regulamin", 0.3), u("/polityka-prywatnosci", 0.3),
     u("/kody", 0.9), u("/technologia", 0.8), u("/symulator", 0.9), u("/zadania", 0.8), u("/programy", 0.8), u("/kalkulator", 0.7), u("/slownik", 0.7),
     ...(["frezowanie", "toczenie"] as const).flatMap((t) => readyLessons(t).map((l) => u(lessonHref(t, l.slug!), 0.8))),
     ...gcodes.map((g) => u(`/kody/${g.slug}`, 0.7)),

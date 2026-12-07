@@ -4,6 +4,7 @@ import { Component, useState, useSyncExternalStore, type ReactNode } from "react
 import PageHead from "@/components/ui/PageHead";
 import { deleteAccount, signInWithEmail, signInWithGoogle, signOut, useAccount } from "@/lib/auth";
 import { PLAN_LABEL } from "@/lib/entitlements";
+import { KONTA_WLACZONE } from "@/lib/funkcje";
 import { useDone } from "@/lib/exercisesDone";
 import { exercises } from "@/lib/content";
 import { flat, lessonHref, trackList } from "@/lib/course";
@@ -55,14 +56,14 @@ function Stats() {
             <div className="acct-track-h"><b>{t.title}</b><span>{s.passed} z {s.total} zaliczonych{s.avg !== null ? ` · średnio ${s.avg} %` : ""}</span></div>
             <div className="tp-bar"><i style={{ width: `${s.total ? Math.round(((s.passed + s.read * 0.5) / s.total) * 100) : 0}%` }} /></div>
             {s.next ? <Link href={lessonHref(t.key, s.next.slug!)} className="acct-next">Następna: {s.next.id} {s.next.title} →</Link> : <span className="acct-next">Ścieżka ukończona.</span>}
-            <Link href={`/konto/certyfikat/${t.key}`} className="acct-cert">{s.passed === s.total ? "Certyfikat ścieżki →" : `Certyfikat po zaliczeniu wszystkich testów (${s.passed}/${s.total})`}</Link>
+            {KONTA_WLACZONE && <Link href={`/konto/certyfikat/${t.key}`} className="acct-cert">{s.passed === s.total ? "Certyfikat ścieżki →" : `Certyfikat po zaliczeniu wszystkich testów (${s.passed}/${s.total})`}</Link>}
           </div>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn ghost" onClick={exportData}>Pobierz dane (JSON)</button>
         <Link href="/fiszki" className="btn ghost">Fiszki</Link>
-        <Link href="/konto/pro" className="btn ghost">Co daje Pro?</Link>
+        {KONTA_WLACZONE && <Link href="/konto/pro" className="btn ghost">Co daje Pro?</Link>}
       </div>
     </section>
   );
@@ -190,11 +191,11 @@ export default function Account() {
   const acc = useAccount();
   return (
     <div className="grid gap-6 max-w-4xl">
-      <PageHead title="Konto" lead="Postęp nauki, statystyki i zapisane programy." />
+      <PageHead title={acc.enabled ? "Konto" : "Twój postęp"} lead="Postęp nauki, statystyki i zapisane programy." />
       {!acc.enabled && (
         <section className="acct-card">
-          <h2 className="sec-h">Konto wkrótce</h2>
-          <p className="text-muted">Logowanie nie jest jeszcze włączone na tej stronie. Postęp nauki zapisuje się w tej przeglądarce — poniżej statystyki z tego urządzenia; możesz je pobrać jako plik.</p>
+          <h2 className="sec-h">Bez logowania</h2>
+          <p className="text-muted">Cały serwis działa bez konta i bezpłatnie. Postęp nauki zapisuje się tylko w tej przeglądarce — poniżej statystyki z tego urządzenia; możesz je pobrać jako plik.</p>
         </section>
       )}
       {acc.enabled && !acc.ready && (

@@ -1,4 +1,4 @@
-import { ACCOUNT_ENABLED, getSupabase } from "@/lib/supabase";
+import { SUPABASE_ENABLED, getSupabase } from "@/lib/supabase";
 
 /*
   Anonimowy dziennik kroków w zadaniach (analityka, plan 90 dni) — tabela public.zdarzenia
@@ -72,7 +72,7 @@ export function ekran(w = typeof window === "undefined" ? 0 : window.innerWidth)
 
 /** Zapis zdarzenia (bez czekania na wynik). */
 export function zapisz(z: Zdarzenie): void {
-  if (!ACCOUNT_ENABLED || !/^[a-z0-9-]{1,80}$/.test(z.zadanie)) return;
+  if (!SUPABASE_ENABLED || !/^[a-z0-9-]{1,80}$/.test(z.zadanie)) return;
   const pilot = etykieta();
   const id = sesja(pilot);
   const sb = getSupabase();
