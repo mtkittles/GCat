@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import { LEGAL } from "@/lib/legal";
+import { LEGAL, MAILTO } from "@/lib/legal";
 import PageHead from "@/components/ui/PageHead";
 import { meta } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <p>Formularz „Zgłoś uwagę” zapisuje opis, który wpiszesz, adres strony, oznaczenie elementu (np. rysunku), wersję strony i — tylko jeśli go podasz — adres e‑mail, żebyśmy mogli odpowiedzieć. Zgłoszenia trafiają do bazy Supabase i służą wyłącznie do poprawiania serwisu.</p>
 
         <h2>1. Administrator danych</h2>
-        <p>Administratorem danych osobowych jest: {LEGAL.admin}. We wszystkich sprawach dotyczących danych możesz pisać na podany adres.</p>
+        <p>Administratorem danych osobowych jest <strong>{LEGAL.admin}</strong>, osoba fizyczna prowadząca serwis GCat (gcat.pl). We wszystkich sprawach dotyczących danych pisz na adres <a href={MAILTO}>{LEGAL.email}</a>. Adres do korespondencji pocztowej podamy na prośbę wysłaną na ten adres.</p>
 
         <h2>2. Jakie dane przetwarzamy</h2>
         <p>Tylko gdy założysz konto i się zalogujesz:</p>
@@ -54,14 +54,15 @@ export default function PrivacyPage() {
         </ul>
         <p>Podanie danych jest dobrowolne, ale bez adresu e‑mail nie da się założyć konta. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowania.</p>
 
-        <h2>4. Komu powierzamy dane</h2>
-        <p>Korzystamy z dostawców, którzy przetwarzają dane w naszym imieniu (podmioty przetwarzające) na podstawie umów powierzenia:</p>
+        <h2>4. Dostawcy usług</h2>
+        <p>Serwis działa dzięki zewnętrznym dostawcom, którzy przetwarzają dane w związku z jego działaniem:</p>
         <ul>
-          <li><strong>Supabase Inc.</strong> — baza danych (w tym dziennik kroków w zadaniach) i logowanie. Dane konta są przechowywane w regionie {LEGAL.supabaseRegion}.</li>
-          <li><strong>Vercel Inc.</strong> — hosting strony i obsługa żądań, w tym dzienniki serwera, oraz statystyki odwiedzin (Vercel Web Analytics).</li>
+          <li><strong>Supabase Inc.</strong> — baza danych (w tym dziennik kroków w zadaniach) i logowanie, na podstawie umowy powierzenia przetwarzania danych (DPA Supabase). Dane konta są przechowywane w regionie {LEGAL.supabaseRegion}.</li>
+          <li><strong>Vercel Inc.</strong> — hosting strony i obsługa żądań, w tym dzienniki serwera, oraz statystyki odwiedzin (Vercel Web Analytics), na zasadach warunków usługi i informacji o prywatności Vercel.</li>
+          <li><strong>OVH SAS</strong> — domena gcat.pl i poczta e‑mail. Wiadomości wysłane na {LEGAL.email} są przechowywane na serwerach OVH w Unii Europejskiej.</li>
         </ul>
         <p><strong>Google Ireland Ltd.</strong> uczestniczy w logowaniu tylko wtedy, gdy wybierzesz „Zaloguj przez Google”. Google przetwarza wtedy dane jako odrębny administrator, na zasadach własnej polityki prywatności.</p>
-        <p>Supabase i Vercel to firmy z USA. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, odbywa się to na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji o odpowiednim stopniu ochrony (EU‑US Data Privacy Framework), zgodnie z umowami tych dostawców.</p>
+        <p>Supabase i Vercel to firmy z USA. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, odbywa się to na podstawie mechanizmów przewidzianych w RODO — standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji o odpowiednim stopniu ochrony (EU‑US Data Privacy Framework) — opisanych w dokumentach tych dostawców.</p>
         <p>Nie sprzedajemy danych i nie udostępniamy ich nikomu w celach marketingowych.</p>
 
         <h2>5. Jak długo przechowujemy dane</h2>
@@ -71,7 +72,7 @@ export default function PrivacyPage() {
           <li><strong>Dziennik kroków w zadaniach</strong> — nie dłużej niż 12 miesięcy.</li>
           <li><strong>Statystyki odwiedzin</strong> — w zbiorczej postaci w panelu Vercel, przez okres zależny od planu usługi Vercel.</li>
           <li><strong>Dzienniki techniczne</strong> — przez krótki okres określony przez dostawców (Supabase, Vercel), potrzebny do działania i bezpieczeństwa serwisu.</li>
-          <li><strong>Korespondencja</strong> — przez czas potrzebny do załatwienia sprawy, a potem do upływu okresu przedawnienia ewentualnych roszczeń.</li>
+          <li><strong>Korespondencja</strong> (wiadomości na {LEGAL.email}) — przez czas potrzebny do załatwienia sprawy, a potem do upływu okresu przedawnienia ewentualnych roszczeń.</li>
         </ul>
 
         <h2>6. Twoje prawa</h2>
@@ -85,7 +86,7 @@ export default function PrivacyPage() {
           <li><strong>sprzeciwu</strong> wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
           <li><strong>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych</strong> (ul. Stawki 2, 00‑193 Warszawa, uodo.gov.pl), jeśli uważasz, że przetwarzamy dane niezgodnie z prawem.</li>
         </ul>
-        <p>Pozostałe wnioski wyślij na adres administratora z punktu 1. Odpowiemy bez zbędnej zwłoki, najpóźniej w ciągu miesiąca.</p>
+        <p>Pozostałe wnioski wyślij na adres <a href={MAILTO}>{LEGAL.email}</a>. Odpowiemy bez zbędnej zwłoki, najpóźniej w ciągu miesiąca.</p>
 
         <h2>7. Pamięć przeglądarki i ciasteczka</h2>
         <p>GCat <strong>nie używa ciasteczek reklamowych ani analitycznych</strong> i nie śledzi Cię między stronami. Nie ma tu reklam ani pikseli śledzących. Statystyki odwiedzin (Vercel Web Analytics) działają bez ciasteczek i bez zapisu czegokolwiek na Twoim urządzeniu. Czcionki są serwowane z naszej domeny, bez zapytań do zewnętrznych serwerów.</p>
@@ -96,9 +97,18 @@ export default function PrivacyPage() {
           <li>u uczestników pilotażu — kod uczestnika i losowy identyfikator (punkt 2); zapisują się tylko po wejściu z linku pilotażu, czyli za Twoją zgodą,</li>
           <li>po zalogowaniu — token sesji logowania (Supabase), żeby nie trzeba było logować się przy każdej wizycie.</li>
         </ul>
+        <p>Jedyne ciasteczka ustawia panel redakcji treści po zalogowaniu przez GitHub. Dotyczy to tylko osób redagujących serwis, nie uczących się.</p>
         <p>To przechowywanie jest niezbędne do świadczenia usługi, o którą prosisz, więc zgodnie z ustawą Prawo komunikacji elektronicznej nie wymaga osobnej zgody. Dane usuniesz, czyszcząc dane witryny w ustawieniach przeglądarki.</p>
 
-        <h2>8. Zmiany polityki</h2>
+        <h2>8. Bezpieczeństwo</h2>
+        <ul>
+          <li>Cała komunikacja ze stroną jest szyfrowana (HTTPS). Strona wysyła nagłówki bezpieczeństwa, które ograniczają skrypty i połączenia do naszej domeny i wymienionych wyżej dostawców.</li>
+          <li>Logowanie odbywa się bez hasła: linkiem wysłanym na e‑mail albo przez Google. Nie przechowujemy haseł.</li>
+          <li>Dostęp do danych w bazie ma tylko właściciel danego konta. Zgłoszenia uwag i dziennik kroków odczytuje wyłącznie administrator.</li>
+        </ul>
+        <p>Jeśli zauważysz problem z bezpieczeństwem serwisu, napisz na <a href={MAILTO}>{LEGAL.email}</a>.</p>
+
+        <h2>9. Zmiany polityki</h2>
         <p>Gdy zmienimy sposób przetwarzania danych, na przykład po uruchomieniu płatności za plan Pro, zaktualizujemy ten dokument i datę na górze strony. O istotnych zmianach poinformujemy zalogowanych użytkowników na stronie konta.</p>
       </article>
     </div>

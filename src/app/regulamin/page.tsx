@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import { LEGAL } from "@/lib/legal";
+import { LEGAL, MAILTO } from "@/lib/legal";
 import PageHead from "@/components/ui/PageHead";
 import { meta } from "@/lib/seo";
 
@@ -21,8 +21,9 @@ export default function TermsPage() {
         <h2>1. Postanowienia ogólne</h2>
         <ol>
           <li>Regulamin określa zasady korzystania z serwisu GCat — serwisu edukacyjnego o programowaniu obrabiarek CNC w G‑kodzie, dostępnego pod adresem tej strony.</li>
-          <li>Usługodawcą jest: {LEGAL.admin}.</li>
+          <li>Usługodawcą jest <strong>{LEGAL.admin}</strong>, osoba fizyczna prowadząca serwis GCat (gcat.pl). Kontakt: <a href={MAILTO}>{LEGAL.email}</a>.</li>
           <li>Regulamin jest regulaminem w rozumieniu ustawy o świadczeniu usług drogą elektroniczną. Korzystając z serwisu, akceptujesz regulamin.</li>
+          <li>Punktem kontaktowym dla użytkowników oraz dla organów państw członkowskich UE, Komisji Europejskiej i Rady Usług Cyfrowych (art. 11 i 12 rozporządzenia (UE) 2022/2065 — akt o usługach cyfrowych) jest adres <a href={MAILTO}>{LEGAL.email}</a>. Komunikacja odbywa się po polsku lub po angielsku.</li>
         </ol>
 
         <h2>2. Usługi</h2>
@@ -59,12 +60,13 @@ export default function TermsPage() {
         <ol>
           <li>Nie wolno dostarczać treści bezprawnych, w tym w nazwach i treści zapisywanych programów.</li>
           <li>Nie wolno zakłócać działania serwisu ani próbować uzyskać dostępu do cudzych kont lub danych.</li>
+          <li>Treści bezprawne zauważone w serwisie zgłaszaj na adres <a href={MAILTO}>{LEGAL.email}</a>, z adresem strony i opisem. Usługodawca rozpatrzy zgłoszenie bez zbędnej zwłoki.</li>
           <li>Treści serwisu (teksty, rysunki, programy przykładowe) są chronione prawem autorskim. Możesz z nich korzystać do własnej nauki. Kopiowanie i publikowanie ich w całości lub dużych częściach wymaga zgody usługodawcy.</li>
         </ol>
 
         <h2>7. Reklamacje</h2>
         <ol>
-          <li>Reklamacje dotyczące działania serwisu zgłaszaj na adres usługodawcy z punktu 1. Opisz problem i podaj adres e‑mail konta, jeśli dotyczy konta.</li>
+          <li>Reklamacje dotyczące działania serwisu zgłaszaj na adres <a href={MAILTO}>{LEGAL.email}</a>. Opisz problem i podaj adres e‑mail konta, jeśli dotyczy konta. Błędy w treści możesz też zgłosić przyciskiem „Zgłoś uwagę” na stronie.</li>
           <li>Odpowiemy w ciągu 14 dni od otrzymania reklamacji.</li>
         </ol>
 

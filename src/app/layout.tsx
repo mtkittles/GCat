@@ -1,4 +1,5 @@
 import UwagiHost, { UwagaLink } from "@/components/uwagi/UwagiHost";
+import { LEGAL, MAILTO } from "@/lib/legal";
 import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/regulamin" className="text-muted">Regulamin</Link>
                 <Link href="/polityka-prywatnosci" className="text-muted">Polityka prywatności</Link>
                 <Link href="/konto" className="text-muted">Konto</Link>
+                <a href={MAILTO} className="text-muted">Kontakt: {LEGAL.email}</a>
                 <UwagaLink />
                 <AdminFooterLink />
               </nav>
