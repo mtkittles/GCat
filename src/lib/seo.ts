@@ -41,7 +41,7 @@ export interface Strona {
 }
 
 /** Obraz karty udostępniania (src/app/opengraph-image.tsx). Strona z własnym openGraph nie dziedziczy go z układu. */
-const OBRAZ = { url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: "GCat — nauka G-kodu po polsku" };
+const OBRAZ = { url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: "GCat — Analiza G-kodu i Technologia (G-Code Analysis & Technology)" };
 
 /** Metadane strony publicznej: title, description, canonical, Open Graph i karta X/Twitter. */
 export function meta({ tytul: t, opis: o, sciezka, noindex }: Strona): Metadata {

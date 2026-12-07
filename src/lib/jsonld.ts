@@ -2,16 +2,21 @@ import { SITE_URL } from "@/lib/site";
 
 /*
   Dane strukturalne marki (schema.org, JSON-LD) na stronie głównej: WebSite + Organization.
+  GCat = G-Code Analysis & Technology (pl. Analiza G-kodu i Technologia) — w alternateName i opisie.
   Pomagają wyszukiwarce powiązać nazwę „GCat” z gcat.pl (nazwa witryny w wynikach, logo marki).
   Google: nazwa witryny — WebSite na stronie głównej z `name` i `alternateName`
   (developers.google.com/search/docs/appearance/site-names), logo — Organization z `logo` i `url`
   (developers.google.com/search/docs/appearance/structured-data/organization; dawniej „logo”).
 */
 
+/** Rozwinięcie nazwy (decyzja 2026-12-07): uzupełnia hasło strony głównej, nie zastępuje go. */
+export const ROZWINIECIE = { en: "G-Code Analysis & Technology", pl: "Analiza G-kodu i Technologia" } as const;
+
 export const MARKA = {
   nazwa: "GCat",
-  inneNazwy: ["gcat.pl", "GCat — nauka G-kodu"],
-  opis: "Nauka programowania CNC (G-kod) po polsku: lekcje frezowania i toczenia, karty kodów G i M, symulator toru narzędzia 2D/3D, zadania i kalkulatory.",
+  rozwiniecie: ROZWINIECIE,
+  inneNazwy: ["gcat.pl", `GCat — ${ROZWINIECIE.en}`, `GCat — ${ROZWINIECIE.pl}`, "GCat — nauka G-kodu"],
+  opis: `GCat (${ROZWINIECIE.en} — ${ROZWINIECIE.pl}): nauka programowania CNC po polsku — lekcje frezowania i toczenia, karty kodów G i M, symulator toru narzędzia 2D/3D, kalkulatory i wiedza technologiczna.`,
   email: "kontakt@gcat.pl",
   logo: "/icon-512.png",          // 512 × 512 px, kwadrat (Google: min. 112 × 112)
   profile: ["https://github.com/mtkittles/GCat"],
@@ -35,7 +40,8 @@ export function jsonLdMarka(base: string = SITE_URL) {
     "@id": org,
     url,
     name: MARKA.nazwa,
-    alternateName: MARKA.inneNazwy[0],
+    alternateName: [MARKA.inneNazwy[0], ROZWINIECIE.en, ROZWINIECIE.pl],
+    description: MARKA.opis,
     logo: { "@type": "ImageObject", url: `${base}${MARKA.logo}`, width: 512, height: 512 },
     email: MARKA.email,
     sameAs: [...MARKA.profile],

@@ -27,6 +27,7 @@ import "./globals.css";
 import "./tactile.css";
 import "./technologia.css";
 import "./materialy.css";
+import { ROZWINIECIE } from "@/lib/jsonld";
 import "./narzedzie3d.css";
 import "./obszary.css";
 import "./pulpit.css";
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   // iOS zamienia ciągi cyfr na linki tel: przed hydratacją — niezgodność drzewa i przebudowa <html> przez Reacta.
   formatDetection: { telephone: false, date: false, address: false, email: false },
   // Strony nadpisują openGraph w całości (meta() w src/lib/seo.ts); tu zostaje zapas dla stron roboczych.
-  openGraph: { title: "GCat — nauka G-kodu po polsku", description: "Ucz się. Programuj. Skrawaj. Lekcje, symulator 2D/3D, walidator, kalkulator.", siteName: "GCat", locale: "pl_PL", type: "website" },
+  openGraph: { title: `GCat — ${ROZWINIECIE.pl}`, description: `${ROZWINIECIE.en}. Nauka G-kodu po polsku: lekcje, symulator 2D/3D, walidator, kalkulatory, technologia obróbki.`, siteName: "GCat", locale: "pl_PL", type: "website" },
 };
 
 export const viewport: Viewport = {
@@ -85,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="site-footer">
               <div className="wrap py-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <BrandLogo height={44} variant="lockup" />
-                <span className="footer-tag ml-auto">CNC · Edukacja · Symulacja · Praktyka</span>
+                <span className="footer-tag ml-auto"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span>{ROZWINIECIE.pl}</span></span>
                 <span className="footer-ver" title="Wersja strony (commit)">v {(process.env.VERCEL_GIT_COMMIT_SHA ?? "dev").slice(0, 7)}</span>
               </div>
               <nav className="wrap pb-3 text-sm flex flex-wrap gap-x-5 gap-y-2" aria-label="Informacje prawne">
