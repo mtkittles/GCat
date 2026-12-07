@@ -1,12 +1,17 @@
 /*
-  Dane do stron prawnych — jedno miejsce do uzupełnienia przez właściciela serwisu.
-  Placeholdery w nawiasach kwadratowych są celowo widoczne na stronie, dopóki ich nie zastąpisz.
+  Dane do stron prawnych (polityka prywatności, regulamin, stopka) — jedno miejsce.
+  Administrator: osoba fizyczna bez działalności gospodarczej (decyzja Łukasza 2026-12-07: imię i nazwisko + e-mail,
+  bez adresu na stronie). Zmiana treści dokumentów = nowa data `effective`.
 */
 export const LEGAL = {
-  /** Administrator danych: imię i nazwisko lub firma, adres, e‑mail kontaktowy. */
-  admin: "[IMIĘ I NAZWISKO / KONTAKT]",
-  /** Data wejścia w życie obu dokumentów, np. „1 listopada 2026”. */
-  effective: "[DATA WEJŚCIA W ŻYCIE]",
+  /** Administrator danych i usługodawca. */
+  admin: "Łukasz Kot",
+  /** Kontakt w sprawach danych, reklamacji i punkt kontaktowy DSA (skrzynka OVH Zimbra). */
+  email: "kontakt@gcat.pl",
+  /** Data wejścia w życie obu dokumentów (dzień scalenia paczki B). */
+  effective: "7 grudnia 2026",
   /** Region bazy Supabase (ustawiony przy zakładaniu projektu). */
   supabaseRegion: "UE — Frankfurt (eu-central-1)",
 } as const;
+
+export const MAILTO = `mailto:${LEGAL.email}`;
