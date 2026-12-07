@@ -13,11 +13,11 @@ import { PROGRAMS } from "@/content/programy";
 import { sources } from "@/content/nauka/sources";
 import { pl, plural } from "@/lib/plural";
 import { meta } from "@/lib/seo";
-import { jsonLdMarka, jsonLdTekst } from "@/lib/jsonld";
+import { ROZWINIECIE, jsonLdMarka, jsonLdTekst } from "@/lib/jsonld";
 
 export const metadata = meta({
-  tytul: "GCat — nauka G-kodu po polsku",
-  opis: "Piszesz program z rysunku i od razu widzisz tor narzędzia w 2D i 3D. Lekcje frezowania i toczenia, karty kodów G i M, zadania i kalkulator.",
+  tytul: "GCat — Analiza G-kodu i Technologia · nauka G-kodu",
+  opis: "GCat — G-Code Analysis & Technology. Piszesz program z rysunku i widzisz tor narzędzia 2D/3D. Lekcje frezowania i toczenia, karty G i M, kalkulatory.",
   sciezka: "/",
 });
 
@@ -51,6 +51,8 @@ export default function Home() {
       {/* Pierwszy ekran (pakiet F, audyt 12.2026): od 1200 px tekst po lewej, pokaz programu po prawej; liczniki pod pokazem */}
       <div className="h3-row">
         <section className="h3" aria-labelledby="pw-title">
+          {/* rozwinięcie nazwy marki (MARKA.rozwiniecie w src/lib/jsonld.ts) — nad hasłem, hasło zostaje H1 */}
+          <p className="h3-eyebrow"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span className="h3-eyebrow-pl">{ROZWINIECIE.pl}</span></p>
           <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
           <p className="h3-lead">
             Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania i kompendium wiedzy o narzędziach. Dział Pomiar i jakość — wkrótce.

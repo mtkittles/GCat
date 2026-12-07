@@ -12,6 +12,7 @@ describe("JSON-LD marki", () => {
     expect(site.url).toBe("https://gcat.pl/");
     expect(site.name).toBe("GCat");
     expect(site.alternateName).toContain("gcat.pl");
+    expect(site.alternateName).toContain("GCat — G-Code Analysis & Technology");
     expect(site.inLanguage).toBe("pl-PL");
     expect(site.publisher).toEqual({ "@id": org["@id"] });
   });
@@ -21,6 +22,8 @@ describe("JSON-LD marki", () => {
     expect(org.url).toBe("https://gcat.pl/");
     expect(org.logo.url).toBe("https://gcat.pl/icon-512.png");
     expect(existsSync(join(process.cwd(), "public", MARKA.logo))).toBe(true);
+    expect(org.alternateName).toContain("G-Code Analysis & Technology");
+    expect(org.description).toContain("Analiza G-kodu i Technologia");
     for (const p of org.sameAs) expect(p).toMatch(/^https:\/\//);
   });
 

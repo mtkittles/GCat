@@ -3,6 +3,20 @@
 Jedno źródło prawdy dla wyglądu wszystkich działów: Programowanie CNC, Technologia, symulator, rysownik, edytor.
 Wartości są w `src/design/tokens.ts` (→ `npm run tokeny`). Pilnuje go `tests/standard-ui.test.ts`.
 
+## Marka
+
+**GCat = G-Code Analysis & Technology** — po polsku **„Analiza G-kodu i Technologia”** (decyzja 2026-12-07).
+Rozwinięcie **uzupełnia** hasło strony głównej, nie zastępuje go. Jedno źródło: `ROZWINIECIE` w `src/lib/jsonld.ts`.
+
+| Miejsce | Zapis |
+|---|---|
+| `/` nad H1 (`.h3-eyebrow`) | etykieta mono 12 px, wersaliki: część angielska `--accent-ink` (`lang="en"`), polska `--muted` |
+| stopka (`.footer-tag`) | `G-Code Analysis & Technology · Analiza G-kodu i Technologia` |
+| tytuł i opis `/`, Open Graph, obraz karty | `GCat — Analiza G-kodu i Technologia` |
+| JSON-LD | WebSite `alternateName`, Organization `alternateName` + `description` |
+
+Hasło H1 (`Nauka, symulacja i technologia obróbki CNC.`) zostaje bez zmian.
+
 ## Kroje
 
 | Krój | Do czego | Czego nie robi |
