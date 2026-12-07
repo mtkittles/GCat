@@ -78,8 +78,8 @@ const program = (name: string, attrs: Record<string, ReturnType<typeof str>>) =>
   renderHTML({ HTMLAttributes }) { return ["figure", mergeAttributes(HTMLAttributes, { [`data-${name}`]: "" }), ["pre", { class: "syntax" }, 0]]; },
 });
 export const CodeFig = program("codeFig", { caption: str("caption") });
-export const SimFig = program("simFig", { mode: str("mode", "mill"), caption: str("caption"), name: str("name") });
-export const DemoFig = program("demoFig", { mode: str("mode", "mill"), title: str("title"), caption: str("caption") });
+export const SimFig = program("simFig", { mode: str("mode", "mill"), caption: str("caption"), name: str("name"), widok: str("widok") });
+export const DemoFig = program("demoFig", { mode: str("mode", "mill"), title: str("title"), caption: str("caption"), widok: str("widok") });
 
 const atomBlock = (name: string, attrs: Record<string, ReturnType<typeof str>>) => Node.create({
   name,
@@ -114,6 +114,8 @@ const GfmTable = Table.extend({
       caption: { default: "", rendered: false },
       /** "true" — tabela sortowana kliknięciem w nagłówek (<Table sort="true">, porównania w Technologii) */
       sort: { default: "", rendered: false },
+      /** "liczby" — tabela liczb zostaje tabelą na telefonie (<Table uklad="liczby">, wzór 2026-12-07) */
+      uklad: { default: "", rendered: false },
       /** wyrównanie kolumn z tabeli GFM (null | left | center | right) — zapisywane bez zmian */
       align: { default: null, rendered: false },
     };

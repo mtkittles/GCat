@@ -87,6 +87,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
       {c.type !== "codeFig" && <Seg label="Maszyna" value={String(a.mode) as "mill" | "lathe"} options={[["mill", "Frezarka"], ["lathe", "Tokarka"]]} onChange={(v) => set({ mode: v })} />}
       {c.type === "demoFig" && <Text label="Tytuł" value={String(a.title ?? "")} onChange={(v) => set({ title: v })} />}
       <Text label="Podpis" rows={3} value={String(a.caption ?? "")} onChange={(v) => set({ caption: v })} hint="Można użyć `kodu` i [[odnośników]]." />
+      {c.type !== "codeFig" && <Seg label="Widok na starcie" value={a.widok === "3d" ? "3d" : ""} options={[["", "2D"], ["3d", "3D (wiercenie, gwint)"]]} onChange={(v) => set({ widok: v })} />}
       {c.type !== "codeFig" && <a className="rys-btn" href={simHref({ src: c.text, mode: a.mode === "lathe" ? "lathe" : "mill" })} target="_blank" rel="noreferrer">{ei.sim}Sprawdź w symulatorze ↗</a>}
       <div className="rys-tip">Zmiana rodzaju:</div>
       <Seg label="Rodzaj" value={c.type} options={[["codeFig", "Kod"], ["simFig", "Animacja"], ["demoFig", "Z tytułem"]]} onChange={(t) => {
@@ -105,7 +106,8 @@ function BlockPanel({ editor }: { editor: Editor }) {
     <Group title="Tabela">
       <Text label="Podpis nad tabelą" value={String(a.caption ?? "")} onChange={(v) => set({ caption: v })} />
       <div className="rys-checks"><label><input type="checkbox" checked={a.sort === "true"} onChange={(e) => set({ sort: e.target.checked ? "true" : "" })} />sortowanie kliknięciem w nagłówek kolumny</label></div>
-      <p className="rys-tip">Pierwszy wiersz to nagłówek. Na telefonie tabela układa się w karty z nazwami kolumn.</p>
+      <div className="rys-checks"><label><input type="checkbox" checked={a.uklad === "liczby"} onChange={(e) => set({ uklad: e.target.checked ? "liczby" : "" })} />tabela liczb — na telefonie zostaje tabelą (przewijana w bok)</label></div>
+      <p className="rys-tip">Pierwszy wiersz to nagłówek. Na telefonie tabela układa się w karty z nazwami kolumn, a tabela liczb zostaje tabelą.</p>
       <Acts>
         <Act icon="plus" onClick={() => editor.chain().focus().addRowAfter().run()}>Wiersz poniżej</Act>
         <Act icon="plus" onClick={() => editor.chain().focus().addColumnAfter().run()}>Kolumna obok</Act>

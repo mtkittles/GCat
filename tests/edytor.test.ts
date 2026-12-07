@@ -38,6 +38,16 @@ describe("edytor: MDX ↔ dokument", () => {
     expect(doc.content!.filter((n) => n.type === "raw").map((n) => n.attrs?.src)).toEqual([]); // edytor zna każdy blok kart
   });
 
+  it("<Table uklad> i <Sim widok> (wzory 2026-12-07): atrybuty w dokumencie i po zapisie na nowo", () => {
+    const body = '<Table caption="Wiertła" uklad="liczby">\n  | Gwint | P |\n  | ----- | - |\n  | M8    | 1 |\n</Table>\n\n<Sim mode="mill" caption="Otwór" widok="3d">\n  ```\n  G00 X0\n  ```\n</Sim>\n';
+    const { p, doc } = load(body);
+    expect(doc.content!.map((n) => [n.type, n.attrs?.uklad ?? n.attrs?.widok])).toEqual([["table", "liczby"], ["simFig", "3d"]]);
+    for (const o of p.origins.values()) o.canon = undefined;
+    const again = docToMdx(doc, p);
+    expect(again).toContain('uklad="liczby"');
+    expect(again).toContain('widok="3d"');
+  });
+
   it.each(KODY)("%s: każdy blok zapisany na nowo daje tę samą stronę", async (f) => {
     const { body } = splitFile(readFileSync(`content/kody/${f}`, "utf8"));
     const { p, doc } = load(body);
