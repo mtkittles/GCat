@@ -18,6 +18,7 @@
     "audit:jezyk": "tsx scripts/audit-jezyk.ts",
     "audit:dzialy": "npx --yes tsx scripts/audit-dzialy.ts",
     "audit:technologia": "tsx scripts/audit-technologia.ts",
+    "audit:wzory": "tsx scripts/wzory-tresci.ts",
     "tokeny": "npx --yes tsx scripts/tokeny.ts",
     "tresci": "tsx scripts/tresci.ts",
     "porownaj": "tsx scripts/porownaj-build.ts",

@@ -59,12 +59,15 @@ export function Code({ src, caption }: { src: string; caption?: string }) {
   return <figure className="grid gap-1"><pre tabIndex={0} className="syntax">{src}</pre>{caption && <figcaption className="cap">{rich(caption)}</figcaption>}</figure>;
 }
 
-/** <Sim mode caption>```…```</Sim> — edytowalny symulator (blok `sim`). Komponent symulatora bez zmian. */
-export function Sim({ src, mode, caption, name }: { src: string; mode?: Mode; caption?: string; name?: string }) {
+/** Widok startowy pokazu: widok="3d" (wiercenie, gwintowanie — z góry otwór to tylko punkt); domyślnie 2D. */
+const widokSim = (w?: string) => (w === "3d" ? "3d" : undefined);
+
+/** <Sim mode caption widok?>```…```</Sim> — edytowalny symulator (blok `sim`). Komponent symulatora bez zmian. */
+export function Sim({ src, mode, caption, name, widok }: { src: string; mode?: Mode; caption?: string; name?: string; widok?: string }) {
   // na karcie: animacja jak <Demo> + „Otwórz w symulatorze” (paczka Z b, decyzja 7 audytu kart); podpis pod animacją
   return (
     <figure className="grid gap-2 demo-fig" data-prog={progHash(src)}>
-      <SimClient initial={src} mode={mode ?? "mill"} showcase autoplay="wide" controls editable={false} />
+      <SimClient initial={src} mode={mode ?? "mill"} showcase autoplay="wide" controls editable={false} view={widokSim(widok)} />
       <OpenInSim src={src} mode={mode ?? "mill"} name={name} />
       {caption && <figcaption className="cap">{rich(caption)}</figcaption>}
     </figure>
@@ -72,11 +75,11 @@ export function Sim({ src, mode, caption, name }: { src: string; mode?: Mode; ca
 }
 
 /** <Demo mode title caption>```…```</Demo> — animacja bez edycji (blok `demo`). */
-export function Demo({ src, mode, title, caption }: { src: string; mode?: Mode; title?: string; caption?: string }) {
+export function Demo({ src, mode, title, caption, widok }: { src: string; mode?: Mode; title?: string; caption?: string; widok?: string }) {
   return (
     <figure className="grid gap-2 demo-fig" data-prog={progHash(src)}>
       {title && <figcaption className="demo-title">{rich(title)}</figcaption>}
-      <SimClient initial={src} mode={mode ?? "mill"} showcase autoplay="wide" controls editable={false} />
+      <SimClient initial={src} mode={mode ?? "mill"} showcase autoplay="wide" controls editable={false} view={widokSim(widok)} />
       <OpenInSim src={src} mode={mode ?? "mill"} name={title} />
       {caption && <figcaption className="cap">{rich(caption)}</figcaption>}
     </figure>
@@ -127,10 +130,22 @@ export function Widget({ id, grupa, zakladka }: { id: "rij" | "arc" | "jog" | "m
   return id === "jog" ? <JogDemo /> : <div id="kalkulator-zamiany-r-i-j">{id === "arc" ? <ArcCalc /> : <RijCalc />}</div>;
 }
 
+/** Podpis tabeli jako zwykły tekst (aria-label): bez markerów [[…|…]] i znaczników **. */
+const texPlainCap = (c: string) => c.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\*\*|`/g, "");
+
 /** <Table caption="…"> wokół tabeli GFM (blok `table`); plugin owija nią każdą tabelę i dodaje klasy oraz data-label. Podpis nad tabelą (Z a).
-    `sort="true"` — sortowanie kliknięciem w nagłówek kolumny (porównania w Technologii). */
-export function Table({ caption, sort, children }: { caption?: string; sort?: string; children?: ReactNode }) {
-  return <figure className="grid gap-1">{caption && <figcaption className="cap">{rich(caption)}</figcaption>}<div className="overflow-x-auto">{sort === "true" ? <SortTable>{children}</SortTable> : children}</div></figure>;
+    `sort="true"` — sortowanie kliknięciem w nagłówek kolumny (porównania w Technologii).
+    `uklad="liczby"` — tabela liczb: na telefonie zostaje tabelą (wzór 2026-12-07, docs/standard-ui.md). */
+export function Table({ caption, sort, uklad, children }: { caption?: string; sort?: string; uklad?: string; children?: ReactNode }) {
+  const inner = sort === "true" ? <SortTable>{children}</SortTable> : children;
+  // uklad="liczby": przewijany w bok obszar tabeli — dostępny z klawiatury (axe: scrollable-region-focusable) i nazwany podpisem
+  if (uklad === "liczby") return (
+    <figure className="grid gap-1 tbl-num-fig">
+      {caption && <figcaption className="cap">{rich(caption)}</figcaption>}
+      <div className="tbl-num-wrap" tabIndex={0} role="region" aria-label={caption ? texPlainCap(caption) : "Tabela"}>{inner}</div>
+    </figure>
+  );
+  return <figure className="grid gap-1">{caption && <figcaption className="cap">{rich(caption)}</figcaption>}<div className="overflow-x-auto">{inner}</div></figure>;
 }
 
 /** <Kolor k="g00|g01|g02|akcent|blad">tekst</Kolor> — wyróżnienie kolorem z gotowego zestawu (kolory ruchów jak w symulatorze). */

@@ -24,6 +24,9 @@ const zrodlaPole = fields.array(fields.object({
   url: fields.text({ label: "Link do konkretnej strony (puste = link dokumentu)" }),
 }), { label: "Źródła — tylko sprawdzone miejsca", itemLabel: (p) => `${p.fields.id.value}: ${p.fields.where.value.slice(0, 50)}` });
 
+/** Widok startowy pokazu: puste = 2D, 3d — wiercenie i gwintowanie (z góry otwór to tylko punkt). */
+const widokSim = fields.text({ label: "Widok na starcie: puste — 2D, 3d — widok 3D (wiercenie, gwintowanie)" });
+
 const mode = fields.select({ label: "Maszyna", options: [{ label: "frezarka", value: "mill" }, { label: "tokarka", value: "lathe" }], defaultValue: "mill" });
 
 /** Komponenty w treści MDX karty — te same co w src/lib/mdx/components.tsx. */
@@ -49,8 +52,8 @@ export const komponenty = {
     schema: { kind: fields.select({ label: "Rodzaj", options: [{ label: "wskazówka", value: "tip" }, { label: "ostrzeżenie", value: "warn" }, { label: "informacja", value: "info" }], defaultValue: "info" }) },
   }),
   Code: wrapper({ label: "Program do przeczytania", schema: { caption: fields.text({ label: "Podpis" }) } }),
-  Sim: wrapper({ label: "Symulator (edytowalny)", schema: { mode, caption: fields.text({ label: "Podpis" }) } }),
-  Demo: wrapper({ label: "Animacja programu", schema: { mode, title: fields.text({ label: "Tytuł" }), caption: fields.text({ label: "Podpis" }) } }),
+  Sim: wrapper({ label: "Symulator (edytowalny)", schema: { mode, caption: fields.text({ label: "Podpis" }), widok: widokSim } }),
+  Demo: wrapper({ label: "Animacja programu", schema: { mode, title: fields.text({ label: "Tytuł" }), caption: fields.text({ label: "Podpis" }), widok: widokSim } }),
   Widget: block({
     label: "Kalkulator / widżet",
     schema: { id: fields.select({ label: "Widżet", options: [{ label: "zamiana R ↔ I, J", value: "rij" }, { label: "łuk", value: "arc" }, { label: "ręczny przesuw (jog)", value: "jog" }, { label: "wybór materiału obrabianego", value: "materialy" }], defaultValue: "rij" }),
@@ -75,7 +78,7 @@ export const komponenty = {
       caption: fields.text({ label: "Podpis nad wzorem" }),
     },
   }),
-  Table: wrapper({ label: "Tabela z podpisem", schema: { caption: fields.text({ label: "Podpis" }) } }),
+  Table: wrapper({ label: "Tabela z podpisem", schema: { caption: fields.text({ label: "Podpis" }), uklad: fields.text({ label: "Układ na telefonie: puste — automatyczny, liczby — tabela liczb przewijana w bok" }) } }),
   Wzor: block({
     label: "Wzór (LaTeX) / obliczenie",
     schema: {

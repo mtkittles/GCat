@@ -203,3 +203,19 @@ Obowiązuje we wszystkich działach (Technologia, karty kodów, lekcje) po zatwi
   narastającego) — wzór w zdaniu `\(…\)` w `rich()`: skład KaTeX w trybie `\displaystyle`, więc ułamek jest licznikiem nad
   mianownikiem także w zdaniu. W źródle TS ukośniki podwójne: `"\\(n = \\frac{1000 \\cdot 80}{\\pi \\cdot 10}\\)"`.
   `audit:nauka` sprawdza zapis każdego wzoru (blok, legenda, wzór w zdaniu).
+
+## Tabela liczb i pokaz 3D (wzory 2026-12-07, pilot: `/labs/wiertlo-pod-gwint`)
+
+**Tabela liczb — `<Table uklad="liczby">`.** Domyślnie tabela z ≥ 4 kolumnami na telefonie rozpada się na karty (`tbl-stack`),
+co dla tabel liczb daje długą listę. Tabela liczb zostaje tabelą na każdej szerokości: mono 13 px z cyframi tej samej
+szerokości, liczby do prawej, nagłówek bez wersalików (zawija się do dwóch linii), **pierwsza kolumna stała** (np. „Gwint”),
+reszta przewija się w bok; cień przy prawej krawędzi pokazuje, że jest więcej. Obszar przewijany ma `tabindex="0"`,
+`role="region"` i nazwę z podpisu (axe: `scrollable-region-focusable`). Klasa `tbl-num`, style w `globals.css`.
+Inna wartość atrybutu = błąd przy budowaniu. W Keystatic pole „Układ na telefonie” bloku Tabela.
+
+**Pokaz 3D — `<Sim widok="3d">` / `<Demo widok="3d">`.** Wiercenie i gwintowanie w widoku z góry to tylko punkt.
+Pokaz startuje w 3D z **materiałem przezroczystym** — widać otwór na całej głębokości i tor narzędzia w środku;
+pod podglądem przełącznik XY / 3D (każdy pokaz, także bez atrybutu). Brak atrybutu = 2D jak dotąd.
+
+**Gdzie zastosować:** `npm run audit:wzory` — lista tabel liczb (≥ 4 kolumny, ≥ 60% liczb) i pokazów z cyklami
+wiercenia/gwintowania bez łuków. Do zrobienia: przekrój XZ w 2D (osobna paczka — symulator).

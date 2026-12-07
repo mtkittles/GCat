@@ -680,6 +680,11 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .showcase-view { position: relative; padding: .9rem; display: grid; gap: .7rem; align-content: start; }
 /* Wysokość liczona z szerokości ekranu — nigdy procentowo od rodzica o wysokości auto. */
 .showcase-canvas { border: none; border-radius: var(--radius); height: clamp(240px, 62vw, 400px); }
+.showcase-canvas[hidden] { display: none; }
+/* pokaz w 3D (<Sim widok="3d">) i przełącznik 2D/3D pod podglądem */
+.showcase-3d .sim-canvas-3d { height: clamp(260px, 70vw, 400px) !important; border-radius: var(--radius); }
+@media (min-width: 900px) { .showcase-3d .sim-canvas-3d { height: clamp(320px, 28vw, 460px) !important; } }
+.showcase-viewsw { display: flex; justify-content: flex-end; }
 @media (min-width: 900px) { .showcase-canvas { height: clamp(320px, 28vw, 460px); } }
 .showcase-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: var(--fs-label); color: #94A3B8; font-family: var(--font-mono); }
 @media (min-width: 560px) { .showcase-legend { grid-template-columns: repeat(3, auto); justify-content: start; gap: .3rem 1.2rem; } }
@@ -3618,3 +3623,24 @@ body { --keyboard-zindex: 1300; --suggestion-zindex: 1310; }
 .zdp-wynik { margin: 0; color: var(--ink); font-size: var(--fs-text); }
 .zdp-scroll { overflow-x: auto; min-width: 0; }
 
+
+/* ===== Tabela liczb (<Table uklad="liczby">, wzór 2026-12-07) =====
+   Na każdej szerokości zostaje tabelą: liczby w mono, wyrównane do prawej, nagłówek bez wersalików;
+   na wąskim ekranie przewija się w bok, pierwsza kolumna (np. „Gwint”) stoi w miejscu. Cień przy krawędzi = jest więcej. */
+.tbl-num-wrap {
+  overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: var(--radius);
+  background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 18%, transparent), transparent) right / .6rem 100% no-repeat scroll,
+    var(--bg);
+}
+.tbl-num-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbl-num { width: auto; min-width: 100%; font: 400 var(--fs-small)/1.35 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tbl-num th { text-transform: none; letter-spacing: 0; white-space: normal; min-width: 4.5ch; text-align: right; vertical-align: bottom; padding: .5rem .55rem; background: var(--surface-2); }
+.tbl-num td { white-space: nowrap; text-align: right; padding: .45rem .55rem; }
+.tbl-num th:first-child, .tbl-num td:first-child { white-space: nowrap; text-align: left; position: sticky; left: 0; z-index: 1; font-weight: 600; color: var(--ink); background: var(--bg); box-shadow: inset -1px 0 0 var(--line); }
+.tbl-num th:first-child { background: var(--surface-2); }
+.code-card .tbl-num, .code-card .tbl-num td { font-size: var(--fs-small); }
+.code-card .tbl-num th { font-size: var(--fs-label); }
+@media (hover: hover) { .tbl-num tbody tr:hover td:first-child { background: var(--card); } }

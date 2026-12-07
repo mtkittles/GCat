@@ -98,6 +98,8 @@ interface Props {
   deviation?: { miss: Vec3[][]; out: Vec3[][]; lines: number[] } | null;
   /** Zadanie w lekcji: widoczne tylko edycja, widok i start/krok; narzędzia stanowiska pod „Więcej”. */
   lesson?: boolean;
+  /** Widok na starcie w trybie osadzonym (treści: <Sim widok="3d">). Wiercenie i gwintowanie — 3D, bo z góry otwór to punkt. */
+  initialView?: "2d" | "3d";
 }
 
 type MTab = "code" | "sim" | "tools" | "set";
@@ -114,7 +116,7 @@ const ZMIN = 0.5, ZMAX = 80;
 /** Paleta bieżąca kanwy 2D — rysowanie przepisuje do niej SIM_DARK albo SIM_LIGHT (simPalette.ts). */
 const COLORS = { ...SIM_DARK };
 
-export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, deviation = null, lesson = false }: Props) {
+export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, deviation = null, lesson = false, initialView = "2d" }: Props) {
   const [units, setUnits] = useState<"auto" | "mm" | "inch">("auto");
   // Kinematyka frezarki 4/5-osiowej: „auto” — z liter osi w programie (B → B/C, inaczej A/C).
   const [kinSel, setKinSel] = useState<Kin | "auto">("auto");
@@ -123,7 +125,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const program = useMemo(() => parseProgram(source, { diameterX: mode === "lathe", units, dialect, kin }), [source, mode, units, dialect, kin]);
   // Układ podglądu: na komputerze z ustawień zapamiętanych w przeglądarce, w trybie osadzonym — lokalnie.
   const layout = useSimLayout();
-  const [localView, setLocalView] = useState<SimView>("2d");
+  const [localView, setLocalView] = useState<SimView>(initialView);
   const view: SimView = appLayout ? layout.view : localView;
   const setView = (v: SimView) => (appLayout ? setLayout({ view: v }) : setLocalView(v));
   const show3d = view !== "2d";
@@ -484,9 +486,11 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
 
   // Pokaz działa tylko wtedy, gdy jest widoczny — poza ekranem nie ma sensu
   // liczyć animacji ani zużywać baterii.
+  // obserwowany jest cały podgląd pokazu (w widoku 3D kanwa 2D jest ukryta)
+  const showViewRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!showcase) return;
-    const el = canvasRef.current; if (!el || typeof IntersectionObserver === "undefined") return;
+    const el = showViewRef.current ?? canvasRef.current; if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) setPlaying(false);
       else if (autoplay && autoStartOk(autoplay) && !manual.current) setPlaying(true);
@@ -1517,8 +1521,15 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   if (showcase) {
     return (
       <div className="showcase">
-        <div className="showcase-view">
-          <canvas ref={canvasRef} className="sim-canvas showcase-canvas" />
+        <div className="showcase-view" ref={showViewRef}>
+          {/* widok 3D w pokazie (<Sim widok="3d">, przełącznik 2D/3D); kanwa 2D zostaje w drzewie, ukryta — wraca bez przebudowy */}
+          {allow3d && show3d && (
+            <div className="showcase-3d">
+              <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} zeroMark={zeroMark} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} ghostStart hint={false} /></Sim3DBoundary>
+            </div>
+          )}
+          <canvas ref={canvasRef} className="sim-canvas showcase-canvas" hidden={allow3d && show3d} />
+          {allow3d && <div className="showcase-viewsw">{viewSwitch}</div>}
           {controls && <div className="showcase-ctrl">{transportBar}</div>}
           <ul className="showcase-legend">
             <li><i style={{ background: "var(--amber)" }} />G00 · szybki przejazd</li>
