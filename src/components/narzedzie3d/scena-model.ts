@@ -151,7 +151,15 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   }
   let raf = 0;
   function render() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; renderer.render(scene, camera); onRender(); }); }
-  controls.addEventListener("change", render);
+  // w ruchu numery nie sprawdzają zasłonięcia (promień przez całą siatkę na każdą klatkę = zacięcia przy dużych bryłach):
+  // zostaje ostatni wybór punktu, a pełne sprawdzenie robi klatka 150 ms po zatrzymaniu
+  let ruchDo = 0, poRuchu = 0;
+  const kotwiceCache = new Map<number, THREE.Vector3 | null>();
+  controls.addEventListener("change", () => {
+    ruchDo = performance.now() + 150;
+    clearTimeout(poRuchu); poRuchu = window.setTimeout(render, 160);
+    render();
+  });
   const ro = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); render(); });
   ro.observe(el);
   const ray = new THREE.Raycaster();
@@ -164,7 +172,7 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
   motyw(); buduj(); widok("izo");
 
   return {
-    ustaw(nb) { b = nb; buduj(); zbudujNakladke(); zbudujPmi(); render(); },
+    ustaw(nb) { b = nb; kotwiceCache.clear(); buduj(); zbudujNakladke(); zbudujPmi(); render(); },
     widok, motyw,
     podswietl(nr) { if (nr === aktywny) return; aktywny = nr; zbudujNakladke(); render(); },
     wymiary(pokaz) { pokazPmi = pokaz; zbudujPmi(); render(); },
@@ -186,19 +194,27 @@ export function utworzModel(el: HTMLElement, start: Bryla, onRender: () => void)
         .map(([nrS, pts]) => {
           const nr = Number(nrS);
           let best: { v: THREE.Vector3; d: number } | null = null;
+          if (performance.now() < ruchDo && kotwiceCache.has(nr)) {
+            const lp = kotwiceCache.get(nr);
+            if (!lp) return { nr, x: 0, y: 0, widoczna: false };
+            const v = lp.clone().applyMatrix4(grupa.matrixWorld).project(camera);
+            return { nr, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, widoczna: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 };
+          }
+          let bestL: THREE.Vector3 | null = null;
           for (const lp of pts) {
             const wp = lp.clone().applyMatrix4(grupa.matrixWorld);
             const dir = wp.clone().sub(camera.position), dist = dir.length();
             ray.set(camera.position, dir.normalize());
             const hit = ray.intersectObjects(siatki, false)[0];
             if (hit && hit.distance < dist - 0.4) continue;
-            if (!best || dist < best.d) best = { v: wp, d: dist };
+            if (!best || dist < best.d) { best = { v: wp, d: dist }; bestL = lp; }
           }
+          kotwiceCache.set(nr, bestL);
           if (!best) return { nr, x: 0, y: 0, widoczna: false };
           const v = best.v.clone().project(camera);
           return { nr, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, widoczna: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 };
         });
     },
-    zwolnij() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); for (const m of siatki) m.geometry.dispose(); Object.values(mats).forEach((m) => m.dispose()); lin.dispose(); matPodsw.dispose(); matPmi.dispose(); nakladka?.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); pmi?.geometry.dispose(); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+    zwolnij() { cancelAnimationFrame(raf); clearTimeout(poRuchu); ro.disconnect(); controls.dispose(); for (const m of siatki) m.geometry.dispose(); Object.values(mats).forEach((m) => m.dispose()); lin.dispose(); matPodsw.dispose(); matPmi.dispose(); nakladka?.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); pmi?.geometry.dispose(); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
   };
 }
