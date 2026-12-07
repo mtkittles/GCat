@@ -4,6 +4,9 @@ import { usePathname } from "next/navigation";
 import { Moon, Sun, User, Vibrate, VibrateOff, Volume2, VolumeX } from "lucide-react";
 import StatusLed from "@/components/tactile/StatusLed";
 import Tip, { TipProvider } from "./Tip";
+import { KONTA_WLACZONE } from "@/lib/funkcje";
+
+const KONTO_ETYKIETA = KONTA_WLACZONE ? "Konto" : "Twój postęp";
 import { setHapticOn, setSoundOn, useHapticOn, useSoundOn, useTheme } from "@/lib/ui/prefs";
 import { toggleTheme } from "@/lib/ui/themeSwitch";
 import { useTactileFeedback } from "@/lib/ui/useTactileFeedback";
@@ -45,10 +48,10 @@ export default function ShellKeys({ tipSide = "top", labels }: { tipSide?: "top"
           <StatusLed state={haptic ? "on" : "idle"} pulse={false} className="key-led" />
         </button>
       )}
-      <Tip side={tipSide} label="Konto">
-        <Link href="/konto" className="key" aria-label="Konto" aria-current={acct ? "page" : undefined}>
+      <Tip side={tipSide} label={KONTO_ETYKIETA}>
+        <Link href="/konto" className="key" aria-label={KONTO_ETYKIETA} aria-current={acct ? "page" : undefined}>
           <User aria-hidden />
-          {labels && <span>Konto</span>}
+          {labels && <span>{KONTO_ETYKIETA}</span>}
         </Link>
       </Tip>
     </div>

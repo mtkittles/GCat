@@ -2,6 +2,8 @@
   Plany konta i funkcje, które od nich zależą. Jedno miejsce do bramkowania w UI.
   Do czasu uruchomienia płatności plan ustawia właściciel w tabeli profiles.
 */
+import { KONTA_WLACZONE } from "./funkcje";
+
 export type Plan = "free" | "pro";
 
 export type Feature = "sync" | "stats" | "certificate" | "multiaxis" | "exports" | "unlimitedPrograms" | "flashcards" | "proContent";
@@ -23,4 +25,6 @@ export const PLAN_LABEL: Record<Plan, string> = { free: "Free", pro: "Pro" };
 /** Kto pyta: `admin` — konto redakcji (GitHub z prawem zapisu, lib/edytor/admin.ts) widzi wszystko bez względu na plan. */
 export interface Who { admin?: boolean }
 
-export const can = (plan: Plan, feature: Feature, who: Who = {}) => !!who.admin || FEATURES[feature].plan === "free" || plan === "pro";
+/** Bez kont (src/lib/funkcje.ts) wszystkie funkcje są odblokowane; szkice `plan: pro` w Technologii zostają tylko dla redakcji. */
+export const can = (plan: Plan, feature: Feature, who: Who = {}) =>
+  !!who.admin || FEATURES[feature].plan === "free" || plan === "pro" || (!KONTA_WLACZONE && feature !== "proContent");

@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { KONTA_WLACZONE } from "../src/lib/funkcje";
 import { getSchema, type JSONContent } from "@tiptap/core";
 import { Node as PMNode } from "@tiptap/pm/model";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -168,7 +169,8 @@ describe("Technologia: Pro, szukajka, mapa strony, tryb edycji", () => {
     expect(can("free", "proContent", { admin: true })).toBe(true);
     expect(can("free", "exports", { admin: true })).toBe(true);
     expect(can("free", "sync")).toBe(true);
-    expect(can("free", "certificate")).toBe(false);
+    // bez kont (src/lib/funkcje.ts) funkcje Pro są odblokowane — szkice `plan: pro` nie
+    expect(can("free", "certificate")).toBe(!KONTA_WLACZONE);
   });
 
   it("publiczne listy pomijają artykuły Pro", () => {

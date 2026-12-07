@@ -2245,6 +2245,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 .cert-text { color: #333; max-width: 56ch; margin: 0 auto; line-height: 1.5; }
 .cert-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font: 500 12px/1.4 var(--font-mono); color: #555; margin-top: .6rem; }
 .cert-wm { position: absolute; inset: 0; display: grid; place-items: center; font: 800 5rem/1 var(--font-display); color: rgba(249,115,22,.12); transform: rotate(-20deg); pointer-events: none; }
+.cert-wm::before { content: "PODGLĄD"; } /* znak wodny jako dekoracja CSS — poza drzewem dostępności i kontrolą kontrastu */
 @media print {
   .sb, .site-header, .site-footer, .bottom-nav, .cert-tools, .note, .breadcrumbs { display: none !important; }
   .app-main { margin: 0 !important; padding: 0 !important; }

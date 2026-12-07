@@ -1,10 +1,10 @@
-import { ACCOUNT_ENABLED, getSupabase } from "@/lib/supabase";
+import { SUPABASE_ENABLED, getSupabase } from "@/lib/supabase";
 
 /*
   Zgłoszenia uwag (pakiet I): zapis do tabeli public.uwagi (supabase/migrations/0002_uwagi.sql).
   Tylko INSERT — odczyt w panelu Supabase. Bez zmiennych Supabase formularz pokazuje, że wysyłka jest wyłączona.
 */
-export const UWAGI_ENABLED = ACCOUNT_ENABLED;
+export const UWAGI_ENABLED = SUPABASE_ENABLED;
 export type TypUwagi = "tresc" | "rysunek" | "symulator" | "inne";
 export interface Uwaga { url: string; element: string | null; wersja: string | null; typ: TypUwagi; opis: string; email: string | null }
 

@@ -5,9 +5,17 @@ import { FEATURES, type Feature } from "@/lib/entitlements";
 import PageHead from "@/components/ui/PageHead";
 
 import { meta } from "@/lib/seo";
+import { KONTA_WLACZONE } from "@/lib/funkcje";
 export const metadata: Metadata = meta({ tytul: "GCat Pro — GCat", opis: "Co daje plan Pro w GCat: certyfikaty, symulator 4 i 5 osi, eksporty, fiszki.", sciezka: "/konto/pro" });
 
 export default function ProPage() {
+  if (!KONTA_WLACZONE) return (
+    <div className="grid gap-6 max-w-3xl">
+      <Breadcrumbs items={[{ href: "/", label: "GCat" }, { label: "Pro" }]} />
+      <PageHead title="Wszystko bezpłatnie" lead="Na razie cały serwis — lekcje, karty, symulator z eksportem, zadania i fiszki — jest dostępny bez konta i bez opłat." />
+      <div><Link href="/" className="btn ghost">← Strona główna</Link></div>
+    </div>
+  );
   const keys = (Object.keys(FEATURES) as Feature[]).filter((k) => !FEATURES[k].hidden);
   return (
     <div className="grid gap-6 max-w-3xl">

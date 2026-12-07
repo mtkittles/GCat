@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useAccount } from "@/lib/auth";
 import { can } from "@/lib/entitlements";
+import { KONTA_WLACZONE } from "@/lib/funkcje";
 import { flat, tracks, type Track } from "@/lib/course";
 import { isPassed, progressKey, useProgress } from "@/lib/progress";
 
@@ -31,12 +32,13 @@ export default function Certificate({ track }: { track: Track }) {
   return (
     <div className="grid gap-5 max-w-3xl">
       <div className="cert-tools">
-        <Link href="/konto" className="btn ghost">← Konto</Link>
+        <Link href="/konto" className="btn ghost">← {KONTA_WLACZONE ? "Konto" : "Twój postęp"}</Link>
         {ok && <button type="button" className="btn" onClick={() => window.print()}>Drukuj / zapisz PDF</button>}
       </div>
       {!ok && (
         <div className="note note-info">
-          {!acc.user ? <>Certyfikat wymaga konta — <Link href="/konto" className="underline">zaloguj się</Link>.</>
+          {!KONTA_WLACZONE ? <>Certyfikaty wrócą razem z kontami — wtedy dostaną numer do weryfikacji. Poniżej podgląd.</>
+            : !acc.user ? <>Certyfikat wymaga konta — <Link href="/konto" className="underline">zaloguj się</Link>.</>
             : !pro ? <>Certyfikat ścieżki jest w planie <Link href="/konto/pro" className="underline">Pro</Link>. Poniżej podgląd.</>
             : <>Do certyfikatu brakuje zaliczonych testów: {passed.length} z {lessons.length}. Test zalicza wynik od 80 %.</>}
         </div>
@@ -52,7 +54,7 @@ export default function Certificate({ track }: { track: Track }) {
           <span>Nr: {acc.user ? certId(acc.user.id, track) : "GC-…"}</span>
           <span>Weryfikacja: gcat · /konto</span>
         </div>
-        {!ok && <div className="cert-wm">PODGLĄD</div>}
+        {!ok && <div className="cert-wm" aria-hidden="true" />}
       </article>
     </div>
   );
