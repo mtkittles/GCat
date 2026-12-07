@@ -49,6 +49,26 @@ export function jsonLdMarka(base: string = SITE_URL) {
   return { "@context": "https://schema.org", "@graph": [witryna, organizacja] as const };
 }
 
+/** Wpis Labs jako Article (schema.org) — Google: developers.google.com/search/docs/appearance/structured-data/article. */
+export function jsonLdWpis(w: { slug: string; title: string; short: string; data: string; autor: string }, base: string = SITE_URL) {
+  const url = `${base}/labs/${w.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#wpis`,
+    mainEntityOfPage: url,
+    url,
+    headline: w.title,
+    description: w.short,
+    datePublished: w.data,
+    inLanguage: "pl-PL",
+    image: [`${base}/opengraph-image`],
+    author: [{ "@type": "Person", name: w.autor }],
+    publisher: { "@type": "Organization", "@id": `${base}/#organizacja`, name: MARKA.nazwa, logo: { "@type": "ImageObject", url: `${base}${MARKA.logo}` } },
+    isPartOf: { "@id": `${base}/#witryna` },
+  };
+}
+
 /** JSON do <script type="application/ld+json">: „<” zamienione, żeby tekst nie zamknął znacznika. */
 export function jsonLdTekst(dane: unknown): string {
   return JSON.stringify(dane).replace(/</g, "\\u003c");

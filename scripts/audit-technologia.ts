@@ -1,5 +1,5 @@
 /*
-  audit:technologia — kontrola działu Technologia (content/technologia/). Uruchom: npm run audit:technologia
+  audit:technologia — kontrola działu Technologia (content/technologia/) i wpisów Labs (content/labs/). Uruchom: npm run audit:technologia
   Błędy (kod wyjścia 1):
    • treść nie przechodzi loadera (schemat, dział, slug, kotwice, markery [[…]], rysunki <Diagram>/<Rys>, powiązania),
    • źródło spoza rejestru albo bez opisu „co potwierdza”, artykuł z wartościami liczbowymi bez źródeł,
@@ -12,7 +12,7 @@
 */
 import { readFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
-import { ContentErrors, loadContent, splitFrontmatter, type ArtykulEntry } from "@/lib/mdx/loader";
+import { ContentErrors, loadContent, splitFrontmatter, type ArtykulEntry, type WpisLabsEntry } from "@/lib/mdx/loader";
 import { mdxPrograms } from "@/lib/mdx/programs";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
@@ -26,6 +26,8 @@ const SEKCJE: Record<string, string[]> = {
   temat: ["teoria", "na-co-uważać"],
   porownanie: ["wnioski"],
 };
+/** Wpis Labs: układ „problem → analiza → wniosek” (decyzja 2026-12-07). */
+const LABS_SEKCJE = ["problem", "analiza", "wniosek"];
 /** Liczba z jednostką technologiczną — każda wymaga źródła (CLAUDE.md, zasada 1). */
 const LICZBA = /\d+(?:[,.]\d+)?\s?(?:mm|m\/min|obr\/min|mm\/min|mm\/obr|µm|°|HV|HRC|%|kW|Nm|N\/mm²)(?![\p{L}])/gu;
 
@@ -43,13 +45,16 @@ async function main() {
   const known = new Set<string>([
     "/technologia", ...dzialy.map((d) => `/technologia/${d.slug}`), ...artykuly.map((a) => `/technologia/${a.data.dzial}/${a.data.slug}`),
     ...c.kody.map((k) => `/kody/${k.data.slug}`), ...lessons.map((l) => l.href),
+    "/labs", ...c.labs.map((w) => `/labs/${w.data.slug}`), "/labs/r10",
     "/kalkulator", "/slownik", "/symulator", "/kody", "/nauka", "/zadania", "/programy", "/fiszki",
   ]);
   const anchors = new Set(c.slownik.map((h) => h.data.anchor));
   let liczbyAll = 0;
 
-  const per = (a: ArtykulEntry) => {
-    const key = `${a.data.dzial}/${a.data.slug}`;
+  // artykuł Technologii albo wpis Labs (klucz „labs/<slug>”; sekcje szablonu i miniatura tylko dla Technologii)
+  const per = (a: ArtykulEntry | WpisLabsEntry) => {
+    const tech = "dzial" in a.data ? a as ArtykulEntry : null;
+    const key = tech ? `${tech.data.dzial}/${tech.data.slug}` : `labs/${a.data.slug}`;
     const body = splitFrontmatter(readFileSync(a.file, "utf8"))!.body;
     const err = (m: string) => errors.push(`${key}: ${m}`);
     // źródła
@@ -83,13 +88,13 @@ async function main() {
       else if (!known.has(path.replace(/\/$/, ""))) err(`odnośnik ${m[1]} — nie ma takiej strony`);
     }
     // gatunki producentów tylko w przewodniku po materiałach (inne artykuły wstawiają fragment <Widget id="materialy" grupa zakladka />)
-    if (`/technologia/${key}` !== PRZEWODNIK) { const g = gatunkiW(prose); if (g.length) err(`nazwy gatunków z przewodnika po materiałach (${g.join(", ")}) — wstaw fragment <Widget id="materialy" grupa="…" zakladka="narzedzie" /> albo odnośnik zamiast tabeli`); }
+    if (!tech || `/technologia/${key}` !== PRZEWODNIK) { const g = gatunkiW(prose); if (g.length) err(`nazwy gatunków z przewodnika po materiałach (${g.join(", ")}) — wstaw fragment <Widget id="materialy" grupa="…" zakladka="narzedzie" /> albo odnośnik zamiast tabeli`); }
     // raport
     const ids = new Set(a.meta.headings.map((h) => h.id));
-    const brak = (SEKCJE[a.data.typ] ?? []).filter((s) => !ids.has(s));
+    const brak = (tech ? SEKCJE[tech.data.typ] ?? [] : LABS_SEKCJE).filter((s) => !ids.has(s));
     if (brak.length) notes.push(`${key}: brak sekcji szablonu — ${brak.join(", ")}`);
-    if (a.data.typ === "porownanie" && !/<Table[^>]*\ssort="true"/.test(body)) notes.push(`${key}: porównanie bez tabeli sortowanej (<Table sort="true">)`);
-    if (a.data.typ !== "porownanie" && !a.thumb) notes.push(`${key}: brak rysunku (miniatura na liście = ikona działu)`);
+    if (tech?.data.typ === "porownanie" && !/<Table[^>]*\ssort="true"/.test(body)) notes.push(`${key}: porównanie bez tabeli sortowanej (<Table sort="true">)`);
+    if (tech && tech.data.typ !== "porownanie" && !a.thumb) notes.push(`${key}: brak rysunku (miniatura na liście = ikona działu)`);
     for (const s of a.data.sources) { const r = sources[s.id]; if (r && !r.edition && !r.url) notes.push(`${key}: źródło „${s.id}” w rejestrze bez wydania i adresu`); }
     return liczby;
   };
@@ -100,10 +105,13 @@ async function main() {
     console.log(`${d.title.padEnd(20)} ${arts.length ? arts.map((a) => `${a.data.slug} (${a.data.typ}${a.data.stan === "szkic" ? ", szkic" : ""}${a.data.plan === "pro" ? ", Pro" : ""})`).join(" · ") : "—"}`);
   }
   const liczby = artykuly.map((a) => [a, per(a)] as const);
+  const labs = c.labs.map((w) => [w, per(w)] as const);
   const szkice = artykuly.filter((a) => a.data.stan === "szkic");
   const pro = artykuly.filter((a) => a.data.plan === "pro");
   console.log(`\nDo weryfikacji merytorycznej (stan: szkic): ${szkice.length || "brak"}`);
   for (const [a, n] of liczby) if (a.data.stan === "szkic") console.log(`  • ${a.data.dzial}/${a.data.slug} — ${a.data.title}: ${pl(a.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe do sprawdzenia ze źródłem: ${n}`);
+  console.log(`\nLabs: ${pl(c.labs.length, "wpis", "wpisy", "wpisów")}`);
+  for (const [w, n] of labs) console.log(`  • labs/${w.data.slug} — ${w.data.title} (${w.data.kategoria}, ${w.data.rodzaj}${w.data.stan === "szkic" ? ", szkic" : ""}): ${pl(w.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe: ${n}`);
   if (pro.length) console.log(`\nArtykuły Pro (widoczne tylko dla redakcji i planu Pro): ${pro.map((a) => `${a.data.dzial}/${a.data.slug}`).join(", ")}`);
   if (notes.length) { console.log("\nUwagi:"); notes.forEach((n) => console.log("  ~ " + n)); }
   if (errors.length) { console.log("\nBłędy:"); errors.forEach((e) => console.log("  ✗ " + e)); }

@@ -6,7 +6,7 @@ import { rysunekPole } from "./src/lib/rys/field";
 import { LEGEND_KEYS, LEGEND_LABEL } from "./src/lib/rys/model";
 
 /*
-  Keystatic — edycja kart kodów i słownika (krok 7). Lekcje, programy i zadania później.
+  Keystatic — edycja kart kodów, słownika, rysunków i wpisów Labs. Lekcje, programy i zadania później.
   • lokalnie (next dev): zapis prosto na dysk (storage local),
   • produkcja (Vercel): GitHub App, każdy zapis na gałęzi „tresci/…” → PR (storage github).
   Pliki mają ten sam format, który czyta strona (content/kody/*.mdx, content/slownik/*.yaml);
@@ -167,6 +167,42 @@ export default config({
         diagram: fields.select({ label: "Rysunek z kodu strony", options: [{ label: "— brak —", value: "" }, ...diagramy.map((d: string) => ({ label: d, value: d }))], defaultValue: "" }),
         rysunek: fields.relationship({ label: "Rysunek z rysownika (kolekcja „Rysunki”) — ma pierwszeństwo przed rysunkiem z kodu", collection: "rysunki" }),
         sources: zrodlaPole,
+      },
+    }),
+    labs: collection({
+      label: "Labs — wpisy laboratorium",
+      path: "content/labs/*",
+      slugField: "slug",
+      format: { contentField: "body" },
+      entryLayout: "content",
+      previewUrl: "/api/podglad?branch={branch}&to=/labs/{slug}",
+      columns: ["title", "data"],
+      // schemat = wpisLabsSchema w src/lib/mdx/schema.ts (ta sama kolejność pól)
+      schema: {
+        title: fields.text({ label: "Tytuł", validation: { isRequired: true } }),
+        slug: fields.slug({ name: { label: "Slug (adres /labs/…) — nie zmieniać po publikacji" }, slug: { label: "Nazwa pliku (= slug, bez .mdx)" } }),
+        kategoria: fields.select({ label: "Kategoria", options: [{ label: "Studium przypadku", value: "studium" }, { label: "Porównanie strategii", value: "porownanie" }, { label: "Dobór narzędzi", value: "dobor" }], defaultValue: "studium" }),
+        rodzaj: fields.select({ label: "Rodzaj", options: [{ label: "Studium obliczeniowe (dane przyjęte do rachunku ze źródeł)", value: "obliczeniowe" }, { label: "Z produkcji (obserwacje z obróbki)", value: "produkcja" }], defaultValue: "obliczeniowe" }),
+        data: fields.date({ label: "Data publikacji", validation: { isRequired: true } }),
+        autor: fields.text({ label: "Autor", defaultValue: "Łukasz Kot", validation: { isRequired: true } }),
+        short: fields.text({ label: "Lead (jedno–dwa zdania pod tytułem, opis w wyszukiwarce)", multiline: true, validation: { isRequired: true } }),
+        obrobka: fields.multiselect({ label: "Obróbka", options: [{ label: "frezowanie", value: "frezowanie" }, { label: "toczenie", value: "toczenie" }, { label: "wiercenie", value: "wiercenie" }] }),
+        poziom: fields.integer({ label: "Poziom (1 podstawy, 2 średni, 3 zaawansowany)", validation: { isRequired: true, min: 1, max: 3 } }),
+        stan: fields.select({ label: "Stan", options: [{ label: "szkic — do weryfikacji", value: "szkic" }, { label: "sprawdzony", value: "sprawdzony" }], defaultValue: "szkic" }),
+        sources: zrodlaPole,
+        powiazane: fields.object({
+          kody: fields.array(fields.relationship({ label: "Karta", collection: "kody" }), { label: "Karty kodów", itemLabel: (p) => p.value ?? "" }),
+          lekcje: fields.array(fields.text({ label: "Id lekcji, np. F5.3" }), { label: "Lekcje", itemLabel: (p) => p.value }),
+          hasla: fields.array(fields.relationship({ label: "Hasło", collection: "slownik" }), { label: "Hasła słownika", itemLabel: (p) => p.value ?? "" }),
+          artykuly: fields.array(fields.text({ label: "Artykuł Technologii: <dział>/<slug>" }), { label: "Artykuły Technologii", itemLabel: (p) => p.value }),
+          kalkulator: fields.checkbox({ label: "Odnośnik do kalkulatora" }),
+        }, { label: "Więcej w GCat (powiązania)" }),
+        body: fields.mdx({
+          label: "Wpis",
+          extension: "mdx",
+          options: { heading: [2, 3], image: false },
+          components: komponenty,
+        }),
       },
     }),
     rysunki: collection({

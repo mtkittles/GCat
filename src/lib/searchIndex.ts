@@ -9,6 +9,9 @@ import { norm, queryTerms } from "./searchNorm";
 import techText from "../../content/.generated/szukaj-technologia.json";
 import { artHref, dzialBySlug, publicArts, TYP_LABEL } from "./technologia";
 import { texPlain } from "@/components/Wzor";
+// Labs: wpisy laboratorium (labs.json) i ich tekst (szukaj-labs.json)
+import labsText from "../../content/.generated/szukaj-labs.json";
+import { KATEGORIA_LABEL, wpisHref, wpisy } from "./labs";
 
 export interface SearchDoc {
   kind: "kod" | "lekcja" | "zadanie" | "pojęcie" | "artykuł";
@@ -50,6 +53,10 @@ export const searchDocs: SearchDoc[] = [
   ...publicArts.map((a) => ({
     kind: "artykuł" as const, title: a.title, subtitle: `Technologia · ${dzialBySlug(a.dzial)?.title ?? a.dzial} · ${TYP_LABEL[a.typ]}`,
     href: artHref(a), body: [a.title, a.short, ...a.normy, (techText as Record<string, string>)[a.key] ?? ""].join(" "),
+  })),
+  ...wpisy.map((w) => ({
+    kind: "artykuł" as const, title: w.title, subtitle: `Labs · ${KATEGORIA_LABEL[w.kategoria]}`,
+    href: wpisHref(w), body: [w.title, w.short, (labsText as Record<string, string>)[w.slug] ?? ""].join(" "),
   })),
 ];
 

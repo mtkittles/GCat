@@ -1,8 +1,9 @@
 import type { GlossaryEntry } from "@/lib/content";
 import type { GCode } from "@/lib/gcodes";
 import type { TechArt } from "@/lib/technologia";
+import type { WpisLabsDane } from "@/lib/labs";
 import type { Thumb } from "./tech-meta";
-import type { Artykul, Haslo, Kod } from "./schema";
+import type { Artykul, Haslo, Kod, WpisLabs } from "./schema";
 
 /** Frontmatter karty → rekord GCode, którego używa strona (lista, dymki, wyszukiwarka, karta). */
 export function kodToGcode(k: Kod, hasArticle: boolean): GCode {
@@ -38,5 +39,16 @@ export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: strin
     obrobka: d.obrobka, poziom: d.poziom, normy: d.normy, stan: d.stan, plan: d.plan, dodano: d.dodano,
     sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
     powiazane: d.powiazane, headings: a.meta.headings, thumb: a.thumb, minutes: a.minutes,
+  };
+}
+
+/** Wpis Labs → dane strony (content/.generated/labs.json). */
+export function wpisToEntry(w: { data: WpisLabs; meta: { headings: { id: string; label: string }[] }; thumb: Thumb | null; minutes: number }): WpisLabsDane {
+  const d = w.data;
+  return {
+    slug: d.slug, title: d.title, kategoria: d.kategoria, rodzaj: d.rodzaj, data: d.data, autor: d.autor, short: d.short,
+    obrobka: d.obrobka, poziom: d.poziom, stan: d.stan,
+    sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
+    powiazane: d.powiazane, headings: w.meta.headings, thumb: w.thumb, minutes: w.minutes,
   };
 }

@@ -9,8 +9,8 @@ import { parseDoc, storeDoc, type RysFigure } from "@/lib/rys/model";
 import { knownCodes, resolveKey, selfCodes, sourcesFrom, type TermSources } from "./resolve";
 import { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
 import {
-  artykulSchema, cwiczeniaSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, zadanieSchema,
-  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type Zadanie,
+  artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, zadanieSchema,
+  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type WpisLabs, type Zadanie,
 } from "./schema";
 
 /*
@@ -38,7 +38,8 @@ export interface ZadanieEntry { file: string; data: Zadanie }
 export interface RysunekEntry { file: string; data: RysFigure }
 /** artykuł Technologii: frontmatter, skompilowana treść, spis, miniatura (pierwszy rysunek) i czas czytania */
 export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
-export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[] } }
+export interface WpisLabsEntry { file: string; data: WpisLabs; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
+export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[] }; labs: WpisLabsEntry[] }
 
 export { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
 
@@ -131,7 +132,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   };
   const unexpected = (dir: string, f: string, want: string) => fail(path.join(dir, f), [{ message: `nieoczekiwany plik — w tym katalogu tylko ${want} (i README.md)` }]);
 
-  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], technologia: { dzialy: [], artykuly: [] } };
+  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], technologia: { dzialy: [], artykuly: [] }, labs: [] };
 
   // ── faza 0: rysunki z rysownika (karty i hasła odwołują się do nich po nazwie pliku)
   const rysDir = path.join(root, "rysunki");
@@ -284,6 +285,23 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
     out.technologia.artykuly.sort((x, y) => x.data.dzial.localeCompare(y.data.dzial) || x.data.order - y.data.order);
   }
 
+  // ── Labs (laboratorium): <slug>.mdx — wpisy; doświadczenia interaktywne są stronami w kodzie (src/lib/labs.ts)
+  const labsDir = path.join(root, "labs");
+  if (existsSync(labsDir)) {
+    for (const f of list(labsDir)) {
+      if (!f.endsWith(".mdx")) { unexpected(labsDir, f, "<slug>.mdx"); continue; }
+      const file = path.join(labsDir, f);
+      const r = readMdx(file, wpisLabsSchema);
+      if (!r) continue;
+      if (r.data.slug !== f.slice(0, -4)) fail(file, [{ message: `slug „${r.data.slug}” ≠ nazwa pliku „${f}”` }]);
+      if ((LABS_ZAJETE as readonly string[]).includes(r.data.slug)) fail(file, [{ message: `slug „${r.data.slug}” zajęty przez stronę /labs/${r.data.slug}` }]);
+      checkMarkers(file, r.data);
+      const { code: body, meta } = await tryCompileMeta(file, r.body);
+      out.labs.push({ file: rel(file), data: r.data, body, meta, thumb: firstThumb(r.body), minutes: readingMinutes(meta.text) });
+    }
+    out.labs.sort((x, y) => y.data.data.localeCompare(x.data.data) || x.data.slug.localeCompare(y.data.slug));
+  }
+
   // ── odwołania między plikami
   const dup = <T,>(items: T[], key: (t: T) => string, file: (t: T) => string, what: string) => {
     const seen = new Map<string, string>();
@@ -306,8 +324,8 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   dup(arts, (a) => `${a.data.dzial}#${a.data.order}`, (a) => a.file, "order artykułu w dziale");
   const artKeys = new Set(arts.map((a) => `${a.data.dzial}/${a.data.slug}`));
   const anchors = new Set(out.slownik.map((h) => h.data.anchor));
-  for (const a of arts) {
-    const p = a.data.powiazane, self = `${a.data.dzial}/${a.data.slug}`;
+  const checkPowiazane = (a: { file: string; data: { powiazane: Artykul["powiazane"] } }, self: string) => {
+    const p = a.data.powiazane;
     const bad = [
       ...p.kody.filter((k) => !kodSlugs.has(k)).map((k) => `powiazane.kody: nie ma karty „${k}”`),
       ...p.hasla.filter((h) => !anchors.has(h)).map((h) => `powiazane.hasla: nie ma hasła „${h}”`),
@@ -315,7 +333,10 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
       ...(o.lessonIds ? p.lekcje.filter((l) => !o.lessonIds!.has(l)).map((l) => `powiazane.lekcje: nie ma gotowej lekcji „${l}”`) : []),
     ];
     if (bad.length) fail(a.file, bad.map((message) => ({ message })));
-  }
+  };
+  for (const a of arts) checkPowiazane(a, `${a.data.dzial}/${a.data.slug}`);
+  dup(out.labs, (w) => w.data.slug, (w) => w.file, "wpis Labs");
+  for (const w of out.labs) checkPowiazane(w, `labs/${w.data.slug}`);
 
   if (errors.length) throw new ContentErrors(errors);
   return out;

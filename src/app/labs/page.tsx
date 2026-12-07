@@ -1,35 +1,21 @@
-import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
-
+import LabsList from "@/components/labs/LabsList";
+import { wpisy } from "@/lib/labs";
 import { meta } from "@/lib/seo";
+
 export const metadata = meta({
-  tytul: "GCat Labs — krótkie doświadczenia z G-kodem",
-  opis: "Krótkie doświadczenia: zmieniasz jedną wartość i od razu widzisz skutek na torze narzędzia.",
+  tytul: "GCat Labs — laboratorium obróbki CNC",
+  opis: "Studia przypadków, porównania strategii obróbki i dobór narzędzi z obliczeniami i źródłami, a do tego krótkie doświadczenia z torem narzędzia.",
   sciezka: "/labs",
 });
 
-/* GCat Labs (pakiet I): podmarka doświadczeń. Kolejność z audytu produktu 01.12.2026. */
-const LABS = [
-  { href: "/labs/r10", title: "R10: obrys a tor środka", lead: "Naroże R10, frez Ø6 albo Ø10 — jaki promień łuku wpisać bez korekcji.", ready: true },
-  { title: "G90 a G91", lead: "Ten sam program w wymiarach bezwzględnych i przyrostowych." },
-  { title: "G96 z limitem obrotów", lead: "Stała prędkość skrawania przy malejącej średnicy." },
-  { title: "Wejście po helisie", lead: "Średnica helisy, skok i korekta posuwu." },
-  { title: "Chropowatość z naroża płytki", lead: "Posuw i promień naroża a teoretyczna wysokość nierówności." },
-];
-
+/* GCat Labs (decyzja 2026-12-07): laboratorium = wpisy (content/labs/*.mdx) + doświadczenia interaktywne (src/lib/labs.ts). */
 export default function Page() {
   return (
-    <div className="grid gap-6">
-      <PageHead title="GCat Labs" lead="Krótkie doświadczenia: zmieniasz jedną wartość i od razu widzisz skutek na torze narzędzia." />
-      <ul className="labs-list">
-        {LABS.map((l) => (
-          <li key={l.title} className={`labs-card${l.ready ? "" : " is-soon"}`}>
-            {l.ready && l.href
-              ? <Link href={l.href}><b>{l.title}</b><span>{l.lead}</span></Link>
-              : <div><b>{l.title}</b><span>{l.lead}</span><em>wkrótce</em></div>}
-          </li>
-        ))}
-      </ul>
+    <div className="grid gap-6 tech labs">
+      <PageHead crumbs={[{ href: "/", label: "GCat" }, { label: "GCat Labs" }]} title="GCat Labs"
+        lead="Laboratorium obróbki: studia przypadków, porównania strategii i dobór narzędzi — z obliczeniami, programem i źródłami. Obok krótkie doświadczenia z torem narzędzia." />
+      <LabsList wpisy={wpisy} />
     </div>
   );
 }

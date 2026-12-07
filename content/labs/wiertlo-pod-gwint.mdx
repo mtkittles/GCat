@@ -1,0 +1,176 @@
+---
+title: 'Wiertło pod gwint: dlaczego M8 to 6,8, a nie 6,6 ani 7,0'
+slug: wiertlo-pod-gwint
+kategoria: dobor
+rodzaj: obliczeniowe
+data: 2026-12-07
+autor: Łukasz Kot
+short: >-
+  Reguła „średnica minus skok” sprawdzona na granicach średnicy wewnętrznej
+  gwintu 6H dla M3–M20 i czterech gwintów drobnozwojnych, z programem wiercenia
+  i gwintowania M8.
+obrobka:
+  - wiercenie
+  - frezowanie
+poziom: 2
+stan: szkic
+sources:
+  - id: sandvik-corotap
+    where: >-
+      średnica otworu pod gwintownik skrawający ≈ średnica nominalna minus skok;
+      gwintownik wygniatający wymaga większego otworu
+  - id: iso724
+    where: średnica wewnętrzna gwintu wewnętrznego D1 = D − 1,082532·P
+    loc: rozdz. 5
+  - id: iso965-2
+    where: >-
+      granice średnicy wewnętrznej D1 dla 6H: M8×1 6,917–7,153; M10×1
+      8,917–9,153; M10×1,25 8,647–8,912; M12×1,25 10,647–10,912
+    loc: tab. 3
+  - id: ganter-din13
+    where: >-
+      granice średnicy wewnętrznej D1 dla 6H, gwinty zwykłe M3–M20 (tabela
+      wiersza „Nut thread 6H”)
+  - id: seco-gwintowniki
+    where: nakrój B 3,5–5 zwojów
+  - id: mmc-wiercenie
+    where: wiertła HSS zwykle mają kąt wierzchołkowy 118°
+  - id: haas-ap602
+    where: F = skok × obroty przy G94 w cyklu G84
+powiazane:
+  kody:
+    - g84
+    - g81-g83
+  lekcje:
+    - F5.3
+  hasla:
+    - skok-gwintu
+    - nakrój-gwintownika
+  artykuly:
+    - narzedzia/gwintownik
+    - narzedzia/wiertlo-krete
+  kalkulator: false
+---
+Na rysunku stoi „M8”, czyli gwint metryczny zwykły M8 × 1,25 w klasie tolerancji 6H. Operator sięga po wiertło ⌀6,8 mm, bo „tak się wierci pod M8”. Sprawdzamy, skąd bierze się ta liczba i ile ma zapasu.
+
+## Problem \{#problem}
+
+Sandvik Coromant podaje regułę dla gwintownika skrawającego: średnica otworu to w przybliżeniu średnica nominalna minus skok. Dla M8 × 1,25 wychodzi 6,75 mm, a w szufladzie leży wiertło 6,8 mm.
+
+<Wzor f="D_{w} \approx D - P" legend="D_{w} — średnica wiertła pod gwintownik skrawający [mm]; D — średnica nominalna gwintu [mm]; P — skok gwintu [mm]" caption="Reguła dla gwintownika skrawającego" />
+
+Pytania są dwa. Czy otwór ⌀6,8 mieści się w wymaganiach rysunku? Ile można się pomylić przy innym wiertle, np. 6,6 albo 7,0?
+
+## Analiza \{#analiza}
+
+Otwór wiercony pod gwint wyznacza średnicę wewnętrzną gwintu D₁. Gwintownik skrawający nacina zwoje powyżej niej i nie zmienia jej, jeśli otwór nie jest za mały. Dla klasy 6H norma ISO 965 dopuszcza D₁ w przedziale od D₁ min do D₁ max.
+
+<Wzor f="D_{1\,min} = D - 1,082532 \cdot P \\ D_{1\,max} = D_{1\,min} + T_{D1}" legend="D_{1\,min} — najmniejsza średnica wewnętrzna (wymiar nominalny z ISO 724) [mm]; T_{D1} — tolerancja średnicy wewnętrznej, w klasie 6H zależna od skoku [mm]" caption="Dolna granica; Górna granica" />
+
+Odejmijmy od siebie regułę i dolną granicę:
+
+<Wzor f="\Delta = (D - P) - D_{1\,min} \\ \Delta = (D - P) - (D - 1,082532 \cdot P) \\ \Delta = 0,082532 \cdot P" caption="Zapas reguły nad dolną granicą; Po podstawieniu D₁ min; Wynik" kind="obliczenie" />
+
+Reguła „D − P” leży więc zawsze o 0,0825 skoku powyżej dolnej granicy. Dla M8 × 1,25 to 0,103 mm. Suwaki poniżej liczą dolną granicę dla dowolnego gwintu.
+
+<WzorSuwaki f="D_{1\,min} = D - 1,082532 \cdot P" wynik="D_{1\,min}" jednostka="mm" oblicz="d - 1.082532 * p" zmienne="d: D [mm] 3–24 co 1 = 8; p: P [mm] 0,5–3 co 0,25 = 1,25" cyfry="3" caption="Dolna granica średnicy wewnętrznej: przelicz sam" />
+
+### Gwinty zwykłe M3–M20 \{#gwinty-zwykle}
+
+Tabela zestawia wiertło z reguły, zaokrąglone do 0,1 mm, z granicami D₁ dla 6H. Kolumna „Położenie” mówi, w którym miejscu tolerancji leży wiertło: 0% to D₁ min, 100% to D₁ max.
+
+<Table caption="Wiertło D − P a granice średnicy wewnętrznej 6H, gwinty zwykłe. Granice: ISO 965 (wyciąg DIN 13)">
+  | Gwint | P \[mm] | D − P \[mm] | Wiertło \[mm] | D₁ min \[mm] | D₁ max \[mm] | Położenie |
+  | ----- | ------- | ----------- | ------------- | ------------ | ------------ | --------- |
+  | M3    | 0,5     | 2,5         | 2,5           | 2,459        | 2,599        | 29%       |
+  | M4    | 0,7     | 3,3         | 3,3           | 3,242        | 3,422        | 32%       |
+  | M5    | 0,8     | 4,2         | 4,2           | 4,134        | 4,334        | 33%       |
+  | M6    | 1       | 5,0         | 5,0           | 4,917        | 5,153        | 35%       |
+  | M8    | 1,25    | 6,75        | 6,8           | 6,647        | 6,912        | 58%       |
+  | M10   | 1,5     | 8,5         | 8,5           | 8,376        | 8,676        | 41%       |
+  | M12   | 1,75    | 10,25       | 10,2          | 10,106       | 10,441       | 28%       |
+  | M16   | 2       | 14,0        | 14,0          | 13,835       | 14,210       | 44%       |
+  | M20   | 2,5     | 17,5        | 17,5          | 17,294       | 17,744       | 46%       |
+</Table>
+
+Każde wiertło z tabeli mieści się w tolerancji 6H, w jej dolnej połowie albo blisko środka. Przy M12 reguła daje 10,25 mm. Wiertło 10,2 leży na 28% tolerancji, a 10,3 na 58%, więc oba się mieszczą.
+
+### Gwinty drobnozwojne \{#gwinty-drobnozwojne}
+
+Ta sama reguła działa dla gwintów drobnozwojnych. Wiertło dobiera się wtedy do skoku z oznaczenia, nie do gwintu zwykłego.
+
+<Table caption="Wiertło D − P a granice średnicy wewnętrznej 6H, gwinty drobnozwojne. Granice: ISO 965-2, tab. 3">
+  | Gwint      | D − P \[mm] | Wiertło \[mm] | D₁ min \[mm] | D₁ max \[mm] | Położenie |
+  | ---------- | ----------- | ------------- | ------------ | ------------ | --------- |
+  | M8 × 1     | 7,0         | 7,0           | 6,917        | 7,153        | 35%       |
+  | M10 × 1    | 9,0         | 9,0           | 8,917        | 9,153        | 35%       |
+  | M10 × 1,25 | 8,75        | 8,8           | 8,647        | 8,912        | 58%       |
+  | M12 × 1,25 | 10,75       | 10,8          | 10,647       | 10,912       | 58%       |
+</Table>
+
+<Note kind="warn">
+  Wiertło ⌀6,8 pod M8 × 1 ma średnicę poniżej D₁ min = 6,917 mm. Gwintownik ma wtedy do zebrania więcej materiału, niż przewiduje zarys gwintu.
+</Note>
+
+### Co się dzieje przy innym wiertle \{#inne-wiertlo}
+
+* **⌀6,6 pod M8 × 1,25:** otwór jest o 0,047 mm mniejszy od D₁ min. Gwintownik skrawa wtedy także na średnicy wewnętrznej, a nie tylko na zwojach.
+* **⌀6,9 pod M8 × 1,25:** mieści się w 6H, ale do D₁ max zostaje 0,012 mm. Czy rzeczywisty otwór się zmieści, zależy od wiertła i maszyny. Trzeba to sprawdzić pomiarem.
+* **⌀7,0 pod M8 × 1,25:** otwór jest o 0,088 mm większy od D₁ max. Zwoje wychodzą niższe, niż dopuszcza 6H.
+
+Tabela porównuje średnicę wiertła, nie otworu. O tym, czy gwint spełnia 6H, decyduje zmierzony otwór i sprawdzian gwintu.
+
+## Kiedy reguła nie działa \{#kiedy-nie}
+
+* **Gwintownik wygniatający:** nie skrawa, tylko wyciska zwoje, więc wymaga większego otworu. Średnicę podaje producent narzędzia.
+* **Inna klasa tolerancji niż 6H:** inna tolerancja średnicy wewnętrznej, więc inne położenie wiertła. Granice bierze się z normy wskazanej na rysunku.
+* **Gwinty calowe i rurowe:** reguła dotyczy gwintów metrycznych ISO.
+
+## Program: wiercenie i gwint M8 \{#program}
+
+Przykład rachunkowy. Płytka ze stali grubości 15 mm, otwór przelotowy, gwint M8 × 1,25 na całej grubości. Obroty i posuw wiercenia oraz obroty gwintowania są przyjęte do rachunku. Parametry dla swojego narzędzia bierz z katalogu producenta.
+
+**Głębokość wiercenia.** Wiertło HSS ma kąt wierzchołkowy 118°, więc jego stożek ma długość 2,04 mm. Pełna średnica musi wyjść pod płytkę, więc przyjęto 1,46 mm zapasu.
+
+<Wzor f="L = \frac{6,8}{2 \cdot \tan 59^\circ} \approx 2,04\ \text{mm} \\ Z_w = -(15 + 2,04 + 1,46) = -18,5\ \text{mm}" caption="Długość stożka wiertła; Koniec wiercenia" kind="obliczenie" />
+
+**Gwintowanie.** Gwintownik z nakrojem B (przyjęto 5 zwojów) musi zejść o nakrój poniżej płytki. Posuw przy G94 to obroty razy skok.
+
+<Wzor f="Z_k = -(15 + 5 \cdot 1,25) = -21,25\ \text{mm} \\ F = 500 \cdot 1,25 = 625\ \text{mm/min}" caption="Koniec gwintownika; Posuw w G84" kind="obliczenie" />
+
+Pod płytką musi być wolne miejsce na wiertło i gwintownik, np. podkładki równoległe z przerwą pod otworem.
+
+<Sim mode="mill" caption="Wiercenie ⌀6,8 cyklem G81 i gwint M8 × 1,25 cyklem G84 w płytce 15 mm.">
+  ```
+  (POLFABRYKAT 60X40X15)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T2 M06 (WIERTLO FI6.8)
+  G00 G43 H2 Z50.
+  S1400 M03
+  G00 X30. Y20.
+  G00 Z10.
+  G99 G81 Z-18.5 R2. F140
+  G80
+  G00 Z50.
+  M05
+  T3 M06 (GWINTOWNIK M8X1.25)
+  G00 G43 H3 Z50.
+  S500 M03
+  G00 X30. Y20.
+  G00 Z10.
+  G99 G84 Z-21.25 R5. F625
+  G80
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Wniosek \{#wniosek}
+
+* Reguła „D − P” daje wiertło o 0,0825 skoku powyżej dolnej granicy D₁ dla 6H. Po zaokrągleniu do 0,1 mm mieści się w tolerancji dla wszystkich gwintów z tabel.
+* Pod M8 × 1,25 wiertło 6,8 leży blisko środka tolerancji (58%). Wiertło 6,6 jest za małe, a 7,0 za duże.
+* Gwint drobnozwojny wymaga wiertła do swojego skoku: M8 × 1 to 7,0, nie 6,8.
+* Gwintownik wygniatający ma własną średnicę otworu od producenta.

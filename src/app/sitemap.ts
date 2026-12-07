@@ -6,6 +6,7 @@ import { exercises } from "@/lib/content";
 import { lessonHref, readyLessons } from "@/lib/course";
 import { PROGRAMS } from "@/content/programy";
 import { artHref, dzialy, publicArts } from "@/lib/technologia";
+import { wpisHref, wpisy } from "@/lib/labs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string, priority = 0.6, changeFrequency: "weekly" | "monthly" = "monthly") => ({ url: `${SITE_URL}${path}`, priority, changeFrequency });
@@ -20,5 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROGRAMS.map((p) => u(`/programy/${p.slug}`, 0.6)),
     ...dzialy.map((d) => u(`/technologia/${d.slug}`, 0.6)),
     ...publicArts.map((a) => u(artHref(a), 0.7)),
+    ...wpisy.map((w) => ({ ...u(wpisHref(w), 0.7), lastModified: w.data })),
   ];
 }
