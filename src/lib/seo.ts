@@ -38,21 +38,26 @@ export interface Strona {
   sciezka: string;
   /** strony prywatne i robocze: poza wyszukiwarką (konto, wyszukiwanie, certyfikat) */
   noindex?: boolean;
+  /** strona ma własny opengraph-image.tsx w swoim katalogu (karty kodów, artykuły Technologii) */
+  wlasnyObraz?: boolean;
 }
 
 /** Obraz karty udostępniania (src/app/opengraph-image.tsx). Strona z własnym openGraph nie dziedziczy go z układu. */
 const OBRAZ = { url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: "GCat — Analiza G-kodu i Technologia (G-Code Analysis & Technology)" };
 
+const ogTytul = (t: string) => t.replace(/ — GCat$/, "");
+
 /** Metadane strony publicznej: title, description, canonical, Open Graph i karta X/Twitter. */
-export function meta({ tytul: t, opis: o, sciezka, noindex }: Strona): Metadata {
+export function meta({ tytul: t, opis: o, sciezka, noindex, wlasnyObraz }: Strona): Metadata {
+  const obraz = wlasnyObraz ? { ...OBRAZ, url: `${sciezka}/opengraph-image`, alt: ogTytul(t) } : OBRAZ;
   const description = opis(o);
-  const og = t.replace(/ — GCat$/, "");
+  const og = ogTytul(t);
   return {
     title: t,
     ...(description ? { description } : {}),
     alternates: { canonical: sciezka },
-    openGraph: { title: og, ...(description ? { description } : {}), url: sciezka, siteName: "GCat", locale: "pl_PL", type: "website", images: [OBRAZ] },
-    twitter: { card: "summary_large_image", title: og, ...(description ? { description } : {}), images: [OBRAZ] },
+    openGraph: { title: og, ...(description ? { description } : {}), url: sciezka, siteName: "GCat", locale: "pl_PL", type: "website", images: [obraz] },
+    twitter: { card: "summary_large_image", title: og, ...(description ? { description } : {}), images: [obraz] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

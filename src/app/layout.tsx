@@ -42,7 +42,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "GCat — ucz się, programuj, skrawaj",
   description: "Nauka G-kodu po polsku: lekcje, karty funkcji G i M, symulator 2D/3D toru narzędzia, walidator, kalkulator parametrów skrawania.",
-  icons: { icon: [{ url: "/icon-192.png", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
+  icons: {
+    // ikona w wynikach Google: kwadrat, wielokrotność 48 px, nieprzezroczyste tło (przezroczysty znak znika na białym kółku)
+    icon: [{ url: "/icon-48.png", type: "image/png", sizes: "48x48" }, { url: "/icon-96.png", type: "image/png", sizes: "96x96" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
+  // duży podgląd obrazu w wynikach i Discover (Google: max-image-preview)
+  robots: { googleBot: { "max-image-preview": "large" } },
   appleWebApp: { capable: true, title: "GCat", statusBarStyle: "black" },
   // iOS zamienia ciągi cyfr na linki tel: przed hydratacją — niezgodność drzewa i przebudowa <html> przez Reacta.
   formatDetection: { telephone: false, date: false, address: false, email: false },
