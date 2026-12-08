@@ -11,7 +11,8 @@ import { bento } from "@/lib/obszary";
   (src/lib/obszary.ts): karta `big` — 4 × 2 z dwiema obok, dalej rzędy po trzy. Klasy tc-* z obszary.css.
   Podglądy (pv) przychodzą gotowe (mogą być komponentami serwerowymi); ruch tylko w widoku i bez „ogranicz ruch”
   (useLive → [data-live]). Karta `soon` nie jest odnośnikiem.
-  Użycie: strona główna (obszary, „Od pierwszego bloku…”); dalej Nauka, Labs, Kalkulatory.
+  Użycie: strona główna (obszary, „Od pierwszego bloku…”), Nauka (ścieżki), Labs (wpisy, doświadczenia),
+  kalkulator („Narzędzia technologa”).
 */
 export interface BentoItem {
   key: string;
@@ -19,7 +20,8 @@ export interface BentoItem {
   title: string;
   short: string;
   icon: ReactNode;
-  pv?: ReactNode;
+  /** podgląd: gotowy element albo (tylko w komponentach klienckich) funkcja od `live` — ruch tylko w widoku */
+  pv?: ReactNode | ((live: boolean) => ReactNode);
   chips?: string[];
   foot: string;
   big?: boolean;
@@ -49,7 +51,7 @@ export default function BentoCards({ items, className = "" }: { items: BentoItem
               </span>
             </span>
             {!hero && <span className="tc-short">{d.short}</span>}
-            <span className="tc-pv">{d.pv}</span>
+            <span className="tc-pv">{typeof d.pv === "function" ? d.pv(live) : d.pv}</span>
             {d.chips && d.chips.length > 0 && (
               <span className="tc-in" aria-hidden>{d.chips.map((t) => <span key={t} className="tc-art">{t}</span>)}</span>
             )}

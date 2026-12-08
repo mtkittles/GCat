@@ -1,5 +1,5 @@
 "use client";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import { useTicker } from "./live";
 
 /*
@@ -205,6 +205,85 @@ export function TrochoidPreview() {
         <path d="M10 76h440" className="pv-mut-s" />
         <path className="pv-g1 pv-trace" pathLength={100} style={{ ["--dur" as string]: "7s" }} d={TROCHOID} />
       </svg>
+    </div>
+  );
+}
+
+/* ───────── Nauka (2026-12-08): podglądy kart ścieżek i narzędzi nauki ───────── */
+
+/** Toczenie: wałek w uchwycie (paski = obrót), nóż jedzie wzdłuż −Z i zostawia mniejszą średnicę. */
+export function TurnPreview() {
+  const id = useId().replace(/:/g, "");
+  const n = 18;
+  return (
+    <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden>
+      <path d="M8 75h384" className="pv-axis" />
+      <path d="M10 20h40v110H10z" className="pv-shank" />
+      <path d="M50 34h12v20H50zM50 96h12v20H50z" className="pv-shank" />
+      <rect x="62" y="36" width="300" height="78" className="pv-part" />
+      <clipPath id={`w${id}`}><rect x="62" y="36" width="300" height="78" /></clipPath>
+      <g clipPath={`url(#w${id})`}>
+        <g className="pv-turn-rot">
+          {Array.from({ length: n }, (_, i) => <path key={i} d={`M${62 + i * 18} 14l-14 120`} className="pv-ln-s" />)}
+        </g>
+        <g className="pv-turn-cut">
+          <rect x="62" y="36" width="300" height="13" className="pv-turn-gone" />
+          <rect x="62" y="101" width="300" height="13" className="pv-turn-gone" />
+          <path d="M62 49h300M62 101h300" className="pv-g1" />
+        </g>
+      </g>
+      <g className="pv-turn-tool">
+        <path d="M362 49l20-34h18v34z" className="pv-tool" />
+        <path d="M362 49l7-12" className="pv-edge" />
+      </g>
+    </svg>
+  );
+}
+
+/** Plan 7 dni: dni zapalają się po kolei, na końcu gotowy program. */
+export function PlanPreview() {
+  return (
+    <div className="pv-plan" aria-hidden>
+      {Array.from({ length: 7 }, (_, i) => (
+        <span key={i} className="pv-day" style={{ "--i": i } as CSSProperties}><b>{i + 1}</b><i /></span>
+      ))}
+      <span className="pv-day is-goal" style={{ "--i": 7 } as CSSProperties}><b>O1001</b><i /></span>
+    </div>
+  );
+}
+
+/** Kody G i M: kafle kodów w kolorach ruchu, podświetlenie wędruje po kolei. */
+export function KodyPreview() {
+  const K: [string, string][] = [["G00", "g0"], ["G01", "g1"], ["G02", "g2"], ["G03", "g2"], ["G41", "m"], ["G43", "m"], ["G81", "m"], ["G84", "m"], ["M03", "m"], ["M06", "m"], ["M08", "m"], ["M30", "m"]];
+  return (
+    <div className="pv-kody" aria-hidden>
+      {K.map(([k, c], i) => <span key={k} className={`pv-kod is-${c}`} style={{ "--i": i } as CSSProperties}>{k}</span>)}
+    </div>
+  );
+}
+
+/** Zadania: rysunek detalu, tor narzędzia rysuje się po obrysie, na końcu znak zgodności. */
+export function ZadaniaPreview() {
+  return (
+    <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet" aria-hidden>
+      <rect x="120" y="36" width="250" height="118" rx="16" className="pv-part" />
+      <path d="M110 26h270v138H110z" className="pv-mut-s pv-dash" />
+      <path className="pv-g1 pv-trace" pathLength={100} style={{ "--dur": "4.5s" } as CSSProperties}
+        d="M110 26h270v138H110z" />
+      <circle cx="450" cy="95" r="34" className="pv-ok-ring" />
+      <path d="M432 96l12 12 24-26" className="pv-ok" pathLength={100} />
+    </svg>
+  );
+}
+
+/** Fiszki: karta obraca się — kod na awersie, znaczenie na rewersie. */
+export function FiszkiPreview() {
+  return (
+    <div className="pv-flip" aria-hidden>
+      <div className="pv-flip-in">
+        <div className="pv-flip-f"><b>G41</b><small>co oznacza?</small></div>
+        <div className="pv-flip-b"><b>Korekcja promienia</b><small>narzędzie po lewej stronie konturu</small></div>
+      </div>
     </div>
   );
 }

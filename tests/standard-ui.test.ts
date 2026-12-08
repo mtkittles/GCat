@@ -77,7 +77,7 @@ describe("standard UI — szkielet podstron (UI-6)", () => {
 
 describe("standard UI — karty list (UI-7)", () => {
   it("bez plakietek z numerem i diod na kartach obszarów, działów i w panelu", () => {
-    for (const f of ["src/components/obszary/ObszaryPicker.tsx", "src/components/technologia/TechCards.tsx"]) {
+    for (const f of ["src/components/ui/BentoCards.tsx", "src/components/technologia/TechCards.tsx"]) {
       expect(readFileSync(f, "utf8"), f).not.toMatch(/className="nplate"|<StatusLed/);
     }
     // w panelu dioda zostaje tylko jako „tu jesteś” przy bieżącej stronie
