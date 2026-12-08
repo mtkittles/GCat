@@ -46,3 +46,13 @@ export const recent = (list: TechArt[], n = 6) => [...list].sort((x, y) => y.dod
 
 /** „1 artykuł”, „3 artykuły”, „5 artykułów”. */
 export const artykulow = (n: number) => pl(n, "artykuł", "artykuły", "artykułów");
+
+/* Odnośniki zwrotne „Więcej w Technologii” na kartach kodów i w lekcjach: artykuły (bez Pro), które w
+   `powiazane.kody` / `powiazane.lekcje` wskazują ten kod albo lekcję. Kolejność: działy, potem kolejność w dziale. */
+export interface TechLink { href: string; title: string; dzial: string }
+const dzialOrder = (s: string) => dzialy.find((d) => d.slug === s)?.order ?? 999;
+const toLinks = (list: TechArt[]): TechLink[] => [...list]
+  .sort((a, b) => dzialOrder(a.dzial) - dzialOrder(b.dzial) || a.order - b.order)
+  .map((a) => ({ href: artHref(a), title: a.title, dzial: dzialBySlug(a.dzial)?.title ?? a.dzial }));
+export const techForKod = (slug: string) => toLinks(publicArts.filter((a) => a.powiazane.kody.includes(slug)));
+export const techForLekcja = (id: string) => toLinks(publicArts.filter((a) => a.powiazane.lekcje.includes(id)));

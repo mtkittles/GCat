@@ -485,7 +485,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-toczenie-ustawienie", short: "Sandvik Coromant — ustawienie narzędzia przy toczeniu", author: "Sandvik Coromant",
     title: "Turning tool set-up (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/tool-set-up", accessed: "11/2026",
-    internal: "Strona renderowana skryptem; zalecenie podparcia przeciwwrzecionem albo konikiem potwierdzone wynikiem wyszukiwarki z tej strony.",
+    internal: "Strona renderowana skryptem; zalecenie podparcia przeciwwrzecionem albo konikiem i tabela maksymalnego wysięgu wytaczaków (stalowe 4/3/3 × BD, węglikowe 6/5/5, stalowe tłumione 7–10/5/5, węglikowe wzmacniane tłumione 14/7/7 dla toczenia/rowków/gwintów) potwierdzone wynikiem wyszukiwarki z tej strony (11–12/2026).",
   },
   "haas-m21-m22": {
     id: "haas-m21-m22", short: "Haas — M21/M22 konik", author: "Haas Automation",
@@ -664,6 +664,12 @@ export const sources: Record<string, Source> = {
     url: "https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/drilling-formulas-definitions", accessed: "11/2026",
     internal: "Strona renderowana skryptem, wzory obrazkami; treść (n, vf, fn; prędkość skrawania wiertła z płytkami spada od 100% na obwodzie do zera w osi) potwierdzona wynikiem wyszukiwarki.",
   },
+  "sandvik-wzory-wiercenie-arkusz": {
+    id: "sandvik-wzory-wiercenie-arkusz", short: "Sandvik Coromant — arkusz wzorów wiercenia", author: "Sandvik Coromant",
+    title: "Formulas and definitions for drilling — metric (arkusz wzorów z materiałów szkoleniowych, s. H 81)",
+    url: "https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-drilling-metric-enu.pdf", accessed: "12/2026",
+    internal: "Treść PDF potwierdzona wynikiem wyszukiwarki (12/2026): vf = fn · n, vc = π · Dc · n / 1000, n = vc · 1000 / (π · Dc), Q = vc · Dc · fn / 4, Pc = vc · Dc · fn · kc / (240 · 10³), Mc = Pc · 30 · 10³ / (π · n), Ff ≈ 0,5 · kc · (Dc / 2) · fn · sin κr; jednostki: Pc kW, Mc Nm, Ff N, Q cm³/min.",
+  },
   "sumitomo-wiertla-plytki": {
     id: "sumitomo-wiertla-plytki", short: "Sumitomo Electric — wiertła z płytkami na tokarce", author: "Sumitomo Electric Hardmetal",
     title: "SCI General Catalog 2021–2022 — Indexable Insert Drills WDX Type, Lathe Machining Guidelines",
@@ -769,6 +775,24 @@ export const sources: Record<string, Source> = {
     title: "How to achieve good component quality in turning — wiór, kąt przystawienia, chropowatość, płytki wiper (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning", accessed: "11/2026",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
+  },
+  "sandvik-trwalosc-toczenie": {
+    id: "sandvik-trwalosc-toczenie", short: "Sandvik Coromant — trwałość ostrza przy toczeniu", author: "Sandvik Coromant",
+    title: "How to improve tool life in turning — wpływ vc, fn i ap na trwałość, skutki za małych i za dużych wartości (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-improve-tool-life-in-turning", accessed: "12/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (12/2026): vc ma duży wpływ na trwałość, fn mniejszy, ap mały; listy skutków „too low / too high” dla vc, fn, ap.",
+  },
+  "sandvik-silent-tools-toczenie": {
+    id: "sandvik-silent-tools-toczenie", short: "Sandvik Coromant — wytaczaki tłumione, zalecenia", author: "Sandvik Coromant",
+    title: "Silent Tools for turning — how to use: wysięg, długość mocowania (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/silent-tools/what-is-silent-tools/silent-tools-turning/how-to-use-silent-tools-turning", accessed: "12/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (12/2026): tłumione wytaczaki przy wysięgu ponad 3 × D, długość mocowania co najmniej 4 × D, stalowe tłumione do 10 × D, węglikowe wzmacniane tłumione ponad 10 × D.",
+  },
+  "mmc-wytaczak-ld": {
+    id: "mmc-wytaczak-ld", short: "Mitsubishi Materials — wysięg wytaczaka i L/D", author: "Mitsubishi Materials",
+    title: "Tool overhang and L/D — kurs e-learningowy producenta (toczenie)",
+    url: "https://www.mmc-carbide.com/permanent/courses/85/tool-overhand-and-ld.html", accessed: "12/2026",
+    internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): L/D = wysięg od imaka do ostrza / średnica; stalowy trzonek przy L/D ponad 4–5 skłonny do drgań, co ogranicza głębokość i posuw; trzonki z węglika i metali ciężkich sztywniejsze.",
   },
   "sandvik-toczenie-wewnetrzne": {
     id: "sandvik-toczenie-wewnetrzne", short: "Sandvik Coromant — toczenie wewnętrzne", author: "Sandvik Coromant",

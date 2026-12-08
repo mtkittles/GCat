@@ -1,0 +1,140 @@
+---
+title: Dobór parametrów wiercenia
+slug: dobor-parametrow-wiercenia
+dzial: obliczenia
+typ: temat
+order: 70
+short: >-
+  Od katalogu do programu: prędkość skrawania i posuw na obrót dla wiertła,
+  obroty i posuw minutowy, moc, moment, siła posuwowa i czas wiercenia,
+  sprawdzenie z możliwościami wrzeciona.
+obrobka:
+  - wiercenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-08
+sources:
+  - id: sandvik-wzory-wiercenie-arkusz
+    where: >-
+      n = vc · 1000 / (π · Dc), vf = fn · n, Q = vc · Dc · fn / 4, Pc = vc · Dc
+      · fn · kc / (240 · 10³), Mc = Pc · 30 · 10³ / (π · n), Ff ≈ 0,5 · kc · (Dc
+      / 2) · fn · sin κr; jednostki
+    loc: s. H 81
+  - id: sandvik-wzory-wiercenie
+    where: >-
+      prędkość skrawania wiertła z płytkami spada od pełnej wartości na obwodzie
+      do zera w osi
+  - id: sandvik-wzory-toczenie
+    where: Tc = lm / (fn · n) — czas skrawania z długości i posuwu na obrót
+  - id: sandvik-kc
+    where: kc zależy od grupy materiału; cieńszy wiór — większe kc
+  - id: sandvik-tg-d
+    where: moc pobierana przez napęd = moc netto podzielona przez sprawność η
+    loc: Ogólne wzory frezowania, s. D 23
+powiazane:
+  kody:
+    - g81-g83
+    - g73
+    - g94-g95
+    - m03-m05
+  lekcje:
+    - F5.1
+    - F5.2
+  hasla:
+    - vc-prędkość-skrawania
+    - n-obroty-wrzeciona
+    - posuw-na-obrót
+    - posuw-minutowy
+    - kc-właściwy-opór-skrawania
+    - pc-moc-skrawania
+  artykuly:
+    - narzedzia/wiertlo-krete
+    - narzedzia/wiertlo-z-plytkami
+    - obliczenia/predkosc-skrawania
+    - obliczenia/moc-i-moment
+    - plytki-iso/grupy-materialowe-iso-513
+  kalkulator: true
+---
+Katalog wiertła podaje dwie liczby: prędkość skrawania Vc i posuw na obrót fn, dobrane do średnicy wiertła i grupy materiału. Program potrzebuje obrotów S i posuwu F. Ten artykuł prowadzi od katalogu do programu i pokazuje, co sprawdzić po drodze: moc i moment wrzeciona, siłę posuwową i czas wiercenia.
+
+## Teoria \{#teoria}
+
+Dobór parametrów wiercenia w pięciu krokach:
+
+1. **Materiał.** Ustal grupę materiału obrabianego (P, M, K, N, S, H) — od niej zależy tabela w katalogu. Opis grup: [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
+2. **Wiertło.** Wybierz typ wiertła do średnicy, głębokości i dokładności otworu: [Wiertło kręte](/technologia/narzedzia/wiertlo-krete), [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
+3. **Vc i fn z katalogu.** Odczytaj prędkość skrawania i posuw na obrót dla tej średnicy i grupy materiału. Wartości zależą od narzędzia i producenta.
+4. **Obroty i posuw minutowy.** Przelicz Vc na obroty n dla średnicy wiertła, a posuw na obrót na posuw minutowy vf.
+5. **Sprawdzenie maszyny.** Policz moc netto Pc i moment Mc. Porównaj z wykresem mocy i momentu wrzeciona dla obliczonych obrotów.
+
+<Note kind="warn">
+  Prędkość skrawania i posuw na obrót podaje katalog producenta dla konkretnego wiertła i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
+</Note>
+
+Przy wierceniu średnica skrawania to średnica wiertła Dc. Prędkość skrawania jest największa na obwodzie i maleje w stronę osi. W wiertle z płytkami spada aż do zera w osi, więc Vc z katalogu dotyczy obwodu.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Obroty i posuw minutowy:
+
+<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_c} \\ v_f = f_n \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+
+Wydajność, moc netto, moment i siła posuwowa:
+
+<Wzor f="Q = \frac{V_c \cdot D_c \cdot f_n}{4} \\ P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3} \\ M_c = \frac{P_c \cdot 30 \cdot 10^3}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="Q — wydajność [cm³/min]; P_c — moc netto [kW]; M_c — moment [Nm]; F_f — siła posuwowa [N]; k_c — właściwy opór skrawania [N/mm²]; \kappa_r — kąt przystawienia [°]" caption="Wydajność; Moc netto; Moment; Siła posuwowa" />
+
+Przykład (wartości przyjęte do rachunku): wiertło z węglika ⌀12 mm, kąt wierzchołkowy 140°, Vc = 90 m/min, fn = 0,2 mm/obr, kc = 2000 N/mm². Kąt przystawienia to połowa kąta wierzchołkowego: κr = 70°.
+
+<Wzor f="n = \frac{90 \cdot 1000}{3,14 \cdot 12} \approx 2389\ \text{obr/min} \\ v_f = 0,2 \cdot 2389 \approx 478\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
+
+<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ P_c = \frac{90 \cdot 12 \cdot 0,2 \cdot 2000}{240 \cdot 10^3} = 1,8\ \text{kW} \\ M_c = \frac{1,8 \cdot 30 \cdot 10^3}{3,14 \cdot 2389} \approx 7,2\ \text{Nm} \\ F_f \approx 0,5 \cdot 2000 \cdot 6 \cdot 0,2 \cdot \sin 70° \approx 1128\ \text{N}" caption="Wydajność; Moc netto; Moment; Siła posuwowa" kind="obliczenie" />
+
+Czas wiercenia liczy się z drogi posuwu roboczego i posuwu minutowego. Otwór przelotowy w płytce 30 mm z wyjściem stożka to droga około 34 mm:
+
+<Wzor f="T_c = \frac{l_m}{v_f} = \frac{34}{478} \approx 0,071\ \text{min} \approx 4,3\ \text{s}" legend="T_c — czas wiercenia [min]; l_m — droga posuwu roboczego [mm]" caption="Czas wiercenia" kind="obliczenie" />
+
+<WzorSuwaki f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: V_c [m/min] 20–300 co 5 = 90; d: D_c [mm] 3–40 co 0,5 = 12; f: f_n [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Moment przy małych obrotach.** Duże wiertło kręci się wolno, a moment rośnie przy tej samej mocy. Sprawdź moment na wykresie wrzeciona dla obliczonych obrotów, nie tylko moc.
+* **Moc netto to nie moc napędu.** Pc to moc na samym ostrzu. Napęd musi dostarczyć więcej: moc netto dzieli się przez sprawność maszyny η (artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment)).
+* **Właściwy opór skrawania.** kc zależy od materiału i grubości wióra. Cieńszy wiór, czyli mniejszy posuw, daje większe kc. Wartość przyjęta do rachunku daje tylko szacunek.
+* **Siła posuwowa.** Działa wzdłuż osi wiertła i dociska detal do stołu. Przy cienkiej ściance albo słabym mocowaniu detal może się ugiąć.
+* **Średnica w obrotach.** Podstaw średnicę wiertła, a nie średnicę otworu pod gwint czy po rozwierceniu.
+
+## W G-kodzie \{#w-g-kodzie}
+
+Obroty i posuw z przykładu trafiają do programu wprost: S2389 i F478. Na frezarce przy G94 posuw F jest w mm/min, więc wpisuje się vf. Program wierci otwór ⌀12 mm przez płytkę grubości 30 mm cyklem G83, z wyprowadzeniem wióra co 10 mm.
+
+<Sim mode="mill" caption="Otwór ⌀12 mm przez płytkę 30 mm: S i F z przykładu rachunkowego, cykl G83 z krokiem 10 mm." widok="3d">
+  ```
+  (POLFABRYKAT 60X40X30)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T1 M06 (WIERTLO FI12 140ST)
+  G00 G43 H1 Z50.
+  S2389 M03
+  M08
+  G00 X30. Y20.
+  G00 Z10.
+  G99 G83 Z-34. R2. Q10. F478
+  G80
+  G00 Z50.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `T1 M06` wymienia narzędzie na wiertło ⌀12 mm. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1.
+2. `S2389 M03` włącza obroty z przykładu rachunkowego, `M08` włącza chłodziwo.
+3. `G00 X30. Y20.` i `G00 Z10.` ustawiają wiertło nad środkiem otworu.
+4. `G99 G83 Z-34. R2. Q10. F478` wierci krokami po 10 mm do Z−34 z posuwem 478 mm/min. Po każdym kroku wiertło wraca do płaszczyzny R.
+5. `G80` kończy cykl, `G00 Z50.` wycofuje wiertło.
+6. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.

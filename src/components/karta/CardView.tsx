@@ -17,6 +17,8 @@ import { cardCodes, lessonsForCodes } from "@/lib/lessonRefs";
 import { OpenInSim } from "@/lib/mdx/components";
 import { readOnlyCaption } from "@/lib/simGaps";
 import { vtName } from "@/components/ui/Shared";
+import WiecejTech from "@/components/technologia/WiecejTech";
+import type { TechLink } from "@/lib/technologia";
 
 /*
   Widok karty kodu — wspólny dla strony /kody/[slug] (render przy buildzie) i edytora treści (/edytor):
@@ -77,8 +79,10 @@ function profileOf(g: { milling: boolean; turning: boolean; exampleDialect?: "fa
   z frontmattera (o ile artykuł go nie zawiera). Gdy artykuł ma własną tabelę adresów,
   Składnia strony pokazuje tylko zapis Fanuc/Sinumerik.
 */
-export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle }: {
+export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle, tech = [] }: {
   g: GCode;
+  /** artykuły Technologii wskazujące ten kod (podaje strona; edytor bez tej sekcji) */
+  tech?: TechLink[];
   article: CardArticle | null;
   /** tryb edycji: owija pola karty (kliknij i edytuj) */
   edit?: EditSlot;
@@ -130,6 +134,8 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
       ))}
     </section>
   );
+
+  const techSec = tech.length > 0 && <WiecejTech items={tech} heading={(id, label) => <H id={id}>{label}</H>} />;
 
   const lessonsSec = inLessons.length > 0 && (
     <section className="grid gap-3">
@@ -205,7 +211,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
         {showEx && <div className="grid gap-2"><h3 className="cc-h3">Program przykładowy</h3>{example}</div>}
       </section>
     );
-    const toc = [{ id: "skladnia", label: "Składnia" }, ...(figure ? [{ id: "schemat", label: "Schemat" }] : []), ...tocItems(tocBlocks), ...(recap ? [{ id: "w-skrocie", label: "W skrócie" }] : []), ...(lessonsSec ? [{ id: "w-lekcjach", label: "W lekcjach" }] : []), ...(related ? [{ id: "powiazane", label: "Powiązane" }] : []), { id: "zrodla", label: "Źródła" }];
+    const toc = [{ id: "skladnia", label: "Składnia" }, ...(figure ? [{ id: "schemat", label: "Schemat" }] : []), ...tocItems(tocBlocks), ...(recap ? [{ id: "w-skrocie", label: "W skrócie" }] : []), ...(lessonsSec ? [{ id: "w-lekcjach", label: "W lekcjach" }] : []), ...(techSec ? [{ id: "technologia", label: "Więcej w Technologii" }] : []), ...(related ? [{ id: "powiazane", label: "Powiązane" }] : []), { id: "zrodla", label: "Źródła" }];
     return (
       <div className="article-layout cc">
         <aside className="cc-left" aria-label="Spis treści"><LeftToc items={toc} /></aside>
@@ -217,6 +223,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
           <div className="article grid gap-4">{article.node}</div>
           {recap}
           {lessonsSec}
+          {techSec}
           {related}
           {sourcesSec}
           {footerNav}
@@ -235,7 +242,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
     { id: "przyklad", label: "Przykład" },
     ...(g.sinumerik ? [{ id: "sinumerik", label: "Sinumerik" }] : []),
     ...(g.pitfalls.length ? [{ id: "uwagi", label: "Na co uważać" }] : []),
-    ...(lessonsSec ? [{ id: "w-lekcjach", label: "W lekcjach" }] : []),
+    ...(lessonsSec ? [{ id: "w-lekcjach", label: "W lekcjach" }] : []), ...(techSec ? [{ id: "technologia", label: "Więcej w Technologii" }] : []),
     ...(related ? [{ id: "powiazane", label: "Powiązane" }] : []),
     { id: "zrodla", label: "Źródła" },
   ];
@@ -269,6 +276,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
         </section>
       )}
       {lessonsSec}
+      {techSec}
       {related}
       {sourcesSec}
       {footerNav}

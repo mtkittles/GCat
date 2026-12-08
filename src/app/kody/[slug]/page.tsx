@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import CardView from "@/components/karta/CardView";
 import { bySlug, gcodes } from "@/lib/gcodes";
 import { kartaMdx } from "@/lib/mdx/kody";
+import { techForKod } from "@/lib/technologia";
 
 import { meta, tytul } from "@/lib/seo";
 export function generateStaticParams() { return gcodes.map((g) => ({ slug: g.slug })); }
@@ -18,5 +19,5 @@ export default async function CodePage({ params }: { params: Promise<{ slug: str
   // artykuł karty z content/kody/<slug>.mdx (dane karty: frontmatter tego samego pliku)
   const mdx = g.hasArticle ? await kartaMdx(g.slug) : null;
   const article = mdx && { node: await mdx.render(), headings: mdx.headings, hasDiagram: mdx.hasDiagram, hasAddrTable: mdx.hasAddrTable, programs: mdx.programs };
-  return <CardView g={g} article={article} />;
+  return <CardView g={g} article={article} tech={techForKod(g.slug)} />;
 }
