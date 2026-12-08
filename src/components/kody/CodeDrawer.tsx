@@ -48,7 +48,7 @@ export default function CodeDrawer({ g, open, onClose }: { g: GCode | null; open
   const sheet = useSheetSnap(open && !!g);
 
   return (
-    <Drawer.Root open={open && !!g} onOpenChange={(v) => { if (!v) onClose(); }} direction={wide ? "right" : "bottom"}
+    <Drawer.Root noBodyStyles open={open && !!g} onOpenChange={(v) => { if (!v) onClose(); }} direction={wide ? "right" : "bottom"}
       {...snapProps(!wide, sheet)}>
       <Drawer.Portal>
         <Drawer.Overlay className="vd-overlay" />

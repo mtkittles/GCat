@@ -236,7 +236,7 @@ export default function Flashcards() {
 
       {!pro && <p className="fc-pro">Wersja Free: {karty(FREE_LIMIT)} ze słownika. Wzory i kody w obie strony — w planie <Link href="/konto/pro" className="underline">Pro</Link>.</p>}
 
-      <Drawer.Root open={sheet} onOpenChange={setSheet} direction={wide ? "right" : "bottom"}>
+      <Drawer.Root noBodyStyles open={sheet} onOpenChange={setSheet} direction={wide ? "right" : "bottom"}>
         <Drawer.Portal>
           <Drawer.Overlay className="vd-overlay" />
           <Drawer.Content className={`vd ${wide ? "vd-right" : "vd-bottom"} fc-sheet`} aria-describedby={undefined}>

@@ -34,7 +34,7 @@ export default function LessonSheet({ toc, track, moduleLabel, lessons, currentI
   };
 
   return (
-    <Drawer.Root open={open} onOpenChange={setOpen}>
+    <Drawer.Root noBodyStyles open={open} onOpenChange={setOpen}>
       {slot && createPortal(
         <Drawer.Trigger className="lsh-btn" aria-label={`Spis lekcji${cur ? `, bieżąca sekcja: ${cur.label}` : ""}`}>
           <ListOrdered aria-hidden />
