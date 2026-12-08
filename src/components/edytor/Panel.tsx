@@ -277,6 +277,10 @@ function KartaPanel({ data, onChange }: { data: Data; onChange: (d: Data) => voi
         <Text id="f-short" label="Jedno zdanie pod tytułem" rows={2} value={s("short")} onChange={(v) => set("short", v)} />
         <Text id="f-desc" label="Opis (karta bez artykułu; akapity — pusta linia)" rows={5} value={s("desc")} onChange={(v) => set("desc", v)} />
       </Group>
+      <Group title="Wynik w Google (opcjonalnie)" id="f-seo">
+        <Text label="Tytuł (do 53 znaków; puste = kod — tytuł)" value={s("seoTitle")} onChange={(v) => set("seoTitle", v)} />
+        <Text label="Opis (do 160 znaków; puste = jedno zdanie)" rows={2} value={s("seoDescription")} onChange={(v) => set("seoDescription", v)} />
+      </Group>
       <Group title="Składnia" id="f-syntax">
         <Text id="f-syntax.fanuc" label="Fanuc" mono value={syntax.fanuc} onChange={(v) => set("syntax", { ...syntax, fanuc: v })} />
         <Text id="f-syntax.sinumerik" label="Sinumerik" mono value={syntax.sinumerik} onChange={(v) => set("syntax", { ...syntax, sinumerik: v })} />

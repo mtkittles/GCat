@@ -14,6 +14,8 @@ export function kodToGcode(k: Kod, hasArticle: boolean): GCode {
     sinumerik: k.sinumerik, pitfalls: k.pitfalls,
     ...(k.related.length ? { related: k.related } : {}),
     ...(k.variesBy ? { variesBy: k.variesBy } : {}),
+    ...(k.seoTitle ? { seoTitle: k.seoTitle } : {}),
+    ...(k.seoDescription ? { seoDescription: k.seoDescription } : {}),
     ...(k.example.simulate === false ? { simulate: false } : {}),
     ...(k.example.mode ? { exampleMode: k.example.mode } : {}),
     ...(k.example.stock.discriminant ? { exampleStock: k.example.stock.value } : {}),

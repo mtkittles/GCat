@@ -22,7 +22,8 @@ import { meta } from "@/lib/seo";
 import { ROZWINIECIE, jsonLdMarka, jsonLdTekst } from "@/lib/jsonld";
 
 export const metadata = meta({
-  tytul: "GCat — Analiza G-kodu i Technologia · nauka G-kodu",
+  // SEO-01 (decyzja Łukasza 2026-12-08): temat strony w tytule; rozwinięcie marki zostaje w opisie, OG i JSON-LD
+  tytul: "Nauka G-kodu i programowania CNC, symulator 2D/3D — GCat",
   opis: "GCat — G-Code Analysis & Technology. Piszesz program z rysunku i widzisz tor narzędzia 2D/3D. Lekcje frezowania i toczenia, karty G i M, kalkulatory.",
   sciezka: "/",
 });

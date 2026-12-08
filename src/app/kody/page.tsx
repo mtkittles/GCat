@@ -5,7 +5,7 @@ import PageHead from "@/components/ui/PageHead";
 
 import { meta } from "@/lib/seo";
 export const metadata = meta({
-  tytul: "Lista kodów G i M — GCat",
+  tytul: "Kody G i M CNC: tabela Fanuc i Sinumerik — GCat",
   opis: "Karty kodów G i M frezarki i tokarki: składnia Fanuc i Sinumerik, przykład programu, typowe błędy i różnice sterowań — po polsku.",
   sciezka: "/kody",
 });

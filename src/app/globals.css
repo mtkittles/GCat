@@ -593,6 +593,9 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .banner-title { font-family: var(--font-display); font-size: var(--fs-h1); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: #fff; text-wrap: balance; }
 .banner-title.is-mono { font-family: var(--font-mono); letter-spacing: -.02em; font-size: var(--fs-num); }
 .banner-sub { color: #C8C9CC; font-size: var(--fs-aux); line-height: 1.45; max-width: 38ch; }
+/* H1 z podtytułem (karty kodów, SEO-01): kod i nazwa w jednym nagłówku, odstępy jak w .banner-inner */
+.banner-h1 { display: flex; flex-direction: column; gap: inherit; margin: 0; font: inherit; }
+.banner-h1 > .banner-title, .banner-h1 > .banner-sub { display: block; }
 .banner-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
 
 

@@ -50,6 +50,9 @@ export const kodSchema = z.strictObject({
   /** puste = brak (Keystatic zapisuje pusty tekst) */
   variesBy: z.string().default(""),
   short: text,
+  /** wynik w Google (SEO-01, opcjonalne): pusty tytuł = „kod — nazwa”, pusty opis = `short`. Do tytułu dochodzi „ — GCat” (razem do 60 znaków) */
+  seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").default(""),
+  seoDescription: z.string().max(160, "seoDescription: najwyżej 160 znaków").default(""),
   /** akapity rozdzielone pustą linią; auto-linki G/M jak dziś */
   desc: text,
   syntax: z.strictObject({ fanuc: text, sinumerik: text }),

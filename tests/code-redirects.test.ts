@@ -11,6 +11,12 @@ describe("codeRedirects — pojedynczy kod → karta zbiorcza", () => {
   const r = codeRedirects(cards);
   it("kody z kart zbiorczych prowadzą do karty", () => {
     expect(r.g81).toBe("g81-g83");
+    // zapis bez zera wiodącego (SEO-01)
+    expect(r.g0).toBe("g00");
+    expect(r.g1).toBe("g01");
+    expect(r.g3).toBe("g02");
+    expect(r.m3).toBe("m03-m05");
+    expect(r.g00).toBeUndefined();
     expect(r.g41).toBe("g40-g42");
     expect(r.g55).toBe("g54-g59");
     expect(r.m03).toBe("m03-m05");

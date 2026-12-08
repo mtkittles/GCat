@@ -12,6 +12,9 @@ export interface GCode {
   related?: string[];
   /** znaczenie zależy od wariantu sterowania, np. „system kodów” na tokarkach Fanuc */
   variesBy?: string;
+  /** tytuł i opis w wynikach wyszukiwania, gdy inne niż „kod — nazwa” i `short` (SEO-01) */
+  seoTitle?: string;
+  seoDescription?: string;
   /** false: przykład pokazywany jako kod, bo symulator nie obsługuje tej funkcji. */
   simulate?: boolean;
   /** Tryb symulatora dla przykładu, gdy karta dotyczy obu maszyn, a przykład jest tokarski. */

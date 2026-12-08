@@ -118,6 +118,8 @@ export default config({
         related: fields.array(fields.relationship({ label: "Karta", collection: "kody" }), { label: "Powiązane karty", itemLabel: (p) => p.value ?? "" }),
         variesBy: fields.text({ label: "Zależy od (np. system kodów) — puste = brak" }),
         short: fields.text({ label: "Jedno zdanie", multiline: true, validation: { isRequired: true } }),
+        seoTitle: fields.text({ label: "Tytuł w Google (opcjonalnie, do 53 znaków; puste = „kod — tytuł”)", validation: { length: { max: 53 } } }),
+        seoDescription: fields.text({ label: "Opis w Google (opcjonalnie, do 160 znaków; puste = „Jedno zdanie”)", multiline: true, validation: { length: { max: 160 } } }),
         desc: fields.text({ label: "Opis (akapity rozdzielone pustą linią)", multiline: true, validation: { isRequired: true } }),
         syntax: fields.object({
           fanuc: fields.text({ label: "Fanuc", multiline: true }),
