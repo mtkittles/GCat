@@ -224,80 +224,12 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 .pv-parts li.is-on { background: var(--accent-soft); color: var(--ink); }
 .pv-parts li.is-on b { border-color: var(--accent); color: var(--accent-ink); }
 
-/* ---------- 5. pulpit: kafle obszarów ---------- */
+/* ---------- 5. żywe karty: światło za kursorem (kafle obszarów z /nauka zastąpione przez BentoCards, 2026-12-08) ---------- */
 .live-card::after {
   background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%) !important;
 }
 .live-card { transition: border-color .2s; }
 .live-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-
-.obs { display: flex; gap: .9rem; min-height: 430px; }
-.ob-card {
-  position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 1.1rem;
-  transition: flex-grow .55s cubic-bezier(.2, .9, .2, 1), border-color .2s;
-}
-.ob-ttl { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; }
-.ob-tt { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; min-width: 0; }
-.ob-ttl h3 { margin: 0; font: 600 var(--fs-h2)/1.15 var(--font-display); letter-spacing: -.02em; }
-.ob-sel { all: unset; cursor: pointer; }
-.ob-sel::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
-.ob-sel:focus-visible { outline: none; }
-.ob-card:has(.ob-sel:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ob-meta { font: 500 var(--fs-small)/1.35 var(--font-sans); color: var(--muted); }
-.ob-lead { margin: .75rem 0 0; color: var(--ink-2); font-size: var(--fs-aux); line-height: 1.55; max-width: 48ch; }
-.ob-fig { flex: 1; min-height: 150px; margin: 1rem 0 .9rem; display: none; }
-.ob-sub { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 6px; }
-.ob-sub li { display: flex; align-items: center; gap: .5rem; padding: .4rem .55rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-size: var(--fs-small); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ob-sub-ico { width: 16px; height: 16px; flex: none; --di-a: var(--accent-ink); }
-.ob-more { display: none; flex-wrap: wrap; align-items: center; gap: .5rem; position: relative; z-index: 1; }
-.ob-pill {
-  display: inline-flex; align-items: center; gap: .5rem; height: 34px; padding: 0 .7rem; border-radius: var(--radius);
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); font: 500 var(--fs-small)/1 var(--font-sans); text-decoration: none; white-space: nowrap;
-}
-a.ob-pill:hover { border-color: var(--line-strong); color: var(--ink); }
-.ob-pill.is-muted { color: var(--muted); }
-.ob-pill-ico { width: 16px; height: 16px; --di-a: var(--accent-ink); }
-.ob-pill-n { font: 600 var(--fs-label)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
-.ob-seg { display: inline-flex; gap: 2px; }
-.ob-seg i { width: 4px; height: 12px; border-radius: 1.5px; background: var(--line-strong); }
-.ob-seg i.is-on { background: var(--accent); box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 55%, transparent); }
-.ob-cta { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; }
-.ob-cta code { font: 600 var(--fs-small)/1 var(--font-mono); }
-.ob-cta svg { width: 16px; height: 16px; }
-.ob-card.is-soon .ob-fig { filter: grayscale(1); opacity: .55; }
-
-/* rozwinięty kafel: pod kursorem, a bez kursora — wybrany obszar (html[data-obszar], ustawiony przed malowaniem) */
-.ob-card:is(
-  .obs[data-hot="cnc"] [data-k="cnc"], .obs[data-hot="tech"] [data-k="tech"], .obs[data-hot="pomiar"] [data-k="pomiar"],
-  html:not([data-obszar="tech"], [data-obszar="pomiar"]) .obs:not([data-hot]) [data-k="cnc"],
-  html[data-obszar="tech"] .obs:not([data-hot]) [data-k="tech"],
-  html[data-obszar="pomiar"] .obs:not([data-hot]) [data-k="pomiar"]
-) {
-  flex-grow: 2.6;
-  & .ob-fig { display: block; }
-  & .ob-more { display: flex; }
-  & .ob-sub { display: none; }
-  & .ob-lead { max-width: 62ch; }
-}
-
-@media (max-width: 1100px) {
-  .obs { flex-direction: column; min-height: 0; }
-  .ob-card { flex: none; }
-  .ob-fig { min-height: 0; height: 170px; flex: none; }
-  .ob-sub { display: none; }
-  .ob-lead { margin-top: .5rem; }
-  .ob-card:not(:is(
-    .obs[data-hot="cnc"] [data-k="cnc"], .obs[data-hot="tech"] [data-k="tech"], .obs[data-hot="pomiar"] [data-k="pomiar"],
-    html:not([data-obszar="tech"], [data-obszar="pomiar"]) .obs:not([data-hot]) [data-k="cnc"],
-    html[data-obszar="tech"] .obs:not([data-hot]) [data-k="tech"],
-    html[data-obszar="pomiar"] .obs:not([data-hot]) [data-k="pomiar"]
-  )) .ob-lead { display: none; }
-}
-@media (max-width: 560px) {
-  .ob-card { padding: .95rem; }
-  .ob-ttl h3 { font-size: var(--fs-h3); }
-  .ob-cta { margin-left: 0; width: 100%; justify-content: center; }
-}
 
 /* ---------- 6. Technologia: karty działów ---------- */
 .tc-grid { display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr); }
@@ -340,10 +272,6 @@ a.ob-pill:hover { border-color: var(--line-strong); color: var(--ink); }
 
 /* ---------- 7. ograniczony ruch ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .ob-card, .live-card, .di *, .pv-call *, .pv-parts li, .pv-iso-row span, .at-tog svg { transition: none !important; }
+  .live-card, .di *, .pv-call *, .pv-parts li, .pv-iso-row span, .at-tog svg { transition: none !important; }
   .live-card:hover .di * { animation: none !important; transform: none !important; }
 }
-.ob-pill { max-width: 100%; min-width: 0; }
-.ob-seg { min-width: 0; overflow: hidden; }
-.obs { contain: inline-size; }
-.ob-card { max-width: 100%; }

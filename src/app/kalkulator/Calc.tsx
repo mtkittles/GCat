@@ -5,6 +5,10 @@ import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import CalcFig from "./CalcFig";
+import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
+import { IcoBook, IcoCalc, IcoCube, IcoHolder, IcoInsert } from "@/components/obszary/icons";
+import { RpmDro } from "@/components/obszary/previews";
+import { PRZEWODNIK } from "@/lib/materialy";
 import GcodeLine from "@/components/pulpit/gcodeTokens";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import { GROUPS, MATERIALS, THREADS, TOOL_MATERIAL, hmDrill, hmMill, hmTurn, kcOf, mid } from "@/lib/machining";
@@ -147,6 +151,20 @@ function CodeOut({ text, stale }: { text: string; stale?: boolean }) {
 function StaleNote({ show }: { show: boolean }) {
   return show ? <p className="calc-stale" role="status">Wynik nie jest aktualny — popraw pola zaznaczone na czerwono.</p> : null;
 }
+
+/** Inne przeliczniki i ściągi technologa (adresy sprawdza tests/bento.test.ts). */
+const NARZEDZIA: BentoItem[] = [
+  { key: "wzory", href: "/technologia/obliczenia", title: "Wzory skrawania", icon: <IcoCalc />, pv: (live) => <RpmDro live={live} />,
+    short: "Prędkość, posuw, grubość wióra, moc, wydajność i czas maszynowy — każdy wzór z przykładem i źródłem.", foot: "dział Obliczenia" },
+  { key: "luk", href: "/kody/g02#kalkulator-zamiany-r-i-j", title: "Łuk: R ↔ I, J", icon: <IcoBook />,
+    short: "Zamiana promienia na środek łuku i z powrotem, z podglądem geometrii.", foot: "karta G02" },
+  { key: "gwint", href: "/labs/wiertlo-pod-gwint", title: "Wiertło pod gwint", icon: <IcoInsert />,
+    short: "Tabela M3–M20 i gwintów drobnych z granicami średnicy wewnętrznej 6H.", foot: "GCat Labs" },
+  { key: "oprawki", href: "/technologia/plytki-iso/oznaczenie-oprawek-iso-5608", title: "Dekoder oprawek ISO 5608", icon: <IcoHolder />,
+    short: "Wpisz oznaczenie oprawki tokarskiej i zobacz kąt przystawienia, mocowanie i wymiary.", foot: "Płytki i oprawki" },
+  { key: "mat", href: PRZEWODNIK, title: "Przewodnik po materiałach", icon: <IcoCube />,
+    short: "Grupy ISO P–H: skrawalność, zakresy Vc i gatunki narzędzi producentów.", foot: "Materiały obrabiane" },
+];
 
 export default function Calc() {
   const [tab, setTab] = useState<Tab>("mill");
@@ -400,6 +418,12 @@ export default function Calc() {
           </div>
         </section>
       )}
+
+      {/* Narzędzia technologa (BentoCards, 2026-12-08): inne przeliczniki i ściągi z serwisu, pod kalkulatorem — operator liczy od razu */}
+      <section className="pz" aria-labelledby="calc-narz">
+        <header className="pz-head"><h2 id="calc-narz" className="pz-title">Narzędzia technologa</h2></header>
+        <BentoCards className="hb-calc" items={NARZEDZIA} />
+      </section>
 
       <div className="calc-notes">
         <section className="calc-card">

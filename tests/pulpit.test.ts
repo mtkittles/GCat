@@ -50,12 +50,6 @@ describe("strona startowa V3.1 — okno programu", () => {
     expect(at("G03 X58. Y51. R6.")).toBe("arc");
   });
 
-  it("karty bento strony głównej prowadzą do istniejących stron (href w src/app/page.tsx)", () => {
-    const src = readFileSync("src/app/page.tsx", "utf8");
-    const hrefs = [...src.matchAll(/href: "(\/[^"]*)"/g)].map((m) => m[1]);
-    expect(hrefs.length).toBeGreaterThanOrEqual(5);
-    for (const h of hrefs) expect(existsSync(`src/app${h}/page.tsx`), h).toBe(true);
-  });
 });
 
 describe("okno programu — pełne okręgi", () => {
