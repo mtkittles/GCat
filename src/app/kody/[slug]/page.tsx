@@ -8,7 +8,7 @@ export function generateStaticParams() { return gcodes.map((g) => ({ slug: g.slu
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = bySlug((await params).slug);
-  return g ? meta({ tytul: tytul(`${g.code} — ${g.name}`, "GCat"), opis: g.short, sciezka: `/kody/${g.slug}` }) : { title: "Kod — GCat" };
+  return g ? meta({ tytul: tytul(`${g.code} — ${g.name}`, "GCat"), opis: g.short, sciezka: `/kody/${g.slug}`, wlasnyObraz: true }) : { title: "Kod — GCat" };
 }
 
 /* Układ karty: src/components/karta/CardView.tsx (ten sam widok w edytorze treści). */
