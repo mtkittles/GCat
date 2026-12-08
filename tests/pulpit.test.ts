@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
