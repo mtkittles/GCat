@@ -184,7 +184,7 @@ export default function CardView({ g, article, edit = (_k, v) => v, emptyArticle
     <>
       <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/kody", label: "Kody" }, { label: g.code }]} />
       {edit("head", (
-        <PageBanner plain kicker={g.group} title={g.code} subtitle={g.name} mono vtName={vtName("kod", g.slug)}
+        <PageBanner plain kicker={g.group} title={g.code} subtitle={g.name} subInH1 mono vtName={vtName("kod", g.slug)}
           meta={<>
             <Chip tone="neutral">{levelName(g.level)}</Chip>
             <Chip>{g.modal ? "modalny" : "jednorazowy"}</Chip>

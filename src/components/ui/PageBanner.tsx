@@ -28,11 +28,13 @@ export interface BannerProps {
   priority?: boolean;
   /** Baner bez zdjęcia: tło panelu, ciemny tekst w jasnym motywie. */
   plain?: boolean;
+  /** Podtytuł w nagłówku H1 (karty kodów: „G00 — Ruch szybki”, SEO-01). Wygląd bez zmian. */
+  subInH1?: boolean;
 }
 
 const clean = (s: string) => (s.startsWith("/img/banner-") ? s.replace("/img/banner-", "/img/clean/banner-") : s);
 
-export default function PageBanner({ src, title, subtitle, kicker, meta, info, mono, size = "default", priority, plain, vtName: vt }: BannerProps) {
+export default function PageBanner({ src, title, subtitle, kicker, meta, info, mono, size = "default", priority, plain, vtName: vt, subInH1 }: BannerProps) {
   const noPhoto = plain || !src;
   const photo = noPhoto ? "" : clean(src!);
   const [layers, setLayers] = useState<{ src: string; key: number }[]>([{ src: photo, key: 0 }]);
@@ -80,8 +82,22 @@ export default function PageBanner({ src, title, subtitle, kicker, meta, info, m
         {!noPhoto && <div className="banner-scrim" />}
         <div className="banner-inner">
           {kicker && <span className="banner-kicker">{kicker}</span>}
-          <h1 className={`banner-title${mono ? " is-mono" : ""}`}>{vt ? <Shared name={vt}><span className="vt-inline">{mono ? <Decode text={title} /> : title}</span></Shared> : mono ? <Decode text={title} /> : title}</h1>
-          {subtitle && <p className="banner-sub">{subtitle}</p>}
+          {(() => {
+            const inner = vt ? <Shared name={vt}><span className="vt-inline">{mono ? <Decode text={title} /> : title}</span></Shared> : mono ? <Decode text={title} /> : title;
+            const cls = `banner-title${mono ? " is-mono" : ""}`;
+            return subInH1 && subtitle ? (
+              <h1 className="banner-h1">
+                <span className={cls}>{inner}</span>
+                <span className="sr-only"> — </span>
+                <span className="banner-sub">{subtitle}</span>
+              </h1>
+            ) : (
+              <>
+                <h1 className={cls}>{inner}</h1>
+                {subtitle && <p className="banner-sub">{subtitle}</p>}
+              </>
+            );
+          })()}
           {meta && <div className="banner-meta">{meta}</div>}
         </div>
         {info && (
