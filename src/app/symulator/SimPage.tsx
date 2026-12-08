@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { loadActiveId, loadPrograms, newId, saveActiveId, savePrograms, type StoredProgram } from "./programs";
-import PageBanner from "@/components/ui/PageBanner";
 import Link from "next/link";
 import Simulator, { type Dialect, type SimMode } from "@/components/simulator/Simulator";
 import { PROGRAMS, programBySlug } from "@/content/programy";
@@ -213,14 +212,6 @@ export default function SimPage() {
 
   return (
     <div className="grid gap-4 sim-page">
-      <PageBanner src="/img/banner-simulator.jpg" kicker="Narzędzie" title="Symulator"
-        subtitle="Wpisz program i sprawdź tor narzędzia w 2D i 3D."
-        info={<ul>
-          <li>Po wpisaniu litery adresu (G, M, X…) pojawiają się podpowiedzi.</li>
-          <li>Każda linia programu ma opis po polsku.</li>
-          <li>Walidator zaznacza błędy na czerwono, ostrzeżenia na żółto.</li>
-          <li>W toczeniu X oznacza średnicę, jak w Fanuc.</li>
-        </ul>} priority />
       {/* Komputer: jeden pasek nad stanowiskiem (V5). Program, maszyna i sterownik — tutaj; widok, warstwy, nauka,
           układ i „Plik” wstawia Symulator w #sim-bar-view (createPortal), żeby obsługiwały jego stan. */}
       <div className="sim-bar" ref={barRef}>

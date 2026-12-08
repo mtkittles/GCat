@@ -6,7 +6,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return readyLessons("toczenie").map((l) => ({ slug: l.slug! })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, l = lessonDoc("toczenie", slug);
-  return l ? meta({ tytul: tytul(`${l.id} ${l.title}`, "GCat"), opis: l.doc?.goal, sciezka: lessonHref("toczenie", slug) }) : { title: "Lekcja — GCat" };
+  return l ? meta({ tytul: tytul(`${l.id} ${l.title}`, "GCat"), opis: l.doc?.seoOpis ?? l.doc?.goal, sciezka: lessonHref("toczenie", slug) }) : { title: "Lekcja — GCat" };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   return <LessonView track="toczenie" slug={(await params).slug} />;

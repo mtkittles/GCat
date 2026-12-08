@@ -1,6 +1,6 @@
 # SEO-01 — audyt odczytowy (8 grudnia 2026)
 
-Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy oddzielone od usprawnień, projekt pierwszej paczki. Audyt bez zmian w kodzie. Zakres paczki wybrał Łukasz 2026-12-08 → PR #247.
+Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy oddzielone od usprawnień, projekt pierwszej paczki. Audyt bez zmian w kodzie. Zakres paczki wybrał Łukasz 2026-12-08 → PR #247; paczka 2 (B2, B4, U1, poprawka B3) → `feat/seo-02`.
 
 ## 1. Jak sprawdzono
 
@@ -8,7 +8,7 @@ Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy odd
 |---|---|---|
 | Kod SEO | `src/lib/seo.ts`, `site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`, `next.config.ts` (przekierowania), `lib/jsonld.ts`, strony z listy 4.1 raportu | — |
 | Wszystkie strony | build produkcyjny (main + PR #246), `next start`, przejście **266 adresów**: wszystkie z sitemap + każdy adres znaleziony w linkach `<a href>`. HTML bez JavaScriptu, czyli pierwszy odczyt robota | adres kanoniczny lokalnie to localhost (porównywana ścieżka) |
-| Produkcja | `gcat.pl/robots.txt`, `gcat.pl/sitemap.xml`, przekierowania `www.gcat.pl` i `gcat-alpha.vercel.app` (WebFetch) | powłoka nie ma dostępu do gcat.pl; brak surowych nagłówków HTTP |
+| Produkcja | `gcat.pl/robots.txt`, `gcat.pl/sitemap.xml`, przekierowania `www.gcat.pl` i `gcat-alpha.vercel.app` (WebFetch), panel Vercel (Łukasz) | powłoka nie ma dostępu do gcat.pl; brak surowych nagłówków HTTP — WebFetch nie podaje wiarygodnie kodu przekierowania |
 | Wydajność | PageSpeed strony głównej (PDF od Łukasza), `docs/seo-pomiar-startowy.md` | tylko strona główna, tylko dane laboratoryjne |
 | Search Console, Bing | **nie sprawdzono** (brak dostępu) | dane do pozyskania od Łukasza (pkt 8) |
 
@@ -31,16 +31,16 @@ Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy odd
 | # | Problem | Gdzie | Skutek |
 |---|---|---|---|
 | B1 | **H1 kart kodów ma tekst podwójny:** animowany kod `aria-hidden` + ten sam kod `sr-only` → tekst nagłówka „G00G00”. H1 nie zawiera też nazwy funkcji („Ruch szybki” jest w `<p>` pod spodem) | 55 kart `/kody/*`; `src/components/ui/PageBanner.tsx` (`Decode`) | robot czyta nagłówek „G00G00”, bez słów kluczowych |
-| B2 | **Dwa H1 na symulatorze:** `sr-only` „Symulator G-kodu 2D/3D” i widoczny „Symulator” | `/symulator` | niejednoznaczny nagłówek |
-| B3 | **`gcat-alpha.vercel.app` → `gcat.pl` daje 302** (tymczasowe), nie 308 | ustawienie domeny w Vercel | przy 302 Google może trzymać stary adres w indeksie |
-| B4 | **Powtórzone opisy** w lekcjach P.1–P.3 obu ścieżek (frezowanie i toczenie): ten sam opis, treść w ok. 75% wspólna | `/nauka/frezowanie/p-1…3`, `/nauka/toczenie/p-1…3` | prawie duplikaty; Google wybierze jedną wersję |
+| B2 | **Dwa H1 na symulatorze:** `sr-only` „Symulator G-kodu 2D/3D” i widoczny „Symulator” | `/symulator` | **naprawione w `feat/seo-02`**: baner „Symulator” był ukryty CSS-em na każdej szerokości (drugi H1 + wczytywane zdjęcie) — usunięty; zostaje jeden H1 „Symulator G-kodu 2D/3D” (`sr-only`) |
+| B3 | ~~`gcat-alpha.vercel.app` → `gcat.pl` daje 302~~ — **błędny odczyt WebFetch**. Panel Vercel (Settings → Domains) pokazuje 308 (stałe), tak jak `www.gcat.pl` | ustawienie domeny w Vercel | **brak błędu**; źródłem prawdy dla przekierowań jest panel Vercel |
+| B4 | **Powtórzone opisy** w lekcjach P.1–P.3 obu ścieżek (frezowanie i toczenie): ten sam opis, treść w ok. 75% wspólna | `/nauka/frezowanie/p-1…3`, `/nauka/toczenie/p-1…3` | **naprawione w `feat/seo-02`**: osobne opisy frezarka/tokarka (`seoOpis` w `LessonDoc`, `podstawy.ts`); treść lekcji bez zmian |
 | B5 | Tytuły stron tagów „Mocowanie”, „Materiały” takie same jak tytuły działów | PR #246 | **naprawione w #246** (tytuł „…: artykuły”, opis z definicji i tytułów artykułów) |
 
 ## 4. Usprawnienia (nie błędy)
 
 | # | Co | Zakres |
 |---|---|---|
-| U1 | Krótkie opisy (< 70 znaków) kart kodów, m.in. G00 („Przemieszczenie z maksymalną prędkością, bez skrawania.”) i G43–G49 | 16 kart: g00, g01, g02, g20-g21, g28, g43-g49, g54-g59, g68-g69, g76, g81-g83, g90-g91, g94-g95, m03-m05, m08-m09, m30, m98-m99 |
+| U1 | Krótkie opisy (< 70 znaków) kart kodów, m.in. G00 („Przemieszczenie z maksymalną prędkością, bez skrawania.”) i G43–G49 | 16 kart: g00, g01, g02, g20-g21, g28, g43-g49, g54-g59, g68-g69, g76, g81-g83, g90-g91, g94-g95, m03-m05, m08-m09, m30, m98-m99 — **zrobione**: g00 i g43-g49 w #247, pozostałe 14 (`seoDescription`, 129–146 zn.) w `feat/seo-02` |
 | U2 | Tytuły dłuższe niż 60 znaków | 12 stron (7 kart, 2 programy, 1 artykuł, 2 wpisy Labs) |
 | U3 | Tytuły kluczowych stron (propozycje w pkt 5) | `/`, `/kody`, `/symulator`, `/kalkulator`, `/kody/g00`, `/kody/g43-g49` |
 | U4 | `lastmod` w sitemap tylko w 2 wpisach Labs | Technologia ma `dodano`, kody i lekcje — brak daty zmiany (SEO-14) |
@@ -95,7 +95,7 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 
 ## 8. Do zrobienia przez Łukasza (nie da się sprawdzić z sesji)
 
-1. **Vercel → projekt gcat → Settings → Domains → `gcat-alpha.vercel.app` → Edit → Redirect to `gcat.pl`, kod 308** (dziś WebFetch widzi 302). <https://vercel.com/mtkittles-projects/gcat/settings/domains>
+1. ~~Vercel: `gcat-alpha.vercel.app` → 308~~ — sprawdzone przez Łukasza 2026-12-08: w panelu już jest 308, nic do zmiany.
 2. **Search Console** (<https://search.google.com/search-console>): Indeksowanie → Strony (eksport), Indeksowanie → Mapy witryn (czy 228 adresów przetworzonych), Skuteczność → 28 dni (eksport CSV: zapytania i strony).
 3. **Bing Webmaster Tools** (<https://www.bing.com/webmasters/>): „Importuj z Google Search Console” → wybrać gcat.pl → potwierdzić mapę witryny.
 
@@ -103,12 +103,12 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 
 | ID | Stan | Następny krok |
 |---|---|---|
-| SEO-01 | audyt gotowy | paczka w **PR #247** (tytuły 4 stron, pola SEO kart, H1 kart B1, `/kody/g0` → `g00`); B2 i B4 później |
+| SEO-01 | zrobione | #247 (tytuły 4 stron, pola SEO kart, H1 kart B1, `/kody/g0` → `g00`); paczka 2 `feat/seo-02` (B2, B4, U1, B3 = brak błędu) |
 | SEO-02 | sitemap i robots poprawne | `lastmod` (SEO-14) |
 | SEO-03 | brak danych | eksporty od Łukasza (pkt 8.2) |
 | SEO-04 | nie zaczęte | Łukasz: import z GSC (pkt 8.3) |
 | SEO-05 | 6 stron w pkt 6 | PR #247 |
-| SEO-06 | pola `seoTitle`, `seoDescription` w kartach | PR #247; pozostałe 14 kart z krótkim opisem (U1) — paczka treści |
+| SEO-06 | pola `seoTitle`, `seoDescription` w kartach; 16 kart z krótkim opisem uzupełnione | U2: tytuły > 60 znaków (12 stron) |
 | SEO-07 | linki bez błędów, brak sierot | — |
 | SEO-08 | pomiar startowy strony głównej | pomiar kart, symulatora, kalkulatora; dane treści w JS |
 | SEO-09 | — | po SEO-01, osobna paczka produktu |

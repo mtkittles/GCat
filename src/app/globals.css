@@ -1891,7 +1891,6 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 .lay-pop input { accent-color: var(--accent); width: 16px; height: 16px; }
 
 @media (min-width: 768px) {
-  .sim-page > .banner, .sim-page > .banner-wrap { display: none; }
   .sim-page > .sim-pick { display: none; }
   .sim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding: .5rem .7rem; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--card); }
   .sim-bar-prog { flex: 1 1 15rem; max-width: 26rem; min-width: 0; }
@@ -1950,7 +1949,6 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .lbl-long { display: none; }
   .lbl-short { display: inline; }
   .sim-page { gap: .6rem; }
-  .sim-page > .banner-wrap, .sim-page > .banner { display: none; }
   /* wybór programu w jednym wierszu */
   .sim-page > .sim-pick { flex-wrap: nowrap; padding: .4rem .5rem; gap: .5rem; border-radius: var(--radius-lg); }
   .sim-pick .sim-pick-sel > span, .sim-pick .sim-pick-meta { display: none; }

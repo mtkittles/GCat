@@ -5,7 +5,8 @@ export const metadata = meta({
   opis: "Testuj programy CNC w przeglądarce: tor narzędzia 2D/3D dla frezowania i toczenia, ubytek materiału i błędy G-kodu wskazane przez walidator.",
   sciezka: "/symulator",
 });
-/* Nagłówek strony dla czytników ekranu — widok symulatora nie ma tytułu na ekranie (pasek nad treścią pokazuje dział). */
+/* Jedyny H1 strony (B2 w SEO-01): widok symulatora nie ma tytułu na ekranie — pasek nad treścią pokazuje dział.
+   Dawny baner „Symulator” był ukryty CSS-em na każdej szerokości (drugi H1 w HTML + wczytywane zdjęcie), usunięty. */
 export default function Page() {
   return (
     <>
