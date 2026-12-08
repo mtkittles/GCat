@@ -1,0 +1,22 @@
+term: Powłoka CVD i PVD
+anchor: powłoka-cvd-i-pvd
+order: 920
+aliases:
+  - CVD
+  - PVD
+  - powłoka
+def: >-
+  Cienka twarda warstwa na ostrzu z węglika. CVD nanosi się w wyższej
+  temperaturze (700–1050 °C według Sandvik Coromant): grubsza, odporna na
+  ścieranie i ciepło. PVD powstaje w niższej (400–600 °C): cieńsza, zostawia
+  ostrzejszą krawędź.
+formulas: []
+see: []
+diagram: ''
+sources:
+  - id: sandvik-materialy
+    where: CVD — reakcje chemiczne w 700–1050 °C; PVD — 400–600 °C
+  - id: mmc-powloki
+    where: >-
+      powłoki grubości kilku µm, twardość 2000–3000 HV; CVD 900–1100 °C,
+      wielowarstwowe

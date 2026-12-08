@@ -8,7 +8,8 @@
      do przewodnika po materiałach i tylko z dozwolonymi wartościami,
    • nazwa gatunku z przewodnika po materiałach (GC…, IC…, CB…) w innym artykule — tabele doboru są tylko w przewodniku.
   Raport (bez błędu): sekcje szablonu, których brakuje, artykuły bez rysunku, szkice do weryfikacji, artykuły Pro,
-  źródła z rejestru bez wydania lub adresu, liczba wartości liczbowych do sprawdzenia ze źródłem.
+  źródła z rejestru bez wydania lub adresu, liczba wartości liczbowych do sprawdzenia ze źródłem,
+  symbole (Vc, fz, kc, hm…) w tekście bez dymka [[hasło|symbol]] w artykule, mniej niż 2 tagi.
 */
 import { readFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
@@ -30,6 +31,18 @@ const SEKCJE: Record<string, string[]> = {
 const LABS_SEKCJE = ["problem", "analiza", "wniosek"];
 /** Liczba z jednostką technologiczną — każda wymaga źródła (CLAUDE.md, zasada 1). */
 const LICZBA = /\d+(?:[,.]\d+)?\s?(?:mm|m\/min|obr\/min|mm\/min|mm\/obr|µm|°|HV|HRC|%|kW|Nm|N\/mm²)(?![\p{L}])/gu;
+
+/** Symbole z hasłem w słowniku: przy pierwszym wystąpieniu w tekście dymek [[hasło|symbol]] (audyt 2026-12-08). */
+const SYMBOLE: [string, string, string][] = ([
+  ["[Vv]c", "vc-prędkość-skrawania", "Vc"], ["fz", "fz-posuw-na-ostrze"], ["fn", "posuw-na-obrót"], ["vf", "posuw-minutowy"],
+  ["ap", "ap-głębokość-skrawania"], ["ae", "ae-szerokość-skrawania"], ["[kK]c1?", "kc-właściwy-opór-skrawania", "kc"], ["Pc", "pc-moc-skrawania"],
+  ["Mc", "mc-moment-skrawania"], ["Tc", "tc-czas-skrawania"], ["De", "de-średnica-efektywna"], ["hex|hm", "pocienianie-wióra", "hex/hm"],
+  ["rε", "promień-naroża-płytki"], ["κr?", "kąt-przystawienia", "κr"], ["VB", "vb-zużycie-przyłożenia"], ["R[atz]", "rz-chropowatość", "Ra/Rz"],
+  ["HSS", "hss-stal-szybkotnąca"], ["γ", "kąt-natarcia"], ["CVD|PVD", "powłoka-cvd-i-pvd", "CVD/PVD"],
+] as string[][]).map(([s, h, l]) => [`(?<![\\p{L}\\d_])(?:${s})(?![\\p{L}\\d_])`, h, l ?? s]);
+/** Tekst do szukania symboli: bez programów, wzorów, komponentów, nagłówków, odnośników i samych dymków. */
+const tekst = (body: string) => body.replace(/```[\s\S]*?```/g, "").replace(/<[A-Z][^>]*\/>/g, "").replace(/^#.*$/gm, "")
+  .replace(/\[\[[^\]]*\]\]/g, "").replace(/\]\([^)]*\)/g, "]").replace(/`[^`]*`/g, "");
 
 const lessons = (["frezowanie", "toczenie"] as Track[]).flatMap((t) => flat(t).filter((l) => l.doc && l.slug).map((l) => ({ id: l.id, href: lessonHref(t, l.slug!) })));
 
@@ -94,6 +107,12 @@ async function main() {
     const brak = (tech ? SEKCJE[tech.data.typ] ?? [] : LABS_SEKCJE).filter((s) => !ids.has(s));
     if (brak.length) notes.push(`${key}: brak sekcji szablonu — ${brak.join(", ")}`);
     if (tech?.data.typ === "porownanie" && !/<Table[^>]*\ssort="true"/.test(body)) notes.push(`${key}: porównanie bez tabeli sortowanej (<Table sort="true">)`);
+    if (tech) {
+      const txt = tekst(body);
+      const bez = SYMBOLE.filter(([re, h]) => new RegExp(re, "u").test(txt) && !body.includes(`[[${h}`)).map(([, , l]) => l);
+      if (bez.length) notes.push(`${key}: symbole bez dymka [[hasło|symbol]] — ${bez.join(", ")}`);
+      if (tech.data.tagi.length < 2) notes.push(`${key}: ${tech.data.tagi.length ? "jeden tag" : "brak tagów"} (pole tagi, 2–6 z technologia/tagi.yaml)`);
+    }
     if (tech && tech.data.typ !== "porownanie" && !a.thumb) notes.push(`${key}: brak rysunku (miniatura na liście = ikona działu)`);
     for (const s of a.data.sources) { const r = sources[s.id]; if (r && !r.edition && !r.url) notes.push(`${key}: źródło „${s.id}” w rejestrze bez wydania i adresu`); }
     return liczby;

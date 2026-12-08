@@ -1,10 +1,10 @@
 /* Technologia z content/technologia/ — przez content/.generated/technologia.json (npm run tresci). */
 import data from "../../content/.generated/technologia.json";
 import lekcjeData from "../../content/.generated/lekcje.json";
-import type { Dzial } from "@/lib/mdx/schema";
+import type { Dzial, Tag } from "@/lib/mdx/schema";
 import { pl } from "@/lib/plural";
 
-export type { Dzial };
+export type { Dzial, Tag };
 export type ArtTyp = "narzedzie" | "temat" | "porownanie";
 export type Obrobka = "frezowanie" | "toczenie" | "wiercenie";
 
@@ -13,6 +13,8 @@ export interface TechArt {
   key: string;
   title: string; slug: string; dzial: string; typ: ArtTyp; order: number; short: string;
   obrobka: Obrobka[]; poziom: 1 | 2 | 3; normy: string[];
+  /** tagi z content/technologia/tagi.yaml */
+  tagi: string[];
   stan: "szkic" | "sprawdzony"; plan: "free" | "pro"; dodano: string;
   sources: { id: string; where: string; loc?: string; url?: string }[];
   powiazane: { kody: string[]; lekcje: string[]; hasla: string[]; artykuly: string[]; kalkulator: boolean };
@@ -24,8 +26,15 @@ export interface TechArt {
 
 export interface LekcjaRef { id: string; title: string; href: string; track: "frezowanie" | "toczenie" }
 
-const d = data as unknown as { dzialy: Dzial[]; artykuly: TechArt[] };
+const d = data as unknown as { dzialy: Dzial[]; tagi: Tag[]; artykuly: TechArt[] };
 export const dzialy = d.dzialy;
+/** słownik tagów (kolejność z tagi.yaml) */
+export const tagi = d.tagi;
+export const tagBySlug = (s: string) => tagi.find((t) => t.slug === s);
+/** artykuły z danym tagiem (bez Pro), w kolejności działów */
+export const artsByTag = (s: string) => publicArts.filter((a) => a.tagi.includes(s))
+  .sort((x, y) => (dzialy.findIndex((q) => q.slug === x.dzial) - dzialy.findIndex((q) => q.slug === y.dzial)) || x.order - y.order);
+export const tagHref = (s: string) => `/technologia/tag/${s}`;
 /** wszystkie artykuły (także Pro — filtruj przez `visible`) */
 export const artykuly = d.artykuly;
 export const lekcje = lekcjeData as LekcjaRef[];

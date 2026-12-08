@@ -1,9 +1,8 @@
 "use client";
 import { sources as SOURCES } from "@/content/nauka/sources";
-import { glossary } from "@/lib/content";
 import { gcodes } from "@/lib/gcodes";
 import { ARTYKUL_TYPY, OBROBKI } from "@/lib/mdx/schema";
-import { artykuly, lekcje, OBROBKA_LABEL, TYP_LABEL } from "@/lib/technologia";
+import { lekcje, OBROBKA_LABEL, tagi as TAGI, TYP_LABEL } from "@/lib/technologia";
 import { Group, ListEdit, Seg, Text, type Src } from "./Panel";
 
 /* Panel „Artykuł”: pola frontmattera artykułu Technologii (schemat: artykulSchema w src/lib/mdx/schema.ts). */
@@ -33,7 +32,7 @@ export default function ArtykulPanel({ data, onChange }: { data: Data; onChange:
   const toggleO = (o: string) => set("obrobka", obrobka.includes(o) ? obrobka.filter((x) => x !== o) : OBROBKI.filter((x) => x === o || obrobka.includes(x)));
   const pow = { kody: [], lekcje: [], hasla: [], artykuly: [], kalkulator: false, ...((data.powiazane ?? {}) as Partial<Pow>) } as Pow;
   const setPow = (k: keyof Pow, v: unknown) => set("powiazane", { ...pow, [k]: v });
-  const self = `${s("dzial")}/${s("slug")}`;
+  const tagi = (data.tagi ?? []) as string[];
   return (
     <>
       <Group title="Nagłówek" id="f-head">
@@ -73,11 +72,10 @@ export default function ArtykulPanel({ data, onChange }: { data: Data; onChange:
             </div>
           )} />
       </Group>
-      <Group title="Powiązane" id="f-powiazane">
+      <Group title="Tagi i powiązania" id="f-powiazane">
+        <Picker label="Tagi (2–6, #…)" value={tagi} onChange={(v) => set("tagi", v.slice(0, 6))} options={TAGI.map((t) => [t.slug, `#${t.nazwa}`])} />
         <Picker label="Karty kodów" value={pow.kody} onChange={(v) => setPow("kody", v)} options={gcodes.map((g) => [g.slug, `${g.code} — ${g.name}`])} />
         <Picker label="Lekcje" value={pow.lekcje} onChange={(v) => setPow("lekcje", v)} options={lekcje.map((l) => [l.id, `${l.id} ${l.title}`])} />
-        <Picker label="Hasła słownika" value={pow.hasla} onChange={(v) => setPow("hasla", v)} options={[...glossary].sort((a, b) => a.term.localeCompare(b.term, "pl")).map((g) => [g.anchor, g.term])} />
-        <Picker label="Artykuły" value={pow.artykuly} onChange={(v) => setPow("artykuly", v)} options={artykuly.filter((a) => a.key !== self).map((a) => [a.key, a.title])} />
         <div className="rys-checks"><label><input type="checkbox" checked={pow.kalkulator} onChange={(e) => setPow("kalkulator", e.target.checked)} />odnośnik do kalkulatora parametrów skrawania</label></div>
       </Group>
     </>

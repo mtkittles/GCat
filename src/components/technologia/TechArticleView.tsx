@@ -10,22 +10,19 @@ import PageBanner from "@/components/ui/PageBanner";
 import type { EditSlot } from "@/components/karta/CardView";
 import { glossary } from "@/lib/content";
 import { bySlug, levelName } from "@/lib/gcodes";
-import { artByKey, artHref, lekcjaById, OBROBKA_LABEL, TYP_LABEL, type Dzial, type TechArt } from "@/lib/technologia";
+import { artByKey, artHref, lekcjaById, OBROBKA_LABEL, tagBySlug, tagHref, TYP_LABEL, type Dzial, type Tag, type TechArt } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 
 /*
   Widok artykułu Technologii — wspólny dla strony /technologia/<dział>/<slug> (render przy buildzie)
   i edytora treści (/edytor/technologia/…): edytor podaje treść jako żywy edytor, a `edit` owija pola frontmattera.
-  Układ jak karta kodu (CardView): spis z lewej, treść, Powiązane, Źródła, ‹ › w dziale, skrót z prawej.
+  Układ jak karta kodu (CardView): spis z lewej, treść, Źródła, ‹ › w dziale, skrót z prawej.
+  Tagi (#vc…) i kody G/M jako rząd chipów pod opisem — zamiast listy „Powiązane” (audyt 2026-12-08).
 */
 
 export interface TechNav { prev?: TechArt; next?: TechArt }
 
-function H({ id, children }: { id: string; children: ReactNode }) {
-  return <h2 id={id} className="card-h">{children}</h2>;
-}
-
-/** Powiązania z rozwiązanymi tytułami (nieznane klucze pomija — build i tak je zgłasza). */
+/** Powiązania z rozwiązanymi tytułami (nieznane klucze pomija — build i tak je zgłasza). Artykuł Technologii pokazuje tylko kody, lekcje i kalkulator — hasła i artykuły zastąpiły tagi; Labs korzysta ze wszystkich. */
 export function relatedOf(a: Pick<TechArt, "powiazane">) {
   const p = a.powiazane;
   return {
@@ -45,11 +42,9 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
   gate?: (content: ReactNode) => ReactNode;
 }) {
   const rel = relatedOf(a);
-  const relItems = [...rel.kody, ...rel.lekcje, ...rel.hasla, ...rel.artykuly];
-  const hasRel = relItems.length > 0 || rel.kalkulator;
+  const tags = a.tagi.map(tagBySlug).filter((t): t is Tag => !!t);
   const toc = [
     ...a.headings.map((h) => ({ id: h.id, label: h.label })),
-    ...(hasRel ? [{ id: "powiazane", label: "Powiązane" }] : []),
     { id: "zrodla", label: "Źródła" },
   ];
 
@@ -68,19 +63,14 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
           </>} />
       ))}
       {edit("short", <p className="lead max-w-prose">{a.short}</p>)}
-    </>
-  );
-
-  const related = hasRel && (
-    <section className="grid gap-3">
-      <H id="powiazane">Powiązane</H>
-      {edit("powiazane", (
-        <div className="rel-list">
-          {relItems.map((r) => <Link key={r.href} href={r.href} className="rel"><code>{r.tag}</code><span>{r.label}</span></Link>)}
-          {rel.kalkulator && <Link href="/kalkulator" className="rel"><code>kalkulator</code><span>Parametry skrawania — obroty, posuw, wydajność</span></Link>}
-        </div>
+      {(tags.length > 0 || rel.kody.length > 0 || rel.kalkulator) && edit("powiazane", (
+        <nav className="tech-tags" aria-label="Tagi i kody">
+          {tags.map((t) => <Link key={t.slug} href={tagHref(t.slug)} className="tech-tag">#{t.nazwa}</Link>)}
+          {rel.kody.map((r) => <Link key={r.href} href={r.href} className="tech-tag tech-tag-kod" title={r.label}>{r.tag}</Link>)}
+          {rel.kalkulator && <Link href="/kalkulator" className="tech-tag tech-tag-kod">kalkulator</Link>}
+        </nav>
       ))}
-    </section>
+    </>
   );
 
   const sourcesSec = edit("sources", a.sources.length ? <SourceList items={a.sources} /> : (
@@ -107,7 +97,6 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
       <article className="grid gap-6 min-w-0 code-card">
         {head}
         {gate ? gate(content) : content}
-        {related}
         {sourcesSec}
         {footerNav}
       </article>

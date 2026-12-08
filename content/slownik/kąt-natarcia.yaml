@@ -1,0 +1,27 @@
+term: Kąt natarcia
+anchor: kąt-natarcia
+order: 930
+aliases:
+  - γ
+  - gamma
+  - natarcie
+def: >-
+  Kąt γ między powierzchnią natarcia, po której spływa wiór, a płaszczyzną
+  prostopadłą do kierunku skrawania. Większy kąt natarcia daje ostrzejsze
+  skrawanie i mniejszy opór, ale słabszą krawędź; mniejszy stosuje się do
+  materiałów twardych.
+formulas:
+  - expr: α + β + γ = 90°
+    where:
+      - α — kąt przyłożenia
+      - β — kąt ostrza (klina)
+      - γ — kąt natarcia
+see: []
+diagram: ''
+sources:
+  - id: iso3002-1
+    where: kąty γo, αo, βo w płaszczyźnie ortogonalnej; αo + βo + γo = 90°
+  - id: mmc-geometria-toczenie
+    where: >-
+      większy kąt natarcia: ostrzejsze skrawanie, mniejszy opór, słabsza
+      krawędź; mniejszy do twardych materiałów

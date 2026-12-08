@@ -5,7 +5,7 @@ import { gcodes } from "@/lib/gcodes";
 import { exercises } from "@/lib/content";
 import { lessonHref, readyLessons } from "@/lib/course";
 import { PROGRAMS } from "@/content/programy";
-import { artHref, dzialy, publicArts } from "@/lib/technologia";
+import { artHref, artsByTag, dzialy, publicArts, tagHref, tagi } from "@/lib/technologia";
 import { wpisHref, wpisy } from "@/lib/labs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROGRAMS.map((p) => u(`/programy/${p.slug}`, 0.6)),
     ...dzialy.map((d) => u(`/technologia/${d.slug}`, 0.6)),
     ...publicArts.map((a) => u(artHref(a), 0.7)),
+    ...tagi.filter((t) => artsByTag(t.slug).length > 1).map((t) => u(tagHref(t.slug), 0.4)),
     ...wpisy.map((w) => ({ ...u(wpisHref(w), 0.7), lastModified: w.data })),
   ];
 }

@@ -1,0 +1,19 @@
+term: Kąt przyłożenia
+anchor: kąt-przyłożenia
+order: 935
+aliases:
+  - α
+  - alfa
+  - przyłożenie
+def: >-
+  Kąt α między powierzchnią przyłożenia ostrza a powierzchnią obrobioną. Chroni
+  przed tarciem ostrza o materiał. W oznaczeniu płytki ISO druga litera podaje
+  ten kąt: N to 0°, czyli płytka negatywowa.
+formulas: []
+see: []
+diagram: ''
+sources:
+  - id: iso3002-1
+    where: kąt przyłożenia αo w płaszczyźnie ortogonalnej
+  - id: mmc-geometria-toczenie
+    where: kąt przyłożenia zapobiega tarciu powierzchni przyłożenia o przedmiot

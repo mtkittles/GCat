@@ -1,0 +1,21 @@
+term: HSS — stal szybkotnąca
+anchor: hss-stal-szybkotnąca
+order: 910
+aliases:
+  - HSS
+  - stal szybkotnąca
+def: >-
+  Stal narzędziowa na wiertła, gwintowniki i frezy monolityczne. Jest tania i
+  ciągliwa, dobrze znosi uderzenia, ale ma niższą twardość niż węglik spiekany
+  (ok. 200–1200 HV), więc pracuje przy mniejszych prędkościach skrawania i nie
+  nadaje się do materiałów hartowanych.
+formulas: []
+see: []
+diagram: ''
+sources:
+  - id: mmc-bezpieczenstwo
+    where: 'zakres twardości HSS: 200–1200 HV'
+  - id: mmc-frezowanie
+    where: >-
+      frezy monolityczne HSS — tanie i ciągliwe, nie do materiałów hartowanych;
+      z węglika — wyższe parametry i materiały hartowane

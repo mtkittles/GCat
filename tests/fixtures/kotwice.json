@@ -331,6 +331,14 @@
   "tc-czas-skrawania",
   "q-wydajność-skrawania",
   "pc-moc-skrawania",
-  "wysięg-narzędzia"
+  "wysięg-narzędzia",
+  "hss-stal-szybkotnąca",
+  "węglik-spiekany",
+  "powłoka-cvd-i-pvd",
+  "vb-zużycie-przyłożenia",
+  "kąt-natarcia",
+  "kąt-przyłożenia",
+  "mc-moment-skrawania",
+  "de-średnica-efektywna"
  ]
 }

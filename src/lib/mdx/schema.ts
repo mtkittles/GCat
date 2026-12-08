@@ -114,6 +114,20 @@ export const dzialSchema = z.strictObject({
 export const dzialySchema = z.array(dzialSchema).min(1);
 export type Dzial = z.infer<typeof dzialSchema>;
 
+/** Tagi Technologii: content/technologia/tagi.yaml — zamknięta lista; tag = strona /technologia/tag/<slug>
+    (opis z hasła słownika, jeśli `haslo` niepuste, inaczej `opis`; lista artykułów z tym tagiem). */
+export const tagSchema = z.strictObject({
+  slug,
+  /** napis na chipie bez „#”, np. „vc”, „wiór” */
+  nazwa: text,
+  /** kotwica hasła słownika z definicją; "" = brak hasła, wtedy `opis` */
+  haslo: z.string().default(""),
+  /** jedno zdanie, gdy nie ma hasła (i opis strony tagu) */
+  opis: text,
+});
+export const tagiSchema = z.array(tagSchema).min(1);
+export type Tag = z.infer<typeof tagSchema>;
+
 /** Szablon artykułu (wybór przy „Nowy artykuł”). */
 export const ARTYKUL_TYPY = ["narzedzie", "temat", "porownanie"] as const;
 export const OBROBKI = ["frezowanie", "toczenie", "wiercenie"] as const;
@@ -149,6 +163,8 @@ export const artykulSchema = z.strictObject({
   obrobka: z.array(z.enum(OBROBKI)).min(1),
   poziom: level123,
   normy: z.array(text).default([]),
+  /** tagi z content/technologia/tagi.yaml (2–6) — zamiast list „Powiązane” */
+  tagi: z.array(slug).max(6, "tagi: najwyżej 6").default([]),
   /** szkic = treść czeka na weryfikację merytoryczną (plakietka na stronie, lista w audit:technologia) */
   stan: z.enum(["szkic", "sprawdzony"]).default("szkic"),
   /** pro = widoczne tylko dla planu Pro i konta redakcji */
