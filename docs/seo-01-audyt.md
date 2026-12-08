@@ -1,6 +1,6 @@
 # SEO-01 — audyt odczytowy (8 grudnia 2026)
 
-Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy oddzielone od usprawnień, projekt pierwszej paczki. **Bez zmian w kodzie** — paczka czeka na akceptację Łukasza.
+Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy oddzielone od usprawnień, projekt pierwszej paczki. Audyt bez zmian w kodzie. Zakres paczki wybrał Łukasz 2026-12-08 → PR #247.
 
 ## 1. Jak sprawdzono
 
@@ -103,12 +103,12 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 
 | ID | Stan | Następny krok |
 |---|---|---|
-| SEO-01 | audyt gotowy | paczka z pkt 7 po akceptacji |
+| SEO-01 | audyt gotowy | paczka w **PR #247** (tytuły 4 stron, pola SEO kart, H1 kart B1, `/kody/g0` → `g00`); B2 i B4 później |
 | SEO-02 | sitemap i robots poprawne | `lastmod` (SEO-14) |
 | SEO-03 | brak danych | eksporty od Łukasza (pkt 8.2) |
 | SEO-04 | nie zaczęte | Łukasz: import z GSC (pkt 8.3) |
-| SEO-05 | 6 stron w pkt 6 | w paczce SEO-01 |
-| SEO-06 | projekt w pkt 7 | w paczce SEO-01 (pola `seo`) |
+| SEO-05 | 6 stron w pkt 6 | PR #247 |
+| SEO-06 | pola `seoTitle`, `seoDescription` w kartach | PR #247; pozostałe 14 kart z krótkim opisem (U1) — paczka treści |
 | SEO-07 | linki bez błędów, brak sierot | — |
 | SEO-08 | pomiar startowy strony głównej | pomiar kart, symulatora, kalkulatora; dane treści w JS |
 | SEO-09 | — | po SEO-01, osobna paczka produktu |
