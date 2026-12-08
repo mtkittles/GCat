@@ -117,3 +117,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .dek-odczyt { font-size: var(--fs-text); color: var(--ink); }
 .dek-odczyt b { font-family: var(--font-mono); }
 .dek-help { font-size: var(--fs-small); color: var(--ink-2); }
+
+/* „Więcej w Technologii” na kartach kodów i w lekcjach (WiecejTech) */
+.rel-tech .rel small { font: 600 var(--fs-aux, .75rem)/1.2 var(--font-sora, inherit); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
+.rel-tech .rel span { color: var(--ink); }

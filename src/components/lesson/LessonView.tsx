@@ -10,6 +10,8 @@ import { flat, lessonDoc, lessonHref, orderOf, tracks, type Track } from "@/lib/
 import Buildup, { type ShownLine } from "./Buildup";
 import PartState from "./PartState";
 import SourceList from "./SourceList";
+import WiecejTech from "@/components/technologia/WiecejTech";
+import { techForLekcja } from "@/lib/technologia";
 import JogDemo from "./JogDemo";
 import OffsetJog from "./OffsetJog";
 import StateExplorer from "./StateExplorer";
@@ -66,6 +68,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
   const quizFigs: Record<string, ReactNode> = {};
   doc.quiz.forEach((q) => { if (q.kind === "choice" && q.fig && diagrams[q.fig]) quizFigs[q.fig] = diagrams[q.fig](); });
 
+  const tech = techForLekcja(doc.id);
   const toc = [
     { id: "cel", label: "Cel lekcji" },
     { id: "teoria", label: "Teoria" },
@@ -76,6 +79,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
     { id: "test", label: "Test" },
     ...(hasProgram ? [{ id: "program", label: doc.programArchive ? "Wcześniejszy projekt" : "Program detalu" }] : []),
     { id: "podsumowanie", label: "Podsumowanie" },
+    ...(tech.length ? [{ id: "technologia", label: "Więcej w Technologii" }] : []),
   ];
   let n = 0;
   const modLessons = plan.module.lessons.map((l) => ({ id: l.id, title: l.title, href: l.doc ? lessonHref(track, l.slug!) : null }));
@@ -207,6 +211,8 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
       <Sec id="podsumowanie" n={++n} title="Podsumowanie">
         <ul className="ls-sum">{doc.summary.map((s) => <li key={s}>{rich(s)}</li>)}</ul>
       </Sec>
+
+      <WiecejTech items={tech} heading={(id, label) => <h2 id={id} className="ls-h"><span>{label}</span></h2>} />
 
       <SourceList items={doc.sources} />
 
