@@ -82,10 +82,10 @@ function list(l: List, src: string): JSONContent {
   return l.ordered ? { type: "orderedList", attrs: { start: l.start ?? 1 }, content: items } : { type: "bulletList", content: items };
 }
 
-function table(t: Table, src: string, caption = "", sort = ""): JSONContent {
+function table(t: Table, src: string, caption = "", sort = "", uklad = ""): JSONContent {
   return {
     type: "table",
-    attrs: { caption, sort, align: t.align ?? null },
+    attrs: { caption, sort, uklad, align: t.align ?? null },
     content: t.children.map((r: TableRow, i) => ({
       type: "tableRow",
       content: r.children.map((c: TableCell) => {
@@ -98,8 +98,8 @@ function table(t: Table, src: string, caption = "", sort = ""): JSONContent {
 
 const PROGRAM: Record<string, { type: string; attrs: string[] }> = {
   Code: { type: "codeFig", attrs: ["caption"] },
-  Sim: { type: "simFig", attrs: ["mode", "caption", "name"] },
-  Demo: { type: "demoFig", attrs: ["mode", "title", "caption"] },
+  Sim: { type: "simFig", attrs: ["mode", "caption", "name", "widok"] },
+  Demo: { type: "demoFig", attrs: ["mode", "title", "caption", "widok"] },
 };
 const ATOMS: Record<string, { type: string; attrs: string[] }> = {
   Diagram: { type: "diagram", attrs: ["id"] },
@@ -143,7 +143,7 @@ function block(n: RootContent, src: string): JSONContent[] {
       }
       if (name === "Table") {
         if (kids.length !== 1 || kids[0].type !== "table") return [raw(n, src)];
-        return [table(kids[0], src, attrOf(n, "caption") ?? "", attrOf(n, "sort") ?? "")];
+        return [table(kids[0], src, attrOf(n, "caption") ?? "", attrOf(n, "sort") ?? "", attrOf(n, "uklad") ?? "")];
       }
       const p = PROGRAM[name];
       if (p) {
@@ -283,12 +283,12 @@ function toMdast(n: JSONContent): RootContent | null {
         align: (a.align as Table["align"]) ?? null,
         children: (n.content ?? []).map((r) => ({ type: "tableRow", children: (r.content ?? []).map((c) => ({ type: "tableCell", children: phrasing(c.content?.[0]?.content ?? []) }) as TableCell) }) as TableRow),
       };
-      return a.caption || a.sort ? jsxBlock("Table", [["caption", a.caption], ["sort", a.sort]], [t]) : t;
+      return a.caption || a.sort || a.uklad ? jsxBlock("Table", [["caption", a.caption], ["sort", a.sort], ["uklad", a.uklad]], [t]) : t;
     }
     case "note": return jsxBlock("Note", [["kind", a.kind]], (n.content ?? []).map(toMdast).filter(Boolean) as BlockContent[]);
     case "codeFig": return jsxBlock("Code", [["caption", a.caption]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
-    case "simFig": return jsxBlock("Sim", [["mode", a.mode], ["caption", a.caption], ["name", a.name]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
-    case "demoFig": return jsxBlock("Demo", [["mode", a.mode], ["title", a.title], ["caption", a.caption]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
+    case "simFig": return jsxBlock("Sim", [["mode", a.mode], ["caption", a.caption], ["name", a.name], ["widok", a.widok]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
+    case "demoFig": return jsxBlock("Demo", [["mode", a.mode], ["title", a.title], ["caption", a.caption], ["widok", a.widok]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
     case "diagram": return jsxBlock("Diagram", [["id", a.id]]);
     case "rys": return jsxBlock("Rys", [["id", a.id]]);
     case "obraz": return jsxBlock("Obraz", [["src", a.src], ["alt", a.alt], ["caption", a.caption]]);
