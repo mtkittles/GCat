@@ -1,0 +1,150 @@
+# Tagi Technologii — zamknięta lista (schemat tagSchema w src/lib/mdx/schema.ts).
+# slug = adres /technologia/tag/<slug>; nazwa = napis na chipie (bez #); haslo = kotwica słownika z definicją ('' = brak, wtedy opis).
+- slug: vc
+  nazwa: vc
+  haslo: vc-prędkość-skrawania
+  opis: Prędkość skrawania na obwodzie narzędzia albo przedmiotu.
+- slug: obroty
+  nazwa: obroty
+  haslo: n-obroty-wrzeciona
+  opis: Obroty wrzeciona liczone z prędkości skrawania i średnicy.
+- slug: posuw
+  nazwa: posuw
+  haslo: posuw-na-obrót
+  opis: Posuw na obrót, na ostrze i minutowy.
+- slug: fz
+  nazwa: fz
+  haslo: fz-posuw-na-ostrze
+  opis: Posuw na jedno ostrze freza.
+- slug: ap
+  nazwa: ap
+  haslo: ap-głębokość-skrawania
+  opis: Głębokość skrawania.
+- slug: ae
+  nazwa: ae
+  haslo: ae-szerokość-skrawania
+  opis: Szerokość skrawania przy frezowaniu.
+- slug: kc
+  nazwa: kc
+  haslo: kc-właściwy-opór-skrawania
+  opis: Właściwy opór skrawania — siła na milimetr kwadratowy przekroju wióra.
+- slug: moc
+  nazwa: moc
+  haslo: pc-moc-skrawania
+  opis: Moc i moment potrzebne do skrawania.
+- slug: wydajnosc
+  nazwa: wydajność
+  haslo: q-wydajność-skrawania
+  opis: Objętość materiału zdjętego w minucie.
+- slug: czas
+  nazwa: czas
+  haslo: tc-czas-skrawania
+  opis: Czas maszynowy i czas skrawania.
+- slug: grubosc-wiora
+  nazwa: grubość-wióra
+  haslo: pocienianie-wióra
+  opis: Grubość wióra i jej zależność od posuwu, kąta i szerokości skrawania.
+- slug: wior
+  nazwa: wiór
+  haslo: wiór
+  opis: Powstawanie, łamanie i odprowadzanie wióra.
+- slug: kat-przystawienia
+  nazwa: 'κr'
+  haslo: kąt-przystawienia
+  opis: Kąt przystawienia krawędzi skrawającej.
+- slug: geometria
+  nazwa: geometria
+  haslo: kąt-natarcia
+  opis: Kąty i powierzchnie ostrza.
+- slug: naroze
+  nazwa: naroże
+  haslo: promień-naroża-płytki
+  opis: Promień naroża płytki.
+- slug: plytka
+  nazwa: płytka
+  haslo: płytka-skrawająca
+  opis: 'Płytki wymienne: kształt, oznaczenie, łamacz, gatunek.'
+- slug: oprawka
+  nazwa: oprawka
+  haslo: ''
+  opis: Oprawki tokarskie i frezarskie, ich oznaczenie i mocowanie narzędzia.
+- slug: iso
+  nazwa: ISO
+  haslo: ''
+  opis: Oznaczenia i podziały według norm ISO.
+- slug: weglik
+  nazwa: węglik
+  haslo: węglik-spiekany
+  opis: Narzędzia i płytki z węglika spiekanego.
+- slug: hss
+  nazwa: HSS
+  haslo: hss-stal-szybkotnąca
+  opis: Narzędzia ze stali szybkotnącej.
+- slug: powloki
+  nazwa: powłoki
+  haslo: powłoka-cvd-i-pvd
+  opis: Powłoki CVD i PVD na ostrzach.
+- slug: materialy
+  nazwa: materiały
+  haslo: ''
+  opis: Materiały obrabiane i grupy ISO 513.
+- slug: zuzycie
+  nazwa: zużycie
+  haslo: vb-zużycie-przyłożenia
+  opis: Formy zużycia ostrza i trwałość.
+- slug: drgania
+  nazwa: drgania
+  haslo: ''
+  opis: Drgania przy skrawaniu i sposoby ich ograniczania.
+- slug: chlodzenie
+  nazwa: chłodzenie
+  haslo: ''
+  opis: Chłodziwo i jego doprowadzenie do strefy skrawania.
+- slug: chropowatosc
+  nazwa: chropowatość
+  haslo: rz-chropowatość
+  opis: Chropowatość powierzchni po obróbce.
+- slug: wysieg
+  nazwa: wysięg
+  haslo: wysięg-narzędzia
+  opis: Wysięg narzędzia i stosunek L/D.
+- slug: bicie
+  nazwa: bicie
+  haslo: bicie-narzędzia
+  opis: Bicie narzędzia w oprawce.
+- slug: mocowanie
+  nazwa: mocowanie
+  haslo: ''
+  opis: Mocowanie przedmiotu i narzędzia.
+- slug: bazowanie
+  nazwa: bazowanie
+  haslo: ''
+  opis: Ustalenie położenia przedmiotu na maszynie, bazy i ustawianie czujnikiem.
+- slug: gwint
+  nazwa: gwint
+  haslo: skok-gwintu
+  opis: 'Gwintowanie: gwintowniki, frezy i noże do gwintów.'
+- slug: otwory
+  nazwa: otwory
+  haslo: ''
+  opis: Wiercenie, rozwiercanie i wytaczanie otworów.
+- slug: frez
+  nazwa: frez
+  haslo: ''
+  opis: Frezy i głowice frezowe.
+- slug: noz
+  nazwa: nóż
+  haslo: ''
+  opis: 'Noże tokarskie: zewnętrzne, wewnętrzne, przecinaki.'
+- slug: zgrubna
+  nazwa: zgrubnie
+  haslo: obróbka-zgrubna
+  opis: Obróbka zgrubna.
+- slug: wykanczanie
+  nazwa: wykańczanie
+  haslo: obróbka-wykańczająca
+  opis: Obróbka wykańczająca.
+- slug: wejscie
+  nazwa: wejście
+  haslo: wejście-w-materiał
+  opis: Sposoby wejścia narzędzia w materiał.

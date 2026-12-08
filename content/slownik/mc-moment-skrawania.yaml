@@ -1,0 +1,25 @@
+term: Mc — moment skrawania
+anchor: mc-moment-skrawania
+order: 940
+aliases:
+  - Mc
+  - moment obrotowy
+  - moment
+def: >-
+  Moment obrotowy, który wrzeciono musi przekazać na narzędzie przy danej mocy
+  skrawania, w niutonometrach. Przy tej samej mocy maleje ze wzrostem obrotów,
+  dlatego duże wiertła i głowice wolno obracane potrzebują dużego momentu.
+formulas:
+  - expr: Mc = Pc · 30 · 10³ / (π · n)
+    where:
+      - Mc — moment skrawania, Nm
+      - Pc — moc skrawania, kW
+      - n — obroty wrzeciona, obr/min
+    example: 'Pc 1,8 kW, n 2389 obr/min: Mc = 1,8 · 30 000 / (3,14 · 2389) ≈ 7,2 Nm.'
+see: []
+diagram: ''
+sources:
+  - id: sandvik-wzory-frezowanie
+    where: Mc = Pc × 30 × 10³ / (π × n) [Nm]
+  - id: sandvik-wzory-wiercenie-arkusz
+    where: Mc = Pc · 30 · 10³ / (π · n)

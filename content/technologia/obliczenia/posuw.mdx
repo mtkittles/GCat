@@ -42,15 +42,13 @@ powiazane:
   lekcje:
     - F2.3
     - T2.3
-  hasla:
-    - fz-posuw-na-ostrze
-    - posuw-na-obrót
-    - posuw-minutowy
-  artykuly:
-    - obliczenia/predkosc-skrawania
-    - obliczenia/grubosc-wiora
-    - obliczenia/czas-maszynowy
+  hasla: []
+  artykuly: []
   kalkulator: true
+tagi:
+  - posuw
+  - fz
+  - obroty
 ---
 Posuw mówi, jak szybko narzędzie przesuwa się względem materiału. Katalog narzędzi podaje go w jednostce związanej z ostrzem: przy frezowaniu na jedno ostrze, przy toczeniu i wierceniu na jeden obrót. Sterowanie potrzebuje posuwu w jednostce wybranej kodem G, czyli w mm/min albo w mm/obr. Dlatego posuw z katalogu prawie zawsze trzeba przeliczyć.
 
@@ -60,9 +58,9 @@ Posuw mówi, jak szybko narzędzie przesuwa się względem materiału. Katalog n
 
 W obliczeniach występują trzy wielkości:
 
-* **Posuw na ostrze fz, mm:** droga freza między pracą dwóch kolejnych ostrzy. Od niego zależy obciążenie jednego ostrza.
-* **Posuw na obrót fn, mm/obr:** droga narzędzia w czasie jednego obrotu wrzeciona. Przy frezie to posuw na ostrze razy liczba ostrzy.
-* **Posuw minutowy vf, mm/min:** droga narzędzia w ciągu minuty. Tę wartość wpisuje się jako F przy posuwie na minutę.
+* **Posuw na ostrze \[\[fz|fz]], mm:** droga freza między pracą dwóch kolejnych ostrzy. Od niego zależy obciążenie jednego ostrza.
+* **Posuw na obrót \[\[posuw na obrót|fn]], mm/obr:** droga narzędzia w czasie jednego obrotu wrzeciona. Przy frezie to posuw na ostrze razy liczba ostrzy.
+* **Posuw minutowy \[\[posuw minutowy|vf]], mm/min:** droga narzędzia w ciągu minuty. Tę wartość wpisuje się jako F przy posuwie na minutę.
 
 <Diagram id="feeds" />
 
@@ -93,7 +91,7 @@ Suwakami można sprawdzić, jak posuw minutowy freza zależy od posuwu na ostrze
 * **Jednostka F zależy od kodu G.** Na frezarce Fanuc F przy G94 to mm/min, a przy G95 to mm/obr. Na tokarce Fanuc w systemie A te same tryby wybierają G98 i G99.
 * **G98 i G99 na frezarce znaczą co innego.** Tam to poziom powrotu w cyklach wiercenia, a nie jednostka posuwu.
 * **Zmiana obrotów zmienia posuw na ostrze.** Przy G94 posuw minutowy zostaje taki sam. Gdy obroty rosną, a F zostaje, każde ostrze zbiera cieńszy wiór.
-* **Posuw na ostrze to nie grubość wióra.** Przy kącie przystawienia mniejszym niż 90° i przy frezowaniu bokiem wiór jest cieńszy niż fz. Opisuje to artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+* **Posuw na ostrze to nie grubość wióra.** Przy \[\[kąt przystawienia|kącie przystawienia]] mniejszym niż 90° i przy frezowaniu bokiem wiór jest cieńszy niż fz. Opisuje to artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 ## W G-kodzie \{#w-g-kodzie}
 

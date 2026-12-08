@@ -1,0 +1,26 @@
+term: De — średnica efektywna
+anchor: de-średnica-efektywna
+order: 945
+aliases:
+  - De
+  - średnica efektywna
+  - średnica skrawania
+def: >-
+  Średnica, na której ostrze naprawdę skrawa. Przy frezie kulistym, z promieniem
+  naroża albo fazowym jest mniejsza od średnicy nominalnej Dc i zależy od
+  głębokości. Obroty liczy się z De, inaczej prędkość skrawania wychodzi za
+  mała.
+formulas:
+  - expr: De = √(Dc² − (Dc − 2 · ap)²)
+    where:
+      - De — średnica efektywna freza kulistego, mm
+      - Dc — średnica freza, mm
+      - ap — głębokość skrawania, mm
+    example: 'Dc 10 mm, ap 1 mm: De = √(100 − 64) = 6 mm.'
+see: []
+diagram: ''
+sources:
+  - id: sandvik-tg-d
+    where: średnica efektywna freza kulistego De = √(D² − (D − 2 · ap)²)
+  - id: imco-kulisty
+    where: obroty i posuw liczy się ze średnicy efektywnej

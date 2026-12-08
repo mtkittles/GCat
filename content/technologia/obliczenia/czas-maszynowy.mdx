@@ -42,21 +42,18 @@ powiazane:
   lekcje:
     - F2.3
     - T2.3
-  hasla:
-    - tc-czas-skrawania
-    - posuw-minutowy
-    - posuw-na-obrót
-  artykuly:
-    - obliczenia/posuw
-    - obliczenia/predkosc-skrawania
-    - narzedzia/glowica-frezowa
+  hasla: []
+  artykuly: []
   kalkulator: true
+tagi:
+  - czas
+  - posuw
 ---
-Czas maszynowy, nazywany też czasem skrawania Tc, to czas, przez który narzędzie pracuje z posuwem roboczym. Liczy się go z drogi narzędzia i posuwu minutowego. Służy do porównania parametrów skrawania i do szacowania czasu detalu. Czas wykonania detalu jest dłuższy o ruchy szybkie, wymiany narzędzi i postoje.
+Czas maszynowy, nazywany też czasem skrawania \[\[Tc|Tc]], to czas, przez który narzędzie pracuje z posuwem roboczym. Liczy się go z drogi narzędzia i posuwu minutowego. Służy do porównania parametrów skrawania i do szacowania czasu detalu. Czas wykonania detalu jest dłuższy o ruchy szybkie, wymiany narzędzi i postoje.
 
 ## Teoria \{#teoria}
 
-Czas skrawania to droga podzielona przez posuw minutowy. Przy toczeniu posuw minutowy to posuw na obrót razy obroty. Przy frezowaniu to posuw na ostrze razy liczba ostrzy i obroty. Przeliczenia opisuje artykuł [Posuw](/technologia/obliczenia/posuw).
+Czas skrawania to droga podzielona przez \[\[posuw minutowy|posuw minutowy]]. Przy toczeniu posuw minutowy to posuw na obrót razy obroty. Przy frezowaniu to posuw na ostrze razy liczba ostrzy i obroty. Przeliczenia opisuje artykuł [Posuw](/technologia/obliczenia/posuw).
 
 Którą drogę przyjąć:
 
@@ -70,13 +67,13 @@ Którą drogę przyjąć:
 
 <Wzor f="T_c = \frac{l_m}{f_n \cdot n}" legend="T_c — czas skrawania [min]; l_m — długość toczenia [mm]; f_n — posuw na obrót [mm/obr]; n — obroty wrzeciona [obr/min]" caption="Czas skrawania przy toczeniu" />
 
-Przykład Mitsubishi Materials: długość 100 mm, 1000 obr/min, posuw 0,2 mm/obr. Wynik w minutach razy 60 daje sekundy.
+Przykład: długość 100 mm, 1000 obr/min, posuw 0,2 mm/obr. Wynik w minutach razy 60 daje sekundy.
 
 <Wzor f="T_c = \frac{100}{0,2 \cdot 1000} = 0,5\ \text{min} = 30\ \text{s}" caption="Toczenie wzdłużne" kind="obliczenie" />
 
 <Wzor f="T_c = \frac{L}{v_f} \\ L = l + D_c" legend="T_c — czas skrawania [min]; L — droga freza [mm]; v_f — posuw minutowy [mm/min]; l — długość przedmiotu [mm]; D_c — średnica freza [mm]" caption="Czas skrawania przy frezowaniu; Droga przy frezowaniu czołowym" />
 
-Przykład Mitsubishi Materials: żeliwo, głowica ⌀200 mm z 16 płytkami, 200 obr/min, posuw na ostrze 0,25 mm, przedmiot długości 300 mm.
+Przykład: żeliwo, głowica ⌀200 mm z 16 płytkami, 200 obr/min, posuw na ostrze 0,25 mm, przedmiot długości 300 mm.
 
 <Wzor f="v_f = 0,25 \cdot 16 \cdot 200 = 800\ \text{mm/min} \\ L = 300 + 200 = 500\ \text{mm} \\ T_c = \frac{500}{800} = 0,625\ \text{min} = 37,5\ \text{s}" caption="Posuw minutowy; Droga głowicy; Czas skrawania" kind="obliczenie" />
 

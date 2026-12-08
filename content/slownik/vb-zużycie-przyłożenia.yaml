@@ -1,0 +1,21 @@
+term: VB — zużycie przyłożenia
+anchor: vb-zużycie-przyłożenia
+order: 925
+aliases:
+  - VB
+  - zużycie przyłożenia
+  - starcie
+def: >-
+  Średnia szerokość pasma starcia na powierzchni przyłożenia ostrza, w
+  milimetrach. To najczęstsza i przewidywalna forma zużycia; gdy VB osiąga
+  przyjęte kryterium, kończy się trwałość ostrza.
+formulas: []
+see: []
+diagram: ''
+sources:
+  - id: ksu-zuzycie-trwalosc
+    where: VB — średnia szerokość pasma zużycia przyłożenia
+  - id: sandvik-zuzycie-ostrza
+    where: zużycie przyłożenia — najczęstsze i pożądane, przewidywalna trwałość
+  - id: iso3685
+    where: kryterium trwałości — ustalona wartość miary zużycia

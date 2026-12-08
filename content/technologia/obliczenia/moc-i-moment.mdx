@@ -44,28 +44,26 @@ sources:
 powiazane:
   kody: []
   lekcje: []
-  hasla:
-    - kc-właściwy-opór-skrawania
-    - pc-moc-skrawania
-    - q-wydajność-skrawania
-  artykuly:
-    - obliczenia/wydajnosc-skrawania
-    - obliczenia/grubosc-wiora
-    - plytki-iso/grupy-materialowe-iso-513
+  hasla: []
+  artykuly: []
   kalkulator: true
+tagi:
+  - moc
+  - kc
+  - wydajnosc
 ---
-Moc skrawania mówi, ile energii na sekundę zużywa samo skrawanie. Moment mówi, jak mocno wrzeciono musi obracać narzędzie albo detal. Obie wartości porównuje się z danymi maszyny, zanim zwiększy się głębokość albo posuw. Punktem wyjścia jest właściwa siła skrawania kc materiału.
+Moc skrawania \[\[Pc|Pc]] mówi, ile energii na sekundę zużywa samo skrawanie. Moment \[\[Mc|Mc]] mówi, jak mocno wrzeciono musi obracać narzędzie albo detal. Obie wartości porównuje się z danymi maszyny, zanim zwiększy się głębokość albo posuw. Punktem wyjścia jest właściwa siła skrawania \[\[kc|kc]] materiału.
 
 ## Teoria \{#teoria}
 
-Według Sandvik Coromant kc1 to siła w kierunku skrawania potrzebna do zebrania wióra o przekroju 1 mm² i grubości 1 mm. Wartość zależy od grupy materiału i różni się także w obrębie grupy. Tabele kc1 i mc dla grup materiałowych podaje między innymi ISCAR, opisuje je artykuł [Grupy materiałowe](/technologia/plytki-iso/grupy-materialowe-iso-513).
+kc1 to siła w kierunku skrawania potrzebna do zebrania wióra o przekroju 1 mm² i grubości 1 mm. Wartość zależy od grupy materiału i różni się także w obrębie grupy. Tabele kc1 i mc dla grup materiałowych podaje między innymi ISCAR, opisuje je artykuł [Grupy materiałowe](/technologia/plytki-iso/grupy-materialowe-iso-513).
 
 <Diagram id="chip-area" />
 
 Rzeczywista wartość kc zależy od dwóch rzeczy:
 
-* **Grubość wióra hm.** Cieńszy wiór daje większe kc. Wykładnik mc opisuje, jak szybko kc rośnie.
-* **Kąt natarcia γ.** kc1 dotyczy płytki o kącie natarcia 0°. Bardziej dodatni kąt natarcia zmniejsza kc.
+* **Grubość wióra \[\[pocienianie wióra|hm]].** Cieńszy wiór daje większe kc. Wykładnik mc opisuje, jak szybko kc rośnie.
+* **Kąt natarcia \[\[kąt natarcia|γ]].** kc1 dotyczy płytki o kącie natarcia 0°. Bardziej dodatni kąt natarcia zmniejsza kc.
 
 Moc skrawania to siła razy prędkość. Moment na wrzecionie to moc podzielona przez prędkość kątową, więc przy tej samej mocy mniejsze obroty dają większy moment. Moc liczona ze wzoru to moc netto na ostrzu. Moc pobieraną przez napęd dostaje się, dzieląc ją przez sprawność maszyny η.
 
@@ -79,11 +77,11 @@ Przykład ISCAR: kc1 = 2450 N/mm², mc = 0,23, grubość wióra 0,1 mm, kąt nat
 
 <Wzor f="P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_c}{60 \cdot 10^3} \\ P_c = \frac{a_p \cdot a_e \cdot v_f \cdot k_c}{60 \cdot 10^6} \\ M_c = \frac{P_c \cdot 30 \cdot 10^3}{\pi \cdot n}" legend="P_c — moc skrawania [kW]; V_c — prędkość skrawania [m/min]; a_p — głębokość skrawania [mm]; f_n — posuw na obrót [mm/obr]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; k_c — właściwa siła skrawania [N/mm²]; M_c — moment [Nm]; n — obroty wrzeciona [obr/min]" caption="Moc przy toczeniu; Moc przy frezowaniu; Moment na wrzecionie" />
 
-Przykład Mitsubishi Materials: toczenie stali miękkiej, Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Kc = 3100 MPa z tabeli dla tego posuwu, sprawność maszyny 0,8.
+Przykład Mitsubishi Materials: toczenie stali miękkiej, \[\[Vc|Vc]] = 120 m/min, \[\[ap|ap]] = 3 mm, posuw 0,2 mm/obr. Kc = 3100 MPa z tabeli dla tego posuwu, sprawność maszyny 0,8.
 
 <Wzor f="P_c = \frac{3 \cdot 0,2 \cdot 120 \cdot 3100}{60 \cdot 10^3 \cdot 0,8} = 4,65\ \text{kW}" caption="Moc z uwzględnieniem sprawności" kind="obliczenie" />
 
-Przykład ISCAR: frez ⌀16 mm o 4 ostrzach, Vc = 120 m/min, fz = 0,1 mm, przekrój 4 × 9,5 mm, kc z poprzedniego przykładu. Moment policzono wzorem Sandvik Coromant.
+Przykład ISCAR: frez ⌀16 mm o 4 ostrzach, Vc = 120 m/min, \[\[fz|fz]] = 0,1 mm, przekrój 4 × 9,5 mm, kc z poprzedniego przykładu.
 
 <Wzor f="v_f = 0,1 \cdot 4 \cdot 2387 \approx 954,8\ \text{mm/min} \\ P_c = \frac{4 \cdot 9,5 \cdot 954,8 \cdot 3745}{60 \cdot 10^6} \approx 2,26\ \text{kW} \\ M_c = \frac{2,26 \cdot 30 \cdot 10^3}{3,14 \cdot 2387} \approx 9\ \text{Nm}" caption="Posuw minutowy przy 2387 obr/min; Moc skrawania; Moment na wrzecionie" kind="obliczenie" />
 
@@ -94,7 +92,7 @@ Suwakami można sprawdzić moc netto przy toczeniu (wartości przyjęte do rachu
 ## Na co uważać \{#na-co-uważać}
 
 * **kc zależy od posuwu.** W tabeli Mitsubishi Materials Kc dla tej samej stali maleje, gdy posuw rośnie. Wartość kc z tabeli trzeba wziąć dla właściwej grubości wióra.
-* **Moc netto a moc napędu.** Wzory Sandvik Coromant dają moc na ostrzu. Napęd musi dostarczyć więcej, o sprawność maszyny η.
+* **Moc netto a moc napędu.** Wzory dają moc na ostrzu. Napęd musi dostarczyć więcej, o sprawność maszyny η.
 * **Małe obroty, duży moment.** Przy tej samej mocy moment rośnie, gdy obroty maleją. Duża głowica albo duża średnica toczenia może przekroczyć moment wrzeciona, choć moc się mieści.
 * **Wynik jest szacunkiem.** kc1 i mc to wartości tabelowe dla grup materiałów. Rzeczywiste obciążenie zależy też od geometrii ostrza i jego zużycia.
 * **Kalkulator.** Kalkulator GCat liczy kc z tabeli ISCAR dla wybranego materiału i pokazuje moc netto oraz moment na wrzecionie.

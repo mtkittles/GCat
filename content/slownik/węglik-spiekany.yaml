@@ -1,0 +1,22 @@
+term: Węglik spiekany
+anchor: węglik-spiekany
+order: 915
+aliases:
+  - węglik
+  - VHM
+  - carbide
+def: >-
+  Materiał narzędziowy spiekany z ziaren węglika wolframu i spoiwa kobaltowego.
+  Twardszy od HSS (ok. 500–3000 HV), pozwala na wyższe prędkości skrawania i
+  obróbkę materiałów hartowanych. Z węglika są płytki wymienne i narzędzia
+  monolityczne; płytki są zwykle powlekane.
+formulas: []
+see: []
+diagram: ''
+sources:
+  - id: mmc-bezpieczenstwo
+    where: 'zakres twardości węglika spiekanego: 500–3000 HV'
+  - id: mmc-frezowanie
+    where: frezy z węglika — wyższe parametry i materiały hartowane
+  - id: sandvik-materialy
+    where: powlekany węglik spiekany to 80–90% wszystkich płytek skrawających

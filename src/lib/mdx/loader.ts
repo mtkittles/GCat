@@ -9,8 +9,8 @@ import { parseDoc, storeDoc, type RysFigure } from "@/lib/rys/model";
 import { knownCodes, resolveKey, selfCodes, sourcesFrom, type TermSources } from "./resolve";
 import { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
 import {
-  artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, zadanieSchema,
-  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type WpisLabs, type Zadanie,
+  artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, tagiSchema, zadanieSchema,
+  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type Tag, type WpisLabs, type Zadanie,
 } from "./schema";
 
 /*
@@ -39,7 +39,7 @@ export interface RysunekEntry { file: string; data: RysFigure }
 /** artykuł Technologii: frontmatter, skompilowana treść, spis, miniatura (pierwszy rysunek) i czas czytania */
 export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
 export interface WpisLabsEntry { file: string; data: WpisLabs; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
-export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[] }; labs: WpisLabsEntry[] }
+export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[]; tagi: Tag[] }; labs: WpisLabsEntry[] }
 
 export { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
 
@@ -132,7 +132,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   };
   const unexpected = (dir: string, f: string, want: string) => fail(path.join(dir, f), [{ message: `nieoczekiwany plik — w tym katalogu tylko ${want} (i README.md)` }]);
 
-  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], technologia: { dzialy: [], artykuly: [] }, labs: [] };
+  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], technologia: { dzialy: [], artykuly: [], tagi: [] }, labs: [] };
 
   // ── faza 0: rysunki z rysownika (karty i hasła odwołują się do nich po nazwie pliku)
   const rysDir = path.join(root, "rysunki");
@@ -265,8 +265,15 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
       for (const d of dzialy) { if (seen.has(d.slug)) fail(dzFile, [{ message: `dział „${d.slug}” powtarza się` }]); seen.add(d.slug); }
     }
     const dzSlugs = new Set((dzialy ?? []).map((d) => d.slug));
+    const tagFile = path.join(techDir, "tagi.yaml");
+    const tagi = existsSync(tagFile) ? readYaml(tagFile, tagiSchema) : null;
+    if (tagi) {
+      out.technologia.tagi = tagi;
+      const seenT = new Set<string>();
+      for (const t of tagi) { if (seenT.has(t.slug)) fail(tagFile, [{ message: `tag „${t.slug}” powtarza się` }]); seenT.add(t.slug); }
+    }
     for (const dir of list(techDir)) {
-      if (dir === "dzialy.yaml") continue;
+      if (dir === "dzialy.yaml" || dir === "tagi.yaml") continue;
       const dDir = path.join(techDir, dir);
       if (!statSync(dDir).isDirectory()) { unexpected(techDir, dir, "dzialy.yaml i katalogi działów"); continue; }
       if (!dzSlugs.has(dir)) { fail(dDir, [{ message: `katalog „${dir}” — nie ma takiego działu w dzialy.yaml` }]); continue; }
@@ -335,6 +342,16 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
     if (bad.length) fail(a.file, bad.map((message) => ({ message })));
   };
   for (const a of arts) checkPowiazane(a, `${a.data.dzial}/${a.data.slug}`);
+  // Technologia: tagi z tagi.yaml, hasła tagów w słowniku
+  const tagSlugs = new Set(out.technologia.tagi.map((t) => t.slug));
+  for (const a of arts) {
+    const bad = a.data.tagi.filter((t) => !tagSlugs.has(t)).map((t) => `tagi: nie ma tagu „${t}” w technologia/tagi.yaml`);
+    if (new Set(a.data.tagi).size !== a.data.tagi.length) bad.push("tagi: tag powtarza się");
+    // hasła i artykuły z „Powiązanych” zastąpiły tagi i dymki [[hasło|symbol]] w tekście (audyt 2026-12-08)
+    if (a.data.powiazane.hasla.length || a.data.powiazane.artykuly.length) bad.push("powiazane.hasla / powiazane.artykuly: w Technologii zastąpione tagami (pole tagi) i dymkami [[hasło|symbol]] w tekście");
+    if (bad.length) fail(a.file, bad.map((message) => ({ message })));
+  }
+  for (const t of out.technologia.tagi) if (t.haslo && !anchors.has(t.haslo)) fail(path.join(root, "technologia", "tagi.yaml"), [{ message: `tag „${t.slug}”: nie ma hasła „${t.haslo}”` }]);
   dup(out.labs, (w) => w.data.slug, (w) => w.file, "wpis Labs");
   for (const w of out.labs) checkPowiazane(w, `labs/${w.data.slug}`);
 

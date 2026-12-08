@@ -31,7 +31,7 @@ loadContent(root, { lessonIds: new Set(lekcje.map((l) => l.id)) })
     write("szukaj.json", Object.fromEntries(c.kody.map((k) => [k.data.slug, k.meta.text])));
     write("diagramy.json", [...diagramIds].sort());
     write("rysunki.json", c.rysunki.map((r) => r.data));
-    write("technologia.json", { dzialy: c.technologia.dzialy, artykuly: c.technologia.artykuly.map(artykulToEntry) });
+    write("technologia.json", { dzialy: c.technologia.dzialy, tagi: c.technologia.tagi, artykuly: c.technologia.artykuly.map(artykulToEntry) });
     write("szukaj-technologia.json", Object.fromEntries(c.technologia.artykuly.map((a) => [`${a.data.dzial}/${a.data.slug}`, a.meta.text])));
     write("lekcje.json", lekcje);
     write("labs.json", c.labs.map(wpisToEntry));

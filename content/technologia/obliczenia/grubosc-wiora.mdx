@@ -38,29 +38,26 @@ sources:
 powiazane:
   kody: []
   lekcje: []
-  hasla:
-    - pocienianie-wióra
-    - kąt-przystawienia
-    - fz-posuw-na-ostrze
-    - ae-szerokość-skrawania
-    - wiór
-  artykuly:
-    - obliczenia/posuw
-    - plytki-iso/lamacze-wiora
-    - narzedzia/glowica-frezowa
+  hasla: []
+  artykuly: []
   kalkulator: false
+tagi:
+  - grubosc-wiora
+  - fz
+  - ae
+  - kat-przystawienia
 ---
-Producent narzędzia dobiera ostrze do grubości wióra, a w programie ustawia się posuw. Są równe przy frezie o kącie przystawienia 90°, który pracuje na co najmniej połowie średnicy. Przy mniejszym kącie albo mniejszej szerokości skrawania wiór jest cieńszy niż posuw na ostrze fz. Bez korekty posuwu ostrze pracuje za lekko.
+Producent narzędzia dobiera ostrze do grubości wióra, a w programie ustawia się posuw. Są równe przy frezie o \[\[kąt przystawienia|kącie przystawienia]] 90°, który pracuje na co najmniej połowie średnicy. Przy mniejszym kącie albo mniejszej szerokości skrawania wiór jest cieńszy niż posuw na ostrze \[\[fz|fz]]. Bez korekty posuwu ostrze pracuje za lekko.
 
 ## Teoria \{#teoria}
 
-Maksymalna grubość wióra hex to grubość materiału, który ścina jedno ostrze, mierzona prostopadle do krawędzi skrawającej. Zmniejszają ją dwa czynniki.
+Maksymalna grubość wióra \[\[pocienianie wióra|hex]] to grubość materiału, który ścina jedno ostrze, mierzona prostopadle do krawędzi skrawającej. Zmniejszają ją dwa czynniki.
 
 **Kąt przystawienia κr.** Przy kącie 90° krawędź stoi prostopadle do kierunku posuwu i hex = fz. Przy mniejszym kącie ten sam posuw rozkłada się na dłuższą krawędź, więc wiór jest cieńszy. Tak samo jest przy toczeniu: według podręcznika Sandvik Coromant przy kącie 45° wiór ma około 0,71 posuwu na obrót.
 
 <Diagram id="tech-kat-grubosc-wiora" />
 
-**Szerokość skrawania ae przy frezowaniu bokiem.** Gdy frez pracuje na mniej niż połowie średnicy, ostrze wychodzi z materiału, zanim wiór osiągnie grubość fz. Im mniejsze ae względem średnicy Dc, tym cieńszy wiór.
+**Szerokość skrawania \[\[ae|ae]] przy frezowaniu bokiem.** Gdy frez pracuje na mniej niż połowie średnicy, ostrze wychodzi z materiału, zanim wiór osiągnie grubość fz. Im mniejsze ae względem średnicy freza Dc, tym cieńszy wiór.
 
 <Diagram id="thinning" />
 
@@ -96,4 +93,4 @@ Suwakami można sprawdzić, jak grubość wióra zależy od posuwu na ostrze i o
 * **Mała szerokość skrawania bez korekty posuwu.** Według Tungaloy objawy to hałas, przypalenia, szybkie zużycie i gorsza powierzchnia. Przy ae poniżej 10% średnicy posuw często trzeba zwiększyć kilkukrotnie.
 * **Korekta ma przywrócić grubość z katalogu.** Posuw podnosi się po to, żeby wiór miał grubość zalecaną dla ostrza. Wiór grubszy niż zalecany przeciąża krawędź.
 * **Wartość z katalogu.** Sprawdź, czy producent podaje dla freza grubość wióra hex, czy posuw na ostrze fz. Od tego zależy, czy trzeba przeliczać.
-* **Toczenie.** Kąt przystawienia działa tak samo. Przykład z nożem 95° i 45° jest w artykule [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
+* **Toczenie.** Kąt przystawienia działa tak samo, tylko zamiast fz jest posuw na obrót. Nóż 95° daje wiór prawie tak gruby jak posuw, nóż 45° około 0,71 posuwu (patrz Teoria).

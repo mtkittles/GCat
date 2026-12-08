@@ -60,33 +60,33 @@ sources:
 powiazane:
   kody: []
   lekcje: []
-  hasla:
-    - płytka-skrawająca
-  artykuly:
-    - materialy/materialy-narzedziowe
-    - plytki-iso/grupy-materialowe-iso-513
-    - plytki-iso/oznaczenie-plytek-tokarskich
-    - plytki-iso/lamacze-wiora
-    - materialy/materialy-obrabiane
+  hasla: []
+  artykuly: []
   kalkulator: false
+tagi:
+  - plytka
+  - weglik
+  - powloki
+  - iso
+  - materialy
 ---
-Gatunek to materiał płytki: podłoże i, w większości płytek, powłoka. Kod ISO 1832 opisuje kształt i wymiary płytki, a gatunek producent podaje osobno, własną nazwą. Rodzaje materiałów narzędziowych (HSS, węglik, cermetal, ceramika, CBN, PCD) opisuje artykuł o materiałach narzędziowych.
+Gatunek to materiał płytki: podłoże i, w większości płytek, powłoka. Kod ISO 1832 opisuje kształt i wymiary płytki, a gatunek producent podaje osobno, własną nazwą. Rodzaje materiałów narzędziowych (\[\[HSS|HSS]], \[\[węglik spiekany|węglik]], cermetal, ceramika, CBN, PCD) opisuje artykuł [Materiały narzędziowe](/technologia/materialy/materialy-narzedziowe).
 
 ## Teoria \{#teoria}
 
-**Węglik powlekany.** Według Sandvik Coromant gatunek z węglika powlekanego łączy podłoże z powłoką. Razem dopasowuje się je do zastosowania. Mitsubishi Materials podaje, że powłoki mają grubość kilku mikrometrów i twardość 2000–3000 HV. Stosuje się TiC, TiN, TiCN i Al₂O₃, a w PVD także (Al,Ti)N.
+**Węglik powlekany.** Gatunek z węglika powlekanego to podłoże i powłoka dobrane razem do zastosowania. Powłoki mają grubość kilku mikrometrów i twardość 2000–3000 HV (twardość Vickersa). Stosuje się TiC, TiN, TiCN i Al₂O₃, a w PVD także (Al,Ti)N.
 
 <Diagram id="tech-powloki-krawedz" />
 
-**Powłoka CVD.** Powstaje w reakcjach chemicznych w wysokiej temperaturze: 700–1050 °C według Sandvik Coromant, 900–1100 °C według Mitsubishi Materials. Ma dobrą przyczepność do węglika i dużą odporność na ścieranie. Według CERATIZIT ma zwykle 5–12 µm, czasem do 20 µm. Współczesne powłoki CVD są wielowarstwowe:
+**Powłoka \[\[powłoka CVD i PVD|CVD]].** Powstaje w reakcjach chemicznych w wysokiej temperaturze, około 700–1100 °C (zakresy producentów są w tabeli niżej). Ma dobrą przyczepność do węglika i dużą odporność na ścieranie. Ma zwykle 5–12 µm, czasem do 20 µm. Współczesne powłoki CVD są wielowarstwowe:
 
-* **MT-TiCN:** twarda warstwa, zmniejsza zużycie na powierzchni przyłożenia (Sandvik Coromant).
-* **Al₂O₃:** zachowuje twardość w wysokiej temperaturze i słabo przewodzi ciepło. Chroni podłoże przed zużyciem kraterowym i odkształceniem plastycznym (Mitsubishi Materials).
-* **TiN:** warstwa zewnętrzna na schemacie powłoki Mitsubishi Materials.
+* **MT-TiCN:** twarda warstwa, zmniejsza zużycie na powierzchni przyłożenia.
+* **Al₂O₃:** zachowuje twardość w wysokiej temperaturze i słabo przewodzi ciepło. Chroni podłoże przed zużyciem kraterowym i odkształceniem plastycznym.
+* **TiN:** warstwa zewnętrzna.
 
-Mitsubishi Materials zwraca uwagę, że grubsza powłoka wolniej się zużywa, ale łatwiej się wykrusza.
+Grubsza powłoka wolniej się zużywa, ale łatwiej się wykrusza.
 
-**Powłoka PVD.** Powstaje w niższej temperaturze: 400–600 °C według Sandvik Coromant, do 700 °C według Mitsubishi Materials. Dzięki temu podłoże zachowuje ciągliwość, a powłokę można nałożyć na ostrą krawędź. Sandvik Coromant zaleca gatunki PVD tam, gdzie krawędź ma być ciągliwa i ostra. Mitsubishi Materials wymienia wiertła, frezy trzpieniowe i narzędzia do gwintów. Według Mitsubishi Materials wśród powłok PVD przeważa dziś (Al,Ti)N.
+**Powłoka PVD.** Powstaje w niższej temperaturze, około 400–700 °C. Dzięki temu podłoże zachowuje ciągliwość, a powłokę można nałożyć na ostrą krawędź. Gatunki PVD stosuje się więc tam, gdzie krawędź ma być ciągliwa i ostra: na wiertłach, frezach trzpieniowych i narzędziach do gwintów. Wśród powłok PVD przeważa dziś (Al,Ti)N.
 
 <Table caption="Powłoka CVD i PVD według Sandvik Coromant, Mitsubishi Materials i CERATIZIT">
   | Cecha           | CVD                                             | PVD                                          |
@@ -98,21 +98,21 @@ Mitsubishi Materials zwraca uwagę, że grubsza powłoka wolniej się zużywa, a
   | Przykład użycia | toczenie stali, płytka obwodowa wiertła         | wiertła, frezy trzpieniowe, gwinty           |
 </Table>
 
-**Podłoże.** Mitsubishi Materials dobiera podłoże do materiału obrabianego. Pod powłokę CVD do stali stosuje węglik WC-TiC-Co z warstwą wzbogaconą w kobalt, która zatrzymuje pęknięcia powłoki. Do żeliwa stosuje węglik WC-Co o małej zawartości kobaltu.
+**Podłoże.** Podłoże dobiera się do materiału obrabianego. Przykład z katalogu Mitsubishi Materials: pod powłokę CVD do stali idzie węglik WC-TiC-Co z warstwą wzbogaconą w kobalt, która zatrzymuje pęknięcia powłoki. Do żeliwa idzie węglik WC-Co o małej zawartości kobaltu.
 
 ## Dobór gatunku \{#dobór-gatunku}
 
 <Diagram id="tech-gatunek-skala" />
 
-Sandvik Coromant dobiera gatunek według trzech kryteriów:
+Gatunek dobiera się według trzech kryteriów:
 
 * **Materiał obrabiany:** grupa ISO P, M, K, N, S albo H (artykuł [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513)).
 * **Rodzaj obróbki:** wykańczająca, średnia albo zgrubna.
 * **Warunki skrawania:** dobre, średnie albo trudne, np. skrawanie przerywane, mała sztywność.
 
-Geometria i gatunek się uzupełniają, więc dobiera się je razem. Według Sandvik Coromant większa prędkość skrawania wymaga gatunku odporniejszego na odkształcenie plastyczne i zużycie kraterowe.
+Geometria i gatunek się uzupełniają, więc dobiera się je razem. Większa \[\[Vc|prędkość skrawania]] wymaga gatunku odporniejszego na odkształcenie plastyczne i zużycie kraterowe.
 
-Seco Tools układa gatunki od twardszych do ciągliwszych. Gatunek ciągliwy szybciej się zużywa na powierzchni przyłożenia, kraterowo i plastycznie. Wtedy przechodzi się na gatunek twardszy.
+Gatunki układa się na skali od twardszych do ciągliwszych. Gatunek ciągliwy szybciej się zużywa na powierzchni przyłożenia, kraterowo i plastycznie. Wtedy przechodzi się na gatunek twardszy.
 
 Przykład doboru dla stali (grupa P): gatunki Sandvik Coromant według warunków skrawania i odpowiedniki ISCAR. Dane pochodzą z przewodnika [Materiały obrabiane](/technologia/materialy/materialy-obrabiane), gdzie są też pozostałe grupy.
 
@@ -122,5 +122,5 @@ Przykład doboru dla stali (grupa P): gatunki Sandvik Coromant według warunków
 
 * **Nazwa gatunku nie jest normą:** każdy producent nadaje własne nazwy. Porównując gatunki, sprawdzaj obszar zastosowania w katalogu, a nie samą nazwę.
 * **Grupa ISO 513 to nie gatunek:** litera i numer (np. P25) opisują zastosowanie. Obszar zastosowania gatunku producent pokazuje na własnym wykresie.
-* **Dobór według zużycia:** Seco Tools podkreśla, że nie ma sztywnych reguł. Gatunek koryguje się po obejrzeniu zużytej krawędzi.
-* **Ostra krawędź:** do aluminium Sandvik Coromant zaleca ostre krawędzie. Do ostrej krawędzi pasuje powłoka PVD (Sandvik Coromant, Mitsubishi Materials).
+* **Dobór według zużycia:** nie ma sztywnych reguł. Gatunek koryguje się po obejrzeniu zużytej krawędzi ([Zużycie ostrza](/technologia/proces/zuzycie-ostrza)).
+* **Ostra krawędź:** do aluminium stosuje się ostre krawędzie, a do ostrej krawędzi pasuje powłoka PVD.

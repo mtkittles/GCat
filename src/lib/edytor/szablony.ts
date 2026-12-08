@@ -87,7 +87,7 @@ export function nowyArtykul(o: { dzial: string; typ: ArtTyp; title: string; slug
   const data: Record<string, unknown> = {
     title: o.title, slug: o.slug, dzial: o.dzial, typ: o.typ, order: o.order,
     short: "Jedno zdanie o tym, czego dotyczy artykuł.",
-    obrobka: o.obrobka?.length ? o.obrobka : ["frezowanie"], poziom: 1, normy: [], stan: "szkic", plan: "free", dodano: o.dodano,
+    obrobka: o.obrobka?.length ? o.obrobka : ["frezowanie"], poziom: 1, normy: [], tagi: [], stan: "szkic", plan: "free", dodano: o.dodano,
     sources: [], powiazane: { kody: [], lekcje: [], hasla: [], artykuly: [], kalkulator: false },
   };
   return `---\n${Object.entries(data).map(([k, v]) => pairYaml(k, v)).join("")}---\n${SZABLONY[o.typ].body}`;

@@ -54,28 +54,23 @@ powiazane:
     - T2.2
     - T5.1
     - T6.2
-  hasla:
-    - vc-prędkość-skrawania
-    - ap-głębokość-skrawania
-    - posuw-na-obrót
-    - promień-naroża-płytki
-    - stała-prędkość-skrawania
-    - wysięg-narzędzia
-  artykuly:
-    - narzedzia/noz-tokarski-zewnetrzny
-    - narzedzia/noz-tokarski-wewnetrzny
-    - plytki-iso/ksztalt-i-promien-naroza
-    - obliczenia/moc-i-moment
-    - strategie/zgrubna-i-wykanczajaca
+  hasla: []
+  artykuly: []
   kalkulator: true
+tagi:
+  - vc
+  - ap
+  - posuw
+  - naroze
+  - chropowatosc
 ---
-Przy toczeniu dobiera się trzy wartości: głębokość skrawania ap, posuw na obrót fn i prędkość skrawania Vc. Katalog płytki podaje dla nich zakresy pracy geometrii i gatunku. Ten artykuł pokazuje, w jakiej kolejności je wybierać, jak sprawdzić chropowatość i moc oraz co zmienia wytaczak z długim wysięgiem.
+Przy toczeniu dobiera się trzy wartości: głębokość skrawania \[\[ap|ap]], posuw na obrót \[\[posuw na obrót|fn]] i prędkość skrawania \[\[Vc|Vc]]. Katalog płytki podaje dla nich zakresy pracy geometrii i gatunku. Ten artykuł pokazuje, w jakiej kolejności je wybierać, jak sprawdzić chropowatość i moc oraz co zmienia wytaczak z długim wysięgiem.
 
 ## Teoria \{#teoria}
 
-Według Sandvik Coromant prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a głębokość skrawania mały. Stąd praktyczna kolejność doboru:
+Prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a głębokość skrawania mały. Stąd praktyczna kolejność doboru:
 
-1. **Głębokość skrawania ap.** Ustal, ile przejść potrzeba, żeby zdjąć naddatek. Głębokość większa niż promień naroża rε zmniejsza ugięcie promieniowe płytki.
+1. **Głębokość skrawania ap.** Ustal, ile przejść potrzeba, żeby zdjąć naddatek. Głębokość większa niż \[\[promień naroża płytki|promień naroża]] rε zmniejsza ugięcie promieniowe płytki.
 2. **Posuw fn.** Zacznij od małego posuwu, żeby płytka pracowała pewnie i powierzchnia była dobra. Potem zwiększaj go, aż wiór zacznie się łamać.
 3. **Prędkość skrawania Vc.** Weź wartość zalecaną dla gatunku i materiału. Za mała Vc też skraca trwałość ostrza.
 
@@ -83,7 +78,7 @@ Według Sandvik Coromant prędkość skrawania ma duży wpływ na trwałość os
   Zakresy ap, fn i Vc podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
 </Note>
 
-Skutki złych wartości według Sandvik Coromant:
+Skutki złych wartości:
 
 | Parametr | Za mały                                         | Za duży                                                           |
 | -------- | ----------------------------------------------- | ----------------------------------------------------------------- |
@@ -97,23 +92,17 @@ Obroty liczy się z obrabianej średnicy Dm. Moc netto i czas przejścia:
 
 <Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m} \\ P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_c}{60 \cdot 10^3} \\ T_c = \frac{l_m}{f_n \cdot n}" legend="n — obroty [obr/min]; D_m — obrabiana średnica [mm]; P_c — moc netto [kW]; a_p — głębokość skrawania [mm]; f_n — posuw na obrót [mm/obr]; k_c — właściwy opór skrawania [N/mm²]; T_c — czas przejścia [min]; l_m — długość toczenia [mm]" caption="Obroty wrzeciona; Moc netto; Czas przejścia" />
 
-Teoretyczna wysokość nierówności zależy od posuwu i promienia naroża:
-
-<Wzor f="h = \frac{f_n^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; r_\varepsilon — promień naroża [mm]" caption="Wysokość nierówności" />
-
-Przykład (wartości przyjęte do rachunku): wałek ze stali ⌀60 mm, długość toczenia 50 mm, kc = 2000 N/mm². Zgrubnie ap = 2 mm, fn = 0,3 mm/obr, Vc = 200 m/min. Na gotowo płytka z rε = 0,4 mm i fn = 0,1 mm/obr.
+Przykład (wartości przyjęte do rachunku): wałek ze stali ⌀60 mm, długość toczenia 50 mm, właściwy opór skrawania \[\[kc|kc]] = 2000 N/mm². Zgrubnie ap = 2 mm, fn = 0,3 mm/obr, Vc = 200 m/min. Na gotowo płytka z rε = 0,4 mm i fn = 0,1 mm/obr.
 
 <Wzor f="n = \frac{200 \cdot 1000}{3,14 \cdot 60} \approx 1062\ \text{obr/min} \\ P_c = \frac{200 \cdot 2 \cdot 0,3 \cdot 2000}{60 \cdot 10^3} = 4\ \text{kW} \\ T_c = \frac{50}{0,3 \cdot 1062} \approx 0,157\ \text{min} \approx 9,4\ \text{s}" caption="Obroty na ⌀60 mm; Moc netto przejścia zgrubnego; Czas przejścia zgrubnego" kind="obliczenie" />
 
-<Wzor f="h = \frac{0,1^2}{8 \cdot 0,4} \cdot 1000 \approx 3,1\ \mu\text{m}" caption="Wykańczanie: rε 0,4 mm, fn 0,1 mm/obr" kind="obliczenie" />
-
-Przy przejściu wykańczającym ap = 0,5 mm, czyli więcej niż rε = 0,4 mm. Płytka wiper według Sandvik Coromant daje tę samą chropowatość przy dwa razy większym posuwie. Więcej o promieniu naroża: [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+Na gotowo sprawdza się chropowatość wzorem na teoretyczną wysokość nierówności z artykułu [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Dla rε 0,4 mm i fn 0,1 mm/obr wychodzi około 3,1 µm. Przy przejściu wykańczającym ap = 0,5 mm, czyli więcej niż rε = 0,4 mm. Płytka wiper według Sandvik Coromant daje tę samą chropowatość przy dwa razy większym posuwie.
 
 <WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (3.14 * d)" zmienne="vc: V_c [m/min] 30–500 co 5 = 200; d: D_m [mm] 5–300 co 1 = 60" cyfry="0" caption="Obroty dla obrabianej średnicy: przelicz sam" />
 
 ## Wytaczanie \{#wytaczanie}
 
-Przy wytaczaniu ogranicza głównie wysięg wytaczaka. Mitsubishi Materials opisuje go stosunkiem L/D: wysięgu od imaka do ostrza do średnicy trzonka. Wytaczak stalowy przy L/D ponad 4–5 łatwo wpada w drgania, co ogranicza głębokość i posuw. Sandvik Coromant podaje maksymalny zalecany wysięg jako wielokrotność średnicy trzonka BD. „Tłum.” to wytaczak tłumiony (z tłumikiem drgań), a tłumiony z węglikiem jest wzmacniany węglikiem. Dla stalowego tłumionego podano 7 × BD (krótka odmiana) i 10 × BD (długa).
+Przy wytaczaniu ogranicza głównie \[\[wysięg narzędzia|wysięg]] wytaczaka. Opisuje go stosunek L/D: wysięg od imaka do ostrza podzielony przez średnicę trzonka. Według Mitsubishi Materials wytaczak stalowy przy L/D ponad 4–5 łatwo wpada w drgania, co ogranicza głębokość i posuw. Sandvik Coromant podaje maksymalny zalecany wysięg jako wielokrotność średnicy trzonka BD. „Tłum.” to wytaczak tłumiony (z tłumikiem drgań), a tłumiony z węglikiem jest wzmacniany węglikiem. Dla stalowego tłumionego podano 7 × BD (krótka odmiana) i 10 × BD (długa).
 
 <Table uklad="liczby">
   | Trzonek       | Toczenie  | Rowki  | Gwinty |
@@ -128,8 +117,8 @@ Przykład (wartości przyjęte do rachunku): otwór głębokości 60 mm wymaga w
 
 Przy wytaczaniu dodatkowo:
 
-* **Głębokość większa niż rε.** Zmniejsza ugięcie promieniowe płytki, co w obróbce wewnętrznej ma duże znaczenie.
-* **Mniejszy promień naroża przy drganiach.** Tak zaleca Sandvik Coromant, gdy pojawiają się drgania.
+* **Głębokość większa niż rε.** W obróbce wewnętrznej mniejsze ugięcie promieniowe płytki ma szczególne znaczenie.
+* **Mniejszy promień naroża przy drganiach.** Mniejszy promień zmniejsza siłę odporową, która odpycha wytaczak od ścianki.
 * **Mocowanie trzonka.** Dla wytaczaków tłumionych Sandvik Coromant zaleca długość mocowania co najmniej 4 × D.
 
 Budowa i rodzaje wytaczaków: [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
@@ -139,7 +128,6 @@ Budowa i rodzaje wytaczaków: [Nóż tokarski wewnętrzny](/technologia/narzedzi
 * **Średnica w obrotach.** Przy toczeniu podstaw obrabianą średnicę Dm, a nie średnicę pręta przed przejściem.
 * **Moc przy dużej głębokości.** Moc netto rośnie liniowo z ap, fn i Vc. Porównaj ją z mocą wrzeciona, zanim zwiększysz którąkolwiek z nich.
 * **Posuw a chropowatość.** Wysokość nierówności rośnie z kwadratem posuwu. Dwa razy większy posuw daje cztery razy większe h.
-* **Teoria a pomiar.** h z wzoru to sama geometria naroża. Zmierzona chropowatość zależy też od drgań, zużycia ostrza i materiału.
 
 ## W G-kodzie \{#w-g-kodzie}
 

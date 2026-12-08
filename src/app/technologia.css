@@ -121,3 +121,10 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 /* „Więcej w Technologii” na kartach kodów i w lekcjach (WiecejTech) */
 .rel-tech .rel small { font: 600 var(--fs-aux, .75rem)/1.2 var(--font-sora, inherit); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
 .rel-tech .rel span { color: var(--ink); }
+
+/* Tagi artykułu (zamiast listy „Powiązane”, audyt 2026-12-08): #tag → /technologia/tag/<slug>, kody G/M jako krótkie chipy */
+.tech-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .15rem; }
+.tech-tag { display: inline-flex; align-items: center; min-height: 2rem; padding: .2rem .7rem; border-radius: 999px; font-size: var(--fs-aux); line-height: 1.2;
+  color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); text-decoration: none; }
+.tech-tag:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.tech-tag-kod { font-family: var(--font-mono, ui-monospace, monospace); color: var(--ink-2); background: var(--surface-2); border-color: var(--line-strong); }
