@@ -18,8 +18,16 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
   const t = tagBySlug((await params).tag);
-  // tag z jednym artykułem nie wnosi nic ponad sam artykuł — poza indeksem (raport SEO, pkt 5.1)
-  return t ? meta({ tytul: tytul(nazwaStrony(t), "Technologia", "GCat"), opis: t.opis, sciezka: tagHref(t.slug), noindex: artsByTag(t.slug).length < 2 }) : { title: "Technologia — GCat" };
+  if (!t) return { title: "Technologia — GCat" };
+  const arts = artsByTag(t.slug);
+  // tytuł z dopiskiem „artykuły”, żeby nie powtarzał tytułu działu (tag „mocowanie” a dział Mocowanie); opis: definicja + tytuły artykułów
+  return meta({
+    tytul: tytul(`${nazwaStrony(t)}: artykuły`, "Technologia", "GCat"),
+    opis: `${hasloOf(t)?.def ?? t.opis} Artykuły: ${arts.slice(0, 4).map((a) => a.title).join(", ")}.`,
+    sciezka: tagHref(t.slug),
+    // tag z jednym artykułem nie wnosi nic ponad sam artykuł — poza indeksem (raport SEO, pkt 5.1)
+    noindex: arts.length < 2,
+  });
 }
 
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
