@@ -213,7 +213,7 @@ export default function SimPage() {
 
   return (
     <div className="grid gap-4 sim-page">
-      <PageBanner src="/img/banner-simulator.jpg" kicker="Narzędzie" title="Symulator"
+      <PageBanner src="/img/banner-simulator.jpg" kicker="Narzędzie" title="Symulator" titleSr="G-kodu 2D/3D"
         subtitle="Wpisz program i sprawdź tor narzędzia w 2D i 3D."
         info={<ul>
           <li>Po wpisaniu litery adresu (G, M, X…) pojawiają się podpowiedzi.</li>

@@ -30,11 +30,13 @@ export interface BannerProps {
   plain?: boolean;
   /** Podtytuł w nagłówku H1 (karty kodów: „G00 — Ruch szybki”, SEO-01). Wygląd bez zmian. */
   subInH1?: boolean;
+  /** Dopisek do H1 tylko dla czytników i robotów (symulator: „Symulator G-kodu 2D/3D”, B2 w SEO-01). Wygląd bez zmian. */
+  titleSr?: string;
 }
 
 const clean = (s: string) => (s.startsWith("/img/banner-") ? s.replace("/img/banner-", "/img/clean/banner-") : s);
 
-export default function PageBanner({ src, title, subtitle, kicker, meta, info, mono, size = "default", priority, plain, vtName: vt, subInH1 }: BannerProps) {
+export default function PageBanner({ src, title, subtitle, kicker, meta, info, mono, size = "default", priority, plain, vtName: vt, subInH1, titleSr }: BannerProps) {
   const noPhoto = plain || !src;
   const photo = noPhoto ? "" : clean(src!);
   const [layers, setLayers] = useState<{ src: string; key: number }[]>([{ src: photo, key: 0 }]);
@@ -93,7 +95,7 @@ export default function PageBanner({ src, title, subtitle, kicker, meta, info, m
               </h1>
             ) : (
               <>
-                <h1 className={cls}>{inner}</h1>
+                <h1 className={cls}>{inner}{titleSr && <span className="sr-only"> {titleSr}</span>}</h1>
                 {subtitle && <p className="banner-sub">{subtitle}</p>}
               </>
             );

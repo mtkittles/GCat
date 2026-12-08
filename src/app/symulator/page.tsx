@@ -5,12 +5,7 @@ export const metadata = meta({
   opis: "Testuj programy CNC w przeglądarce: tor narzędzia 2D/3D dla frezowania i toczenia, ubytek materiału i błędy G-kodu wskazane przez walidator.",
   sciezka: "/symulator",
 });
-/* Nagłówek strony dla czytników ekranu — widok symulatora nie ma tytułu na ekranie (pasek nad treścią pokazuje dział). */
+/* Jedyny H1 strony to tytuł banera w SimPage („Symulator” + niewidoczny dopisek „G-kodu 2D/3D”, B2 w SEO-01). */
 export default function Page() {
-  return (
-    <>
-      <h1 className="sr-only">Symulator G-kodu 2D/3D</h1>
-      <SimPage />
-    </>
-  );
+  return <SimPage />;
 }
