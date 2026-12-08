@@ -1,0 +1,120 @@
+# SEO-01 — audyt odczytowy (8 grudnia 2026)
+
+Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy oddzielone od usprawnień, projekt pierwszej paczki. **Bez zmian w kodzie** — paczka czeka na akceptację Łukasza.
+
+## 1. Jak sprawdzono
+
+| Co | Jak | Ograniczenie |
+|---|---|---|
+| Kod SEO | `src/lib/seo.ts`, `site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`, `next.config.ts` (przekierowania), `lib/jsonld.ts`, strony z listy 4.1 raportu | — |
+| Wszystkie strony | build produkcyjny (main + PR #246), `next start`, przejście **266 adresów**: wszystkie z sitemap + każdy adres znaleziony w linkach `<a href>`. HTML bez JavaScriptu, czyli pierwszy odczyt robota | adres kanoniczny lokalnie to localhost (porównywana ścieżka) |
+| Produkcja | `gcat.pl/robots.txt`, `gcat.pl/sitemap.xml`, przekierowania `www.gcat.pl` i `gcat-alpha.vercel.app` (WebFetch) | powłoka nie ma dostępu do gcat.pl; brak surowych nagłówków HTTP |
+| Wydajność | PageSpeed strony głównej (PDF od Łukasza), `docs/seo-pomiar-startowy.md` | tylko strona główna, tylko dane laboratoryjne |
+| Search Console, Bing | **nie sprawdzono** (brak dostępu) | dane do pozyskania od Łukasza (pkt 8) |
+
+## 2. Co działa (bez zmian)
+
+- **Domena kanoniczna:** `SITE_DOMENA = https://gcat.pl`, na Vercelu zawsze ta domena. Sitemap produkcyjna: 228 adresów, wszystkie `https://gcat.pl/…`. `robots.txt`: `Allow: /`, blokady `/szukaj`, `/keystatic`, `/api/`, mapa `https://gcat.pl/sitemap.xml`.
+- **`www.gcat.pl` → `gcat.pl`** z zachowaniem ścieżki (`/kody/g00`).
+- **Wszystkie 266 adresów: HTTP 200.** Żaden link wewnętrzny nie prowadzi do przekierowania ani błędu.
+- **Canonical = adres strony** na każdej stronie z sitemap. Żadna strona z sitemap nie ma `noindex`.
+- **Każda strona ma własny `title` i `description`.** Opisy do 160 znaków (funkcja `opis()`).
+- **Brak stron osieroconych:** każdy adres z sitemap ma co najmniej jeden link wchodzący z innej strony.
+- **Strony robocze poza indeksem:** `/edytor`, `/rysownik`, `/edycja`, `/keystatic` (`noindex, nofollow`), `/szukaj`, `/konto` (`noindex, follow`), nieistniejący kod (404 + `noindex`).
+- **Przekierowania kodów zbiorczych:** `/kody/g43` → 308 → `/kody/g43-g49`, `/kody/g41` → `/kody/g40-g42` (z `next.config.ts`). Osobnej karty `/kody/g43` nie tworzymy (pkt 4.2 raportu).
+- **Obrazy:** żaden `<img>` bez `alt`. Własny obraz OG dla kart kodów i artykułów (#241).
+- **Dane strukturalne:** WebSite + Organization na `/`, Article w Labs.
+- **Wydajność strony głównej:** 100/100/100/100 (telefon i komputer), LCP 1,5 s / 0,3 s, CLS 0.
+
+## 3. Błędy (rzeczywiste)
+
+| # | Problem | Gdzie | Skutek |
+|---|---|---|---|
+| B1 | **H1 kart kodów ma tekst podwójny:** animowany kod `aria-hidden` + ten sam kod `sr-only` → tekst nagłówka „G00G00”. H1 nie zawiera też nazwy funkcji („Ruch szybki” jest w `<p>` pod spodem) | 55 kart `/kody/*`; `src/components/ui/PageBanner.tsx` (`Decode`) | robot czyta nagłówek „G00G00”, bez słów kluczowych |
+| B2 | **Dwa H1 na symulatorze:** `sr-only` „Symulator G-kodu 2D/3D” i widoczny „Symulator” | `/symulator` | niejednoznaczny nagłówek |
+| B3 | **`gcat-alpha.vercel.app` → `gcat.pl` daje 302** (tymczasowe), nie 308 | ustawienie domeny w Vercel | przy 302 Google może trzymać stary adres w indeksie |
+| B4 | **Powtórzone opisy** w lekcjach P.1–P.3 obu ścieżek (frezowanie i toczenie): ten sam opis, treść w ok. 75% wspólna | `/nauka/frezowanie/p-1…3`, `/nauka/toczenie/p-1…3` | prawie duplikaty; Google wybierze jedną wersję |
+| B5 | Tytuły stron tagów „Mocowanie”, „Materiały” takie same jak tytuły działów | PR #246 | **naprawione w #246** (tytuł „…: artykuły”, opis z definicji i tytułów artykułów) |
+
+## 4. Usprawnienia (nie błędy)
+
+| # | Co | Zakres |
+|---|---|---|
+| U1 | Krótkie opisy (< 70 znaków) kart kodów, m.in. G00 („Przemieszczenie z maksymalną prędkością, bez skrawania.”) i G43–G49 | 16 kart: g00, g01, g02, g20-g21, g28, g43-g49, g54-g59, g68-g69, g76, g81-g83, g90-g91, g94-g95, m03-m05, m08-m09, m30, m98-m99 |
+| U2 | Tytuły dłuższe niż 60 znaków | 12 stron (7 kart, 2 programy, 1 artykuł, 2 wpisy Labs) |
+| U3 | Tytuły kluczowych stron (propozycje w pkt 5) | `/`, `/kody`, `/symulator`, `/kalkulator`, `/kody/g00`, `/kody/g43-g49` |
+| U4 | `lastmod` w sitemap tylko w 2 wpisach Labs | Technologia ma `dodano`, kody i lekcje — brak daty zmiany (SEO-14) |
+| U5 | `priority` i `changeFrequency` w sitemap — Google je pomija | nieszkodliwe, zostają |
+| U6 | Dane strukturalne: brak `BreadcrumbList` (karty, lekcje, artykuły) i `Article` w Technologii | SEO-13 (P2) |
+| U7 | Warianty G0/G1/G2: `/kody/g0` daje 404 | opcjonalne przekierowania 308 (g0→g00, g1→g01, g2/g3→g02, g4→g04) |
+| U8 | Wydajność: ok. 466 KiB danych treści w JS strony głównej, three.js i KaTeX na komputerze | SEO-08 |
+| U9 | IndexNow — brak w repo | SEO-10 |
+
+## 5. Tabela próbki (stan obecny)
+
+| URL | Status | Canonical | Title (znaki) | Description | H1 | Indeks |
+|---|---|---|---|---|---|---|
+| `/` | 200 | `/` | GCat — Analiza G-kodu i Technologia · nauka G-kodu (50) | 149 zn. | „Nauka, symulacja i technologia obróbki CNC.” | tak |
+| `/kody` | 200 | `/kody` | Lista kodów G i M — GCat (24) | 129 zn. | „Katalog kodów G i M” | tak |
+| `/kody/g00` | 200 | `/kody/g00` | G00 — Ruch szybki (pozycjonowanie) — GCat (41) | **55 zn.** | **„G00G00”** (B1) | tak |
+| `/kody/g43-g49` | 200 | `/kody/g43-g49` | G43 G44 G49 — Korekcja długości narzędzia — GCat (48) | **61 zn.** | **„G43 G44 G49G43 G44 G49”** (B1) | tak |
+| `/kody/g43` | 308 → `/kody/g43-g49` | — | — | — | — | przekierowanie |
+| `/symulator` | 200 | `/symulator` | Symulator G-kodu — GCat (23) | 124 zn. | **2 × H1** (B2) | tak |
+| `/kalkulator` | 200 | `/kalkulator` | Kalkulator obrotów i posuwu — GCat (34) | 137 zn. | „Kalkulator skrawania” | tak |
+| `/nauka` | 200 | `/nauka` | Nauka G-kodu krok po kroku — GCat (33) | 120 zn. | „Nauka” | tak |
+| `/technologia` | 200 | `/technologia` | Technologia obróbki skrawaniem — GCat (37) | 130 zn. | „Technologia” | tak |
+| `/programy` | 200 | `/programy` | Gotowe programy CNC — frezowanie i toczenie — GCat (50) | 140 zn. | „Gotowe programy” | tak |
+
+## 6. Propozycje tytułów i opisów (do akceptacji)
+
+Konwencja serwisu zostaje: „Temat — GCat”, myślnik długi, bez `|`.
+
+| URL | Proponowany title (znaki) | Proponowany description |
+|---|---|---|
+| `/` | Nauka G-kodu i programowania CNC, symulator 2D/3D — GCat (56) | bez zmian (zawiera rozwinięcie marki) |
+| `/kody` | Kody G i M CNC: tabela Fanuc i Sinumerik — GCat (47) | bez zmian |
+| `/symulator` | Symulator CNC online 2D/3D: frezarka i tokarka — GCat (53) | Testuj programy CNC w przeglądarce: tor narzędzia 2D/3D dla frezowania i toczenia, ubytek materiału i błędy G-kodu wskazane przez walidator. |
+| `/kalkulator` | Kalkulator CNC: obroty, posuw, moc skrawania — GCat (51) | Oblicz obroty wrzeciona, posuw, moc i moment dla frezowania, toczenia i wiercenia. Prędkość skrawania na start dla grup ISO, ze źródłem. |
+| `/kody/g00` | G00 (G0) — ruch szybki, pozycjonowanie CNC — GCat (49) | G00 (G0) w CNC: szybki dojazd bez skrawania, składnia Fanuc i Sinumerik, różnice G00 i G01, przykłady ruchu narzędzia. |
+| `/kody/g43-g49` | G43 G44 G49 — korekcja długości narzędzia (H) — GCat (52) | Jak działa G43 H w Fanuc? Korekcja długości narzędzia, rejestr H, G44 i G49, przykład programu i typowe błędy. |
+
+Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań, przykład, typowe błędy) — do potwierdzenia przy wdrożeniu.
+
+## 7. Projekt paczki SEO-01 (kod)
+
+| Zmiana | Pliki | Ryzyko |
+|---|---|---|
+| Tytuły i opisy `/`, `/kody`, `/symulator`, `/kalkulator` | `src/app/page.tsx`, `src/app/kody/page.tsx`, `src/app/symulator/page.tsx`, `src/app/kalkulator/page.tsx` | brak; Google i tak może przepisać tytuł |
+| Opcjonalne pola karty kodu `seo.tytul`, `seo.opis` (fallback: `code — name`, `short`), wypełnione dla G00 i G43–G49 | `src/lib/mdx/schema.ts`, `src/lib/gcodes.ts`, `src/app/kody/[slug]/page.tsx`, `keystatic.config.ts`, `content/kody/g00.mdx`, `content/kody/g43-g49.mdx`, testy (roundtrip Keystatic) | **Keystatic musi znać pole** — inaczej zapis w Keystatic je usunie; pilnuje tego test roundtrip |
+| B1: H1 karty = jeden tekst (kod + nazwa), animacja bez podwójnego tekstu; wygląd bez zmian | `src/components/ui/PageBanner.tsx` (`Decode`) | zmiana komponentu wspólnego dla wszystkich banerów z `mono` — zrzuty 390 px przed i po |
+| B2: jeden H1 na symulatorze | `src/app/symulator/page.tsx` albo `SimPage` | brak |
+| B4: opisy lekcji P.1–P.3 z rozróżnieniem frezarka/tokarka | plan kursu (`src/lib/course.ts` lub frontmatter lekcji) | brak |
+| (opcja) U7: przekierowania `/kody/g0`→`g00` itd. | `next.config.ts` (`codeRedirects`) | brak |
+
+**Poza paczką:** U1/U2 (pozostałe karty — paczka treści), U4 `lastmod`, U6 dane strukturalne, U8 wydajność, U9 IndexNow, kalkulatory dedykowane (SEO-09).
+
+## 8. Do zrobienia przez Łukasza (nie da się sprawdzić z sesji)
+
+1. **Vercel → projekt gcat → Settings → Domains → `gcat-alpha.vercel.app` → Edit → Redirect to `gcat.pl`, kod 308** (dziś WebFetch widzi 302). <https://vercel.com/mtkittles-projects/gcat/settings/domains>
+2. **Search Console** (<https://search.google.com/search-console>): Indeksowanie → Strony (eksport), Indeksowanie → Mapy witryn (czy 228 adresów przetworzonych), Skuteczność → 28 dni (eksport CSV: zapytania i strony).
+3. **Bing Webmaster Tools** (<https://www.bing.com/webmasters/>): „Importuj z Google Search Console” → wybrać gcat.pl → potwierdzić mapę witryny.
+
+## 9. Backlog (stan po audycie)
+
+| ID | Stan | Następny krok |
+|---|---|---|
+| SEO-01 | audyt gotowy | paczka z pkt 7 po akceptacji |
+| SEO-02 | sitemap i robots poprawne | `lastmod` (SEO-14) |
+| SEO-03 | brak danych | eksporty od Łukasza (pkt 8.2) |
+| SEO-04 | nie zaczęte | Łukasz: import z GSC (pkt 8.3) |
+| SEO-05 | 6 stron w pkt 6 | w paczce SEO-01 |
+| SEO-06 | projekt w pkt 7 | w paczce SEO-01 (pola `seo`) |
+| SEO-07 | linki bez błędów, brak sierot | — |
+| SEO-08 | pomiar startowy strony głównej | pomiar kart, symulatora, kalkulatora; dane treści w JS |
+| SEO-09 | — | po SEO-01, osobna paczka produktu |
+| SEO-10 | brak IndexNow | po SEO-04 |
+| SEO-11 | `alt` kompletne | — |
+| SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |
+| SEO-13 | WebSite, Organization, Article (Labs) | BreadcrumbList, Article w Technologii |
+| SEO-14 | `lastmod` w 2 adresach | daty z frontmattera |
+| SEO-15, 16 | — | po zebraniu 28 dni danych |
