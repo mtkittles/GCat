@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Odslony from "@/components/zdarzenia/Odslony";
+import Zgoda, { ZgodaLink } from "@/components/zgoda/Zgoda";
 import { SITE_URL } from "@/lib/site";
 import AppToaster from "@/components/shell/AppToaster";
 import SmoothScroll from "@/components/shell/SmoothScroll";
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/konto" className="text-muted">{KONTA_WLACZONE ? "Konto" : "Twój postęp"}</Link>
                 <a href={MAILTO} className="text-muted">Kontakt: {LEGAL.email}</a>
                 <UwagaLink />
+                <ZgodaLink />
                 <AdminFooterLink />
               </nav>
               <div className="wrap pb-6 text-sm text-muted max-w-prose">
@@ -118,6 +120,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ShortcutsHelp />
         {/* Statystyki odwiedzin Vercel Web Analytics (bez ciasteczek) — w buildzie produkcyjnym (też podgląd Vercel); trzeba je włączyć w panelu Vercel. */}
         <Odslony />
+        {/* Google Analytics tylko po zgodzie; bez NEXT_PUBLIC_GA_ID ani baner, ani GA (src/lib/zgoda.ts) */}
+        <Zgoda />
       </body>
     </html>
   );
