@@ -51,7 +51,7 @@ tagi:
   - posuw
   - moc
 ---
-Katalog wiertła podaje dwie liczby: prędkość skrawania Vc i posuw na obrót fn, dobrane do średnicy wiertła i grupy materiału. Program potrzebuje obrotów S i posuwu F. Ten artykuł prowadzi od katalogu do programu i pokazuje, co sprawdzić po drodze: moc i moment wrzeciona, siłę posuwową i czas wiercenia.
+Katalog wiertła podaje dwie liczby: prędkość skrawania \[\[Vc|Vc]] i posuw na obrót \[\[posuw na obrót|fn]], dobrane do średnicy wiertła i grupy materiału. Program potrzebuje obrotów S i posuwu F. Ten artykuł prowadzi od katalogu do programu i pokazuje, co sprawdzić po drodze: moc i moment wrzeciona, siłę posuwową i czas wiercenia.
 
 ## Teoria \{#teoria}
 
@@ -60,8 +60,8 @@ Dobór parametrów wiercenia w pięciu krokach:
 1. **Materiał.** Ustal grupę materiału obrabianego (P, M, K, N, S, H) — od niej zależy tabela w katalogu. Opis grup: [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
 2. **Wiertło.** Wybierz typ wiertła do średnicy, głębokości i dokładności otworu: [Wiertło kręte](/technologia/narzedzia/wiertlo-krete), [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
 3. **Vc i fn z katalogu.** Odczytaj prędkość skrawania i posuw na obrót dla tej średnicy i grupy materiału. Wartości zależą od narzędzia i producenta.
-4. **Obroty i posuw minutowy.** Przelicz Vc na obroty n dla średnicy wiertła, a posuw na obrót na posuw minutowy vf.
-5. **Sprawdzenie maszyny.** Policz moc netto Pc i moment Mc. Porównaj z wykresem mocy i momentu wrzeciona dla obliczonych obrotów.
+4. **Obroty i posuw minutowy.** Przelicz Vc na obroty n dla średnicy wiertła, a posuw na obrót na posuw minutowy \[\[posuw minutowy|vf]].
+5. **Sprawdzenie maszyny.** Policz moc netto \[\[Pc|Pc]] i moment \[\[Mc|Mc]]. Porównaj z wykresem mocy i momentu wrzeciona dla obliczonych obrotów.
 
 <Note kind="warn">
   Prędkość skrawania i posuw na obrót podaje katalog producenta dla konkretnego wiertła i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
@@ -79,7 +79,7 @@ Wydajność, moc netto, moment i siła posuwowa:
 
 <Wzor f="Q = \frac{V_c \cdot D_c \cdot f_n}{4} \\ P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3} \\ M_c = \frac{P_c \cdot 30 \cdot 10^3}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="Q — wydajność [cm³/min]; P_c — moc netto [kW]; M_c — moment [Nm]; F_f — siła posuwowa [N]; k_c — właściwy opór skrawania [N/mm²]; \kappa_r — kąt przystawienia [°]" caption="Wydajność; Moc netto; Moment; Siła posuwowa" />
 
-Przykład (wartości przyjęte do rachunku): wiertło z węglika ⌀12 mm, kąt wierzchołkowy 140°, Vc = 90 m/min, fn = 0,2 mm/obr, kc = 2000 N/mm². Kąt przystawienia to połowa kąta wierzchołkowego: κr = 70°.
+Przykład (wartości przyjęte do rachunku): wiertło z węglika ⌀12 mm, kąt wierzchołkowy 140°, Vc = 90 m/min, fn = 0,2 mm/obr, właściwy opór skrawania \[\[kc|kc]] = 2000 N/mm². \[\[kąt przystawienia|Kąt przystawienia]] to połowa kąta wierzchołkowego: κr = 70°.
 
 <Wzor f="n = \frac{90 \cdot 1000}{3,14 \cdot 12} \approx 2389\ \text{obr/min} \\ v_f = 0,2 \cdot 2389 \approx 478\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
 

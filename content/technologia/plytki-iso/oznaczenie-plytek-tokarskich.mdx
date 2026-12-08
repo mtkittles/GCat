@@ -78,7 +78,7 @@ Każda płytka wymienna ma oznaczenie według ISO 1832, np. CNMG 120408. Cztery 
 
 <Diagram id="tech-plytka-wymiary" />
 
-Na rysunku d to średnica okręgu wpisanego, l długość krawędzi skrawającej, rε promień naroża, s grubość, a α kąt przyłożenia.
+Na rysunku d to średnica okręgu wpisanego, l długość krawędzi skrawającej, \[\[promień naroża płytki|rε]] promień naroża, s grubość, a \[\[kąt przyłożenia|α]] kąt przyłożenia.
 
 Model poniżej składa płytkę z czterech pierwszych liter i promienia naroża. Części płytki na modelu:
 
@@ -93,7 +93,7 @@ Model poniżej składa płytkę z czterech pierwszych liter i promienia naroża.
 
 ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce producent dopisuje własne oznaczenie łamacza wióra. Dalej opisano zapis metryczny płytek tokarskich.
 
-**1. Kształt.** Litera kształtu. Przy rombie i równoległoboku liczba w nazwie to kąt ostry naroża.
+**1. Kształt.** Litera kształtu. Przy rombie i równoległoboku liczba w nazwie to kąt ostry naroża. Do czego służą poszczególne kształty, opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
 
 <Table sort="true">
   | Litera | Kształt       | Kąt naroża |
@@ -117,7 +117,7 @@ ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce produc
   | R      | okrągła       | brak       |
 </Table>
 
-**2. Kąt przyłożenia.** Litera N oznacza kąt przyłożenia 0°, czyli płytkę negatywową. Każdy inny kąt daje płytkę pozytywową (Mitsubishi Materials).
+**2. Kąt przyłożenia.** Litera N oznacza kąt przyłożenia 0°, czyli płytkę negatywową. Każdy inny kąt daje płytkę pozytywową.
 
 <Table sort="true" uklad="liczby">
   | Litera          | N  | A  | B  | C  | P   | D   | E   | F   | G   |
@@ -125,7 +125,7 @@ ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce produc
   | Kąt przyłożenia | 0° | 3° | 5° | 7° | 11° | 15° | 20° | 25° | 30° |
 </Table>
 
-**3. Klasa tolerancji.** Litera łączy tolerancje trzech wymiarów: wysokości naroża m, średnicy okręgu wpisanego d i grubości s. Według Mitsubishi Materials klasy A–J są szlifowane na obwodzie i nazywa się je płytkami „G”. W klasach K–U szlifuje się tylko powierzchnię górną i dolną, a płytki nazywa się „M”. Na tokarkach używa się głównie klas G i M, czasem J. Wartości tolerancji zależą od wielkości płytki i podaje je tabela normy albo katalog.
+**3. Klasa tolerancji.** Litera łączy tolerancje trzech wymiarów: wysokości naroża m, średnicy okręgu wpisanego d i grubości s. Klasy A–J są szlifowane na obwodzie i nazywa się je płytkami „G”. W klasach K–U szlifuje się tylko powierzchnię górną i dolną, a płytki nazywa się „M”. Na tokarkach używa się głównie klas G i M, czasem J. Wartości tolerancji zależą od wielkości płytki i podaje je tabela normy albo katalog.
 
 **4. Mocowanie i łamacz wióra.** Litera mówi, czy płytka ma otwór i jaki, oraz po ilu stronach ma łamacz wióra.
 
@@ -145,7 +145,7 @@ ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce produc
 
 Płytka z łamaczem z obu stron jest dwustronna: po zużyciu naroży z jednej strony można ją obrócić na drugą.
 
-**5. Wielkość.** Dwie cyfry od długości krawędzi skrawającej w milimetrach, bez części dziesiętnych. Przy płytce okrągłej od jej średnicy. ISCAR podaje dla CNMG 12… okrąg wpisany 12,7 mm.
+**5. Wielkość.** Dwie cyfry od długości krawędzi skrawającej w milimetrach, bez części dziesiętnych. Przy płytce okrągłej od jej średnicy. Płytka CNMG 12… ma okrąg wpisany 12,7 mm.
 
 **6. Grubość.** Symbol grubości s. Litera T oznacza grubości pośrednie, np. T3.
 
@@ -161,7 +161,7 @@ Płytka z łamaczem z obu stron jest dwustronna: po zużyciu naroży z jednej st
 
 **9. Kierunek posuwu (opcjonalnie).** Płytka prawa (R), lewa (L) albo neutralna (N).
 
-**10. Oznaczenie producenta.** Po kresce, np. CNMG 120408-MP. Każdy producent ma własny system: u ISCAR w CNMG 120404-F3P litera F oznacza łamacz głównie do obróbki wykańczającej, cyfra 3 obciążenie normalne, a P stal.
+**10. Oznaczenie producenta.** Po kresce, np. CNMG 120408-MP. Każdy producent ma własny system: u ISCAR w CNMG 120404-F3P litera F oznacza łamacz głównie do obróbki wykańczającej, cyfra 3 obciążenie normalne, a P stal. Jak działa łamacz, opisuje artykuł [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
@@ -189,4 +189,4 @@ Symbol wielkości to część całkowita wyniku: 12, 11 i 16. Ten sam okrąg wpi
 
 ## W symulatorze \{#w-symulatorze}
 
-Komentarz przy wymianie narzędzia z kodem płytki, np. `T0101 (NOZ CNMG 120408)`, ustawia w symulatorze tokarki kształt płytki i promień naroża 0,8 mm. Przykład programu jest w artykule „Nóż tokarski zewnętrzny”.
+Komentarz przy wymianie narzędzia z kodem płytki, np. `T0101 (NOZ CNMG 120408)`, ustawia w symulatorze tokarki kształt płytki i promień naroża 0,8 mm. Przykład programu jest w artykule [Nóż tokarski zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny).

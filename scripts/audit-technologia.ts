@@ -15,6 +15,8 @@ import { readFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
 import { ContentErrors, loadContent, splitFrontmatter, type ArtykulEntry, type WpisLabsEntry } from "@/lib/mdx/loader";
 import { mdxPrograms } from "@/lib/mdx/programs";
+import { MARKER_RE } from "@/lib/mdx/remark";
+import { glossaryAnchor, resolveKey, sourcesFrom } from "@/lib/mdx/resolve";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 import { sources } from "@/content/nauka/sources";
@@ -41,7 +43,7 @@ const SYMBOLE: [string, string, string][] = ([
   ["HSS", "hss-stal-szybkotnąca"], ["γ", "kąt-natarcia"], ["CVD|PVD", "powłoka-cvd-i-pvd", "CVD/PVD"],
 ] as string[][]).map(([s, h, l]) => [`(?<![\\p{L}\\d_])(?:${s})(?![\\p{L}\\d_])`, h, l ?? s]);
 /** Tekst do szukania symboli: bez programów, wzorów, komponentów, nagłówków, odnośników i samych dymków. */
-const tekst = (body: string) => body.replace(/```[\s\S]*?```/g, "").replace(/<[A-Z][^>]*\/>/g, "").replace(/^#.*$/gm, "")
+const tekst = (body: string) => body.replace(/\\\[/g, "[").replace(/```[\s\S]*?```/g, "").replace(/<[A-Z][^>]*\/>/g, "").replace(/^#.*$/gm, "")
   .replace(/\[\[[^\]]*\]\]/g, "").replace(/\]\([^)]*\)/g, "]").replace(/`[^`]*`/g, "");
 
 const lessons = (["frezowanie", "toczenie"] as Track[]).flatMap((t) => flat(t).filter((l) => l.doc && l.slug).map((l) => ({ id: l.id, href: lessonHref(t, l.slug!) })));
@@ -62,6 +64,9 @@ async function main() {
     "/kalkulator", "/slownik", "/symulator", "/kody", "/nauka", "/zadania", "/programy", "/fiszki",
   ]);
   const anchors = new Set(c.slownik.map((h) => h.data.anchor));
+  const termSrc = sourcesFrom(c.kody.map((k) => k.data), c.slownik.map((h) => h.data));
+  // resolveKey zwraca kotwicę liczoną z terminu — mapa na kotwicę zapisaną w pliku hasła
+  const byAnchor = new Map(c.slownik.map((h) => [glossaryAnchor(h.data.term), h.data.anchor]));
   let liczbyAll = 0;
 
   // artykuł Technologii albo wpis Labs (klucz „labs/<slug>”; sekcje szablonu i miniatura tylko dla Technologii)
@@ -109,7 +114,9 @@ async function main() {
     if (tech?.data.typ === "porownanie" && !/<Table[^>]*\ssort="true"/.test(body)) notes.push(`${key}: porównanie bez tabeli sortowanej (<Table sort="true">)`);
     if (tech) {
       const txt = tekst(body);
-      const bez = SYMBOLE.filter(([re, h]) => new RegExp(re, "u").test(txt) && !body.includes(`[[${h}`)).map(([, , l]) => l);
+      // hasła, do których prowadzą dymki artykułu (klucz markera jak w resolveKey: karta kodu, potem termin lub alias hasła)
+      const dymki = new Set([...body.replace(/\\\[/g, "[").matchAll(MARKER_RE)].map((m) => resolveKey(m[1], termSrc)).flatMap((r) => (r?.kind === "pojęcie" ? [byAnchor.get(r.anchor)] : [])));
+      const bez = SYMBOLE.filter(([re, h]) => new RegExp(re, "u").test(txt) && !dymki.has(h)).map(([, , l]) => l);
       if (bez.length) notes.push(`${key}: symbole bez dymka [[hasło|symbol]] — ${bez.join(", ")}`);
       if (tech.data.tagi.length < 2) notes.push(`${key}: ${tech.data.tagi.length ? "jeden tag" : "brak tagów"} (pole tagi, 2–6 z technologia/tagi.yaml)`);
     }

@@ -54,18 +54,18 @@ tagi:
   - vc
   - obroty
 ---
-Prędkość skrawania Vc to prędkość, z jaką powierzchnia materiału przesuwa się względem ostrza, w metrach na minutę. Producent narzędzia podaje Vc dla gatunku ostrza i materiału, a program potrzebuje obrotów wrzeciona. Ten sam frez przy tej samej Vc kręci się inaczej na średnicy 10 i 20 mm, więc obroty zawsze przelicza się z Vc i średnicy.
+Prędkość skrawania \[\[Vc|Vc]] to prędkość, z jaką powierzchnia materiału przesuwa się względem ostrza, w metrach na minutę. Producent narzędzia podaje Vc dla gatunku ostrza i materiału, a program potrzebuje obrotów wrzeciona. Ten sam frez przy tej samej Vc kręci się inaczej na średnicy 10 i 20 mm, więc obroty zawsze przelicza się z Vc i średnicy.
 
 ## Teoria \{#teoria}
 
 <Diagram id="vc" />
 
-Punkt na obwodzie w jednym obrocie przebywa drogę π · D. Przy n obrotach na minutę to π · D · n milimetrów na minutę. Dzielenie przez 1000 daje metry na minutę. Stąd wzór na Vc, a po przekształceniu wzór na obroty (wzory niżej).
+Punkt na obwodzie w jednym obrocie przebywa drogę π · D. Przy \[\[n — obroty wrzeciona|n]] obrotach na minutę to π · D · n milimetrów na minutę. Dzielenie przez 1000 daje metry na minutę. Stąd wzór na Vc, a po przekształceniu wzór na obroty (wzory niżej).
 
 Którą średnicę podstawić:
 
 * **toczenie:** obrabiana średnica detalu (Dm), czyli ta, na której w danej chwili pracuje ostrze,
-* **frezowanie:** średnica skrawania na głębokości ap (Dcap). Dla freza walcowego to jego średnica. Dla freza kulistego albo fazowego przy małej głębokości jest mniejsza niż średnica nominalna,
+* **frezowanie:** średnica efektywna \[\[De|De]], czyli ta, na której ostrze skrawa przy głębokości \[\[ap|ap]] (u Sandvik Coromant Dcap). Dla freza walcowego to jego średnica. Dla freza kulistego albo fazowego przy małej głębokości jest mniejsza niż średnica nominalna,
 * **wiercenie:** średnica wiertła.
 
 ## Wzór i przykład \{#wzór-i-przykład}
