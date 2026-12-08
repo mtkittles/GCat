@@ -1,0 +1,132 @@
+---
+title: Bazowanie i mocowanie przedmiotu
+slug: bazowanie-i-mocowanie-przedmiotu
+dzial: mocowanie
+typ: temat
+order: 60
+short: >-
+  Zasada 3-2-1, czyli jak sześć punktów ustala przedmiot, gdzie kierować siły
+  skrawania i docisk, oraz kiedy zamiast imadła użyć łap, płyty magnetycznej
+  albo podciśnieniowej.
+obrobka:
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-08
+sources:
+  - id: carrlane-bazowanie
+    where: >-
+      12 stopni swobody; 3 podpory na płaszczyźnie głównej, 2 oparcia na
+      drugiej, 1 na końcu — razem 9 stopni, pozostałe 3 blokuje docisk; oparcia
+      na powierzchniach obrobionych, jak najdalej od siebie, bez nadmiarowego
+      bazowania; siły skrawania w oparcia, docisk w stronę oparć albo
+      najmocniejszej części przyrządu
+  - id: carrlane-lapa
+    where: >-
+      siła docisku łapy z średnicy śruby, momentu dokręcenia, tarcia i proporcji
+      ramion
+  - id: mpi-plyta-magnetyczna
+    where: >-
+      siła trzymania 160 N/cm²; przedmiot musi przechodzić przez bieguny N i S;
+      przy krawędziach płyty siła mniejsza
+  - id: sav-plyta-magnetyczna
+    where: >-
+      siła trzymania prostopadle do płyty; siła ścinająca 15–30% siły trzymania,
+      zależnie od chropowatości; minimalna grubość przedmiotu względem podziałki
+      biegunów
+  - id: eclipse-magnesy
+    where: >-
+      szczelina powietrzna zmniejsza siłę; pełną siłę daje przedmiot o
+      minimalnej grubości; rodzaj materiału zmienia siłę
+  - id: wikipedia-stol-podcisnieniowy
+    where: >-
+      ciśnienie atmosferyczne dociska przedmiot i zwiększa tarcie; na poziomie
+      morza do ok. 14 psi; mocuje materiały niemagnetyczne
+  - id: cnccookbook-stol-podcisnieniowy
+    where: przedmiot zrywa siła boczna i siła do góry; boczną przenosi tarcie
+  - id: schmalz-sila-trzymania
+    where: >-
+      μ 0,2–0,3 dla powierzchni mokrych, 0,1–0,3 dla naoliwionych; sprawdzić
+      próbą; współczynnik bezpieczeństwa co najmniej 1,5, przy naoliwionych 2,0
+      lub więcej
+powiazane:
+  kody:
+    - g54-g59
+    - g10
+  lekcje:
+    - F0.3
+  hasla:
+    - zero-detalu
+    - układ-współrzędnych
+  artykuly:
+    - mocowanie/imadlo-maszynowe
+    - mocowanie/uchwyty-tokarskie-i-kiel
+  kalkulator: false
+---
+Przedmiot na frezarce trzeba najpierw ustawić w powtarzalnym miejscu, a dopiero potem docisnąć. Ustawienie nazywa się bazowaniem, a docisk mocowaniem. Ten artykuł opisuje zasadę 3-2-1 i mocowania inne niż imadło.
+
+## Teoria \{#teoria}
+
+**Stopnie swobody.** Carr Lane opisuje ruchy przedmiotu jako 12 stopni swobody. Jest to przesuw w obie strony wzdłuż X, Y i Z oraz obrót w obie strony wokół każdej osi. Bazowanie ma odebrać przedmiotowi te ruchy w powtarzalny sposób.
+
+<Diagram id="tech-bazowanie-321" />
+
+**Zasada 3-2-1.** Według Carr Lane sześć punktów oparcia wystarcza, żeby ustalić prostopadłościenny przedmiot:
+
+1. **Trzy podpory pod spodem** wyznaczają płaszczyznę główną. Blokują ruch w dół i obroty wokół osi poziomych.
+2. **Dwa oparcia z boku** blokują ruch w jedną stronę i obrót wokół osi pionowej.
+3. **Jedno oparcie z czoła** blokuje ostatni przesuw.
+
+Sześć oparć blokuje dziewięć z dwunastu ruchów. Pozostałe trzy, czyli odsunięcie od oparć, blokuje docisk.
+
+**Gdzie stawiać oparcia.** Carr Lane zaleca oparcia na powierzchniach obrobionych i jak najdalej od siebie. Zbyt blisko ustawione pozwalają przedmiotowi się kołysać. Dwa oparcia nie powinny blokować tego samego ruchu, bo przedmiot oprze się tylko o jedno z nich. Powierzchnię bazową najlepiej wybrać tak, jak zwymiarowano rysunek.
+
+**Gdzie kierować siły.** Według Carr Lane główne siły skrawania mają przenosić oparcia, a nie docisk. Docisk kieruje się w stronę oparć albo najmocniejszej części przyrządu. Wtedy dociska przedmiot do bazy i go nie wygina.
+
+**Zasada 3-2-1 w imadle.** Podkładki równoległe dają płaszczyznę spodu, a szczęka stała daje bok. Ogranicznik przy końcu szczęki daje oparcie z czoła. Szczęka ruchoma to docisk. Szczegóły: [Imadło maszynowe](/technologia/mocowanie/imadlo-maszynowe).
+
+## Inne mocowania \{#inne-mocowania}
+
+| Mocowanie            | Kiedy                                               | Ograniczenia                                                                                           |
+| -------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Imadło               | przedmioty prostopadłościenne do szerokości szczęk  | rozstaw szczęk; obrabiana część musi wystawać nad szczęki                                              |
+| Łapy dociskowe       | duże i nieregularne przedmioty na stole             | docisk zależy od śruby, momentu i proporcji ramion łapy (Carr Lane); łapy zasłaniają część powierzchni |
+| Płyta magnetyczna    | przedmioty stalowe i żeliwne, dostęp z pięciu stron | tylko materiały ferromagnetyczne; siła spada przy szczelinie i cienkim przedmiocie                     |
+| Płyta podciśnieniowa | cienkie płyty, aluminium, tworzywa                  | mała siła boczna; potrzebna szczelna, płaska powierzchnia spodu                                        |
+
+**Płyta magnetyczna.** Przedmiot musi leżeć na biegunach N i S, bo zamyka obwód magnetyczny (MPI). Siła spada przy szczelinie powietrznej i przy przedmiocie cieńszym niż minimalna grubość (Eclipse Magnetics). SAV podaje siłę trzymania prostopadle do płyty. Siła ścinająca, która opiera się sile skrawania w bok, wynosi tylko 15–30% tej wartości.
+
+**Płyta podciśnieniowa.** Ciśnienie atmosferyczne dociska przedmiot do płyty. Na poziomie morza daje to do ok. 14 psi (ok. 0,1 MPa). Według CNCCookbook przedmiot zrywa siła boczna i siła do góry. Boczną przenosi tylko tarcie.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Docisk podciśnieniowy to różnica ciśnień razy powierzchnia pod przedmiotem. Siłę boczną liczy się z tarcia i współczynnika bezpieczeństwa:
+
+<Wzor f="F_N = \Delta p \cdot A \\ F_{boczna} = \frac{\mu \cdot F_N}{S}" legend="F_N — siła docisku [N]; \Delta p — podciśnienie [MPa = N/mm²]; A — powierzchnia pod przedmiotem objęta podciśnieniem [mm²]; F_{boczna} — dopuszczalna siła w bok [N]; \mu — współczynnik tarcia; S — współczynnik bezpieczeństwa" caption="Siła docisku podciśnienia; Dopuszczalna siła boczna" />
+
+Przykład (wartości przyjęte do rachunku): płyta aluminiowa 200 × 150 mm, podciśnienie 0,08 MPa, chłodziwo. Według Schmalz dla powierzchni mokrych μ = 0,2–0,3, a współczynnik bezpieczeństwa przy powierzchniach naoliwionych to co najmniej 2.
+
+<Wzor f="F_N = 0,08 \cdot 200 \cdot 150 = 2400\ \text{N} \\ F_{boczna} = \frac{0,2 \cdot 2400}{2} = 240\ \text{N}" caption="μ = 0,2, S = 2" kind="obliczenie" />
+
+Docisk 2400 N daje tylko 240 N w bok. To wystarcza do lekkiego wykańczania, ale nie do zgrubnego frezowania pełną szerokością.
+
+Dla porównania płyta magnetyczna: karta MPI podaje 160 N/cm². Przedmiot stalowy 100 × 50 mm, czyli 50 cm², daje 8000 N prostopadle do płyty. Według SAV w bok zostaje 15–30%, czyli 1200–2400 N. Wartość katalogowa dotyczy pełnego styku i wystarczającej grubości.
+
+<WzorSuwaki f="F_{boczna} = \frac{\mu \cdot \Delta p \cdot A}{S}" wynik="F_{boczna}" jednostka="N" oblicz="mu * p * a * b / s" zmienne="p: \Delta p [MPa] 0,02–0,09 co 0,01 = 0,08; a: a [mm] 20–500 co 10 = 200; b: b [mm] 20–500 co 10 = 150; mu: \mu [–] 0,1–0,6 co 0,05 = 0,2; s: S [–] 1,5–3 co 0,5 = 2" cyfry="0" caption="Siła boczna na płycie podciśnieniowej: przelicz sam (A = a · b)" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Bazowanie ustala, gdzie fizycznie leży przedmiot. Przesunięcie punktu zerowego, np. G54, mówi sterowaniu, gdzie to miejsce jest. Opisuje to karta [G54–G59](/kody/g54-g59) i lekcja F0.3.
+
+Gdy każdy przedmiot partii dosuwa się do tych samych oparć, G54 mierzy się raz. Przy kilku przyrządach na stole każdy dostaje własne przesunięcie. Programowe ustawianie przesunięć opisuje karta [G10](/kody/g10).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Oparcie na surowej powierzchni.** Odlew albo pręt z walcowni nie da powtarzalnej bazy. Pierwszą operacją obrabia się powierzchnię, która potem jest bazą.
+* **Nadmiarowe bazowanie.** Cztery podpory pod spodem albo trzy oparcia z boku sprawiają, że przedmiot opiera się o przypadkowe punkty.
+* **Docisk w złą stronę.** Docisk skierowany od oparć wygina przedmiot albo go z nich zsuwa.
+* **Siła w bok na płycie magnetycznej i podciśnieniowej.** Obie trzymają mocno w pionie, a w bok tylko ułamek tej siły. Stawia się wtedy ogranicznik, w który idzie siła skrawania.
+* **Przedmiot przy krawędzi płyty magnetycznej.** Przy krawędziach płyty siła jest mniejsza (MPI), więc małe przedmioty kładzie się bliżej środka.

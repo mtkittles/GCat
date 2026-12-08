@@ -1,0 +1,135 @@
+---
+title: Imadło maszynowe
+slug: imadlo-maszynowe
+dzial: mocowanie
+typ: temat
+order: 50
+short: >-
+  Budowa imadła frezarskiego, płyty szczęk i podkładki równoległe, ustawienie
+  imadła czujnikiem wzdłuż osi X i siła mocowania potrzebna, żeby przedmiot nie
+  przesunął się pod frezem.
+obrobka:
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-08
+sources:
+  - id: kurt-hdl6
+    where: >-
+      zawsze mocować przez płyty szczęk; bez nich uszkadza się powierzchnię
+      szczęk, co obniża dokładność i powtarzalność
+  - id: kurt-dl640
+    where: >-
+      mocować naprzeciw siebie albo z przekładką; tylko rękojeść z kompletu albo
+      klucz dynamometryczny; bez przedłużek i młotka; przy podkładkach dół
+      przedmiotu na wysokości górnej powierzchni szczęki ruchomej albo niżej,
+      inaczej szczęka się unosi
+  - id: kurt-3400v
+    where: >-
+      tabela siły mocowania od momentu na rękojeści: 40 ft-lb — 4673 lb, 60
+      ft-lb — 7500 lb; przy mocowaniu jednostronnym przedmiot zastępczy po
+      drugiej stronie; gdy potrzeba większej siły — większe imadło
+  - id: cimco-imadlo
+    where: >-
+      lewa śruba mocno, prawa lekko; czujnik na szczęce stałej, przejazd w X,
+      stukanie gumowym młotkiem; dokręcić prawą, potem lewą, sprawdzić ponownie
+  - id: travers-imadlo
+    where: >-
+      po dokręceniu ponownie przejechać czujnikiem wzdłuż szczęki i sprawdzić,
+      czy imadło się nie przesunęło
+  - id: carrlane-sila-mocowania
+    where: >-
+      przypadek bez oparć — całą siłę skrawania przenosi tarcie; μ = 0,19;
+      współczynnik bezpieczeństwa 2:1; zbyt duża siła szkodzi tak jak zbyt mała
+  - id: enerpac-sila-mocowania
+    where: >-
+      siła mocowania z siły skrawania i współczynnika tarcia; k = 0,12 dla
+      aluminium w chłodziwie; współczynnik bezpieczeństwa 1,5
+  - id: carrlane-bazowanie
+    where: >-
+      siły skrawania mają iść w oparcia, a docisk w stronę oparć albo
+      najmocniejszej części przyrządu
+powiazane:
+  kody:
+    - g54-g59
+  lekcje:
+    - F0.3
+  hasla:
+    - zero-detalu
+  artykuly:
+    - mocowanie/bazowanie-i-mocowanie-przedmiotu
+    - mocowanie/bicie-i-wysieg
+    - obliczenia/moc-i-moment
+  kalkulator: false
+---
+Imadło maszynowe to najczęstsze mocowanie na frezarce. Ustala położenie przedmiotu i przenosi siły skrawania na stół. Ten artykuł opisuje budowę imadła, ustawianie go czujnikiem i rachunek siły mocowania.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-imadlo-budowa" />
+
+Części imadła:
+
+1. **Korpus**: prowadnica szczęki ruchomej, przykręcony do stołu.
+2. **Szczęka stała**: baza przedmiotu w osi Y.
+3. **Szczęka ruchoma**: dosuwa przedmiot do szczęki stałej.
+4. **Śruba**: kręci się ją rękojeścią na sześciokącie, opiera się na łożysku oporowym.
+5. **Podkładka równoległa**: baza przedmiotu w osi Z.
+6. **Przedmiot**: leży na podkładce i wystaje nad szczęki o wysokość h.
+
+**Płyty szczęk.** Kurt Workholding zaleca mocować zawsze przez płyty szczęk. Bez nich uszkadza się powierzchnię szczęki stałej i ruchomej. Imadło traci wtedy dokładność i powtarzalność.
+
+**Podkładki równoległe.** Unoszą przedmiot tak, żeby frez nie wjechał w szczęki. Według instrukcji Kurt dół przedmiotu ma leżeć na wysokości górnej powierzchni szczęki ruchomej albo niżej. Przy mocowaniu wyżej szczęka ruchoma się unosi i imadło traci dokładność.
+
+**Mocowanie.** Kurt zaleca mocować przedmiot naprzeciw siebie, czyli na środku szczęk. Jeśli przedmiot leży tylko z jednej strony, po drugiej stronie wkłada się przedmiot zastępczy tej samej grubości. Imadło dokręca się rękojeścią z kompletu albo kluczem dynamometrycznym. Przedłużki i młotek niszczą łożysko oporowe i gwint śruby.
+
+**Siła mocowania od momentu.** Producent imadła podaje siłę mocowania dla momentu na rękojeści. W tabeli Kurt dla imadeł 3400V moment 40 ft-lb (ok. 54 Nm) daje 4673 lb (ok. 20,8 kN). Moment 60 ft-lb (ok. 81 Nm) daje 7500 lb (ok. 33,4 kN). Inne imadło ma inną tabelę.
+
+## Ustawienie imadła \{#ustawienie-imadła}
+
+<Diagram id="tech-imadlo-ustawienie" />
+
+Szczęka stała ma leżeć równolegle do osi X. Inaczej ścianka frezowana wzdłuż X wyjdzie skośna względem boku przedmiotu. Procedura według podręcznika CIMCO:
+
+1. Wyczyść stół i spód imadła.
+2. Mocno dokręć śrubę lewą. Wokół niej imadło będzie się obracać.
+3. Śrubę prawą dokręć lekko, tak żeby imadło dało się przesunąć stuknięciem.
+4. Załóż czujnik zegarowy i oprzyj końcówkę o płytę szczęki stałej.
+5. Przejedź stołem w X wzdłuż szczęki. Stukaj imadło gumowym młotkiem, aż wskazanie przestanie się zmieniać.
+6. Dokręć śrubę prawą, potem lewą. Przejedź czujnikiem jeszcze raz, bo dokręcanie może przesunąć imadło (Travers).
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Gdy przedmiot nie opiera się o nic w kierunku siły skrawania, całą siłę przenosi tarcie między szczękami a przedmiotem. Tak liczy uproszczony przypadek Carr Lane, a Enerpac liczy siłę mocowania z siły skrawania i współczynnika tarcia:
+
+<Wzor f="F_{sp} = \frac{S \cdot F_s}{\mu}" legend="F_{sp} — potrzebna siła mocowania [N]; F_s — siła skrawania do przeniesienia tarciem [N]; S — współczynnik bezpieczeństwa; \mu — współczynnik tarcia szczęka–przedmiot" caption="Siła mocowania z tarcia" />
+
+Wzór nie dzieli siły między dwie szczęki. To uproszczenie po stronie bezpiecznej, przyjęte do rachunku.
+
+Przykład (wartości przyjęte do rachunku): siła skrawania Fs = 1500 N, współczynnik bezpieczeństwa S = 2 jak u Carr Lane.
+
+<Wzor f="F_{sp} = \frac{2 \cdot 1500}{0,19} \approx 15\,789\ \text{N} \approx 15,8\ \text{kN}" caption="Stal na sucho, μ = 0,19 (Carr Lane)" kind="obliczenie" />
+
+<Wzor f="F_{sp} = \frac{2 \cdot 1500}{0,12} = 25\,000\ \text{N} = 25\ \text{kN}" caption="Aluminium w chłodziwie, μ = 0,12 (Enerpac)" kind="obliczenie" />
+
+Imadło 3400V daje ok. 20,8 kN przy 54 Nm. To wystarczy dla stali na sucho, ale nie dla aluminium w chłodziwie. Tam potrzeba ok. 81 Nm albo zmiany ustawienia. Carr Lane zaleca, żeby siły skrawania szły w oparcia, a nie w sam docisk. W imadle takim oparciem jest szczęka stała albo ogranicznik.
+
+<WzorSuwaki f="F_{sp} = \frac{S \cdot F_s}{\mu}" wynik="F_{sp}" jednostka="N" oblicz="s * fs / mu" zmienne="fs: F_s [N] 100–5000 co 50 = 1500; s: S [–] 1–3 co 0,1 = 2; mu: \mu [–] 0,05–0,6 co 0,01 = 0,19" cyfry="0" caption="Siła mocowania z tarcia: przelicz sam" />
+
+## W G-kodzie \{#w-g-kodzie}
+
+Położenie przedmiotu w imadle program zna z przesunięcia punktu zerowego, np. G54. Opisuje to karta [G54–G59](/kody/g54-g59) i lekcja F0.3 o przesunięciach. Szczęka ruchoma zmienia położenie z szerokością przedmiotu, a szczęka stała nie. Dlatego zero w osi Y ustawia się zwykle od strony szczęki stałej.
+
+Kolejny przedmiot tej samej partii leży wtedy w tym samym miejscu i G54 się nie zmienia. Warunek: przedmiot dosunięty do tej samej szczęki, podkładek i ogranicznika.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Siła za mała albo za duża.** Za mała siła mocowania pozwala przedmiotowi przesunąć się pod frezem. Za duża odkształca cienki przedmiot albo przyrząd (Carr Lane).
+* **Chłodziwo i olej.** Zmniejszają tarcie, więc ta sama siła mocowania trzyma słabiej. Rachunek z suchym μ zawyża zapas.
+* **Przedmiot za wysoko na podkładkach.** Szczęka ruchoma się unosi, a przedmiot może się przechylić.
+* **Mocowanie jednostronne.** Bez przedmiotu zastępczego szczęka ruchoma ustawia się skośnie.
+* **Przedłużka na rękojeści.** Nie daje bezpiecznie większej siły, tylko niszczy łożysko oporowe. Gdy siły brakuje, Kurt zaleca większe imadło.
+* **Imadło nie sprawdzone po dokręceniu.** Dokręcanie śrub potrafi je przesunąć, więc przejazd czujnikiem powtarza się na końcu.

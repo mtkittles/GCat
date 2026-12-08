@@ -226,9 +226,135 @@ export function ChuckTailstock() {
   );
 }
 
+/* ================= imadło maszynowe — budowa (przekrój wzdłuż śruby) ================= */
+export function ViseParts() {
+  const bed = 124, base = 168, top = 78;
+  return (
+    <Fig id="tim" title="Imadło maszynowe — budowa" h={206}
+      legend={[["acc", "płyty szczęk i siła mocowania Fsp"]]}
+      marks={[<>Korpus z prowadnicą, przykręcony do stołu.</>, <>Szczęka stała: baza w osi Y.</>, <>Szczęka ruchoma, przesuwana śrubą.</>, <>Śruba z łożyskiem oporowym; kręci się ją rękojeścią na sześciokącie.</>, <>Podkładka równoległa: baza w osi Z.</>, <>Przedmiot: dół na podkładce, nie wyżej niż górna krawędź szczęk.</>]}
+      caption={<>Przekrój imadła maszynowego wzdłuż śruby; proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          <line x1={4} y1={base} x2={356} y2={base} className="axis-c" />
+          <T x={352} y={base + 14} anchor="end" cls="t-sm t-mut">stół</T>
+          <path d={P([[18, bed], [332, bed], [332, base], [18, base]])} className="holder" />
+          <path d={P([[30, top - 12], [80, top - 12], [80, bed], [30, bed]])} className="holder" />
+          <path d={P([[80, top], [88, top], [88, bed], [80, bed]])} className="p-fill-acc" />
+          <path d={P([[80, top], [88, top], [88, bed], [80, bed]])} className="p-acc" fill="none" />
+          <path d={P([[210, top - 12], [262, top - 12], [262, bed + 10], [210, bed + 10]])} className="holder" />
+          <path d={P([[202, top], [210, top], [210, bed], [202, bed]])} className="p-fill-acc" />
+          <path d={P([[202, top], [210, top], [210, bed], [202, bed]])} className="p-acc" fill="none" />
+          <path d={P([[150, bed + 16], [336, bed + 16], [336, bed + 26], [150, bed + 26]])} className="cutter" />
+          {Array.from({ length: 11 }, (_, i) => <line key={i} x1={160 + i * 16} y1={bed + 16} x2={166 + i * 16} y2={bed + 26} className="p-ext" />)}
+          <path d={P([[336, bed + 12], [350, bed + 12], [350, bed + 30], [336, bed + 30]])} className="cutter" />
+          <path d={P([[94, 102], [196, 102], [196, bed], [94, bed]])} className="cutter" />
+          <path d={P([[88, 60], [202, 60], [202, 102], [88, 102]])} fill={c.hatch} className="p-con" />
+          <line x1={250} y1={56} x2={214} y2={56} className="p-acc" markerEnd={c.a("acc")} />
+          <T x={254} y={60} cls="t-sm t-acc">Fsp</T>
+          <line x1={210} y1={top} x2={226} y2={top} className="p-ext" />
+          <line x1={202} y1={60} x2={226} y2={60} className="p-ext" />
+          <Dim c={c} x1={222} y1={60} x2={222} y2={top} label="h" lside={1} />
+          <Step x={60} y={150} n={1} />
+          <line x1={55} y1={top - 12} x2={55} y2={40} className="p-ext" /><Step x={55} y={34} n={2} />
+          <line x1={248} y1={top - 12} x2={290} y2={40} className="p-ext" /><Step x={296} y={34} n={3} />
+          <line x1={320} y1={bed + 16} x2={320} y2={104} className="p-ext" /><Step x={320} y={98} n={4} />
+          <line x1={120} y1={bed} x2={120} y2={146} className="p-ext" /><Step x={120} y={152} n={5} />
+          <line x1={146} y1={60} x2={146} y2={40} className="p-ext" /><Step x={146} y={34} n={6} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= ustawienie imadła czujnikiem (widok z góry) ================= */
+export function ViseIndicate() {
+  const y0 = 64, y1 = 150, xL = 54, xR = 306, jaw = 92;
+  return (
+    <Fig id="tiu" title="Ustawienie imadła równolegle do osi X" h={196}
+      legend={[["acc", "droga czujnika wzdłuż szczęki stałej"]]}
+      marks={[<>Śruba lewa dokręcona: oś obrotu imadła przy ustawianiu.</>, <>Śruba prawa lekko dokręcona: imadło da się obrócić lekkim stuknięciem.</>, <>Końcówka czujnika na płycie szczęki stałej; stół jedzie w X.</>, <>Odczyty na obu końcach szczęki mają być takie same.</>]}
+      caption={<>Imadło na stole frezarki w widoku z góry; proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          {[30, 176].map((y) => <line key={y} x1={4} y1={y} x2={356} y2={y} className="p-cons" />)}
+          <T x={8} y={192} cls="t-sm t-mut">rowek teowy stołu</T>
+          <path d={P([[xL, y0], [xR, y0], [xR, y1], [xL, y1]])} className="holder" />
+          <path d={P([[xL + 6, y0 + 6], [xR - 6, y0 + 6], [xR - 6, jaw], [xL + 6, jaw]])} className="holder" />
+          <line x1={xL + 6} y1={jaw} x2={xR - 6} y2={jaw} className="thick p-acc" />
+          <path d={P([[xL + 6, y1 - 30], [xR - 6, y1 - 30], [xR - 6, y1 - 6], [xL + 6, y1 - 6]])} className="holder" />
+          <circle cx={xL - 14} cy={(y0 + y1) / 2} r={7} className="cutter" />
+          <circle cx={xR + 14} cy={(y0 + y1) / 2} r={7} className="holder" />
+          <line x1={xL + 30} y1={jaw + 12} x2={xR - 30} y2={jaw + 12} className="p-acc" markerEnd={c.a("acc")} />
+          <T x={180} y={jaw + 28} anchor="middle" cls="t-sm t-acc">X</T>
+          <circle cx={xL + 30} cy={jaw + 4} r={4} className="p-con" fill="none" />
+          <circle cx={xR - 30} cy={jaw + 4} r={4} className="p-con" fill="none" strokeDasharray="2 2" />
+          <T x={xL + 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
+          <T x={xR - 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
+          <line x1={xL - 14} y1={(y0 + y1) / 2 + 9} x2={xL - 14} y2={y1 + 10} className="p-ext" /><Step x={xL - 14} y={y1 + 16} n={1} />
+          <line x1={xR + 14} y1={(y0 + y1) / 2 + 9} x2={xR + 14} y2={y1 + 10} className="p-ext" /><Step x={xR + 14} y={y1 + 16} n={2} />
+          <line x1={xL + 30} y1={jaw + 8} x2={xL + 60} y2={y1 - 36} className="p-ext" /><Step x={xL + 66} y={y1 - 40} n={3} />
+          <line x1={xR - 30} y1={y0 - 4} x2={xR - 30} y2={y0 - 2} className="p-ext" /><Step x={xR - 6} y={y0 - 12} n={4} />
+          <T x={180} y={y1 - 14} anchor="middle" cls="t-sm t-mut">szczęka ruchoma</T>
+          <T x={180} y={y0 + 20} anchor="middle" cls="t-sm t-mut">szczęka stała</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= bazowanie 3-2-1 (rzut z przodu i z góry) ================= */
+export function Locate321() {
+  const tri = (x: number, y: number, dir: "up" | "down" | "right") => {
+    const s = 8;
+    const pts: Pt[] = dir === "up" ? [[x, y], [x - s, y + s * 1.4], [x + s, y + s * 1.4]]
+      : dir === "down" ? [[x, y], [x - s, y - s * 1.4], [x + s, y - s * 1.4]]
+      : [[x, y], [x - s * 1.4, y - s], [x - s * 1.4, y + s]];
+    return <path d={P(pts)} className="cutter" />;
+  };
+  return (
+    <Fig id="tbz" title="Bazowanie 3-2-1" h={218}
+      legend={[["acc", "siła mocowania — w stronę podpór i oparć"]]}
+      marks={[<>Trzy podpory pod spodem: płaszczyzna bazowa.</>, <>Dwa oparcia z boku: kierunek i obrót wokół osi pionowej.</>, <>Jedno oparcie z czoła: położenie wzdłuż.</>]}
+      caption={<>Klocek oparty na sześciu punktach; widok z przodu (po lewej) i z góry (po prawej), proporcje poglądowe.</>}>
+      {(c) => (
+        <g>
+          <line x1={180} y1={8} x2={180} y2={210} className="p-cons" />
+          <T x={90} y={20} anchor="middle" cls="t-b">Z przodu</T>
+          <T x={270} y={20} anchor="middle" cls="t-b">Z góry</T>
+          {/* z przodu */}
+          <path d={P([[34, 80], [160, 80], [160, 140], [34, 140]])} fill={c.hatch} className="p-con" />
+          {tri(52, 140, "up")}{tri(142, 140, "up")}
+          <path d={P([[97, 140], [89, 151], [105, 151]])} className="cutter" strokeDasharray="2 2" />
+          {tri(34, 110, "right")}
+          <line x1={97} y1={46} x2={97} y2={76} className="p-acc" markerEnd={c.a("acc")} />
+          <line x1={176} y1={110} x2={164} y2={110} className="p-acc" markerEnd={c.a("acc")} />
+          <Step x={97} y={172} n={1} />
+          <line x1={52} y1={152} x2={92} y2={168} className="p-ext" /><line x1={142} y1={152} x2={102} y2={168} className="p-ext" />
+          <Step x={14} y={110} n={3} />
+          {/* z góry */}
+          <path d={P([[214, 70], [340, 70], [340, 150], [214, 150]])} fill={c.hatch} className="p-con" />
+          {tri(236, 70, "down")}{tri(318, 70, "down")}
+          {tri(214, 110, "right")}
+          {[[232, 136], [322, 136], [277, 86]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5} className="p-con" fill="none" strokeDasharray="2 2" />)}
+          <line x1={277} y1={196} x2={277} y2={154} className="p-acc" markerEnd={c.a("acc")} />
+          <line x1={358} y1={110} x2={344} y2={110} className="p-acc" markerEnd={c.a("acc")} />
+          <Step x={277} y={40} n={2} />
+          <line x1={236} y1={58} x2={270} y2={44} className="p-ext" /><line x1={318} y1={58} x2={284} y2={44} className="p-ext" />
+          <Step x={194} y={110} n={3} />
+          <T x={277} y={210} anchor="middle" cls="t-sm t-mut">podpory spodu — linią przerywaną</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-oprawki-przekroj": () => <ChuckTypes />,
   "tech-zlacza-wrzeciona": () => <SpindleInterfaces />,
   "tech-bicie-wysieg": () => <RunoutOverhang />,
   "tech-uchwyt-kiel": () => <ChuckTailstock />,
+  "tech-imadlo-budowa": () => <ViseParts />,
+  "tech-imadlo-ustawienie": () => <ViseIndicate />,
+  "tech-bazowanie-321": () => <Locate321 />,
 };
