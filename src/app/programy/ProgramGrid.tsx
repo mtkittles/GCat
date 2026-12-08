@@ -68,7 +68,7 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
         </section>
       ))}
 
-      <Drawer.Root open={open && !!sel} onOpenChange={(v) => { if (!v) setOpen(false); }} direction={wide ? "right" : "bottom"}
+      <Drawer.Root noBodyStyles open={open && !!sel} onOpenChange={(v) => { if (!v) setOpen(false); }} direction={wide ? "right" : "bottom"}
         {...snapProps(!wide, sheet)}>
         <Drawer.Portal>
           <Drawer.Overlay className="vd-overlay" />

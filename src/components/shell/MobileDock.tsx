@@ -52,9 +52,15 @@ export default function MobileDock({ tech }: { tech: TechData }) {
   const [hidden, setHidden] = useHideOnScroll();
   const [prev, setPrev] = useState(path);
   if (prev !== path) { setPrev(path); if (open) setOpen(false); if (hidden) setHidden(false); }
+  // bezpiecznik po zmianie strony: gdyby blokada przewijania z arkusza (position: fixed na <body>) została, zdejmij ją
+  useEffect(() => {
+    const b = document.body.style;
+    if (b.position === "fixed") { b.removeProperty("position"); b.top = b.left = b.right = b.height = ""; }
+    if (getComputedStyle(document.body).pointerEvents === "none") b.pointerEvents = "";
+  }, [path]);
 
   return (
-    <Drawer.Root open={open} onOpenChange={setOpen}>
+    <Drawer.Root noBodyStyles open={open} onOpenChange={setOpen}>
       <nav className="bottom-nav dock" data-hidden={hidden && !open ? "" : undefined} aria-label="Nawigacja mobilna"
         onFocusCapture={() => setHidden(false)}>
         {DOCK.map((t) => {

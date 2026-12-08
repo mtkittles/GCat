@@ -232,8 +232,10 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
 .bottom-nav.dock .dock-key[aria-current="page"] svg { color: var(--accent-ink); }
 .dock-led { position: absolute; top: 7px; right: calc(50% - 20px); }
 
-.vd-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, .55); }
-.vd { position: fixed; z-index: 71; background: var(--surface); border: 1px solid var(--line-strong); outline: none; }
+/* Arkusze Vaul mają noBodyStyles (bez position: fixed na <body> w Safari/iOS — zostawało po przejściu z linku w arkuszu
+   i „zawieszało” stronę, a nowa strona przewijała się do starej pozycji). Tło trzyma sama nakładka i arkusz: */
+.vd-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, .55); touch-action: none; overscroll-behavior: contain; }
+.vd { position: fixed; z-index: 71; background: var(--surface); border: 1px solid var(--line-strong); outline: none; overscroll-behavior: contain; }
 .vd-bottom {
   left: 0; right: 0; bottom: 0; max-height: 88dvh; display: flex; flex-direction: column; gap: .7rem;
   padding: .45rem .85rem calc(1rem + env(safe-area-inset-bottom, 0px)); border-bottom: 0; border-radius: 18px 18px 0 0;
