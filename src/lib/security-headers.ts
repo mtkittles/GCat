@@ -8,6 +8,8 @@
   - Supabase (konto, synchronizacja, dziennik zadań, panel redakcji) — https/wss *.supabase.co,
   - GitHub (Keystatic w przeglądarce: api.github.com, awatary) — panel treści,
   - Vercel Web Analytics — skrypt i zgłoszenia z tej samej domeny (/_vercel/insights),
+  - Google Analytics 4 (tylko po zgodzie, src/lib/zgoda.ts) — googletagmanager.com, *.google-analytics.com,
+    *.google.com (https://developers.google.com/tag-platform/security/guides/csp, „Google Analytics” bez funkcji reklamowych),
   - pasek komentarzy Vercel (vercel.live) — tylko w podglądach (VERCEL_ENV=preview).
   Nowa usługa zewnętrzna = wpis tutaj + test w tests/security-headers.test.ts.
 */
@@ -19,11 +21,11 @@ type Zrodla = Record<string, string[]>;
 export function cspZrodla({ dev = false, preview = false, https = false, keystatic = false }: Srodowisko = {}): Zrodla {
   const z: Zrodla = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'"],
+    "script-src": ["'self'", "'unsafe-inline'", "https://www.googletagmanager.com"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:", "https://avatars.githubusercontent.com"],
+    "img-src": ["'self'", "data:", "blob:", "https://avatars.githubusercontent.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"],
     "font-src": ["'self'", "data:"],
-    "connect-src": ["'self'", "https://*.supabase.co", "wss://*.supabase.co", "https://api.github.com"],
+    "connect-src": ["'self'", "https://*.supabase.co", "wss://*.supabase.co", "https://api.github.com", "https://*.google-analytics.com", "https://*.google.com", "https://www.googletagmanager.com"],
     "media-src": ["'self'", "data:", "blob:"],
     "worker-src": ["'self'", "blob:"],
     "frame-src": ["'self'"],
