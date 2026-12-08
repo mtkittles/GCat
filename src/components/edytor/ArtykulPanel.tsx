@@ -73,7 +73,7 @@ export default function ArtykulPanel({ data, onChange }: { data: Data; onChange:
           )} />
       </Group>
       <Group title="Tagi i powiązania" id="f-powiazane">
-        <Picker label="Tagi (2–6, #…)" value={tagi} onChange={(v) => set("tagi", v.slice(0, 6))} options={TAGI.map((t) => [t.slug, `#${t.nazwa}`])} />
+        <Picker label="Tagi (2–6)" value={tagi} onChange={(v) => set("tagi", v.slice(0, 6))} options={TAGI.map((t) => [t.slug, t.nazwa])} />
         <Picker label="Karty kodów" value={pow.kody} onChange={(v) => setPow("kody", v)} options={gcodes.map((g) => [g.slug, `${g.code} — ${g.name}`])} />
         <Picker label="Lekcje" value={pow.lekcje} onChange={(v) => setPow("lekcje", v)} options={lekcje.map((l) => [l.id, `${l.id} ${l.title}`])} />
         <div className="rys-checks"><label><input type="checkbox" checked={pow.kalkulator} onChange={(e) => setPow("kalkulator", e.target.checked)} />odnośnik do kalkulatora parametrów skrawania</label></div>

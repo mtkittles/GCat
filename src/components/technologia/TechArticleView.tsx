@@ -65,7 +65,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
       {edit("short", <p className="lead max-w-prose">{a.short}</p>)}
       {(tags.length > 0 || rel.kody.length > 0 || rel.kalkulator) && edit("powiazane", (
         <nav className="tech-tags" aria-label="Tagi i kody">
-          {tags.map((t) => <Link key={t.slug} href={tagHref(t.slug)} className="tech-tag">#{t.nazwa}</Link>)}
+          {tags.map((t) => <Link key={t.slug} href={tagHref(t.slug)} className="tech-tag">{t.nazwa}</Link>)}
           {rel.kody.map((r) => <Link key={r.href} href={r.href} className="tech-tag tech-tag-kod" title={r.label}>{r.tag}</Link>)}
           {rel.kalkulator && <Link href="/kalkulator" className="tech-tag tech-tag-kod">kalkulator</Link>}
         </nav>
