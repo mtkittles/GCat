@@ -31,7 +31,7 @@ Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy odd
 | # | Problem | Gdzie | Skutek |
 |---|---|---|---|
 | B1 | **H1 kart kodów ma tekst podwójny:** animowany kod `aria-hidden` + ten sam kod `sr-only` → tekst nagłówka „G00G00”. H1 nie zawiera też nazwy funkcji („Ruch szybki” jest w `<p>` pod spodem) | 55 kart `/kody/*`; `src/components/ui/PageBanner.tsx` (`Decode`) | robot czyta nagłówek „G00G00”, bez słów kluczowych |
-| B2 | **Dwa H1 na symulatorze:** `sr-only` „Symulator G-kodu 2D/3D” i widoczny „Symulator” | `/symulator` | **naprawione w `feat/seo-02`**: jeden H1 z banera „Symulator” + niewidoczny dopisek „G-kodu 2D/3D” (`PageBanner titleSr`) |
+| B2 | **Dwa H1 na symulatorze:** `sr-only` „Symulator G-kodu 2D/3D” i widoczny „Symulator” | `/symulator` | **naprawione w `feat/seo-02`**: baner „Symulator” był ukryty CSS-em na każdej szerokości (drugi H1 + wczytywane zdjęcie) — usunięty; zostaje jeden H1 „Symulator G-kodu 2D/3D” (`sr-only`) |
 | B3 | ~~`gcat-alpha.vercel.app` → `gcat.pl` daje 302~~ — **błędny odczyt WebFetch**. Panel Vercel (Settings → Domains) pokazuje 308 (stałe), tak jak `www.gcat.pl` | ustawienie domeny w Vercel | **brak błędu**; źródłem prawdy dla przekierowań jest panel Vercel |
 | B4 | **Powtórzone opisy** w lekcjach P.1–P.3 obu ścieżek (frezowanie i toczenie): ten sam opis, treść w ok. 75% wspólna | `/nauka/frezowanie/p-1…3`, `/nauka/toczenie/p-1…3` | **naprawione w `feat/seo-02`**: osobne opisy frezarka/tokarka (`seoOpis` w `LessonDoc`, `podstawy.ts`); treść lekcji bez zmian |
 | B5 | Tytuły stron tagów „Mocowanie”, „Materiały” takie same jak tytuły działów | PR #246 | **naprawione w #246** (tytuł „…: artykuły”, opis z definicji i tytułów artykułów) |
