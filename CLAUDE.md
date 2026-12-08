@@ -24,6 +24,7 @@ kalkulatory, słownik. Stack: **Next.js 16 (App Router) + React 19 + TypeScript 
 - `src/lib/obszary.ts`, `src/components/obszary/` — obszary nauki (V3.0b): Programowanie CNC, Technologia, Pomiar i jakość („wkrótce”). Panel boczny = szyna obszarów + drzewo (`AppSidebar`, `AreaTree`), na telefonie to samo drzewo w arkuszu „Więcej” (`MobileDock`), wybór w `data-obszar` (`lib/ui/prefs.ts`). Pulpit: `ObszaryPicker`; karty działów Technologii: `components/technologia/TechCards.tsx` (bento z `bento()`), podglądy `obszary/previews.tsx` (ruch tylko w widoku, `useLive`), ikony dwubarwne `obszary/icons.tsx`, style `src/app/obszary.css`.
 - `docs/karty-kodow.md` — standard opracowania kart i lekcji + tabela statusu audytu. **Czytaj przed pracą nad treścią.**
 - `docs/audyt-tresci-2026-10.md` — raport audytu treści.
+- `docs/seo-raport-2026-12.md` — brief SEO 1.0 (backlog SEO-01…16, plan 90 dni). Następny duży etap po porządkach w Technologii; zaczynamy od SEO-01 (audyt produkcji, bez zmian w kodzie).
 
 ## Polecenia
 
