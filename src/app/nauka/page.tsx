@@ -3,7 +3,7 @@ import TrackLessons from "@/components/lesson/TrackLessons";
 import { trackPlan } from "@/components/lesson/trackPlan";
 import { lessonHref, readyLessons } from "@/lib/course";
 import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
-import { CncPreview } from "@/components/obszary/previews";
+import { CncPreview, FiszkiPreview, KodyPreview, PlanPreview, TurnPreview, ZadaniaPreview } from "@/components/obszary/previews";
 import { IcoBook, IcoCode, IcoMill, IcoPath, IcoSim, IcoTurn } from "@/components/obszary/icons";
 import { exercises } from "@/lib/content";
 import LearnMap from "@/components/pulpit/LearnMap";
@@ -33,27 +33,27 @@ const SCIEZKI: BentoItem[] = [
     foot: pl(NF, "lekcja", "lekcje", "lekcji"),
   },
   {
-    key: "tok", href: "/nauka/toczenie", title: "Toczenie", icon: <IcoTurn />,
+    key: "tok", href: "/nauka/toczenie", title: "Toczenie", icon: <IcoTurn />, pv: <TurnPreview />,
     short: "Tokarka w osiach X i Z: średnica, stała prędkość skrawania, cykle toczenia i gwintowania.",
     foot: pl(NT, "lekcja", "lekcje", "lekcji"),
   },
   {
-    key: "start", href: "/nauka/start", title: "7 dni do pierwszego programu", icon: <IcoPath />,
+    key: "start", href: "/nauka/start", title: "7 dni do pierwszego programu", icon: <IcoPath />, pv: <PlanPreview />,
     short: "30–40 minut dziennie z lekcji frezowania, z testami. Na końcu piszesz program płytki.",
     foot: "plan na 7 dni",
   },
   {
-    key: "kody", href: "/kody", title: "Kody G i M", icon: <IcoCode />,
+    key: "kody", href: "/kody", title: "Kody G i M", icon: <IcoCode />, pv: <KodyPreview />,
     short: "Karty kodów z przykładami Fanuc i Sinumerik oraz typowymi błędami.",
     foot: pl(gcodes.length, "karta", "karty", "kart"),
   },
   {
-    key: "zad", href: "/zadania", title: "Zadania", icon: <IcoSim />,
+    key: "zad", href: "/zadania", title: "Zadania", icon: <IcoSim />, pv: <ZadaniaPreview />,
     short: "Piszesz program do rysunku, a symulator sprawdza tor narzędzia.",
     foot: pl(exercises.length, "zadanie", "zadania", "zadań"),
   },
   {
-    key: "fiszki", href: "/fiszki", title: "Fiszki", icon: <IcoBook />,
+    key: "fiszki", href: "/fiszki", title: "Fiszki", icon: <IcoBook />, pv: <FiszkiPreview />,
     short: "Hasła słownika, wzory i kody G/M z powtórkami metodą Leitnera.",
     foot: "powtórki",
   },
