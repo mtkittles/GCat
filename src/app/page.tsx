@@ -3,7 +3,13 @@ import { ArrowRight } from "lucide-react";
 import type { ResumeLesson } from "@/components/pulpit/types";
 import HeroWindow from "@/components/pulpit/HeroWindow";
 import HeroCta from "@/components/pulpit/HeroCta";
-import CategoryMarquee from "@/components/pulpit/CategoryMarquee";
+import SourcesMarquee from "@/components/pulpit/SourcesMarquee";
+import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
+import { CncPreview, PomiarPreview, TechPreview } from "@/components/obszary/previews";
+import { IcoBook, IcoCaliper, IcoCalculator, IcoCnc, IcoCode, IcoMill, IcoPath, IcoSim } from "@/components/obszary/icons";
+import { OBSZAR } from "@/lib/obszary";
+import { dzialy, publicArts } from "@/lib/technologia";
+import { KATEGORIA_LABEL, wpisy } from "@/lib/labs";
 import Reveal from "@/components/pulpit/Reveal";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { ShotCalc, ShotLesson, ShotSim } from "@/components/pulpit/Shots";
@@ -23,8 +29,9 @@ export const metadata = meta({
 
 /*
   Strona startowa (V3.1, „w duchu Framera”, czerń): krótki nagłówek z mottem, okno programu z trzema detalami,
-  pas działów, trzy filary (ucz się · testuj · stosuj), źródła i zakończenie. Panel boczny i dok bez zmian.
-  Kafle obszarów i mapa nauki — na /nauka. Wszystkie liczby i treści z danych serwisu.
+  pas producentów i norm z bibliografii (przewijany, jedna linia), trzy obszary GCat i „Od pierwszego bloku…”
+  jako żywe karty bento (BentoCards — wzór kart Technologii, 2026-12-08), zakończenie. Panel boczny i dok bez zmian.
+  Wszystkie liczby i treści z danych serwisu.
 */
 const LESSONS: ResumeLesson[] = (["frezowanie", "toczenie"] as const).flatMap((t) =>
   readyLessons(t).map((l) => ({ track: t, id: l.id, title: l.title, href: lessonHref(t, l.slug!) })));
@@ -41,6 +48,57 @@ const AUTHORS = (() => {
   return [...n.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], "pl")).map(([a]) => a);
 })();
 const N_SOURCES = Object.keys(sources).length;
+
+/** Trzy obszary GCat (OBSZAR w src/lib/obszary.ts) — rząd równych kart; Pomiar i jakość „wkrótce”. */
+const OBSZARY_KARTY: BentoItem[] = [
+  {
+    key: "cnc", href: OBSZAR.cnc.href!, title: OBSZAR.cnc.title, short: OBSZAR.cnc.lead, icon: <IcoCnc />, pv: <CncPreview />,
+    foot: `${pl(LESSONS.length, "lekcja", "lekcje", "lekcji")} · ${pl(gcodes.length, "kod", "kody", "kodów")}`,
+  },
+  {
+    key: "tech", href: OBSZAR.tech.href!, title: OBSZAR.tech.title, short: OBSZAR.tech.lead, icon: <IcoMill />, pv: <TechPreview />,
+    foot: `${pl(dzialy.length, "dział", "działy", "działów")} · ${pl(publicArts.length, "artykuł", "artykuły", "artykułów")}`,
+  },
+  {
+    key: "pomiar", soon: true, title: OBSZAR.pomiar.title, short: OBSZAR.pomiar.lead, icon: <IcoCaliper />, pv: <PomiarPreview />,
+    foot: "wkrótce",
+  },
+];
+/** „Od pierwszego bloku do gotowego detalu”: nauka (duża), symulator, kalkulatory, Labs, programy, kody. */
+const KROKI: BentoItem[] = [
+  {
+    key: "nauka", big: true, href: "/nauka", title: "Ucz się składni", icon: <IcoBook />, pv: <ShotLesson />,
+    short: "Lekcje frezowania i toczenia z testami po każdym temacie, od osi i układu współrzędnych do cykli i podprogramów.",
+    chips: ["Frezowanie", "Toczenie", "Fanuc", "Sinumerik", "Plan na 7 dni"],
+    foot: pl(LESSONS.length, "lekcja", "lekcje", "lekcji"),
+  },
+  {
+    key: "sym", href: "/symulator", title: "Testuj w symulatorze", icon: <IcoSim />, pv: <ShotSim />,
+    short: "Tor narzędzia 2D/3D, zebrany materiał i uwagi walidatora, zanim program trafi na maszynę.",
+    foot: "Otwórz symulator",
+  },
+  {
+    key: "kal", href: "/kalkulator", title: "Stosuj w praktyce", icon: <IcoCalculator />, pv: <ShotCalc />,
+    short: "Obroty, posuw i czas maszynowy dla frezowania, toczenia, wiercenia i gwintowania — na telefonie przy maszynie.",
+    foot: "4 rodzaje obróbki",
+  },
+  {
+    key: "labs", href: "/labs", title: "GCat Labs", icon: <IcoPath />,
+    short: "Studia przypadków i dobór narzędzi: problem, obliczenia, program, wniosek.",
+    chips: wpisy.slice(0, 2).map((w) => w.title.split(":")[0]),
+    foot: `${pl(wpisy.length, "wpis", "wpisy", "wpisów")}${wpisy[0] ? ` · ${KATEGORIA_LABEL[wpisy[0].kategoria].toLowerCase()}` : ""}`,
+  },
+  {
+    key: "prog", href: "/programy", title: "Gotowe programy", icon: <IcoMill />,
+    short: "Programy detali z tabelą narzędzi — otwierasz w symulatorze i zmieniasz.",
+    foot: pl(PROGRAMS.length, "program", "programy", "programów"),
+  },
+  {
+    key: "kody", href: "/kody", title: "Kody G i M", icon: <IcoCode />,
+    short: "Karty kodów z przykładami Fanuc i Sinumerik oraz typowymi błędami.",
+    foot: pl(gcodes.length, "karta", "karty", "kart"),
+  },
+];
 
 export default function Home() {
   return (
@@ -72,38 +130,22 @@ export default function Home() {
         </div>
       </div>
 
-      <CategoryMarquee />
+      <SourcesMarquee authors={AUTHORS} n={N_SOURCES} />
+
+      <section className="pz" aria-labelledby="pz-obszary" data-rv>
+        <header className="pz-head">
+          <h2 id="pz-obszary" className="pz-title">Trzy obszary GCat</h2>
+          <p className="pz-lead">Program, technologia i pomiar — to, co decyduje o dobrym detalu.</p>
+        </header>
+        <BentoCards items={OBSZARY_KARTY} className="hb-obszary" />
+      </section>
 
       <section className="pz" aria-labelledby="pz-filary" data-rv>
         <header className="pz-head">
           <h2 id="pz-filary" className="pz-title">Od pierwszego bloku do gotowego detalu</h2>
-          <p className="pz-lead">Trzy kroki, które powtarzasz przy każdym programie: zrozum zapis, sprawdź tor, użyj w praktyce.</p>
+          <p className="pz-lead">Zrozum zapis, sprawdź tor w symulatorze i policz parametry. Do tego studia przypadków, gotowe programy i karty kodów.</p>
         </header>
-        <div className="fl3">
-          <Link href="/nauka" className="fl3-card live-card">
-            <ShotLesson />
-            <span className="fl3-txt"><h3>Ucz się składni</h3>
-              <p>Lekcje frezowania i toczenia z testami po każdym temacie oraz karty kodów G i M z przykładami.</p></span>
-            <span className="fl3-go">Plan kursu <ArrowRight aria-hidden /></span>
-          </Link>
-          <Link href="/symulator" className="fl3-card live-card">
-            <ShotSim />
-            <span className="fl3-txt"><h3>Testuj w symulatorze</h3>
-              <p>Wklej program — symulator 2D/3D pokaże tor, zebrany materiał i uwagi walidatora, zanim program trafi na maszynę.</p></span>
-            <span className="fl3-go">Otwórz symulator <ArrowRight aria-hidden /></span>
-          </Link>
-          <Link href="/kalkulator" className="fl3-card live-card">
-            <ShotCalc />
-            <span className="fl3-txt"><h3>Stosuj w praktyce</h3>
-              <p>Kalkulatory obrotów i posuwów, gotowe programy detali z tabelą narzędzi i dział Technologia o narzędziach i obróbce.</p></span>
-            <span className="fl3-go">Kalkulatory <ArrowRight aria-hidden /></span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="src3" aria-labelledby="src3-t" data-rv>
-        <p id="src3-t" className="src3-k">Treści oparte na dokumentacji producentów i normach — {pl(N_SOURCES, "pozycja", "pozycje", "pozycji")} w bibliografii</p>
-        <ul className="src3-list">{AUTHORS.map((a) => <li key={a}>{a}</li>)}</ul>
+        <BentoCards items={KROKI} className="hb-kroki" />
       </section>
 
       <section className="end3" aria-labelledby="end3-t" data-rv>

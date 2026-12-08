@@ -1,12 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 import { KORPUS, WALEK } from "@/content/heroDetale";
 import { HOME_DEMO } from "@/content/homeDemo";
 import { heroDetale } from "@/components/pulpit/heroData";
-import { CATEGORIES } from "@/components/pulpit/CategoryMarquee";
-import { dzialy } from "@/lib/technologia";
 
 describe("strona startowa V3.1 — okno programu", () => {
   it("programy detali (Fanuc) przechodzą walidator bez uwag", () => {
@@ -52,14 +50,11 @@ describe("strona startowa V3.1 — okno programu", () => {
     expect(at("G03 X58. Y51. R6.")).toBe("arc");
   });
 
-  it("pas działów prowadzi do istniejących stron", () => {
-    const tech = new Set(dzialy.map((d) => d.slug));
-    for (const { href, label } of CATEGORIES) {
-      if (!href) { expect(label).toBe("Pomiar i jakość"); continue; }
-      const m = /^\/technologia\/(.+)$/.exec(href);
-      if (m) expect(tech.has(m[1]), href).toBe(true);
-      else expect(existsSync(`src/app${href}/page.tsx`), href).toBe(true);
-    }
+  it("karty bento strony głównej prowadzą do istniejących stron (href w src/app/page.tsx)", () => {
+    const src = readFileSync("src/app/page.tsx", "utf8");
+    const hrefs = [...src.matchAll(/href: "(\/[^"]*)"/g)].map((m) => m[1]);
+    expect(hrefs.length).toBeGreaterThanOrEqual(5);
+    for (const h of hrefs) expect(existsSync(`src/app${h}/page.tsx`), h).toBe(true);
   });
 });
 

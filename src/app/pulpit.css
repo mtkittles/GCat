@@ -207,20 +207,6 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .pv3 .pz-title { font: 600 var(--fs-h1)/1.08 var(--font-display); letter-spacing: -.035em; }
 .pv3 .pz-lead { order: 3; flex-basis: 100%; margin: 0; padding-right: max(0px, calc(100% - 58ch)); font-size: var(--fs-text); line-height: 1.5; color: var(--muted); }
 
-/* trzy filary */
-.fl3 { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.fl3-card {
-  position: relative; display: flex; flex-direction: column; gap: 1.1rem; padding: .55rem .55rem 1.35rem; border-radius: var(--radius-lg); text-decoration: none; color: inherit;
-  background: var(--card); box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, background .2s;
-}
-.fl3-card:hover, .fl3-card:focus-visible { box-shadow: 0 0 0 1px var(--line-strong); }
-.fl3-txt { display: grid; gap: .3rem; padding: 0 .85rem; }
-.fl3-card h3 { margin: 0; font: 500 var(--fs-h3)/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
-.fl3-card p { margin: 0; font-size: var(--fs-text); line-height: 1.5; color: var(--muted); }
-.fl3-go { margin-top: auto; padding: 0 .85rem; display: inline-flex; align-items: center; gap: .4rem; font: 500 var(--fs-text)/1 var(--font-sans); color: var(--ink); }
-.fl3-go svg { width: 17px; height: 17px; transition: transform .15s; }
-.fl3-card:hover .fl3-go svg { transform: translateX(3px); }
-
 /* „zrzut” w karcie: makieta ekranu na wnęce, wygaszona w dół i w prawo jak zrzut w oknie */
 .sh {
   --sh-bg: var(--surface); position: relative; height: 196px; overflow: hidden; display: flex; flex-direction: column;
@@ -270,10 +256,22 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 
 
 /* źródła */
-.src3 { display: grid; gap: 1.1rem; justify-items: center; text-align: center; padding-block: .5rem; }
-.src3-k { margin: 0; font: 500 var(--fs-small)/1.4 var(--font-sans); color: var(--muted); }
-.src3-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; }
-.src3-list li { font: 600 var(--fs-text)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink-2); opacity: .75; }
+/* producenci i normy z bibliografii: jedna przewijana linia (SourcesMarquee) */
+.src-mq { display: grid; gap: .55rem; margin-top: calc(-1 * clamp(1.5rem, 3.5vw, 3rem)); }
+.src-mq .mq { margin-top: 0; }
+.src-mq-k { margin: 0; text-align: center; font: 500 var(--fs-small)/1.4 var(--font-sans); color: var(--muted); }
+.src-mq-track { animation-duration: 110s; }
+.src-row { gap: clamp(1.5rem, 3vw, 2.25rem); padding-block: .35rem; }
+.src-it { white-space: nowrap; font: 600 var(--fs-text)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink-2); }
+.src-mq-band:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* bento strony głównej (BentoCards): makiety ekranów w oknie karty */
+.hb-kroki .tc-pv .sh { height: 168px; }
+@media (max-width: 639px) { .hb-kroki .tc-pv .sh { height: 132px; } .hb-kroki .tc.is-hero .tc-pv .sh { min-height: 0; height: 190px; } .hb-obszary .tc-pv svg { max-height: 110px; } }
+.hb-kroki .tc.is-hero .tc-pv .sh { flex: 1; height: auto; min-height: 220px; }
+.hb-obszary .tc-pv svg, .hb-kroki .tc-pv > svg { width: 100%; height: auto; max-height: 150px; }
+.tc.is-soon { opacity: 1; border-style: dashed; }
+.tc.is-soon .tc-k { color: var(--muted); }
 
 /* zakończenie */
 .end3 { display: grid; justify-items: start; gap: .9rem; padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1rem, 3vw, 2rem); border-top: 1px solid var(--line); }
