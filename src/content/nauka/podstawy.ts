@@ -24,6 +24,9 @@ const lathe = (h?: string): Block[] => [
 
 const p1 = (k: P): LessonDoc => ({
   id: `${k}P.1`,
+  seoOpis: k === "F"
+    ? "Ruch główny i posuwowy na frezarce: co się obraca, co przesuwa w osiach X, Y i Z i dlaczego program opisuje ruch narzędzia względem przedmiotu."
+    : "Ruch główny i posuwowy na tokarce: przedmiot obraca się w uchwycie, suport przesuwa nóż w osiach X i Z. Program opisuje ruch narzędzia względem przedmiotu.",
   slug: "p-1-obrabiarka-i-ruchy",
   title: "Obrabiarka i jej ruchy",
   minutes: 7,
@@ -103,6 +106,9 @@ const p1 = (k: P): LessonDoc => ({
 
 const p2 = (k: P): LessonDoc => ({
   id: `${k}P.2`,
+  seoOpis: k === "F"
+    ? "Frez, oprawka i wrzeciono: długość narzędzia L, rejestr H w G43, wysięg i punkt programowany. Dlaczego bezpieczny tor nie chroni oprawki przed kolizją."
+    : "Zespół narzędziowy na start ścieżki toczenia: oprawka, wysięg, punkt programowany, tabela korekcji (geometria i zużycie), nóż tokarski z płytką wymienną.",
   slug: "p-2-zespol-narzedziowy",
   title: "Zespół narzędziowy",
   minutes: 7,
@@ -193,6 +199,9 @@ const p2 = (k: P): LessonDoc => ({
 
 const p3 = (k: P): LessonDoc => ({
   id: `${k}P.3`,
+  seoOpis: k === "F"
+    ? "Przed pierwszym uruchomieniem programu na frezarce: punkt zerowy W i G54, mocowanie w imadle na podkładkach, głębokość obróbki względem szczęk."
+    : "Przed pierwszym uruchomieniem programu na tokarce: punkt zerowy w osi obrotu na czole, mocowanie w szczękach uchwytu, korekcje narzędzi.",
   slug: "p-3-ustawienie-przedmiotu",
   title: "Ustawienie przedmiotu",
   minutes: 8,

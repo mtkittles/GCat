@@ -134,6 +134,8 @@ export interface LessonDoc {
   id: string; slug: string; title: string; minutes: number;
   /** Jedno zdanie: co uczeń umie po lekcji. */
   goal: string;
+  /** Opis w Google, gdy `goal` nie wystarcza (np. lekcje P.1–P.3 wspólne dla obu ścieżek — B4 w SEO-01). Do 160 znaków. */
+  seoOpis?: string;
   theory: Block[];
   /**
    * `data` — ramka „Dane przykładu”: pary [nazwa, wartość] — maszyna, jednostki, zero W, półfabrykat,
