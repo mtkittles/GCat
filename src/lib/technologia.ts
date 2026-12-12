@@ -11,7 +11,7 @@ export type Obrobka = "frezowanie" | "toczenie" | "wiercenie";
 export interface TechArt {
   /** <dział>/<slug> */
   key: string;
-  title: string; slug: string; dzial: string; typ: ArtTyp; order: number; short: string;
+  title: string; slug: string; dzial: string; typ: ArtTyp; order: number; short: string; seoTitle?: string;
   obrobka: Obrobka[]; poziom: 1 | 2 | 3; normy: string[];
   /** tagi z content/technologia/tagi.yaml */
   tagi: string[];

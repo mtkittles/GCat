@@ -37,7 +37,7 @@ export function hasloToEntry(h: Haslo): GlossaryEntry {
 export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: string; label: string }[] }; thumb: Thumb | null; minutes: number }): TechArt {
   const d = a.data;
   return {
-    key: `${d.dzial}/${d.slug}`, title: d.title, slug: d.slug, dzial: d.dzial, typ: d.typ, order: d.order, short: d.short,
+    key: `${d.dzial}/${d.slug}`, title: d.title, slug: d.slug, dzial: d.dzial, typ: d.typ, order: d.order, short: d.short, ...(d.seoTitle ? { seoTitle: d.seoTitle } : {}),
     obrobka: d.obrobka, poziom: d.poziom, normy: d.normy, tagi: d.tagi, stan: d.stan, plan: d.plan, dodano: d.dodano,
     sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
     powiazane: d.powiazane, headings: a.meta.headings, thumb: a.thumb, minutes: a.minutes,
@@ -48,7 +48,7 @@ export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: strin
 export function wpisToEntry(w: { data: WpisLabs; meta: { headings: { id: string; label: string }[] }; thumb: Thumb | null; minutes: number }): WpisLabsDane {
   const d = w.data;
   return {
-    slug: d.slug, title: d.title, kategoria: d.kategoria, rodzaj: d.rodzaj, data: d.data, autor: d.autor, short: d.short,
+    slug: d.slug, title: d.title, kategoria: d.kategoria, rodzaj: d.rodzaj, data: d.data, autor: d.autor, short: d.short, ...(d.seoTitle ? { seoTitle: d.seoTitle } : {}),
     obrobka: d.obrobka, poziom: d.poziom, stan: d.stan,
     sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
     powiazane: d.powiazane, headings: w.meta.headings, thumb: w.thumb, minutes: w.minutes,

@@ -16,6 +16,8 @@ export interface LibProgram {
   level: "podstawowy" | "średni" | "zaawansowany";
   /** jedno–dwa zdania: co to za detal i czego uczy */
   summary: string;
+  /** tytuł w Google, gdy „tytuł — GCat” przekracza 60 znaków (SEO U2); do 53 znaków */
+  seoTitle?: string;
   /** kody i techniki pokazane w programie */
   features: string[];
   /** półfabrykat: frezarka — prostopadłościan z zerem, tokarka — pręt */

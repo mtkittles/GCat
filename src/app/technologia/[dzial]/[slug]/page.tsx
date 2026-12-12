@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { dzial, slug } = await params;
   const a = artByKey(`${dzial}/${slug}`);
   if (!a) return { title: "Technologia — GCat" };
-  return meta({ tytul: tytul(a.title, dzialBySlug(a.dzial)?.title ?? "Technologia", "GCat"), opis: a.short, sciezka: artHref(a), noindex: a.plan === "pro", wlasnyObraz: true });
+  return meta({ tytul: tytul(a.seoTitle || a.title, dzialBySlug(a.dzial)?.title ?? "Technologia", "GCat"), opis: a.short, sciezka: artHref(a), noindex: a.plan === "pro", wlasnyObraz: true });
 }
 
 /* Układ: src/components/technologia/TechArticleView.tsx (ten sam widok w edytorze treści). */

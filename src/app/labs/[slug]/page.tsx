@@ -14,7 +14,7 @@ type P = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const w = wpisBySlug((await params).slug);
   if (!w) return { title: "GCat Labs" };
-  return meta({ tytul: tytul(w.title, "Labs", "GCat"), opis: w.short, sciezka: wpisHref(w) });
+  return meta({ tytul: tytul(w.seoTitle || w.title, "Labs", "GCat"), opis: w.short, sciezka: wpisHref(w) });
 }
 
 /* Wpis laboratorium: content/labs/<slug>.mdx, widok src/components/labs/LabsWpisView.tsx, dane strukturalne Article. */

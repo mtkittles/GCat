@@ -41,9 +41,9 @@ Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy odd
 | # | Co | Zakres |
 |---|---|---|
 | U1 | Krótkie opisy (< 70 znaków) kart kodów, m.in. G00 („Przemieszczenie z maksymalną prędkością, bez skrawania.”) i G43–G49 | 16 kart: g00, g01, g02, g20-g21, g28, g43-g49, g54-g59, g68-g69, g76, g81-g83, g90-g91, g94-g95, m03-m05, m08-m09, m30, m98-m99 — **zrobione**: g00 i g43-g49 w #247, pozostałe 14 (`seoDescription`, 129–146 zn.) w `feat/seo-02` |
-| U2 | Tytuły dłuższe niż 60 znaków | 12 stron (7 kart, 2 programy, 1 artykuł, 2 wpisy Labs) |
+| U2 | Tytuły dłuższe niż 60 znaków | 12 stron (7 kart, 2 programy, 1 artykuł, 2 wpisy Labs) — **zrobione w `feat/seo-03`**: `seoTitle` (≤ 53 zn.) w kartach, programach, Technologii i Labs; po buildzie 0 tytułów > 60 |
 | U3 | Tytuły kluczowych stron (propozycje w pkt 5) | `/`, `/kody`, `/symulator`, `/kalkulator`, `/kody/g00`, `/kody/g43-g49` |
-| U4 | `lastmod` w sitemap tylko w 2 wpisach Labs | Technologia ma `dodano`, kody i lekcje — brak daty zmiany (SEO-14) |
+| U4 | `lastmod` w sitemap tylko w 2 wpisach Labs | Technologia ma `dodano`, kody i lekcje — brak daty zmiany (SEO-14) — **`feat/seo-03`**: data ostatniego commita pliku (`src/lib/lastmod.ts`) dla kart, Technologii i Labs; tylko przy pełnej historii git (Vercel: `VERCEL_DEEP_CLONE=true`), w płytkim klonie bez lastmod (Labs: data wpisu) |
 | U5 | `priority` i `changeFrequency` w sitemap — Google je pomija | nieszkodliwe, zostają |
 | U6 | Dane strukturalne: brak `BreadcrumbList` (karty, lekcje, artykuły) i `Article` w Technologii | SEO-13 (P2) |
 | U7 | Warianty G0/G1/G2: `/kody/g0` daje 404 | opcjonalne przekierowania 308 (g0→g00, g1→g01, g2/g3→g02, g4→g04) |
@@ -108,7 +108,7 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-03 | brak danych | eksporty od Łukasza (pkt 8.2) |
 | SEO-04 | nie zaczęte | Łukasz: import z GSC (pkt 8.3) |
 | SEO-05 | 6 stron w pkt 6 | PR #247 |
-| SEO-06 | pola `seoTitle`, `seoDescription` w kartach; 16 kart z krótkim opisem uzupełnione | U2: tytuły > 60 znaków (12 stron) |
+| SEO-06 | pola `seoTitle`, `seoDescription` w kartach; 16 kart z krótkim opisem uzupełnione; U2 — `seoTitle` też w Labs, Technologii, programach | — |
 | SEO-07 | linki bez błędów, brak sierot | — |
 | SEO-08 | pomiar startowy strony głównej | pomiar kart, symulatora, kalkulatora; dane treści w JS |
 | SEO-09 | — | po SEO-01, osobna paczka produktu |
@@ -116,5 +116,5 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-11 | `alt` kompletne | — |
 | SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |
 | SEO-13 | WebSite, Organization, Article (Labs) | BreadcrumbList, Article w Technologii |
-| SEO-14 | `lastmod` w 2 adresach | daty z frontmattera |
+| SEO-14 | `lastmod` z historii git (karty, Technologia, Labs) — `feat/seo-03` | lekcje i programy (pliki TS z wieloma pozycjami) |
 | SEO-15, 16 | — | po zebraniu 28 dni danych |

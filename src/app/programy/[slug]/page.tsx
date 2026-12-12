@@ -13,7 +13,7 @@ export function generateStaticParams() { return PROGRAMS.map((p) => ({ slug: p.s
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = programBySlug((await params).slug);
-  return p ? meta({ tytul: tytul(p.title, "gotowy program", "GCat"), opis: p.summary, sciezka: `/programy/${p.slug}` }) : { title: "Program — GCat" };
+  return p ? meta({ tytul: tytul(p.seoTitle || p.title, "gotowy program", "GCat"), opis: p.summary, sciezka: `/programy/${p.slug}` }) : { title: "Program — GCat" };
 }
 
 /* Profil zapisu programu — jak nad lekcjami; osie obrotowe zależą od kinematyki maszyny. */

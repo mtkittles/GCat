@@ -461,7 +461,7 @@ M99`,
 };
 
 export const korpus5OsiFanuc: LibProgram = {
-  slug: "plaszczyzna-g68-2", title: "Korpus 3+2 i 5 osi: skos, otwory, rowek, faza z TCP (Fanuc)", mode: "mill", category: "4 i 5 osi", level: "zaawansowany",
+  slug: "plaszczyzna-g68-2", title: "Korpus 3+2 i 5 osi: skos, otwory, rowek, faza z TCP (Fanuc)", seoTitle: "Korpus 3+2 i 5 osi: skos, otwory, rowek, faza (Fanuc)", mode: "mill", category: "4 i 5 osi", level: "zaawansowany",
   summary: "Kostka 60 × 60 × 40 na stole A/C. Skos 30° w płaszczyźnie pochylonej G68.2 z obrotem stołu G53.1, nawiercanie i wiercenie prostopadle do skosu, rowek na przedniej ścianie, a na koniec faza 4 × 45° na trzech krawędziach ruchem 5-osiowym z TCP (G43.4) — w narożach obraca się tylko stół.",
   features: ["G68.2", "G53.1", "G69", "G82", "G81", "G43.4", "A", "C", "3+2"],
   stock: { x: 60, y: 60, z: 40, ox: 30, oy: 30, oz: 40 },
