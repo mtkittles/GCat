@@ -74,46 +74,55 @@ export function TwistDrill() {
   );
 }
 
-/* ================= wiertło z płytkami: płytka środkowa i obwodowa ================= */
+/* ================= wiertło z płytkami: widok od czoła i zakresy promienia ================= */
 export function InsertDrill() {
-  const ax = 92, R = 42, x0 = 30, x1 = 222;
-  const cen: [number, number] = [x1, ax + 6];   // płytka środkowa: od osi (z małym przejściem) w dół
+  const cx = 96, cy = 112, R = 66, k1 = 0.56, k0 = 0.44;   // płytka środkowa: oś → k1·R; obwodowa: k0·R → R
+  const hb = 7;
+  const fl1 = at(cx, cy, R * 0.62, 58), fl2 = at(cx, cy, R * 0.62, 238);
+  const x0 = 210, x1 = 340, X = (f: number) => x0 + (x1 - x0) * f;
   return (
-    <Fig id="twp" code="wiertło" title="Wiertło z płytkami — dwie płytki dzielą promień" h={226} legend={[["acc", "krawędź skrawająca"], "stock", "cons"]}
-      caption={<>Widok z boku w otworze; po prawej zakresy promienia, które skrawa każda z płytek.</>}>
+    <Fig id="twp" code="wiertło" title="Wiertło z płytkami — dwie płytki dzielą promień" h={236}
+      legend={[["acc", "krawędź skrawająca i jej zakres"], ["cons", "zakładka zakresów"]]}
+      caption={<>Z lewej widok od czoła: płytka środkowa skrawa od osi, a obwodowa, po drugiej stronie osi, do pełnej średnicy. Z prawej zakresy promienia obu płytek; kształty poglądowe.</>}>
       {(c) => (
         <g>
-          {/* ścianki otworu */}
-          <rect x={x0 + 40} y={ax - R - 22} width={x1 - x0 - 20} height={22} fill={c.hatch} className="p-con" />
-          <rect x={x0 + 40} y={ax + R} width={x1 - x0 - 20} height={22} fill={c.hatch} className="p-con" />
-          <rect x={x1 + 4} y={ax - R - 22} width={14} height={2 * R + 44} fill={c.hatch} className="p-con" />
-          <line x1={10} y1={ax} x2={300} y2={ax} className="axis-c" />
-          {/* korpus z rowkiem i kanałem chłodziwa */}
-          <rect x={x0} y={ax - R + 4} width={x1 - x0} height={2 * R - 8} className="holder" />
-          <path d={`M ${x0 + 70} ${ax - R + 4} Q ${x0 + 120} ${ax} ${x1 - 6} ${ax - 6}`} className="p-sym" />
-          <path d={`M ${x0 + 30} ${ax + R - 4} Q ${x0 + 90} ${ax + 6} ${x1 - 30} ${ax + R - 4}`} className="p-sym" />
-          <line x1={x0} y1={ax - 4} x2={x1 - 14} y2={ax - 4} className="p-cons" />
-          <line x1={x0} y1={ax + 4} x2={x1 - 14} y2={ax + 4} className="p-cons" />
-          {/* płytka obwodowa — u góry, do pełnej średnicy */}
-          <rect x={x1 - 12} y={ax - R} width={14} height={26} className="cutter" />
-          <line x1={x1 + 2} y1={ax - R} x2={x1 + 2} y2={ax - R + 26} className="p-acc thick" />
-          {/* płytka środkowa — u dołu, przez oś */}
-          <rect x={cen[0] - 12} y={ax - 4} width={14} height={30} className="cutter" />
-          <line x1={x1 + 2} y1={ax - 4} x2={x1 + 2} y2={ax + 26} className="p-acc thick" />
-          {/* zakresy promienia: oś → pełny promień */}
-          <line x1={300} y1={ax} x2={300} y2={ax - R} className="p-dim" />
-          <line x1={294} y1={ax} x2={306} y2={ax} className="p-dim" />
-          <rect x={306} y={ax - R} width={8} height={26} className="p-fill-acc" />
-          <rect x={318} y={ax - 26} width={8} height={30} className="p-fill-acc" />
-          <Step x={310} y={ax - R - 10} n={2} />
-          <Step x={322} y={ax + 16} n={1} />
-          <T x={296} y={ax + 14} anchor="end" cls="t-sm t-mut">oś</T>
-          {/* odnośniki */}
-          <line x1={252} y1={150} x2={x1 - 4} y2={ax + 16} className="p-ext" /><Step x={258} y={158} n={1} />
-          <line x1={252} y1={34} x2={x1 - 4} y2={ax - R + 10} className="p-ext" /><Step x={258} y={26} n={2} />
-          <line x1={110} y1={176} x2={118} y2={ax + 30} className="p-ext" /><Step x={110} y={184} n={3} />
-          <line x1={70} y1={34} x2={70} y2={ax - 4} className="p-ext" /><Step x={70} y={26} n={4} />
-          <Dim c={c} x1={x1 + 44} y1={ax - R} x2={x1 + 44} y2={ax + R} label="D" lside={1} />
+          <defs>
+            <mask id="twp-m">
+              <rect x={0} y={0} width={360} height={236} fill="white" />
+              <circle cx={fl1[0]} cy={fl1[1]} r={R * 0.44} fill="black" />
+              <circle cx={fl2[0]} cy={fl2[1]} r={R * 0.44} fill="black" />
+            </mask>
+          </defs>
+          <circle cx={cx} cy={cy} r={R} className="p-cons" fill="none" />
+          <circle cx={cx} cy={cy} r={R} className="holder" mask="url(#twp-m)" />
+          <line x1={cx - R - 10} y1={cy} x2={cx + R + 10} y2={cy} className="axis-c" />
+          <line x1={cx} y1={cy - R - 10} x2={cx} y2={cy + R + 10} className="axis-c" />
+          {/* płytka środkowa: od osi (z małym przejściem) w prawo, na czole rowka górnego */}
+          <rect x={cx - 3} y={cy - hb - 2} width={R * k1 + 3} height={hb} className="cutter" />
+          <line x1={cx - 3} y1={cy - 2} x2={cx + R * k1} y2={cy - 2} className="p-acc thick" />
+          {/* płytka obwodowa: od k0·R do R, po drugiej stronie osi, na czole rowka dolnego */}
+          <rect x={cx - R} y={cy + 2} width={R * (1 - k0)} height={hb} className="cutter" />
+          <line x1={cx - R} y1={cy + 2} x2={cx - R * k0} y2={cy + 2} className="p-acc thick" />
+          {/* kanały chłodziwa */}
+          {[at(cx, cy, R * 0.5, 150), at(cx, cy, R * 0.5, 330)].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={4.5} className="p-sym" fill="none" />)}
+          <path d={arc(cx, cy, R + 12, 100, 150)} className="rot" markerEnd={c.a("dim")} />
+          {/* zakresy promienia */}
+          <T x={X(0)} y={70} anchor="middle" cls="t-sm t-mut">oś</T>
+          <T x={X(1)} y={70} anchor="middle" cls="t-sm t-mut">D/2</T>
+          <line x1={X(0)} y1={76} x2={X(0)} y2={170} className="p-cons" />
+          <line x1={X(1)} y1={76} x2={X(1)} y2={170} className="p-cons" />
+          <rect x={X(0)} y={92} width={X(k1) - X(0)} height={16} className="p-fill-acc" />
+          <rect x={X(k0)} y={124} width={X(1) - X(k0)} height={16} className="p-fill-acc" />
+          <rect x={X(k0)} y={86} width={X(k1) - X(k0)} height={60} className="p-cons" fill="none" />
+          <Step x={X(0) - 12} y={100} n={1} />
+          <Step x={X(1) + 12} y={132} n={2} />
+          <T x={(X(k0) + X(k1)) / 2} y={162} anchor="middle" cls="t-sm t-mut">zakładka</T>
+          {/* odnośniki: 1 środkowa, 2 obwodowa, 3 korpus z rowkami, 4 kanał chłodziwa */}
+          <line x1={cx + R * k1 - 6} y1={cy - hb - 2} x2={176} y2={42} className="p-ext" /><Step x={182} y={36} n={1} />
+          <line x1={cx - R + 8} y1={cy + hb + 2} x2={22} y2={206} className="p-ext" /><Step x={16} y={212} n={2} />
+          <line x1={fl1[0] - 6} y1={fl1[1] + 26} x2={60} y2={26} className="p-ext" /><Step x={54} y={20} n={3} />
+          {(() => { const [x, y] = at(cx, cy, R * 0.5, 330); return <><line x1={x + 4} y1={y + 3} x2={176} y2={206} className="p-ext" /><Step x={182} y={212} n={4} /></>; })()}
+          <Dim c={c} x1={cx - R} y1={cy + R + 22} x2={cx + R} y2={cy + R + 22} label="D" lside={-1} />
         </g>
       )}
     </Fig>
@@ -303,47 +312,54 @@ export function Reamer() {
   );
 }
 
-/* ================= wytaczadło: głowica zgrubna dwuostrzowa i dokładna jednoostrzowa ================= */
+/* ================= głowice wytaczarskie w otworze: zgrubna i dokładna (przekrój) ================= */
 export function BoringHeads() {
-  const ya = 36, yb = 170;
-  const head = (cx: number, edges: "two" | "one") => (
-    <g>
-      <rect x={cx - 16} y={8} width={32} height={ya - 8} className="holder" />
-      <rect x={cx - 34} y={ya} width={68} height={56} className="holder" />
-      <rect x={cx - 12} y={ya + 56} width={24} height={yb - ya - 92} className="holder" />
-      {edges === "two" ? (
-        <>
-          <rect x={cx - 50} y={yb - 40} width={100} height={16} className="holder" />
-          <path d={P([[cx - 60, yb - 40], [cx - 48, yb - 40], [cx - 48, yb - 26], [cx - 56, yb - 24]])} className="cutter" />
-          <path d={P([[cx + 60, yb - 40], [cx + 48, yb - 40], [cx + 48, yb - 26], [cx + 56, yb - 24]])} className="cutter" />
-          <line x1={cx - 60} y1={yb - 40} x2={cx - 56} y2={yb - 24} className="p-acc thick" />
-          <line x1={cx + 60} y1={yb - 40} x2={cx + 56} y2={yb - 24} className="p-acc thick" />
-        </>
-      ) : (
-        <>
-          <rect x={cx - 12} y={yb - 40} width={60} height={16} className="holder" />
-          <path d={P([[cx + 58, yb - 40], [cx + 46, yb - 40], [cx + 46, yb - 26], [cx + 54, yb - 24]])} className="cutter" />
-          <line x1={cx + 58} y1={yb - 40} x2={cx + 54} y2={yb - 24} className="p-acc thick" />
-          {[0, 1, 2, 3, 4, 5, 6].map((k) => <line key={k} x1={cx - 26 + k * 8} y1={ya + 40} x2={cx - 26 + k * 8} y2={ya + (k % 5 === 0 ? 50 : 46)} className="p-sym" />)}
-        </>
-      )}
-      <line x1={cx} y1={4} x2={cx} y2={yb + 6} className="axis-c" />
-    </g>
-  );
+  const yt = 78, yb = 214, Rb = 52, ap = 11, yc = 150;   // yt — czoło detalu, yc — położenie ostrzy
+  const panel = (cx: number, kind: "two" | "one", c: Ctx) => {
+    const wall = (sgn: number) => {
+      const xin = cx + sgn * Rb, xpre = cx + sgn * (Rb - ap), xo = cx + sgn * (Rb + 22);
+      return <path d={P([[xo, yt], [xin, yt], [xin, yc], [xpre, yc + 4], [xpre, yb], [xo, yb]])} fill={c.hatch} className="p-con" />;
+    };
+    const cart = (sgn: number) => (
+      <g>
+        <rect x={Math.min(cx + sgn * 8, cx + sgn * (Rb - 10))} y={yc - 22} width={Rb - 18} height={14} className="holder" />
+        <path d={P([[cx + sgn * (Rb - 12), yc - 22], [cx + sgn * Rb, yc - 4], [cx + sgn * (Rb - 6), yc + 2], [cx + sgn * (Rb - 18), yc - 8]])} className="cutter" />
+        <line x1={cx + sgn * Rb} y1={yc - 4} x2={cx + sgn * (Rb - 6)} y2={yc + 2} className="p-acc thick" />
+      </g>
+    );
+    return (
+      <g>
+        {wall(-1)}{wall(1)}
+        <rect x={cx - 15} y={8} width={30} height={30} className="holder" />
+        <rect x={cx - 30} y={38} width={60} height={yc - 60} className="holder" />
+        {kind === "two" ? <>{cart(-1)}{cart(1)}</> : cart(1)}
+        {kind === "one" && (
+          <g>
+            <circle cx={cx - 8} cy={64} r={13} className="panel-bg" />
+            {Array.from({ length: 12 }, (_, i) => { const [x0, y0] = at(cx - 8, 64, 13, i * 30), [x1, y1] = at(cx - 8, 64, i % 3 ? 10 : 8, i * 30); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} className="p-acc" />; })}
+            <line x1={cx - 8} y1={64} x2={cx - 8} y2={54} className="p-con" />
+          </g>
+        )}
+        <line x1={cx} y1={4} x2={cx} y2={yb + 4} className="axis-c" />
+      </g>
+    );
+  };
   return (
-    <Fig id="tbh" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna" h={226} legend={[["acc", "krawędź skrawająca"], "cons"]}
-      caption={<>Z lewej głowica zgrubna z dwoma ostrzami, z prawej dokładna z jednym ostrzem i podziałką nastawy; widok z boku, proporcje poglądowe.</>}>
-      {() => (
+    <Fig id="tbh" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" h={248} legend={[["acc", "krawędź skrawająca i podziałka"], "stock", "dim"]}
+      caption={<>Przekrój otworu: nad ostrzami otwór wytoczony, pod nimi wstępny, mniejszy o ap. Z lewej głowica zgrubna z dwoma ostrzami, z prawej dokładna z jednym ostrzem i podziałką nastawy (proporcje poglądowe).</>}>
+      {(c) => (
         <g>
-          {head(90, "two")}
-          {head(260, "one")}
-          <line x1={180} y1={10} x2={180} y2={200} className="p-cons" />
-          <line x1={30} y1={56} x2={56} y2={60} className="p-ext" /><Step x={24} y={52} n={1} />
-          <line x1={22} y1={yb - 52} x2={34} y2={yb - 38} className="p-ext" /><Step x={20} y={yb - 60} n={2} />
-          <line x1={338} y1={yb - 52} x2={316} y2={yb - 36} className="p-ext" /><Step x={340} y={yb - 60} n={3} />
-          <line x1={214} y1={ya + 64} x2={234} y2={ya + 48} className="p-ext" /><Step x={208} y={ya + 72} n={4} />
-          <T x={90} y={212} anchor="middle" cls="t-sm">zgrubna</T>
-          <T x={260} y={212} anchor="middle" cls="t-sm">dokładna</T>
+          {panel(90, "two", c)}
+          {panel(270, "one", c)}
+          <line x1={180} y1={10} x2={180} y2={238} className="p-cons" />
+          <line x1={270 + Rb - ap} y1={yc + 2} x2={270 + Rb - ap} y2={yc - 42} className="p-ext" />
+          <Dim c={c} x1={270 + Rb - ap} y1={yc - 38} x2={270 + Rb} y2={yc - 38} label="ap" lside={-1} />
+          <line x1={58} y1={24} x2={76} y2={24} className="p-ext" /><Step x={50} y={24} n={1} />
+          <line x1={20} y1={yc + 22} x2={90 - Rb + 4} y2={yc - 2} className="p-ext" /><Step x={16} y={yc + 28} n={2} />
+          <line x1={344} y1={yc + 22} x2={270 + Rb - 2} y2={yc - 2} className="p-ext" /><Step x={346} y={yc + 28} n={3} />
+          <line x1={226} y1={44} x2={270 - 18} y2={58} className="p-ext" /><Step x={220} y={40} n={4} />
+          <T x={90} y={236} anchor="middle" cls="t-sm">zgrubna</T>
+          <T x={270} y={236} anchor="middle" cls="t-sm">dokładna</T>
         </g>
       )}
     </Fig>
