@@ -88,7 +88,7 @@ Kąty mierzy się w płaszczyznach przechodzących przez wybrany punkt krawędzi
 
 <Diagram id="tech-klin" />
 
-* **Kąt natarcia γ:** między powierzchnią natarcia a płaszczyzną Pr. Dodatni kąt natarcia zmniejsza kąt ostrza, ujemny go zwiększa.
+* **Kąt natarcia \[\[kąt natarcia|γ]]:** między powierzchnią natarcia a płaszczyzną Pr. Dodatni kąt natarcia zmniejsza kąt ostrza, ujemny go zwiększa.
 * **Kąt przyłożenia α:** między powierzchnią przyłożenia a płaszczyzną Ps. Odsuwa powierzchnię przyłożenia od przedmiotu, żeby o niego nie tarła.
 * **Kąt ostrza β:** między powierzchnią natarcia a powierzchnią przyłożenia.
 
@@ -100,7 +100,7 @@ Trzy kąty zmierzone w płaszczyźnie Po dają razem 90°:
 
 <Diagram id="tech-katy-rzut" />
 
-* **Kąt przystawienia κr:** między krawędzią główną a kierunkiem posuwu. Według normy jest zawsze dodatni.
+* **Kąt przystawienia \[\[kąt przystawienia|κr]]:** między krawędzią główną a kierunkiem posuwu. Według normy jest zawsze dodatni.
 * **Kąt przystawienia krawędzi pomocniczej κr′:** między krawędzią pomocniczą a kierunkiem posuwu, po drugiej stronie naroża.
 * **Kąt naroża εr:** między krawędzią główną a pomocniczą.
 
@@ -125,25 +125,7 @@ Przykład (wartości przyjęte do rachunku): kąt natarcia γ = 6° i kąt przy�
 
 <Wzor f="\beta = 90^{\circ} - 6^{\circ} - 7^{\circ} = 77^{\circ} \\ \kappa_r' = 180^{\circ} - 95^{\circ} - 80^{\circ} = 5^{\circ}" caption="Kąt ostrza; Kąt przystawienia krawędzi pomocniczej" kind="obliczenie" />
 
-Kąt przystawienia określa grubość wióra przy frezowaniu:
-
-<Wzor f="h_{ex} = f_z \cdot \sin \kappa_r" legend="h_{ex} — grubość wióra [mm]; f_z — posuw na ostrze [mm]; \kappa_r — kąt przystawienia" caption="Grubość wióra" />
-
-Przy fz = 0,1 mm:
-
-<Table caption="Grubość wióra hex przy fz = 0,1 mm (wartość przyjęta do rachunku)">
-  | κr  | sin κr | hex      |
-  | --- | ------ | -------- |
-  | 90° | 1,00   | 0,100 mm |
-  | 45° | 0,71   | 0,071 mm |
-  | 10° | 0,17   | 0,017 mm |
-</Table>
-
-Odwrotnie: żeby przy κr = 45° uzyskać wiór hex = 0,1 mm, trzeba większego posuwu na ostrze:
-
-<Wzor f="f_z = \frac{0,1}{\sin 45^{\circ}} \approx \frac{0,1}{0,71} \approx 0,14\ \text{mm}" kind="obliczenie" />
-
-Sandvik Coromant podaje ten przykład jako fz = 1,4 · 0,1 mm. To zjawisko opisuje hasło \[\[pocienianie wióra]].
+Kąt przystawienia wpływa też na grubość wióra przy frezowaniu: przy κr mniejszym niż 90° wiór jest cieńszy od posuwu na ostrze \[\[fz|fz]]. To zjawisko opisuje hasło \[\[pocienianie wióra]], a rachunek dla różnych kątów — [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 ## Na co uważać \{#na-co-uważać}
 

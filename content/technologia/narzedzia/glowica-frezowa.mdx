@@ -87,12 +87,14 @@ tagi:
 ---
 Głowica frezowa, nazywana też frezem czołowym, ma korpus z gniazdami na płytki wymienne i skrawa głównie czołem. Służy do planowania powierzchni. W programie to narzędzie jak każde inne: adres T, korekcja długości i obroty liczone ze średnicy głowicy.
 
+Planowanie powierzchni detali, płyt i korpusów. Przy frezowaniu krawędzi cienkich ścianek Sandvik Coromant zaleca ustawić głowicę poza osią ścianki: skrawanie jest spokojniejsze, a siły rozkładają się równiej wzdłuż ścianki.
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-glowica-budowa" />
 
 * **(1) Korpus:** nośnik płytek. Mocuje się go na trzpieniu frezarskim albo w złączu modułowym oprawki.
-* **(2) Gniazdo:** miejsce w korpusie, do którego przykręca się płytkę. Kształt płytki i gniazda wyznacza kąt przystawienia κr.
+* **(2) Gniazdo:** miejsce w korpusie, do którego przykręca się płytkę. Kształt płytki i gniazda wyznacza kąt przystawienia \[\[kąt przystawienia|κr]].
 * **(3) Płytka wymienna:** przykręcana do gniazda korpusu.
 * **(4) Śruba:** mocuje płytkę w gnieździe.
 
@@ -103,7 +105,7 @@ Głowica frezowa, nazywana też frezem czołowym, ma korpus z gniazdami na płyt
 
 Model poniżej pokazuje głowicę z płytkami w trzech wymiarach. Można zmienić średnicę, liczbę płytek i kąt przystawienia. Ta sama bryła pracuje w symulatorze.
 
-<Narzedzie3D id="glowica-frezowa" caption="Płytki, kąty natarcia i proporcje korpusu według katalogu Mitsubishi (ASX445 i APX3000); kieszenie wiórowe poglądowe." />
+<Narzedzie3D id="glowica-frezowa" caption="Płytki, kąty natarcia i proporcje korpusu z katalogu Mitsubishi (ASX445 i APX3000); kieszenie wiórowe poglądowe." />
 
 ## Rodzaje \{#rodzaje}
 
@@ -111,7 +113,7 @@ Według kąta przystawienia:
 
 * **90°:** ścianka pod kątem prostym, detale cienkościenne i słabo zamocowane. Siła działa głównie poprzecznie do osi, więc nie dociska przedmiotu w dół.
 * **45°:** głowice stosowane najczęściej do ogólnego planowania. Siły promieniowa i osiowa są wyrównane, a wiór jest cieńszy niż przy 90°.
-* **10°:** głowice do dużych posuwów i frezowania wgłębnego. Pracują przy małej głębokości ap z dużym posuwem na ostrze.
+* **10°:** głowice do dużych posuwów i frezowania wgłębnego. Pracują przy małej głębokości \[\[ap|ap]] z dużym posuwem na ostrze.
 * **Płytki okrągłe:** grubość wióra zmienia się z głębokością. Przy małym ap trzeba zwiększyć posuw, żeby wiór nie był za cienki.
 
 Według podziałki (Sandvik Coromant):
@@ -122,15 +124,11 @@ Według podziałki (Sandvik Coromant):
 
 Głowica o podziałce różnicowej, z nierównymi odstępami płytek, pomaga przy drganiach.
 
-## Zastosowanie \{#zastosowanie}
-
-Planowanie powierzchni detali, płyt i korpusów. Przy frezowaniu krawędzi cienkich ścianek Sandvik Coromant zaleca ustawić głowicę poza osią ścianki: skrawanie jest spokojniejsze, a siły rozkładają się równiej wzdłuż ścianki.
-
 ## Dobór \{#dobór}
 
 <Diagram id="tech-glowica-pozycja" />
 
-**Średnica.** Średnica głowicy Dc powinna być o 20–50% większa od szerokości frezowania ae:
+**Średnica.** Średnica głowicy Dc powinna być o 20–50% większa od szerokości frezowania \[\[ae|ae]]:
 
 <Wzor f="1,2 \cdot a_e \le D_c \le 1,5 \cdot a_e" legend="D_c — średnica głowicy [mm]; a_e — szerokość frezowania [mm]" caption="Średnica głowicy" />
 
@@ -145,18 +143,27 @@ Przykład (wartości przyjęte do rachunku): płyta szeroka na 60 mm. Pasuje np.
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc i posuw na ostrze fz podaje katalog producenta dla konkretnej głowicy, gatunku płytki i materiału obrabianego. Ten artykuł nie podaje wartości, bo zależą od narzędzia.
+  Prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze \[\[fz|fz]] podaje katalog producenta dla konkretnej głowicy, gatunku płytki i materiału obrabianego. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Przy kącie przystawienia mniejszym niż 90° wiór jest cieńszy od posuwu na ostrze. Gdy producent podaje zalecaną grubość wióra, posuw na ostrze liczy się z niej. Obroty i posuw minutowy liczy się ze średnicy głowicy i liczby płytek:
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość                | Wartość     | W programie       |
+  | ----------------------- | ----------- | ----------------- |
+  | średnica Dc             | 80 mm       | T1 (GLOWICA FI80) |
+  | płytki z                | 6           | —                 |
+  | κr                      | 45°         | —                 |
+  | hex                     | 0,1 mm      | —                 |
+  | fz = hex / sin κr       | 0,14 mm     | —                 |
+  | Vc                      | 250 m/min   | —                 |
+  | obroty n                | 995 obr/min | S995              |
+  | \[\[posuw minutowy]] vf | 836 mm/min  | F836              |
+</Table>
 
-<Wzor f="h_{ex} = f_z \cdot \sin \kappa_r \\ f_z = \frac{h_{ex}}{\sin \kappa_r} \\ n = \frac{1000 \cdot V_c}{\pi \cdot D_c} \\ v_f = f_z \cdot n \cdot z" legend="h_{ex} — grubość wióra [mm]; f_z — posuw na ostrze [mm]; \kappa_r — kąt przystawienia; n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica głowicy [mm]; v_f — posuw minutowy [mm/min]; z — liczba płytek" caption="Grubość wióra; Posuw na ostrze z zalecanej grubości wióra; Obroty wrzeciona; Posuw minutowy" />
+Przy kącie przystawienia mniejszym niż 90° wiór jest cieńszy od posuwu na ostrze. Gdy katalog podaje zalecaną grubość wióra \[\[pocienianie wióra|hex]], posuw na ostrze liczy się z niej: [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
-Przykład (wartości przyjęte do rachunku): głowica ⌀80, 6 płytek, κr = 45°, zalecana grubość wióra hex = 0,1 mm, Vc = 250 m/min.
+Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-<Wzor f="f_z = \frac{0,1}{\sin 45^{\circ}} \approx \frac{0,1}{0,71} \approx 0,14\ \text{mm} \\ n = \frac{1000 \cdot 250}{3,14 \cdot 80} \approx 995\ \text{obr/min} \\ v_f = 0,14 \cdot 995 \cdot 6 \approx 836\ \text{mm/min}" caption="Posuw na ostrze; Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Wejście na wprost.** Do pełnego zagłębienia głowicy ostrza wychodzą z materiału przy grubym wiórze, co skraca trwałość płytek. Producent zaleca wtoczenie po łuku. Przy głowicy 90° jest ono konieczne, a gdy tor na to nie pozwala, trzeba zmniejszyć posuw na wejściu.
 * **Głowica w osi przedmiotu.** Gruby wiór na wyjściu i drgania. Przesuń oś głowicy w stronę, z której ostrza wchodzą w materiał.
@@ -165,7 +172,7 @@ Przykład (wartości przyjęte do rachunku): głowica ⌀80, 6 płytek, κr = 45
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Głowicę wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Przy planowaniu program prowadzi środek głowicy, bez korekcji promienia. Program poniżej planuje płytę 100 × 60 mm na głębokość 1 mm głowicą ⌀80 z przykładu rachunkowego. Tor Y35 leży 5 mm od osi płyty (Y30), w stronę wejścia ostrzy przy obrotach M03 i posuwie w plus X. Komentarz w pierwszej linii podaje symulatorowi wymiary płyty.
+Głowicę wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Przy planowaniu program prowadzi środek głowicy, bez korekcji promienia. Program poniżej planuje płytę 100 × 60 mm na głębokość 1 mm głowicą ⌀80 z tabeli w „Parametrach startowych”. Tor Y35 leży 5 mm od osi płyty (Y30), w stronę wejścia ostrzy przy obrotach M03 i posuwie w plus X. Komentarz w pierwszej linii podaje symulatorowi wymiary płyty.
 
 <Sim mode="mill" caption="Planowanie płyty 100 × 60 mm głowicą ⌀80: wtoczenie łukiem G02, przejście poza osią płyty.">
   ```
@@ -190,9 +197,9 @@ Głowicę wybiera się adresem T i zmianą narzędzia M06, korekcję długości 
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na głowicę T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i podjeżdża ruchem szybkim na Z50.
-2. `S995 M03` włącza obroty z przykładu rachunkowego, w prawo.
+2. `S995 M03` włącza obroty z tabeli, w prawo.
 3. `G00 X-50. Y-5.` i `G00 Z5.` ustawiają głowicę ruchem szybkim obok płyty.
 4. `G01 Z-1. F300` opuszcza głowicę na głębokość 1 mm, nadal poza materiałem.
-5. `G02 X-10. Y35. R40. F836` wtacza głowicę w materiał łukiem o promieniu 40 mm, z posuwem z przykładu.
+5. `G02 X-10. Y35. R40. F836` wtacza głowicę w materiał łukiem o promieniu 40 mm, z posuwem z tabeli.
 6. `G01 X150.` planuje płytę jednym przejściem po torze Y35, aż głowica wyjdzie za płytę.
 7. `G00 Z50.` wycofuje głowicę, `M05` zatrzymuje wrzeciono, `M30` kończy program.

@@ -52,6 +52,8 @@ tagi:
 ---
 Frez tarczowy to tarcza z ostrzami na obwodzie i zwykle także na bokach. Frezuje rowki, przecina i obrabia dwa boki detalu naraz. Frez teowy to mała tarcza na cienkiej szyjce: wchodzi w wykonany wcześniej rowek i frezuje podcięcie pod jego krawędziami.
 
+Frez tarczowy jest najwydajniejszy przy długich i głębokich rowkach, szczególnie na frezarkach poziomych. Na pionowych centrach obróbkowych rowki frezuje się też frezami trzpieniowymi. Wybór zależy od maszyny i od tego, jak często wykonuje się zabieg. Frezy tarczowe służą też do przecinania, frezowania zestawem kilku frezów na wspólnym trzpieniu i, w wersji z chwytem, do interpolacji kołowej. Frez teowy wykonuje rowki teowe i podcięcia.
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-frez-tarczowy" />
@@ -75,10 +77,6 @@ Model poniżej pokazuje frez teowy i frez tarczowy w trzech wymiarach. W symulat
 * **Frez do czoła tylnego:** obrabia powierzchnię od strony przeciwnej do wrzeciona.
 * **Frez teowy:** tarcza na szyjce i chwyt. Wymiary tarczy odpowiadają szerokości i wysokości podcięcia.
 
-## Zastosowanie \{#zastosowanie}
-
-Według Sandvik Coromant frez tarczowy jest najwydajniejszy przy długich i głębokich rowkach, szczególnie na frezarkach poziomych. Na pionowych centrach obróbkowych rowki frezuje się też frezami trzpieniowymi. Wybór zależy od maszyny i od tego, jak często wykonuje się zabieg. Frezy tarczowe służą też do przecinania, frezowania zestawem kilku frezów na wspólnym trzpieniu i, w wersji z chwytem, do interpolacji kołowej. Frez teowy wykonuje rowki teowe i podcięcia.
-
 ## Dobór \{#dobór}
 
 **Szerokość** freza trzystronnego równa się szerokości rowka. **Średnica:** dla wymaganej głębokości rowka producent zaleca najmniejszą średnicę, bo frez jest wtedy sztywniejszy. Przy tej samej średnicy więcej ostrzy daje większą wydajność.
@@ -88,16 +86,23 @@ Według Sandvik Coromant frez tarczowy jest najwydajniejszy przy długich i gł�
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc i posuw na ostrze fz podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości, bo zależą od narzędzia.
+  Prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze \[\[fz|fz]] podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Obroty i posuw liczy się jak dla innych frezów, ze średnicy tarczy D i liczby ostrzy z:
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość     | Wartość      | W programie |
+  | ------------ | ------------ | ----------- |
+  | frez walcowy | ⌀10 mm       | T1          |
+  | obroty       | 3000 obr/min | S3000       |
+  | posuw        | 300 mm/min   | F300        |
+  | frez teowy   | ⌀20 × 6 mm   | T2          |
+  | obroty       | 1500 obr/min | S1500       |
+  | posuw        | 120 mm/min   | F120        |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D} \\ v_f = f_z \cdot n \cdot z" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica tarczy [mm]; v_f — posuw minutowy [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy" caption="Obroty wrzeciona; Posuw minutowy" />
+Obroty i posuw liczy się jak dla innych frezów, ze średnicy tarczy i liczby ostrzy: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-Szczegóły: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania).
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Wcinanie frezem teowym w pełny materiał.** Frez teowy nie jest przeznaczony do wcinania. Najpierw wykonuje się rowek frezem walcowym, potem podcięcie.
 * **Rowek nieprzelotowy bez miejsca na wyjazd.** Tarcza nie wyjdzie z podcięcia do góry, bo nad nią jest węższy rowek. Frez wyjeżdża bokiem: przez koniec rowka albo przez kieszeń wykonaną wcześniej.

@@ -64,6 +64,8 @@ tagi:
 ---
 Wiertło z płytkami ma stalowy korpus i dwie płytki wymienne: środkową i obwodową. Każda skrawa część promienia otworu. Zużytą płytkę obraca się albo wymienia, a korpus zostaje. Wiertło wierci na frezarce (obraca się) i na tokarce (stoi, obraca się przedmiot).
 
+Wiertło z płytkami wierci otwory o średniej i dużej średnicy i niewielkiej głębokości. Przesunięte promieniowo wierci otwór większy niż jego średnica nominalna albo trafia w średnicę z ciaśniejszą tolerancją. Na tokarce może też wytaczać i toczyć, z małą głębokością skrawania.
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-wiertlo-plytki" />
@@ -80,13 +82,9 @@ Zakresy obu płytek zachodzą na siebie (zakładka na rysunku). Od tej zakładki
 * **Według długości:** długość robocza podawana jako wielokrotność średnicy, np. 2 × D, 3 × D, 4 × D. ISCAR podaje, że wiertła z płytkami wiercą zwykle otwory nie głębsze niż 4D.
 * **Wiertło obrotowe i nieruchome:** to samo wiertło pracuje we wrzecionie frezarki albo w głowicy tokarki.
 
-## Zastosowanie \{#zastosowanie}
-
-Wiertło z płytkami wierci otwory o średniej i dużej średnicy i niewielkiej głębokości. Przesunięte promieniowo wierci otwór większy niż jego średnica nominalna albo trafia w średnicę z ciaśniejszą tolerancją. Na tokarce może też wytaczać i toczyć, z małą głębokością skrawania.
-
 ## Dobór \{#dobór}
 
-**Sztywność.** Według ISCAR duży posuw na ostrze jest tu niepraktyczny, bo wiertło jest za mało sztywne. Dlatego wiertło dobiera się możliwie krótkie, a oprawkę i mocowanie przedmiotu — sztywne. Przy przesunięciu promieniowym Sandvik Coromant zaleca mniejszy posuw z zalecanego zakresu.
+**Sztywność.** ISCAR zwraca uwagę, że duży posuw na ostrze jest tu niepraktyczny, bo wiertło jest za mało sztywne. Dlatego wiertło dobiera się możliwie krótkie, a oprawkę i mocowanie przedmiotu — sztywne. Przy przesunięciu promieniowym Sandvik Coromant zaleca mniejszy posuw z zalecanego zakresu.
 
 **Przesunięcie i średnica.** Przesunięcie osi o e powiększa średnicę otworu o 2e:
 
@@ -105,20 +103,29 @@ Maksymalne przesunięcie podaje katalog wiertła. ISCAR podaje zakres 0,8–3,5 
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc, posuw na obrót f i ciśnienie chłodziwa podaje katalog producenta dla konkretnego wiertła, płytek i materiału. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[Vc|Vc]], posuw na obrót \[\[posuw na obrót|f]] i ciśnienie chłodziwa podaje katalog producenta dla konkretnego wiertła, płytek i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Obroty liczy się dla średnicy wiertła, czyli dla płytki obwodowej. Na tokarce wiercenie w osi programuje się w trybie stałych obrotów G97:
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość       | Wartość      | W programie |
+  | -------------- | ------------ | ----------- |
+  | wiertło        | ⌀20 mm       | T0505       |
+  | Vc             | 150 m/min    | —           |
+  | obroty n       | 2389 obr/min | G97 S2389   |
+  | posuw f        | 0,08 mm/obr  | G99, F0.08  |
+  | otwór          | ⌀20,4 mm     | —           |
+  | przesunięcie e | 0,2 mm       | X0.4        |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D} \\ v_f = f \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+Przesunięcie osi wiertła dla otworu większego od średnicy nominalnej:
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): wiertło ⌀20 mm, Vc = 150 m/min, f = 0,08 mm/obr, otwór ⌀20,4 mm.
-
-<Wzor f="n = \frac{1000 \cdot 150}{3,14 \cdot 20} \approx 2389\ \text{obr/min} \\ e = \frac{20,4 - 20}{2} = 0,2\ \text{mm}" caption="Obroty wrzeciona; Przesunięcie osi wiertła" kind="obliczenie" />
+<Wzor f="e = \frac{20,4 - 20}{2} = 0,2\ \text{mm}" caption="Przesunięcie osi wiertła" kind="obliczenie" />
 
 Na tokarce X podaje się jako średnicę, więc przesunięcie e = 0,2 mm to w programie X0.4.
 
-## Typowe błędy \{#typowe-błędy}
+Obroty liczy się dla średnicy wiertła, czyli dla płytki obwodowej: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator). Na tokarce wiercenie w osi programuje się w trybie stałych obrotów G97.
+
+## Na co uważać \{#na-co-uważać}
 
 * **Płytka środkowa powyżej osi:** płytka pęka. Wysokość ostrza na tokarce sprawdza się przy ustawianiu narzędzia.
 * **Przesunięcie w złą stronę:** oprawka ociera o ściankę otworu. Kierunek przesunięcia zależy od położenia płytki obwodowej.
@@ -149,7 +156,7 @@ Na frezarce wiertło z płytkami pracuje w cyklach G81 i G83 jak wiertło kręte
 ### Przebieg programu \{#przebieg-programu}
 
 1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję promienia i cykle, włącza posuw na obrót.
-2. `T0505` wybiera wiertło z korekcją 05. `G97 S2389 M03` włącza stałe obroty z przykładu rachunkowego.
+2. `T0505` wybiera wiertło z korekcją 05. `G97 S2389 M03` włącza stałe obroty z tabeli.
 3. `G00 X0.4 Z2.` ustawia wiertło 2 mm przed czołem, przesunięte o 0,2 mm od osi.
 4. `G01 Z-40. F0.08` wierci na głębokość 40 mm z posuwem 0,08 mm/obr.
 5. `G00 Z2.` wycofuje wiertło z otworu, `G00 X100. Z100.` odjeżdża od detalu.

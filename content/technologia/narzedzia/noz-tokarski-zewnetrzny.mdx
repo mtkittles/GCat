@@ -88,6 +88,8 @@ tagi:
 ---
 Nóż tokarski zewnętrzny składa się z oprawki i płytki wymiennej. Toczy powierzchnie zewnętrzne: walce, czoła, stożki, fazy i promienie. Płytka ma kilka naroży; zużyte naroże obraca się, a oprawka zostaje na maszynie.
 
+Nóż zewnętrzny toczy zgrubnie i na gotowo wałki, czopy, czoła i kontury zewnętrzne. Do obróbki zgrubnej dobiera się płytkę mocną: duży kąt naroża, duży promień naroża. Do wykańczania i kopiowania konturu — płytkę o mniejszym kącie naroża, która dojdzie do podcięć i promieni.
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-noz-zewnetrzny" />
@@ -98,7 +100,7 @@ Nóż tokarski zewnętrzny składa się z oprawki i płytki wymiennej. Toczy pow
 * **(4) Podkładka:** leży pod płytką, między płytką a gniazdem oprawki.
 * **(5) Naroże z promieniem rε:** wykańcza powierzchnię. Od promienia naroża i posuwu zależy chropowatość.
 
-Kąt przystawienia κr to kąt między krawędzią skrawającą a kierunkiem posuwu (Sandvik Coromant). Wyznacza go oprawka razem z płytką. Kąty ostrza opisuje artykuł „Geometria ostrza”.
+Kąt przystawienia \[\[kąt przystawienia|κr]] to kąt między krawędzią skrawającą a kierunkiem posuwu (Sandvik Coromant). Wyznacza go oprawka razem z płytką. Kąty ostrza opisuje artykuł „Geometria ostrza”.
 
 Model poniżej pokazuje te same części w trzech wymiarach. Kształt płytki zmienia oprawkę: litera odmiany według ISO 5608 wyznacza kąt przystawienia, a kąt naroża wynika z kształtu (ISO 1832). Kąt krawędzi pomocniczej liczy się z sumy κr + εr + κr′ = 180° (ISO 3002-1).
 
@@ -115,41 +117,37 @@ Płytka negatywowa ma kąt przyłożenia 0°, więc przyłożenie daje dopiero o
 
 Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia/plytki-iso/oznaczenie-plytek-tokarskich), a oprawek artykuł [Oznaczenie oprawek ISO 5608](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608).
 
-## Zastosowanie \{#zastosowanie}
-
-Nóż zewnętrzny toczy zgrubnie i na gotowo wałki, czopy, czoła i kontury zewnętrzne. Do obróbki zgrubnej dobiera się płytkę mocną: duży kąt naroża, duży promień naroża. Do wykańczania i kopiowania konturu — płytkę o mniejszym kącie naroża, która dojdzie do podcięć i promieni.
-
 ## Dobór \{#dobór}
 
-**Kąt przystawienia.** Według Sandvik Coromant kąt bliski 90° kieruje siły skrawania wzdłuż osi przedmiotu i ogranicza jego zginanie. Ma to znaczenie przy długich, smukłych wałkach. Mitsubishi Materials opisuje drugą stronę: mniejszy kąt κr, czyli większy kąt bocznej krawędzi, przedłuża trwałość ostrza. Pogarsza jednak kontrolę wióra i bardziej ugina smukły przedmiot.
+**Kąt przystawienia.** Kąt bliski 90° kieruje siły skrawania wzdłuż osi przedmiotu i ogranicza jego zginanie. Ma to znaczenie przy długich, smukłych wałkach. Mitsubishi Materials opisuje drugą stronę: mniejszy kąt κr, czyli większy kąt bocznej krawędzi, przedłuża trwałość ostrza. Pogarsza jednak kontrolę wióra i bardziej ugina smukły przedmiot.
 
 **Kształt płytki.** Kształt dobiera się do konturu, do którego nóż musi dojść, a w tym zakresie — możliwie duży kąt naroża dla wytrzymałości (Sandvik Coromant).
 
-**Promień naroża.** Duży promień naroża wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
+**Promień naroża.** Duży \[\[promień naroża płytki|promień naroża]] wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
 
-**Promień naroża a chropowatość.** Mitsubishi Materials podaje wzór na teoretyczną wysokość nierówności po toczeniu:
-
-<Wzor f="h = \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża płytki [mm]" caption="Chropowatość teoretyczna" />
-
-Wzór pokazuje, że dwukrotnie większy posuw daje czterokrotnie większą wysokość nierówności. Wynik jest teoretyczny: drgania, zużycie ostrza i narost go zwiększają.
+**Promień naroża a chropowatość.** Wysokość nierówności rośnie z kwadratem posuwu i maleje z promieniem naroża: dwukrotnie większy posuw daje czterokrotnie wyższe nierówności. Wzór i przykład: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Wynik jest teoretyczny: drgania, zużycie ostrza i narost go zwiększają.
 
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc, posuw f i głębokość skrawania ap podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[Vc|Vc]], posuw \[\[posuw na obrót|f]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Przy stałej prędkości skrawania G96 sterowanie samo liczy obroty z bieżącej średnicy. Limit obrotów ustawia G50 (Fanuc, system A).
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość             | Wartość      | W programie         |
+  | -------------------- | ------------ | ------------------- |
+  | Vc                   | 200 m/min    | G96 S200            |
+  | limit obrotów        | 3000 obr/min | G50 S3000           |
+  | obroty na ⌀40        | 1592 obr/min | —                   |
+  | obroty na ⌀26        | 2450 obr/min | —                   |
+  | posuw f              | 0,15 mm/obr  | F0.15               |
+  | rε                   | 0,8 mm       | T0101 (CNMG 120408) |
+  | chropowatość teor. h | 3,5 µm       | —                   |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D}" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica toczona [mm]" caption="Obroty wrzeciona" />
+Przy stałej prędkości skrawania G96 sterowanie samo liczy obroty z bieżącej średnicy; obie wartości z tabeli mieszczą się poniżej limitu G50 (Fanuc, system A). Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): Vc = 200 m/min, pręt ⌀40 mm, wykańczanie czopa ⌀26 mm posuwem f = 0,15 mm/obr płytką o promieniu naroża 0,8 mm.
-
-<Wzor f="n_{40} = \frac{1000 \cdot 200}{3,14 \cdot 40} \approx 1592\ \text{obr/min} \\ n_{26} = \frac{1000 \cdot 200}{3,14 \cdot 26} \approx 2450\ \text{obr/min} \\ h = \frac{0,15^2}{8 \cdot 0,8} \cdot 1000 \approx 3,5\ \mu\text{m}" caption="Obroty na pręcie; Obroty na czopie; Chropowatość teoretyczna" kind="obliczenie" />
-
-Obie wartości obrotów mieszczą się poniżej limitu G50 S3000 z programu.
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Za duży promień naroża przy smukłym wałku:** rosną siły promieniowe i pojawiają się drgania. Mniejszy promień i kąt κr bliski 90° zmniejszają siłę zginającą przedmiot.
 * **Głębokość skrawania mniejsza niż promień naroża:** Sandvik Coromant zaleca głębokość większą niż promień naroża, bo zmniejsza to ugięcie promieniowe płytki.

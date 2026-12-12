@@ -52,7 +52,9 @@ tagi:
   - fz
   - wejscie
 ---
-Część robocza skrawa bokiem albo czołem, więc frezem obrabia się ściany, rowki, kieszenie i płaszczyzny. W programie to narzędzie wybrane adresem T, z korekcją długości i promienia.
+Część robocza skrawa bokiem albo czołem. Frez walcowy z płaskim czołem obrabia ściany (frezowanie boczne), rowki o szerokości równej średnicy freza, dna i ściany kieszeni oraz wykańcza boki konturu. W programie to narzędzie wybrane adresem T, z korekcją długości i promienia.
+
+Frez \[\[HSS|HSS]] jest tani i ciągliwy, ale nie nadaje się do materiałów hartowanych. Frez z \[\[węglik spiekany|węglika spiekanego]] pozwala na wyższe parametry i obróbkę materiałów hartowanych.
 
 ## Budowa \{#budowa}
 
@@ -73,17 +75,13 @@ Model poniżej pokazuje te części w trzech wymiarach. Można zmienić średnic
 ## Rodzaje \{#rodzaje}
 
 * **Kształt czoła:** czoło płaskie z ostrym narożem, czoło z promieniem naroża (frezowanie płaszczyzn i naroży z promieniem), czoło kuliste (powierzchnie krzywoliniowe, formy). Frezy z zaokrąglonym czołem opisuje [Frez kulisty i frez z promieniem naroża](/technologia/narzedzia/frez-kulisty-i-z-narozem). Pozostałe rodzaje: [Rodzaje frezów](/technologia/narzedzia/rodzaje-frezow).
-* **Wykonanie:** frez monolityczny ze stali szybkotnącej (HSS) albo z węglika spiekanego. Frez lutowany ma ostrza z węglika, CBN lub PCD wlutowane w korpus. Frez z płytkami wymiennymi pracuje zwykle zgrubnie i półwykańczająco.
+* **Wykonanie:** frez monolityczny ze stali szybkotnącej albo z węglika spiekanego. Frez lutowany ma ostrza z węglika, CBN lub PCD wlutowane w korpus. Frez z płytkami wymiennymi pracuje zwykle zgrubnie i półwykańczająco.
 * **Liczba ostrzy:** zwykle 2, 3, 4 albo 6.
 * **Ostrze czołowe przez środek:** frez z ostrzem sięgającym osi może skrawać w kierunku osi. Bez takiego ostrza frez nie wejdzie prosto w dół: potrzebny jest otwór, rampa albo helisa.
 
-## Zastosowanie \{#zastosowanie}
-
-Frez walcowy z płaskim czołem obrabia ściany (frezowanie boczne), rowki o szerokości równej średnicy freza, dna i ściany kieszeni oraz wykańcza boki konturu. Frez HSS jest tani i ciągliwy, ale nie nadaje się do materiałów hartowanych. Frez z węglika spiekanego pozwala na wyższe parametry i obróbkę materiałów hartowanych.
-
 ## Dobór \{#dobór}
 
-<Table caption="Liczba ostrzy — według kursu frezowania Mitsubishi Materials">
+<Table caption="Liczba ostrzy (kurs frezowania Mitsubishi Materials)">
   | Ostrza | Zalety                                                          | Wady                        | Typowe zabiegi                                          |
   | ------ | --------------------------------------------------------------- | --------------------------- | ------------------------------------------------------- |
   | 2      | dobre odprowadzanie wióra, możliwe frezowanie z posuwem bocznym | mała sztywność              | rowki, frezowanie boczne, wiercenie                     |
@@ -107,20 +105,23 @@ Dlatego frez i \[\[wysięg narzędzia|wysięg]] dobiera się tak krótkie, jak p
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc i posuw na ostrze fz podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości, bo zależą od narzędzia.
+  Prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze \[\[fz|fz]] podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Z danych katalogowych liczy się obroty i posuw minutowy:
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość                | Wartość      | W programie |
+  | ----------------------- | ------------ | ----------- |
+  | średnica D              | 10 mm        | T1          |
+  | ostrza z                | 4            | —           |
+  | Vc                      | 150 m/min    | —           |
+  | fz                      | 0,05 mm      | —           |
+  | obroty n                | 4777 obr/min | S4777       |
+  | \[\[posuw minutowy]] vf | 955 mm/min   | F955        |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D} \\ v_f = f_z \cdot n \cdot z" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica freza [mm]; v_f — posuw minutowy [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy" caption="Obroty wrzeciona; Posuw minutowy" />
+Jak z Vc i fz powstają obroty i posuw minutowy: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): frez ⌀10 mm, 4 ostrza, Vc = 150 m/min, fz = 0,05 mm.
-
-<Wzor f="n = \frac{1000 \cdot 150}{3,14 \cdot 10} \approx 4777\ \text{obr/min} \\ v_f = 0,05 \cdot 4777 \cdot 4 \approx 955\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
-
-Szczegóły przeliczeń: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania).
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Za długi wysięg:** ugięcie, drgania i ryzyko złamania freza. Szczególnie gdy długi frez ma też długą część roboczą.
 * **Wejście prosto w dół** frezem bez ostrza przez środek: frez nie skrawa w osi i się łamie. Także frezem z ostrzem przez środek producent odradza wejście prosto w dół. Bezpieczniej nawiercić otwór albo zejść po \[\[wejście po rampie|rampie]] lub helisie.
@@ -129,7 +130,7 @@ Szczegóły przeliczeń: [Prędkość skrawania i obroty wrzeciona](/technologia
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H, a korekcję promienia G41 albo G42 z rejestrem D. Przy obrotach M03 obrys po lewej stronie konturu (G41) daje frezowanie współbieżne. Program poniżej obrabia obrys 60 × 40 mm frezem ⌀10 z obrotami i posuwem z przykładu rachunkowego. Frez schodzi na głębokość poza materiałem i dopiero wtedy wchodzi w kontur.
+Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H, a korekcję promienia G41 albo G42 z rejestrem D. Przy obrotach M03 obrys po lewej stronie konturu (G41) daje frezowanie współbieżne. Program poniżej obrabia obrys 60 × 40 mm frezem ⌀10 z obrotami i posuwem z tabeli w „Parametrach startowych”. Frez schodzi na głębokość poza materiałem i dopiero wtedy wchodzi w kontur.
 
 <Sim mode="mill" caption="Obrys 60 × 40 mm, głębokość 3 mm, frez ⌀10, G41 — frezowanie współbieżne.">
   ```
@@ -157,10 +158,10 @@ Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włą
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na frez T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i podjeżdża ruchem szybkim na Z50.
-2. `S4777 M03` włącza obroty z przykładu rachunkowego, w prawo.
+2. `S4777 M03` włącza obroty z tabeli, w prawo.
 3. `G00 X-15. Y-15.` i `G00 Z5.` ustawiają frez ruchem szybkim nad punktem poza materiałem.
 4. `G01 Z-3. F300` opuszcza frez na głębokość 3 mm ruchem roboczym, nadal poza materiałem.
-5. `G41 D1 X0. Y0. F955` włącza korekcję promienia po lewej stronie konturu i prowadzi frez do naroża obrysu z posuwem z przykładu.
+5. `G41 D1 X0. Y0. F955` włącza korekcję promienia po lewej stronie konturu i prowadzi frez do naroża obrysu z posuwem z tabeli.
 6. `G01 Y40.`, `G01 X60.`, `G01 Y0.` i `G01 X0.` frezują obrys 60 × 40 mm zgodnie z ruchem wskazówek zegara.
 7. `G40 X-15. Y-15.` odsuwa frez od konturu i wyłącza korekcję promienia.
 8. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono, `M30` kończy program.

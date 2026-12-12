@@ -40,8 +40,8 @@ Treść jak w kartach kodów (content/kody/README.md): nagłówki z kotwicą \{#
 <Diagram>, <Rys>, <Obraz>, <Note>, <Code>, <Sim>, <Demo>, <Widget>, <Table>, <Kolor>.
 ```
 
-**Szablony** (`src/lib/edytor/szablony.ts`): Karta narzędzia — Budowa, Rodzaje, Zastosowanie, Dobór, Parametry startowe,
-Typowe błędy, W G-kodzie; Temat — wstęp, Teoria, Wzór i przykład, Na co uważać; Porównanie — `<Table sort="true">` + Wnioski.
+**Szablony** (`src/lib/edytor/szablony.ts`): Karta narzędzia — wstęp z zastosowaniem, obowiązkowe Budowa, Dobór, Na co uważać;
+Rodzaje, Parametry startowe (tabela danych do programu, bez przeliczeń n i vf — te w Obliczeniach) i W G-kodzie tylko, gdy niosą treść; Temat — wstęp, Teoria, Wzór i przykład, Na co uważać; Porównanie — `<Table sort="true">` + Wnioski.
 
 **Zasady treści:**
 - Każda wartość liczbowa ma źródło w polu `sources` (CLAUDE.md, zasada 1). Wartości z katalogu producenta — „zależy od narzędzia”; przykład rachunkowy oznacz „wartości przyjęte do rachunku”.
