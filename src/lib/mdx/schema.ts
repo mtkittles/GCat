@@ -354,6 +354,8 @@ export const programSchema = z.strictObject({
   /** = nazwa pliku; adres /programy/<slug> */
   slug,
   title: text,
+  /** tytuł w Google, gdy „tytuł — GCat” przekracza 60 znaków (SEO U2); do 53 znaków */
+  seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").optional(),
   mode: z.enum(["mill", "lathe"]),
   dialect: z.enum(["fanuc", "sinumerik"]).default("fanuc"),
   category: text,
