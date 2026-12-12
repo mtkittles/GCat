@@ -191,6 +191,7 @@ export default config({
         data: fields.date({ label: "Data publikacji", validation: { isRequired: true } }),
         autor: fields.text({ label: "Autor", defaultValue: "Łukasz Kot", validation: { isRequired: true } }),
         short: fields.text({ label: "Lead (jedno–dwa zdania pod tytułem, opis w wyszukiwarce)", multiline: true, validation: { isRequired: true } }),
+        seoTitle: fields.text({ label: "Tytuł w Google (opcjonalnie, do 53 znaków; puste = tytuł wpisu)", validation: { length: { max: 53 } } }),
         obrobka: fields.multiselect({ label: "Obróbka", options: [{ label: "frezowanie", value: "frezowanie" }, { label: "toczenie", value: "toczenie" }, { label: "wiercenie", value: "wiercenie" }] }),
         poziom: fields.integer({ label: "Poziom (1 podstawy, 2 średni, 3 zaawansowany)", validation: { isRequired: true, min: 1, max: 3 } }),
         stan: fields.select({ label: "Stan", options: [{ label: "szkic — do weryfikacji", value: "szkic" }, { label: "sprawdzony", value: "sprawdzony" }], defaultValue: "szkic" }),

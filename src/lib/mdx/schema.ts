@@ -163,6 +163,8 @@ export const artykulSchema = z.strictObject({
   order: z.number().int().positive(),
   /** jedno zdanie pod tytułem (lista, wyszukiwarka) */
   short: text,
+  /** tytuł w Google, gdy „tytuł — GCat” przekracza 60 znaków (SEO U2); do 53 znaków */
+  seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").optional(),
   obrobka: z.array(z.enum(OBROBKI)).min(1),
   poziom: level123,
   normy: z.array(text).default([]),
@@ -198,6 +200,8 @@ export const wpisLabsSchema = z.strictObject({
   autor: text.default("Łukasz Kot"),
   /** lead pod tytułem (lista, opis w wyszukiwarce) */
   short: text,
+  /** tytuł w Google, gdy „tytuł — GCat” przekracza 60 znaków (SEO U2); do 53 znaków */
+  seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").optional(),
   obrobka: z.array(z.enum(OBROBKI)).min(1),
   poziom: level123,
   stan: z.enum(["szkic", "sprawdzony"]).default("szkic"),

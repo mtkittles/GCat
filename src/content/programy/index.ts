@@ -1129,7 +1129,7 @@ G28 W0.
 M30`,
   },
   {
-    slug: "kolnierz-g72", title: "Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie", mode: "lathe", category: "Wałki i tuleje", level: "średni",
+    slug: "kolnierz-g72", title: "Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie", seoTitle: "Kołnierz z piastą — G72, wiercenie, wytaczanie", mode: "lathe", category: "Wałki i tuleje", level: "średni",
     summary: "Detal krótki i szeroki: przejścia poprzeczne cyklem G72 i wykończenie G70, otwór Ø16 przez piastę cyklem G74, wytaczanie do Ø20 z fazą cyklem G71 od środka i odcięcie kołnierza od pręta.",
     features: ["G72", "G70", "G74", "G71 wewnętrzny", "wytaczak", "odcinanie"],
     lesson: L("toczenie", "T5.2"),

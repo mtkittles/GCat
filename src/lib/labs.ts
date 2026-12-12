@@ -9,7 +9,7 @@ export type LabsFiltr = LabsKategoria | "doswiadczenie";
 export interface WpisLabsDane {
   slug: string; title: string; kategoria: LabsKategoria; rodzaj: "obliczeniowe" | "produkcja";
   /** RRRR-MM-DD */
-  data: string; autor: string; short: string;
+  data: string; autor: string; short: string; seoTitle?: string;
   obrobka: Obrobka[]; poziom: 1 | 2 | 3; stan: "szkic" | "sprawdzony";
   sources: { id: string; where: string; loc?: string; url?: string }[];
   powiazane: TechArt["powiazane"];
