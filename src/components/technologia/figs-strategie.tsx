@@ -165,7 +165,7 @@ export function OperationOrder() {
       legend={[["acc", "zabieg w danym kroku"], ["cut", "tor narzędzia"]]}
       marks={[<>Planowanie górnej powierzchni głowicą.</>, <>Obrys czopa: zgrubnie, potem na gotowo.</>, <>Nawiercanie trzech otworów.</>, <>Wiercenie trzech otworów.</>]}
       caption={<>Widok z góry na płytkę w jednym zamocowaniu, stan po każdym zabiegu. Kolorem zabieg wykonany w tym kroku; proporcje poglądowe.</>}>
-      {(c) => (
+      {() => (
         <g>
           <line x1={PW} y1={6} x2={PW} y2={2 * PH} className="p-cons" />
           <line x1={4} y1={PH} x2={356} y2={PH} className="p-cons" />

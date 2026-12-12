@@ -195,7 +195,7 @@ export function TurnQuantities() {
     <Fig id="tdt" code="ap fn Vc" title="Dobór parametrów toczenia — kolejność" h={240}
       legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], "stock", "dim"]}
       marks={[<>Głębokość skrawania ap — ile przejść zdejmie naddatek.</>, <>Posuw na obrót fn — odstęp śladów ostrza na powierzchni.</>, <>Prędkość skrawania Vc — prędkość obwodowa na średnicy Dm.</>]}
-      caption={<>Toczenie wzdłużne, widok z boku: nóż przesuwa się w lewo, w stronę uchwytu. Za nożem średnica jest mniejsza o 2·ap; ślady ostrza leżą co fn. Proporcje poglądowe.</>}>
+      caption={<>Toczenie wzdłużne z boku: nóż jedzie w lewo, do uchwytu, a za nim średnica jest mniejsza o 2·ap i ślady ostrza leżą co fn. Proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <rect x={12} y={ay - Ru - 18} width={30} height={2 * Ru + 36} className="holder" />

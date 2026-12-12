@@ -83,7 +83,7 @@ export function InsertDrill() {
   return (
     <Fig id="twp" code="wiertło" title="Wiertło z płytkami — dwie płytki dzielą promień" h={236}
       legend={[["acc", "krawędź skrawająca i jej zakres"], ["cons", "zakładka zakresów"]]}
-      caption={<>Z lewej widok od czoła: płytka środkowa skrawa od osi, obwodowa — po drugiej stronie osi — do pełnej średnicy. Z prawej zakresy promienia obu płytek. Kształty poglądowe.</>}>
+      caption={<>Z lewej widok od czoła: płytka środkowa skrawa od osi, a obwodowa, po drugiej stronie osi, do pełnej średnicy. Z prawej zakresy promienia obu płytek; kształty poglądowe.</>}>
       {(c) => (
         <g>
           <defs>
@@ -346,7 +346,7 @@ export function BoringHeads() {
   };
   return (
     <Fig id="tbh" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" h={248} legend={[["acc", "krawędź skrawająca i podziałka"], "stock", "dim"]}
-      caption={<>Przekrój otworu: nad ostrzami otwór już wytoczony, pod nimi otwór wstępny mniejszy o ap. Z lewej głowica zgrubna z dwoma ostrzami, z prawej dokładna z jednym ostrzem i podziałką nastawy. Proporcje poglądowe.</>}>
+      caption={<>Przekrój otworu: nad ostrzami otwór wytoczony, pod nimi wstępny, mniejszy o ap. Z lewej głowica zgrubna z dwoma ostrzami, z prawej dokładna z jednym ostrzem i podziałką nastawy (proporcje poglądowe).</>}>
       {(c) => (
         <g>
           {panel(90, "two", c)}
