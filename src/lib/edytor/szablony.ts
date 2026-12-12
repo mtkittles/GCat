@@ -10,17 +10,15 @@ import { pairYaml } from "./plik";
 
 export interface Szablon { label: string; opis: string; sekcje: string[]; body: string }
 
-const NARZEDZIE = `## Budowa \\{#budowa}
+const NARZEDZIE = `Czym jest narzędzie i do czego służy: zabiegi i materiały.
+
+## Budowa \\{#budowa}
 
 Części narzędzia i ich zadania. Wstaw rysunek budowy z numerami części: pasek u góry → Rysunek.
 
 ## Rodzaje \\{#rodzaje}
 
-* Rodzaj — czym się różni i do czego służy.
-
-## Zastosowanie \\{#zastosowanie}
-
-Do jakich zabiegów i materiałów.
+* Rodzaj — czym się różni i do czego służy. Sekcja opcjonalna: usuń, gdy wystarczy opis w Budowie.
 
 ## Dobór \\{#dobór}
 
@@ -32,13 +30,15 @@ Na co patrzeć przy wyborze: średnica, długość robocza, liczba ostrzy, mater
   Wartości z katalogu producenta dla konkretnego narzędzia i materiału. Każda liczba ze źródłem w polu „Źródła”; bez źródła — „zależy od narzędzia”.
 </Note>
 
-## Typowe błędy \\{#typowe-błędy}
+Tabela danych do programu (wartości przyjęte do rachunku) bez przeliczeń n i vf — te są w dziale Obliczenia. Sekcja opcjonalna.
+
+## Na co uważać \\{#na-co-uważać}
 
 * Błąd — skutek i jak go uniknąć.
 
 ## W G-kodzie \\{#w-g-kodzie}
 
-Kody i adresy, które dotyczą tego narzędzia, i program do sprawdzenia w symulatorze.
+Kody i adresy, które dotyczą tego narzędzia, i program do sprawdzenia w symulatorze. Sekcja opcjonalna.
 `;
 
 const TEMAT = `Wstęp: o czym jest temat i po co go znać przy programowaniu.
@@ -70,7 +70,7 @@ const POROWNANIE = `Co porównujemy i według jakich cech.
 `;
 
 export const SZABLONY: Record<ArtTyp, Szablon> = {
-  narzedzie: { label: "Karta narzędzia", opis: "Budowa z rysunkiem, rodzaje, zastosowanie, dobór, parametry startowe, typowe błędy, W G-kodzie.", sekcje: ["Budowa", "Rodzaje", "Zastosowanie", "Dobór", "Parametry startowe", "Typowe błędy", "W G-kodzie"], body: NARZEDZIE },
+  narzedzie: { label: "Karta narzędzia", opis: "Wstęp z zastosowaniem, budowa z rysunkiem, dobór, na co uważać; rodzaje, parametry startowe i W G-kodzie — gdy niosą treść.", sekcje: ["Wstęp", "Budowa", "Rodzaje", "Dobór", "Parametry startowe", "Na co uważać", "W G-kodzie"], body: NARZEDZIE },
   temat: { label: "Temat", opis: "Wstęp, rysunek, teoria, wzór z przykładem, na co uważać.", sekcje: ["Wstęp", "Teoria", "Wzór i przykład", "Na co uważać"], body: TEMAT },
   porownanie: { label: "Porównanie", opis: "Tabela z sortowaniem i krótkie wnioski.", sekcje: ["Tabela", "Wnioski"], body: POROWNANIE },
 };

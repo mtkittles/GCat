@@ -25,7 +25,8 @@ import { GRUPY, PRZEWODNIK, ZAKLADKI, gatunkiW } from "@/lib/materialy";
 
 /** Sekcje szablonów (src/lib/edytor/szablony.ts) — kotwice, których szukamy w artykule danego typu. */
 const SEKCJE: Record<string, string[]> = {
-  narzedzie: ["budowa", "rodzaje", "zastosowanie", "dobór", "parametry-startowe", "typowe-błędy", "w-g-kodzie"],
+  // Karta narzędzia (decyzja 2026-12-12): obowiązkowe Budowa, Dobór, Na co uważać; Rodzaje, Parametry startowe, W G-kodzie — gdy niosą treść.
+  narzedzie: ["budowa", "dobór", "na-co-uważać"],
   temat: ["teoria", "na-co-uważać"],
   porownanie: ["wnioski"],
 };
