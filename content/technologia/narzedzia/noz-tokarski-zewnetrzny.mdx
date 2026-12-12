@@ -98,7 +98,7 @@ Nóż zewnętrzny toczy zgrubnie i na gotowo wałki, czopy, czoła i kontury zew
 * **(2) Płytka wymienna:** ma krawędź główną, krawędź pomocniczą i naroże. Kształt płytki wyznacza kąt naroża.
 * **(3) Docisk płytki:** śruba, dźwignia albo docisk od góry. Trzyma płytkę w gnieździe.
 * **(4) Podkładka:** leży pod płytką, między płytką a gniazdem oprawki.
-* **(5) Naroże z promieniem \[\[promień naroża płytki|rε]]:** wykańcza powierzchnię. Od promienia naroża i posuwu zależy chropowatość.
+* **(5) Naroże z promieniem rε:** wykańcza powierzchnię. Od promienia naroża i posuwu zależy chropowatość.
 
 Kąt przystawienia \[\[kąt przystawienia|κr]] to kąt między krawędzią skrawającą a kierunkiem posuwu (Sandvik Coromant). Wyznacza go oprawka razem z płytką. Kąty ostrza opisuje artykuł „Geometria ostrza”.
 
@@ -123,13 +123,9 @@ Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia
 
 **Kształt płytki.** Kształt dobiera się do konturu, do którego nóż musi dojść, a w tym zakresie — możliwie duży kąt naroża dla wytrzymałości (Sandvik Coromant).
 
-**Promień naroża.** Duży promień naroża wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
+**Promień naroża.** Duży \[\[promień naroża płytki|promień naroża]] wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
 
-**Promień naroża a chropowatość.** Mitsubishi Materials podaje wzór na teoretyczną wysokość nierówności po toczeniu:
-
-<Wzor f="h = \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża płytki [mm]" caption="Chropowatość teoretyczna" />
-
-Wzór pokazuje, że dwukrotnie większy posuw daje czterokrotnie większą wysokość nierówności. Wynik jest teoretyczny: drgania, zużycie ostrza i narost go zwiększają.
+**Promień naroża a chropowatość.** Wysokość nierówności rośnie z kwadratem posuwu i maleje z promieniem naroża: dwukrotnie większy posuw daje czterokrotnie wyższe nierówności. Wzór i przykład: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Wynik jest teoretyczny: drgania, zużycie ostrza i narost go zwiększają.
 
 ## Parametry startowe \{#parametry-startowe}
 
@@ -149,7 +145,7 @@ Wzór pokazuje, że dwukrotnie większy posuw daje czterokrotnie większą wysok
   | chropowatość teor. h | 3,5 µm       | —                   |
 </Table>
 
-Przy stałej prędkości skrawania G96 sterowanie samo liczy obroty z bieżącej średnicy; obie wartości z tabeli mieszczą się poniżej limitu G50 (Fanuc, system A). Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator). Chropowatość teoretyczna z posuwu i promienia naroża: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+Przy stałej prędkości skrawania G96 sterowanie samo liczy obroty z bieżącej średnicy; obie wartości z tabeli mieszczą się poniżej limitu G50 (Fanuc, system A). Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
