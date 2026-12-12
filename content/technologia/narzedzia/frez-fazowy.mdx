@@ -47,7 +47,7 @@ tagi:
   - frez
   - wykanczanie
 ---
-Frez fazowy ma część roboczą w kształcie stożka. Fazuje krawędzie detalu, gratuje je i frezuje rowki V. Sandvik Coromant wymienia też podcięcia i przygotowanie krawędzi do spawania. Ostrze skrawa na różnych średnicach wzdłuż stożka, więc obroty liczy się dla średnicy w miejscu skrawania.
+Frez fazowy ma część roboczą w kształcie stożka. Fazuje krawędzie zewnętrzne i wewnętrzne, gratuje je po frezowaniu i frezuje rowki V. Sandvik Coromant wymienia też podcięcia i przygotowanie krawędzi do spawania. Ostrze skrawa na różnych średnicach wzdłuż stożka, więc obroty liczy się dla średnicy w miejscu skrawania.
 
 ## Budowa \{#budowa}
 
@@ -57,7 +57,7 @@ Frez fazowy ma część roboczą w kształcie stożka. Fazuje krawędzie detalu,
 * **(2) Stożek z ostrzami:** krawędzie skrawające leżą na tworzącej stożka. Frez 90° ma kąt przystawienia 45° i robi fazę 45°.
 * **(3) Czoło:** płaskie o średnicy dt albo zaostrzone. Od kształtu czoła zależy, jak blisko ściany może zejść wierzchołek.
 
-Średnica skrawania De rośnie wzdłuż fazy od jej dolnej do górnej krawędzi.
+Średnica skrawania \[\[De|De]] rośnie wzdłuż fazy od jej dolnej do górnej krawędzi.
 
 Model poniżej pokazuje frez fazowy w trzech wymiarach. Można zmienić kąt, liczbę ostrzy i średnicę. Ta sama bryła, z ostrym czubkiem, pracuje w symulatorze jako frez grawerski V.
 
@@ -70,10 +70,6 @@ Model poniżej pokazuje frez fazowy w trzech wymiarach. Można zmienić kąt, li
 * **Kierunek:** fazowanie od czoła albo od tyłu, czyli krawędzi od spodu detalu, do której frez dochodzi przez otwór.
 * **Frez fazowy z dwoma ostrzami** może też nawiercać otwory pod wiertło.
 
-## Zastosowanie \{#zastosowanie}
-
-Fazy na krawędziach zewnętrznych i wewnętrznych, gratowanie po frezowaniu, rowki V i podcięcia, przygotowanie krawędzi do spawania.
-
 ## Dobór \{#dobór}
 
 Sandvik Coromant dobiera frez fazowy według czterech cech: fazowanie od czoła albo od tyłu, kąt fazy, maksymalna głębokość fazy i materiał obrabiany.
@@ -85,20 +81,32 @@ Sandvik Coromant dobiera frez fazowy według czterech cech: fazowanie od czoła 
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc i posuw na ostrze fz podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości, bo zależą od narzędzia.
+  Prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze \[\[fz|fz]] podaje katalog producenta dla konkretnego freza, gatunku ostrza i materiału obrabianego. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
 Przy fazowaniu głębokość i szerokość skrawania są małe w stosunku do średnicy freza. Sandvik Coromant każe wtedy brać z katalogu wyższe prędkości skrawania, podawane dla małego zagłębienia.
 
 Dla freza 90° z wierzchołkiem schodzącym na głębokość h poniżej górnej powierzchni i fazy c × 45° położenie freza i średnicę skrawania liczy się tak:
 
-<Wzor f="a = h + \frac{d_t}{2} - c \\ D_e = d_t + 2 \cdot h - c \\ n = \frac{1000 \cdot V_c}{\pi \cdot D_e}" legend="a — odległość osi freza od ściany [mm]; h — głębokość wierzchołka pod górną powierzchnią [mm]; d_t — średnica czoła [mm]; c — wielkość fazy [mm]; D_e — średnica skrawania w połowie fazy [mm]; n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]" caption="Odległość osi freza od ściany; Średnica skrawania w połowie fazy; Obroty wrzeciona" />
+<Wzor f="a = h + \frac{d_t}{2} - c \\ D_e = d_t + 2 \cdot h - c" legend="a — odległość osi freza od ściany [mm]; h — głębokość wierzchołka pod górną powierzchnią [mm]; d_t — średnica czoła [mm]; c — wielkość fazy [mm]; D_e — średnica skrawania w połowie fazy [mm]" caption="Odległość osi freza od ściany; Średnica skrawania w połowie fazy" />
 
-Przykład (wartości przyjęte do rachunku): frez 90° z ostrym wierzchołkiem (dt = 0), 2 ostrza, faza 1 × 45°, h = 2,5 mm, Vc = 100 m/min, fz = 0,025 mm.
+Dane programu z sekcji „W G-kodzie” (wartości przyjęte do rachunku, nie zalecenie): frez 90° z ostrym wierzchołkiem (dt = 0), faza 1 × 45°, h = 2,5 mm.
 
-<Wzor f="a = 2,5 + 0 - 1 = 1,5\ \text{mm} \\ D_e = 0 + 2 \cdot 2,5 - 1 = 4,0\ \text{mm} \\ n = \frac{1000 \cdot 100}{3,14 \cdot 4,0} \approx 7962\ \text{obr/min} \\ v_f = 0,025 \cdot 7962 \cdot 2 \approx 398\ \text{mm/min}" caption="Odległość osi od ściany; Średnica skrawania; Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
+<Wzor f="a = 2,5 + 0 - 1 = 1,5\ \text{mm} \\ D_e = 0 + 2 \cdot 2,5 - 1 = 4,0\ \text{mm}" caption="Odległość osi od ściany; Średnica skrawania" kind="obliczenie" />
 
-## Typowe błędy \{#typowe-błędy}
+<Table caption="Obroty i posuw liczone ze średnicy De = 4,0 mm" uklad="liczby">
+  | Wielkość                | Wartość      | W programie |
+  | ----------------------- | ------------ | ----------- |
+  | ostrza z                | 2            | —           |
+  | Vc                      | 100 m/min    | —           |
+  | fz                      | 0,025 mm     | —           |
+  | obroty n                | 7962 obr/min | S7962       |
+  | \[\[posuw minutowy]] vf | 398 mm/min   | F398        |
+</Table>
+
+Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+
+## Na co uważać \{#na-co-uważać}
 
 * **Korekta fazy promieniem narzędzia.** Zmiana promienia w korekcji przesuwa frez w XY i może powodować tarcie, np. w otworze. Producent zaleca zmieniać wielkość fazy położeniem w Z.
 * **Obroty z nominalnej średnicy freza.** W przykładzie wyżej frez ⌀10 skrawa na średnicy 4 mm. Obroty policzone z ⌀10 dałyby prędkość skrawania 2,5 razy niższą od zamierzonej.
@@ -107,7 +115,7 @@ Przykład (wartości przyjęte do rachunku): frez 90° z ostrym wierzchołkiem (
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Frez fazowy wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Program poniżej fazuje górne krawędzie płyty 60 × 40 mm fazą 1 × 45° frezem 90° z ostrym wierzchołkiem, z wartościami z przykładu rachunkowego. Tor środka freza leży 1,5 mm na zewnątrz krawędzi, na głębokości Z−2,5. Frez obiega płytę zgodnie z ruchem wskazówek zegara, co przy obrotach M03 daje \[\[frezowanie współbieżne]]. Komentarz w pierwszej linii podaje symulatorowi wymiary płyty.
+Frez fazowy wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Program poniżej fazuje górne krawędzie płyty 60 × 40 mm fazą 1 × 45° frezem 90° z ostrym wierzchołkiem, z wartościami z tabeli w „Parametrach startowych”. Tor środka freza leży 1,5 mm na zewnątrz krawędzi, na głębokości Z−2,5. Frez obiega płytę zgodnie z ruchem wskazówek zegara, co przy obrotach M03 daje \[\[frezowanie współbieżne]]. Komentarz w pierwszej linii podaje symulatorowi wymiary płyty.
 
 <Sim mode="mill" caption="Faza 1 × 45° na obwodzie płyty 60 × 40 mm: tor środka freza 1,5 mm od krawędzi, Z−2,5.">
   ```
@@ -135,10 +143,10 @@ Frez fazowy wybiera się adresem T i zmianą narzędzia M06, korekcję długośc
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na frez fazowy T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i podjeżdża ruchem szybkim na Z50.
-2. `S7962 M03` włącza obroty z przykładu rachunkowego, w prawo.
+2. `S7962 M03` włącza obroty z tabeli, w prawo.
 3. `G00 X-1.5 Y-10.` i `G00 Z5.` ustawiają frez ruchem szybkim przed płytą, na torze 1,5 mm od lewej krawędzi.
 4. `G01 Z-2.5 F300` opuszcza wierzchołek na głębokość 2,5 mm, nadal poza materiałem.
-5. `G01 Y41.5 F398` fazuje lewą krawędź z posuwem z przykładu.
+5. `G01 Y41.5 F398` fazuje lewą krawędź z posuwem z tabeli.
 6. `G01 X61.5`, `G01 Y-1.5` i `G01 X-1.5` fazują krawędź górną, prawą i dolną. Frez obiega płytę zgodnie z ruchem wskazówek zegara.
 7. `G01 Y5.` domyka fazę w narożu, od którego frez zaczął.
 8. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono, `M30` kończy program.

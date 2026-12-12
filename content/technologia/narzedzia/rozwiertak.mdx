@@ -60,6 +60,8 @@ tagi:
 ---
 Rozwiertak wykańcza wywiercony otwór: zbiera niewielki naddatek i daje otwór o dokładnej średnicy i gładkiej ściance. W programie rozwiertak pracuje w cyklu G85: wjeżdża i wyjeżdża na posuwie.
 
+Rozwiertak daje otwór w wąskiej tolerancji średnicy, np. H7, z gładką ścianką. Nie poprawia jednak położenia ani prostoliniowości otworu wstępnego, tylko idzie za nim. Gdy otwór musi leżeć dokładnie, otwór wstępny wierci się po nawiertaku, a krzywy otwór najpierw wytacza (artykuł [Wytaczadło](/technologia/narzedzia/wytaczadlo)).
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-rozwiertak" />
@@ -79,10 +81,6 @@ Model poniżej pokazuje te części w trzech wymiarach. Można zmienić średnic
 * **Do otworów przelotowych i nieprzelotowych:** Hartner oznacza wykonanie dla rodzaju otworu w katalogu.
 * **Monolityczne z węglika spiekanego i z ostrzami z węglika:** Hartner oferuje oba wykonania w tolerancji H7.
 
-## Zastosowanie \{#zastosowanie}
-
-Rozwiertak daje otwór w wąskiej tolerancji średnicy, np. H7, z gładką ścianką. Nie poprawia jednak położenia ani prostoliniowości otworu wstępnego, tylko idzie za nim. Gdy otwór musi leżeć dokładnie, otwór wstępny wierci się po nawiertaku, a krzywy otwór najpierw wytacza (artykuł [Wytaczadło](/technologia/narzedzia/wytaczadlo)).
-
 ## Dobór \{#dobór}
 
 **Średnica rozwiertaka** odpowiada średnicy i klasie tolerancji otworu z rysunku, np. ⌀10 H7.
@@ -91,7 +89,7 @@ Rozwiertak daje otwór w wąskiej tolerancji średnicy, np. H7, z gładką ścia
 
 <Wzor f="d = D - a" legend="d — średnica otworu wstępnego [mm]; D — średnica po rozwierceniu [mm]; a — naddatek na średnicy [mm]" caption="Średnica otworu wstępnego" />
 
-<Table caption="Zalecany naddatek na średnicy — według katalogu Hartner (wszystkie materiały)">
+<Table caption="Zalecany naddatek na średnicy (katalog Hartner, wszystkie materiały)">
   | Średnica otworu | Naddatek a |
   | --------------- | ---------- |
   | do ⌀6           | 0,1–0,2 mm |
@@ -103,7 +101,7 @@ Rozwiertak daje otwór w wąskiej tolerancji średnicy, np. H7, z gładką ścia
 
 Taylor & Jones wskazuje za mały naddatek jako częsty błąd; za duży też szkodzi. Sandvik Coromant uzależnia naddatek także od materiału i powierzchni otworu wstępnego.
 
-**Otwór wstępny.** Według Sandvik Coromant jego prostoliniowość powinna być lepsza niż 0,05 mm. Oś otworu wstępnego i oś rozwiertaka mają się pokrywać możliwie dokładnie, a bicie rozwiertaka ma być małe, bo inaczej pojawiają się drgania.
+**Otwór wstępny.** Sandvik Coromant zaleca prostoliniowość lepszą niż 0,05 mm. Oś otworu wstępnego i oś rozwiertaka mają się pokrywać możliwie dokładnie, a bicie rozwiertaka ma być małe, bo inaczej pojawiają się drgania.
 
 ## Parametry startowe \{#parametry-startowe}
 
@@ -115,11 +113,11 @@ Taylor & Jones podaje jako punkt wyjścia połowę prędkości z wiercenia i dwa
 
 <Wzor f="n_r = \frac{n_w}{2} \\ f_r = 2 \cdot f_w" legend="n_r — obroty rozwiertaka [obr/min]; n_w — obroty wiertła tej samej średnicy [obr/min]; f_r — posuw rozwiertaka [mm/obr]; f_w — posuw wiertła [mm/obr]" caption="Obroty rozwiertaka; Posuw rozwiertaka" />
 
-Przykład rachunkowy (wartości wiercenia przyjęte do rachunku, nie zalecenie): otwór ⌀10 H7, naddatek 0,2 mm według tabeli, wiercenie przy 1000 obr/min i 0,1 mm/obr.
+Przykład rachunkowy (wartości wiercenia przyjęte do rachunku, nie zalecenie): otwór ⌀10 H7, naddatek 0,2 mm z tabeli w „Doborze”, wiercenie przy 1000 obr/min i 0,1 mm/obr.
 
 <Wzor f="d = 10 - 0,2 = 9,8\ \text{mm} \\ n_r = \frac{1000}{2} = 500\ \text{obr/min} \\ v_f = 2 \cdot 0,1 \cdot 500 = 100\ \text{mm/min}" caption="Otwór wstępny; Obroty rozwiertaka; Posuw minutowy rozwiertaka" kind="obliczenie" />
 
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Za mały albo za duży naddatek:** zła średnica i powierzchnia otworu. Naddatek bierze się z katalogu rozwiertaka.
 * **Krzywy albo przesunięty otwór wstępny:** rozwiertak go nie wyprostuje, a przesunięcie osi wywołuje drgania.

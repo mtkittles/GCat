@@ -59,6 +59,8 @@ tagi:
 ---
 Wiertło kręte ma dwie krawędzie skrawające na czole i dwa śrubowe rowki wiórowe. Krawędzie zbierają materiał, rowki wyprowadzają wiór z otworu, a wywiercona już część otworu prowadzi wiertło. W programie wiertło pracuje w cyklach wiercenia: G81, G82, G83 i G73.
 
+Wiertłem krętym wierci się otwory w pełnym materiale: przelotowe, nieprzelotowe, pod gwint i pod rozwiercanie. Otwór pod gwint opisuje artykuł [Gwintownik](/technologia/narzedzia/gwintownik), a otwór pod rozwiertak — [Rozwiertak](/technologia/narzedzia/rozwiertak). Na frezarce wiertło startuje zwykle z wgłębienia po [nawiertaku](/technologia/narzedzia/nawiertak). Na tokarce wierci w osi obracającego się przedmiotu (lekcja T6.2).
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-wiertlo-budowa" />
@@ -71,7 +73,7 @@ Wiertło kręte ma dwie krawędzie skrawające na czole i dwa śrubowe rowki wi�
 * **(6) Łysinka:** wąski pas na obwodzie, który prowadzi wiertło po ściance otworu. Ma szerokość około 6–10% średnicy.
 * **(7) Rdzeń:** środkowa część wiertła między rowkami. Grubszy rdzeń to sztywniejsze wiertło, ale dłuższy ścin.
 
-Grubość rdzenia wynosi zwykle 10–20% średnicy dla wierteł HSS i 20–30% dla wierteł z węglika spiekanego. Wiertła z węglika mają pocieniony rdzeń: szlif przy wierzchołku skraca ścin i zmniejsza siłę osiową.
+Grubość rdzenia wynosi zwykle 10–20% średnicy dla wierteł \[\[HSS|HSS]] i 20–30% dla wierteł z węglika spiekanego. Wiertła z węglika mają pocieniony rdzeń: szlif przy wierzchołku skraca ścin i zmniejsza siłę osiową.
 
 Model poniżej pokazuje te części w trzech wymiarach. Można zmienić średnicę i kąt wierzchołkowy. Ta sama bryła wiertła pracuje w symulatorze.
 
@@ -83,10 +85,6 @@ Model poniżej pokazuje te części w trzech wymiarach. Można zmienić średnic
 * **Wiertło z węglika spiekanego (VHM, monolityczne):** pracuje przy wyższych prędkościach i posuwach. Według Mitsubishi Materials wierci 3–5 razy wydajniej niż HSS przy chłodzeniu zewnętrznym i 5–10 razy wydajniej przy chłodzeniu wewnętrznym. Wymaga sztywnej maszyny i mocowania.
 * **Wiertło lutowane:** korpus stalowy z wlutowaną końcówką z węglika.
 * **Wiertło z płytkami wymiennymi:** do średnich i dużych średnic, opisane w artykule [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
-
-## Zastosowanie \{#zastosowanie}
-
-Wiertłem krętym wierci się otwory w pełnym materiale: przelotowe, nieprzelotowe, pod gwint i pod rozwiercanie. Otwór pod gwint opisuje artykuł [Gwintownik](/technologia/narzedzia/gwintownik), a otwór pod rozwiertak — [Rozwiertak](/technologia/narzedzia/rozwiertak). Na frezarce wiertło startuje zwykle z wgłębienia po [nawiertaku](/technologia/narzedzia/nawiertak). Na tokarce wierci w osi obracającego się przedmiotu (lekcja T6.2).
 
 ## Dobór \{#dobór}
 
@@ -105,18 +103,22 @@ Dla wiertła ⌀8,5 mm o kącie 140° i 118°:
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania Vc i posuw na obrót f podaje katalog producenta dla konkretnego wiertła i materiału. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[Vc|Vc]] i posuw na obrót \[\[posuw na obrót|f]] podaje katalog producenta dla konkretnego wiertła i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Przy wierceniu posuw podaje się na obrót, a posuw minutowy liczy się z obrotów:
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość                | Wartość         | W programie |
+  | ----------------------- | --------------- | ----------- |
+  | wiertło                 | ⌀8,5 mm, węglik | T2          |
+  | Vc                      | 80 m/min        | —           |
+  | posuw f                 | 0,15 mm/obr     | —           |
+  | obroty n                | 2997 obr/min    | S2997       |
+  | \[\[posuw minutowy]] vf | 450 mm/min      | F450        |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D} \\ v_f = f \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+Przy wierceniu posuw podaje się na obrót, a posuw minutowy liczy się z obrotów: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): wiertło z węglika ⌀8,5 mm, Vc = 80 m/min, f = 0,15 mm/obr.
-
-<Wzor f="n = \frac{1000 \cdot 80}{3,14 \cdot 8,5} \approx 2997\ \text{obr/min} \\ v_f = 0,15 \cdot 2997 \approx 450\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Za długie wiertło:** długie rowki zmniejszają sztywność. Otwór schodzi z osi, a wiertło może się złamać.
 * **Głębokość liczona do wierzchołka:** w otworze nieprzelotowym pełna średnica kończy się o długość stożka wyżej. Gwint albo pasowanie wyjdzie wtedy za krótkie.
@@ -129,7 +131,7 @@ Płytki otwór wierci się cyklem G81, a otwór z płaskim dnem pogłębienia cy
 
 <Diagram id="g73" />
 
-Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grubości 20 mm. Najpierw nawiertak 142° robi płytkie wgłębienie; jego kąt nie jest mniejszy od kąta wiertła (artykuł [Nawiertak](/technologia/narzedzia/nawiertak)). Potem wiertło wierci cyklem G83 z obrotami i posuwem z przykładu rachunkowego. Głębokość Z−23 to grubość płytki, długość stożka 1,55 mm i zapas na wyjście wiertła.
+Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grubości 20 mm. Najpierw nawiertak 142° robi płytkie wgłębienie; jego kąt nie jest mniejszy od kąta wiertła (artykuł [Nawiertak](/technologia/narzedzia/nawiertak)). Potem wiertło wierci cyklem G83 z obrotami i posuwem z tabeli w „Parametrach startowych”. Głębokość Z−23 to grubość płytki, długość stożka 1,55 mm i zapas na wyjście wiertła.
 
 <Sim mode="mill" caption="Otwór ⌀8,5 mm przez płytkę 20 mm: nawiercanie G81, wiercenie G83 z krokiem 4 mm." widok="3d">
   ```
@@ -168,7 +170,7 @@ Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grub
 3. `G99 G81 Z-1. R2. F200` nawierca wgłębienie na głębokość 1 mm i wraca do płaszczyzny R.
 4. `G80` kończy cykl, `G00 Z50.` wycofuje nawiertak, `M05` zatrzymuje wrzeciono.
 5. `T2 M06` wymienia narzędzie na wiertło. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2.
-6. `S2997 M03` i `M08` włączają obroty z przykładu rachunkowego i chłodziwo.
+6. `S2997 M03` i `M08` włączają obroty z tabeli i chłodziwo.
 7. `G99 G83 Z-23. R2. Q4. F450` wierci otwór krokami po 4 mm i po każdym kroku wycofuje wiertło do R.
 8. `G80` kończy cykl. `G00 Z50.` wycofuje wiertło, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
 

@@ -62,6 +62,8 @@ tagi:
 ---
 Wytaczadło powiększa istniejący otwór albo poprawia jego jakość. Ostrze krąży po średnicy, na którą je nastawiono, więc średnicę otworu wyznacza nastawa narzędzia, a nie tor w X i Y. Na frezarce wytacza się cyklami G76, G85 i G86.
 
+Wytacza się otwory już istniejące: wywiercone, odlane albo wytoczone zgrubnie. Wytaczanie dokładne daje wąską tolerancję średnicy, dobrą powierzchnię i poprawne położenie otworu. Tym różni się od rozwiercania, które idzie za otworem wstępnym (artykuł [Rozwiertak](/technologia/narzedzia/rozwiertak)).
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-wytaczadlo" />
@@ -81,10 +83,6 @@ Wytaczadło powiększa istniejący otwór albo poprawia jego jakość. Ostrze kr
 
 **Wytaczanie dokładne:** głowica z jednym ostrzem i nastawą średnicy z dokładnością mikrometrów. Wykańcza otwór w wąskiej tolerancji, z dobrą powierzchnią i poprawnym położeniem.
 
-## Zastosowanie \{#zastosowanie}
-
-Wytacza się otwory już istniejące: wywiercone, odlane albo wytoczone zgrubnie. Wytaczanie dokładne daje wąską tolerancję średnicy, dobrą powierzchnię i poprawne położenie otworu. Tym różni się od rozwiercania, które idzie za otworem wstępnym (artykuł [Rozwiertak](/technologia/narzedzia/rozwiertak)).
-
 ## Dobór \{#dobór}
 
 **Głębokość skrawania.** Przy wytaczaniu dokładnym głębokość skrawania wynosi zwykle poniżej 0,5 mm. Przy zgrubnym liczy się moc i moment maszyny; Sandvik Coromant zaleca nie łączyć maksymalnej głębokości z maksymalnym posuwem.
@@ -98,18 +96,23 @@ Wytacza się otwory już istniejące: wywiercone, odlane albo wytoczone zgrubnie
 ## Parametry startowe \{#parametry-startowe}
 
 <Note kind="warn">
-  Prędkość skrawania, posuw i głębokość skrawania podaje katalog producenta dla konkretnej głowicy, płytki i materiału. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[Vc|Vc]], posuw \[\[posuw na obrót|fn]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej głowicy, płytki i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Obroty liczy się dla średnicy wytaczanej. W wytaczaniu stopniowym i jednoostrzowym posuw na obrót równa się posuwowi na ostrze:
+<Table caption="Dane programu z sekcji „W G-kodzie”, wytaczanie dokładne — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość                | Wartość        | W programie |
+  | ----------------------- | -------------- | ----------- |
+  | otwór                   | ⌀29,6 → ⌀30 mm | T10         |
+  | ap                      | 0,2 mm         | —           |
+  | Vc                      | 150 m/min      | —           |
+  | posuw fn                | 0,08 mm/obr    | —           |
+  | obroty n                | 1592 obr/min   | S1592       |
+  | \[\[posuw minutowy]] vf | 127 mm/min     | F127        |
+</Table>
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D} \\ v_f = f_n \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica wytaczana [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+Obroty liczy się dla średnicy wytaczanej. W wytaczaniu stopniowym i jednoostrzowym posuw na obrót równa się posuwowi na ostrze. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): wytaczanie dokładne otworu ⌀29,6 na ⌀30 mm, Vc = 150 m/min, fn = 0,08 mm/obr.
-
-<Wzor f="a_p = \frac{30 - 29,6}{2} = 0,2\ \text{mm} \\ n = \frac{1000 \cdot 150}{3,14 \cdot 30} \approx 1592\ \text{obr/min} \\ v_f = 0,08 \cdot 1592 \approx 127\ \text{mm/min}" caption="Głębokość skrawania; Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
-
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **Wyjazd ruchem szybkim z obracającym się ostrzem przy ściance:** rysa na gotowej powierzchni. Przy wytaczaniu dokładnym stosuje się G76 z odsunięciem ostrza.
 * **Zły kierunek odsunięcia Q w G76:** kierunek ustawia parametr maszyny; źle ustawiony wbija ostrze w ściankę (karta G76).
@@ -122,7 +125,7 @@ Cykl G76 w dnie otworu zatrzymuje wrzeciono w ustalonym położeniu (orientacja,
 
 <Diagram id="g76-g89" />
 
-Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cyklem G76 z wartościami z przykładu rachunkowego. Symulator nie ma głowicy wytaczarskiej frezarki, dlatego program jest do odczytu.
+Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cyklem G76 z wartościami z tabeli w „Parametrach startowych”. Symulator nie ma głowicy wytaczarskiej frezarki, dlatego program jest do odczytu.
 
 <Code caption="Wytaczanie dokładne ⌀30 mm cyklem G76 z odsunięciem ostrza o 0,2 mm.">
   ```
@@ -147,7 +150,7 @@ Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cykle
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T10 M06` wymienia narzędzie na głowicę dokładną, `G00 G43 H10 Z50.` włącza korekcję długości.
-2. `S1592 M03` i `M08` włączają obroty z przykładu rachunkowego i chłodziwo.
+2. `S1592 M03` i `M08` włączają obroty z tabeli i chłodziwo.
 3. `G00 X40. Y30.` i `G00 Z20.` ustawiają głowicę nad otworem, na poziomie początkowym Z20.
 4. `G98 G76 Z-25. R2. Q0.2 F127` wytacza do Z−25, w dnie orientuje wrzeciono, odsuwa ostrze o 0,2 mm i wraca ruchem szybkim do poziomu początkowego.
 5. `G80` kończy cykl, `G00 Z100.` wycofuje głowicę, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.

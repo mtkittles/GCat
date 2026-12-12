@@ -102,6 +102,8 @@ tagi:
 ---
 Nóż do gwintów toczy gwint płytką o zarysie gwintu. Posuw na obrót równa się skokowi, a nóż przechodzi tę samą bruzdę kilka razy, za każdym razem głębiej. Sposób, w jaki nóż wchodzi w głąb bruzdy, nazywa się dosuwem.
 
+Nóż do gwintów toczy gwinty zewnętrzne i wewnętrzne, walcowe i stożkowe, o dowolnym skoku, na który jest płytka. Gwint w otworze o małej średnicy wykonuje się gwintownikiem albo frezem do gwintów.
+
 ## Budowa \{#budowa}
 
 <Diagram id="tech-noz-gwint" />
@@ -115,7 +117,7 @@ Kąt wzniosu φ to kąt zwoju na średnicy podziałowej d2 (Sandvik Coromant). N
 
 <Wzor f="\varphi = \arctan \frac{P}{\pi \cdot d_2}" legend="\varphi — kąt wzniosu gwintu [°]; P — skok gwintu, przy gwincie wielokrotnym skok zwoju [mm]; d_2 — średnica podziałowa [mm]" caption="Kąt wzniosu" />
 
-Według Sandvik Coromant płytkę nachyla się o kąt równy kątowi wzniosu, żeby oba boki miały taki sam kąt przyłożenia. Standardowa podkładka w wielu oprawkach ma 1°. Przykład ISCAR (gwint d2 = 18,376 mm, skok 2,5 mm):
+Płytkę nachyla się o kąt równy kątowi wzniosu, żeby oba boki miały taki sam kąt przyłożenia. Standardowa podkładka w wielu oprawkach ma 1°. Przykład ISCAR (gwint d2 = 18,376 mm, skok 2,5 mm):
 
 <Wzor f="\varphi = \arctan \frac{2,5}{3,14 \cdot 18,376} \approx 2,48^\circ" caption="Kąt wzniosu w przykładzie ISCAR" kind="obliczenie" />
 
@@ -136,10 +138,6 @@ Według położenia i kierunku:
 * **Nóż zewnętrzny i wewnętrzny:** wewnętrzny ma okrągły trzonek jak wytaczak. Sandvik Coromant podaje dla gwintowania mniejszy wysięg niż dla toczenia (artykuł „Nóż tokarski wewnętrzny”).
 * **Nóż prawy i lewy:** razem z kierunkiem posuwu i obrotów wyznacza gwint prawy albo lewy. Gwint lewy nożem prawym wymaga podkładki ujemnej.
 
-## Zastosowanie \{#zastosowanie}
-
-Nóż do gwintów toczy gwinty zewnętrzne i wewnętrzne, walcowe i stożkowe, o dowolnym skoku, na który jest płytka. Gwint w otworze o małej średnicy wykonuje się gwintownikiem albo frezem do gwintów.
-
 ## Dobór \{#dobór}
 
 **Sposób dosuwu.** Producenci (ISCAR, Mitsubishi Materials, Kennametal) opisują cztery sposoby:
@@ -155,7 +153,7 @@ Nóż do gwintów toczy gwinty zewnętrzne i wewnętrzne, walcowe i stożkowe, o
 
 <Wzor f="\Delta a_{px} = \frac{a_p}{\sqrt{n_{ap} - 1}} \cdot \sqrt{Y}" legend="\Delta a_{px} — głębokość po przejściu x, liczona od średnicy zewnętrznej [mm]; a_p — głębokość całkowita gwintu z naddatkiem [mm]; n_{ap} — liczba przejść [–]; Y — 0,3 dla 1. przejścia, 1 dla 2., x − 1 dla dalszych [–]" caption="Głębokość po przejściu x" />
 
-Przykład Sandvik Coromant: skok 1,5 mm, ap = 0,94 mm, 6 przejść.
+Przykład Sandvik Coromant: skok 1,5 mm, \[\[ap|ap]] = 0,94 mm, 6 przejść.
 
 <Wzor f="\Delta a_{p1} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{0,3} \approx 0,23\ \text{mm} \\ \Delta a_{p2} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{1} \approx 0,42\ \text{mm} \\ \Delta a_{p6} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{5} = 0,94\ \text{mm}" caption="Po 1. przejściu; Po 2. przejściu; Po 6. przejściu" kind="obliczenie" />
 
@@ -175,7 +173,7 @@ Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): gwint M20
 
 <Wzor f="v_f = 800 \cdot 1,5 = 1200\ \text{mm/min} \\ X_{dna} = 20 - 2 \cdot 0,94 = 18,12\ \text{mm}" caption="Posuw minutowy osi Z; Średnica dna bruzdy w programie" kind="obliczenie" />
 
-## Typowe błędy \{#typowe-błędy}
+## Na co uważać \{#na-co-uważać}
 
 * **G96 zamiast G97:** obroty zmieniają się ze średnicą i kolejne przejścia nie trafiają w ten sam zwój.
 * **Za krótki rozbieg:** pierwsze zwoje mają zły skok, bo oś Z nie zdążyła się rozpędzić. Start w Z leży co najmniej dwa skoki przed gwintem (karta G76).
