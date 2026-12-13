@@ -21,3 +21,19 @@ describe("Article w Technologii", () => {
     expect(jsonLdArtykul(a, "https://gcat.pl")).not.toHaveProperty("dateModified");
   });
 });
+
+describe("Course na ścieżkach nauki", () => {
+  it("lekcje gotowe jako hasPart z pełnymi adresami", async () => {
+    const { jsonLdKurs } = await import("@/lib/jsonld");
+    const { readyLessons, lessonHref, tracks } = await import("@/lib/course");
+    for (const t of ["frezowanie", "toczenie"] as const) {
+      const lek = readyLessons(t);
+      const d = jsonLdKurs({ href: `/nauka/${t}`, title: t, opis: "x", umiejetnosci: tracks[t].modules.map((m) => m.skill),
+        lekcje: lek.map((l) => ({ id: l.id, title: l.title, href: lessonHref(t, l.slug!), modul: l.module.title })) }, "https://gcat.pl");
+      expect(d["@type"]).toBe("Course");
+      expect(d.hasPart.length).toBe(lek.length);
+      expect(d.hasPart.length).toBeGreaterThan(10);
+      for (const p of d.hasPart) expect(p.url).toMatch(new RegExp(`^https://gcat\\.pl/nauka/${t}/[a-z0-9-]+$`));
+    }
+  });
+});
