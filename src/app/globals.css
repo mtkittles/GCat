@@ -1245,6 +1245,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .fig .pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
 .fig .pt-arc { fill: var(--blue); stroke: var(--paper); stroke-width: 1.5; }
 .fig .pt-cut { fill: var(--green); stroke: var(--paper); stroke-width: 1.5; }
+.fig .pt-acc { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
 .fig .pt-rap { fill: var(--amber); stroke: var(--paper); stroke-width: 1.5; }
 .fig .tool { fill: color-mix(in srgb, var(--green) 10%, transparent); stroke: var(--green); stroke-width: 1; stroke-dasharray: 3 2; }
 .fig .clamp { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; }

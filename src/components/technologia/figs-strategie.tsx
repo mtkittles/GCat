@@ -37,9 +37,22 @@ export function StockAllowance() {
 }
 
 /* ================= cztery sposoby wejścia w materiał ================= */
+/** Frez trzpieniowy z boku: chwyt + część robocza z rowkami, płaskie czoło; yb = czoło. `ghost` — położenie początkowe. */
+function EndMill({ cx, yb, ghost }: { cx: number; yb: number; ghost?: boolean }) {
+  const r = 10, lf = 26, ls = 12;
+  return (
+    <g opacity={ghost ? 0.35 : 1}>
+      <rect x={cx - r} y={yb - lf - ls} width={2 * r} height={ls} className="holder" />
+      <rect x={cx - r} y={yb - lf} width={2 * r} height={lf} className="cutter" />
+      {[0, 1, 2].map((k) => <line key={k} x1={cx - r} y1={yb - 4 - k * 9} x2={cx + r} y2={yb - 12 - k * 9} className="p-sym" />)}
+    </g>
+  );
+}
+
 export function EntryMethods() {
+  const PH = 132;
   const panel = (x0: number, y0: number, title: string, body: (top: number, cx: number) => ReactNode) => {
-    const top = y0 + 62, cx = x0 + 90;
+    const top = y0 + 80, cx = x0 + 90;
     return (
       <g>
         <T x={cx} y={y0 + 16} anchor="middle" cls="t-b">{title}</T>
@@ -47,56 +60,60 @@ export function EntryMethods() {
       </g>
     );
   };
-  const tool = (cx: number, yb: number) => <path d={P([[cx - 10, yb - 34], [cx + 10, yb - 34], [cx + 10, yb], [cx - 10, yb]])} className="cutter" />;
   return (
-    <Fig id="twe" title="Wejście freza w materiał" h={236}
-      legend={["cut", "arc", ["acc", "kąt rampy α"]]}
-      caption={<>Cztery sposoby zejścia freza na głębokość kieszeni; proporcje poglądowe.</>}>
+    <Fig id="twe" title="Wejście freza w materiał" h={2 * PH + 4}
+      legend={[["cut", "tor freza"], ["arc", "tor po helisie"], ["acc", "kąt rampy α"]]}
+      caption={<>Cztery sposoby zejścia freza na głębokość kieszeni, widok z boku; otwór wiercony wcześniej jest większy od średnicy freza. Przy rampie i helisie półprzezroczysty frez pokazuje położenie na początku ruchu; proporcje poglądowe.</>}>
       {(c) => {
-        const mat = (x0: number, top: number, hole?: [number, number, number]) => {
-          const pts: Pt[] = hole
-            ? [[x0 + 8, top], [hole[0], top], [hole[0], top + hole[2]], [hole[1], top + hole[2]], [hole[1], top], [x0 + 172, top], [x0 + 172, top + 46], [x0 + 8, top + 46]]
-            : [[x0 + 8, top], [x0 + 172, top], [x0 + 172, top + 46], [x0 + 8, top + 46]];
+        const mat = (x0: number, top: number, cut?: Pt[]) => {
+          const pts: Pt[] = cut ? [[x0 + 8, top], ...cut, [x0 + 172, top], [x0 + 172, top + 40], [x0 + 8, top + 40]] : [[x0 + 8, top], [x0 + 172, top], [x0 + 172, top + 40], [x0 + 8, top + 40]];
           return <path d={P(pts)} fill={c.hatch} className="p-con" />;
         };
+        const dep = 24;
         return (
           <g>
-            <line x1={180} y1={6} x2={180} y2={230} className="p-cons" />
-            <line x1={4} y1={118} x2={356} y2={118} className="p-cons" />
+            <line x1={180} y1={6} x2={180} y2={2 * PH} className="p-cons" />
+            <line x1={4} y1={PH} x2={356} y2={PH} className="p-cons" />
             {panel(0, 0, "Otwór wiercony wcześniej", (top, cx) => (
               <g>
-                {mat(0, top, [cx - 13, cx + 13, 34])}
-                {tool(cx, top - 8)}
-                <line x1={cx} y1={top - 6} x2={cx} y2={top + 28} className="p-cut" markerEnd={c.a("cut")} />
+                {mat(0, top, [[cx - 13, top], [cx - 13, top + 32], [cx + 13, top + 32], [cx + 13, top]])}
+                <EndMill cx={cx} yb={top + dep} />
+                <line x1={cx + 22} y1={top - 30} x2={cx + 22} y2={top + dep} className="p-cut" markerEnd={c.a("cut")} />
               </g>
             ))}
             {panel(180, 0, "Helisa", (top, cx) => {
               const pts: string[] = [];
-              for (let i = 0; i <= 120; i++) { const t = (i / 120) * 3 * 2 * Math.PI; pts.push(`${i ? "L" : "M"} ${(cx + 26 * Math.sin(t)).toFixed(1)} ${(top - 6 + (i / 120) * 36 + 5 * Math.cos(t)).toFixed(1)}`); }
+              const h0 = top - 12, h1 = top + dep, ra = 16;
+              for (let i = 0; i <= 150; i++) { const t = (i / 150) * 3 * 2 * Math.PI; pts.push(`${i ? "L" : "M"} ${(cx + ra * Math.sin(t)).toFixed(1)} ${(h0 + (i / 150) * (h1 - h0) + 4 * Math.cos(t)).toFixed(1)}`); }
               return (
                 <g>
-                  {mat(180, top)}
-                  {tool(cx, top - 14)}
+                  {mat(180, top, [[cx - ra - 10, top], [cx - ra - 10, top + dep], [cx + ra + 10, top + dep], [cx + ra + 10, top]])}
+                  <EndMill cx={cx - ra} yb={h0} ghost />
                   <path d={pts.join(" ")} className="p-arc" fill="none" />
+                  <EndMill cx={cx + ra} yb={h1} />
                 </g>
               );
             })}
-            {panel(0, 118, "Rampa", (top, cx) => (
+            {panel(0, PH, "Rampa", (top, cx) => {
+              const sx = cx - 56, ex = cx + 40;
+              return (
+                <g>
+                  {mat(0, top, [[sx - 10, top], [ex - 10, top + dep], [ex + 10, top + dep], [ex + 10, top]])}
+                  <EndMill cx={sx} yb={top} ghost />
+                  <EndMill cx={ex} yb={top + dep} />
+                  <line x1={sx} y1={top} x2={ex} y2={top + dep} className="p-cut" markerEnd={c.a("cut")} />
+                  <line x1={sx} y1={top} x2={sx + 60} y2={top} className="p-cons" />
+                  <path d={`M ${sx + 40} ${top} A 40 40 0 0 1 ${(sx + 40 * Math.cos(Math.atan2(dep, ex - sx))).toFixed(1)} ${(top + 40 * Math.sin(Math.atan2(dep, ex - sx))).toFixed(1)}`} className="p-acc" fill="none" />
+                  <T x={sx + 44} y={top + 9} cls="t-sm t-acc">α</T>
+                </g>
+              );
+            })}
+            {panel(180, PH, "Wejście pionowe", (top, cx) => (
               <g>
-                {mat(0, top)}
-                {tool(cx - 50, top - 2)}
-                <line x1={cx - 50} y1={top - 2} x2={cx + 50} y2={top + 26} className="p-cut" markerEnd={c.a("cut")} />
-                <line x1={cx - 50} y1={top - 2} x2={cx + 60} y2={top - 2} className="p-cons" />
-                <path d={`M ${cx + 4} ${top - 2} A 54 54 0 0 1 ${cx + 2} ${top + 13}`} className="p-acc" fill="none" />
-                <T x={cx + 12} y={top + 10} cls="t-sm t-acc">α</T>
-              </g>
-            ))}
-            {panel(180, 118, "Wejście pionowe", (top, cx) => (
-              <g>
-                {mat(180, top)}
-                {tool(cx, top - 8)}
-                <line x1={cx} y1={top - 6} x2={cx} y2={top + 22} className="p-cut" markerEnd={c.a("cut")} />
-                <T x={cx} y={top + 40} anchor="middle" cls="t-sm t-mut">frez musi skrawać czołem</T>
+                {mat(180, top, [[cx - 10, top], [cx - 10, top + dep], [cx + 10, top + dep], [cx + 10, top]])}
+                <EndMill cx={cx} yb={top + dep} />
+                <line x1={cx + 18} y1={top - 30} x2={cx + 18} y2={top + dep} className="p-cut" markerEnd={c.a("cut")} />
+                <T x={cx} y={top + 54} anchor="middle" cls="t-sm t-mut">frez musi skrawać czołem</T>
               </g>
             ))}
           </g>
@@ -139,25 +156,49 @@ export function Trochoid() {
   );
 }
 
-/* ================= kolejność zabiegów na płytce ================= */
+/* ================= kolejność zabiegów na płytce: stan po każdym kroku ================= */
 export function OperationOrder() {
-  const x0 = 40, y0 = 30, W = 280, H = 160, bx = x0 + 30, by = y0 + 30, bw = W - 60, bh = H - 60;
-  const holes = [0.25, 0.5, 0.75].map((f) => [bx + bw * f, by + bh / 2] as Pt);
+  const PW = 180, PH = 112, w = 124, h = 64;
+  const titles = ["Planowanie", "Obrys czopa", "Nawiercanie", "Wiercenie"];
   return (
-    <Fig id="tko" title="Kolejność zabiegów na płytce" h={214}
-      legend={[["cons", "obrys półfabrykatu"]]}
+    <Fig id="tko" title="Kolejność zabiegów na płytce" h={2 * PH + 8}
+      legend={[["acc", "zabieg w danym kroku"], ["cut", "tor narzędzia"]]}
       marks={[<>Planowanie górnej powierzchni głowicą.</>, <>Obrys czopa: zgrubnie, potem na gotowo.</>, <>Nawiercanie trzech otworów.</>, <>Wiercenie trzech otworów.</>]}
-      caption={<>Widok z góry na płytkę; numery pokazują kolejność zabiegów w jednym zamocowaniu.</>}>
-      {(c) => (
+      caption={<>Widok z góry na płytkę w jednym zamocowaniu, stan po każdym zabiegu. Kolorem zabieg wykonany w tym kroku; proporcje poglądowe.</>}>
+      {() => (
         <g>
-          <path d={P([[x0, y0], [x0 + W, y0], [x0 + W, y0 + H], [x0, y0 + H]])} fill={c.hatch} className="p-cons" />
-          <path d={P([[bx, by], [bx + bw, by], [bx + bw, by + bh], [bx, by + bh]])} className="holder" />
-          {holes.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} className="p-con" fill="none" />)}
-          {holes.map(([x, y], i) => <circle key={"c" + i} cx={x} cy={y} r={2.5} className="pt" />)}
-          <Step x={x0 + 14} y={y0 + 14} n={1} />
-          <line x1={bx + bw} y1={by + 20} x2={bx + bw + 22} y2={by + 6} className="p-ext" /><Step x={bx + bw + 30} y={by + 2} n={2} />
-          <line x1={holes[0][0]} y1={holes[0][1] - 3} x2={holes[0][0] - 10} y2={by - 8} className="p-ext" /><Step x={holes[0][0] - 14} y={by - 14} n={3} />
-          <line x1={holes[2][0] + 7} y1={holes[2][1] + 6} x2={holes[2][0] + 22} y2={by + bh + 14} className="p-ext" /><Step x={holes[2][0] + 28} y={by + bh + 18} n={4} />
+          <line x1={PW} y1={6} x2={PW} y2={2 * PH} className="p-cons" />
+          <line x1={4} y1={PH} x2={356} y2={PH} className="p-cons" />
+          {titles.map((t, i) => {
+            const ox = (i % 2) * PW, oy = Math.floor(i / 2) * PH;
+            const x = ox + (PW - w) / 2, y = oy + 34, bx = x + 22, by = y + 14, bw = w - 44, bh = h - 28;
+            const holes = [0.22, 0.5, 0.78].map((f) => [bx + bw * f, by + bh / 2] as Pt);
+            const plate = <rect x={x} y={y} width={w} height={h} className={i === 0 ? "p-fill-acc" : "panel-bg"} />;
+            return (
+              <g key={t}>
+                <Step x={ox + 16} y={oy + 16} n={i + 1} />
+                <T x={ox + 30} y={oy + 20} cls="t-b">{t}</T>
+                {plate}
+                <rect x={x} y={y} width={w} height={h} className="p-con" fill="none" />
+                {i === 0 && (
+                  <g>
+                    <path d={`M ${x - 10} ${y + 12} L ${x + w + 10} ${y + 12} M ${x + w + 10} ${y + 32} L ${x - 10} ${y + 32} M ${x - 10} ${y + 52} L ${x + w + 10} ${y + 52}`} className="p-cut" />
+                    <circle cx={x + w + 10} cy={y + 52} r={16} className="cutter" />
+                  </g>
+                )}
+                {i >= 1 && <rect x={bx} y={by} width={bw} height={bh} className={i === 1 ? "p-fill-acc" : "holder"} />}
+                {i === 1 && (
+                  <g>
+                    <rect x={bx} y={by} width={bw} height={bh} className="p-acc" />
+                    <rect x={bx - 7} y={by - 7} width={bw + 14} height={bh + 14} rx={7} className="p-cut" fill="none" />
+                    <circle cx={bx + bw + 7} cy={by + bh / 2} r={7} className="cutter" />
+                  </g>
+                )}
+                {i === 2 && holes.map(([hx, hy], k) => <circle key={k} cx={hx} cy={hy} r={3.2} className="pt-acc" />)}
+                {i === 3 && holes.map(([hx, hy], k) => <circle key={k} cx={hx} cy={hy} r={6} className="p-acc" fill="none" />)}
+              </g>
+            );
+          })}
         </g>
       )}
     </Fig>

@@ -267,29 +267,67 @@ export function FaceMillPosition() {
   );
 }
 
-/* ================= głowica frezowa: budowa (widok z boku) ================= */
+/* ================= głowica frezowa: budowa (widok od czoła) ================= */
 export function FaceMillParts() {
-  // korpus z gniazdami w narożach, płytki wystające poza korpus w dół i na zewnątrz, śruby, trzpień
-  const L = 70, R = 290, T0 = 62, B = 150, g = 24, w = 20;
+  // widok od strony przedmiotu: korpus z kieszeniami wiórowymi, płytki kwadratowe w gniazdach, śruby, otwór na trzpień
+  const cx = 168, cy = 118, R = 84, n = 6, s = 10, rp = R - 9;
+  const ins = Array.from({ length: n }, (_, i) => 90 + (360 / n) * i);
+  const geom = (th: number) => {
+    const u: [number, number] = [Math.cos(rad(th)), -Math.sin(rad(th))], v: [number, number] = [-u[1], u[0]];
+    const [ox, oy] = at(cx, cy, rp, th);
+    const q = (a: number, b: number): [number, number] => [ox + a * u[0] + b * v[0], oy + a * u[1] + b * v[1]];
+    return { o: [ox, oy] as [number, number], q };
+  };
   return (
-    <Fig id="tgb" code="głowica" title="Głowica frezowa — budowa" h={196} legend={[["acc", "krawędź skrawająca"]]}
-      caption={<>Widok z boku na głowicę z płytkami wymiennymi; kształt gniazd i płytek poglądowy.</>}>
-      {() => (
+    <Fig id="tgb" code="głowica" title="Głowica frezowa — budowa" h={248} legend={[["acc", "krawędź skrawająca"], ["cons", "gniazdo płytki"]]}
+      caption={<>Widok od czoła, od strony przedmiotu: sześć płytek kwadratowych w gniazdach korpusu, przed każdą kieszeń na wiór. Kształt płytek i gniazd poglądowy.</>}>
+      {(c) => (
         <g>
-          <rect x={152} y={14} width={56} height={T0 - 14} className="holder" />
-          <path d={P([[L, T0], [R, T0], [R, B - g], [R - w, B - g], [R - w, B], [L + w, B], [L + w, B - g], [L, B - g]])} className="holder" />
-          <line x1={180} y1={8} x2={180} y2={B + 26} className="axis-c" />
-          {/* płytki w gniazdach: lewa i prawa */}
-          <rect x={L - 4} y={B - g + 2} width={w + 2} height={g + 4} rx={1} className="cutter" />
-          <rect x={R - w + 2} y={B - g + 2} width={w + 2} height={g + 4} rx={1} className="cutter" />
-          <line x1={L - 4} y1={B - g + 2} x2={L - 4} y2={B + 6} className="p-acc thick" /><line x1={L - 4} y1={B + 6} x2={L + w - 2} y2={B + 6} className="p-acc thick" />
-          <line x1={R + 4} y1={B - g + 2} x2={R + 4} y2={B + 6} className="p-acc thick" /><line x1={R + 4} y1={B + 6} x2={R - w + 2} y2={B + 6} className="p-acc thick" />
-          <circle cx={L + 7} cy={B - g / 2 + 4} r={4} className="holder" /><circle cx={R - 7} cy={B - g / 2 + 4} r={4} className="holder" />
-          {/* oznaczenia */}
-          <line x1={R} y1={80} x2={316} y2={80} className="p-ext" /><Step x={324} y={80} n={1} />
-          <line x1={R - w} y1={B - g} x2={312} y2={B - g - 14} className="p-ext" /><Step x={320} y={B - g - 18} n={2} />
-          <line x1={L - 4} y1={B} x2={40} y2={B + 14} className="p-ext" /><Step x={32} y={B + 18} n={3} />
-          <line x1={L + 4} y1={B - g / 2 + 2} x2={40} y2={B - g - 8} className="p-ext" /><Step x={32} y={B - g - 12} n={4} />
+          <defs>
+            <mask id="tgb-m">
+              <rect x={0} y={0} width={360} height={248} fill="white" />
+              {ins.map((th) => { const [x, y] = at(cx, cy, R - 2, th + 17); return <circle key={th} cx={x} cy={y} r={15} fill="black" />; })}
+              <circle cx={cx} cy={cy} r={20} fill="black" />
+            </mask>
+          </defs>
+          <circle cx={cx} cy={cy} r={R} className="holder" mask="url(#tgb-m)" />
+          <circle cx={cx} cy={cy} r={20} className="p-con" fill="none" />
+          <rect x={cx - 4} y={cy - 26} width={8} height={8} className="p-con" fill="none" />
+          {[45, 135, 225, 315].map((a) => { const [x, y] = at(cx, cy, 34, a); return <circle key={a} cx={x} cy={y} r={4} className="p-sym" fill="none" />; })}
+          <line x1={cx - R - 14} y1={cy} x2={cx + R + 14} y2={cy} className="axis-c" />
+          <line x1={cx} y1={cy - R - 14} x2={cx} y2={cy + R + 14} className="axis-c" />
+          {ins.map((th) => {
+            const { o, q } = geom(th);
+            const seat = [q(-s - 3, -s - 3), q(s + 1, -s - 3), q(s + 1, s + 3), q(-s - 3, s + 3)];
+            const sq = [q(-s, -s), q(s + 4, -s), q(s + 4, s), q(-s, s)];
+            return (
+              <g key={th}>
+                <path d={P(seat)} className="p-cons" fill="none" />
+                <path d={P(sq)} className="cutter" />
+                <line x1={sq[1][0]} y1={sq[1][1]} x2={sq[2][0]} y2={sq[2][1]} className="p-acc thick" />
+                <circle cx={o[0] + 2 * Math.cos(rad(th))} cy={o[1] - 2 * Math.sin(rad(th))} r={4} className="holder" />
+                <circle cx={o[0] + 2 * Math.cos(rad(th))} cy={o[1] - 2 * Math.sin(rad(th))} r={1.6} className="p-sym" fill="none" />
+              </g>
+            );
+          })}
+          <path d={arc(cx, cy, R + 14, 200, 250)} className="rot" markerEnd={c.a("dim")} />
+          <T x={at(cx, cy, R + 26, 228)[0]} y={at(cx, cy, R + 26, 228)[1]} anchor="middle" cls="t-sm t-mut">n</T>
+          {/* odnośniki: korpus, gniazdo, płytka, śruba */}
+          {(() => {
+            const g0 = geom(30), g1 = geom(330);
+            const body = at(cx, cy, 50, 250);
+            const seatPt = g0.q(-s - 3, s + 3), insPt = g1.q(s + 4, 0), scr = g0.o;
+            return (
+              <g>
+                <line x1={body[0]} y1={body[1]} x2={38} y2={196} className="p-ext" /><Step x={30} y={200} n={1} />
+                <line x1={seatPt[0]} y1={seatPt[1]} x2={300} y2={44} className="p-ext" /><Step x={306} y={38} n={2} />
+                <line x1={insPt[0]} y1={insPt[1]} x2={300} y2={196} className="p-ext" /><Step x={306} y={202} n={3} />
+                <line x1={scr[0] + 2} y1={scr[1] - 1} x2={320} y2={112} className="p-ext" /><Step x={326} y={112} n={4} />
+              </g>
+            );
+          })()}
+          <line x1={cx - R} y1={cy} x2={cx - R} y2={232} className="p-ext" /><line x1={cx + R} y1={cy} x2={cx + R} y2={232} className="p-ext" />
+          <Dim c={c} x1={cx - R} y1={228} x2={cx + R} y2={228} label="Dc" lside={-1} />
         </g>
       )}
     </Fig>
