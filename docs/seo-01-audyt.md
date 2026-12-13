@@ -45,7 +45,7 @@ Odpowiedź na `docs/seo-raport-2026-12.md`, pkt 0 i 16: weryfikacja, błędy odd
 | U3 | Tytuły kluczowych stron (propozycje w pkt 5) | `/`, `/kody`, `/symulator`, `/kalkulator`, `/kody/g00`, `/kody/g43-g49` |
 | U4 | `lastmod` w sitemap tylko w 2 wpisach Labs | Technologia ma `dodano`, kody i lekcje — brak daty zmiany (SEO-14) — **`feat/seo-03`**: data ostatniego commita pliku (`src/lib/lastmod.ts`) dla kart, Technologii i Labs; tylko przy pełnej historii git (Vercel: `VERCEL_DEEP_CLONE=true`), w płytkim klonie bez lastmod (Labs: data wpisu) |
 | U5 | `priority` i `changeFrequency` w sitemap — Google je pomija | nieszkodliwe, zostają |
-| U6 | Dane strukturalne: brak `BreadcrumbList` (karty, lekcje, artykuły) i `Article` w Technologii | SEO-13 (P2) |
+| U6 | Dane strukturalne: brak `BreadcrumbList` (karty, lekcje, artykuły) i `Article` w Technologii | SEO-13 (P2) — **`feat/seo-13`**: `BreadcrumbList` z widocznych okruszków (komponent `Breadcrumbs`, każda strona z okruszkami), `Article` w publicznych artykułach Technologii |
 | U7 | Warianty G0/G1/G2: `/kody/g0` daje 404 | opcjonalne przekierowania 308 (g0→g00, g1→g01, g2/g3→g02, g4→g04) |
 | U8 | Wydajność: ok. 466 KiB danych treści w JS strony głównej, three.js i KaTeX na komputerze | SEO-08 |
 | U9 | IndexNow — brak w repo | SEO-10 |
@@ -115,6 +115,6 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-10 | brak IndexNow | po SEO-04 |
 | SEO-11 | `alt` kompletne | — |
 | SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |
-| SEO-13 | WebSite, Organization, Article (Labs) | BreadcrumbList, Article w Technologii |
+| SEO-13 | WebSite, Organization, Article (Labs i Technologia), BreadcrumbList — `feat/seo-13` | walidacja w Rich Results Test po wdrożeniu; Course (ścieżki) — później |
 | SEO-14 | `lastmod` z historii git (karty, Technologia, Labs) — `feat/seo-03` | lekcje i programy (pliki TS z wieloma pozycjami) |
 | SEO-15, 16 | — | po zebraniu 28 dni danych |
