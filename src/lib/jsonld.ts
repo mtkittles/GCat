@@ -69,6 +69,49 @@ export function jsonLdWpis(w: { slug: string; title: string; short: string; data
   };
 }
 
+/** Okruszek widoczny na stronie: etykieta i adres względny (ostatni — bieżąca strona — bez adresu). */
+export type Okruszek = { href?: string; label: string };
+
+/**
+ * BreadcrumbList (schema.org) z tych samych okruszków, które widać na stronie (SEO-13).
+ * Google: developers.google.com/search/docs/appearance/structured-data/breadcrumb —
+ * `item` jako pełny adres; ostatnia pozycja może go nie mieć (to bieżąca strona).
+ */
+export function jsonLdOkruszki(items: Okruszek[], base: string = SITE_URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.label,
+      ...(it.href ? { item: it.href === "/" ? `${base}/` : `${base}${it.href}` } : {}),
+    })),
+  };
+}
+
+/** Artykuł Technologii jako Article — autor i wydawca: GCat (artykuły nie mają autora osoby). */
+export function jsonLdArtykul(a: { href: string; title: string; short: string; dodano: string; zmieniono?: string }, base: string = SITE_URL) {
+  const url = `${base}${a.href}`;
+  const org = { "@type": "Organization", "@id": `${base}/#organizacja`, name: MARKA.nazwa, logo: { "@type": "ImageObject", url: `${base}${MARKA.logo}` } };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#artykul`,
+    mainEntityOfPage: url,
+    url,
+    headline: a.title,
+    description: a.short,
+    datePublished: a.dodano,
+    ...(a.zmieniono && a.zmieniono > a.dodano ? { dateModified: a.zmieniono } : {}),
+    inLanguage: "pl-PL",
+    image: [`${url}/opengraph-image`],
+    author: [org],
+    publisher: org,
+    isPartOf: { "@id": `${base}/#witryna` },
+  };
+}
+
 /** JSON do <script type="application/ld+json">: „<” zamienione, żeby tekst nie zamknął znacznika. */
 export function jsonLdTekst(dane: unknown): string {
   return JSON.stringify(dane).replace(/</g, "\\u003c");
