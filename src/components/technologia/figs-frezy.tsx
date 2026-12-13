@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
+import { Plytka } from "@/components/fig-narzedzia";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -72,11 +73,10 @@ export function WedgeAngles() {
 /* ================= kąty w rzucie na płaszczyznę podstawową (κr, εr, κr′) — toczenie wzdłużne ================= */
 export function PlanAngles() {
   const tx = 196, ty = 104, ap = 30, kr = 75, krp = 25, L = 70;
-  const d1: [number, number] = [-Math.cos(rad(kr)), Math.sin(rad(kr))];   // krawędź główna: w dół i w lewo
   const d2: [number, number] = [Math.cos(rad(krp)), Math.sin(rad(krp))];  // krawędź pomocnicza: w dół i w prawo
   const q: [number, number] = [tx - ap / Math.tan(rad(kr)), ty + ap];
-  const v1: [number, number] = [tx + L * d1[0], ty + L * d1[1]], v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
-  const v3: [number, number] = [v1[0] + L * d2[0], v1[1] + L * d2[1]];
+  const v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
+  // płytka C (romb 80°) z biblioteki rysunków: bok L
   return (
     <Fig id="tkr" code="κr εr" title="Kąty w rzucie na płaszczyznę podstawową — toczenie wzdłużne" h={250}
       legend={[["acc", "krawędź główna i kąty"], ["cons", "kierunek posuwu"], "stock"]}
@@ -88,7 +88,7 @@ export function PlanAngles() {
           <path d={P([[14, 30], [346, 30], [346, ty], [tx, ty], q, [14, q[1]]])} fill={c.hatch} className="p-con" />
           {/* oprawka i płytka */}
           <rect x={206} y={190} width={140} height={44} className="holder" />
-          <path d={P([[tx, ty], v2, v3, v1])} className="cutter" />
+          <Plytka k="C" tip={[tx, ty]} kier={-(180 - kr + krp) / 2} s={L / (12.7 / Math.sin(rad(80)))} otwor={false} />
           <line x1={tx} y1={ty} x2={q[0] + (q[0] - tx) * 0.9} y2={q[1] + (q[1] - ty) * 0.9} className="p-acc thick" />
           {/* kierunek posuwu i kąty */}
           <line x1={tx} y1={ty} x2={tx - 92} y2={ty} className="p-cons" />

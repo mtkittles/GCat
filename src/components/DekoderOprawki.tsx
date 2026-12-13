@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { KSZTALTY, PRZYLOZENIA } from "@/lib/iso1832";
+import { obrysPlytki, srodekPlytki, type KsztaltP } from "@/lib/plytka2d";
 import { DLUGOSCI, dekodujOprawke, ODMIANY, pozycjaOpr, type PozOprId } from "@/lib/iso5608";
 
 /*
@@ -42,9 +43,12 @@ function Rysunek({ z, poz, idp }: { z: Record<PozOprId, string | undefined>; poz
   const kMain: Pt = [-Math.cos(rad(kr)), Math.sin(rad(kr))]; // krawędź główna od naroża (w głąb materiału)
   const a1 = Math.atan2(kMain[1], kMain[0]) - rad(eps);    // krawędź pomocnicza: krawędź główna obrócona o ε
   const kS: Pt = [Math.cos(a1), Math.sin(a1)];
-  const A = add(N, kMain, L), B = add(N, kS, L), C = add(A, kS, L);
-  const plytka: Pt[] = okragla ? [N, add(N, [32, 0]), add(N, [32, 32]), add(N, [0, 32])] : eps === 60 ? [N, A, B] : [N, A, C, B];
-  const srodek: Pt = okragla ? [N[0] + 16, N[1] + 16] : eps === 60 ? [(N[0] + A[0] + B[0]) / 3, (N[1] + A[1] + B[1]) / 3] : [(N[0] + C[0]) / 2, (N[1] + C[1]) / 2];
+  const A = add(N, kMain, L);                                // koniec krawędzi głównej na rysunku
+  // obrys z geometrii modelu 3D (lib/plytka2d.ts, kąty naroży ISO 1832); dwusieczna naroża między krawędziami (kąty jak w rysunkach: y w górę)
+  const kier = (-Math.atan2(kMain[1], kMain[0]) * 180) / Math.PI + eps / 2;
+  const ksztP = (z.ksztalt && "CDSTVW".includes(z.ksztalt) ? z.ksztalt : "C") as KsztaltP;
+  const plytka: Pt[] = okragla ? [N, add(N, [32, 0]), add(N, [32, 32]), add(N, [0, 32])] : obrysPlytki(ksztP, { tip: N, kier, s: 3, re: 0.8 });
+  const srodek: Pt = okragla ? [N[0] + 16, N[1] + 16] : srodekPlytki(ksztP, N, kier, 3);
   // trzonek: odsadzony — naroże nad lewą krawędzią trzonka, prosty — bliżej osi trzonka
   const bw = Math.max(30, Math.min(46, b * 1.5));
   const dol = Math.max(...plytka.map((q) => q[1]));

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { Plytka } from "@/components/fig-narzedzia";
+import { obrysPlytki, type KsztaltP } from "@/lib/plytka2d";
 
 /*
   Rysunki działu Płytki ISO (V3.2…) — styl jak figs-noze.tsx: szerokość 360, płytka w szarościach,
@@ -51,31 +53,27 @@ export function InsertDims() {
 
 /* ================= kształty płytek: kąt naroża od wytrzymałości do dostępu ================= */
 export function InsertShapes() {
-  const items: { l: string; a: number; n: number }[] = [
-    { l: "R", a: 0, n: 0 }, { l: "S", a: 90, n: 4 }, { l: "C", a: 80, n: 2 }, { l: "W", a: 80, n: 3 },
-    { l: "T", a: 60, n: 3 }, { l: "D", a: 55, n: 2 }, { l: "V", a: 35, n: 2 },
+  // kształty z geometrii modelu 3D (lib/plytka2d.ts): ten sam okrąg wpisany 12,7 mm, rε 0,8 mm, naroże skrawające z lewej
+  const items: { l: KsztaltP; a: number }[] = [
+    { l: "R", a: 0 }, { l: "S", a: 90 }, { l: "C", a: 80 }, { l: "W", a: 80 }, { l: "T", a: 60 }, { l: "D", a: 55 }, { l: "V", a: 35 },
   ];
-  const r = 15, y = 70;
-  const shape = (l: string, a: number, cx: number) => {
-    if (l === "R") return <circle cx={cx} cy={y} r={r} className="cutter" />;
-    let pts: [number, number][];
-    if (l === "S") pts = [0, 1, 2, 3].map((i) => [cx + r * Math.SQRT2 * Math.cos(rad(180 + 90 * i)), y - r * Math.SQRT2 * Math.sin(rad(180 + 90 * i))]);
-    else if (l === "T") pts = [0, 1, 2].map((i) => [cx + 4 + 1.45 * r * Math.cos(rad(180 + 120 * i)), y - 1.45 * r * Math.sin(rad(180 + 120 * i))]);
-    else if (l === "W") pts = Array.from({ length: 6 }, (_, i) => { const R = i % 2 ? r * 0.92 : r * 1.3; return [cx + R * Math.cos(rad(180 + 60 * i)), y - R * Math.sin(rad(180 + 60 * i))] as [number, number]; });
-    else { const dA = r / Math.sin(rad(a / 2)), dO = r / Math.cos(rad(a / 2)), k = Math.min(1, 24 / dA); pts = [[cx - dA * k, y], [cx, y - dO * k], [cx + dA * k, y], [cx, y + dO * k]]; }
-    return <path d={`M ${pts.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join(" L ")} Z`} className="cutter" />;
-  };
+  const s = 1.55, d = 12.7, y = 72, gap = 9.5;
+  // szerokość w poziomie: od naroża do najdalszego punktu obrysu
+  const szer = (k: KsztaltP) => { const xs = obrysPlytki(k, { tip: [0, 0], kier: 0, s, d, re: 0.8 }).map((q) => q[0]); return Math.max(...xs) - Math.min(...xs); };
+  const w = items.map((it) => szer(it.l));
+  const x0 = (360 - (w.reduce((p, q) => p + q, 0) + gap * (items.length - 1))) / 2;
+  const pos = w.map((_, i) => x0 + w.slice(0, i).reduce((p, q) => p + q, 0) + gap * i);
   return (
     <Fig id="tpk" code="kształt" title="Kształt płytki i kąt naroża" h={170}
       legend={[["acc", "kierunek zmiany cechy"]]}
-      caption={<>Płytki uszeregowane od największego do najmniejszego kąta naroża; proporcje poglądowe.</>}>
+      caption={<>Płytki od największego do najmniejszego kąta naroża, w jednej skali: okrąg wpisany 12,7 mm, naroże skrawające z lewej. Obrys liczony z kątów naroży ISO 1832, jak w modelu 3D.</>}>
       {(c) => (
         <g>
           {items.map((it, i) => {
-            const cx = 30 + i * 50;
+            const cx = pos[i] + w[i] / 2;
             return (
               <g key={it.l}>
-                {shape(it.l, it.a, cx)}
+                <Plytka k={it.l} tip={[pos[i], y]} kier={0} s={s} d={d} otwor={false} />
                 <T x={cx} y={y + 44} anchor="middle" cls="t-b">{it.l}</T>
                 <T x={cx} y={y + 60} anchor="middle" cls="t-sm t-mut">{it.a ? `${it.a}°` : "okrągła"}</T>
               </g>

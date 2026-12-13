@@ -7,8 +7,8 @@ G54
 T4 M06 (GWINTOWNIK M6X1)
 G00 G43 H4 Z50.
 S500 M03
-(DOPISZ: M29 S500, CYKL G84 DLA CZTERECH OTWOROW,
- Z-15. R5. F500, NA KONIEC G80)
+(DOPISZ: M29 S500, CYKL G84 DLA CZTERECH OTWOROW,)
+(Z-15. R5. F500, NA KONIEC G80)
 
 M09
 M05
@@ -22,7 +22,7 @@ Y40.
 X10.
 G80`;
 
-const solution = starter.replace("(DOPISZ: M29 S500, CYKL G84 DLA CZTERECH OTWOROW,\n Z-15. R5. F500, NA KONIEC G80)\n", cycle);
+const solution = starter.replace("(DOPISZ: M29 S500, CYKL G84 DLA CZTERECH OTWOROW,)\n(Z-15. R5. F500, NA KONIEC G80)\n", cycle);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
