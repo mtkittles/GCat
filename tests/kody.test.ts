@@ -26,7 +26,7 @@ describe("karty i słownik z content/", () => {
     const c = await load();
     expect(c.kody.length).toBe(55); // G02 i G03 w jednej karcie (W2)
     expect(c.slownik.length).toBe(92); // +3 w paczce UE (n, Q, Pc), +3 w UE2 (Tc, wysięg, bicie), +8 w porządku Technologii (HSS, węglik, CVD/PVD, VB, γ, α, Mc, De)
-  });
+  }, 30_000); // pierwsze wczytanie całej treści (karty, słownik, Technologia, Labs): lokalnie ~4 s, w CI bywa > 5 s
 
   it("dane strony (content/.generated) = pliki treści, w kolejności `order`", async () => {
     const c = await load();
