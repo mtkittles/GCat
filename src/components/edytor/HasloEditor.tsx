@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { daneHasel } from "@/app/slownik/dane";
 import { Card, type LessonLink } from "@/app/slownik/Glossary";
 import { diagrams } from "@/components/diagrams";
 import { rysunki } from "@/components/rys/registry";
@@ -164,7 +165,7 @@ export default function HasloEditor({ path, initial, lessons }: { path: string; 
       <EditorShell d={d} path={path} current={current} loadText={loadText} view={view} setView={setView}
         crumbs={<>Słownik › <b>{entry.term}</b></>} liveHref={`/slownik#${encodeURIComponent(entry.anchor)}`} defaultMessage={`Słownik: ${entry.term}`}
         toolbar={toolbar}
-        page={<div className="gl-page ed-gl"><div className="gl-list"><Card e={entry} lessons={lessons} edit={edit} figure={pend.figure} /></div></div>}
+        page={<div className="gl-page ed-gl"><div className="gl-list"><Card e={entry} lessons={lessons} edit={edit} figure={pend.figure} dane={daneHasel([entry])} /></div></div>}
         panel={panel}
         status={<><StatusCheck problems={d.problems} />{pend.labels.length > 0 && <span>do publikacji także: {pend.labels.join(", ")}</span>}<span className="rys-hint">Szkic zapisuje się sam. Podgląd pokazuje hasło tak jak w słowniku.</span></>}
         overlay={pend.overlay} previewRys={pend.rysList} />

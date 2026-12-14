@@ -40,3 +40,17 @@ Co zmienione:
 2. `Term` (dymek pojęcia) wyszukuje hasło na serwerze, do przeglądarki idzie tylko znalezione hasło (`TermPop`); wcześniej każda strona z dymkiem miała w JS cały słownik, wszystkie karty kodów, zadania i tabelę referencyjną (ok. 200 KiB).
 
 Rezerwy na później: `/slownik` (1,9 MiB — cały słownik w komponencie klienta), lekcje (quiz i budowanie programu ładują KaTeX przez `Rich`), symulator (1,7 MiB).
+
+## SEO-08 cz. 2 (`feat/seo-08b`, 14 grudnia 2026)
+
+| Strona | przed | po |
+|---|---|---|
+| `/slownik` | 1908 KiB | 860 KiB |
+| lekcja (np. `/nauka/frezowanie/f0-1-…`) | 1727 KiB | 1276 KiB |
+| `/symulator` | 1736 KiB | 1203 KiB |
+
+1. Słownik: karty kodów i źródła liczone na serwerze (`src/app/slownik/dane.ts`), hasła z serwera jako prop, rysunki kart (rejestr `diagrams`, rysownik) leniwie (`src/app/slownik/lazy.tsx`) — domyślny widok to spis bez kart.
+2. Lekcje: quiz, zadanie i budowa programu składają wzory i dymki z danych serwera (`rich-serwer.ts` → `<RichDane>` → `RichKlient.tsx`) zamiast KaTeX i słownika w JS; widżet G96 (`CssWidget`) leniwie.
+3. Symulator: lista programów z serwera — import `@/content/programy` w kliencie ciągnął plan kursu z treścią lekcji.
+
+Zostaje: `/kalkulator` (KaTeX w kalkulatorach, 1,3 MiB), `/fiszki` (KaTeX przez `rich`).

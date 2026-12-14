@@ -2,7 +2,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { recordQuiz } from "@/lib/progress";
 import type { Question } from "@/lib/lesson";
-import { rich } from "@/components/Rich";
+import { rich } from "@/components/RichKlient";
 import { PointGrid } from "./PointGrid";
 import { optionOrder } from "@/lib/quizOrder";
 

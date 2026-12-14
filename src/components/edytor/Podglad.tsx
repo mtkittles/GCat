@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactElement } from "react";
+import { daneHasel } from "@/app/slownik/dane";
 import { Card } from "@/app/slownik/Glossary";
 import CardView, { normProgram, type CardArticle } from "@/components/karta/CardView";
 import TechArticleView from "@/components/technologia/TechArticleView";
@@ -80,7 +81,7 @@ export default function Podglad() {
   return (
     <>
       {error && <div className="ed-preview-err" role="alert"><b>Treść ma błędy — podgląd pokazuje ostatnią poprawną wersję.</b><pre>{error}</pre></div>}
-      {st ? ("haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} /></div></div>
+      {st ? ("haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} dane={daneHasel([st.haslo])} /></div></div>
         : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", icon: "frez", order: 999, big: false }} body={st.body} />
         : <CardView g={st.g} article={st.article} />) : !error && <p className="text-muted">Wczytuję podgląd…</p>}
     </>

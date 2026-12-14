@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { loadActiveId, loadPrograms, newId, saveActiveId, savePrograms, type StoredProgram } from "./programs";
 import Link from "next/link";
 import Simulator, { type Dialect, type SimMode } from "@/components/simulator/Simulator";
-import { PROGRAMS, programBySlug } from "@/content/programy";
+import { PROGRAM_REDIRECTS } from "@/content/programy/redirects";
 import { simTools, type LibProgram } from "@/lib/programLibrary";
 import type { Tool } from "@/components/simulator/setup";
 import { readSimLink, simHref, SIM_LINK_MAX } from "@/lib/simLink";
@@ -19,7 +19,14 @@ async function copyText(text: string, ok: string) {
 /** znacznik czasu zapisu zakładki — poza komponentem, wywoływany tylko w obsłudze kliknięcia */
 function stamp() { return Date.now(); }
 
-export default function SimPage() {
+const bySlugIn = (list: LibProgram[], slug: string) => list.find((p) => p.slug === (PROGRAM_REDIRECTS[slug] ?? slug));
+
+/*
+  Lista programów przychodzi z serwera (page.tsx) — SEO-08 cz. 2: import `@/content/programy` w kliencie ciągnął
+  plan kursu z treścią wszystkich lekcji (odnośniki „W lekcji”), ok. 400 KB JS.
+*/
+export default function SimPage({ programs: PROGRAMS }: { programs: LibProgram[] }) {
+  const programBySlug = (slug: string) => bySlugIn(PROGRAMS, slug);
   const first = PROGRAMS[0];
   const [name, setName] = useState(first.title);
   const [lib, setLib] = useState<string | null>(first.slug);
@@ -44,7 +51,7 @@ export default function SimPage() {
     const t = setTimeout(() => {
       const list = loadPrograms();
       const want = new URLSearchParams(window.location.search).get("program");
-      const fromLink = want ? programBySlug(want) : undefined;
+      const fromLink = want ? bySlugIn(PROGRAMS, want) : undefined;
       // program z karty kodu (?kod=…, paczka Z b) — jak program z galerii: bez zapisu jako zakładka
       const fromCard = fromLink ? null : readSimLink(window.location.search);
       if (list.length) setTabs(list);
@@ -60,7 +67,7 @@ export default function SimPage() {
       }
     }, 0);
     return () => clearTimeout(t);
-  }, []);
+  }, [PROGRAMS]);
 
   // zapis bieżącego programu z opóźnieniem, żeby nie pisać przy każdym znaku
   useEffect(() => {

@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Article from "@/components/Article";
 import { rich } from "@/components/Rich";
+import RichDane from "@/components/RichDane";
+import { daneRich } from "@/components/rich-serwer";
 import { diagrams } from "@/components/diagrams";
 import LessonPager from "@/components/LessonPager";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -17,7 +19,7 @@ import OffsetJog from "./OffsetJog";
 import StateExplorer from "./StateExplorer";
 import ProgramTask from "./ProgramTask";
 import LatheJog from "./LatheJog";
-import CssWidget from "./CssWidget";
+import { CssWidgetLazy as CssWidget } from "@/components/mdx-lazy";
 import { PointDrill } from "./PointGrid";
 import Quiz from "./Quiz";
 import WorkedStory from "./WorkedStory";
@@ -86,7 +88,10 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
   const prevLink = prev ? { href: lessonHref(track, prev.slug!), label: `${prev.id} ${prev.title}` } : undefined;
   const nextLink = next ? { href: lessonHref(track, next.slug!), label: `${next.id} ${next.title}` } : { href: `/nauka/${track}`, label: "Plan ścieżki" };
 
+  // wzory i dymki dla quizu, zadań i budowy programu (komponenty klienta) liczone tutaj — bez KaTeX w JS (SEO-08 cz. 2)
+  const dane = daneRich(doc, lines);
   return (
+    <RichDane dane={dane}>
     <article className="ls">
       <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/nauka", label: "Nauka" }, { href: `/nauka/${track}`, label: T.title }, { label: doc.id }]} />
       <header className="ph lh">
@@ -227,5 +232,6 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
       </div>
       <div className="ls-drawer"><LessonSheet toc={toc} track={track} moduleLabel={`${plan.module.id} ${plan.module.title}`} lessons={modLessons} currentId={doc.id} /></div>
     </article>
+    </RichDane>
   );
 }
