@@ -115,6 +115,6 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-10 | brak IndexNow | po SEO-04 |
 | SEO-11 | `alt` kompletne | — |
 | SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |
-| SEO-13 | WebSite, Organization, Article (Labs i Technologia), BreadcrumbList — `feat/seo-13` | walidacja w Rich Results Test po wdrożeniu; Course (ścieżki) — później |
+| SEO-13 | WebSite, Organization, Article (Labs i Technologia), BreadcrumbList — `feat/seo-13` | walidacja w Rich Results Test po wdrożeniu; Course (ścieżki) — `feat/seo-course`: `/nauka/frezowanie` i `/nauka/toczenie`, lekcje jako `hasPart`; Google nie pokazuje wyniku „Course Info” od 2025 (blog Search Central 12.06.2025), znaczniki dla innych wyszukiwarek i modeli |
 | SEO-14 | `lastmod` z historii git (karty, Technologia, Labs) — `feat/seo-03` | lekcje i programy (pliki TS z wieloma pozycjami) |
 | SEO-15, 16 | — | po zebraniu 28 dni danych |

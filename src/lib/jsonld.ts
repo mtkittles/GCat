@@ -112,6 +112,42 @@ export function jsonLdArtykul(a: { href: string; title: string; short: string; d
   };
 }
 
+/** Lekcja gotowa w planie ścieżki — do `jsonLdKurs`. */
+export type KursLekcja = { id: string; title: string; href: string; modul: string };
+
+/**
+ * Ścieżka nauki jako Course (schema.org). Google od 2025 nie pokazuje wyniku „Course Info”
+ * (developers.google.com/search/blog/2025/06/simplifying-search-results) — znaczniki opisują
+ * stronę dla innych wyszukiwarek i modeli; lekcje jako `hasPart` (LearningResource), umiejętności modułów w `teaches`.
+ */
+export function jsonLdKurs(k: { href: string; title: string; opis: string; umiejetnosci: string[]; lekcje: KursLekcja[] }, base: string = SITE_URL) {
+  const url = `${base}${k.href}`;
+  const org = { "@type": "Organization", "@id": `${base}/#organizacja`, name: MARKA.nazwa, url: `${base}/` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": `${url}#kurs`,
+    url,
+    name: k.title,
+    description: k.opis,
+    inLanguage: "pl-PL",
+    isAccessibleForFree: true,
+    educationalLevel: "Beginner",
+    provider: org,
+    publisher: org,
+    teaches: k.umiejetnosci,
+    isPartOf: { "@id": `${base}/#witryna` },
+    hasPart: k.lekcje.map((l) => ({
+      "@type": "LearningResource",
+      name: `${l.id} ${l.title}`,
+      url: `${base}${l.href}`,
+      learningResourceType: "lekcja",
+      isPartOf: { "@id": `${url}#kurs` },
+      about: l.modul,
+    })),
+  };
+}
+
 /** JSON do <script type="application/ld+json">: „<” zamienione, żeby tekst nie zamknął znacznika. */
 export function jsonLdTekst(dane: unknown): string {
   return JSON.stringify(dane).replace(/</g, "\\u003c");
