@@ -1,0 +1,156 @@
+---
+title: Dokumentacja technologiczna
+slug: dokumentacja-technologiczna
+dzial: proces-technologiczny
+typ: temat
+order: 100
+short: >-
+  Proces technologiczny zapisuje się w zestawie dokumentów, od karty
+  technologicznej do karty ustawienia obrabiarki CNC. Artykuł pokazuje, co
+  zawiera każdy z nich i kiedy wystarcza dokumentacja uproszczona.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy:
+  - BN-67/1063-01
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: nadp-dokumentacja-technologiczna
+    where: >-
+      dokumentacja technologiczna jako zbiór dokumentów; karta technologiczna
+      jako podstawowy dokument procesu; karta instrukcyjna jako szczegółowy opis
+      operacji; karta kontroli
+    loc: § 6, § 13
+  - id: zpe-dokumentacja-odlewow
+    where: >-
+      dokumentacja pełna dla produkcji seryjnej i wielkoseryjnej, uproszczona
+      dla jednostkowej i małoseryjnej; skład obu; definicje karty
+      technologicznej i instrukcyjnej
+    loc: e-book, rozdz. o dokumentacji technologicznej
+  - id: zych-projektowanie-procesow
+    where: >-
+      karta technologiczna: operacje, stanowiska, pomoce, czasy tpz i tj,
+      numeracja co 5 lub 10; instrukcja obróbki z rysunkiem przedmiotu po
+      operacji, powierzchnie obrabiane grubą linią
+    loc: s. 16–17
+  - id: pk-projekt-procesu
+    where: >-
+      zawartość karty technologicznej obróbki, karty ustalenia i karty
+      instrukcyjnej obróbki; rysunki operacyjne na końcu
+    loc: etapy 10–12
+  - id: bn-karty-obrobki-cieplnej
+    where: >-
+      cztery wzory kart obróbki cieplnej; dane dokumentacyjne, materiałowe i
+      technologiczne; szkic z naddatkami; kontrola międzyoperacyjna
+    loc: p. 2.2, 3.1
+  - id: cnccookbook-karta-ustawienia
+    where: >-
+      zawartość karty ustawienia: nagłówek, półfabrykat, narzędzia, uchwyt,
+      korektory, punkt zerowy, zdjęcia, wymiary krytyczne, dane programu
+    loc: cały artykuł
+  - id: nims-karta-ustawienia
+    where: >-
+      karta wskazuje zatwierdzony program i rysunek, punkt zerowy, rejestr
+      korektora, narzędzia z wysięgiem, płaszczyznę powrotu, kontrolę pierwszej
+      sztuki; niezgodności rozwiązać przed ruchem
+    loc: rozdz. 3.6
+  - id: mms-dokumentacja-zlecenia
+    where: >-
+      karta ustawienia na jedną stronę; ilość dokumentacji według najmniej
+      doświadczonego ustawiacza; mocowanie, korektory, wymiana narzędzi
+    loc: cały felieton
+powiazane:
+  kody:
+    - g54-g59
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - mocowanie
+---
+Proces technologiczny istnieje najpierw na papierze albo w systemie. Operator przy maszynie nie zna zamysłu technologa. Zna tylko to, co zostało zapisane. Dobra dokumentacja odpowiada więc na pytania, zanim padną: z czego, na czym, w czym, czym i jak sprawdzić.
+
+## Teoria \{#teoria}
+
+### Zestaw dokumentów \{#zestaw}
+
+<Diagram id="tech-dokumenty-procesu" />
+
+Instrukcja NDAP definiuje dokumentację technologiczną jako zbiór dokumentów określających sposób wykonania wyrobu i potrzebne środki. Podstawą jest **karta technologiczna**: opisuje cały proces obróbki albo montażu. Szczegóły jednej operacji zawiera **karta instrukcyjna**. NDAP wymienia też **kartę kontroli**. E-materiał ZPE definiuje te karty podobnie: karta technologiczna zbiera informacje o procesie i parametrach, karta instrukcyjna objaśnia szczegółowo wszystkie czynności operacji.
+
+Podstawy karty technologicznej i przykład dla płytki opisuje artykuł [Kolejność operacji i karta technologiczna](/technologia/strategie/kolejnosc-operacji). Tutaj chodzi o cały zestaw i o to, co trafia na stanowisko.
+
+### Karta technologiczna \{#karta-technologiczna}
+
+Według Politechniki Krakowskiej i Zycha karta technologiczna zawiera:
+
+* rodzaj i wymiary półfabrykatu oraz materiał, czyli gatunek i stan,
+* operacje w kolejności, z numerami; Zych zaleca numerować co 5 albo co 10, żeby dało się wstawić operację później,
+* wydział i stanowisko każdej operacji,
+* oprzyrządowanie, czyli uchwyty, narzędzia specjalne i sprawdziany,
+* normy czasu: przygotowawczo-zakończeniowy tpz i jednostkowy tj (Zych).
+
+### Karta instrukcyjna \{#karta-instrukcyjna}
+
+<Diagram id="tech-karta-instrukcyjna" />
+
+Karta instrukcyjna opisuje jedną operację. Politechnika Krakowska wymienia w niej kolejno:
+
+1. nazwę, numer i stanowisko operacji, przepisane z karty technologicznej,
+2. uchwyt, także z karty technologicznej,
+3. zabiegi z numerami,
+4. narzędzia i oprzyrządowanie narzędziowe dla każdego zabiegu,
+5. parametry skrawania dla każdego zabiegu,
+6. rysunek operacyjny albo zabiegowy, opracowany na końcu.
+
+Zych opisuje rysunek w instrukcji obróbki: przedmiot w stanie po operacji, powierzchnie obrabiane narysowane grubą linią. Dochodzą do tego symbole baz i wymiary operacyjne. Jak przeliczyć wymiar z rysunku konstrukcyjnego na wymiar operacyjny, pokazuje artykuł [Łańcuch wymiarowy](/technologia/proces-technologiczny/lancuch-wymiarowy). Politechnika Krakowska dodaje osobną **kartę ustalenia przedmiotu**: rysunek, na którym widać, jak przedmiot jest ustalony i zamocowany w operacji.
+
+### Karta ustawienia obrabiarki CNC \{#karta-ustawienia}
+
+<Diagram id="tech-karta-ustawienia" />
+
+Na obrabiarce CNC część instrukcji przejmuje program. Operator potrzebuje jednak wiedzy, której w programie nie ma: gdzie stoi uchwyt, gdzie jest punkt zerowy, które narzędzie siedzi w którym gnieździe. Zapisuje się to w karcie ustawienia, po angielsku setup sheet. CNCCookbook i przewodnik do egzaminu NIMS wymieniają jej zawartość:
+
+* **Identyfikacja:** numer części, rewizja rysunku, numer operacji, zatwierdzona wersja programu, maszyna i sterowanie.
+* **Półfabrykat:** materiał, wymiary, postać.
+* **Uchwyt:** opis, miejsce na stole, zderzaki, kolejność i siła docisku.
+* **Punkt zerowy:** położenie na przedmiocie i numer rejestru korektora, np. G54. Także jednostki, mm albo cale.
+* **Narzędzia:** numery, opis, korektory, wysięg.
+* **Bezpieczeństwo ruchu:** wysokość przeszkód i płaszczyzna powrotu (NIMS).
+* **Kontrola:** wymiary pierwszej sztuki i wymiary krytyczne, z opisem, co zrobić, gdy wyjdą poza tolerancję, np. zmienić korektor zużycia (CNCCookbook).
+
+CNCCookbook zaleca zdjęcia: uchwyt pusty, uchwyt z przedmiotem przed obróbką i z gotową częścią. Przewodnik NIMS przypomina, że rejestr G54 może zawierać wartość z poprzedniego zlecenia. Niezgodność rysunku, programu, uchwytu albo narzędzia trzeba rozwiązać, zanim maszyna wykona pierwszy ruch.
+
+### Karta obróbki cieplnej \{#karta-obrobki-cieplnej}
+
+Operacja obróbki cieplnej ma własną kartę. Norma branżowa BN-67/1063-01 podawała jej wzory i zawartość:
+
+* dane dokumentacyjne: nazwa i numer części, numer rysunku, operacja,
+* dane materiałowe: gatunek, norma hutnicza i stan przed obróbką cieplną, np. walcowany, kuty, ulepszony,
+* szkic części z wymiarami i naddatkami na dalszą obróbkę,
+* kolejne zabiegi z temperaturami i czasami grzania i chłodzenia, ośrodki, uchwyty, wielkość wsadu,
+* sposób kontroli międzyoperacyjnej i pracochłonność.
+
+Norma pochodzi z 1967 roku, ale lista danych pokazuje, czego potrzebuje hartownia od technologa. Gdzie obróbka cieplna wypada w procesie, opisuje artykuł [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
+
+## Ile dokumentacji \{#ile-dokumentacji}
+
+<Diagram id="tech-dokumentacja-pelna-uproszczona" />
+
+E-materiał ZPE rozróżnia dokumentację pełną i uproszczoną. Pełną wykonuje się dla produkcji seryjnej i wielkoseryjnej, z różnym stopniem szczegółowości. Uproszczona wystarcza w produkcji jednostkowej i małoseryjnej prostych części. Składa się wtedy z rysunku z naniesionymi uwagami technologicznymi, karty technologicznej i karty kalkulacyjnej. BN-67/1063-01 dzieliła tak samo wzory kart obróbki cieplnej. Wzór szczegółowy był dla produkcji seryjnej i masowej, uproszczony dla małych ilości.
+
+Modern Machine Shop podaje praktyczną miarę: dokumentacji ma być tyle, żeby najmniej doświadczony ustawiacz nie musiał zgadywać. Brak widać po pytaniach, powtórkach, błędach i brakach. Wiele warsztatów zaczyna od jednej strony karty ustawienia: uchwyt, jego miejsce na stole, lista narzędzi i gniazd.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Wersje.** Karta, rysunek i program muszą mieć zgodne rewizje. Przewodnik NIMS każe potwierdzić zatwierdzoną rewizję przed uruchomieniem.
+* **Numeracja operacji.** Numery co 10 pozwalają dopisać operację 25 bez przenumerowania całego procesu (Zych).
+* **Powierzchnie i korektory.** MMS zaleca przypisać każdą obrabianą powierzchnię do numeru korektora. Operator wie wtedy, co poprawić, gdy wymiar ucieka.
+* **Trwałość narzędzi.** Karta powinna podać, kiedy wymienić krytyczne narzędzie. Inaczej każdy operator ocenia to po swojemu (MMS).
+* **Czynności ręczne.** MMS zaleca opisać także to, co operator robi w trakcie cyklu: usuwanie wiórów, smarowanie gwintownika, gratowanie, pomiary do kart kontrolnych.
+* **Karta to nie program.** Program NC zawiera ruchy, ale nie zawiera mocowania, zderzaków ani kontroli. Te dane muszą być w karcie.

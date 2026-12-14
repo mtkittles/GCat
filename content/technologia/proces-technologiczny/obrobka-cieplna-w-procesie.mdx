@@ -1,0 +1,165 @@
+---
+title: Obróbka cieplna w procesie
+slug: obrobka-cieplna-w-procesie
+dzial: proces-technologiczny
+typ: temat
+order: 90
+short: >-
+  Hartowanie, odpuszczanie i wyżarzanie zmieniają twardość i wymiary części.
+  Artykuł pokazuje, gdzie te operacje wypadają między operacjami skrawania, ile
+  naddatku zostawić na obróbkę po hartowaniu i czym obrabia się stal twardą.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: swic-walki
+    where: >-
+      obróbka cieplna po uzyskaniu półfabrykatu albo po obróbce zgrubnej;
+      operacje skrawania przeplatane stabilizacją cieplną; marszruta wału z tab.
+      4.2; naddatek na końcowe szlifowanie najwyżej 0,3–0,4 mm na średnicy;
+      szlifowanie wydziela dużo ciepła
+    loc: s. 41, 155–156, tab. 4.2
+  - id: pancielejko-lim
+    where: >-
+      hartowanie powyżej A3; odpuszczanie niskie, średnie i wysokie z zakresami
+      temperatur; ulepszanie cieplne; wyżarzanie odprężające poniżej Ac1
+    loc: s. 45–46, 97–100, 119
+  - id: jlc-obrobka-cieplna
+    where: >-
+      kolejność: zgrubna w stanie miękkim, odprężanie, hartowanie i
+      odpuszczanie, obróbka końcowa; naddatek po hartowaniu 0,2–1 mm; twardości
+      stanów; odkształcenie po hartowaniu; nawęglanie i azotowanie
+    loc: cały artykuł
+  - id: voestalpine-hartownia
+    where: >-
+      wyżarzanie odprężające poprawia stabilność wymiarową; hartowanie próżniowe
+      daje mniejsze odkształcenia; azotowanie gazowe zwykle powyżej 500 °C
+    loc: broszura, rozdz. o usługach
+  - id: nptel-projekt-obrobka-cieplna
+    where: >-
+      odkształcenia od naprężeń cieplnych i przemian; ostre naroża koncentrują
+      naprężenia; na rysunku głębokość warstwy przed albo po szlifowaniu
+    loc: cały wykład
+  - id: sandvik-toczenie-twarde
+    where: >-
+      toczenie stali hartowanej ostrzami CBN; czas i koszt krótsze o 70% lub
+      więcej
+    loc: strona gatunków do stali hartowanej
+  - id: engineer-toczenie-twarde
+    where: >-
+      stal hartowana od ok. 55 HRC; przygotowanie w stanie miękkim: fazy,
+      promienie, wąskie tolerancje; smukłość przedmiotu; skrawanie na sucho
+    loc: cały artykuł
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - materialy
+  - wykanczanie
+---
+Wałek pod łożysko musi być twardy, bo inaczej szybko się zużyje. Twardej stali nie da się jednak skrawać zwykłym nożem. Dlatego obróbka cieplna dzieli proces na dwie części: przed nią zdejmuje się większość materiału, po niej tylko to, co konieczne. Artykuł pokazuje, gdzie ją umieścić i jak przygotować do niej część.
+
+## Teoria \{#teoria}
+
+### Rodzaje obróbki cieplnej \{#rodzaje}
+
+<Diagram id="tech-temperatury-obrobki-cieplnej" />
+
+Pancielejko opisuje podstawowe zabiegi obróbki cieplnej stali:
+
+* **Hartowanie:** stal nagrzewa się do zakresu austenitu, dla stali podeutektoidalnych 30–50 °C powyżej A3. Potem chłodzi się ją na tyle szybko, żeby powstał martenzyt albo bainit.
+* **Odpuszczanie niskie, 150–250 °C:** usuwa naprężenia hartownicze i zachowuje wysoką twardość.
+* **Odpuszczanie średnie, 250–500 °C:** obniża twardość, a zachowuje dużą wytrzymałość i sprężystość.
+* **Odpuszczanie wysokie, 500–650 °C:** daje wysoką ciągliwość przy dostatecznej wytrzymałości.
+* **Ulepszanie cieplne:** hartowanie z wysokim odpuszczaniem.
+* **Wyżarzanie odprężające:** poniżej Ac1, zwykle poniżej 650 °C.
+
+Broszura voestalpine dodaje, że odprężanie zmniejsza naprężenia wewnętrzne bez przemiany struktury i poprawia stabilność wymiarową. Opisuje też azotowanie gazowe, prowadzone zwykle powyżej 500 °C. Daje ono twardą warstwę odporną na ścieranie.
+
+### Twardość a sposób obróbki \{#twardosc}
+
+<Diagram id="tech-twardosc-a-obrobka" />
+
+Od twardości zależy, czym da się obrabiać część. JLC CNC podaje orientacyjne wartości: stal wyżarzona ok. 150–200 HB, normalizowana ok. 200–250 HB, hartowana 55–65 HRC. Po nawęglaniu warstwa ma 60 HRC i więcej, a rdzeń ok. 30–35 HRC.
+
+Materiał The Engineer, przygotowany z Sandvik Coromant, uznaje za stal hartowaną materiał od ok. 55 HRC. Taką stal szlifuje się albo toczy ostrzami z CBN. Sandvik podaje, że toczenie na twardo skraca czas i koszt obróbki o 70% lub więcej w porównaniu ze szlifowaniem. Szlifowanie zostaje tam, gdzie toczenie nie daje wymaganej dokładności albo kształtu.
+
+## Miejsce w procesie \{#miejsce-w-procesie}
+
+<Diagram id="tech-obrobka-cieplna-w-marszrucie" />
+
+Świć pisze, że obróbkę cieplną przeprowadza się po uzyskaniu półfabrykatu albo po obróbce zgrubnej. Kolejne operacje skrawania powinny przeplatać się ze stabilizacją cieplną. JLC CNC opisuje tę samą kolejność:
+
+1. **Obróbka zgrubna w stanie miękkim,** czyli po wyżarzaniu albo normalizowaniu. Zostawia się naddatek na dalsze stopnie.
+2. **Odprężanie,** jeśli zgrubna zostawiła duże naprężenia. To operacja opcjonalna.
+3. **Hartowanie i odpuszczanie.** Obróbkę końcową planuje się dopiero po ostatnim odpuszczaniu.
+4. **Obróbka wykańczająca:** szlifowanie albo toczenie na twardo.
+
+Świć podaje marszrutę wału z nawęglaniem. Pokazuje ona, że obróbka cieplna może wystąpić w procesie kilka razy:
+
+<Table caption="Marszruta wału (Świć, tab. 4.2)">
+  | Nr | Operacja                              |
+  | -- | ------------------------------------- |
+  | 1  | kucie                                 |
+  | 2  | toczenie zgrubne                      |
+  | 3  | obróbka cieplna: wysokie odpuszczanie |
+  | 4  | toczenie                              |
+  | 5  | nawęglanie                            |
+  | 6  | toczenie                              |
+  | 7  | frezowanie                            |
+  | 8  | obróbka cieplna: hartowanie           |
+  | 9  | starzenie                             |
+  | 10 | szlifowanie powierzchni walcowych     |
+</Table>
+
+## Odkształcenia i naddatek \{#odksztalcenia}
+
+<Diagram id="tech-odksztalcenie-hartownicze" />
+
+JLC CNC podkreśla, że ruch części po hartowaniu jest normalny, a nie wyjątkowy. Tolerancje sprzed hartowania są więc tymczasowe. Długie wałki się skręcają, cienkie ścianki paczą. Odpuszczanie nie usuwa odkształcenia hartowniczego, tylko zapobiega dalszemu ruchowi. NPTEL wiąże odkształcenia z naprężeniami cieplnymi i przemianami struktury. Ich wielkość zależy od konstrukcji części.
+
+Naddatek na obróbkę po hartowaniu musi pokryć to odkształcenie. Źródła podają różne wartości:
+
+<Table caption="Naddatek na obróbkę po hartowaniu">
+  | Źródło  | Przypadek                    | Naddatek                        |
+  | ------- | ---------------------------- | ------------------------------- |
+  | JLC CNC | zwykle, zależnie od kształtu | 0,2–1 mm                        |
+  | JLC CNC | długie wałki                 | 0,3–1 mm                        |
+  | JLC CNC | cienkie ścianki              | 0,2–0,5 mm                      |
+  | Świć    | końcowe szlifowanie wału     | najwyżej 0,3–0,4 mm na średnicy |
+</Table>
+
+Świć zaleca zdjąć część naddatku z powierzchni hartowanej ostrym narzędziem, a na szlifowanie zostawić najwyżej 0,3–0,4 mm. Szlifowanie wydziela dużo ciepła. Przy skrawaniu ostrym narzędziem temperatura w strefie skrawania jest według Świcia 1,5–2 razy niższa.
+
+**Przykład.** Wałek ⌀40 g6 ma być hartowany i szlifowany. Po toczeniu kształtującym zostawia się 0,3 mm na średnicy, w granicy podanej przez Świcia. Średnica przed hartowaniem to więc ⌀40,3 mm z tolerancją toczenia. Wartość przyjęta do przykładu; dla długiego, smukłego wałka JLC CNC wskazuje do 1 mm.
+
+Naddatek wynika więc z dwóch warunków. Musi pokryć odkształcenie hartownicze i ślady obróbki kształtującej. Nie może też być tak duży, żeby szlifowanie trwało długo i nagrzewało warstwę wierzchnią. Krótki, sztywny wałek zniesie dolną granicę zakresu, długi i smukły wymaga górnej. Odkształcenie sprawdza się na pierwszych sztukach po hartowaniu i dopiero wtedy ustala naddatek dla serii.
+
+### Warstwa utwardzona \{#warstwa}
+
+<Diagram id="tech-warstwa-utwardzona" />
+
+Przy nawęglaniu i azotowaniu twarda jest tylko warstwa wierzchnia. JLC CNC podaje grubość warstwy nawęglanej 0,3–2 mm i radzi zostawić dodatkowy naddatek na przyrost i odkształcenie. NPTEL zaleca, żeby rysunek podawał głębokość warstwy przed szlifowaniem albo po nim. Szlifowanie zdejmuje bowiem część warstwy. Azotowanie odkształca część mniej, bo przebiega w niższej temperaturze (JLC CNC).
+
+## Przygotowanie części do obróbki cieplnej \{#przygotowanie}
+
+* **Naroża:** NPTEL zaleca unikać ostrych naroży wewnętrznych, bo koncentrują naprężenia hartownicze. Przekroje mają być możliwie równomierne i symetryczne.
+* **Pod toczenie na twardo:** The Engineer zaleca wykonać w stanie miękkim fazy i promienie na wejściu i wyjściu ostrza. Już obróbka miękka ma trzymać wąskie tolerancje.
+* **Smukłość:** przy toczeniu na twardo stosunek długości do średnicy powinien wynosić 2:1 przy mocowaniu jednostronnym, najwyżej 4:1. Z podparciem konikiem dopuszczalne jest 8:1 (The Engineer).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Wymiary sprzed hartowania są tymczasowe.** Wymiar końcowy daje dopiero obróbka po ostatnim odpuszczaniu (JLC CNC).
+* **Za mały naddatek.** Jeśli odkształcenie jest większe niż naddatek, na części zostaje miejsce bez śladu obróbki. Takiej części nie da się już uratować szlifowaniem.
+* **Za duży naddatek na szlifowanie.** Długie szlifowanie nagrzewa warstwę wierzchnią. Świć radzi zdjąć większą część naddatku ostrym narzędziem.
+* **Rowki i otwory po hartowaniu.** W marszrucie Świcia frezowanie wypada przed hartowaniem, a po nim zostaje tylko szlifowanie. JLC CNC odradza zdejmowanie dużej ilości materiału po hartowaniu.
+* **Dokumentacja.** Operacja obróbki cieplnej ma własną kartę. Opis jest w artykule [Dokumentacja technologiczna](/technologia/proces-technologiczny/dokumentacja-technologiczna).
