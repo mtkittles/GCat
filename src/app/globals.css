@@ -2735,6 +2735,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 .calc-wz .katex-display { margin: 0; text-align: left; }
 .calc-wz .katex-display > .katex { text-align: left; }
 .calc-wz .katex .mathnormal { font-size: var(--fs-math-var); }
+.calc-wz .wzor-f.is-wait { min-height: 3.6em; } /* miejsce na wzór przed załadowaniem KaTeX — bez skoku układu */
 .calc-section > p { max-width: none; align-self: start; padding: .85rem 1rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
 .calc-section > .note { max-width: none; margin: 0; align-self: start; }
 

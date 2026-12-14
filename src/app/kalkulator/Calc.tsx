@@ -13,7 +13,6 @@ import GcodeLine from "@/components/pulpit/gcodeTokens";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import { GROUPS, MATERIALS, THREADS, TOOL_MATERIAL, hmDrill, hmMill, hmTurn, kcOf, mid } from "@/lib/machining";
 import PageHead from "@/components/ui/PageHead";
-import { tex } from "@/components/Wzor";
 
 type Tab = "mill" | "turn" | "drill" | "thread";
 
@@ -118,12 +117,26 @@ function Out({ label, value, unit, big, stale }: { label: string; value: string 
     </div>
   );
 }
+/* KaTeX (~270 KiB) ładowany osobno, dopiero w przeglądarce (SEO-08 cz. 3) — liczby i wyniki są od razu, wzory chwilę później. */
+type TexFn = (typeof import("@/components/Wzor"))["tex"];
+let texFn: TexFn | null = null;
+let texP: Promise<void> | null = null;
+const ladujTex = () => (texP ??= import("@/components/Wzor").then((m) => { texFn = m.tex; }));
+function useTex(): TexFn | null {
+  const [fn, setFn] = useState<TexFn | null>(null);
+  useEffect(() => { let on = true; ladujTex().then(() => { if (on) setFn(() => texFn); }); return () => { on = false; }; }, []);
+  return fn;
+}
+
 /** Wzór z podstawieniem (standard treści): pierwszy wiersz — wzór, drugi — liczby i wynik; skład KaTeX jak w ramce <Wzor>. */
 function Wz({ label, f, sub }: { label: string; f: string; sub: string }) {
+  const tex = useTex();
   return (
     <div className="calc-wz">
       <div className="wzor-lab">{label}</div>
-      <div className="wzor-f" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}${f} \\\\[0.4em] ${sub}\\end{aligned}`, true) }} />
+      {tex
+        ? <div className="wzor-f" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}${f} \\\\[0.4em] ${sub}\\end{aligned}`, true) }} />
+        : <div className="wzor-f is-wait" aria-busy="true" />}
     </div>
   );
 }

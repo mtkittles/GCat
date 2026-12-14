@@ -5,24 +5,9 @@ import { gcodes } from "./gcodes";
   Talia fiszek z treści serwisu. Każda karta ma pytanie (`ask`), przód i tył.
   Identyfikatory `t:<hasło>` i `g:<slug>` są takie jak przed paczką UF — zapisany postęp powtórek zostaje.
 */
-export type DeckId = "slownik" | "wzory" | "kody";
-export interface Flashcard {
-  id: string; deck: DeckId;
-  /** pytanie nad przodem karty */
-  ask: string;
-  front: string; frontMono?: boolean;
-  /** wyróżniona pierwsza linia odpowiedzi (nazwa kodu albo sam kod) */
-  title?: string; titleMono?: boolean;
-  /** tekst odpowiedzi */
-  back?: string;
-  /** wzory — osobne linie czcionką stałej szerokości */
-  lines?: string[];
-  /** dopisek pod odpowiedzią (przykład liczbowy) */
-  note?: string;
-  href: string;
-}
-
-export const DECKS: Record<DeckId, string> = { slownik: "Słownik", wzory: "Wzory", kody: "Kody G i M" };
+import { DECKS, FREE_LIMIT, wolneKarty, type Flashcard } from "./flashcards-typy";
+export { DECKS, FREE_LIMIT };
+export type { DeckId, Flashcard } from "./flashcards-typy";
 
 export const FLASHCARDS: Flashcard[] = [
   ...glossary.map((g): Flashcard => ({ id: `t:${g.term}`, deck: "slownik", ask: "Co to znaczy?", front: g.term, back: g.def, href: `/slownik#${g.anchor}` })),
@@ -34,6 +19,4 @@ export const FLASHCARDS: Flashcard[] = [
   ...gcodes.map((g): Flashcard => ({ id: `k:${g.slug}`, deck: "kody", ask: "Jaki to kod?", front: g.name, title: g.code, titleMono: true, back: g.short, href: `/kody/${g.slug}` })),
 ];
 
-/** Free: tyle pierwszych haseł słownika. */
-export const FREE_LIMIT = 15;
-export const freeCards = () => FLASHCARDS.filter((c) => c.deck === "slownik").slice(0, FREE_LIMIT);
+export const freeCards = () => wolneKarty(FLASHCARDS);
