@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "audit:nauka": "npx --yes tsx scripts/audit-nauka.ts",
+    "przeglad:szkice": "tsx scripts/przeglad-szkicow.ts",
     "test:calc": "npx --yes tsx scripts/test-calc.ts",
     "pretest": "tsx scripts/tresci.ts",
     "test": "vitest run",
