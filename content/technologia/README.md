@@ -17,7 +17,9 @@ dzial: obliczenia                 # = katalog
 typ: temat                        # narzedzie | temat | porownanie (szablon)
 order: 10                         # kolejność w dziale (co 10)
 short: >-
-  Jedno zdanie pod tytułem; widać je na liście działu i w wyszukiwarce.
+  1–2 zdania prostym językiem: czym jest temat i czego czytelnik się dowie (nie lista
+  tematów po dwukropku — audit:technologia zgłasza uwagę). Widać je pod tytułem, na liście
+  działu i w wyszukiwarce.
 obrobka:                          # frezowanie | toczenie | wiercenie (filtr na liście)
   - frezowanie
 poziom: 1                         # 1 podstawy · 2 średni · 3 zaawansowany
