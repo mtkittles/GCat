@@ -7,7 +7,7 @@ import { useProAccess } from "./useProAccess";
 import { ArrowRight } from "lucide-react";
 
 /*
-  Lista artykułów działu z filtrami: obróbka i poziom. Artykuły Pro widzi tylko konto redakcji i plan Pro.
+  Lista artykułów działu z filtrami: obróbka i poziom — listy rozwijane (2026-12-14, zamiast rzędów przycisków). Artykuły Pro widzi tylko konto redakcji i plan Pro.
   Miniatury (rysunki) renderuje strona na serwerze i podaje gotowe (`thumbs`).
 */
 const OBR: Obrobka[] = ["frezowanie", "toczenie", "wiercenie"];
@@ -24,14 +24,21 @@ export default function TechDzialList({ arts, thumbs }: { arts: TechArt[]; thumb
     <div className="grid gap-4">
       {all.length > 1 && (
         <div className="tech-filters" role="group" aria-label="Filtry">
-          <div className="tech-pills" role="group" aria-label="Obróbka">
-            <button type="button" className="pill-f" aria-pressed={!obr} onClick={() => setObr(null)}>Każda obróbka</button>
-            {OBR.map((o) => <button key={o} type="button" className="pill-f" aria-pressed={obr === o} disabled={!nObr(o) && obr !== o} onClick={() => setObr(obr === o ? null : o)}>{OBROBKA_LABEL[o]} <small>{nObr(o)}</small></button>)}
-          </div>
-          <div className="tech-pills" role="group" aria-label="Poziom">
-            <button type="button" className="pill-f" aria-pressed={!lvl} onClick={() => setLvl(null)}>Każdy poziom</button>
-            {([1, 2, 3] as const).map((l) => <button key={l} type="button" className="pill-f" aria-pressed={lvl === l} disabled={!nLvl(l) && lvl !== l} onClick={() => setLvl(lvl === l ? null : l)}>{levelName(l)} <small>{nLvl(l)}</small></button>)}
-          </div>
+          <label className="tech-sel">
+            <span>Obróbka</span>
+            <select value={obr ?? ""} onChange={(e) => setObr((e.target.value || null) as Obrobka | null)}>
+              <option value="">każda ({all.filter((a) => !lvl || a.poziom === lvl).length})</option>
+              {OBR.map((o) => <option key={o} value={o} disabled={!nObr(o) && obr !== o}>{OBROBKA_LABEL[o]} ({nObr(o)})</option>)}
+            </select>
+          </label>
+          <label className="tech-sel">
+            <span>Poziom</span>
+            <select value={lvl ?? ""} onChange={(e) => setLvl(e.target.value ? (+e.target.value as 1 | 2 | 3) : null)}>
+              <option value="">każdy ({all.filter((a) => !obr || a.obrobka.includes(obr)).length})</option>
+              {([1, 2, 3] as const).map((l) => <option key={l} value={l} disabled={!nLvl(l) && lvl !== l}>{levelName(l)} ({nLvl(l)})</option>)}
+            </select>
+          </label>
+          {(obr || lvl) && <button type="button" className="tech-sel-clear" onClick={() => { setObr(null); setLvl(null); }}>Wyczyść</button>}
         </div>
       )}
       <ul className="tech-list">

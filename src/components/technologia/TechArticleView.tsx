@@ -5,7 +5,6 @@ import ProgLinks from "@/components/ProgLinks";
 import SourceList from "@/components/lesson/SourceList";
 import TocDrawer from "@/components/TocDrawer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import Chip from "@/components/ui/Chip";
 import PageBanner from "@/components/ui/PageBanner";
 import type { EditSlot } from "@/components/karta/CardView";
 import { glossary } from "@/lib/content";
@@ -17,7 +16,8 @@ import { DzialIcon } from "./icons";
   Widok artykułu Technologii — wspólny dla strony /technologia/<dział>/<slug> (render przy buildzie)
   i edytora treści (/edytor/technologia/…): edytor podaje treść jako żywy edytor, a `edit` owija pola frontmattera.
   Układ jak karta kodu (CardView): spis z lewej, treść, Źródła, ‹ › w dziale, skrót z prawej.
-  Tagi (#vc…) i kody G/M jako rząd chipów pod opisem — zamiast listy „Powiązane” (audyt 2026-12-08).
+  Nagłówek: okruszki + tytuł + jedna linia (stan, poziom, obróbka, czas); dział i typ są w okruszkach (2026-12-14).
+  Tagi, normy i kody G/M — rząd chipów na końcu, przed Źródłami (zamiast listy „Powiązane”, audyt 2026-12-08).
 */
 
 export interface TechNav { prev?: TechArt; next?: TechArt }
@@ -52,26 +52,31 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
     <>
       <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/technologia", label: "Technologia" }, { href: `/technologia/${dzial.slug}`, label: dzial.title }, { label: a.title }]} />
       {edit("head", (
-        <PageBanner plain kicker={dzial.title} title={a.title} subtitle={TYP_LABEL[a.typ]}
-          meta={<>
-            {a.stan === "szkic" && <Chip tone="warning">szkic — do weryfikacji</Chip>}
-            {a.plan === "pro" && <Chip tone="accent">Pro</Chip>}
-            <Chip tone="neutral">{levelName(a.poziom)}</Chip>
-            {a.obrobka.map((o) => <Chip key={o} tone="neutral">{OBROBKA_LABEL[o]}</Chip>)}
-            {a.normy.map((n) => <Chip key={n} mono>{n}</Chip>)}
-            <Chip>{a.minutes} min czytania</Chip>
-          </>} />
+        <PageBanner plain title={a.title}
+          meta={<p className="tech-meta">
+            {a.stan === "szkic" && <span className="tech-meta-szkic" title="Treść czeka na weryfikację merytoryczną">szkic</span>}
+            {a.plan === "pro" && <span className="tech-meta-pro">Pro</span>}
+            <span>{levelName(a.poziom)}</span>
+            {a.obrobka.length > 0 && <span>{a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")}</span>}
+            <span>{a.minutes} min</span>
+          </p>} />
       ))}
       {edit("short", <p className="lead max-w-prose">{a.short}</p>)}
-      {(tags.length > 0 || rel.kody.length > 0 || rel.kalkulator) && edit("powiazane", (
-        <nav className="tech-tags" aria-label="Tagi i kody">
-          {tags.map((t) => <Link key={t.slug} href={tagHref(t.slug)} className="tech-tag">{t.nazwa}</Link>)}
-          {rel.kody.map((r) => <Link key={r.href} href={r.href} className="tech-tag tech-tag-kod" title={r.label}>{r.tag}</Link>)}
-          {rel.kalkulator && <Link href="/kalkulator" className="tech-tag tech-tag-kod">kalkulator</Link>}
-        </nav>
-      ))}
     </>
   );
+
+  // tagi, normy i kody na końcu artykułu (decyzja Łukasza 2026-12-14: u góry zajmowały za dużo miejsca)
+  const tagsSec = (tags.length > 0 || rel.kody.length > 0 || rel.kalkulator || a.normy.length > 0) && edit("powiazane", (
+    <nav className="tech-tags-sec" aria-label="Tematy i kody">
+      <p className="tech-tags-l">Tematy i kody</p>
+      <div className="tech-tags">
+        {tags.map((t) => <Link key={t.slug} href={tagHref(t.slug)} className="tech-tag">{t.nazwa}</Link>)}
+        {a.normy.map((n) => <span key={n} className="tech-tag tech-tag-kod">{n}</span>)}
+        {rel.kody.map((r) => <Link key={r.href} href={r.href} className="tech-tag tech-tag-kod" title={r.label}>{r.tag}</Link>)}
+        {rel.kalkulator && <Link href="/kalkulator" className="tech-tag tech-tag-kod">kalkulator</Link>}
+      </div>
+    </nav>
+  ));
 
   const sourcesSec = edit("sources", a.sources.length ? <SourceList items={a.sources} /> : (
     <section className="ls-src" aria-labelledby="zrodla">
@@ -97,6 +102,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
       <article className="grid gap-6 min-w-0 code-card">
         {head}
         {gate ? gate(content) : content}
+        {tagsSec}
         {sourcesSec}
         {footerNav}
       </article>
