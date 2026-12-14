@@ -1,8 +1,7 @@
 import type { Block } from "@/lib/article";
 import SimClient from "@/components/simulator/SimClient";
 import { diagrams } from "@/components/diagrams";
-import RijCalc from "@/components/RijCalc";
-import ArcCalc from "@/components/ArcCalc";
+import { ArcCalcLazy as ArcCalc, RijCalcLazy as RijCalc } from "@/components/mdx-lazy";
 import JogDemo from "@/components/lesson/JogDemo";
 import { rich } from "@/components/Rich";
 import { tableClass } from "@/lib/tableKind";
