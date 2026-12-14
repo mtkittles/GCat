@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* Rysunki lekcji wstępnych (moduł P, issue #31 §6): budowa frezarki, zespół narzędziowy, ustawienie. */
 
@@ -8,7 +9,7 @@ function Spindle({ x, y, c }: { x: number; y: number; c: { a: (k: "acc") => stri
     <g>
       <rect x={x - 11} y={y} width={22} height={14} className="clamp" />
       <rect x={x - 7} y={y + 14} width={14} height={12} className="holder" />
-      <rect x={x - 4} y={y + 26} width={8} height={22} className="cutter" />
+      <FrezPion id="pfp1" x={x - 4 + (8) / 2} yTip={y + 26 + (22)} d={8} lc={22} />
       <path d={`M ${x - 16} ${y + 6} a 16 6 0 1 0 32 0`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
     </g>
   );
@@ -79,8 +80,7 @@ export function ToolAssembly() {
           <rect x={136} y={56} width={68} height={40} rx={3} className="clamp" />
           <rect x={156} y={96} width={28} height={16} className="holder" />
           <rect x={160} y={112} width={20} height={44} className="holder" />
-          <rect x={160} y={156} width={20} height={58} className="cutter" />
-          {[164, 176, 188, 200].map((y) => <line key={y} x1={160} y1={y} x2={180} y2={y + 10} className="p-cons" />)}
+          <FrezPion id="pfp2" x={160 + (20) / 2} yTip={156 + (58)} d={20} lc={58} />
           <circle cx={170} cy={214} r={3.4} className="pt-rap" />
           <T x={186} y={232} cls="t-acc t-b t-sm">punkt programowany</T>
           {/* linie pomocnicze wymiarów */}
@@ -123,11 +123,11 @@ export function SetupSide() {
           <line x1={X(-14)} y1={Y(-6)} x2={X(104)} y2={Y(-6)} className="p-cons" />
           <T x={X(6)} y={Y(-6) - 4} cls="t-mono t-sm t-mut">szczęki od Z−6</T>
 
-          <rect x={X(-12)} y={Y(40)} width={12 * k} height={45 * k} className="cutter" />
+          <FrezPion id="pfp3" x={X(-12) + (12 * k) / 2} yTip={Y(40) + (45 * k)} d={12 * k} lc={45 * k} />
           <line x1={X(-6)} y1={Y(44)} x2={X(-6)} y2={Y(-7)} className="p-cons" strokeDasharray="6 3 2 3" />
           <T x={X(-14)} y={Y(-5) + 4} anchor="end" cls="t-mono t-sm t-acc">Z−5</T>
 
-          <rect x={X(80)} y={Y(37)} width={12 * k} height={45 * k} className="cutter" style={{ opacity: .6 }} />
+          <FrezPion id="pfp4" x={X(80) + (12 * k) / 2} yTip={Y(37) + (45 * k)} d={12 * k} lc={45 * k} opacity={.6} />
           <rect x={X(80)} y={Y(-6)} width={12 * k} height={2 * k} style={{ fill: "color-mix(in srgb, var(--red) 55%, transparent)", stroke: "var(--red)" }} />
           <T x={X(94)} y={Y(-8) + 4} cls="t-mono t-sm t-bad">Z−8</T>
 

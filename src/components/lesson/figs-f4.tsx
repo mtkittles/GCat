@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F4 — korekcje. Styl i kolory z fig.tsx. */
 
@@ -23,7 +24,7 @@ export function ToolLength() {
               <g key={t.n}>
                 <rect x={t.x - 26} y={nY - 34} width={52} height={34} className="spindle" />
                 <rect x={t.x - 12} y={nY} width={24} height={16} className="holder" />
-                <rect x={t.x - 5} y={nY + 16} width={10} height={t.L - 16} className="cutter" />
+                <FrezPion id="f4fp1" x={t.x - 5 + (10) / 2} yTip={nY + 16 + (t.L - 16)} d={10} lc={t.L - 16} />
                 <line x1={t.x - 40} y1={nY} x2={t.x + 40} y2={nY} className="p-acc" />
                 <Pt x={t.x} y={nY} label="N" pos="w" cls="t-acc t-b" dot="pt-rap" />
                 <Dim x1={t.x + 30} y1={nY} x2={t.x + 30} y2={tip} label={t.h.replace(/0+$/, "").replace(".", ",")} c={c} lside={1} cls="t-acc t-b t-mono" />
@@ -131,7 +132,7 @@ export function TwoLengths() {
           {tools.map((t) => (
             <g key={t.name}>
               <rect x={m.X(t.x - 9)} y={m.Y(-268)} width={18 * m.u} height={m.Y(t.n) - m.Y(-268)} rx={2} className="clamp" />
-              <rect x={m.X(t.x - t.w / 2)} y={m.Y(t.n)} width={t.w * m.u} height={(t.h) * m.u} className="cutter" />
+              <FrezPion id="f4fp2" x={m.X(t.x - t.w / 2) + (t.w * m.u) / 2} yTip={m.Y(t.n) + ((t.h) * m.u)} d={t.w * m.u} lc={(t.h) * m.u} />
               <line x1={m.X(t.x - 12)} y1={m.Y(t.n)} x2={m.X(t.x + 12)} y2={m.Y(t.n)} className="p-acc thick" />
               <T x={m.X(t.x + 13)} y={m.Y(t.n) + 4} cls="t-acc t-b t-mono">{`N ${fmt(t.n)}`}</T>
               <Dim c={c} x1={m.X(t.x - 16)} y1={m.Y(t.n)} x2={m.X(t.x - 16)} y2={m.Y(z5)} label={fmt(t.h)} lside={1} />

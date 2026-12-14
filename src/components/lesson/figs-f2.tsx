@@ -1,4 +1,5 @@
 import { Code, Fig, mapper, Step, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F2 — wrzeciono i narzędzie. Styl i kolory z fig.tsx. */
 
@@ -20,7 +21,7 @@ export function ToolChange() {
                 <T x={x + 15} y={48} anchor="middle" cls={on ? "t-acc t-b t-mono" : "t-mono t-mut"}>{p}</T>
                 {len[i] > 0 && <>
                   <rect x={x + 9} y={56} width={12} height={10} className="holder" />
-                  <rect x={x + 12} y={66} width={6} height={len[i]} className="cutter" />
+                  <FrezPion id="f2fp1" x={x + 12 + (6) / 2} yTip={66 + (len[i])} d={6} lc={len[i]} />
                 </>}
               </g>
             );
@@ -31,7 +32,7 @@ export function ToolChange() {
           <rect x={262} y={20} width={56} height={60} className="spindle" />
           <T x={290} y={14} anchor="middle" cls="t-mut">wrzeciono</T>
           <rect x={279} y={80} width={22} height={16} className="holder" />
-          <rect x={286} y={96} width={8} height={40} className="cutter" />
+          <FrezPion id="f2fp2" x={286 + (8) / 2} yTip={96 + (40)} d={8} lc={40} />
           <T x={304} y={128} cls="t-b t-mono">T1</T>
 
           <path d="M 70 158 C 120 205, 240 205, 290 146" className="p-acc thick" markerEnd={c.a("acc")} markerStart={c.a("acc")} />
@@ -135,7 +136,7 @@ export function Coolant() {
     <g>
       <rect x={x0 + 50} y={20} width={60} height={44} className="spindle" />
       <rect x={x0 + 66} y={64} width={28} height={18} className="holder" />
-      <rect x={x0 + 74} y={82} width={12} height={56} className="cutter" />
+      <FrezPion id="f2fp3" x={x0 + 74 + (12) / 2} yTip={82 + (56)} d={12} lc={56} />
       <rect x={x0 + 10} y={150} width={150} height={36} className="solid-hatch" />
       {through ? <>
         <line x1={x0 + 80} y1={24} x2={x0 + 80} y2={136} className="cool-in" />
