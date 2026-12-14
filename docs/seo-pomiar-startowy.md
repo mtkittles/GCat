@@ -54,3 +54,14 @@ Rezerwy na później: `/slownik` (1,9 MiB — cały słownik w komponencie klien
 3. Symulator: lista programów z serwera — import `@/content/programy` w kliencie ciągnął plan kursu z treścią lekcji.
 
 Zostaje: `/kalkulator` (KaTeX w kalkulatorach, 1,3 MiB), `/fiszki` (KaTeX przez `rich`).
+
+## SEO-08 cz. 3 (2026-12-14)
+
+JS strony (nieskompresowany, build produkcyjny):
+
+| Strona | Przed | Po |
+|---|---|---|
+| `/kalkulator` | 1311 KiB | 1050 KiB — KaTeX ładowany osobno w przeglądarce, wzory z rezerwą miejsca (bez skoku układu) |
+| `/fiszki` | 1456 KiB | 1006 KiB — talia z serwera jako props, `rich` z `RichKlient` (bez KaTeX i słownika w JS) |
+
+Kontrola: `tests/seo-08c.test.ts`.

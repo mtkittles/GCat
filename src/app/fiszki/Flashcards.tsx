@@ -7,10 +7,10 @@ import { ChevronDown, X } from "lucide-react";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import StatusLed from "@/components/tactile/StatusLed";
 import { useMedia } from "@/lib/ui/prefs";
-import { rich } from "@/components/Rich";
+import { rich } from "@/components/RichKlient";
 import { useAccount } from "@/lib/auth";
 import { can } from "@/lib/entitlements";
-import { DECKS, FLASHCARDS, FREE_LIMIT, freeCards, type DeckId, type Flashcard } from "@/lib/flashcards";
+import { DECKS, FREE_LIMIT, wolneKarty, type DeckId, type Flashcard } from "@/lib/flashcards-typy";
 import { BOX_DAYS, buildSession, deckStats, requeue, review, shuffle, type Deck } from "@/lib/leitner";
 import PageHead from "@/components/ui/PageHead";
 
@@ -55,8 +55,9 @@ function Face({ c, back }: { c: Flashcard; back: boolean }) {
   );
 }
 
-export default function Flashcards() {
+export default function Flashcards({ cards: FLASHCARDS }: { cards: Flashcard[] }) {
   const acc = useAccount();
+  const FREE = useMemo(() => wolneKarty(FLASHCARDS), [FLASHCARDS]);
   const pro = can(acc.profile?.plan ?? "free", "flashcards");
   const [scope, setScope] = useState<Scope>("all");
   const [size, setSize] = useState<(typeof SIZES)[number]>(10);
@@ -76,11 +77,11 @@ export default function Flashcards() {
   const dragged = useRef(0);
 
   const cards = useMemo(() => {
-    const base = pro ? FLASHCARDS : freeCards();
+    const base = pro ? FLASHCARDS : FREE;
     return scope === "all" ? base : base.filter((c) => c.deck === scope);
-  }, [pro, scope]);
+  }, [pro, scope, FLASHCARDS, FREE]);
   const ids = useMemo(() => cards.map((c) => c.id), [cards]);
-  const byId = useMemo(() => new Map(FLASHCARDS.map((c) => [c.id, c])), []);
+  const byId = useMemo(() => new Map(FLASHCARDS.map((c) => [c.id, c])), [FLASHCARDS]);
   const stats = useMemo(() => deckStats(deck, ids), [deck, ids]);
   const waiting = stats.due + stats.boxes[0];
 
@@ -142,13 +143,13 @@ export default function Flashcards() {
 
   const cur = run?.queue.length ? byId.get(run.queue[0]) : undefined;
   const scopes: [Scope, string][] = [["all", "Wszystko"], ...(Object.entries(DECKS) as [DeckId, string][])];
-  const countOf = (s: Scope) => (pro ? FLASHCARDS : freeCards()).filter((c) => s === "all" || c.deck === s).length;
+  const countOf = (s: Scope) => (pro ? FLASHCARDS : FREE).filter((c) => s === "all" || c.deck === s).length;
   const scopeName = scopes.find(([v]) => v === scope)?.[1] ?? "Wszystko";
   const sizeName = size ? karty(size) : "wszystkie karty";
 
   return (
     <div className="fc-page">
-      <PageHead className="fc-ph" title="Fiszki" count={karty((pro ? FLASHCARDS : freeCards()).length)}
+      <PageHead className="fc-ph" title="Fiszki" count={karty((pro ? FLASHCARDS : FREE).length)}
         lead="Pytanie z przodu, odpowiedź z tyłu. To, co już umiesz, wraca rzadziej."
         aside={<button type="button" className="fc-pick" aria-haspopup="dialog" onClick={() => setSheet(true)}
           aria-label={`Ustawienia powtórki: ${scopeName}, ${sizeName}`}>
