@@ -4,7 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { DZIAL_ICO, IcoCube } from "@/components/obszary/icons";
 import { useLive } from "@/components/obszary/live";
-import { ChipPreview, HardnessBars, IsoDecoder, MillParts, RpmDro, RunoutPreview, TrochoidPreview } from "@/components/obszary/previews";
+import { ChipPreview, HardnessBars, IsoDecoder, MillParts, RpmDro, RoutePreview, RunoutPreview, TrochoidPreview } from "@/components/obszary/previews";
 import { bento } from "@/lib/obszary";
 import { pl } from "@/lib/plural";
 import { HV } from "./tech-data";
@@ -29,6 +29,7 @@ function preview(icon: string, live: boolean, hero: boolean): ReactNode {
     case "mocowanie": return <RunoutPreview />;
     case "materialy": return <HardnessBars rows={HV_ROWS} max={12000} />;
     case "strategie": return <TrochoidPreview />;
+    case "technologia": return <RoutePreview />;
     default: return null;
   }
 }

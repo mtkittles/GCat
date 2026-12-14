@@ -151,7 +151,7 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 
 /* ---------- podglądy (previews.tsx) ---------- */
 .pv-code { font: 500 12px/1 var(--font-mono); }
-.pv-t-mut { fill: var(--muted); } .pv-t-ink2 { fill: var(--ink-2); }
+.pv-t-mut { fill: var(--muted); } .pv-t-ink2 { fill: var(--ink-2); } .pv-t-acc { fill: var(--accent-ink, var(--accent)); }
 .pv-t-g1 { fill: #22C55E; } .pv-t-g2 { fill: #38BDF8; }
 .pv-g0, .pv-g1, .pv-a, .pv-ink2, .pv-mut-s, .pv-ln-s, .pv-ink2-s, .pv-axis, .pv-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .pv-g0 { stroke: #F59E0B; stroke-width: 2; }

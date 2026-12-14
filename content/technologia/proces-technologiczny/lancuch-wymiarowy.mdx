@@ -1,0 +1,173 @@
+---
+title: Łańcuch wymiarowy i przeliczanie wymiarów
+slug: lancuch-wymiarowy
+dzial: proces-technologiczny
+typ: temat
+order: 40
+short: >-
+  Gdy obróbka mierzy wymiar od innej bazy niż rysunek, wymiar trzeba przeliczyć.
+  Artykuł pokazuje, jak ułożyć łańcuch wymiarowy, policzyć wymiar operacyjny
+  metodą max-min i kiedy wystarczy metoda statystyczna.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: prz-lancuchy
+    where: >-
+      łańcuch wymiarowy jako zamknięty łańcuch ogniw; ogniwo zamykające to
+      wymiar otrzymany w wyniku obróbki pozostałych, powinno być najmniej ważne;
+      o tym, które ogniwo zamyka łańcuch, decyduje kolejność obróbki; na
+      rysunkach łańcuchy są niezamknięte; znaki ogniw zwiększających i
+      zmniejszających
+    loc: slajdy „Podstawowe wiadomości o łańcuchach wymiarowych”
+  - id: meller-tolerancje
+    where: >-
+      metoda max-min: odchyłka górna i dolna wymiaru wynikowego; tolerancja
+      wymiaru wynikowego w łańcuchu liniowym równa sumie tolerancji wymiarów
+      składowych; wymiar jako zmienna losowa
+    loc: rozdz. 1 i 2.1–2.4, s. 16–21
+  - id: prz-ustalanie-zadania
+    where: >-
+      kroki przeliczania wymiaru z rysunku konstrukcyjnego (KT) na rysunek
+      operacyjny (OP): ogniwo zamykające, ogniwo szukane, równanie, osobno
+      wymiar nominalny i obie odchyłki
+    loc: slajdy „Rozwiązywanie zadań drugiego typu”
+  - id: zych-projektowanie-procesow
+    where: >-
+      instrukcja obróbki z rysunkiem przedmiotu po operacji; powierzchnie
+      obrabiane grubą linią
+    loc: s. 16
+  - id: scholz-tolerancje
+    where: >-
+      arytmetyczne składanie T = Σ|a_i|T_i; RSS T = √(Σ a_i² T_i²) i jego
+      założenia; przy równych tolerancjach T√n; przesunięcia wartości średniej
+    loc: rozdz. 3, 4.1, 5; s. 7–13, 20–43
+  - id: wiki-tolerance-analysis
+    where: >-
+      najgorszy przypadek gwarantuje 100% zgodnych zespołów; statystyczny
+      uwzględnia prawdopodobieństwo; najgorszy przypadek wymagany dla połączeń
+      krytycznych i części zamiennych
+    loc: rozdz. „Worst-case”, „Statistical variation”
+  - id: autodesk-tolerancje
+    where: >-
+      metoda najgorszego przypadku wymaga wąskich tolerancji składowych, co
+      podnosi koszt wykonania i kontroli
+    loc: Tolerance Stackup Analysis Fundamentals
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - tolerancje
+  - bazowanie
+---
+Rysunek konstrukcyjny podaje wymiary od baz konstruktora. Obrabiarka trzyma wymiary od bazy, na której leży przedmiot albo od której ustawiono punkt zerowy. Gdy te bazy się różnią, wymiar z rysunku powstaje pośrednio. Łańcuch wymiarowy pokazuje, jaki wymiar i jaką tolerancję wpisać do operacji, żeby rysunek był spełniony.
+
+## Teoria \{#teoria}
+
+**Łańcuch wymiarowy** to zamknięty ciąg powiązanych wymiarów, czyli ogniw, które określają wzajemne położenie powierzchni albo osi (PRz, Meller).
+
+<Diagram id="tech-lancuch-wymiarowy" />
+
+**Ogniwo zamykające.** To wymiar, który powstaje sam jako wynik wykonania pozostałych ogniw (PRz). Meller nazywa go wymiarem wynikowym. O tym, które ogniwo zamyka łańcuch, decyduje kolejność obróbki. Na rysunku konstrukcyjnym łańcuch jest niezamknięty, więc wymiaru zamykającego się nie podaje. Konstruktor pomija zwykle wymiar mniej ważny, bo ogniwo zamykające zbiera błędy wszystkich pozostałych (PRz).
+
+**Ogniwa składowe** dzielą się na dwa rodzaje:
+
+* **zwiększające** — gdy rośnie, rośnie też ogniwo zamykające; w równaniu mają znak plus,
+* **zmniejszające** — gdy rośnie, ogniwo zamykające maleje; w równaniu mają znak minus.
+
+Na rysunku wysokość A₁ zwiększa wymiar X, a wymiar A₂ od dołu go zmniejsza. Stąd X = A₁ − A₂.
+
+**Kiedy łańcuch staje się problemem.** Gdy obróbka korzysta z bazy zastępczej, wymiar z rysunku staje się ogniwem zamykającym. Obrabiarka trzyma inne wymiary, a wymiar z rysunku zbiera ich błędy. Opis baz w artykule [Bazy i ich dobór](/technologia/proces-technologiczny/bazy-obrobkowe).
+
+### Jak ułożyć łańcuch \{#jak-ulozyc-lancuch}
+
+1. Narysuj przedmiot po operacji i zaznacz bazę, od której obrabiarka trzyma wymiar.
+2. Wypisz wymiary, które obrabiarka trzyma bezpośrednio. To ogniwa składowe.
+3. Znajdź wymiar z rysunku, którego obrabiarka nie trzyma. To ogniwo zamykające.
+4. Przejdź po łańcuchu od jednej powierzchni ogniwa zamykającego do drugiej. Każde ogniwo przechodzone w tę samą stronę co X jest zwiększające, w przeciwną zmniejszające.
+5. Ułóż równanie i rozpisz je osobno dla wymiaru nominalnego i obu odchyłek (PRz).
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+**Metoda max-min.** Zakłada, że wszystkie ogniwa mogą jednocześnie przyjąć wartości skrajne (Meller). W literaturze angielskiej to metoda najgorszego przypadku, ang. worst case (Scholz).
+
+<Wzor f="X = \sum A_{zw} - \sum A_{zm} \\ ES_X = \sum es_{zw} - \sum ei_{zm} \\ EI_X = \sum ei_{zw} - \sum es_{zm} \\ T_X = \sum T_i" legend="X — ogniwo zamykające; A_{zw}, A_{zm} — wymiary nominalne ogniw zwiększających i zmniejszających; es, ei — odchyłka górna i dolna ogniwa składowego; ES_X, EI_X — odchyłki ogniwa zamykającego; T — tolerancja" caption="Wymiar nominalny; Odchyłka górna; Odchyłka dolna; Tolerancja ogniwa zamykającego" />
+
+Z ostatniego wzoru wynika główna zasada: tolerancja ogniwa zamykającego to suma tolerancji wszystkich ogniw składowych. Każde dodatkowe ogniwo zabiera część tolerancji z rysunku.
+
+### Przykład 1: stopień od bazy zastępczej \{#przyklad-1}
+
+Rysunek wymaga stopnia X = 20 ±0,10 mm od górnej powierzchni A. Wysokość przedmiotu po poprzedniej operacji to A₁ = 60 ±0,05 mm. Przedmiot leży na powierzchni C, więc obrabiarka trzyma wymiar A₂ od dołu. Wartości przyjęto do rachunku.
+
+Kroki według PRz: ogniwo zamykające jest znane (X), szukane jest ogniwo zmniejszające A₂. Równanie rozpisuje się osobno dla wymiaru nominalnego i obu odchyłek.
+
+<Wzor f="20 = 60 - A_2 \Rightarrow A_2 = 40 \\ +0,10 = +0,05 - ei_{A_2} \Rightarrow ei_{A_2} = -0,05 \\ -0,10 = -0,05 - es_{A_2} \Rightarrow es_{A_2} = +0,05" caption="Wymiar nominalny; Odchyłka górna ogniwa zamykającego; Odchyłka dolna ogniwa zamykającego" kind="obliczenie" />
+
+Wymiar operacyjny to A₂ = 40 ±0,05 mm. Sprawdzenie: 0,10 + 0,10 = 0,20 mm, czyli tyle, ile tolerancja X.
+
+<Diagram id="tech-pasma-tolerancji" />
+
+Rysunek dawał na stopień 0,20 mm, a obrabiarka dostaje tylko 0,10 mm. Połowę tolerancji zabrała wysokość A₁.
+
+**Gdy tolerancji nie wystarcza.** Przy A₁ = 60 ±0,10 mm tolerancja A₂ wyszłaby zero. Takiego wymiaru nie da się wykonać. Wyjścia są trzy:
+
+1. Zawęzić tolerancję A₁ w poprzedniej operacji.
+2. Obrobić powierzchnię A i stopień w jednym ustawieniu, czyli użyć bazy sprzężonej.
+3. Ustawić punkt zerowy na powierzchni A każdej sztuki, żeby wymiar mierzyć od bazy właściwej.
+
+### Przykład 2: wałek z trzema stopniami \{#przyklad-2}
+
+<Diagram id="tech-lancuch-walka" />
+
+Tokarka trzyma długość całkowitą A₁ = 100 oraz długości obu skrajnych stopni: A₂ = 30 i A₃ = 40. Wszystkie mają tolerancję ±0,05 mm. Długość środkowego stopnia X wychodzi z różnicy. Wartości przyjęto do rachunku.
+
+<Wzor f="X = 100 - 30 - 40 = 30 \\ ES_X = 0,05 + 0,05 + 0,05 = +0,15 \\ EI_X = -0,05 - 0,05 - 0,05 = -0,15" caption="Wymiar nominalny; Odchyłka górna; Odchyłka dolna" kind="obliczenie" />
+
+Przy ogniwach zmniejszających odejmuje się odchyłkę przeciwną: −(−0,05) daje +0,05 w odchyłce górnej. Środkowy stopień wychodzi 30 ±0,15 mm. Trzy ogniwa po 0,10 mm dały tolerancję 0,30 mm. Jeśli rysunek wymaga dla X ±0,10 mm, trzeba zawęzić ogniwa albo zmienić wymiarowanie operacyjne, np. trzymać X bezpośrednio od czoła stopnia.
+
+## Metoda statystyczna \{#metoda-statystyczna}
+
+Max-min zakłada, że wszystkie ogniwa trafią naraz w wartości skrajne. Przy wielu ogniwach to mało prawdopodobne. Metoda statystyczna, ang. RSS (root sum square), sumuje kwadraty tolerancji (Scholz).
+
+<Wzor f="T_X = \sqrt{\sum T_i^2}" legend="T_X — tolerancja ogniwa zamykającego [mm]; T_i — tolerancje ogniw składowych [mm]" caption="Składanie statystyczne (RSS)" />
+
+Scholz podaje warunki, przy których ten wzór działa:
+
+* wymiary zmieniają się losowo, a proces jest stabilny,
+* ogniwa są od siebie niezależne,
+* rozkład każdego wymiaru jest normalny,
+* wartość średnia leży w środku tolerancji,
+* tolerancja to ±3σ, czyli około 99,73% sztuk mieści się w polu.
+
+Dla przykładu 2 wynik jest wyraźnie węższy niż z max-min:
+
+<Wzor f="T_X = \sqrt{3 \cdot 0,10^2} = 0,10 \cdot \sqrt{3} \approx 0,17" caption="Wałek z trzema ogniwami, RSS, w mm" kind="obliczenie" />
+
+Przy równych tolerancjach RSS daje T√n zamiast n·T (Scholz). Dla trzech ogniw to około 0,17 mm zamiast 0,30 mm.
+
+**Którą metodę wybrać.** Max-min gwarantuje, że każda sztuka z tolerancją ogniw spełni wymiar zamykający (Wikipedia). Bywa wymagana dla połączeń krytycznych i części zamiennych. Jej wadą są wąskie tolerancje ogniw, a więc droższe wykonanie i kontrola (Autodesk). RSS pozwala na szersze tolerancje, ale przyjmuje ryzyko kilku sztuk poza polem. Scholz pokazuje też, że przesunięcie wartości średniej, np. od zużycia narzędzia, psuje wynik RSS.
+
+## Rysunek operacyjny \{#rysunek-operacyjny}
+
+Przeliczony wymiar trafia do dokumentacji operacji. Zych opisuje rysunek w instrukcji obróbki: przedmiot po danej operacji, a powierzchnie obrabiane grubą linią.
+
+<Diagram id="tech-rysunek-operacyjny" />
+
+PRz nazywa te dwa rysunki konstrukcyjnym (KT) i operacyjnym (OP). Operator mierzy wymiar z rysunku operacyjnego, czyli A₂ = 40 ±0,05 mm. Nie musi znać łańcucha, żeby sztuka spełniła rysunek konstrukcyjny.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Najpierw znaleźć ogniwo zamykające.** To wymiar, którego obrabiarka nie trzyma bezpośrednio. Pomyłka w wyborze odwraca cały rachunek.
+* **Znaki odchyłek.** Przy ogniwie zmniejszającym odchyłka górna wpływa na dolną odchyłkę wyniku i odwrotnie. Częsty błąd to przepisanie odchyłek bez zamiany.
+* **Metoda max-min jest ostrożna.** Zakłada, że wszystkie ogniwa trafią naraz w wartości skrajne. W długich łańcuchach daje więc wąskie tolerancje ogniw składowych.
+* **RSS bez spełnionych założeń.** Mała seria, przesunięta wartość średnia albo ogniwa zależne od siebie łamią warunki metody statystycznej. Wtedy wynik RSS jest zbyt optymistyczny (Scholz).
+* **Wymiar operacyjny na rysunku operacyjnym.** Przeliczony wymiar wpisuje się do dokumentacji operacji. Operator ma mierzyć A₂, a nie X.

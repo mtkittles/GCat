@@ -12,6 +12,8 @@ import { drganiaFigs } from "./figs-drgania";
 import { plytkiFigs } from "./figs-plytki";
 import { oprawkiFigs } from "./figs-oprawki";
 import { obliczeniaFigs } from "./figs-obliczenia";
+import { procesTechFigs } from "./figs-proces-tech";
+import { procesTechFigs2 } from "./figs-proces-tech2";
 import { procesFigs } from "./figs-proces";
 
 /*
@@ -119,4 +121,6 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...oprawkiFigs,
   ...obliczeniaFigs,
   ...procesFigs,
+  ...procesTechFigs,
+  ...procesTechFigs2,
 };

@@ -57,3 +57,12 @@
     frezowanie trochoidalne, kolejność operacji, karta technologiczna.
   icon: strategie
   order: 70
+- slug: proces-technologiczny
+  title: Proces technologiczny
+  short: Jak zaplanować obróbkę części od półfabrykatu do gotowego wyrobu.
+  zakres: >-
+    Struktura procesu (operacja, ustawienie, zabieg, przejście), bazy i ich
+    dobór, przeliczanie wymiarów w łańcuchu wymiarowym, półfabrykat i naddatki,
+    dokładność osiągalna w obróbce, dokumentacja technologiczna.
+  icon: technologia
+  order: 80

@@ -1,0 +1,155 @@
+---
+title: Struktura procesu technologicznego
+slug: struktura-procesu
+dzial: proces-technologiczny
+typ: temat
+order: 10
+short: >-
+  Proces technologiczny dzieli się na operacje, ustawienia, pozycje, zabiegi i
+  przejścia. Artykuł pokazuje na przykładzie wałka, co znaczy każdy poziom, jak
+  go rozpoznać i jak odpowiada programowi CNC.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: zych-projektowanie-procesow
+    where: >-
+      proces produkcyjny i technologiczny, operacja, zamocowanie (ustawienie),
+      zabieg, przejścia przy dużym naddatku; rodzaje produkcji i zakres
+      dokumentacji; numeracja operacji co 5 lub 10
+    loc: s. 6–8, 16–17
+  - id: prz-proces-pojecia
+    where: >-
+      ustawienie przy jednym zamocowaniu, pozycja na stole obrotowym lub w
+      przyrządzie podziałowym, zabieg bez zmiany parametrów obróbki, zabieg
+      prosty i złożony, przejście jako zdjęcie jednej warstwy, czynności robocze
+      i ruchy elementarne
+    loc: slajdy „Proces technologiczny — pojęcia podstawowe”
+  - id: pwr-zarzadzanie-produkcja
+    where: >-
+      operacja — jedno stanowisko, jeden operator albo zespół, jeden produkt
+      albo grupa, bez przerw na inne prace; procesy podstawowe, pomocnicze i
+      obsługi
+    loc: slajdy „Operacje i zadania”
+  - id: agh-lab-parametry
+    where: >-
+      lista zabiegów toczenia detalu do rozpisania na operacje; ap jako grubość
+      warstwy w jednym przejściu
+    loc: zadanie 2
+powiazane:
+  kody:
+    - g54-g59
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - mocowanie
+---
+Zanim powstanie program, technolog rozpisuje, jak część przejdzie od półfabrykatu do gotowego wyrobu. Ten plan ma stałą budowę: proces dzieli się na operacje, a operacja na coraz mniejsze części. Wspólne nazwy pozwalają czytać kartę technologiczną i rozmawiać o planie bez nieporozumień. Artykuł prowadzi przez wszystkie poziomy na przykładzie wałka ze stopniem i rowkiem wpustowym.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-struktura-procesu" />
+
+**Proces produkcyjny i technologiczny.** Zych opisuje proces produkcyjny jako wszystkie czynności, które zmieniają surowiec w gotowy wyrób. Należą do niego też transport, magazyn i kontrola. Proces technologiczny to ta część, w której zmienia się kształt, wymiary albo własności przedmiotu. Materiały PWr dzielą procesy na podstawowe, pomocnicze i obsługi.
+
+### Operacja \{#operacja}
+
+To część procesu wykonywana na jednym stanowisku, przez jednego pracownika albo zespół, bez przerwy na inną pracę (Zych, PWr). Operacja może obejmować jeden przedmiot albo kilka naraz.
+
+Trzy pytania pomagają rozpoznać granicę operacji:
+
+1. Czy przedmiot zmienia stanowisko? Wtedy zaczyna się nowa operacja.
+2. Czy na tym samym stanowisku przerwano pracę i zajęto się czymś innym? Też nowa operacja.
+3. Czy przedmiot tylko przełożono w uchwycie tej samej maszyny? To nadal ta sama operacja, ale nowe ustawienie.
+
+Na karcie technologicznej operacje numeruje się często co 5 albo co 10 (Zych). Dzięki temu da się później wstawić nową operację bez przenumerowania pozostałych.
+
+### Ustawienie i pozycja \{#ustawienie-i-pozycja}
+
+**Ustawienie (zamocowanie)** to część operacji wykonana przy jednym zamocowaniu przedmiotu (PRz, Zych). Zych podaje przykład wałka: jedna strona w uchwycie, potem przełożenie i druga strona.
+
+<Diagram id="tech-przebieg-walka" />
+
+Na rysunku operacja 20 ma dwa ustawienia. W ustawieniu 1 uchwyt trzyma surowy koniec B, a nóż toczy stronę A. W ustawieniu 2 uchwyt trzyma już obrobioną stronę A, a nóż toczy stronę B.
+
+**Pozycja** to każde położenie przedmiotu względem narzędzia przy tym samym zamocowaniu (PRz). Zmienia ją stół obrotowy albo przyrząd podziałowy, bez zdejmowania przedmiotu.
+
+<Diagram id="tech-pozycje-stolu" />
+
+### Zabieg \{#zabieg}
+
+Zabieg to część operacji, w której obrabia się jedną powierzchnię albo ich zespół, bez zmiany narzędzia i parametrów skrawania (Zych, PRz). Zmiana narzędzia, powierzchni albo parametrów zaczyna nowy zabieg.
+
+PRz rozróżnia dwa rodzaje:
+
+* **zabieg prosty** — pracuje jedno narzędzie,
+* **zabieg złożony** — kilka narzędzi pracuje naraz, np. zespół frezów na jednym trzpieniu.
+
+### Przejście, czynność i ruch elementarny \{#przejscie}
+
+Gdy naddatek jest duży, zabieg dzieli się na przejścia. Każde przejście zdejmuje jedną warstwę materiału (PRz). W szczególnym przypadku cały zabieg to jedno przejście. Grubość tej warstwy to głębokość skrawania \[\[ap — głębokość skrawania|ap]] (AGH).
+
+<Diagram id="tech-zabieg-przejscia" />
+
+Toczenie zgrubne i wykańczające tej samej średnicy to dwa zabiegi, bo zmieniają się posuw i głębokość skrawania. Toczenie zgrubne w dwóch warstwach to jeden zabieg z dwoma przejściami.
+
+PRz dzieli zabieg jeszcze drobniej: na czynności robocze i ruchy elementarne. Czynność to odrębne działanie o jednym celu, np. dosunięcie narzędzia. Tak drobny podział przydaje się przy normowaniu czasu.
+
+<Table caption="Poziomy struktury procesu na przykładzie wałka z rysunków">
+  | Poziom     | Co go wyznacza                               | Przykład                         |
+  | ---------- | -------------------------------------------- | -------------------------------- |
+  | operacja   | stanowisko i ciągłość pracy                  | 20 — toczenie na tokarce CNC     |
+  | ustawienie | jedno zamocowanie                            | strona A w uchwycie              |
+  | pozycja    | obrót stołu albo przyrządu bez przemocowania | cztery otwory na stole obrotowym |
+  | zabieg     | narzędzie, powierzchnia i parametry          | toczenie zgrubne ⌀40             |
+  | przejście  | jedna warstwa materiału                      | dwa przejścia toczenia ⌀40       |
+</Table>
+
+## Przykład: rozpisanie wałka \{#przyklad}
+
+Laboratorium AGH zaczyna planowanie od listy zabiegów z rysunku, a dopiero potem grupuje je w operacje. Ten sam tok dla wałka z rysunków wygląda tak. Podział przyjęto do przykładu.
+
+1. **Lista powierzchni z rysunku:** czoła, ⌀40 po stronie A, ⌀36 po stronie B, fazy, rowek wpustowy.
+2. **Przydział do maszyn:** cięcie na pile, powierzchnie obrotowe na tokarce, rowek na frezarce. Każda maszyna to osobna operacja.
+3. **Podział na ustawienia:** na tokarce każda strona wymaga innego zamocowania, więc są dwa ustawienia.
+4. **Kolejność zabiegów w ustawieniu:** planowanie czoła, toczenie zgrubne, toczenie wykańczające, fazowanie.
+5. **Przejścia:** wynikają z naddatku i głębokości skrawania, którą dopuszcza narzędzie.
+
+<Table caption="Rozpisanie wałka — treść przyjęta do przykładu">
+  | Nr | Operacja              | Ustawienie   | Zabiegi                                                                                    |
+  | -- | --------------------- | ------------ | ------------------------------------------------------------------------------------------ |
+  | 10 | cięcie pręta ⌀45      | 1            | cięcie na długość z naddatkiem na czoła                                                    |
+  | 20 | toczenie, tokarka CNC | 1 — strona A | planowanie czoła, toczenie zgrubne ⌀40 (2 przejścia), toczenie wykańczające ⌀40, fazowanie |
+  | 20 | toczenie, tokarka CNC | 2 — strona B | planowanie czoła na długość, toczenie ⌀36, fazowanie                                       |
+  | 30 | frezowanie rowka      | 1            | frezowanie rowka wpustowego                                                                |
+  | 40 | kontrola              | —            | wymiary według rysunku                                                                     |
+</Table>
+
+**Rodzaj produkcji zmienia plan.** Zych zestawia produkcję jednostkową i seryjną. Przy pojedynczych sztukach używa się obrabiarek uniwersalnych bez uchwytów specjalnych, a często wystarcza karta technologiczna. W serii opłaca się oprzyrządowanie specjalne, bo skraca czas jednej sztuki.
+
+## W G-kodzie \{#w-g-kodzie}
+
+Nazwy z karty da się odnaleźć w programie, choć sterowanie ich nie zna. Odpowiedniki poniżej to sposób czytania programu, a nie zapis z normy.
+
+* **Operacja na obrabiarce CNC** to zwykle jeden program albo kilka programów na tej samej maszynie.
+* **Ustawienie** odpowiada jednemu zamocowaniu i zwykle jednemu przesunięciu punktu zerowego, np. G54 dla strony A i G55 dla strony B. Opis w karcie [G54–G59](/kody/g54-g59).
+* **Pozycja** na frezarce z osią obrotową to obrót osi A albo B bez zdejmowania przedmiotu.
+* **Zabieg** to zwykle odcinek programu od wywołania narzędzia do następnej wymiany.
+* **Przejście** to jeden przebieg narzędzia na danej głębokości. Cykle obróbki zgrubnej liczą przejścia same z głębokości skrawania.
+
+Przykład programu jednej operacji z czterema zabiegami jest w artykule [Kolejność operacji i karta technologiczna](/technologia/strategie/kolejnosc-operacji).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Przełożenie przedmiotu to nowe ustawienie.** Każde ponowne zamocowanie wprowadza błąd ustalenia. Powierzchnie, których wzajemne położenie jest ważne, obrabia się w miarę możliwości w jednym ustawieniu. Opis w artykule [Ustalanie przedmiotu i błąd ustalenia](/technologia/proces-technologiczny/ustalanie-przedmiotu).
+* **Zmiana parametrów to nowy zabieg.** Toczenie tej samej średnicy zgrubnie i na gotowo to dwa zabiegi, bo zmieniają się posuw i głębokość skrawania.
+* **Pozycja to nie ustawienie.** Obrót stołu zachowuje zamocowanie, więc nie dokłada nowego błędu ustalenia. Dochodzi tylko dokładność podziału stołu. Zdjęcie i obrócenie przedmiotu ręcznie dokłada pełny błąd ustalenia.
+* **Numeracja operacji.** Operacje numerowane co 10 zostawiają miejsce na dodatkową operację, np. usuwanie zadziorów między 20 a 30.
