@@ -1,0 +1,177 @@
+---
+title: Naddatki na obróbkę
+slug: naddatki-na-obrobke
+dzial: proces-technologiczny
+typ: temat
+order: 60
+short: >-
+  Naddatek to warstwa materiału zdejmowana w obróbce. Artykuł pokazuje, z czego
+  się składa, jak policzyć naddatek minimalny i maksymalny, ile stopni obróbki
+  potrzeba i jak z naddatków wyznaczyć średnicę pręta.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 3
+normy:
+  - ISO 8062
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: prz-naddatki
+    where: >-
+      naddatek całkowity i operacyjny; składniki Rz, W, S, ε i tolerancja
+      poprzedniej operacji; wzór analityczny na naddatek dwustronny; przykład
+      liczbowy wałka trzech operacji (2690, 773, 297 µm); porównanie z metodą
+      tablicową
+    loc: slajdy „Naddatki na obróbkę”
+  - id: gil-polfabrykat-naddatki
+    where: >-
+      naddatek minimalny, obliczeniowy i maksymalny; stopnie obróbki zgrubna,
+      kształtująca, wykańczająca z klasami IT i Ra; wskaźnik Ko i liczba stopni;
+      metoda Kowana; przykład wałka ⌀22 z pręta ⌀25
+    loc: s. 11–24, tab. 12–15, przykład 1
+  - id: bogdan-chudy-naddatki
+    where: >-
+      naddatek całkowity jako suma operacyjnych; wymiar półfabrykatu LPF = L +
+      2qc, DPF = d + qc; przykład za Tymowskim 2,25 + 0,72 = 2,97 mm
+    loc: wykład „Naddatki na obróbkę”
+  - id: bogdan-chudy-kolejnosc
+    where: >-
+      kolejność wyznaczania naddatków; w produkcji jednostkowej i małoseryjnej
+      naddatek całkowity z norm, w wielkoseryjnej i masowej metodą analityczną;
+      wskaźnik Ko i progi 10 i 50
+    loc: materiał do ćwiczeń „Kolejność postępowania przy ustalaniu naddatków”
+  - id: zpe-odlewy-naddatki
+    where: >-
+      naddatek RMA według ISO 8062; stopnie RMA zależne od metody odlewania;
+      większy naddatek na górnych powierzchniach
+    loc: rozdz. „Niezbędne dane do opracowania dokumentacji”, tab. 5–6
+powiazane:
+  kody:
+    - g71-g70
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - tolerancje
+  - zgrubna
+  - wykanczanie
+---
+Półfabrykat jest większy od gotowej części. Różnicę zdejmuje się w kolejnych operacjach i to jest naddatek. Za mały naddatek zostawia na części ślady odlewu, zgorzeliny albo poprzedniej obróbki. Za duży wydłuża skrawanie i zużywa narzędzia. Artykuł pokazuje, jak dobrać go świadomie.
+
+## Teoria \{#teoria}
+
+### Naddatek całkowity i operacyjny \{#rodzaje}
+
+<Diagram id="tech-naddatek-calkowity" />
+
+PRz i Bogdan-Chudy rozróżniają dwa pojęcia:
+
+* **Naddatek operacyjny** zdejmuje się w jednej operacji albo zabiegu.
+* **Naddatek całkowity** qc to suma naddatków operacyjnych na drodze od półfabrykatu do gotowej powierzchni.
+
+Na powierzchniach obrotowych podaje się zwykle naddatek na średnicę, czyli dwustronny. Z naddatku całkowitego wynika wymiar półfabrykatu (Bogdan-Chudy):
+
+<Wzor f="D_{PF} = d + q_c \\ L_{PF} = L + 2q_c" legend="D_{PF}, L_{PF} — średnica i długość półfabrykatu [mm]; d, L — wymiary gotowej części [mm]; q_c — naddatek całkowity, na średnicę albo na jedną czołówkę [mm]" caption="Średnica półfabrykatu; Długość półfabrykatu" />
+
+### Z czego składa się naddatek \{#skladniki}
+
+<Diagram id="tech-skladniki-naddatku" />
+
+Naddatek operacyjny musi usunąć wszystko, co zostawiła poprzednia operacja, i jeszcze pokryć błąd ustawienia w bieżącej. PRz wymienia składniki:
+
+* **\[\[Rz — chropowatość|Rz]]:** wysokość nierówności po poprzedniej operacji.
+* **W:** głębokość warstwy wadliwej, np. zgorzeliny, warstwy odwęglonej, warstwy zgniecionej.
+* **S:** odchyłki przestrzenne, czyli kształtu i położenia, np. krzywizna pręta, mimośród odkuwki.
+* **ε:** błąd ustawienia przedmiotu w bieżącej operacji, czyli ustalenia i zamocowania.
+* **T:** tolerancja wymiaru z poprzedniej operacji.
+
+S i ε są wektorami o przypadkowym kierunku, dlatego składa się je geometrycznie (PRz):
+
+<Wzor f="2Z = T + 2(R_z + W) + 2\sqrt{S^2 + \varepsilon^2}" legend="2Z — naddatek operacyjny na średnicę [µm]; T — tolerancja poprzedniej operacji; R_z — nierówności; W — warstwa wadliwa; S — odchyłki przestrzenne; ε — błąd ustawienia; wszystko w µm" caption="Naddatek operacyjny dwustronny, metoda analityczna (PRz)" />
+
+### Naddatek minimalny, obliczeniowy i maksymalny \{#min-max}
+
+<Diagram id="tech-naddatek-min-max" />
+
+Wymiar po każdej operacji ma tolerancję, więc rzeczywisty naddatek się zmienia. Gil definiuje trzy wartości dla powierzchni zewnętrznej:
+
+<Wzor f="q_{min} = N_p - N_b - T_p \\ q_{obl} = N_p - N_b \\ q_{max} = N_p - N_b + T_b" legend="N_p — wymiar nominalny po poprzedniej operacji; N_b — wymiar nominalny po bieżącej; T_p, T_b — tolerancje operacji poprzedniej i bieżącej; wszystko w mm" caption="Naddatek minimalny; Naddatek obliczeniowy; Naddatek maksymalny" />
+
+Naddatek minimalny musi wystarczyć na pełne usunięcie warstw ze schematu powyżej. Maksymalny decyduje o obciążeniu narzędzia i o tym, czy jedno przejście wystarczy.
+
+## Ile stopni obróbki \{#stopnie}
+
+<Diagram id="tech-wskaznik-ko" />
+
+Bogdan-Chudy i Gil wiążą liczbę stopni obróbki z tym, ile razy trzeba zawęzić tolerancję. Wskaźnik Ko to stosunek tolerancji półfabrykatu do tolerancji gotowej części:
+
+<Wzor f="K_o = \frac{T_{pf}}{T_p}" legend="T_{pf} — tolerancja wymiaru półfabrykatu [mm]; T_p — tolerancja wymiaru na rysunku części [mm]" caption="Wskaźnik dokładności Ko (Gil)" />
+
+<Table caption="Liczba stopni obróbki według Ko (Bogdan-Chudy, materiał do ćwiczeń)">
+  | Ko       | Stopnie obróbki                           |
+  | -------- | ----------------------------------------- |
+  | do 10    | jeden, np. tylko zgrubna                  |
+  | 10–50    | dwa: zgrubna i kształtująca               |
+  | ponad 50 | trzy: zgrubna, kształtująca, wykańczająca |
+</Table>
+
+Gil zaleca wykonywać każdy stopień w osobnej operacji. Wtedy naddatek całkowity dzieli się na operacyjne, a każdy z nich liczy się osobno, od zgrubnej do wykańczającej (PRz).
+
+## Metoda tablicowa czy analityczna \{#metody}
+
+Bogdan-Chudy wskazuje, kiedy stosować którą metodę:
+
+* **Produkcja jednostkowa i małoseryjna:** dla odlewów i odkuwek naddatek całkowity przyjmuje się z norm. Obliczanie każdego składnika nie zwraca się przy kilku sztukach.
+* **Produkcja wielkoseryjna i masowa:** naddatki liczy się metodą analityczną. Oszczędność materiału mnoży się przez liczbę sztuk.
+
+Gil opisuje metodę analityczno-obliczeniową Kowana. Jej zaletą jest to, że naddatek wynika z rzeczywistych warstw do usunięcia, a nie z zapasu w tablicy. Wadą jest potrzeba danych o każdej operacji: chropowatości, warstwie wadliwej i błędzie ustawienia. Gil podaje te dane w tablicach. Dla prętów walcowanych Rz = 150 µm i W = 150 µm, a po toczeniu zgrubnym 20 i 50 µm.
+
+### Kolejność obliczeń \{#kolejnosc}
+
+Bogdan-Chudy i PRz liczą naddatki od końca, czyli od gotowej powierzchni do półfabrykatu:
+
+1. Z rysunku odczytaj wymiar i tolerancję gotowej powierzchni.
+2. Policz wskaźnik Ko i ustal liczbę stopni obróbki.
+3. Przypisz każdemu stopniowi klasę IT i chropowatość.
+4. Dla każdej operacji policz naddatek z danych operacji poprzedniej.
+5. Dodawaj naddatki do wymiaru, cofając się aż do półfabrykatu.
+6. Zaokrąglij wymiar półfabrykatu do najbliższego większego wymiaru handlowego.
+
+Dla płaszczyzny liczy się naddatek jednostronny. Składniki są te same co dla wałka, ale bez podwajania (Gil).
+
+## Przykład obliczeniowy \{#przyklad}
+
+PRz liczy naddatki dla wałka ⌀50 z pręta walcowanego. Wskaźnik Ko wynosi około 133, więc potrzebne są trzy operacje toczenia. Dane w µm przyjęte do rachunku z materiału PRz:
+
+<Table caption="Składniki naddatku dla trzech operacji (PRz), µm">
+  | Operacja     | T    | Rz  | W   | S   | ε   | 2Z   |
+  | ------------ | ---- | --- | --- | --- | --- | ---- |
+  | zgrubna      | 1000 | 150 | 150 | 400 | 370 | 2690 |
+  | kształtująca | 398  | 42  | 50  | 52  | 80  | 773  |
+  | wykańczająca | 126  | 20  | 25  | 6,5 | 40  | 297  |
+</Table>
+
+Dla operacji zgrubnej podstawienie do wzoru daje:
+
+<Wzor f="2Z = 1000 + 2 \cdot 300 + 2\sqrt{400^2 + 370^2} \\ 2Z \approx 1000 + 600 + 1090 = 2690" caption="Podstawienie, µm; Wynik, µm" kind="obliczenie" />
+
+Suma trzech naddatków operacyjnych to 2690 + 773 + 297 = 3760 µm, czyli około 3,76 mm na średnicę. PRz porównuje to z metodą tablicową, która daje 3,0 + 1,3 + 0,4 = 4,7 mm i pręt ⌀55. Tablice są prostsze, ale zawierają zapas. Metoda analityczna oszczędza materiał, tylko wymaga danych o poprzedniej operacji.
+
+**Wybór pręta.** Gil dla wałka ⌀22 mm przyjmuje Ko = 60, czyli trzy stopnie obróbki. Naddatki z tablic: 1,9 + 0,6 + 0,25 = 2,75 mm na średnicę. Średnica obliczeniowa to 24,75 mm, więc zamawia się pręt ⌀25 mm. Bogdan-Chudy, licząc za Tymowskim, dostaje 2,25 + 0,72 = 2,97 mm i ten sam pręt.
+
+## Naddatki na odlewach \{#odlewy}
+
+Dla odlewów naddatek określa norma ISO 8062 jako RMA. Stopień RMA zależy od materiału i metody odlewania. Opis i przykład są w artykule [Dobór półfabrykatu](/technologia/proces-technologiczny/polfabrykat). ZPE zaleca też większy naddatek na górnych powierzchniach odlewu, bo zbierają się tam wtrącenia.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Naddatek minimalny pod zgorzelinę.** Przy odkuwkach i odlewach pierwsze przejście musi zejść pod warstwę wadliwą. Płytka, która skrawa w zgorzelinie, zużywa się szybciej.
+* **Głębokość ostatniego przejścia.** Za mały naddatek na wykańczanie zostawia ślady poprzedniej operacji. Za duży nie pozwala osiągnąć wymaganej chropowatości. Zależności dla toczenia są w artykule [Dobór parametrów toczenia](/technologia/obliczenia/dobor-parametrow-toczenia).
+* **Błąd ustawienia rośnie przy przemocowaniu.** Każde nowe ustalenie dokłada ε. Obróbka na jednym zamocowaniu zmniejsza naddatek.
+* **Zaokrąglenie pręta.** Wybór większego pręta handlowego zwiększa tylko naddatek na zgrubną. Naddatki na dalsze stopnie zostają takie, jak policzono.
+* **Tablice zależą od źródła.** Wartości tablicowe różnią się między podręcznikami. Przy dużej serii opłaca się metoda analityczna.
+* **W programie CNC.** Naddatek na wykańczanie ustawia się w cyklach zgrubnych, np. parametrami U i W w cyklu G71 na tokarce Fanuc (karta w powiązanych). Wartość wynika z planu naddatków, nie z przyzwyczajenia.

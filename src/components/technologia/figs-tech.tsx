@@ -14,6 +14,7 @@ import { oprawkiFigs } from "./figs-oprawki";
 import { obliczeniaFigs } from "./figs-obliczenia";
 import { procesTechFigs } from "./figs-proces-tech";
 import { procesTechFigs2 } from "./figs-proces-tech2";
+import { procesTechFigs3 } from "./figs-proces-tech3";
 import { procesFigs } from "./figs-proces";
 
 /*
@@ -123,4 +124,5 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...procesFigs,
   ...procesTechFigs,
   ...procesTechFigs2,
+  ...procesTechFigs3,
 };

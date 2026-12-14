@@ -1,0 +1,179 @@
+---
+title: Tolerancje i pasowania ISO 286
+slug: tolerancje-iso-286
+dzial: proces-technologiczny
+typ: temat
+order: 70
+short: >-
+  Zapis ⌀40 H7 mówi, w jakim polu ma się zmieścić wymiar. Artykuł wyjaśnia klasy
+  IT, położenie pola tolerancji, rodzaje pasowań i pokazuje, jak z tablic ISO
+  286 odczytać wymiary granicznie i luz.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy:
+  - ISO 286-1
+  - ISO 286-2
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: engineersedge-it
+    where: >-
+      jednostka tolerancji i = 0,45∛D + 0,001D; D jako średnia geometryczna
+      granic przedziału; mnożniki klas IT5–IT14; obecna norma podaje tablice,
+      nie wzory
+    loc: cała strona
+  - id: wiki-it-grade
+    where: >-
+      klasy IT w ISO 286; dziesięciokrotny wzrost co pięć klas; tablica dla
+      30–50 mm; proces ma przypisany zakres klas
+    loc: rozdz. „Formula”, tablica
+  - id: xometry-pasowania
+    where: >-
+      litera jako położenie pola, liczba jako klasa; H i h z odchyłką podstawową
+      zero; zasada stałego otworu; przykłady pasowań luźnych, mieszanych i
+      ciasnych; 40 H7 = 40,000–40,025
+    loc: rozdz. o oznaczeniach i rodzajach pasowań
+  - id: roymech-iso-tolerancje
+    where: >-
+      przykład ⌀40 H7/g6: odchyłki otworu i wałka, wymiary graniczne, zakres luzu
+    loc: cała strona
+  - id: simplybearings-iso
+    where: "odchyłki wałków dla 30–40 mm: g6 −9/−25 µm, h6 0/−16 µm"
+    loc: tablica wałków
+  - id: bogdan-chudy-pasowania
+    where: >-
+      pasowanie jako relacja wymiarów otworu i wałka przed połączeniem; układ
+      pasowań; zasada stałego otworu z otworem podstawowym EI = 0
+    loc: materiał do zajęć według PN-EN 20286-1
+  - id: wiki-engineering-fit
+    where: >-
+      H7/g6 jako pasowanie suwliwe: mały luz, swobodny obrót i przesuw;
+      przykłady zastosowań
+    loc: rozdz. „Sliding fit”
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - tolerancje
+  - proces
+---
+Żadnej części nie da się wykonać dokładnie na wymiar nominalny. Rysunek podaje więc granice, w których wymiar ma się zmieścić. System ISO 286 zapisuje je krótko, np. ⌀40 H7. Technolog z tego zapisu odczytuje, jaką obróbką trzeba zakończyć powierzchnię i czym ją zmierzyć.
+
+## Teoria \{#teoria}
+
+### Pojęcia podstawowe \{#pojecia}
+
+<Diagram id="tech-pole-tolerancji" />
+
+* **Wymiar nominalny:** wartość na rysunku, np. 40 mm. Od niego odkłada się odchyłki. Na schemacie to linia zerowa.
+* **Odchyłka górna i dolna:** dla otworu ES i EI, dla wałka es i ei. Wielkie litery oznaczają otwór, małe wałek.
+* **Tolerancja:** różnica między wymiarem górnym a dolnym, czyli szerokość pola.
+* **Pole tolerancji:** obszar między odchyłkami. Ma szerokość i położenie względem linii zerowej.
+
+Zapis ISO 286 łączy obie informacje. Liczba to klasa tolerancji IT, czyli szerokość pola. Litera to odchyłka podstawowa, czyli położenie pola (Xometry). W zapisie H7 litera H mówi, że dolna odchyłka otworu wynosi zero. Cyfra 7 podaje szerokość pola według klasy IT7.
+
+### Odchyłka podstawowa \{#odchylka-podstawowa}
+
+Litera wskazuje odchyłkę podstawową, czyli tę granicę pola, która leży bliżej linii zerowej (Xometry). Kolejność liter jest stała:
+
+* **Wałki a…g:** pole leży poniżej linii zerowej, wałek jest mniejszy od wymiaru nominalnego.
+* **Wałek h:** górna odchyłka równa zero, pole leży tuż pod linią zerową.
+* **Wałki j i js:** pole przecina linię zerową.
+* **Wałki od k wzwyż:** pole przesuwa się nad linię zerową, wałek jest większy od nominalnego.
+* **Otwory A…Z:** układ odwrócony, otwór H ma dolną odchyłkę równą zero.
+
+Położenie pola nie zależy od klasy IT. Wałek g6 i g7 ma tę samą odchyłkę górną, różni się tylko szerokość pola w dół.
+
+### Klasy tolerancji IT \{#klasy-it}
+
+<Diagram id="tech-klasy-it" />
+
+Szerokość pola zależy od klasy i od wymiaru. Większą część trudniej wykonać z tą samą dokładnością bezwzględną. Dlatego ISO 286 dzieli wymiary na przedziały, np. 30–50 mm. W każdym przedziale tolerancja jest wielokrotnością jednostki tolerancji i (Engineers Edge):
+
+<Wzor f="i = 0,45\sqrt[3]{D} + 0,001D" legend="i — jednostka tolerancji [µm]; D — średnia geometryczna granic przedziału wymiarów [mm]" caption="Jednostka tolerancji dla wymiarów do 500 mm" />
+
+<Table caption="Mnożniki jednostki tolerancji (Engineers Edge) i wartości dla 30–50 mm (Wikipedia)">
+  | Klasa | Mnożnik | Tolerancja 30–50 mm \[µm] |
+  | ----- | ------- | ------------------------- |
+  | IT5   | 7i      | 11                        |
+  | IT6   | 10i     | 16                        |
+  | IT7   | 16i     | 25                        |
+  | IT8   | 25i     | 39                        |
+  | IT9   | 40i     | 62                        |
+  | IT10  | 64i     | 100                       |
+  | IT11  | 100i    | 160                       |
+  | IT12  | 160i    | 250                       |
+  | IT13  | 250i    | 390                       |
+  | IT14  | 400i    | 620                       |
+</Table>
+
+Co pięć klas tolerancja rośnie dziesięciokrotnie: IT6 to 16 µm, IT11 to 160 µm (Wikipedia, Engineers Edge). Engineers Edge zaznacza, że obecne wydanie normy nie podaje już wzorów, tylko gotowe tablice. W pracy korzysta się z tablic. Wzór pomaga zrozumieć, skąd biorą się liczby.
+
+**Obliczenie dla IT7 i przedziału 30–50 mm:**
+
+<Wzor f="D = \sqrt{30 \cdot 50} \approx 38,73 \\ i = 0,45 \cdot 3,384 + 0,039 \approx 1,561 \\ IT7 = 16 \cdot 1,561 \approx 25" caption="Średnia geometryczna, mm; Jednostka tolerancji, µm; Tolerancja IT7, µm" kind="obliczenie" />
+
+Wynik zgadza się z wartością tablicową 25 µm.
+
+## Pasowania \{#pasowania}
+
+<Diagram id="tech-rodzaje-pasowan" />
+
+Pasowanie to relacja wymiarów otworu i wałka przed połączeniem (Bogdan-Chudy, za PN-EN 20286-1). Są trzy rodzaje:
+
+* **Luźne:** wałek mniejszy od otworu w całym polu, w połączeniu jest luz. Przykład: H7/g6, H9/d9.
+* **Mieszane:** zależnie od wykonania wychodzi luz albo wcisk. Przykład: H7/k6, H7/j6.
+* **Ciasne:** wałek większy od otworu w całym polu, w połączeniu jest wcisk. Przykład: H7/p6, H7/s6.
+
+Przykłady pochodzą z zestawienia Xometry. W **zasadzie stałego otworu** wszystkie otwory mają pole H, a pasowanie wybiera się polem wałka (Bogdan-Chudy). Xometry wskazuje ją jako preferowaną. Otwór trudniej obrobić i zmierzyć, więc mniej rodzajów otworów oznacza mniej rozwiertaków i sprawdzianów.
+
+## Przykład: ⌀40 H7/g6 \{#przyklad}
+
+<Diagram id="tech-luz-h7g6" />
+
+Odchyłki odczytane z tablic ISO 286 dla wymiaru 40 mm:
+
+<Table caption="Wymiary graniczne ⌀40 H7/g6 (RoyMech, SimplyBearings)">
+  | Element  | Odchyłka górna | Odchyłka dolna | Wymiar górny | Wymiar dolny |
+  | -------- | -------------- | -------------- | ------------ | ------------ |
+  | otwór H7 | +25 µm         | 0              | 40,025       | 40,000       |
+  | wałek g6 | −9 µm          | −25 µm         | 39,991       | 39,975       |
+</Table>
+
+Luz minimalny powstaje, gdy otwór ma wymiar dolny, a wałek górny. Luz maksymalny powstaje przy otworze górnym i wałku dolnym:
+
+<Wzor f="S_{min} = EI - es = 0 - (-9) = 9\ \mu m \\ S_{max} = ES - ei = 25 - (-25) = 50\ \mu m" caption="Luz minimalny; Luz maksymalny" kind="obliczenie" />
+
+Środek pola wałka leży w połowie między wymiarami granicznymi:
+
+<Wzor f="d_{sr} = \frac{39,975 + 39,991}{2} = 39,983\ \text{mm}" caption="Środek pola wałka ⌀40 g6" kind="obliczenie" />
+
+Wikipedia opisuje H7/g6 jako pasowanie suwliwe. Mały luz pozwala na swobodny obrót i przesuw, np. w prowadzeniu wałka albo przesuwnym kole zębatym.
+
+**Zasada stałego wałka.** Gdy jeden wałek h łączy się z kilkoma otworami, pasowanie ustala się polem otworu. Wikipedia podaje odpowiednik H7/g6 w tym układzie: G7/h6.
+
+### Jak odczytać tablicę \{#tablica}
+
+1. Znajdź wiersz przedziału, do którego należy wymiar nominalny.
+2. W kolumnie klasy IT odczytaj szerokość pola.
+3. Z tablicy odchyłek podstawowych odczytaj położenie pola dla litery.
+4. Drugą odchyłkę policz z szerokości pola, np. ei = es − IT.
+5. Wymiary graniczne to wymiar nominalny plus odchyłki.
+
+Dla wałka ⌀40 g6: es = −9 µm, IT6 = 16 µm, więc ei = −9 − 16 = −25 µm (SimplyBearings, Wikipedia).
+
+**Co z tego ma technolog.** Wałek g6 to klasa IT6, czyli 16 µm. Według Xometry toczenie mieści się w zakresie IT7–13, a szlifowanie wałków IT5–7. Dlatego powierzchnię g6 planuje się z obróbką kończącą, np. szlifowaniem. Zakresy osiągalne w procesach są w artykule [Dokładność obróbki](/technologia/proces-technologiczny/dokladnosc-obrobki).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Przedział wymiarów.** Ta sama klasa daje inną tolerancję dla ⌀10 i dla ⌀100. Tolerancję czyta się z wiersza właściwego przedziału.
+* **Program CNC a środek pola.** Często programuje się środek pola tolerancji, a nie wymiar nominalny. Dla wałka ⌀40 g6 to 39,983 mm. Korekcję zużycia ustawia się tak, żeby wymiar mieścił się w środku.
+* **Ten sam wymiar, dwa zapisy.** Rysunek może podać symbol, np. ⌀40 g6, albo same odchyłki: −0,009 i −0,025. Oba zapisy oznaczają to samo pole. Przy symbolu odchyłki odczytuje się z tablicy przed napisaniem programu.
+* **Pasowanie mieszane.** W H7/k6 część połączeń wyjdzie z luzem, część z wciskiem. O montażu decyduje wtedy rzeczywisty wymiar obu części.
+* **Klasa a proces.** Każdy proces ma swój zakres klas IT. Wikipedia podaje przykład: wtryskiwanie w klasie IT13 nie da części IT5. Klasę z rysunku porównuje się z procesem przed wyborem obróbki.
