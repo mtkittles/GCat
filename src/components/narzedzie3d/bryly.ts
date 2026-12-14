@@ -290,8 +290,10 @@ export function fazowy(p: FazowyP): Bryla {
   const prof = (th: number) => rowki(th, p.z, p.z <= 2 ? 0.32 : 0.45, 0.06, 0.96, 0.7);
   const rim = (th: number) => prof(th) * R;
   const cz = czoloStozka(rim, p.z, rad(p.kat / 2), 12, rt, 0.35);
-  const hTop = brzegMax(cz) + 0.02 * p.d, wybieg = 1.2 * p.d, lc = hTop + 0.25 * p.d;
-  const ys = [0, ...zakres(hTop, lc, 4), ...zakres(lc, lc + wybieg, 16).slice(1)];
+  // rowki kończą się tuż nad stożkiem i krótko wybiegają w chwyt — część robocza to stożek, nie walec z rowkami
+  // (uwaga Łukasza 2026-12-14: wcześniej długi walec z rowkami wyglądał jak wiertło)
+  const hTop = brzegMax(cz) + 0.02 * p.d, wybieg = 0.45 * p.d, lc = hTop + 0.06 * p.d;
+  const ys = [0, ...zakres(hTop, lc, 3), ...zakres(lc, lc + wybieg, 28).slice(1)];
   const rc = p.z <= 2 ? 0.32 : 0.45;
   const g = obrotowa({ ys, N: Math.max(144, p.z * 48), dol: "plaskie", czolo: cz, r: (th, y) => {
     if (y <= lc) return rim(th);
