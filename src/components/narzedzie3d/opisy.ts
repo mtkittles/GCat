@@ -292,4 +292,40 @@ export const OPISY: Record<string, OpisCzesci[]> = {
       "opis": "śruba albo docisk od góry."
     }
   ],
+  "wiertlo-z-plytkami": [
+    {
+      "nazwa": "Płytka środkowa",
+      "opis": "skrawa od osi otworu. Przy osi prędkość skrawania spada do zera."
+    },
+    {
+      "nazwa": "Płytka obwodowa",
+      "opis": "skrawa zewnętrzną część promienia i wyznacza średnicę otworu. Pracuje z pełną prędkością skrawania."
+    },
+    {
+      "nazwa": "Korpus z rowkami wiórowymi",
+      "opis": "prowadzi wiór z obu płytek."
+    },
+    {
+      "nazwa": "Kanał chłodziwa",
+      "opis": "doprowadza chłodziwo do płytek przez korpus."
+    }
+  ],
+  "wytaczadlo": [
+    {
+      "nazwa": "Korpus z chwytem",
+      "opis": "łączy głowicę z wrzecionem. Sandvik Coromant zaleca mocowanie z przyleganiem czołowym do wrzeciona, bo jest sztywniejsze."
+    },
+    {
+      "nazwa": "Ostrza głowicy zgrubnej",
+      "opis": "dwie płytki na suportach po obu stronach osi."
+    },
+    {
+      "nazwa": "Ostrze głowicy dokładnej",
+      "opis": "jedna płytka na suporcie z precyzyjną nastawą średnicy."
+    },
+    {
+      "nazwa": "Podziałka nastawy",
+      "opis": "przesuwa suport z ostrzem o mikrometry."
+    }
+  ],
 };

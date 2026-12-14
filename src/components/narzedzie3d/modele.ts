@@ -10,6 +10,7 @@ import { PRZYLOZENIA } from "@/lib/iso1832";
 import { dlugoscKrawedzi } from "@/lib/narzedzie3d/noz";
 import { doModelu, icWytaczaka, katWzniosu, KR_WYT, kodWytaczaka, nozGwint, przecinak, wysokoscZarysu, wytaczak, type KsztaltWyt } from "./noze";
 import type { WidokModelu } from "./scena-model";
+import { wiertloPlytkowe, wytaczadlo, zakresyWiertla } from "./plytkowe";
 
 export type Wartosc = string | number;
 export interface Parametr { k: string; label: string; opis: string; opcje: { v: Wartosc; label: string; aria?: string }[]; gdy?: (p: Record<string, Wartosc>) => boolean }
@@ -159,6 +160,30 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
       const pl = GLOWICA_PLYTKI[num(p, "kr") === 45 ? 45 : 90], zn = (v: number) => (v > 0 ? `+${v}°` : `−${-v}°`);
       return [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka", pl.nazwa], ["A.R. · R.R.", `${zn(pl.ar)} · ${zn(pl.rr)}`]];
     },
+  },
+  "wiertlo-z-plytkami": {
+    nazwa: "Wiertło z płytkami",
+    parametry: [
+      { k: "d", label: "D", opis: "Średnica wiertła", opcje: D([16, 20, 25]) },
+      { k: "ld", label: "L/D", opis: "Długość robocza jako wielokrotność średnicy", opcje: [2, 3, 4].map((v) => ({ v, label: `${v} × D`, aria: `Długość robocza ${v} średnice` })) },
+    ],
+    start: { d: 20, ld: 3 },
+    buduj: (p) => wiertloPlytkowe({ d: num(p, "d"), ld: num(p, "ld") }),
+    lista: "wiertlo-z-plytkami",
+    info: (p) => { const z = zakresyWiertla(num(p, "d")); return [["D · długość robocza", `⌀${p.d} · ${num(p, "d") * num(p, "ld")} mm (${p.ld} × D)`], ["Zakres płytki środkowej", `od osi do r ≈ ${fmt(z.srodkowa)} mm`], ["Zakres płytki obwodowej", `od r ≈ ${fmt(z.obwodowa)} mm do D/2`]]; },
+    pomoc: "Proporcje korpusu, płytek i zakładki zakresów są poglądowe.",
+  },
+  wytaczadlo: {
+    nazwa: "Wytaczadło",
+    parametry: [
+      { k: "rodzaj", label: "Głowica", opis: "Rodzaj głowicy", opcje: [{ v: "zgrubna", label: "zgrubna" }, { v: "dokladna", label: "dokładna" }] },
+      { k: "d", label: "D", opis: "Średnica wytaczania", opcje: D([40, 63, 80]) },
+    ],
+    start: { rodzaj: "zgrubna", d: 63 },
+    buduj: (p) => wytaczadlo({ rodzaj: p.rodzaj as "zgrubna", d: num(p, "d") }),
+    lista: "wytaczadlo",
+    info: (p) => [["Głowica", p.rodzaj === "zgrubna" ? "zgrubna · 2 płytki na tej samej średnicy" : "dokładna · 1 płytka, nastawa średnicy"], ["D", `⌀${p.d}`], ["Płytka", "romb 80° (C)"]],
+    pomoc: "Proporcje korpusu i suportów są poglądowe; ustawienie stopniowe i jednoostrzowe opisuje tekst.",
   },
   "plytka-iso": {
     nazwa: "Płytka wymienna",

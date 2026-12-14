@@ -637,3 +637,5 @@ export function frez(p: { d: number; z: number; beta: number; czolo: Czolo; re?:
 }
 
 export { oprawkaER };
+/** pomocnicze dla brył w innych plikach (plytkowe.ts) */
+export { chwyt, gladko, liczba, naObwodzie, plytkaPryzma, pole, rXZ, srednica, wzdluz, zakres, zaokraglij };
