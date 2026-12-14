@@ -1,0 +1,160 @@
+---
+title: Dokładność osiągalna w obróbce
+slug: dokladnosc-obrobki
+dzial: proces-technologiczny
+typ: temat
+order: 80
+short: >-
+  Każdy sposób obróbki ma swój zakres klas IT i chropowatości. Artykuł zestawia
+  te zakresy, pokazuje stopnie obróbki od zgrubnej do wykańczającej i układa
+  trasę wałka od pręta do klasy IT6.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy:
+  - ISO 286-1
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: xometry-pasowania
+    where: >-
+      typowe klasy IT procesów: docieranie, honowanie, szlifowanie, toczenie i
+      wytaczanie diamentem, przeciąganie, rozwiercanie, toczenie, wytaczanie,
+      frezowanie, struganie, wiercenie; zdolność zależy od wymiaru, materiału,
+      mocowania i narzędzia
+    loc: rozdz. o klasach IT procesów
+  - id: wiki-it-grade
+    where: proces ma przypisany zakres klas IT; tablica tolerancji dla 30–50 mm
+    loc: rozdz. „Formula”, tablica
+  - id: prz-toczenie
+    where: >-
+      toczenie: klasy IT7–14, Ra 0,32–20 µm, od produkcji jednostkowej do masowej
+    loc: slajdy „Toczenie”
+  - id: prz-metody-obrobki
+    where: >-
+      frezowanie obwodowe IT10, Ra 2,5 µm; frezowanie czołowe IT8, Ra 0,63 µm;
+      przeciąganie IT6–7, Ra 0,16–0,32 µm
+    loc: slajdy „Metody obróbki”
+  - id: gil-polfabrykat-naddatki
+    where: >-
+      stopnie obróbki: zgrubna (tolerancja warsztatowa, Ra do 20 µm),
+      kształtująca (klasa 9–11, Ra 5–2,5), wykańczająca (8–5, Ra 1,25–0,16),
+      gładkościowa; stopnie w osobnych operacjach
+    loc: s. 3
+  - id: prz-naddatki
+    where: >-
+      podział obróbki na zgrubną, kształtującą i wykańczającą; naddatek
+      całkowity dzielony na operacyjne
+    loc: slajdy „Naddatki na obróbkę”
+powiazane:
+  kody:
+    - g71-g70
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - tolerancje
+  - chropowatosc
+  - wykanczanie
+---
+Rysunek części podaje klasę tolerancji i chropowatość. Technolog musi z nich wyczytać, jaką obróbką zakończyć każdą powierzchnię. Frez nie zrobi otworu H7 w jednym przejściu, a wiertło nie da pasowania. Ten artykuł zestawia, czego można się spodziewać po typowych sposobach obróbki.
+
+## Teoria \{#teoria}
+
+### Zakresy klas IT \{#zakresy-it}
+
+<Diagram id="tech-it-procesy" />
+
+Xometry zestawia typowe klasy IT osiąganych przez procesy skrawania. Wikipedia zwraca uwagę na tę samą zależność: proces ma swój zakres klas i części spoza niego nie wykona. Zakresy są orientacyjne. Xometry zaznacza, że wynik zależy od wymiaru, materiału, mocowania i stanu narzędzia.
+
+<Table caption="Klasy IT i chropowatość w typowych procesach">
+  | Proces                 | Klasa IT (Xometry) | Dane z PRz           |
+  | ---------------------- | ------------------ | -------------------- |
+  | docieranie, honowanie  | IT4–5              | —                    |
+  | szlifowanie wałków     | IT5–7              | —                    |
+  | szlifowanie płaszczyzn | IT5–6              | —                    |
+  | toczenie diamentem     | IT5–6              | —                    |
+  | przeciąganie           | IT5–7              | IT6–7, Ra 0,16–0,32  |
+  | rozwiercanie           | IT6–10             | —                    |
+  | toczenie               | IT7–13             | IT7–14, Ra 0,32–20   |
+  | wytaczanie             | IT8–13             | —                    |
+  | frezowanie             | IT10–13            | czołowe IT8, Ra 0,63 |
+  | wiercenie              | IT10–13            | —                    |
+</Table>
+
+Dwa źródła różnią się w szczegółach. PRz podaje dla frezowania czołowego IT8, czyli lepiej niż dolna granica Xometry. Dla frezowania obwodowego PRz podaje IT10 i Ra 2,5 µm. Takie rozbieżności są normalne: zestawienia uśredniają warunki różnych zakładów. Wartości z tabeli traktuje się jako punkt wyjścia, a zdolność własnej maszyny sprawdza się pomiarem.
+
+**Płaszczyzny.** PRz podaje dla frezowania czołowego IT8 i Ra 0,63 µm, a dla obwodowego IT10 i Ra 2,5 µm. Płaszczyznę o wysokich wymaganiach planuje się więc raczej frezem czołowym. Szlifowanie płaszczyzn sięga według Xometry IT5–6.
+
+### Stopnie obróbki \{#stopnie}
+
+<Diagram id="tech-stopnie-obrobki" />
+
+Gil dzieli obróbkę na stopnie według dokładności i chropowatości:
+
+* **Zgrubna:** usuwa większość naddatku. Tolerancja warsztatowa, \[\[Rz — chropowatość|Ra]] do 20 µm.
+* **Kształtująca:** nadaje kształt bliski gotowemu. Klasy IT9–11, Ra 5–2,5 µm.
+* **Wykańczająca:** daje wymiar z rysunku. Klasy IT5–8, Ra 1,25–0,16 µm.
+* **Gładkościowa:** poprawia chropowatość, np. docieranie, polerowanie.
+
+Gil zaleca wykonywać stopnie w osobnych operacjach. PRz łączy ten podział z naddatkami: naddatek całkowity dzieli się między stopnie. Obróbka cieplna, np. hartowanie, zmienia kolejność operacji. Opis tego tematu będzie w kolejnej części działu.
+
+### Od czego zależy wynik \{#czynniki}
+
+Xometry wymienia cztery czynniki, które przesuwają wynik w obrębie zakresu:
+
+* **Wymiar:** w tej samej klasie IT większa średnica ma szerszą tolerancję. Ta sama odchyłka w mikrometrach oznacza więc inną klasę dla ⌀10 i dla ⌀100.
+* **Materiał:** ten sam proces daje inny wynik w stali, żeliwie, aluminium i tytanie.
+* **Mocowanie:** sztywność zamocowania i błąd ustalenia dochodzą do błędu obróbki. Opis w artykule [Ustalanie przedmiotu](/technologia/proces-technologiczny/ustalanie-przedmiotu).
+* **Stan narzędzia:** zużyte ostrze zmienia wymiar i pogarsza chropowatość.
+
+PRz podaje dla toczenia szeroki zakres IT7–14 i Ra 0,32–20 µm. Ta sama metoda służy więc do zgrubnej i do wykańczającej obróbki. Różnią się parametry skrawania i naddatek.
+
+### Chropowatość po toczeniu \{#chropowatosc}
+
+Na chropowatość po toczeniu wpływa głównie posuw i promień naroża płytki. Wzór na teoretyczną wysokość nierówności i kalkulator z suwakami są w artykule [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Tam też widać, dlaczego zmniejszenie posuwu o połowę zmniejsza teoretyczne nierówności czterokrotnie.
+
+## Przykład: trasa wałka ⌀40 g6 \{#przyklad}
+
+<Diagram id="tech-tolerancja-trasa" />
+
+Wałek ma średnicę ⌀40 g6, czyli tolerancję 16 µm (IT6). Według tabeli toczenie kończy się na IT7, więc potrzebna jest operacja dokładniejsza. Trasa przyjęta do przykładu:
+
+1. **Toczenie zgrubne** z pręta: klasa IT12, tolerancja 250 µm dla 30–50 mm.
+2. **Toczenie kształtujące:** klasa IT9, tolerancja 62 µm.
+3. **Szlifowanie:** klasa IT6, tolerancja 16 µm.
+
+Wartości tolerancji pochodzą z tablicy dla przedziału 30–50 mm (Wikipedia). Każda operacja zawęża pole mniej więcej czterokrotnie. Wskaźnik Ko dla tej trasy opisuje artykuł [Naddatki na obróbkę](/technologia/proces-technologiczny/naddatki-na-obrobke).
+
+<Wzor f="\frac{250}{62} \approx 4,0 \\ \frac{62}{16} \approx 3,9" caption="Zawężenie pola: toczenie kształtujące; Zawężenie pola: szlifowanie" kind="obliczenie" />
+
+Gdyby wałek miał ⌀40 h9 (62 µm), wystarczyłyby dwie operacje toczenia. Klasa z rysunku decyduje więc wprost o liczbie operacji i o tym, czy proces potrzebuje szlifierki.
+
+## Przykład: otwór ⌀20 H7 \{#otwor}
+
+Otwór ma tolerancję H7, czyli klasę IT7. Według Xometry wiercenie daje IT10–13, a rozwiercanie IT6–10. Trasa przyjęta do przykładu:
+
+1. **Wiercenie** na średnicę mniejszą od nominalnej o naddatek na rozwiercanie.
+2. **Rozwiercanie** na wymiar ⌀20 H7.
+
+Rozwiertak daje dokładną średnicę, ale nie poprawia położenia otworu wstępnego, tylko idzie za nim. Gdy położenie ma wąską tolerancję, trzeba o nie zadbać przed rozwiercaniem. Naddatek na rozwiercanie i dobór narzędzia opisuje artykuł [Rozwiertak](/technologia/narzedzia/rozwiertak).
+
+## Jak wybrać ostatnią operację \{#wybor}
+
+1. Odczytaj z rysunku klasę IT i Ra każdej powierzchni.
+2. Znajdź w tabeli procesy, których zakres obejmuje tę klasę.
+3. Sprawdź, czy kształt pozwala na ten proces: rozwiercanie tylko w otworze, szlifowanie wałka wymaga dostępu ściernicy.
+4. Dobierz poprzednie operacje tak, żeby każda zawężała pole stopniowo.
+5. Porównaj wynik z doświadczeniem z własnych maszyn.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Tabela to nie gwarancja.** Wartości są typowe, a nie gwarantowane. Stara maszyna albo długi wysięg narzędzia pogarszają wynik.
+* **IT i Ra to dwa różne wymagania.** Wymiar może mieścić się w tolerancji, a chropowatość przekraczać wymaganie. Sprawdza się oba.
+* **Frezowanie a toczenie.** Według Xometry frezowanie zaczyna się od IT10, a toczenie od IT7. Pasowanie na powierzchni frezowanej zwykle wymaga osobnej operacji wykańczającej.
+* **Pomiar.** Przy tolerancji 16 µm niepewność przyrządu zjada dużą część pola. Przyrząd dobiera się do tolerancji, nie do wymiaru.
+* **Program CNC.** Dla operacji wykańczającej w programie ustawia się korekcję tak, żeby wymiar trafiał w środek pola. Cykl wykańczający na tokarce Fanuc to G70.

@@ -1,0 +1,151 @@
+---
+title: Dobór półfabrykatu
+slug: polfabrykat
+dzial: proces-technologiczny
+typ: temat
+order: 50
+short: >-
+  Półfabrykat to materiał wyjściowy, z którego obrabia się część. Artykuł
+  pokazuje, jak dobrać go do kształtu i wielkości serii oraz ile materiału
+  trafia do wiórów.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy:
+  - ISO 8062
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: prz-polfabrykaty
+    where: >-
+      definicja półfabrykatu; rodzaje; odkuwki swobodne i matrycowe, odlewy
+      według rodzaju formy, półfabrykaty spajane i spiekane; kryteria doboru;
+      decyzja konstruktora w porozumieniu z technologiem; kucie a układ włókien
+    loc: slajdy „Półfabrykaty”
+  - id: gil-polfabrykat-naddatki
+    where: >-
+      postacie półfabrykatów; czynniki konstrukcyjne, technologiczne i
+      ekonomiczne; wał: pręt w produkcji jednostkowej i małoseryjnej, odkuwka w
+      seryjnej; porównanie odlewu i odkuwki; odlewy ciśnieniowe
+    loc: s. 4–10, tab. 1, 9, 11
+  - id: zpe-odlewy-naddatki
+    where: >-
+      otwory poniżej ok. 20 mm wierci się po odlaniu; stopnie naddatku RMA
+      według ISO 8062 i metody odlewania; większy naddatek na górnych
+      powierzchniach; przykład RMA 2 mm
+    loc: rozdz. „Niezbędne dane do opracowania dokumentacji”, tab. 5–6
+  - id: asm-buy-to-fly
+    where: >-
+      buy-to-fly jako masa kupiona do masy części; 10 kg na 1 kg to 10:1 i 90% w
+      wióry; 20:1 przy obróbce z płyty; profile i odkuwki bliższe kształtowi
+    loc: fragment „Buy-to-fly ratio”
+  - id: mms-buy-to-fly
+    where: >-
+      do 90% materiału w wióry przy obróbce dużej części z pełnego; koszt wiórów
+      z drogich metali
+    loc: cały artykuł
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - materialy
+---
+Każda część zaczyna się od kawałka materiału. Ten wyjściowy kawałek to półfabrykat. Jego wybór decyduje o tym, ile trzeba skrawać, ile operacji będzie w procesie i ile kosztuje materiał. Dobór półfabrykatu to pierwszy krok planowania, jeszcze przed bazami i naddatkami.
+
+## Teoria \{#teoria}
+
+**Definicja.** PRz określa półfabrykat jako niewykończony przedmiot pracy. Przez dalszą obróbkę zmienia się jego kształt, wymiary, stan powierzchni albo własności, aż powstanie część.
+
+### Rodzaje półfabrykatów \{#rodzaje}
+
+PRz i Gil wymieniają podobne grupy:
+
+* **Wyroby hutnicze:** pręty walcowane, łuszczone i ciągnione, płyty, blachy, rury, kształtowniki. Gil podaje je jako postać podstawową.
+* **Odkuwki swobodne:** mała dokładność i duże naddatki. Według PRz stosuje się je w produkcji jednostkowej i małoseryjnej.
+* **Odkuwki matrycowe:** wymagają matryc, więc opłacają się w produkcji seryjnej i wielkoseryjnej. PRz podaje przykłady: wały, dźwignie, koła zębate.
+* **Odlewy:** do kształtów skomplikowanych i materiałów trudnych do kucia, np. żeliwa (PRz). Rodzaj formy zależy od wielkości i serii: piaskowe, kokilowe, odśrodkowe, precyzyjne.
+* **Półfabrykaty spajane:** spawane, zgrzewane, lutowane, klejone. PRz wskazuje produkcję jednostkową i małoseryjną oraz duże, lekkie konstrukcje.
+* **Spiekane:** z proszków metali, małe części. PRz podaje dla nich dokładność IT5–IT9.
+
+**Odkuwka a pręt.** PRz zwraca uwagę, że kucie umacnia materiał i daje korzystny układ włókien. Dlatego części mocno obciążone, np. wały korbowe, robi się z odkuwek, nawet gdy kształt pozwoliłby toczyć z pręta.
+
+**Odlew a odkuwka.** Gil zestawia ich możliwości. Odlew pozwala na skośne występy, cienkie wysokie żebra i niesymetryczne wgłębienia. Odkuwka wymaga dużych pochyleń ścian, dużych promieni i grubszych ścianek. Małych otworów w odkuwce nie da się wykonać.
+
+### Kryteria doboru \{#kryteria}
+
+<Diagram id="tech-dobor-polfabrykatu" />
+
+Gil dzieli czynniki doboru na trzy grupy:
+
+1. **Konstrukcyjne:** materiał musi spełnić warunki techniczne części.
+2. **Technologiczne:** nadanie kształtu ma być jak najmniej pracochłonne.
+3. **Ekonomiczne:** gotowa część ma kosztować jak najmniej.
+
+W pierwszym kroku liczą się wielkość produkcji, kształt przedmiotu i materiał (Gil). PRz dodaje, że o rodzaju półfabrykatu decyduje w zasadzie konstruktor, ale powinien to uzgodnić z technologiem. Dla wału Gil podaje prostą regułę: w produkcji jednostkowej i małoseryjnej pręt, w seryjnej odkuwka.
+
+## Ile materiału idzie w wióry \{#wiory}
+
+<Diagram id="tech-pret-odkuwka" />
+
+Wałek stopniowany toczony z pręta wymaga zdjęcia całego materiału ponad najmniejszymi średnicami. Odkuwka ma kształt zbliżony do gotowego, więc zostaje tylko równy naddatek. Mniej skrawania to krótszy czas obróbki, ale odkuwka wymaga matrycy. Dlatego opłaca się dopiero w większej serii.
+
+W przemyśle lotniczym tę stratę mierzy się stosunkiem **buy-to-fly**: masa kupionego materiału do masy gotowej części (ASM).
+
+<Diagram id="tech-buy-to-fly" />
+
+<Wzor f="BTF = \frac{m_{zakup}}{m_{czesc}}" legend="BTF — stosunek buy-to-fly; m_{zakup} — masa kupionego półfabrykatu [kg]; m_{czesc} — masa gotowej części [kg]" caption="Stosunek buy-to-fly" />
+
+ASM podaje przykład: z 10 kg płyty powstaje część 1 kg, więc BTF = 10 i 90% materiału trafia do wiórów. Przy obróbce z płyty stosunek 20:1 nie jest według ASM rzadkością. Modern Machine Shop opisuje duże części lotnicze, przy których do 90% materiału zamienia się w wióry. Przy tytanie każdy kilogram wiórów to wyraźny koszt. Profile wyciskane i odkuwki o kształcie bliskim gotowej części obniżają ten stosunek (ASM).
+
+## Odlew: naddatki i otwory \{#odlew}
+
+<Diagram id="tech-odlew-naddatki" />
+
+Materiał ZPE opisuje, jak przygotować odlew do obróbki:
+
+* **Otwory:** otworów mniejszych niż około 20 mm zwykle się nie odlewa, tylko wierci po odlaniu. Większe odtwarza się rdzeniami. Gwint nacina się po odlaniu.
+* **Naddatek RMA:** dodaje się go tylko na powierzchniach obrabianych. Jego stopień według ISO 8062 zależy od materiału i metody odlewania.
+* **Górne powierzchnie:** w formie zbierają się na nich wtrącenia, dlatego naddatek zwiększa się nawet o 50%.
+
+<Table caption="Stopnie naddatku RMA według ISO 8062 (za ZPE, tab. 5)">
+  | Metoda odlewania                | Staliwo | Żeliwo szare i sferoidalne | Stopy miedzi i metali lekkich |
+  | ------------------------------- | ------- | -------------------------- | ----------------------------- |
+  | piaskowe, formowanie ręczne     | G–K     | F–H                        | F–H                           |
+  | piaskowe, maszynowe i skorupowe | F–H     | E–G                        | E–G                           |
+  | formy metalowe                  | —       | D–F                        | D–F                           |
+  | ciśnieniowe                     | —       | —                          | B–D                           |
+  | wytapiane modele                | E       | E                          | E                             |
+</Table>
+
+ZPE podaje przykład: żeliwo GJL250, formowanie maszynowe, stopień F, wymiar gabarytowy 195 mm. Z tablicy ISO 8062 wychodzi RMA = 2 mm.
+
+### Dobór krok po kroku \{#krok-po-kroku}
+
+1. Ustal materiał części i wymagania wytrzymałościowe z rysunku.
+2. Sprawdź wielkość serii i kształt: prosty wałek, korpus, dźwignia.
+3. Wybierz rodzaj półfabrykatu według schematu powyżej.
+4. Porównaj koszt materiału z czasem skrawania dla dwóch rozważanych wariantów.
+5. Policz naddatki i wymiar półfabrykatu.
+6. Dobierz wymiar handlowy pręta albo zamów rysunek odkuwki lub odlewu.
+
+## Przykład: wałek ⌀22 \{#przyklad}
+
+Gil i Bogdan-Chudy (za Tymowskim) rozwiązują to samo zadanie: wałek o średnicy 22 mm z pręta walcowanego. Do średnicy gotowej dodaje się naddatki na wszystkie stopnie obróbki.
+
+<Wzor f="D_{PF} = d + q_c = 22 + 2,75 = 24,75\ \text{mm}" caption="Średnica obliczeniowa pręta (Gil, przykład 1)" kind="obliczenie" />
+
+Z wyniku 24,75 mm przyjmuje się najbliższą średnicę z programu walcowania, czyli pręt ⌀25 mm (Gil). Bogdan-Chudy otrzymuje metodą analityczną naddatek 2,97 mm i też dochodzi do pręta ⌀25 mm. Jak liczy się naddatki, opisuje artykuł [Naddatki na obróbkę](/technologia/proces-technologiczny/naddatki-na-obrobke).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Tani materiał nie oznacza taniej części.** Pręt kosztuje mniej niż odkuwka, ale dokłada godziny skrawania. Liczy się koszt gotowej części, nie kilograma materiału (Gil).
+* **Średnice handlowe.** Obliczona średnica pręta to minimum. Zamawia się najbliższy większy wymiar z programu walcowania.
+* **Układ włókien.** Przy częściach mocno obciążonych odkuwka może być konieczna ze względów wytrzymałościowych, nie tylko ekonomicznych (PRz).
+* **Małe otwory w odlewie i odkuwce.** Zwykle wierci się je po odlaniu albo kuciu. Na rysunku półfabrykatu ich nie ma.
+* **Powierzchnia do pierwszego ustalenia.** Półfabrykat powinien mieć równą powierzchnię na bazę pierwszej operacji. Opis w artykule [Bazy i ich dobór](/technologia/proces-technologiczny/bazy-obrobkowe).
