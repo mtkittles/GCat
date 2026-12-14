@@ -4,7 +4,7 @@ import Simulator from "@/components/simulator/Simulator";
 import type { TaskCheck } from "@/lib/lesson";
 import { runTaskChecks } from "@/lib/taskCheck";
 import G43Side from "./G43Side";
-import { rich } from "@/components/Rich";
+import { rich } from "@/components/RichKlient";
 
 /*
   Zadanie „dopisz do programu”: edytor z symulatorem, sprawdzanie według listy warunków.

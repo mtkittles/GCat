@@ -2,7 +2,7 @@
 import { useState } from "react";
 import SimClient from "@/components/simulator/SimClient";
 import type { BuildLine } from "@/content/nauka/buildup";
-import { rich } from "@/components/Rich";
+import { rich } from "@/components/RichKlient";
 
 /*
   Program detalu przewodniego. Widać linie z tej i wcześniejszych lekcji:

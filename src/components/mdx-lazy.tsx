@@ -17,3 +17,5 @@ export const RijCalcLazy = dynamic(() => import("./RijCalc"));
 export const FragmentMaterialuLazy = dynamic(() => import("./materialy/FragmentMaterialu"));
 export const WyborMaterialuLazy = dynamic(() => import("./materialy/WyborMaterialu"));
 export const DekoderIsoLazy = dynamic(() => import("./DekoderISO"));
+/** Widżet stałej prędkości skrawania (G96) w lekcji — KaTeX tylko w lekcji, która go ma (SEO-08 cz. 2). */
+export const CssWidgetLazy = dynamic(() => import("./lesson/CssWidget"));

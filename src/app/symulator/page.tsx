@@ -1,4 +1,5 @@
 import SimPage from "./SimPage";
+import { PROGRAMS } from "@/content/programy";
 import { meta } from "@/lib/seo";
 export const metadata = meta({
   tytul: "Symulator CNC online 2D/3D: frezarka i tokarka — GCat",
@@ -11,7 +12,7 @@ export default function Page() {
   return (
     <>
       <h1 className="sr-only">Symulator G-kodu 2D/3D</h1>
-      <SimPage />
+      <SimPage programs={PROGRAMS} />
     </>
   );
 }

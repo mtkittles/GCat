@@ -13,4 +13,5 @@ vi.mock("@/components/mdx-lazy", async () => ({
   FragmentMaterialuLazy: (await import("@/components/materialy/FragmentMaterialu")).default,
   WyborMaterialuLazy: (await import("@/components/materialy/WyborMaterialu")).default,
   DekoderIsoLazy: (await import("@/components/DekoderISO")).default,
+  CssWidgetLazy: (await import("@/components/lesson/CssWidget")).default,
 }));

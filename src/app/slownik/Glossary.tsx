@@ -1,16 +1,13 @@
 "use client";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { glossary, type GlossaryEntry } from "@/lib/content";
-import { bySlug } from "@/lib/gcodes";
-import { diagrams } from "@/components/diagrams";
+import type { GlossaryEntry } from "@/lib/content";
 import { EditLink } from "@/components/edycja/EditMode";
-import Rys from "@/components/rys/Rys";
-import { rysBySlug } from "@/components/rys/registry";
 import type { RysFigure } from "@/lib/rys/model";
-import { sources } from "@/content/nauka/sources";
 import { DIGITS, groupOf, hasla } from "@/lib/glossaryIndex";
-import Term from "@/components/ui/Term";
+import TermPop from "@/components/ui/TermPop";
+import type { DaneHasel } from "./dane";
+import { DiagramLazy, RysLazy, RysSlugLazy } from "./lazy";
 import NumberFlow from "@number-flow/react";
 import { Search, X } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
@@ -18,8 +15,6 @@ import PageHead from "@/components/ui/PageHead";
 
 export type LessonLink = { id: string; title: string; href: string };
 
-const SORTED = [...glossary].sort((a, b) => a.term.localeCompare(b.term, "pl"));
-const GROUPS = [...new Set(SORTED.map((e) => groupOf(e.term)))];
 
 /*
   Wybrana litera żyje w adresie (#litera-K), żeby dało się ją podesłać i żeby „wstecz” działało.
@@ -46,14 +41,17 @@ function Title({ term }: { term: string }) {
 
 /**
  * Karta hasła — ta sama na stronie /slownik i w edytorze treści. `edit` (edytor) owija pola w „kliknij i edytuj”,
- * `figure` podaje rysunki z rysownika jeszcze nieopublikowane.
+ * `figure` podaje rysunki z rysownika jeszcze nieopublikowane. Karty kodów i źródła z `dane` (`daneHasel` w `dane.ts`),
+ * rysunki ładowane leniwie (`lazy.tsx`) — SEO-08 cz. 2.
  */
-export function Card({ e, lessons, edit, figure = rysBySlug }: { e: GlossaryEntry; lessons: LessonLink[]; edit?: (key: string, view: ReactNode) => ReactNode; figure?: (slug: string) => RysFigure | undefined }) {
+export function Card({ e, lessons, edit, figure, dane }: { e: GlossaryEntry; lessons: LessonLink[]; edit?: (key: string, view: ReactNode) => ReactNode; figure?: (slug: string) => RysFigure | undefined; dane?: DaneHasel }) {
   const ed = edit ?? ((_k: string, v: ReactNode) => v);
   // rysunek z rysownika ma pierwszeństwo przed rysunkiem z kodu strony
-  const drawn = e.rysunek ? figure(e.rysunek) : undefined;
-  const fig = drawn ? () => <Rys fig={drawn} /> : e.diagram ? diagrams[e.diagram] : undefined;
-  const codes = e.see.map((s) => bySlug(s)).filter((g): g is NonNullable<typeof g> => !!g);
+  const drawn = e.rysunek && figure ? figure(e.rysunek) : undefined;
+  const fig = drawn ? () => <RysLazy fig={drawn} />
+    : e.rysunek && !figure ? () => <RysSlugLazy slug={e.rysunek!} fallback={e.diagram} />
+    : e.diagram ? () => <DiagramLazy id={e.diagram!} /> : undefined;
+  const codes = dane?.kody[e.anchor] ?? [];
   // nazwy zamienne bez powtórzeń tytułu („n — obroty wrzeciona” nie pokazuje „n” ani „obroty wrzeciona”)
   // i bez części tytułu przed nawiasem („3+2 (obróbka pozycjonowana)” nie pokazuje „3+2”)
   const own = new Set(e.term.split(/ — | \(|\)/).concat(e.term).map((t) => t.trim().toLocaleLowerCase("pl")).filter(Boolean));
@@ -86,11 +84,11 @@ export function Card({ e, lessons, edit, figure = rysBySlug }: { e: GlossaryEntr
             )}
             {codes.length > 0 && (
               // „Code Peek”: kliknięcie pokazuje skróconą składnię Fanuc i Sinumerik, w dymku link do pełnej karty
-              <div><dt>Karty kodów</dt><dd>{codes.map((g) => <span key={g.slug} className="gl-peek"><Term k={g.slug}>{g.code}</Term></span>)}</dd></div>
+              <div><dt>Karty kodów</dt><dd>{codes.map((g) => <span key={g.slug} className="gl-peek"><TermPop found={g.found}>{g.code}</TermPop></span>)}</dd></div>
             )}
             {e.sources?.length ? (
               <div><dt>Źródło</dt><dd className="gl-src">{e.sources.map((r, i) => {
-                const src = sources[r.id], url = r.url || src?.url;
+                const src = dane?.zrodla[r.id], url = r.url || src?.url;
                 const label = [src?.short ?? r.id, r.loc].filter(Boolean).join(", ");
                 return <span key={r.id + r.where} title={r.where}>{i > 0 && " · "}{url ? <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a> : label}</span>;
               })}</dd></div>
@@ -103,7 +101,9 @@ export function Card({ e, lessons, edit, figure = rysBySlug }: { e: GlossaryEntr
   );
 }
 
-export default function Glossary({ lessons = {} }: { lessons?: Record<string, LessonLink[]> }) {
+export default function Glossary({ entries, lessons = {}, dane }: { entries: GlossaryEntry[]; lessons?: Record<string, LessonLink[]>; dane: DaneHasel }) {
+  const SORTED = useMemo(() => [...entries].sort((a, b) => a.term.localeCompare(b.term, "pl")), [entries]);
+  const GROUPS = useMemo(() => [...new Set(SORTED.map((e) => groupOf(e.term)))], [SORTED]);
   const [q, setQ] = useState("");
   const hash = useSyncExternalStore(subscribe, readHash, () => "");
   const listRef = useRef<HTMLDivElement>(null);
@@ -112,7 +112,7 @@ export default function Glossary({ lessons = {} }: { lessons?: Record<string, Le
   const found = useMemo(() => {
     const s = q.trim().toLocaleLowerCase("pl");
     return s ? SORTED.filter((e) => [e.term, e.def, ...e.aliases, ...(e.formulas ?? []).flatMap((f) => [f.expr, ...f.where])].join(" ").toLocaleLowerCase("pl").includes(s)) : SORTED;
-  }, [q]);
+  }, [q, SORTED]);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const e of found) c[groupOf(e.term)] = (c[groupOf(e.term)] ?? 0) + 1;
@@ -219,7 +219,7 @@ export default function Glossary({ lessons = {} }: { lessons?: Record<string, Le
           return (
             <Fragment key={e.anchor}>
               {head && <h2 className="gl-letter"><span>{g}</span><small>{hasla(counts[g])}</small></h2>}
-              <Card e={e} lessons={lessons[e.anchor] ?? []} />
+              <Card e={e} lessons={lessons[e.anchor] ?? []} dane={dane} />
             </Fragment>
           );
         })}

@@ -1,4 +1,5 @@
 import Glossary from "./Glossary";
+import { daneHasel } from "./dane";
 import { glossary } from "@/lib/content";
 import { lessonsForGlossary } from "@/lib/lessonRefs";
 import { meta } from "@/lib/seo";
@@ -10,5 +11,5 @@ export const metadata = meta({
 export default function Page() {
   const refs = lessonsForGlossary(glossary);
   const lessons = Object.fromEntries(Object.entries(refs).map(([a, ls]) => [a, ls.map((l) => ({ id: l.id, title: l.title, href: l.href }))]));
-  return <Glossary lessons={lessons} />;
+  return <Glossary entries={glossary} lessons={lessons} dane={daneHasel(glossary)} />;
 }
