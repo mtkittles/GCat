@@ -1,0 +1,96 @@
+---
+title: Łańcuch wymiarowy i przeliczanie wymiarów
+slug: lancuch-wymiarowy
+dzial: proces-technologiczny
+typ: temat
+order: 30
+short: >-
+  Gdy obróbka mierzy wymiar od innej bazy niż rysunek, wymiar trzeba przeliczyć.
+  Artykuł pokazuje, jak ułożyć łańcuch wymiarowy i policzyć wymiar operacyjny z
+  odchyłkami metodą max-min.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: prz-lancuchy
+    where: >-
+      łańcuch wymiarowy jako zamknięty łańcuch ogniw; ogniwo zamykające to
+      wymiar otrzymany w wyniku obróbki pozostałych; o tym, które ogniwo zamyka
+      łańcuch, decyduje kolejność obróbki; na rysunkach łańcuchy są
+      niezamknięte; znaki ogniw zwiększających i zmniejszających
+    loc: slajdy „Podstawowe wiadomości o łańcuchach wymiarowych”
+  - id: meller-tolerancje
+    where: >-
+      metoda max-min: odchyłka górna i dolna wymiaru wynikowego; tolerancja
+      wymiaru wynikowego w łańcuchu liniowym równa sumie tolerancji wymiarów
+      składowych
+    loc: rozdz. 2.1–2.4, s. 16–21
+  - id: prz-ustalanie-zadania
+    where: >-
+      kroki przeliczania wymiaru z rysunku konstrukcyjnego na rysunek
+      operacyjny: ogniwo zamykające, ogniwo szukane, równanie, osobno wymiar
+      nominalny i obie odchyłki
+    loc: slajdy „Rozwiązywanie zadań drugiego typu”
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - tolerancje
+  - bazowanie
+---
+Rysunek konstrukcyjny podaje wymiary od baz konstruktora. Obrabiarka trzyma wymiary od bazy, na której leży przedmiot albo od której ustawiono punkt zerowy. Gdy te bazy się różnią, wymiar z rysunku powstaje pośrednio. Łańcuch wymiarowy pokazuje, jaki wymiar i jaką tolerancję wpisać do operacji, żeby rysunek był spełniony.
+
+## Teoria \{#teoria}
+
+**Łańcuch wymiarowy** to zamknięty ciąg powiązanych wymiarów, czyli ogniw, które określają wzajemne położenie powierzchni albo osi (PRz, Meller).
+
+<Diagram id="tech-lancuch-wymiarowy" />
+
+**Ogniwo zamykające.** To wymiar, który powstaje sam jako wynik wykonania pozostałych ogniw (PRz). Meller nazywa go wymiarem wynikowym. O tym, które ogniwo zamyka łańcuch, decyduje kolejność obróbki. Na rysunku konstrukcyjnym łańcuch jest niezamknięty, więc wymiaru zamykającego się nie podaje.
+
+**Ogniwa składowe** dzielą się na dwa rodzaje:
+
+* **zwiększające** — gdy rośnie, rośnie też ogniwo zamykające; w równaniu mają znak plus,
+* **zmniejszające** — gdy rośnie, ogniwo zamykające maleje; w równaniu mają znak minus.
+
+Na rysunku wysokość A₁ zwiększa wymiar X, a wymiar A₂ od dołu go zmniejsza. Stąd X = A₁ − A₂.
+
+**Kiedy łańcuch staje się problemem.** Gdy obróbka korzysta z bazy zastępczej, wymiar z rysunku staje się ogniwem zamykającym. Obrabiarka trzyma inne wymiary, a wymiar z rysunku zbiera ich błędy. Opis baz w artykule [Bazy i ich dobór](/technologia/proces-technologiczny/bazy-obrobkowe).
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+**Metoda max-min.** Zakłada, że wszystkie ogniwa mogą jednocześnie przyjąć wartości skrajne (Meller).
+
+<Wzor f="X = \sum A_{zw} - \sum A_{zm} \\ ES_X = \sum es_{zw} - \sum ei_{zm} \\ EI_X = \sum ei_{zw} - \sum es_{zm} \\ T_X = \sum T_i" legend="X — ogniwo zamykające; A_{zw}, A_{zm} — wymiary nominalne ogniw zwiększających i zmniejszających; es, ei — odchyłka górna i dolna ogniwa składowego; ES_X, EI_X — odchyłki ogniwa zamykającego; T — tolerancja" caption="Wymiar nominalny; Odchyłka górna; Odchyłka dolna; Tolerancja ogniwa zamykającego" />
+
+Z ostatniego wzoru wynika główna zasada: tolerancja ogniwa zamykającego to suma tolerancji wszystkich ogniw składowych. Każde dodatkowe ogniwo zabiera część tolerancji z rysunku.
+
+**Przykład: stopień od bazy zastępczej.** Rysunek wymaga stopnia X = 20 ±0,10 mm od górnej powierzchni A. Wysokość przedmiotu po poprzedniej operacji to A₁ = 60 ±0,05 mm. Przedmiot leży na powierzchni C, więc obrabiarka trzyma wymiar A₂ od dołu. Wartości przyjęto do rachunku.
+
+Kroki według PRz: ogniwo zamykające jest znane (X), szukane jest ogniwo zmniejszające A₂. Równanie rozpisuje się osobno dla wymiaru nominalnego i obu odchyłek.
+
+<Wzor f="20 = 60 - A_2 \Rightarrow A_2 = 40 \\ +0,10 = +0,05 - ei_{A_2} \Rightarrow ei_{A_2} = -0,05 \\ -0,10 = -0,05 - es_{A_2} \Rightarrow es_{A_2} = +0,05" caption="Wymiar nominalny; Odchyłka górna ogniwa zamykającego; Odchyłka dolna ogniwa zamykającego" kind="obliczenie" />
+
+Wymiar operacyjny to A₂ = 40 ±0,05 mm. Sprawdzenie: 0,10 + 0,10 = 0,20 mm, czyli tyle, ile tolerancja X. Rysunek dawał na stopień 0,20 mm, a obrabiarka dostaje tylko 0,10 mm. Połowę tolerancji zabrała wysokość A₁.
+
+**Gdy tolerancji nie wystarcza.** Przy A₁ = 60 ±0,10 mm tolerancja A₂ wyszłaby zero. Takiego wymiaru nie da się wykonać. Wyjścia są trzy:
+
+1. Zawęzić tolerancję A₁ w poprzedniej operacji.
+2. Obrobić powierzchnię A i stopień w jednym ustawieniu, czyli użyć bazy sprzężonej.
+3. Ustawić punkt zerowy na powierzchni A każdej sztuki, żeby wymiar mierzyć od bazy właściwej.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Najpierw znaleźć ogniwo zamykające.** To wymiar, którego obrabiarka nie trzyma bezpośrednio. Pomyłka w wyborze odwraca cały rachunek.
+* **Znaki odchyłek.** Przy ogniwie zmniejszającym odchyłka górna wpływa na dolną odchyłkę wyniku i odwrotnie. Częsty błąd to przepisanie odchyłek bez zamiany.
+* **Metoda max-min jest ostrożna.** Zakłada, że wszystkie ogniwa trafią naraz w wartości skrajne. W długich łańcuchach daje więc wąskie tolerancje ogniw składowych. Meller omawia też wymiar jako zmienną losową, czyli rozrzut wymiarów w partii.
+* **Wymiar operacyjny na rysunku operacyjnym.** Przeliczony wymiar wpisuje się do dokumentacji operacji. Operator ma mierzyć A₂, a nie X.

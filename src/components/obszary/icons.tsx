@@ -109,6 +109,15 @@ export const IcoPath = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Proces technologiczny: karta technologiczna z numerami operacji; bieżąca operacja (a). */
+export const IcoRoute = ({ className, ...p }: P) => (
+  <Svg className={`di-route ${className ?? ""}`} {...p}>
+    <rect x="4" y="2.5" width="16" height="19" rx="2" />
+    <path d="M7.5 7h2M7.5 17h2M12 7h5M12 17h5" />
+    <path className="a" d="M7.5 12h2M12 12h5" />
+  </Svg>
+);
+
 /** Pomiar i jakość: suwmiarka; szczęka przesuwna (a). */
 export const IcoCaliper = ({ className, ...p }: P) => (
   <Svg className={`di-cal ${className ?? ""}`} {...p}>
@@ -158,7 +167,7 @@ export const IcoBook = ({ className, ...p }: P) => (
 
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath,
+  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;

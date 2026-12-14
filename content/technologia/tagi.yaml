@@ -148,3 +148,11 @@
   nazwa: wejście
   haslo: wejście-w-materiał
   opis: Sposoby wejścia narzędzia w materiał.
+- slug: proces
+  nazwa: proces technologiczny
+  haslo: ''
+  opis: Planowanie obróbki części — operacje, bazy, wymiary operacyjne, dokumentacja.
+- slug: tolerancje
+  nazwa: tolerancje
+  haslo: ''
+  opis: Tolerancje wymiarów, łańcuchy wymiarowe i przeliczanie wymiarów operacyjnych.

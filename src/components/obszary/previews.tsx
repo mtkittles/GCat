@@ -209,6 +209,24 @@ export function TrochoidPreview() {
   );
 }
 
+/** Proces technologiczny: wiersze karty technologicznej (nr operacji, operacja); bieżąca operacja wyróżniona. */
+export function RoutePreview() {
+  const ops: [string, string][] = [["10", "cięcie pręta"], ["20", "toczenie — strona 1"], ["30", "toczenie — strona 2"], ["40", "frezowanie rowka"]];
+  return (
+    <div className="well pv-strip" aria-hidden>
+      <svg viewBox="0 0 220 86" preserveAspectRatio="xMidYMid meet">
+        {ops.map(([n, t], i) => (
+          <g key={n}>
+            <text x="14" y={18 + i * 19} className={`pv-code ${i === 2 ? "pv-t-acc" : "pv-t-mut"}`}>{n}</text>
+            <text x="44" y={18 + i * 19} className={`pv-code ${i === 2 ? "pv-t-ink2" : "pv-t-mut"}`}>{t}</text>
+          </g>
+        ))}
+        <path d="M12 61.5h196" className="pv-a" />
+      </svg>
+    </div>
+  );
+}
+
 /* ───────── Nauka (2026-12-08): podglądy kart ścieżek i narzędzi nauki ───────── */
 
 /** Toczenie: wałek w uchwycie (paski = obrót), nóż jedzie wzdłuż −Z i zostawia mniejszą średnicę. */
