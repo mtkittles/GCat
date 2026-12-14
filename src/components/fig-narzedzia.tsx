@@ -131,3 +131,43 @@ export function RowkiSrubowe({ id, x1, x2, y, d, beta = 30, z = 2 }: { id: strin
     </g>
   );
 }
+
+export type KsztaltFreza = "walcowy" | "kulisty" | "naroze" | "fazowy";
+/** Obrys części roboczej freza w pionie (ostrze w dół): ścianki od `yTop` do czoła w `yTip`. */
+export function obrysFreza(k: KsztaltFreza, x: number, yTip: number, d: number, yTop: number, o: { re?: number; kat?: number; dt?: number } = {}): string {
+  const r = d / 2;
+  if (k === "kulisty") return `M ${x - r} ${yTop} V ${yTip - r} A ${r} ${r} 0 0 0 ${x + r} ${yTip - r} V ${yTop} Z`;
+  if (k === "naroze") { const re = Math.min(o.re ?? r * 0.3, r); return `M ${x - r} ${yTop} V ${yTip - re} A ${re} ${re} 0 0 0 ${x - r + re} ${yTip} H ${x + r - re} A ${re} ${re} 0 0 0 ${x + r} ${yTip - re} V ${yTop} Z`; }
+  if (k === "fazowy") {
+    const dt = o.dt ?? d * 0.12, h = (r - dt / 2) / Math.tan(rad((o.kat ?? 90) / 2));
+    return `M ${x - r} ${yTop} V ${yTip - h} L ${x - dt / 2} ${yTip} H ${x + dt / 2} L ${x + r} ${yTip - h} V ${yTop} Z`;
+  }
+  return `M ${x - r} ${yTop} V ${yTip} H ${x + r} V ${yTop} Z`;
+}
+
+/**
+ * Frez trzpieniowy w widoku z boku, oś pionowa, czoło w dół (rysunki kart, lekcji i Technologii — jeden styl).
+ * `lc` — długość części roboczej z rowkami, `ch` — długość chwytu nad nią (0 — chwyt poza rysunkiem), `dCh` — średnica chwytu.
+ * Rowki śrubowe jako pasy w masce obrysu (`id` unikalny w rysunku); frez fazowy — rowki proste. Krawędzie skrawające rysuje rysunek.
+ */
+export function FrezPion({ id, x, yTip, d, lc, ch = 0, dCh, k = "walcowy", re, kat, dt, beta = 30, z = 2, opacity }: {
+  id: string; x: number; yTip: number; d: number; lc: number; ch?: number; dCh?: number; k?: KsztaltFreza; re?: number; kat?: number; dt?: number; beta?: number; z?: number; opacity?: number;
+}) {
+  const r = d / 2, yTop = yTip - lc, rc = (dCh ?? d) / 2;
+  const cid = `${id}-${Math.round(x)}-${Math.round(yTip)}`;          // kilka frezów w jednym rysunku (pętle) — osobne maski
+  const obrys = obrysFreza(k, x, yTip, d, yTop, { re, kat, dt });
+  const run = d / Math.tan(rad(beta)), krok = (Math.PI * d) / Math.tan(rad(beta)) / z, w = krok * 0.4;
+  const pasy: number[] = [];
+  if (k !== "fazowy") for (let y = yTop - run; y < yTip + w; y += krok) pasy.push(y);
+  return (
+    <g opacity={opacity}>
+      {ch > 0 && <path d={`M ${x - rc} ${yTop + 0.5} V ${yTop - ch + Math.min(2, ch / 4)} L ${x - rc + Math.min(2, ch / 4)} ${yTop - ch} H ${x + rc - Math.min(2, ch / 4)} L ${x + rc} ${yTop - ch + Math.min(2, ch / 4)} V ${yTop + 0.5} Z`} className="holder" />}
+      <defs><clipPath id={`${cid}-fp`}><path d={obrys} /></clipPath></defs>
+      <path d={obrys} className="cutter" />
+      <g clipPath={`url(#${cid}-fp)`}>
+        {pasy.map((y) => <path key={y} d={`M ${x - r} ${y} L ${x + r} ${y + run} L ${x + r} ${y + run + w} L ${x - r} ${y + w} Z`} className="holder" />)}
+        {k === "fazowy" && <rect x={x - d * 0.12} y={yTop} width={d * 0.24} height={lc} className="holder" />}
+      </g>
+    </g>
+  );
+}

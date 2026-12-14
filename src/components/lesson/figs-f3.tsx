@@ -1,4 +1,5 @@
 import { Code, Fig, mapper, Pt, Step, T, Dim } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F3 — ruchy. Styl i kolory z fig.tsx. */
 
@@ -27,7 +28,7 @@ export function SafeApproach() {
           <T x={m.X(E.x) - 5} y={m.Y(28)} anchor="end" cls="t-rap t-b">2. Z w dół</T>
           <Pt x={m.X(S.x)} y={m.Y(S.z)} label="Z50." pos="ne" cls="t-mono t-b" />
           {/* frez Ø10 w pozycji końcowej: krawędzie X−25 i X−15 */}
-          <rect x={m.X(-25)} y={m.Y(E.z + 14)} width={10 * m.u} height={14 * m.u} className="cutter" opacity={0.55} />
+          <FrezPion id="f3fp1" x={m.X(-25) + (10 * m.u) / 2} yTip={m.Y(E.z + 14) + (14 * m.u)} d={10 * m.u} lc={14 * m.u} opacity={0.55} />
           <Pt x={m.X(E.x)} y={m.Y(E.z)} label="X−20 Z5" pos="sw" cls="t-mono t-b" dot="pt-rap" />
           <line x1={m.X(-25)} y1={m.Y(E.z)} x2={m.X(-25)} y2={m.Y(-12)} className="p-ext" />
           <line x1={m.X(-15)} y1={m.Y(E.z)} x2={m.X(-15)} y2={m.Y(-12)} className="p-ext" />

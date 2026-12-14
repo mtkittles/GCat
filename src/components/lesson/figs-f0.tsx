@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 import TableMotionDemo from "./TableMotion";
 
 /* Rysunki lekcji F0.1 — układ współrzędnych frezarki. Styl i kolory z fig.tsx. */
@@ -282,7 +283,7 @@ export function MachinePoints() {
           <rect x={118} y={160} width={104} height={40} fill={c.hatch} className="p-con" />
           <rect x={252} y={30} width={36} height={40} className="spindle" />
           <rect x={259} y={70} width={22} height={18} className="holder" />
-          <rect x={266} y={88} width={8} height={40} className="cutter" />
+          <FrezPion id="f0fp1" x={266 + (8) / 2} yTip={88 + (40)} d={8} lc={40} />
           <line x1={322} y1={30} x2={121} y2={158} className="p-acc dashed" markerEnd={c.a("acc")} />
           <T x={205} y={100} cls="t-acc t-b">G54</T>
           <Pt x={322} y={30} label="M" pos="ne" cls="t-acc t-b" dot="pt-rap" />

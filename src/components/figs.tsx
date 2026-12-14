@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* ================= G02 / G03: I/J kontra R ================= */
 export function ArcIJ({ dir }: { dir: 2 | 3 }) {
@@ -146,7 +147,7 @@ export function ToolLen() {
           <line x1={60} y1={gz} x2={300} y2={gz} className="p-cons" />
           <T x={300} y={gz - 5} anchor="end" cls="t-mono">czoło wrzeciona</T>
           <rect x={138} y={gz} width={34} height={36} className="holder" />
-          <rect x={148} y={gz + 36} width={14} height={78} className="cutter" />
+          <FrezPion id="gfp1" x={148 + (14) / 2} yTip={gz + 36 + (78)} d={14} lc={78} />
           <line x1={60} y1={gz + 114} x2={300} y2={gz + 114} className="p-cons" />
           <T x={300} y={gz + 109} anchor="end" cls="t-mono t-acc">ostrze</T>
           <Dim x1={120} y1={gz} x2={120} y2={gz + 114} off={20} label="H01" c={c} lside={-1} cls="t-mono t-acc t-b" />
