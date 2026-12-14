@@ -113,6 +113,10 @@ async function main() {
     const brak = (tech ? SEKCJE[tech.data.typ] ?? [] : LABS_SEKCJE).filter((s) => !ids.has(s));
     if (brak.length) notes.push(`${key}: brak sekcji szablonu — ${brak.join(", ")}`);
     if (tech?.data.typ === "porownanie" && !/<Table[^>]*\ssort="true"/.test(body)) notes.push(`${key}: porównanie bez tabeli sortowanej (<Table sort="true">)`);
+    // opis pod tytułem: zdania dla uczącego się, nie lista tematów po dwukropku (uwaga Łukasza 2026-12-14)
+    const opis = String(tech?.data.short ?? "");
+    const poDwukropku = opis.includes(":") ? opis.slice(opis.indexOf(":") + 1) : "";
+    if ((poDwukropku.match(/,/g) ?? []).length >= 3) notes.push(`${key}: opis (short) jako lista po dwukropku — napisz 1–2 zdania: czym jest temat i czego się czytelnik dowie`);
     if (tech) {
       const txt = tekst(body);
       // hasła, do których prowadzą dymki artykułu (klucz markera jak w resolveKey: karta kodu, potem termin lub alias hasła)
