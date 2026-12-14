@@ -76,8 +76,8 @@ export function SubstituteBase() {
       {(c) => (
         <g>
           <line x1={180} y1={8} x2={180} y2={228} className="p-cons" />
-          <T x={90} y={20} anchor="middle" cls="t-b">Baza zastępcza C</T>
-          <T x={270} y={20} anchor="middle" cls="t-b">Baza sprzężona A</T>
+          <T x={90} y={40} anchor="middle" cls="t-b">Baza zastępcza C</T>
+          <T x={262} y={40} anchor="middle" cls="t-b">Baza sprzężona A</T>
           {/* baza zastępcza: A obrobiona wcześniej, narzędzie nastawione od C */}
           <Klocek x0={0} c={c} />
           <Dim c={c} x1={14} y1={182} x2={14} y2={62} label="60" lside={1} />

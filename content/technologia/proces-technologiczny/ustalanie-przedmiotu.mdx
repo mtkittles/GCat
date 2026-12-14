@@ -1,0 +1,177 @@
+---
+title: Ustalanie przedmiotu i błąd ustalenia
+slug: ustalanie-przedmiotu
+dzial: proces-technologiczny
+typ: temat
+order: 30
+short: >-
+  Ustalić przedmiot to odebrać mu tyle ruchów, ile wymaga obróbka. Artykuł
+  pokazuje stopnie swobody, typowe elementy ustalające, przestalenie oraz jak
+  policzyć błąd ustalenia w pryzmie i na kołku z luzem.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 2
+normy:
+  - PN-83/M-01250
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: prz-ustalanie-bazy
+    where: >-
+      6 stopni swobody (3 przesunięcia, 3 obroty); płaszczyzna strugana — 3
+      stopnie, rowek równoległy — 5, otwór o określonej głębokości i położeniu —
+      6; główna powierzchnia ustalająca co najmniej 3 stopnie, pomocnicza 1 lub
+      2; przestalenie zwiększa błąd wykonania partii
+    loc: slajdy „Zasady ustalania przedmiotów do obróbki”
+  - id: morek-bazy-obrobkowe
+    where: >-
+      ustalenie jako nadanie jednoznacznego położenia względem obrabiarki,
+      narzędzia lub ruchu roboczego (za Puff 1985); jeden stopień swobody —
+      jeden układ punktów oporowych; przestalenie niedopuszczalne; rowek — 5
+      stopni, wiercenie — 6
+    loc: rozdz. „Ustalenie przedmiotu”, „Zasady”
+  - id: prz-ustalanie-zadania
+    where: >-
+      pryzma długa odbiera 4 stopnie swobody, krótka 2; typowe układy baz:
+      płaszczyzna i kołki (pełny i ścięty), średnica i czoło w uchwycie, trzpień
+      z kołnierzem, kły i nakiełki
+    loc: slajdy „Typowe układy powierzchni bazowych”
+  - id: carrlane-kolki
+    where: >-
+      kołek okrągły ustala w dwóch osiach, ścięty w jednej, promieniowo wokół
+      okrągłego; razem bez zakleszczenia i bez nadmiarowego ustalenia
+    loc: strona produktu
+  - id: luszczewski-przestalenie
+    where: >-
+      błąd ustawienia e = eu + ez + ep (za Feld, Uchwyty obróbkowe, WNT 2002);
+      przestalenie i jego skutki; celowe przestalenie korpusów żeliwnych dla
+      sztywności; od czego zależy błąd przestalenia
+    loc: s. 1304–1305
+  - id: lv-blad-ustalenia
+    where: >-
+      błąd ustalenia ΔD = ΔY ± ΔB; ΔB = 0 przy zgodnych bazach; ΔY = 0 na
+      płaszczyźnie i na trzpieniu wciskanym; pryzma: ΔY = δd / (2 sin(α/2));
+      przyjęcie robocze ok. 1/3 tolerancji
+    loc: rozdz. 2, s. 264–266
+  - id: ruiyi-blad-kolka
+    where: >-
+      luz między kołkiem a otworem przesuwa bazę o maksymalny luz; przy dwóch
+      kołkach dochodzi błąd kątowy
+    loc: rozdz. „Clamp positioning accuracy analysis”
+  - id: jlc-pasowania
+    where: >-
+      luz maksymalny = maksymalny otwór − minimalny wałek; przykład 25,021 −
+      24,980 = 0,041 mm
+    loc: rozdz. „How Clearance Is Determined”
+  - id: carrlane-bazowanie
+    where: zasada 3-2-1; oparcia jak najdalej od siebie; siły skrawania w oparcia
+    loc: Locating & Clamping Principles
+powiazane:
+  kody: []
+  lekcje:
+    - F0.3
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - bazowanie
+  - mocowanie
+  - tolerancje
+---
+Przedmiot w obrabiarce musi za każdym razem trafić w to samo miejsce. Inaczej program wykona ten sam ruch, a wymiar na każdej sztuce wyjdzie inny. Ustalenie to nadanie przedmiotowi jednoznacznego położenia względem obrabiarki, narzędzia albo ruchu roboczego (Morek za Puffem). Zamocowanie przychodzi dopiero potem i tylko utrzymuje to położenie. Artykuł pokazuje, ile ruchów trzeba odebrać, czym się to robi i jak duży błąd zostaje.
+
+## Teoria \{#teoria}
+
+### Stopnie swobody \{#stopnie-swobody}
+
+<Diagram id="tech-stopnie-swobody" />
+
+Swobodny przedmiot ma sześć stopni swobody: trzy przesunięcia wzdłuż osi X, Y, Z i trzy obroty wokół tych osi (PRz). Carr Lane liczy je jako 12, bo osobno traktuje ruch w każdą stronę. Obie rachuby opisują to samo.
+
+### Ile stopni odebrać \{#ile-stopni-odebrac}
+
+Nie każda obróbka wymaga odebrania wszystkich sześciu. Liczy się tylko to, co wpływa na wymiary danej operacji. PRz i Morek podają przykład płytki:
+
+<Diagram id="tech-ile-stopni" />
+
+* **Płaszczyzna** frezowana na grubość: trzy stopnie. Przesunięcie płytki w bok nie zmienia grubości.
+* **Rowek równoległy do boku**: pięć stopni. Położenie rowka wzdłuż jego długości nie ma znaczenia.
+* **Otwór o określonym położeniu i głębokości**: wszystkie sześć.
+
+PRz nazywa powierzchnię, która odbiera co najmniej trzy stopnie, główną powierzchnią ustalającą. Powierzchnie pomocnicze odbierają jeden albo dwa stopnie. Główna ma przeważający wpływ na dokładność, więc wybiera się na nią powierzchnię dużą i dokładną.
+
+Typowy układ dla prostopadłościanu to zasada 3-2-1: trzy podpory pod spodem, dwa oparcia z boku i jedno z czoła. Opis z rysunkiem jest w artykule [Bazowanie i mocowanie przedmiotu](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
+
+### Elementy ustalające \{#elementy-ustalajace}
+
+<Diagram id="tech-uklady-baz" />
+
+PRz wymienia typowe układy baz i elementy, które je realizują:
+
+* **Płaszczyzna i dwa kołki** — spód odbiera trzy stopnie, kołek okrągły dwa, kołek ścięty jeden. Częsty układ przy frezowaniu i wierceniu korpusów.
+* **Uchwyt szczękowy** — szczęki ustalają średnicę, a ich czoło albo oparcie ustala położenie wzdłuż osi.
+* **Trzpień z kołnierzem** — tuleję ustala otwór i czoło. Dzięki temu toczona średnica zewnętrzna wychodzi współosiowa z otworem.
+* **Kły** — wałek oparty w nakiełkach na obu końcach. Nakiełki to baza specjalna, wykonana tylko do ustalania.
+* **Pryzma** — długa odbiera cztery stopnie swobody, krótka dwa (PRz). Długą ustala się wałki obrobione, krótką wałki surowe.
+
+### Przestalenie \{#przestalenie}
+
+Przestalenie to odebranie tego samego stopnia swobody przez dwa albo więcej elementów ustalających (Łuszczewski). Przedmiot może wtedy przyjąć różne położenia w przyrządzie. PRz dodaje, że przestalenie zwiększa rozrzut wymiarów w partii. Morek ujmuje to regułą: jeden stopień swobody odbiera jeden układ punktów oporowych.
+
+<Diagram id="tech-przestalenie-kolki" />
+
+Typowy przypadek to dwa kołki okrągłe w dwóch otworach. Rozstaw otworów w przedmiocie i rozstaw kołków w przyrządzie mają własne tolerancje. Gdy się różnią, przedmiot nie wejdzie albo się zaklinuje. Carr Lane rozwiązuje to kołkiem ściętym: okrągły ustala w dwóch kierunkach, a ścięty tylko obrót wokół okrągłego.
+
+**Przestalenie celowe.** Łuszczewski opisuje żeliwne korpusy obrabiarek, które przestala się świadomie, żeby zwiększyć sztywność ustawienia. Ceną jest odkształcenie korpusu po zamocowaniu. Błąd zależy wtedy od sztywności przyrządu, doboru powierzchni i powtarzalności dokręcania.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+**Błąd ustawienia** przedmiotu w przyrządzie Łuszczewski za Feldem rozkłada na trzy składniki:
+
+<Wzor f="e = e_u + e_z + e_p" legend="e — błąd ustawienia [mm]; e_u — błąd ustalenia [mm]; e_z — błąd zamocowania, np. odkształcenie od docisku [mm]; e_p — błąd położenia przyrządu na obrabiarce [mm]" caption="Błąd ustawienia" />
+
+**Błąd ustalenia** to przesunięcie położenia przedmiotu w partii, które wynika z samego sposobu ustalenia. Lv rozkłada go na dwie części:
+
+<Wzor f="\Delta D = \Delta Y \pm \Delta B" legend="\Delta D — błąd ustalenia [mm]; \Delta Y — przesunięcie bazy wynikające z tolerancji powierzchni ustalającej [mm]; \Delta B — błąd niezgodności baz [mm]" caption="Błąd ustalenia" />
+
+Gdy baza ustalenia pokrywa się z bazą wymiaru, ΔB = 0. Gdy się różnią, ΔB równa się tolerancji wymiaru, który łączy obie bazy. Przy ustaleniu na płaszczyźnie i na trzpieniu wciskanym ΔY = 0 (Lv).
+
+### Wałek w pryzmie \{#walek-w-pryzmie}
+
+Wałki z jednej partii mają różne średnice w granicach tolerancji. Mniejszy wałek opada w pryzmie niżej, więc jego oś się przesuwa.
+
+<Diagram id="tech-blad-pryzmy" />
+
+<Wzor f="\Delta Y = \frac{\delta_d}{2 \sin(\alpha/2)}" legend="\Delta Y — przesunięcie osi wałka [mm]; \delta_d — tolerancja średnicy wałka [mm]; \alpha — kąt pryzmy [°]" caption="Przesunięcie osi wałka w pryzmie" />
+
+Przykład: pryzma 90°, tolerancja średnicy wałka 0,06 mm (wartość przyjęta do rachunku).
+
+<Wzor f="\Delta Y = \frac{0,06}{2 \cdot \sin 45^\circ} = \frac{0,06}{1,414} \approx 0,042\ \text{mm}" caption="Pryzma 90°, tolerancja średnicy 0,06 mm" kind="obliczenie" />
+
+Lv przyjmuje roboczo, że błąd ustalenia nie powinien przekraczać mniej więcej jednej trzeciej tolerancji wymiaru. Przy wymiarze od osi z tolerancją 0,1 mm (wartość przyjęta do rachunku) ta granica to około 0,033 mm. Wynik 0,042 mm ją przekracza, więc lepiej zmienić sposób ustalenia, np. na uchwyt samocentrujący.
+
+### Otwór na kołku z luzem \{#kolek-z-luzem}
+
+Gdy przedmiot ustala się otworem na kołku albo trzpieniu z luzem, oś otworu może przesunąć się w obrębie luzu. Ruiyi przyjmuje jako błąd przesunięcia bazy luz maksymalny.
+
+<Diagram id="tech-kolek-luz" />
+
+<Wzor f="\Delta Y = S_{max} = D_{max} - d_{min}" legend="\Delta Y — przesunięcie osi otworu [mm]; S_{max} — luz maksymalny [mm]; D_{max} — maksymalna średnica otworu [mm]; d_{min} — minimalna średnica kołka [mm]" caption="Przesunięcie osi otworu na kołku z luzem" />
+
+Przykład z JLC CNC: otwór 25,000–25,021 mm i kołek 24,980–24,993 mm.
+
+<Wzor f="S_{max} = 25,021 - 24,980 = 0,041\ \text{mm}" caption="Luz maksymalny otworu ⌀25 na kołku" kind="obliczenie" />
+
+Oś otworu może więc leżeć w pasie 0,041 mm. Przy dwóch kołkach dochodzi jeszcze błąd kątowy, bo oba otwory mogą przesunąć się w przeciwne strony (Ruiyi). Trzpień rozprężny albo wciskany usuwa luz, więc ΔY = 0 (Lv).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Ustalenie przed zamocowaniem.** Docisk ma utrzymać położenie, a nie je tworzyć. Siły skrawania i docisku kieruje się w stronę podpór i oparć (Carr Lane).
+* **Dwa kołki okrągłe.** Bez kołka ściętego przedmiot klinuje się przy każdej różnicy rozstawu. Drugi kołek ścina się tak, żeby ustalał tylko obrót.
+* **Oparcia blisko siebie.** Oparcia rozstawione szeroko lepiej trzymają kierunek. Przy oparciach blisko siebie mały błąd rośnie z odległością od nich.
+* **Pryzma i wymiar od tworzącej.** Wzór na ΔY dotyczy położenia osi. Wymiar mierzony od górnej albo dolnej tworzącej wałka ma inny błąd i liczy się go osobno.
+* **Przestalenie celowe ma koszt.** Sztywniejsze ustawienie odkształca przedmiot. Po zwolnieniu docisku obrobiona powierzchnia może wyjść krzywa.

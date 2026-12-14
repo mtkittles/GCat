@@ -6,8 +6,8 @@ typ: temat
 order: 20
 short: >-
   Baza to powierzchnia, od której liczy się położenie innych powierzchni.
-  Artykuł wyjaśnia rodzaje baz, zasady ich wyboru i błąd ustalenia, który
-  powstaje, gdy baza obróbkowa różni się od bazy z rysunku.
+  Artykuł wyjaśnia rodzaje baz według normy, różnicę między bazą właściwą a
+  zastępczą oraz zasady wyboru baz do pierwszej i kolejnych operacji.
 obrobka:
   - frezowanie
   - toczenie
@@ -20,38 +20,38 @@ dodano: 2026-12-14
 sources:
   - id: prz-ustalanie-bazy
     where: >-
-      definicje wg PN-83/M-01250 (baza, bazowanie, zamocowanie); podział baz;
-      powierzchnia ustalająca główna odbiera co najmniej 3 stopnie swobody,
-      pomocnicza 1 lub 2; przestalenie zwiększa błąd wykonania partii; przykłady
-      liczby odbieranych stopni swobody
+      definicje wg PN-83/M-01250 (baza, bazowanie, zamocowanie); podział baz na
+      konstrukcyjne i produkcyjne, technologiczne i kontrolne, obróbkowe i
+      montażowe, stykowe, nastawcze i sprzężone
     loc: slajdy „Zasady ustalania przedmiotów do obróbki”
   - id: piesko-oprzyrzadowanie
     where: >-
       definicje baz konstrukcyjnej, technologicznej, kontrolnej, właściwej,
-      zastępczej, obróbkowej (stykowa, nastawcza, sprzężona), montażowej i
-      specjalnej; zasady wyboru baz do pierwszej i do dalszych operacji
+      zastępczej, obróbkowej (stykowa, nastawcza, sprzężona), montażowej,
+      naturalnej i specjalnej; zasady wyboru baz do pierwszej i do dalszych
+      operacji
     loc: slajdy „Rodzaje baz”, „Zasady wyboru baz”
   - id: prz-bazy-wlasciwe
     where: >-
-      baza właściwa jako najbardziej poprawne rozwiązanie; baza zastępcza różna
-      od konstrukcyjnej
+      baza właściwa jako rozwiązanie poprawne w pierwszej kolejności; baza
+      zastępcza różna od konstrukcyjnej; przykład otworu Φ40H7 od powierzchni A
     loc: slajdy „Zasady ustalania przedmiotów do obróbki”
-  - id: prz-ustalanie-zadania
+  - id: morek-bazy-obrobkowe
     where: >-
-      pryzma długa odbiera 4 stopnie swobody, krótka 2; typowe układy baz:
-      płaszczyzna i dwa kołki, średnica i czoło, kły
-    loc: slajdy „Typowe układy powierzchni bazowych”
+      baza stykowa (trzy punkty podparcia), nastawcza (linie lub punkty do
+      ustawienia i kontroli), sprzężona (rowek zespołem frezów tarczowych); baza
+      montażowa istnieje rzeczywiście
+    loc: rozdz. „Bazy obróbkowe”
+  - id: morek-bazy-cnc
+    where: >-
+      sztuczna baza technologiczna; zasady wyboru baz; ograniczenia w produkcji;
+      sondy przedmiotowe i bazy nastawcze; bazy sprzężone w produkcji masowej
+    loc: cały artykuł
   - id: prz-technologicznosc
     where: >-
       wymagania względem baz: pokrywanie się różnych baz i ich niezmienność;
       powierzchnie bazowe wystarczająco duże
     loc: slajdy „Technologiczność konstrukcji części”
-  - id: lv-blad-ustalenia
-    where: >-
-      błąd ustalenia ΔD = ΔY ± ΔB; ΔB = 0 przy zgodnych bazach; ΔY = 0 na
-      płaszczyźnie; pryzma: ΔY = δd / (2 sin(α/2)); przyjęcie robocze ok. 1/3
-      tolerancji
-    loc: rozdz. 2, s. 264–266
 powiazane:
   kody:
     - g54-g59
@@ -65,52 +65,59 @@ tagi:
   - bazowanie
   - tolerancje
 ---
-Każdy wymiar na rysunku ma początek. Powierzchnia, od której go liczymy, to baza. Konstruktor wybiera bazy tak, żeby część dobrze współpracowała z innymi. Technolog wybiera bazy tak, żeby część dało się ustalić i zmierzyć. Gdy te wybory się różnią, tolerancja z rysunku robi się ciaśniejsza dla obróbki.
+Każdy wymiar na rysunku ma początek. Powierzchnia, od której go liczymy, to baza. Konstruktor wybiera bazy tak, żeby część dobrze współpracowała z innymi. Technolog wybiera bazy tak, żeby część dało się ustalić, obrobić i zmierzyć. Gdy te wybory się różnią, tolerancja z rysunku robi się ciaśniejsza dla obróbki. Ten artykuł porządkuje nazwy baz i zasady ich wyboru. Samo ustalanie przedmiotu i błąd ustalenia opisuje artykuł [Ustalanie przedmiotu i błąd ustalenia](/technologia/proces-technologiczny/ustalanie-przedmiotu).
 
 ## Teoria \{#teoria}
 
 **Definicje.** Według PN-83/M-01250 (za PRz) baza to powierzchnia, linia albo punkt, od którego bezpośrednio określa się położenie innego elementu przedmiotu. Bazowanie to nadanie przedmiotowi położenia potrzebnego w operacji przez odebranie stopni swobody. Zamocowanie to przyłożenie sił, które utrzymują to położenie.
 
-**Rodzaje baz.** Norma dzieli bazy na konstrukcyjne i produkcyjne (Pieśko, PRz):
+### Rodzaje baz \{#rodzaje-baz}
 
-* **Konstrukcyjna** — przyjęta przez konstruktora, warunkuje współpracę części z innymi częściami wyrobu.
-* **Produkcyjna** — przyjęta przy wytwarzaniu. Dzieli się na technologiczne i kontrolne.
-* **Technologiczna** — używana w procesie technologicznym. Odmianami są baza obróbkowa i montażowa.
-* **Kontrolna** — używana do sprawdzenia, czy przedmiot zgadza się z wymaganiami.
-* **Obróbkowa** — określa położenie przedmiotu przy obróbce. Bywa stykowa, nastawcza albo sprzężona.
+<Diagram id="tech-podzial-baz" />
 
-**Bazy obróbkowe.** Baza stykowa dotyka elementów obrabiarki, uchwytu albo przyrządu. Bazę nastawczą ustawia się względem obrabiarki, uchwytu albo narzędzia. Bazę sprzężoną obrabia się w tym samym ustawieniu co powierzchnię, której położenie wyznacza. Wtedy ich wzajemne położenie zależy tylko od ruchów narzędzi (Pieśko).
+Norma dzieli bazy według tego, kto i po co je przyjmuje (Pieśko, PRz):
 
-**Baza właściwa i zastępcza.** Gdy baza produkcyjna pokrywa się z bazą konstrukcyjną, jest bazą właściwą. PRz uważa to rozwiązanie za poprawne w pierwszej kolejności. Gdy się różnią, baza produkcyjna jest zastępcza i wymiar trzeba przeliczyć.
+* **Konstrukcyjna:** przyjęta przez konstruktora. Warunkuje współpracę części z innymi częściami wyrobu.
+* **Produkcyjna:** przyjęta przy wytwarzaniu. Dzieli się na technologiczne i kontrolne.
+* **Technologiczna:** używana w procesie technologicznym. Odmianami są baza obróbkowa i montażowa.
+* **Kontrolna:** używana do sprawdzenia, czy przedmiot zgadza się z wymaganiami.
+* **Montażowa:** określa położenie części względem innych w zespole. Morek zwraca uwagę, że w odróżnieniu od konstrukcyjnej rzeczywiście istnieje na przedmiocie.
+* **Obróbkowa:** określa położenie przedmiotu przy obróbce.
+
+Pieśko dodaje podział według pochodzenia powierzchni. **Baza naturalna** to powierzchnia, która i tak jest na przedmiocie. **Baza specjalna** to powierzchnia obrobiona tylko po to, żeby służyć za bazę, np. nakiełki. Morek nazywa sztuczną bazą fragment półfabrykatu, którego nie ma w gotowym wyrobie.
+
+### Bazy obróbkowe \{#bazy-obrobkowe}
+
+<Diagram id="tech-bazy-obrobkowe-rodzaje" />
+
+* **Stykowa:** dotyka elementów obrabiarki, uchwytu albo przyrządu (Pieśko). Morek przedstawia ją w uproszczeniu jako trzy punkty podparcia.
+* **Nastawcza:** jej położenie ustawia się względem obrabiarki, uchwytu albo narzędzia (Pieśko). Morek podaje przykład korpusów na poziomych centrach frezarskich.
+* **Sprzężona:** obrabiana w tym samym ustawieniu co powierzchnia, której położenie wyznacza. Wzajemne położenie obu zależy wtedy tylko od narzędzi (Pieśko). Przykładem jest rowek frezowany zespołem frezów tarczowych (Morek).
+
+**Bazy w obróbce CNC.** Morek zauważa, że sondy przedmiotowe i przesuwanie układu współrzędnych w programie zwiększyły znaczenie baz nastawczych. Sonda mierzy położenie powierzchni, a sterowanie uwzględnia je w układzie współrzędnych. Baza mniej zależy wtedy od dokładności oprzyrządowania. Bazy sprzężone stosuje się według Morka głównie w produkcji masowej.
+
+### Baza właściwa i zastępcza \{#baza-wlasciwa-i-zastepcza}
+
+Gdy baza produkcyjna pokrywa się z bazą konstrukcyjną, jest bazą właściwą. PRz uważa to rozwiązanie za poprawne w pierwszej kolejności. Gdy się różnią, baza produkcyjna jest zastępcza i wymiar trzeba przeliczyć.
 
 <Diagram id="tech-baza-zastepcza" />
 
-Po lewej przedmiot leży na powierzchni C, a obrabiarka trzyma wymiar 40 od C. Wymiar 20 od A wychodzi z różnicy 60 − 40, więc zbiera błędy obu wymiarów. Po prawej powierzchnię A i stopień frezuje się w jednym ustawieniu, a wymiar 20 zależy tylko od ruchu narzędzia w Z. Przeliczenie tolerancji dla bazy zastępczej opisuje artykuł [Łańcuch wymiarowy](/technologia/proces-technologiczny/lancuch-wymiarowy).
-
-**Stopnie swobody.** Swobodny przedmiot ma sześć stopni swobody: trzy przesunięcia i trzy obroty. Nie każda obróbka wymaga odebrania wszystkich. PRz podaje przykłady płytki: płaszczyzna strugana wymaga odebrania trzech, rowek równoległy do krawędzi pięciu, a otwór o określonej głębokości i położeniu sześciu. Główna powierzchnia ustalająca odbiera co najmniej trzy stopnie, a pomocnicza jeden albo dwa. Praktyczny układ sześciu punktów opisuje artykuł [Bazowanie i mocowanie przedmiotu](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
-
-**Przestalenie.** Odebranie więcej stopni swobody, niż trzeba, albo odebranie tego samego stopnia dwa razy, zwiększa rozrzut wymiarów w partii (PRz). Przykładem są dwa kołki pełne w dwóch otworach. Dlatego drugi kołek bywa ścięty.
-
-**Typowe układy baz.** PRz wymienia między innymi:
-
-* płaszczyznę i dwa kołki, pełny i ścięty, przy frezowaniu i wierceniu,
-* średnicę zewnętrzną i czoło w uchwycie szczękowym przy toczeniu,
-* otwór i czoło na trzpieniu przy toczeniu tulei,
-* kły i nakiełki przy wałkach,
-* pryzmę: długą, która odbiera cztery stopnie swobody, i krótką, która odbiera dwa.
+Po lewej przedmiot leży na powierzchni C, a obrabiarka trzyma wymiar 40 od C. Wymiar 20 od A wychodzi z różnicy 60 − 40, więc zbiera błędy obu wymiarów. Po prawej powierzchnię A i stopień frezuje się w jednym ustawieniu, a wymiar 20 zależy tylko od ruchu narzędzia w Z. Przeliczenie tolerancji opisuje artykuł [Łańcuch wymiarowy](/technologia/proces-technologiczny/lancuch-wymiarowy).
 
 ## Zasady wyboru baz \{#zasady-wyboru-baz}
 
-**Do pierwszej operacji** przedmiot jest jeszcze surowy. Pieśko zaleca:
+**Do pierwszej operacji** przedmiot jest jeszcze surowy. Pieśko i Morek zalecają:
 
 1. Uwzględnić rodzaj półfabrykatu i sposób jego wykonania.
-2. Wybrać powierzchnie równe i czyste, bez śladów po nadlewkach.
+2. Wybrać powierzchnie równe i czyste, bez śladów po odciętych nadlewkach.
 3. W odlewach wybrać powierzchnie, które przy odlewaniu były na dole.
 4. W tulejach i tarczach z odlewu ustalać na powierzchni zewnętrznej, a nie na otworze.
 5. Brać możliwie dużą powierzchnię, bo daje pewniejsze podparcie.
 6. Gdy część powierzchni zostaje surowa, za bazę wziąć powierzchnię nieobrabianą.
 
-**Do dalszych operacji** (Pieśko):
+Punkt 6 ma prosty sens. Powierzchnie obrobione w pierwszej operacji będą wtedy dobrze położone względem tych, które zostaną surowe.
+
+**Do dalszych operacji** (Pieśko, Morek):
 
 1. Ustalać na powierzchni już obrobionej.
 2. Wybrać bazę zgodną z bazą konstruktora, czyli bazę właściwą.
@@ -119,25 +126,20 @@ Po lewej przedmiot leży na powierzchni C, a obrabiarka trzyma wymiar 40 od C. W
 
 Punkty 2 i 3 to zasada zbieżności baz i zasada stałości baz. PRz w materiale o technologiczności konstrukcji opisuje te same wymagania jako pokrywanie się różnych baz i ich niezmienność.
 
-## Wzór i przykład \{#wzór-i-przykład}
+**Gdy zasad nie da się zachować.** Morek zaznacza, że w produkcji nie zawsze da się spełnić wszystkie zasady naraz. Przykładem jest ustalenie kątowe, które czasem wymaga powierzchni surowej. Technolog wybiera wtedy kompromis i sprawdza go łańcuchem wymiarowym.
 
-**Błąd ustalenia** to przesunięcie położenia przedmiotu w partii, które wynika z samego sposobu ustalenia. Lv rozkłada go na dwie części:
+## Przykład: jakie bazy dla wałka \{#przyklad}
 
-<Wzor f="\Delta D = \Delta Y \pm \Delta B" legend="\Delta D — błąd ustalenia [mm]; \Delta Y — przesunięcie bazy wynikające z tolerancji powierzchni ustalającej [mm]; \Delta B — błąd niezgodności baz [mm]" caption="Błąd ustalenia" />
+Wałek z artykułu [Struktura procesu technologicznego](/technologia/proces-technologiczny/struktura-procesu) przechodzi przez trzy operacje. Wybór baz przyjęto do przykładu według zasad powyżej.
 
-Gdy baza ustalenia pokrywa się z bazą wymiaru, ΔB = 0. Gdy się różnią, ΔB równa się tolerancji wymiaru, który łączy obie bazy. Przy ustaleniu na płaszczyźnie ΔY = 0 (Lv).
-
-**Wałek w pryzmie.** Wałki z jednej partii mają różne średnice w granicach tolerancji. Mniejszy wałek opada w pryzmie niżej, więc jego oś się przesuwa.
-
-<Diagram id="tech-blad-pryzmy" />
-
-<Wzor f="\Delta Y = \frac{\delta_d}{2 \sin(\alpha/2)}" legend="\Delta Y — przesunięcie osi wałka [mm]; \delta_d — tolerancja średnicy wałka [mm]; \alpha — kąt pryzmy [°]" caption="Przesunięcie osi wałka w pryzmie" />
-
-Przykład: pryzma 90°, tolerancja średnicy wałka 0,06 mm (wartość przyjęta do rachunku).
-
-<Wzor f="\Delta Y = \frac{0,06}{2 \cdot \sin 45^\circ} = \frac{0,06}{1,414} \approx 0,042\ \text{mm}" caption="Pryzma 90°, tolerancja średnicy 0,06 mm" kind="obliczenie" />
-
-Lv przyjmuje roboczo, że błąd ustalenia nie powinien przekraczać mniej więcej jednej trzeciej tolerancji wymiaru. Przy wymiarze od osi z tolerancją 0,1 mm (wartość przyjęta do rachunku) ta granica to około 0,033 mm. Wynik 0,042 mm ją przekracza, więc lepiej zmienić sposób ustalenia, np. na uchwyt samocentrujący.
+<Table caption="Bazy obróbkowe wałka — treść przyjęta do przykładu">
+  | Operacja           | Baza stykowa                       | Zasada                                         |
+  | ------------------ | ---------------------------------- | ---------------------------------------------- |
+  | 20, ustawienie 1   | surowa średnica pręta i czoło      | pierwsza operacja: równa i czysta powierzchnia |
+  | 20, ustawienie 2   | obrobiona średnica ⌀40 i jej czoło | dalsza operacja: powierzchnia obrobiona        |
+  | 30, rowek wpustowy | ⌀40 w pryzmie i czoło              | ta sama baza co w ustawieniu 2                 |
+  | 40, kontrola       | ⌀40 jako baza kontrolna            | baza kontrolna zgodna z obróbkową              |
+</Table>
 
 ## Na co uważać \{#na-co-uważać}
 
@@ -145,3 +147,4 @@ Lv przyjmuje roboczo, że błąd ustalenia nie powinien przekraczać mniej więc
 * **Zmiana bazy w środku procesu.** Każda nowa baza dokłada błąd. Lepiej obrobić bazę w pierwszej operacji i trzymać się jej do końca.
 * **Punkt zerowy na innej powierzchni niż baza.** Przy obróbce CNC baza nastawcza to często powierzchnia, na której ustawia się punkt zerowy. Gdy jest nią np. stół zamiast górnej powierzchni przedmiotu, wymiar od góry zależy od grubości każdej sztuki.
 * **Baza kontrolna inna niż obróbkowa.** Jeśli kontrola mierzy od innej powierzchni niż ta, od której obrabiano, sztuka dobra w obróbce może wyjść poza tolerancję w pomiarze.
+* **Ślady po nadlewkach i wypływkach.** Na takiej powierzchni przedmiot kołysze się na podporach. Pierwszą bazę wybiera się na powierzchni równej.
