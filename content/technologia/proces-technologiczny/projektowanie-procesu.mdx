@@ -1,0 +1,183 @@
+---
+title: Projektowanie procesu krok po kroku
+slug: projektowanie-procesu
+dzial: proces-technologiczny
+typ: temat
+order: 110
+short: >-
+  Artykuł łączy cały dział w jeden przykład: wałek z czopami pod łożyska od
+  rysunku do karty technologicznej. Pokazuje kolejne decyzje technologa i
+  sprawdza naddatek na szlifowanie rachunkiem.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 3
+normy:
+  - ISO 286-1
+stan: szkic
+plan: free
+dodano: 2026-12-14
+sources:
+  - id: pk-projekt-procesu
+    where: >-
+      etapy projektu procesu od rysunku wykonawczego do kart instrukcyjnych;
+      zawartość karty technologicznej
+    loc: etapy 1–12
+  - id: swic-walki
+    where: >-
+      obróbka cieplna po obróbce zgrubnej; marszruta wału z obróbką cieplną
+      między operacjami skrawania; naddatek na szlifowanie 0,3 mm po toczeniu i
+      najwyżej 0,3–0,4 mm na średnicy
+    loc: s. 21–22, 41, 155–156
+  - id: prz-naddatki
+    where: >-
+      wałek ⌀50 z pręta walcowanego, trzy stopnie obróbki; naddatki tablicowe
+      3,0 + 1,3 + 0,4 mm i pręt ⌀55
+    loc: slajdy „Naddatki na obróbkę”, przykład
+  - id: gil-polfabrykat-naddatki
+    where: >-
+      naddatek minimalny i maksymalny z wymiarów i tolerancji dwóch operacji;
+      wał z pręta w produkcji jednostkowej i małoseryjnej, z odkuwki w seryjnej
+    loc: s. 4–14, tab. 1
+  - id: bogdan-chudy-naddatki
+    where: długość półfabrykatu LPF = L + 2qc
+    loc: wykład „Naddatki na obróbkę”
+  - id: xometry-pasowania
+    where: szlifowanie wałków IT5–7, toczenie IT7–13, frezowanie IT10–13
+    loc: rozdz. o klasach IT procesów
+  - id: prz-metody-obrobki
+    where: frezowanie czołowe IT8, obwodowe IT10
+    loc: slajdy „Metody obróbki”
+  - id: zpe-dokumentacja-odlewow
+    where: >-
+      dokumentacja uproszczona dla produkcji jednostkowej i małoseryjnej
+      prostych części
+    loc: e-book, rozdz. o dokumentacji technologicznej
+  - id: wiki-it-grade
+    where: tolerancje IT dla 30–50 mm (IT6 16, IT9 62, IT12 250 µm)
+    loc: tablica
+  - id: simplybearings-iso
+    where: wałek g6 dla 30–40 mm, odchyłki −9 / −25 µm
+    loc: tablica wałków
+  - id: zych-projektowanie-procesow
+    where: numeracja operacji co 5 albo co 10; czasy tpz i tj
+    loc: s. 16–17
+  - id: jlc-obrobka-cieplna
+    where: obróbka zgrubna w stanie miękkim, obróbka końcowa po odpuszczaniu
+    loc: cały artykuł
+  - id: sandvik-toczenie-twarde
+    where: toczenie na twardo krótsze i tańsze od szlifowania o 70% lub więcej
+    loc: strona gatunków do stali hartowanej
+  - id: engineer-toczenie-twarde
+    where: smukłość przy toczeniu na twardo 2:1, najwyżej 4:1, z konikiem 8:1
+    loc: cały artykuł
+powiazane:
+  kody:
+    - g71-g70
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - proces
+  - tolerancje
+  - zgrubna
+  - wykanczanie
+---
+Poprzednie artykuły działu opisują osobne decyzje: bazy, półfabrykat, naddatki, dokładność, obróbkę cieplną, dokumenty. W pracy technologa podejmuje się je razem, na jednej części. Ten artykuł prowadzi przez wszystkie kroki na przykładzie wałka. Wymiary i wymagania części są przyjęte do przykładu.
+
+## Teoria \{#teoria}
+
+<Diagram id="tech-etapy-projektowania" />
+
+Politechnika Krakowska dzieli projekt procesu obróbki na kolejne etapy. Zaczyna od rysunku wykonawczego, przechodzi przez półfabrykat, warianty procesu i obrabiarki, a kończy na kartach. Rysunek powyżej grupuje je w cztery fazy. Kolejność ma znaczenie: naddatków nie da się policzyć bez znanej liczby stopni obróbki, a dokumentów nie da się wypełnić bez marszruty.
+
+## Krok 1: analiza rysunku \{#analiza}
+
+<Diagram id="tech-walek-przyklad" />
+
+Wałek ma dwa czopy ⌀40 g6 pod łożyska, część środkową ⌀50 i rowek wpustowy. Czopy są hartowane i mają chropowatość Ra 0,4. Materiał to stal do ulepszania cieplnego, cała część jest ulepszona. Seria jest mała, kilkadziesiąt sztuk.
+
+Z rysunku wynikają trzy wnioski:
+
+* **Czopy ⌀40 g6** to klasa IT6, a \[\[Rz — chropowatość|Ra]] 0,4 µm to wymaganie gładkości. Według Xometry toczenie daje IT7–13, a szlifowanie wałków IT5–7. Czopy trzeba więc szlifować.
+* **Hartowanie czopów** oznacza, że szlifowanie wypada po obróbce cieplnej (Świć, JLC CNC).
+* **Rowek wpustowy 14 N9** wymaga frezowania. Szerokość N9 to klasa IT9. Xometry podaje dla frezowania IT10–13, PRz dla frezowania czołowego IT8. Rowek jest więc na granicy możliwości frezowania i trafia do kontroli pierwszej sztuki.
+
+## Krok 2: półfabrykat \{#polfabrykat}
+
+Gil zaleca dla wałów pręt w produkcji jednostkowej i małoseryjnej, a odkuwkę w seryjnej. W małej serii bierzemy więc pręt walcowany. PRz liczy naddatki dla wałka ⌀50 z pręta walcowanego metodą tablicową: 3,0 + 1,3 + 0,4 mm na średnicy, czyli pręt ⌀55. Tę samą średnicę przyjmujemy tutaj, bo środkowa średnica ⌀50 wyznacza wymiar pręta.
+
+Długość półfabrykatu liczy się wzorem Bogdan-Chudy:
+
+<Wzor f="L_{PF} = L + 2q_c = 250 + 2 \cdot 2,5 = 255" legend="L_{PF} — długość półfabrykatu [mm]; L — długość części [mm]; q_c — naddatek na czoło [mm], przyjęty do przykładu" caption="Długość pręta, mm" kind="obliczenie" />
+
+Opis doboru jest w artykułach [Dobór półfabrykatu](/technologia/proces-technologiczny/polfabrykat) i [Naddatki na obróbkę](/technologia/proces-technologiczny/naddatki-na-obrobke).
+
+## Krok 3: bazy \{#bazy}
+
+Do toczenia i szlifowania wałek ustala się w kłach, na nakiełkach. Nakiełki wykonuje się w pierwszej operacji i służą one aż do szlifowania. Dzięki temu wszystkie średnice mają wspólną oś. Zasady doboru baz opisuje artykuł [Bazy i ich dobór](/technologia/proces-technologiczny/bazy-obrobkowe).
+
+## Krok 4: marszruta \{#marszruta}
+
+<Diagram id="tech-marszruta-przyklad" />
+
+Marszruta wzoruje się na procesie wału ze Świcia: obróbka cieplna przeplata się z operacjami skrawania. Numery operacji idą co 10, jak zaleca Zych.
+
+<Table caption="Karta technologiczna wałka — treść przyjęta do przykładu">
+  | Nr | Operacja                                    | Stanowisko           | Baza, uchwyt      |
+  | -- | ------------------------------------------- | -------------------- | ----------------- |
+  | 10 | cięcie pręta ⌀55 na 255 mm                  | piła                 | imadło piły       |
+  | 20 | planowanie czół, nakiełki, toczenie zgrubne | tokarka CNC          | uchwyt, potem kły |
+  | 30 | ulepszanie cieplne                          | hartownia            | —                 |
+  | 40 | toczenie kształtujące, czopy ⌀40,3          | tokarka CNC          | kły + zabierak    |
+  | 50 | frezowanie rowka wpustowego                 | centrum frezarskie   | pryzmy            |
+  | 60 | hartowanie czopów, odpuszczanie niskie      | hartownia            | —                 |
+  | 70 | szlifowanie czopów ⌀40 g6                   | szlifierka do wałków | kły               |
+  | 80 | kontrola końcowa                            | kontrola             | —                 |
+</Table>
+
+Ulepszanie przed toczeniem kształtującym odpowiada kolejności ze Świcia: wysokie odpuszczanie po toczeniu zgrubnym, potem dalsze toczenie. Rowek jest frezowany przed hartowaniem czopów, tak jak frezowanie przed hartowaniem w marszrucie Świcia. Po hartowaniu zostaje tylko szlifowanie.
+
+## Krok 5: dokładność i naddatki czopów \{#naddatki}
+
+Każda operacja zawęża tolerancję czopa. Wartości IT dla przedziału 30–50 mm pochodzą z tablicy ISO 286 (Wikipedia):
+
+<Table caption="Średnica czopa po operacjach">
+  | Operacja | Średnica | Klasa | Tolerancja |
+  | -------- | -------- | ----- | ---------- |
+  | 20       | ⌀42      | IT12  | 250 µm     |
+  | 40       | ⌀40,3 h9 | IT9   | 62 µm      |
+  | 70       | ⌀40 g6   | IT6   | 16 µm      |
+</Table>
+
+Naddatek na szlifowanie to nominalnie 0,3 mm na średnicy. Świć podaje tę wartość w przykładzie wału i zaleca na końcowe szlifowanie najwyżej 0,3–0,4 mm. Rzeczywisty naddatek zależy jednak od tolerancji obu operacji. Według Gila naddatek minimalny powstaje przy dolnym wymiarze z operacji poprzedniej i górnym z bieżącej:
+
+<Wzor f="q_{min} = 40,238 - 39,991 = 0,247 \\ q_{max} = 40,300 - 39,975 = 0,325" caption="Naddatek minimalny na średnicy, mm; Naddatek maksymalny na średnicy, mm" kind="obliczenie" />
+
+Wymiary graniczne: po toczeniu ⌀40,3 h9, czyli 40,238–40,300 mm; po szlifowaniu ⌀40 g6, czyli 39,975–39,991 mm (SimplyBearings). Szlifowanie zdejmuje więc od 0,247 do 0,325 mm na średnicy. Mieści się to w zaleceniu Świcia. Jeśli po hartowaniu czop się wygnie, naddatek minimalny musi pokryć także to ugięcie. Opis w artykule [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
+
+### Wariant: toczenie na twardo \{#wariant}
+
+Etap wyboru wariantu (Politechnika Krakowska) pozwala sprawdzić inną drogę. Operację 70 można by zastąpić toczeniem na twardo ostrzem CBN. Sandvik podaje, że skraca to czas i koszt o 70% lub więcej w porównaniu ze szlifowaniem. The Engineer stawia jednak warunek smukłości przedmiotu:
+
+<Wzor f="\frac{L}{D} = \frac{250}{40} \approx 6,3" caption="Smukłość wałka" kind="obliczenie" />
+
+Przy mocowaniu jednostronnym zalecane jest 2:1, najwyżej 4:1. Z podparciem konikiem dopuszczalne jest 8:1. Wałek mieści się więc w granicy tylko z konikiem. Klasa IT6 leży przy tym poza typowym zakresem toczenia, który Xometry podaje jako IT7–13. W przykładzie zostaje szlifowanie; toczenie na twardo trzeba by potwierdzić próbą.
+
+## Krok 6: dokumenty \{#dokumenty}
+
+Tabela z kroku 4 to treść karty technologicznej. Dla małej serii prostej części wystarcza według ZPE dokumentacja uproszczona. Operacje CNC i obróbka cieplna potrzebują jednak własnych kart, bo bez nich nie da się ustawić maszyny ani zlecić hartowania:
+
+* karty ustawienia z programami dla operacji 20, 40 i 50 oraz karta instrukcyjna szlifowania 70,
+* karty obróbki cieplnej dla operacji 30 i 60,
+* karta kontroli z wymiarami czopów, chropowatością i twardością.
+
+Zawartość każdego dokumentu opisuje artykuł [Dokumentacja technologiczna](/technologia/proces-technologiczny/dokumentacja-technologiczna). W operacji 40 tokarka CNC zostawia naddatek pod szlifowanie. Na tokarce Fanuc robi się to w cyklu G71 z obróbką wykańczającą G70 i programowaną średnicą ⌀40,3.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Kolejność decyzji.** Liczbę stopni obróbki ustala się z wymagań rysunku. Dopiero potem liczy się naddatki i dobiera pręt.
+* **Wspólna baza.** Każda zmiana bazy między operacjami dodaje błąd ustawienia, który musi pokryć naddatek. Nakiełki jako jedna baza od operacji 20 do 70 trzymają czopy na wspólnej osi.
+* **Naddatek liczony z granic.** Nominalne 0,3 mm to za mało informacji. Rachunek z wymiarów granicznych pokazuje rzeczywisty zakres 0,247–0,325 mm.
+* **Dane przykładu.** Wymiary, materiał i seria są przyjęte do przykładu. Dla innej części te same kroki dadzą inne liczby.
