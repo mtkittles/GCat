@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { Plytka } from "@/components/fig-narzedzia";
 
 /*
   Rysunki V3.2f (dział Płytki ISO: oznaczenie oprawek ISO 5608) — styl jak figs-noze.tsx: szerokość 360,
@@ -30,7 +31,7 @@ export function HolderCode() {
       {(c) => (
         <g>
           <path d={P([[tx + 4, ty - 2], [v2[0] + 14, v2[1] - 8], [xs1, v2[1] - 8], [xs1, yEnd], [xs0, yEnd], [xs0, v1[1] + 10], [v1[0] - 2, v1[1] + 8]])} className="holder" />
-          <path d={P([[tx, ty], v2, v3, v1])} className="cutter" />
+          <Plytka k="C" tip={[tx, ty]} kier={-(180 - kr + krp) / 2} s={L / (12.7 / Math.sin(rad(80)))} />
           <line x1={tx} y1={ty} x2={v1[0]} y2={v1[1]} className="p-acc thick" />
           <line x1={tx} y1={ty} x2={tx - 70} y2={ty} className="p-cons" markerEnd={c.a("cons")} />
           <T x={tx - 70} y={ty - 8} cls="t-sm t-mut">posuw</T>

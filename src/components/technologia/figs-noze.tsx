@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { Plytka } from "@/components/fig-narzedzia";
 
 /*
   Rysunki V3.1c (dział Narzędzia: noże tokarskie) — styl jak figs-otwory.tsx: szerokość 360, materiał kreskowany,
@@ -22,6 +23,7 @@ export function ExternalTool() {
   const d2: [number, number] = [Math.cos(rad(krp)), Math.sin(rad(krp))];  // krawędź pomocnicza
   const v1: [number, number] = [tx + L * d1[0], ty + L * d1[1]], v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
   const v3: [number, number] = [v1[0] + L * d2[0], v1[1] + L * d2[1]];
+  const kier = -(180 - kr + krp) / 2, sP = L / (12.7 / Math.sin(rad(80)));   // płytka C: bok L, dwusieczna naroża
   const cx = (tx + v3[0]) / 2, cy = (ty + v3[1]) / 2;
   const q: [number, number] = [tx + (ap / d1[1]) * d1[0], ty + ap];
   const grow = (p: [number, number], k: number): [number, number] => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k];
@@ -37,9 +39,9 @@ export function ExternalTool() {
           {/* oprawka: głowica pod płytką i trzonek */}
           <path d={P([[tx + 6, ty + 10], [v2[0] + 10, v2[1] - 2], [v3[0] + 22, v3[1] - 8], [350, v3[1] - 8], [350, 236], [v1[0] + 2, 236], [v1[0] - 2, v1[1] + 6]])} className="holder" />
           {/* podkładka (obrys większy od płytki) */}
-          <path d={P([grow([tx, ty], 1.08), grow(v2, 1.08), grow(v3, 1.08), grow(v1, 1.08)])} className="p-cons" fill="none" />
+          <Plytka k="C" tip={grow([tx, ty], 1.08)} kier={kier} s={sP * 1.08} otwor={false} cls="p-cons" fill="none" />
           {/* płytka i docisk */}
-          <path d={P([[tx, ty], v2, v3, v1])} className="cutter" />
+          <Plytka k="C" tip={[tx, ty]} kier={kier} s={sP} otwor={false} />
           <circle cx={cx} cy={cy} r={8} className="holder" />
           <circle cx={cx} cy={cy} r={3} className="p-sym" fill="none" />
           <line x1={tx} y1={ty} x2={tx + (q[0] - tx) * 1.5} y2={ty + (q[1] - ty) * 1.5} className="p-acc thick" />

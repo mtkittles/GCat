@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Gwintownik, Wiertlo } from "@/components/fig-narzedzia";
 
 /*
   Rysunki V3.1b (dział Narzędzia: otwory) — styl jak figs-frezy.tsx: szerokość 360, materiał kreskowany,
@@ -21,8 +22,6 @@ export function TwistDrill() {
   const x0 = 16, x1 = 112, x2 = 268;        // chwyt, część robocza do czoła
   const tip = x2 + rb / Math.tan(rad(59));  // stożek 118° — poglądowo
   const top = ax - rb, bot = ax + rb;
-  const run = (2 * rb) / Math.tan(rad(30)); // linia śrubowa — ilustracja
-  const xs = [120, 150, 180, 210, 240];
   // widok od czoła
   const cx = 268, cy = 182, R = 34, w = 5;
   const ex = Math.sqrt(R * R - w * w);
@@ -31,15 +30,9 @@ export function TwistDrill() {
       caption={<>U góry widok z boku, u dołu z prawej widok od czoła; kąt wierzchołkowy i pochylenie rowków narysowano poglądowo.</>}>
       {(c) => (
         <g>
-          <defs><clipPath id="two-clip"><rect x={x1} y={top} width={x2 - x1} height={2 * rb} /></clipPath></defs>
           <line x1={8} y1={ax} x2={tip + 24} y2={ax} className="axis-c" />
-          {/* chwyt */}
-          <path d={`M ${x0 + 4} ${ax - rs} H ${x1} V ${ax + rs} H ${x0 + 4} L ${x0} ${ax + rs - 4} V ${ax - rs + 4} Z`} className="holder" />
-          {/* część robocza ze stożkiem */}
-          <path d={P([[x1, top], [x2, top], [tip, ax], [x2, bot], [x1, bot]])} className="cutter" />
-          <g clipPath="url(#two-clip)">
-            {xs.map((x) => <line key={x} x1={x} y1={top} x2={x + run} y2={bot} className="p-sym" />)}
-          </g>
+          {/* chwyt, część robocza z rowkami i stożek ostrza — biblioteka rysunków */}
+          <Wiertlo id="two" x0={x0} xTip={tip} y={ax} d={2 * rb} lc={x2 - x1} phi={118} dCh={2 * rs} />
           <line x1={x2} y1={top} x2={tip} y2={ax} className="p-acc thick" />
           <line x1={x2} y1={bot} x2={tip} y2={ax} className="p-acc thick" />
           {/* kąt wierzchołkowy */}
@@ -184,24 +177,16 @@ export function SpotCenterDrill() {
 /* ================= gwintowniki: rowki a kierunek wióra ================= */
 export function TapTypes() {
   const xs = [50, 140, 230, 320], y0 = 40, y1 = 160, yc = 136, hw = 18;
-  const body = (x: number) => P([[x - hw, y0], [x + hw, y0], [x + hw, yc], [x + hw - 7, y1], [x - hw + 7, y1], [x - hw, yc]]);
+  const typy = ["proste", "ostrze", "srubowe", "brak"] as const;
   return (
     <Fig id="tgw" code="gwintownik" title="Gwintowniki — rowki i kierunek odprowadzania wióra" h={232} legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
       caption={<>Cztery rodzaje gwintowników w widoku z boku; strzałka pokazuje, dokąd uchodzi wiór.</>}>
       {(c) => (
         <g>
-          <defs><clipPath id="tgw-clip"><path d={body(230)} /></clipPath></defs>
           {xs.map((x, i) => (
             <g key={x}>
-              <rect x={x - 9} y={16} width={18} height={y0 - 16} className="holder" />
-              <path d={body(x)} className="cutter" />
-              {Array.from({ length: 13 }, (_, k) => y0 + 8 + k * 9).filter((y) => y < y1 - 3).map((y) => (
-                <line key={y} x1={x - hw + (y > yc ? ((y - yc) / (y1 - yc)) * 7 : 0)} y1={y} x2={x + hw - (y > yc ? ((y - yc) / (y1 - yc)) * 7 : 0)} y2={y + 3} className="p-sym" />
-              ))}
+              <Gwintownik id={`tgw${i}`} x={x} yTip={y1} d={2 * hw} p={9} gw={y1 - y0} nakroj={y1 - yc} l={y1 - 16} rowki={typy[i]} />
               <rect x={x - hw - 4} y={yc} width={2 * hw + 8} height={y1 - yc} className="p-cons" fill="none" />
-              {i === 0 && <rect x={x - 4} y={y0} width={8} height={y1 - y0 - 2} className="holder" />}
-              {i === 1 && <path d={P([[x - 4, y0], [x + 4, y0], [x + 4, yc - 6], [x + 12, y1 - 2], [x + 2, y1 - 2], [x - 4, yc]])} className="holder" />}
-              {i === 2 && <g clipPath="url(#tgw-clip)">{[0, 34, 68, 102].map((d) => <path key={d} d={`M ${x - hw} ${y0 + d + 22} L ${x + hw} ${y0 + d}`} className="p-sym thick" />)}</g>}
             </g>
           ))}
           {/* kierunki wióra */}
@@ -291,7 +276,7 @@ export function Reamer() {
           <line x1={8} y1={ax} x2={300} y2={ax} className="axis-c" />
           <path d={`M ${x0 + 4} ${ax - 14} H ${x1} V ${ax + 14} H ${x0 + 4} L ${x0} ${ax + 10} V ${ax - 10} Z`} className="holder" />
           <path d={P([[x1, ax - r], [x2 - ch, ax - r], [x2, ax - r + ch], [x2, ax + r - ch], [x2 - ch, ax + r], [x1, ax + r]])} className="cutter" />
-          {xs.map((x) => <line key={x} x1={x} y1={ax - r} x2={x} y2={ax + r} className="p-sym" />)}
+          {xs.map((x) => <rect key={x} x={x - 4} y={ax - r} width={8} height={2 * r} className="holder" />)}
           <line x1={x2 - ch} y1={ax - r} x2={x2} y2={ax - r + ch} className="p-acc thick" />
           <line x1={x2 - ch} y1={ax + r} x2={x2} y2={ax + r - ch} className="p-acc thick" />
           <line x1={64} y1={30} x2={64} y2={ax - 14} className="p-ext" /><Step x={64} y={22} n={1} />

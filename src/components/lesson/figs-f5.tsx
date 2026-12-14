@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Gwintownik } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F5 — cykle wiercenia. Styl i kolory z fig.tsx. */
 
@@ -241,7 +242,7 @@ export function TapCycle() {
           <polygon points={`${P(-14, 0)} ${P(-2.5, 0)} ${P(-2.5, -17.1)} ${P(0, -18)} ${P(2.5, -17.1)} ${P(2.5, 0)} ${P(14, 0)} ${P(14, -20)} ${P(-14, -20)}`} fill={c.hatch} className="p-con" />
           {full.map((z) => <g key={z}><line x1={m.X(-3)} y1={m.Y(z) - 4} x2={m.X(-2.5)} y2={m.Y(z) + 4} className="p-dim" /><line x1={m.X(3)} y1={m.Y(z) - 4} x2={m.X(2.5)} y2={m.Y(z) + 4} className="p-dim" /></g>)}
           {chamf.map((z) => <g key={z}><line x1={m.X(-2.8)} y1={m.Y(z) - 3} x2={m.X(-2.5)} y2={m.Y(z) + 3} className="p-ext" /><line x1={m.X(2.8)} y1={m.Y(z) - 3} x2={m.X(2.5)} y2={m.Y(z) + 3} className="p-ext" /></g>)}
-          <rect x={m.X(-2.5)} y={m.Y(9)} width={5 * m.u} height={24 * m.u} className="cutter" />
+          <Gwintownik id="f53tp" x={m.X(0)} yTip={m.Y(-15)} d={6 * m.u} p={1 * m.u} gw={15 * m.u} nakroj={3 * m.u} l={26 * m.u} />
           <line x1={m.X(-14)} y1={m.Y(5)} x2={m.X(14)} y2={m.Y(5)} className="p-cons" />
           <T x={m.X(13.5)} y={m.Y(5) - 5} anchor="end" cls="t-acc t-b">R5</T>
           <line x1={m.X(-8)} y1={m.Y(5)} x2={m.X(-8)} y2={m.Y(-15) - 3} className="p-cut thick" markerEnd={c.a("cut")} />

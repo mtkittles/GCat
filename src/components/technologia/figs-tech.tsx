@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { RowkiSrubowe } from "@/components/fig-narzedzia";
 import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
 import { mocowanieFigs } from "./figs-mocowanie";
@@ -27,11 +28,10 @@ export function EndMillParts() {
   const top = ax - rc, bot = ax + rc;
   const tan = Math.tan((30 * Math.PI) / 180); // linia śrubowa 30° do osi — tylko ilustracja
   const run = (2 * rc) / tan;          // przesunięcie wzdłuż osi na wysokości średnicy
-  const xs = [118, 150, 182, 214, 246, 278];
   const hx = 182;                      // linia z kątem (7) i ostrzem obwodowym (4)
   return (
     <Fig id="tfb" code="frez" title="Frez trzpieniowy — budowa" h={248} legend={[["acc", "krawędź skrawająca"], "dim", "cons"]}
-      caption={<>Widok z boku, oś narzędzia pozioma. Linie rowków narysowano pod kątem 30° poglądowo.</>}>
+      caption={<>Widok z boku, oś narzędzia pozioma. Rowki narysowano pod kątem 30° poglądowo.</>}>
       {(c) => (
         <g>
           <defs><clipPath id="tfb-clip"><rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} /></clipPath></defs>
@@ -42,8 +42,8 @@ export function EndMillParts() {
           <rect x={sx1} y={ax - rn} width={nx1 - sx1} height={2 * rn} className="holder" />
           {/* część robocza */}
           <rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} className="cutter" />
+          <RowkiSrubowe id="tfb" x1={nx1} x2={cx1} y={ax} d={2 * rc} beta={30} z={4} />
           <g clipPath="url(#tfb-clip)">
-            {xs.map((x) => <line key={x} x1={x} y1={top} x2={x + run} y2={bot} className="p-sym" />)}
             <line x1={hx} y1={top} x2={hx + run} y2={bot} className="p-acc thick" />
           </g>
           {/* ostrze czołowe */}
