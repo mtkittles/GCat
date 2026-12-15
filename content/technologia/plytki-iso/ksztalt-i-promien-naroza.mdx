@@ -44,7 +44,14 @@ sources:
       cienkich detalach; większa i grubsza płytka do obróbki ciężkiej; promień
       naroża zwykle 0,4–1,2 mm; za duży promień — siła odporowa, walcowość,
       drgania; mała głębokość — cieńszy wiór, narost; zmiana promienia na tej
-      samej oprawce wymaga korekty wymiaru
+      samej oprawce wymaga korekty wymiaru; większy kąt naroża ogranicza
+      głębokie kopiowanie; płytki trójkątnej w mocowaniu dźwigniowym nie stosuje
+      się do kopiowania z powodu ograniczenia kąta
+  - id: iso5608
+    where: >-
+      odmiana oprawki J — kąt przystawienia 93°, L — 95° (oprawki do kopiowania
+      i toczenia wzdłużnego z płytką C, D, V)
+    loc: tab. 3
   - id: mmc-wzory-toczenie
     where: >-
       h = f² / (8 · RE) · 1000 [µm]; przykład f = 0,2 mm/obr, RE = 0,8 mm → 6,25
@@ -93,6 +100,22 @@ Model poniżej pokazuje te kształty w trzech wymiarach. Można zmienić kształ
 **Promień a głębokość skrawania.** Głębokość skrawania dobiera się nie mniejszą niż promień naroża. Głębokość większa od promienia zwiększa siłę osiową, zmniejsza promieniową i ogranicza drgania. Przy małej głębokości wiór staje się cienki i może powstać narost, czyli materiał przyklejony do krawędzi, który pogarsza powierzchnię.
 
 **Promień a wiór.** Długi, niełamany wiór bywa skutkiem za dużego promienia naroża. Wiór, który uderza w płytkę i ją wykrusza, bywa skutkiem za małego.
+
+## Dostęp do konturu \{#dostęp-do-konturu}
+
+Przy kopiowaniu nóż schodzi po stoku, łuku albo stożku. Z tyłu za narożem pracuje krawędź pomocnicza. Kąt między nią a powierzchnią obrobioną to κr′. Trzy kąty przy narożu leżą na jednej prostej, więc sumują się do 180°:
+
+<Wzor f="\kappa_r' = 180^\circ - \kappa_r - \varepsilon" legend="\kappa_r' — kąt krawędzi pomocniczej; \kappa_r — kąt przystawienia oprawki; \varepsilon — kąt naroża płytki" caption="Kąt krawędzi pomocniczej" />
+
+Przykład rachunkowy dla trzech typowych zestawów (κr oprawek według ISO 5608):
+
+<Wzor f="C\ \text{w}\ L:\ 180^\circ - 95^\circ - 80^\circ = 5^\circ \\ D\ \text{w}\ J:\ 180^\circ - 93^\circ - 55^\circ = 32^\circ \\ V\ \text{w}\ J:\ 180^\circ - 93^\circ - 35^\circ = 52^\circ" caption="Płytka C, oprawka L; Płytka D, oprawka J; Płytka V, oprawka J" kind="obliczenie" />
+
+Kontur schodzący pod kątem β większym od κr′ wchodzi pod krawędź pomocniczą. Płytka C w oprawce L zejdzie więc tylko po stoku łagodniejszym niż 5°, a płytka V po stoku do 52°. To geometryczna granica bez zapasu. Producent podaje dla oprawki dopuszczalny kąt kopiowania, który uwzględnia luz krawędzi, więc wartość do programu bierze się z katalogu. Animacja pokazuje płytkę schodzącą po stoku; zmień β i zestaw płytki z oprawką:
+
+<Diagram id="tech-kopiowanie-konturu" />
+
+Mitsubishi Materials zwraca uwagę, że duży kąt naroża ogranicza głębokie kopiowanie. Płytek trójkątnych w mocowaniu dźwigniowym nie stosuje się do kopiowania właśnie z powodu tego ograniczenia kąta.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 

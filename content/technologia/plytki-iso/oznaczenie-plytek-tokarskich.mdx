@@ -94,7 +94,7 @@ ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce produc
 
 **1. Kształt.** Litera kształtu. Przy rombie i równoległoboku liczba w nazwie to kąt ostry naroża. Do czego służą poszczególne kształty, opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
 
-<Table sort="true">
+<Table sort="true" caption="Kształt płytki według ISO 1832 (pozycja 1)">
   | Litera | Kształt       | Kąt naroża |
   | ------ | ------------- | ---------- |
   | C      | romb          | 80°        |
@@ -118,7 +118,7 @@ ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce produc
 
 **2. Kąt przyłożenia.** Litera N oznacza kąt przyłożenia 0°, czyli płytkę negatywową. Każdy inny kąt daje płytkę pozytywową.
 
-<Table sort="true" uklad="liczby">
+<Table sort="true" uklad="liczby" caption="Kąt przyłożenia według ISO 1832 (pozycja 2)">
   | Litera          | N  | A  | B  | C  | P   | D   | E   | F   | G   |
   | --------------- | -- | -- | -- | -- | --- | --- | --- | --- | --- |
   | Kąt przyłożenia | 0° | 3° | 5° | 7° | 11° | 15° | 20° | 25° | 30° |
@@ -148,7 +148,7 @@ Płytka z łamaczem z obu stron jest dwustronna: po zużyciu naroży z jednej st
 
 **6. Grubość.** Symbol grubości s. Litera T oznacza grubości pośrednie, np. T3.
 
-<Table uklad="liczby">
+<Table uklad="liczby" caption="Grubość płytki według ISO 1832 (pozycja 6)">
   | Symbol        | 02   | 03   | T3   | 04   | 05   | 06   | 07   |
   | ------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
   | Grubość \[mm] | 2,38 | 3,18 | 3,97 | 4,76 | 5,56 | 6,35 | 7,94 |
@@ -173,6 +173,12 @@ Przykład dla trzech płytek (średnice okręgu wpisanego 12,7 i 9,525 mm, czyli
 <Wzor f="l_C = \frac{12,7}{\sin 80^\circ} \approx 12,9\ \text{mm} \\ l_D = \frac{9,525}{\sin 55^\circ} \approx 11,6\ \text{mm} \\ l_V = \frac{9,525}{\sin 35^\circ} \approx 16,6\ \text{mm}" caption="Romb 80° (CNMG 12…); Romb 55° (DCMT 11…); Romb 35° (VBMT 16…)" kind="obliczenie" />
 
 Symbol wielkości to część całkowita wyniku: 12, 11 i 16. Ten sam okrąg wpisany daje więc różne symbole wielkości przy różnych kształtach.
+
+Przy trójkącie bok jest dłuższy niż średnica okręgu wpisanego √3 razy. Okrąg 12,7 mm daje bok około 22,0 mm, czyli symbol 22, np. TNMG 220408. Trygon ma krótkie krawędzie: ten sam okrąg daje symbol 08, np. WNMG 080408.
+
+Złóż oznaczenie sam. Wybierz kształt, kąt przyłożenia, mocowanie, okrąg wpisany, grubość i promień naroża. Rysunek pokazuje płytkę z góry i z boku, a kod i wielkość liczą się z tych samych wzorów:
+
+<Diagram id="tech-plytka-kod-budowa" />
 
 **Zapis calowy (ANSI).** Płytka CNMG 120408 w zapisie calowym to CNMG 432. Cyfry oznaczają okrąg wpisany w ósmych częściach cala, grubość w szesnastych i promień naroża w sześćdziesiątych czwartych:
 

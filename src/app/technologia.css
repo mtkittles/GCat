@@ -208,3 +208,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig-ws .ia-play[aria-pressed="true"] { background: var(--surface-2); }
 .fig-ws .mht-chips { margin-bottom: .2rem; }
 .fig .p-fill-rap { fill: color-mix(in srgb, var(--amber) 30%, transparent); stroke: var(--amber); stroke-width: 1; }
+
+/* Płytki ISO — grafiki interaktywne (2026-12-15) */
+.fig .tgp-mark { transition: transform .35s ease; }
+@media (prefers-reduced-motion: reduce) { .fig .tgp-mark { transition: none; } }
+.fig .tgn-lit { fill: #fff; font-size: var(--fs-h3); }

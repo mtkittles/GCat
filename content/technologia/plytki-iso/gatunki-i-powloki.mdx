@@ -57,6 +57,24 @@ sources:
       zużycia
   - id: sandvik-materialy-obrabiane
     where: grupa N — ostre krawędzie pozwalają na duże prędkości skrawania
+  - id: mmc-uszkodzenia-ostrza
+    where: >-
+      środki zaradcze według rodzaju uszkodzenia: zużycie przyłożenia — gatunek
+      odporniejszy na ścieranie; krater — z węglika niepowlekanego na powlekany;
+      narost — gatunek o małym powinowactwie (cermetal, powlekany); wykruszenie
+      i pęknięcie — gatunek ciągliwszy; odkształcenie plastyczne — gatunek
+      twardszy; pęknięcia termiczne — gatunek odporny na szok cieplny
+  - id: sandvik-zuzycie-ostrza
+    where: >-
+      odkształcenie plastyczne — zbyt wysoka temperatura dla gatunku, pomagają
+      twardsze gatunki i grubsze powłoki; wykruszenie — przeciążenie mechaniczne
+  - id: iso513
+    where: >-
+      symbole materiałów: HW, HF, HT (cermetal), HC (węglik powlekany), CA, CR,
+      CM, CN, CC, DM, DD, DP, BL, BH, BC; zapis symbol-grupa, np. HW-P10,
+      HC-K20, CA-K10; niższy numer grupy zastosowania — większa prędkość i
+      odporność na ścieranie, wyższy — większy posuw i ciągliwość
+    loc: rozdz. 2, tab. 1–5
 powiazane:
   kody: []
   lekcje: []
@@ -100,6 +118,22 @@ Grubsza powłoka wolniej się zużywa, ale łatwiej się wykrusza.
 
 **Podłoże.** Podłoże dobiera się do materiału obrabianego. Przykład z katalogu Mitsubishi Materials: pod powłokę CVD do stali idzie węglik WC-TiC-Co z warstwą wzbogaconą w kobalt, która zatrzymuje pęknięcia powłoki. Do żeliwa idzie węglik WC-Co o małej zawartości kobaltu.
 
+**Symbol materiału według ISO 513.** Norma nadaje materiałom narzędziowym dwuliterowe symbole. Pełny zapis łączy symbol z grupą zastosowania, np. HC-P25 to węglik powlekany do stali, ze środka skali P.
+
+<Table caption="Symbole twardych materiałów skrawających według ISO 513 (tab. 1–4)">
+  | Symbol | Materiał                                             |
+  | ------ | ---------------------------------------------------- |
+  | HW     | węglik niepowlekany, głównie WC, ziarno od 1 µm      |
+  | HF     | węglik niepowlekany, głównie WC, ziarno poniżej 1 µm |
+  | HT     | cermetal: węglik niepowlekany, głównie TiC i TiN     |
+  | HC     | węglik jak wyżej, z powłoką                          |
+  | CA, CM | ceramika tlenkowa (Al₂O₃) i mieszana                 |
+  | CN     | ceramika azotkowa (Si₃N₄)                            |
+  | CC     | ceramika z powłoką                                   |
+  | DP     | diament polikrystaliczny ze spoiwem                  |
+  | BL, BH | regularny azotek boru o małej i dużej zawartości CBN |
+</Table>
+
 ## Dobór gatunku \{#dobór-gatunku}
 
 <Diagram id="tech-gatunek-skala" />
@@ -114,9 +148,30 @@ Geometria i gatunek się uzupełniają, więc dobiera się je razem. Większa \[
 
 Gatunki układa się na skali od twardszych do ciągliwszych. Gatunek ciągliwy szybciej się zużywa na powierzchni przyłożenia, kraterowo i plastycznie. Wtedy przechodzi się na gatunek twardszy.
 
+Wybierz rodzaj obróbki i warunki skrawania, a znacznik przesunie się po skali. Kierunki skali są z ISO 513: niższy numer to większa prędkość, wyższy to większy posuw i trudniejsze warunki. Położenie znacznika jest poglądowe, nie katalogowe:
+
+<Diagram id="tech-gatunek-dobor" />
+
 Przykład doboru dla stali (grupa P): gatunki Sandvik Coromant według warunków skrawania i odpowiedniki ISCAR. Dane pochodzą z przewodnika [Materiały obrabiane](/technologia/materialy/materialy-obrabiane), gdzie są też pozostałe grupy.
 
 <Widget id="materialy" grupa="p" zakladka="narzedzie" />
+
+## Zużycie a zmiana gatunku \{#zużycie-a-zmiana-gatunku}
+
+Gatunek z katalogu to punkt startowy. Po pierwszych przedmiotach ogląda się zużytą krawędź i według jej obrazu koryguje gatunek albo parametry. Zestawienie według Mitsubishi Materials i Sandvik Coromant:
+
+<Table caption="Obraz zużycia a zmiana gatunku według Mitsubishi Materials i Sandvik Coromant">
+  | Obraz zużycia                  | Zmiana gatunku                              | Zmiana parametrów                   |
+  | ------------------------------ | ------------------------------------------- | ----------------------------------- |
+  | szybkie zużycie przyłożenia    | gatunek odporniejszy na ścieranie           | mniejsza prędkość, większy posuw    |
+  | krater na powierzchni natarcia | węglik powlekany zamiast niepowlekanego     | mniejsza prędkość i posuw           |
+  | odkształcenie plastyczne       | gatunek twardszy, grubsza powłoka           | mniejsza prędkość i posuw           |
+  | narost                         | gatunek o małym powinowactwie, np. cermetal | większa prędkość                    |
+  | wykruszenie, pęknięcie         | gatunek ciągliwszy                          | mniejszy posuw przy przerywaniu     |
+  | pęknięcia termiczne            | gatunek odporny na szok cieplny             | nadmuch powietrza zamiast chłodziwa |
+</Table>
+
+**Przykład.** Toczenie stali gatunkiem z obszaru P25 daje po kilkunastu minutach odkształcone naroże: krawędź jest wybrzuszona, a wymiar ucieka (wartości przyjęte do opisu). Temperatura jest za wysoka dla gatunku. Pierwszy krok to gatunek twardszy, z niższego numeru grupy, np. z obszaru P15. Jeśli ten sam gatunek na innym przedmiocie się wykrusza, bo skrawanie jest przerywane, krok idzie w drugą stronę: gatunek ciągliwszy. Zmienia się jedną rzecz naraz, żeby było widać, co pomogło. Opis rodzajów zużycia jest w artykule [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
 
 ## Na co uważać \{#na-co-uważać}
 
