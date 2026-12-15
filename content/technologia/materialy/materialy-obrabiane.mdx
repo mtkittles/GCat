@@ -5,9 +5,9 @@ dzial: materialy
 typ: temat
 order: 20
 short: >-
-  Sześć grup materiałów według ISO — od stali po materiały hartowane — i co z
-  przynależności do grupy wynika dla wyboru narzędzia i prędkości skrawania na
-  start.
+  Sześć grup materiałów według ISO, skrawalność i jej wskaźniki, wpływ składu i
+  struktury oraz co z przynależności do grupy wynika dla wyboru narzędzia i
+  prędkości skrawania na start.
 seoTitle: Materiały obrabiane — grupy ISO i dobór narzędzia
 obrobka:
   - frezowanie
@@ -20,6 +20,25 @@ stan: szkic
 plan: free
 dodano: 2026-11-29
 sources:
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      skrawalność i jej wskaźniki bezwzględne (prędkość dla określonej
+      trwałości, siły, chropowatość, postać wiórów) i względne wobec stali C45;
+      tabela wskaźnika kv: stale automatowe 1,2–1,5, nierdzewne austenityczne
+      0,4–0,6, ferrytyczne i martenzytyczne 0,65, żeliwo szare 0,9–1,0, mosiądz
+      2,0–3,0, duraluminium 4,0–6,0, stopy tytanu 0,15–0,4; więcej węgla
+      pogarsza skrawalność, siarka i ołów poprawiają, Si, Al, Ni, Cr, V, W, Mo
+      pogarszają; siły przy żeliwie szarym ponad 2 razy mniejsze niż przy stali,
+      żeliwo sferoidalne ok. 30% gorsze od szarego, twardszy naskórek odlewu;
+      aluminium — mały moduł sprężystości i duża rozszerzalność; magnez — ryzyko
+      zapłonu wiórów; tytan przewodzi ciepło 10–20% tak dobrze jak stal; miedź
+      umacnia się i daje długie wióry, ołów poprawia skrawalność mosiądzu
+    loc: rozdz. 6.1–6.2, tab. 6.1, s. 99–111
+  - id: wat-skrawalnosc
+    where: >-
+      brak jednego wskaźnika skrawalności; stosowane wskaźniki: ekonomiczna
+      prędkość, temperatura, siły, jakość powierzchni, rodzaj wiórów — każdy
+      opisuje materiał z jednej strony; wydajność właściwa w cm³/(kW·min)
   - id: sandvik-materialy-obrabiane
     where: >-
       opisy grup P, M, K, N, S, H: zakres materiałów, wiór, narost, ścieranie,
@@ -151,10 +170,60 @@ Sześć grup materiałów według ISO 513 w jednym miejscu. Macierz na górze po
 
 **Jak czytać panel.** Zakładka „Narzędzie” podaje pierwszy wybór producentów osobno dla toczenia, frezowania i wiercenia. W zakładce „Parametry” zakres Vc pochodzi z tabeli jednego narzędzia, opisanego pod paskiem. ISCAR zaleca zacząć od środka zakresu i poprawiać Vc według zużycia ostrza; to zalecenie dotyczy wierteł IC908, karta stosuje je też do frezowania i toczenia. Obroty z Vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
 
+## Skrawalność \{#skrawalnosc}
+
+Skrawalność opisuje, jak łatwo materiał poddaje się obróbce skrawaniem. Zaleski i Matuszak dzielą jej wskaźniki na bezwzględne i względne. Bezwzględne to prędkość skrawania dla określonej trwałości ostrza, siły skrawania, chropowatość powierzchni i postać wiórów. Względne porównują materiał ze stalą C45. Wskaźnik większy od 1 oznacza materiał łatwiejszy od C45.
+
+Pluciński i Gąsienica-Samek (Wojskowa Akademia Techniczna) zwracają uwagę, że każdy wskaźnik opisuje materiał tylko z jednej strony. Materiał może dawać niskie siły i jednocześnie długi, niełamliwy wiór. Dlatego ocena skrawalności zależy od tego, co w danej operacji jest problemem.
+
+<Diagram id="tech-skrawalnosc-wzgledna" />
+
+**Przykład.** Dla stali C45 i danego ostrza prędkość dla przyjętej trwałości wynosi 150 m/min. Wskaźnik pozwala oszacować prędkość dla innego materiału. Wartość 150 m/min przyjęta do rachunku.
+
+<Wzor f="V_c = k_v \cdot V_{c,C45} \\ 0,4 \cdot 150 = 60 \\ 0,6 \cdot 150 = 90 \\ 2,0 \cdot 150 = 300 \\ 3,0 \cdot 150 = 450" legend="k_v — wskaźnik skrawalności względnej; V_{c,C45} — prędkość skrawania dla stali C45 [m/min]" caption="Szacunek prędkości z wskaźnika; Stal austenityczna, dolna granica [m/min]; Stal austenityczna, górna granica [m/min]; Mosiądz, dolna granica [m/min]; Mosiądz, górna granica [m/min]" kind="obliczenie" />
+
+Szacunek pokazuje rząd wielkości. Na start bierze się zakres z tabeli producenta narzędzia, jak w panelu wyżej.
+
+## Twardość i stan materiału \{#twardosc}
+
+Ten sam gatunek stali skrawa się inaczej po wyżarzaniu i po ulepszaniu cieplnym. Dlatego tabele ISCAR według VDI 3323 rozróżniają materiały także według stanu i twardości. Sandvik Coromant przenosi stal powyżej ok. 48 HRC i żeliwo zabielone 400–600 HB do grupy H. Dla stali powyżej 450 HB zaleca twardszy materiał ostrza.
+
+Twardość odczytuje się z rysunku albo atestu materiału i porównuje z zakresem w tabeli producenta. Gdy materiał przechodzi do grupy H, zmieniają się materiał ostrza, geometria i prędkość. Kolejność materiałów ostrzy od węglika do CBN opisuje artykuł [Materiały narzędziowe](/technologia/materialy/materialy-narzedziowe).
+
+## Skład i struktura \{#sklad}
+
+Zaleski i Matuszak opisują wpływ pierwiastków na skrawalność stali:
+
+* **węgiel:** więcej węgla pogarsza skrawalność,
+* **siarka i ołów:** poprawiają ją; na tym opierają się stale automatowe,
+* **krzem, glin, nikiel, chrom, wanad, wolfram, molibden:** pogarszają ją.
+
+W żeliwie decyduje postać grafitu. Przy żeliwie szarym siły skrawania są ponad 2 razy mniejsze niż przy stali. Żeliwo sferoidalne ma skrawalność gorszą od szarego o ok. 30%. Naskórek odlewu jest twardszy od rdzenia, więc pierwsze przejście obciąża ostrze mocniej.
+
+<Diagram id="tech-zeliwo-grafit" />
+
+Metale nieżelazne mają własne kłopoty. Aluminium ma mały moduł sprężystości i dużą rozszerzalność cieplną, więc cienkie ścianki uginają się i rosną od ciepła. Wióry magnezu mogą się zapalić. Tytan przewodzi ciepło 10–20% tak dobrze jak stal, więc ciepło zostaje przy ostrzu. Miedź umacnia się i daje długie wióry, a dodatek ołowiu poprawia skrawalność mosiądzu.
+
+<Table caption="Co utrudnia skrawanie: cechy według Zaleskiego i Matuszaka oraz Mitsubishi Materials, środki według Sandvik Coromant i Zaleskiego">
+  | Materiał           | Cecha                                        | Skutek przy skrawaniu                                   | Co pomaga                                   |
+  | ------------------ | -------------------------------------------- | ------------------------------------------------------- | ------------------------------------------- |
+  | żeliwo szare       | grafit płatkowy                              | wiór łamliwy, siły ponad 2 razy mniejsze niż przy stali | przy ceramice fazka na krawędzi             |
+  | stal austenityczna | umacnia się pod ostrzem                      | wiór ciągły, twarda warstwa po przejściu                | ostra krawędź, cięcie pod warstwą umocnioną |
+  | aluminium          | mały moduł sprężystości, duża rozszerzalność | ugięcia cienkich ścianek, zmiana wymiaru od ciepła      | płytki pozytywowe z ostrymi krawędziami     |
+  | tytan              | przewodzi ciepło 10–20% tak dobrze jak stal  | ciepło zostaje przy ostrzu                              | chłodziwo pod ciśnieniem 100–1000 bar       |
+  | miedź              | umacnia się                                  | długie wióry                                            | mosiądz z ołowiem skrawa się łatwiej        |
+</Table>
+
+**Przykład: siła.** ISCAR podaje \[\[kc|kc1]] stali niestopowej 1350–1900 N/mm², a aluminium 700–800 N/mm². Środki zakresów dają stosunek ok. 2,2. Przy tym samym przekroju warstwy siła skrawania w aluminium jest ok. dwa razy mniejsza.
+
+<Wzor f="\frac{(1350 + 1900)/2}{(700 + 800)/2} = \frac{1625}{750} \approx 2,2" caption="Stosunek kc1 stali niestopowej i aluminium" kind="obliczenie" />
+
 ## Na co uważać \{#na-co-uważać}
 
 * **Tabela dotyczy narzędzia.** Ten sam materiał ma u innego producenta albo dla innej płytki inny zakres. Strony płytek do rowków podają dla tych samych gatunków węższe zakresy niż płytki tokarskie.
 * **Środek zakresu to start.** ISCAR każe poprawiać Vc według zużycia ostrza; formy zużycia opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
 * **Chłodziwo przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
 * **Limit obrotów.** Vc aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i narzędzia.
+* **Wskaźnik skrawalności to porównanie.** Mówi, ile razy łatwiej lub trudniej niż C45, ale nie zastępuje tabeli parametrów narzędzia.
+* **Naskórek odlewu.** Twardsza warstwa zewnętrzna żeliwa obciąża ostrze przy pierwszym przejściu.
 * **Braki w źródłach.** Tabela wierteł IC908 nie podaje Vc dla stopów miedzi i stopów żaroodpornych; panel pokazuje wtedy „brak danych w źródle”.

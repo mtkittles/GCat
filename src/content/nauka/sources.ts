@@ -1813,6 +1813,45 @@ export const sources: Record<string, Source> = {
     title: "Cutting tools — which is the right coating? (poradnik producenta, toczenie)",
     url: "https://cuttingtools.ceratizit.com/tr/en/machining-know-how/turning/advisor/cutting-tool-coating.html", accessed: "11/2026",
   },
+  "polsl-hss-weglik": {
+    id: "polsl-hss-weglik", short: "Waliczek i in. — płytki HSS i WC (Politechnika Śląska)", author: "W. Waliczek, M. Michalska, J. Hadyk, A. Śliwa (Politechnika Śląska)",
+    title: "Analiza rozkładu temperatury płytek skrawających podczas skrawania wykonanych z stali HSS i węglika spiekanego WC",
+    edition: "Prace Studenckiego Koła Naukowego Materiałoznawstwa i Biomateriałów (PiMiB), nr 38",
+    url: "https://pimib.polsl.pl/pdf/38/388.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): tabela HSS i WC — gęstość 7,9–8,75 i 10,6–15,1 g/cm³, twardość HSS poniżej 69 HRC, WC 1290–1700 HV30, KIC WC 6,9–12,7, przewodność 16,7–25,1 i 17–90 W/(m·K), rozszerzalność 9–12 i 5–7,9 ·10⁻⁶/K; HSS do ok. 680 °C; HSS spiekana 67–69 HRC, konwencjonalna ok. 65 HRC; węglik: WC 65–95%, reszta kobalt; mało Co — odporny na ścieranie, wrażliwy na uderzenia; WC-6Co ziarno < 1 µm 1780 HV30, 1–3 µm 1580 HV30; żaden materiał nie spełnia wszystkich wymagań. Numer i rok czasopisma nie podane w pliku.",
+  },
+  "vornberger-weglik-2020": {
+    id: "vornberger-weglik-2020", short: "Vornberger i in. — skład węglika a twardość na gorąco (Materials 2020)", author: "A. Vornberger, T. Picker, J. Pötschke, M. Herrmann, B. Denkena, A. Krödel, A. Michaelis",
+    title: "Influence of Cemented Carbide Composition on Cutting Temperatures and Corresponding Hot Hardnesses",
+    edition: "Materials 2020, 13(20), 4571, DOI 10.3390/ma13204571",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7602276/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): tab. 2 — HH (WC 0,3 µm, 5% Co) 1975 HV10, LH (WC 0,4 µm, 12% Co) 1460 HV10; wyraźny spadek twardości powyżej 500 °C; gatunki z dużą ilością spoiwa tracą więcej od 600 °C; temperatura krawędzi HH 671 °C przy 120 m/min i 715 °C przy 180 m/min (ok. 7%).",
+  },
+  "wiki-materialy-narzedziowe": {
+    id: "wiki-materialy-narzedziowe", short: "Wikipedia — Cutting tool material", author: "Wikipedia (j. angielski)",
+    title: "Cutting tool material",
+    url: "https://en.wikipedia.org/wiki/Cutting_tool_material", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): żaden materiał nie ma wszystkich pożądanych cech; bardzo twarde materiały mają mniejszą ciągliwość.",
+  },
+  "wat-skrawalnosc": {
+    id: "wat-skrawalnosc", short: "Pluciński, Gąsienica-Samek — ocena skrawalności (WAT)", author: "Kazimierz Pluciński, Jan Gąsienica-Samek (Wojskowa Akademia Techniczna)",
+    title: "Ocena skrawalności metali przy toczeniu za pomocą wskaźnika wydajności właściwej skrawania",
+    edition: "1984, s. 32–41 (plik z Biblioteki Cyfrowej Politechniki Śląskiej)",
+    url: "https://delibra.bg.polsl.pl//Content/47474/BCPS_51849_1984_Ocena-skrawalnosci-m.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): brak jednego wygodnego wskaźnika skrawalności; stosowane wskaźniki: ekonomiczna prędkość skrawania, temperatura, siły, jakość powierzchni, rodzaj wiórów — każdy opisuje materiał z jednej strony; proponowana wydajność właściwa (cm³/kW·min) i opór właściwy ks.",
+  },
+  "arxiv-kienzle": {
+    id: "arxiv-kienzle", short: "Dry Cutting Experiments Database Ti6Al4V and Ck45 (arXiv)", author: "arXiv 2209.04197",
+    title: "Dry Cutting Experiments Database Ti6Al4V and Ck45 — model siły Kienzlego",
+    url: "https://arxiv.org/pdf/2209.04197", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): Fc = kc1.1 · b · h^(1−mc); kc1.1 — właściwa siła skrawania przy b = h = 1 mm; siła rośnie liniowo z b, z h potęgowo.",
+  },
+  "machinerys-handbook-hm": {
+    id: "machinerys-handbook-hm", short: "Machinery's Handbook 31 — kąt przyporu i średnia grubość wióra", author: "Industrial Press",
+    title: "Machinery's Handbook, 31st Edition — Mean Chip Thickness hm and Equivalent Chip Thickness",
+    url: "https://online.flippingbook.com/view/954192180/1380/", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): kąt przyporu przy frezowaniu bokiem cos AE = 1 − 2 · (ar/D).",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */
