@@ -202,3 +202,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .lg-co { height: 9px !important; border: 0 !important; background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
 .lg-matryca { height: 9px !important; border: 1px solid var(--line-strong) !important; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
 .lg-grafit { height: 9px !important; border: 0 !important; background: var(--ink-2); }
+/* grafiki interaktywne (interaktywne-obliczenia.tsx) */
+.fig-ws .ia-akcje { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fig-ws .ia-play { font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .8rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.fig-ws .ia-play[aria-pressed="true"] { background: var(--surface-2); }
+.fig-ws .mht-chips { margin-bottom: .2rem; }

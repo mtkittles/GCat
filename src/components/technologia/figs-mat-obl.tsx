@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
-import { HardnessToughnessMap } from "./interaktywne-materialy";
+import { HardnessToughnessMap, MaterialChips } from "./interaktywne-materialy";
+import { FaceTurning, MillTeethFeed, SideMillingChip } from "./interaktywne-obliczenia";
 
 /*
   Rysunki paczki „Materiały + Obliczenia” (standard kompendium, 2026-12-15): materiały narzędziowe,
@@ -367,46 +368,7 @@ export function FeedMarks() {
   );
 }
 
-/* ================= posuw na ostrze a liczba ostrzy przy tym samym vf ================= */
-function ToothPaths({ cx, cy, R, z, s, nArc }: { cx: number; cy: number; R: number; z: number; s: number; nArc: number }) {
-  const arcs: ReactNode[] = [];
-  for (let i = 0; i < nArc; i++) {
-    const y = cy - i * s;
-    arcs.push(<path key={i} d={`M ${cx + R} ${y} A ${R} ${R} 0 0 0 ${cx - R} ${y}`} className={i === nArc - 1 ? "p-cut thick" : "p-cut"} fill="none" opacity={0.35 + (0.65 * (i + 1)) / nArc} />);
-  }
-  const teeth = Array.from({ length: z }, (_, i) => (i * 2 * Math.PI) / z - Math.PI / 2);
-  const yc = cy - (nArc - 1) * s;
-  return (
-    <g>
-      <circle cx={cx} cy={yc} r={R} className="cutter" opacity={0.55} />
-      {arcs}
-      {teeth.map((a, i) => <line key={i} x1={cx + Math.cos(a) * (R - 10)} y1={yc + Math.sin(a) * (R - 10)} x2={cx + Math.cos(a) * (R + 3)} y2={yc + Math.sin(a) * (R + 3)} className="p-acc thick" />)}
-      <circle cx={cx} cy={yc} r={2.5} className="pt" />
-    </g>
-  );
-}
 
-export function FeedPerToothZ() {
-  const R = 46, cy = 168;
-  return (
-    <Fig id="tzz" title="Ten sam posuw minutowy, różna liczba ostrzy" h={252}
-      legend={[["cut", "tor kolejnego ostrza"], ["acc", "ostrze"], "dim"]}
-      caption={<>Przy vf = 400 mm/min i n = 2000 obr/min frez z = 2 ma fz = 0,10 mm, a z = 4 tylko 0,05 mm; odstępy torów powiększone.</>}>
-      {(c) => (
-        <g>
-          <T x={92} y={48} anchor="middle" cls="t-sm t-b">z = 2</T>
-          <T x={268} y={48} anchor="middle" cls="t-sm t-b">z = 4</T>
-          <ToothPaths cx={92} cy={cy} R={R} z={2} s={16} nArc={4} />
-          <ToothPaths cx={268} cy={cy} R={R} z={4} s={8} nArc={7} />
-          <T x={92} y={cy + 44} anchor="middle" cls="t-sm t-mono t-b t-acc">fz = 0,10 mm</T>
-          <T x={268} y={cy + 44} anchor="middle" cls="t-sm t-mono t-b t-acc">fz = 0,05 mm</T>
-          <line x1={180} y1={200} x2={180} y2={150} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={186} y={176} cls="t-sm t-mut">vf</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
 
 /* ================= przekrój warstwy skrawanej przy toczeniu: κr 90° i 45° ================= */
 function Section({ c, ox, oy, k, f, ap, kr, fl, hl, bl }: { c: Parameters<typeof Dim>[0]["c"]; ox: number; oy: number; k: number; f: number; ap: number; kr: number; fl: string; hl?: string; bl: string }) {
@@ -449,45 +411,7 @@ export function UncutSection() {
   );
 }
 
-/* ================= kąt przyporu przy frezowaniu bokiem ================= */
-function Engage({ c, cx, cy, R, ae, phiTxt, aeTxt }: { c: Parameters<typeof Dim>[0]["c"]; cx: number; cy: number; R: number; ae: number; phiTxt: string; aeTxt: string }) {
-  const xs = cx + R - ae * 2 * R, phi = Math.acos((xs - cx) / R);
-  const pE: Pt = [cx + R * Math.cos(phi), cy - R * Math.sin(phi)];
-  const right = cx + R + 30;
-  const ra = 20;
-  return (
-    <g>
-      <path d={`M ${xs} 80 H ${right} V 214 H ${cx + R} V ${cy} H ${xs} Z`} className="p-con" fill={c.hatch} />
-      <path d={`M ${xs} ${cy} H ${cx + R} V 214`} className="p-con" fill="none" />
-      <circle cx={cx} cy={cy} r={R} className="cutter" />
-      <path d={`M ${cx + R} ${cy} A ${R} ${R} 0 0 0 ${pE[0]} ${pE[1]}`} className="p-acc thick" fill="none" />
-      <line x1={cx} y1={cy} x2={cx + R} y2={cy} className="p-cons" />
-      <line x1={cx} y1={cy} x2={pE[0]} y2={pE[1]} className="p-cons" />
-      <path d={`M ${cx + ra} ${cy} A ${ra} ${ra} 0 0 0 ${cx + ra * Math.cos(phi)} ${cy - ra * Math.sin(phi)}`} className="p-acc" fill="none" />
-      <T x={cx + ra * Math.cos(phi / 2) + 4} y={cy - ra * Math.sin(phi / 2) + 2} cls="t-sm t-mono t-b t-acc">φ</T>
-      <T x={cx} y={cy + R + 22} anchor="middle" cls="t-sm t-mono t-b t-acc">{phiTxt}</T>
-      <Dim c={c} x1={xs} y1={70} x2={cx + R} y2={70} label={aeTxt} />
-      <circle cx={cx} cy={cy} r={2.5} className="pt" />
-    </g>
-  );
-}
 
-export function EngagementAngle() {
-  return (
-    <Fig id="tka" title="Kąt przyporu przy frezowaniu bokiem" h={250}
-      legend={["stock", ["acc", "łuk, na którym ostrze skrawa"], "dim"]}
-      caption={<>Ostrze skrawa tylko na łuku przyporu; cos φ = 1 − 2 · ae/Dc, więc przy ae/Dc = 0,1 łuk ma ok. 37°, a przy 0,5 aż 90°.</>}>
-      {(c) => (
-        <g>
-          <Engage c={c} cx={74} cy={146} R={46} ae={0.1} phiTxt="φ ≈ 37°" aeTxt="ae = 0,1 Dc" />
-          <Engage c={c} cx={234} cy={146} R={46} ae={0.5} phiTxt="φ = 90°" aeTxt="ae = 0,5 Dc" />
-          <line x1={18} y1={210} x2={18} y2={160} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={24} y={190} cls="t-sm t-mut">vf</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
 
 /* ================= właściwa siła skrawania a grubość wióra ================= */
 export function KcVsThickness() {
@@ -539,8 +463,10 @@ export const matOblFigs: Record<string, () => ReactNode> = {
   "tech-vc-srednica": () => <VcVsDiameter />,
   "tech-de-kulisty": () => <BallEffectiveDiameter />,
   "tech-slad-posuwu": () => <FeedMarks />,
-  "tech-fz-liczba-ostrzy": () => <FeedPerToothZ />,
   "tech-przekroj-warstwy": () => <UncutSection />,
-  "tech-kat-przyporu": () => <EngagementAngle />,
   "tech-kc-grubosc": () => <KcVsThickness />,
+  "tech-toczenie-czola": () => <FaceTurning />,
+  "tech-frez-posuw": () => <MillTeethFeed />,
+  "tech-frezowanie-bokiem": () => <SideMillingChip />,
+  "tech-material-wior": () => <MaterialChips />,
 };
