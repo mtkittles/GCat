@@ -56,7 +56,7 @@ describe("Technologia: treść", () => {
     expect(c.technologia.dzialy.map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso", "obliczenia", "proces", "mocowanie", "materialy", "strategie", "proces-technologiczny"]);
     expect(c.technologia.dzialy.filter((d) => d.big).map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso"]);
     expect(c.technologia.artykuly.length).toBe(PLIKI.length);
-  });
+  }, 30000); // pełne wczytanie treści (wszystkie MDX) trwa na CI ok. 5 s — jak w edytor.test.ts
 
   it("po jednym artykule pilotażowym na szablon, każdy ze źródłami i oznaczony do weryfikacji", () => {
     expect([...new Set(artykuly.map((a) => a.typ))].sort()).toEqual([...ARTYKUL_TYPY].sort());
