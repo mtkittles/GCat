@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, Step, T } from "@/components/fig";
+import { Fig, Step, T } from "@/components/fig";
+import { add, Chip, chipGeo, corner, dp, mul, Naroze, Noz, nozGeo, type Pt, rotV, sub, unit } from "./fig-skrawanie";
 
 /*
   Rysunki V3.4a (dział Proces skrawania: wiór, zużycie ostrza, trwałość) — styl jak figs-plytki.tsx:
@@ -7,71 +8,106 @@ import { Dim, Fig, Step, T } from "@/components/fig";
   Proporcje poglądowe.
 */
 
-const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + " Z";
 
-/* ================= tworzenie wióra: klin w materiale, płaszczyzna ścinania ================= */
+/* ================= tworzenie wióra: płytka w oprawce, strefy odkształceń ================= */
 export function ChipFormation() {
-  const yS = 96, h = 26, ex = 176;
+  const g = nozGeo(196, 146, 1.02, -6, 0);
+  const h = 12, phi = 22;
+  const ch = chipGeo({ tip: g.tip, d: g.d, n: g.n, h, phi, lc: 40, r0: 44, sweep: 230 });
+  const { S } = ch;
+  const sp = unit(sub(S, g.tip)), pp = rotV(sp, 90);
+  const zone1: Pt[] = [add(g.tip, mul(pp, 2)), add(S, mul(pp, 7)), add(S, mul(pp, -7)), add(g.tip, mul(pp, -2))];
+  const zone2: Pt[] = [g.tip, add(g.tip, mul(g.d, 34)), add(add(g.tip, mul(g.d, 30)), mul(g.n, 5)), add(g.tip, mul(g.n, 6))];
+  const zone3: Pt[] = [g.tip, add(g.tip, mul(g.fl, 18)), add(g.tip, [14, 4]), add(g.tip, [0, 4])];
+  const m1 = add(add(g.tip, mul(sp, 18)), mul(pp, -18));
   return (
-    <Fig id="twr" title="Tworzenie wióra" h={214}
-      legend={[["acc", "płaszczyzna ścinania"], "stock", "dim"]}
-      marks={[<>Płaszczyzna ścinania: tu materiał odkształca się i oddziela jako wiór.</>, <>Powierzchnia natarcia: po niej spływa wiór.</>]}
-      caption={<>Ostrze ścina warstwę materiału przed krawędzią, a wiór spływa po powierzchni natarcia; proporcje poglądowe.</>}>
+    <Fig id="twr" title="Tworzenie wióra" h={232}
+      legend={[["acc", "wiór"], ["bad", "strefy odkształceń"], "stock"]}
+      marks={[<>Strefa ścinania: materiał odkształca się plastycznie i oddziela jako wiór.</>, <>Strefa tarcia wióra o powierzchnię natarcia.</>, <>Strefa styku powierzchni przyłożenia z powierzchnią obrobioną.</>, <>Rowek łamacza wióra na powierzchni natarcia.</>, <>Płytka na podkładce, ustalona trzpieniem w gnieździe oprawki.</>]}
+      caption={<>Przekrój prostopadły do krawędzi skrawającej: płytka negatywowa pochylona w oprawce, wiór spływa po natarciu i zwija się; strefy według Zaleskiego i Łozaka, proporcje poglądowe.</>}>
       {(c) => (
         <g>
-          <path d={P([[14, yS], [ex - 34, yS], [ex, yS + h], [ex, 190], [14, 190]])} fill={c.hatch} className="p-con" />
-          <path d={P([[ex, yS + h], [346, yS + h], [346, 190], [ex, 190]])} fill={c.hatch} className="p-con" />
-          <path d={P([[ex - 34, yS], [ex, yS + h], [ex + 22, 40], [ex - 10, 26], [ex - 52, 54]])} className="p-fill-acc" />
-          <path d={P([[ex, yS + h], [ex + 64, yS + h - 4], [ex + 82, 30], [ex + 30, 30]])} className="cutter" />
-          <line x1={ex - 34} y1={yS} x2={ex} y2={yS + h} className="p-acc thick" />
-          <line x1={ex - 10} y1={yS + h + 14} x2={ex - 90} y2={yS + h + 14} className="p-cons" markerEnd={c.a("cons")} />
-          <T x={ex - 92} y={yS + h + 30} cls="t-sm t-mut">ruch narzędzia</T>
-          <Dim c={c} x1={24} y1={yS} x2={24} y2={yS + h} label="h" />
-          <line x1={14} y1={yS + h} x2={ex} y2={yS + h} className="p-ext" />
-          <T x={ex - 66} y={46} anchor="end" cls="t-sm">wiór</T>
-          <T x={ex + 60} y={22} cls="t-sm">narzędzie</T>
-          <Step x={ex - 64} y={yS + 2} n={1} />
-          <Step x={ex + 40} y={yS + h - 34} n={2} />
-          <T x={300} y={yS + h + 40} anchor="middle" cls="t-sm t-mut">materiał</T>
+          <path d={dp([[8, S[1]], S, g.tip, [352, g.tip[1]], [352, 222], [8, 222]])} fill={c.hatch} className="p-con" />
+          <path d={dp(zone1)} className="zone" />
+          <path d={dp(zone3)} className="zone" />
+          <Chip g={ch} />
+          <path d={dp(zone2)} className="zone" />
+          <Noz g={g} />
+          <line x1={g.tip[0]} y1={g.tip[1]} x2={S[0]} y2={S[1]} className="p-cons" />
+          <Step x={m1[0]} y={m1[1]} n={1} />
+          <Step x={g.tip[0] - 22} y={g.tip[1] - 46} n={2} />
+          <line x1={g.tip[0] - 15} y1={g.tip[1] - 41} x2={g.tip[0] - 4} y2={g.tip[1] - 26} className="p-ext" />
+          <Step x={g.tip[0] + 22} y={g.tip[1] + 24} n={3} />
+          <line x1={g.tip[0] + 16} y1={g.tip[1] + 18} x2={g.tip[0] + 6} y2={g.tip[1] + 4} className="p-ext" />
+          <Step x={g.tip[0] + 50} y={g.tip[1] - 12} n={4} />
+          <line x1={g.tip[0] + 43} y1={g.tip[1] - 13} x2={g.tip[0] + 6} y2={g.tip[1] - 14} className="p-ext" />
+          <Step x={g.tip[0] + 70} y={g.tip[1] - 80} n={5} />
+          <line x1={336} y1={206} x2={276} y2={206} className="p-con" markerEnd={c.a("dim")} />
+          <T x={336} y={220} anchor="end" cls="t-sm t-mut">ruch narzędzia</T>
         </g>
       )}
     </Fig>
   );
 }
 
-/* ================= formy zużycia ostrza: natarcie i przyłożenie ================= */
-export function WearForms() {
+/* ================= formy zużycia ostrza: naroże płytki w aksonometrii ================= */
+function WearPanel({ px, py, label, kind }: { px: number; py: number; label: string; kind: number }) {
+  const c = corner(px + 87, py + 60, 1.55, 80, 5, 34, 11);
+  const band = (u0: number, u1: number, w: (u: number) => number, side: "A" | "B" = "A") => {
+    const f = side === "A" ? c.onFlA : c.onFlB;
+    const us = Array.from({ length: 13 }, (_, i) => u0 + ((u1 - u0) * i) / 12);
+    return dp([...us.map((u) => f(u, 0)), ...us.slice().reverse().map((u) => f(u, w(u)))]);
+  };
+  const noseBand = (w: (i: number) => number) => dp([...Array.from({ length: 11 }, (_, i) => c.onNose(i, 0)), ...Array.from({ length: 11 }, (_, i) => c.onNose(10 - i, w(10 - i)))]);
+  const lens = (u0: number, ru: number, v0: number, rv: number, z = 0) => dp(Array.from({ length: 24 }, (_, i) => { const t = (i / 24) * 2 * Math.PI; return c.onTopA(u0 + ru * Math.cos(t), v0 + rv * Math.sin(t), z); }));
+  let marks: ReactNode = null;
+  if (kind === 1) marks = <>
+    <path d={band(0, 32, (u) => 3.4 + 0.5 * Math.sin(u * 0.7))} className="wear" />
+    <path d={noseBand(() => 3.6)} className="wear" />
+    <path d={band(0, 8, (u) => 3 * (1 - u / 9))} className="wear" />
+  </>;
+  if (kind === 2) marks = <>
+    <path d={lens(15, 12, 7.5, 3.6)} className="wear-soft" />
+    <path d={lens(15, 7, 7.8, 1.9)} className="wear" />
+  </>;
+  if (kind === 3) marks = <path d={dp([[3, 0, 0], [3, -3, 5], [6, -4.5, 11], [12, -4, 14], [18, -2, 11], [21, 1, 5], [20, 6, 0], [13, 7.5, 0], [6, 6, 0]].map(([u, v, z]) => c.onTopA(u, v, z)))} className="bue" />;
+  if (kind === 4) marks = <>
+    <path d={band(0, 26, () => 2)} className="wear" />
+    <path d={dp([c.onFlA(26.5, 0), c.onFlA(30, 10), c.onFlA(33.5, 0)])} className="wear" />
+    <line x1={c.onTopA(30, 0)[0]} y1={c.onTopA(30, 0)[1]} x2={c.onTopA(30, 12)[0]} y2={c.onTopA(30, 12)[1]} className="p-cons" />
+  </>;
+  if (kind === 5) marks = <>
+    <path d={lens(2, 6, 5, 4.5)} className="wear-soft" />
+    <path d={dp([...Array.from({ length: 11 }, (_, i) => c.onNose(i, 0)), ...Array.from({ length: 11 }, (_, i) => c.onNose(10 - i, 4.5 * Math.sin((Math.PI * (10 - i)) / 10)))])} className="wear" />
+    <path d={band(0, 9, (u) => 4 * Math.max(0, 1 - u / 9))} className="wear" />
+  </>;
+  if (kind === 6) marks = <>{[3, 10, 17, 24, 31].map((u) => <g key={u}>
+    <line x1={c.onTopA(u, 0)[0]} y1={c.onTopA(u, 0)[1]} x2={c.onTopA(u + 1, 5)[0]} y2={c.onTopA(u + 1, 5)[1]} className="crack" />
+    <line x1={c.onFlA(u, 0)[0]} y1={c.onFlA(u, 0)[1]} x2={c.onFlA(u - 0.5, 8)[0]} y2={c.onFlA(u - 0.5, 8)[1]} className="crack" />
+  </g>)}</>;
+  if (kind === 7) marks = <>{[7, 17, 26].map((u, i) => <path key={u} d={dp([c.onTopA(u - 3 - i * 0.5, 0), c.onTopA(u, 2.6 + i * 0.4), c.onTopA(u + 3, 0), c.onFlA(u + 2.5, 3.2), c.onFlA(u - 2, 2.6)])} className="wear" />)}</>;
+  if (kind === 8) marks = <>
+    <path d={dp([[4, 1.5], [9, 0.8], [13, 2.5], [12, 6.5], [7, 7.5], [4.5, 5]].map(([u, v]) => c.onTopA(u, v)))} className="wear-soft" />
+    <path d={dp([[17, 2], [23, 1.4], [26, 4.2], [22, 7], [18, 5.5]].map(([u, v]) => c.onTopA(u, v)))} className="wear-soft" />
+  </>;
+  const brk = dp([...Array.from({ length: 13 }, (_, i) => c.onTopA(30 - i * 2.5, 6)), ...Array.from({ length: 13 }, (_, i) => c.onTopB(i * 2.5, 6))], false);
   return (
-    <Fig id="tfz" title="Formy zużycia ostrza" h={214}
-      legend={[["acc", "zużycie"], ["cons", "granica głębokości skrawania"]]}
-      marks={[<>Krater na powierzchni natarcia (KT — głębokość).</>, <>Narost przyklejony do krawędzi.</>, <>Pasmo zużycia przyłożenia (VB — szerokość).</>, <>Karb na linii głębokości skrawania.</>, <>Wykruszenie krawędzi.</>]}
-      caption={<>Płytka widziana od strony natarcia i od strony przyłożenia; górna krawędź obu widoków to krawędź skrawająca.</>}>
-      {(c) => (
+    <g>
+      <Naroze c={c}><path d={brk} className="ins-edge" />{marks}</Naroze>
+      <T x={px + 87} y={py + 99} anchor="middle" cls="t-sm t-b">{label}</T>
+    </g>
+  );
+}
+
+export function WearForms() {
+  const items = ["zużycie przyłożenia", "krater", "narost", "karb", "odkształcenie plastyczne", "pęknięcia termiczne", "wykruszenie", "łuszczenie"];
+  return (
+    <Fig id="tfz" title="Formy zużycia ostrza" h={460}
+      legend={[["acc", "zużycie"], ["bad", "narost, pęknięcia"], ["cons", "linia głębokości skrawania"]]}
+      caption={<>Naroże płytki od strony natarcia (góra) i przyłożenia (ściany boczne); krawędź skrawająca biegnie od naroża w lewo, formy według Sandvik Coromant i Mitsubishi Materials.</>}>
+      {() => (
         <g>
-          <T x={92} y={22} anchor="middle" cls="t-b">natarcie</T>
-          <rect x={22} y={60} width={140} height={112} className="holder" />
-          <ellipse cx={84} cy={86} rx={46} ry={11} className="p-fill-acc" />
-          <ellipse cx={84} cy={86} rx={46} ry={11} className="p-acc" />
-          <path d="M 132 60 L 136 50 L 146 47 L 152 53 L 150 60 Z" className="p-fill-acc" />
-          <path d="M 132 60 L 136 50 L 146 47 L 152 53 L 150 60" className="p-acc" />
-          <line x1={22} y1={60} x2={162} y2={60} className="p-con thick" />
-          <Step x={84} y={124} n={1} /><line x1={84} y1={116} x2={84} y2={98} className="p-ext" />
-          <Step x={152} y={34} n={2} />
-          <line x1={180} y1={30} x2={180} y2={190} className="p-cons" />
-          <T x={270} y={22} anchor="middle" cls="t-b">przyłożenie</T>
-          <rect x={200} y={60} width={140} height={112} className="holder" />
-          <rect x={200} y={60} width={104} height={14} className="p-fill-acc" />
-          <line x1={200} y1={74} x2={304} y2={74} className="p-acc" />
-          <path d="M 296 60 L 304 84 L 312 60 Z" className="p-fill-acc" />
-          <path d="M 296 60 L 304 84 L 312 60" className="p-acc" />
-          <path d="M 236 60 L 240 68 L 246 66 L 250 60 Z" className="p-fill-acc" />
-          <line x1={200} y1={60} x2={340} y2={60} className="p-con thick" />
-          <line x1={304} y1={40} x2={304} y2={188} className="p-cons" />
-          <T x={308} y={186} cls="t-sm t-mut">ap</T>
-          <Dim c={c} x1={190} y1={60} x2={190} y2={74} label="VB" cls="t-mono t-acc t-b" lside={1} />
-          <Step x={258} y={118} n={3} /><line x1={258} y1={110} x2={258} y2={76} className="p-ext" />
-          <Step x={326} y={104} n={4} /><line x1={320} y1={98} x2={308} y2={82} className="p-ext" />
-          <Step x={232} y={40} n={5} /><line x1={236} y1={47} x2={242} y2={60} className="p-ext" />
+          {items.map((l, i) => <WearPanel key={l} px={i % 2 === 0 ? 6 : 182} py={40 + Math.floor(i / 2) * 105} label={l} kind={i + 1} />)}
         </g>
       )}
     </Fig>

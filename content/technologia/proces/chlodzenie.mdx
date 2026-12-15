@@ -5,8 +5,9 @@ dzial: proces
 typ: temat
 order: 50
 short: >-
-  Kiedy ciecz obróbkowa pomaga, a kiedy szkodzi: chłodziwo precyzyjne przy
-  toczeniu, frezowanie na sucho i pęknięcia termiczne.
+  Kiedy ciecz obróbkowa pomaga, a kiedy szkodzi. Artykuł opisuje rodzaje cieczy,
+  chłodziwo precyzyjne przy toczeniu, frezowanie na sucho, minimalne smarowanie
+  oraz pomiar i dolewanie emulsji z przykładami.
 obrobka:
   - toczenie
   - frezowanie
@@ -49,6 +50,32 @@ sources:
     where: >-
       pęknięcia termiczne — zmiany temperatury, skrawanie przerywane, zmienne
       podawanie cieczy; zwiększyć wyraźnie podawanie cieczy albo ją wyłączyć
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      ciecze obróbkowe olejowe, emulsyjne i syntetyczne; minimalne smarowanie
+      jako odmiana chłodzenia
+    loc: rozdz. 4.5
+  - id: masterfluids-stezenie
+    where: >-
+      roztwór roboczy zwykle 5–10%; stężenie = odczyt refraktometru ×
+      współczynnik; współczynniki od 0,9 do 3,4; rodzaje koncentratów wg udziału
+      oleju; najpierw woda, potem koncentrat
+  - id: fuchs-ciecze
+    where: >-
+      koncentrat do wody; nie dolewać samej wody; dolewka zwykle o stężeniu
+      1/3–1/2 stężenia początkowego; pomiar przy stałym poziomie w zbiorniku
+  - id: hoffmann-refraktometr
+    where: >-
+      refraktometr tylko do cieczy mieszających się z wodą; współczynnik
+      korekcyjny cieczy, przykład 2,1 (odczyt 5% = 10,5%)
+  - id: unist-mql
+    where: >-
+      DIN 69090 do 50 ml/h, wyjątkowo do 150 ml/h; zadaniem jest smarowanie;
+      mniej niż 2% cieczy zostaje na wiórach
+  - id: boswell-mql
+    where: >-
+      MQL jako obróbka prawie na sucho; zużycie od 10–100 ml/h do 2 l/h według
+      różnych autorów
 powiazane:
   kody:
     - m08-m09
@@ -62,17 +89,40 @@ tagi:
   - wior
   - zuzycie
 ---
-Ciecz obróbkowa obniża temperaturę ostrza i pomaga kontrolować wiór. Nie zawsze jednak pomaga. Przy frezowaniu bywa przyczyną [pęknięć ostrza](/technologia/proces/zuzycie-ostrza), a przy toczeniu decyduje o tym, jak łamie się [wiór](/technologia/proces/wior). Dlatego o chłodzeniu decyduje rodzaj obróbki, a nie przyzwyczajenie.
+Ciecz obróbkowa obniża temperaturę ostrza i pomaga kontrolować wiór. Nie zawsze jednak pomaga. Przy frezowaniu bywa przyczyną [pęknięć ostrza](/technologia/proces/zuzycie-ostrza), a przy toczeniu decyduje o tym, jak łamie się [wiór](/technologia/proces/wior). Dlatego o chłodzeniu decyduje rodzaj obróbki, a nie przyzwyczajenie. Druga połowa artykułu dotyczy utrzymania emulsji, bo źle przygotowana ciecz psuje narzędzia i maszynę.
 
 ## Teoria \{#teoria}
 
-**Toczenie.** Sandvik Coromant opisuje dwa strumienie chłodziwa precyzyjnego. Strumień nad płytką trafia w strefę skrawania od strony natarcia. Obniża temperaturę i poprawia kontrolę wióra, a pod wysokim ciśnieniem pomaga go łamać. Strumień pod płytką chłodzi powierzchnię przyłożenia. Działa już przy niskim ciśnieniu, a wyższe ciśnienie bardziej wydłuża trwałość.
+Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Ciecz odbiera część tego ciepła i zmniejsza tarcie. Według Sandvik Coromant prędkość skrawania wpływa na temperaturę silniej niż inne czynniki, więc ciecz nie zastąpi doboru prędkości.
+
+### Rodzaje cieczy \{#rodzaje-cieczy}
+
+<Diagram id="tech-rodzaje-cieczy" />
+
+Zaleski i Matuszak dzielą ciecze na olejowe, emulsyjne i syntetyczne. Master Fluid Solutions dzieli koncentraty mieszane z wodą według udziału oleju:
+
+* **Emulsja:** co najmniej 40% oleju w koncentracie.
+* **Mikroemulsja:** 20–50% oleju.
+* **Półsyntetyczna:** 0–20% oleju.
+* **Syntetyczna:** bez oleju mineralnego.
+
+Olej nierozcieńczany stosuje się bez wody. Wybór konkretnej cieczy zależy od materiału, operacji i maszyny, więc decyduje karta produktu.
+
+## Toczenie \{#toczenie}
 
 <Diagram id="tech-chlodziwo-dysze" />
 
+Sandvik Coromant opisuje dwa strumienie chłodziwa precyzyjnego. Strumień nad płytką trafia w strefę skrawania od strony natarcia. Obniża temperaturę i poprawia kontrolę wióra, a pod wysokim ciśnieniem pomaga go łamać. Strumień pod płytką chłodzi powierzchnię przyłożenia. Działa już przy niskim ciśnieniu, a wyższe ciśnienie bardziej wydłuża trwałość.
+
 W narzędziach do materiałów trudnoobrabialnych Sandvik Coromant stosuje strumienie pod ciśnieniem 100–1000 bar i podaje, że trwałość rośnie często o 50%.
 
-**Frezowanie.** Frezowanie jest przerywane: ostrze na przemian nagrzewa się do około 1000 °C i stygnie. Według Sandvik Coromant ciecz sprzyja wtedy pęknięciom termicznym. Frezowanie na sucho wydłuża trwałość krawędzi, a obróbkę zgrubną prowadzi się na sucho. Gdy frezuje się na mokro, ciecz podaje się obficie.
+Sandvik Coromant zauważa też, że toczenie na sucho bywa korzystne ze względu na środowisko i koszt, bo odpada zakup i utrzymanie cieczy. Warunkiem jest narzędzie dobrane do takiej pracy.
+
+## Frezowanie \{#frezowanie}
+
+<Diagram id="tech-cykl-cieplny-frezowanie" />
+
+Frezowanie jest przerywane: ostrze na przemian nagrzewa się do około 1000 °C i stygnie. Według Sandvik Coromant ciecz pogłębia te zmiany i sprzyja pęknięciom termicznym. Frezowanie na sucho wydłuża trwałość krawędzi, a obróbkę zgrubną prowadzi się na sucho. Gdy frezuje się na mokro, ciecz podaje się obficie.
 
 <Table caption="Ciecz obróbkowa według Sandvik Coromant i ISCAR">
   | Sytuacja                                  | Zalecenie                                                            |
@@ -85,9 +135,41 @@ W narzędziach do materiałów trudnoobrabialnych Sandvik Coromant stosuje strum
   | narost przy frezowaniu                    | wyłączyć ciecz i zwiększyć prędkość skrawania                        |
 </Table>
 
+## Minimalne smarowanie \{#mql}
+
+<Diagram id="tech-mql" />
+
+Minimalne smarowanie (MQL) podaje mgłę oleju w sprężonym powietrzu prosto w strefę skrawania. Unist podaje za normą DIN 69090 do 50 ml oleju na godzinę, wyjątkowo do 150 ml/h. Zadaniem jest smarowanie, a nie chłodzenie. Na wiórach zostaje mniej niż 2% cieczy, więc wióry są prawie suche. Boswell i współautorzy nazywają MQL obróbką prawie na sucho i zestawiają zużycie podawane przez różnych autorów: od 10–100 ml/h do 2 l/h. Chłodzenie zalewowe zużywa znacznie więcej cieczy.
+
+Sandvik Coromant wskazuje mgłę lub minimalne smarowanie przy wykańczającym frezowaniu stali austenitycznej i duplex, gdy powierzchnia wymaga smarowania. Zgrubnie te same materiały frezuje się na sucho, żeby uniknąć pęknięć termicznych. MQL daje smarowanie bez zalewania ostrza cieczą.
+
+## Stężenie emulsji \{#stezenie}
+
+<Diagram id="tech-refraktometr" />
+
+Master Fluid Solutions podaje typowe stężenie roztworu roboczego 5–10%. Stężenie mierzy się refraktometrem. Odczyt w stopniach Brix mnoży się przez współczynnik cieczy z karty produktu. Współczynniki wynoszą od 0,9 dla emulsji do 3,4 dla cieczy syntetycznych. Hoffmann podaje przykład współczynnika 2,1: odczyt 5 daje stężenie 10,5%. Refraktometr nadaje się tylko do cieczy mieszających się z wodą.
+
+<Wzor f="c = R \cdot k_r" legend="c — stężenie [%]; R — odczyt refraktometru [Brix]; k_r — współczynnik cieczy z karty produktu" caption="Stężenie z odczytu refraktometru" />
+
+**Przykład: nowa emulsja.** Zbiornik ma 200 l, docelowe stężenie 6%. Wartości przyjęte do rachunku.
+
+<Wzor f="V_k = 200 \cdot 0,06 = 12\ \text{l} \\ V_w = 200 - 12 = 188\ \text{l}" caption="Koncentrat; Woda" kind="obliczenie" />
+
+Według Master Fluid Solutions i FUCHS najpierw wlewa się wodę, potem koncentrat. Odwrotna kolejność grozi emulsją odwróconą. Po wymieszaniu refraktometr pokazuje 4,0 Brix, a współczynnik z karty wynosi 1,5 (przyjęte do rachunku). Stężenie: 4,0 · 1,5 = 6,0%, zgodnie z założeniem.
+
+**Przykład: dolewka.** W zbiorniku ubyło 40 l. FUCHS zaleca dolewać mieszankę o stężeniu 1/3–1/2 stężenia początkowego, a nigdy samą wodę. Przy 6% wychodzi 2–3%. Dla 2,5% (przyjęte do rachunku):
+
+<Wzor f="V_k = 40 \cdot 0,025 = 1\ \text{l}" caption="Koncentrat w dolewce" kind="obliczenie" />
+
+Do 39 l wody wlewa się 1 l koncentratu. Stężenie mierzy się przy stałym poziomie w zbiorniku, bo inaczej odczyty nie są porównywalne (FUCHS).
+
+### Utrzymanie cieczy \{#utrzymanie}
+
+FUCHS zaleca regularny pomiar stężenia, filtrację i obserwację cieczy. Sygnałem problemu są zmiana zapachu, osady i grzyby w zbiorniku. Wtedy samo dolanie koncentratu nie wystarczy i decyzję o wymianie podejmuje się z dostawcą cieczy. Przy minimalnym smarowaniu cieczy w zbiorniku jest mało, ale Unist wskazuje inne ryzyko. Przy dużej produkcji stosuje się suche filtry mgły z wykrywaniem iskier i gaszeniem.
+
 ## W G-kodzie \{#w-g-kodzie}
 
-Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M09](/kody/m08-m09) i lekcja F2.4. Przy frezowaniu na sucho program nie zawiera M08. Ciśnienie i rodzaj chłodzenia zależą od maszyny.
+Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M09](/kody/m08-m09) i lekcja F2.4. Przy frezowaniu na sucho program nie zawiera M08. Ciśnienie i rodzaj chłodzenia zależą od maszyny; kody chłodzenia przez wrzeciono i MQL są do weryfikacji w dokumentacji obrabiarki.
 
 ## Na co uważać \{#na-co-uważać}
 
@@ -95,3 +177,4 @@ Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M
 * **Temperaturę ustala głównie prędkość skrawania.** Działa silniej niż inne parametry. Chłodzenie nie zastąpi doboru prędkości.
 * **Obróbka na sucho wymaga dobranego narzędzia.** Sandvik Coromant przy toczeniu na sucho zaleca dobrać narzędzie, geometrię i gatunek płytki z producentem.
 * **Narost przy frezowaniu.** Sandvik Coromant zaleca wtedy wyłączyć ciecz i zwiększyć prędkość skrawania, żeby podnieść temperaturę w strefie skrawania.
+* **Sama woda w dolewce obniża stężenie.** Każda taka dolewka obniża stężenie poniżej zalecanego. Stężenie sprawdza się regularnie refraktometrem.
