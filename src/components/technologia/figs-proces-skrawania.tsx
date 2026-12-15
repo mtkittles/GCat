@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, T } from "@/components/fig";
+import { Dim, Fig, Step, T } from "@/components/fig";
+import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
+import { ChipSliders, StabilitySliders } from "./interaktywne-proces";
 
 /*
   Rysunki działu Proces skrawania, standard kompendium (T-1): wiór, zużycie, trwałość, drgania, chłodzenie.
@@ -23,27 +25,39 @@ function Axes({ c, x0, y0, x1, y1, xl, yl }: { c: { a: (k: "dim") => string }; x
 
 /* ================= grubość warstwy i grubość wióra ================= */
 export function ChipRatio() {
+  const g = nozGeo(212, 156, 1, 10, 16);
+  const h = 13, phi = 23;
+  const ch = chipGeo({ tip: g.tip, d: g.d, n: g.n, h, phi, lc: 58, r0: 46, sweep: 210 });
+  const { S } = ch;
+  const m = ch.mid(34);
+  const ci = add(m.c, mul(m.nn, -ch.hch / 2)), co = add(m.c, mul(m.nn, ch.hch / 2));
+  const up: Pt = [0, -1], right: Pt = [1, 0], back: Pt = [-1, 0];
+  const lab = (c: Pt, v0: Pt, v1: Pt, r: number): Pt => add(c, mul(unit(add(unit(v0), unit(v1))), r));
+  const lg = lab(g.tip, up, g.d, 54), la = lab(g.tip, right, g.fl, 50), lf = lab(g.tip, back, sub(S, g.tip), 44);
   return (
-    <Fig id="wsp" title="Grubość warstwy skrawanej i grubość wióra" h={232}
+    <Fig id="wsp" title="Grubość warstwy skrawanej i grubość wióra" h={236}
       legend={[["acc", "wiór"], ["cons", "płaszczyzna ścinania"], "stock", "dim"]}
-      caption={<>Wiór wychodzi grubszy niż warstwa, którą ostrze zdjęło; stosunek obu grubości to współczynnik spęczenia wióra.</>}>
+      caption={<>Wiór wychodzi grubszy niż warstwa, którą ostrze zdjęło; kąt ścinania φ, kąt natarcia γ i kąt przyłożenia α mierzy się w przekroju prostopadłym do krawędzi.</>}>
       {(c) => (
         <g>
-          <path d={P([[14, 130], [140, 130], [200, 160], [346, 160], [346, 210], [14, 210]])} fill={c.hatch} className="p-con" />
-          <path d={P([[140, 130], [200, 160], [217, 61], [158, 51]])} className="p-fill-acc" />
-          <path d={P([[140, 130], [200, 160], [217, 61], [158, 51]])} className="p-con" fill="none" />
-          <path d={P([[200, 160], [217, 61], [330, 61], [330, 150]])} className="cutter" />
-          <line x1={140} y1={130} x2={200} y2={160} className="p-cons thick" />
-          <line x1={200} y1={160} x2={200} y2={66} className="p-ext" strokeDasharray="4 3" />
-          <T x={203} y={92} cls="t-sm t-mono">γ</T>
-          <T x={150} y={156} cls="t-sm t-mono">φ</T>
-          <Dim c={c} x1={40} y1={130} x2={40} y2={160} label="h" cls="t-mono t-b" lside={1} />
-          <Dim c={c} x1={217} y1={61} x2={158} y2={51} off={-12} label="hch" cls="t-mono t-b" />
-          <line x1={14} y1={160} x2={140} y2={160} className="p-ext" />
-          <line x1={300} y1={188} x2={240} y2={188} className="p-con" markerEnd={c.a("dim")} />
-          <T x={300} y={204} anchor="end" cls="t-sm t-mut">kierunek skrawania</T>
-          <T x={250} y={110} cls="t-sm">narzędzie</T>
-          <T x={24} y={124} cls="t-sm t-mut">warstwa skrawana</T>
+          <path d={dp([[8, S[1]], S, g.tip, [352, g.tip[1]], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />
+          <Chip g={ch} />
+          <Noz g={g} an={16} groove={false} />
+          <line x1={g.tip[0]} y1={g.tip[1]} x2={S[0]} y2={S[1]} className="p-cons thick" />
+          <line x1={g.tip[0]} y1={g.tip[1]} x2={g.tip[0]} y2={g.tip[1] - 70} className="p-ext" />
+          <line x1={g.tip[0]} y1={g.tip[1]} x2={g.tip[0] + 74} y2={g.tip[1]} className="p-ext" />
+          <path d={arcD(g.tip, 46, up, g.d)} className="p-acc" />
+          <path d={arcD(g.tip, 40, right, g.fl)} className="p-acc" />
+          <path d={arcD(g.tip, 32, back, sub(S, g.tip))} className="p-acc" />
+          <T x={lg[0]} y={lg[1] + 4} anchor="middle" cls="t-sm t-mono t-b t-acc">γ</T>
+          <T x={la[0] + 8} y={la[1] + 4} anchor="middle" cls="t-sm t-mono t-b t-acc">α</T>
+          <T x={lf[0]} y={lf[1] + 4} anchor="middle" cls="t-sm t-mono t-b t-acc">φ</T>
+          <Dim c={c} x1={24} y1={S[1]} x2={24} y2={g.tip[1]} label="h" cls="t-mono t-b" lside={1} />
+          <line x1={8} y1={g.tip[1]} x2={S[0] - 6} y2={g.tip[1]} className="p-ext" />
+          <Dim c={c} x1={ci[0]} y1={ci[1]} x2={co[0]} y2={co[1]} label="hch" cls="t-mono t-b" lside={-1} />
+          <line x1={336} y1={208} x2={276} y2={208} className="p-con" markerEnd={c.a("dim")} />
+          <T x={336} y={222} anchor="end" cls="t-sm t-mut">ruch narzędzia</T>
+          <T x={60} y={S[1] - 8} cls="t-sm t-mut">warstwa skrawana</T>
         </g>
       )}
     </Fig>
@@ -51,30 +65,53 @@ export function ChipRatio() {
 }
 
 /* ================= rodzaje wióra ================= */
-export function ChipTypes() {
-  const panel = (ox: number, oy: number, title: string, chip: ReactNode, c: { hatch: string }) => (
-    <g key={title}>
-      <T x={ox + 4} y={oy} cls="t-sm t-b">{title}</T>
-      <path d={P([[ox, oy + 50], [ox + 70, oy + 50], [ox + 96, oy + 62], [ox + 160, oy + 62], [ox + 160, oy + 86], [ox, oy + 86]])} fill={c.hatch} className="p-con" />
-      <path d={P([[ox + 96, oy + 62], [ox + 104, oy + 16], [ox + 150, oy + 16], [ox + 150, oy + 58]])} className="cutter" />
-      {chip}
+type ChipKind = "ciagly" | "narost" | "schodkowy" | "odpryskowy";
+function ChipPanel({ id, ox, oy, kind, title, hatch }: { id: string; ox: number; oy: number; kind: ChipKind; title: string; hatch: string }) {
+  const g = nozGeo(ox + 92, oy + 74, 0.5, -6, 0);
+  const h = 7;
+  const bue = kind === "narost" ? bueGeo(g.tip, g.d, g.n, h * 1.9) : null;
+  const opts = kind === "ciagly" ? { lc: 20, r0: 24, sweep: 280 }
+    : kind === "narost" ? { lc: 24, r0: 22, sweep: 240 }
+    : kind === "schodkowy" ? { lc: 18, r0: 70, sweep: 40, teeth: 0.35, tooth: 7 }
+    : { lc: 6, r0: 200, sweep: 0 };
+  const ch = chipGeo({ tip: g.tip, d: g.d, n: g.n, h, phi: kind === "schodkowy" ? 30 : 24, root: bue ? bue.edge : undefined, ...opts });
+  const surf = bue ? bue.edge[1] : g.tip[1];
+  const frags: Pt[] = kind === "odpryskowy" ? [[-16, -30], [-28, -18], [-8, -46], [-30, -40], [-42, -26]] : [];
+  return (
+    <g>
+      <defs><clipPath id={id}><rect x={ox} y={oy - 4} width={170} height={98} /></clipPath></defs>
+      <g clipPath={`url(#${id})`}>
+        <path d={dp([[ox, ch.S[1]], ch.S, bue ? bue.edge : g.tip, [ox + 170, surf], [ox + 170, oy + 98], [ox, oy + 98]])} fill={hatch} className="p-con" />
+        <Chip g={ch} lam={kind !== "odpryskowy"} />
+        {kind === "schodkowy" && ch.outer.filter((_, i) => i % 6 === 3).map((p, i) => {
+          const q = add(p, mul(sub(ch.inner[Math.min(ch.inner.length - 1, i * 6 + 3)], p), 0.9));
+          return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} className="chip-l" />;
+        })}
+        {frags.map(([dx, dy], i) => {
+          const c0: Pt = add(g.tip, [dx, dy]);
+          const pts: Pt[] = [[-4, -3], [3, -4], [5, 2], [-2, 4]].map(([a, b]) => add(c0, rotV([a * 1.2, b * 1.2], i * 47)));
+          return <path key={i} d={dp(pts)} className="chip" />;
+        })}
+        <Noz g={g} pin={false} ln={200} />
+        {bue && <path d={dp(bue.poly)} className="bue" />}
+        {kind !== "ciagly" && kind !== "schodkowy" && <line x1={g.tip[0]} y1={g.tip[1]} x2={ch.S[0]} y2={ch.S[1]} className="p-cons" />}
+      </g>
+      <T x={ox + 4} y={oy + 8} cls="t-sm t-b">{title}</T>
     </g>
   );
+}
+
+export function ChipTypes() {
   return (
-    <Fig id="wrd" title="Rodzaje wióra" h={250}
+    <Fig id="wrd" title="Rodzaje wióra" h={262}
       legend={[["acc", "wiór"], ["bad", "narost"], "stock"]}
-      caption={<>Podział według Zaleskiego i Matuszaka oraz Michigan State University: wiór ciągły, z narostem, schodkowy i odpryskowy; kształty poglądowe.</>}>
+      caption={<>Podział według Zaleskiego i Matuszaka oraz Michigan State University; płytka negatywowa w oprawce, kształty wiórów poglądowe.</>}>
       {(c) => (
         <g>
-          {panel(10, 46, "ciągły", <path d="M 166 106 C 126 100 110 72 116 54 C 122 36 142 36 144 48 C 146 58 132 60 128 52" className="p-acc thick" fill="none" />, c)}
-          {panel(186, 46, "z narostem", <>
-            <path d="M 342 106 C 304 100 288 72 294 54 C 300 38 318 38 320 48" className="p-acc thick" fill="none" />
-            <path d={P([[282, 108], [276, 98], [284, 92], [292, 100]])} className="p-fill-bad" />
-          </>, c)}
-          {panel(10, 150, "schodkowy", <path d="M 106 212 L 100 202 L 110 198 L 104 188 L 114 184 L 108 174 L 118 170 L 112 160" className="p-acc thick" fill="none" />, c)}
-          {panel(186, 150, "odpryskowy", <>
-            {[[282, 204], [276, 190], [290, 178], [272, 172], [286, 160]].map(([x, y], i) => <rect key={i} x={x} y={y} width={8} height={6} className="p-fill-acc" transform={`rotate(${i * 25} ${x + 4} ${y + 3})`} />)}
-          </>, c)}
+          <ChipPanel id="wrd-c1" ox={6} oy={44} kind="ciagly" title="ciągły" hatch={c.hatch} />
+          <ChipPanel id="wrd-c2" ox={184} oy={44} kind="narost" title="z narostem" hatch={c.hatch} />
+          <ChipPanel id="wrd-c3" ox={6} oy={156} kind="schodkowy" title="schodkowy" hatch={c.hatch} />
+          <ChipPanel id="wrd-c4" ox={184} oy={156} kind="odpryskowy" title="odpryskowy" hatch={c.hatch} />
         </g>
       )}
     </Fig>
@@ -83,24 +120,33 @@ export function ChipTypes() {
 
 /* ================= narost na krawędzi ================= */
 export function BuiltUpEdge() {
+  const g = nozGeo(196, 138, 1, -6, 0);
+  const h = 12;
+  const bue = bueGeo(g.tip, g.d, g.n, 26);
+  const ch = chipGeo({ tip: g.tip, d: g.d, n: g.n, h: h + (bue.edge[1] - g.tip[1]), phi: 22, root: bue.edge, lc: 40, r0: 44, sweep: 220 });
+  const y1 = bue.edge[1];
+  const deb: Pt[] = [[236, y1 + 1], [262, y1 + 1], [300, y1 + 1]];
   return (
-    <Fig id="wnr" title="Narost na krawędzi skrawającej" h={226}
-      legend={[["bad", "narost"], ["cons", "powierzchnia bez narostu"], "stock", "dim"]}
-      caption={<>Przyklejony materiał staje się nową krawędzią: zmienia kąt natarcia i głębokość skrawania, a po oderwaniu zabiera cząstki ostrza.</>}>
+    <Fig id="wnr" title="Narost na krawędzi skrawającej" h={236}
+      legend={[["bad", "narost"], ["acc", "wiór"], ["cons", "powierzchnia bez narostu"], "stock"]}
+      marks={[<>Narost przyklejony do natarcia przejmuje rolę krawędzi.</>, <>Nowa krawędź leży niżej, więc detal wychodzi z innym wymiarem.</>, <>Oderwane cząstki narostu zostają na powierzchni i pogarszają chropowatość.</>]}
+      caption={<>Narost zmienia geometrię ostrza i głębokość skrawania; po oderwaniu zabiera cząstki krawędzi (Sandvik Coromant, Zaleski i Matuszak).</>}>
       {(c) => (
         <g>
-          <path d={P([[14, 90], [158, 90], [172, 128], [346, 128], [346, 206], [14, 206]])} fill={c.hatch} className="p-con" />
-          <path d={P([[180, 120], [196, 40], [330, 40], [330, 112]])} className="cutter" />
-          <path d={P([[172, 128], [160, 112], [158, 94], [174, 84], [185, 88], [180, 120]])} className="p-fill-bad" />
-          <path d={P([[172, 128], [160, 112], [158, 94], [174, 84], [185, 88], [180, 120]])} className="p-con" fill="none" />
-          <line x1={180} y1={120} x2={346} y2={120} className="p-cons" />
-          <Dim c={c} x1={60} y1={90} x2={60} y2={120} label="ap" cls="t-mono" lside={1} />
-          <line x1={14} y1={120} x2={66} y2={120} className="p-ext" />
-          <T x={140} y={66} anchor="end" cls="t-sm t-b">narost</T>
-          <line x1={142} y1={70} x2={162} y2={88} className="p-ext" />
-          <T x={260} y={84} cls="t-sm">ostrze</T>
-          <T x={200} y={148} cls="t-sm t-mut">detal wychodzi głębiej</T>
-          <T x={14} y={222} cls="t-sm t-mut">kierunek skrawania: w lewo</T>
+          <path d={dp([[8, ch.S[1]], ch.S, bue.edge, [352, y1], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />
+          <Chip g={ch} />
+          <Noz g={g} />
+          <path d={dp(bue.poly)} className="bue" />
+          {deb.map(([x, y], i) => <path key={i} d={dp([[x - 4, y], [x - 2, y - 4], [x + 3, y - 3], [x + 5, y]])} className="bue" />)}
+          <line x1={g.tip[0]} y1={g.tip[1]} x2={352} y2={g.tip[1]} className="p-cons" />
+          <Step x={bue.edge[0] + 44} y={y1 + 30} n={1} />
+          <line x1={bue.edge[0] + 38} y1={y1 + 24} x2={bue.edge[0] + 10} y2={y1 - 10} className="p-ext" />
+          <Step x={bue.edge[0] - 30} y={y1 + 30} n={2} />
+          <line x1={bue.edge[0] - 24} y1={y1 + 24} x2={bue.edge[0] - 2} y2={y1 + 2} className="p-ext" />
+          <Step x={262} y={y1 + 22} n={3} />
+          <line x1={262} y1={y1 + 14} x2={262} y2={y1 + 2} className="p-ext" />
+          <line x1={20} y1={208} x2={80} y2={208} className="p-con" markerStart={c.a("dim")} />
+          <T x={20} y={222} cls="t-sm t-mut">ruch narzędzia</T>
         </g>
       )}
     </Fig>
@@ -331,45 +377,6 @@ export function VibrationTypes() {
   );
 }
 
-/* ================= wykres stabilności ================= */
-export function StabilityLobes() {
-  const x0 = 44, y0 = 206, x1 = 340, yT = 44;
-  const lobes: string[] = [];
-  const pts: Pt[] = [];
-  const cs = [58, 90, 130, 184, 250, 330, 420]; // środki płatków, szersze przy większych obrotach
-  for (let x = x0 + 4; x <= x1 - 10; x += 2) {
-    let ap = 999;
-    cs.forEach((cx, j) => {
-      const w = (cs[Math.min(j + 1, cs.length - 1)] - cs[Math.max(j - 1, 0)]) / 4;
-      ap = Math.min(ap, 40 + (40 + j * 8) * ((x - cx) / w) ** 2);
-    });
-    const pd = x < 72 ? (72 - x) * 3.2 : 0;
-    pts.push([x, Math.max(yT + 8, y0 - 6 - (ap + pd))]);
-  }
-  lobes.push(P(pts, false));
-  const area = `${P(pts, false)} L ${x1 - 10} ${y0} L ${x0 + 4} ${y0} Z`;
-  return (
-    <Fig id="dpl" title="Wykres stabilności przy frezowaniu" h={250}
-      legend={[["cut", "skrawanie stabilne"], ["acc", "granica stabilności"]]}
-      caption={<>Schemat według Altintasa i współautorów oraz MMS: nad granicą powstają drgania; między płatkami są obroty, przy których można skrawać głębiej.</>}>
-      {(c) => (
-        <g>
-          <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="obroty wrzeciona n" yl="ap graniczne" />
-          <path d={area} className="p-fill-cut" opacity={0.6} />
-          <path d={lobes[0]} className="p-acc thick" fill="none" />
-          <circle cx={130} cy={128} r={5} className="p-fill-bad" />
-          <T x={138} y={124} cls="t-sm t-b">drgania</T>
-          <circle cx={221} cy={110} r={5} className="p-fill-cut" />
-          <T x={232} y={130} cls="t-sm t-b">stabilnie głębiej</T>
-          <T x={54} y={yT + 24} cls="t-sm t-mut">tłumienie</T>
-          <T x={54} y={yT + 38} cls="t-sm t-mut">procesowe</T>
-          <T x={150} y={190} anchor="middle" cls="t-sm">obszar stabilny</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
 /* ================= test młotkowy ================= */
 export function TapTest() {
   const fx = (f: number) => 196 + f * 140, amp = (f: number) => 1 / Math.sqrt((1 - (f / 0.55) ** 2) ** 2 + (2 * 0.06 * f / 0.55) ** 2);
@@ -531,7 +538,8 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-taylor-log": () => <TaylorLog />,
   "tech-trwalosc-ekonomiczna": () => <EconomicLife />,
   "tech-rodzaje-drgan": () => <VibrationTypes />,
-  "tech-wykres-stabilnosci": () => <StabilityLobes />,
+  "tech-wykres-stabilnosci": () => <StabilitySliders />,
+  "tech-wior-suwaki": () => <ChipSliders />,
   "tech-test-mlotkowy": () => <TapTest />,
   "tech-rodzaje-cieczy": () => <FluidTypes />,
   "tech-refraktometr": () => <Refractometer />,

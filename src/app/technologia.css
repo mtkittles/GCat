@@ -140,3 +140,43 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
   color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 9%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); text-decoration: none; }
 .tech-tag:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .tech-tag-kod { font-family: var(--font-mono, ui-monospace, monospace); color: var(--ink-2); background: var(--surface-2); border-color: var(--line-strong); }
+
+/* ── rysunki skrawania T-1 v2 (fig-skrawanie.tsx): płytka w oprawce, wiór, zużycie — wypełnienia kryjące ── */
+.fig .ins { fill: color-mix(in srgb, var(--ink) 40%, var(--paper)); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.fig .ins-top { fill: color-mix(in srgb, var(--ink) 34%, var(--paper)); stroke: var(--ink); stroke-width: .9; stroke-linejoin: round; }
+.fig .ins-l { fill: color-mix(in srgb, var(--ink) 52%, var(--paper)); stroke: var(--ink); stroke-width: .9; stroke-linejoin: round; }
+.fig .ins-r { fill: color-mix(in srgb, var(--ink) 44%, var(--paper)); stroke: var(--ink); stroke-width: .9; stroke-linejoin: round; }
+.fig .ins-n { fill: color-mix(in srgb, var(--ink) 48%, var(--paper)); stroke: none; }
+.fig .ins-edge { stroke: color-mix(in srgb, var(--ink) 70%, var(--paper)); stroke-width: .8; fill: none; }
+.fig .ins-edge2 { stroke: var(--ink); stroke-width: 1.4; fill: none; stroke-linejoin: round; }
+.fig .ins-shim { fill: color-mix(in srgb, var(--ink) 30%, var(--paper)); stroke: var(--ink-2); stroke-width: .8; }
+.fig .ins-hold { fill: color-mix(in srgb, var(--ink) 16%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+.fig .ins-pin { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); stroke: var(--ink); stroke-width: .7; }
+.fig .ins-gap { fill: var(--paper); stroke: var(--ink); stroke-width: .7; }
+.fig .chip { fill: color-mix(in srgb, var(--accent) 42%, var(--paper)); stroke: var(--accent); stroke-width: 1.1; stroke-linejoin: round; }
+.fig .chip-l { stroke: color-mix(in srgb, var(--accent) 75%, var(--paper)); stroke-width: .7; fill: none; }
+.fig .zone { fill: color-mix(in srgb, var(--red) 26%, var(--paper)); stroke: none; opacity: .85; }
+.fig .wear { fill: color-mix(in srgb, var(--accent) 70%, var(--paper)); stroke: var(--accent); stroke-width: .8; stroke-linejoin: round; }
+.fig .wear-soft { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); stroke: var(--accent); stroke-width: .8; }
+.fig .bue { fill: color-mix(in srgb, var(--red) 48%, var(--paper)); stroke: var(--red); stroke-width: .9; stroke-linejoin: round; }
+.fig .crack { stroke: var(--red); stroke-width: 1.1; fill: none; stroke-linecap: round; }
+.fig .gap-bg { fill: var(--paper); stroke: none; }
+.fig .jet { stroke: var(--blue); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.fig .jet-f { fill: color-mix(in srgb, var(--blue) 30%, var(--paper)); stroke: var(--blue); stroke-width: .6; }
+.fig .work { fill: color-mix(in srgb, var(--ink) 9%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+
+/* ── tabele opisowe na telefonie (decyzja Łukasza 2026-12-15): pierwsza kolumna = tytuł karty,
+   pozostałe kolumny jako wiersze „etykieta | treść” z wiszącym wcięciem, bez wersalików ── */
+@media (max-width: 640px) {
+  .tech-art .tbl-stack tr { gap: .4rem; padding: .7rem .85rem .75rem; }
+  .tech-art .tbl-stack td:first-child { font: 700 var(--fs-text)/1.35 var(--font-sans); color: var(--ink); padding: 0 0 .45rem; margin-bottom: .1rem; border-bottom: 1px solid var(--line); }
+  .tech-art .tbl-stack td:first-child::before { display: none; }
+  .tech-art .tbl-stack td:first-child::first-letter { text-transform: uppercase; }
+  .tech-art .tbl-stack td:not(:first-child)[data-label] { position: relative; padding: 0 0 0 6.6rem; font-size: var(--fs-aux); line-height: 1.45; min-height: 1.2em; }
+  .tech-art .tbl-stack td:not(:first-child)[data-label]::before { position: absolute; left: 0; top: .08rem; width: 6.1rem; margin: 0; font: 600 var(--fs-label)/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .tech-art .tbl-stack td:not(:first-child)[data-label=""] { padding-left: 0; }
+}
+/* suwaki pod rysunkiem interaktywnym (interaktywne-proces.tsx) */
+.fig-notes .fig-ws { flex: 1 1 100%; display: grid; gap: .2rem; }
+.fig-ws .ws-wynik { gap: 1.1rem; font-size: var(--fs-text); flex-wrap: wrap; }
+.fig-ws .ws-sym { font: 600 var(--fs-small)/1 var(--font-mono); color: var(--ink); }
