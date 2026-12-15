@@ -5,8 +5,9 @@ dzial: materialy
 typ: porownanie
 order: 10
 short: >-
-  Z czego robi się ostrza narzędzi — od stali szybkotnącej (HSS) po diament —
-  czym te materiały się różnią i do jakiej obróbki pasuje każdy z nich.
+  Z czego robi się ostrza narzędzi, od stali szybkotnącej (HSS) po diament:
+  twardość, ciągliwość i temperatura pracy, budowa węglika i do jakiej obróbki
+  pasuje każdy materiał.
 obrobka:
   - frezowanie
   - toczenie
@@ -18,6 +19,41 @@ stan: szkic
 plan: free
 dodano: 2026-11-21
 sources:
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      twardość ostrza w temperaturze skrawania wyższa od twardości materiału
+      obrabianego co najmniej o 20 HRC; stale narzędziowe niestopowe 54–62 HRC i
+      mięknięcie ok. 200 °C; HSS 0,75–1,45% C, 62–66 HRC, praca do 550–600 °C,
+      powłoka TiN PVD do 10 µm, ok. 2500 HV; węgliki 1200–1650 HV, do ok. 900
+      °C, mniejsza wytrzymałość na zginanie; cermetale — przewodność cieplna ok.
+      4 razy mniejsza niż węglików, duże prędkości i mały przekrój warstwy;
+      ceramika tlenkowa 1650–2400 HV, do 1200 °C, krucha; azotkowa Si3N4 ok.
+      1000 m/min; diament do ok. 700 °C, nie do stali i stopów niklu; CBN do
+      stali do 68 HRC
+    loc: rozdz. 3.3, s. 33–42
+  - id: polsl-hss-weglik
+    where: >-
+      HSS i węglik WC: gęstość, twardość, przewodność cieplna, rozszerzalność;
+      HSS spiekana 67–69 HRC, konwencjonalna ok. 65 HRC; WC 65–95%, reszta
+      kobalt; mało kobaltu — odporność na ścieranie i wrażliwość na uderzenia;
+      WC-6Co z ziarnem poniżej 1 µm 1780 HV30, z ziarnem 1–3 µm 1580 HV30; żaden
+      materiał nie spełnia wszystkich wymagań
+  - id: vornberger-weglik-2020
+    where: >-
+      węglik 0,3 µm i 5% Co 1975 HV10, 0,4 µm i 12% Co 1460 HV10; wyraźny spadek
+      twardości powyżej 500 °C; temperatura krawędzi 671 °C przy 120 m/min i 715
+      °C przy 180 m/min
+    loc: tab. 2, rozdz. 3.1–3.2, 4.2
+  - id: wiki-materialy-narzedziowe
+    where: >-
+      żaden materiał narzędziowy nie ma wszystkich pożądanych cech; bardzo
+      twarde materiały mają mniejszą ciągliwość
+  - id: sandvik-cbn-hartowane
+    where: >-
+      CBN jest chemicznie obojętny wobec materiałów żelaznych i zachowuje
+      twardość powyżej 1000 °C
+  - id: iscar-twarde-materialy
+    where: "materiał hartowany: węglik do 45 HRC, ceramika 45–60 HRC, PCBN 55–70 HRC"
   - id: iso513
     where: >-
       oznaczenia literowe twardych materiałów skrawających (HW, HF, HT, HC; CA,
@@ -33,7 +69,9 @@ sources:
   - id: mmc-materialy
     where: >-
       powlekany węglik do zgrubnej, cermetal do wykańczającej; diament silnie
-      rozpuszcza się w żelazie
+      rozpuszcza się w żelazie; twardość składników: WC 2100, TiC 3200, TiN
+      2500, Al2O3 2100, Si3N4 1600, CBN powyżej 4500, diament powyżej 9000 HV;
+      węglik WC-Co od 1923, powłoki CVD od 1969, cermetal od 1974
   - id: mmc-cbn-pcd
     where: >-
       CBN — stal hartowana, żeliwo i spieki, mniejsze powinowactwo do żelaza niż
@@ -68,9 +106,79 @@ tagi:
   - powloki
   - plytka
 ---
-Materiał ostrza decyduje o tym, jaki materiał obrabiany i z jaką prędkością można skrawać. Norma ISO 513 dzieli twarde materiały skrawające na grupy i nadaje im oznaczenia literowe. Stali szybkotnącej (\[\[HSS|HSS]]) norma nie obejmuje.
 
-<Diagram id="tech-twardosc" />
+Materiał ostrza decyduje o tym, jaki materiał obrabiany i z jaką prędkością można skrawać. Ostrze ma być twarde, ciągliwe i odporne na ciepło jednocześnie. Tych cech nie da się połączyć w jednym materiale. Dlatego narzędziownia ma kilka grup materiałów, a norma ISO 513 nadaje im oznaczenia literowe. Stali szybkotnącej (\[\[HSS|HSS]]) norma nie obejmuje.
+
+## Wymagania wobec ostrza \{#wymagania}
+
+Zaleski i Matuszak (Politechnika Lubelska) podają regułę wyjściową: ostrze musi być twardsze od materiału obrabianego co najmniej o 20 HRC. Liczy się twardość w temperaturze skrawania, a nie w temperaturze pokojowej. Dlatego drugą cechą jest twardość na gorąco.
+
+Trzecia cecha to ciągliwość, czyli odporność na pękanie przy uderzeniach i drganiach. Twardość i ciągliwość działają przeciw sobie. Wikipedia i praca studentów Politechniki Śląskiej zgodnie stwierdzają, że żaden materiał nie ma wszystkich cech naraz. Do tego dochodzi obojętność chemiczna wobec materiału obrabianego i przewodzenie ciepła.
+
+**Przykład.** Stal ulepszona do 50 HRC wymaga ostrza o twardości co najmniej 70 HRC w strefie skrawania. HSS ma po hartowaniu 62–66 HRC już w temperaturze pokojowej, więc odpada. ISCAR przypisuje węglik do materiałów do 45 HRC, ceramikę do 45–60 HRC, a PCBN do 55–70 HRC. Dla 50 HRC zostają ceramika albo PCBN. Twardość 50 HRC przyjęta do rachunku.
+
+## Mapa materiałów \{#mapa}
+
+Mapa układa grupy według twardości i ciągliwości. Dotknij materiału, żeby zobaczyć zakres twardości, granicę temperatury, zastosowanie i to, czego unikać.
+
+<Diagram id="tech-mapa-materialow" />
+
+Ostrze nagrzewa się w strefie skrawania. Każdy materiał ma swoją granicę, powyżej której szybko traci twardość.
+
+<Diagram id="tech-temperatura-pracy" />
+
+**Przykład.** Vornberger i in. zmierzyli temperaturę krawędzi węglika przy toczeniu. Wzrost prędkości z 120 do 180 m/min, czyli o 50%, podniósł ją z 671 do 715 °C. To wzrost o 44 °C, ok. 7%. Twardość tego węglika wyraźnie spada powyżej 500 °C, więc krawędź pracuje już w tym zakresie.
+
+<Wzor f="\frac{180 - 120}{120} = 50\% \\ \frac{715 - 671}{671} \approx 7\%" caption="Wzrost prędkości skrawania; Wzrost temperatury krawędzi" kind="obliczenie" />
+
+## Stal szybkotnąca \{#hss}
+
+HSS to stal stopowa z 0,75–1,45% węgla, hartowana do 62–66 HRC. Pracuje do ok. 550–600 °C. Stal narzędziowa niestopowa mięknie już przy ok. 200 °C (Zaleski i Matuszak). HSS wytwarzana metodą spiekania proszków osiąga 67–69 HRC wobec ok. 65 HRC dla stali konwencjonalnej (Politechnika Śląska).
+
+Zaletą HSS jest ciągliwość i niska cena. Mitsubishi Materials poleca frezy monolityczne HSS tam, gdzie liczy się koszt, ale nie do materiałów hartowanych. Powłoka TiN nanoszona metodą \[\[powłoka CVD i PVD|PVD]] ma do 10 µm grubości i ok. 2500 HV. Podnosi twardość powierzchni ostrza.
+
+<Table caption="Stal szybkotnąca i węglik spiekany według Politechniki Śląskiej">
+  | Właściwość                       | HSS            | węglik WC-Co   |
+  | -------------------------------- | -------------- | -------------- |
+  | gęstość \[g/cm³]                 | 7,9–8,75       | 10,6–15,1      |
+  | twardość                         | poniżej 69 HRC | 1290–1700 HV30 |
+  | przewodność cieplna \[W/(m·K)]   | 16,7–25,1      | 17–90          |
+  | rozszerzalność cieplna \[10⁻⁶/K] | 9–12           | 5–7,9          |
+</Table>
+
+## Węglik spiekany \{#weglik}
+
+\[\[węglik spiekany|Węglik spiekany]] to ziarna węglika wolframu (WC) połączone kobaltem. Według Politechniki Śląskiej WC stanowi 65–95% masy, reszta to kobalt. Węglik pracuje do ok. 900 °C, ale ma mniejszą wytrzymałość na zginanie niż HSS.
+
+<Diagram id="tech-weglik-struktura" />
+
+Dwa parametry ustawiają gatunek: wielkość ziarna i ilość kobaltu. Sandvik Coromant podaje, że wielkością ziarna WC ustawia się relację twardości i ciągliwości. Mało kobaltu daje odporność na ścieranie, ale wrażliwość na uderzenia.
+
+**Przykład: ziarno.** WC-6Co z ziarnem poniżej 1 µm ma 1780 HV30, z ziarnem 1–3 µm 1580 HV30. Drobne ziarno daje o 200 HV więcej.
+
+<Wzor f="\frac{1780 - 1580}{1580} \approx 13\%" caption="Przyrost twardości przy drobnym ziarnie" kind="obliczenie" />
+
+**Przykład: kobalt.** Vornberger i in. porównali gatunek z 5% Co (ziarno 0,3 µm) i z 12% Co (ziarno 0,4 µm). Pierwszy ma 1975 HV10, drugi 1460 HV10. Gatunek z dużą ilością spoiwa traci też więcej twardości powyżej 600 °C.
+
+<Wzor f="\frac{1975 - 1460}{1460} \approx 35\%" caption="Różnica twardości przy 5% i 12% kobaltu" kind="obliczenie" />
+
+Sandvik Coromant podaje, że węglik powlekany to 80–90% wszystkich płytek. Powłoki są twardsze od samego węglika wolframu, co pokazuje tabela twardych składników Mitsubishi. Dobór powłoki opisuje artykuł [Gatunki i powłoki](/technologia/plytki-iso/gatunki-i-powloki).
+
+<Diagram id="tech-twardosc-skladnikow" />
+
+## Cermetal i ceramika \{#ceramika}
+
+Cermetal łączy twarde cząstki ceramiczne ze spoiwem metalowym, stąd nazwa. Zaleski i Matuszak podają, że przewodzi ciepło ok. 4 razy słabiej niż węglik. Pasuje do dużych prędkości i małego przekroju warstwy. Mitsubishi poleca go do obróbki wykańczającej, a węglik powlekany do zgrubnej.
+
+Zaleski i Matuszak podają dla ceramiki tlenkowej 1650–2400 HV i pracę do 1200 °C, ale to materiał kruchy. Ceramika azotkowa (Si₃N₄) pracuje z prędkością rzędu 1000 m/min. NTK dzieli ceramikę na tlenkową i azotkową do żeliwa, wzmacnianą whiskerami i SiAlON do stopów żaroodpornych oraz mieszaną do materiałów hartowanych.
+
+## CBN i diament \{#cbn-pcd}
+
+Regularny azotek boru (CBN) ma do 5000 HV. Sandvik Coromant podaje, że jest chemicznie obojętny wobec materiałów żelaznych i zachowuje twardość powyżej 1000 °C. Służy do stali hartowanej do ok. 68 HRC, żeliwa i spieków.
+
+Diament polikrystaliczny (PCD) osiąga do 10 000 HV, ale pracuje tylko do ok. 700 °C. W wyższej temperaturze węgiel diamentu reaguje z żelazem. Dlatego PCD nie nadaje się do stali, żeliwa i stopów niklu. Jego obszar to aluminium, inne metale nieżelazne i tworzywa wzmacniane włóknem.
+
+## Oznaczenia ISO 513 \{#iso-513}
 
 <Table caption="Materiały narzędziowe — kliknij nagłówek kolumny, żeby posortować" sort="true">
   | Materiał                       | ISO 513                | Twardość HV | Typowe zastosowanie                                                                                                                      |
@@ -92,15 +200,20 @@ Litery z ISO 513:
 * BL, BH: CBN o małej i dużej zawartości azotku boru; BC: CBN powlekany.
 * DP: diament polikrystaliczny ze spoiwem.
 
-## Grupy zastosowań ISO 513 \{#grupy-zastosowań-iso-513}
+Norma przypisuje też gatunki do grup materiałów obrabianych P, M, K, N, S i H. Opisuje je artykuł [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513). Zalecenia producentów dla każdej grupy zbiera przewodnik [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=h\&t=narzedzie).
 
-Norma ISO 513 przypisuje gatunki ostrzy do grup materiałów obrabianych P, M, K, N, S i H. Litery, kolory i numery grup zastosowań (np. P10, P30) opisuje artykuł [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513). Który materiał ostrza i gatunek producenci zalecają do danej grupy, pokazuje przewodnik [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=h\&t=narzedzie).
+## Na co uważać \{#na-co-uważać}
+
+* **Twardość z tabeli to zakres grupy.** Gatunek ma jedną wartość w karcie katalogowej. Porównuj gatunki, nie grupy.
+* **Liczy się twardość na gorąco.** Węglik o twardości 1975 HV10 w temperaturze pokojowej traci ją wyraźnie powyżej 500 °C. Większa prędkość podnosi temperaturę krawędzi.
+* **Twardy znaczy kruchy.** Ceramika, CBN i gatunki węglika z małą ilością kobaltu źle znoszą uderzenia, cięcie przerywane i drgania.
+* **PCD nie do żelaza.** Diament reaguje z żelazem w temperaturze skrawania. Do stali hartowanej służy CBN.
+* **ISO 513 opisuje zastosowanie, nie gatunek.** Gatunek ostrza i parametry dobiera się z katalogu producenta.
 
 ## Wnioski \{#wnioski}
 
-* Zakresy twardości rosną od HSS, przez węglik i cermetal (ten sam zakres), ceramikę i CBN, do diamentu.
-* Diament polikrystaliczny jest dla aluminium, innych metali nieżelaznych i tworzyw. Nie nadaje się do stali i żeliwa: w wysokiej temperaturze węgiel diamentu reaguje z żelazem.
-* CBN ma mniejsze powinowactwo do żelaza niż diament; to materiał do stali hartowanej (zwykle wykańczająco), żeliwa i spieków.
-* Większość płytek to \[\[węglik spiekany|węglik spiekany]] powlekany; cermetal stosuje się do obróbki wykańczającej. Powłoki i dobór gatunku opisuje artykuł [Gatunki i powłoki](/technologia/plytki-iso/gatunki-i-powloki).
-* HSS zostaje tam, gdzie liczy się cena i ciągliwość narzędzia, ale nie do materiałów hartowanych.
-* ISO 513 opisuje zastosowanie, nie gatunek. Gatunek ostrza i parametry dobiera się z katalogu producenta.
+* Ostrze ma być twardsze od materiału o co najmniej 20 HRC w temperaturze skrawania.
+* Twardość rośnie od HSS przez węglik, cermetal i ceramikę do CBN i diamentu, a ciągliwość maleje w tej samej kolejności.
+* W węgliku drobne ziarno i mało kobaltu podnoszą twardość, a grubsze ziarno i więcej kobaltu ciągliwość.
+* Większość płytek to węglik powlekany; cermetal służy do obróbki wykańczającej.
+* CBN do stali hartowanej, PCD do aluminium i metali nieżelaznych; PCD nie do stali i żeliwa.

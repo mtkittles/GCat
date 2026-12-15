@@ -23,6 +23,22 @@ sources:
       skrawania na głębokości ap
   - id: sandvik-wzory-toczenie
     where: n = Vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
+  - id: sandvik-tg-d
+    where: średnica efektywna freza kulistego De = √(D² − (D − 2 · ap)²)
+    loc: s. D 24
+  - id: sandvik-wzory-wiercenie
+    where: prędkość skrawania wiertła spada od pełnej na obwodzie do zera w osi
+  - id: zaleski-matuszak-ubytkowa
+    where: prędkość skrawania vc = π · D · n / 1000
+    loc: wzór 2.1, s. 17
+  - id: vornberger-weglik-2020
+    where: >-
+      temperatura krawędzi węglika 671 °C przy 120 m/min i 715 °C przy 180 m/min
+    loc: rozdz. 3.2
+  - id: sandvik-precyzyjne-chlodziwo
+    where: >-
+      prędkość skrawania wpływa na temperaturę i zużycie bardziej niż inne
+      czynniki
   - id: kuryjanski
     where: prędkość skrawania i prędkość obrotowa, wzór n = 1000 · vc / (π · D)
     loc: s. 53
@@ -65,7 +81,15 @@ Którą średnicę podstawić:
 
 * **toczenie:** obrabiana średnica detalu (Dm), czyli ta, na której w danej chwili pracuje ostrze,
 * **frezowanie:** średnica efektywna \[\[De|De]], czyli ta, na której ostrze skrawa przy głębokości \[\[ap|ap]] (u Sandvik Coromant Dcap). Dla freza walcowego to jego średnica. Dla freza kulistego albo fazowego przy małej głębokości jest mniejsza niż średnica nominalna,
-* **wiercenie:** średnica wiertła.
+* **wiercenie:** średnica wiertła. Sandvik Coromant zwraca uwagę, że prędkość skrawania wiertła spada od pełnej na obwodzie do zera w osi.
+
+<Diagram id="tech-de-kulisty" />
+
+**Przykład: frez kulisty.** Frez ⌀10 mm pracuje na głębokości ap = 1 mm z Vc = 150 m/min. Sandvik Coromant podaje wzór na średnicę efektywną. Obroty liczone ze średnicy nominalnej dałyby za małą prędkość. Wartości przyjęte do rachunku.
+
+<Wzor f="D_e = \sqrt{D^2 - (D - 2 \cdot a_p)^2} \\ D_e = \sqrt{10^2 - 8^2} = 6\ \text{mm}" legend="D_e — średnica efektywna [mm]; D — średnica freza [mm]; a_p — głębokość skrawania [mm]" caption="Średnica efektywna freza kulistego; Frez ⌀10 mm, ap = 1 mm" />
+
+<Wzor f="n = \frac{1000 \cdot 150}{3,14 \cdot 6} \approx 7962\ \text{obr/min} \\ V_c = \frac{3,14 \cdot 6 \cdot 4777}{1000} \approx 90\ \text{m/min}" caption="Obroty dla Vc = 150 m/min na De; Prędkość na De przy obrotach liczonych z D = 10 mm" kind="obliczenie" />
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
@@ -83,17 +107,32 @@ Gdy z wzoru wychodzi więcej, niż daje wrzeciono, obroty są ograniczone przez 
 
 <Wzor f="n = \frac{1000 \cdot 150}{3,14 \cdot 3} \approx 15\,924\ \text{obr/min} \\ V_c = \frac{3,14 \cdot 3 \cdot 10\,000}{1000} \approx 94\ \text{m/min}" caption="Obroty potrzebne do Vc = 150 m/min; Prędkość skrawania przy nmax = 10 000 obr/min" kind="obliczenie" />
 
+<WzorSuwaki f="n = \frac{1000 \cdot V_c}{\pi \cdot D}" wynik="n" jednostka="obr/min" oblicz="1000 * vc / (pi * d)" zmienne="vc: V_c [m/min] 20–600 co 10 = 150; d: D [mm] 1–200 co 1 = 10" cyfry="0" caption="Obroty z prędkości skrawania: przelicz sam" />
+
+## Prędkość a temperatura \{#temperatura}
+
+Prędkość skrawania to główny czynnik temperatury ostrza. Sandvik Coromant podaje, że wpływa na temperaturę i zużycie bardziej niż inne parametry. Vornberger i in. zmierzyli to na węgliku: przy 120 m/min krawędź miała 671 °C, przy 180 m/min 715 °C. Dlatego producent podaje Vc dla konkretnego gatunku i materiału, a zależność prędkości od trwałości opisuje artykuł [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).
+
 ## Stała prędkość skrawania na tokarce \{#stała-prędkość-skrawania-na-tokarce}
 
 Przy planowaniu i toczeniu profilu średnica zmienia się w trakcie przejścia. Przy stałych obrotach prędkość skrawania spadałaby razem ze średnicą. G96 każe sterowaniu liczyć obroty na bieżąco z zadanej Vc i aktualnej średnicy; G97 wraca do stałych obrotów. Przy małej średnicy obroty z wzoru szybko rosną. Dlatego przed G96 ustawia się limit: na Fanucu w systemie A adresem G50 S…, na Sinumeriku przez LIMS=.
 
-<Diagram id="t22-css" />
+<Diagram id="tech-vc-srednica" />
+
+**Przykład.** Program z sekcji „W G-kodzie” toczy przy G97 S1000 i przy G96 S200 z limitem G50 S3000. Przy stałych obrotach Vc na ⌀100 mm to 314 m/min, a na ⌀50 mm już 157 m/min. Przy G96 sterowanie trzyma 200 m/min, dopóki obroty nie dojdą do limitu. Granica wypada na średnicy ok. 21 mm.
+
+<Wzor f="D = \frac{1000 \cdot 200}{3,14 \cdot 3000} \approx 21\ \text{mm}" caption="Średnica, na której obroty przy G96 S200 osiągają limit 3000 obr/min" kind="obliczenie" />
+
+Poniżej tej średnicy obroty stoją na limicie, a prędkość skrawania maleje liniowo do zera w osi. Na rysunku niżej przeciągnij nóż albo uruchom planowanie i porównaj oba tryby wrzeciona.
+
+<Diagram id="tech-toczenie-czola" />
 
 ## Na co uważać \{#na-co-uważać}
 
 * **Którą średnicę podstawiasz.** Przy toczeniu to średnica obrabiana, nie średnica pręta przed przejściem. Przy frezie kulistym liczy się średnica na głębokości skrawania, a nie średnica nominalna.
 * **Jednostki adresu S.** Na frezarce i przy G97 S to obroty na minutę. Przy G96 S to prędkość skrawania w m/min, więc ta sama liczba znaczy co innego.
 * **G96 bez limitu obrotów.** Przy zbliżaniu do osi wrzeciono rozpędza się do maksimum. Ustaw G50 S… (Fanuc, system A) albo LIMS= (Sinumerik) przed G96.
+* **Mała średnica przy G96.** Poniżej średnicy granicznej obroty stoją na limicie, a prędkość skrawania spada. Na czole przy osi warunki skrawania zmieniają się w każdym obrocie.
 * **Wiercenie w osi na tokarce** wykonuje się na G97. Przy G96 i średnicy bliskiej zeru sterowanie dąży do obrotów na limicie.
 
 ## W G-kodzie \{#w-g-kodzie}
