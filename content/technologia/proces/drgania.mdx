@@ -5,8 +5,9 @@ dzial: proces
 typ: temat
 order: 40
 short: >-
-  Skąd biorą się drgania przy skrawaniu, czym są drgania regeneracyjne i co
-  zmienić w narzędziu, mocowaniu i parametrach, żeby je ograniczyć.
+  Drgania psują powierzchnię i łamią ostrza. Artykuł wyjaśnia drgania wymuszone
+  i samowzbudne, mechanizm regeneracji, wykres stabilności z testem młotkowym
+  oraz to, co zmienić w narzędziu, mocowaniu i parametrach.
 obrobka:
   - frezowanie
   - toczenie
@@ -37,6 +38,28 @@ sources:
       drgania: sprawdzić zużycie, bicie i mocowanie narzędzia; mniejsze ap;
       podziałka rzadka i nierówna; kąt 45° lub płytki okrągłe; drgania i bicie
       jako przyczyna nierównomiernego zużycia i uszkodzenia naroża
+  - id: weremczuk-drgania
+    where: >-
+      grubość dynamiczna wióra jako różnica przemieszczeń w dwóch kolejnych
+      przejściach ostrza; wykres z obszarem stabilnym i niestabilnym; wpływ
+      szerokości skrawania i liczby ostrzy; metody aktywne i bierne ograniczania
+      drgań
+    loc: rozdz. 2–4
+  - id: altintas-chatter
+    where: >-
+      drgania regeneracyjne; płatki stabilności Tobiasa zależne od obrotów;
+      zasada Tlustego: iloczyn obrotów i liczby ostrzy równy pierwszej
+      częstotliwości własnej; tłumienie procesowe przy małych obrotach
+    loc: rozdz. 2
+  - id: mms-tap-test
+    where: >-
+      mapa stabilności z granicą między drganiami i skrawaniem stabilnym; test
+      młotkowy z młotkiem z czujnikiem siły i akcelerometrem; charakterystyka
+      częstotliwościowa daje częstotliwość własną, sztywność i tłumienie
+  - id: jemielniak-stabilnosc
+    where: >-
+      analiza stabilności jako wyznaczenie granicznej szerokości warstwy
+      skrawanej w funkcji prędkości obrotowej wrzeciona
 powiazane:
   kody: []
   lekcje: []
@@ -48,32 +71,58 @@ tagi:
   - wysieg
   - bicie
 ---
-Drgania zostawiają na powierzchni falę, skracają trwałość ostrza i mogą je wyłamać. Zanim zmieni się parametry, trzeba ustalić, skąd drgania się biorą.
+Drgania zostawiają na powierzchni falę, skracają trwałość ostrza i mogą je wyłamać. Na powierzchni widać je jako regularne ślady. Zanim zmieni się parametry, trzeba ustalić, skąd drgania się biorą. Inaczej usuwa się drgania od niewyważonej oprawki, a inaczej drgania, które podtrzymuje sam proces.
 
 ## Teoria \{#teoria}
+
+<Diagram id="tech-rodzaje-drgan" />
 
 E. Shamoto dzieli drgania przy skrawaniu na dwie grupy:
 
 * **Wymuszone:** zewnętrzna siła wzbudza drgania, a układ maszyny je wzmacnia. Źródłem jest sam proces, np. przerywane skrawanie przy frezowaniu albo wiór segmentowy w tytanie i stali hartowanej. Źródłem bywa też maszyna: łożyska, koła zębate, niewyważenie albo podłoże.
 * **Samowzbudne:** proces skrawania sam podtrzymuje drgania. Należą do nich drgania regeneracyjne i drgania ze sprzężenia postaci.
 
+Drgania wymuszone mają częstotliwość źródła, na przykład częstotliwość wejścia ostrzy w materiał. Drgania samowzbudne mają częstotliwość bliską częstotliwości własnej układu. Po tym można je odróżnić przy pomiarze.
+
+### Drgania regeneracyjne \{#regeneracja}
+
 <Diagram id="tech-drgania-regeneracyjne" />
 
 Przy drganiach regeneracyjnych ostrze zostawia falistą powierzchnię. W następnym obrocie, a przy frezowaniu przy następnym ostrzu, ta falistość zmienia grubość wióra. Zmienna grubość daje zmienną siłę, a ta znów pobudza drgania. Gdy układ jest podatny, małe zaburzenie szybko rośnie.
 
-Drgania przy frezowaniu wynikają z ograniczeń narzędzia, oprawki, maszyny, przedmiotu albo mocowania. Słabe ogniwo trzeba znaleźć, zanim zmieni się parametry.
+Weremczuk opisuje to jako grubość dynamiczną wióra:
+
+<Wzor f="h_d = x(t - \tau) - x(t)" legend="h_d — dynamiczna zmiana grubości wióra [mm]; x(t) — przemieszczenie ostrza teraz [mm]; x(t − τ) — przemieszczenie przy poprzednim przejściu [mm]; τ — czas między przejściami ostrzy [s]" caption="Grubość dynamiczna wióra" />
+
+Gdy obie fale są zgodne w fazie, grubość wióra się nie zmienia i drgania wygasają. Gdy są przesunięte, siła zmienia się mocno i drgania narastają. Przesunięcie fazy zależy od obrotów, dlatego stabilność zależy od obrotów.
+
+Drgania przy frezowaniu wynikają z ograniczeń narzędzia, oprawki, maszyny, przedmiotu albo mocowania (Sandvik Coromant). Słabe ogniwo trzeba znaleźć, zanim zmieni się parametry.
+
+## Wykres stabilności \{#wykres-stabilnosci}
+
+<Diagram id="tech-wykres-stabilnosci" />
+
+Jemielniak opisuje analizę stabilności jako szukanie granicznej szerokości warstwy skrawanej w funkcji obrotów wrzeciona. Powyżej granicy pojawiają się drgania samowzbudne. Wykres ma kształt płatków, które Tobias opisał jako kieszenie stabilności (Altintas i współautorzy). Między płatkami są obroty, przy których można skrawać głębiej bez drgań. Przy małych obrotach stabilność rośnie przez tłumienie procesowe: przyłożenie ostrza ociera się o falistą powierzchnię i wygasza drgania.
+
+Weremczuk pokazuje, że granica przesuwa się z szerokością skrawania i liczbą ostrzy. Mniejsza szerokość skrawania przy frezowaniu zwykle podnosi dopuszczalną głębokość osiową.
+
+### Test młotkowy \{#test-mlotkowy}
+
+<Diagram id="tech-test-mlotkowy" />
+
+Wykres stabilności powstaje z pomiaru układu narzędzie–oprawka–wrzeciono. Modern Machine Shop opisuje test młotkowy. Młotek z czujnikiem siły uderza w narzędzie, a akcelerometr mierzy jego drgania. Stosunek drgań do siły w funkcji częstotliwości to charakterystyka częstotliwościowa. Z niej odczytuje się częstotliwość własną, sztywność i tłumienie. Wynik dotyczy tego narzędzia w tej oprawce i z tym wysięgiem.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-Przy frezowaniu Shamoto wskazuje obroty stabilne w pobliżu częstotliwości rezonansowej podzielonej przez liczbę ostrzy i liczbę całkowitą. Z przeliczeniem herców na obroty na minutę:
+Przy frezowaniu Shamoto wskazuje obroty stabilne w pobliżu częstotliwości rezonansowej podzielonej przez liczbę ostrzy i liczbę całkowitą. Altintas i współautorzy przypisują tę zasadę Tlustemu: częstotliwość wejść ostrzy dopasowuje się do pierwszej postaci giętnej. Z przeliczeniem herców na obroty na minutę:
 
 <Wzor f="n = \frac{60 \cdot f_r}{z \cdot k}" legend="n — obroty wrzeciona [obr/min]; f_r — częstotliwość rezonansowa układu [Hz]; z — liczba ostrzy; k — liczba całkowita 1, 2, 3…" caption="Obroty w pobliżu obszaru stabilnego" />
 
-Przykład z wartościami przyjętymi do rachunku: częstotliwość rezonansowa 1000 Hz, frez czteroostrzowy, k = 3.
+Przykład z wartościami przyjętymi do rachunku: test młotkowy dał 1000 Hz, frez jest czteroostrzowy, k = 3.
 
 <Wzor f="n = \frac{60 \cdot 1000}{4 \cdot 3} = 5000\ \text{obr/min}" caption="Obroty dla k = 3" kind="obliczenie" />
 
-Częstotliwość rezonansową trzeba znać z pomiaru układu narzędzie–oprawka–wrzeciono. Bez niej wzór nie ma zastosowania. Suwakami można sprawdzić, które obroty wynikają z wzoru (wartości przyjęte do rachunku):
+Dla k = 2 wychodzi 7500 obr/min, dla k = 1 aż 15 000 obr/min. Według Altintasa i współautorów k = 1 odpowiada pracy na płatku o dużej głębokości granicznej, dostępnej dla szybkich wrzecion. Przy wrzecionie do 6000 obr/min zostaje k = 3 i wyższe, gdzie płatki są węższe. Częstotliwość rezonansową trzeba znać z pomiaru; bez niej wzór nie ma zastosowania. Suwakami można sprawdzić, które obroty wynikają z wzoru (wartości przyjęte do rachunku):
 
 <WzorSuwaki f="n = \frac{60 \cdot f_r}{z \cdot k}" wynik="n" jednostka="obr/min" oblicz="60 * fr / (z * k)" zmienne="fr: f_r [Hz] 200–4000 co 50 = 1000; z: z 1–8 co 1 = 4; k: k 1–10 co 1 = 3" cyfry="0" caption="Obroty w pobliżu obszaru stabilnego: przelicz sam" />
 
@@ -89,9 +138,12 @@ Frezowanie, według Sandvik Coromant:
 
 Toczenie, według Shamoto: mniejsza szerokość i większa grubość wióra, mniejszy promień naroża, większy kąt natarcia, sztywniejsze mocowanie narzędzia albo tłumik. Wysięg wytaczaka opisuje artykuł [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
 
+Weremczuk dzieli metody na bierne i aktywne. Bierne to zmiana konstrukcji, dobór parametrów z wykresu stabilności i narzędzia niesymetryczne. Aktywne to między innymi modulacja obrotów wrzeciona i aktywne tłumiki. Na zwykłej maszynie dostępne są głównie metody bierne.
+
 ## Na co uważać \{#na-co-uważać}
 
 * **Najpierw sprawdź narzędzie.** Sandvik Coromant zaleca przy drganiach sprawdzić [zużycie ostrza](/technologia/proces/zuzycie-ostrza), [bicie oprawki](/technologia/mocowanie/bicie-i-wysieg) i zamocowanie narzędzia. Rodzaje oprawek opisuje artykuł [Oprawki](/technologia/mocowanie/oprawki-narzedziowe).
 * **Mniejsza prędkość nie zawsze pomaga.** Stabilność zależy od obrotów, a obszary stabilne pokazuje wykres stabilności. Zmiana obrotów w złą stronę może drgania nasilić.
+* **Wykres dotyczy jednego zestawu.** Inne narzędzie, oprawka albo wysięg zmieniają częstotliwość własną. Pomiar trzeba powtórzyć po każdej takiej zmianie.
 * **Nierówna podziałka i zmiana obrotów mają granice.** Według Shamoto są mało skuteczne, gdy drgania wynikają ze sprzężenia postaci w dwóch kierunkach.
 * **Drgania niszczą ostrze.** Drgania dają nierównomierne zużycie, uszkodzenie naroża i gorszą powierzchnię.
