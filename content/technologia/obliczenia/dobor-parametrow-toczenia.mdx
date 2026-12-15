@@ -16,6 +16,20 @@ stan: szkic
 plan: free
 dodano: 2026-12-08
 sources:
+  - id: sandvik-plytka-tokarska
+    where: >-
+      obszar pracy każdej geometrii w układzie posuw–głębokość skrawania na
+      podstawie akceptowalnego łamania wióra
+  - id: sandvik-problemy-toczenie
+    where: >-
+      długi wiór — za mały posuw lub głębokość dla geometrii; bardzo krótki,
+      sklejony wiór — za duży posuw, skrócona trwałość albo pęknięcie płytki
+  - id: mmc-kontrola-wiora
+    where: większa prędkość zawęża obszar łamania wióra, chłodziwo go poszerza
+  - id: mmc-kontrola-wiora-toczenie
+    where: >-
+      typy wióra A–E: A splątany, B długi regularny, C i D dobre, E poniżej
+      jednego zwoju, rozpryskiwanie
   - id: sandvik-trwalosc-toczenie
     where: >-
       vc ma duży wpływ na trwałość ostrza, fn mniejszy, ap mały; skutki za
@@ -87,6 +101,14 @@ Skutki złych wartości:
 | Vc       | narost, tępienie krawędzi, słaba powierzchnia   | szybkie zużycie przyłożenia i kraterowe, odkształcenie plastyczne |
 | fn       | długi wiór, szybkie zużycie przyłożenia, narost | słaba kontrola wióra i powierzchni, duża moc, uderzenia wióra     |
 | ap       | słaba kontrola wióra, drgania, nagrzewanie      | duża moc i siły skrawania, pęknięcie płytki                       |
+
+## Okno pracy łamacza \{#okno-lamacza}
+
+Posuw i głębokość muszą leżeć w obszarze pracy geometrii płytki. Sandvik Coromant pokazuje go na wykresie posuw–głębokość, wyznaczonym z akceptowalnego łamania wióra. Poniżej obszaru wiór jest długi i owija się wokół narzędzia. Powyżej wiór jest krótki i sklejony, a płytka może pęknąć. Mitsubishi Materials opisuje te postacie literami: A i B to wiór długi, C i D dobry, E rozpryskiwany.
+
+Obszar nie jest stały. Według Mitsubishi Materials większa prędkość skrawania go zawęża, a chłodziwo poszerza. Granice dla konkretnej płytki i materiału podaje katalog. Przeciągnij punkt pracy na wykresie i sprawdź, jak zmienia się wiór.
+
+<Diagram id="tech-okno-lamacza" />
 
 ## Wzór i przykład \{#wzór-i-przykład}
 

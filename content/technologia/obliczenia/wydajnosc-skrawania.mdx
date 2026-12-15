@@ -18,7 +18,18 @@ plan: free
 dodano: 2026-11-29
 sources:
   - id: sandvik-wzory-toczenie
-    where: Q = vc · ap · fn [cm³/min]
+    where: Q = vc · ap · fn [cm³/min]; Pc = vc · ap · fn · kc / (60 · 10³) [kW]
+  - id: mmc-moc-toczenie
+    where: "przykład: stal miękka, vc 120 m/min, ap 3 mm, f 0,2 mm/obr, Kc 3100 MPa"
+  - id: wat-skrawalnosc
+    where: >-
+      wydajność właściwa skrawania — objętość zeskrawana na jednostkę mocy i
+      czasu, cm³/(kW·min), jako wskaźnik skrawalności
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 stali niestopowej 1350–1900, nierdzewnej 1875–2150, żeliwa 1150–1420,
+      aluminium 700–800, stopów żaroodpornych 2600–3300, tytanu 1700–2110,
+      materiałów hartowanych 4500–4700 N/mm²
   - id: sandvik-wzory-frezowanie
     where: Q = ap × ae × vf / 1000 [cm³/min]
   - id: iscar-obliczenia
@@ -51,6 +62,8 @@ Wydajność to pole przekroju warstwy skrawanej pomnożone przez prędkość, z 
 
 <Diagram id="tech-wydajnosc-frezowanie" />
 
+<Diagram id="tech-wydajnosc-toczenie" />
+
 Wszystkie wielkości we wzorze muszą mieć spójne jednostki. Wzory niżej dają wynik w cm³/min, gdy wymiary są w mm, posuw minutowy w mm/min, a prędkość skrawania w m/min.
 
 ## Wzór i przykład \{#wzór-i-przykład}
@@ -65,9 +78,58 @@ Toczenie z danymi z artykułu [Moc i moment](/technologia/obliczenia/moc-i-momen
 
 <Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ Q = \frac{3,14 \cdot 10^2}{4} \cdot \frac{200}{1000} \approx 15,7\ \text{cm}^3\text{/min}" caption="Toczenie; Wiercenie" kind="obliczenie" />
 
+Ten sam wynik daje wiele kombinacji. Frez z ap = 5 mm i ae = 40 mm zbiera tyle samo co z ap = 20 mm i ae = 10 mm. W obu przypadkach przekrój ma 200 mm². Na tym opierają się strategie z dużą głębokością i małą szerokością, opisane w artykule [Frezowanie trochoidalne](/technologia/strategie/frezowanie-trochoidalne). Na rysunku niżej zmień ap, ae i vf i obserwuj, jak szybko napełnia się menzurka.
+
+<Diagram id="tech-objetosc-wiora" />
+
+**Przykład: czas zdjęcia naddatku.** Z kostki trzeba zdjąć 500 cm³ materiału, a toczenie z przykładu daje 72 cm³/min. Czas samego skrawania to objętość podzielona przez wydajność, czyli niecałe 7 minut. Wartość 500 cm³ przyjęta do rachunku.
+
+<Wzor f="t = \frac{500}{72} \approx 6,9\ \text{min}" caption="Czas zdjęcia 500 cm³ przy Q = 72 cm³/min" kind="obliczenie" />
+
 Suwakami można sprawdzić wydajność frezowania (wartości przyjęte do rachunku):
 
 <WzorSuwaki f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000}" wynik="Q" jednostka="cm³/min" oblicz="ap * ae * vf / 1000" zmienne="ap: a_p [mm] 0,5–20 co 0,5 = 5; ae: a_e [mm] 1–200 co 1 = 180; vf: v_f [mm/min] 50–3000 co 10 = 460" cyfry="1" caption="Wydajność frezowania: przelicz sam" />
+
+## Wydajność przy wierceniu \{#wiercenie}
+
+Wzór dla wiertła z pola otworu i wzór Sandvik Coromant z prędkości skrawania dają to samo. Wystarczy podstawić posuw minutowy jako posuw na obrót razy obroty, a obroty wyrazić przez Vc i średnicę. Pole otworu skraca się wtedy ze średnicą w mianowniku.
+
+<Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{f_n \cdot n}{1000} = \frac{V_c \cdot D \cdot f_n}{4}" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
+
+**Przykład.** Wiertło ⌀12 mm z artykułu [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia): Vc = 90 m/min, posuw 0,2 mm/obr, 2389 obr/min.
+
+<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{3,14 \cdot 144}{4} \cdot \frac{478}{1000} \approx 54\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z pola otworu" kind="obliczenie" />
+
+## Porównanie wariantów \{#warianty}
+
+Wydajność pozwala porównać warianty obróbki zgrubnej, zanim powstanie program. Trzeba przy tym od razu sprawdzić moc, bo rośnie razem z Q.
+
+**Przykład.** Z kieszeni trzeba zdjąć 300 cm³ stali. Wariant A: ap = 3 mm, ae = 30 mm, vf = 800 mm/min. Wariant B: ap = 12 mm, ae = 6 mm, vf = 2000 mm/min. Moc liczono dla kc = 2000 N/mm². Wszystkie wartości przyjęte do rachunku.
+
+<Wzor f="Q_A = \frac{3 \cdot 30 \cdot 800}{1000} = 72 \\ Q_B = \frac{12 \cdot 6 \cdot 2000}{1000} = 144 \\ t_A = \frac{300}{72} \approx 4,2\ \text{min},\ t_B \approx 2,1\ \text{min}" caption="Wariant A [cm³/min]; Wariant B [cm³/min]; Czas zdjęcia 300 cm³" kind="obliczenie" />
+
+Wariant B jest dwa razy szybszy, ale potrzebuje dwa razy większej mocy: ok. 4,8 kW netto zamiast 2,4 kW. Wymaga też freza o długości roboczej ponad 12 mm. O wyborze decyduje więc maszyna i narzędzie, a nie sam wzór.
+
+Kolejność przy porównaniu wariantów:
+
+1. Policz Q każdego wariantu.
+2. Policz moc netto z Q i kc, a potem moc napędu ze sprawnością maszyny.
+3. Porównaj moc i moment z wykresem wrzeciona przy obliczonych obrotach.
+4. Dopiero wtedy porównaj czasy.
+
+## Wydajność a moc \{#moc}
+
+Wzory Sandvik Coromant na wydajność i moc przy toczeniu mają ten sam iloczyn Vc · ap · fn. Moc netto to więc wydajność razy \[\[kc|właściwa siła skrawania]], podzielona przez 60 000. Ta sama zależność wynika z wzorów dla frezowania.
+
+<Wzor f="P_c = \frac{Q \cdot k_c}{60 \cdot 10^3} \\ V = \frac{Q}{P_c} = \frac{60 \cdot 10^3}{k_c}" legend="P_c — moc netto [kW]; Q — wydajność [cm³/min]; k_c — właściwa siła skrawania [N/mm²]; V — wydajność właściwa [cm³/(kW·min)]" caption="Moc netto z wydajności; Wydajność właściwa" />
+
+**Przykład.** Toczenie z Q = 72 cm³/min i Kc = 3100 N/mm² z tabeli Mitsubishi Materials. Wynik zgadza się z mocą netto w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
+
+<Wzor f="P_c = \frac{72 \cdot 3100}{60 \cdot 10^3} \approx 3,72\ \text{kW} \\ V = \frac{60 \cdot 10^3}{3100} \approx 19\ \text{cm}^3\text{/(kW·min)}" caption="Moc netto; Wydajność właściwa" kind="obliczenie" />
+
+Wydajność właściwa mówi, ile wióra daje jeden kilowat w minutę. Pluciński i Gąsienica-Samek (Wojskowa Akademia Techniczna) proponują ją jako wskaźnik skrawalności. Z zakresów kc1 ISCAR wychodzi, że aluminium daje kilka razy więcej wióra na kilowat niż stal hartowana.
+
+<Diagram id="tech-wydajnosc-wlasciwa" />
 
 ## Na co uważać \{#na-co-uważać}
 

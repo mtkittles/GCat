@@ -1852,6 +1852,30 @@ export const sources: Record<string, Source> = {
     url: "https://online.flippingbook.com/view/954192180/1380/", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): kąt przyporu przy frezowaniu bokiem cos AE = 1 − 2 · (ar/D).",
   },
+  "prz-norma-czasu": {
+    id: "prz-norma-czasu", short: "PRz — struktura normy czasu", author: "Politechnika Rzeszowska (e-learning, slajdy wykładu)",
+    title: "Naddatki obróbkowe i normowanie czasu — struktura normy czasu (slajdy wykładu)",
+    url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=48474", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): tk = tpz/n + tj + tpt; tj = tw + tu; tw = tg + tp; tu = to + tf; tg — czas, w którym zmienia się kształt, wymiary lub właściwości przedmiotu; tp — czynności pomocnicze (mocowanie, zdejmowanie), zależy od masy, kształtu i sposobu mocowania; to — obsługa stanowiska; tf — potrzeby fizjologiczne; tpz — zapoznanie z rysunkiem i procesem, uzbrojenie i ustawienie obrabiarki, rozbrojenie; tpt — przerwy technologiczne (stygnięcie, wysychanie).",
+  },
+  "morek-czas-glowny": {
+    id: "morek-czas-glowny", short: "MorekTECH — czas główny", author: "Radosław Morek (MorekTECH)",
+    title: "Określanie czasu maszynowego — czas główny (artykuł w serwisie; za: Wołk, Normowanie czasu pracy na obrabiarkach, WNT 1972, i Feld, WNT 2000)",
+    url: "https://procestechnologiczny.com.pl/?p=4581", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): droga narzędzia L = l + ld + lw (długość obrabiana, dobieg, wybieg); dobieg ze wzoru z ap i κr; wybieg przy toczeniu przyjmowany 1–5 mm, przy wierceniu otworów przelotowych 1–3 mm; toczenie do odsadzenia bez wybiegu; czas uzupełniający przyjęty 12% czasu wykonania tw = tg + tp, tp z tablic. Wzory w obrazkach.",
+  },
+  "cte-wrzeciono": {
+    id: "cte-wrzeciono", short: "Cutting Tool Engineering — moc i moment wrzeciona", author: "Scott Smith (Cutting Tool Engineering)",
+    title: "Spindle power and torque limitations", edition: "Cutting Tool Engineering, maj 2012",
+    url: "https://www.ctemag.com/articles/spindle-power-and-torque-limitations", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): moc i moment silnika wrzeciona to dwa podstawowe ograniczenia; producent obrabiarki podaje wykresy mocy i momentu; dwie postacie: stały moment oraz stały moment, a potem stała moc.",
+  },
+  "sirris-moment": {
+    id: "sirris-moment", short: "Sirris — moment a granice obróbki", author: "Sirris",
+    title: "Torque defines the real limit in machining",
+    url: "https://www.sirris.be/en/inspiration/torque-defines-real-limit-machining", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): P = T · n / 9550 (kW, Nm, obr/min); poniżej obrotów bazowych stały moment, moc rośnie z obrotami; powyżej moc stała, moment maleje odwrotnie do obrotów; moment potrzebny do skrawania zależy od siły i średnicy narzędzia, nie od obrotów.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

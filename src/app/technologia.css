@@ -207,3 +207,4 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig-ws .ia-play { font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .8rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
 .fig-ws .ia-play[aria-pressed="true"] { background: var(--surface-2); }
 .fig-ws .mht-chips { margin-bottom: .2rem; }
+.fig .p-fill-rap { fill: color-mix(in srgb, var(--amber) 30%, transparent); stroke: var(--amber); stroke-width: 1; }

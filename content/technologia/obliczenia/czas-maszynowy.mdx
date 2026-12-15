@@ -16,6 +16,16 @@ stan: szkic
 plan: free
 dodano: 2026-11-29
 sources:
+  - id: prz-norma-czasu
+    where: >-
+      tk = tpz/n + tj + tpt; tj = tw + tu; tw = tg + tp; tu = to + tf; definicje
+      czasu głównego, pomocniczego, uzupełniającego i
+      przygotowawczo-zakończeniowego
+  - id: morek-czas-glowny
+    where: >-
+      droga L = l + ld + lw; wybieg przy toczeniu 1–5 mm, przy wierceniu
+      przelotowym 1–3 mm, przy toczeniu do odsadzenia bez wybiegu; czas
+      uzupełniający przyjęty 12% czasu wykonania
   - id: mmc-wzory-toczenie
     where: >-
       Tc = lm ÷ l, l = f × n; przykład: lm 100 mm, n 1000 obr/min, f 0,2 mm/obr
@@ -49,7 +59,7 @@ tagi:
   - czas
   - posuw
 ---
-Czas maszynowy, nazywany też czasem skrawania \[\[Tc|Tc]], to czas, przez który narzędzie pracuje z posuwem roboczym. Liczy się go z drogi narzędzia i posuwu minutowego. Służy do porównania parametrów skrawania i do szacowania czasu detalu. Czas wykonania detalu jest dłuższy o ruchy szybkie, wymiany narzędzi i postoje.
+Czas maszynowy, nazywany też czasem skrawania \[\[Tc|Tc]], to czas, przez który narzędzie pracuje z posuwem roboczym. Liczy się go z drogi narzędzia i posuwu minutowego. Służy do porównania parametrów skrawania i do szacowania czasu detalu. Czas wykonania detalu jest dłuższy o ruchy szybkie, wymiany narzędzi i postoje. W normowaniu czasu pracy czas skrawania to czas główny tg.
 
 ## Teoria \{#teoria}
 
@@ -62,6 +72,14 @@ Którą drogę przyjąć:
 * **kilka przejść:** czas każdego przejścia liczy się osobno i dodaje.
 
 <Diagram id="tech-droga-czolowe" />
+
+## Dobieg i wybieg \{#dobieg-i-wybieg}
+
+Nóż zaczyna posuw roboczy przed materiałem i często kończy go za nim. Radosław Morek (MorekTECH) zapisuje drogę jako sumę długości obrabianej l, dobiegu ld i wybiegu lw. Wybieg przy toczeniu przyjmuje się w granicach 1–5 mm, przy wierceniu otworu przelotowego 1–3 mm. Przy toczeniu do odsadzenia wybiegu nie ma, bo nóż kończy na ściance.
+
+<Diagram id="tech-dobieg-wybieg" />
+
+<Wzor f="L = l + l_d + l_w" legend="L — droga posuwu roboczego [mm]; l — długość obrabiana [mm]; l_d — dobieg [mm]; l_w — wybieg [mm]" caption="Droga noża" />
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
@@ -77,9 +95,39 @@ Przykład: żeliwo, głowica ⌀200 mm z 16 płytkami, 200 obr/min, posuw na ost
 
 <Wzor f="v_f = 0,25 \cdot 16 \cdot 200 = 800\ \text{mm/min} \\ L = 300 + 200 = 500\ \text{mm} \\ T_c = \frac{500}{800} = 0,625\ \text{min} = 37,5\ \text{s}" caption="Posuw minutowy; Droga głowicy; Czas skrawania" kind="obliczenie" />
 
+**Przykład: kilka przejść.** Wałek ma naddatek 4 mm na promieniu, a głębokość skrawania wynosi 2 mm, więc nóż robi dwa przejścia. Długość toczenia 60 mm do odsadzenia, dobieg 2 mm, posuw 0,25 mm/obr, 1200 obr/min. Wartości przyjęte do rachunku.
+
+<Wzor f="i = \frac{4}{2} = 2 \\ T_c = i \cdot \frac{L}{f_n \cdot n} = 2 \cdot \frac{62}{0,25 \cdot 1200} \approx 0,41\ \text{min}" legend="i — liczba przejść" caption="Liczba przejść; Czas skrawania dwóch przejść" kind="obliczenie" />
+
+Między przejściami nóż wraca ruchem szybkim. Stoper niżej rozdziela oba czasy: zmień liczbę przejść, posuw albo obroty i porównaj, ile trwa skrawanie, a ile powroty.
+
+<Diagram id="tech-stoper-toczenia" />
+
 Suwakami można sprawdzić czas jednego przejścia toczenia (wartości przyjęte do rachunku):
 
 <WzorSuwaki f="T_c = \frac{l_m}{f_n \cdot n} \cdot 60" wynik="T_c" jednostka="s" oblicz="l / (f * n) * 60" zmienne="l: l_m [mm] 10–300 co 5 = 100; f: f_n [mm/obr] 0,05–0,5 co 0,01 = 0,2; n: n [obr/min] 200–4000 co 50 = 1000" cyfry="1" caption="Czas toczenia w sekundach: przelicz sam" />
+
+## Planowanie na G96 \{#planowanie-g96}
+
+Przy planowaniu czoła obroty na G96 rosną ku osi, więc posuw minutowy też rośnie. Czas da się policzyć, dzieląc drogę na dwie części. Do średnicy granicznej obroty wynikają z \[\[Vc|Vc]], a dalej stoją na limicie. Wzór dla pierwszej części wynika z całkowania czasu po promieniu.
+
+<Wzor f="T_1 = \frac{\pi \cdot (R_1^2 - R_2^2)}{1000 \cdot V_c \cdot f_n} \\ T_2 = \frac{R_2}{f_n \cdot n_{max}}" legend="T_1, T_2 — czas do średnicy granicznej i od niej do osi [min]; R_1 — promień początkowy [mm]; R_2 — promień, na którym obroty dochodzą do limitu [mm]; n_{max} — limit obrotów [obr/min]" caption="Część na stałej prędkości skrawania; Część na limicie obrotów" />
+
+**Przykład.** Czoło ⌀100 mm, G96 S200, limit 3000 obr/min, posuw 0,2 mm/obr. Limit wypada na promieniu ok. 10,6 mm. Dla porównania G97 S1000 z tym samym posuwem daje 0,25 min, czyli 15 s. Wartości przyjęte do rachunku.
+
+<Wzor f="T_1 = \frac{3,14 \cdot (50^2 - 10,6^2)}{1000 \cdot 200 \cdot 0,2} \approx 0,188\ \text{min} \\ T_2 = \frac{10,6}{0,2 \cdot 3000} \approx 0,018\ \text{min} \\ T_c \approx 0,21\ \text{min} \approx 12,3\ \text{s}" caption="Do średnicy granicznej; Od średnicy granicznej do osi; Razem" kind="obliczenie" />
+
+## Czas maszynowy w normie czasu \{#norma-czasu}
+
+Politechnika Rzeszowska opisuje normę czasu operacji jako sumę kilku składników. Czas jednostkowy tj to czas wykonania tw i czas uzupełniający tu. Czas wykonania to czas główny tg i czas pomocniczy tp, na przykład mocowanie i zdejmowanie detalu. Czas przygotowawczo-zakończeniowy tpz, czyli ustawienie maszyny i narzędzi, rozkłada się na całą partię n sztuk.
+
+<Diagram id="tech-norma-czasu" />
+
+**Przykład.** Czas główny 0,5 min z przykładu wyżej, czas pomocniczy 0,3 min, partia 50 sztuk, ustawienie 30 min. Czas uzupełniający to 12% czasu wykonania, jak w przykładzie MorekTECH. Wartości przyjęte do rachunku.
+
+<Wzor f="t_w = 0,5 + 0,3 = 0,8\ \text{min} \\ t_j = 0,8 + 0,12 \cdot 0,8 \approx 0,9\ \text{min} \\ t_k = \frac{30}{50} + 0,9 = 1,5\ \text{min}" caption="Czas wykonania; Czas jednostkowy; Czas na sztukę z ustawieniem" kind="obliczenie" />
+
+Skrawanie to tu tylko jedna trzecia czasu na sztukę. Krótszy czas główny pomaga, ale tyle samo mogą dać szybsze mocowanie albo większa partia.
 
 ## Na co uważać \{#na-co-uważać}
 

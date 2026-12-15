@@ -1,0 +1,390 @@
+"use client";
+
+import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { Fig, T } from "@/components/fig";
+import { Plytka, Wiertlo } from "@/components/fig-narzedzia";
+import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+
+/*
+  Grafiki interaktywne paczki Obliczenia cz. 2 (czas maszynowy, wydajność, moc i moment, dobór toczenia
+  i wiercenia). Czasy liczone ze wzorów artykułów; ruch na rysunku w przyspieszonym tempie, stoper
+  pokazuje czas rzeczywisty. Wartości maszyny (posuw szybki, wrzeciono) przyjęte do rachunku.
+*/
+
+type Pt = [number, number];
+const pl = (x: number, d = 0) => x.toFixed(d).replace(".", ",");
+const r1 = (x: number) => Math.round(x * 10) / 10;
+const V_RAP = 10000;                         // posuw szybki [mm/min] — przyjęty do rachunku
+
+/** Odcinek ruchu: rodzaj, początek i koniec w px, czas rzeczywisty w s. */
+type Seg = { k: "cut" | "rap"; a: Pt; b: Pt; s: number; tag?: number };
+function where(segs: Seg[], tReal: number) {
+  let acc = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const g = segs[i];
+    if (tReal <= acc + g.s) { const u = g.s ? (tReal - acc) / g.s : 1; return { i, u, p: [g.a[0] + (g.b[0] - g.a[0]) * u, g.a[1] + (g.b[1] - g.a[1]) * u] as Pt }; }
+    acc += g.s;
+  }
+  const g = segs[segs.length - 1];
+  return { i: segs.length - 1, u: 1, p: g.b };
+}
+const sum = (segs: Seg[], k?: "cut" | "rap") => segs.reduce((a, g) => a + (!k || g.k === k ? g.s : 0), 0);
+const fmtS = (s: number) => (s < 60 ? `${pl(s, 1)} s` : `${Math.floor(s / 60)} min ${pl(s % 60, 0)} s`);
+
+function Paski({ x, y, w, cut, rap }: { x: number; y: number; w: number; cut: number; rap: number }) {
+  const tot = cut + rap || 1;
+  return (
+    <g>
+      <rect x={x} y={y} width={r1((w * cut) / tot)} height={10} rx={3} className="p-fill-cut" />
+      <rect x={r1(x + (w * cut) / tot)} y={y} width={r1((w * rap) / tot)} height={10} rx={3} className="p-fill-rap" />
+    </g>
+  );
+}
+
+/* ================= czas maszynowy: toczenie wzdłużne w kilku przejściach ================= */
+export function TurningTimer() {
+  const id = useId();
+  const [l, setL] = useState(60);
+  const [f, setF] = useState(0.25);
+  const [n, setN] = useState(1200);
+  const [iP, setIP] = useState(2);
+  const [ref, t, play, setPlay] = useClock(true);
+  const ld = 2;                                       // dobieg [mm]
+  const xF = 300, sx = 220 / 150, xE = xF - l * sx, xS = xF + ld * sx;
+  const y0 = 76, step = 12, yAx = 156;
+  const vf = f * n;
+  const segs: Seg[] = [];
+  for (let k = 0; k < iP; k++) {
+    const y = y0 + (k + 1) * step;
+    if (k > 0) segs.push({ k: "rap", a: [xS, y - step - 6], b: [xS, y], s: ((step / sx) / V_RAP) * 60 });
+    segs.push({ k: "cut", a: [xS, y], b: [xE, y], s: ((l + ld) / vf) * 60, tag: k });
+    segs.push({ k: "rap", a: [xE, y], b: [xE, y - 6], s: (1 / V_RAP) * 60 });
+    segs.push({ k: "rap", a: [xE, y - 6], b: [xS, y - 6], s: ((l + ld) / V_RAP) * 60 });
+  }
+  const cut = sum(segs, "cut"), rap = sum(segs, "rap"), tot = cut + rap;
+  const speed = tot / 7;                              // cały cykl w ok. 7 s animacji
+  const tr = (t * speed) % (tot * 1.15);
+  const w = where(segs, Math.min(tr, tot));
+  const done = Math.min(tr, tot);
+  const cutDone = segs.slice(0, w.i).reduce((a, g) => a + (g.k === "cut" ? g.s : 0), 0) + (segs[w.i].k === "cut" ? segs[w.i].s * w.u : 0);
+  // profil materiału: ukończone przejścia na całej długości, bieżące od czoła do noża
+  const curPass = segs[w.i].tag ?? -1;
+  const passesDone = segs.slice(0, w.i).filter((g) => g.k === "cut").length;
+  const topAt = (x: number) => {
+    let k = passesDone;
+    if (curPass >= 0 && x >= w.p[0]) k = curPass + 1;
+    return y0 + k * step;
+  };
+  const xs: number[] = [xE, ...(curPass >= 0 ? [w.p[0]] : []), xF];
+  const prof: Pt[] = [[40, y0]];
+  prof.push([xE, y0]);
+  for (let j = 0; j < xs.length - 1; j++) { const xm = (xs[j] + xs[j + 1]) / 2, y = topAt(xm); prof.push([xs[j], y], [xs[j + 1], y]); }
+  prof.push([xF, yAx], [40, yAx]);
+  const tip = w.p;
+  return (
+    <Fig id="tsc" title="Stoper toczenia: czas skrawania i ruchy szybkie" h={256}
+      legend={[["cut", "posuw roboczy"], ["rap", "ruch szybki"], "stock"]}
+      caption={<>Czas skrawania liczony ze wzoru Tc = L / (fn · n) dla każdego przejścia z dobiegiem 2 mm; ruch szybki 10 m/min przyjęty do rachunku, animacja przyspieszona.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Liczba przejść" v={String(iP)} set={(k) => setIP(Number(k))} items={[["1", "1 przejście"], ["2", "2 przejścia"], ["3", "3 przejścia"], ["4", "4 przejścia"]]} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-l`} sym="l" min={20} max={150} step={5} v={l} set={setL} txt={`${l} mm`} />
+          <Suwak id={`${id}-f`} sym="fn" min={0.1} max={0.5} step={0.01} v={f} set={setF} txt={`${pl(f, 2)} mm/obr`} />
+          <Suwak id={`${id}-n`} sym="n" min={300} max={3000} step={50} v={n} set={setN} txt={`${n} obr/min`} />
+        </div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>skrawanie <b>{fmtS(cut)}</b></span><span>ruchy szybkie <b>{fmtS(rap)}</b></span>
+        </div>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <T x={20} y={48} cls="t-sm t-b">wałek w widoku z boku, nóż jedzie od czoła w lewo</T>
+          <rect x={14} y={y0 - 14} width={26} height={yAx - y0 + 28} className="holder" />
+          <path d={prof.map(([x, y], i) => `${i ? "L" : "M"} ${r1(x)} ${r1(y)}`).join(" ") + " Z"} className="p-con" fill={c.hatch} />
+          <line x1={14} y1={yAx} x2={340} y2={yAx} className="axis-c" />
+          {segs.map((g, i) => <line key={i} x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} className={g.k === "cut" ? "p-cut" : "p-rap"} opacity={0.35} />)}
+          <Plytka k="C" tip={[r1(tip[0]), r1(tip[1])]} kier={45} s={2} />
+          <T x={xE} y={yAx + 16} anchor="middle" cls="t-sm t-mono">l = {l} mm</T>
+          <line x1={xE} y1={yAx + 4} x2={xF} y2={yAx + 4} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
+          <T x={20} y={210} cls="t-sm t-mono"><tspan className="t-b t-acc">stoper {fmtS(done)}</tspan> · skrawanie {fmtS(cutDone)}</T>
+          <Paski x={20} y={220} w={320} cut={cut} rap={rap} />
+          <T x={20} y={246} cls="t-sm t-mono">razem {fmtS(tot)} · vf = {Math.round(vf)} mm/min</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= wydajność: frezowanie, objętość wióra w menzurce ================= */
+export function ChipVolume() {
+  const id = useId();
+  const [ap, setAp] = useState(5);
+  const [ae, setAe] = useState(40);
+  const [vf, setVf] = useState(600);
+  const [ref, t, play, setPlay] = useClock(true);
+  const Q = (ap * ae * vf) / 1000;                    // cm³/min
+  const Pc = (Q * 2000) / 60000;                      // kW przy kc = 2000 N/mm² (przyjęte)
+  const tReal = (t * 6) % 66;                          // 1 s animacji = 6 s; pełna minuta i chwila przerwy
+  const tm = Math.min(tReal, 60);
+  const V = (Q * tm) / 60;
+  // widok z góry: przedmiot 200 × 100 mm w skali 1 px/mm, frez jedzie wzdłuż
+  const x0 = 20, y0 = 70, L = 200, B = 100, sc = 1;
+  const xC = x0 + ((vf * tm) / 60) % L;
+  const r = Math.max(ae, 10) / 2 * sc * 1.15;
+  const yC = y0 + B - ae / 2;
+  // menzurka: pełna przy 100 cm³ albo przy Q, jeśli większe
+  const cap = Q > 100 ? Math.ceil(Q / 100) * 100 : 100;
+  const mx = 262, my = 64, mw = 56, mh = 150, lvl = (mh * Math.min(V, cap)) / cap;
+  return (
+    <Fig id="tow" title="Wydajność: ile wióra w minutę" h={250}
+      legend={[["cut", "pas zebranego materiału"], ["acc", "objętość wióra"], "stock"]}
+      caption={<>Objętość rośnie z Q = ap · ae · vf / 1000; animacja przyspieszona sześć razy, przedmiot 200 × 100 mm, moc liczona dla kc = 2000 N/mm² przyjętego do rachunku.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows">
+          <Suwak id={`${id}-ap`} sym="ap" min={0.5} max={10} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
+          <Suwak id={`${id}-ae`} sym="ae" min={5} max={100} step={1} v={ae} set={setAe} txt={`${ae} mm`} />
+          <Suwak id={`${id}-vf`} sym="vf" min={100} max={3000} step={10} v={vf} set={setVf} txt={`${vf} mm/min`} />
+        </div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>Q = <b>{pl(Q, 1)}</b> cm³/min</span><span>Pc ≈ <b>{pl(Pc, 2)}</b> kW</span>
+        </div>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <T x={x0} y={48} cls="t-sm t-b">widok z góry</T>
+          <rect x={x0} y={y0} width={L} height={B} className="p-con" fill={c.hatch} />
+          <rect x={x0} y={y0 + B - ae} width={Math.max(0, xC - x0)} height={ae} className="matryca" />
+          <line x1={x0} y1={y0 + B - ae} x2={xC} y2={y0 + B - ae} className="p-cut thick" />
+          <circle cx={r1(xC)} cy={r1(yC)} r={r1(r)} className="cutter" opacity={0.85} />
+          <circle cx={r1(xC)} cy={r1(yC)} r={2.5} className="pt" />
+          <line x1={x0 + L + 8} y1={y0 + B - ae} x2={x0 + L + 8} y2={y0 + B} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
+          <T x={x0 + L + 12} y={y0 + B - ae / 2 + 4} cls="t-sm t-mono">ae</T>
+          <T x={x0} y={y0 + B + 22} cls="t-sm t-mono">ap = {pl(ap, 1)} mm (w głąb)</T>
+          <T x={x0} y={y0 + B + 40} cls="t-sm t-mono t-mut">czas {pl(tm, 0)} s z 60 s</T>
+          {/* menzurka */}
+          <path d={`M ${mx} ${my} V ${my + mh} H ${mx + mw} V ${my}`} className="p-con" fill="none" />
+          <rect x={mx + 1} y={r1(my + mh - lvl)} width={mw - 2} height={r1(lvl)} className="mht-on" />
+          {[0, 0.25, 0.5, 0.75, 1].map((q) => <g key={q}>
+            <line x1={mx} y1={my + mh - q * mh} x2={mx + 8} y2={my + mh - q * mh} className="p-con" />
+            <T x={mx - 4} y={my + mh - q * mh + 4} anchor="end" cls="t-tick">{Math.round(q * cap)}</T>
+          </g>)}
+          <T x={mx + mw / 2} y={my - 8} anchor="middle" cls="t-sm t-mut">cm³</T>
+          <T x={mx + mw / 2} y={my + mh + 18} anchor="middle" cls="t-sm t-mono t-b t-acc">{pl(V, 1)}</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= moc i moment: punkt pracy na wykresie wrzeciona ================= */
+const P_MAX = 11, N_B = 1500, N_MAX = 4500, M_MAX = (P_MAX * 9550) / N_B, ETA = 0.8, KC = 2000;
+export function SpindleLimits() {
+  const id = useId();
+  const [D, setD] = useState(60);
+  const [vc, setVc] = useState(150);
+  const [ap, setAp] = useState(3);
+  const [f, setF] = useState(0.3);
+  const svgRef = useRef<SVGGElement>(null);
+  const [drag, setDrag] = useState(false);
+  const n = (1000 * vc) / (Math.PI * D);
+  const Pc = (vc * ap * f * KC) / 60000, Pm = Pc / ETA;
+  const Mm = (Pm * 9550) / Math.max(n, 1);
+  const Mav = (nn: number) => Math.min(M_MAX, (P_MAX * 9550) / Math.max(nn, 1));
+  const over = n > N_MAX ? "obroty ponad maksimum wrzeciona" : Mm > Mav(n) ? (n < N_B ? "brakuje momentu" : "brakuje mocy") : "";
+  // wykresy
+  const x0 = 46, x1 = 330, X = (nn: number) => x0 + (Math.min(nn, 5000) / 5000) * (x1 - x0);
+  const yP0 = 120, yP1 = 50, YP = (p: number) => yP0 - (Math.min(p, 16) / 16) * (yP0 - yP1);
+  const yM0 = 214, yM1 = 144, YM = (m: number) => yM0 - (Math.min(m, 110) / 110) * (yM0 - yM1);
+  const pts: string[] = [], mts: string[] = [];
+  for (let nn = 0; nn <= N_MAX; nn += 50) { pts.push(`${pts.length ? "L" : "M"} ${r1(X(nn))} ${r1(YP((Mav(nn) * nn) / 9550))}`); mts.push(`${mts.length ? "L" : "M"} ${r1(X(nn))} ${r1(YM(Mav(nn)))}`); }
+  const setFromX = (e: RPointerEvent<SVGRectElement>) => {
+    const g = svgRef.current, svg = g?.ownerSVGElement;
+    if (!svg) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM(); if (!m) return;
+    const p = pt.matrixTransform(m.inverse());
+    const nn = Math.max(100, Math.min(5000, ((p.x - x0) / (x1 - x0)) * 5000));
+    setD(Math.max(10, Math.min(300, Math.round((1000 * vc) / (Math.PI * nn)))));
+  };
+  const cls = over ? "p-fill-bad" : "p-fill-cut";
+  return (
+    <Fig id="twm" title="Moc i moment: przeciągnij punkt pracy" h={250}
+      legend={[["acc", "moc i moment wrzeciona"], ["cut", "punkt pracy"], ["bad", "przekroczenie"]]}
+      caption={<>Wrzeciono przyjęte do rachunku: 11 kW od 1500 obr/min, 70 Nm poniżej; punkt pracy to moc z kc = 2000 N/mm² podzielona przez sprawność 0,8.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows">
+          <Suwak id={`${id}-d`} sym="D" min={10} max={300} step={1} v={D} set={setD} txt={`${D} mm`} />
+          <Suwak id={`${id}-v`} sym="Vc" min={50} max={300} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}-a`} sym="ap" min={0.5} max={6} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
+          <Suwak id={`${id}-f`} sym="fn" min={0.1} max={0.6} step={0.05} v={f} set={setF} txt={`${pl(f, 2)} mm/obr`} />
+        </div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>n ≈ <b>{Math.round(n)}</b></span><span>P ≈ <b>{pl(Pm, 1)}</b> kW</span><span>M ≈ <b>{Math.round(Mm)}</b> Nm</span>
+        </div>
+      </div>}>
+      {(c) => (
+        <g ref={svgRef}>
+          <T x={x0} y={44} cls="t-sm t-b">moc P [kW]</T>
+          <T x={x0} y={140} cls="t-sm t-b">moment M [Nm]</T>
+          {[yP0, yM0].map((y) => <line key={y} x1={x0} y1={y} x2={x1 + 6} y2={y} className="ax" markerEnd={c.a("dim")} />)}
+          {[0, 1500, 3000, 4500].map((nn) => <g key={nn}>
+            <line x1={X(nn)} y1={yP1} x2={X(nn)} y2={yM0} className="gr-min" />
+            <T x={X(nn)} y={yM0 + 14} anchor="middle" cls="t-tick">{nn}</T>
+          </g>)}
+          <T x={x1} y={yM0 + 30} anchor="end" cls="t-ax">n [obr/min]</T>
+          {[0, 5, 10, 15].map((p) => <T key={p} x={x0 - 5} y={YP(p) + 4} anchor="end" cls="t-tick">{p}</T>)}
+          {[0, 50, 100].map((m) => <T key={m} x={x0 - 5} y={YM(m) + 4} anchor="end" cls="t-tick">{m}</T>)}
+          <path d={pts.join(" ")} className="p-acc thick" fill="none" />
+          <path d={mts.join(" ")} className="p-acc thick" fill="none" />
+          <line x1={r1(X(n))} y1={yP1} x2={r1(X(n))} y2={yM0} className={over ? "p-bad" : "p-cut"} />
+          <circle cx={r1(X(n))} cy={r1(YP(Pm))} r={drag ? 7 : 6} className={cls} />
+          <circle cx={r1(X(n))} cy={r1(YM(Mm))} r={drag ? 7 : 6} className={cls} />
+          {over && <T x={x1} y={yP1 + 4} anchor="end" cls="t-sm t-b t-bad">{over}</T>}
+          <rect x={x0} y={yP1 - 10} width={x1 - x0} height={yM0 - yP1 + 10} fill="transparent" style={{ cursor: "ew-resize", touchAction: "pan-y" }}
+            onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFromX(e); }}
+            onPointerMove={(e) => { if (drag) setFromX(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= dobór toczenia: okno pracy łamacza i postać wióra ================= */
+type Stan = "dlugi" | "dobry" | "krotki" | "ap";
+const OPIS: Record<Stan, [string, string]> = {
+  dlugi: ["długi, splątany wiór (typ A–B)", "za mały posuw lub głębokość dla tej geometrii; zwiększ posuw albo weź łamacz wykańczający"],
+  dobry: ["wiór w kształcie przecinka lub krótkiej spirali (typ C–D)", "geometria pracuje w swoim obszarze"],
+  krotki: ["bardzo krótki, sklejony wiór (typ E)", "za duży posuw: uderzenia wióra, krótsza trwałość, ryzyko pęknięcia płytki"],
+  ap: ["wiór gruby, duże siły", "za duża głębokość: duża moc i siły skrawania, ryzyko pęknięcia płytki"],
+};
+export function ChipWindow() {
+  const [p, setP] = useState<Pt>([0.45, 0.4]);       // posuw i głębokość jako ułamek osi
+  const [drag, setDrag] = useState(false);
+  const gRef = useRef<SVGGElement>(null);
+  const x0 = 44, y0 = 196, w = 196, h = 140;
+  const area = { fx: 0.2, fy: 0.16, fw: 0.48, fh: 0.5 };
+  const stan: Stan = p[0] > area.fx + area.fw ? "krotki" : p[1] > area.fy + area.fh ? "ap" : p[0] < area.fx || p[1] < area.fy ? "dlugi" : "dobry";
+  const X = (u: number) => x0 + u * w, Y = (v: number) => y0 - v * h;
+  const setFrom = (e: RPointerEvent<SVGRectElement>) => {
+    const svg = gRef.current?.ownerSVGElement; if (!svg) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM(); if (!m) return;
+    const q = pt.matrixTransform(m.inverse());
+    setP([Math.max(0.02, Math.min(0.98, (q.x - x0) / w)), Math.max(0.02, Math.min(0.98, (y0 - q.y) / h))]);
+  };
+  const cx = 296, cy = 122;
+  const chip = () => {
+    if (stan === "dlugi") {
+      const d: string[] = [];
+      for (let i = 0; i <= 120; i++) { const a = i * 0.32, rr = 10 + 22 * Math.abs(Math.sin(i * 0.05)); d.push(`${i ? "L" : "M"} ${r1(cx - 40 + i * 0.66 + Math.cos(a) * rr * 0.5)} ${r1(cy + Math.sin(a) * rr)}`); }
+      return <path d={d.join(" ")} className="p-acc" fill="none" />;
+    }
+    if (stan === "dobry") return <g>{[[-22, -18], [14, -24], [-10, 16], [20, 14]].map(([dx, dy], i) => <path key={i} d={`M ${cx + dx} ${cy + dy} a 9 9 0 1 1 8 10`} className="p-acc thick" fill="none" transform={`rotate(${i * 70} ${cx + dx} ${cy + dy})`} />)}</g>;
+    if (stan === "krotki") return <g>{Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, rr = 8 + (i % 4) * 7; const x = r1(cx + Math.cos(a) * rr), y = r1(cy + Math.sin(a) * rr); return <path key={i} d={`M ${x} ${y} l 4 -3 l 3 4 z`} className="chip" />; })}</g>;
+    return <path d={`M ${cx - 30} ${cy + 10} q 30 -50 60 0 q -30 20 -60 0 z`} className="chip" />;
+  };
+  return (
+    <Fig id="tok" title="Obszar pracy łamacza: przeciągnij punkt" h={246}
+      legend={[["acc", "obszar dobrego łamania wióra (geometria średnia)"], ["cut", "punkt pracy"]]}
+      caption={<>Obszar poglądowy jak w wykresach producentów; postacie wióra A–E według Mitsubishi Materials, skutki według Sandvik Coromant.</>}
+      notes={<div className="mht-panel fig-ws">
+        <Przyciski label="Przykładowy punkt" v={stan} set={(k) => setP(k === "dlugi" ? [0.1, 0.1] : k === "krotki" ? [0.85, 0.4] : k === "ap" ? [0.45, 0.85] : [0.45, 0.4])}
+          items={[["dlugi", "za mały posuw"], ["dobry", "w obszarze"], ["krotki", "za duży posuw"], ["ap", "za duża głębokość"]]} />
+        <dl className="mht-dl" aria-live="polite">
+          <div><dt>Wiór</dt><dd>{OPIS[stan][0]}</dd></div>
+          <div><dt>Co zrobić</dt><dd>{OPIS[stan][1]}</dd></div>
+        </dl>
+      </div>}>
+      {(c) => (
+        <g ref={gRef}>
+          <line x1={x0} y1={y0} x2={x0 + w + 6} y2={y0} className="ax" markerEnd={c.a("dim")} />
+          <line x1={x0} y1={y0} x2={x0} y2={y0 - h - 8} className="ax" markerEnd={c.a("dim")} />
+          <T x={x0 + w} y={y0 + 18} anchor="end" cls="t-ax">posuw fn</T>
+          <T x={x0 + 6} y={y0 - h - 12} cls="t-ax">głębokość ap</T>
+          <rect x={X(area.fx)} y={Y(area.fy + area.fh)} width={area.fw * w} height={area.fh * h} rx={10} className="allow" />
+          <T x={X(area.fx) + 6} y={Y(area.fy + area.fh) + 14} cls="t-sm t-acc">obszar łamacza</T>
+          <circle cx={r1(X(p[0]))} cy={r1(Y(p[1]))} r={drag ? 8 : 7} className={stan === "dobry" ? "p-fill-cut" : "p-fill-bad"} />
+          <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" style={{ cursor: "move", touchAction: "none" }}
+            onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
+            onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
+          <rect x={250} y={62} width={92} height={120} rx={8} className="panel-bg" />
+          <T x={296} y={54} anchor="middle" cls="t-sm t-b">wiór</T>
+          {chip()}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= dobór wiercenia: cykl G83 z wycofaniem, stoper ================= */
+const VF83 = 478, R_PL = 2, D_LUZ = 1;              // posuw z przykładu, płaszczyzna R, luz d (parametr 5115) — przyjęte
+export function PeckDrilling() {
+  const id = useId();
+  const [cyc, setCyc] = useState<"g83" | "g81">("g83");
+  const [Q, setQ] = useState(10);
+  const [ref, t, play, setPlay] = useClock(true);
+  const depth = 34;
+  const k = 4, yTop = 76, xH = 150;                   // 4 px na mm
+  const Y = (z: number) => yTop - z * k;             // z: 0 = górna powierzchnia, w dół ujemne
+  const segs: Seg[] = [];
+  const P = (z: number): Pt => [xH, Y(z)];
+  if (cyc === "g81") {
+    segs.push({ k: "cut", a: P(R_PL), b: P(-depth), s: ((depth + R_PL) / VF83) * 60 });
+    segs.push({ k: "rap", a: P(-depth), b: P(R_PL), s: ((depth + R_PL) / V_RAP) * 60 });
+  } else {
+    let z = 0;
+    while (z > -depth) {
+      const next = Math.max(-depth, z - Q);
+      const start = z === 0 ? R_PL : z + D_LUZ;
+      if (z !== 0) segs.push({ k: "rap", a: P(R_PL), b: P(start), s: ((R_PL - start) / V_RAP) * 60 });
+      segs.push({ k: "cut", a: P(start), b: P(next), s: ((start - next) / VF83) * 60 });
+      segs.push({ k: "rap", a: P(next), b: P(R_PL), s: ((R_PL - next) / V_RAP) * 60 });
+      z = next;
+    }
+  }
+  const cut = sum(segs, "cut"), rap = sum(segs, "rap"), tot = cut + rap;
+  const speed = tot / 8;
+  const tr = (t * speed) % (tot * 1.15);
+  const wq = where(segs, Math.min(tr, tot));
+  const tipY = wq.p[1];
+  const deepest = Math.max(...segs.slice(0, wq.i + 1).map((g, i) => (i === wq.i && g.k === "cut" ? tipY : g.k === "cut" ? g.b[1] : yTop)));
+  const holeY = Math.max(yTop, deepest);
+  const pecks = segs.filter((g) => g.k === "cut").length;
+  const d = 12 * k;                                    // ⌀12 mm
+  return (
+    <Fig id="t83" title="Cykl G83: wiercenie z wycofaniem" h={256}
+      legend={[["cut", "posuw roboczy"], ["rap", "ruch szybki"], "stock"]}
+      caption={<>Wiertło ⌀12 mm, płytka 30 mm, posuw 478 mm/min z przykładu; ruch szybki 10 m/min i luz d = 1 mm przyjęte do rachunku, animacja przyspieszona.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Cykl" v={cyc} set={(x) => setCyc(x as "g83" | "g81")} items={[["g83", "G83 z wycofaniem"], ["g81", "G81 bez wycofania"]]} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-q`} sym="Q" min={3} max={34} step={1} v={Q} set={setQ} txt={`${Q} mm`} />
+        </div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>wejścia <b>{pecks}</b></span><span>skrawanie <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
+        </div>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <T x={20} y={44} cls="t-sm t-b">przekrój płytki, Z{-depth}. R{R_PL}. Q{cyc === "g83" ? Q : "—"}</T>
+          <rect x={40} y={yTop} width={xH - d / 2 - 40} height={30 * k} className="p-con" fill={c.hatch} />
+          <rect x={xH + d / 2} y={yTop} width={260 - xH - d / 2} height={30 * k} className="p-con" fill={c.hatch} />
+          {holeY < Y(-30) && <rect x={xH - d / 2} y={r1(holeY)} width={d} height={r1(Y(-30) - holeY)} className="p-con" fill={c.hatch} />}
+          <line x1={30} y1={Y(R_PL)} x2={270} y2={Y(R_PL)} className="p-cons" />
+          <T x={272} y={Y(R_PL) + 4} cls="t-sm t-mono">R</T>
+          <line x1={30} y1={Y(-depth)} x2={270} y2={Y(-depth)} className="p-cons" />
+          <T x={272} y={Y(-depth) + 4} cls="t-sm t-mono">Z{-depth}</T>
+          <g transform={`rotate(90 ${xH} ${r1(tipY)})`}>
+            <Wiertlo id="t83w" x0={xH - 150} xTip={xH} y={r1(tipY)} d={d} lc={130} phi={140} />
+          </g>
+          <T x={330} y={70} anchor="end" cls="t-sm t-mut">stoper</T>
+          <T x={330} y={88} anchor="end" cls="t-mono t-b t-acc">{fmtS(Math.min(tr, tot))}</T>
+          <Paski x={20} y={232} w={320} cut={cut} rap={rap} />
+        </g>
+      )}
+    </Fig>
+  );
+}
