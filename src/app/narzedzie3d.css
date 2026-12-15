@@ -25,3 +25,20 @@
 .n3d-dymek b { font-weight: 600; }
 .n3d-pmi { position: absolute; inset: 0; pointer-events: none; }
 .n3d-pmi span { position: absolute; transform: translate(-50%, -50%); padding: 0 .25rem; border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: 600 var(--fs-label)/1.3 var(--font-mono); white-space: nowrap; }
+
+/* ── model ustalania (bazowanie3d) ── */
+.b3d-et span.b3d-e-pin { border-radius: 50%; min-width: 1.35rem; text-align: center; border: 1px solid var(--ink-2); background: var(--surface-2); }
+.b3d-et span.b3d-e-baza { background: var(--accent); color: #fff; font-weight: 700; }
+.b3d-et span.b3d-e-dof { background: transparent; color: var(--ink-2); }
+.b3d-et span.b3d-e-dof.is-on { background: var(--ink); color: var(--paper); }
+.b3d-et span.b3d-e-sila { background: transparent; color: var(--ink-2); font-family: var(--font-sans); }
+.b3d-dof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.b3d-chip { display: grid; justify-items: center; gap: .05rem; padding: .3rem .1rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); }
+.b3d-chip b { font: 700 var(--fs-small)/1.2 var(--font-mono); color: var(--ink); }
+.b3d-chip span { font-size: var(--fs-label); line-height: 1.2; color: var(--muted); }
+.b3d-chip.is-zab { opacity: .7; } .b3d-chip.is-zab b { text-decoration: line-through; color: var(--muted); }
+.b3d-chip.is-prz { border-color: var(--red); } .b3d-chip.is-prz span { color: var(--red-ink); }
+.b3d-chip.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.b3d-opis { margin: 0; min-height: 3.6em; font-size: var(--fs-aux); line-height: 1.45; color: var(--ink); }
+@container (min-width: 520px) { .b3d-dof { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.b3d-chip { grid-auto-flow: column; justify-content: center; align-items: baseline; gap: .35rem; }
