@@ -47,7 +47,7 @@ export function useClock(on: boolean): [React.RefObject<SVGGElement | null>, num
   return [ref, t, play ?? !reduce, setPlay];
 }
 
-function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: ReactNode; min: number; max: number; step: number; v: number; set: (x: number) => void; txt: string }) {
+export function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: ReactNode; min: number; max: number; step: number; v: number; set: (x: number) => void; txt: string }) {
   return (
     <div className="ws-row">
       <label htmlFor={id} className="ws-sym">{sym}</label>
