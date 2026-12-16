@@ -11,6 +11,8 @@ function istnieje(href: string): boolean {
   if (labs) return existsSync(`content/labs/${labs[1]}.mdx`) || existsSync(`src/app/labs/${labs[1]}/page.tsx`);
   const kod = /^\/kody\/([^/]+)$/.exec(p);
   if (kod) return existsSync(`content/kody/${kod[1]}.mdx`);
+  const zad = /^\/zadania\/([^/]+)$/.exec(p);
+  if (zad) return readFileSync("content/exercises.json", "utf8").includes(`"slug": "${zad[1]}"`);
   const tech = /^\/(?:technologia|pomiar)\/([^/]+)(?:\/([^/]+))?$/.exec(p);
   if (tech) return tech[2] ? existsSync(`content/technologia/${tech[1]}/${tech[2]}.mdx`) : existsSync(`content/technologia/${tech[1]}`);
   return false;

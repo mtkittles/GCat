@@ -58,20 +58,17 @@ export function TechPreview() {
   );
 }
 
-/** Pomiar i jakość: ramka tolerancji położenia i wymiar z tolerancją. */
+/** Pomiar i jakość: oś otworu krąży w polu ⌀ (ruch pq-os), ramka tolerancji i profil powierzchni pod igłą. */
+const PROFIL_P = Array.from({ length: 58 }, (_, i) => `${i ? "L" : "M"}${214 + i * 5} ${(122 + 9 * Math.sin(i * 0.9) + 6 * Math.sin(i * 2.3 + 1)).toFixed(1)}`).join("");
 export function PomiarPreview() {
   return (
-    <svg viewBox="98 52 386 98" preserveAspectRatio="xMidYMid meet" aria-hidden>
-      <g className="pv-ink2-s">
-        <rect x="110" y="70" width="168" height="34" fill="none" />
-        <path d="M150 70v34M240 70v34" />
-      </g>
-      <g className="pv-code pv-t-ink2" style={{ fontSize: 15 }}>
-        <text x="121" y="93">⌖</text><text x="160" y="93">⌀0,05</text><text x="253" y="93">A</text>
-      </g>
-      <path d="M330 130h140M330 140V80M470 140V80" className="pv-mut-s" />
-      <path d="m330 130 8-4v8zm140 0-8-4v8z" className="pv-mut-f" />
-      <text x="400" y="122" textAnchor="middle" className="pv-code pv-t-ink2" style={{ fontSize: 14 }}>40 ±0,02</text>
+    <svg viewBox="28 8 480 156" preserveAspectRatio="xMidYMid meet" aria-hidden>
+      <path d="M36 86h144M108 14v144" className="pv-axis" />
+      <circle cx="108" cy="86" r="58" className="pq-pole" />
+      <g transform="translate(108 86) scale(.72)"><g className="pq-os"><circle r="10" className="pq-pkt" /></g></g>
+      <g className="pv-ink2-s"><rect x="214" y="28" width="250" height="40" fill="none" /><path d="M258 28v40M352 28v40M389 28v40M427 28v40" /><circle cx="236" cy="48" r="8" /><path d="M222 48h28M236 34v28" /></g>
+      <g className="pv-code pv-t-ink2" style={{ fontSize: 19 }}><text x="305" y="55" textAnchor="middle">⌀0,2</text><text x="371" y="55" textAnchor="middle">A</text><text x="408" y="55" textAnchor="middle">B</text><text x="446" y="55" textAnchor="middle">C</text></g>
+      <path d="M208 122h298" className="pv-axis" /><path d={PROFIL_P} className="pv-a pv-trace" pathLength={100} />
     </svg>
   );
 }
