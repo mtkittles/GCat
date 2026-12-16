@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
+import Docieranie3D from "@/components/chropowatosc/Docieranie3D";
 import Filtr from "@/components/chropowatosc/Filtr";
 import Igla3D from "@/components/chropowatosc/Igla3D";
+import Krzywa from "@/components/chropowatosc/Krzywa";
 import Parametry from "@/components/chropowatosc/Parametry";
+import Rdzen from "@/components/chropowatosc/Rdzen";
+import Umowa from "@/components/chropowatosc/Umowa";
 import { DX, NAZWY, parametry, profil, rozklad, type RodzajPow } from "@/lib/chropowatosc";
 
 /* Rysunki działu Chropowatość powierzchni (2026-12-16). Profile i liczby z lib/chropowatosc.ts. */
@@ -56,10 +60,43 @@ function SameRa() {
   );
 }
 
+/** Wcisk: pomiar po szczytach i stan po wtłoczeniu. */
+function PressFit() {
+  const z = profil("szlifowana"), n = 90, A = 4.6, g = 4.5, kol = [0, 178];
+  const lin = (od: number, x0: number, y0: number, kier: 1 | -1, sc: number) => Array.from({ length: n + 1 }, (_, i) => `${i ? "L" : "M"}${r1(x0 + (150 * i) / n)} ${r1(y0 + kier * Math.min(sc, z[od + i * 9] * A))}`).join("");
+  return (
+    <Fig id="cwc" title="Wcisk zmierzony i skuteczny" h={212}
+      marks={[<>Przyrząd mierzy po szczytach obu części.</>, <>Przy wtłaczaniu szczyty się wygładzają, więc wcisk maleje o ΔW.</>]}
+      caption={<>Schemat; wysokość nierówności mocno powiększona.</>}>
+      {(c) => (
+        <g>{kol.map((x, k) => {
+          const x0 = 16 + x, sc = k ? g : 99, yP = k ? 112 - g : 92, yW = k ? 112 + g : 132;
+          return (
+            <g key={k}>
+              <T x={x0} y={50} cls="t-sm t-b">{k ? "po wtłoczeniu" : "przed montażem"}</T>
+              {[`${lin(0, x0, yP, 1, sc)}V62H${x0}Z`, `${lin(820, x0, yW, -1, sc)}V172H${x0}Z`].map((d) => <g key={d}><path d={d} className="chr-mat" /><path d={d} className="chr-profil" /></g>)}
+              <T x={x0 + 8} y={76} cls="t-sm">piasta</T><T x={x0 + 8} y={165} cls="t-sm">wał</T>
+              {k === 1 && <line x1={x0} y1={112} x2={x0 + 150} y2={112} className="p-acc" />}
+              <circle cx={x0 + 136} cy={74} r={8} className="step" /><text x={x0 + 136} y={78} textAnchor="middle" className="step-n">{k + 1}</text>
+            </g>
+          );
+        })}
+          <path d="M172 194H188" className="p-dim" markerEnd={c.a("dim")} /><T x={164} y={198} anchor="end" cls="t-sm">wcisk zmierzony W</T><T x={194} y={198} cls="t-sm">wcisk skuteczny W − ΔW</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const chropFigs: Record<string, () => ReactNode> = {
   "tech-chrop-igla": () => <Igla3D />,
   "tech-chrop-filtr": () => <Filtr />,
   "tech-chrop-odcinki": () => <Lengths />,
   "tech-chrop-parametry": () => <Parametry />,
   "tech-chrop-to-samo-ra": () => <SameRa />,
+  "tech-chrop-krzywa": () => <Krzywa />,
+  "tech-chrop-rdzen": () => <Rdzen />,
+  "tech-chrop-umowa": () => <Umowa />,
+  "tech-chrop-docieranie": () => <Docieranie3D />,
+  "tech-chrop-wcisk": () => <PressFit />,
 };

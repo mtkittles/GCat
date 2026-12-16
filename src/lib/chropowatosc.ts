@@ -84,3 +84,41 @@ export function slad(t: Tekstura, kat: number, n = 400): { x: number; y: number;
   return Array.from({ length: n + 1 }, (_, i) => { const s = (i / n - 0.5) * L, x = s * c, y = s * b; return { x, y, s: s + L / 2, z: wysokosc(t, x, y) }; });
 }
 export const raSladu = (p: { z: number }[]) => { const m = p.reduce((s, q) => s + q.z, 0) / p.length; return p.reduce((s, q) => s + Math.abs(q.z - m), 0) / p.length; };
+
+/* ───────────── krzywa materiałowa (Abbotta i Firestone'a) ───────────── */
+/** Rzędne od najwyższej do najniższej: K[i] to poziom, na którym udział materiału wynosi i/n. */
+export const krzywa = (z: ArrayLike<number>) => Array.from(z).sort((a, b) => b - a);
+export const poziom = (K: number[], p: number) => K[Math.round(p * (K.length - 1))];
+/** Udział materiału na poziomie c (ta sama oś co profil), 0–1. */
+export const rmr = (z: ArrayLike<number>, c: number) => { let s = 0; for (let i = 0; i < z.length; i++) if (z[i] >= c) s++; return s / z.length; };
+/** Rmr według umowy: cięcie na głębokości c pod linią odniesienia, która leży przy udziale cref. */
+export const rmrUmowa = (K: number[], cref: number, c: number) => rmr(K, poziom(K, cref) - c);
+export interface Rdzen { Rk: number; Rpk: number; Rvk: number; Mr1: number; Mr2: number; gora: number; dol: number; okno: number; S: boolean }
+/** Najłagodniejsza sieczna o szerokości 40%: udział, przy którym się zaczyna. */
+export function okno40(K: number[]): number { const n = K.length - 1, w = Math.round(0.4 * n); let d = Infinity, b = 0; for (let i = 0; i + w <= n; i++) { const q = K[i] - K[i + w]; if (q < d - 1e-12) { d = q; b = i; } } return b / n; }
+/** Rk, Rpk, Rvk, Mr1, Mr2 (ISO 13565-2, dziś ISO 21920-2): prosta przez 40% krzywej, przedłużona do 0 i 100%, trójkąty o równym polu. */
+export function rdzen(K: number[]): Rdzen {
+  const n = K.length - 1, w = Math.round(0.4 * n), okno = okno40(K), b = Math.round(okno * n);
+  let sx = 0, sy = 0, sxy = 0, sxx = 0; for (let i = b; i <= b + w; i++) { const x = i / n; sx += x; sy += K[i]; sxy += x * K[i]; sxx += x * x; }
+  const m = w + 1, a = (m * sxy - sx * sy) / (m * sxx - sx * sx), gora = (sy - a * sx) / m, dol = gora + a;
+  let i1 = 0; while (i1 < n && K[i1] > gora) i1++;
+  let i2 = n; while (i2 > 0 && K[i2] < dol) i2--;
+  let A1 = 0, A2 = 0; for (let i = 0; i < i1; i++) A1 += (K[i] - gora) / n; for (let i = i2 + 1; i <= n; i++) A2 += (dol - K[i]) / n;
+  const Mr1 = i1 / n, Mr2 = i2 / n;
+  return { Rk: gora - dol, Rpk: Mr1 ? (2 * A1) / Mr1 : 0, Rvk: Mr2 < 1 ? (2 * A2) / (1 - Mr2) : 0, Mr1, Mr2, gora, dol, okno, S: okno > 0.05 && okno < 0.55 };
+}
+
+/* ───────────── docieranie: mapa wysokości 3D o równym Sa, ścinana poziomo ───────────── */
+export const GX = 160, GY = 120;
+const MAPY = new Map<RodzajPow, Float32Array>();
+/** Wysokości w węzłach (GX+1) × (GY+1), średnia 0, średnie odchylenie 0,80 µm; „szczyty” to odbicie gładzonej. */
+export function mapa(r: RodzajPow): Float32Array {
+  const j = MAPY.get(r); if (j) return j;
+  const t: Tekstura = r === "szczyty" ? "gladzona" : r, o = new Float32Array((GX + 1) * (GY + 1));
+  for (let i = 0, k = 0; i <= GX; i++) for (let q = 0; q <= GY; q++, k++) o[k] = (r === "szczyty" ? -1 : 1) * wysokosc(t, (i / GX - 0.5) * TX, (q / GY - 0.5) * TY);
+  let m = 0, a = 0; for (const v of o) m += v / o.length; for (const v of o) a += Math.abs(v - m) / o.length;
+  for (let k = 0; k < o.length; k++) o[k] = ((o[k] - m) * RA0) / a;
+  MAPY.set(r, o); return o;
+}
+/** Po starciu do poziomu c: udział styku (0–1) i średnia głębokość pustek pod tym poziomem (µm, czyli cm³ na m²). */
+export function starcie(z: ArrayLike<number>, c: number) { let s = 0, v = 0; for (let i = 0; i < z.length; i++) if (z[i] >= c) s++; else v += c - z[i]; return { styk: s / z.length, pustki: v / z.length }; }

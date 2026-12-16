@@ -1,0 +1,130 @@
+---
+title: "Krzywa materiałowa: Rmr, Rk, Rpk, Rvk"
+slug: krzywa-materialowa
+dzial: chropowatosc
+typ: temat
+order: 30
+short: >-
+  Ile materiału jest na danej głębokości powierzchni, jak z tej krzywej powstają
+  Rk, Rpk i Rvk oraz dlaczego Rmr bez głębokości cięcia nic nie znaczy.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 3
+normy:
+  - ISO 21920-2
+  - ISO 13565-2
+  - ISO 4287
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: mitutoyo-chropowatosc
+    where: Rmr(c) i krzywa Abbotta-Firestone'a; wymaganie 90% przy c = 0,3 µm
+    loc: s. 2–6
+  - id: matuszewski-nosnosc
+    where: >-
+      krzywa udziału materiału, znaczenie Rk, Rpk i Rvk; przy docieraniu Rpk
+      szybko maleje, a Rvk prawie się nie zmienia
+    loc: s. 144–148
+  - id: imagemet-iso13565
+    where: >-
+      sieczna 40%, przedłużenie do 0 i 100%, pola szczytów i rowków zamienione
+      na trójkąty; filtr dwustopniowy
+  - id: digitalsurf-iso13565
+    where: warunek krzywej w kształcie litery S; Rpk i Rvk w pracy powierzchni
+  - id: digitalsurf-parametry21920
+    where: nowe nazwy Rmrk1 i Rmrk2, Rpkx i Rvkx
+  - id: qualitymag-krzywa
+    where: dwie powierzchnie o Ra 2,4 µm i różnym Rk
+  - id: motorservice-honowanie
+    where: zakresy Rpk, Rk, Rvk, Mr1 i Mr2 dla gładzi cylindrów
+  - id: skf-uszczelnienia
+    where: Rmr przy c = 0,5 Rz od Cref 0%, zakres 50–95%
+    loc: s. 14–17
+  - id: trelleborg-powierzchnie
+    where: Rmr przy c = 0,25 Rz od Cref 5% dla chromu, zakres 50–70%
+    loc: s. 7–9
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chropowatosc
+  - pomiar
+---
+\[\[Rz|Ra i Rz]] mówią, jak wysokie są nierówności. Krzywa materiałowa mówi, ile materiału jest na każdej głębokości. To od niej zależy, czy powierzchnia uniesie obciążenie, jak szybko się dotrze i ile oleju utrzyma.
+
+## Teoria \{#teoria}
+
+Przetnij profil poziomą linią i zmierz, jaka część linii biegnie w materiale. Ten procent to **udział materiału Rmr**. Przy samych szczytach wynosi prawie 0%, na dnie najgłębszego rowka 100%. Wszystkie głębokości razem tworzą krzywą materiałową, nazywaną też krzywą Abbotta i Firestone'a.
+
+<Diagram id="tech-chrop-krzywa" />
+
+Kształt krzywej od razu zdradza powierzchnię:
+
+* **Gładzona:** krzywa szybko dochodzi do wysokiego procentu, a opada dopiero na końcu. Gładki wierzch, głębokie rowki.
+* **Ostre szczyty:** krzywa spada na początku. Druga część leży na pojedynczych szczytach.
+* **Szlifowana:** przebieg prawie równy, bez przewagi szczytów ani rowków.
+
+## Rdzeń, szczyty i rowki \{#rdzeń}
+
+Krzywą dzieli się na trzy części. Każda odpowiada za coś innego:
+
+* **Rpk, szczyty:** znikają przy docieraniu. Małe Rpk oznacza krótkie docieranie i mniejsze zużycie.
+* **Rk, rdzeń:** właściwa powierzchnia robocza, która niesie obciążenie po dotarciu.
+* **Rvk, rowki:** zostają po dotarciu i trzymają olej.
+
+Mr1 i Mr2 to udziały materiału na górnej i dolnej granicy rdzenia.
+
+<Diagram id="tech-chrop-rdzen" />
+
+Granice wyznacza prosta przechodząca przez najłagodniejsze 40% krzywej. Szczyty i rowki poza rdzeniem zamienia się na trójkąty o tym samym polu. Dzięki temu jeden wysoki szczyt nie decyduje o wyniku, jak przy Rt.
+
+W badaniach docierania Rpk malało szybko na początku, a Rvk prawie się nie zmieniało. Smarowanie zostaje więc zachowane także po dotarciu.
+
+## Ile oleju mieszczą rowki \{#olej}
+
+Pole trójkąta rowków to objętość na jednostkę powierzchni. Wynik w µm to tyle samo co cm³ na m².
+
+<Wzor f="V = \frac{Rvk \cdot (100 - Mr2)}{200}" legend="V — objętość rowków [cm³/m²]; Rvk — zredukowana głębokość rowków [µm]; Mr2 — dolna granica rdzenia [%]" caption="Objętość rowków z pola trójkąta" />
+
+Przykład: gładź cylindra ⌀80 × 100 mm (wartości przyjęte do rachunku). Pomiar dał Rpk 0,15, Rk 0,45 i Rvk 1,6 µm oraz Mr1 8% i Mr2 82%.
+
+<Wzor f="V = \frac{1,6 \cdot (100 - 82)}{200} = 0,144\ \text{cm}^3/\text{m}^2" caption="Olej na metr kwadratowy" kind="obliczenie" />
+
+Gładź ma ok. 0,025 m², więc w rowkach mieści się ok. 3,6 mm³ oleju. Czy pomiar jest dobry? Porównaj go z zaleceniami producenta części silnikowych:
+
+<Table caption="Gładź cylindra po honowaniu, zalecenia Motorservice (Kolbenschmidt)" uklad="liczby">
+  | Parametr | Osobowe    | Użytkowe diesel |
+  | -------- | ---------- | --------------- |
+  | Rpk      | do 0,20 µm | 0,20–0,40 µm    |
+  | Rk       | 0,20–0,60  | 0,50–1,50       |
+  | Rvk      | 1,40–1,80  | 1,50–2,00       |
+  | Mr1      | 4–12%      | 4–10%           |
+  | Mr2      | 75–90%     | 80–90%          |
+</Table>
+
+Wszystkie pięć wyników mieści się w kolumnie dla samochodów osobowych.
+
+## Rmr na rysunku \{#rmr}
+
+Zapis „Rmr 70%” jest niepełny. Trzeba jeszcze wiedzieć, na jakiej głębokości c tniesz i od czego ją liczysz. Norma opisana przez Mitutoyo liczy c od linii średniej. Inni biorą linię odniesienia Cref. Stawia się ją często nie na najwyższym szczycie, tylko tam, gdzie jest już kilka procent materiału. Jeden przypadkowy szczyt nie przesuwa wtedy całego wyniku.
+
+<Diagram id="tech-chrop-umowa" />
+
+Producenci uszczelnień używają różnych umów. SKF tnie na 0,5 Rz od najwyższego szczytu i wymaga 50–95%. Trelleborg dla chromu tnie na 0,25 Rz od poziomu 5% i zaleca 50–70%. Ustaw na rysunku Cref 0% i c 0,25 Rz: to już trzeci wynik z tego samego profilu.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Rmr bez c i Cref.** Takiego wymagania nie da się sprawdzić. Zapytaj konstruktora, zanim zmierzysz.
+* **Rk po toczeniu.** Parametry Rk mają sens, gdy krzywa ma kształt litery S. Wybierz na rysunku powierzchnię toczoną: rachunek daje liczby, ale bez znaczenia.
+* **Zwykły filtr przy głębokich rowkach.** Rowki ściągają linię średnią w dół. Do Rk używa się filtru, który je pomija. Sprawdź to w ustawieniach przyrządu.
+* **Jeden pomiar.** Kilka rowków więcej na odcinku zmienia Rvk. Podaje się średnią z kilku miejsc.
+* **Samo Ra obok Rk.** Dwie powierzchnie o Ra 2,4 µm miały Rk 8,2 i 1,9 µm. Pierwsza gorzej znosi zużycie.
+
+<Note kind="info">
+  **Stara i nowa norma.** Rk, Rpk i Rvk opisywała ISO 13565-2, dziś ISO 21920-2. Nazwy zostały, ale Mr1 i Mr2 to teraz Rmrk1 i Rmrk2. Doszły Rpkx i Rvkx, czyli pełna wysokość szczytów i głębokość rowków bez zamiany na trójkąt.
+</Note>
