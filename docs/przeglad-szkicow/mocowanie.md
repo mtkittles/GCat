@@ -233,9 +233,12 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (11 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (14 miejsc):
   - Ten artykuł opisuje zasadę 3-2-1 i mocowania inne niż imadło.
   - Zasada 3-2-1.
+  - Między oparciem a kostką został zadzior δ = 0,05 mm.
+  - Oparcia bazy B stoją w odległości L, a kostka ma długość l = 80 mm.
+  - Podpis: Oparcia 12 mm od siebie; Oparcia 60 mm od siebie
   - Zasada 3-2-1 w imadle.
   - Siła ścinająca, która opiera się sile skrawania w bok, wynosi tylko 15–30% tej wartości.
   - Na poziomie morza daje to do ok. 14 psi (ok. 0,1 MPa).
@@ -245,7 +248,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   - Dla porównania płyta magnetyczna: karta MPI podaje 160 N/cm².
   - Przedmiot stalowy 100 × 50 mm, czyli 50 cm², daje 8000 N prostopadle do płyty.
   - Według SAV w bok zostaje 15–30%, czyli 1200–2400 N.
-- [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
-- [ ] Rysunki (1): zgodne z tekstem, oznaczenia jak w treści.
+- [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
+- [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
