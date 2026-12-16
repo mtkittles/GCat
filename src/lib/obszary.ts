@@ -32,7 +32,7 @@ export const OBSZAR: Record<ObszarKey, ObszarDef> = {
   },
   pomiar: {
     key: "pomiar", nr: "03", title: "Pomiar i jakość", rail: "Pomiar", href: "/pomiar",
-    lead: "Tolerancje i pasowania, GD&T, chropowatość, przyrządy pomiarowe, pomiar CMM i FAI.",
+    lead: "Czytanie rysunku, tolerancje geometryczne i chropowatość. Co oznacza zapis i jak go sprawdzić.",
   },
 };
 

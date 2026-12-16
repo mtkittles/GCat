@@ -64,6 +64,17 @@ export const artsOf = (dzial: string, list: TechArt[] = artykuly) => list.filter
 /** Najnowsze po dacie dodania (potem kolejność działów). */
 export const recent = (list: TechArt[], n = 6) => [...list].sort((x, y) => y.dodano.localeCompare(x.dodano) || x.key.localeCompare(y.key)).slice(0, n);
 
+/** Nowe artykuły na stronę główną: najnowsze z każdego obszaru, najwyżej `naDzial` z jednego działu. W tym samym dniu pierwszy dalszy w kolejności działu. */
+export function noweArtykuly(n = 6, naDzial = 2, naObszar = 4): TechArt[] {
+  const ile = new Map<string, number>(), o: TechArt[] = [], w = (k: string, max: number) => (ile.get(k) ?? 0) < max;
+  for (const a of [...publicArts].sort((x, y) => y.dodano.localeCompare(x.dodano) || y.order - x.order || x.key.localeCompare(y.key))) {
+    const ob = `ob:${obszarDzialu(a.dzial)}`; if (o.length === n) break;
+    if (!w(a.dzial, naDzial) || !w(ob, naObszar)) continue;
+    ile.set(a.dzial, (ile.get(a.dzial) ?? 0) + 1); ile.set(ob, (ile.get(ob) ?? 0) + 1); o.push(a);
+  }
+  return o;
+}
+
 /** „1 artykuł”, „3 artykuły”, „5 artykułów”. */
 export const artykulow = (n: number) => pl(n, "artykuł", "artykuły", "artykułów");
 
