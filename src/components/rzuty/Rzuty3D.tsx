@@ -6,10 +6,12 @@
 */
 import { useEffect, useRef, useState } from "react";
 import { KLOCEK, miejsce, RZUT_NAZWA, widziane, type Kier, type Metoda, type Strona } from "@/lib/rzuty";
-import { Arkusz } from "./Arkusz";
+import { Arkusz, SymbolMetody } from "./Arkusz";
 import type { ScenaR, WidokR } from "./scena-rzuty";
 
 const KIERUNKI: [Kier, string][] = [["gora", "W górę"], ["lewo", "W lewo"], ["prawo", "W prawo"], ["dol", "W dół"]];
+/** Legenda metod: zwyczaj według źródeł artykułu (ISO i Europa — pierwszy kąt, ASME, USA i Kanada — trzeci). */
+const METODY: [Metoda, string, string, string][] = [["pierwszy", "Pierwszy kąt", "1st angle", "Europa, ISO"], ["trzeci", "Trzeci kąt", "3rd angle", "USA i Kanada, ASME"]];
 const gdzie = (m: Metoda, s: Strona) => { const [c, w] = miejsce(m, s); return w === 1 ? "nad rzutem głównym" : w === -1 ? "pod rzutem głównym" : c === -1 ? "po lewej od rzutu głównego" : "po prawej od rzutu głównego"; };
 
 export default function Rzuty3D() {
@@ -47,10 +49,14 @@ export default function Rzuty3D() {
   const gl = metoda === "trzeci" ? "misce" : "kopule";
   return (
     <figure className="n3d rz" aria-label="Model 3D: klocek na misce i na kopule, pod nim arkusz z rzutami">
-      <div className="n3d-bar"><div className="n3d-grp" role="group" aria-label="Metoda rzutowania">
-        <button type="button" className="pill-f" aria-pressed={metoda === "pierwszy"} onClick={() => zmien("pierwszy")}>Pierwszy kąt: kopuła</button>
-        <button type="button" className="pill-f" aria-pressed={metoda === "trzeci"} onClick={() => zmien("trzeci")}>Trzeci kąt: miska</button>
-      </div></div>
+      <div className="rz-mety" role="group" aria-label="Metoda rzutowania">
+        {METODY.map(([m, pl, en, kto]) => (
+          <button key={m} type="button" className="rz-met" aria-pressed={metoda === m} onClick={() => zmien(m)}>
+            <svg viewBox="-6 -16 66 32" aria-hidden><SymbolMetody m={m} x={0} y={0} /></svg>
+            <span><b>{pl}: {m === "pierwszy" ? "kopuła" : "miska"}</b><small lang="en">{en}</small><small>{kto}</small></span>
+          </button>
+        ))}
+      </div>
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Arkusz pod spodem działa z przyciskami." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
@@ -68,7 +74,7 @@ export default function Rzuty3D() {
         ? <>Klocek zsunął się po {gl}, a z góry widać jego inną ścianę. To <b>{RZUT_NAZWA[s]}</b>, rysowany {gdzie(metoda, s)}.</>
         : <>Klocek leży na {gl} i pokazuje <b>rzut główny</b>. Przeciągnij go w bok albo użyj przycisków.</>}</p>
       <Arkusz b={KLOCEK} m={metoda} widac={(x) => odkryte.includes(x)} on={s} />
-      <p className="n3d-help">Pomarańczowa ściana to ta, którą widzisz z góry. Linia kreskowa na arkuszu to krawędź niewidoczna z tej strony.</p>
+      <p className="n3d-help">Symbol przy metodzie to ten sam znak, który stoi w tabliczce rysunku. Kraj i norma mówią tylko o zwyczaju, rozstrzyga symbol. Pomarańczowa ściana to ta, którą widzisz z góry. Linia kreskowa na arkuszu to krawędź niewidoczna z tej strony.</p>
     </figure>
   );
 }
