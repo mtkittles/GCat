@@ -2097,6 +2097,62 @@ export const sources: Record<string, Source> = {
     url: "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+1660-2017.pdf", accessed: "12/2026",
     internal: "Istnienie i zakres normy potwierdzone wynikiem wyszukiwarki (12/2026); pole profilu jako obwiednia okręgów albo kul o średnicy t — ISO 1101:2012 pkt 18.5–18.8 (podgląd slideshare) i GlobalSpec, rozdz. 4.",
   },
+  "mitutoyo-chropowatosc": {
+    id: "mitutoyo-chropowatosc", short: "Mitutoyo — szybki przewodnik po chropowatości", author: "Mitutoyo",
+    title: "Quick Guide to Surface Roughness Measurement", number: "Bulletin No. 2229",
+    url: "https://www.mitutoyo.com/webfoo/wp-content/uploads/1984_Surf_Roughness_PG.pdf", accessed: "12/2026",
+    note: "Opiera się na starszych normach ISO 4287 i ISO 4288.",
+    internal: "Treść potwierdzona WebFetch (12/2026): profil P, R i W, filtry λs i λc (s. 1–2); Ra, RSm, Rt, Rz, Rz1max (s. 2–3); tabela warunków pomiaru: promień końcówki, λc = lr, ln, lt (s. 4); reguła 16% i reguła max (s. 5); pomiar w poprzek śladów (s. 1). Nie definiuje Rq, Rp, Rv, Rsk i Rku. Grafika własna.",
+  },
+  "polytec-iso21920": {
+    id: "polytec-iso21920", short: "Polytec — chropowatość według ISO 21920", author: "Polytec",
+    title: "Roughness evaluation according to ISO 21920 — how to read and comply with the latest standard",
+    url: "https://www.polytec.com/_Resources/Persistent/b/0/4/c/b04cc13c305052cbde9f8e699f631252b4e4014f/OM_GL_TOP_Roughness-evaluation-ISO-21920_E_52165.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): klasy nastaw Sc1–Sc5 — λc 0,08/0,25/0,8/2,5/8 mm, odcinek pomiarowy 0,4/1,25/4/12,5/40 mm, 5 odcinków (s. 3); większość parametrów liczona z całego odcinka pomiarowego; reguła max domyślna, 16% trzeba zapisać (s. 2); nowy znak graficzny (s. 2).",
+  },
+  "digitalsurf-iso21920": {
+    id: "digitalsurf-iso21920", short: "Digital Surf — ISO 4287 a ISO 21920", author: "Digital Surf",
+    title: "What are the differences between ISO 4287 and ISO 21920?",
+    url: "https://www.digitalsurf.com/blog/what-are-the-differences-between-iso-4287-and-iso-21920/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): ISO 21920 zastępuje ISO 1302, 4287, 4288, 13565-2 i 13565-3 (wycofane pod koniec 2021); Rz, Rp i Rv nadal z odcinków; różnice wyników zwykle małe, przy Rsk większe; rysunki istniejące pozostają przy starych normach.",
+  },
+  "taylor-hobson-tekstura": {
+    id: "taylor-hobson-tekstura", short: "Taylor Hobson — Exploring Surface Texture", author: "Taylor Hobson",
+    title: "Exploring Surface Texture: a fundamental guide to the measurement of surface finish", edition: "7",
+    url: "https://www.southampton.ac.uk/~assets/doc/Engineering/exploring%20surface%20texture.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): chropowatość z procesu, falistość z drgań i ugięć, kształt; to samo Ra przy różnych profilach, Ra nie odróżnia szczytów od wgłębień; Rq, Rz, Rt, Rp, Rv, Rsk, Rku, RSm; λc rozdziela chropowatość i falistość; dobieg i wybieg; końcówka 2 µm; przy śladach krzyżowych pomiar pod 45°, przy nieokreślonych kilka kierunków i największy wynik.",
+  },
+  "zak-grzesik-2017": {
+    id: "zak-grzesik-2017", short: "Żak, Grzesik — topografia po różnych obróbkach", author: "K. Żak, W. Grzesik (Politechnika Opolska)",
+    title: "Metrological aspects of surface topographies produced by different machining operations regarding their potential functionality", edition: "Metrology and Measurement Systems 2/2017, s. 325–335",
+    url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-13438cee-3e59-4acb-b2ac-0c54d31f5023/c/Zak_Metrological_MMS_2_2017.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026), rys. 1 i 3b: toczenie na twardo Sa 0,21 Sz 1,56 Ssk 0,24 Sku 2,56; szlifowanie Al2O3 0,21 / 3,86 / −0,31 / 5,41; szlifowanie CBN 0,22 / 2,87 / −0,48 / 3,70; gładzenie 0,20 / 2,59 / −0,69 / 3,03; gładzona ma najlepsze własności nośne.",
+  },
+  "letocha-filtr-gaussa": {
+    id: "letocha-filtr-gaussa", short: "Łętocha — istota filtracji Gaussa", author: "A. Łętocha, Mechanik",
+    title: "The essence of Gaussian filtration (chropowatość po szlifowaniu, elektroerozji i frezowaniu)",
+    url: "https://www.mechanik.media.pl/pliki/do_pobrania/artykuly/15/31_letocha_a_the_essence.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): Ra powierzchni frezowanej przy λc 0,25 / 0,8 / 2,5 mm = 0,077 / 0,309 / 0,853 µm; szlifowanej 0,740 / 0,856 / 0,897 µm; za mała długość graniczna zaniża wyniki; przy wątpliwości autorka wybiera większą; wykres profilu ocenia się razem z liczbami.",
+  },
+  "nist-filtr-gaussa": {
+    id: "nist-filtr-gaussa", short: "NIST — filtr Gaussa", author: "NIST",
+    title: "Gaussian Filter (Internet Based Surface Metrology Algorithm Testing System)",
+    url: "https://physics.nist.gov/VSC/Help/Filters/Gaussian.jsp", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): średnia ruchoma z wagą Gaussa, α = √(ln 2/π) = 0,4697, przenoszenie 50% dla długości granicznej.",
+  },
+  "ore-chropowatosc": {
+    id: "ore-chropowatosc", short: "ORE — chropowatość i falistość powierzchni", author: "W. Horodeński, A. Jewdosiuk i in. (materiały ORE)",
+    title: "Rysunek techniczny i metrologia — rozdz. 4: Chropowatość, falistość powierzchni", edition: "Białystok, 2012",
+    url: "https://zasobyip2.ore.edu.pl/pl/publications/download/1202", accessed: "12/2026",
+    note: "Rz opisane jako średnia z pięciu wzniesień i wgłębień, czyli według dawnej definicji.",
+    internal: "Treść potwierdzona WebFetch (12/2026): chropowatość — nierówności o małych odstępach, falistość o większych (s. 42); Ra (s. 43); Rz dziesięciopunktowe (s. 44); odcinek elementarny i pomiarowy (s. 43–44).",
+  },
+  "purdue-chropowatosc": {
+    id: "purdue-chropowatosc", short: "Purdue — Surface Roughness", author: "Purdue University, ME 556",
+    title: "Surface Roughness (materiały do wykładu)",
+    url: "https://engineering.purdue.edu/ME556/Documents/Surface%20Roughness.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ujemne Rsk — powierzchnia z wgłębień, dobra do smarowania; dodatnie — szczyty; Rku — miara ostrości profilu.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

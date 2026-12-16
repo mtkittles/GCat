@@ -1,0 +1,134 @@
+---
+title: "Profil powierzchni: kształt, falistość, chropowatość"
+slug: profil-i-filtr
+dzial: chropowatosc
+typ: temat
+order: 10
+short: >-
+  Co rysuje igła profilometru, jak filtr oddziela chropowatość od falistości i
+  jak dobrać odcinek pomiarowy, żeby wynik coś znaczył.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy:
+  - ISO 21920-2
+  - ISO 21920-3
+  - ISO 16610-21
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: mitutoyo-chropowatosc
+    where: >-
+      profil pierwotny, chropowatości i falistości; filtry λs i λc; pomiar w
+      poprzek śladów; tabela warunków pomiaru z promieniem końcówki
+    loc: s. 1–4
+  - id: polytec-iso21920
+    where: >-
+      klasy nastaw według ISO 21920-3: długość graniczna, odcinek pomiarowy,
+      pięć odcinków; nazwa lsc i le
+    loc: s. 2–3
+  - id: taylor-hobson-tekstura
+    where: >-
+      skąd biorą się chropowatość i falistość; dobieg i wybieg; pomiar przy
+      śladach krzyżowych i nieokreślonych
+  - id: letocha-filtr-gaussa
+    where: >-
+      Ra tej samej powierzchni przy λc 0,25, 0,8 i 2,5 mm; w razie wątpliwości
+      większa długość graniczna
+  - id: nist-filtr-gaussa
+    where: średnia ważona z wagą Gaussa, przenoszenie 50% dla długości granicznej
+  - id: ore-chropowatosc
+    where: chropowatość i falistość jako nierówności o małych i większych odstępach
+    loc: s. 42
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chropowatosc
+  - pomiar
+---
+Powierzchnia po obróbce ma nierówności różnej wielkości jednocześnie. Profilometr zapisuje je wszystkie w jednej linii. Dopiero filtr rozdziela je na kształt, falistość i chropowatość, a od tego rozdziału zależy wynik \[\[Rz|Ra]].
+
+## Teoria \{#teoria}
+
+Nierówności dzieli się według odległości między sąsiednimi wzniesieniami:
+
+* **Kształt:** najdłuższe, np. łuk albo stożek. To temat tolerancji kształtu.
+* **Falistość:** średnie, zwykle z drgań, ugięcia albo bicia narzędzia.
+* **Chropowatość:** najkrótsze, czyli ślad ostrza albo ziaren ściernicy.
+
+**Profil** to przekrój powierzchni. Rejestruje go igła o promieniu zaokrąglenia 2–10 µm, która jedzie po części i porusza się w górę i w dół. Wykres zwykle mocno powiększa wysokości, więc łagodne fale wyglądają na nim jak ostre szczyty.
+
+## Kierunek pomiaru \{#kierunek}
+
+Mierzy się w poprzek śladów obróbki, bo w tym kierunku nierówności są największe. Obróć kąt na modelu i zobacz, jak toczona powierzchnia „wygładza się” przy pomiarze wzdłuż rowków.
+
+<Diagram id="tech-chrop-igla" />
+
+Na powierzchni gładzonej ślady się krzyżują. Igła prowadzona jest wtedy pod kątem 45° do nich. Gdy kierunku nie widać, robi się kilka pomiarów w różnych kierunkach i bierze największy wynik.
+
+## Filtr i długość graniczna λc \{#filtr}
+
+Filtr liczy linię średnią. Dla każdego punktu bierze średnią z sąsiadów, a bliższym daje większą wagę. Szerokość tego okna ustala długość graniczna λc. Chropowatość to profil po odjęciu linii średniej.
+
+<Diagram id="tech-chrop-filtr" />
+
+**Za krótkie λc zaniża wynik.** Linia średnia wchodzi wtedy w ślady narzędzia i zabiera je z chropowatości. W badaniu opisanym w „Mechaniku” ta sama frezowana powierzchnia dała trzy różne wyniki:
+
+<Table caption="Ra tej samej powierzchni przy różnych długościach granicznych [µm], A. Łętocha" uklad="liczby">
+  | λc      | Frezowana | Szlifowana |
+  | ------- | --------- | ---------- |
+  | 0,25 mm | 0,077     | 0,740      |
+  | 0,8 mm  | 0,309     | 0,856      |
+  | 2,5 mm  | 0,853     | 0,897      |
+</Table>
+
+Szlifowanie ma gęste ślady, więc wynik zmienia się o jedną piątą. Frezowanie ma ślady rzadkie i najkrótszy filtr zaniża Ra jedenaście razy. Dlatego w raporcie obok Ra podaje się λc.
+
+## Odcinek pomiarowy \{#odcinek-pomiarowy}
+
+Odcinek elementarny ma zwykle długość λc. Pięć takich odcinków tworzy odcinek pomiarowy. Igła jedzie trochę dalej, bo potrzebuje dobiegu i wybiegu.
+
+<Diagram id="tech-chrop-odcinki" />
+
+Długość dobiera się do spodziewanej chropowatości. W nawiasie przy λc stoi nazwa klasy z ISO 21920-3:
+
+<Table caption="Warunki pomiaru: Mitutoyo według ISO 4288, klasy według ISO 21920-3" uklad="liczby">
+  | Ra \[µm]   | λc \[mm]   | Odcinek | Igła  |
+  | ---------- | ---------- | ------- | ----- |
+  | 0,006–0,02 | 0,08 (Sc1) | 0,4 mm  | 2 µm  |
+  | 0,02–0,1   | 0,25 (Sc2) | 1,25 mm | 2 µm  |
+  | 0,1–2      | 0,8 (Sc3)  | 4 mm    | 2 µm  |
+  | 2–10       | 2,5 (Sc4)  | 12,5 mm | 5 µm  |
+  | 10–80      | 8 (Sc5)    | 40 mm   | 10 µm |
+</Table>
+
+Przy powierzchniach z wyraźnym śladem, np. po toczeniu, starsza norma kazała patrzeć na odstęp śladów RSm zamiast na Ra. Dla odstępu 0,4–1,3 mm podaje λc 2,5 mm.
+
+## Przykład: dobór nastaw \{#przykład}
+
+Wałek toczony z posuwem 0,2 mm/obr, na rysunku Ra 1,6 µm (wartości przyjęte do rachunku).
+
+1. Ra 1,6 µm mieści się w zakresie 0,1–2 µm. Z tabeli: λc 0,8 mm, odcinek 4 mm.
+2. Ślady leżą co 0,2 mm, więc na jeden odcinek 0,8 mm przypadają cztery. Filtr ich nie zabierze.
+3. Pomiar w poprzek śladów, czyli wzdłuż osi wałka.
+4. Potrzeba ok. 4,8 mm równej powierzchni, bo tyle wynosi cała droga igły.
+
+Przy posuwie 1 mm/obr na jeden odcinek nie zmieściłby się nawet jeden ślad. Trzeba by przejść na λc 2,5 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Ra bez λc.** Dwa laboratoria mogą uczciwie podać różne Ra, jeśli użyły innego filtru. Najpierw porównaj nastawy.
+* **Nastawa z poprzedniej części.** Przyrząd pamięta ostatnie λc. Po przejściu ze szlifowania na frezowanie trzeba je sprawdzić.
+* **Za krótka powierzchnia.** Gdy nie mieści się pięć odcinków, mierzy się mniej i zapisuje to w raporcie.
+* **Stępiona igła.** Nie sięga dna wąskich rowków i pokazuje powierzchnię gładszą niż jest. Wykrywa to pomiar wzorca.
+* **Drgania i brud.** Wiór albo drgający stół rysuje szczyty, których na części nie ma. Obejrzyj wykres, zanim przepiszesz liczbę.
+
+<Note kind="info">
+  **Stara i nowa norma.** Seria ISO 21920 zastąpiła pod koniec 2021 roku ISO 4287, 4288 i 1302. Odcinek elementarny lr nazywa się w niej lsc, a pomiarowy ln to le. Długości i liczba odcinków zostały te same. Starsze rysunki nadal czyta się według norm, na które się powołują.
+</Note>

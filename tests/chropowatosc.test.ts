@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { ALFA, DX, FDX, liniaSrednia, parametry, profil, profilFiltr, raSladu, RA0, rozklad, slad, zRysa, type RodzajPow, type Tekstura } from "@/lib/chropowatosc";
+
+const fala = (l: number, dx: number, L: number, A = 1) => Array.from({ length: Math.round(L / dx) + 1 }, (_, i) => A * Math.sin((2 * Math.PI * i * dx) / l));
+const srodek = (z: number[]) => z.slice(Math.round(z.length / 3), Math.round((2 * z.length) / 3));
+
+describe("filtr Gaussa", () => {
+  it("stała 0,4697; fala o długości λc przechodzi w 50%", () => {
+    expect(ALFA).toBeCloseTo(0.4697, 4);
+    expect(Math.max(...srodek(liniaSrednia(fala(0.8, 0.004, 12), 0.004, 0.8)))).toBeCloseTo(0.5, 2);
+  });
+  it("fala krótka znika z linii średniej, długa zostaje; stała bez zmian także na brzegu", () => {
+    expect(Math.max(...srodek(liniaSrednia(fala(0.1, 0.004, 8), 0.004, 0.8)))).toBeLessThan(0.001);
+    expect(Math.max(...srodek(liniaSrednia(fala(8, 0.01, 24), 0.01, 0.8)))).toBeGreaterThan(0.99);
+    expect(Math.min(...liniaSrednia(Array(500).fill(3) as number[], 0.004, 0.8))).toBeCloseTo(3, 9);
+  });
+  it("pokaz filtru: za mały λc zaniża Ra, bo ślad freza trafia do falistości", () => {
+    const ra = [0.25, 0.8, 2.5].map((lc) => { const m = liniaSrednia(profilFiltr, FDX, lc); return parametry(profilFiltr.map((v, i) => v - m[i]), FDX).Ra; });
+    expect(ra[0]).toBeLessThan(ra[1]); expect(ra[1]).toBeLessThan(ra[2] * 0.75);
+  });
+});
+
+describe("parametry", () => {
+  it("sinusoida: Ra = 2A/π, Rq = A/√2, Rz = Rt = 2A, Rsk = 0, Rku = 1,5, RSm = długość fali", () => {
+    const p = parametry(fala(0.2, DX, 4, 3), DX);
+    expect(p.Ra).toBeCloseTo(6 / Math.PI, 2); expect(p.Rq).toBeCloseTo(3 / Math.SQRT2, 2); expect(p.Rz).toBeCloseTo(6, 2); expect(p.Rt).toBeCloseTo(6, 2);
+    expect(p.Rsk).toBeCloseTo(0, 2); expect(p.Rku).toBeCloseTo(1.5, 2); expect(p.RSm).toBeCloseTo(0.2, 2);
+  });
+  it("ślad noża f 0,2 i rε 0,8: Rz = f²/(8rε) = 6,25 µm, Ra ok. 26% Rz, skośność dodatnia", () => {
+    const z = Array.from({ length: 2001 }, (_, i) => (((i * DX) % 0.2) - 0.1) ** 2 * (1000 / 1.6)), p = parametry(z, DX);
+    expect(p.Rz).toBeCloseTo(6.25, 1); expect(p.Ra / p.Rz).toBeCloseTo(0.2566, 2); expect(p.Rsk).toBeGreaterThan(0.5);
+  });
+  it("Rz nie przekracza Rt; Rq nie jest mniejsze od Ra", () => {
+    for (const r of ["toczona", "szlifowana", "gladzona", "szczyty"] as RodzajPow[]) { const p = parametry(profil(r), DX); expect(p.Ra).toBeCloseTo(RA0, 6); expect(p.Rz).toBeLessThanOrEqual(p.Rt + 1e-9); expect(p.Rq).toBeGreaterThanOrEqual(p.Ra); }
+  });
+  it("to samo Ra, inna skośność", () => {
+    const s = (r: RodzajPow) => parametry(profil(r), DX);
+    expect(s("gladzona").Rsk).toBeLessThan(-1); expect(s("szczyty").Rsk).toBeCloseTo(-s("gladzona").Rsk, 6); expect(Math.abs(s("szlifowana").Rsk)).toBeLessThan(0.5); expect(s("toczona").Rsk).toBeGreaterThan(0.2); expect(s("szlifowana").Rku).toBeGreaterThan(2.2);
+  });
+  it("pojedyncza rysa: Ra prawie bez zmian, Rt skacze", () => {
+    const a = parametry(profil("szlifowana"), DX), b = parametry(zRysa(profil("szlifowana"), 10), DX);
+    expect(b.Ra / a.Ra).toBeLessThan(1.12); expect(b.Rt / a.Rt).toBeGreaterThan(1.6); expect(b.Rz / a.Rz).toBeLessThan(b.Rt / a.Rt);
+  });
+  it("rozkład rzędnych sumuje się do 1", () => { expect(rozklad(profil("toczona"), -5, 5, 20).reduce((s, v) => s + v, 0)).toBeCloseTo(1, 9); });
+});
+
+describe("kierunek pomiaru", () => {
+  it("wzdłuż śladów toczenia i szlifowania Ra jest kilka razy mniejsze niż w poprzek", () => {
+    for (const t of ["toczona", "szlifowana"] as Tekstura[]) expect(raSladu(slad(t, 0)), t).toBeLessThan(raSladu(slad(t, 90)) * 0.45);
+  });
+});
