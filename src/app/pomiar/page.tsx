@@ -19,10 +19,10 @@ export const metadata: Metadata = meta({
 const PLAN = "w przygotowaniu";
 export default function PomiarPage() {
   const arts = artsObszaru("pomiar");
-  const gdt = artsOf("tolerancje-geometryczne", publicArts), rys = artsOf("czytanie-rysunku", publicArts);
+  const gdt = artsOf("tolerancje-geometryczne", publicArts), rys = artsOf("czytanie-rysunku", publicArts), poz = gdt.find((a) => a.slug === "tolerancje-polozenia");
   const karty: BentoItem[] = [
     { key: "gdt", big: true, href: "/pomiar/tolerancje-geometryczne", title: "Tolerancje geometryczne", icon: <IcoGdt />, pv: <GdtPreview />,
-      short: "Ramka tolerancji, bazy, prostoliniowość, płaskość, okrągłość, walcowość i pozycja otworu.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
+      short: "Ramka tolerancji i bazy, a potem kształt, kierunek i położenie na modelach 3D.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
     { key: "rysunek", href: "/pomiar/czytanie-rysunku", title: "Czytanie rysunku", icon: <IcoRzuty />, pv: <RzutPreview />,
       short: "Układ rzutów w metodzie pierwszego i trzeciego kąta.", foot: artykulow(rys.length) },
     { key: "iso286", href: "/technologia/proces-technologiczny/tolerancje-iso-286", title: "Tolerancje i pasowania", icon: <IcoCube />, pv: <FitPreview />,
@@ -45,7 +45,7 @@ export default function PomiarPage() {
           <h2 id="pom-proba" className="sec-h">Sprawdź otwór sam</h2>
           <p>Pomiar dał współrzędne osi otworu. Przeciągnij punkt i zobacz, kiedy otwór przestaje być zgodny z rysunkiem.</p>
           <p>Kwadrat pokazuje tolerancję ± w obu osiach, koło tolerancję pozycji. Koło przyjmuje więcej dobrych części.</p>
-          {gdt[0] && <Link href={artHref(gdt[0])} className="h3-link">Skąd bierze się ten wynik <ArrowRight aria-hidden /></Link>}
+          {poz && <Link href={artHref(poz)} className="h3-link">Skąd bierze się ten wynik <ArrowRight aria-hidden /></Link>}
         </div>
         <PositionZone />
       </section>
