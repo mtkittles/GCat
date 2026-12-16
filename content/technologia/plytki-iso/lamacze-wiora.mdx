@@ -24,7 +24,10 @@ sources:
     where: >-
       trzy podstawowe geometrie płytek: wykańczająca, średnia, zgrubna; wykres
       obszaru pracy każdej geometrii w układzie posuw–głębokość skrawania na
-      podstawie akceptowalnego łamania wióra
+      podstawie akceptowalnego łamania wióra; geometrie wiper: -WF — lepsza
+      kontrola wióra przy mniejszym fn i ap, mniejsze siły przy drganiach; -WMX
+      — szeroki obszar zastosowania; -WR — mocniejsza krawędź do skrawania
+      przerywanego
   - id: sandvik-problemy-toczenie
     where: >-
       długi wiór owijający się wokół narzędzia — za mały posuw lub głębokość dla
@@ -51,7 +54,7 @@ sources:
   - id: sandvik-podrecznik-szkoleniowy
     where: >-
       kąt przystawienia i promień naroża zmieniają przekrój wióra; przy kącie
-      przystawienia 45° hex ≈ fn · 0,71
+      przystawienia 45° hex ≈ fn · 0,71; grubość wióra hex = fn · sin κr
 powiazane:
   kody: []
   lekcje: []
@@ -74,6 +77,10 @@ tagi:
 
 <Diagram id="tech-lamacz-przekroj" />
 
+Animacja pokazuje ten mechanizm w przekroju. Wybierz łamacz i zmień posuw. Przy posuwie za małym dla rowka wiór jest cienki, zwija się na dużym promieniu i nie pęka. Przy posuwie dopasowanym wiór uderza w przedmiot i odpada krótkimi kawałkami. Przy posuwie za dużym wiór jest zgniatany i łamany zbyt mocno. Proporcje są poglądowe, a obszar pracy konkretnego łamacza podaje katalog:
+
+<Diagram id="tech-lamacz-praca" />
+
 **Budowa łamacza.** Dwie skrajne konstrukcje:
 
 * **Łamacz zgrubny:** fazka ujemna wzmacnia krawędź, szeroki rowek mieści gruby wiór przy dużej głębokości i dużym posuwie.
@@ -95,6 +102,8 @@ tagi:
 
 **Obszar pracy.** Geometrie płytek tokarskich dzieli się na wykańczające, średnie i zgrubne. Dla każdej producent rysuje obszar posuwu i \[\[ap|głębokości skrawania]], w którym wiór łamie się poprawnie. Poza tym obszarem wiór jest za długi albo łamany zbyt mocno. Geometrie zalecane do poszczególnych grup materiałów zebrano w przewodniku [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=p\&t=narzedzie).
 
+**Przykład z katalogu.** Sandvik Coromant ma trzy geometrie płytek wiper do toczenia. Geometria -WF poprawia kontrolę wióra przy małym posuwie i małej głębokości, a przy drganiach zmniejsza siły skrawania. Geometria -WMX ma szeroki obszar pracy i jest pierwszym wyborem. Geometria -WR ma mocniejszą krawędź, np. do skrawania przerywanego. Ten sam podział, od wykańczającej do zgrubnej, powtarza się w łamaczach zwykłych płytek.
+
 **Co zmienia obszar pracy.**
 
 * **Prędkość skrawania:** im większa, tym węższy obszar łamania. Przy dużej prędkości i małym posuwie wiór jest cieńszy i trudniej go złamać.
@@ -102,6 +111,18 @@ tagi:
 * **Promień naroża:** większy \[\[promień naroża płytki|promień naroża]] pogarsza kontrolę wióra, zwłaszcza przy małej głębokości skrawania.
 * **Kąt natarcia:** mniejszy \[\[kąt natarcia|kąt natarcia]] daje grubszy wiór, który łatwiej się zwija i łamie.
 * **Kąt przystawienia:** przy tym samym posuwie mniejszy \[\[kąt przystawienia|kąt przystawienia]] daje cieńszy wiór, a cienki wiór trudniej złamać. Rachunek jest w artykule [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+
+## Przykład \{#przykład}
+
+O łamaniu decyduje grubość wióra, a nie sam posuw z programu. Przy toczeniu wzdłużnym grubość wióra zależy od posuwu na obrót i \[\[kąt przystawienia|kąta przystawienia]] κr:
+
+<Wzor f="h = f \cdot \sin \kappa_r" legend="h — grubość wióra [mm]; f — posuw na obrót [mm/obr]; \kappa_r — kąt przystawienia" caption="Grubość wióra przy toczeniu" />
+
+Przykład rachunkowy (wartości przyjęte do rachunku): ten sam łamacz i posuw 0,2 mm/obr w dwóch oprawkach. Oprawka L ma κr = 95°, oprawka D ma κr = 45°.
+
+<Wzor f="h_{95} = 0,2 \cdot \sin 95^\circ \approx 0,2\ \text{mm} \\ h_{45} = 0,2 \cdot \sin 45^\circ \approx 0,14\ \text{mm} \\ f_{45} = \frac{0,2}{\sin 45^\circ} \approx 0,28\ \text{mm/obr}" caption="Oprawka L, κr = 95°; Oprawka D, κr = 45°; Posuw dla h = 0,2 mm przy 45°" kind="obliczenie" />
+
+W oprawce D wiór jest o około 30% cieńszy, więc ten sam łamacz może przestać go łamać. Żeby wrócić do grubości 0,2 mm, trzeba zwiększyć posuw do około 0,28 mm/obr. Sprawdza się wtedy, czy nowy posuw mieści się w obszarze pracy łamacza z katalogu. Pełny rachunek grubości wióra jest w artykule [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 ## Na co uważać \{#na-co-uważać}
 

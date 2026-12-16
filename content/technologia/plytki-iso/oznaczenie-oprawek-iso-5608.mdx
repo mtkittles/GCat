@@ -38,6 +38,16 @@ sources:
     where: "kąty odmian w kluczu oznaczeń: K 75°, L 95°, N 63°, V 72,5°, J 93°"
   - id: mmc-oznaczenie-plytek
     where: wielkość płytki w oznaczeniu jako długość krawędzi skrawającej
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      grubość warstwy skrawanej h = f · sin κr, szerokość b = ap / sin κr, pole
+      przekroju AD = h · b = f · ap
+    loc: wzory 2.9–2.11, s. 28–29
+  - id: sandvik-podrecznik-szkoleniowy
+    where: >-
+      kąt przystawienia wynika z gniazda oprawki i kształtu płytki; zmienia
+      przekrój wióra i kierunek spływu; przy 45° hex ≈ fn · 0,71; płytka DNMG w
+      oprawkach o kącie 107,5°, 93° i 62,5°
 powiazane:
   kody: []
   lekcje: []
@@ -102,11 +112,35 @@ Kliknij znak w oznaczeniu, żeby zobaczyć, co oznacza i gdzie leży na oprawce.
   | V      | 72,5°             | odsadzony | toczenie wzdłużne              |
 </Table>
 
+Wybierz odmianę, kształt płytki i kierunek. Rysunek ustawia płytkę pod kątem przystawienia odmiany i pokazuje kierunek posuwu. Odmiany F i K pracują przy planowaniu, więc posuw idzie w stronę osi przedmiotu:
+
+<Diagram id="tech-oprawka-odmiana" />
+
+Ta sama płytka może pracować w kilku odmianach. Sandvik Coromant pokazuje płytkę DNMG w oprawkach o kącie 107,5°, 93° i 62,5°. Kąt przystawienia wynika z gniazda oprawki, a nie z płytki.
+
 **Kierunek (5).** R oznacza oprawkę prawą, L lewą, a N oprawkę do pracy w obu kierunkach.
 
 **Wymiary trzonka (6, 7) i długość (8).** Wysokość i szerokość trzonka podaje się w milimetrach, dwiema cyframi (8 mm to 08). Długość koduje litera. Według Mitsubishi Materials: H to 100 mm, K 125 mm, M 150 mm, P 170 mm, R 200 mm.
 
 **Wielkość płytki (9).** Dwie cyfry, jak pierwsza liczba w oznaczeniu płytki. W PCLNR 2525M12 liczba 12 odpowiada płytce CN..1204, o okręgu wpisanym 12,7 mm.
+
+## Przykład \{#przykład}
+
+<Diagram id="tech-katy-naroza-suma" />
+
+Odmiana zmienia trzy rzeczy: grubość wióra, długość pracującej krawędzi i luz krawędzi pomocniczej. Grubość h i szerokość b warstwy skrawanej:
+
+<Wzor f="h = f \cdot \sin \kappa_r \\ b = \frac{a_p}{\sin \kappa_r}" legend="h — grubość warstwy [mm]; b — szerokość warstwy, czyli długość pracującej krawędzi [mm]; f — posuw na obrót [mm/obr]; a_p — głębokość skrawania [mm]; \kappa_r — kąt przystawienia" caption="Grubość warstwy; Szerokość warstwy" />
+
+Przykład rachunkowy (wartości przyjęte do rachunku): posuw 0,3 mm/obr, \[\[ap|głębokość skrawania]] 4 mm, oprawka A (κr = 90°) i oprawka D (κr = 45°).
+
+<Wzor f="h_A = 0,3 \cdot \sin 90^\circ = 0,3\ \text{mm} \\ b_A = \frac{4}{\sin 90^\circ} = 4\ \text{mm} \\ h_D = 0,3 \cdot \sin 45^\circ \approx 0,21\ \text{mm} \\ b_D = \frac{4}{\sin 45^\circ} \approx 5,7\ \text{mm}" caption="Grubość, oprawka A; Szerokość, oprawka A; Grubość, oprawka D; Szerokość, oprawka D" kind="obliczenie" />
+
+Odmiana N (κr = 63°) leży pomiędzy: h ≈ 0,27 mm i b ≈ 4,5 mm. Pole przekroju jest we wszystkich przypadkach to samo, 1,2 mm². W oprawce D wiór jest cieńszy i szerszy, więc obciążenie rozkłada się na dłuższą krawędź. Krawędź musi jednak mieć tę długość: przy płytce o krawędzi 12 mm pracuje prawie połowa krawędzi.
+
+**Drugi odczyt.** Oprawka SVJBR 2020K16 według tych samych tabel: S to mocowanie śrubą przez otwór, V płytka rombowa 35°, J odmiana o kącie przystawienia 93°. B oznacza kąt przyłożenia płytki 5°, R oprawkę prawą. Trzonek ma 20 × 20 mm, K to długość 125 mm, a 16 to płytka o krawędzi 16 mm, np. VBMT 160404. Luz krawędzi pomocniczej tej pary wynosi 180° − 93° − 35° = 52°, więc nóż nadaje się do kopiowania.
+
+Luz krawędzi pomocniczej liczy się z sumy kątów przy narożu: κr′ = 180° − κr − ε. Płytka C (ε = 80°) w oprawce L (κr = 95°) daje 5°, płytka D (ε = 55°) w oprawce J (κr = 93°) daje 32°. Duży luz pozwala zejść nożem po stoku konturu, co opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza#dostęp-do-konturu).
 
 ## Na co uważać \{#na-co-uważać}
 

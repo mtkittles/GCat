@@ -20,11 +20,22 @@ dodano: 2026-11-28
 sources:
   - id: iso513
     where: >-
-      grupy zastosowań P, M, K, N, S, H, ich kolory i zakres materiałów; numery
-      grup zastosowań (P01–P50, M01–M40) — wyższy numer, większa ciągliwość i
-      mniejsza odporność na ścieranie; norma klasyfikuje zastosowanie, nie
+      zapis z symbolem materiału, np. HC-K20, HW-P10; grupy zastosowań P, M, K,
+      N, S, H, ich kolory i zakres materiałów; numery grup zastosowań P01–P50,
+      M01–M40, K01–K40, N01–N30, S01–S30, H01–H30 z numerami pośrednimi co 5
+      (P05…P45); niższy numer — większa prędkość i odporność na ścieranie,
+      wyższy — większy posuw i ciągliwość; norma klasyfikuje zastosowanie, nie
       gatunki
     loc: rozdz. 3, tab. 5
+  - id: iso-tr-11255
+    where: >-
+      numer grupy zastosowania odczytany z warunków toczenia: posuw 0,06 mm/obr
+      w korzystnych warunkach — numer 01, posuw 1,2 mm/obr w niekorzystnych — 50
+    loc: rozdz. 4
+  - id: iscar-world-2018-iso513
+    where: >-
+      ISCAR przyjmuje ISO 513; wyższy numer — większa ciągliwość gatunku i
+      większy posuw, niższy — większa twardość i prędkość
   - id: sandvik-materialy-obrabiane
     where: >-
       sześć grup ISO o różnej skrawalności; H — stal 45–65 HRC i żeliwo
@@ -74,13 +85,49 @@ ISO 513 dzieli materiały obrabiane na sześć grup i każdej przypisuje kolor:
   | H     | szary     | stal hartowana, żeliwo hartowane i zabielone                           |
 </Table>
 
+**Podgrupy.** Sześć liter to podział zgrubny. ISCAR dzieli materiały według VDI 3323 na 41 grup, każdą z własną wartością kc1. Sandvik Coromant numeruje podgrupy w obrębie litery: stal nierdzewna austenityczna to M1 i M2, a ferrytyczna i martenzytyczna to P5. Dzięki temu katalog podaje inne parametry dla stali niestopowej i wysokostopowej, choć obie są w grupie P.
+
 Sandvik Coromant zalicza do grupy H stal o twardości 45–65 HRC (twardość w skali Rockwella) i żeliwo zabielone o twardości 400–600 HB. Jaki wiór daje każda grupa, jak zużywa ostrze i jakie narzędzie do niej dobrać, pokazuje przewodnik [Materiały obrabiane](/technologia/materialy/materialy-obrabiane). Są tam też gatunki Sandvik Coromant i ISCAR do toczenia, frezowania i wiercenia.
 
 **Siła skrawania w grupach.** Właściwa siła skrawania \[\[kc|kc1]] to siła potrzebna do zebrania wióra o przekroju 1 mm × 1 mm. Według tabeli ISCAR metale nieżelazne mają kc1 700–800 N/mm², a materiały hartowane 4500–4700 N/mm². W grupie S rozrzut jest duży: tytan ma 1700–2110 N/mm², a stopy na bazie niklu i kobaltu 3300 N/mm². W tabeli Mitsubishi Materials przy posuwie 0,2 mm/obr stal miękka ma Kc 3100 MPa, a żeliwo szare 1800 MPa. Moc rośnie wprost z kc, więc przy tych samych parametrach żeliwo szare wymaga około 40% mniej mocy niż stal. Rachunek jest w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
 
 <Diagram id="tech-grupy-zastosowan" />
 
-**Numer grupy zastosowania.** W każdej grupie ISO 513 przewiduje numery od 01 w górę, np. P10 albo K30. Skala kończy się w różnych grupach na różnych numerach: w grupie P na P50, w grupie M na M40. Wyższy numer oznacza gatunek bardziej ciągliwy i mniej odporny na ścieranie. Norma opisuje zastosowanie, a nie konkretny gatunek producenta.
+**Numer grupy zastosowania.** W każdej grupie ISO 513 przewiduje numery od 01 w górę, np. P10 albo K30. Niższy numer oznacza większą prędkość skrawania i większą odporność gatunku na ścieranie. Wyższy numer oznacza większy posuw i większą ciągliwość. ISCAR opisuje swoje gatunki tą samą skalą. Norma opisuje zastosowanie, a nie konkretny gatunek producenta.
+
+<Table caption="Numery grup zastosowania według ISO 513 (tab. 5)">
+  | Grupa | Numery główne                | Numery pośrednie        |
+  | ----- | ---------------------------- | ----------------------- |
+  | P     | P01, P10, P20, P30, P40, P50 | P05, P15, P25, P35, P45 |
+  | M     | M01, M10, M20, M30, M40      | M05, M15, M25, M35      |
+  | K     | K01, K10, K20, K30, K40      | K05, K15, K25, K35      |
+  | N     | N01, N10, N20, N30           | N05, N15, N25           |
+  | S     | S01, S10, S20, S30           | S05, S15, S25           |
+  | H     | H01, H10, H20, H30           | H05, H15, H25           |
+</Table>
+
+Pełne oznaczenie według normy dodaje przed grupą symbol materiału narzędziowego, np. HC-K20 to węglik powlekany do żeliwa. Symbole materiałów opisuje artykuł [Gatunki i powłoki](/technologia/plytki-iso/gatunki-i-powloki).
+
+Wybierz grupę i przesuń znacznik na skali. Skala kończy się tam, gdzie kończy się zakres numerów danej grupy:
+
+<Diagram id="tech-grupa-numer" />
+
+## Przykład \{#przykład}
+
+Raport ISO/TR 11255 łączy numer grupy z warunkami toczenia. Dwa skrajne przypadki z raportu:
+
+* **Numer 01:** posuw 0,06 mm/obr przy korzystnych warunkach skrawania.
+* **Numer 50:** posuw 1,2 mm/obr przy niekorzystnych warunkach, np. skrawaniu przerywanym.
+
+Przykład poglądowy (wartości przyjęte do rachunku): toczenie wykańczające wałka ze stali konstrukcyjnej z posuwem 0,1 mm/obr, przedmiot w kłach. Posuw leży przy dolnym końcu zakresu 0,06–1,2 mm/obr z raportu, a warunki są dobre. Szuka się więc gatunku z dolnej części skali P. Toczenie zgrubne odkuwki ze zgorzeliną z posuwem 0,4 mm/obr przesuwa wybór w stronę wyższych numerów. Dokładny obszar zastosowania gatunku podaje wykres w katalogu producenta.
+
+Drugi przykład pokazuje, ile mocy wymaga grupa. Dane z tabeli Mitsubishi Materials: \[\[ap|głębokość skrawania]] 3 mm, posuw 0,2 mm/obr, \[\[Vc|prędkość skrawania]] 120 m/min, sprawność 0,8.
+
+<Wzor f="P_c = \frac{a_p \cdot f \cdot v_c \cdot K_c}{60 \cdot 10^3 \cdot \eta} \\ P_{c,P} = \frac{3 \cdot 0,2 \cdot 120 \cdot 3100}{60\,000 \cdot 0,8} \approx 4,65\ \text{kW} \\ P_{c,K} = \frac{3 \cdot 0,2 \cdot 120 \cdot 1800}{60\,000 \cdot 0,8} = 2,7\ \text{kW}" legend="P_c — moc skrawania [kW]; a_p — głębokość skrawania [mm]; f — posuw [mm/obr]; v_c — prędkość skrawania [m/min]; K_c — właściwa siła skrawania [MPa]; \eta — sprawność maszyny" caption="Moc skrawania; Stal miękka, grupa P; Żeliwo szare, grupa K" kind="obliczenie" />
+
+Różnicę sił skrawania między grupami pokazuje rysunek:
+
+<Diagram id="tech-grupy-kc" />
 
 ## Na co uważać \{#na-co-uważać}
 

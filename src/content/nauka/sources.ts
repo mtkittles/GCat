@@ -276,7 +276,7 @@ export const sources: Record<string, Source> = {
     edition: "2012 (wydanie 4)",
     url: "https://www.iso.org/standard/59932.html", accessed: "11/2026",
     note: "Norma obejmuje twarde materiały skrawające (węgliki, ceramikę, diament, azotek boru); stali szybkotnącej nie klasyfikuje.",
-    internal: "Tabele 1–5 (oznaczenia literowe i grupy P–H z kolorami) przeczytane z bezpłatnej próbki normy (standards.iteh.ai). Pełnego tekstu nie sprawdzono.",
+    internal: "Tabele 1–5 (oznaczenia literowe i grupy P–H z kolorami) przeczytane z bezpłatnej próbki normy (standards.iteh.ai). Zakresy numerów grup zastosowań (P01–P50, M01–M40, K01–K40, N01–N30, S01–S30, H01–H30, numery pośrednie co 5) i przypisy strzałek (a: większa prędkość i odporność na ścieranie, b: większy posuw i ciągliwość) z tab. 5 oraz symbole materiałów z tab. 1–4 (HW, HF, HT, HC, CA, CR, CM, CN, CC, DM, DD, DP, BL, BH, BC) i zapis HW-P10, HC-K20, CA-K10 z rozdz. 2 w identycznym przedruku IS 2428:2024 / ISO 513:2012 (BIS, services.bis.gov.in), 12/2026.",
   },
   "mmc-frezowanie": {
     id: "mmc-frezowanie", short: "Mitsubishi Materials — kurs frezowania", author: "Mitsubishi Materials",
@@ -1845,6 +1845,19 @@ export const sources: Record<string, Source> = {
     title: "Dry Cutting Experiments Database Ti6Al4V and Ck45 — model siły Kienzlego",
     url: "https://arxiv.org/pdf/2209.04197", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): Fc = kc1.1 · b · h^(1−mc); kc1.1 — właściwa siła skrawania przy b = h = 1 mm; siła rośnie liniowo z b, z h potęgowo.",
+  },
+  "iso-tr-11255": {
+    id: "iso-tr-11255", short: "ISO/TR 11255 — informacje uzupełniające do ISO 513", author: "ISO",
+    title: "ISO/TR 11255:1994 Applicability of hard cutting materials for machining by chip removal — Information additional to ISO 513 designation",
+    edition: "1994",
+    url: "https://cdn.standards.iteh.ai/samples/19233/bfb79229657947d3bdebf769d7a8c737/ISO-TR-11255-1994.pdf", accessed: "12/2026",
+    note: "Raport techniczny; podstawą zakresów warunków skrawania i ciągliwości w raporcie jest toczenie.",
+    internal: "Bezpłatna próbka (standards.iteh.ai): przykład — posuw 0,06 mm/obr w korzystnych warunkach daje numer 01, posuw 1,2 mm/obr w niekorzystnych warunkach numer 50 (rozdz. 4).",
+  },
+  "iscar-world-2018-iso513": {
+    id: "iscar-world-2018-iso513", short: "ISCAR World 2018 — klasyfikacja ISO 513", author: "ISCAR",
+    title: "ISCAR's World 2018 — Classification: ISO 513 i stosunek twardości do ciągliwości gatunku (s. 51)",
+    url: "https://iscar.com/Catalogs/flipview/iscars-world/Iscars_World_Brochure_2018/files/basic-html/page51.html", accessed: "12/2026",
   },
   "machinerys-handbook-hm": {
     id: "machinerys-handbook-hm", short: "Machinery's Handbook 31 — kąt przyporu i średnia grubość wióra", author: "Industrial Press",
