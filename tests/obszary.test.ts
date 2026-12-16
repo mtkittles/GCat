@@ -53,10 +53,10 @@ describe("obszary nauki (V3.0b)", () => {
     expect(c[0].children?.map((n) => n.href)).toEqual(["/nauka/frezowanie", "/nauka/toczenie"]);
     const p = treeOf("pomiar", tech);
     expect(p[0]).toMatchObject({ href: "/pomiar", exact: true });
-    expect(p.slice(1, 3).map((n) => n.href)).toEqual(["/pomiar/czytanie-rysunku", "/pomiar/tolerancje-geometryczne"]);
+    expect(p.slice(1, 4).map((n) => n.href)).toEqual(["/pomiar/czytanie-rysunku", "/pomiar/tolerancje-geometryczne", "/pomiar/chropowatosc"]);
     expect(p[2].children?.[0].href).toBe("/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy");
-    expect(p.slice(3).map((n) => n.label)).toEqual(POMIAR_PLAN);
-    expect(p.slice(3).every((n) => n.href === null)).toBe(true);
+    expect(p.slice(4).map((n) => n.label)).toEqual(POMIAR_PLAN);
+    expect(p.slice(4).every((n) => n.href === null)).toBe(true);
     expect(obszarOf("/pomiar/tolerancje-geometryczne")).toBe("pomiar");
   });
 

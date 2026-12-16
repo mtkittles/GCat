@@ -145,6 +145,14 @@ export const IcoRzuty = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Chropowatość: igła (a) na profilu powierzchni. */
+export const IcoRough = ({ className, ...p }: P) => (
+  <Svg className={`di-rou ${className ?? ""}`} {...p}>
+    <path d="M2.5 18l2.5-4 2.5 4 2.5-5 2.5 5 2.5-4 2.5 4 2-3 2 3" />
+    <path className="a" d="M12.5 12.5L9.5 4h6z" />
+  </Svg>
+);
+
 /** Kody G i M: kartka programu; podświetlony blok (a). */
 export const IcoCode = ({ className, ...p }: P) => (
   <Svg className={`di-code ${className ?? ""}`} {...p}>
@@ -185,7 +193,7 @@ export const IcoBook = ({ className, ...p }: P) => (
 
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty,
+  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty, chropowatosc: IcoRough,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;

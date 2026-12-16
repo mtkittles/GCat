@@ -1,0 +1,131 @@
+---
+title: "Parametry chropowatości: Ra, Rz, Rsk i inne"
+slug: parametry-chropowatosci
+dzial: chropowatosc
+typ: temat
+order: 20
+short: >-
+  Co naprawdę liczą Ra, Rq, Rz, Rt, RSm, Rsk i Rku, dlaczego samo Ra nie opisuje
+  powierzchni i jak ocenić wynik względem rysunku.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy:
+  - ISO 21920-2
+  - ISO 21920-3
+  - ISO 4287
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: mitutoyo-chropowatosc
+    where: Ra, Rz, Rt, RSm i Rz1max według ISO 4287; reguła 16% i reguła max
+    loc: s. 2–5
+  - id: taylor-hobson-tekstura
+    where: to samo Ra przy różnych profilach; Rq, Rp, Rv, Rsk i Rku
+  - id: zak-grzesik-2017
+    where: >-
+      cztery powierzchnie o Sa 0,20–0,22 µm i różnej skośności; gładzona ma
+      najlepsze własności nośne
+    loc: rys. 1 i 3, rozdz. 3.2
+  - id: purdue-chropowatosc
+    where: ujemna skośność sprzyja smarowaniu; Rku jako miara ostrości
+  - id: polytec-iso21920
+    where: reguła max domyślna w ISO 21920, reguła 16% wymaga zapisu
+    loc: s. 2
+  - id: digitalsurf-iso21920
+    where: które parametry liczy się z odcinków, a które z całości; różnice wyników
+  - id: ore-chropowatosc
+    where: dawna definicja Rz z pięciu wzniesień i pięciu wgłębień
+    loc: s. 44
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chropowatosc
+  - pomiar
+---
+Parametr chropowatości zamienia cały profil na jedną liczbę. Każdy robi to inaczej i każdy coś pomija. \[\[Rz|Ra]] mówi, jak wysokie są nierówności przeciętnie. Nie mówi, czy są to szczyty, czy rowki, ani czy wśród nich jest głęboka rysa.
+
+## Teoria \{#teoria}
+
+Wszystkie parametry liczy się od linii średniej, po odfiltrowaniu falistości. Skąd się ona bierze, opisuje artykuł o [profilu i filtrze](/pomiar/chropowatosc/profil-i-filtr).
+
+* **Wysokość przeciętna:** Ra i Rq, liczone z całego odcinka pomiarowego.
+* **Wysokość skrajna:** Rz, Rp i Rv jako średnia z pięciu odcinków oraz Rt z całości.
+* **Odstęp:** RSm, średnia szerokość wzniesienia z sąsiednim wgłębieniem.
+* **Kształt rozkładu:** Rsk i Rku, bez jednostki.
+
+Wybierz parametr i zobacz, jak powstaje. Potem dodaj rysę.
+
+<Diagram id="tech-chrop-parametry" />
+
+**Rysa 8 µm** prawie nie rusza Ra, bo średnia rozkłada ją na cały odcinek. Rt rośnie od razu, a Rz w mniejszym stopniu, bo rysa trafia do jednego z pięciu odcinków.
+
+## Wzory \{#wzory}
+
+<Wzor f="Ra = \frac{1}{l} \int_0^{l} |z(x)|\, dx" legend="Ra — średnie arytmetyczne odchylenie [µm]; l — odcinek pomiarowy [mm]; z(x) — wysokość profilu od linii średniej [µm]" caption="Średnie arytmetyczne odchylenie profilu" />
+
+<Wzor f="Rz = \frac{1}{5} \sum_{i=1}^{5} (Zp_i + Zv_i)" legend="Rz — największa wysokość profilu, średnia z pięciu odcinków [µm]; Zp_i — najwyższy szczyt w odcinku [µm]; Zv_i — najgłębsze wgłębienie w odcinku [µm]" caption="Największa wysokość profilu" />
+
+<Wzor f="Rsk = \frac{1}{Rq^3} \cdot \frac{1}{l} \int_0^{l} z^3(x)\, dx" legend="Rsk — skośność, bez jednostki; Rq — odchylenie średniokwadratowe [µm]" caption="Skośność profilu" />
+
+Przykład (wartości przyjęte do rachunku): w pięciu odcinkach wysokości wyniosły 4,2, 5,1, 4,6, 9,8 i 4,3 µm. Na rysunku stoi Rz 6,3 µm.
+
+<Wzor f="Rz = \frac{4,2 + 5,1 + 4,6 + 9,8 + 4,3}{5} = 5,6\ \text{µm}" caption="Średnia z pięciu odcinków" kind="obliczenie" />
+
+Rz mieści się w wymaganiu, choć w czwartym odcinku jest rysa 9,8 µm. Jeśli ma zniknąć, na rysunku musi stać Rt albo największe z pięciu Rz.
+
+## To samo Ra, inna powierzchnia \{#to-samo-ra}
+
+<Diagram id="tech-chrop-to-samo-ra" />
+
+Cztery profile mają Ra 0,80 µm, a zachowują się inaczej. Powierzchnia z ostrymi szczytami szybko się dociera. Powierzchnia gładka z rowkami ma od początku dużą powierzchnię styku, a w rowkach trzyma się olej.
+
+Pokazują to też pomiary z Politechniki Opolskiej. Cztery obróbki dały prawie tę samą średnią wysokość, ale różną skośność:
+
+<Table caption="Powierzchnie o Sa ok. 0,21 µm, K. Żak i W. Grzesik 2017 (parametry 3D, odpowiedniki Ra, Rz, Rsk)" uklad="liczby">
+  | Obróbka         | Sa \[µm] | Sz \[µm] | Ssk   |
+  | --------------- | -------- | -------- | ----- |
+  | toczenie tward. | 0,21     | 1,56     | 0,24  |
+  | szlif. korund   | 0,21     | 3,86     | −0,31 |
+  | szlif. CBN      | 0,22     | 2,87     | −0,48 |
+  | gładzenie       | 0,20     | 2,59     | −0,69 |
+</Table>
+
+Najlepsze własności nośne miała powierzchnia gładzona, czyli ta z najbardziej ujemną skośnością.
+
+## Który parametr do czego \{#dobór}
+
+* **Ra:** stała kontrola znanego procesu. Pokazuje zmianę, ale nie jej przyczynę.
+* **Rz:** powierzchnie, na których liczą się pojedyncze nierówności. Częsty na rysunkach europejskich.
+* **Rt:** gdy nie wolno dopuścić żadnej rysy, np. pod uszczelką.
+* **RSm:** odczyt posuwu i wykrywanie drgań. Po toczeniu powinno być równe posuwowi.
+* **Rsk i Rku:** powierzchnie ślizgowe i smarowane. Bardzo wrażliwe na pojedyncze szczyty, więc potrzebują kilku pomiarów.
+
+**Ra i Rz nie mają stałego przelicznika.** Na rysunku wyżej stosunek Rz do Ra wynosi od ok. 4 do 8, zależnie od powierzchni. Przeliczanie z tabeli daje tylko rząd wielkości. Dla toczenia wysokość śladu liczy się z [posuwu i promienia naroża](/technologia/obliczenia/posuw).
+
+## Ocena zgodności \{#ocena}
+
+Ten sam wynik może być zgodny albo nie, zależnie od reguły:
+
+* **Reguła max:** żaden pomiar nie może przekroczyć wartości z rysunku. W ISO 21920 obowiązuje, gdy nie zapisano inaczej.
+* **Reguła 16%:** wartość może przekroczyć do 16% wyników. W starszej ISO 4288 była regułą domyślną.
+
+Regułę 16% sprawdza się krokami. Pierwszy wynik poniżej 70% wymagania kończy pomiar. W innym przypadku mierzy się jeszcze dwa razy i wszystkie trzy muszą się zmieścić. Jeśli nie, mierzy się dalej: z sześciu wyników granicę może przekroczyć jeden, a z dwunastu dwa.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Dwa różne Rz.** Starsze polskie materiały i dawne normy liczą Rz z pięciu najwyższych wzniesień i pięciu najgłębszych wgłębień. Dziś to średnia z pięciu odcinków. Wyniki się różnią.
+* **Pomiar w ładnym miejscu.** Miejsce wybiera się tam, gdzie powierzchnia wygląda najgorzej, a nie najlepiej.
+* **Skośność z jednego śladu.** Rsk może zmienić znak przez jedną rysę. Podaje się średnią z kilku pomiarów.
+* **Ra poniżej granicy a drgania.** Drgania zmieniają odstęp i falistość, a Ra może zostać w normie. Pomaga wykres i RSm.
+* **Wzorzec w porównaniu wzrokiem.** Płytki porównawcze działają dla tej samej obróbki. Szlifowana i toczona o równym Ra wyglądają inaczej.
+
+<Note kind="info">
+  **Co dalej.** Rsk mówi, że pod gładkim wierzchem są rowki. Ile materiału zostanie po dotarciu i ile oleju się zmieści, pokazuje krzywa materiałowa z parametrami Rk, Rpk i Rvk. To temat następnego artykułu tego działu.
+</Note>

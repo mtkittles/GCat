@@ -73,7 +73,7 @@ export interface TechData {
 }
 
 /** Tematy Pomiaru i jakości w przygotowaniu (kolejność planu) — w drzewie bez adresów, na /pomiar jako karty „w przygotowaniu”. */
-export const POMIAR_PLAN = ["Przyrządy", "Chropowatość", "Pomiar CMM", "FAI"];
+export const POMIAR_PLAN = ["Przyrządy", "Pomiar CMM", "FAI"];
 
 const galezie = (o: "tech" | "pomiar", baza: string, tech: TechData): TreeNode[] =>
   tech.dzialy.filter((d) => (d.obszar ?? "tech") === o).map((d): TreeNode => {

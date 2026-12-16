@@ -84,3 +84,13 @@
     kształtu, kierunku, położenia i bicia, wymaganie maksimum materiału.
   icon: tolerancje
   order: 90
+- slug: chropowatosc
+  obszar: pomiar
+  title: Chropowatość powierzchni
+  short: Profil powierzchni, filtr, odcinek pomiarowy oraz parametry Ra, Rz, Rsk i pozostałe.
+  zakres: >-
+    Profil, falistość i chropowatość, filtr Gaussa, odcinek pomiarowy, parametry
+    wysokości i odstępu, krzywa materiałowa, oznaczenia na rysunku i pomiar
+    profilometrem.
+  icon: chropowatosc
+  order: 100
