@@ -49,7 +49,10 @@ describe("strony publiczne", () => {
   };
   szukaj(join(process.cwd(), "src/app"));
   it.each(strony)("%s", (p) => {
-    expect(readFileSync(p, "utf8")).toMatch(/\bmeta\(\{/);
+    // strony działów i artykułów: meta() we wspólnym module strony.tsx (Technologia, Pomiar i jakość)
+    const t = readFileSync(p, "utf8");
+    const zrodlo = /\bmeta(Dzialu|Artykulu)\(/.test(t) ? readFileSync("src/components/technologia/strony.tsx", "utf8") : t;
+    expect(zrodlo).toMatch(/\bmeta\(\{/);
   });
   it("limity", () => { expect(TYTUL_MAX).toBe(60); expect(OPIS_MAX).toBe(160); });
 });

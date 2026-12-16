@@ -9,7 +9,7 @@ import PageBanner from "@/components/ui/PageBanner";
 import type { EditSlot } from "@/components/karta/CardView";
 import { glossary } from "@/lib/content";
 import { bySlug, levelName } from "@/lib/gcodes";
-import { artByKey, artHref, lekcjaById, OBROBKA_LABEL, tagBySlug, tagHref, TYP_LABEL, type Dzial, type Tag, type TechArt } from "@/lib/technologia";
+import { artByKey, artHref, BAZA, dzialHref, lekcjaById, OBROBKA_LABEL, tagBySlug, tagHref, TYP_LABEL, type Dzial, type Tag, type TechArt } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 
 /*
@@ -50,7 +50,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
 
   const head = (
     <>
-      <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/technologia", label: "Technologia" }, { href: `/technologia/${dzial.slug}`, label: dzial.title }, { label: a.title }]} />
+      <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: BAZA[dzial.obszar].href, label: BAZA[dzial.obszar].title }, { href: dzialHref(dzial.slug), label: dzial.title }, { label: a.title }]} />
       {edit("head", (
         <PageBanner plain title={a.title}
           meta={<p className="tech-meta">
@@ -88,7 +88,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
   const footerNav = (
     <nav className="article-nav">
       <span>{nav.prev && <Link href={artHref(nav.prev)}>‹ {nav.prev.title}</Link>}</span>
-      <Link href={`/technologia/${dzial.slug}`}>{dzial.title}</Link>
+      <Link href={dzialHref(dzial.slug)}>{dzial.title}</Link>
       <span>{nav.next && <Link href={artHref(nav.next)}>{nav.next.title} ›</Link>}</span>
     </nav>
   );

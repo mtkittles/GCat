@@ -127,6 +127,16 @@ export const IcoCaliper = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Tolerancje geometryczne: ramka tolerancji z celownikiem pozycji (a). */
+export const IcoGdt = ({ className, ...p }: P) => (
+  <Svg className={`di-gdt ${className ?? ""}`} {...p}>
+    <rect x="2.5" y="7" width="19" height="10" rx="1" />
+    <path d="M12.5 7v10M17 7v10" />
+    <circle className="a" cx="7.5" cy="12" r="2" />
+    <path className="a" d="M7.5 8.6v6.8M4.1 12h6.8" />
+  </Svg>
+);
+
 /** Kody G i M: kartka programu; podświetlony blok (a). */
 export const IcoCode = ({ className, ...p }: P) => (
   <Svg className={`di-code ${className ?? ""}`} {...p}>
@@ -167,7 +177,7 @@ export const IcoBook = ({ className, ...p }: P) => (
 
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute,
+  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;

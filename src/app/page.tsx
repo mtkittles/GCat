@@ -8,8 +8,10 @@ import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
 import { CncPreview, PomiarPreview, TechPreview } from "@/components/obszary/previews";
 import { IcoBook, IcoCaliper, IcoCalculator, IcoCnc, IcoCode, IcoMill, IcoPath, IcoSim } from "@/components/obszary/icons";
 import { OBSZAR } from "@/lib/obszary";
-import { dzialy, publicArts } from "@/lib/technologia";
-import { KATEGORIA_LABEL, wpisy } from "@/lib/labs";
+import { artsObszaru, artykulow, dzialyObszaru, publicArts } from "@/lib/technologia";
+import { wpisy } from "@/lib/labs";
+import DrogaDetalu from "@/components/pulpit/DrogaDetalu";
+import { torIso } from "@/components/pulpit/drogaData";
 import Reveal from "@/components/pulpit/Reveal";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { ShotCalc, ShotLesson, ShotSim } from "@/components/pulpit/Shots";
@@ -24,13 +26,13 @@ import { ROZWINIECIE, jsonLdMarka, jsonLdTekst } from "@/lib/jsonld";
 export const metadata = meta({
   // SEO-01 (decyzja Łukasza 2026-12-08): temat strony w tytule; rozwinięcie marki zostaje w opisie, OG i JSON-LD
   tytul: "Nauka G-kodu i programowania CNC, symulator 2D/3D — GCat",
-  opis: "GCat — G-Code Analysis & Technology. Piszesz program z rysunku i widzisz tor narzędzia 2D/3D. Lekcje frezowania i toczenia, karty G i M, kalkulatory.",
+  opis: "GCat — G-Code Analysis & Technology. Lekcje G-kodu, symulator 2D/3D, dobór narzędzi i parametrów, mocowanie oraz pomiar gotowej części.",
   sciezka: "/",
 });
 
 /*
   Strona startowa (V3.1, „w duchu Framera”, czerń): krótki nagłówek z mottem, okno programu z trzema detalami,
-  pas producentów i norm z bibliografii (przewijany, jedna linia), trzy obszary GCat i „Od pierwszego bloku…”
+  pas producentów i norm z bibliografii (przewijany, jedna linia), droga detalu od rysunku do pomiaru (2026-12-16), trzy obszary GCat i „Od pierwszego bloku…”
   jako żywe karty bento (BentoCards — wzór kart Technologii, 2026-12-08), zakończenie. Panel boczny i dok bez zmian.
   Wszystkie liczby i treści z danych serwisu.
 */
@@ -42,7 +44,8 @@ const DETALE = heroDetale();
 const AUTHORS = (() => {
   const n = new Map<string, number>();
   for (const s of Object.values(sources)) {
-    if (/^[A-ZŁŚŻŹ]\. /.test(s.author)) continue;
+    // bez autorów podręczników i bez encyklopedii (decyzja Łukasza 2026-12-16: producenci, normy, uczelnie)
+    if (/^[A-ZŁŚŻŹ]\. |Wikipedia/.test(s.author)) continue;
     const a = s.author.replace(/\s*\(.*\)$/, "").replace(/^Siemens$/, "Siemens Sinumerik");
     n.set(a, (n.get(a) ?? 0) + 1);
   }
@@ -50,7 +53,9 @@ const AUTHORS = (() => {
 })();
 const N_SOURCES = Object.keys(sources).length;
 
-/** Trzy obszary GCat (OBSZAR w src/lib/obszary.ts) — rząd równych kart; Pomiar i jakość „wkrótce”. */
+/** Trzy obszary GCat (OBSZAR w src/lib/obszary.ts) — rząd równych kart; na telefonie zwarte wiersze (pulpit.css). */
+const TECH = dzialyObszaru("tech");
+const ARTY = { tech: artsObszaru("tech"), pomiar: artsObszaru("pomiar") };
 const OBSZARY_KARTY: BentoItem[] = [
   {
     key: "cnc", href: OBSZAR.cnc.href!, title: OBSZAR.cnc.title, short: OBSZAR.cnc.lead, icon: <IcoCnc />, pv: <CncPreview />,
@@ -58,11 +63,11 @@ const OBSZARY_KARTY: BentoItem[] = [
   },
   {
     key: "tech", href: OBSZAR.tech.href!, title: OBSZAR.tech.title, short: OBSZAR.tech.lead, icon: <IcoMill />, pv: <TechPreview />,
-    foot: `${pl(dzialy.length, "dział", "działy", "działów")} · ${pl(publicArts.length, "artykuł", "artykuły", "artykułów")}`,
+    foot: `${pl(TECH.length, "dział", "działy", "działów")} · ${artykulow(ARTY.tech.length)}`,
   },
   {
-    key: "pomiar", soon: true, title: OBSZAR.pomiar.title, short: OBSZAR.pomiar.lead, icon: <IcoCaliper />, pv: <PomiarPreview />,
-    foot: "wkrótce",
+    key: "pomiar", href: OBSZAR.pomiar.href!, title: OBSZAR.pomiar.title, short: OBSZAR.pomiar.lead, icon: <IcoCaliper />, pv: <PomiarPreview />,
+    foot: `${artykulow(ARTY.pomiar.length)} · nowy dział`,
   },
 ];
 /** „Od pierwszego bloku do gotowego detalu”: nauka (duża), symulator, kalkulatory, Labs, programy, kody. */
@@ -87,7 +92,7 @@ const KROKI: BentoItem[] = [
     key: "labs", href: "/labs", title: "GCat Labs", icon: <IcoPath />,
     short: "Studia przypadków i dobór narzędzi: problem, obliczenia, program, wniosek.",
     chips: wpisy.slice(0, 2).map((w) => w.title.split(":")[0]),
-    foot: `${pl(wpisy.length, "wpis", "wpisy", "wpisów")}${wpisy[0] ? ` · ${KATEGORIA_LABEL[wpisy[0].kategoria].toLowerCase()}` : ""}`,
+    foot: pl(wpisy.length, "wpis", "wpisy", "wpisów"),
   },
   {
     key: "prog", href: "/programy", title: "Gotowe programy", icon: <IcoMill />,
@@ -114,7 +119,7 @@ export default function Home() {
           <p className="h3-eyebrow"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span className="h3-eyebrow-pl">{ROZWINIECIE.pl}</span></p>
           <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
           <p className="h3-lead">
-            Praktyczne lekcje G‑kodu, podgląd toru narzędzia 2D/3D, kalkulatory skrawania i kompendium wiedzy o narzędziach. Dział Pomiar i jakość — wkrótce.
+            Od rysunku do zmierzonej części: lekcje G‑kodu, symulator 2D/3D, dobór narzędzi i parametrów, mocowanie i pomiar.
           </p>
           <HeroCta lessons={LESSONS} />
         </section>
@@ -123,6 +128,8 @@ export default function Home() {
           <HeroWindow detale={DETALE} />
           <p className="h3-stats">
             <Link href="/nauka"><b>{LESSONS.length}</b> {plural(LESSONS.length, "lekcja", "lekcje", "lekcji")}</Link>
+            <span aria-hidden>·</span>
+            <Link href="/technologia"><b>{publicArts.length}</b> {plural(publicArts.length, "artykuł", "artykuły", "artykułów")}</Link>
             <span aria-hidden>·</span>
             <Link href="/kody"><b>{gcodes.length}</b> {plural(gcodes.length, "karta kodu", "karty kodów", "kart kodów")}</Link>
             <span aria-hidden>·</span>
@@ -133,10 +140,18 @@ export default function Home() {
 
       <SourcesMarquee authors={AUTHORS} n={N_SOURCES} />
 
+      <section className="pz" aria-labelledby="pz-droga" data-rv>
+        <header className="pz-head">
+          <h2 id="pz-droga" className="pz-title">Jeden detal, od rysunku do pomiaru</h2>
+          <p className="pz-lead">Program to środek drogi. Wybierz etap i zobacz, co dzieje się z tą samą płytką przed obróbką i po niej.</p>
+        </header>
+        <DrogaDetalu tor={torIso(DETALE[0])} code={DETALE[0].code} simHref={DETALE[0].simHref} />
+      </section>
+
       <section className="pz" aria-labelledby="pz-obszary" data-rv>
         <header className="pz-head">
           <h2 id="pz-obszary" className="pz-title">Trzy obszary GCat</h2>
-          <p className="pz-lead">Program, technologia i pomiar — to, co decyduje o dobrym detalu.</p>
+          <p className="pz-lead">Każdy etap ma swój dział, a działy odsyłają do siebie nawzajem.</p>
         </header>
         <BentoCards items={OBSZARY_KARTY} className="hb-obszary" />
       </section>
@@ -150,11 +165,11 @@ export default function Home() {
       </section>
 
       <section className="end3" aria-labelledby="end3-t" data-rv>
-        <h2 id="end3-t">Pierwszy program napiszesz w tydzień.</h2>
-        <p>Plan na 7 dni z lekcji frezowania: 30–40 minut dziennie, z testami. Na końcu piszesz program płytki.</p>
+        <h2 id="end3-t">Zacznij od jednego programu.</h2>
+        <p>Plan na 7 dni prowadzi przez frezowanie: 30–40 minut dziennie, z testami, a na końcu program płytki. Wolisz tokarkę? Ścieżka toczenia zaczyna się od zera.</p>
         <div className="h3-actions">
           <Link href="/nauka/start" className="pill-btn is-primary">Plan na 7 dni</Link>
-          <Link href="/nauka" className="h3-link">Wszystkie lekcje <ArrowRight aria-hidden /></Link>
+          <Link href="/nauka/toczenie" className="h3-link">Ścieżka toczenia <ArrowRight aria-hidden /></Link>
         </div>
       </section>
     </div>

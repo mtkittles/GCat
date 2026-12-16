@@ -308,3 +308,101 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 /* UI-9: jasny motyw — rysunek okna programu i makieta symulatora na papierze technicznym */
 [data-theme="light"] .hw-view { background: var(--paper); --line: var(--paper-grid); }
 [data-theme="light"] .sh-canvas { background: var(--paper); --line: var(--paper-grid); }
+
+/* ---------- „Jeden detal, od rysunku do pomiaru” (DrogaDetalu.tsx, 2026-12-16) ---------- */
+.dd { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.dd-kroki { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.dd-krok {
+  position: relative; display: flex; align-items: center; gap: .55rem; min-height: 52px; padding: 0 1rem; border: 0; border-right: 1px solid var(--line);
+  background: transparent; color: var(--muted); font: 600 var(--fs-aux)/1 var(--font-sans); cursor: pointer; text-align: left; transition: color .2s, background .2s;
+}
+.dd-krok:last-child { border-right: 0; }
+.dd-krok b { font: 600 var(--fs-label)/1 var(--font-mono); }
+.dd-krok:hover { color: var(--ink); }
+.dd-krok:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.dd-krok[aria-pressed="true"] { color: var(--ink); background: var(--surface-2); }
+.dd-krok[aria-pressed="true"] b { color: var(--accent-ink); }
+.dd-krok i { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform-origin: left; }
+.dd-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); }
+.dd-scena { position: relative; background: var(--panel, #050505); border-right: 1px solid var(--line); }
+[data-theme="light"] .dd-scena { background: var(--paper); }
+.dd-scena svg { display: block; width: 100%; height: auto; max-height: 460px; }
+.dd-play { position: absolute; right: .75rem; bottom: .75rem; }
+.dd-play svg { width: 14px; height: 14px; }
+.dd-panel { display: grid; grid-template-rows: auto 1fr auto; gap: 1.1rem; padding: 1.5rem; min-width: 0; }
+.dd-txt { display: grid; gap: .55rem; align-content: start; min-height: 9rem; }
+.dd-txt[hidden] { display: none; }
+.dd-txt h3 { margin: 0; font: 600 var(--fs-h2)/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.dd-txt p { margin: 0; font-size: var(--fs-aux); line-height: 1.55; color: var(--ink-2); }
+.dd-txt .dd-ob { font: 600 var(--fs-small)/1.2 var(--font-sans); color: var(--accent-ink); }
+.dd-dane { min-height: 9.4rem; }
+.dd-dl { margin: 0; display: grid; }
+.dd-dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.dd-dl dt { color: var(--muted); } .dd-dl dd { margin: 0; font: 600 var(--fs-small)/1.3 var(--font-mono); color: var(--ink); text-align: right; }
+.dd-dl .is-czeka dd { color: var(--muted); } .dd-zg { margin-left: .35rem; color: var(--green-ink); }
+.dd-code { list-style: none; margin: 0; padding: .4rem 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font: 500 var(--fs-small)/1.35 var(--font-mono); }
+.dd-code li { display: flex; gap: .7rem; padding: .22rem .7rem; white-space: nowrap; overflow: hidden; }
+.dd-code em { flex: none; width: 1.4rem; text-align: right; font-style: normal; color: var(--muted); }
+.dd-code span { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.dd-code .k-rapid { color: var(--pv-g0); } .dd-code .k-linear { color: var(--pv-g1); } .dd-code .k-arc { color: var(--pv-g2); } .dd-code .k-cm { color: var(--muted); }
+.dd-code .is-on { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+.dd-link { min-height: 32px; }
+/* scena */
+.dd-scena text { paint-order: stroke; stroke: var(--panel, #050505); stroke-width: 3px; stroke-linejoin: round; font: 600 12px/1 var(--font-sans); fill: var(--ink-2); }
+.dd-scena .dd-mono { font-family: var(--font-mono); fill: var(--ink); } .dd-scena .dd-acc { fill: var(--accent-ink); } .dd-scena .dd-ok { fill: var(--green-ink); }
+[data-theme="light"] .dd-scena text { stroke: none; }
+.dd-scena .dd-mut { stroke: none; fill: var(--muted); font-weight: 500; } .dd-scena text.dd-lit { font: 700 18px/1 var(--font-display); fill: var(--accent-ink); }
+.dd-obrys, .dd-k, .dd-l, .dd-pom, .dd-os, .dd-a, .dd-baza, .dd-tor, .dd-wior, .dd-ostrze, .dd-trzpien { fill: none; }
+.dd-obrys { stroke: var(--ink); stroke-width: 2; } .dd-k { stroke: var(--ink); stroke-width: 1.5; }
+.dd-czesc .dd-obrys { fill: color-mix(in srgb, var(--ink) 9%, transparent); stroke: var(--ink-2); stroke-width: 1.4; } .dd-czesc .dd-k { stroke: var(--ink-2); stroke-width: 1.2; }
+.dd-l { stroke: var(--ink-2); stroke-width: 1.1; } .dd-pom { stroke: var(--muted); stroke-width: .8; } .dd-os { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 12 3 3 3; }
+.dd-f { fill: var(--ink-2); } .dd-fa { fill: var(--accent); } .dd-a { stroke: var(--accent); stroke-width: 1.6; } .dd-baza { stroke: var(--accent); stroke-width: 3; }
+.dd-ramka { fill: var(--surface); stroke: var(--accent); stroke-width: 1.4; }
+.dd-mat { fill: color-mix(in srgb, var(--ink) 20%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1.2; }
+.dd-nadd { fill: color-mix(in srgb, var(--accent) 26%, transparent); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
+.dd-opr { fill: color-mix(in srgb, var(--ink) 13%, var(--paper, #111)); stroke: var(--line-strong); stroke-width: 1.2; }
+.dd-szcz, .dd-frez { fill: color-mix(in srgb, var(--ink) 38%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1; }
+.dd-rowek { stroke: color-mix(in srgb, var(--ink) 12%, var(--paper, #111)); stroke-width: 13; fill: none; }
+.dd-ostrze { stroke: var(--accent); stroke-width: 3; } .dd-wior { stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+.dd-gora { fill: color-mix(in srgb, var(--ink) 24%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1.2; }
+.dd-sciana { fill: color-mix(in srgb, var(--ink) 13%, var(--paper, #111)); stroke: color-mix(in srgb, var(--ink) 13%, var(--paper, #111)); stroke-width: 1.5; }
+.dd-dol { fill: color-mix(in srgb, var(--ink) 13%, var(--paper, #111)); stroke: var(--line-strong); stroke-width: 2; }
+.dd-wneka { fill: color-mix(in srgb, var(--ink) 8%, var(--paper, #111)); stroke: var(--line-strong); stroke-width: 1; }
+.dd-tor { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dd-frez3 { fill: color-mix(in srgb, var(--accent) 20%, transparent); stroke: var(--accent); stroke-width: 1.4; }
+.dd-strefa { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.dd-strefa.is-ok { stroke: var(--green); stroke-dasharray: none; fill: color-mix(in srgb, var(--green) 12%, transparent); }
+.dd-trzpien { stroke: var(--ink-2); stroke-width: 3; } .dd-rubin { fill: #E0457B; stroke: var(--paper, #111); stroke-width: 1; }
+@media (max-width: 900px) {
+  .dd-body { grid-template-columns: minmax(0, 1fr); }
+  .dd-scena { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dd-panel { padding: 1.1rem 1rem; gap: .9rem; }
+  .dd-txt { min-height: 8.6rem; } .dd-dane { min-height: 9.5rem; }
+}
+@media (max-width: 639px) {
+  .dd-krok { flex-direction: column; justify-content: center; gap: .35rem; min-height: 54px; padding: 0 .2rem; font-size: var(--fs-label); letter-spacing: -.02em; }
+  .dd-scena text { font-size: 14px; }
+  .dd-txt { min-height: 10rem; }
+}
+/* karta „Ucz się składni”: rysunek do pytania wypełnia duże okno na komputerze (2026-12-16) */
+.sh-rys { display: none; }
+.sh-krawedz { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.sh-prom { fill: none; stroke: var(--muted); stroke-width: .9; } .sh-srodek { fill: var(--ink-2); }
+.sh-rys text { font: 500 9.5px/1 var(--font-mono); fill: var(--ink-2); }
+.sh-ruch { stroke-dasharray: 100; } [data-live] .sh-ruch { animation: pv-trace 5s linear infinite; }
+@media (min-width: 1080px) {
+  .hb-kroki .tc.is-hero .sh-body { flex: 1; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; }
+  .hb-kroki .tc.is-hero .sh-rys { display: block; min-height: 0; } .hb-kroki .tc.is-hero .sh-rys svg { width: 100%; height: 100%; max-height: 330px; }
+}
+/* telefon: obszary i trzy małe karty jako zwarte wiersze — podglądy niesie już „Droga detalu” (2026-12-16) */
+@media (max-width: 639px) {
+  .hb-obszary, .hb-kroki { gap: .6rem; }
+  .pv3 { gap: 3rem; }
+  .hw-body { grid-template-rows: 280px 128px; }
+  .hb-obszary .tc-pv, .hb-kroki .tc:not(.is-hero) .tc-pv, .hb-kroki .tc-in { display: none; }
+  .hb-obszary .tc, .hb-kroki .tc:not(.is-hero) { gap: .45rem; padding: .85rem .9rem; }
+  .hb-kroki .tc:nth-child(n + 4) .tc-short { display: none; }
+  .hb-kroki .tc:nth-child(n + 4) { flex-direction: row; align-items: center; }
+  .hb-kroki .tc:nth-child(n + 4) .tc-ft { margin: 0 0 0 auto; padding: 0; flex: none; }
+  .hb-kroki .tc:nth-child(n + 4) .tc-tt b { white-space: nowrap; }
+}

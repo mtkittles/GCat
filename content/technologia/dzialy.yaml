@@ -66,3 +66,12 @@
     dokładność osiągalna w obróbce, dokumentacja technologiczna.
   icon: technologia
   order: 80
+- slug: tolerancje-geometryczne
+  obszar: pomiar
+  title: Tolerancje geometryczne
+  short: Ramka tolerancji, bazy i pola tolerancji kształtu, kierunku, położenia i bicia.
+  zakres: >-
+    Ramka tolerancji według ISO 1101, bazy i układy baz według ISO 5459, tolerancje
+    kształtu, kierunku, położenia i bicia, wymaganie maksimum materiału.
+  icon: tolerancje
+  order: 90

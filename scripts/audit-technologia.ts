@@ -58,8 +58,9 @@ async function main() {
   const { dzialy, artykuly } = c.technologia;
   const errors: string[] = [];
   const notes: string[] = [];
+  const baza = (dzial: string) => (dzialy.find((d) => d.slug === dzial)?.obszar === "pomiar" ? "/pomiar" : "/technologia");
   const known = new Set<string>([
-    "/technologia", ...dzialy.map((d) => `/technologia/${d.slug}`), ...artykuly.map((a) => `/technologia/${a.data.dzial}/${a.data.slug}`),
+    "/technologia", "/pomiar", ...dzialy.map((d) => `${baza(d.slug)}/${d.slug}`), ...artykuly.map((a) => `${baza(a.data.dzial)}/${a.data.dzial}/${a.data.slug}`),
     ...c.kody.map((k) => `/kody/${k.data.slug}`), ...lessons.map((l) => l.href),
     "/labs", ...c.labs.map((w) => `/labs/${w.data.slug}`), "/labs/r10",
     "/kalkulator", "/slownik", "/symulator", "/kody", "/nauka", "/zadania", "/programy", "/fiszki",

@@ -213,3 +213,11 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .tgp-mark { transition: transform .35s ease; }
 @media (prefers-reduced-motion: reduce) { .fig .tgp-mark { transition: none; } }
 .fig .tgn-lit { fill: #fff; font-size: var(--fs-h3); }
+
+/* ramka tolerancji i pole bazy na papierze rysunku (renderer rysownika wypełnia je kolorem panelu) */
+.fig svg rect.p-sym { fill: var(--paper) !important; }
+/* suwaki z nazwą zamiast symbolu */
+.fig-ws .ws-slowa .ws-row { grid-template-columns: 5.6rem minmax(0, 1fr) 4.6rem; }
+/* Pomiar i jakość: płytka w figurze „Kolejność baz” przestawia się na drugą bazę */
+.fig .gdt-obrot { transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .fig .gdt-obrot { transition: none; } }

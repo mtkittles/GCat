@@ -20,7 +20,7 @@ import { ARTYKUL_TYPY, artykulSchema } from "@/lib/mdx/schema";
 import { firstThumb, readingMinutes } from "@/lib/mdx/tech-meta";
 import { compareCells, numOf } from "@/components/ui/SortTable";
 import { search } from "@/lib/searchIndex";
-import { artykuly, artykulow, dzialy, lekcje, publicArts } from "@/lib/technologia";
+import { artHref, artykuly, artykulow, dzialHref, dzialy, lekcje, publicArts } from "@/lib/technologia";
 import sitemap from "@/app/sitemap";
 
 /*
@@ -51,9 +51,10 @@ function load(body: string) {
 const html = async (mdx: string) => renderToStaticMarkup(await renderContent(await compileContent(mdx, { file: "t.mdx", components: componentNames, diagramIds, sources: liveSources }), mdxComponents));
 
 describe("Technologia: treść", () => {
-  it("dzialy.yaml: 7 działów w kolejności planu, Narzędzia i Płytki ISO szersze", async () => {
+  it("dzialy.yaml: działy Technologii i Pomiaru w kolejności planu, Narzędzia i Płytki ISO szersze", async () => {
     const c = await loadContent("content", { lessonIds: new Set(lekcje.map((l) => l.id)) });
-    expect(c.technologia.dzialy.map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso", "obliczenia", "proces", "mocowanie", "materialy", "strategie", "proces-technologiczny"]);
+    expect(c.technologia.dzialy.map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso", "obliczenia", "proces", "mocowanie", "materialy", "strategie", "proces-technologiczny", "tolerancje-geometryczne"]);
+    expect(c.technologia.dzialy.filter((d) => d.obszar === "pomiar").map((d) => d.slug)).toEqual(["tolerancje-geometryczne"]);
     expect(c.technologia.dzialy.filter((d) => d.big).map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso"]);
     expect(c.technologia.artykuly.length).toBe(PLIKI.length);
   }, 30000); // pełne wczytanie treści (wszystkie MDX) trwa na CI ok. 5 s — jak w edytor.test.ts
@@ -186,13 +187,15 @@ describe("Technologia: Pro, szukajka, mapa strony, tryb edycji", () => {
   it("mapa strony: /technologia, działy i artykuły publiczne", () => {
     const urls = sitemap().map((u) => new URL(u.url).pathname);
     expect(urls).toContain("/technologia");
-    for (const d of dzialy) expect(urls).toContain(`/technologia/${d.slug}`);
-    for (const a of publicArts) expect(urls).toContain(`/technologia/${a.dzial}/${a.slug}`);
+    expect(urls).toContain("/pomiar");
+    for (const d of dzialy) expect(urls).toContain(dzialHref(d.slug));
+    for (const a of publicArts) expect(urls).toContain(artHref(a));
   });
 
   it("tryb edycji: przycisk na stronach Technologii", () => {
     expect(editTarget("/technologia/narzedzia/frez-trzpieniowy-walcowy")?.href).toBe("/edytor/technologia/narzedzia/frez-trzpieniowy-walcowy");
     expect(editTarget("/technologia/narzedzia")?.href).toBe("/edytor/technologia/nowy?dzial=narzedzia");
+    expect(editTarget("/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy")?.href).toBe("/edytor/technologia/tolerancje-geometryczne/ramka-tolerancji-i-bazy");
     expect(editTarget("/technologia")?.href).toBe("/edytor#technologia");
   });
 

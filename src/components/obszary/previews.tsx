@@ -13,7 +13,7 @@ import { useTicker } from "./live";
 /** Programowanie CNC: kontur z korekcją promienia rysowany po torze + bloki programu w kolorach ruchu. */
 export function CncPreview() {
   return (
-    <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet" aria-hidden>
+    <svg viewBox="50 8 480 156" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <rect x="150" y="40" width="220" height="110" rx="14" className="pv-part" />
       <path d="M60 165V24H130" className="pv-g0 pv-dash" />
       <path className="pv-g1 pv-trace" pathLength={100}
@@ -49,7 +49,7 @@ function MillBody({ x, y, w, h, cut }: { x: number; y: number; w: number; h: num
 export function TechPreview() {
   const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet" aria-hidden>
+    <svg viewBox="50 34 430 122" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <path d="M30 95h500" className="pv-axis" />
       <path d="M60 74h150v42H60z" className="pv-shank" />
       <path d="M210 80h32v30h-32z" className="pv-shank" />
@@ -61,7 +61,7 @@ export function TechPreview() {
 /** Pomiar i jakość: ramka tolerancji położenia i wymiar z tolerancją. */
 export function PomiarPreview() {
   return (
-    <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMid meet" aria-hidden>
+    <svg viewBox="98 52 386 98" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g className="pv-ink2-s">
         <rect x="110" y="70" width="168" height="34" fill="none" />
         <path d="M150 70v34M240 70v34" />

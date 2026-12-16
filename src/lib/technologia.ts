@@ -28,6 +28,15 @@ export interface LekcjaRef { id: string; title: string; href: string; track: "fr
 
 const d = data as unknown as { dzialy: Dzial[]; tagi: Tag[]; artykuly: TechArt[] };
 export const dzialy = d.dzialy;
+/** Obszar działu (pole `obszar` w dzialy.yaml): Technologia albo Pomiar i jakość. Pliki treści i edytor wspólne, adresy osobne. */
+export type Obszar = Dzial["obszar"];
+export const BAZA: Record<Obszar, { href: string; title: string }> = {
+  tech: { href: "/technologia", title: "Technologia" },
+  pomiar: { href: "/pomiar", title: "Pomiar i jakość" },
+};
+export const obszarDzialu = (slug: string): Obszar => dzialy.find((x) => x.slug === slug)?.obszar ?? "tech";
+export const dzialyObszaru = (o: Obszar) => dzialy.filter((x) => x.obszar === o);
+export const dzialHref = (slug: string) => `${BAZA[obszarDzialu(slug)].href}/${slug}`;
 /** słownik tagów (kolejność z tagi.yaml) */
 export const tagi = d.tagi;
 export const tagBySlug = (s: string) => tagi.find((t) => t.slug === s);
@@ -44,11 +53,13 @@ export const OBROBKA_LABEL: Record<Obrobka, string> = { frezowanie: "frezowanie"
 
 export const dzialBySlug = (s: string) => dzialy.find((x) => x.slug === s);
 export const artByKey = (k: string) => artykuly.find((a) => a.key === k);
-export const artHref = (a: { dzial: string; slug: string }) => `/technologia/${a.dzial}/${a.slug}`;
+export const artHref = (a: { dzial: string; slug: string }) => `${dzialHref(a.dzial)}/${a.slug}`;
 export const lekcjaById = (id: string) => lekcje.find((l) => l.id === id);
 
 /** Artykuły widoczne dla gościa (bez Pro). Lista dla redakcji/Pro: `artykuly`. */
 export const publicArts = artykuly.filter((a) => a.plan === "free");
+/** Artykuły publiczne jednego obszaru. */
+export const artsObszaru = (o: Obszar) => publicArts.filter((a) => obszarDzialu(a.dzial) === o);
 export const artsOf = (dzial: string, list: TechArt[] = artykuly) => list.filter((a) => a.dzial === dzial).sort((x, y) => x.order - y.order);
 /** Najnowsze po dacie dodania (potem kolejność działów). */
 export const recent = (list: TechArt[], n = 6) => [...list].sort((x, y) => y.dodano.localeCompare(x.dodano) || x.key.localeCompare(y.key)).slice(0, n);

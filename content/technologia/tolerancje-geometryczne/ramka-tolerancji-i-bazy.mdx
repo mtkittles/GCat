@@ -1,0 +1,153 @@
+---
+title: Ramka tolerancji, bazy i pole tolerancji
+slug: ramka-tolerancji-i-bazy
+dzial: tolerancje-geometryczne
+typ: temat
+order: 10
+short: >-
+  Jak odczytać tolerancję geometryczną z rysunku, co oznaczają litery baz i ich
+  kolejność oraz jak sprawdzić, czy otwór i powierzchnia mieszczą się w polu
+  tolerancji.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 1101
+  - ISO 5459
+  - ISO 2692
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: humienny-metrologia
+    where: >-
+      pola ramki od lewej: znak, wartość w mm, bazy główna, druga i trzecia;
+      znak ⌀ — pole walcowe; wymiary teoretycznie dokładne w ramkach; pozycja
+      otworu względem baz A, B, C; zamiana kolejności baz zmienia współrzędne
+      otworu; wymaganie maksimum materiału i wymiar wirtualny MMS − T dla otworu
+    loc: s. 25–26, 39–43, 53–56
+  - id: iso1101
+    where: zakres normy — tolerancje kształtu, kierunku, położenia i bicia
+  - id: iso5459
+    where: >-
+      bazy i układy baz; baza główna, druga i trzecia ograniczają kierunek i
+      położenie w ustalonej kolejności
+  - id: prz-iso1101
+    where: >-
+      podział tolerancji na grupy; baza jako teoretycznie idealny element
+      geometryczny; pole płaskości — dwie płaszczyzny równoległe
+  - id: hexagon-bazy
+    where: >-
+      tolerancja bez baz nie odbiera stopni swobody, każda kolejna baza odbiera
+      następne
+  - id: faro-plaskosc
+    where: >-
+      płaszczyzny pola płaskości nie są ustawione względem niczego; pomiar od
+      stołu bez wypoziomowania ocenia równoległość; w CMM płaszczyzna średnia
+      albo strefa minimalna
+  - id: cnccookbook-plaskosc
+    where: >-
+      równoległość wymaga bazy, płaskość nie; powierzchnia płaska może być
+      nierównoległa
+  - id: wevolver-pozycja
+    where: >-
+      odchyłka pozycji 2·√(Δx² + Δy²); pole walca opisanego na kwadracie większe
+      o 57%
+  - id: efunda-mmc
+    where: >-
+      maksimum materiału otworu to najmniejszy otwór; większy otwór daje zapas
+      położenia
+powiazane:
+  kody:
+    - g54-g59
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+  - bazowanie
+---
+Wymiar z tolerancją mówi, jak duży ma być element. Nie mówi, czy powierzchnia jest płaska ani czy otwór leży we właściwym miejscu. To opisuje tolerancja geometryczna: znak, wartość i bazy zapisane w ramce. Przykłady w tym artykule dotyczą płytki 80 × 50 mm z czterema otworami ⌀6.
+
+## Teoria \{#teoria}
+
+**Ramka tolerancji.** Czyta się ją od lewej. Pierwsze pole to znak tolerancji, drugie to wartość w milimetrach, dalsze to litery baz. Znak ⌀ przed wartością oznacza pole w kształcie walca. Bez tego znaku pole leży zwykle między dwiema płaszczyznami albo liniami.
+
+<Diagram id="tech-gdt-ramka" />
+
+**Grupy tolerancji.** ISO 1101 dzieli je według tego, co ograniczają:
+
+* **Kształt:** element porównuje się z idealnym kształtem, bez żadnej bazy.
+* **Kierunek:** element ma leżeć pod zadanym kątem do bazy.
+* **Położenie:** element ma leżeć w zadanym miejscu względem baz.
+* **Bicie:** powierzchnię sprawdza się przy obrocie wokół osi bazowej.
+
+<Diagram id="tech-gdt-symbole" />
+
+**Pole tolerancji.** To obszar, w którym musi się zmieścić cały element: powierzchnia albo oś. Odchyłka to wielkość najmniejszego takiego pola dla zmierzonej części. Część jest zgodna, gdy odchyłka nie przekracza wartości z ramki.
+
+## Bazy \{#bazy}
+
+Baza to idealna płaszczyzna, oś albo punkt, od których liczy się kierunek i położenie. Na części odpowiada jej rzeczywista powierzchnia, która ma własne błędy. Na rysunku bazę oznacza litera w kwadracie połączona z trójkątem.
+
+<Diagram id="tech-gdt-rysunek" />
+
+**Kolejność ma znaczenie.** Bazy w ramce zapisuje się od głównej do trzeciej. Każda kolejna odbiera części te stopnie swobody, których nie odebrała poprzednia. Na płytce baza A ustala spód, B kierunek, a C położenie wzdłuż boku. Po zamianie B i C ta sama płytka ustawia się inaczej, jeśli boki nie są dokładnie prostopadłe.
+
+<Diagram id="tech-gdt-bazy" />
+
+W tym przykładzie otwór się nie przesunął, a jego współrzędna Y zmieniła się o 0,27 mm. To więcej niż cała tolerancja pozycji ⌀0,2 mm. Dlatego przy pomiarze bazy bierze się w kolejności z ramki. Tę samą zasadę stosuje się przy ustalaniu przedmiotu na maszynie, co pokazuje model w artykule [Bazowanie i mocowanie przedmiotu](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
+
+## Płaskość i równoległość \{#płaskość-i-równoległość}
+
+Obie tolerancje wyznacza para równoległych płaszczyzn. Różni je ustawienie tej pary:
+
+* **Płaskość** nie ma bazy. Płaszczyzny ustawia się tak, żeby były jak najbliżej siebie.
+* **Równoległość** ma bazę. Płaszczyzny są równoległe do bazy A i nie wolno ich pochylić.
+
+Na rysunku niżej zmień pochylenie i falistość. Pochylenie psuje tylko równoległość, a falistość psuje obie.
+
+<Diagram id="tech-gdt-plaskosc" />
+
+Czujnik przesuwany po powierzchni części leżącej na płycie mierzy więc równoległość do płyty. Żeby odczytać płaskość, trzeba najpierw wypoziomować część albo wyrównać punkty w programie CMM.
+
+## Wzór i przykład: pozycja otworu \{#wzór-i-przykład}
+
+Położenie otworu podają wymiary teoretycznie dokładne, zapisane w ramkach. Nie mają one własnej tolerancji. Tolerancja pozycji ⌀0,2 mówi, że oś otworu ma się zmieścić w walcu o średnicy 0,2 mm stojącym dokładnie w tym miejscu.
+
+<Wzor f="T_{poz} = 2 \cdot \sqrt{\Delta x^2 + \Delta y^2}" legend="T_{poz} — odchyłka pozycji, średnica walca [mm]; \Delta x, \Delta y — różnica między współrzędną zmierzoną a teoretyczną [mm]" caption="Odchyłka pozycji" />
+
+Dwójka we wzorze zamienia promień na średnicę, bo ramka podaje średnicę walca.
+
+Przykład (wartości przyjęte do rachunku): otwór ma leżeć w X = 12 i Y = 10 mm. Pomiar dał X = 12,03 i Y = 9,96 mm.
+
+<Wzor f="\Delta x = 12,03 - 12 = 0,03\ \text{mm} \\ \Delta y = 9,96 - 10 = -0,04\ \text{mm} \\ T_{poz} = 2 \cdot \sqrt{0,03^2 + 0,04^2} = 0,10\ \text{mm}" caption="Różnica w X; Różnica w Y; Odchyłka pozycji" kind="obliczenie" />
+
+Odchyłka ⌀0,10 mm mieści się w ⌀0,2 mm, więc otwór jest zgodny. Przeciągnij oś otworu i sprawdź, kiedy wyjdzie poza pole:
+
+<Diagram id="tech-gdt-pozycja" />
+
+**Walec zamiast kwadratu.** Tolerancja ±0,07 mm w X i Y daje pole kwadratowe, którego przekątna ma ok. 0,2 mm. Walec ⌀0,2 opisany na tym kwadracie ma pole większe o 57%. Przyjmuje także otwory przesunięte tylko w jednej osi, np. o 0,09 mm, które kwadrat by odrzucił.
+
+## Wymaganie maksimum materiału \{#maksimum-materiału}
+
+Litera M w kółku za wartością tolerancji łączy położenie otworu z jego średnicą. Maksimum materiału dla otworu to najmniejszy dopuszczalny otwór. Gdy otwór wyszedł większy, śruba ma więcej luzu i oś może leżeć dalej.
+
+Przykład: otwór ⌀6 +0,1/0 z tolerancją pozycji ⌀0,2 Ⓜ, zmierzona średnica 6,06 mm (wartości przyjęte do rachunku).
+
+<Wzor f="6,06 - 6,00 = 0,06\ \text{mm} \\ 0,2 + 0,06 = 0,26\ \text{mm} \\ 6,00 - 0,2 = 5,8\ \text{mm}" caption="O ile otwór jest większy od najmniejszego; Dopuszczalna odchyłka pozycji; Wymiar wirtualny otworu" kind="obliczenie" />
+
+Wymiar wirtualny 5,8 mm to średnica trzpienia, który wejdzie w każdy zgodny otwór. Na nim opiera się sprawdzian. W grafice wyżej włącz Ⓜ i zmień średnicę D.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Promień zamiast średnicy.** Odległość osi od położenia teoretycznego to połowa odchyłki pozycji. Bez mnożenia przez 2 wynik wygląda dwa razy lepiej.
+* **Bazy w złej kolejności.** Układ współrzędnych w programie pomiarowym trzeba zbudować w kolejności z ramki, a nie w kolejności wygodnej do pomiaru.
+* **Płaskość mierzona od stołu.** Bez wypoziomowania wynik zawiera pochylenie części, więc dobra powierzchnia może wyjść jako zła.
+* **Różne sposoby liczenia płaskości.** Program CMM podaje wynik z płaszczyzny średniej albo ze strefy minimalnej. Strefa minimalna jest bliższa definicji z normy.
+* **Premia bez litery M.** Większy otwór powiększa tolerancję pozycji tylko wtedy, gdy w ramce jest Ⓜ.
+* **ISO i ASME.** Rysunki według ASME Y14.5 używają podobnych znaków, ale część reguł jest inna. Norma podana na rysunku decyduje, jak go czytać.
