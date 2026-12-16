@@ -363,7 +363,7 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .pl-pole { display: grid; gap: .3rem; min-width: 0; } .pl-pole label { font-size: var(--fs-small); color: var(--muted); } .pl-pole label b { font-family: var(--font-mono); color: var(--ink); }
 .pl-pole > span { display: flex; align-items: center; height: 44px; padding: 0 .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); }
 .pl-pole > span:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .pl-pole > span.is-zle { border-color: var(--red); }
-.pl-pole input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; outline: 0; color: var(--ink); font: 600 16px/1 var(--font-mono); }
+.pl-pole input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; outline: 0; color: var(--ink); font: 600 var(--fs-text)/1 var(--font-mono); }
 .pl-pole i { flex: none; font: 500 var(--fs-small)/1 var(--font-sans); font-style: normal; color: var(--muted); }
 .pl-chips { display: flex; flex-wrap: wrap; gap: .4rem; } .pl-chips button { min-height: 32px; padding: 0 .7rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 600 var(--fs-small)/1 var(--font-mono); cursor: pointer; }
 .pl-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
@@ -376,7 +376,7 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .pl-dwa .is-ok { border-color: var(--green); } .pl-dwa .is-ok dd { color: var(--green-ink); } .pl-dwa .is-zle { border-color: var(--red); } .pl-dwa .is-zle dd { color: var(--red-ink, var(--red)); }
 .pl-uw { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
 .pl-otw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .9rem; align-items: center; } .pl-otw > div { display: grid; gap: .45rem; }
-.pl-otw .pl-pole { grid-template-columns: 2.2rem minmax(0, 1fr); align-items: center; } .pl-otw .pl-pole label { font-size: 0; } .pl-otw .pl-pole label b { font-size: var(--fs-aux); }
+.pl-otw .pl-pole { grid-template-columns: 2.2rem minmax(0, 1fr); align-items: center; } .pl-otw .pl-pole label { font-size: var(--fs-aux); }
 .pl-otw svg { width: 100%; max-height: 170px; } .pl-os { stroke: var(--muted); stroke-width: .7; stroke-dasharray: 9 3 2 3; fill: none; }
 .pl-pole-t { fill: color-mix(in srgb, var(--green) 16%, transparent); stroke: var(--green); stroke-width: 1.4; } .pl-pole-t.is-zle { fill: color-mix(in srgb, var(--red) 14%, transparent); stroke: var(--red); }
 .pl-wek { stroke: var(--ink-2); stroke-width: 1.2; } .pl-pkt { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }

@@ -9,11 +9,11 @@ import { liczba, obrotyPosuw, pozycja, szukajKodu, type KodMini } from "./rachun
   pozycji otworu. Wartości na start przykładowe. Poniżej 1000 px widać jeden widżet naraz (zakładki, klasa is-off). Rachunki w rachunki.ts.
 */
 const c = (v: number, d = 0) => v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
-function Pole({ sym, opis, jedn, v, set }: { sym: ReactNode; opis: string; jedn: string; v: string; set: (s: string) => void }) {
+function Pole({ sym, opis, ukryj, jedn, v, set }: { sym: ReactNode; opis: string; ukryj?: boolean; jedn: string; v: string; set: (s: string) => void }) {
   const id = useId(), zle = v.trim() !== "" && liczba(v) === null;
   return (
     <div className="pl-pole">
-      <label htmlFor={id}><b>{sym}</b> {opis}</label>
+      <label htmlFor={id}><b>{sym}</b> <span className={ukryj ? "sr-only" : undefined}>{opis}</span></label>
       <span className={zle ? "is-zle" : undefined}><input id={id} type="text" inputMode="decimal" autoComplete="off" value={v} aria-invalid={zle || undefined} onChange={(e) => set(e.target.value)} /><i>{jedn}</i></span>
     </div>
   );
@@ -58,7 +58,7 @@ function Otwor({ on }: { on: boolean }) {
         <svg viewBox="-60 -60 120 120" role="img" aria-label={w ? `Oś otworu ${w.ok === false ? "poza polem" : "w polu"} tolerancji` : "Pole tolerancji pozycji"}>
           <path d="M-56 0H56M0 -56V56" className="pl-os" /><circle r="34" className={`pl-pole-t${w?.ok === false ? " is-zle" : ""}`} /><path d={`M0 0L${zl(px * s)} ${zl(py * s)}`} className="pl-wek" /><circle cx={zl(px * s)} cy={zl(py * s)} r="4.5" className="pl-pkt" />
         </svg>
-        <div><Pole sym="Δx" opis="" jedn="mm" v={x} set={setX} /><Pole sym="Δy" opis="" jedn="mm" v={y} set={setY} /><Pole sym="⌀t" opis="tolerancja" jedn="mm" v={t} set={setT} /></div>
+        <div><Pole sym="Δx" opis="przesunięcie osi w X" ukryj jedn="mm" v={x} set={setX} /><Pole sym="Δy" opis="przesunięcie osi w Y" ukryj jedn="mm" v={y} set={setY} /><Pole sym="⌀t" opis="tolerancja pozycji" ukryj jedn="mm" v={t} set={setT} /></div>
       </div>
       <dl className="pl-wyn pl-dwa" aria-live="polite"><div><dt>Odchyłka pozycji</dt><dd>{w ? <>⌀{c(w.p, 3)}</> : "—"}<small> mm</small></dd></div><div className={w?.ok === true ? "is-ok" : w?.ok === false ? "is-zle" : undefined}><dt>Ocena</dt><dd>{!w || w.ok === null ? "—" : w.ok ? "zgodny" : "niezgodny"}</dd></div></dl>
       <p className="pl-uw">Δx i Δy to różnica między zmierzonym a rysunkowym położeniem osi, bez premii Ⓜ.</p>
