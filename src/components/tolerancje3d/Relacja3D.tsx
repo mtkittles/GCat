@@ -4,7 +4,7 @@
   Układ jak w Tolerancja3D (kształt): zapis na rysunku, model do obracania, suwaki, „Mierz” z wykresem. Dochodzi baza
   i porównanie trzech odchyłek tego samego elementu: kształt ≤ kierunek ≤ położenie. Rachunki: logika-relacje.ts.
 */
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { GdtView } from "@/components/rys/symbols";
 import type { GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
@@ -12,7 +12,7 @@ import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczen
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { zgodna } from "./logika";
 import { GRUPA, ocena, odch, odchylka, srodekPola, type Blad, type ElementR, type RodzajR } from "./logika-relacje";
-import type { EtykietaR, ScenaRel } from "./scena-relacje";
+import { useModel3D, usePrzejazd } from "./hak-sceny";
 
 const mm = (v: number, d = 3) => (Math.round(v) / 1000 || 0).toFixed(d).replace("-", "−").replace(".", ",");
 const um = (v: number) => `${mm(v, Math.round(v) % 10 ? 3 : 2)} mm`;
@@ -75,46 +75,12 @@ function Wykres({ r, b, t, s }: { r: RodzajR; b: Blad; t: number; s: number | nu
 }
 
 export default function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
-  const O = OPIS[r], id = useId(), box = useRef<HTMLDivElement>(null), scena = useRef<ScenaRel | null>(null), et = useRef<HTMLDivElement>(null);
-  const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
+  const O = OPIS[r], id = useId();
   const [b, setB] = useState<Blad>(O.b), [t, setT] = useState(50), [el, setEl] = useState<ElementR>(O.el[0][0]);
-  const [s, setS] = useState<number | null>(null), [mierzy, setMierzy] = useState(false);
-  const opis = useRef("");
-  useEffect(() => { opis.current = `${el === "os" ? "⌀" : ""}${(t / 1000).toFixed(2).replace(".", ",")}`; }, [t, el]);
-
-  useEffect(() => {
-    const w = box.current; if (!w) return;
-    let zywy = true;
-    // etykiety ustawiane wprost w DOM po każdej klatce (bez renderu Reacta przy obracaniu)
-    const ustaw = (l: EtykietaR[]) => {
-      const h = et.current; if (!h) return;
-      while (h.children.length < l.length) h.appendChild(document.createElement("span"));
-      [...h.children].forEach((n, i) => { const e = l[i], x = n as HTMLElement; x.hidden = !e; if (!e) return; x.className = `t3d-e-${e.k}`; x.textContent = e.k === "t" ? opis.current : e.t; const p = Math.max(16, x.offsetWidth / 2 + 4); x.style.left = `${Math.min(w.clientWidth - p, Math.max(p, e.x))}px`; x.style.top = `${Math.min(w.clientHeight - 14, Math.max(14, e.y - (e.k === "t" ? 14 : 0)))}px`; });
-    };
-    const io = new IntersectionObserver(([x]) => {
-      if (!x?.isIntersecting) return;
-      io.disconnect(); setStan("laduje");
-      import("./scena-relacje").then(({ utworz }) => {
-        if (!zywy) return;
-        const n = utworz(w, r, () => { if (scena.current) ustaw(scena.current.etykiety()); });
-        if (!n) { setStan("brak"); return; }
-        scena.current = n; setStan("gotowa");
-      }).catch(() => zywy && setStan("brak"));
-    }, { rootMargin: "200px" });
-    io.observe(w);
-    const mo = new MutationObserver(() => scena.current?.motyw());
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => { zywy = false; io.disconnect(); mo.disconnect(); scena.current?.zwolnij(); scena.current = null; };
-  }, [r]);
-  useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ b, t, el, s }); }, [stan, b, t, el, s]);
-  useEffect(() => {
-    if (!mierzy) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const k = requestAnimationFrame(() => { setS(null); setMierzy(false); }); return () => cancelAnimationFrame(k); }
-    let t0 = 0, raf = 0;
-    const k = (x: number) => { t0 ||= x; const u = Math.min(1, (x - t0) / 5000); setS(u); if (u < 1) raf = requestAnimationFrame(k); else { setS(null); setMierzy(false); } };
-    raf = requestAnimationFrame(k);
-    return () => cancelAnimationFrame(raf);
-  }, [mierzy]);
+  const laduj = useCallback((w: HTMLElement, po: () => void) => import("./scena-relacje").then(({ utworz }) => utworz(w, r, po)), [r]);
+  const { box, et, scena, stan } = useModel3D(laduj, `${el === "os" ? "⌀" : ""}${(t / 1000).toFixed(2).replace(".", ",")}`);
+  const { s, mierzy, przelacz } = usePrzejazd(5000);
+  useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ b, t, el, s }); }, [stan, scena, b, t, el, s]);
 
   const w = ocena(b), d = odchylka(r, b), ok = zgodna(Math.round(d), t), pol = GRUPA[r] === "polozenie", zm = (k: keyof Blad) => (v: number) => setB({ ...b, [k]: v });
   const suwak = (k: keyof Blad, n: string, min: number, max: number) => <Suwak id={`${id}${k}`} sym={n} min={min} max={max} step={5} v={b[k]} set={zm(k)} txt={um(b[k])} />;
@@ -135,7 +101,7 @@ export default function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
       </div>
       <Wykres r={r} b={b} t={t} s={s} />
       <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={() => { setMierzy(!mierzy); if (mierzy) setS(null); }}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
+        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
         <button type="button" className="pill-f" onClick={() => { setB(O.b); setT(50); scena.current?.reset(); }}>Od nowa</button>
       </div>
       <p className="b3d-opis" aria-live="polite">{ok ? <b>Zgodna.</b> : <b className="t-bad">Niezgodna.</b>} {O.n} {el === "os" ? "⌀" : ""}{um(d)} przy tolerancji {el === "os" ? "⌀" : ""}{um(t)}. {O.pole(um(t), el)}</p>

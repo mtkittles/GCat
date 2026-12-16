@@ -1,0 +1,114 @@
+---
+title: Profil linii i profil powierzchni
+slug: profil
+dzial: tolerancje-geometryczne
+typ: temat
+order: 60
+short: >-
+  Jak tolerować krzywiznę z modelu CAD, co zmienia baza i dlaczego dwa programy
+  CMM podają różny wynik dla tej samej części.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 3
+normy:
+  - ISO 1101
+  - ISO 1660
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: plakat-iso1101
+    where: >-
+      profil linii — dwie linie obejmujące okręgi o średnicy t w każdym
+      przekroju; profil powierzchni — dwie powierzchnie obejmujące kule
+  - id: iso1660
+    where: norma o tolerowaniu profilu, uzupełnienie ISO 1101
+  - id: hexagon-profil
+    where: >-
+      wynik jako dwa razy największe odchylenie; pole symetryczne; UZ; ocena z
+      bazami i bez baz; rzadkie punkty zaniżają wynik
+  - id: zeiss-profil-wynik
+    where: wynik podwojony i min/max w raportach różnych programów
+  - id: humienny-zdrojewski-2023
+    where: >-
+      UZ — znak minus w głąb materiału, plus na zewnątrz; odpowiednik w ASME;
+      różnica na ostrych krawędziach
+    loc: s. 797–798
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Płaskość ma płaszczyznę, okrągłość okrąg, a łopatka albo krzywka ma zarys z modelu CAD. Do takich kształtów służy tolerancja profilu. Może zastąpić kilka innych tolerancji naraz, bo obejmuje wymiar, kształt, kierunek i położenie.
+
+## Teoria \{#teoria}
+
+**Zarys nominalny** jest dokładny. Podają go wymiary w ramkach albo model CAD, na który powołuje się rysunek.
+
+**Pole tolerancji** powstaje z przejazdu kuli. Wyobraź sobie kulę o średnicy równej tolerancji, której środek jedzie po zarysie nominalnym. Pole to przestrzeń, przez którą przeszła. Sięga więc po połowie tolerancji na zewnątrz i w głąb materiału.
+
+**Dwie odmiany:**
+
+* **Profil linii:** okrąg toczy się w jednym przekroju i każdy przekrój ocenia się osobno.
+* **Profil powierzchni:** kula toczy się po całej powierzchni i ocenia się ją w całości.
+
+## Profil linii \{#profil-linii}
+
+Przełącz bazy i zmieniaj przesunięcie. Z bazami pole stoi na zarysie z modelu. Bez bazy idzie za częścią, więc przesunięcie i obrót nie psują wyniku, a naddatek i falistość tak.
+
+<Diagram id="tech-tol-profil-linii" />
+
+## Profil powierzchni \{#profil-powierzchni}
+
+Zwiększ skręcenie bez bazy. Profil linii go nie zauważa, bo każdy przekrój dopasowuje sobie pole osobno. Profil powierzchni widzi je od razu, bo całe pole jest jedną sztywną bryłą.
+
+<Diagram id="tech-tol-profil-powierzchni" />
+
+## Skąd dwa różne wyniki \{#dwa-wyniki}
+
+Pod modelem stoją dwie liczby. To one są zwykle powodem sporu o raport z CMM:
+
+* **Rozstęp odchyleń** to odległość od najniższego do najwyższego punktu. Mówi o samym kształcie.
+* **Profil** to największe odchylenie od zarysu pomnożone przez 2. Mówi, jak szerokie pole symetryczne objęłoby część.
+
+Ustaw sam naddatek. Rozstęp wynosi zero, bo kształt jest idealny. Profil rośnie, bo cała powierzchnia leży za wysoko. Do porównania z ramką służy druga liczba.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+<Wzor f="P = 2 \cdot |d|_{max}" legend="P — odchyłka profilu [mm]; |d|_{max} — największe odchylenie od zarysu, mierzone prostopadle do niego [mm]" caption="Odchyłka profilu przy polu symetrycznym" />
+
+Przykład (wartości przyjęte do rachunku): odchylenia zmierzonych punktów wynoszą od −0,01 do +0,03 mm, tolerancja profilu 0,05 mm.
+
+<Wzor f="0,03 - (-0,01) = 0,04\ \text{mm} \\ P = 2 \cdot 0,03 = 0,06\ \text{mm}" caption="Rozstęp odchyleń; Odchyłka profilu" kind="obliczenie" />
+
+Rozstęp 0,04 mm wygląda na zgodny, ale profil 0,06 mm przekracza tolerancję. Punkt leżący 0,03 mm nad zarysem jest poza polem, które sięga tylko 0,025 mm.
+
+## Pole przesunięte: UZ \{#uz}
+
+Pole nie musi leżeć po równo. W ramce ISO stoi wtedy UZ z liczbą, która przesuwa środek pola. Plus oznacza kierunek na zewnątrz materiału, a minus w głąb.
+
+Przykład: zapis 0,2 UZ−0,05 daje pole o szerokości 0,2 mm ze środkiem 0,05 mm w głąb materiału. Powierzchnia może leżeć od 0,05 mm nad zarysem do 0,15 mm pod nim.
+
+## Pomiar \{#pomiar}
+
+* **CMM z modelem CAD.** Program liczy odchylenie prostopadle do powierzchni. Bazy mierzy się i ustawia przed zarysem.
+* **Skaner optyczny.** Daje gęstą mapę odchyleń w kolorach i od razu pokazuje skręcenie.
+* **Profilometr albo projektor.** Wystarcza do profilu linii w wybranym przekroju.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Dopasowanie bez pytania.** Funkcja najlepszego dopasowania przesuwa pole. Na rysunku z bazami ukrywa błąd położenia.
+* **Za mało punktów.** Rzadkie punkty omijają szczyty i zaniżają wynik. Najwięcej punktów daje się tam, gdzie krzywizna jest największa.
+* **Promień końcówki.** Na krzywiźnie kula dotyka z boku. Program musi korygować promień wzdłuż normalnej z modelu, a nie wzdłuż osi maszyny.
+* **Wersja modelu.** Profil liczony do starej rewizji CAD daje raport, który wygląda dobrze, ale dotyczy innego kształtu.
+* **Sam wynik bez znaku.** Liczba 0,06 nie mówi, czy materiału jest za dużo, czy za mało. Do korekty programu obróbki potrzebna jest mapa odchyleń.
+
+<Note kind="info">
+  **ISO i ASME.** Pole symetryczne znaczy w obu normach prawie to samo. Na ostrych krawędziach pole ISO się zaokrągla, a w ASME zostaje ostre. Pole przesunięte ASME zapisuje literą U w kółku, a liczba po niej mówi, ile materiału wolno dodać. To inna liczba niż po UZ, więc nie wolno jej przepisywać wprost.
+</Note>
