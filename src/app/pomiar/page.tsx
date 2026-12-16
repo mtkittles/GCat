@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { IcoCaliper, IcoCube, IcoGdt, IcoPath, IcoRoute } from "@/components/obszary/icons";
-import { CaliperPreview, CmmPreview, FaiPreview, FitPreview, GdtPreview, RoughPreview } from "@/components/obszary/previews-pomiar";
+import { IcoCaliper, IcoCube, IcoGdt, IcoPath, IcoRoute, IcoRzuty } from "@/components/obszary/icons";
+import { CaliperPreview, CmmPreview, FaiPreview, FitPreview, GdtPreview, RoughPreview, RzutPreview } from "@/components/obszary/previews-pomiar";
 import { PositionZone } from "@/components/technologia/interaktywne-pomiar";
 import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
 import PageHead from "@/components/ui/PageHead";
@@ -11,18 +11,20 @@ import { artHref, artsObszaru, artsOf, artykulow, publicArts } from "@/lib/techn
 
 export const metadata: Metadata = meta({
   tytul: "Pomiar i jakość w obróbce CNC — GCat",
-  opis: "Tolerancje geometryczne, bazy i ocena zgodności części po obróbce: artykuły po polsku ze źródłami i grafikami, które można przeciągać.",
+  opis: "Czytanie rysunku, tolerancje geometryczne i ocena zgodności części po obróbce: artykuły po polsku ze źródłami i grafikami, które można przeciągać.",
   sciezka: "/pomiar",
 });
 
-/* /pomiar — trzeci obszar GCat (2026-12-16): pierwszy dział gotowy, pozostałe tematy planu jako karty „w przygotowaniu” (POMIAR_PLAN w lib/obszary.ts). */
+/* /pomiar — trzeci obszar GCat (2026-12-16): działy Czytanie rysunku i Tolerancje geometryczne, pozostałe tematy planu jako karty „w przygotowaniu” (POMIAR_PLAN w lib/obszary.ts). */
 const PLAN = "w przygotowaniu";
 export default function PomiarPage() {
   const arts = artsObszaru("pomiar");
-  const gdt = artsOf("tolerancje-geometryczne", publicArts);
+  const gdt = artsOf("tolerancje-geometryczne", publicArts), rys = artsOf("czytanie-rysunku", publicArts);
   const karty: BentoItem[] = [
     { key: "gdt", big: true, href: "/pomiar/tolerancje-geometryczne", title: "Tolerancje geometryczne", icon: <IcoGdt />, pv: <GdtPreview />,
-      short: "Ramka tolerancji, bazy i ich kolejność, płaskość, pozycja otworu i maksimum materiału.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
+      short: "Ramka tolerancji, bazy, prostoliniowość, płaskość, okrągłość, walcowość i pozycja otworu.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
+    { key: "rysunek", href: "/pomiar/czytanie-rysunku", title: "Czytanie rysunku", icon: <IcoRzuty />, pv: <RzutPreview />,
+      short: "Układ rzutów w metodzie pierwszego i trzeciego kąta.", foot: artykulow(rys.length) },
     { key: "iso286", href: "/technologia/proces-technologiczny/tolerancje-iso-286", title: "Tolerancje i pasowania", icon: <IcoCube />, pv: <FitPreview />,
       short: "Klasy IT, odchyłki i pasowania ISO 286. Artykuł z działu Technologia.", foot: "czytaj" },
     { key: "przyrzady", soon: true, title: "Przyrządy pomiarowe", icon: <IcoCaliper />, pv: <CaliperPreview />, short: "Suwmiarka, mikrometr, czujnik i średnicówka: odczyt i błędy pomiaru.", foot: PLAN },
@@ -33,7 +35,7 @@ export default function PomiarPage() {
   return (
     <div className="grid gap-6 tech">
       <PageHead title="Pomiar i jakość" count={artykulow(arts.length)}
-        lead="Czy część wyszła tak, jak chciał rysunek. Dział zaczyna się od tolerancji geometrycznych, kolejne tematy są w przygotowaniu." />
+        lead="Czy część wyszła tak, jak chciał rysunek. Zacznij od układu rzutów i tolerancji geometrycznych, kolejne tematy są w przygotowaniu." />
       <section aria-labelledby="pom-dzialy" className="grid gap-3">
         <h2 id="pom-dzialy" className="sr-only">Tematy</h2>
         <BentoCards items={karty} className="pom-karty" />

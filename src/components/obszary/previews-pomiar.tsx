@@ -81,3 +81,17 @@ export function FaiPreview() {
     </svg>
   );
 }
+
+/** Czytanie rysunku: rzut z góry i rzut od prawej przechodzą z układu pierwszego kąta do trzeciego i z powrotem. */
+export function RzutPreview() {
+  return (
+    <svg viewBox="0 0 280 96" className="pq-svg" aria-hidden>
+      <path d="M112 34h14v13h24v7h-38z" className="pv-part" />
+      <g className="pq-rz-g"><path d="M112 62h38v7h-10v6h10v7h-38zM126 62v20" className="pq-walek" /></g>
+      <g className="pq-rz-p"><path d="M80 47v-7h7v-6h13v20H80zM80 47h20" className="pq-walek" /></g>
+      <path d="M206 48h62" className="pv-axis" />
+      <g className="pq-rz-k"><path d="M214 43l18-7v24l-18-7z" className="pq-pole" /></g>
+      <g className="pq-rz-o"><circle cx="252" cy="48" r="12" className="pq-pole" /><circle cx="252" cy="48" r="5" className="pq-pole" /></g>
+    </svg>
+  );
+}

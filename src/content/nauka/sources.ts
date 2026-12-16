@@ -1947,6 +1947,72 @@ export const sources: Record<string, Source> = {
     url: "https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dla otworu maksimum materiału to najmniejszy otwór; większy otwór daje zapas położenia.",
   },
+  "gdtbasics-rzuty": {
+    id: "gdtbasics-rzuty", short: "GD&T Basics — rzutowanie w pierwszym kącie", author: "GD&T Basics",
+    title: "How does 1st angle projection work?",
+    url: "https://www.gdandtbasics.com/how-does-1st-angle-projection-work/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): trzeci kąt (USA, Kanada) — część w misce, zsunięta w lewo po ściance pokazuje widok z lewej; pierwszy kąt — miska odwrócona, część na wierzchu; metodę rozpoznaje się po symbolu stożka w tabliczce, miska i kopuła to pomoc wyobraźni, a nie reguła. Grafika własna, rzuty liczone w lib/rzuty.ts.",
+  },
+  "agh-rzutowanie": {
+    id: "agh-rzutowanie", short: "AGH — rzutowanie prostokątne", author: "Akademia Górniczo-Hutnicza (slajdy wykładu)",
+    title: "Rysunek techniczny — rzutowanie prostokątne według PN-ISO 5456-2",
+    url: "https://home.agh.edu.pl/~olesiak/rysunek/02_rzutowanie.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): metoda pierwszego kąta (europejska, E) — przedmiot między obserwatorem a rzutnią; rzut z góry pod rzutem głównym, z dołu nad, od lewej po prawej, od prawej po lewej, z tyłu dalej z prawej; dla większości obiektów optymalne trzy rzuty.",
+  },
+  "agh-krawedzie": {
+    id: "agh-krawedzie", short: "AGH — ćwiczenia z rzutowania", author: "Akademia Górniczo-Hutnicza, Wydział Energetyki i Paliw",
+    title: "Grafika inżynierska wspomagana komputerowo — zestaw 7",
+    url: "https://home.agh.edu.pl/~tadziok/wp-content/uploads/2023/10/Grafika_TCh_zestaw_7.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): krawędzie niewidoczne przedstawia się linią kreskową; trzy rzutnie wzajemnie prostopadłe.",
+  },
+  "upsl-rzutowanie": {
+    id: "upsl-rzutowanie", short: "Akademia Pomorska — rzutowanie według PN-EN ISO 5456-2", author: "Akademia Pomorska w Słupsku, Instytut Fizyki",
+    title: "Grafika inżynierska — rzutowanie prostokątne wg PN-EN ISO 5456-2",
+    url: "https://sitech.upsl.edu.pl/content/download/7811/file/Rzutowanie Prostokątne.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dwie metody — europejska (pierwszego kąta) i amerykańska (trzeciego kąta); w metodzie amerykańskiej rzutnia leży między obserwatorem a przedmiotem, co przestawia niektóre rzuty.",
+  },
+  "zeiss-normy-gdt": {
+    id: "zeiss-normy-gdt", short: "ZEISS — porównanie ASME Y14.5 i ISO", author: "ZEISS Quality Forum",
+    title: "Zestawienie różnic ASME Y14.5 i ISO (tabela)",
+    url: "https://qualityforum.zeiss.com/migration/images/164_7dbf6b039a080958cc59411c619ac190.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): rzutowanie — ASME trzeci kąt, ISO pierwszy; ASME: wymiar ogranicza kształt (Rule #1), ISO: kształt niezależny od wymiaru; okrągłość: ASME circularity, ISO roundness.",
+  },
+  "zeiss-pola": {
+    id: "zeiss-pola", short: "ZEISS — pola tolerancji kształtu i położenia", author: "ZEISS",
+    title: "Form and location tolerances (plakat ISO GPS)",
+    url: "https://qualityforum.zeiss.com/migration/images/164_b7bebd63b9157b13a3346b47708107dd.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): okrągłość — dwa współśrodkowe okręgi odległe o t w płaszczyźnie prostopadłej do osi; prostoliniowość — walec o średnicy t (oś) albo dwie proste równoległe (tworząca); płaskość — dwie płaszczyzny równoległe; walcowość — dwa walce współosiowe odległe o t; ocena Gaussa albo Czebyszewa (strefa minimalna). Grafika własna.",
+  },
+  "keyence-iso-asme": {
+    id: "keyence-iso-asme", short: "Keyence — zasada niezależności i zasada powłoki", author: "Keyence",
+    title: "International Industrial Standards and GD&T",
+    url: "https://www.keyence.com/ss/products/measure-sys/gd-and-t/basic/international.jsp", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): ISO 8015 — każda tolerancja wymiaru i geometryczna spełniana osobno; tolerancja wymiaru ogranicza tylko wymiary lokalne; ASME Y14.5 — tolerancja wymiaru ogranicza też kształt elementu mającego wymiar.",
+  },
+  "hexagon-prostoliniowosc": {
+    id: "hexagon-prostoliniowosc", short: "Hexagon PC-DMIS — prostoliniowość", author: "Hexagon",
+    title: "PC-DMIS Help Center — Straightness", edition: "2022.2",
+    url: "https://docs.hexagonmi.com/pcdmis/2022.2/en/helpcenter/mergedProjects/core/geometric_tolerances/Straightness.htm", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): oś — znak średnicy przed wartością, wynik to średnica najmniejszego walca z linią środkową; powierzchnia — bez znaku średnicy, wynik to najmniejsza odległość dwóch równoległych prostych, dla powierzchni liczy się najgorsza linia.",
+  },
+  "mms-trojkatnosc": {
+    id: "mms-trojkatnosc", short: "Modern Machine Shop — pomiar części o trzech łukach", author: "Modern Machine Shop",
+    title: "Approximating Geometry Measurement",
+    url: "https://mmsonline.com/columns/approximating-geometry-measurement", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): trzy łuki powstają w uchwycie trzyszczękowym i przy szlifowaniu bezkłowym; pomiar dwupunktowy daje stałą średnicę; pryzma 60° pokazuje błąd trzech łuków pomnożony przez trzy; metody warsztatowe są przybliżone.",
+  },
+  "mms-walcowosc": {
+    id: "mms-walcowosc", short: "Modern Machine Shop — walcowość", author: "Modern Machine Shop",
+    title: "Size May Matter, But Form Counts Too",
+    url: "https://mmsonline.com/columns/size-may-matter-but-form-counts-too", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): walcowość łączy okrągłość, prostoliniowość i zbieżność; sama okrągłość nie wystarcza; przyrząd do pomiaru kształtu zbiera znacznie więcej punktów niż CMM.",
+  },
+  "efunda-okraglosc": {
+    id: "efunda-okraglosc", short: "eFunda — okrągłość i walcowość", author: "eFunda",
+    title: "GD&T — Cylindrical Specs",
+    url: "https://www.efunda.com/designstandards/gdt/cylindricalspecs.cfm", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): okrągłość dotyczy każdego przekroju osobno, walcowość całej powierzchni; tolerancja jest promieniowa, mikrometr jej nie sprawdza; właściwy pomiar na przyrządzie z wrzecionem i końcówką; obrót w kłach to już bicie.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

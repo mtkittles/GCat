@@ -334,6 +334,12 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 @keyframes pq-ruch { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
 [data-live] .pq-szczeka { animation: pq-szczeka 5s cubic-bezier(.3, .8, .3, 1) infinite; }
 @keyframes pq-szczeka { 0% { transform: translateX(70px); } 45%, 80% { transform: none; } 100% { transform: translateX(70px); } }
+[data-live] :is(.pq-rz-g, .pq-rz-p, .pq-rz-k, .pq-rz-o) { animation: 7s cubic-bezier(.4, 0, .2, 1) infinite; }
+[data-live] .pq-rz-g { animation-name: pq-rz-g; } [data-live] .pq-rz-p { animation-name: pq-rz-p; } [data-live] .pq-rz-k { animation-name: pq-rz-k; } [data-live] .pq-rz-o { animation-name: pq-rz-o; }
+@keyframes pq-rz-g { 0%, 38%, 100% { transform: none; } 50%, 88% { transform: translateY(-56px); } }
+@keyframes pq-rz-p { 0%, 38%, 100% { transform: none; } 50%, 88% { transform: translateX(82px); } }
+@keyframes pq-rz-k { 0%, 38%, 100% { transform: none; } 50%, 88% { transform: translateX(30px); } }
+@keyframes pq-rz-o { 0%, 38%, 100% { transform: none; } 50%, 88% { transform: translateX(-28px); } }
 [data-live] .pq-sonda { animation: pq-sonda 8s ease-in-out infinite; }
 @keyframes pq-sonda {
   0%, 100% { transform: translate(0, -16px); } 6%, 12% { transform: none; } 18% { transform: translate(0, -16px); } 25% { transform: translate(50px, -16px); } 31%, 37% { transform: translate(50px, 0); }

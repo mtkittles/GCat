@@ -160,3 +160,7 @@
   nazwa: pomiar
   haslo: ''
   opis: Pomiary części, odczyt wymagań z rysunku i ocena zgodności.
+- slug: rysunek
+  nazwa: rysunek
+  haslo: ''
+  opis: Czytanie rysunku technicznego — rzuty, symbole i wymagania zapisane na rysunku.
