@@ -1,0 +1,100 @@
+---
+title: "Rzutowanie: pierwszy i trzeci kąt"
+slug: rzutowanie-pierwszy-i-trzeci-kat
+dzial: czytanie-rysunku
+typ: temat
+order: 10
+short: >-
+  Gdzie na rysunku leży rzut z góry i rzut od prawej, jak rozpoznać metodę po
+  symbolu w tabliczce i jak nie wykonać lustrzanego odbicia części.
+obrobka:
+  - frezowanie
+  - toczenie
+poziom: 1
+normy:
+  - ISO 5456-2
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: agh-rzutowanie
+    where: >-
+      metoda pierwszego kąta — przedmiot między obserwatorem a rzutnią; rzut z
+      góry pod rzutem głównym, rzut od lewej po prawej; zwykle trzy rzuty
+  - id: agh-krawedzie
+    where: krawędzie niewidoczne rysuje się linią kreskową
+  - id: upsl-rzutowanie
+    where: >-
+      nazwy obu metod według PN-EN ISO 5456-2; w metodzie trzeciego kąta rzutnia
+      leży między obserwatorem a przedmiotem
+  - id: gdtbasics-rzuty
+    where: >-
+      miska i kopuła jako sposób wyobrażenia metody; symbol stożka w tabliczce
+      rozstrzyga, USA i Kanada używają trzeciego kąta
+  - id: zeiss-normy-gdt
+    where: rzutowanie w normach — ASME trzeci kąt, ISO pierwszy kąt
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - rysunek
+---
+Rysunek pokazuje część z kilku stron. Każdy widok to osobny rzut, a miejsce rzutu na arkuszu mówi, z której strony patrzysz. Są dwa układy i rzuty leżą w nich po przeciwnych stronach. Pomyłka daje część w lustrzanym odbiciu.
+
+## Teoria \{#teoria}
+
+**Rzut główny** stoi w środku i wybiera się go tak, żeby pokazywał najwięcej. Pozostałe rzuty są z nim w jednej linii: szerokość przechodzi w pionie, wysokość w poziomie. Dzięki temu każdą krawędź da się odszukać na drugim rzucie.
+
+**Pierwszy kąt** (metoda europejska). Część leży między tobą a płaszczyzną rysunku. Rzut trafia więc na stronę przeciwną: rzut z góry pod rzut główny, a rzut od prawej na lewo.
+
+**Trzeci kąt** (metoda amerykańska). Płaszczyzna rysunku jest między tobą a częścią, jak szyba. Rzut zostaje po stronie, z której patrzysz: rzut z góry nad rzutem głównym, a rzut od prawej po prawej.
+
+## Miska i kopuła \{#miska-i-kopuła}
+
+Układ rzutów łatwo odtworzyć w głowie. Połóż część na dnie miski i patrz z góry. Zsunięta w prawo wjeżdża na ściankę i pokazuje swoją prawą stronę. To trzeci kąt. Odwróć miskę dnem do góry i połóż część na wierzchu. Zsunięta w prawo pokazuje teraz lewą stronę. To pierwszy kąt.
+
+Przeciągnij klocek albo użyj przycisków. Odkryty rzut zostaje na arkuszu, a zmiana metody przestawia wszystkie rzuty.
+
+<Diagram id="tech-rzut-miska" />
+
+## Symbol w tabliczce \{#symbol-w-tabliczce}
+
+Metodę podaje symbol w tabliczce rysunku. To ten sam ścięty stożek w dwóch rzutach: z boku i od strony mniejszego czoła.
+
+* **Pierwszy kąt:** koła leżą przy dużym końcu stożka.
+* **Trzeci kąt:** koła leżą przy małym końcu stożka.
+
+Symbol sam jest rysunkiem w swojej metodzie. W trzecim kącie widok małego czoła rysuje się obok małego czoła, a w pierwszym po przeciwnej stronie.
+
+<Diagram id="tech-rzut-metody" />
+
+## Krawędzie widoczne i niewidoczne \{#krawędzie}
+
+Krawędź widoczną z danej strony rysuje się linią ciągłą grubą. Krawędź zasłoniętą przez materiał rysuje się linią kreskową. To najlepszy sprawdzian metody, gdy w tabliczce nie ma symbolu. Wybranie z prawej strony części jest na rzucie od prawej linią ciągłą, a na rzucie od lewej kreskową. Dalej wystarczy zobaczyć, po której stronie rzutu głównego leży rzut z linią ciągłą.
+
+<Diagram id="tech-rzut-zagadka" />
+
+## Przykład \{#przykład}
+
+Na rysunku obok rzutu głównego, po jego prawej stronie, leży rzut z linią ciągłą wokół rowka. Na rzucie głównym rowek jest z lewej strony części i ma linię kreskową.
+
+1. Rowek jest z lewej, a na rzucie bocznym widać go linią ciągłą. To rzut od lewej.
+2. Rzut od lewej leży po prawej stronie rzutu głównego, czyli po stronie przeciwnej.
+3. Rysunek wykonano metodą pierwszego kąta.
+
+Gdyby operator założył trzeci kąt, zrobiłby rowek z prawej strony. Wszystkie wymiary by się zgadzały, a część byłaby brakiem.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Najpierw tabliczka, potem rzuty.** Symbol sprawdza się przed czytaniem wymiarów, także na rysunku od stałego klienta.
+* **Rysunki z USA i Kanady.** Zwykle są w trzecim kącie. Rysunki według ISO zwykle są w pierwszym. Nie zastępuje to sprawdzenia symbolu, bo firmy robią wyjątki.
+* **Części prawie symetryczne.** Przy jednym otworze po jednej stronie pomyłkę widać dopiero w montażu. Porównaj rzuty z modelem 3D, jeśli go masz.
+* **Ustawienie w CMM.** Układ współrzędnych w programie pomiarowym buduje się z tych samych rzutów. Zła metoda zamienia znak jednej osi.
+
+<Note kind="info">
+  Nazwy „europejska” i „amerykańska” opisują zwyczaj, a nie kraj rysunku. O metodzie decyduje symbol. Kolejny krok to [ramka tolerancji](/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy).
+</Note>

@@ -1,0 +1,134 @@
+---
+title: Tolerancje kształtu
+slug: tolerancje-ksztaltu
+dzial: tolerancje-geometryczne
+typ: temat
+order: 20
+short: >-
+  Prostoliniowość, płaskość, okrągłość i walcowość: jak wygląda pole tolerancji,
+  co oznacza wynik i dlaczego mikrometr nie zmierzy okrągłości.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 1101
+  - ISO 8015
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: zeiss-pola
+    where: >-
+      pola tolerancji: dwie proste albo walec ⌀ (prostoliniowość), dwie
+      płaszczyzny (płaskość), dwa okręgi (okrągłość), dwa walce (walcowość);
+      ocena Gaussa albo strefa minimalna
+  - id: humienny-metrologia
+    where: znak ⌀ przed wartością — pole walcowe
+    loc: s. 25–26
+  - id: prz-iso1101
+    where: grupa tolerancji kształtu — cztery tolerancje bez bazy
+  - id: hexagon-prostoliniowosc
+    where: >-
+      prostoliniowość osi — średnica najmniejszego walca z linią środkową;
+      prostoliniowość tworzącej — odległość dwóch prostych, liczy się najgorsza
+      linia
+  - id: faro-plaskosc
+    where: >-
+      płaszczyzny pola płaskości nie są ustawione względem niczego; płaszczyzna
+      średnia albo strefa minimalna w CMM
+  - id: efunda-okraglosc
+    where: >-
+      okrągłość dotyczy każdego przekroju osobno; tolerancja promieniowa, której
+      mikrometr nie sprawdza; obrót w kłach to bicie
+  - id: mms-trojkatnosc
+    where: >-
+      trzy łuki z uchwytu trzyszczękowego i szlifowania bezkłowego; stała
+      średnica w pomiarze dwupunktowym; pryzma 60° i mnożnik 3
+  - id: mms-walcowosc
+    where: walcowość łączy okrągłość, prostoliniowość i zbieżność
+  - id: keyence-iso-asme
+    where: >-
+      ISO 8015 — zasada niezależności; ASME Y14.5 — zasada powłoki, wymiar
+      ogranicza też kształt
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Tolerancja kształtu ogranicza odstępstwo elementu od ideału: prostej, płaszczyzny, okręgu albo walca. Nie ma bazy, bo element porównuje się tylko z nim samym. Dlatego ramka ma dwa pola: znak i wartość.
+
+## Teoria \{#teoria}
+
+**Odchyłka kształtu** to szerokość najmniejszego pola, w którym mieści się cały element. Pole wolno dowolnie przesunąć i obrócić, aż będzie najwęższe. Część jest zgodna, gdy odchyłka nie przekracza wartości z ramki.
+
+Na modelach niżej błąd i pole są powiększone tak samo, a miejsca poza polem robią się czerwone. Przycisk „Mierz” prowadzi kulkę po elemencie i rysuje wykres odchylenia.
+
+## Prostoliniowość \{#prostoliniowość}
+
+Dotyczy linii, a nie całej powierzchni. Miejsce, które wskazuje strzałka ramki, zmienia znaczenie:
+
+* **Strzałka na zarysie:** chodzi o tworzącą. Pole to pas między dwiema równoległymi prostymi. Każdą linię ocenia się osobno, a liczy się najgorsza.
+* **Strzałka na przedłużeniu wymiaru średnicy:** chodzi o oś. Przed wartością stoi znak ⌀, a pole jest walcem.
+
+<Diagram id="tech-tol-prostoliniowosc" />
+
+**Pomiar.** Tworzącą sprawdza się czujnikiem przesuwanym wzdłuż wałka, po wyrównaniu obu końców. Oś wylicza się ze środków kolejnych przekrojów zmierzonych na CMM.
+
+## Płaskość \{#płaskość}
+
+Pole to przestrzeń między dwiema równoległymi płaszczyznami. Na modelu zmień pochylenie: pole obraca się razem z powierzchnią, a odchyłka się nie zmienia.
+
+<Diagram id="tech-tol-plaskosc" />
+
+**Pomiar.** Na płycie trzeba najpierw wypoziomować mierzoną powierzchnię, inaczej wynik zawiera jej pochylenie. Na CMM punkty zbiera się z całej powierzchni, także z naroży. Kilka punktów na środku nie pokaże skręcenia.
+
+## Okrągłość \{#okrągłość}
+
+Dotyczy jednego przekroju prostopadłego do osi. Pole to pierścień między dwoma współśrodkowymi okręgami, a tolerancja jest różnicą ich promieni. Przesuń przekrój: średnica wałka się zmienia, a okrągłość zostaje taka sama.
+
+<Diagram id="tech-tol-okraglosc" />
+
+**Pułapka mikrometru.** Wałek zaciśnięty w uchwycie trzyszczękowym albo szlifowany bezkłowo może dostać zarys o trzech łukach. Naprzeciw każdego wypukłego miejsca leży wtedy płaskie. Mikrometr pokazuje tę samą średnicę w każdym położeniu, choć wałek nie jest okrągły.
+
+<Diagram id="tech-tol-trojkat" />
+
+W pryzmie 60° błąd trzech łuków widać trzykrotnie powiększony. Wystarczy przełączyć zarys na owal i ta sama pryzma nie pokazuje nic, za to mikrometr pokazuje błąd podwójnie. Metoda warsztatowa działa więc tylko wtedy, gdy znasz zarys. Pewny wynik daje przyrząd do pomiaru okrągłości ze stołem obrotowym.
+
+## Walcowość \{#walcowość}
+
+Obejmuje całą powierzchnię walca, od końca do końca. Pole to przestrzeń między dwoma współosiowymi walcami. Walcowość łączy okrągłość, prostoliniowość i zbieżność, dlatego wykryje stożek i baryłkę, których sama okrągłość nie pokaże.
+
+<Diagram id="tech-tol-walcowosc" />
+
+**Pomiar.** Potrzeba wielu przekrojów na całej długości. Im mniej punktów, tym łatwiej przeoczyć błąd i dostać wynik lepszy od prawdziwego.
+
+## Wzór i przykład: okrągłość w pryzmie 60° \{#wzór-i-przykład}
+
+Dla zarysu o trzech łukach w pryzmie o kącie 60° odchyłkę liczy się z różnicy wskazań czujnika przy pełnym obrocie:
+
+<Wzor f="\Delta r = \frac{W_{max} - W_{min}}{3}" legend="\Delta r — odchyłka okrągłości [mm]; W_{max}, W_{min} — największe i najmniejsze wskazanie czujnika [mm]" caption="Okrągłość z pryzmy 60°, zarys o trzech łukach" />
+
+Przykład (wartości przyjęte do rachunku): wskazania od −0,04 do 0,05 mm, tolerancja okrągłości 0,02 mm.
+
+<Wzor f="0,05 - (-0,04) = 0,09\ \text{mm} \\ \Delta r = \frac{0,09}{3} = 0,03\ \text{mm}" caption="Różnica wskazań; Odchyłka okrągłości" kind="obliczenie" />
+
+Odchyłka 0,03 mm jest większa od 0,02 mm, więc wałek jest niezgodny. Mikrometr pokazałby na nim stałą średnicę.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Okrągłość to promień, nie średnica.** Różnica średnic owalu 0,04 mm oznacza odchyłkę okrągłości 0,02 mm.
+* **Obrót w kłach to nie okrągłość.** Czujnik pokazuje wtedy bicie względem osi kłów, razem z błędem nakiełków.
+* **Za mało punktów.** Trzy punkty zawsze leżą na okręgu i na płaszczyźnie, więc odchyłka wychodzi zero. Taki wynik nic nie mówi o kształcie.
+* **Sposób liczenia.** Program CMM podaje wynik z elementu średniego (Gaussa) albo ze strefy minimalnej. Element średni daje wynik taki sam lub większy. Sposób liczenia warto podać w raporcie.
+* **Mocowanie podczas pomiaru.** Cienka tuleja ściśnięta w uchwycie ma inny kształt niż po zwolnieniu.
+
+<Note kind="info">
+  **ISO i ASME.** Według ISO 8015 każda tolerancja obowiązuje osobno. Wymiar ⌀20 ogranicza tylko średnice mierzone punkt po punkcie, więc wałek może być wygięty, jeśli rysunek nie podaje prostoliniowości. Według ASME Y14.5 tolerancja wymiaru ogranicza też kształt: wałek musi się zmieścić w idealnym walcu o największej średnicy. Sprawdź, na którą normę powołuje się rysunek.
+</Note>

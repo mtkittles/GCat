@@ -137,6 +137,14 @@ export const IcoGdt = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Czytanie rysunku: symbol metody rzutowania, stożek (a) i dwa koła. */
+export const IcoRzuty = ({ className, ...p }: P) => (
+  <Svg className={`di-rzu ${className ?? ""}`} {...p}>
+    <path className="a" d="M2.5 10l7-3v10l-7-3z" />
+    <circle cx="17" cy="12" r="4.5" /><circle cx="17" cy="12" r="2" />
+  </Svg>
+);
+
 /** Kody G i M: kartka programu; podświetlony blok (a). */
 export const IcoCode = ({ className, ...p }: P) => (
   <Svg className={`di-code ${className ?? ""}`} {...p}>
@@ -177,7 +185,7 @@ export const IcoBook = ({ className, ...p }: P) => (
 
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt,
+  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;

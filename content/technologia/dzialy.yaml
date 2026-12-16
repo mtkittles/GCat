@@ -66,6 +66,15 @@
     dokładność osiągalna w obróbce, dokumentacja technologiczna.
   icon: technologia
   order: 80
+- slug: czytanie-rysunku
+  obszar: pomiar
+  title: Czytanie rysunku
+  short: Układ rzutów, metoda pierwszego i trzeciego kąta oraz symbol w tabliczce rysunku.
+  zakres: >-
+    Rzutowanie prostokątne w metodzie pierwszego i trzeciego kąta, symbol metody
+    w tabliczce, krawędzie widoczne i niewidoczne, przekroje i wymiarowanie.
+  icon: rzuty
+  order: 85
 - slug: tolerancje-geometryczne
   obszar: pomiar
   title: Tolerancje geometryczne
