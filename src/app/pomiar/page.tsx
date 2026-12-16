@@ -22,7 +22,7 @@ export default function PomiarPage() {
   const gdt = artsOf("tolerancje-geometryczne", publicArts), rys = artsOf("czytanie-rysunku", publicArts), poz = gdt.find((a) => a.slug === "tolerancje-polozenia");
   const karty: BentoItem[] = [
     { key: "gdt", big: true, href: "/pomiar/tolerancje-geometryczne", title: "Tolerancje geometryczne", icon: <IcoGdt />, pv: <GdtPreview />,
-      short: "Ramka tolerancji i bazy, a potem kształt, kierunek i położenie na modelach 3D.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
+      short: "Ramka tolerancji i bazy, a potem kształt, kierunek, położenie, bicie i profil na modelach 3D.", chips: gdt.map((a) => a.title), foot: artykulow(gdt.length) },
     { key: "rysunek", href: "/pomiar/czytanie-rysunku", title: "Czytanie rysunku", icon: <IcoRzuty />, pv: <RzutPreview />,
       short: "Układ rzutów w metodzie pierwszego i trzeciego kąta.", foot: artykulow(rys.length) },
     { key: "iso286", href: "/technologia/proces-technologiczny/tolerancje-iso-286", title: "Tolerancje i pasowania", icon: <IcoCube />, pv: <FitPreview />,

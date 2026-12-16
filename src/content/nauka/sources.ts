@@ -2055,6 +2055,48 @@ export const sources: Record<string, Source> = {
     url: "https://www.keyence.com/ss/products/measure-sys/gd-and-t/location-tolerance/coaxiality.jsp", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): współosiowość porównuje osie dwóch walców; czujnik — różnica wskazań przy obrocie, CMM — walec bazowy, potem mierzony.",
   },
+  "jaking-bicie": {
+    id: "jaking-bicie", short: "J.A. King — okrągłość, współosiowość, bicie", author: "J.A. King (Cross Company)",
+    title: "What is the difference between roundness, cylindricity, coaxiality, concentricity, runout and total runout?",
+    url: "https://www.crossco.com/wp-content/uploads/2018/01/Roundness-Cylindricity-Coaxiality-Concentricity-Runout-and-Total-Runout.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): bicie łączy w jednym wyniku okrągłość i błąd współśrodkowości; dla części idealnie okrągłej bicie = błąd położenia osi, dla idealnie współosiowej = błąd okrągłości; bicie całkowite obejmuje całą powierzchnię.",
+  },
+  "fractory-bicie": {
+    id: "fractory-bicie", short: "Fractory — bicie całkowite", author: "Fractory",
+    title: "Total Runout (GD&T) Explained",
+    url: "https://fractory.com/?p=10842", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): pole — dwa walce współosiowe z bazą albo dwie płaszczyzny prostopadłe do osi; pomiar na pryzmach, czujnik przesuwany wzdłuż części bez zerowania; bicie całkowite czoła obejmuje płaskość i prostopadłość.",
+  },
+  "mms-cosinus": {
+    id: "mms-cosinus", short: "Modern Machine Shop — błąd kąta czujnika dźwigniowego", author: "Modern Machine Shop",
+    title: "Dimensional Collateral: Do Two Sines Equal a Cosine?",
+    url: "https://mmsonline.com/columns/dimensional-collateral-do-two-sines-equal-a-cosine", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): tabela mnożników odczytu czujnika dźwigniowego — 10° 0,985, 20° 0,940, 30° 0,866; błąd typowy przy pomiarze bicia.",
+  },
+  "hexagon-profil": {
+    id: "hexagon-profil", short: "Hexagon PC-DMIS — profil powierzchni", author: "Hexagon",
+    title: "PC-DMIS Help Center — Profile of a Surface", edition: "2023.1",
+    url: "https://docs.hexagonmi.com/pcdmis/2023.1/en/helpcenter/mergedProjects/core/geometric_tolerances/Profile_of_a_Surface.htm", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): wynik = dwa razy największe odchylenie od środka pola; pole po połowie z każdej strony nominału; UZ przesuwa środek pola; bez baz pole dopasowane (domyślnie strefa minimalna), z bazami ustawione od baz; rzadkie punkty zaniżają wynik.",
+  },
+  "zeiss-profil-wynik": {
+    id: "zeiss-profil-wynik", short: "ZEISS Quality Forum — dlaczego wynik profilu się podwaja", author: "ZEISS Quality Forum (wątek użytkowników)",
+    title: "Default profile evaluation doubles my results — why?",
+    url: "https://qualityforum.zeiss.com/topic/19722-default-profile-evaluation-doubles-my-results-why/", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): programy podają największe odchylenie razy dwa albo min/max; różnica max − min to tylko kształt. Źródło forumowe, zgodne z dokumentacją Hexagon.",
+  },
+  "humienny-zdrojewski-2023": {
+    id: "humienny-zdrojewski-2023", short: "Humienny, Zdrojewski — różnice ISO GPS i ASME GD&T", author: "Z. Humienny, P. Zdrojewski",
+    title: "ISO GPS and ASME GD&T standards — differences and similarities", edition: "Polska Akademia Nauk, 2023",
+    url: "https://czasopisma.pan.pl/Content/130314", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): profil z polem nierównym — ISO znak UZ, minus = w głąb materiału, plus = na zewnątrz (s. 797); ASME znak U w kółku i inna liczba po nim (s. 798); pole ISO z kul zaokrągla ostre przejścia, ASME zostawia ostre (s. 798).",
+  },
+  "iso1660": {
+    id: "iso1660", short: "ISO 1660:2017", author: "ISO",
+    title: "Geometrical product specifications (GPS) — Geometrical tolerancing — Profile tolerancing", edition: "2017",
+    url: "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+1660-2017.pdf", accessed: "12/2026",
+    internal: "Istnienie i zakres normy potwierdzone wynikiem wyszukiwarki (12/2026); pole profilu jako obwiednia okręgów albo kul o średnicy t — ISO 1101:2012 pkt 18.5–18.8 (podgląd slideshare) i GlobalSpec, rozdz. 4.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

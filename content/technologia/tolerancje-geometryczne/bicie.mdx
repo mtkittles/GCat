@@ -1,0 +1,118 @@
+---
+title: Bicie promieniowe, osiowe i całkowite
+slug: bicie
+dzial: tolerancje-geometryczne
+typ: temat
+order: 50
+short: >-
+  Co pokazuje czujnik przy obracanym wałku, ile w tym przesunięcia osi, a ile
+  nieokrągłości, i czego zwykłe bicie nie wykryje.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy:
+  - ISO 1101
+  - ISO 5459
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: plakat-iso1101
+    where: >-
+      pola bicia promieniowego, osiowego i całkowitego; pierścień, pasek na
+      walcu, dwa walce, dwie płaszczyzny
+  - id: jaking-bicie
+    where: >-
+      bicie łączy okrągłość i położenie osi; dla części okrągłej zostaje samo
+      przesunięcie osi, dla współosiowej sama okrągłość
+  - id: fractory-bicie
+    where: >-
+      pomiar bicia całkowitego na pryzmach bez zerowania czujnika; bicie
+      całkowite czoła obejmuje płaskość i prostopadłość
+  - id: efunda-okraglosc
+    where: >-
+      bicie sprawdza każdy przekrój osobno, całkowite całą długość; pomiar
+      okrągłości w kłach to w rzeczywistości bicie
+  - id: mms-cosinus
+    where: mnożniki odczytu czujnika dźwigniowego ustawionego pod kątem
+  - id: prz-iso1101
+    where: tolerancje bicia jako osobna grupa z bazą
+  - id: zeiss-krotka-baza
+    where: krótka baza powiększa wynik bicia liczony na CMM
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Bicie to różnica największego i najmniejszego wskazania czujnika, gdy część obraca się wokół osi bazowej. Jest łatwe do zmierzenia i bliskie temu, jak wałek pracuje w łożyskach. Jeden wynik zbiera jednak kilka błędów naraz.
+
+## Teoria \{#teoria}
+
+**Baza jest osią.** Bicie ma bazę, zwykle oś czopa łożyskowego. Obrót wokół innej osi, np. w uchwycie, mierzy coś innego niż rysunek.
+
+**Cztery odmiany:**
+
+* **Bicie promieniowe:** czujnik stoi prostopadle do osi i dotyka walca. Każdy przekrój ocenia się osobno.
+* **Bicie osiowe:** czujnik stoi równolegle do osi i dotyka czoła. Każdy promień ocenia się osobno.
+* **Bicie całkowite promieniowe:** czujnik przejeżdża całą długość i nie jest zerowany.
+* **Bicie całkowite osiowe:** czujnik przejeżdża całe czoło i nie jest zerowany.
+
+Na rysunku zwykłe bicie ma jedną strzałkę, a całkowite dwie.
+
+## Bicie promieniowe \{#bicie-promieniowe}
+
+Czujnik widzi sumę dwóch rzeczy. Oś przesunięta względem bazy daje jedną falę na obrót, a owal daje dwie. Na wykresie pod modelem obie składowe rysują się osobno.
+
+<Diagram id="tech-tol-bicie-promieniowe" />
+
+**Mimośród liczy się podwójnie.** Oś przesunięta o 0,01 mm raz podnosi powierzchnię o 0,01 mm, a pół obrotu dalej tyle samo ją obniża. Czujnik pokaże 0,02 mm.
+
+**Czego nie widać.** Zwiększ zbieżność: bicie w żadnym przekroju się nie zmienia, choć wałek jest stożkiem. Wykrywa ją dopiero bicie całkowite.
+
+## Bicie osiowe \{#bicie-osiowe}
+
+Na pochylonym czole wynik zależy od promienia. Przy brzegu jest największy, a blisko osi prawie znika. Dlatego pomiar powinien objąć także okolice brzegu, chyba że rysunek wskazuje inny promień.
+
+<Diagram id="tech-tol-bicie-osiowe" />
+
+**Wklęsłe czoło** to osobny przypadek. Na każdym promieniu wskazówka stoi w miejscu, więc bicie osiowe wynosi zero. Bicie całkowite pokazuje wklęsłość, bo obejmuje też płaskość i prostopadłość czoła do osi.
+
+## Pomiar \{#pomiar}
+
+1. Podeprzyj część na powierzchniach bazowych: czopy na pryzmach albo w łożyskach, kły tylko wtedy, gdy bazą jest oś nakiełków.
+2. Zablokuj ruch wzdłuż osi. Przy biciu osiowym każde przesunięcie wałka wchodzi do wyniku.
+3. Ustaw czujnik prostopadle do mierzonej powierzchni.
+4. Obróć część o pełny obrót i odczytaj różnicę wskazań.
+5. Powtórz w kilku przekrojach. Przy biciu całkowitym przesuwaj czujnik bez zerowania.
+
+Na CMM oś bazy liczy się z punktów na czopie. Krótki czop powiększa błąd tej osi na drugim końcu wałka. Wtedy bicie w programie wychodzi większe niż w łożyskach.
+
+## Wzór i przykład \{#wzór-i-przykład}
+
+Granice wyniku przy znanym mimośrodzie i okrągłości:
+
+<Wzor f="B \le 2 \cdot e + \Delta r" legend="B — bicie promieniowe w przekroju [mm]; e — mimośród, odległość osi od osi bazy [mm]; \Delta r — odchyłka okrągłości [mm]" caption="Największe możliwe bicie" />
+
+Błędy nie muszą się dodawać w całości, bo ich szczyty wypadają w różnych miejscach obrotu. Przykład (wartości przyjęte do rachunku): mimośród 0,01 mm, okrągłość 0,015 mm, tolerancja bicia 0,05 mm.
+
+<Wzor f="B \le 2 \cdot 0,01 + 0,015 = 0,035\ \text{mm}" caption="Najgorszy przypadek" kind="obliczenie" />
+
+Nawet najgorszy przypadek mieści się w tolerancji. Na modelu przy tych samych wartościach bicie wynosi ok. 0,03 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Bicie to nie współosiowość.** Z samego bicia nie wiadomo, ile daje oś, a ile kształt. Do rozdzielenia potrzebny jest zapis całego obrotu.
+* **Bicie zero nie znaczy dobry wymiar.** Wałek może być za mały i bić zerowo. Średnicę sprawdza się osobno.
+* **Błąd pryzm i kłów.** Nieokrągły czop bazowy podnosi i opuszcza wałek podczas obrotu. Ten ruch trafia do wyniku.
+* **Czujnik pod kątem.** Dźwigienka ustawiona skośnie do powierzchni zawyża odczyt. Przy 30° trzeba go pomnożyć przez 0,87, a przy 10° przez 0,985.
+* **Wyjęcie z uchwytu.** Powierzchnie toczone w jednym zamocowaniu biją mało względem siebie. Po przełożeniu dochodzi błąd uchwytu.
+
+<Note kind="info">
+  **ISO i ASME.** Znaki i zasada pomiaru bicia są w obu normach podobne. Współśrodkowość, którą ASME Y14.5-2018 usunęła, na nowszych rysunkach często zastępuje właśnie bicie albo pozycja. Więcej w artykule [tolerancje położenia](/pomiar/tolerancje-geometryczne/tolerancje-polozenia).
+</Note>

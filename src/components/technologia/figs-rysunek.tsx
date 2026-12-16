@@ -3,6 +3,8 @@ import { Fig, T } from "@/components/fig";
 import { RzutSvg, SymbolMetody } from "@/components/rzuty/Arkusz";
 import Rzuty3D from "@/components/rzuty/Rzuty3D";
 import Zagadka from "@/components/rzuty/Zagadka";
+import Bicie3D from "@/components/tolerancje3d/Bicie3D";
+import Profil3D from "@/components/tolerancje3d/Profil3D";
 import Relacja3D from "@/components/tolerancje3d/Relacja3D";
 import Tolerancja3D from "@/components/tolerancje3d/Tolerancja3D";
 import { KLOCEK, miejsce, type Metoda, type Strona } from "@/lib/rzuty";
@@ -49,6 +51,10 @@ export const rysunekFigs: Record<string, () => ReactNode> = {
   "tech-tol-pozycja": () => <Relacja3D rodzaj="pozycja" />,
   "tech-tol-wspolosiowosc": () => <Relacja3D rodzaj="wspolosiowosc" />,
   "tech-tol-symetria": () => <Relacja3D rodzaj="symetria" />,
+  "tech-tol-bicie-promieniowe": () => <Bicie3D rodzaj="promieniowe" />,
+  "tech-tol-bicie-osiowe": () => <Bicie3D rodzaj="osiowe" />,
+  "tech-tol-profil-linii": () => <Profil3D rodzaj="linia" />,
+  "tech-tol-profil-powierzchni": () => <Profil3D rodzaj="powierzchnia" />,
   "tech-tol-krotka-baza": () => <ShortDatum />,
   "tech-tol-trojkat": () => <RoundnessTrap />,
 };
