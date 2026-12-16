@@ -6,14 +6,26 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 2.
 
 [Strona](https://gcat.pl/technologia/materialy/materialy-narzedziowe) · [Edytor](https://gcat.pl/edytor/technologia/materialy/materialy-narzedziowe) · dodano 2026-11-21 · poziom 1
 
-**Źródła (8)**
+**Źródła (14)**
 
+- Kazimierz Zaleski, Jakub Matuszak: Podstawy obróbki ubytkowej (Politechnika Lubelska, Lublin 2016, ISBN 978-83-7947-224-6) — [otwórz](https://bc.pollub.pl//Content/12886/PDF/ubytkowa.pdf)  
+  potwierdza: twardość ostrza w temperaturze skrawania wyższa od twardości materiału obrabianego co najmniej o 20 HRC; stale narzędziowe niestopowe 54–62 HRC i mięknięcie ok. 200 °C; HSS 0,75–1,45% C, 62–66 HRC, praca do 550–600 °C,…
+- W. Waliczek, M. Michalska, J. Hadyk, A. Śliwa (Politechnika Śląska): Analiza rozkładu temperatury płytek skrawających podczas skrawania wykonanych z stali HSS i węglika spiekanego WC (Prace Studenckiego Koła Naukowego Materiałoznawstwa i Biomateriałów (PiMiB), nr 38) — [otwórz](https://pimib.polsl.pl/pdf/38/388.pdf)  
+  potwierdza: HSS i węglik WC: gęstość, twardość, przewodność cieplna, rozszerzalność; HSS spiekana 67–69 HRC, konwencjonalna ok. 65 HRC; WC 65–95%, reszta kobalt; mało kobaltu — odporność na ścieranie i wrażliwość na uderzenia; WC-6…
+- A. Vornberger, T. Picker, J. Pötschke, M. Herrmann, B. Denkena, A. Krödel, A. Michaelis: Influence of Cemented Carbide Composition on Cutting Temperatures and Corresponding Hot Hardnesses (Materials 2020, 13(20), 4571, DOI 10.3390/ma13204571) — [otwórz](https://pmc.ncbi.nlm.nih.gov/articles/PMC7602276/)  
+  potwierdza: węglik 0,3 µm i 5% Co 1975 HV10, 0,4 µm i 12% Co 1460 HV10; wyraźny spadek twardości powyżej 500 °C; temperatura krawędzi 671 °C przy 120 m/min i 715 °C przy 180 m/min
+- Wikipedia (j. angielski): Cutting tool material — [otwórz](https://en.wikipedia.org/wiki/Cutting_tool_material)  
+  potwierdza: żaden materiał narzędziowy nie ma wszystkich pożądanych cech; bardzo twarde materiały mają mniejszą ciągliwość
+- Sandvik Coromant: Broszura CBN do toczenia wykańczającego stali nawęglanej — gatunki CB7015, CB7025, geometria i przygotowanie krawędzi — [otwórz](https://learn.ztu.edu.ua/mod/resource/view.php?id=222243)  
+  potwierdza: CBN jest chemicznie obojętny wobec materiałów żelaznych i zachowuje twardość powyżej 1000 °C
+- ISCAR: Turning with advanced materials — przewodnik ISCAR (ceramika, PCBN, skala twardości) — [otwórz](https://iscar.com/ITC/UserGuide/Turning%20with%20advanced%20materials.pdf)  
+  potwierdza: materiał hartowany: węglik do 45 HRC, ceramika 45–60 HRC, PCBN 55–70 HRC
 - ISO: ISO 513 — Classification and application of hard cutting materials for metal removal with defined cutting edges — Designation of the main groups and groups of application (2012 (wydanie 4)) — [otwórz](https://www.iso.org/standard/59932.html)  
   potwierdza: oznaczenia literowe twardych materiałów skrawających (HW, HF, HT, HC; CA, CR, CM, CN, CC; DM, DD, DP; BL, BH, BC), grupy zastosowań P, M, K, N, S, H; norma klasyfikuje zastosowanie, nie gatunki producentów
 - Mitsubishi Materials: Safety of cutting tool products — Basic characteristics of hard tool materials (twardość i gęstość) — [otwórz](https://www.mmc-carbide.com/sea/technical_information/tec_guide/tec_guide_safely)  
   potwierdza: zakresy twardości HV: HSS 200–1200, węglik spiekany 500–3000, cermetal 500–3000, ceramika 1000–4000, CBN spiekany 2000–5000, diament spiekany 8000–12 000
 - Mitsubishi Materials: Cutting tool materials — rozwój materiałów narzędziowych i tabela właściwości twardych składników (informacja techniczna producenta) — [otwórz](https://mitsubishicarbide.net/contents/mhg/ru/html/product/technical_information/information/sessaku.html)  
-  potwierdza: powlekany węglik do zgrubnej, cermetal do wykańczającej; diament silnie rozpuszcza się w żelazie
+  potwierdza: powlekany węglik do zgrubnej, cermetal do wykańczającej; diament silnie rozpuszcza się w żelazie; twardość składników: WC 2100, TiC 3200, TiN 2500, Al2O3 2100, Si3N4 1600, CBN powyżej 4500, diament powyżej 9000 HV; węgl…
 - Mitsubishi Materials: CBN & PCD inserts — grades (informacja techniczna producenta) — [otwórz](https://www.mmc-carbide.com/sea/technical_information/tec_turning_tools/tec_cbn_pcd_insert/grades/tec_cbn_pcd_list)  
   potwierdza: CBN — stal hartowana, żeliwo i spieki, mniejsze powinowactwo do żelaza niż diament; PCD — aluminium, metale nieżelazne, tworzywa wzmacniane włóknem
 - NTK Cutting Tools: Tool Materials / Selection Guide — część C katalogu (ceramika, CBN, PCD) — [otwórz](https://ntkcuttingtools.com/wpdata/wp-content/uploads/2024/11/C_ToolMaterials_SelectionGuide_ntk_en.pdf)  
@@ -27,7 +39,36 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 2.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (7 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (38 miejsc):
+  - Zaleski i Matuszak (Politechnika Lubelska) podają regułę wyjściową: ostrze musi być twardsze od materiału obrabianego co najmniej o 20 HRC.
+  - Stal ulepszona do 50 HRC wymaga ostrza o twardości co najmniej 70 HRC w strefie skrawania.
+  - HSS ma po hartowaniu 62–66 HRC już w temperaturze pokojowej, więc odpada.
+  - ISCAR przypisuje węglik do materiałów do 45 HRC, ceramikę do 45–60 HRC, a PCBN do 55–70 HRC.
+  - Dla 50 HRC zostają ceramika albo PCBN.
+  - Twardość 50 HRC przyjęta do rachunku.
+  - Wzrost prędkości z 120 do 180 m/min, czyli o 50%, podniósł ją z 671 do 715 °C.
+  - To wzrost o 44 °C, ok. 7%.
+  - HSS to stal stopowa z 0,75–1,45% węgla, hartowana do 62–66 HRC.
+  - Pracuje do ok. 550–600 °C.
+  - HSS wytwarzana metodą spiekania proszków osiąga 67–69 HRC wobec ok. 65 HRC dla stali konwencjonalnej (Politechnika Śląska).
+  - Powłoka TiN nanoszona metodą PVD ma do 10 µm grubości i ok. 2500 HV.
+  - Tabela: gęstość [g/cm³] · 7,9–8,75 · 10,6–15,1
+  - Tabela: twardość · poniżej 69 HRC · 1290–1700 HV30
+  - Tabela: przewodność cieplna [W/(m·K)] · 16,7–25,1 · 17–90
+  - Tabela: rozszerzalność cieplna [10⁻⁶/K] · 9–12 · 5–7,9
+  - Według Politechniki Śląskiej WC stanowi 65–95% masy, reszta to kobalt.
+  - WC-6Co z ziarnem poniżej 1 µm ma 1780 HV30, z ziarnem 1–3 µm 1580 HV30.
+  - Drobne ziarno daje o 200 HV więcej.
+  - Vornberger i in. porównali gatunek z 5% Co (ziarno 0,3 µm) i z 12% Co (ziarno 0,4 µm).
+  - Pierwszy ma 1975 HV10, drugi 1460 HV10.
+  - Podpis: Różnica twardości przy 5% i 12% kobaltu
+  - Sandvik Coromant podaje, że węglik powlekany to 80–90% wszystkich płytek.
+  - Zaleski i Matuszak podają, że przewodzi ciepło ok. 4 razy słabiej niż węglik.
+  - Zaleski i Matuszak podają dla ceramiki tlenkowej 1650–2400 HV i pracę do 1200 °C, ale to materiał kruchy.
+  - Ceramika azotkowa (Si₃N₄) pracuje z prędkością rzędu 1000 m/min.
+  - Regularny azotek boru (CBN) ma do 5000 HV.
+  - Służy do stali hartowanej do ok. 68 HRC, żeliwa i spieków.
+  - Diament polikrystaliczny (PCD) osiąga do 10 000 HV, ale pracuje tylko do ok. 700 °C.
   - Tabela: stal szybkotnąca (HSS) · poza normą · 200–1200 · frezy monolityczne: tanie i ciągliwe, nie do materiałów hartowanych
   - Tabela: węglik spiekany · HW, HF, HC (powlekany) · 500–3000 · płytki: 80–90% to węglik powlekany, gatunki do obróbki zgrubnej; frezy monolityczne: wyższe parametry niż HSS, także materiały hartowane
   - Tabela: cermetal · HT · 500–3000 · obróbka wykańczająca
@@ -35,7 +76,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 2.
   - Tabela: regularny azotek boru (CBN) · BL, BH, BC · 2000–5000 · stal hartowana, żeliwo, spieki
   - Tabela: diament polikrystaliczny (PCD) · DP · 8000–12 000 · aluminium i inne metale nieżelazne, tworzywa wzmacniane włóknem; nie do stali i żeliwa
   - HW, HF: węglik niepowlekany z ziarnem co najmniej 1 µm (HW) albo poniżej 1 µm (HF); HT: cermetal; HC: węglik powlekany.
-- [ ] Rysunki (1): zgodne z tekstem, oznaczenia jak w treści.
+  - Węglik o twardości 1975 HV10 w temperaturze pokojowej traci ją wyraźnie powyżej 500 °C.
+  - Ostrze ma być twardsze od materiału o co najmniej 20 HRC w temperaturze skrawania.
+- [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
+- [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
 
@@ -43,8 +87,12 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 2.
 
 [Strona](https://gcat.pl/technologia/materialy/materialy-obrabiane) · [Edytor](https://gcat.pl/edytor/technologia/materialy/materialy-obrabiane) · dodano 2026-11-29 · poziom 1
 
-**Źródła (33)**
+**Źródła (35)**
 
+- Kazimierz Zaleski, Jakub Matuszak: Podstawy obróbki ubytkowej (Politechnika Lubelska, Lublin 2016, ISBN 978-83-7947-224-6) — [otwórz](https://bc.pollub.pl//Content/12886/PDF/ubytkowa.pdf)  
+  potwierdza: skrawalność i jej wskaźniki bezwzględne (prędkość dla określonej trwałości, siły, chropowatość, postać wiórów) i względne wobec stali C45; tabela wskaźnika kv: stale automatowe 1,2–1,5, nierdzewne austenityczne 0,4–0,6,…
+- Kazimierz Pluciński, Jan Gąsienica-Samek (Wojskowa Akademia Techniczna): Ocena skrawalności metali przy toczeniu za pomocą wskaźnika wydajności właściwej skrawania (1984, s. 32–41 (plik z Biblioteki Cyfrowej Politechniki Śląskiej)) — [otwórz](https://delibra.bg.polsl.pl//Content/47474/BCPS_51849_1984_Ocena-skrawalnosci-m.pdf)  
+  potwierdza: brak jednego wskaźnika skrawalności; stosowane wskaźniki: ekonomiczna prędkość, temperatura, siły, jakość powierzchni, rodzaj wiórów — każdy opisuje materiał z jednej strony; wydajność właściwa w cm³/(kW·min)
 - Sandvik Coromant: Workpiece materials — sześć grup ISO i klasyfikacja MC (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials)  
   potwierdza: opisy grup P, M, K, N, S, H: zakres materiałów, wiór, narost, ścieranie, ciepło; stal powyżej około 48 HRC i żeliwo zabielone 400–600 HB w grupie H
 - Sandvik Coromant: How to do turning in different materials — toczenie stali, stali nierdzewnych i żeliwa (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-do-turning-in-different-materials)  
@@ -114,9 +162,19 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 2.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (2 miejsca):
+- [ ] Wartości liczbowe zgodne ze źródłami (11 miejsc):
   - Tabele ISCAR dzielą materiały dokładniej, na grupy 1–41 według VDI 3323 (niemieckiej wytycznej klasyfikacji materiałów).
+  - Dla stali C45 i danego ostrza prędkość dla przyjętej trwałości wynosi 150 m/min.
+  - Wartość 150 m/min przyjęta do rachunku.
+  - Sandvik Coromant przenosi stal powyżej ok. 48 HRC i żeliwo zabielone 400–600 HB do grupy H.
+  - Przy żeliwie szarym siły skrawania są ponad 2 razy mniejsze niż przy stali.
+  - Żeliwo sferoidalne ma skrawalność gorszą od szarego o ok. 30%.
+  - Tytan przewodzi ciepło 10–20% tak dobrze jak stal, więc ciepło zostaje przy ostrzu.
+  - Tabela: żeliwo szare · grafit płatkowy · wiór łamliwy, siły ponad 2 razy mniejsze niż przy stali · przy ceramice fazka na krawędzi
+  - Tabela: tytan · przewodzi ciepło 10–20% tak dobrze jak stal · ciepło zostaje przy ostrzu · chłodziwo pod ciśnieniem 100–1000 bar
+  - ISCAR podaje kc1 stali niestopowej 1350–1900 N/mm², a aluminium 700–800 N/mm².
   - Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
-- [ ] Rysunki (1): zgodne z tekstem, oznaczenia jak w treści.
+- [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
+- [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.

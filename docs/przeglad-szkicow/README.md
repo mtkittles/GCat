@@ -1,6 +1,6 @@
 # Przegląd szkiców Technologii
 
-Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **49**.
+Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **71**.
 
 Każdy artykuł ma plakietkę „do weryfikacji”, dopóki ma `stan: szkic`. Przegląd robi osoba znająca obróbkę (redakcja), dział po dziale.
 
@@ -25,3 +25,7 @@ Audyty sprawdzają automatycznie: źródła z rejestru, programy (parser i walid
 | [Mocowanie](mocowanie.md) | 6 | Oprawki do narzędzi z chwytem walcowym, Złącza oprawki z wrzecionem, Bicie i wysięg narzędzia, Uchwyty tokarskie, tuleje zaciskowe i kieł, Imadło maszynowe, Bazowanie i mocowanie przedmiotu |
 | [Materiały](materialy.md) | 2 | Materiały narzędziowe — od HSS do PCD, Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start |
 | [Strategie obróbki](strategie.md) | 4 | Obróbka zgrubna i wykańczająca, Wejście w materiał — rampa i helisa, Frezowanie trochoidalne, Kolejność operacji i karta technologiczna |
+| [Proces technologiczny](proces-technologiczny.md) | 11 | Struktura procesu technologicznego, Bazy i ich dobór, Ustalanie przedmiotu i błąd ustalenia, Łańcuch wymiarowy i przeliczanie wymiarów, Dobór półfabrykatu, Naddatki na obróbkę, Tolerancje i pasowania ISO 286, Dokładność osiągalna w obróbce, Obróbka cieplna w procesie, Dokumentacja technologiczna, Projektowanie procesu krok po kroku |
+| [Czytanie rysunku](czytanie-rysunku.md) | 1 | Rzutowanie: pierwszy i trzeci kąt |
+| [Tolerancje geometryczne](tolerancje-geometryczne.md) | 6 | Ramka tolerancji, bazy i pole tolerancji, Tolerancje kształtu, Tolerancje kierunku, Tolerancje położenia, Bicie promieniowe, osiowe i całkowite, Profil linii i profil powierzchni |
+| [Chropowatość powierzchni](chropowatosc.md) | 4 | Profil powierzchni: kształt, falistość, chropowatość, Parametry chropowatości: Ra, Rz, Rsk i inne, Krzywa materiałowa: Rmr, Rk, Rpk, Rvk, Dobór parametru chropowatości do funkcji |

@@ -31,6 +31,8 @@ kalkulatory, słownik. Stack: **Next.js 16 (App Router) + React 19 + TypeScript 
 - `docs/seo-raport-2026-12.md` — brief SEO 1.0 (backlog SEO-01…16, plan 90 dni). Następny duży etap po porządkach w Technologii; zaczynamy od SEO-01 (audyt produkcji, bez zmian w kodzie).
 - `docs/seo-pomiar-startowy.md` — PageSpeed strony głównej z 8.12.2026 (100 w każdej kategorii) i rezerwy do SEO-08.
 - `docs/seo-01-audyt.md` — SEO-01: audyt odczytowy (266 adresów, produkcja), błędy B1–B5, usprawnienia, propozycje tytułów, projekt pierwszej paczki, backlog.
+- `docs/mapa-strony.md` — drzewko wszystkich działów i podstron z danymi do audytu, plik generowany: `npm run mapa` (po każdej paczce z nową stroną).
+- `docs/podsumowanie-2026-12-16.md` — co zrobione, co zostało, pomysły bez decyzji.
 
 ## Polecenia
 
@@ -42,6 +44,7 @@ kalkulatory, słownik. Stack: **Next.js 16 (App Router) + React 19 + TypeScript 
     npm run audit:programy # każdy program z treści przez parser + walidator
     npm run audit:jezyk    # miary języka: zdania > 25 słów, pauzy i ozdobniki na 1000 słów (--karty, --technologia)
     npm run audit:technologia # Technologia: schemat, powiązania, źródła, liczby bez źródła, programy, odnośniki
+    npm run mapa           # docs/mapa-strony.md: drzewko stron i liczby
     npm run test:calc      # kalkulatory
 
 ## Zasady
