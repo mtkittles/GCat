@@ -1889,6 +1889,64 @@ export const sources: Record<string, Source> = {
     url: "https://www.sirris.be/en/inspiration/torque-defines-real-limit-machining", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): P = T · n / 9550 (kW, Nm, obr/min); poniżej obrotów bazowych stały moment, moc rośnie z obrotami; powyżej moc stała, moment maleje odwrotnie do obrotów; moment potrzebny do skrawania zależy od siły i średnicy narzędzia, nie od obrotów.",
   },
+  "humienny-metrologia": {
+    id: "humienny-metrologia", short: "Humienny — Podstawy nowoczesnej metrologii warsztatowej", author: "Zbigniew Humienny",
+    title: "Podstawy nowoczesnej metrologii warsztatowej — rozdz. 4: Tolerancje geometryczne GDT/GPS (materiały studiów podyplomowych)",
+    edition: "Politechnika Warszawska, 2010",
+    url: "https://zasobyip2.ore.edu.pl/pl/publications/download/13557", accessed: "12/2026",
+    note: "Materiał z 2010 roku; normy ISO 1101, ISO 5459 i ISO 2692 mają nowsze wydania.",
+    internal: "Treść potwierdzona WebFetch (12/2026): pola ramki od lewej — znak, wartość w mm, litery baz głównej, drugiej i trzeciej; ⌀ = pole walcowe; modyfikatory M, L, CZ (s. 25–26); wymiary teoretycznie dokładne w prostokątnej ramce (s. 39); pozycja osi otworu względem A, B, C (s. 39–43); kolejność baz zmienia współrzędne otworu (s. 40–41, rys. 4.17); wymaganie maksimum materiału: MMVS = MMS + T dla wałka, MMS − T dla otworu (s. 53–56).",
+  },
+  "prz-iso1101": {
+    id: "prz-iso1101", short: "PRz — tolerancje geometryczne według ISO 1101", author: "Politechnika Rzeszowska (slajdy wykładu)",
+    title: "Tolerancje geometryczne — wybrane przykłady z normy ISO 1101 (prezentacja Katedry Technik Wytwarzania i Automatyzacji)",
+    url: "https://slidetodoc.com/politechnika-rzeszowska-wydzia-budowy-maszyn-i-lotnictwa-katedra-2/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): grupy — kształtu (prostoliniowość, płaskość, okrągłość, walcowość), kierunku (równoległość, prostopadłość, nachylenie) względem baz, położenia (współosiowość, symetria, pozycja), bicia względem osi; baza = teoretycznie idealny element geometryczny; płaskość — dwie płaszczyzny równoległe.",
+  },
+  "iso1101": {
+    id: "iso1101", short: "ISO 1101 — tolerancje geometryczne", author: "ISO",
+    title: "ISO 1101 Geometrical product specifications (GPS) — Geometrical tolerancing — Tolerances of form, orientation, location and run-out",
+    url: "https://www.din.de/de/mitwirken/normenausschuesse/natg/veroeffentlichungen/wdc-beuth:din21:153529563/toc-1898693/download", accessed: "12/2026",
+    internal: "Dostępny tytuł i spis treści (wyd. 2012); treść za Humiennym i PRz.",
+  },
+  "iso5459": {
+    id: "iso5459", short: "ISO 5459 — bazy i układy baz", author: "ISO",
+    title: "ISO 5459:2024 Geometrical product specifications (GPS) — Geometrical tolerancing — Datums and datum systems", edition: "wyd. 3, 2024-10",
+    url: "https://cdn.standards.iteh.ai/samples/87855/beb1d5de3e76428a93a438572d6be272/ISO-5459-2024.pdf", accessed: "12/2026",
+    internal: "Bezpłatna próbka i opis katalogowy iTeh (12/2026): baza główna, druga i trzecia ograniczają kierunek i położenie w ustalonej kolejności.",
+  },
+  "hexagon-bazy": {
+    id: "hexagon-bazy", short: "Hexagon PC-DMIS — jak program wyznacza bazy", author: "Hexagon Manufacturing Intelligence",
+    title: "PC-DMIS 2022.2 Help — How PC-DMIS Solves Datums", edition: "2022.2",
+    url: "https://docs.hexagonmi.com/pcdmis/2022.2/en/helpcenter/mergedProjects/core/geometric_tolerances/How_PC-DMIS_Solves_Datums.htm", accessed: "12/2026",
+    note: "Opis jednego programu pomiarowego.",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): tolerancja bez baz nie odbiera stopni swobody; każda kolejna baza odbiera następne; trzecia baza dopasowana z zachowaniem głównej i drugiej.",
+  },
+  "faro-plaskosc": {
+    id: "faro-plaskosc", short: "FARO — ocena płaskości", author: "FARO Technologies",
+    title: "How to Evaluate Flatness in GD&T (artykuł producenta)",
+    url: "https://www.faro.com/en/Resource-Library/Article/how-to-evaluate-flatness-in-gd-t", accessed: "12/2026",
+    note: "Artykuł opisuje normę ASME Y14.5; pole płaskości to w obu systemach dwie płaszczyzny równoległe.",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dwie płaszczyzny nie są niczym ustawione; pomiar wysokościomierzem bez poziomowania ocenia w praktyce równoległość do stołu; CMM: płaszczyzna średnia albo strefa minimalna, strefa minimalna najbliższa normie.",
+  },
+  "cnccookbook-plaskosc": {
+    id: "cnccookbook-plaskosc", short: "CNCCookbook — płaskość i równoległość", author: "CNCCookbook",
+    title: "Beginner's Guide to GD&T: Flatness",
+    url: "https://s3.amazonaws.com/s3.cnccookbook.com/GD&T/GD&TFlatness.html", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): równoległość wymaga bazy, płaskość nie; powierzchnia może być płaska i nierównoległa.",
+  },
+  "wevolver-pozycja": {
+    id: "wevolver-pozycja", short: "Wevolver — tolerancja pozycji, wzór i pole", author: "Wevolver",
+    title: "True Position in GD&T: Formula, Tolerance Zones, and MMC",
+    url: "https://www.wevolver.com/article/true-position-in-gdt-formula-tolerance-zones-and-mmc", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): TP = 2·√(Δx² + Δy²); walec opisany na kwadracie ma pole większe o 57%.",
+  },
+  "efunda-mmc": {
+    id: "efunda-mmc", short: "eFunda — powiększenie tolerancji przy maksimum materiału", author: "eFunda",
+    title: "GD&T — Bonus Tolerance",
+    url: "https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dla otworu maksimum materiału to najmniejszy otwór; większy otwór daje zapas położenia.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

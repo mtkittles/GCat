@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import PageHead from "@/components/ui/PageHead";
+import { artykulMdx } from "@/lib/mdx/technologia";
+import { jsonLdArtykul, jsonLdTekst } from "@/lib/jsonld";
+import { lastmod } from "@/lib/lastmod";
+import { meta, tytul } from "@/lib/seo";
+import { artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
+import { DzialIcon } from "./icons";
+import ProGate from "./ProGate";
+import TechArticleView from "./TechArticleView";
+import TechDzialList from "./TechDzialList";
+import TechThumb from "./TechThumb";
+
+/*
+  Strona działu i strona artykułu — wspólne dla /technologia i /pomiar (2026-12-16). Trasy w src/app podają tylko obszar;
+  adresy z artHref / dzialHref (src/lib/technologia.ts), treść z content/technologia/<dział>/<slug>.mdx.
+*/
+export const paramsDzialow = (o: Obszar) => dzialyObszaru(o).map((d) => ({ dzial: d.slug }));
+export const paramsArtykulow = (o: Obszar) => artykuly.filter((a) => obszarDzialu(a.dzial) === o).map((a) => ({ dzial: a.dzial, slug: a.slug }));
+
+export function metaDzialu(o: Obszar, slug: string): Metadata {
+  const d = dzialBySlug(slug);
+  return d ? meta({ tytul: tytul(d.title, BAZA[o].title, "GCat"), opis: d.short, sciezka: dzialHref(d.slug) }) : { title: `${BAZA[o].title} — GCat` };
+}
+
+/** Lista artykułów działu z miniaturą rysunku i filtrami (obróbka, poziom). */
+export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string }) {
+  const d = dzialBySlug(slug);
+  if (!d || d.obszar !== obszar) notFound();
+  const arts = artsOf(d.slug);
+  const pub = arts.filter((a) => a.plan === "free");
+  const thumbs = Object.fromEntries(arts.map((a) => [a.key, <TechThumb key={a.key} a={a} icon={d.icon} />]));
+  const inne = dzialyObszaru(obszar).filter((x) => x.slug !== d.slug);
+  return (
+    <div className="grid gap-5 tech">
+      <PageHead crumbs={[{ href: "/", label: "GCat" }, { href: BAZA[obszar].href, label: BAZA[obszar].title }, { label: d.title }]}
+        icon={<DzialIcon icon={d.icon} />} title={d.title} count={pub.length ? artykulow(pub.length) : "w przygotowaniu"} lead={d.short} />
+      {pub.length === 0 && (
+        <section className="tech-empty">
+          <p className="tech-k">Zakres działu</p>
+          <p>{d.zakres}</p>
+          <p className="text-muted">Pierwsze artykuły są w przygotowaniu.</p>
+        </section>
+      )}
+      <TechDzialList arts={arts} thumbs={thumbs} />
+      {inne.length > 0 && (
+        <nav className="tech-other" aria-label={`Inne działy: ${BAZA[obszar].title}`}>
+          {inne.map((x) => <Link key={x.slug} href={dzialHref(x.slug)} className="pill-f"><DzialIcon icon={x.icon} width={15} height={15} />{x.title}</Link>)}
+        </nav>
+      )}
+    </div>
+  );
+}
+
+export function metaArtykulu(o: Obszar, dzial: string, slug: string): Metadata {
+  const a = artByKey(`${dzial}/${slug}`);
+  if (!a) return { title: `${BAZA[o].title} — GCat` };
+  return meta({ tytul: tytul(a.seoTitle || a.title, dzialBySlug(a.dzial)?.title ?? BAZA[o].title, "GCat"), opis: a.short, sciezka: artHref(a), noindex: a.plan === "pro", wlasnyObraz: true });
+}
+
+/** Artykuł; układ: TechArticleView (ten sam widok w edytorze treści). */
+export async function StronaArtykulu({ obszar, dzial, slug }: { obszar: Obszar; dzial: string; slug: string }) {
+  const a = artByKey(`${dzial}/${slug}`);
+  const d = dzialBySlug(dzial);
+  if (!a || !d || d.obszar !== obszar) notFound();
+  const mdx = await artykulMdx(dzial, slug);
+  if (!mdx) notFound();
+  const body = await mdx.render();
+  // ‹ › tylko po artykułach publicznych (Pro nie wskazuje gościa w ślepy zaułek)
+  const list = artsOf(dzial).filter((x) => x.plan === "free" || x.key === a.key);
+  const i = list.findIndex((x) => x.key === a.key);
+  const ld = a.plan === "free" ? jsonLdArtykul({ href: artHref(a), title: a.title, short: a.short, dodano: a.dodano, zmieniono: lastmod(`content/technologia/${a.dzial}/${a.slug}.mdx`) }) : null;
+  return (
+    <>
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(ld) }} />}
+      <TechArticleView a={a} dzial={d} body={body} nav={{ prev: list[i - 1], next: list[i + 1] }} gate={a.plan === "pro" ? (c) => <ProGate>{c}</ProGate> : undefined} />
+    </>
+  );
+}

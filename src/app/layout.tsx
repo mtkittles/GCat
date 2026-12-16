@@ -65,9 +65,9 @@ export const viewport: Viewport = {
 
 /* Dane powłoki liczone przy budowie: lista lekcji do wskaźnika postępu i programy do palety Ctrl+K. */
 const METER: MeterLesson[] = (["frezowanie", "toczenie"] as const).flatMap((t) => flat(t).filter((l) => l.doc).map((l) => ({ track: t, id: l.id })));
-/* Drzewo obszaru Technologia w panelu bocznym i arkuszu „Więcej” (tylko artykuły bez planu Pro). */
+/* Drzewa obszarów Technologia oraz Pomiar i jakość w panelu bocznym i arkuszu „Więcej” (tylko artykuły bez planu Pro). */
 const TECH_TREE: TechData = {
-  dzialy: techDzialy.map(({ slug, title, icon }) => ({ slug, title, icon })),
+  dzialy: techDzialy.map(({ slug, title, icon, obszar }) => ({ slug, title, icon, obszar })),
   arts: publicArts.map(({ dzial, slug, title, order }) => ({ dzial, slug, title, order })),
 };
 const PALETTE_PROGRAMS: PaletteProgram[] = PROGRAMS.map((p) => ({

@@ -20,6 +20,7 @@ import { procesSkrawaniaFigs } from "./figs-proces-skrawania";
 import { matOblFigs } from "./figs-mat-obl";
 import { obliczenia2Figs } from "./figs-obliczenia2";
 import { plytki2Figs } from "./figs-plytki2";
+import { pomiarFigs } from "./figs-pomiar";
 import Bazowanie3D from "@/components/bazowanie3d/Bazowanie3D";
 import { procesFigs } from "./figs-proces";
 
@@ -136,5 +137,6 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...matOblFigs,
   ...obliczenia2Figs,
   ...plytki2Figs,
+  ...pomiarFigs,
   "tech-bazowanie-3d": () => <Bazowanie3D />,
 };

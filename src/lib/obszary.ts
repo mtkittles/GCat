@@ -1,6 +1,6 @@
 /*
   Obszary nauki (V3.0b, decyzja 2026-11-21): serwis dzieli się na Programowanie CNC, Technologię
-  i — w przyszłości — Pomiar i jakość. Adresy stron się nie zmieniają; obszar to tylko sposób
+  oraz Pomiar i jakość (od 2026-12-16, /pomiar). Adresy stron się nie zmieniają; obszar to tylko sposób
   pokazania nawigacji (szyna + drzewo w panelu bocznym, arkusz „Więcej” na telefonie, kafle na pulpicie).
   Moduł czysty (bez Reacta) — ikony dobiera komponent po kluczu `icon`.
 */
@@ -31,7 +31,7 @@ export const OBSZAR: Record<ObszarKey, ObszarDef> = {
     lead: "Narzędzia, płytki, wzory, proces skrawania, mocowanie, materiały i strategie obróbki.",
   },
   pomiar: {
-    key: "pomiar", nr: "03", title: "Pomiar i jakość", rail: "Pomiar", href: null, soon: true,
+    key: "pomiar", nr: "03", title: "Pomiar i jakość", rail: "Pomiar", href: "/pomiar",
     lead: "Tolerancje i pasowania, GD&T, chropowatość, przyrządy pomiarowe, pomiar CMM i FAI.",
   },
 };
@@ -67,12 +67,22 @@ export interface TreeNode {
 }
 
 export interface TechData {
-  dzialy: { slug: string; title: string; icon: string }[];
+  /** obszar: "pomiar" = dział Pomiaru i jakości (adres /pomiar/…); brak = Technologia */
+  dzialy: { slug: string; title: string; icon: string; obszar?: "tech" | "pomiar" }[];
   arts: { dzial: string; slug: string; title: string; order: number }[];
 }
 
-/** Planowany zakres działu Pomiar i jakość (osobny plan w przyszłości) — pozycje bez adresów. */
-export const POMIAR_PLAN = ["Tolerancje i pasowania", "GD&T — tolerancje geometryczne", "Chropowatość powierzchni", "Przyrządy pomiarowe", "Pomiar CMM", "FAI — kontrola pierwszej sztuki"];
+/** Tematy Pomiaru i jakości w przygotowaniu (kolejność planu) — w drzewie bez adresów, na /pomiar jako karty „w przygotowaniu”. */
+export const POMIAR_PLAN = ["Przyrządy", "Chropowatość", "Pomiar CMM", "FAI"];
+
+const galezie = (o: "tech" | "pomiar", baza: string, tech: TechData): TreeNode[] =>
+  tech.dzialy.filter((d) => (d.obszar ?? "tech") === o).map((d): TreeNode => {
+    const arts = tech.arts.filter((a) => a.dzial === d.slug).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "pl"));
+    return {
+      href: `${baza}/${d.slug}`, label: d.title, icon: d.icon, n: arts.length,
+      children: arts.length ? arts.map((a) => ({ href: `${baza}/${d.slug}/${a.slug}`, label: a.title })) : undefined,
+    };
+  });
 
 export function treeOf(key: ObszarKey, tech: TechData): TreeNode[] {
   if (key === "cnc") return [
@@ -87,15 +97,13 @@ export function treeOf(key: ObszarKey, tech: TechData): TreeNode[] {
   ];
   if (key === "tech") return [
     { href: "/technologia", label: "Przegląd", icon: "przeglad", exact: true },
-    ...tech.dzialy.map((d): TreeNode => {
-      const arts = tech.arts.filter((a) => a.dzial === d.slug).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "pl"));
-      return {
-        href: `/technologia/${d.slug}`, label: d.title, icon: d.icon, n: arts.length,
-        children: arts.length ? arts.map((a) => ({ href: `/technologia/${d.slug}/${a.slug}`, label: a.title })) : undefined,
-      };
-    }),
+    ...galezie("tech", "/technologia", tech),
   ];
-  return POMIAR_PLAN.map((label) => ({ href: null, label }));
+  return [
+    { href: "/pomiar", label: "Przegląd", icon: "przeglad", exact: true },
+    ...galezie("pomiar", "/pomiar", tech),
+    ...POMIAR_PLAN.map((label) => ({ href: null, label })),
+  ];
 }
 
 export const isOn = (path: string, n: TreeNode) => !!n.href && (n.exact ? path === n.href : under(path, n.href));

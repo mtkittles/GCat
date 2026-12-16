@@ -6,6 +6,10 @@
 **Działy:** `dzialy.yaml` — lista (`slug`, `title`, `short`, `zakres`, `icon`, `order`, `big`). `slug` = katalog = adres `/technologia/<slug>`.
 Ikony: `frez`, `plytka`, `wzory`, `proces`, `mocowanie`, `materialy`, `strategie` (`src/components/technologia/icons.tsx`).
 
+**Obszar działu:** pole `obszar` w `dzialy.yaml`: brak albo `tech` = Technologia, `pomiar` = Pomiar i jakość. Pliki, edytor i audyty wspólne,
+adres działu i artykułu `/pomiar/<dział>/<slug>` (`dzialHref`, `artHref` w `src/lib/technologia.ts`; strony: `src/components/technologia/strony.tsx`).
+Tematy „w przygotowaniu”: `POMIAR_PLAN` w `src/lib/obszary.ts` i karty w `src/app/pomiar/page.tsx`.
+
 **Artykuł:** `<dział>/<slug>.mdx` → `/technologia/<dział>/<slug>`. Schemat: `artykulSchema` w `src/lib/mdx/schema.ts`.
 Nowy artykuł najlepiej z edytora (`/edytor/technologia/nowy`: dział, szablon, tytuł) — plik powstaje w formacie zapisu edytora.
 

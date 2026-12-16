@@ -156,3 +156,7 @@
   nazwa: tolerancje
   haslo: ''
   opis: Tolerancje wymiarów, łańcuchy wymiarowe i przeliczanie wymiarów operacyjnych.
+- slug: pomiar
+  nazwa: pomiar
+  haslo: ''
+  opis: Pomiary części, odczyt wymagań z rysunku i ocena zgodności.

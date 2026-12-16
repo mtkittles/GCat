@@ -318,3 +318,31 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
   .live-card, .di *, .pv-call *, .pv-parts li, .pv-iso-row span, .at-tog svg { transition: none !important; }
   .live-card:hover .di * { animation: none !important; transform: none !important; }
 }
+
+/* ---------- Pomiar i jakość: podglądy kart (previews-pomiar.tsx) i strona /pomiar ---------- */
+.pq-well { flex: 1; display: grid; place-items: center; padding: .75rem; min-height: 190px; }
+.pq-well svg { width: 100%; max-height: 260px; }
+.pq-svg { display: block; width: 100%; height: auto; max-height: 110px; }
+.pq-pole { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.6; }
+.pq-walek { fill: color-mix(in srgb, var(--ink) 16%, transparent); stroke: var(--ink-2); stroke-width: 1.4; }
+.pq-pkt { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.pq-rubin { fill: #E0457B; }
+.pq-os { transform: translate(26px, -30px); }
+[data-live] .pq-os { animation: pq-os 9s ease-in-out infinite; }
+@keyframes pq-os { 0%, 100% { transform: translate(26px, -30px); } 25% { transform: translate(-38px, -18px); } 50% { transform: translate(-12px, 48px); } 75% { transform: translate(58px, 12px); } }
+[data-live] .pq-ruch { animation: pq-ruch 5s ease-in-out infinite; }
+@keyframes pq-ruch { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
+[data-live] .pq-szczeka { animation: pq-szczeka 5s cubic-bezier(.3, .8, .3, 1) infinite; }
+@keyframes pq-szczeka { 0% { transform: translateX(70px); } 45%, 80% { transform: none; } 100% { transform: translateX(70px); } }
+[data-live] .pq-sonda { animation: pq-sonda 8s ease-in-out infinite; }
+@keyframes pq-sonda {
+  0%, 100% { transform: translate(0, -16px); } 6%, 12% { transform: none; } 18% { transform: translate(0, -16px); } 25% { transform: translate(50px, -16px); } 31%, 37% { transform: translate(50px, 0); }
+  43% { transform: translate(50px, -16px); } 50% { transform: translate(100px, -16px); } 56%, 62% { transform: translate(100px, 0); } 68% { transform: translate(100px, -16px); } 75% { transform: translate(150px, -16px); } 81%, 87% { transform: translate(150px, 0); } 93% { transform: translate(150px, -16px); }
+}
+.pq-tak { fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+[data-live] .pq-tak { animation: pq-tak 5s linear infinite both; }
+@keyframes pq-tak { 0%, 6% { stroke-dashoffset: 100; } 14%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
+.pom-proba { display: grid; gap: 1.25rem; align-items: start; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.pom-proba-t { display: grid; gap: .75rem; max-width: 46ch; }
+.pom-proba-t p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+@media (min-width: 1080px) { .pom-proba { grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: 2.5rem; } }

@@ -4,7 +4,7 @@ import TechSearch from "@/components/technologia/TechSearch";
 import TechThumb from "@/components/technologia/TechThumb";
 import TechCards from "@/components/technologia/TechCards";
 import { levelName } from "@/lib/gcodes";
-import { artHref, artsOf, artykulow, dzialy, publicArts, recent, TYP_LABEL } from "@/lib/technologia";
+import { artHref, artsObszaru, artsOf, artykulow, dzialyObszaru, recent, TYP_LABEL } from "@/lib/technologia";
 import PageHead from "@/components/ui/PageHead";
 import { ArrowRight } from "lucide-react";
 import { meta } from "@/lib/seo";
@@ -14,6 +14,9 @@ export const metadata: Metadata = meta({
   opis: "Narzędzia, płytki ISO, obliczenia parametrów skrawania, proces, mocowanie, materiały i strategie obróbki — po polsku, ze źródłami.",
   sciezka: "/technologia",
 });
+
+const dzialy = dzialyObszaru("tech");
+const publicArts = artsObszaru("tech");
 
 /* /technologia — szukajka, „żywe karty” działów (V3.0b, TechCards), ostatnio dodane. Dział darmowy (decyzja 2026-11-21). */
 export default function TechnologiaPage() {

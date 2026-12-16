@@ -100,10 +100,12 @@ export type Haslo = z.infer<typeof hasloSchema>;
 // ───────────── Technologia: content/technologia/dzialy.yaml i <dział>/<slug>.mdx ─────────────
 
 /** Ikony działów (src/components/technologia/icons.tsx). */
-export const DZIAL_IKONY = ["frez", "plytka", "wzory", "proces", "mocowanie", "materialy", "strategie", "technologia"] as const;
+export const DZIAL_IKONY = ["frez", "plytka", "wzory", "proces", "mocowanie", "materialy", "strategie", "technologia", "tolerancje"] as const;
 export const dzialSchema = z.strictObject({
-  /** = nazwa katalogu; adres /technologia/<slug> */
+  /** = nazwa katalogu; adres /technologia/<slug>, w obszarze Pomiar i jakość /pomiar/<slug> */
   slug,
+  /** obszar serwisu (src/lib/obszary.ts): tech = Technologia, pomiar = Pomiar i jakość; pliki w tym samym katalogu treści */
+  obszar: z.enum(["tech", "pomiar"]).default("tech"),
   title: text,
   /** jedno zdanie na kaflu i pod tytułem działu */
   short: text,

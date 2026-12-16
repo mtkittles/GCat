@@ -5,7 +5,7 @@ import { DzialIcon } from "@/components/technologia/icons";
 import PageBanner from "@/components/ui/PageBanner";
 import { nowyArtykul, slugTytulu, SZABLONY } from "@/lib/edytor/szablony";
 import { ARTYKUL_TYPY, OBROBKI } from "@/lib/mdx/schema";
-import { artsOf, artykuly, dzialy, OBROBKA_LABEL, type ArtTyp } from "@/lib/technologia";
+import { artsOf, artykuly, dzialHref, dzialy, OBROBKA_LABEL, type ArtTyp } from "@/lib/technologia";
 import ArtykulEditor from "./ArtykulEditor";
 
 /* Formularz „Nowy artykuł”: dział, szablon (Karta narzędzia / Temat / Porównanie), tytuł i adres → edytor z szablonem. */
@@ -64,7 +64,7 @@ export default function NowyArtykul() {
           <label className="ed-field"><span>Tytuł</span><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="np. Frez trzpieniowy kulisty" autoFocus /></label>
           <label className="ed-field"><span>Adres (slug, nazwa pliku — później się nie zmienia)</span>
             <input className="is-mono" value={slug} onChange={(e) => setSlugEdit(e.target.value)} placeholder="frez-kulisty" />
-            <small>/technologia/{dzial}/{slug || "…"}{taken ? " — taki artykuł już jest" : !okSlug && slug ? " — tylko małe litery, cyfry i myślniki" : ""}</small>
+            <small>{dzialHref(dzial)}/{slug || "…"}{taken ? " — taki artykuł już jest" : !okSlug && slug ? " — tylko małe litery, cyfry i myślniki" : ""}</small>
           </label>
           <div className="rys-checks" role="group" aria-label="Obróbka">
             {OBROBKI.map((o) => <label key={o}><input type="checkbox" checked={obr.includes(o)} onChange={() => setObr(obr.includes(o) ? obr.filter((x) => x !== o) : OBROBKI.filter((x) => x === o || obr.includes(x)))} />{OBROBKA_LABEL[o]}</label>)}

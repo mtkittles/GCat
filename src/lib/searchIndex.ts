@@ -7,7 +7,7 @@ import { flatBlocks, type Block } from "./article";
 import { norm, queryTerms } from "./searchNorm";
 // Technologia: frontmatter (technologia.json) i tekst artykułów (szukaj-technologia.json); bez artykułów Pro
 import techText from "../../content/.generated/szukaj-technologia.json";
-import { artHref, dzialBySlug, publicArts, TYP_LABEL } from "./technologia";
+import { artHref, BAZA, dzialBySlug, obszarDzialu, publicArts, TYP_LABEL } from "./technologia";
 import { texPlain } from "@/components/Wzor";
 // Labs: wpisy laboratorium (labs.json) i ich tekst (szukaj-labs.json)
 import labsText from "../../content/.generated/szukaj-labs.json";
@@ -51,7 +51,7 @@ export const searchDocs: SearchDoc[] = [
     href: `/slownik#${g.anchor}`, body: [g.term, ...g.aliases, g.def].join(" "),
   })),
   ...publicArts.map((a) => ({
-    kind: "artykuł" as const, title: a.title, subtitle: `Technologia · ${dzialBySlug(a.dzial)?.title ?? a.dzial} · ${TYP_LABEL[a.typ]}`,
+    kind: "artykuł" as const, title: a.title, subtitle: `${BAZA[obszarDzialu(a.dzial)].title} · ${dzialBySlug(a.dzial)?.title ?? a.dzial} · ${TYP_LABEL[a.typ]}`,
     href: artHref(a), body: [a.title, a.short, ...a.normy, (techText as Record<string, string>)[a.key] ?? ""].join(" "),
   })),
   ...wpisy.map((w) => ({

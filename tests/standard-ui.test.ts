@@ -52,7 +52,7 @@ describe("standard UI — typografia", () => {
 
 describe("standard UI — szkielet podstron (UI-6)", () => {
   const LIST = ["src/app/nauka/page.tsx", "src/components/lesson/TrackPage.tsx", "src/app/kody/page.tsx", "src/app/programy/page.tsx",
-    "src/app/zadania/ExerciseList.tsx", "src/app/slownik/Glossary.tsx", "src/app/technologia/page.tsx", "src/app/technologia/[dzial]/page.tsx",
+    "src/app/zadania/ExerciseList.tsx", "src/app/slownik/Glossary.tsx", "src/app/technologia/page.tsx", "src/components/technologia/strony.tsx", "src/app/pomiar/page.tsx",
     "src/app/fiszki/Flashcards.tsx", "src/app/kalkulator/Calc.tsx", "src/app/szukaj/Results.tsx", "src/app/nauka/start/page.tsx", "src/app/konto/Account.tsx"];
   it("podstrony mają wspólny nagłówek PageHead, bez napisu nad tytułem i bez zdjęcia", () => {
     for (const f of LIST) {

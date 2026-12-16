@@ -21,6 +21,16 @@ export function ShotLesson() {
           <li className="is-ok"><code><i className="k-arc">G02</i> X10. Y55. R15.</code><Check /></li>
           <li><code>G01 X10. Y55. F400</code></li>
         </ul>
+        {/* rysunek do pytania — tylko w dużej karcie na komputerze (pulpit.css) */}
+        <div className="sh-rys">
+          <svg viewBox="0 0 300 190">
+            <path d="M290 60H110A50 50 0 0 0 60 110V184" className="sh-krawedz" />
+            <path d="M35 184V110" className="sh-g1" /><path d="M35 110A75 75 0 0 1 110 35" className="sh-g2 sh-ruch" pathLength={100} /><path d="M110 35H290" className="sh-g1" />
+            <path d="M110 110 57 57" className="sh-prom" /><path d="M110 110H60" className="sh-prom" /><circle cx="110" cy="110" r="2.6" className="sh-srodek" />
+            <circle cx="57" cy="57" r="25" className="sh-tool" />
+            <text x="118" y="126">środek łuku X10 Y40</text><text x="122" y="102">R10 + 5 mm = R15</text><text x="205" y="75">krawędź detalu</text><text x="200" y="26">środek freza</text>
+          </svg>
+        </div>
       </div>
     </div>
   );

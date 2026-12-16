@@ -4,6 +4,7 @@
   Wynik: docs/przeglad-szkicow/README.md (spis i instrukcja) + jeden plik na dział.
   Plik generowany — po zmianie treści uruchom skrypt ponownie; zaznaczenia [x] zrób w kopii albo w PR, nie tutaj.
 */
+import { artHref } from "../src/lib/technologia";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
 import { loadContent, splitFrontmatter, type ArtykulEntry } from "@/lib/mdx/loader";
@@ -52,10 +53,10 @@ function sekcja(a: ArtykulEntry): string {
   const progs = mdxPrograms(body).length;
   const rys = (body.match(/<(Diagram|Rys)\b/g) ?? []).length;
   const wzory = (body.match(/<Wzor\b/g) ?? []).length;
-  const href = `/technologia/${d.dzial}/${d.slug}`;
+  const href = artHref(d);
   const L: string[] = [];
   L.push(`### ${d.title}`, "");
-  L.push(`[Strona](${SITE}${href}) · [Edytor](${SITE}/edytor${href}) · dodano ${d.dodano} · poziom ${d.poziom}${d.plan === "pro" ? " · **Pro**" : ""}`, "");
+  L.push(`[Strona](${SITE}${href}) · [Edytor](${SITE}/edytor/technologia/${d.dzial}/${d.slug}) · dodano ${d.dodano} · poziom ${d.poziom}${d.plan === "pro" ? " · **Pro**" : ""}`, "");
   L.push(`**Źródła (${d.sources.length})**`, "");
   for (const s of d.sources) {
     const r = sources[s.id];

@@ -1,19 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { bento, isObszar, isOn, obszarOf, OBSZAR, OBSZARY, onTrail, treeOf, type TechData } from "@/lib/obszary";
+import { bento, isObszar, isOn, obszarOf, OBSZAR, OBSZARY, onTrail, POMIAR_PLAN, treeOf, type TechData } from "@/lib/obszary";
 import { PREFS_SCRIPT } from "@/lib/ui/prefs";
 import { rpm } from "@/components/obszary/previews";
-import { dzialy, publicArts } from "@/lib/technologia";
+import { dzialy as wszystkie, dzialyObszaru, publicArts } from "@/lib/technologia";
+
+const dzialy = dzialyObszaru("tech");
 
 const tech: TechData = {
-  dzialy: dzialy.map(({ slug, title, icon }) => ({ slug, title, icon })),
+  dzialy: wszystkie.map(({ slug, title, icon, obszar }) => ({ slug, title, icon, obszar })),
   arts: publicArts.map(({ dzial, slug, title, order }) => ({ dzial, slug, title, order })),
 };
 
 describe("obszary nauki (V3.0b)", () => {
-  it("trzy obszary, Pomiar i jakość zapowiedziany bez adresu", () => {
+  it("trzy obszary, Pomiar i jakość pod /pomiar (od 2026-12-16)", () => {
     expect(OBSZARY).toEqual(["cnc", "tech", "pomiar"]);
-    expect(OBSZAR.pomiar.soon).toBe(true);
-    expect(OBSZAR.pomiar.href).toBeNull();
+    expect(OBSZAR.pomiar.soon).toBeUndefined();
+    expect(OBSZAR.pomiar.href).toBe("/pomiar");
     expect(isObszar("tech")).toBe(true);
     expect(isObszar("x")).toBe(false);
   });
@@ -46,10 +48,16 @@ describe("obszary nauki (V3.0b)", () => {
     expect(onTrail(path, t.find((n) => n.href === "/technologia/obliczenia")!)).toBe(false);
   });
 
-  it("drzewo CNC: Nauka z frezowaniem i toczeniem; Pomiar — same zapowiedzi", () => {
+  it("drzewo CNC: Nauka z frezowaniem i toczeniem; Pomiar — gotowe działy, potem zapowiedzi bez adresu", () => {
     const c = treeOf("cnc", tech);
     expect(c[0].children?.map((n) => n.href)).toEqual(["/nauka/frezowanie", "/nauka/toczenie"]);
-    expect(treeOf("pomiar", tech).every((n) => n.href === null)).toBe(true);
+    const p = treeOf("pomiar", tech);
+    expect(p[0]).toMatchObject({ href: "/pomiar", exact: true });
+    expect(p[1].href).toBe("/pomiar/tolerancje-geometryczne");
+    expect(p[1].children?.[0].href).toBe("/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy");
+    expect(p.slice(2).map((n) => n.label)).toEqual(POMIAR_PLAN);
+    expect(p.slice(2).every((n) => n.href === null)).toBe(true);
+    expect(obszarOf("/pomiar/tolerancje-geometryczne")).toBe("pomiar");
   });
 
   it("bento: dział big jako kafel 4 × 2, dwa obok, rzędy po trzy, reszta pasem", () => {

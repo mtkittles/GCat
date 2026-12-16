@@ -2,7 +2,7 @@
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { gcodes } from "@/lib/gcodes";
 import { ARTYKUL_TYPY, OBROBKI } from "@/lib/mdx/schema";
-import { lekcje, OBROBKA_LABEL, tagi as TAGI, TYP_LABEL } from "@/lib/technologia";
+import { dzialHref, lekcje, OBROBKA_LABEL, tagi as TAGI, TYP_LABEL } from "@/lib/technologia";
 import { Group, ListEdit, Seg, Text, type Src } from "./Panel";
 
 /* Panel „Artykuł”: pola frontmattera artykułu Technologii (schemat: artykulSchema w src/lib/mdx/schema.ts). */
@@ -37,7 +37,7 @@ export default function ArtykulPanel({ data, onChange }: { data: Data; onChange:
     <>
       <Group title="Nagłówek" id="f-head">
         <Text id="f-title" label="Tytuł" value={s("title")} onChange={(v) => set("title", v)} />
-        <p className="rys-tip">Adres: <code>/technologia/{s("dzial")}/{s("slug")}</code> — stały (nazwa pliku).</p>
+        <p className="rys-tip">Adres: <code>{dzialHref(s("dzial"))}/{s("slug")}</code> — stały (nazwa pliku).</p>
         <Seg label="Szablon" value={s("typ") as (typeof ARTYKUL_TYPY)[number]} options={ARTYKUL_TYPY.map((t) => [t, TYP_LABEL[t]] as [typeof t, string])} onChange={(v) => set("typ", v)} />
         <Seg label="Poziom" value={Number(data.poziom ?? 1)} options={[[1, "Podstawy"], [2, "Średni"], [3, "Zaawansowany"]]} onChange={(v) => set("poziom", v)} />
         <div className="rys-checks" role="group" aria-label="Obróbka">
