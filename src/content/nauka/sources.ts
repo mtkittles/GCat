@@ -2153,6 +2153,90 @@ export const sources: Record<string, Source> = {
     url: "https://engineering.purdue.edu/ME556/Documents/Surface%20Roughness.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ujemne Rsk — powierzchnia z wgłębień, dobra do smarowania; dodatnie — szczyty; Rku — miara ostrości profilu.",
   },
+  "matuszewski-nosnosc": {
+    id: "matuszewski-nosnosc", short: "Matuszewski — nośność powierzchni", author: "M. Matuszewski",
+    title: "Nośność powierzchni a rodzaj jej obróbki", edition: "Tribologia 6/2011, s. 143–150",
+    url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BPS1-0046-0076/c/Tribologia_6_2011_Matuszewski.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): krzywa udziału materiału (s. 144), Rk rdzeń, Rpk docieranie i odporność na ścieranie, Rvk utrzymanie oleju (s. 144–145); próby C45, do 2000 m: Rpk szybko maleje na początku, Rvk prawie stałe (s. 146–148).",
+  },
+  "imagemet-iso13565": {
+    id: "imagemet-iso13565", short: "Image Metrology — ISO 13565-2", author: "Image Metrology",
+    title: "The ISO 13565-2 Standard (Roughness and Texture Parameters)",
+    url: "https://www.imagemet.com/WebHelp6/Content/RoughnessAnalysis/RoughnessISO13565.htm", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): filtr dwustopniowy; prosta przez 40% punktów o najmniejszym nachyleniu, przedłużenie do 0 i 100%, Mr1 i Mr2, Rk, pola A1 i A2, Rpk i Rvk jako wysokości trójkątów prostokątnych.",
+  },
+  "digitalsurf-iso13565": {
+    id: "digitalsurf-iso13565", short: "Digital Surf — parametry ISO 13565", author: "Digital Surf",
+    title: "Functional Parameters from ISO 13565",
+    url: "https://guide.digitalsurf.com/en/guide-iso-13565-parameters.html", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): Rk tylko dla krzywej w kształcie S; Rpk — szczyty usuwane w pracy, Rvk — rowki na smar; filtr ISO 13565-1 zastąpiony regresyjnym Gaussa ISO 16610-31.",
+  },
+  "digitalsurf-parametry21920": {
+    id: "digitalsurf-parametry21920", short: "Digital Surf — parametry ISO 21920", author: "Digital Surf",
+    title: "Parameters of ISO 21920",
+    url: "https://guide.digitalsurf.com/en/guide-iso-21920-parameters.html", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): Rmr, Rdc, Rk, Rpk, Rvk bez zmian; nowe Rmc, Rpkx, Rvkx; Rmr1/Rmr2 przemianowane na Rmrk1/Rmrk2.",
+  },
+  "qualitymag-krzywa": {
+    id: "qualitymag-krzywa", short: "Quality Magazine — krzywa materiałowa", author: "Quality Magazine",
+    title: "A Different Slice of Surface Finish",
+    url: "https://www.qualitymag.com/articles/92095-a-different-slice-of-surface-finish", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): dwie powierzchnie Ra 2,4 µm — Rk 8,2 (słabe własności zużyciowe) i Rk 1,9 z Rpk 0,9 oraz dużym Rvk; przesunięcie odniesienia Rmr typowo 0–5%.",
+  },
+  "motorservice-honowanie": {
+    id: "motorservice-honowanie", short: "Motorservice — ocena honowania", author: "Motorservice (Kolbenschmidt)",
+    title: "Testing of honing results",
+    url: "https://www.ms-motorservice.com/sg/en/technipedia/honing-results-assessment", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026), odcinek 4,8 mm, końcówka 2 µm. Osobowe: Ra 0,15–0,40, Rpk < 0,20, Rk 0,20–0,60, Rvk 1,40–1,80, Mr1 4–12%, Mr2 75–90%. Użytkowe diesel: Ra 0,30–0,50, Rpk 0,20–0,40, Rk 0,50–1,50, Rvk 1,50–2,00, Mr1 4–10%, Mr2 80–90%.",
+  },
+  "skf-uszczelnienia": {
+    id: "skf-uszczelnienia", short: "SKF — uszczelnienia hydrauliczne", author: "SKF",
+    title: "Hydraulic seals (katalog)",
+    url: "https://cdn.skfmediahub.skf.com/api/public/09d1d840c2d1f94d/pdf_preview_medium/09d1d840c2d1f94d_pdf_preview_medium.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): Rmr na głębokości 0,5 Rz przy cref 0% (s. 15); tłoczysko Ra 0,05–0,3, Rz 0,4–2,5, Rmr 50–95% (s. 16); spoczynkowe pod ciśnieniem Ra ≤ 0,8 µm (s. 17).",
+  },
+  "trelleborg-powierzchnie": {
+    id: "trelleborg-powierzchnie", short: "Trelleborg — powierzchnie współpracujące", author: "Trelleborg Sealing Solutions",
+    title: "Introduction to counter surfaces (whitepaper)",
+    url: "https://www.trelleborg.com/seals/-/media/tss-media-repository/tss_website/services-and-tools/technical-library/whitepapers/introduction-to-counter-surfaces-whitepaper_en.pdf?rev=-1", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): s. 9 rys. 4 — tłoczysko chromowane Ra 0,05–0,3 (PTFE) / 0,05–0,4 (TPU), Rz 0,6–2,0, Rpk 0,05–0,30/0,40, Rvk 0,05–0,8, Rmr 50–70% przy c = 0,25 Rz; Cref 5% chrom i miękkie powłoki, 2% azotowane i hartowane, 0% ceramiczne.",
+  },
+  "grzesik-topografia-2015": {
+    id: "grzesik-topografia-2015", short: "Grzesik — topografia a własności eksploatacyjne", author: "W. Grzesik (Politechnika Opolska), Mechanik",
+    title: "Wpływ topografii powierzchni na właściwości eksploatacyjne części maszyn", edition: "Mechanik 8–9/2015, s. 587–593",
+    url: "https://www.mechanik.media.pl/pliki/do_pobrania/artykuly/22/grzesik.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): przy smarowaniu tarcie maleje, gdy Rvk > Rpk; zmęczenie — Rt razem z Rku, przy Ra 2,5–5 µm ważniejsze naprężenia własne i mikrostruktura; tabl. III: Z 775 MPa polerowana (Ra 0,1–0,3), 690 MPa szlifowana (Ra 0,5–1,4); przy smarowaniu i uszczelnieniu falistość Wa ważniejsza niż Ra i Rq. Rozkładu kropek w tabl. I i II nie cytować (układ kolumn niepewny).",
+  },
+  "pawlus-2021": {
+    id: "pawlus-2021", short: "Pawlus, Reizer, Wieczorowski — parametry funkcjonalne", author: "P. Pawlus, R. Reizer, M. Wieczorowski",
+    title: "Functional Importance of Surface Texture Parameters", edition: "Materials 14 (2021) 5326",
+    url: "https://www.mdpi.com/1996-1944/14/18/5326/htm", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch w części (12/2026): ujemna skośność — mniejsze tarcie i zużycie, dobre utrzymanie smaru (rozdz. 2); większe Sk — większe zużycie oleju; rodzina Sk łatwa w rachunku, ale błędne użycie daje poważne błędy (rozdz. 5).",
+  },
+  "machinedesign-tloczyska": {
+    id: "machinedesign-tloczyska", short: "Machine Design — powierzchnia tłoczysk", author: "J. Johnson (Simrit), Machine Design",
+    title: "New surface-inspection techniques improve hydraulic cylinder rods and seals",
+    url: "https://www.machinedesign.com/news/new-surface-inspection-techniques-improve-hydraulic-cylinder-rods-and-seals", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): Rpk — ścieranie uszczelnienia, Rvk — film smarny, Rvkx — za głębokie rowki; Mr 50–90% przy Cref 0% i c = Rz/2; Ra nie wystarcza.",
+  },
+  "ima-stuttgart-waly": {
+    id: "ima-stuttgart-waly", short: "IMA Stuttgart — czopy pod uszczelniacze", author: "Universität Stuttgart, IMA",
+    title: "Optimal Shaft Counterfaces for Radial Shaft Seals — Plunge Grinding", edition: "IMA-TechSheet 104170",
+    url: "https://www.ima.uni-stuttgart.de/dokumente/forschung/dichtungstechnik/dienstleistungen/en/104170en.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026), s. 1: DIN Rz 1–5, Ra 0,2–0,8, Rmax < 6,3 µm; IMA Rz 2,5–5, Ra 0,4–0,7, Wt < 1,0 µm; za gładko — słabe docieranie, brak filmu, wysoka temperatura; za chropowato — zużycie; skręt śladów — przeciek lub brak smarowania; szlifowanie wgłębne bez skrętu.",
+  },
+  "pollub-wciskowe": {
+    id: "pollub-wciskowe", short: "Politechnika Lubelska — połączenia wciskowe", author: "J. Czarnigowski (Politechnika Lubelska)",
+    title: "Podstawy konstrukcji maszyn, wykład 13: Połączenia wciskowe",
+    url: "https://wm.pollub.pl/fcp/8PREgARcJNScXKxEMUA9DAmltVyVUFDFqUVJWazkALV96cypSPhRaWXI0D1ZUShtGPlY7MRk8VhIgXFdYVmsjBzRWKw/_global/public/wm/files/65/attachment/3128wyklad-13-polaczenia-wciskowe.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): ΔW = a · (Rzc + Rzp) (slajd 8), dla połączenia skurczowego ΔW = 0 (slajd 9). Zakres a w odczycie nieczytelny — nie cytować.",
+  },
+  "persson-wcisk-2022": {
+    id: "persson-wcisk-2022", short: "Persson — chropowatość a połączenia wciskowe", author: "B. N. J. Persson",
+    title: "Influence of Surface Roughness on Press Fits", edition: "Tribology Letters 2022",
+    url: "https://ouci.dntb.gov.ua/works/4KB61Vq7", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026), bibliografia, poz. 6: DIN 7190 (2001) zmniejszało wcisk o 0,8 Rz, DIN 7190 (2017) o 0,4 Rz.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

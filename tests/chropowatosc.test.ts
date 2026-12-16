@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALFA, DX, FDX, liniaSrednia, parametry, profil, profilFiltr, raSladu, RA0, rozklad, slad, zRysa, type RodzajPow, type Tekstura } from "@/lib/chropowatosc";
+import { ALFA, DX, FDX, krzywa, liniaSrednia, mapa, parametry, poziom, profil, profilFiltr, raSladu, RA0, rdzen, rmr, rmrUmowa, rozklad, slad, starcie, zRysa, type RodzajPow, type Tekstura } from "@/lib/chropowatosc";
 
 const fala = (l: number, dx: number, L: number, A = 1) => Array.from({ length: Math.round(L / dx) + 1 }, (_, i) => A * Math.sin((2 * Math.PI * i * dx) / l));
 const srodek = (z: number[]) => z.slice(Math.round(z.length / 3), Math.round((2 * z.length) / 3));
@@ -47,5 +47,36 @@ describe("parametry", () => {
 describe("kierunek pomiaru", () => {
   it("wzdłuż śladów toczenia i szlifowania Ra jest kilka razy mniejsze niż w poprzek", () => {
     for (const t of ["toczona", "szlifowana"] as Tekstura[]) expect(raSladu(slad(t, 0)), t).toBeLessThan(raSladu(slad(t, 90)) * 0.45);
+  });
+});
+
+describe("krzywa materiałowa", () => {
+  it("rmr i poziom są odwrotne; na dole 100%, krzywa nie rośnie", () => {
+    const z = profil("szlifowana"), K = krzywa(z);
+    expect(rmr(z, K[K.length - 1])).toBe(1);
+    for (const p of [0.1, 0.5, 0.9]) expect(rmr(z, poziom(K, p))).toBeCloseTo(p, 2);
+    for (let i = 1; i < K.length; i++) expect(K[i]).toBeLessThanOrEqual(K[i - 1]);
+  });
+  it("rdzeń: krzywa z prostą i trójkątami o znanych wymiarach daje te same liczby", () => {
+    // szczyt: trójkąt 2 µm na 10%, rdzeń 1 µm na całej szerokości, rowek: trójkąt 4 µm na 20%
+    const K = Array.from({ length: 2001 }, (_, i) => { const p = i / 2000; return -p + (p < 0.1 ? 2.1 * (1 - p / 0.1) + 0 : 0) - (p > 0.8 ? 4 * ((p - 0.8) / 0.2) : 0); }), r = rdzen(K);
+    expect(r.Rk).toBeCloseTo(1, 2); expect(r.S).toBe(true); expect(r.gora).toBeCloseTo(0, 2); expect(r.dol).toBeCloseTo(-1, 2);
+    // poziom 0 przecina szczyt przed jego końcem, poziom −1 przecina rowek za jego początkiem
+    expect(r.Mr1).toBeCloseTo(0.0955, 2); expect(r.Mr2).toBeCloseTo(0.8095, 2);
+    expect(r.Rpk).toBeCloseTo(2.1, 1); expect(r.Rvk).toBeCloseTo(4, 1);
+  });
+  it("gładzona: małe Rpk, duże Rvk; odbicie zamienia je miejscami; toczona bez kształtu S", () => {
+    const g = rdzen(krzywa(profil("gladzona"))), o = rdzen(krzywa(profil("szczyty")));
+    expect(g.Rvk).toBeGreaterThan(8 * g.Rpk); expect(o.Rpk).toBeCloseTo(g.Rvk, 1); expect(o.Rk).toBeCloseTo(g.Rk, 3); expect(g.Mr1).toBeLessThan(0.12); expect(g.S).toBe(true);
+    expect(rdzen(krzywa(profil("toczona"))).S).toBe(false);
+  });
+  it("umowa zmienia wynik na tym samym profilu", () => {
+    const z = profil("szlifowana"), K = krzywa(z), Rz = parametry(z, DX).Rz, a = rmrUmowa(K, 0, 0.5 * Rz), b = rmrUmowa(K, 0.05, 0.25 * Rz), c = rmrUmowa(K, 0, 0.25 * Rz);
+    expect(a).toBeGreaterThan(b); expect(b).toBeGreaterThan(2 * c);
+  });
+  it("docieranie: równe Sa, styk rośnie z głębokością, gładzona wygrywa z ostrymi szczytami i trzyma olej", () => {
+    const st = (r: RodzajPow, h: number) => { const m = mapa(r); let t = -Infinity; for (const v of m) t = Math.max(t, v); return starcie(m, t - h); };
+    for (const r of ["toczona", "szlifowana", "gladzona", "szczyty"] as RodzajPow[]) { const m = mapa(r); let s = 0; for (const v of m) s += Math.abs(v) / m.length; expect(s).toBeCloseTo(RA0, 2); expect(st(r, 2).styk).toBeGreaterThan(st(r, 1).styk); }
+    expect(st("gladzona", 2).styk).toBeGreaterThan(5 * st("szczyty", 2).styk); expect(st("gladzona", 2).pustki).toBeGreaterThan(0.1);
   });
 });

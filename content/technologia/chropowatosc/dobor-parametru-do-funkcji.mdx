@@ -1,0 +1,137 @@
+---
+title: Dobór parametru chropowatości do funkcji
+slug: dobor-parametru-do-funkcji
+dzial: chropowatosc
+typ: temat
+order: 40
+short: >-
+  Który parametr sprawdzać na gładzi cylindra, tłoczysku, czopie pod
+  uszczelniacz i w połączeniu wciskowym, z przykładowymi wartościami z
+  katalogów.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 3
+normy:
+  - ISO 21920-2
+  - DIN 3760
+  - DIN 7190
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: grzesik-topografia-2015
+    where: >-
+      wpływ topografii na smarowanie, zmęczenie i szczelność; Rvk większe od Rpk
+      przy smarowaniu; Z 775 i 690 MPa
+    loc: s. 587–593
+  - id: matuszewski-nosnosc
+    where: Rpk a docieranie, Rvk a utrzymanie oleju
+    loc: s. 144–148
+  - id: pawlus-2021
+    where: ujemna skośność a tarcie i smarowanie; zastrzeżenia do rodziny Sk
+    loc: rozdz. 2 i 5
+  - id: motorservice-honowanie
+    where: zakresy dla gładzi cylindrów
+  - id: machinedesign-tloczyska
+    where: szczyty ścierają uszczelnienie, rowki trzymają film olejowy
+  - id: skf-uszczelnienia
+    where: tłoczysko Rz 0,4–2,5 µm; powierzchnie spoczynkowe Ra do 0,8 µm
+    loc: s. 14–17
+  - id: trelleborg-powierzchnie
+    where: tłoczysko chromowane Rz, Rpk, Rvk i Rmr
+    loc: s. 7–9
+  - id: ima-stuttgart-waly
+    where: >-
+      czop pod uszczelniacz: wartości DIN i IMA, skutki zbyt gładkiej i zbyt
+      chropowatej powierzchni, skręt śladów
+    loc: s. 1
+  - id: pollub-wciskowe
+    where: wcisk zmniejszony o wygładzenie nierówności, połączenie skurczowe
+    loc: slajdy 8–12
+  - id: persson-wcisk-2022
+    where: DIN 7190 — 0,8 Rz w wydaniu 2001, 0,4 Rz w wydaniu 2017
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chropowatosc
+  - pomiar
+---
+Parametr chropowatości wybiera się od końca: najpierw pytanie, co powierzchnia ma robić, potem liczba, która to pokazuje. Samo \[\[Rz|Ra]] wystarcza tam, gdzie proces jest stały i znany. Przy ruchu, smarowaniu i uszczelnieniu zwykle nie.
+
+## Teoria \{#teoria}
+
+Cztery powierzchnie poniżej mają tę samą średnią wysokość nierówności. Zetrzyj szczyty i porównaj pole styku.
+
+<Diagram id="tech-chrop-docieranie" />
+
+Po starciu 2 µm gładzona leży już na większości powierzchni i nadal ma rowki na olej. Powierzchnia z ostrymi szczytami dotyka w ułamku procenta. Tę różnicę opisują [Rpk, Rk i Rvk](/pomiar/chropowatosc/krzywa-materialowa), a Ra jej nie widzi.
+
+* **Szczyty** decydują o docieraniu i ścieraniu drugiej części: Rpk, Rp.
+* **Rdzeń** decyduje o nośności: Rk, Rmr.
+* **Rowki** decydują o smarowaniu, ale też o karbach: Rvk, Rv.
+
+## Powierzchnie smarowane \{#smarowane}
+
+**Gładź cylindra** potrzebuje gładkiego wierzchu i głębokich rowków. Dlatego honuje się ją dwa razy: najpierw zgrubnie, potem krótko, żeby ściąć same szczyty. Kontroluje się Rpk, Rk i Rvk.
+
+**Tłoczysko siłownika** pracuje z miękkim uszczelnieniem. Szczyty je ścierają, a płytkie rowki trzymają film oleju. Za głębokie rowki przenoszą olej na zewnątrz.
+
+**Czop pod uszczelniacz wargowy** ma dolną granicę chropowatości. Za gładki nie utrzyma filmu oleju i warga się przegrzewa, za chropowaty szybko ją ściera. Ślady nie mogą tworzyć gwintu, bo obracający się wał pompowałby olej. Dlatego szlifuje się go wgłębnie, bez posuwu wzdłuż osi.
+
+<Table caption="Przykładowe wartości z katalogów i zaleceń; zawsze sprawdź katalog swojego uszczelnienia" uklad="liczby">
+  | Powierzchnia      | Ra \[µm]  | Rz \[µm] | Co jeszcze                |
+  | ----------------- | --------- | -------- | ------------------------- |
+  | gładź, osobowe    | 0,15–0,40 | —        | Rpk do 0,2; Rvk 1,4–1,8   |
+  | tłoczysko, SKF    | 0,05–0,3  | 0,4–2,5  | Rmr 50–95%, c = 0,5 Rz    |
+  | tłoczysko, Trell. | 0,05–0,4  | 0,6–2,0  | Rpk do 0,4; Rvk do 0,8    |
+  | czop, DIN         | 0,2–0,8   | 1–5      | Rmax poniżej 6,3 µm       |
+  | czop, IMA         | 0,4–0,7   | 2,5–5    | falistość Wt poniżej 1 µm |
+  | spoczynkowa, SKF  | do 0,8    | —        | pod ciśnieniem            |
+</Table>
+
+## Połączenie wciskowe \{#wcisk}
+
+Średnicę mierzy się po szczytach. Przy wtłaczaniu szczyty się wygładzają, więc prawdziwy wcisk jest mniejszy od zmierzonego.
+
+<Diagram id="tech-chrop-wcisk" />
+
+<Wzor f="\Delta W = a \cdot (Rz_w + Rz_p)" legend="ΔW — strata wcisku [µm]; a — współczynnik z normy; Rz_w — chropowatość wału [µm]; Rz_p — chropowatość piasty [µm]" caption="Strata wcisku przez wygładzenie" />
+
+Norma DIN 7190 w wydaniu z 2001 roku przyjmowała a = 0,8, w wydaniu z 2017 roku a = 0,4.
+
+Przykład (wartości przyjęte do rachunku): wcisk zmierzony 30 µm, wał i piasta po Rz 6,3 µm.
+
+<Wzor f="\Delta W = 0,4 \cdot (6,3 + 6,3) = 5,0\ \text{µm}" caption="Strata według wydania 2017" kind="obliczenie" />
+
+Zostaje 25 µm, a według starszego wydania 20 µm. Po toczeniu na Rz 16 µm strata wynosi 12,8 albo 25,6 µm, czyli w gorszym przypadku prawie cały wcisk. W połączeniu skurczowym, składanym na gorąco, szczyty się nie ścinają i straty się nie odejmuje.
+
+## Części obciążone zmiennie \{#zmęczenie}
+
+Dno rowka działa jak karb. Przy obciążeniach zmiennych patrzy się więc na najgłębsze wgłębienia, czyli Rt i Rv, oraz na ostrość profilu Rku. W zestawieniu z Politechniki Opolskiej granica zmęczenia wynosiła 775 MPa dla powierzchni polerowanej i 690 MPa dla szlifowanej.
+
+Przy chropowatości Ra 2,5–5 µm ważniejsze od samej wysokości stają się naprężenia własne i struktura materiału. Gładka powierzchnia z przypaleniem szlifierskim może pęknąć wcześniej niż chropowatsza bez niego.
+
+## Jak wybrać \{#jak-wybrać}
+
+1. **Ustal ruch.** Ślizganie, obrót pod uszczelnieniem, spoczynek czy wcisk.
+2. **Ustal, co szkodzi.** Szczyt, rowek, kierunek śladów czy brak oleju.
+3. **Weź parametr, który to pokazuje,** i jego zakres z katalogu drugiej części: uszczelnienia, pierścienia, łożyska.
+4. **Zapisz warunki:** λc, a przy Rmr także c i Cref.
+5. **Zostaw Ra lub Rz do codziennej kontroli.** Pełny zestaw mierz przy uruchomieniu i po zmianie procesu.
+
+## Na co uważać \{#na-co-uważać}
+
+* **„Im gładziej, tym lepiej”.** Nie na cylindrze i nie pod uszczelniaczem. Wymaganie ma tam także dolną granicę.
+* **Polerowanie na poprawkę.** Papier ścierny zbija Ra, ale może zostawić skręcone ślady i usunąć rowki.
+* **Parametry z jednego katalogu do drugiego.** Rmr według SKF i Trelleborga to dwa różne pomiary.
+* **Za dużo parametrów na rysunku.** Każdy trzeba zmierzyć. Wybierz jeden lub dwa, które pilnują funkcji.
+* **Falistość.** Przy uszczelnieniach bywa ważniejsza niż Ra, a filtr ją usuwa. Trzeba ją zamówić osobno.
+
+<Note kind="warn">
+  **Katalog przed tabelą.** Wartości powyżej pokazują rząd wielkości i różnice między producentami. Do rysunku bierz wymagania konkretnego uszczelnienia, pierścienia albo łożyska.
+</Note>
