@@ -54,11 +54,13 @@ export function podstawa(el: HTMLElement) {
   const mSzk = D(new THREE.MeshStandardMaterial({ color: 0xaab1bb, metalness: 0.2, roughness: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.2, depthWrite: false }));
   const mPole = D(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false }));
   const mKr = D(new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 }));
+  /** Zasłonięta część krawędzi pola: ta sama linia, słabiej, żeby było ją widać na całej długości. */
+  const mKrU = D(new THREE.LineBasicMaterial({ transparent: true, opacity: 0.38, depthTest: false }));
   const mProf = D(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
   const mCien = D(new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 }));
   const grupa = new THREE.Group(); scene.add(grupa);
   const pow = (nu: number, nv: number, m: THREE.Material, ord = 0) => { const p = new Pow(nu, nv); D(p.g); const o = new THREE.Mesh(p.g, m); o.renderOrder = ord; o.frustumCulled = false; grupa.add(o); return p; };
-  const linie = (m: THREE.LineBasicMaterial, ord = 5) => { const g = D(new THREE.BufferGeometry()), o = new THREE.LineSegments(g, m); o.renderOrder = ord; o.frustumCulled = false; grupa.add(o); return (p: V[]) => { g.setAttribute("position", new THREE.Float32BufferAttribute(p.flat(), 3)); }; };
+  const linie = (m: THREE.LineBasicMaterial, ord = 5) => { const g = D(new THREE.BufferGeometry()), o = new THREE.LineSegments(g, m); o.renderOrder = ord; o.frustumCulled = false; grupa.add(o); if (m === mKr) { const u = new THREE.LineSegments(g, mKrU); u.renderOrder = ord - 1; u.frustumCulled = false; grupa.add(u); } return (p: V[]) => { g.setAttribute("position", new THREE.Float32BufferAttribute(p.flat(), 3)); }; };
 
   const kulka = (x = grupa) => {
     const k = new THREE.Group(); x.add(k);
@@ -82,7 +84,7 @@ export function podstawa(el: HTMLElement) {
   function motyw() {
     const l = isLight(); renderer.setClearColor(css("--paper", l ? 0xf4efe4 : 0x0a0a0b));
     K.czesc.setHex(l ? 0xaab1bb : 0xb4bac3); K.zle.setHex(l ? 0xd11f2d : 0xff4b4b); K.acc.setHex(css("--accent", 0xf97316));
-    mPole.color.setHex(l ? 0x0369a1 : 0x38bdf8); mKr.color.setHex(l ? 0x0369a1 : 0x7dd3fc); mCien.color.setHex(l ? 0x374151 : 0xcbd5e1); render();
+    mPole.color.setHex(l ? 0x0369a1 : 0x38bdf8); mKr.color.setHex(l ? 0x0369a1 : 0x7dd3fc); mKrU.color.copy(mKr.color); mCien.color.setHex(l ? 0x374151 : 0xcbd5e1); render();
   }
   motyw();
   return {

@@ -19,7 +19,7 @@ export function utworz(el: HTMLElement, r: Rodzaj, po: () => void): ScenaT | nul
 
   let licz: (s: StanT) => void;
   if (r === "plaskosc") {
-    const gora = pow(96, 64, mCz), boki = [0, 1, 2, 3].map(() => pow(40, 1, mBok)), pole = [0, 1].map(() => pow(1, 1, mPole, 3)), kr = linie(mKr), zmCien = linie(mCien);
+    const gora = pow(96, 64, mCz), boki = [0, 1, 2, 3].map(() => pow(40, 1, mBok)), pole = [0, 1].map(() => pow(1, 1, mPole, 3)), kr = linie(mKr), slad = pow(420, 6, mProf, 6);
     licz = (s) => {
       const f = ksztalt(r, s.ksz).f, h = (a: number, b: number) => f(a, b) * s.e * SK, q = (s.t * SK) / 2, P = 4;
       gora.licz((u, v) => { const a = 2 * u - 1, b = 2 * v - 1; return { p: [a * PX, h(a, b), -b * PZ], c: kol(f(a, b) * s.e, s.t) }; });
@@ -27,7 +27,9 @@ export function utworz(el: HTMLElement, r: Rodzaj, po: () => void): ScenaT | nul
       pole.forEach((p, i) => p.licz((u, v) => ({ p: [(2 * u - 1) * (PX + P), i ? q : -q, (1 - 2 * v) * (PZ + P)] })));
       const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]): [number, number] => [a * (PX + P), b * (PZ + P)]), L: V[] = [];
       for (let i = 0; i < 4; i++) { const [a, b] = [c[i], c[(i + 1) % 4]]; for (const y of [-q, q]) L.push([a[0], y, a[1]], [b[0], y, b[1]]); L.push([a[0], -q, a[1]], [a[0], q, a[1]]); }
-      kr(L); zmCien([]);
+      kr(L);
+      // droga końcówki na powierzchni: ta sama, którą pokazuje wykres
+      const ile = s.s ?? 1; wstega(slad, (u) => { const [a, b] = droga(r, u * ile); return { p: [a * PX, h(a, b) + 0.55, -b * PZ], d: f(a, b) * s.e, n1: [0, 1, 0], n2: Math.abs(b - droga(r, Math.max(0, u * ile - 0.002))[1]) > 1e-6 ? [1, 0, 0] : [0, 0, 1] }; }, s.t, 0.42);
       grupa.rotation.z = (s.pochyl * Math.PI) / 180; label = [PX + P, q, PZ + P];
       const [a, b] = droga(r, s.s ?? 0); kula.ustaw([a * PX, h(a, b), -b * PZ], [0, 1, 0]);
     };

@@ -10,7 +10,7 @@ import type { GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
 import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
-import { droga, ksztalt, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
+import { droga, granicePrzejazdow, ksztalt, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
 import type { ScenaT } from "./scena-tolerancje";
 
 const um = (v: number) => `${(v / 1000).toFixed(v % 10 ? 3 : 2).replace(".", ",")} mm`;
@@ -37,13 +37,14 @@ function Zapis({ r, t, el }: { r: Rodzaj; t: string; el: Element }) {
 
 /** Wykres odchylenia wzdłuż drogi końcówki; pas = pole tolerancji. */
 function Wykres({ r, ksz, e, t, prz, s }: { r: Rodzaj; ksz: string; e: number; t: number; prz: number; s: number | null }) {
-  const f = ksztalt(r, ksz).f, N = 240, Y = (v: number) => Math.round((45 - v * 0.62) * 10) / 10, X = (q: number) => 10 + 340 * q;
+  const f = ksztalt(r, ksz).f, N = 320, Y = (v: number) => Math.round((45 - v * 0.62) * 10) / 10, X = (q: number) => 10 + 340 * q;
   const v = Array.from({ length: N + 1 }, (_, i) => f(...droga(r, i / N, prz)) * e), q = s ?? 1;
   const P = v.map((y, i) => [X(i / N), Y(y)] as const), do_ = Math.max(1, Math.round(q * N));
-  const d = P.slice(0, do_ + 1).map(([x, y], i) => `${i && !(r === "plaskosc" && i % (N / 5) === 0) ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""), zle = v.slice(0, do_ + 1).some((y) => Math.abs(y) > t / 2 + 1e-6);
+  const d = P.slice(0, do_ + 1).map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""), zle = v.slice(0, do_ + 1).some((y) => Math.abs(y) > t / 2 + 1e-6);
   return (
     <svg viewBox="0 0 360 90" className="t3d-wyk" role="img" aria-label={`Wykres odchylenia wzdłuż drogi pomiaru; rozstęp ${um(e)}, szerokość pola ${um(t)}.`}>
       <rect x="10" y={Y(t / 2)} width="340" height={t * 0.62} className="t3d-pas" /><path d={`M10 ${Y(t / 2)}H350M10 ${Y(-t / 2)}H350`} className="t3d-gr" />
+      {r === "plaskosc" && <path d={granicePrzejazdow().map((g) => `M${Math.round(X(g) * 10) / 10} ${Y(t / 2)}V${Y(-t / 2)}`).join("")} className="t3d-podz" />}
       <path d={d} className={zle ? "t3d-lin is-zle" : "t3d-lin"} /><circle cx={P[do_][0]} cy={P[do_][1]} r="4" className="t3d-pkt" />
     </svg>
   );

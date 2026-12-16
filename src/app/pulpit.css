@@ -352,7 +352,24 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .mz-tab button { min-height: 36px; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 var(--fs-aux)/1 var(--font-sans); cursor: pointer; }
 .mz-tab button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #111214); }
 .mz-mod { min-height: 640px; min-width: 0; } .mz-mod .n3d { margin: 0; max-width: none; } .mz-mod .n3d-help { display: none; }
-@media (min-width: 1000px) { .mz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 3rem; } .mz-txt { position: sticky; top: 5rem; align-self: start; } }
+/* komputer: opis nad modelem, a w modelu symulacja i rysunek obok siebie, żeby całość mieściła się na jednym ekranie */
+.mz-mod { container: mz / inline-size; }
+@media (min-width: 1000px) {
+  .mz { gap: 1rem; }
+  .mz-txt { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 3rem; gap: .55rem; } .mz-txt p { max-width: 62ch; }
+  .mz-tab { grid-column: 1 / -1; } .mz-txt ol { grid-column: 2; grid-row: 2 / span 3; gap: .4rem; align-self: center; }
+  .mz-mod { min-height: 520px; }
+}
+@container mz (min-width: 760px) {
+  .mz-mod .n3d { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: .55rem 1.1rem; align-content: start; padding: .9rem; }
+  .mz-mod .n3d > * { grid-column: 2; min-width: 0; }
+  .mz-mod .n3d-view { grid-column: 1; aspect-ratio: auto; min-height: 360px; height: 100%; }
+  /* pole tolerancji: model po lewej na całą wysokość, zapis, suwaki i wykres po prawej */
+  .mz-mod .t3d .n3d-view { grid-row: 1 / span 7; } .mz-mod .t3d .t3d-ram { max-width: 25rem; } .mz-mod .t3d .b3d-opis { min-height: 2.9em; }
+  /* rzutowanie: metody nad całością, model i arkusz obok siebie, sterowanie pod spodem */
+  .mz-mod .rz > * { grid-column: 1 / -1; } .mz-mod .rz-mety { grid-row: 1; } .mz-mod .rz .n3d-view { grid-column: 1; grid-row: 2; } .mz-mod .rz .rz-ark { grid-column: 2; grid-row: 2; align-self: stretch; height: 100%; }
+  .mz-mod .rz .b3d-opis { min-height: 1.5em; }
+}
 /* widżety */
 .pl3 { display: grid; gap: .9rem; }
 @media (min-width: 1000px) { .pl3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

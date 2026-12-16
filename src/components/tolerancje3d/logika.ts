@@ -41,9 +41,15 @@ export function droga(r: Rodzaj, s: number, przekroj = 0): [number, number] {
   if (r === "prostoliniowosc") return [0.25, 2 * s - 1];
   if (r === "okraglosc") return [s, przekroj];
   if (r === "walcowosc") return [(s * 5) % 1, 1.8 * s - 0.9];
-  const n = 5, i = Math.min(n - 1, Math.floor(s * n)), u = s * n - i; // pięć przejazdów tam i z powrotem
-  return [(i % 2 ? 1 - 2 * u : 2 * u - 1) * 0.94, (-1 + (2 * i) / (n - 1)) * 0.9];
+  // płaskość: pięć przejazdów wężykiem; przejście na następny ślad też jest częścią drogi, więc wykres się nie rwie
+  const n = PRZEJAZDY, i = Math.min(n - 1, Math.floor(s / (PJ + PS))), w = s - i * (PJ + PS), k = i % 2 ? -1 : 1, b = (j: number) => (-1 + (2 * j) / (n - 1)) * 0.9;
+  return w <= PJ ? [k * (2 * Math.max(0, w / PJ) - 1) * 0.94, b(i)] : [k * 0.94, b(i) + (b(Math.min(n - 1, i + 1)) - b(i)) * Math.min(1, (w - PJ) / PS)];
 }
+/** Liczba przejazdów po płycie oraz udział przejazdu i przejścia w całej drodze (płyta 124 × 80, ślad 0,94 i 0,9 połowy boku). */
+export const PRZEJAZDY = 5;
+const DP = 2 * 0.94 * 62, DS = (2 * 0.9 * 40) / (PRZEJAZDY - 1), CALA = PRZEJAZDY * DP + (PRZEJAZDY - 1) * DS, PJ = DP / CALA, PS = DS / CALA;
+/** Miejsca na drodze [0, 1], w których kończy się przejazd i zaczyna przejście na następny ślad. */
+export const granicePrzejazdow = () => Array.from({ length: PRZEJAZDY - 1 }, (_, i) => i * (PJ + PS) + PJ + PS / 2);
 
 /* ───────────── wałek o trzech łukach: średnica stała, okrągłość nie (grafika TrojkatPulapka) ───────────── */
 /** Funkcja podparcia: odległość stycznej o normalnej θ [rad] od środka; dla nieparzystej liczby łuków h(θ) + h(θ+π) = 2R. */
