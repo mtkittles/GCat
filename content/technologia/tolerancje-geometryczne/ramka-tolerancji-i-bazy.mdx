@@ -5,9 +5,8 @@ dzial: tolerancje-geometryczne
 typ: temat
 order: 10
 short: >-
-  Jak odczytać tolerancję geometryczną z rysunku, co oznaczają litery baz i ich
-  kolejność oraz jak sprawdzić, czy otwór i powierzchnia mieszczą się w polu
-  tolerancji.
+  Jak odczytać tolerancję geometryczną z rysunku, co wskazuje strzałka ramki, co
+  oznaczają litery baz i dlaczego ich kolejność ma znaczenie.
 obrobka:
   - frezowanie
   - toczenie
@@ -16,7 +15,6 @@ poziom: 2
 normy:
   - ISO 1101
   - ISO 5459
-  - ISO 2692
 stan: szkic
 plan: free
 dodano: 2026-12-16
@@ -26,8 +24,12 @@ sources:
       pola ramki od lewej: znak, wartość w mm, bazy główna, druga i trzecia;
       znak ⌀ — pole walcowe; wymiary teoretycznie dokładne w ramkach; pozycja
       otworu względem baz A, B, C; zamiana kolejności baz zmienia współrzędne
-      otworu; wymaganie maksimum materiału i wymiar wirtualny MMS − T dla otworu
-    loc: s. 25–26, 39–43, 53–56
+      otworu
+    loc: s. 25–26, 39–43
+  - id: zeiss-pola
+    where: >-
+      strzałka na zarysie — powierzchnia albo tworząca, na przedłużeniu wymiaru
+      — oś albo płaszczyzna środkowa; tak samo trójkąt bazy
   - id: iso1101
     where: zakres normy — tolerancje kształtu, kierunku, położenia i bicia
   - id: iso5459
@@ -42,23 +44,6 @@ sources:
     where: >-
       tolerancja bez baz nie odbiera stopni swobody, każda kolejna baza odbiera
       następne
-  - id: faro-plaskosc
-    where: >-
-      płaszczyzny pola płaskości nie są ustawione względem niczego; pomiar od
-      stołu bez wypoziomowania ocenia równoległość; w CMM płaszczyzna średnia
-      albo strefa minimalna
-  - id: cnccookbook-plaskosc
-    where: >-
-      równoległość wymaga bazy, płaskość nie; powierzchnia płaska może być
-      nierównoległa
-  - id: wevolver-pozycja
-    where: >-
-      odchyłka pozycji 2·√(Δx² + Δy²); pole walca opisanego na kwadracie większe
-      o 57%
-  - id: efunda-mmc
-    where: >-
-      maksimum materiału otworu to najmniejszy otwór; większy otwór daje zapas
-      położenia
 powiazane:
   kody:
     - g54-g59
@@ -82,7 +67,7 @@ Wymiar z tolerancją mówi, jak duży ma być element. Nie mówi, czy powierzchn
 
 **Grupy tolerancji.** ISO 1101 dzieli je według tego, co ograniczają:
 
-* **Kształt:** element porównuje się z idealnym kształtem, bez żadnej bazy. Opisują to [tolerancje kształtu](/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu).
+* **Kształt:** element porównuje się z idealnym kształtem, bez żadnej bazy.
 * **Kierunek:** element ma leżeć pod zadanym kątem do bazy.
 * **Położenie:** element ma leżeć w zadanym miejscu względem baz.
 * **Bicie:** powierzchnię sprawdza się przy obrocie wokół osi bazowej.
@@ -103,52 +88,29 @@ Baza to idealna płaszczyzna, oś albo punkt, od których liczy się kierunek i 
 
 W tym przykładzie otwór się nie przesunął, a jego współrzędna Y zmieniła się o 0,27 mm. To więcej niż cała tolerancja pozycji ⌀0,2 mm. Dlatego przy pomiarze bazy bierze się w kolejności z ramki. Tę samą zasadę stosuje się przy ustalaniu przedmiotu na maszynie, co pokazuje model w artykule [Bazowanie i mocowanie przedmiotu](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
 
-## Płaskość i równoległość \{#płaskość-i-równoległość}
+## Co wskazuje strzałka \{#co-wskazuje-strzałka}
 
-Obie tolerancje wyznacza para równoległych płaszczyzn. Różni je ustawienie tej pary:
+Ta sama ramka znaczy co innego, gdy strzałka dochodzi w inne miejsce:
 
-* **Płaskość** nie ma bazy. Płaszczyzny ustawia się tak, żeby były jak najbliżej siebie.
-* **Równoległość** ma bazę. Płaszczyzny są równoległe do bazy A i nie wolno ich pochylić.
+* **Na zarysie albo na linii pomocniczej:** tolerancja dotyczy powierzchni.
+* **Na przedłużeniu linii wymiarowej:** tolerancja dotyczy osi albo płaszczyzny środkowej.
 
-Na rysunku niżej zmień pochylenie i falistość. Pochylenie psuje tylko równoległość, a falistość psuje obie.
+Tak samo czyta się trójkąt bazy. Na zarysie wałka bazą jest jego powierzchnia, a na przedłużeniu wymiaru średnicy bazą jest oś.
 
-<Diagram id="tech-gdt-plaskosc" />
+## Która tolerancja do czego \{#która-tolerancja}
 
-Czujnik przesuwany po powierzchni części leżącej na płycie mierzy więc równoległość do płyty. Żeby odczytać płaskość, trzeba najpierw wypoziomować część albo wyrównać punkty w programie CMM.
+Grupy różnią się tym, co wolno zrobić z polem, żeby element się w nim zmieścił:
 
-## Wzór i przykład: pozycja otworu \{#wzór-i-przykład}
+* **Kształt:** pole wolno przesunąć i obrócić. Opisują to [tolerancje kształtu](/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu).
+* **Kierunek:** pole wolno przesunąć, ale nie wolno pochylić. Opisują to [tolerancje kierunku](/pomiar/tolerancje-geometryczne/tolerancje-kierunku).
+* **Położenie:** pole stoi w jednym miejscu. Opisują to [tolerancje położenia](/pomiar/tolerancje-geometryczne/tolerancje-polozenia), razem z pozycją otworu i wymaganiem maksimum materiału.
 
-Położenie otworu podają wymiary teoretycznie dokładne, zapisane w ramkach. Nie mają one własnej tolerancji. Tolerancja pozycji ⌀0,2 mówi, że oś otworu ma się zmieścić w walcu o średnicy 0,2 mm stojącym dokładnie w tym miejscu.
-
-<Wzor f="T_{poz} = 2 \cdot \sqrt{\Delta x^2 + \Delta y^2}" legend="T_{poz} — odchyłka pozycji, średnica walca [mm]; \Delta x, \Delta y — różnica między współrzędną zmierzoną a teoretyczną [mm]" caption="Odchyłka pozycji" />
-
-Dwójka we wzorze zamienia promień na średnicę, bo ramka podaje średnicę walca.
-
-Przykład (wartości przyjęte do rachunku): otwór ma leżeć w X = 12 i Y = 10 mm. Pomiar dał X = 12,03 i Y = 9,96 mm.
-
-<Wzor f="\Delta x = 12,03 - 12 = 0,03\ \text{mm} \\ \Delta y = 9,96 - 10 = -0,04\ \text{mm} \\ T_{poz} = 2 \cdot \sqrt{0,03^2 + 0,04^2} = 0,10\ \text{mm}" caption="Różnica w X; Różnica w Y; Odchyłka pozycji" kind="obliczenie" />
-
-Odchyłka ⌀0,10 mm mieści się w ⌀0,2 mm, więc otwór jest zgodny. Przeciągnij oś otworu i sprawdź, kiedy wyjdzie poza pole:
-
-<Diagram id="tech-gdt-pozycja" />
-
-**Walec zamiast kwadratu.** Tolerancja ±0,07 mm w X i Y daje pole kwadratowe, którego przekątna ma ok. 0,2 mm. Walec ⌀0,2 opisany na tym kwadracie ma pole większe o 57%. Przyjmuje także otwory przesunięte tylko w jednej osi, np. o 0,09 mm, które kwadrat by odrzucił.
-
-## Wymaganie maksimum materiału \{#maksimum-materiału}
-
-Litera M w kółku za wartością tolerancji łączy położenie otworu z jego średnicą. Maksimum materiału dla otworu to najmniejszy dopuszczalny otwór. Gdy otwór wyszedł większy, śruba ma więcej luzu i oś może leżeć dalej.
-
-Przykład: otwór ⌀6 +0,1/0 z tolerancją pozycji ⌀0,2 Ⓜ, zmierzona średnica 6,06 mm (wartości przyjęte do rachunku).
-
-<Wzor f="6,06 - 6,00 = 0,06\ \text{mm} \\ 0,2 + 0,06 = 0,26\ \text{mm} \\ 6,00 - 0,2 = 5,8\ \text{mm}" caption="O ile otwór jest większy od najmniejszego; Dopuszczalna odchyłka pozycji; Wymiar wirtualny otworu" kind="obliczenie" />
-
-Wymiar wirtualny 5,8 mm to średnica trzpienia, który wejdzie w każdy zgodny otwór. Na nim opiera się sprawdzian. W grafice wyżej włącz Ⓜ i zmień średnicę D.
+Dlatego dla tego samego elementu odchyłka położenia jest co najmniej tak duża jak odchyłka kierunku, a ta co najmniej tak duża jak odchyłka kształtu.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Promień zamiast średnicy.** Odległość osi od położenia teoretycznego to połowa odchyłki pozycji. Bez mnożenia przez 2 wynik wygląda dwa razy lepiej.
+* **Znak ⌀ przed wartością.** ⌀0,2 i 0,2 to różne pola: walec i odstęp dwóch płaszczyzn. Pominięcie znaku w raporcie zmienia wymaganie.
 * **Bazy w złej kolejności.** Układ współrzędnych w programie pomiarowym trzeba zbudować w kolejności z ramki, a nie w kolejności wygodnej do pomiaru.
-* **Płaskość mierzona od stołu.** Bez wypoziomowania wynik zawiera pochylenie części, więc dobra powierzchnia może wyjść jako zła.
-* **Różne sposoby liczenia płaskości.** Program CMM podaje wynik z płaszczyzny średniej albo ze strefy minimalnej. Strefa minimalna jest bliższa definicji z normy.
-* **Premia bez litery M.** Większy otwór powiększa tolerancję pozycji tylko wtedy, gdy w ramce jest Ⓜ.
+* **Baza na złym elemencie.** Trójkąt na linii wymiarowej oznacza oś. Zmierzenie samej tworzącej daje inną bazę.
+* **Baza z błędem kształtu.** Część kiwająca się na płycie daje za każdym razem inny wynik. Najpierw sprawdź powierzchnię bazową.
 * **ISO i ASME.** Rysunki według ASME Y14.5 używają podobnych znaków, ale część reguł jest inna. Norma podana na rysunku decyduje, jak go czytać.

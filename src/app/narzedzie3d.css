@@ -76,3 +76,13 @@
 .n3d .fig.t3d-ram { max-width: none; width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 /* palec w pionie przewija stronę, w poziomie obraca model (w artykule stoją cztery modele pod rząd) */
 .t3d .n3d-view { touch-action: pan-y; }
+.t3d-ram-b { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.t3d-ety { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.t3d-ety span { position: absolute; transform: translate(-50%, -50%); padding: 0 .35rem; border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: 600 var(--fs-label)/1.4 var(--font-mono); white-space: nowrap; }
+.t3d-ety span.t3d-e-baza { background: var(--ink); color: var(--paper); }
+.t3d-ety span.t3d-e-ted { border: 1px solid var(--ink-2); border-radius: 0; }
+.t3d-trzy { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.t3d-trzy div { flex: 1 1 6rem; display: grid; gap: .1rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.t3d-trzy dt { font-size: var(--fs-label); color: var(--muted); }
+.t3d-trzy dd { margin: 0; font: 600 var(--fs-small)/1.3 var(--font-mono); color: var(--ink); }
+.t3d-trzy .is-on { border-color: var(--accent); }

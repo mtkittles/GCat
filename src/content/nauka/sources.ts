@@ -2013,6 +2013,48 @@ export const sources: Record<string, Source> = {
     url: "https://www.efunda.com/designstandards/gdt/cylindricalspecs.cfm", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): okrągłość dotyczy każdego przekroju osobno, walcowość całej powierzchni; tolerancja jest promieniowa, mikrometr jej nie sprawdza; właściwy pomiar na przyrządzie z wrzecionem i końcówką; obrót w kłach to już bicie.",
   },
+  "plakat-iso1101": {
+    id: "plakat-iso1101", short: "Plakat ISO 1101 — pola tolerancji geometrycznych", author: "Plakat GD&T według DIN EN ISO 1101 (kopia HCMUTE)",
+    title: "Geometrical tolerances — tolerance zones", edition: "2022",
+    url: "https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): równoległość osi do osi A — walec ⌀0,03 równoległy do A; prostopadłość osi do płaszczyzny — walec ⌀0,01; nachylenie — walec pod kątem teoretycznym 60°; pozycja — walec prostopadły do A w odległościach teoretycznych od B i C; współosiowość — walec współosiowy z osią wspólną A-B; symetria — dwie płaszczyzny symetryczne do płaszczyzny środkowej A. Grafika własna.",
+  },
+  "gdtbasics-nachylenie": {
+    id: "gdtbasics-nachylenie", short: "GD&T Basics — nachylenie", author: "GD&T Basics",
+    title: "Angularity",
+    url: "https://app.gdandtbasics.com/symbol/angularity", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): pole nachylenia to dwie równoległe płaszczyzny pod zadanym kątem do bazy, nie ogranicza kąta w stopniach; część ustawia się na liniale sinusowym, żeby powierzchnia była równoległa do płyty; tolerancje kierunku obejmują płaskość.",
+  },
+  "filipowski-wmp": {
+    id: "filipowski-wmp", short: "Filipowski i in. — odchyłki równoległości i prostopadłości na WMP", author: "R. Filipowski, Z. Lechniak, J. Zawora",
+    title: "Algorytmy i pomiary odchyłek równoległości i prostopadłości płaszczyzn i prostych w przestrzeni R3 na współrzędnościowej maszynie pomiarowej", edition: "2018",
+    url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-d3fc71f7-5b24-40f6-acea-b96f6cb27a85/c/Filipowski_Algorytmy_1_2018.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): odchyłkę w mm/m mnoży się przez długość elementu / 1000 (s. 36); przykład prostopadłości osi cylindra 0,6310 mm/m × 61,3606 mm = 0,0387 mm (s. 40); pola tolerancji równoległości i prostopadłości (s. 34–35); punkty bazy możliwie daleko od siebie (s. 35).",
+  },
+  "wevolver-symetria": {
+    id: "wevolver-symetria", short: "Wevolver — symetria", author: "Wevolver",
+    title: "Symmetry GD&T: definition, application and measurement",
+    url: "https://www.wevolver.com/article/symmetry-gdt-definition-application-and-measurement", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): pole symetrii — dwie płaszczyzny po połowie tolerancji od płaszczyzny bazowej; sprawdza się punkty środkowe par punktów na ściankach; ISO 1101 zachowuje symetrię, ASME Y14.5-2018 ją usunęła i zastępuje pozycją.",
+  },
+  "mitutoyo-y145-2018": {
+    id: "mitutoyo-y145-2018", short: "Mitutoyo — zmiany w ASME Y14.5-2018", author: "J. Salsbury, Mitutoyo America",
+    title: "ASME Y14.5-2018", edition: "2019",
+    url: "https://www.mitutoyo.com/webfoo/wp-content/uploads/ASME_Y14.5-2018_Salsbury.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): z ASME Y14.5-2018 usunięto współśrodkowość i symetrię (termin, znak i pojęcie).",
+  },
+  "zeiss-krotka-baza": {
+    id: "zeiss-krotka-baza", short: "ZEISS Quality Forum — błąd krótkiej bazy", author: "ZEISS Quality Forum (wątek użytkowników)",
+    title: "CMM runout reading different from hard gaging",
+    url: "https://qualityforum.zeiss.com/topic/22955-cmm-runout-reading-different-from-hard-gaging/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): odchylenie osi 0,0001 cala na bazie długości 0,5 cala daje ok. 0,0026 cala w odległości 13 cali; zalecenie: baza wspólna A-C albo dłuższa średnica. Źródło forumowe, rachunek sprawdzony w tests/relacje3d.test.ts.",
+  },
+  "keyence-wspolosiowosc": {
+    id: "keyence-wspolosiowosc", short: "Keyence — pomiar współosiowości", author: "Keyence",
+    title: "Measuring Coaxiality",
+    url: "https://www.keyence.com/ss/products/measure-sys/gd-and-t/location-tolerance/coaxiality.jsp", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): współosiowość porównuje osie dwóch walców; czujnik — różnica wskazań przy obrocie, CMM — walec bazowy, potem mierzony.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

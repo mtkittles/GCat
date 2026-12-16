@@ -3,9 +3,11 @@ import { Fig, T } from "@/components/fig";
 import { RzutSvg, SymbolMetody } from "@/components/rzuty/Arkusz";
 import Rzuty3D from "@/components/rzuty/Rzuty3D";
 import Zagadka from "@/components/rzuty/Zagadka";
+import Relacja3D from "@/components/tolerancje3d/Relacja3D";
 import Tolerancja3D from "@/components/tolerancje3d/Tolerancja3D";
 import { KLOCEK, miejsce, type Metoda, type Strona } from "@/lib/rzuty";
 import { RoundnessTrap } from "./interaktywne-ksztalt";
+import { ShortDatum } from "./interaktywne-polozenie";
 
 /* Rysunki działu Czytanie rysunku i artykułu o tolerancjach kształtu (2026-12-16). Rzuty liczone z bryły w lib/rzuty.ts. */
 
@@ -41,5 +43,12 @@ export const rysunekFigs: Record<string, () => ReactNode> = {
   "tech-tol-plaskosc": () => <Tolerancja3D rodzaj="plaskosc" />,
   "tech-tol-okraglosc": () => <Tolerancja3D rodzaj="okraglosc" />,
   "tech-tol-walcowosc": () => <Tolerancja3D rodzaj="walcowosc" />,
+  "tech-tol-rownoleglosc": () => <Relacja3D rodzaj="rownoleglosc" />,
+  "tech-tol-prostopadlosc": () => <Relacja3D rodzaj="prostopadlosc" />,
+  "tech-tol-nachylenie": () => <Relacja3D rodzaj="nachylenie" />,
+  "tech-tol-pozycja": () => <Relacja3D rodzaj="pozycja" />,
+  "tech-tol-wspolosiowosc": () => <Relacja3D rodzaj="wspolosiowosc" />,
+  "tech-tol-symetria": () => <Relacja3D rodzaj="symetria" />,
+  "tech-tol-krotka-baza": () => <ShortDatum />,
   "tech-tol-trojkat": () => <RoundnessTrap />,
 };

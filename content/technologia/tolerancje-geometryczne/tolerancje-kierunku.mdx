@@ -1,0 +1,121 @@
+---
+title: Tolerancje kierunku
+slug: tolerancje-kierunku
+dzial: tolerancje-geometryczne
+typ: temat
+order: 30
+short: >-
+  Równoległość, prostopadłość i nachylenie: jak pole ustawia się względem bazy,
+  czym różni się to od płaskości i jak przeliczyć wynik na długość elementu.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 1101
+  - ISO 5459
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: plakat-iso1101
+    where: >-
+      pola równoległości, prostopadłości i nachylenia osi — walec ustawiony
+      względem bazy, kąt teoretycznie dokładny
+  - id: prz-iso1101
+    where: >-
+      grupa tolerancji kierunku; przykłady pól dla osi względem osi i osi
+      względem płaszczyzny
+  - id: zeiss-pola
+    where: >-
+      nachylenie — dwie płaszczyzny pod zadanym kątem do bazy; tolerancja
+      kierunku ogranicza także płaskość albo prostoliniowość elementu
+  - id: filipowski-wmp
+    where: >-
+      przeliczanie odchyłki z mm/m na długość elementu; pola równoległości i
+      prostopadłości płaszczyzn i osi; punkty bazy daleko od siebie
+    loc: s. 34–36, 40
+  - id: gdtbasics-nachylenie
+    where: >-
+      nachylenie — pole o stałej szerokości w milimetrach; pomiar na liniale
+      sinusowym; kierunek obejmuje płaskość
+  - id: faro-plaskosc
+    where: pomiar od stołu bez wypoziomowania ocenia równoległość, a nie płaskość
+  - id: cnccookbook-plaskosc
+    where: >-
+      równoległość wymaga bazy, płaskość nie; powierzchnia płaska może być
+      nierównoległa
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Tolerancja kierunku mówi, pod jakim kątem element ma leżeć względem bazy. Kąt jest dokładny: 0° przy równoległości, 90° przy prostopadłości i dowolny, zapisany w ramce, przy nachyleniu. Wynik podaje się w milimetrach, a nie w stopniach.
+
+## Teoria \{#teoria}
+
+**Pole ma ustalony kąt, ale nie miejsce.** Wolno je przesuwać, aż obejmie element. Nie wolno go pochylać. Dlatego samo przesunięcie powierzchni nie psuje kierunku, a pochylenie psuje.
+
+**Kierunek obejmuje kształt.** Powierzchnia mieszcząca się w polu równoległości 0,05 mm ma też płaskość nie gorszą niż 0,05 mm. Osobną płaskość wpisuje się tylko wtedy, gdy ma być mniejsza.
+
+Na modelach niżej zmień przesunięcie, pochylenie i falistość. Pod opisem widać odchyłkę kształtu i kierunku tego samego elementu.
+
+## Równoległość \{#równoległość}
+
+Dla powierzchni pole to dwie płaszczyzny równoległe do bazy. Dla osi otworu względem osi drugiego otworu to walec, np. w korbowodzie. Wtedy przed wartością stoi ⌀.
+
+<Diagram id="tech-tol-rownoleglosc" />
+
+**Pomiar.** Część leży bazą na płycie, a czujnik przejeżdża po całej powierzchni. Różnica największego i najmniejszego wskazania to odchyłka równoległości. Błąd płyty i zanieczyszczenie pod częścią wchodzą do wyniku.
+
+## Płaskość a równoległość \{#płaskość-a-równoległość}
+
+Obie tolerancje wyznacza para równoległych płaszczyzn. Przy płaskości ustawia się je tak, żeby były jak najbliżej siebie. Przy równoległości trzyma je baza. Na rysunku niżej przełącz tolerancję: pochylenie psuje tylko równoległość, a falistość psuje obie.
+
+<Diagram id="tech-gdt-plaskosc" />
+
+## Prostopadłość \{#prostopadłość}
+
+Dla ścianki pole to dwie płaszczyzny prostopadłe do bazy. Dla osi czopa albo otworu to walec prostopadły do bazy.
+
+<Diagram id="tech-tol-prostopadlosc" />
+
+**Pomiar.** Ściankę sprawdza się czujnikiem prowadzonym pionowo po kolumnie ustawionej według kątownika wzorcowego. Na CMM najpierw mierzy się bazę, a potem ściankę na całej wysokości. Punkty zebrane tylko w dolnej części zaniżają wynik.
+
+## Nachylenie \{#nachylenie}
+
+Kąt na rysunku stoi w ramce, więc nie ma własnej tolerancji. Całe dopuszczalne odchylenie opisuje ramka ze znakiem nachylenia. Pole ma stałą szerokość na całej długości, inaczej niż przy kącie z tolerancją w stopniach, gdzie rozszerza się jak klin.
+
+<Diagram id="tech-tol-nachylenie" />
+
+**Pomiar.** Część ustawia się na liniale sinusowym pod kątem z rysunku. Powierzchnia powinna być wtedy równoległa do płyty i mierzy się ją tak jak równoległość.
+
+## Wzór i przykład: wynik z krótszego odcinka \{#wzór-i-przykład}
+
+Tolerancja dotyczy całej długości elementu. Gdy czujnik przejechał tylko jej część, wynik trzeba przeliczyć:
+
+<Wzor f="T_L = T_l \cdot \frac{L}{l}" legend="T_L — odchyłka na całej długości [mm]; T_l — odchyłka zmierzona na odcinku [mm]; L — długość elementu [mm]; l — długość pomiaru [mm]" caption="Przeliczenie na długość elementu" />
+
+Wzór zakłada, że element jest prosty i tylko pochylony. Przykład (wartości przyjęte do rachunku): ścianka ma 100 mm wysokości, czujnik przejechał 40 mm i pokazał różnicę 0,01 mm. Tolerancja prostopadłości wynosi 0,02 mm.
+
+<Wzor f="T_L = 0,01 \cdot \frac{100}{40} = 0,025\ \text{mm}" caption="Odchyłka na wysokości 100 mm" kind="obliczenie" />
+
+Odczyt 0,01 mm wyglądał dobrze, ale cała ścianka przekracza tolerancję o 0,005 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Wynik w mm na metr.** Niektóre programy CMM podają pochylenie w mm/m. Trzeba je pomnożyć przez długość elementu w metrach.
+* **Baza z małej powierzchni.** Punkty bazy zbiera się możliwie daleko od siebie. Błąd krótkiej bazy rośnie z odległością.
+* **Zamiana baz.** Gdy ścianka B ma być prostopadła do A, mierzenie A względem B daje inny wynik, jeśli powierzchnie mają różną długość.
+* **Docisk w imadle.** Szczęka ruchoma potrafi unieść część. Po poluzowaniu prostopadłość się zmienia, dlatego mierzy się część swobodną.
+* **Zbędna tolerancja płaskości.** Płaskość równa równoległości niczego nie dodaje, bo kierunek już ją obejmuje.
+
+<Note kind="info">
+  **ISO i ASME.** Znaki i pola kierunku są w obu normach podobne. Różni się zasada ogólna: w ASME Y14.5 sam wymiar ogranicza kształt elementu, a w ISO trzeba to zapisać osobno. Więcej w artykule [tolerancje kształtu](/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu).
+</Note>

@@ -37,7 +37,7 @@ function Zapis({ r, t, el }: { r: Rodzaj; t: string; el: Element }) {
 
 /** Wykres odchylenia wzdłuż drogi końcówki; pas = pole tolerancji. */
 function Wykres({ r, ksz, e, t, prz, s }: { r: Rodzaj; ksz: string; e: number; t: number; prz: number; s: number | null }) {
-  const f = ksztalt(r, ksz).f, N = 240, Y = (v: number) => 45 - v * 0.62, X = (q: number) => 10 + 340 * q;
+  const f = ksztalt(r, ksz).f, N = 240, Y = (v: number) => Math.round((45 - v * 0.62) * 10) / 10, X = (q: number) => 10 + 340 * q;
   const v = Array.from({ length: N + 1 }, (_, i) => f(...droga(r, i / N, prz)) * e), q = s ?? 1;
   const P = v.map((y, i) => [X(i / N), Y(y)] as const), do_ = Math.max(1, Math.round(q * N));
   const d = P.slice(0, do_ + 1).map(([x, y], i) => `${i && !(r === "plaskosc" && i % (N / 5) === 0) ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""), zle = v.slice(0, do_ + 1).some((y) => Math.abs(y) > t / 2 + 1e-6);

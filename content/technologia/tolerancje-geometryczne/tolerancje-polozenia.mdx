@@ -1,0 +1,136 @@
+---
+title: Tolerancje położenia
+slug: tolerancje-polozenia
+dzial: tolerancje-geometryczne
+typ: temat
+order: 40
+short: >-
+  Pozycja, współosiowość i symetria: skąd bierze się podwójna odległość w
+  wyniku, co daje litera M w kółku i dlaczego krótka baza psuje pomiar na CMM.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 1101
+  - ISO 5459
+  - ISO 2692
+stan: szkic
+plan: free
+dodano: 2026-12-16
+sources:
+  - id: plakat-iso1101
+    where: pola pozycji, współosiowości (także z osią wspólną A-B) i symetrii
+  - id: prz-iso1101
+    where: >-
+      grupa tolerancji położenia; współosiowość — walec, symetria — dwie
+      płaszczyzny symetryczne do bazy
+  - id: humienny-metrologia
+    where: >-
+      wymiary teoretycznie dokładne w ramkach; pozycja otworu względem baz A, B,
+      C; wymaganie maksimum materiału i wymiar wirtualny MMS − T dla otworu
+    loc: s. 39–43, 53–56
+  - id: wevolver-pozycja
+    where: >-
+      odchyłka pozycji 2·√(Δx² + Δy²); pole walca opisanego na kwadracie większe
+      o 57%
+  - id: efunda-mmc
+    where: >-
+      maksimum materiału otworu to najmniejszy otwór; większy otwór daje zapas
+      położenia
+  - id: wevolver-symetria
+    where: >-
+      połowa tolerancji z każdej strony bazy; punkty środkowe par punktów; ASME
+      Y14.5-2018 zastępuje symetrię pozycją
+  - id: keyence-wspolosiowosc
+    where: pomiar współosiowości na CMM — najpierw walec bazowy, potem mierzony
+  - id: zeiss-krotka-baza
+    where: błąd krótkiej bazy rośnie z odległością; baza wspólna z dwóch czopów
+  - id: mitutoyo-y145-2018
+    where: z ASME Y14.5-2018 usunięto współśrodkowość i symetrię
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Tolerancja położenia mówi, gdzie element ma leżeć względem baz. Pole stoi w jednym, dokładnie określonym miejscu. Nie wolno go przesunąć ani pochylić, żeby objęło element.
+
+## Teoria \{#teoria}
+
+**Miejsce pola** wyznaczają bazy i wymiary teoretycznie dokładne, zapisane w ramkach. Te wymiary nie mają własnej tolerancji. Przy współosiowości i symetrii wymiarów nie ma, bo pole leży na samej bazie.
+
+**Dlaczego wynik się podwaja.** Pole sięga po połowie tolerancji w każdą stronę. Element przesunięty o 0,02 mm potrzebuje więc pola o szerokości 0,04 mm. Dotyczy to wszystkich trzech tolerancji.
+
+**Położenie obejmuje kierunek i kształt.** Pod każdym modelem widać trzy odchyłki tego samego elementu. Położenie nigdy nie wychodzi mniejsze od kierunku, a kierunek od kształtu.
+
+## Pozycja \{#pozycja}
+
+Najczęściej dotyczy osi otworu. Pole to walec prostopadły do bazy A, ustawiony wymiarami w ramkach od baz B i C. Oś ma się w nim zmieścić na całej grubości części, więc pochylony otwór może wypaść z pola, choć na powierzchni leży dobrze.
+
+<Diagram id="tech-tol-pozycja" />
+
+**Pomiar.** Na CMM buduje się układ z baz w kolejności z ramki, a otwór mierzy się co najmniej w dwóch przekrojach: przy wejściu i przy wyjściu.
+
+## Wzór i przykład: pozycja otworu \{#wzór-i-przykład}
+
+<Wzor f="T_{poz} = 2 \cdot \sqrt{\Delta x^2 + \Delta y^2}" legend="T_{poz} — odchyłka pozycji, średnica walca [mm]; \Delta x, \Delta y — różnica między współrzędną zmierzoną a teoretyczną [mm]" caption="Odchyłka pozycji w jednym przekroju" />
+
+Przykład (wartości przyjęte do rachunku): otwór ma leżeć w X = 12 i Y = 10 mm. Pomiar dał X = 12,03 i Y = 9,96 mm. Tolerancja pozycji wynosi ⌀0,2 mm.
+
+<Wzor f="\Delta x = 12,03 - 12 = 0,03\ \text{mm} \\ \Delta y = 9,96 - 10 = -0,04\ \text{mm} \\ T_{poz} = 2 \cdot \sqrt{0,03^2 + 0,04^2} = 0,10\ \text{mm}" caption="Różnica w X; Różnica w Y; Odchyłka pozycji" kind="obliczenie" />
+
+Odchyłka ⌀0,10 mm mieści się w ⌀0,2 mm, więc otwór jest zgodny. Przeciągnij oś otworu i sprawdź, kiedy wyjdzie poza pole:
+
+<Diagram id="tech-gdt-pozycja" />
+
+**Walec zamiast kwadratu.** Tolerancja ±0,07 mm w X i Y daje pole kwadratowe, którego przekątna ma ok. 0,2 mm. Walec ⌀0,2 opisany na tym kwadracie ma pole większe o 57%. Przyjmuje także otwory przesunięte tylko w jednej osi, np. o 0,09 mm, które kwadrat by odrzucił.
+
+## Wymaganie maksimum materiału \{#maksimum-materiału}
+
+Litera M w kółku za wartością tolerancji łączy położenie otworu z jego średnicą. Maksimum materiału dla otworu to najmniejszy dopuszczalny otwór. Gdy otwór wyszedł większy, śruba ma więcej luzu i oś może leżeć dalej.
+
+Przykład: otwór ⌀6 +0,1/0 z tolerancją pozycji ⌀0,2 Ⓜ, zmierzona średnica 6,06 mm (wartości przyjęte do rachunku).
+
+<Wzor f="6,06 - 6,00 = 0,06\ \text{mm} \\ 0,2 + 0,06 = 0,26\ \text{mm} \\ 6,00 - 0,2 = 5,8\ \text{mm}" caption="O ile otwór jest większy od najmniejszego; Dopuszczalna odchyłka pozycji; Wymiar wirtualny otworu" kind="obliczenie" />
+
+Wymiar wirtualny 5,8 mm to średnica trzpienia, który wejdzie w każdy zgodny otwór. Na nim opiera się sprawdzian. W grafice wyżej włącz Ⓜ i zmień średnicę D.
+
+## Współosiowość \{#współosiowość}
+
+Pole to walec, którego osią jest oś bazy. Mieści się w nim cała oś mierzonego czopa.
+
+<Diagram id="tech-tol-wspolosiowosc" />
+
+**Pomiar.** Na CMM najpierw mierzy się walec bazowy, potem czop. Czujnik przy obrocie pokazuje bicie, czyli przesunięcie osi razem z błędem okrągłości. Małe bicie w kilku przekrojach zwykle oznacza dobrą współosiowość. Duże może pochodzić z samej okrągłości.
+
+**Krótka baza.** Oś wyznaczona z krótkiego czopa ucieka tym bardziej, im dalej leży mierzony element. Działa to jak dźwignia:
+
+<Diagram id="tech-tol-krotka-baza" />
+
+Przy czopie 20 mm i elemencie oddalonym o 150 mm błąd 0,002 mm rośnie do 0,015 mm. Program pokaże współosiowość ⌀0,03 mm na idealnym wałku. Baza wspólna z dwóch czopów, w ramce zapisana jako A–B, zmniejsza ten błąd do ok. 0,002 mm. O jej użyciu decyduje rysunek. Jeśli podaje krótką bazę A, zmianę trzeba uzgodnić z konstruktorem.
+
+## Symetria \{#symetria}
+
+Dotyczy płaszczyzny środkowej, np. rowka względem szerokości klocka. Pole to dwie płaszczyzny, po połowie tolerancji z każdej strony płaszczyzny bazowej.
+
+<Diagram id="tech-tol-symetria" />
+
+**Pomiar.** Mierzy się pary punktów na przeciwległych ściankach rowka i liczy środek każdej pary. Tak samo wyznacza się płaszczyznę bazową z boków klocka. Przycisk „Mierz” pokazuje to na modelu dwiema kulkami.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Promień zamiast średnicy.** Odległość osi od położenia teoretycznego to połowa odchyłki. Bez mnożenia przez 2 wynik wygląda dwa razy lepiej.
+* **Otwór mierzony w jednym przekroju.** Pomiar tylko przy powierzchni nie pokaże pochylenia osi.
+* **Premia bez litery M.** Większy otwór powiększa tolerancję tylko wtedy, gdy w ramce jest Ⓜ.
+* **Grubość ścianek.** Różnica grubości ścianek po obu stronach rowka jest dwa razy większa od przesunięcia jego środka, czyli równa odchyłce symetrii w tym przekroju.
+* **Bazy w złej kolejności.** Zamiana B i C przesuwa pole, a z nim wynik. Pokazuje to artykuł o [ramce tolerancji i bazach](/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy).
+
+<Note kind="info">
+  **ISO i ASME.** Norma ASME Y14.5-2018 nie ma już współśrodkowości ani symetrii. Zamiast nich stosuje pozycję, bicie albo profil. Na starszych rysunkach ASME te znaki nadal występują i czyta się je według wydania podanego na rysunku. ISO 1101 zachowuje oba.
+</Note>
