@@ -39,17 +39,18 @@ export default function TechDzialList({ arts, thumbs }: { arts: TechArt[]; thumb
             </select>
           </label>
           {(obr || lvl) && <button type="button" className="tech-sel-clear" onClick={() => { setObr(null); setLvl(null); }}>Wyczyść</button>}
+          <p className="tech-ile" role="status">Wyświetlono {shown.length} z {all.length}</p>
         </div>
       )}
       <ul className="tech-list">
         {shown.map((a) => (
           <li key={a.key}>
-            <Link href={artHref(a)} className="tech-row">
+            <Link href={artHref(a)} className="tech-row" aria-labelledby={`t-${a.slug}`} aria-describedby={`o-${a.slug}`}>
               {thumbs[a.key]}
               <span className="tech-row-txt">
                 <span className="tech-k">{TYP_LABEL[a.typ]}{a.plan === "pro" ? " · Pro" : ""}{a.stan === "szkic" ? " · szkic" : ""}</span>
-                <b>{a.title}</b>
-                <span className="tech-row-short">{a.short}</span>
+                <b id={`t-${a.slug}`}>{a.title}</b>
+                <span className="tech-row-short" id={`o-${a.slug}`}>{a.short}</span>
                 <span className="tech-row-meta">{levelName(a.poziom)} · {a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")} · {a.minutes} min{a.normy.length ? ` · ${a.normy.join(", ")}` : ""}</span>
                 <span className="tech-row-go">Czytaj<ArrowRight aria-hidden /></span>
               </span>

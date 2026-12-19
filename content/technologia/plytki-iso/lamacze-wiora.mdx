@@ -5,9 +5,9 @@ dzial: plytki-iso
 typ: temat
 order: 30
 short: >-
-  Co zrobić, gdy wiór owija się wokół detalu. Jak łamacz zwija i łamie wiór, od
-  czego zależy jego obszar pracy i dlaczego kąt przystawienia zmienia grubość
-  warstwy skrawanej.
+  Zobacz, jak łamacz zwija wiór. Sprawdź, jak posuw i głębokość skrawania
+  wyznaczają obszar jego pracy.
+miniatura: tech-lamacz-przekroj
 obrobka:
   - toczenie
 poziom: 1
@@ -25,10 +25,10 @@ sources:
     where: >-
       trzy podstawowe geometrie płytek: wykańczająca, średnia, zgrubna; wykres
       obszaru pracy każdej geometrii w układzie posuw–głębokość skrawania na
-      podstawie akceptowalnego łamania wióra; geometrie wiper: -WF — lepsza
-      kontrola wióra przy mniejszym fn i ap, mniejsze siły przy drganiach; -WMX
-      — szeroki obszar zastosowania; -WR — mocniejsza krawędź do skrawania
-      przerywanego
+      podstawie akceptowalnego łamania wióra; geometrie wiper: -WL i -WF —
+      lepsza kontrola wióra przy mniejszym fn i ap, mniejsze siły przy
+      drganiach; -WMX — szeroki obszar zastosowania; -WR — mocniejsza krawędź do
+      skrawania przerywanego
   - id: sandvik-problemy-toczenie
     where: >-
       długi wiór owijający się wokół narzędzia — za mały posuw lub głębokość dla
@@ -82,22 +82,9 @@ tagi:
 
 ## Teoria \{#teoria}
 
-**Po co łamać wiór.** Krótki wiór łatwiej opuszcza strefę skrawania i nie owija się wokół przedmiotu. Dobrze dobrana geometria ułatwia odprowadzanie wiórów i może zmniejszyć opory skrawania.
+**Zacznij od wióra.** Jego kształt mówi, czy łamacz pracuje w swoim obszarze:
 
-**Jak wiór się łamie.** Wiór wygina się w rowku. Może pęknąć samoczynnie (np. przy żeliwie szarym) albo po zetknięciu z narzędziem lub przedmiotem.
-
-<Diagram id="tech-lamacz-przekroj" />
-
-Animacja pokazuje ten mechanizm w przekroju. Wybierz łamacz i zmień posuw. Przy posuwie za małym dla rowka wiór jest cienki, zwija się na dużym promieniu i nie pęka. Przy posuwie dopasowanym wiór uderza w przedmiot i odpada krótkimi kawałkami. Przy posuwie za dużym rozpada się na bardzo krótkie odcinki. To scenariusz poglądowy, nie prognoza dla konkretnej płytki:
-
-<Diagram id="tech-lamacz-praca" />
-
-**Budowa łamacza.** Dwie skrajne konstrukcje:
-
-* **Łamacz zgrubny:** pas przy krawędzi o ujemnym pochyleniu wzmacnia ostrze, szeroki rowek mieści gruby wiór przy dużej głębokości i dużym posuwie.
-* **Łamacz wykańczający:** wąski pas o dodatnim pochyleniu daje ostrą krawędź, wąski rowek zwija cienki wiór na mniejszym promieniu, więc łatwiej go złamać.
-
-**Ocena wióra.** Przy toczeniu stali wióry dzieli się na pięć typów:
+<Diagram id="tech-wior-typy" />
 
 <Table caption="Przykłady wiórów ze stali według Mitsubishi Materials">
   | Typ | Wiór                                    | Ocena                                                                   |
@@ -106,16 +93,31 @@ Animacja pokazuje ten mechanizm w przekroju. Wybierz łamacz i zmień posuw. Prz
   | B   | długi, regularnie zwinięty, ponad 50 mm | niekorzystny: trudno go odprowadzić                                     |
   | C   | od 1 do 5 zwojów, krótszy niż 50 mm     | korzystny                                                               |
   | D   | około jednego zwoju                     | korzystny                                                               |
-  | E   | krótszy niż jeden zwój                  | zwróć uwagę na rozprysk, drgania i powierzchnię; sprawdź posuw i ostrze |
+  | E   | krótszy niż jeden zwój                  | możliwy rozprysk, drgania i gorsza powierzchnia; sprawdź posuw i ostrze |
 </Table>
+
+**Jak wiór się łamie.** Wiór wygina się w rowku. Może pęknąć samoczynnie (np. przy żeliwie szarym) albo po zetknięciu z narzędziem lub przedmiotem. Dobrze dobrana geometria ułatwia odprowadzanie wiórów i może zmniejszyć opory skrawania.
+
+<Diagram id="tech-lamacz-przekroj" />
+
+Dwie skrajne konstrukcje:
+
+* **Łamacz zgrubny:** pas przy krawędzi o ujemnym pochyleniu wzmacnia ostrze, a szeroki rowek mieści gruby wiór przy dużej głębokości i dużym posuwie.
+* **Łamacz wykańczający:** wąski pas o dodatnim pochyleniu daje ostrą krawędź. Wąski rowek zwija cienki wiór na mniejszym promieniu, więc łatwiej go złamać.
+
+Wybierz łamacz i zmień posuw. Przy posuwie za małym dla rowka wiór zwija się na dużym promieniu i nie pęka. Przy za dużym rozpada się na bardzo krótkie odcinki. To scenariusz poglądowy, nie prognoza dla konkretnej płytki:
+
+<Diagram id="tech-lamacz-praca" />
+
+**Obszar pracy.** Geometrie płytek tokarskich dzieli się na wykańczające, średnie i zgrubne. Dla każdej producent rysuje obszar posuwu i \[\[ap|głębokości skrawania]], w którym wiór łamie się poprawnie. Wybierz geometrię i przeciągnij punkt pracy:
 
 <Diagram id="tech-lamacz-obszar" />
 
-**Obszar pracy.** Geometrie płytek tokarskich dzieli się na wykańczające, średnie i zgrubne. Dla każdej producent rysuje obszar posuwu i \[\[ap|głębokości skrawania]], w którym wiór łamie się poprawnie. Poza tym obszarem wiór jest za długi albo rozpada się na bardzo krótkie odcinki. Zakresy mogą się pokrywać, dlatego parametry odczytuje się z karty konkretnej płytki. Geometrie dla stali pokazuje przewodnik materiałowy: [Przykład dla stali P](/technologia/materialy/materialy-obrabiane?g=p\&t=narzedzie). Podział na grupy wyjaśnia artykuł [Grupy materiałowe P, M, K, N, S, H](/technologia/plytki-iso/grupy-materialowe-iso-513).
+Prawdziwe granice odczytasz z karty płytki dla swojego materiału. Geometrie dla stali pokazuje przewodnik: [Przykład dla stali P](/technologia/materialy/materialy-obrabiane?g=p\&t=narzedzie). Litery grup wyjaśnia artykuł [Grupy materiałowe](/technologia/plytki-iso/grupy-materialowe-iso-513).
 
 **Przykład z katalogu.** Geometria wiper wygładza powierzchnię kształtem naroża, a łamacz na powierzchni natarcia prowadzi wiór. To dwie różne funkcje jednej płytki. Przykłady geometrii wiper firmy Sandvik Coromant:
 
-* **-WF:** do mniejszego posuwu lub głębokości.
+* **-WL i -WF:** do mniejszego posuwu lub głębokości.
 * **-WMX:** do szerokiego zakresu zastosowań.
 * **-WR:** gdy potrzebna jest mocniejsza krawędź, np. przy skrawaniu przerywanym.
 

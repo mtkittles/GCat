@@ -84,18 +84,18 @@ export function NoseScallops() {
 /* ================= kc1 w grupach materiałowych: zakresy z tabeli ISCAR (DIN/ISO 513, VDI 3323) ================= */
 export function GroupKc() {
   const rows: { g: string; n: string; a: number; b: number }[] = [
-    { g: "P", n: "stal", a: 1350, b: 2500 },
+    { g: "P", n: "stale", a: 1350, b: 2500 },
     { g: "M", n: "nierdzewna", a: 1875, b: 2150 },
-    { g: "K", n: "żeliwo", a: 1150, b: 1420 },
+    { g: "K", n: "żeliwa", a: 1150, b: 1420 },
     { g: "N", n: "nieżelazne", a: 700, b: 800 },
-    { g: "S", n: "żaroodporne, Ti", a: 1700, b: 3300 },
+    { g: "S", n: "nadstopy, Ti", a: 1700, b: 3300 },
     { g: "H", n: "hartowane", a: 4500, b: 4700 },
   ];
   const x0 = 104, x1 = 344, max = 5000, sx = (v: number) => x0 + ((x1 - x0) * v) / max, y0 = 34, dy = 26;
   return (
     <Fig id="tgk" code="kc1" title="Właściwa siła skrawania w grupach materiałów" h={222}
       legend={[["acc", "zakres kc1 w grupie"]]}
-      caption={<>Dolna i górna wartość kc1 w każdej grupie według tabeli ISCAR; kc1 dla wióra 1 mm × 1 mm.</>}>
+      caption={<>Najmniejsza i największa wartość kc1 w grupie według wyciągu ISCAR z 2021 r. Grupa N obejmuje tu same metale.</>}>
       {() => (
         <g>
           {[0, 1000, 2000, 3000, 4000, 5000].map((v) => (
@@ -116,33 +116,6 @@ export function GroupKc() {
               </g>
             );
           })}
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= grupy zastosowań 01…50: odporność na ścieranie a ciągliwość (ISO 513) ================= */
-export function ApplicationScale() {
-  const x0 = 30, x1 = 330, y = 82, nums = ["01", "10", "20", "30", "40", "50"];
-  const sx = (i: number) => x0 + ((x1 - x0) * i) / (nums.length - 1);
-  return (
-    <Fig id="tgs" code="P01…P50" title="Numer grupy zastosowania" h={128}
-      legend={[["acc", "kierunek zmiany cechy"]]}
-      caption={<>Przykład dla grupy P (od P01 do P50); w innych grupach skala kończy się na innym numerze, np. M40.</>}>
-      {(c) => (
-        <g>
-          <line x1={x0} y1={y} x2={x1} y2={y} className="p-con" />
-          {nums.map((n, i) => (
-            <g key={n}>
-              <line x1={sx(i)} y1={y - 6} x2={sx(i)} y2={y + 6} className="p-con" />
-              <T x={sx(i)} y={y + 22} anchor="middle" cls="t-sm">{`P${n}`}</T>
-            </g>
-          ))}
-          <line x1={170} y1={40} x2={x0} y2={40} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={x0} y={30} cls="t-sm t-acc">odporność na ścieranie</T>
-          <line x1={190} y1={40} x2={x1} y2={40} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={x1} y={30} anchor="end" cls="t-sm t-acc">ciągliwość</T>
         </g>
       )}
     </Fig>
@@ -174,43 +147,77 @@ export function BreakerSections() {
               <path d={`M ${r.L[0] + 4} ${r.L[1] - 3} A ${i ? 26 : 14} ${i ? 26 : 14} 0 1 1 ${r.L[0] + (i ? 40 : 22)} ${r.L[1] - (i ? 36 : 22)}`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
             </g>
           ))}
+          <g className="step-l">
           <line x1={a.L[0] - 3} y1={a.L[1] + 2} x2={a.L[0] - 3} y2={150} className="p-ext" /><Step x={a.L[0] - 1} y={158} n={1} />
           <line x1={a.B[0]} y1={a.B[1] + 2} x2={a.B[0] + 5} y2={150} className="p-ext" /><Step x={a.B[0] + 6} y={158} n={2} />
           <line x1={a.W[0]} y1={a.W[1] + 2} x2={a.W[0] + 20} y2={150} className="p-ext" /><Step x={a.W[0] + 21} y={158} n={3} />
           <line x1={b.L[0] - 6} y1={b.L[1] + 2} x2={b.L[0] - 10} y2={150} className="p-ext" /><Step x={b.L[0] - 10} y={158} n={1} />
           <line x1={b.B[0]} y1={b.B[1] + 2} x2={b.B[0]} y2={150} className="p-ext" /><Step x={b.B[0]} y={158} n={2} />
           <line x1={b.W[0]} y1={b.W[1] + 2} x2={b.W[0] + 12} y2={150} className="p-ext" /><Step x={b.W[0] + 12} y={158} n={3} />
+          </g>
         </g>
       )}
     </Fig>
   );
 }
 
-/* ================= obszar pracy łamaczy w układzie posuw–głębokość (Sandvik: F, M, R) ================= */
-export function BreakerAreas() {
-  const x0 = 44, y0 = 176, w = 290, h = 150;
-  const box = (fx: number, fy: number, fw: number, fh: number) => ({ x: x0 + fx * w, y: y0 - (fy + fh) * h, w: fw * w, h: fh * h });
-  const areas = [
-    { l: "wykańczający", b: box(0.04, 0.03, 0.34, 0.3) },
-    { l: "średni", b: box(0.2, 0.16, 0.48, 0.5) },
-    { l: "zgrubny", b: box(0.46, 0.42, 0.5, 0.55) },
+/* ================= typy wióra A–E przy toczeniu stali (Mitsubishi Materials) ================= */
+export function ChipTypesAE() {
+  const f1 = (v: number) => Math.round(v * 10) / 10;
+  // zwój widziany z boku: okrąg przesuwany wzdłuż osi
+  const zwoj = (x: number, y: number, r: number, skok: number, n: number) => Array.from({ length: Math.round(n * 24) + 1 }, (_, i) => {
+    const a = (i / 24) * 2 * Math.PI; return `${i ? "L" : "M"} ${f1(x + (skok * i) / 24 + r * 0.45 * Math.sin(a))} ${f1(y - r * Math.cos(a))}`;
+  }).join(" ");
+  const splot = Array.from({ length: 150 }, (_, i) => { const a = i * 0.21; return `${i ? "L" : "M"} ${f1(104 + i * 0.25 + 34 * Math.sin(a * 1.31))} ${f1(58 + 17 * Math.sin(a * 2.07 + 1))}`; }).join(" ");
+  const rows: [string, string, string, string][] = [
+    ["A", "splątany, ciągły", "niekorzystny", "bad"], ["B", "ponad 50 mm", "niekorzystny", "bad"],
+    ["C", "od 1 do 5 zwojów", "korzystny", "ok"], ["D", "około 1 zwoju", "korzystny", "ok"], ["E", "poniżej 1 zwoju", "sprawdź posuw", ""],
   ];
   return (
-    <Fig id="tlo" code="f–ap" title="Obszar pracy łamacza wióra" h={214}
-      legend={[["acc", "obszar dobrego łamania wióra"]]}
-      caption={<>Schemat bez skali, zakresy mogą się pokrywać. Parametry odczytaj z karty płytki dla danego materiału.</>}>
-      {(c) => (
+    <Fig id="tae" code="A–E" title="Wióry przy toczeniu stali" h={262}
+      legend={[["acc", "sylwetka wióra"]]}
+      caption={<>Przykłady wiórów ze stali według Mitsubishi Materials, sylwetki poglądowe.</>}>
+      {() => (
         <g>
-          <line x1={x0} y1={y0} x2={x0 + w} y2={y0} className="p-con" markerEnd={c.a("dim")} />
-          <line x1={x0} y1={y0} x2={x0} y2={y0 - h - 8} className="p-con" markerEnd={c.a("dim")} />
-          <T x={x0 + w} y={y0 + 20} anchor="end" cls="t-sm t-mut">posuw f [mm/obr]</T>
-          <T x={x0 - 6} y={y0 - h - 12} cls="t-sm t-mut">głębokość ap [mm]</T>
-          {areas.map((a) => (
-            <g key={a.l}>
-              <rect x={a.b.x} y={a.b.y} width={a.b.w} height={a.b.h} rx={10} className="p-acc" fill="none" />
-              <T x={a.b.x + 8} y={a.l === "wykańczający" ? a.b.y + a.b.h - 8 : a.b.y + 16} cls="t-sm t-acc">{a.l}</T>
+          {rows.map(([l, opis, ocena, k], i) => { const y = 58 + i * 46; return (
+            <g key={l}>
+              {i > 0 && <line x1={12} y1={y - 23} x2={348} y2={y - 23} className="p-ext" />}
+              <T x={14} y={y + 5} cls="t-b">{l}</T>
+              <T x={222} y={y - 2} cls="t-sm">{opis}</T>
+              <T x={222} y={y + 14} cls={`t-sm t-b${k === "bad" ? " t-bad" : ""}`}>{ocena}</T>
             </g>
-          ))}
+          ); })}
+          <path d={splot} className="p-acc" fill="none" />
+          <path d={zwoj(46, 104, 13, 12.5, 12.5)} className="p-acc" fill="none" />
+          <path d={zwoj(66, 150, 13, 13, 4)} className="p-acc thick" fill="none" />
+          {[70, 108, 146].map((x) => <path key={x} d={zwoj(x, 196, 11, 5, 1)} className="p-acc thick" fill="none" />)}
+          {[62, 84, 104, 128, 150, 170].map((x, i) => <path key={x} d={`M ${x} ${246 - (i % 2) * 10} q 5 -12 13 -6`} className="p-acc thick" fill="none" />)}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= sześć grup ISO 513: litera, kolor, przykład ================= */
+export function GroupsSix() {
+  const g: [string, string, string, string][] = [
+    ["P", "#2563eb", "stale", ""], ["M", "#eab308", "stale", "nierdzewne"], ["K", "#dc2626", "żeliwa", ""],
+    ["N", "#16a34a", "metale", "nieżelazne"], ["S", "#92400e", "nadstopy", "i tytan"], ["H", "#6b7280", "materiały", "hartowane"],
+  ];
+  return (
+    <Fig id="tg6" code="ISO 513" title="Sześć grup materiałów" h={204}
+      caption={<>Przykłady materiałów w grupach. Kolory według ISO 513.</>}>
+      {() => (
+        <g>
+          {g.map(([l, col, a, b], i) => { const x = 14 + (i % 3) * 114, y = 34 + Math.floor(i / 3) * 84; return (
+            <g key={l}>
+              <rect x={x} y={y} width={104} height={74} rx={8} className="matryca" />
+              <rect x={x + 8} y={y + 8} width={30} height={30} rx={6} fill={col} />
+              <T x={x + 23} y={y + 30} anchor="middle" cls={`t-b tgn-lit${l === "M" ? " is-ciemna" : ""}`}>{l}</T>
+              <T x={x + 8} y={y + 53} cls="t-sm t-b">{a}</T>
+              {b && <T x={x + 8} y={y + 67} cls="t-sm t-b">{b}</T>}
+            </g>
+          ); })}
         </g>
       )}
     </Fig>
@@ -219,53 +226,28 @@ export function BreakerAreas() {
 
 /* ================= powłoka CVD i PVD na krawędzi płytki (Sandvik, Mitsubishi) ================= */
 export function CoatingEdges() {
-  const panel = (x: number, label: string, sub: string, t: number, r: number, layers: string[]) => {
-    const y0 = 62, w = 130, h = 92;
-    // podłoże: narożnik krawędzi skrawającej w lewym górnym rogu
-    const body = `M ${x + r} ${y0} L ${x + w} ${y0} L ${x + w} ${y0 + h} L ${x} ${y0 + h} L ${x} ${y0 + r} Q ${x} ${y0} ${x + r} ${y0} Z`;
-    const coat = `M ${x + w} ${y0 - t / 2} L ${x + r} ${y0 - t / 2} Q ${x - t / 2} ${y0 - t / 2} ${x - t / 2} ${y0 + r} L ${x - t / 2} ${y0 + h}`;
+  // krawędź w lewym górnym rogu; warstwy rysowane od podłoża na zewnątrz
+  const panel = (x: number, label: string, sub: string, r: number, warstwy: [string, string, number][], opis: string[]) => {
+    const y0 = 76, w = 126, h = 78; let d = 0;
+    const pas = warstwy.map(([n, col, t]) => { const o = d + t / 2, rr = r + o; d += t; return <path key={n} d={`M ${x + w} ${y0 - o} L ${x + r} ${y0 - o} A ${rr} ${rr} 0 0 0 ${x - o} ${y0 + r} L ${x - o} ${y0 + h}`} fill="none" stroke={col} strokeWidth={t} />; });
     return (
       <g key={label}>
-        <T x={x} y={22} cls="t-b">{label}</T>
-        <T x={x} y={38} cls="t-sm t-mut">{sub}</T>
-        <path d={body} className="holder" />
-        <path d={coat} className="p-acc" fill="none" strokeWidth={t} />
-        <T x={x + w / 2 + 6} y={y0 + h / 2 + 6} anchor="middle" cls="t-sm t-mut">podłoże</T>
-        <T x={x} y={y0 + h + 22} cls="t-sm t-acc">{layers.join(" / ")}</T>
+        <T x={x - 8} y={36} cls="t-b">{label}</T>
+        <T x={x - 8} y={52} cls="t-sm t-mut">{sub}</T>
+        <path d={`M ${x + r} ${y0} L ${x + w} ${y0} L ${x + w} ${y0 + h} L ${x} ${y0 + h} L ${x} ${y0 + r} A ${r} ${r} 0 0 1 ${x + r} ${y0} Z`} className="holder" />
+        {pas}
+        <T x={x + w / 2 + 6} y={y0 + h / 2 + 6} anchor="middle" cls="t-sm">podłoże</T>
+        {opis.map((o, i) => <T key={o} x={x - 8} y={y0 + h + 22 + i * 16} cls="t-sm">{o}</T>)}
       </g>
     );
   };
   return (
-    <Fig id="tcv" code="CVD/PVD" title="Powłoka CVD i PVD na krawędzi" h={196}
-      legend={[["acc", "powłoka"]]}
-      caption={<>Przekrój przez krawędź skrawającą płytki; grubości i promienie poglądowe.</>}>
+    <Fig id="tcv" code="CVD/PVD" title="Przykładowe powłoki na krawędzi" h={206}
+      caption={<>Schemat bez skali, temperatury nanoszenia według Sandvik Coromant. Powłoka PVD też może mieć wiele warstw.</>}>
       {() => (
         <g>
-          {panel(26, "CVD", "700–1050 °C, kilka warstw", 7, 9, ["TiN", "Al₂O₃", "MT-TiCN"])}
-          {panel(206, "PVD", "400–600 °C, cienka warstwa", 3, 1.5, ["(Al,Ti)N"])}
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= gatunek: odporność na ścieranie a ciągliwość (Seco, Sandvik) ================= */
-export function GradeScale() {
-  const x0 = 30, x1 = 330, y = 44;
-  return (
-    <Fig id="tgd" code="gatunek" title="Gatunek: twardość a ciągliwość" h={118}
-      legend={[["acc", "kierunek doboru"]]}
-      caption={<>Twardszy gatunek lepiej znosi zużycie i ciepło, ciągliwszy lepiej znosi uderzenia; wybór zależy od warunków skrawania.</>}>
-      {(c) => (
-        <g>
-          <line x1={170} y1={y} x2={x0} y2={y} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={190} y1={y} x2={x1} y2={y} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={x0} y={y - 14} cls="t-sm t-acc t-b">twardszy</T>
-          <T x={x1} y={y - 14} anchor="end" cls="t-sm t-acc t-b">ciągliwszy</T>
-          <T x={x0} y={y + 22} cls="t-sm t-mut">większa prędkość,</T>
-          <T x={x0} y={y + 38} cls="t-sm t-mut">skrawanie ciągłe</T>
-          <T x={x1} y={y + 22} anchor="end" cls="t-sm t-mut">skrawanie przerywane,</T>
-          <T x={x1} y={y + 38} anchor="end" cls="t-sm t-mut">trudne warunki</T>
+          {panel(30, "CVD", "700–1050 °C", 10, [["MT-TiCN", "#9f5f6b", 5], ["Al₂O₃", "#475569", 4.5], ["TiN", "#c9a227", 3]], ["od podłoża: MT-TiCN,", "Al₂O₃ i TiN na zewnątrz"])}
+          {panel(212, "PVD", "400–600 °C", 2, [["(Al,Ti)N", "#6d5fa8", 3]], ["cienka warstwa,", "np. (Al,Ti)N"])}
         </g>
       )}
     </Fig>
@@ -276,9 +258,8 @@ export const plytkiFigs: Record<string, () => ReactNode> = {
   "tech-plytki-ksztalty": () => <InsertShapes />,
   "tech-naroze-nierownosci": () => <NoseScallops />,
   "tech-grupy-kc": () => <GroupKc />,
-  "tech-grupy-zastosowan": () => <ApplicationScale />,
+  "tech-grupy-szesc": () => <GroupsSix />,
   "tech-lamacz-przekroj": () => <BreakerSections />,
-  "tech-lamacz-obszar": () => <BreakerAreas />,
+  "tech-wior-typy": () => <ChipTypesAE />,
   "tech-powloki-krawedz": () => <CoatingEdges />,
-  "tech-gatunek-skala": () => <GradeScale />,
 };

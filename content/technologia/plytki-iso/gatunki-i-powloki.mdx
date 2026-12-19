@@ -4,9 +4,8 @@ slug: gatunki-i-powloki
 dzial: plytki-iso
 typ: temat
 order: 50
-short: >-
-  Czym jest gatunek płytki, czym różnią się powłoki CVD i PVD, z jakich warstw
-  się składają i jak dobrać gatunek do materiału, operacji i warunków.
+short: Sprawdź, co tworzy gatunek płytki i czym różnią się powłoki CVD i PVD.
+miniatura: tech-powloki-krawedz
 obrobka:
   - toczenie
   - frezowanie
@@ -27,17 +26,30 @@ sources:
       ciągliwych i ostrych; w wierceniu CVD zwykle na płytce obwodowej
   - id: mmc-powloki
     where: >-
-      powlekanie od 1969 r., warstwy grubości kilku µm, twardość 2000–3000 HV,
       materiały TiC, TiN, TiCN, Al2O3; CVD 900–1100 °C, powłoki wielowarstwowe,
       Al2O3 twardy w wysokiej temperaturze i chroni podłoże przed ciepłem
-      (kraterowe zużycie, odkształcenie plastyczne), grubsza powłoka dłużej
-      wytrzymuje, ale łatwiej się wykrusza; podłoże do stali WC-TiC-Co z warstwą
-      wzbogaconą w kobalt, do żeliwa WC-Co o małej zawartości kobaltu; PVD do
-      700 °C, podłoże zachowuje ciągliwość, także ostra krawędź, wiertła, frezy
-      trzpieniowe, narzędzia do gwintów, (Al,Ti)N najczęściej stosowana, także
-      na cermetalu i HSS
+      (kraterowe zużycie, odkształcenie plastyczne), grubsza powłoka łatwiej się
+      wykrusza; podłoże do stali WC-TiC-Co z warstwą wzbogaconą w kobalt, do
+      żeliwa WC-Co o małej zawartości kobaltu; PVD do 700 °C, podłoże zachowuje
+      ciągliwość, także ostra krawędź, wiertła, frezy trzpieniowe, narzędzia do
+      gwintów; jedna warstwa albo wiele; (Al,Ti)N, TiN, CrN, TiCN
   - id: ceratizit-powloki
-    where: CVD — powłoki 5–12 µm, czasem do 20 µm; TiC, TiCN, TiN, Al2O3
+    where: >-
+      CVD — powłoki 5–12 µm, w niektórych przypadkach do 20 µm, TiC, TiCN, TiN,
+      Al2O3, jedna albo wiele warstw; gruba powłoka zaokrągla krawędź; PVD —
+      przykłady powłok o grubości 1–7 µm i 1–4 µm
+  - id: ceratizit-gatunki-p
+    where: >-
+      złota zewnętrzna warstwa TiN w układzie Ti(C,N)/Al2O3/TiN ułatwia
+      zauważenie zużycia
+  - id: sandvik-gatunki-niezelazne
+    where: >-
+      H10 — niepowlekany węglik o ostrej krawędzi, pierwszy wybór do toczenia
+      stopów aluminium
+  - id: widia-aluminium
+    where: >-
+      geometria AL — polerowana powierzchnia natarcia i ostra krawędź
+      ograniczają narost
   - id: sandvik-plytka-tokarska
     where: >-
       gatunek dobiera się według materiału (ISO P, M, K, N, S, H), rodzaju
@@ -88,94 +100,90 @@ tagi:
   - iso
   - materialy
 ---
-Gatunek to materiał płytki: podłoże i, w większości płytek, powłoka. Kod ISO 1832 opisuje kształt i wymiary płytki, a gatunek producent podaje osobno, własną nazwą. Rodzaje materiałów narzędziowych (\[\[HSS|HSS]], \[\[węglik spiekany|węglik]], cermetal, ceramika, CBN, PCD) opisuje artykuł [Materiały narzędziowe](/technologia/materialy/materialy-narzedziowe).
+Dwie płytki CNMG 120408 mogą mieć ten sam kształt i wymiary, a różnić się materiałem ostrza. Ten materiał to gatunek. W płytce powlekanej o jego właściwościach decydują wspólnie podłoże i powłoka. Nazwę gatunku producent podaje na opakowaniu, obok kodu i oznaczenia łamacza.
+
+## Dobór gatunku \{#dobór-gatunku}
+
+Trzy pytania przed otwarciem katalogu:
+
+* **Materiał obrabiany:** która to grupa, P, M, K, N, S czy H ([Grupy materiałowe](/technologia/plytki-iso/grupy-materialowe-iso-513)).
+* **Rodzaj obróbki:** wykańczająca, średnia czy zgrubna.
+* **Warunki skrawania:** dobre, średnie czy trudne, np. skrawanie przerywane albo mała sztywność.
+
+Wybierz obróbkę i warunki. Wynik to kierunek szukania, a nie numer gatunku:
+
+<Diagram id="tech-gatunek-dobor" />
+
+Gatunek i geometrię dobiera się razem. Większa \[\[Vc|prędkość skrawania]] wymaga gatunku odporniejszego na odkształcenie plastyczne i zużycie kraterowe.
+
+Poniżej są osobne przykłady katalogowe dla stali: gatunki Sandvik Coromant według warunków i przykłady ISCAR do porównania. To nie są zamienniki. Zakres i dostępność sprawdź w aktualnym katalogu. Pozostałe grupy są w przewodniku [Materiały obrabiane](/technologia/materialy/materialy-obrabiane).
+
+<Widget id="materialy" grupa="p" zakladka="narzedzie" />
 
 ## Teoria \{#teoria}
 
-**Węglik powlekany.** Gatunek z węglika powlekanego to podłoże i powłoka dobrane razem do zastosowania. Powłoki mają grubość kilku mikrometrów i twardość 2000–3000 HV (twardość Vickersa). Stosuje się TiC, TiN, TiCN i Al₂O₃, a w PVD także (Al,Ti)N.
-
 <Diagram id="tech-powloki-krawedz" />
 
-**Powłoka \[\[powłoka CVD i PVD|CVD]].** Powstaje w reakcjach chemicznych w wysokiej temperaturze, około 700–1100 °C (zakresy producentów są w tabeli niżej). Ma dobrą przyczepność do węglika i dużą odporność na ścieranie. Ma zwykle 5–12 µm, czasem do 20 µm. Współczesne powłoki CVD są wielowarstwowe:
+**Powłoka \[\[powłoka CVD i PVD|CVD]]** to chemiczne osadzanie z fazy gazowej, w wysokiej temperaturze. Współczesne powłoki CVD mają zwykle kilka warstw.
 
-* **MT-TiCN:** twarda warstwa, zmniejsza zużycie na powierzchni przyłożenia.
-* **Al₂O₃:** zachowuje twardość w wysokiej temperaturze i słabo przewodzi ciepło. Chroni podłoże przed zużyciem kraterowym i odkształceniem plastycznym.
-* **TiN:** warstwa zewnętrzna.
+**Powłoka PVD** to fizyczne osadzanie z fazy gazowej. Temperatura jest niższa, więc podłoże zachowuje ciągliwość, a powłokę można nałożyć na ostrą krawędź. Powłoka PVD może mieć jedną warstwę albo wiele.
 
-Grubsza powłoka wolniej się zużywa, ale łatwiej się wykrusza.
-
-**Powłoka PVD.** Powstaje w niższej temperaturze, około 400–700 °C. Dzięki temu podłoże zachowuje ciągliwość, a powłokę można nałożyć na ostrą krawędź. Gatunki PVD stosuje się więc tam, gdzie krawędź ma być ciągliwa i ostra: na wiertłach, frezach trzpieniowych i narzędziach do gwintów. Wśród powłok PVD przeważa dziś (Al,Ti)N.
-
-<Table caption="Powłoka CVD i PVD według Sandvik Coromant, Mitsubishi Materials i CERATIZIT">
-  | Cecha           | CVD                                             | PVD                                          |
-  | --------------- | ----------------------------------------------- | -------------------------------------------- |
-  | Temperatura     | 700–1050 °C (Sandvik), 900–1100 °C (Mitsubishi) | 400–600 °C (Sandvik), do 700 °C (Mitsubishi) |
-  | Grubość         | 5–12 µm, czasem do 20 µm (CERATIZIT)            | brak danej w źródłach                        |
-  | Typowe warstwy  | MT-TiCN, Al₂O₃, TiN                             | (Al,Ti)N, TiN, TiCN                          |
-  | Zaleta          | odporność na ścieranie i ciepło                 | ciągliwość podłoża, ostra krawędź            |
-  | Przykład użycia | toczenie stali, płytka obwodowa wiertła         | wiertła, frezy trzpieniowe, gwinty           |
+<Table caption="Powłoki CVD i PVD według producentów">
+  | Cecha                  | CVD                                               | PVD                                          |
+  | ---------------------- | ------------------------------------------------- | -------------------------------------------- |
+  | Temperatura nanoszenia | 700–1050 °C (Sandvik), 900–1100 °C (Mitsubishi)   | 400–600 °C (Sandvik), do 700 °C (Mitsubishi) |
+  | Grubość (CERATIZIT)    | zwykle 5–12 µm, w niektórych przypadkach do 20 µm | przykłady 1–4 µm i 1–7 µm                    |
+  | Przykładowe warstwy    | MT-TiCN, Al₂O₃, TiN                               | (Al,Ti)N, TiN, TiCN                          |
+  | Mocna strona           | odporność na ścieranie i ciepło                   | ciągliwe podłoże, ostra krawędź              |
+  | Przykład użycia        | toczenie stali, płytka obwodowa wiertła           | wiertła, frezy trzpieniowe, gwinty           |
 </Table>
 
-**Podłoże.** Podłoże dobiera się do materiału obrabianego. Przykład z katalogu Mitsubishi Materials: pod powłokę CVD do stali idzie węglik WC-TiC-Co z warstwą wzbogaconą w kobalt, która zatrzymuje pęknięcia powłoki. Do żeliwa idzie węglik WC-Co o małej zawartości kobaltu.
+Grubość sprawdź dla wybranego gatunku. Grubsza powłoka nie zawsze pracuje dłużej: może łatwiej się wykruszyć i bardziej zaokrągla krawędź.
 
-**Symbol materiału według ISO 513.** Norma nadaje materiałom narzędziowym dwuliterowe symbole. Pełny zapis łączy symbol z grupą zastosowania, np. HC-P25 to węglik powlekany do stali, ze środka skali P.
+Każda warstwa ma swoje zadanie. Przeciągnij ślad zużycia w głąb i zobacz, która warstwa właśnie pracuje:
 
-<Table caption="Symbole twardych materiałów skrawających według ISO 513 (tab. 1–4)">
+<Diagram id="tech-powloka-warstwy" />
+
+**Podłoże.** W przykładzie Mitsubishi Materials do stali podłoże ma przy powierzchni warstwę wzbogaconą w kobalt, która ogranicza rozchodzenie się pęknięć z powłoki. Do żeliwa ten sam producent opisuje podłoże o małej zawartości kobaltu.
+
+**Symbol materiału według ISO 513.** HC-P25 opisuje rodzaj materiału narzędziowego i obszar zastosowania: węglik powlekany do stali. To nie jest nazwa handlowa.
+
+<Table caption="Wybrane symbole materiałów narzędziowych (ISO 513)">
   | Symbol | Materiał                                             |
   | ------ | ---------------------------------------------------- |
   | HW     | węglik niepowlekany, głównie WC, ziarno od 1 µm      |
   | HF     | węglik niepowlekany, głównie WC, ziarno poniżej 1 µm |
-  | HT     | cermetal: węglik niepowlekany, głównie TiC i TiN     |
-  | HC     | węglik jak wyżej, z powłoką                          |
-  | CA, CM | ceramika tlenkowa (Al₂O₃) i mieszana                 |
-  | CN     | ceramika azotkowa (Si₃N₄)                            |
-  | CC     | ceramika z powłoką                                   |
+  | HT     | cermetal niepowlekany, głównie TiC i TiN             |
+  | HC     | węglik albo cermetal z powłoką                       |
+  | CA     | ceramika tlenkowa, głównie Al₂O₃                     |
+  | CM     | ceramika mieszana: Al₂O₃ i składniki inne niż tlenki |
+  | CN     | ceramika azotkowa, głównie Si₃N₄                     |
   | DP     | diament polikrystaliczny ze spoiwem                  |
-  | BL, BH | regularny azotek boru o małej i dużej zawartości CBN |
+  | BL     | regularny azotek boru, mała zawartość                |
+  | BH     | regularny azotek boru, duża zawartość                |
 </Table>
 
-## Dobór gatunku \{#dobór-gatunku}
-
-<Diagram id="tech-gatunek-skala" />
-
-Gatunek dobiera się według trzech kryteriów:
-
-* **Materiał obrabiany:** grupa ISO P, M, K, N, S albo H (artykuł [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513)).
-* **Rodzaj obróbki:** wykańczająca, średnia albo zgrubna.
-* **Warunki skrawania:** dobre, średnie albo trudne, np. skrawanie przerywane, mała sztywność.
-
-Geometria i gatunek się uzupełniają, więc dobiera się je razem. Większa \[\[Vc|prędkość skrawania]] wymaga gatunku odporniejszego na odkształcenie plastyczne i zużycie kraterowe.
-
-Gatunki układa się na skali od twardszych do ciągliwszych. Gatunek ciągliwy szybciej się zużywa na powierzchni przyłożenia, kraterowo i plastycznie. Wtedy przechodzi się na gatunek twardszy.
-
-Wybierz rodzaj obróbki i warunki skrawania, a znacznik przesunie się po skali. Kierunki skali są z ISO 513: niższy numer to większa prędkość, wyższy to większy posuw i trudniejsze warunki. Położenie znacznika jest poglądowe, nie katalogowe:
-
-<Diagram id="tech-gatunek-dobor" />
-
-Przykład doboru dla stali (grupa P): gatunki Sandvik Coromant według warunków skrawania i odpowiedniki ISCAR. Dane pochodzą z przewodnika [Materiały obrabiane](/technologia/materialy/materialy-obrabiane), gdzie są też pozostałe grupy.
-
-<Widget id="materialy" grupa="p" zakladka="narzedzie" />
+Klasy tych materiałów porównuje artykuł [Materiały narzędziowe](/technologia/materialy/materialy-narzedziowe).
 
 ## Zużycie a zmiana gatunku \{#zużycie-a-zmiana-gatunku}
 
-Gatunek z katalogu to punkt startowy. Po pierwszych przedmiotach ogląda się zużytą krawędź i według jej obrazu koryguje gatunek albo parametry. Zestawienie według Mitsubishi Materials i Sandvik Coromant:
+Zatrzymaj maszynę według procedury stanowiska i dopiero wtedy obejrzyj ostrze. Zmieniaj jeden czynnik naraz, w granicach z katalogu, i porównuj po tym samym czasie skrawania.
 
-<Table caption="Obraz zużycia a zmiana gatunku według Mitsubishi Materials i Sandvik Coromant">
-  | Obraz zużycia                  | Zmiana gatunku                              | Zmiana parametrów                   |
-  | ------------------------------ | ------------------------------------------- | ----------------------------------- |
-  | szybkie zużycie przyłożenia    | gatunek odporniejszy na ścieranie           | mniejsza prędkość, większy posuw    |
-  | krater na powierzchni natarcia | węglik powlekany zamiast niepowlekanego     | mniejsza prędkość i posuw           |
-  | odkształcenie plastyczne       | gatunek twardszy, grubsza powłoka           | mniejsza prędkość i posuw           |
-  | narost                         | gatunek o małym powinowactwie, np. cermetal | większa prędkość                    |
-  | wykruszenie, pęknięcie         | gatunek ciągliwszy                          | mniejszy posuw przy przerywaniu     |
-  | pęknięcia termiczne            | gatunek odporny na szok cieplny             | nadmuch powietrza zamiast chłodziwa |
+<Table caption="Objaw, co sprawdzić najpierw i możliwy kierunek próby">
+  | Objaw                          | Sprawdź                                  | Kierunek                                                            |
+  | ------------------------------ | ---------------------------------------- | ------------------------------------------------------------------- |
+  | szybkie zużycie przyłożenia    | prędkość, materiał, miejsce zużycia      | mniejsza prędkość albo gatunek odporniejszy na ścieranie            |
+  | krater na powierzchni natarcia | obciążenie cieplne, prędkość             | mniejsza prędkość albo powłoka odporniejsza na zużycie kraterowe    |
+  | odkształcenie plastyczne       | obciążenie cieplne i mechaniczne         | mniejsze obciążenie albo gatunek twardszy                           |
+  | narost                         | przywierający materiał, ostrość krawędzi | geometria i zakres prędkości, potem większa prędkość                |
+  | wykruszenie                    | bicie, sztywność, wejścia ostrza         | usunięcie przyczyny uderzeń, mocniejsza krawędź, gatunek ciągliwszy |
+  | pęknięcia cieplne              | cykliczne nagrzewanie, sposób chłodzenia | zalecenie producenta dla tej operacji i materiału                   |
 </Table>
 
-**Przykład.** Toczenie stali gatunkiem z obszaru P25 daje po kilkunastu minutach odkształcone naroże: krawędź jest wybrzuszona, a wymiar ucieka (wartości przyjęte do opisu). Temperatura jest za wysoka dla gatunku. Pierwszy krok to gatunek twardszy, z niższego numeru grupy, np. z obszaru P15. Jeśli ten sam gatunek na innym przedmiocie się wykrusza, bo skrawanie jest przerywane, krok idzie w drugą stronę: gatunek ciągliwszy. Zmienia się jedną rzecz naraz, żeby było widać, co pomogło. Opis rodzajów zużycia jest w artykule [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+**Przykład.** Przy toczeniu stali gatunkiem z obszaru P25 krawędź się wybrzusza, a kolejne średnice odbiegają od wymiaru docelowego. Sprawdź zużycie, ugięcie i wpływ temperatury. Jeśli to odkształcenie plastyczne, do sprawdzenia jest gatunek twardszy, np. z obszaru P15. Jeśli krawędź się wykrusza, bo skrawanie jest przerywane, najpierw usuń przyczynę uderzeń. Potem porównaj gatunek ciągliwszy. Rodzaje zużycia opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Nazwa gatunku nie jest normą:** każdy producent nadaje własne nazwy. Porównując gatunki, sprawdzaj obszar zastosowania w katalogu, a nie samą nazwę.
-* **Grupa ISO 513 to nie gatunek:** litera i numer (np. P25) opisują zastosowanie. Obszar zastosowania gatunku producent pokazuje na własnym wykresie.
-* **Dobór według zużycia:** nie ma sztywnych reguł. Gatunek koryguje się po obejrzeniu zużytej krawędzi ([Zużycie ostrza](/technologia/proces/zuzycie-ostrza)).
-* **Ostra krawędź:** do aluminium stosuje się ostre krawędzie, a do ostrej krawędzi pasuje powłoka PVD.
+* **Nazwa gatunku nie jest normą:** każdy producent nadaje własne nazwy. Porównuj obszary zastosowania w katalogach.
+* **Aluminium:** dobierz ostrą geometrię i powierzchnię, do której materiał mniej przywiera. Sprawdź płytkę polerowaną bez powłoki albo gatunek zalecany do danego stopu. Sam napis PVD nie rozstrzyga wyboru.
+* **Chłodziwo przy pęknięciach cieplnych:** rada z frezowania stali nie musi pasować do toczenia, wiercenia ani do innych materiałów.

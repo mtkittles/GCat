@@ -1933,6 +1933,26 @@ export const sources: Record<string, Source> = {
     url: "https://www.secotools.com/article/126457", accessed: "11/2026",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki.",
   },
+  "ceratizit-gatunki-p": {
+    id: "ceratizit-gatunki-p", short: "CERATIZIT — gatunki do toczenia stali", author: "Production Machining",
+    title: "Ceratizit Standard Insert Grades for Optimized Steel Turning — powłoka CVD Ti(C,N)/Al2O3/TiN ze złotą warstwą zewnętrzną",
+    url: "https://productionmachining.com/products/ceratizit-standard-insert-grades-for-optimized-steel-turning", accessed: "12/2026",
+  },
+  "sandvik-gatunki-niezelazne": {
+    id: "sandvik-gatunki-niezelazne", short: "Sandvik Coromant — gatunki do metali nieżelaznych", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for non-ferrous materials — gatunek H10 (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-non-ferrous-materia", accessed: "12/2026",
+  },
+  "widia-aluminium": {
+    id: "widia-aluminium", short: "WIDIA — płytki do toczenia aluminium", author: "WIDIA",
+    title: "Inserts for machining aluminum — geometria AL, polerowana powierzchnia natarcia (strona producenta)",
+    url: "https://www.widia.com/ca/en/products/turning/od-and-id-turning/high-performance-inserts/inserts-for-machining-aluminum.html", accessed: "12/2026",
+  },
+  "iscar-drilling-handbook": {
+    id: "iscar-drilling-handbook", short: "ISCAR — podręcznik wiercenia, grupy materiałów", author: "ISCAR",
+    title: "Drilling Handbook — Material groups according to DIN/ISO 513 and VDI 3323, kc1 i mc dla numerów 1–41 (s. 320)",
+    url: "https://www.iscar.com/Catalogs/Publication/english_1/Drilling_Handbook/Drilling_Handbook_flipview/files/basic-html/page322.html", accessed: "12/2026",
+  },
   "ceratizit-powloki": {
     id: "ceratizit-powloki", short: "CERATIZIT — powłoki narzędzi skrawających", author: "CERATIZIT",
     title: "Cutting tools — which is the right coating? (poradnik producenta, toczenie)",

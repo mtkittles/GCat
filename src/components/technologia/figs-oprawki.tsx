@@ -45,10 +45,12 @@ export function HolderCode() {
           <Dim c={c} x1={340} y1={142} x2={340} y2={182} label="h" />
           <Dim c={c} x1={286} y1={196} x2={326} y2={196} label="b" />
           <T x={306} y={130} anchor="middle" cls="t-sm t-mut">przekrój</T>
+          <g className="step-l">
           <line x1={v3[0] + 4} y1={v3[1] - 20} x2={196} y2={32} className="p-ext" /><Step x={202} y={26} n={1} />
           <line x1={tx - 12} y1={ty + 26} x2={56} y2={124} className="p-ext" /><Step x={50} y={132} n={2} />
           <line x1={326} y1={170} x2={348} y2={106} className="p-ext" /><Step x={348} y={98} n={3} />
           <line x1={236} y1={150} x2={270} y2={92} className="p-ext" /><Step x={276} y={86} n={4} />
+          </g>
         </g>
       )}
     </Fig>

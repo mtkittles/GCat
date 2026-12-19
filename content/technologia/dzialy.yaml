@@ -13,6 +13,21 @@
   zakres: >-
     Oznaczenie według ISO 1832, kształty i promień naroża, łamacze wióra, gatunki
     i powłoki, grupy materiałowe P, M, K, N, S, H według ISO 513.
+  lead: >-
+    Odczytaj oznaczenie płytki i oprawki tokarskiej. Sprawdź, jak materiał
+    części, kształt ostrza i warunki obróbki wpływają na dobór płytki.
+  wejscia:
+    - napis: Mam kod płytki
+      opis: Rozłóż kod na części i odczytaj wymiary.
+      artykul: plytki-iso/oznaczenie-plytek-tokarskich
+      potem: plytki-iso/oznaczenie-oprawek-iso-5608
+    - napis: Znam materiał części
+      opis: Ustal grupę materiału i kierunek doboru.
+      artykul: plytki-iso/grupy-materialowe-iso-513
+      potem: plytki-iso/gatunki-i-powloki
+  dalej:
+    napis: "Frezujesz? Płytki i gniazda w korpusie frezu pokazuje artykuł"
+    artykul: narzedzia/glowica-frezowa
   icon: plytka
   order: 20
   big: true

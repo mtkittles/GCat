@@ -14,9 +14,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | scalona, #285 |
 | **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | scalona, #286 |
 | **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | scalona, #287 |
-| **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 |
-| **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | w przeglądzie |
-| **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | po D1 |
+| **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 i #289 |
+| **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
+| **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | w przeglądzie |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
@@ -150,6 +150,20 @@ Zostaje w kartach 04.05 i 06.08: próba na obrabiarce i weryfikacja przez Łukas
 | 05.02 | rada „do kształtu” bez warunku, animacja na końcu | wstęp od profilu, animacja po liście kształtów, zapas Δ i oś wałka | zrzuty |
 
 Decyzje Łukasza (19.12.2026): D w dwóch PR, strona katalogu „Płytki ISO” w D2, karty do ok. 1000 słów.
+
+## Paczka D2: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T08 dobór gatunku | zgrubna i trudne: P55 poza skalą | kierunek wyboru opisany słowami, dziewięć pól w obu kolejnościach, znacznik wewnątrz osi P01–P50 | `tests/gatunki-interakcje.test.ts` |
+| T08 grupy | P5 i P05 bez rozróżnienia, „ISO 513 dzieli materiały” | norma klasyfikuje zastosowania; tabela P05, P5 i 12; grupa radiowa, poprzedni i następny numer | ten sam test |
+| 05.04 kc | zakresy bez wierszy, moc ze sprawnością | numery wierszy jednego wydania ISCAR, siły 1860 i 1080 N, moc na ostrzu 3,72 i 2,16 kW | `tests/rachunki.test.ts` |
+| 05.05 zużycie | gotowa zmiana gatunku, „nadmuch zamiast chłodziwa” | objaw, co sprawdzić najpierw, możliwy kierunek próby | treść |
+| 05.05 powłoki | PVD jedna warstwa, „brak danej” | kolejność od podłoża, PVD może mieć wiele warstw, grubości CERATIZIT, grafika z przeciąganym śladem zużycia | ten sam test |
+| T11 w 05.03 | ostrzeżenie na początku od paczki A | bez zmian, przed pierwszą grafiką; sylwetki wiórów A–E; mapa z wyborem geometrii i punktem pracy | zrzuty, ten sam test |
+| Katalog 05 | jeden opis, liczba kart bez komunikatu | dwa wejścia, „Wyświetlono 1 z 6”, miniatury wybrane w artykule (`miniatura`), odsyłacz do głowicy | ten sam test |
+
+Nowe pola treści: `lead`, `wejscia` i `dalej` w `dzialy.yaml` oraz `miniatura` w artykule.
 
 ## Materiały audytu w repo
 

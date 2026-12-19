@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 385 |
+| Źródła w rejestrze | 389 |
 
 ## Drzewko
 
@@ -439,9 +439,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 723 | 3 | 0 | 1 | 9 | podstawy | szkic |
 | [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 733 | 4 | 0 | 2 | 6 | podstawy | szkic |
-| [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 815 | 3 | 0 | 0 | 7 | podstawy | szkic |
-| [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 719 | 3 | 0 | 0 | 7 | podstawy | szkic |
-| [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 820 | 3 | 0 | 1 | 10 | średni | szkic |
+| [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 761 | 4 | 0 | 0 | 7 | podstawy | szkic |
+| [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 576 | 3 | 0 | 0 | 8 | podstawy | szkic |
+| [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 674 | 3 | 0 | 1 | 13 | średni | szkic |
 | [Oznaczenie oprawek tokarskich (ISO 5608)](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) | 623 | 4 | 0 | 1 | 10 | podstawy | szkic |
 
 **Obliczenia**

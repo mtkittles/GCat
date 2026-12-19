@@ -28,6 +28,7 @@ obrobka:                          # frezowanie | toczenie | wiercenie (filtr na 
   - frezowanie
 poziom: 1                         # 1 podstawy · 2 średni · 3 zaawansowany
 normy: []                         # np. ISO 513
+miniatura: tech-…                 # opcjonalnie: rysunek na liście działu; brak = pierwszy z treści
 stan: szkic                       # szkic = plakietka „do weryfikacji”; sprawdzony po weryfikacji
 plan: free                        # pro = tylko konto redakcji i plan Pro (znika z list, wyszukiwarki, mapy)
 dodano: 2026-11-21                # „Ostatnio dodane”
