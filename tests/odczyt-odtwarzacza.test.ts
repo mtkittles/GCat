@@ -108,29 +108,51 @@ describe("T03: odtworzenie, krok wstecz i skok dają ten sam odczyt", () => {
 });
 
 /*
-  FANUC B-64304EN/03, 9.3, s. 101: po G97 bez S obowiązują obroty przeliczone z prędkości skrawania G96.
-  SINUMERIK 840D sl (NC programming 12/2019, 2.6.3): zostają ostatnie obroty ustawione przez G96.
+  G97 bez S zachowuje ostatnie obroty zadane przy G96, sprzed ruchu w bloku G97. To wartość zadana, nie chwilowa prędkość wrzeciona.
+  FANUC B-54024E/01 (System 6T Model B), 8.2.4, uwaga 10, s. 161: obroty z bloku poprzedzającego G97.
+  FANUC B-62564E/02 (Series 15/150 Model B), 10.2, s. 152–155: to samo; G96 bez S przywraca ostatnie S z G96.
+  FANUC B-64304EN/03, 9.3, s. 98–101; SINUMERIK 840D sl, 2.6.3; SINUMERIK 808D, 1.5.1, s. 72.
 */
 describe("G96 → G97 bez S", () => {
   const start = "G18 G21 G99\nG97 S1200 M03\nG50 S3000\nG96 S200\nG00 X50. Z2.\nG01 Z-10. F0.2\n";
-  it("obroty z ostatniej średnicy, nie S200 z G96 ani S1200 sprzed G96", () => {
-    const st = tok(`${start}G97`).final!;
+  const n = (src: string) => { const st = tok(src).final!; return obroty(st, st.prog.x).n; };
+  it("bez ruchu: ostatnie obroty zadane na Ø50, nie S200 z G96 ani S1200 sprzed G96", () => {
+    const p = tok(`${start}G97`), st = p.final!;
     expect(st).toMatchObject({ css: null, spindle: 1273, cssLast: 200 });
+    expect(p.segments.length).toBe(tok(start).segments.length);
     expect(wierszeObrotow(opisObrotow(obroty(st, 25)))).toEqual(["n 1273 obr/min (z G96)"]);
+    expect(n(`${start}G97\nG00 X20.`)).toBe(1273);
+    expect(n(`${start}G97\nG97`)).toBe(1273);
   });
-  it("obroty zostają stałe po zmianie średnicy; blok z ruchem liczy położenie sprzed ruchu", () => {
-    for (const s of ["G97\nG00 X20.", "G97 G00 X20."]) { const st = tok(start + s).final!; expect(obroty(st, st.prog.x).n).toBe(1273); }
+  it("z ruchem X w tym samym bloku: obroty sprzed ruchu, nie z punktu końcowego", () => {
+    for (const blok of ["G97 G00 X20.", "G00 X20. G97", "G97 G01 X60. F0.2", "G97 G01 U10. F0.2"]) expect(n(start + blok), blok).toBe(1273);
+    const p = tok(`${start}G97 G01 X60. F0.2`), sg = p.segments.at(-1)!;
+    expect(stateOf(p, sg)).toMatchObject({ css: null, spindle: 1273, zG96: true });
+    expect(segSeconds(sg, p)).toBeCloseTo((5 / (0.2 * 1273)) * 60, 6);
   });
-  it("limit G50 ogranicza też przeliczone obroty, oś bez limitu nie daje liczby", () => {
-    expect(tok(`${start}G00 X10.\nG97`).final!.spindle).toBe(3000);
-    expect(tok(`${start}G01 X0.\nG97`).final!.spindle).toBe(3000);
+  it("jawne S w bloku G97 wygrywa, także z ruchem i w bloku po G97", () => {
+    for (const blok of ["G97 S800", "S800 G97", "G97 S800 G00 X20.", "G97\nS800"]) {
+      const st = tok(start + blok).final!;
+      expect(st, blok).toMatchObject({ css: null, spindle: 800 }); expect(st.zG96, blok).toBeFalsy();
+      expect(wierszeObrotow(opisObrotow(obroty(st, st.prog.x))), blok).toEqual(["n 800 obr/min"]);
+    }
+  });
+  it("limit osiągnięty w G96 zostaje po G97, także po odjeździe i po nowym G50", () => {
+    for (const x of ["G00 X10.", "G01 X0."]) expect(n(`${start}${x}\nG97`), x).toBe(3000);
+    expect(n(`${start}G00 X10.\nG97\nG00 X100.`)).toBe(3000);
+    expect(n(`${start}G00 X10.\nG97 G00 X100.`)).toBe(3000);
+    expect(n(`${start}G00 X10.\nG97\nG50 S4000`)).toBe(3000);
+  });
+  it("oś bez limitu G50 nie daje liczby", () => {
     const bez = tok("G96 S200 M03\nG00 X0. Z2.\nG97").final!;
     expect(opisObrotow(obroty(bez, 0))).toMatchObject({ n: "—", uwaga: "oś, brak limitu G50" });
   });
-  it("jawne S w bloku G97 albo później wygrywa, powrót G96 bez S przywraca 200 m/min", () => {
-    expect(tok(`${start}G97 S800`).final).toMatchObject({ spindle: 800 }); expect(tok(`${start}G97 S800`).final!.zG96).toBeFalsy();
-    expect(tok(`${start}G97\nS800`).final).toMatchObject({ spindle: 800, zG96: false });
-    expect(tok(`${start}G97\nG96`).final).toMatchObject({ css: 200 });
+  it("powrót do G96 bez S przywraca 200 m/min i limit, także po G97 z jawnym S", () => {
+    for (const g97 of ["G97", "G97 S800"]) {
+      expect(tok(`${start}${g97}\nG96`).final, g97).toMatchObject({ css: 200 });
+      expect(n(`${start}${g97}\nG96\nG00 X100.`), g97).toBeCloseTo(636.62, 1);
+      expect(n(`${start}${g97}\nG96\nG00 X10.`), g97).toBe(3000);
+    }
   });
   it("posuw na obrót i czas liczą się z przeliczonych obrotów", () => {
     const p = tok(`${start}G97\nG01 X60.`), sg = p.segments.at(-1)!;

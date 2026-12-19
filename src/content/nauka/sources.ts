@@ -83,7 +83,21 @@ export const sources: Record<string, Source> = {
     title: "CNC Programming manual — część wspólna dla tokarek i frezarek", edition: "03", number: "B-64304EN/03",
     url: "https://cnchospital.com.tr/wp-content/uploads/2021/12/B-64304EN_03.pdf#page=127", accessed: "12/2026",
     note: "Kopia instrukcji w serwisie naprawczym, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — w symulatorze położenie w bloku G97. Seria sterowania do wpisania.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — rozstrzygają to B-54024E/01 i B-62564E/02 (obroty z bloku przed G97). Seria sterowania do wpisania.",
+  },
+  "fanuc-6t-b": {
+    id: "fanuc-6t-b", short: "FANUC System 6T Model B, B-54024E/01", author: "FANUC",
+    title: "FANUC System 6T-Model B. Operator's manual", edition: "01", number: "B-54024E/01",
+    url: "https://fanuc6.ru/uploads/Content/Fanuc/Downloads/B-54024E-01%20Fanuc%20system%206T-model%20B.%20Operator%27s%20manual.pdf#page=169", accessed: "12/2026",
+    note: "Skan w serwisie zewnętrznym, nie na stronie FANUC.",
+    internal: "Rozdz. 8.2.4, uwaga 10, s. 161: po G97 bez S zostają obroty z bloku poprzedzającego G97. Skan bez warstwy tekstowej: zapis odczytany ręcznie przez autora serwisu (19.12.2026), automatycznie nie do sprawdzenia. Ta sama zasada w B-62564E/02 (fanuc-15b).",
+  },
+  "fanuc-15b": {
+    id: "fanuc-15b", short: "FANUC Series 15/150 Model B, B-62564E/02", author: "FANUC",
+    title: "Series 15 / 150 – Model B for Machining Center. Operator's Manual (Programming)", edition: "02, 01/1997", number: "B-62564E/02",
+    url: "https://www.star-circuit.com/article/pdf/F15_PROGRAMMING.pdf", accessed: "12/2026",
+    note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 10.2, s. 152–155: G97 bez S zostawia obroty z bloku przed G97 (przykład N111 G97 S800, N222 G96 S100, N333 G97); G96 bez S przywraca ostatnie S z G96, a gdy go nie było, 0; limit G92 S działa tylko w G96.",
   },
   "sinumerik-840d-nc": {
     id: "sinumerik-840d-nc", short: "SINUMERIK 840D sl — NC programming", author: "Siemens",
