@@ -1970,6 +1970,18 @@ export const sources: Record<string, Source> = {
     url: "https://www.ctemag.com/articles/spindle-power-and-torque-limitations", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): moc i moment silnika wrzeciona to dwa podstawowe ograniczenia; producent obrabiarki podaje wykresy mocy i momentu; dwie postacie: stały moment oraz stały moment, a potem stała moc.",
   },
+  "iscar-podstawy-frezow": {
+    id: "iscar-podstawy-frezow", short: "ISCAR — podstawy frezów", author: "ISCAR",
+    title: "Milling Applications and Cutter Basics Guide — symbole, geometria freza, podziałka kątowa",
+    url: "https://www.iscar.com/Catalogs/Publication/english_1/Milling_Applications_and_Cutter_Basics_Guide/Milling_Applications_and_Cutter_Basics_Guide.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): wykaz symboli, φ — angular pitch (pitch angle), rozdział Pitch of a Milling Cutter.",
+  },
+  "sandvik-silent-tools-poradnik": {
+    id: "sandvik-silent-tools-poradnik", short: "Sandvik Coromant — poradnik Silent Tools, toczenie", author: "Sandvik Coromant",
+    title: "Application guide: Silent Tools for turning — największy zalecany wysięg według rodzaju trzonka (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/turning-appl-guide", accessed: "12/2026",
+    internal: "Strona renderowana skryptem; tabela potwierdzona wynikiem wyszukiwarki (12/2026): stal 4/3/3 × BD, węglik 6/5/5, stalowe tłumione 10/5/5 (rowki i gwinty: typ 570-4C), tłumione wzmacniane węglikiem 14/7/7; do 4 × BD zwykle wystarcza stal albo węglik; do toczenia wewnętrznego pierwszy wybór 570-3C.",
+  },
   "mazak-wrzeciono": {
     id: "mazak-wrzeciono", short: "Mazak — moc ciągła i chwilowa wrzeciona", author: "Mazak",
     title: "Get to Know Your Spindle’s True Capabilities — wykres mocy i momentu, moc ciągła a ograniczona czasem (blog producenta obrabiarek)",

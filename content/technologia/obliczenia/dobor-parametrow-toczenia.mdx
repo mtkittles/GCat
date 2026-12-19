@@ -39,7 +39,8 @@ sources:
       zaczynać od małego posuwu i zwiększać go dla łamania wióra; za mała vc
       daje słabą trwałość; głębokość skrawania większa niż promień naroża
       zmniejsza ugięcie promieniowe płytki; przy drganiach mniejszy promień
-      naroża; płytka wiper: dwa razy większy posuw przy tej samej chropowatości
+      naroża; płytka wiper pozwala na większy posuw przy zachowaniu
+      chropowatości
   - id: sandvik-wzory-toczenie
     where: >-
       n = vc · 1000 / (π · Dm), Pc = vc · ap · fn · kc / (60 · 10³), Tc = lm /
@@ -50,6 +51,10 @@ sources:
     where: >-
       maksymalny zalecany wysięg wytaczaków stalowych, węglikowych i tłumionych
       przy toczeniu, toczeniu rowków i gwintów
+  - id: sandvik-silent-tools-poradnik
+    where: >-
+      największy zalecany wysięg według rodzaju trzonka; tłumione typu 570-4C do
+      rowków i gwintów
   - id: mmc-wytaczak-ld
     where: >-
       L/D — wysięg od imaka do ostrza przez średnicę; wytaczak stalowy przy L/D
@@ -78,15 +83,15 @@ tagi:
   - naroze
   - chropowatosc
 ---
-Przy toczeniu dobiera się trzy wartości: głębokość skrawania \[\[ap|ap]], posuw na obrót \[\[posuw na obrót|fn]] i prędkość skrawania \[\[Vc|Vc]]. Katalog płytki podaje dla nich zakresy pracy geometrii i gatunku. Ten artykuł pokazuje, w jakiej kolejności je wybierać, jak sprawdzić chropowatość i moc oraz co zmienia wytaczak z długim wysięgiem.
+Z pręta ⌀60 mm wykonamy czop ⌀51 mm na długości 50 mm. Średnica zmaleje o 9 mm, więc na stronę mamy 4,5 mm naddatku. W dwóch przejściach zgrubnych zbierzemy po 2 mm, a na wykończenie zostawimy 0,5 mm. Najpierw sprawdzimy, czy dla wybranej płytki głębokość \[\[ap|ap]] i posuw \[\[posuw na obrót|fn]] mieszczą się w obszarze pracy łamacza. Potem dobierzemy prędkość skrawania \[\[Vc|Vc]] dla materiału i gatunku ostrza.
 
-## Teoria \{#teoria}
+## Kolejność doboru \{#teoria}
 
-Prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a głębokość skrawania mały. Stąd praktyczna kolejność doboru:
+Prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a głębokość mały. Stąd praktyczna kolejność:
 
-1. **Głębokość skrawania ap.** Ustal, ile przejść potrzeba, żeby zdjąć naddatek. Głębokość większa niż \[\[promień naroża płytki|promień naroża]] rε zmniejsza ugięcie promieniowe płytki.
-2. **Posuw fn.** Zacznij od małego posuwu, żeby płytka pracowała pewnie i powierzchnia była dobra. Potem zwiększaj go, aż wiór zacznie się łamać.
-3. **Prędkość skrawania Vc.** Weź wartość zalecaną dla gatunku i materiału. Za mała Vc też skraca trwałość ostrza.
+1. **Głębokość ap.** Podziel naddatek na przejścia.
+2. **Posuw fn.** Wybierz go z zalecanego obszaru dla przyjętego ap. Jeśli wiór się nie łamie, sprawdź, czy możesz zwiększyć posuw bez przekroczenia wymagań powierzchni i obciążenia. W innym przypadku zmień geometrię płytki.
+3. **Prędkość Vc.** Weź wartość zalecaną dla gatunku i materiału.
 
 <Diagram id="tech-dobor-toczenia" />
 
@@ -94,68 +99,82 @@ Prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a g
   Zakresy ap, fn i Vc podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
 </Note>
 
-Skutki złych wartości:
-
-| Parametr | Za mały                                         | Za duży                                                           |
-| -------- | ----------------------------------------------- | ----------------------------------------------------------------- |
-| Vc       | narost, tępienie krawędzi, słaba powierzchnia   | szybkie zużycie przyłożenia i kraterowe, odkształcenie plastyczne |
-| fn       | długi wiór, szybkie zużycie przyłożenia, narost | słaba kontrola wióra i powierzchni, duża moc, uderzenia wióra     |
-| ap       | słaba kontrola wióra, drgania, nagrzewanie      | duża moc i siły skrawania, pęknięcie płytki                       |
-
 ## Okno pracy łamacza \{#okno-lamacza}
 
-Posuw i głębokość muszą leżeć w obszarze pracy geometrii płytki. Sandvik Coromant pokazuje go na wykresie posuw–głębokość, wyznaczonym z akceptowalnego łamania wióra. Poniżej obszaru wiór jest długi i owija się wokół narzędzia. Powyżej wiór jest krótki i sklejony, a płytka może pęknąć. Mitsubishi Materials opisuje te postacie literami: A i B to wiór długi, C i D dobry, E rozpryskiwany.
-
-Obszar nie jest stały. Według Mitsubishi Materials większa prędkość skrawania go zawęża, a chłodziwo poszerza. Granice dla konkretnej płytki i materiału podaje katalog. Przeciągnij punkt pracy na wykresie i sprawdź, jak zmienia się wiór.
+Posuw i głębokość muszą leżeć w obszarze pracy geometrii płytki. Większa prędkość skrawania może go zawęzić, a chłodziwo poszerzyć. Przeciągnij punkt i porównaj postać wióra.
 
 <Diagram id="tech-okno-lamacza" />
 
-## Wzór i przykład \{#wzór-i-przykład}
+| Parametr | Za mały                                                    | Za duży                                                                  |
+| -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Vc       | narost, tępienie krawędzi, pogorszenie jakości powierzchni | szybkie zużycie powierzchni przyłożenia i krater, odkształcenie krawędzi |
+| fn       | długi wiór, zużycie powierzchni przyłożenia, narost        | gorsza kontrola wióra i powierzchni, duża moc, uderzenia wióra           |
+| ap       | słaba kontrola wióra, drgania, nagrzewanie                 | duża siła i moc, pęknięcie płytki                                        |
 
-Obroty liczy się z obrabianej średnicy Dm. Moc netto i czas przejścia:
+## Trzy przejścia, trzy średnice \{#wzór-i-przykład}
 
-<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m} \\ P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_c}{60 \cdot 10^3} \\ T_c = \frac{l_m}{f_n \cdot n}" legend="n — obroty [obr/min]; D_m — obrabiana średnica [mm]; P_c — moc netto [kW]; a_p — głębokość skrawania [mm]; f_n — posuw na obrót [mm/obr]; k_c — właściwy opór skrawania [N/mm²]; T_c — czas przejścia [min]; l_m — długość toczenia [mm]" caption="Obroty wrzeciona; Moc netto; Czas przejścia" />
+W programie X oznacza średnicę. Gdy nóż pracuje na X56, jego punkt odniesienia jest 28 mm od osi. Przy G96 obroty liczy się z tej średnicy, a nie z ⌀60 pręta.
 
-Przykład (wartości przyjęte do rachunku): wałek ze stali ⌀60 mm, długość toczenia 50 mm, właściwy opór skrawania \[\[kc|kc]] = 2000 N/mm². Zgrubnie ap = 2 mm, fn = 0,3 mm/obr, Vc = 200 m/min. Na gotowo płytka z rε = 0,4 mm i fn = 0,1 mm/obr.
+<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m} \\ v_f = f_n \cdot n" legend="n — obroty [obr/min]; V_c — prędkość skrawania [m/min]; D_m — obrabiana średnica [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
 
-<Wzor f="n = \frac{200 \cdot 1000}{\pi \cdot 60} \approx 1061\ \text{obr/min} \\ P_c = \frac{200 \cdot 2 \cdot 0,3 \cdot 2000}{60 \cdot 10^3} = 4\ \text{kW} \\ T_c = \frac{50}{0,3 \cdot 1061} \approx 0,157\ \text{min} \approx 9,4\ \text{s}" caption="Obroty na ⌀60 mm; Moc netto przejścia zgrubnego; Czas przejścia zgrubnego" kind="obliczenie" />
+<Wzor f="n = \frac{200 \cdot 1000}{\pi \cdot 56} \approx 1137\ \text{obr/min} \\ v_f = 0,3 \cdot 1136,8 \approx 341\ \text{mm/min} \\ T = \frac{52}{341} \cdot 60 \approx 9,1\ \text{s}" caption="Pierwsze przejście: obroty na ⌀56 mm; Posuw minutowy; Czas od Z2 do Z−50" kind="obliczenie" />
 
-Na gotowo sprawdza się chropowatość wzorem na teoretyczną wysokość nierówności z artykułu [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Dla rε 0,4 mm i fn 0,1 mm/obr wychodzi około 3,1 µm. Przy przejściu wykańczającym ap = 0,5 mm, czyli więcej niż rε = 0,4 mm. Płytka wiper według Sandvik Coromant daje tę samą chropowatość przy dwa razy większym posuwie.
+<Table caption="Przejścia z programu; czas bloku od Z2 do Z−50, czyli 52 mm" uklad="liczby">
+  | Średnica | Vc  | fn  | n    | Czas   |
+  | -------- | --- | --- | ---- | ------ |
+  | ⌀56      | 200 | 0,3 | 1137 | 9,1 s  |
+  | ⌀52      | 200 | 0,3 | 1224 | 8,5 s  |
+  | ⌀51      | 250 | 0,1 | 1560 | 20,0 s |
+</Table>
 
-<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c [m/min] 30–500 co 5 = 200; d: D_m [mm] 5–300 co 1 = 60" cyfry="0" caption="Obroty dla obrabianej średnicy: przelicz sam" />
+Trzy bloki wzdłużne trwają 37,6 s. Z wyjazdami po czole stopnia do X62 wszystkie ruchy robocze zajmują 41,4 s, a cały program w symulatorze 42,8 s. To nie jest czas cyklu na maszynie, bo brakuje wymiany noża i rozpędzania. Opisuje to [Czas przejścia i czas cyklu](/technologia/obliczenia/czas-maszynowy).
+
+<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c [m/min] 30–500 co 5 = 200; d: D_m [mm] 5–300 co 1 = 56" cyfry="0" warunek="vc * 1000 / (pi * d) <= 2500 ~ Limit G50 S2500 z programu zatrzyma obroty na 2500, więc rzeczywista Vc będzie mniejsza." caption="Obroty dla obrabianej średnicy: przelicz sam" />
+
+## Moc i powierzchnia \{#moc-i-powierzchnia}
+
+Dla \[\[kc|kc]] = 2000 N/mm² (wartość przyjęta) oba przejścia zgrubne wymagają tej samej siły i mocy. Moment jest większy na większej średnicy.
+
+<Wzor f="F_c = 2000 \cdot 2 \cdot 0,3 = 1200\ \text{N} \\ P_c = \frac{200 \cdot 2 \cdot 0,3 \cdot 2000}{60\,000} = 4\ \text{kW} \\ M_c = \frac{1200 \cdot 56}{2000} = 33,6\ \text{Nm}" caption="Siła skrawania; Moc netto; Moment na ⌀56 mm" kind="obliczenie" />
+
+Porównaj je z wykresem wrzeciona przy 1137 obr/min, jak w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
+
+Na wykończeniu płytka ma \[\[promień naroża płytki|promień naroża]] 0,4 mm, a posuw 0,1 mm/obr. Teoretyczna wysokość nierówności to ok. 3,1 µm. Wynika z geometrii i nie gwarantuje \[\[chropowatość|Ra]]. Warunki wzoru opisuje [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Geometria wiper może pozwolić na większy posuw przy podobnej powierzchni, ale sprawdź zalecenia dla konkretnej płytki, kąta i kierunku toczenia.
+
+Gdy pracuje głównie zaokrąglenie naroża, siła promieniowa odpycha nóż od powierzchni. Przy małej sztywności rozważ mniejszy promień i sprawdź dopuszczalne ap.
 
 ## Wytaczanie \{#wytaczanie}
 
-Przy wytaczaniu ogranicza głównie \[\[wysięg narzędzia|wysięg]] wytaczaka. Opisuje go stosunek L/D: wysięg od imaka do ostrza podzielony przez średnicę trzonka. Według Mitsubishi Materials wytaczak stalowy przy L/D ponad 4–5 łatwo wpada w drgania, co ogranicza głębokość i posuw. Sandvik Coromant podaje maksymalny zalecany wysięg jako wielokrotność średnicy trzonka BD. „Tłum.” to wytaczak tłumiony (z tłumikiem drgań), a tłumiony z węglikiem jest wzmacniany węglikiem. Dla stalowego tłumionego podano 7 × BD (krótka odmiana) i 10 × BD (długa).
+Przy wytaczaniu średnica rośnie, więc głębokość to połowa przyrostu. Otwór ⌀30 mm powiększamy do ⌀32 mm przy Vc = 120 m/min i posuwie 0,15 mm/obr (wartości przyjęte do rachunku).
 
-<Table uklad="liczby">
-  | Trzonek       | Toczenie  | Rowki  | Gwinty |
-  | ------------- | --------- | ------ | ------ |
-  | stal          | 4 × BD    | 3 × BD | 3 × BD |
-  | węglik        | 6 × BD    | 5 × BD | 5 × BD |
-  | stal, tłum.   | 7–10 × BD | 5 × BD | 5 × BD |
-  | węglik, tłum. | 14 × BD   | 7 × BD | 7 × BD |
+<Wzor f="a_p = \frac{32 - 30}{2} = 1\ \text{mm} \\ n = \frac{120 \cdot 1000}{\pi \cdot 32} \approx 1194\ \text{obr/min} \\ v_f = 0,15 \cdot 1194 \approx 179\ \text{mm/min} \\ T = \frac{60}{179} \cdot 60 \approx 20,1\ \text{s}" caption="Głębokość skrawania; Obroty na ⌀32 mm; Posuw minutowy; Czas na 60 mm bez dobiegu" kind="obliczenie" />
+
+Najpierw sprawdź, czy kompletny wytaczak z płytką mieści się w otworze ⌀30 mm i zostawia miejsce na wióry. Potem policz stosunek \[\[wysięg narzędzia|wysięgu]] L do średnicy trzonka BD.
+
+<Table caption="Największy zalecany wysięg L według Sandvik Coromant" uklad="liczby">
+  | Trzonek              | Toczenie | Rowki, gwinty |
+  | -------------------- | -------- | ------------- |
+  | stal                 | 4 × BD   | 3 × BD        |
+  | węglik               | 6 × BD   | 5 × BD        |
+  | tłumiony, krótki     | 7 × BD   | 5 × BD        |
+  | tłumiony, długi      | 10 × BD  | 5 × BD        |
+  | tłumiony z węglikiem | 14 × BD  | 7 × BD        |
 </Table>
 
-Przykład (wartości przyjęte do rachunku): otwór głębokości 60 mm wymaga wysięgu około 65 mm. Wytaczak stalowy ⌀16 mm daje 65 / 16 ≈ 4,1 × BD, czyli ponad granicę 4 × BD. Wytaczak stalowy ⌀20 mm daje 3,25 × BD, jeśli otwór mieści ten trzonek. Druga droga to wytaczak węglikowy ⌀16 mm.
+Wartości 5 × BD dla rowków i gwintów dotyczą trzonków tłumionych typu 570-4C.
 
-Przy wytaczaniu dodatkowo:
+**Przykład.** Otwór głębokości 60 mm wymaga wysięgu ok. 65 mm. Trzonek ⌀16 mm daje L/BD = 4,06. Dla stali to o 1 mm ponad zalecenie, czyli sygnał do sprawdzenia sztywności, a nie pewne drgania. Trzonek ⌀20 mm daje 3,25, a węglikowy ⌀16 mm ma granicę 96 mm. Nastaw z krótkiego wytaczaka nie przenoś automatycznie na długi.
 
-* **Głębokość większa niż rε.** W obróbce wewnętrznej mniejsze ugięcie promieniowe płytki ma szczególne znaczenie.
-* **Mniejszy promień naroża przy drganiach.** Mniejszy promień zmniejsza siłę odporową, która odpycha wytaczak od ścianki.
-* **Mocowanie trzonka.** Dla wytaczaków tłumionych Sandvik Coromant zaleca długość mocowania co najmniej 4 × D.
-
-Budowa i rodzaje wytaczaków: [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+Trzonek zamocuj na długości co najmniej 4 × BD. Budowę opisuje [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Średnica w obrotach.** Przy toczeniu podstaw obrabianą średnicę Dm, a nie średnicę pręta przed przejściem.
-* **Moc przy dużej głębokości.** Moc netto rośnie liniowo z ap, fn i Vc. Porównaj ją z mocą wrzeciona, zanim zwiększysz którąkolwiek z nich.
-* **Posuw a chropowatość.** Wysokość nierówności rośnie z kwadratem posuwu. Dwa razy większy posuw daje cztery razy większe h.
+* **Moc rośnie proporcjonalnie tylko przy stałym kc.** Podwojenie ap, fn albo Vc podwaja ją, gdy reszta się nie zmienia. Po zmianie posuwu dobierz kc od nowa.
+* **Kod płytki to nie wszystko.** CNMG 120408 podaje kształt i promień naroża. Nie mówi, czy łamacz pasuje do tej stali.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na tokarce G96 S podaje Vc w m/min, a sterowanie liczy obroty z bieżącej średnicy. Posuw F przy G99 to posuw na obrót. Program toczy wałek z pręta ⌀60 mm: dwa przejścia zgrubne po 2 mm i przejście wykańczające drugim nożem.
+Przyjęto Z0 na czole, G99 w mm/obr i limit obrotów G50. Zacznie on działać dopiero poniżej ⌀25,5 mm przy S200 i ⌀31,8 mm przy S250, więc w tych przejściach nie ogranicza obrotów. Przykład jest do symulatora. Na obrabiarkę trzeba osobno sprawdzić mocowanie, prześwit oprawki i punkt wymiany narzędzia.
 
 <Sim mode="lathe" caption="Wałek ⌀51 z pręta ⌀60: dwa przejścia zgrubne ap 2 mm, F0.3; wykańczanie płytką rε 0,4 mm, ap 0,5 mm, F0.1.">
   ```
@@ -189,10 +208,12 @@ Na tokarce G96 S podaje Vc w m/min, a sterowanie liczy obroty z bieżącej śred
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T0101` wybiera nóż zgrubny z płytką CNMG 120408. `G50 S2500` ustawia limit obrotów 2500 obr/min.
-2. `G96 S200 M03` włącza stałą prędkość skrawania 200 m/min, `M08` włącza chłodziwo.
-3. `G00 X56.` i `G01 Z-50. F0.3` toczą pierwsze przejście zgrubne: z ⌀60 na ⌀56, czyli ap = 2 mm.
-4. `G00 X52.` i `G01 Z-50. F0.3` toczą drugie przejście zgrubne na ⌀52.
-5. `T0202` wybiera nóż wykańczający z płytką DNMG 110404, czyli rε = 0,4 mm. `G96 S250 M03` zmienia prędkość skrawania na 250 m/min (wartość przyjęta do rachunku).
-6. `G00 X51. Z2.` i `G01 Z-50. F0.1` toczą przejście wykańczające na ⌀51, ap = 0,5 mm.
-7. `G00 X100. Z100.` odjeżdża ruchem szybkim, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
+1. `T0101` wybiera nóż zgrubny. `G50 S2500` ogranicza obroty, a `G96 S200 M03` włącza stałą prędkość skrawania.
+2. `G00 X56.` i `G01 Z-50. F0.3` toczą z ⌀60 na ⌀56. `G01 X62.` wyjeżdża po czole stopnia, nadal z posuwem roboczym.
+3. `G00 X52.` i `G01 Z-50. F0.3` toczą drugie przejście zgrubne.
+4. `G00 X100. Z100.` odjeżdża do wymiany. To współrzędne tego przykładu, nie uniwersalny punkt wymiany.
+5. `T0202` wybiera nóż wykańczający z rε = 0,4 mm, a `G96 S250 M03` zmienia prędkość skrawania.
+6. `G00 X51. Z2.` i `G01 Z-50. F0.1` toczą na gotowo, ap = 0,5 mm.
+7. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
+
+Na maszynie przed wymianą noża często przechodzi się na G97 z jawnie podanymi obrotami, a G96 włącza dopiero na znanej średnicy. Kolejność zależy od maszyny, więc sprawdź ją w instrukcji.

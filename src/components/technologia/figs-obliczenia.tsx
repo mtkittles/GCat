@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { DrillExit } from "./interaktywne-glowica";
 
 /*
   Rysunki V3.3b (dział Obliczenia: grubość wióra, czas maszynowy) — styl jak figs-plytki.tsx: szerokość 360,
@@ -194,13 +195,14 @@ export function TurnQuantities() {
   for (let x = tx + 6; x < 330; x += fn) cusps.push(`M ${x} ${ay - Rm} A 9 9 0 0 0 ${x + fn} ${ay - Rm}`);
   return (
     <Fig id="tdt" code="ap fn Vc" title="Dobór parametrów toczenia — kolejność" h={240}
-      legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], "stock", "dim"]}
+      legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], ["cons", "średnica przed przejściem"], "stock"]}
       marks={[<>Głębokość skrawania ap — ile przejść zdejmie naddatek.</>, <>Posuw na obrót fn — odstęp śladów ostrza na powierzchni.</>, <>Prędkość skrawania Vc — prędkość obwodowa na średnicy Dm.</>]}
       caption={<>Toczenie wzdłużne z boku: nóż jedzie w lewo, do uchwytu, a za nim średnica jest mniejsza o 2·ap i ślady ostrza leżą co fn. Proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <rect x={12} y={ay - Ru - 18} width={30} height={2 * Ru + 36} className="holder" />
           <path d={P([[42, ay - Ru], [tx, ay - Ru], [tx, ay - Rm], [336, ay - Rm], [336, ay + Rm], [tx, ay + Rm], [tx, ay + Ru], [42, ay + Ru]])} fill={c.hatch} className="p-con" />
+          <path d={`M ${tx} ${ay - Ru} H 336 M ${tx} ${ay + Ru} H 336`} className="p-cons" fill="none" />
           <path d={cusps.join(" ")} className="p-acc" fill="none" />
           <line x1={20} y1={ay} x2={350} y2={ay} className="axis-c" />
           <path d={P([[tx, ay - Rm], [tx + 18, ay - Rm - 30], [tx + 46, ay - Rm - 30], [tx + 26, ay - Rm - 4]])} className="cutter" />
@@ -231,5 +233,6 @@ export const obliczeniaFigs: Record<string, () => ReactNode> = {
   "tech-wydajnosc-frezowanie": () => <RemovalVolume />,
   "tech-wydajnosc-q": () => <RemovalRate />,
   "tech-dobor-wiercenia": () => <DrillQuantities />,
+  "tech-wyjscie-wiertla": () => <DrillExit />,
   "tech-dobor-toczenia": () => <TurnQuantities />,
 };

@@ -1,0 +1,130 @@
+"use client";
+
+import { useId, useState, type PointerEvent as RPointerEvent } from "react";
+import { Dim, Fig, Pt, T } from "@/components/fig";
+import { Wiertlo } from "@/components/fig-narzedzia";
+import { polozenieGlowicy, wyjscieWiertla } from "@/lib/obrobka-geometria";
+import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+
+/* Paczka C2b: położenie głowicy względem płyty (04.05) i wyjście wiertła z płyty (06.07). */
+
+const pl = (x: number, d = 0) => x.toFixed(d).replace(".", ",");
+const r1 = (x: number) => Math.round(x * 10) / 10;
+
+/* ================= głowica: oś Y, pokrycie płyty i grubość wióra na wejściu i wyjściu ================= */
+const DC = 80, B = 60;
+export function FaceMillPosition() {
+  const id = useId();
+  const [y, setY] = useState(35);
+  const [drag, setDrag] = useState(false);
+  const [ref, t, play, setPlay] = useClock(true);
+  const k = 1.5, yb = 186, Y = (mm: number) => yb - mm * k;       // Y programu rośnie w górę
+  const xL = 46, xR = 306, R = (DC / 2) * k;
+  const cx = 168 + ((t * 10) % 70), cy = Y(y);
+  const w = polozenieGlowicy(DC, y, B);
+  const gora = Math.min(B, y + DC / 2), dol = Math.max(0, y - DC / 2);
+  const at = (fi: number, rr: number): [number, number] => [r1(cx + Math.cos(fi) * rr), r1(cy - Math.sin(fi) * rr)];
+  // warstwa skrawana: grubość proporcjonalna do cos φ, powiększona
+  const N = 40, zew: string[] = [], wew: string[] = [];
+  for (let i = 0; i <= N; i++) {
+    const fi = w.fiWej - ((w.fiWej + w.fiWyj) * i) / N;
+    zew.push(at(fi, R).join(" ")); wew.push(at(fi, R - 14 * Math.max(0, Math.cos(fi))).join(" "));
+  }
+  const pWej = at(w.fiWej, R), pWyj = at(-w.fiWyj, R);
+  const setFrom = (e: RPointerEvent<SVGElement>) => {
+    const svg = ref.current?.ownerSVGElement; if (!svg) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM(); if (!m) return;
+    setY(Math.max(10, Math.min(50, Math.round((yb - pt.matrixTransform(m.inverse()).y) / k))));
+  };
+  const opis = w.pas > 0 ? `Głowica nie sięga do krawędzi. Zostaje pas ${pl(w.pas)} mm.`
+    : y === B / 2 ? "Oś głowicy leży w osi płyty: wiór na wyjściu jest tak samo gruby jak na wejściu."
+    : y > B / 2 ? "Oś przesunięta w stronę wejścia: ostrze wychodzi z cieńszym wiórem."
+    : "Oś przesunięta w stronę wyjścia: ostrze wychodzi z grubszym wiórem.";
+  return (
+    <Fig id="tkp" code="Dc ae" title="Położenie głowicy: przesuń oś" h={258}
+      legend={[["acc", "warstwa skrawana"], ["cut", "wejście i wyjście ostrza"], ["bad", "niepokryty pas"], ["cons", "oś płyty Y30"]]}
+      caption={<>Widok z góry, posuw w plus X i obroty M03, jak w programie: płyta 60 mm, głowica ⌀80 mm. Grubość wióra podana względem największej, powiększona na rysunku.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Położenie osi" v={String(y)} set={(x) => setY(Number(x))} items={[["35", "Y35 z programu"], ["30", "Y30 w osi"], ["20", "Y20"], ["45", "Y45"]]} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-y`} sym="Y" min={10} max={50} step={1} v={y} set={setY} txt={`${y} mm`} />
+        </div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>wejście <b>{Math.round(w.hWej * 100)}</b>%</span><span>wyjście <b>{Math.round(w.hWyj * 100)}</b>%</span>
+        </div>
+        <p className="t83-dna">{opis} Głowica obejmuje Y od {String(y - DC / 2).replace("-", "−")} do {y + DC / 2} mm.</p>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <rect x={xL} y={Y(B)} width={xR - xL} height={B * k} fill={c.hatch} className="p-con" />
+          <rect x={xL} y={Y(gora)} width={r1(cx - xL)} height={r1((gora - dol) * k)} className="panel-bg" />
+          {gora < B && <rect x={xL} y={Y(B)} width={r1(cx - xL)} height={r1((B - gora) * k)} className="p-fill-bad" />}
+          {dol > 0 && <rect x={xL} y={Y(dol)} width={r1(cx - xL)} height={r1(dol * k)} className="p-fill-bad" />}
+          <line x1={xL - 12} y1={Y(B / 2)} x2={xR + 12} y2={Y(B / 2)} className="p-cons" />
+          <T x={xL + 6} y={Y(B / 2) - 6} cls="t-sm t-mut">obrobione</T>
+          <circle cx={r1(cx)} cy={r1(cy)} r={R} className="cutter" opacity={0.9} />
+          <path d={`M ${zew.join(" L ")} L ${wew.reverse().join(" L ")} Z`} className="mht-on" />
+          {[0, 1, 2, 3, 4, 5].map((i) => { const fi = (i * Math.PI) / 3 - t * 1.6, p = at(fi, R - 5); return <rect key={i} x={p[0] - 4} y={p[1] - 4} width={8} height={8} rx={1} className="holder" transform={`rotate(${r1((-fi * 180) / Math.PI)} ${p[0]} ${p[1]})`} />; })}
+          <path d={`M ${at(2.5, R - 18).join(" ")} A ${R - 18} ${R - 18} 0 0 1 ${at(1.5, R - 18).join(" ")}`} className="rot" markerEnd={c.a("dim")} />
+          <Pt x={pWej[0]} y={pWej[1]} dot="pt-cut" />
+          <Pt x={pWyj[0]} y={pWyj[1]} dot="pt-cut" />
+          <T x={pWej[0] + 8} y={pWej[1] - 6} cls="t-sm">wejście</T>
+          <T x={pWyj[0] + 8} y={pWyj[1] + 14} cls="t-sm">wyjście</T>
+          <circle cx={r1(cx)} cy={r1(cy)} r={3} className="pt" />
+          <T x={r1(cx)} y={r1(cy + 16)} anchor="middle" cls="t-sm t-mono t-b">Y{y}</T>
+          <Dim c={c} x1={26} y1={Y(B)} x2={26} y2={Y(0)} label="ae" lside={1} />
+          <T x={xR + 8} y={Y(B) + 4} cls="t-sm t-mono t-mut">Y60</T>
+          <T x={xR + 8} y={Y(0) + 4} cls="t-sm t-mono t-mut">Y0</T>
+          <line x1={xL} y1={248} x2={xL + 46} y2={248} className="p-cut" markerEnd={c.a("cut")} />
+          <T x={xL + 54} y={252} cls="t-sm">posuw +X</T>
+          <circle cx={r1(cx)} cy={r1(cy)} r={R} fill="transparent" style={{ cursor: "ns-resize", touchAction: "none" }}
+            onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
+            onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= wiercenie przelotowe: czy pełna średnica wyszła z płyty ================= */
+export function DrillExit() {
+  const id = useId();
+  const [z, setZ] = useState(-34);
+  const [phi, setPhi] = useState(140);
+  const k = 3.6, yT = 66, xH = 130, D = 12, t = 30, stol = 10;
+  const Y = (q: number) => yT - q * k, d = D * k, w = wyjscieWiertla(z, t, D, phi), tip = Y(z);
+  const zle = w.pelna < 0, kolizja = w.wierzcholek >= stol;
+  const z2 = (q: number) => pl(q, Number.isInteger(q) ? 0 : 1).replace("-", "−");
+  return (
+    <Fig id="t84" title="Wyjście wiertła z płyty" h={250}
+      legend={["stock", ["bad", "niepełna średnica albo kolizja"], "dim"]}
+      caption={<>Wiertło ⌀12 mm i płyta 30 mm na podkładkach 10 mm, wartości przyjęte do rachunku. Stożek liczony jako symetryczny, bez zaokrągleń ostrza.</>}
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Kąt wierzchołkowy" v={String(phi)} set={(x) => setPhi(Number(x))} items={[["140", "140°"], ["118", "118°"]]} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-z`} sym="Z" min={-41} max={-29} step={0.5} v={z} set={setZ} txt={`Z${z2(z)}`} />
+        </div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>stożek <b>{pl(w.stozek, 2)}</b> mm</span><span>pełna średnica pod płytą <b>{pl(w.pelna, 2).replace("-", "−")}</b> mm</span>
+        </div>
+        <p className={`ws-uwaga${zle || kolizja ? " zle" : ""}`}>{kolizja ? "Wierzchołek dochodzi do stołu. Zmniejsz głębokość albo podłóż wyższe podkładki." : zle ? "Otwór nie ma jeszcze pełnej średnicy na całej grubości płyty." : `Otwór ma pełną średnicę. Wierzchołek wystaje ${pl(w.wierzcholek, 1)} mm pod płytę, do stołu zostaje ${pl(stol - w.wierzcholek, 1)} mm.`}</p>
+      </div>}>
+      {(c) => (
+        <g>
+          <path d={`M 30 ${Y(0)} H ${xH - d / 2} V ${Y(-t)} H 30 Z M ${xH + d / 2} ${Y(0)} H 236 V ${Y(-t)} H ${xH + d / 2} Z`} className="p-con" fill={c.hatch} />
+          {zle && <path d={`M ${xH - d / 2} ${r1(tip - w.stozek * k)} L ${xH} ${r1(Math.min(tip, Y(-t)))} L ${xH + d / 2} ${r1(tip - w.stozek * k)} V ${Y(-t)} H ${xH - d / 2} Z`} className="p-fill-bad" />}
+          <rect x={30} y={Y(-t)} width={34} height={stol * k} className="holder" />
+          <rect x={202} y={Y(-t)} width={34} height={stol * k} className="holder" />
+          <rect x={20} y={Y(-t - stol)} width={226} height={14} className="holder" />
+          <T x={252} y={Y(-t - stol) + 12} cls="t-sm t-mut">stół</T>
+          <g transform={`rotate(90 ${xH} ${r1(tip)})`}><Wiertlo id="t84w" x0={xH - 150} xTip={xH} y={r1(tip)} d={d} lc={132} phi={phi} /></g>
+          <line x1={240} y1={Y(0)} x2={262} y2={Y(0)} className="p-ext" /><T x={266} y={Y(0) + 4} cls="t-sm t-mono">Z0</T>
+          <line x1={240} y1={Y(-t)} x2={262} y2={Y(-t)} className="p-ext" /><T x={266} y={Y(-t) + 2} cls="t-sm t-mono">Z−30</T>
+          <line x1={xH} y1={r1(tip)} x2={262} y2={r1(tip)} className={kolizja ? "p-bad" : "p-cons"} /><T x={266} y={r1(Math.max(tip + 4, Y(-t) + 16))} cls="t-sm t-mono t-b">Z{z2(z)}</T>
+        </g>
+      )}
+    </Fig>
+  );
+}

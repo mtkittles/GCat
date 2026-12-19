@@ -37,8 +37,6 @@ sources:
     where: >-
       prędkość skrawania wiertła z płytkami spada od pełnej wartości na obwodzie
       do zera w osi
-  - id: sandvik-wzory-toczenie
-    where: Tc = lm / (fn · n) — czas skrawania z długości i posuwu na obrót
   - id: sandvik-kc
     where: kc zależy od grupy materiału; cieńszy wiór — większe kc
   - id: sandvik-tg-d
@@ -62,77 +60,82 @@ tagi:
   - posuw
   - moc
 ---
-Katalog wiertła podaje dwie liczby: prędkość skrawania \[\[Vc|Vc]] i posuw na obrót \[\[posuw na obrót|fn]], dobrane do średnicy wiertła i grupy materiału. Program potrzebuje obrotów S i posuwu F. Ten artykuł prowadzi od katalogu do programu i pokazuje, co sprawdzić po drodze: moc i moment wrzeciona, siłę posuwową i czas wiercenia.
+Wiercisz otwór ⌀12 mm przez płytę 30 mm. Dobierz wiertło do materiału, średnicy, głębokości i wymaganej dokładności. Sprawdź sposób chłodzenia, dopuszczalną głębokość i zalecenia producenta dotyczące wycofań. Katalog poda prędkość skrawania \[\[Vc|Vc]] i \[\[posuw na obrót|posuw na obrót fn]], a program potrzebuje S i F. W tym przykładzie przyjmujemy 90 m/min i 0,2 mm/obr.
 
-## Teoria \{#teoria}
+## Od katalogu do nastaw \{#teoria}
 
 <Diagram id="tech-dobor-wiercenia" />
 
-Dobór parametrów wiercenia w pięciu krokach:
-
-1. **Materiał.** Ustal grupę materiału obrabianego (P, M, K, N, S, H) — od niej zależy tabela w katalogu. Opis grup: [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
-2. **Wiertło.** Wybierz typ wiertła do średnicy, głębokości i dokładności otworu: [Wiertło kręte](/technologia/narzedzia/wiertlo-krete), [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
-3. **Vc i fn z katalogu.** Odczytaj prędkość skrawania i posuw na obrót dla tej średnicy i grupy materiału. Wartości zależą od narzędzia i producenta.
-4. **Obroty i posuw minutowy.** Przelicz Vc na obroty n dla średnicy wiertła, a posuw na obrót na posuw minutowy \[\[posuw minutowy|vf]].
-5. **Sprawdzenie maszyny.** Policz moc netto \[\[Pc|Pc]] i moment \[\[Mc|Mc]]. Porównaj z wykresem mocy i momentu wrzeciona dla obliczonych obrotów.
+1. **Materiał.** Ustal grupę materiału: [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
+2. **Wiertło.** Wybierz typ do średnicy i głębokości: [Wiertło kręte](/technologia/narzedzia/wiertlo-krete) albo [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
+3. **Vc i fn.** Odczytaj je z katalogu tego wiertła. Vc dotyczy obwodu, bo w stronę osi prędkość maleje.
+4. **Obroty i posuw.** Przelicz Vc na n, a fn na \[\[posuw minutowy|posuw minutowy vf]].
+5. **Maszyna.** Porównaj moment i moc z wykresem wrzeciona przy tych obrotach. Sprawdź też siłę posuwową.
 
 <Note kind="warn">
-  Prędkość skrawania i posuw na obrót podaje katalog producenta dla konkretnego wiertła i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
+  Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia. Właściwe podaje katalog producenta dla konkretnego wiertła i materiału.
 </Note>
-
-Przy wierceniu średnica skrawania to średnica wiertła Dc. Prędkość skrawania ma maksimum na obwodzie i maleje w stronę osi. W wiertle z płytkami spada aż do zera w osi, więc Vc z katalogu dotyczy obwodu.
-
-## Wzór i przykład \{#wzór-i-przykład}
-
-Obroty i posuw minutowy:
 
 <Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_c} \\ v_f = f_n \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
 
-Wydajność, moc netto, moment i siła posuwowa:
+<Wzor f="n = \frac{90 \cdot 1000}{\pi \cdot 12} \approx 2387\ \text{obr/min} \\ v_f = 0,2 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty dla ⌀12 mm; Posuw minutowy" kind="obliczenie" />
 
-<Wzor f="Q = \frac{V_c \cdot D_c \cdot f_n}{4} \\ P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3} \\ M_c = \frac{P_c \cdot 30 \cdot 10^3}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="Q — wydajność [cm³/min]; P_c — moc netto [kW]; M_c — moment [Nm]; F_f — siła posuwowa [N]; k_c — właściwy opór skrawania [N/mm²]; \kappa_r — kąt przystawienia [°]" caption="Wydajność; Moc netto; Moment; Siła posuwowa" />
+Do programu trafiają wartości całkowite: S2387 i F477 przy G94.
 
-Przykład (wartości przyjęte do rachunku): wiertło z węglika ⌀12 mm, kąt wierzchołkowy 140°, Vc = 90 m/min, fn = 0,2 mm/obr, właściwy opór skrawania \[\[kc|kc]] = 2000 N/mm². \[\[kąt przystawienia|Kąt przystawienia]] to połowa kąta wierzchołkowego: κr = 70°.
+## Jak głęboko wiercić przelotowo \{#glebokosc}
 
-<Wzor f="n = \frac{90 \cdot 1000}{\pi \cdot 12} \approx 2387\ \text{obr/min} \\ v_f = 0,2 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
+Z w programie opisuje wierzchołek wiertła, a pełną średnicę ma ono dopiero powyżej stożka. Dla kąta wierzchołkowego 140° stożek ma 2,18 mm. Przy Z−34 wierzchołek jest 4 mm pod płytą, a pełna średnica wychodzi o 1,82 mm.
 
-<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ P_c = \frac{90 \cdot 12 \cdot 0,2 \cdot 2000}{240 \cdot 10^3} = 1,8\ \text{kW} \\ M_c = \frac{1,8 \cdot 30 \cdot 10^3}{\pi \cdot 2387} \approx 7,2\ \text{Nm} \\ F_f \approx 0,5 \cdot 2000 \cdot 6 \cdot 0,2 \cdot \sin 70° \approx 1128\ \text{N}" caption="Wydajność; Moc netto; Moment; Siła posuwowa" kind="obliczenie" />
+<Wzor f="h = \frac{D_c}{2 \cdot \tan(\varphi / 2)}" legend="h — wysokość stożka [mm]; \varphi — kąt wierzchołkowy [°]" caption="Wysokość stożka wiertła" />
 
-Czas wiercenia liczy się z drogi posuwu roboczego i posuwu minutowego. Otwór przelotowy w płytce 30 mm z wyjściem stożka to droga około 34 mm:
+<Wzor f="h = \frac{12}{2 \cdot \tan 70^{\circ}} \approx 2,18\ \text{mm} \\ 34 - 30 - 2,18 = 1,82\ \text{mm}" caption="Stożek wiertła 140°; Wyjście pełnej średnicy pod płytę" kind="obliczenie" />
 
-<Wzor f="T_c = \frac{l_m}{v_f} = \frac{34}{477} \approx 0,071\ \text{min} \approx 4,3\ \text{s}" legend="T_c — czas wiercenia [min]; l_m — droga posuwu roboczego [mm]" caption="Czas wiercenia" kind="obliczenie" />
+Pod otworem musi być wolne miejsce na wierzchołek, z zapasem na tolerancje i rzeczywisty kształt ostrza. Zmień głębokość i kąt, żeby zobaczyć obie granice.
 
-<WzorSuwaki f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: V_c [m/min] 20–300 co 5 = 90; d: D_c [mm] 3–40 co 0,5 = 12; f: f_n [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
+<Diagram id="tech-wyjscie-wiertla" />
 
-## Czas wiercenia z wycofaniem \{#czas-g83}
+## Moc, moment i siła posuwowa \{#wzór-i-przykład}
 
-W głębszym otworze wiercenie dzieli się na kroki. Na Fanucu cykl G83 po każdym kroku Q wycofuje wiertło ruchem szybkim do płaszczyzny R. Potem wraca szybko na luz d nad poprzednią głębokością, ustawiany parametrem sterowania. Wiór wychodzi z otworu, ale cykl trwa dłużej o drogę posuwu po luzach i o ruchy szybkie.
+<Wzor f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240\,000} \\ M_c = \frac{P_c \cdot 30\,000}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="P_c — moc netto [kW]; k_c — właściwa siła skrawania [N/mm²]; M_c — moment [Nm]; F_f — siła posuwowa [N]; \kappa_r — kąt przystawienia, połowa kąta wierzchołkowego [°]" caption="Moc netto; Moment; Siła posuwowa" />
 
-**Przykład.** Otwór z programu niżej: Z−34, R2, Q10, posuw 477 mm/min. Luz d = 1 mm i posuw szybki 10 m/min przyjęto do rachunku. Z0 leży na górnej powierzchni płyty, a ruch roboczy zaczyna się 2 mm nad nią, więc do dna jest 36 mm. Krok Q liczy się od płaszczyzny R: kolejne wejścia kończą się na Z−8, Z−18, Z−28 i Z−34. Ostatnie ma tylko 6 mm. Każde następne wejście zaczyna posuw 1 mm nad poprzednim dnem, więc droga posuwu rośnie z 36 do 39 mm.
+Dla \[\[kc|kc]] = 2000 N/mm² i \[\[kąt przystawienia|kąta przystawienia]] 70°:
 
-Oba czasy liczone są od Z10 do powrotu na R2, bez rozpędzania osi. Ruchy szybkie to w G81 44 mm, a w G83 161 mm.
+<Wzor f="P_c = \frac{90 \cdot 12 \cdot 0,2 \cdot 2000}{240\,000} = 1,8\ \text{kW} \\ M_c = \frac{1,8 \cdot 30\,000}{\pi \cdot 2387} \approx 7,2\ \text{Nm} \\ F_f \approx 0,5 \cdot 2000 \cdot 6 \cdot 0,2 \cdot \sin 70^{\circ} \approx 1128\ \text{N}" caption="Moc netto; Moment; Siła posuwowa" kind="obliczenie" />
 
-<Wzor f="T_{G81} = \frac{36}{477} \cdot 60 + \frac{44}{10\,000} \cdot 60 \approx 4,8\ \text{s} \\ T_{G83} = \frac{39}{477} \cdot 60 + \frac{161}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="Cykl G81: 36 mm posuwem i 44 mm ruchem szybkim; Cykl G83: 39 mm posuwem i 161 mm ruchem szybkim" kind="obliczenie" />
+Moment i moc porównaj tak, jak w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment). Siła posuwowa obciąża napęd osi i płytę. Dociska detal do stołu tylko wtedy, gdy wiercisz pionowo w dół i płyta jest podparta obok otworu.
 
-Krok zmienia czas wyraźnie. Przy Q = 5 mm wiertło wchodzi osiem razy i cykl trwa ok. 7,3 s, przy Q = 20 mm dwa razy i ok. 5,1 s. Głębokość, od której potrzebne są wycofania, i zalecany krok podaje producent wiertła. Fanuc ma też cykl G73, który wycofuje wiertło tylko o niewielką wartość. Krótkie cofnięcie pomaga łamać wiór, ale go nie wyprowadza.
+<WzorSuwaki f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240\,000}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: V_c [m/min] 20–300 co 5 = 90; d: D_c [mm] 3–40 co 0,5 = 12; f: f_n [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
 
-W bloku G83 litera Q to krok w milimetrach. We wzorze na wydajność Q oznacza objętość wióra na minutę.
+## Czas cyklu G81 i G83 \{#czas-g83}
 
-Na rysunku niżej porównaj oba cykle i zmień krok Q. Mały krok to więcej wycofań i dłuższy czas, za to wiór częściej opuszcza otwór.
+Z0 leży na górnej powierzchni płyty, a ruch roboczy zaczyna się na R2, czyli 2 mm wyżej. Do Z−34 jest więc 36 mm. Przy Q10 pierwsze zagłębienie kończy się na Z−8, następne na Z−18, Z−28 i Z−34. Po każdym z pierwszych trzech wiertło wraca do R2 i zjeżdża szybko na luz d nad poprzednie dno. Luz ustawia parametr sterowania, w przykładzie to 1 mm. Po ostatnim zagłębieniu G99 kończy powrót na R2.
+
+W bloku G83 litera Q to krok w milimetrach. We wzorze na wydajność Q oznacza objętość na minutę.
 
 <Diagram id="tech-cykl-g83" />
 
+<Table caption="Od Z10 do powrotu na R2: F477, ruch szybki 10 m/min, bez rozpędzania osi" uklad="liczby">
+  | Cykl    | Wejścia | Posuw | Szybki | Czas  |
+  | ------- | ------- | ----- | ------ | ----- |
+  | G81     | 1       | 36 mm | 44 mm  | 4,8 s |
+  | G83 Q5  | 8       | 43 mm | 317 mm | 7,3 s |
+  | G83 Q10 | 4       | 39 mm | 161 mm | 5,9 s |
+  | G83 Q20 | 2       | 37 mm | 83 mm  | 5,2 s |
+</Table>
+
+<Wzor f="T = \frac{39}{477} \cdot 60 + \frac{161}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="G83 z krokiem Q10" kind="obliczenie" />
+
+Głębokość, od której potrzebne są wycofania, i krok podaje producent wiertła. Sama głębokość o tym nie rozstrzyga. Krótki odskok w [G73](/kody/g73) pomaga łamać wiór, a pełny powrót w G83 daje mu szansę wyjść z otworu. Usuwanie wiórów zależy też od rowków i chłodzenia.
+
 ## Na co uważać \{#na-co-uważać}
 
-* **Moment przy małych obrotach.** Duże wiertło kręci się wolno, a moment rośnie przy tej samej mocy. Sprawdź moment na wykresie wrzeciona dla obliczonych obrotów, nie tylko moc.
-* **Moc netto to nie moc napędu.** Pc to moc na samym ostrzu. Napęd musi dostarczyć więcej: moc netto dzieli się przez sprawność maszyny η (artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment)).
-* **Właściwy opór skrawania.** kc zależy od materiału i grubości wióra. Cieńszy wiór, czyli mniejszy posuw, daje większe kc. Wartość przyjęta do rachunku daje tylko szacunek.
-* **Siła posuwowa.** Działa wzdłuż osi wiertła i dociska detal do stołu. Przy cienkiej ściance albo słabym mocowaniu detal może się ugiąć.
-* **Średnica w obrotach.** Podstaw średnicę wiertła, a nie średnicę otworu pod gwint czy po rozwierceniu.
+* **Średnica w obrotach.** Podstaw średnicę wiertła, a nie otworu po gwintowaniu czy rozwierceniu.
+* **R2 to nie wysokość przejazdu.** Nad zaciskami przejeżdżaj wyżej. Przy wielu otworach sprawdź, czy powrót na R (G99) omija mocowanie, czy potrzebny jest G98.
+* **kc zależy od posuwu.** Mniejszy posuw daje cieńszy wiór i większe kc, więc moc nie spada tak szybko jak posuw.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Obroty i posuw z przykładu trafiają do programu wprost: S2387 i F477. Na frezarce przy G94 posuw F jest w mm/min, więc wpisuje się vf. Program wierci otwór ⌀12 mm przez płytkę grubości 30 mm cyklem G83, z wyprowadzeniem wióra co 10 mm.
+Przyjęto G54 w narożu płyty 60 × 40 mm, Z0 na górze i wolne miejsce pod otworem do Z−34. Punkt X30 Y20 to środek płyty. Przykład jest do symulatora, nie na obrabiarkę.
 
 <Sim mode="mill" caption="Otwór ⌀12 mm przez płytkę 30 mm: S i F z przykładu rachunkowego, cykl G83 z krokiem 10 mm." widok="3d">
   ```
@@ -157,9 +160,9 @@ Obroty i posuw z przykładu trafiają do programu wprost: S2387 i F477. Na freza
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T1 M06` wymienia narzędzie na wiertło ⌀12 mm. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1.
-2. `S2387 M03` włącza obroty z przykładu rachunkowego, `M08` włącza chłodziwo.
-3. `G00 X30. Y20.` i `G00 Z10.` ustawiają wiertło nad środkiem otworu.
-4. `G99 G83 Z-34. R2. Q10. F477` wierci do Z−34 z posuwem 477 mm/min. Wejścia kończą się na Z−8, Z−18, Z−28 i Z−34, po każdym wiertło wraca do płaszczyzny R.
+1. `T1 M06` wymienia narzędzie. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i ustawia bezpieczną wysokość.
+2. `S2387 M03` włącza obroty, `M08` chłodziwo.
+3. `G00 X30. Y20.` ustawia wiertło nad środkiem płyty jeszcze na Z50, a `G00 Z10.` zjeżdża bliżej.
+4. `G99 G83 Z-34. R2. Q10. F477` wierci w czterech zagłębieniach: Z−8, Z−18, Z−28 i Z−34.
 5. `G80` kończy cykl, `G00 Z50.` wycofuje wiertło.
 6. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
