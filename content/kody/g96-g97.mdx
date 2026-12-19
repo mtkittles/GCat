@@ -45,6 +45,12 @@ sources:
   - id: fanuc-30i-programowanie
     where: G97 bez S — obroty przeliczone z prędkości skrawania G96
     loc: rozdz. 9.3, s. 98–101
+  - id: fanuc-6t-b
+    where: G97 bez S — obroty z bloku poprzedzającego G97
+    loc: rozdz. 8.2.4, uwaga 10, s. 161
+  - id: fanuc-15b
+    where: G97 bez S i powrót do G96 bez S
+    loc: rozdz. 10.2, s. 152–155
   - id: sinumerik-840d-nc
     where: G97 bez S — zostają ostatnie obroty ustawione przez G96
     loc: rozdz. 2.6.3
@@ -110,6 +116,8 @@ Przy toczeniu poprzecznym (planowaniu czoła) średnica maleje od zewnątrz do o
 </Note>
 
 **G97 bez S.** Zapis jest poprawny. Sterowanie zostawia wtedy obroty przeliczone z prędkości skrawania G96, a nie samą liczbę S podaną przy G96 (FANUC, SINUMERIK 808D i 840D sl). Po `G96 S220` na ⌀56 mm to ok. 1250 obr/min. Dobra praktyka to S w tym samym bloku, np. `G97 S1500`. Program nie zależy wtedy od średnicy, na której stał nóż.
+
+Zachowane obroty to ostatnia wartość zadana przed ruchem w bloku G97, a nie chwilowa prędkość wrzeciona. Wrzeciono może jeszcze przyspieszać albo zwalniać. Gdy w bloku z G97 jest też ruch, kolejność wykonania poleceń może zależeć od modelu sterowania i od producenta obrabiarki. Dlatego w przykładach dydaktycznych zalecamy jawne S przy G97. Powrót do `G96` bez S przywraca ostatnią prędkość skrawania (FANUC).
 
 ## Kiedy G97 jest konieczne \{#kiedy-g97-jest-konieczne}
 
