@@ -75,7 +75,7 @@ export const t2_2: LessonDoc = {
   pitfalls: [
     { title: "G96 bez G50", danger: true, x: "Planowanie do osi przy G96 bez limitu: obroty rosną do maksimum maszyny. Szczęki tracą siłę mocowania, a detal może wypaść z uchwytu." },
     { title: "G50 po G96", danger: true, x: "Limit wpisany za blokiem z G96 M03. Wrzeciono rozpędza się przez chwilę bez ograniczenia — przy małej średnicy startu od razu do maksimum." },
-    { title: "S po zmianie trybu", x: "Blok `G97` bez nowego S. Z jakimi obrotami ruszy wtedy wrzeciono, zależy od sterowania, a S z G96 było prędkością w m/min. Wpisz S w obr/min w tym samym bloku, np. `G97 S1200`." },
+    { title: "S po zmianie trybu", x: "Blok `G97` bez nowego S jest poprawny, ale zostawia obroty przeliczone z G96 na ostatniej średnicy. Po `G96 S200` na Ø50 to ok. 1273 obr/min, a nie 200. Na Ø10 przy G50 S3000 już 3000. Dlatego dobrą praktyką jest S w tym samym bloku, np. `G97 S1200`: widać wtedy, z jakimi obrotami rusza wiertło." },
     { title: "Złe X0", x: "G96 liczy obroty z aktualnego X. Jeśli korekcja X noża jest błędna, sterowanie liczy obroty dla innej średnicy, niż toczy." },
   ],
 
@@ -106,7 +106,10 @@ export const t2_2: LessonDoc = {
 
   sources: [
     { id: "fanuc", where: "G96, G97, G50 na tokarce", loc: "rozdz. 3.2, tab. 3.2, s. 76 i 78; rozdz. 4, s. 86 (G50 S_) i s. 92 (G96/G97)" },
+    { id: "fanuc-30i-programowanie", where: "G97 bez S: obroty przeliczone z prędkości skrawania G96", loc: "rozdz. 9.3, s. 98–101" },
     { id: "sinumerik", where: "G96, G97, LIMS" },
+    { id: "sinumerik-840d-nc", where: "G97 bez S: zostają ostatnie obroty ustawione przez G96", loc: "rozdz. 2.6.3" },
+    { id: "sinumerik-808d-toczenie", where: "G97 bez S: ostatnie obroty z aktywnego G96", loc: "rozdz. 1.5.1, s. 72" },
     { id: "sandvik", where: "prędkość skrawania przy toczeniu" },
   ],
 };

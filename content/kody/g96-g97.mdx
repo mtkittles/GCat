@@ -42,6 +42,15 @@ sources:
   - id: fanuc
     where: G96 S_ i G97 S_ — stała prędkość skrawania i jej wyłączenie
     loc: rozdz. 3.1, tab. 3.1, s. 73; rozdz. 3.2, tab. 3.2, s. 78; rozdz. 4, s. 92
+  - id: fanuc-30i-programowanie
+    where: G97 bez S — obroty przeliczone z prędkości skrawania G96
+    loc: rozdz. 9.3, s. 98–101
+  - id: sinumerik-840d-nc
+    where: G97 bez S — zostają ostatnie obroty ustawione przez G96
+    loc: rozdz. 2.6.3
+  - id: sinumerik-808d-toczenie
+    where: G97 bez S — ostatnie obroty z aktywnego G96
+    loc: rozdz. 1.5.1, s. 72
 example:
   src: |-
     G18 G21 G40 G80 G99
@@ -99,6 +108,8 @@ Przy toczeniu poprzecznym (planowaniu czoła) średnica maleje od zewnątrz do o
 <Note kind="warn">
   **G96 bez ograniczenia obrotów jest niebezpieczne.** Przy osi wyliczone obroty bardzo szybko rosną: przy vc 200 m/min na średnicy 2 mm to 31 800 obr/min. Sterowanie podnosi je aż do maksimum maszyny. Przy niewyważonym detalu albo uchwycie pracującym poza zakresem detal może wypaść z uchwytu.
 </Note>
+
+**G97 bez S.** Zapis jest poprawny. Sterowanie zostawia wtedy obroty przeliczone z prędkości skrawania G96, a nie samą liczbę S podaną przy G96 (FANUC, SINUMERIK 808D i 840D sl). Po `G96 S220` na ⌀56 mm to ok. 1250 obr/min. Dobra praktyka to S w tym samym bloku, np. `G97 S1500`. Program nie zależy wtedy od średnicy, na której stał nóż.
 
 ## Kiedy G97 jest konieczne \{#kiedy-g97-jest-konieczne}
 
