@@ -10,6 +10,9 @@ import Atlas from "@/components/wiory/Atlas";
 import Quiz from "@/components/wiory/Quiz";
 import Mapa from "@/components/cieplo/Mapa";
 import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interaktywne-cieplo";
+import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
+import { CoolantJets } from "./figs-drgania";
+import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
 import { AdhesionAtlas, BueCycle, BueSpeed, ZorevModel } from "./interaktywne-narost";
 
 /*
@@ -570,6 +573,12 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-narost-atlas": () => <AdhesionAtlas />,
   "tech-narost-predkosc": () => <BueSpeed />,
   "tech-tarcie-zorev": () => <ZorevModel />,
+  "tech-ciecz-toczenie": () => <ChlodzenieToczenie zastepczy={<CoolantJets />} />,
+  "tech-ciecz-frezowanie": () => <MillCooling />,
+  "tech-ciecz-wiercenie": () => <DrillCooling />,
+  "tech-ciecz-odczyt": () => <RefractometerRead />,
+  "tech-ciecz-dolewka": () => <TankBalance />,
+  "tech-ciecz-objawy": () => <FluidSymptoms />,
   "tech-test-mlotkowy": () => <TapTest />,
   "tech-rodzaje-cieczy": () => <FluidTypes />,
   "tech-refraktometr": () => <Refractometer />,

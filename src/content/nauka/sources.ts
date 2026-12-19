@@ -2699,6 +2699,94 @@ export const sources: Record<string, Source> = {
     title: "Inspection by measurement of workpieces and measuring equipment — Part 1: Decision rules for verifying conformity or nonconformity with specifications", edition: "3, 2017", url: "https://www.iso.org/standard/70137.html", accessed: "12/2026",
     internal: "Zakres potwierdzony na stronie ISO (19.12.2026): reguły z uwzględnieniem niepewności. Kalkulator używa prostej reguły całego przedziału wynik ± U, a nie reguły domyślnej normy (95% prawdopodobieństwa zgodności).",
   },
+  // raport 01–09, E2a: chłodzenie i kontrola cieczy
+  "sandvik-wiercenie-chlodziwo": {
+    id: "sandvik-wiercenie-chlodziwo", short: "Sandvik Coromant — chłodziwo przy wierceniu", author: "Sandvik Coromant",
+    title: "Drilling tips (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/drilling/drilling-tips", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): doprowadzenie wewnętrzne preferowane przy materiałach długowiórowych i otworach > 3 × DC; zewnętrzne przy dobrym wiórze i płytkim otworze; wiercenie na sucho zwykle niezalecane, nigdy przy ISO M i S; HPC ok. 70 bar.",
+  },
+  "iscar-wiercenie-chlodziwo": {
+    id: "iscar-wiercenie-chlodziwo", short: "ISCAR — chłodziwo przy wierceniu", author: "ISCAR",
+    title: "General Drilling Handbook, s. 36",
+    url: "https://www.iscar.com/Catalogs/Publication/english_1/Drilling_Handbook/Drilling_Handbook_flipview/files/basic-html/page38.html", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): doprowadzenie wewnętrzne zwykle lepsze; kanał centralny albo skręcone; emulsja, olej, MQL.",
+  },
+  "cryo-review-2022": {
+    id: "cryo-review-2022", short: "Proud, Tapoglou, Slatter — chłodzenie CO₂ (2022)", author: "Leon Proud, Nikolaos Tapoglou, Tom Slatter",
+    title: "A Review of CO2 Coolants for Sustainable Machining", edition: "Metals 12(2), 283, 2022",
+    url: "https://eprints.whiterose.ac.uk/183324/", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): przegląd chłodzenia CO2, także z MQL i smarowaniem aerozolowym.",
+  },
+  "tapoglou-cryo": {
+    id: "tapoglou-cryo", short: "Tapoglou i in. — CO₂, MQL i emulsja przy Ti-6Al-4V (2017)", author: "Nikolaos Tapoglou, Maureen I. Aceves Lopez, Ian Cook, Christopher M. Taylor",
+    title: "Investigation of the influence of CO2 cryogenic coolant application on tool wear", edition: "Procedia CIRP 63, 745–749, 2017",
+    url: "https://eprints.whiterose.ac.uk/id/eprint/121344/1/1-s2.0-S2212827117306650-main.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): azot wrze w −197 °C, CO2 w −78 °C; różny mechanizm chłodzenia; oba nietoksyczne, ale wymagają środków bezpieczeństwa.",
+  },
+  "stfc-kriogenika": {
+    id: "stfc-kriogenika", short: "STFC — bezpieczeństwo substancji kriogenicznych", author: "Science and Technology Facilities Council (UK)",
+    title: "SC03: cryogenic materials, Appendix 2",
+    url: "https://www.she.stfc.ac.uk/Pages/SC03-Appendix-2.aspx", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): ocena ryzyka, wentylacja, czujniki niedoboru tlenu z alarmem; zimny azot gromadzi się przy podłodze. UCL i York: niedobór tlenu, oparzenia zimnem.",
+  },
+  "hse-zdrowie": {
+    id: "hse-zdrowie", short: "HSE — zagrożenia od cieczy obróbkowych", author: "Health and Safety Executive (UK)",
+    title: "About metalworking fluids: health risks",
+    url: "https://www.hse.gov.uk/metalworking/about.htm", accessed: "12/2026",
+    note: "Urząd brytyjski. W Polsce obowiązują przepisy krajowe i procedury zakładu.",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): zapalenie skóry, astma zawodowa, alergiczne zapalenie pęcherzyków płucnych; osłony, odciąg, nadzór zdrowotny.",
+  },
+  "hse-bakterie": {
+    id: "hse-bakterie", short: "HSE — kontrola bakterii w cieczy", author: "Health and Safety Executive (UK)",
+    title: "Bacterial contamination (metalworking fluids)",
+    url: "https://www.hse.gov.uk/metalworking/bacterial.htm", accessed: "12/2026",
+    note: "Urząd brytyjski. W Polsce obowiązują przepisy krajowe i procedury zakładu.",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): test zanurzeniowy raz w tygodniu; < 10⁴ CFU/ml dobra kontrola, 10⁴ do < 10⁶ przegląd i korekta, ≥ 10⁶ działanie natychmiast, zwykle spuszczenie i czyszczenie.",
+  },
+  "hse-mw5": {
+    id: "hse-mw5", short: "HSE — arkusz MW5, nadzór nad cieczą", author: "Health and Safety Executive (UK)",
+    title: "COSHH essentials MW5: Managing sumps and bacterial contamination",
+    url: "https://www.hse.gov.uk/PUBNS/guidance/mw5.pdf", accessed: "12/2026",
+    note: "Urząd brytyjski. W Polsce obowiązują przepisy krajowe i procedury zakładu.",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): dolewać tylko ciecz słabszą od zalecanej (parowanie); stężenie i pH co tydzień; olej obcy < 2%; zapisy co najmniej 5 lat; rękawice tylko przy wyłączonej maszynie; biocyd dopiero po innych działaniach.",
+  },
+  "blaser-refraktometr": {
+    id: "blaser-refraktometr", short: "Blaser Swisslube — pomiar stężenia", author: "Blaser Swisslube",
+    title: "Measuring the coolant concentration",
+    url: "https://blaser.com/measuring-the-coolant-concentration/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): zerowanie wodą; granica jasne i ciemne; współczynnik produktu; rozmyta granica — emulsja niestabilna albo dużo oleju obcego; zapis co najmniej raz w tygodniu.",
+  },
+  "masterfluids-faq": {
+    id: "masterfluids-faq", short: "Master Fluid Solutions — pytania o ciecze", author: "Master Fluid Solutions",
+    title: "Technical information: FAQs",
+    url: "https://www.masterfluids.com/eu/en/technical-information/faqs.php", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): koncentrat na końcu („oil in last”); dolewka 2,5–3% przy 5%, bo paruje woda; bakterie beztlenowe i zapach, siarkowodór po przestoju; piana: powietrze, kawitacja, zawory; pH poniżej 7 drażni skórę.",
+  },
+  "msc-ciecze": {
+    id: "msc-ciecze", short: "MSC / Master Fluid Solutions — praktyka z cieczami", author: "MSC Industrial Supply",
+    title: "19 Hacks to Optimize Metalworking Fluids",
+    url: "https://www.mscdirect.com/knowledge-center/articles/hacks-to-optimize-metalworking-fluids", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): przy aluminium więcej cieczy wynoszą wióry, więc dolewka mocniejsza; współczynnik refraktometru konieczny.",
+  },
+  "cte-ciecze": {
+    id: "cte-ciecze", short: "Cutting Tool Engineering — woda do cieczy obróbkowych (2003)", author: "Greg Foltz, Milacron Inc.",
+    title: "Uzdatnianie wody do cieczy obróbkowych (tytuł opisowy)", edition: "Cutting Tool Engineering, 10/2003",
+    url: "https://www.ctemag.com/sites/www.ctemag.com/files/archive_pdf/0310-treatmfws.pdf", accessed: "12/2026",
+    internal: "Wyszukiwarka, 19.12.2026: twardość poniżej 75 ppm — ciecz może się pienić; twarda woda — nierozpuszczalne mydła; sole — korozja i osad.",
+  },
+  "fuchs-piana": {
+    id: "fuchs-piana", short: "FUCHS — piana w cieczach obróbkowych", author: "FUCHS",
+    title: "Understanding and Managing Foam in Metalworking Fluids (MWF)",
+    url: "https://www.fuchs.com/us/en/understanding-and-managing-foam-in-metalworking-fluids-mwf/", accessed: "12/2026",
+    internal: "Wyszukiwarka, 19.12.2026: zassane powietrze, nieszczelność ssania, kawitacja, poziom w zbiorniku, wysokie ciśnienie i przepływ, woda za miękka albo za twarda.",
+  },
+  "castrol-problemy-cieczy": {
+    id: "castrol-problemy-cieczy", short: "Castrol, MSC — typowe problemy z cieczami", author: "Castrol, publikacja MSC Industrial Supply",
+    title: "White paper: troubleshooting the most common problems with metalworking fluids",
+    url: "https://www.mscdirect.com/knowledge-center/articles/white-paper-troubleshooting-most-common-problems-metalworking-fluids", accessed: "12/2026",
+    internal: "Wyszukiwarka, 19.12.2026: miękka woda i stężenie powyżej ok. 10% sprzyjają pianie; wysokie ciśnienie wylotu; korozja, osady, zapach.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

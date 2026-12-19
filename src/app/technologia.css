@@ -364,3 +364,12 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .kal-por { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; font-size: var(--fs-aux); }
 .kal-por li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 5.6rem; gap: .6rem; align-items: center; } .kal-por i { height: .8rem; border-radius: 3px; background: var(--accent); } .kal-por b { text-align: right; font: 600 var(--fs-small)/1.3 var(--font-mono); color: var(--ink); }
 @media (min-width: 1000px) { .kal-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "in fig" "out fig"; grid-template-rows: auto 1fr; } .kal-in { grid-area: in; } .kal-out { grid-area: out; } .kal-fig { grid-area: fig; position: sticky; top: 76px; } }
+
+/* ───────────── chłodzenie i kontrola cieczy (07.L06A, 07.L06B) ───────────── */
+.fig .cie-k { fill: var(--blue); }
+.fig .cwi-r { fill: none; stroke: var(--ink-2); stroke-width: 1.1; } .fig .cwi-w { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+.crf-jas { fill: #eef4fb; } .crf-cie { fill: #1d4f91; } .crf-a { stop-color: #1d4f91; } .crf-b { stop-color: #eef4fb; } .crf-l { stroke: #111827; stroke-width: 1.3; paint-order: stroke; }
+.fig svg .crf-t { font: 600 10.5px/1 var(--font-mono); fill: #111827; stroke: #eef4fb; stroke-width: 3px; }
+.fig .cdo-c { fill: color-mix(in srgb, var(--blue) 30%, var(--paper)); } .fig .cdo-k { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+.cob-l { display: grid; gap: .15rem; margin: 0; padding-left: 1rem; list-style: disc; }
+.fig .cdo-w { fill: color-mix(in srgb, var(--blue) 60%, var(--paper)); }
