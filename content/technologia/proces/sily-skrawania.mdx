@@ -1,0 +1,231 @@
+---
+title: Siły skrawania
+slug: sily-skrawania
+dzial: proces
+typ: temat
+order: 15
+miniatura: tech-sily-kat
+short: >-
+  Trzy składowe siły przy toczeniu, siły na zębie frezu i na wiertle. Co je
+  zmienia, jak uginają wałek i narzędzie i jak się je mierzy.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-19
+sources:
+  - id: kistler-sily-toczenie
+    where: >-
+      Fc styczna i zwykle największa, poza toczeniem na twardo; wypadkowa jako
+      suma wektorowa Fc, Ff i Fp
+  - id: cte-sily-4140
+    where: >-
+      stal 4140, obróbka zgrubna: posuwowa 0,43–0,44, promieniowa 0,17–0,19 siły
+      stycznej
+  - id: zaleski-lozak-lab
+    where: strefy odkształceń w obszarze skrawania
+    loc: ćw. 1, s. 7–12
+  - id: gradisek-wspolczynniki
+    where: >-
+      siły styczna, promieniowa i osiowa zęba; współczynniki dla AlMgSi0,5 i
+      freza ⌀8
+    loc: tabela 5
+  - id: mmc-sila-osiowa-wiercenie
+    where: ścin daje 50–70% siły osiowej; przy osi kąt natarcia jest ujemny
+  - id: sandvik-jakosc-toczenie
+    where: >-
+      kąt przystawienia bliski 90° kieruje siły osiowo i ogranicza zginanie
+      przedmiotu
+  - id: sandvik-kat-frezowanie
+    where: >-
+      mniejszy kąt przystawienia daje większe siły osiowe; 90° nie obciąża
+      przedmiotu osiowo
+  - id: sandvik-drgania
+    where: cienkie ścianki — duży kąt przystawienia
+  - id: arxiv-kienzle
+    where: >-
+      model Kienzlego Fc = kc1.1 · b · h^(1−mc): siła rośnie liniowo z
+      szerokością warstwy, z grubością potęgowo
+  - id: starostin-walek
+    where: >-
+      smukły wałek w kłach odsuwa się od noża, średnica rośnie, powstaje
+      baryłka; wpływ podatności konika i wrzeciennika
+  - id: mejbel-cienka-scianka
+    where: >-
+      cienka ścianka ugina się, po odejściu freza wraca i zostaje nadmiar
+      materiału
+  - id: kistler-piezo-tensometry
+    where: >-
+      próbkowanie 10 000 Hz w siłomierzach piezoelektrycznych i zwykle 1500–2500
+      Hz w tensometrycznych
+  - id: song-silomierz-tokarka
+    where: >-
+      czujnik piezoelektryczny nie mierzy dokładnie siły stałej; tensometry do
+      sygnałów o małej częstotliwości
+  - id: ksu-mechanika-skrawania
+    where: >-
+      koło sił Merchanta: F, N, Fs, Fn z sił Fc i Ft oraz kątów natarcia i
+      ścinania; μ = tg β
+  - id: mmc-sztywnosc-frez
+    where: ugięcie pręta utwierdzonego, y = W · l³ / (3 · E · I)
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - kc
+  - moc
+  - wysieg
+  - kat-przystawienia
+---
+Dlaczego wałek podparty na obu końcach może mieć po toczeniu większą średnicę pośrodku? Dlaczego po przejściu frezu cienka ścianka wraca w stronę narzędzia? W obu przypadkach działa siła skrawania: ugina to, co mniej sztywne.
+
+## Teoria \{#teoria}
+
+### Skąd biorą się siły \{#zrodla}
+
+Ostrze odkształca warstwę materiału i pokonuje tarcie. Wskaż trzy miejsca, w których powstaje opór:
+
+<Diagram id="tech-sily-zrodla" />
+
+### Toczenie wzdłużne \{#toczenie}
+
+Siłę rozkłada się na trzy prostopadłe kierunki, bo każda składowa robi co innego:
+
+<Diagram id="tech-sily-toczenie" />
+
+* **Fc, siła główna:** działa stycznie do obwodu. Od niej zależy moment i moc wrzeciona. Według firmy Kistler zwykle jest największa, poza toczeniem na twardo.
+* **Ff, siła posuwowa:** działa wzdłuż osi. Przenosi ją napęd posuwu.
+* **Fp, siła promieniowa:** odpycha nóż od wałka, a wałek od noża. Najmocniej wpływa na średnicę.
+
+Przełącz widok na przedmiot. Zwroty się odwracają, a wartości zostają. To ta sama para sił widziana z drugiej strony.
+
+Składowe dodaje się jak wektory, a nie jak zwykłe liczby:
+
+<Wzor f="F = \sqrt{F_c^2 + F_f^2 + F_p^2}" legend="F — siła wypadkowa [N]; F_c — siła główna [N]; F_f — siła posuwowa [N]; F_p — siła promieniowa [N]" caption="Wypadkowa trzech składowych" />
+
+Dla danych przyjętych do rachunku, 400 N, 300 N i 0 N, wychodzi 500 N, a nie 700 N:
+
+<Wzor f="F = \sqrt{400^2 + 300^2 + 0^2} = 500\ \text{N}" caption="Wypadkowa" kind="obliczenie" />
+
+### Frezowanie \{#frezowanie}
+
+Ząb frezu wchodzi w materiał i z niego wychodzi, więc siła zmienia się przez cały obrót. Na zębie rozróżnia się siłę styczną Ft, promieniową Fr i osiową Fa. Zatrzymaj obrót przy wejściu i przy wyjściu zęba:
+
+<Diagram id="tech-sily-frezowanie" />
+
+Siły zęba obracają się razem z frezem. Stół i wrzeciono odczuwają ich sumę w stałych osiach X, Y i Z. Gdy pracuje kilka zębów, dodaje się wektory, a nie same wartości.
+
+Porównaj kierunki frezowania. W tym modelu przy frezowaniu współbieżnym frez przez całą drogę zęba odpycha przedmiot od siebie. Przy przeciwbieżnym siła normalna może w trakcie skrawania zmienić zwrot i przyciągać ściankę do frezu.
+
+### Wiercenie \{#wiercenie}
+
+Wiertło obciążają siła osiowa w niutonach i moment w niutonometrach. To dwie różne wielkości i sprawdza się je osobno.
+
+<Diagram id="tech-sily-wiercenie" />
+
+Przy osi wiertła kąt natarcia jest ujemny, więc ścin bardziej ugniata materiał, niż go tnie. Dlatego szlif, który skraca ścin, zmniejsza siłę osiową.
+
+## Co zmienia siłę \{#co-zmienia}
+
+### Posuw i głębokość \{#posuw}
+
+Zwiększ dwa razy posuw, a potem dwa razy głębokość. Przekrój warstwy rośnie tak samo, a siła nie:
+
+<Diagram id="tech-sily-posuw" />
+
+Dwa razy większa głębokość podwaja siłę. Dwa razy większy posuw zwiększa ją w tym modelu około 1,6 raza, bo grubsza warstwa stawia mniejszy opór na każdy milimetr kwadratowy.
+
+### Kąt przystawienia \{#kat}
+
+Kąt przystawienia \[\[kąt przystawienia|κr]] zmienia kierunek siły. Porównaj toczenie i frezowanie czołowe:
+
+<Diagram id="tech-sily-kat" />
+
+* **Toczenie:** kąt bliski 90° kieruje siłę wzdłuż osi i ogranicza zginanie wałka (Sandvik Coromant).
+* **Frezowanie czołowe:** mały kąt daje dużą siłę osiową. Kąt 90° prawie nie obciąża przedmiotu wzdłuż osi, dlatego stosuje się go przy cienkich ściankach i dnach.
+
+## Siła a wymiar \{#wymiar}
+
+### Wałek między podporami \{#walek}
+
+Nóż odpycha wałek. W środku wałek ugina się najbardziej, więc nóż zbiera tam mniej, niż zadano. Po odjeździe noża wałek się prostuje, a nadmiar zostaje:
+
+<Diagram id="tech-sily-walek" />
+
+Taki kształt nazywa się baryłką. To jedna z możliwych przyczyn, a nie jedyna. Na wymiar wpływa też podatność konika i wrzeciennika. Zmierz średnicę w kilku przekrojach i sprawdź sposób podparcia.
+
+Z cienką ścianką jest podobnie. Pod frezem odgina się, a po jego przejściu wraca. U góry, gdzie jest najmniej sztywna, zostaje grubsza.
+
+### Wysięg narzędzia \{#wysieg}
+
+Frez albo wytaczak w oprawce zachowuje się jak pręt utwierdzony z jednej strony:
+
+<Diagram id="tech-sily-wspornik" />
+
+<Wzor f="\delta = \frac{F \cdot L^3}{3 \cdot E \cdot I} \\ I = \frac{\pi \cdot d^4}{64}" legend="\delta — ugięcie końca [mm]; F — siła poprzeczna na końcu [N]; L — wysięg [mm]; E — moduł sprężystości [N/mm²]; I — moment bezwładności przekroju [mm⁴]; d — średnica [mm]" caption="Ugięcie wspornika; Moment bezwładności koła" />
+
+Przykład z grafiki, dane przyjęte do rachunku: F = 100 N, L = 40 mm, d = 10 mm, E = 210 000 N/mm².
+
+<Wzor f="I = \frac{\pi \cdot 10^4}{64} \approx 490,9\ \text{mm}^4 \\ \delta = \frac{100 \cdot 40^3}{3 \cdot 210000 \cdot 490,9} \approx 0,0207\ \text{mm}" caption="Moment bezwładności; Ugięcie, około 20,7 µm" kind="obliczenie" />
+
+Dwa razy dłuższy wysięg daje osiem razy większe ugięcie. Wzór dotyczy pręta o stałym przekroju z siłą na końcu. Nie stosuj go do wałka podpartego kłem. Ugięcie narzędzia nie jest też wprost błędem średnicy: zależy, w którym kierunku narzędzie się przesunęło.
+
+## Jak mierzy się siły \{#pomiar}
+
+Siłomierz stoi między narzędziem a maszyną albo pod przedmiotem. Zapisuje osobny kanał dla każdej osi. Zmień częstotliwość próbkowania i zobacz, kiedy zapis gubi kształt impulsu i zaniża część szczytów:
+
+<Diagram id="tech-sily-pomiar" />
+
+* **Siłomierz piezoelektryczny:** dobrze pokazuje szybkie zmiany, na przykład wejście zęba. Nie nadaje się do dokładnego pomiaru siły stałej.
+* **Siłomierz tensometryczny:** mierzy też siły stałe i wolnozmienne, jak przy toczeniu. W oprawkach obrotowych Kistler podaje dla niego zwykle 1500–2500 próbek na sekundę, a dla własnych piezoelektrycznych 10 000.
+
+Przy każdym wykresie sprawdź osie, zwroty, jednostki i częstotliwość próbkowania.
+
+## Modele \{#modele}
+
+<Rozwin tytul="Dla zaawansowanych: co mówi model Kienzlego">
+  Model wiąże siłę główną z szerokością i grubością warstwy:
+
+  <Wzor f="F_c = k_{c1} \cdot b \cdot h^{1 - m_c}" legend="F_c — siła główna [N]; k_{c1} — właściwa siła skrawania dla h = 1 mm i b = 1 mm [N/mm²]; b — szerokość warstwy [mm]; h — grubość warstwy [mm]; m_c — wykładnik, mówi, jak szybko opór maleje z grubością [–]" caption="Model Kienzlego" />
+
+  Dla danych z grafiki o posuwie: \[\[kc|kc1]] = 1500 N/mm², mc = 0,29, b = 2 mm i h = 0,2 mm.
+
+  <Wzor f="F_c = 1500 \cdot 2 \cdot 0,2^{0,71} \approx 957\ \text{N} \\ \frac{F_{c2}}{F_{c1}} = 2^{0,71} \approx 1,64" caption="Siła główna; Wzrost siły po podwojeniu posuwu" kind="obliczenie" />
+
+  Wzór jest dopasowany do pomiarów. Nie stosuj go dla grubości bliskiej zeru ani poza zakresem badań. Z samego Fc nie wynikają też Ff i Fp, bo potrzebują własnych współczynników. Dobór kc opisuje artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+</Rozwin>
+
+<Rozwin tytul="Dla zaawansowanych: koło sił Merchanta">
+  Ta sama siła R daje się rozłożyć na trzy pary prostopadłych składowych. Wszystkie trafiają w okrąg, którego średnicą jest R:
+
+  <Diagram id="tech-sily-merchant" />
+
+  * **Fc i Fd** odczytuje siłomierz. Fd jest prostopadła do prędkości skrawania.
+  * **F i N** działają na powierzchni natarcia. Ich stosunek to współczynnik tarcia.
+  * **Fs i Fn** działają na umownej płaszczyźnie ścinania.
+
+  <Wzor f="F = F_c \sin\gamma + F_d \cos\gamma \\ N = F_c \cos\gamma - F_d \sin\gamma \\ \mu = \frac{F}{N} = \tan\beta" legend="F — siła tarcia na natarciu [N]; N — siła prostopadła do natarcia [N]; F_c, F_d — siły z siłomierza [N]; \gamma — kąt natarcia [°]; \mu — współczynnik tarcia [–]; \beta — kąt tarcia [°]" caption="Tarcie na natarciu; Nacisk na natarcie; Współczynnik tarcia" />
+
+  Dla danych z grafiki i γ = 10°:
+
+  <Wzor f="F \approx 69,4 + 197,0 \approx 266 \\ N \approx 393,9 - 34,7 \approx 359 \\ \mu = \frac{266}{359} \approx 0,74" caption="Tarcie [N]; Nacisk [N]; Współczynnik tarcia" kind="obliczenie" />
+
+  Koło dotyczy skrawania ortogonalnego, gdzie krawędź jest prostopadła do ruchu. Nie przenoś go wprost na frez z helisą. Kąt ścinania φ wyjaśnia lekcja [Jak powstaje wiór](/technologia/proces/powstawanie-wiora#kat-scinania).
+</Rozwin>
+
+Moc i moment wrzeciona liczy się z siły głównej. Robi to artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Zwroty strzałek.** Zawsze ustal, czy rysunek pokazuje siły na narzędzie, czy na przedmiot.
+* **Siła to nie tylko Fc.** Mała siła promieniowa może zepsuć wymiar smukłego wałka, choć mocy wrzeciona jest dość.
+* **Długi wysięg „na zapas”.** Ugięcie rośnie z trzecią potęgą wysięgu. Zobacz [Bicie i wysięg](/technologia/mocowanie/bicie-i-wysieg).
+* **Liczby z innego materiału.** Proporcje i współczynniki z tej lekcji dotyczą opisanych prób. Przy innym materiale, ostrzu i zużyciu będą inne.
+* **Drgania.** Siła zmienna w czasie może wzbudzić układ. Opisuje to artykuł [Drgania przy skrawaniu](/technologia/proces/drgania).

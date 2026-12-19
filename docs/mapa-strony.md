@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 299 |
+| Strony publiczne w drzewku | 300 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 61 w 8 działach |
+| Artykuły Technologii | 62 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 72 z 72 |
+| Artykuły ze stanem „szkic” | 73 z 73 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 400 |
+| Źródła w rejestrze | 407 |
 
 ## Drzewko
 
@@ -243,7 +243,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (61 artykułów)
+### Obszar 2: Technologia (62 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -282,9 +282,10 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
     │   └── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
-    ├── Proces skrawania (6)  →  /technologia/proces
+    ├── Proces skrawania (7)  →  /technologia/proces
     │   ├── Jak powstaje wiór  →  /technologia/proces/powstawanie-wiora
     │   ├── Rodzaje i postacie wiórów  →  /technologia/proces/wior
+    │   ├── Siły skrawania  →  /technologia/proces/sily-skrawania
     │   ├── Zużycie ostrza  →  /technologia/proces/zuzycie-ostrza
     │   ├── Trwałość ostrza  →  /technologia/proces/trwalosc-ostrza
     │   ├── Drgania przy skrawaniu  →  /technologia/proces/drgania
@@ -323,13 +324,13 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── fz (3)  →  /technologia/tag/fz
         ├── ap (6)  →  /technologia/tag/ap
         ├── ae (6)  →  /technologia/tag/ae
-        ├── kc (3)  →  /technologia/tag/kc
-        ├── moc (2)  →  /technologia/tag/moc
+        ├── kc (4)  →  /technologia/tag/kc
+        ├── moc (3)  →  /technologia/tag/moc
         ├── wydajność (2)  →  /technologia/tag/wydajnosc
         ├── czas (2)  →  /technologia/tag/czas
         ├── grubość-wióra (6)  →  /technologia/tag/grubosc-wiora
         ├── wiór (7)  →  /technologia/tag/wior
-        ├── κr (5)  →  /technologia/tag/kat-przystawienia
+        ├── κr (6)  →  /technologia/tag/kat-przystawienia
         ├── geometria (2)  →  /technologia/tag/geometria
         ├── naroże (4)  →  /technologia/tag/naroze
         ├── płytka (12)  →  /technologia/tag/plytka
@@ -343,7 +344,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── drgania (4)  →  /technologia/tag/drgania
         ├── chłodzenie (2)  →  /technologia/tag/chlodzenie
         ├── chropowatość (11)  →  /technologia/tag/chropowatosc
-        ├── wysięg (8)  →  /technologia/tag/wysieg
+        ├── wysięg (9)  →  /technologia/tag/wysieg
         ├── bicie (4)  →  /technologia/tag/bicie
         ├── mocowanie (9)  →  /technologia/tag/mocowanie
         ├── bazowanie (6)  →  /technologia/tag/bazowanie
@@ -464,6 +465,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Jak powstaje wiór](https://gcat.pl/technologia/proces/powstawanie-wiora) | 822 | 3 | 0 | 0 | 9 | podstawy | szkic |
 | [Rodzaje i postacie wiórów](https://gcat.pl/technologia/proces/wior) | 1030 | 5 | 0 | 0 | 17 | podstawy | szkic |
+| [Siły skrawania](https://gcat.pl/technologia/proces/sily-skrawania) | 916 | 10 | 0 | 0 | 15 | średni | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 895 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |
@@ -475,7 +477,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 545 | 1 | 0 | 0 | 8 | średni | szkic |
 | [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 464 | 1 | 0 | 0 | 7 | średni | szkic |
-| [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 469 | 1 | 0 | 1 | 9 | średni | szkic |
+| [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 472 | 1 | 0 | 1 | 9 | średni | szkic |
 | [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 789 | 2 | 0 | 0 | 12 | średni | szkic |
 | [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 793 | 2 | 0 | 1 | 8 | podstawy | szkic |
 | [Bazowanie i mocowanie przedmiotu](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 944 | 2 | 0 | 1 | 10 | średni | szkic |

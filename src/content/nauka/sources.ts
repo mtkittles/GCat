@@ -1986,10 +1986,10 @@ export const sources: Record<string, Source> = {
     internal: "Treść potwierdzona WebFetch (12/2026): brak jednego wygodnego wskaźnika skrawalności; stosowane wskaźniki: ekonomiczna prędkość skrawania, temperatura, siły, jakość powierzchni, rodzaj wiórów — każdy opisuje materiał z jednej strony; proponowana wydajność właściwa (cm³/kW·min) i opór właściwy ks.",
   },
   "arxiv-kienzle": {
-    id: "arxiv-kienzle", short: "Dry Cutting Experiments Database Ti6Al4V and Ck45 (arXiv)", author: "arXiv 2209.04197",
-    title: "Dry Cutting Experiments Database Ti6Al4V and Ck45 — model siły Kienzlego",
+    id: "arxiv-kienzle", short: "ETH Zürich — skrawanie Ti6Al4V i Ck45 na sucho", author: "H. Klippel, S. Süssmaier, M. Kuffa, K. Wegener (ETH Zürich, IWF)",
+    title: "Dry Cutting Experiments Database Ti6Al4V and Ck45", edition: "arXiv 2209.04197",
     url: "https://arxiv.org/pdf/2209.04197", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): Fc = kc1.1 · b · h^(1−mc); kc1.1 — właściwa siła skrawania przy b = h = 1 mm; siła rośnie liniowo z b, z h potęgowo.",
+    internal: "Barwy wióra (WebFetch 19.12.2026, część strony): temperatura wióra Ck45 oszacowana z barw nalotowych, ok. 200–360 °C; siłomierz Kistler 9121A5. Treść potwierdzona wynikiem wyszukiwarki (12/2026): Fc = kc1.1 · b · h^(1−mc); kc1.1 — właściwa siła skrawania przy b = h = 1 mm; siła rośnie liniowo z b, z h potęgowo.",
   },
   "iso-tr-11255": {
     id: "iso-tr-11255", short: "ISO/TR 11255 — informacje uzupełniające do ISO 513", author: "ISO",
@@ -2423,11 +2423,6 @@ export const sources: Record<string, Source> = {
     title: "Oxide on Steel and Tempering Colours", url: "https://www.phase-trans.msm.cam.ac.uk/2008/Oxide/Oxide.html", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (19.12.2026): barwy to interferencja w cienkiej warstwie tlenku; zależą od grubości warstwy; przy bardzo grubej warstwie interferencja zanika. Strona nie omawia wpływu czasu ani składu stali.",
   },
-  "eth-baza-ck45": {
-    id: "eth-baza-ck45", short: "ETH Zürich — skrawanie Ti6Al4V i Ck45 na sucho", author: "H. Klippel, S. Süssmaier, M. Kuffa, K. Wegener (ETH Zürich, IWF)",
-    title: "Dry Cutting Experiments Database Ti6Al4V and Ck45", edition: "arXiv 2209.04197", url: "https://arxiv.org/abs/2209.04197", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (19.12.2026, część strony): temperatura wióra Ck45 oszacowana z barw nalotowych i tablic, ok. 200–360 °C; zależność od prędkości niemonotoniczna.",
-  },
   "kesriklioglu-barwa-wiora": {
     id: "kesriklioglu-barwa-wiora", short: "Kesriklioglu — chłodzenie zalewowe a temperatura skrawania (2022)", author: "S. Kesriklioglu",
     title: "Ineffectiveness of flood cooling in reducing cutting temperatures during continuous machining", edition: "International Journal of Advanced Manufacturing Technology 122, 3957–3968, 2022",
@@ -2475,6 +2470,50 @@ export const sources: Record<string, Source> = {
     title: "Study of using cutting chip color to the tool wear prediction", edition: "International Journal of Advanced Manufacturing Technology 109, 823–839, 2020",
     url: "https://doi.org/10.1007/s00170-020-05354-2", accessed: "12/2026",
     internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026): frezowanie czołowe stali nierdzewnej 2316 na formy; barwa przesuwa się od jasnożółtej ku żółtobrązowej ze zużyciem; jeden materiał i układ kamery.",
+  },
+  "kistler-sily-toczenie": {
+    id: "kistler-sily-toczenie", short: "Kistler — siły przy toczeniu", author: "Kistler",
+    title: "Cutting forces in turning operations (strona producenta siłomierzy)", url: "https://www.kistler.com/NL/de/zerspankraefte-beim-drehen/C00000103", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (19.12.2026): Fc styczna i zwykle największa, poza toczeniem na twardo; Fc, Ff i Fp mierzy się bezpośrednio, wypadkowa to suma wektorowa.",
+  },
+  "cte-sily-4140": {
+    id: "cte-sily-4140", short: "Isakov — zmierzone siły przy toczeniu stali 4140 (CTE 2013)", author: "Edmund Isakov",
+    title: "Calculated forces when turning", edition: "Cutting Tool Engineering, 2/2013", url: "https://ctemag.com/?p=97466", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): AISI 4140, 218 HB, CNMG 120408 RN, ap 0,200 in, f 0,020 ipr, 800 sfm, siłomierz Kistler; posuwowa/styczna 0,43–0,44, promieniowa/styczna 0,17–0,19; obróbka wykańczająca 0,51–0,52 i 0,25.",
+  },
+  "gradisek-wspolczynniki": {
+    id: "gradisek-wspolczynniki", short: "Gradišek i in. — współczynniki siły dla freza (2004)", author: "Janez Gradišek, Martin Kalveram, Klaus Weinert",
+    title: "Mechanistic identification of specific force coefficients for a general end mill", edition: "International Journal of Machine Tools & Manufacture 44, 401–414, 2004",
+    url: "https://web.fs.uni-lj.si/lasin/www/~gradisek/gradisek2004.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): tabela 5, AlMgSi0,5, frez walcowy D 8, 2 ostrza, helisa 45°, a = 2 mm, 4000 obr/min, MQL, pełne zagłębienie: Ktc 561,2, Krc 204,3, Kac 194,4 N/mm²; Kte 16,2, Kre 6,7, Kae 2,2 N/mm; dFt = Kte dS + Ktc h db; h = st sin φ sin κ.",
+  },
+  "mmc-sila-osiowa-wiercenie": {
+    id: "mmc-sila-osiowa-wiercenie", short: "Mitsubishi Materials — siła osiowa wiertła (kurs)", author: "Mitsubishi Materials",
+    title: "General Drilling Knowledge — kurs e-learningowy producenta", url: "https://www.mmc-carbide.com/permanent/courses/68/general-drilling-knowledge.html", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): ścin daje 50–70% siły osiowej; kąt natarcia maleje ku osi, przy ścinie ujemny; pocienienie rdzenia zmniejsza siłę.",
+  },
+  "starostin-walek": {
+    id: "starostin-walek", short: "Starostin, Pegashkin — toczenie wałków niesztywnych (2020)", author: "A. P. Starostin, V. F. Pegashkin",
+    title: "Non-rigid shaft processing with pre-emphasis of tool trajectory on CNC machines", edition: "Journal of Physics: Conference Series 1515, 022067, 2020",
+    url: "https://elar.urfu.ru/bitstream/10995/92614/1/10.1088-1742-6596-1515-2-022067.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): wałki smukłe (L/d > 10) w kłach — baryłka; wałek odsuwa się od noża i średnica rośnie; podatność zależy od położenia noża, wrzeciennika i konika.",
+  },
+  "mejbel-cienka-scianka": {
+    id: "mejbel-cienka-scianka", short: "Mejbel i in. — frezowanie cienkich ścianek (2022)", author: "Mohanad Kadhim Mejbel, Isam Tareq Abdullah, Nabil Kadhim Taieh",
+    title: "Thin Wall Manufacturing Improvement using Novel Simultaneous Double-Sided Cutter Milling Technique", edition: "International Journal of Automotive and Mechanical Engineering 19(1), 9519–9529, 2022",
+    url: "https://journal.ump.edu.my/ijame/article/download/6572/1758", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): ścianka ugina się pod siłą, po odejściu freza wraca sprężyście i część materiału zostaje; ścianka grubsza u góry.",
+  },
+  "kistler-piezo-tensometry": {
+    id: "kistler-piezo-tensometry", short: "Kistler — siłomierze piezoelektryczne i tensometryczne", author: "Kistler",
+    title: "Rotating dynamometers: piezo vs. strain gauge technology (strona producenta)", url: "https://www.kistler.com/DE/en/rotating-dynamometers-piezo-vs.-strain-gauge-technology/C00000576", accessed: "12/2026",
+    note: "Producent siłomierzy piezoelektrycznych, więc porównanie nie jest neutralne.",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): próbkowanie 10 000 Hz (piezo) i zwykle 1500–2500 Hz (tensometry w oprawkach).",
+  },
+  "song-silomierz-tokarka": {
+    id: "song-silomierz-tokarka", short: "Song i in. — oprawka z pomiarem siły do tokarki (2023)", author: "Wandong Song, Jingjie Zhang, Guangchun Xiao, Mingdong Yi, Zhaoqiang Chen, Li Wang, Jun Chen, Chonghai Xu",
+    title: "Accurate Cutting-Force Measurement with Smart Tool Holder in Lathe", edition: "Sensors 23(9), 4419, 2023", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10181587", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): czujniki piezoelektryczne nie mierzą dokładnie siły stałej i są drogie; tensometry nadają się do sygnałów o małej częstotliwości, np. na tokarce.",
   },
 };
 
