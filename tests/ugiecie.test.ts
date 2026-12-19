@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("next/link", () => ({ default: ({ href, children }: { href: string; children: React.ReactNode }) => createElement("a", { href }, children) }));
 vi.mock("@number-flow/react", () => ({ default: ({ value }: { value: number }) => createElement("span", null, String(value)) }));
-import { polozenie } from "@/lib/cieplo";
+import { fi, ocenaISO, polozenie } from "@/lib/cieplo";
 import { belka, iKolo, iProst, liczba, ostrzezenia, podSila, powiekszenie, zmianaOtworu, type Podparcie } from "@/lib/ugiecie";
 import { ugiecieWalka, ugiecieWspornika } from "@/lib/sily";
 import Ugiecie from "@/app/kalkulator/ugiecie/Ugiecie";
@@ -67,13 +67,21 @@ describe("kalkulator ugięcia", () => {
 });
 
 describe("kalkulator rozszerzalności", () => {
-  it("położenie względem granic, z niepewnością i bez", () => {
-    expect(polozenie(10, 9.9, 10.1)).toBe("wewnątrz"); expect(polozenie(10.2, 9.9, 10.1)).toBe("powyżej"); expect(polozenie(9.8, 9.9, 10.1)).toBe("poniżej");
-    expect(polozenie(10.09, 9.9, 10.1, 0.02)).toBe("nierozstrzygnięte"); expect(polozenie(10.11, 9.9, 10.1, 0.02)).toBe("nierozstrzygnięte"); expect(polozenie(10.13, 9.9, 10.1, 0.02)).toBe("powyżej");
+  it("położenie względem granic bez niepewności", () => { expect([10, 10.2, 9.8, 10.1].map((d) => polozenie(d, 9.9, 10.1))).toEqual(["wewnątrz", "powyżej", "poniżej", "wewnątrz"]); });
+  it("ISO 14253-1:2017: próg 95%, pas 1,65 · u przy szerokiej tolerancji", () => {
+    expect(fi(0)).toBeCloseTo(0.5, 6); expect(fi(1.644854)).toBeCloseTo(0.95, 5); expect(fi(-1.959964)).toBeCloseTo(0.025, 5);
+    const u = 0.005, o = (d: number) => ocenaISO(d, 9.9, 10.1, 2 * u);
+    expect(o(10).strefa![1]).toBeCloseTo(10.1 - 1.6449 * u, 5); expect(o(10).strefa![0]).toBeCloseTo(9.9 + 1.6449 * u, 5);
+    expect([10.0917, 10.0919, 10.1, 10.1081, 10.1083, 9.8917].map((d) => o(d).wynik)).toEqual(["zgodność", "strefa niepewności", "strefa niepewności", "strefa niepewności", "niezgodność", "niezgodność"]);
+    expect(o(10.1).pc).toBeCloseTo(0.5, 6);
+  });
+  it("wąska tolerancja: przy szerokości 3,92 · u zostaje sam środek, przy węższej nic", () => {
+    const s = ocenaISO(10, 10 - 1.961, 10 + 1.961, 2).strefa!; expect(s[1] - s[0]).toBeLessThan(0.2); expect(ocenaISO(10, 10 - 1.95, 10 + 1.95, 2)).toMatchObject({ wynik: "strefa niepewności", strefa: null });
+    const w = ocenaISO(10, 7, 13, 2).strefa!; expect(13 - w[1]).toBeGreaterThan(1.6449); expect(13 - w[1]).toBeLessThan(1.96);
   });
   it("odczyt 100,010 mm w 45 °C: w 20 °C poniżej granicy, bez wyroku o zgodności", () => {
     const el = pokaz(Rozszerzalnosc); expect(wynik(el, "Wymiar w 20 °C")).toBe("99,9813 mm"); expect(el.textContent).toContain("poniżej dolnej granicy"); expect(el.textContent).toContain("a nie decyzja o zgodności");
-    wpisz(el, "Niepewność", "5"); expect(el.textContent).toContain("pomiar nie rozstrzyga");
+    wpisz(el, "Niepewność", "5"); expect(el.textContent).toContain("strefie niepewności"); wpisz(el, "Niepewność", "2"); expect(el.textContent).toContain("niezgodność jest wykazana"); wpisz(el, "Niepewność", "50"); expect(el.textContent).toContain("Zgodności nie wykaże żaden wynik");
   });
   it("test raportu w drugą stronę: 100 mm w 20 °C to 100,0288 mm w 45 °C (+28,75 µm)", () => {
     const el = pokaz(Rozszerzalnosc); klik(el, "mam wymiar w 20 °C"); wpisz(el, "Średnica", "100"); expect(wynik(el, "Wymiar w 45 °C")).toBe("100,0288 mm"); expect(wynik(el, "Zmiana od 20 °C")).toMatch(/^\+28,[78] µm$/);

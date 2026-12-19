@@ -5,7 +5,7 @@ import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 import { Fig, T } from "@/components/fig";
 import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
-import { polozenie, wymiar20, wymiarW } from "@/lib/cieplo";
+import { ocenaISO, polozenie, wymiar20, wymiarW } from "@/lib/cieplo";
 import { MAT_CIEPLNE } from "@/lib/materialy-cieplne";
 import { liczba } from "@/lib/ugiecie";
 import { Field, Out, StaleNote, Wz } from "../pola";
@@ -22,10 +22,10 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
   const [ref, czas, play, setPlay] = useClock(true, false);
   const ust = (x: keyof typeof START) => (v: number) => { setP((s) => ({ ...s, [x]: v })); if (x === "T") { setPlay(false); setTz(null); } }, onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok }));
   const odczyt = kier === "do20", bez = odczyt && juz === "tak", d20 = !odczyt || bez ? p.d : wymiar20(p.d, p.T, p.al), dT = wymiarW(d20, p.T, p.al), dm = (dT - d20) * 1000, stopien = d20 * p.al * 1e-3;
-  const bladGr = p.gd >= p.gg, stale = Object.values(bad).some(Boolean), pz = polozenie(d20, p.gd, p.gg, p.U / 1000), pT = polozenie(dT, p.gd, p.gg);
+  const bladGr = p.gd >= p.gg, stale = Object.values(bad).some(Boolean), pz = polozenie(d20, p.gd, p.gg), pT = polozenie(dT, p.gd, p.gg), oc = p.U > 0 && !bladGr ? ocenaISO(d20, p.gd, p.gg, p.U / 1000) : null;
   const Tp = play ? Math.max(20, t0.T - ((czas - t0.t) / 5) * (t0.T - 20)) : Tz ?? p.T, Tmin = Math.min(20, p.T), Tmax = Math.max(20, p.T), dP = wymiarW(d20, Tp, p.al);
   const lo = Math.min(p.gd, d20 - p.U / 1000, dT), hi = Math.max(p.gg, d20 + p.U / 1000, dT), roz = Math.max(hi - lo, 1e-4), X = (v: number) => r1(30 + ((v - lo) / roz) * 300), podp = (x: number): "start" | "middle" | "end" => (x < 60 ? "start" : x > 300 ? "end" : "middle");
-  const slowo = { "wewnątrz": "wewnątrz granic", "powyżej": "powyżej górnej granicy", "poniżej": "poniżej dolnej granicy", "nierozstrzygnięte": "przy granicy, pomiar nie rozstrzyga" };
+  const slowo = { "wewnątrz": "wewnątrz granic", "powyżej": "powyżej górnej granicy", "poniżej": "poniżej dolnej granicy" };
   const por = MAT_CIEPLNE.map((m) => ({ m, v: d20 * m.alfa * 1e-3 * (p.T - 20) })), pm = Math.max(...por.map((x) => Math.abs(x.v)), 1e-9);
   const pole = (x: keyof typeof START, label: string, unit: string, max: number, zero = false) => <Field key={x} id={x} label={label} unit={unit} value={p[x]} onChange={(v) => { ust(x)(v); if (x === "al") setMat("wlasny"); }} rule={{ min: 0, max, minIncl: zero }} onValid={onValid} />;
   return (
@@ -42,11 +42,11 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
             <option value="stal">stal, α przyjęte do przykładu 11,5</option>{MAT_CIEPLNE.map((m) => <option key={m.id} value={m.id}>{m.nazwa}, α {liczba(m.alfa)}</option>)}<option value="wlasny">własna wartość α</option></select></label>
           {odczyt && <><Przyciski radio label="Czy przyrząd przeliczył już wynik na 20 °C?" v={juz} set={setJuz} items={[["nie", "wynik nieprzeliczony"], ["tak", "przyrząd już przeliczył na 20 °C"]]} />{bez && <p className="note note-tip">Wynik jest już odniesiony do 20 °C, więc kalkulator go nie poprawia. Druga poprawka dałaby błąd {zn(-dm)} µm.</p>}</>}
           <h2 className="calc-h">Granice w 20 °C</h2>
-          <div className="calc-grid">{pole("gd", "Dolna granica", "mm", 10000)}{pole("gg", "Górna granica", "mm", 10000)}{pole("U", "Niepewność U", "µm", 10000, true)}</div>
+          <div className="calc-grid">{pole("gd", "Dolna granica", "mm", 10000)}{pole("gg", "Górna granica", "mm", 10000)}{pole("U", "Niepewność U (k = 2)", "µm", 10000, true)}</div>
         </section>
 
         <div className="kal-fig">
-          <Fig id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["cut", "pole tolerancji"], ...(p.U > 0 ? [["acc", "wynik ± U"] as [string, string]] : [])]}
+          <Fig id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["cut", "pole tolerancji"], ...(oc ? [["con", "strefa zgodności"], ["acc", "wynik ± U"]] as [string, string][] : [])]}
             caption={<>Koło: wymiar w wybranej temperaturze. Kwadrat: wymiar w 20 °C. Granice z rysunku dotyczą 20 °C.</>}
             notes={<div className="wzor-suwaki fig-ws">
               {Tmax - Tmin >= 1 && <div className="ws-rows"><Suwak id={`${id}-t`} sym="temp." min={Math.round(Tmin)} max={Math.round(Tmax)} step={1} v={Math.round(Tp)} set={(v) => { setPlay(false); setTz(v); }} txt={`${Math.round(Tp)} °C`} /></div>}
@@ -55,6 +55,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
             </div>}>
             {(c) => <g ref={ref}>
               {!bladGr && <rect x={X(p.gd)} y={46} width={r1(Math.max(1, X(p.gg) - X(p.gd)))} height={100} className="cwr-p" />}
+              {oc?.strefa && <rect x={X(oc.strefa[0])} y={52} width={r1(Math.max(1, X(oc.strefa[1]) - X(oc.strefa[0])))} height={94} className="kal-strefa" />}
               <line x1={14} x2={350} y1={146} y2={146} className="ax" markerEnd={c.a("dim")} />
               {!bladGr && [p.gd, p.gg].map((v, i) => <g key={i}><line x1={X(v)} x2={X(v)} y1={40} y2={150} className="p-cut" /><T x={X(v)} y={164} anchor={podp(X(v))} cls="t-tick">{mm(v)}</T></g>)}
               <path d={`M${X(dP)} 78L${X(d20)} 118`} className="p-cons" />
@@ -72,8 +73,12 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
           </div>
           {!stale && (bladGr ? <p className="note note-warn">Dolna granica musi być mniejsza od górnej.</p> : <div className="kal-gr" aria-live="polite">
             <p>Wymiar w 20 °C: <b>{slowo[pz]}</b>.</p>
-            {pT !== polozenie(d20, p.gd, p.gg) && <p>Sam wymiar w {st(p.T)} °C leży {slowo[pT]}, więc porównanie na ciepło dałoby inną odpowiedź.</p>}
-            <p className="calc-range">{p.U > 0 ? "Przyjęta reguła: cały przedział wynik ± U musi leżeć wewnątrz granic. Jeśli zachodzi na granicę, potrzebny jest dokładniejszy pomiar albo reguła uzgodniona z klientem." : "To tylko położenie liczby względem granic, a nie decyzja o zgodności. Do decyzji potrzebna jest niepewność pomiaru i reguła rozstrzygania, np. według ISO 14253-1."}</p>
+            {pT !== pz && <p>Sam wymiar w {st(p.T)} °C leży {slowo[pT]}, więc porównanie na ciepło dałoby inną odpowiedź.</p>}
+            {oc ? <>
+              <p>{oc.wynik === "zgodność" ? <>Przy tej niepewności <b>zgodność jest wykazana</b>.</> : oc.wynik === "niezgodność" ? <>Przy tej niepewności <b>niezgodność jest wykazana</b>.</> : <>Wynik leży w <b>strefie niepewności</b>. Pomiar nie wykazuje ani zgodności, ani niezgodności.</>}</p>
+              <p className="calc-range">Prawdopodobieństwo, że wymiar leży w granicach: <b>{oc.pc > 0.9995 ? "ponad 99,9" : oc.pc < 0.0005 ? "poniżej 0,1" : (oc.pc * 100).toFixed(1).replace(".", ",")}%</b>. Domyślna reguła ISO 14253-1:2017 wymaga co najmniej 95% i zakłada rozkład normalny.</p>
+              <p className="calc-range">{oc.strefa ? `Zgodność wykazuje wynik od ${mm(oc.strefa[0])} do ${mm(oc.strefa[1])} mm.` : "Niepewność jest za duża dla tej tolerancji. Zgodności nie wykaże żaden wynik."} Umowa z klientem może określać inną regułę i wtedy ona obowiązuje.</p>
+            </> : <p className="calc-range">To tylko położenie liczby względem granic, a nie decyzja o zgodności. Podaj niepewność pomiaru, żeby zastosować regułę ISO 14253-1.</p>}
           </div>)}
           <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setMat("stal"); setKier("do20"); setJuz("nie"); setCo("walek"); setBad({}); setTz(null); setPlay(false); }}>Wróć do przykładu</button></div></div>
         </section>
@@ -91,7 +96,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
             <li>Model zakłada jedną temperaturę całej części, swobodne rozszerzanie i stałe α.</li>
             {co === "otwor" && <li>Otwór w ogrzanej części rośnie tak samo jak wałek z tego materiału. Nie zmniejsza się.</li>}
             <li>Przyrząd i wzorzec mają własną temperaturę i własne α. Kalkulator ich nie uwzględnia.</li>
-            <li>Niepewność U powinna obejmować także błąd pomiaru temperatury i nieznane α.</li>
+            <li>Niepewność U podaj jako rozszerzoną dla k = 2. Powinna obejmować także błąd pomiaru temperatury i nieznane α.</li>
           </ul>
         </section>
         {children}
