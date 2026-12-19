@@ -24,10 +24,10 @@ export type LegendItem = Kind | "stock" | "tool" | "allow" | "alt" | [string, st
 export interface Ctx { a: (k: Kind) => string; hatch: string }
 
 /** Objaśnienie numerów z rysunku (Step n): lista pod rysunkiem, numer w kółku jak na rysunku (standard treści 2026-11-22). */
-export function FigMarks({ marks, from = 1 }: { marks: ReactNode[]; from?: number }) {
+export function FigMarks({ marks, from = 1 }: { marks: ReactNode[]; from?: number | string[] }) {
   return (
     <ul className="oznaczenia fig-marks">
-      {marks.map((m, i) => <li key={i}><span className="ozn-nr">{i + from}</span>{m}</li>)}
+      {marks.map((m, i) => <li key={i}><span className="ozn-nr">{typeof from === "number" ? i + from : from[i]}</span>{m}</li>)}
     </ul>
   );
 }
@@ -37,8 +37,8 @@ export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom 
   notes?: ReactNode; w?: number; h?: number; children: (c: Ctx) => ReactNode;
   /** opisy numerów 1, 2, 3… z rysunku — lista pod podpisem; podpis zostaje jednym zdaniem */
   marks?: ReactNode[];
-  /** numer pierwszego opisu, gdy rysunek zaczyna numerację dalej (np. od kroku 2 przykładu) */
-  marksFrom?: number;
+  /** numer pierwszego opisu, gdy rysunek zaczyna numerację dalej (np. od kroku 2 przykładu), albo własne oznaczenia, np. ["A", "B", "C"] */
+  marksFrom?: number | string[];
 }) {
   return (
     <figure className="fig">
@@ -158,7 +158,7 @@ export function Dim({ x1, y1, x2, y2, off = 0, label, c, cls = "t-mono t-dim", l
 }
 
 /** Numer kroku w kółku (kolejność ruchów). */
-export function Step({ x, y, n }: { x: number; y: number; n: number }) {
+export function Step({ x, y, n }: { x: number; y: number; n: number | string }) {
   return (
     <g data-step={n}>
       <circle cx={x} cy={y} r={7.5} className="step" />

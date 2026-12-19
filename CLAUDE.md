@@ -32,6 +32,7 @@ kalkulatory, słownik. Stack: **Next.js 16 (App Router) + React 19 + TypeScript 
 - `docs/seo-pomiar-startowy.md` — PageSpeed strony głównej z 8.12.2026 (100 w każdej kategorii) i rezerwy do SEO-08.
 - `docs/seo-01-audyt.md` — SEO-01: audyt odczytowy (266 adresów, produkcja), błędy B1–B5, usprawnienia, propozycje tytułów, projekt pierwszej paczki, backlog.
 - `docs/mapa-strony.md` — drzewko wszystkich działów i podstron z danymi do audytu, plik generowany: `npm run mapa` (po każdej paczce z nową stroną).
+- `docs/raport-01-09-plan.md` — raport wdrożeniowy 01–09: kolejność paczek A–H, stan i dowody odbioru. **Ma pierwszeństwo przed innymi kolejkami.**
 - `docs/podsumowanie-2026-12-16.md` — co zrobione, co zostało, pomysły bez decyzji.
 
 ## Polecenia

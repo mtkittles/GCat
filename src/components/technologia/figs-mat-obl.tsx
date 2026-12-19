@@ -192,30 +192,25 @@ export function RelativeMachinability() {
     ["stal nierdzewna austenityczna", 0.4, 0.6],
     ["stopy tytanu", 0.15, 0.4],
   ];
-  const y0 = 66, dy = 27, yb = y0 + dy * rows.length - 4;
+  const y0 = 36, dy = 31, yb = y0 + dy * (rows.length - 1) + 18, osie = [0.1, 0.2, 0.5, 1, 2, 5];
   return (
-    <Fig id="tsw" title="Skrawalność względna: stal C45 = 1" h={278}
-      legend={[["acc", "wskaźnik kv (zakres)"], ["cons", "stal C45"]]}
-      caption={<>Wskaźnik skrawalności względnej według tabeli Zaleskiego i Matuszaka; wartość większa od 1 oznacza materiał łatwiejszy od stali C45.</>}>
+    <Fig id="tsw" title="Wskaźnik prędkości skrawania kv: stal C45 = 1" h={264}
+      legend={[["acc", "kv [–], zakres z tabeli"], ["cons", "wzorzec: stal C45"]]}
+      caption={<>Skala logarytmiczna. Prędkości przy tej samej trwałości ostrza w porównywalnych warunkach próby, według tabeli Zaleskiego i Matuszaka.</>}>
       {() => (
         <g>
-          {[0.1, 0.2, 0.5, 1, 2, 5].map((t) => (
-            <g key={t}>
-              <line x1={X(t)} y1={y0 - 18} x2={X(t)} y2={yb} className={t === 1 ? "p-cons thick" : "gr-min"} />
-              <T x={X(t)} y={yb + 14} anchor="middle" cls="t-tick">{pl(t, t < 1 ? 1 : 0)}</T>
-            </g>
-          ))}
-          <T x={X(1) + 4} y={y0 - 22} cls="t-sm t-b">C45 = 1</T>
           {rows.map(([n, a, b], i) => {
             const y = y0 + i * dy;
             return (
               <g key={n}>
-                <T x={x0} y={y - 3} cls="t-sm">{n}</T>
-                <rect x={X(a) - (a === b ? 3 : 0)} y={y + 1} width={Math.max(6, X(b) - X(a))} height={8} rx={4} className="mht-on" />
-                <T x={X(b) + 8} y={y + 9} cls="t-sm t-mono t-mut">{a === b ? pl(a, 2) : `${pl(a, a < 1 ? 2 : 1)}–${pl(b, b < 1 ? 2 : 1)}`}</T>
+                {osie.map((t) => <line key={t} x1={X(t)} y1={y + 3} x2={X(t)} y2={y + 18} className={t === 1 ? "p-cons thick" : "gr-min"} />)}
+                <T x={x0} y={y} cls="t-sm">{n}</T>
+                <T x={x1} y={y} anchor="end" cls="t-sm t-mono t-b">{a === b ? pl(a, 2) : `${pl(a, a < 1 ? 2 : 1)}–${pl(b, a < 1 ? 2 : 1)}`}</T>
+                <rect x={X(a) - (a === b ? 3 : 0)} y={y + 6} width={Math.max(6, X(b) - X(a))} height={9} rx={4.5} className="mht-on" />
               </g>
             );
           })}
+          {osie.map((t) => <T key={t} x={X(t)} y={yb + 14} anchor="middle" cls="t-tick">{pl(t, t < 1 ? 1 : 0)}</T>)}
         </g>
       )}
     </Fig>
@@ -247,9 +242,9 @@ function Flakes({ x, y, w, h, seed, kind }: { x: number; y: number; w: number; h
 
 export function CastIronGraphite() {
   return (
-    <Fig id="tzg" title="Żeliwo szare i sferoidalne: postać grafitu" h={244}
+    <Fig id="tzg" title="Żeliwo szare i sferoidalne: postać grafitu" h={220}
       legend={[["matryca", "osnowa metalowa"], ["grafit", "grafit"]]}
-      caption={<>Schemat: w żeliwie szarym grafit tworzy płatki i łamie wiór, w sferoidalnym kulki, a wiór bywa ciągły.</>}>
+      caption={<>Schemat: w żeliwie szarym grafit tworzy płatki i łamie wiór, w sferoidalnym kulki, a wiór może być dłuższy.</>}>
       {() => (
         <g>
           <T x={92} y={48} anchor="middle" cls="t-sm t-b">żeliwo szare</T>
@@ -259,8 +254,7 @@ export function CastIronGraphite() {
           <T x={92} y={188} anchor="middle" cls="t-sm">grafit płatkowy</T>
           <T x={92} y={204} anchor="middle" cls="t-sm t-mut">wiór łamliwy</T>
           <T x={268} y={188} anchor="middle" cls="t-sm">grafit kulkowy</T>
-          <T x={268} y={204} anchor="middle" cls="t-sm t-mut">wiór ciągły,</T>
-          <T x={268} y={220} anchor="middle" cls="t-sm t-mut">skrawalność ok. 30% gorsza</T>
+          <T x={268} y={204} anchor="middle" cls="t-sm t-mut">wiór może być dłuższy</T>
         </g>
       )}
     </Fig>

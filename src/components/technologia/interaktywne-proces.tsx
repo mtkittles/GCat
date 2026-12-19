@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { add, Chip, chipGeo, dp, mul, Noz, nozGeo, type Pt } from "./fig-skrawanie";
 
@@ -9,7 +9,7 @@ import { add, Chip, chipGeo, dp, mul, Noz, nozGeo, type Pt } from "./fig-skrawan
   Geometria z tych samych funkcji co rysunki statyczne (fig-skrawanie.tsx).
 */
 
-function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: string; min: number; max: number; step: number; v: number; set: (x: number) => void; txt: string }) {
+function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: ReactNode; min: number; max: number; step: number; v: number; set: (x: number) => void; txt: string }) {
   return (
     <div className="ws-row">
       <label htmlFor={id} className="ws-sym">{sym}</label>
@@ -39,15 +39,17 @@ export function ChipSliders() {
   return (
     <Fig id="wsi" title="Wiór: przesuń suwaki" h={236}
       legend={[["acc", "wiór"], ["cons", "płaszczyzna ścinania"], "stock"]}
-      caption={<>Kąt ścinania liczony ze wzoru tg φ = r·cos γ / (1 − r·sin γ) (Michigan State University); grubość warstwy stała, geometria poglądowa.</>}
+      caption={<>Kąt ścinania liczony ze wzoru tg φ = r·cos γ / (1 − r·sin γ) (Michigan State University); grubość warstwy i szerokość stałe, geometria poglądowa.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-g`} sym="γ" min={-8} max={20} step={1} v={gamma} set={setGamma} txt={`${gamma}°`} />
-          <Suwak id={`${id}-r`} sym="r" min={0.25} max={0.7} step={0.01} v={r} set={setR} txt={pl(r)} />
+          <Suwak id={`${id}-g`} sym={<>γ <span className="sr-only">kąt natarcia</span></>} min={-8} max={20} step={1} v={gamma} set={setGamma} txt={`${gamma}°`} />
+          <Suwak id={`${id}-r`} sym={<>r <span className="sr-only">współczynnik grubości wióra</span></>} min={0.25} max={0.7} step={0.01} v={r} set={setR} txt={pl(r)} />
         </div>
         <div className="ws-wynik" aria-live="polite">
           <span>φ ≈ <b>{pl(phi, 0)}°</b></span><span>Λh = 1/r ≈ <b>{pl(1 / r, 1)}</b></span>
         </div>
+        {(phi < 10 || phi > 35) && <p className="ws-uwaga">Poza przedziałem orientacyjnym 10–35° podanym w źródle.</p>}
+        <div className="ia-akcje"><button type="button" className="ia-play" disabled={gamma === 10 && r === 0.4} onClick={() => { setGamma(10); setR(0.4); }}>Wróć do przykładu</button></div>
       </div>}>
       {(c) => (
         <g>

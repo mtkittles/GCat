@@ -1,0 +1,55 @@
+# Raport wdrożeniowy 01–09: plan paczek i dziennik odbioru
+
+Źródło: „GCat · Raport wdrożeniowy 01–09”, wydanie 2 z 18.12.2026 (64 karty i 2 wcześniejsze audyty). Raport badał wersję `37c8d6e`.
+Ten plik mówi, co z raportu jest zrobione, czym to sprawdzono i co zostało. Karta jest zamknięta dopiero z wynikiem i dowodem. Wszystkie zmieniane artykuły zachowują `stan: szkic`.
+
+## Kolejność
+
+Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i D można robić po A w dowolnej kolejności.
+
+| Paczka | Zakres | Karty | Próby | Stan |
+|---|---|---|---|---|
+| **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | PR `feat/raport-a-ryzyko` |
+| **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | do zrobienia |
+| **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | do zrobienia |
+| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | do zrobienia |
+| **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
+| **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
+| **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
+| **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
+| **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
+| **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po A |
+| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po C, D |
+| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po B, C |
+| **E7** Otwory i gwinty | wiertła, nawiertak, gwintownik, frez do gwintów, rozwiertak, wytaczadło | 04.08–04.14 | T04, T10 | po B2 |
+| **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po B1 |
+| **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
+| **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
+| **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
+
+## Paczka A: odbiór
+
+| Karta | Co było | Co jest | Dowód | Co zostaje |
+|---|---|---|---|---|
+| 04.18 G32 / T01 | pięć powrotów `G00 X… Z…` skosem, wejście w obrys ⌀20 od Z−0,014 do Z−4,237 | wycofanie X, powrót Z, dosunięcie X w osobnych blokach | `tests/ruch-szybki-tokarka.test.ts` (najpierw odtworzył błąd), rysunek `tech-gwint-powrot` | wybieg, szczęki i baza opisane jako nieustalone |
+| 04.18 G76 | przejścia kończyły się od Z−24,77 do Z−24,46 | wszystkie kończą na Z−25 | ten sam test; FANUC B‑64604EN‑1, 4.2.7 | liczba przejść na maszynie zależy od sterowania |
+| 05.03 | porady o posuwie przed bezpieczeństwem | komunikat przed teorią i tabelą, odsyłacz z animacji i porad | `#bezpieczenstwo` na stronie | geometria wiper ‑WL bez potwierdzenia, nie wpisana |
+| 07.L01, 07.01 | rachunek ze „zebranym wiórem”, jedno Λ dla grubości i długości | gotowe dane, Λh i ΛA osobno, kontrprzykład 2,75 | rachunki w artykule | podział na dwie lekcje w E1 |
+| 08.02 / T15 | „240 N wystarcza do lekkiego wykańczania”, 12 stopni swobody | obliczona granica z ostrzeżeniem, pole efektywne jako suwak, 6 stopni i licznik 6 → 3 → 1 → 0 | `tests/bazowanie3d.test.ts` | interaktywny zadzior w E4 |
+| 08.03 / T15 | 4673 lbf, zalecenie 81 N·m | 4650 lbf i punkt 50 lbf·ft z instrukcji Kurt, bez doboru momentu | instrukcja 3400V, s. 4 | przesuwany czujnik w E4 |
+| 08.04 / T15 | „siła maleje z obrotami”, próg L/D, „sprawdzony ręką” | dwa sposoby zacisku na wykresie, siła nie schodzi poniżej zera, nakiełek w wałku | `tests/uchwyt.test.ts` (42 131 N, 69 947 N, 60%) | porównanie z podtrzymką w E4 |
+| 09.02 / T19 | 100–1000 bar w tabeli i animacji, „ok. 30% gorsza”, reguła 450 HB | dobór według dokumentacji, narost i strefa cieplna osobno, kv ze skalą i jednostką | wyszukanie w repo: zakresu nie ma w treści | kc1 w rozwinięciu w E5 |
+
+Kontrola całości: `tsc`, `lint`, `vitest`, `build`, audyty (nauka, programy, technologia, język), `test:calc`, axe na 9 stronach (390 i 1366 px, oba motywy), brak przewijania w bok od 320 px.
+
+### Znalezione poza raportem
+
+- **Kierunek dosuwu G76.** Start przesuwał się od uchwytu, więc cięła krawędź tylna. Teraz przesuwa się w kierunku skrawania (Haas: pracuje krawędź prowadząca). To samo poprawiono w programie G32 i na rysunku dosuwu.
+- **Program `walek-rowki-gwint`.** Po trzecim rowku ruch szybki wchodził 4 mm w promień R4. Podprogram odjeżdża teraz przed czwartym `W-8.`.
+- **G28 w symulatorze.** Po G28 tor rysuje się z poprzedniego miejsca, a nie z punktu referencyjnego. Zadanie do paczki B2.
+
+### Do sprawdzenia przez Łukasza
+
+- dosuw gwintu: krawędź prowadząca od strony uchwytu, start przesuwany ku uchwytowi,
+- tabela Kurt 3400V: moment na rękojeści a moment na śrubie stołu,
+- granica 48 HRC (Sandvik Coromant) i 45 HRC (ISCAR) w opisie twardości.

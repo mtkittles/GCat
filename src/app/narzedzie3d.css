@@ -39,6 +39,8 @@
 .b3d-chip.is-zab { opacity: .7; } .b3d-chip.is-zab b { text-decoration: line-through; color: var(--muted); }
 .b3d-chip.is-prz { border-color: var(--red); } .b3d-chip.is-prz span { color: var(--red-ink); }
 .b3d-chip.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.b3d-licznik { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
+.b3d-licznik b { font-family: var(--font-mono); color: var(--ink); }
 .b3d-opis { margin: 0; min-height: 3.6em; font-size: var(--fs-aux); line-height: 1.45; color: var(--ink); }
 @container (min-width: 520px) { .b3d-dof { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .b3d-chip { grid-auto-flow: column; justify-content: center; align-items: baseline; gap: .35rem; }

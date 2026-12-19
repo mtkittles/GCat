@@ -85,6 +85,7 @@ export default function Bazowanie3D({ children }: { children?: ReactNode }) {
         </div>
       )}
 
+      <p className="b3d-licznik">Pozostałe stopnie swobody przy zachowaniu kontaktu: <b>{DOF.length - z.size}</b></p>
       <ul className="b3d-dof" aria-label="Stopnie swobody">
         {DOF.map((d) => {
           const st = prz.has(d) ? "prz" : z.has(d) ? "zab" : "wol";

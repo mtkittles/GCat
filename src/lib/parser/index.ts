@@ -883,12 +883,15 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       depths.push(Math.max(0, k - thr.d));
       for (let j = 0; j < thr.m; j++) depths.push(k);
       let cur = { ...start };
+      // Dosuw wzdłuż boku: z głębokością start przesuwa się w kierunku skrawania, więc tnie krawędź prowadząca
+      // (Haas, G76). Koniec się nie przesuwa — X, Z w drugim bloku to punkt końcowy skrawania D (FANUC B-64604EN-1, 4.2.7).
+      const dirZ = zEnd <= start.z ? -1 : 1;
       for (const dn of depths) {
-        const sh = dn * tanA, r = inner ? crest + dn : crest - dn;
-        out.push({ kind: "rapid", from: cur, to: V(r, start.z + sh), line: i });
-        out.push({ kind: "linear", from: V(r, start.z + sh), to: V(r, zEnd + sh), line: i });
-        out.push({ kind: "rapid", from: V(r, zEnd + sh), to: V(start.x, zEnd + sh), line: i });
-        out.push({ kind: "rapid", from: V(start.x, zEnd + sh), to: V(start.x, start.z), line: i });
+        const zs = start.z + dirZ * dn * tanA, r = inner ? crest + dn : crest - dn;
+        out.push({ kind: "rapid", from: cur, to: V(r, zs), line: i });
+        out.push({ kind: "linear", from: V(r, zs), to: V(r, zEnd), line: i });
+        out.push({ kind: "rapid", from: V(r, zEnd), to: V(start.x, zEnd), line: i });
+        out.push({ kind: "rapid", from: V(start.x, zEnd), to: V(start.x, start.z), line: i });
         cur = V(start.x, start.z);
       }
       allSegments.push(...out);
