@@ -1980,7 +1980,13 @@ export const sources: Record<string, Source> = {
     id: "sandvik-silent-tools-poradnik", short: "Sandvik Coromant — poradnik Silent Tools, toczenie", author: "Sandvik Coromant",
     title: "Application guide: Silent Tools for turning — największy zalecany wysięg według rodzaju trzonka (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/turning-appl-guide", accessed: "12/2026",
-    internal: "Strona renderowana skryptem; tabela potwierdzona wynikiem wyszukiwarki (12/2026): stal 4/3/3 × BD, węglik 6/5/5, stalowe tłumione 10/5/5 (rowki i gwinty: typ 570-4C), tłumione wzmacniane węglikiem 14/7/7; do 4 × BD zwykle wystarcza stal albo węglik; do toczenia wewnętrznego pierwszy wybór 570-3C.",
+    internal: "Strona renderowana skryptem; tabela potwierdzona wynikiem wyszukiwarki (12/2026): stal 4/3/3 × BD, węglik 6/5/5, stalowe tłumione 10/5/5 (rowki i gwinty: typ 570-4C), tłumione wzmacniane węglikiem 14/7/7; wersja krótka 4–7 × BD, długa 7–10 × BD (zgodnie z katalogiem 570-3C: short 7, long 10 × dmm); mocowanie 4 × BD, a 570-3C w wersji krótkiej skrócony do minimum najwyżej 3 × BD, żeby nie ściskać tłumika; do 4 × BD zwykle wystarcza stal albo węglik; do toczenia wewnętrznego pierwszy wybór 570-3C.",
+  },
+  "haas-tokarka-zeszyt": {
+    id: "haas-tokarka-zeszyt", short: "Haas — zeszyt programowania tokarki", author: "Haas Automation",
+    title: "Lathe Programming Workbook — G96, G97 i bloki na początku i końcu pracy narzędzia",
+    url: "https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/lathe---programming-workbook.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ze względów bezpieczeństwa G97 z obrotami na początku i końcu pracy każdego narzędzia; przykłady G97 S… przed G28 do wymiany.",
   },
   "mazak-wrzeciono": {
     id: "mazak-wrzeciono", short: "Mazak — moc ciągła i chwilowa wrzeciona", author: "Mazak",
