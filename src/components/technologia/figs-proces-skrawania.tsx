@@ -8,6 +8,9 @@ import Frezowanie3D from "@/components/sily/Frezowanie3D";
 import { ChipGrid } from "./interaktywne-wior";
 import Atlas from "@/components/wiory/Atlas";
 import Quiz from "@/components/wiory/Quiz";
+import Mapa from "@/components/cieplo/Mapa";
+import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interaktywne-cieplo";
+import { AdhesionAtlas, BueCycle, BueSpeed, ZorevModel } from "./interaktywne-narost";
 
 /*
   Rysunki działu Proces skrawania, standard kompendium (T-1): wiór, zużycie, trwałość, drgania, chłodzenie.
@@ -135,8 +138,8 @@ export function BuiltUpEdge() {
   return (
     <Fig id="wnr" title="Narost na krawędzi skrawającej" h={236}
       legend={[["bad", "narost"], ["acc", "wiór"], ["cons", "powierzchnia bez narostu"], "stock"]}
-      marks={[<>Narost przyklejony do natarcia przejmuje rolę krawędzi.</>, <>Nowa krawędź leży niżej, więc detal wychodzi z innym wymiarem.</>, <>Oderwane cząstki narostu zostają na powierzchni i pogarszają chropowatość.</>]}
-      caption={<>Narost zmienia geometrię ostrza i głębokość skrawania; po oderwaniu zabiera cząstki krawędzi (Sandvik Coromant, Zaleski i Matuszak).</>}>
+      marks={[<>Narost przyklejony do natarcia przejmuje rolę krawędzi.</>, <>Nowa krawędź leży niżej, więc wymiar części może się zmienić.</>, <>Oderwane cząstki mogą zostać na powierzchni i pogorszyć chropowatość.</>]}
+      caption={<>Narost zmienia geometrię ostrza i głębokość skrawania. Oderwanie może uszkodzić krawędź (Sandvik Coromant, Zaleski i Matuszak).</>}>
       {(c) => (
         <g>
           <path d={dp([[8, ch.S[1]], ch.S, bue.edge, [352, y1], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />
@@ -558,6 +561,15 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-wior-siatka": () => <ChipGrid />,
   "tech-wior-atlas": () => <Atlas />,
   "tech-wior-quiz": () => <Quiz />,
+  "tech-cieplo-mapa": () => <Mapa />,
+  "tech-cieplo-cykl": () => <TurnVsMill />,
+  "tech-cieplo-walek": () => <ShaftCooling />,
+  "tech-cieplo-materialy": () => <ThermalProps />,
+  "tech-cieplo-pomiar": () => <TempMeasure />,
+  "tech-narost-cykl": () => <BueCycle />,
+  "tech-narost-atlas": () => <AdhesionAtlas />,
+  "tech-narost-predkosc": () => <BueSpeed />,
+  "tech-tarcie-zorev": () => <ZorevModel />,
   "tech-test-mlotkowy": () => <TapTest />,
   "tech-rodzaje-cieczy": () => <FluidTypes />,
   "tech-refraktometr": () => <Refractometer />,

@@ -37,7 +37,8 @@ sources:
     where: >-
       stal austenityczna i duplex: zgrubnie na sucho przeciw pęknięciom
       termicznym; wykańczająco ciecz albo mgła / minimalne smarowanie bywa
-      potrzebne dla powierzchni
+      potrzebne dla powierzchni; aluminium: ciecz stosuje się przeciw mazaniu na
+      krawędziach
   - id: sandvik-frez-problemy
     where: >-
       narost przy frezowaniu — większa vc, wyłączyć ciecz; pęknięcia termiczne —
@@ -93,7 +94,7 @@ Ciecz obróbkowa obniża temperaturę ostrza i pomaga kontrolować wiór. Nie za
 
 ## Teoria \{#teoria}
 
-Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Ciecz odbiera część tego ciepła i zmniejsza tarcie. Według Sandvik Coromant prędkość skrawania wpływa na temperaturę silniej niż inne czynniki, więc ciecz nie zastąpi doboru prędkości.
+Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Ciecz działa na dwa sposoby. **Chłodzenie** odbiera część ciepła. **Smarowanie** zmniejsza tarcie i utrudnia przywieranie materiału. Rozkład temperatury pokazuje lekcja [Ciepło i temperatura przy skrawaniu](/technologia/proces/cieplo-i-temperatura). Według Sandvik Coromant prędkość skrawania wpływa na temperaturę silniej niż inne czynniki, więc ciecz nie zastąpi doboru prędkości.
 
 ### Rodzaje cieczy \{#rodzaje-cieczy}
 
@@ -125,14 +126,15 @@ Sandvik Coromant zauważa też, że toczenie na sucho bywa korzystne ze względu
 Frezowanie jest przerywane: ostrze na przemian nagrzewa się do około 1000 °C i stygnie. Według Sandvik Coromant ciecz pogłębia te zmiany i sprzyja pęknięciom termicznym. Frezowanie na sucho wydłuża trwałość krawędzi, a obróbkę zgrubną prowadzi się na sucho. Gdy frezuje się na mokro, ciecz podaje się obficie.
 
 <Table caption="Ciecz obróbkowa według Sandvik Coromant i ISCAR">
-  | Sytuacja                                  | Zalecenie                                                            |
-  | ----------------------------------------- | -------------------------------------------------------------------- |
-  | toczenie, kłopot z wiórem                 | chłodziwo precyzyjne nad płytką, wyższe ciśnienie                    |
-  | toczenie, krótka trwałość                 | chłodziwo pod płytką                                                 |
-  | frezowanie zgrubne                        | na sucho                                                             |
-  | frezowanie wykańczające stali nierdzewnej | ciecz albo mgła / minimalne smarowanie, gdy wymaga tego powierzchnia |
-  | pęknięcia termiczne                       | wyłączyć ciecz albo podawać ją obficie i bez przerw                  |
-  | narost przy frezowaniu                    | wyłączyć ciecz i zwiększyć prędkość skrawania                        |
+  | Sytuacja                                       | Zalecenie                                                            |
+  | ---------------------------------------------- | -------------------------------------------------------------------- |
+  | toczenie, kłopot z wiórem                      | chłodziwo precyzyjne nad płytką, wyższe ciśnienie                    |
+  | toczenie, krótka trwałość                      | chłodziwo pod płytką                                                 |
+  | frezowanie zgrubne                             | na sucho                                                             |
+  | frezowanie wykańczające stali nierdzewnej      | ciecz albo mgła / minimalne smarowanie, gdy wymaga tego powierzchnia |
+  | pęknięcia termiczne                            | wyłączyć ciecz albo podawać ją obficie i bez przerw                  |
+  | narost przy frezowaniu płytkami, bez aluminium | wyłączyć ciecz i zwiększyć prędkość skrawania                        |
+  | frezowanie aluminium                           | stosować ciecz, żeby materiał nie przywierał do krawędzi             |
 </Table>
 
 ## Minimalne smarowanie \{#mql}
@@ -176,5 +178,5 @@ Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M
 * **Przerywany strumień jest gorszy niż brak cieczy.** Sandvik Coromant i ISCAR wymieniają zmienne podawanie cieczy jako przyczynę pęknięć termicznych.
 * **Temperaturę ustala głównie prędkość skrawania.** Działa silniej niż inne parametry. Chłodzenie nie zastąpi doboru prędkości.
 * **Obróbka na sucho wymaga dobranego narzędzia.** Sandvik Coromant przy toczeniu na sucho zaleca dobrać narzędzie, geometrię i gatunek płytki z producentem.
-* **Narost przy frezowaniu.** Sandvik Coromant zaleca wtedy wyłączyć ciecz i zwiększyć prędkość skrawania, żeby podnieść temperaturę w strefie skrawania.
+* **Rada o naroście zależy od materiału.** Przy frezowaniu płytkami Sandvik Coromant zaleca zwykle wyłączyć ciecz i zwiększyć prędkość, żeby podnieść temperaturę. Aluminium jest wyjątkiem: tam ciecz stosuje się, żeby materiał nie przywierał. Przyczyny opisuje lekcja [Tarcie i narost na ostrzu](/technologia/proces/tarcie-i-narost).
 * **Sama woda w dolewce obniża stężenie.** Każda taka dolewka obniża stężenie poniżej zalecanego. Stężenie sprawdza się regularnie refraktometrem.

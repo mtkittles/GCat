@@ -51,7 +51,7 @@ export function ChipFormation() {
 }
 
 /* ================= formy zużycia ostrza: naroże płytki w aksonometrii ================= */
-function WearPanel({ px, py, label, kind }: { px: number; py: number; label: string; kind: number }) {
+export function WearPanel({ px, py, label, kind }: { px: number; py: number; label: string; kind: number }) {
   const c = corner(px + 87, py + 60, 1.55, 80, 5, 34, 11);
   const band = (u0: number, u1: number, w: (u: number) => number, side: "A" | "B" = "A") => {
     const f = side === "A" ? c.onFlA : c.onFlB;
@@ -90,11 +90,13 @@ function WearPanel({ px, py, label, kind }: { px: number; py: number; label: str
     <path d={dp([[4, 1.5], [9, 0.8], [13, 2.5], [12, 6.5], [7, 7.5], [4.5, 5]].map(([u, v]) => c.onTopA(u, v)))} className="wear-soft" />
     <path d={dp([[17, 2], [23, 1.4], [26, 4.2], [22, 7], [18, 5.5]].map(([u, v]) => c.onTopA(u, v)))} className="wear-soft" />
   </>;
+  // warstwa przywartego materiału (BUL): cienka, rozlana po natarciu, odsunięta od krawędzi
+  if (kind === 9) marks = <path d={dp([[2, 3.5], [8, 3], [15, 3.6], [22, 3], [28, 4], [29, 9], [24, 13], [17, 14.5], [9, 13.5], [3, 14], [1, 9]].map(([u, v]) => c.onTopA(u, v)))} className="bue" style={{ fillOpacity: 0.75 }} />;
   const brk = dp([...Array.from({ length: 13 }, (_, i) => c.onTopA(30 - i * 2.5, 6)), ...Array.from({ length: 13 }, (_, i) => c.onTopB(i * 2.5, 6))], false);
   return (
     <g>
       <Naroze c={c}><path d={brk} className="ins-edge" />{marks}</Naroze>
-      <T x={px + 87} y={py + 99} anchor="middle" cls="t-sm t-b">{label}</T>
+      {label && <T x={px + 87} y={py + 99} anchor="middle" cls="t-sm t-b">{label}</T>}
     </g>
   );
 }

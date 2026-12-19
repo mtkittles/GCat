@@ -1,0 +1,182 @@
+---
+title: Ciepło i temperatura przy skrawaniu
+slug: cieplo-i-temperatura
+dzial: proces
+typ: temat
+order: 17
+miniatura: tech-cieplo-walek
+short: >-
+  Gdzie powstaje ciepło, dokąd odpływa i jak zmienia się temperatura ostrza.
+  Dlaczego wałek zmierzony na ciepło może po ostygnięciu wyjść z tolerancji.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-19
+sources:
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      ponad 99,5% pracy skrawania zamienia się w ciepło; źródła i odbiorcy
+      ciepła; temperatura na natarciu 1,5–2 razy wyższa niż na przyłożeniu
+    loc: rozdz. 4
+  - id: akbar-podzial-ciepla
+    where: >-
+      stal 4140, węglik: udział ciepła płynącego do narzędzia zmienia się z
+      prędkością i powłoką
+  - id: seco-cieplo-frezowanie
+    where: >-
+      toczenie ciągłe grzeje równomiernie, przy frezowaniu ostrze na przemian
+      nagrzewa się i stygnie; wiór odbiera większość ciepła
+  - id: sandvik-precyzyjne-chlodziwo
+    where: prędkość skrawania wpływa na temperaturę bardziej niż inne czynniki
+  - id: ornl-cieplo-toczenie
+    where: temperatura styku w toczeniu ciągłym rośnie i potem się utrzymuje
+  - id: cichosz-pomiar-temperatury
+    where: >-
+      termopary naturalne i sztuczne, pirometria i termowizja: co mierzą i skąd
+      biorą się błędy
+  - id: nist-termografia-styku
+    where: obserwacja styku wióra z narzędziem przez przezroczyste ostrze
+  - id: iso-1
+    where: temperatura odniesienia wymiarów 20 °C
+  - id: mfg-c45
+    where: "C45: gęstość, przewodność, ciepło właściwe, rozszerzalność"
+  - id: swiss-steel-14301
+    where: "1.4301: gęstość, przewodność, ciepło właściwe, rozszerzalność"
+  - id: mfg-gjl250
+    where: "EN-GJL-250: przewodność, ciepło właściwe, rozszerzalność"
+  - id: kippwerk-gjl250
+    where: "EN-GJL-250: gęstość"
+  - id: hydro-6082
+    where: "EN AW-6082 T6: gęstość, przewodność, ciepło właściwe, rozszerzalność"
+  - id: special-metals-718
+    where: "Inconel 718: gęstość, przewodność, ciepło właściwe, rozszerzalność"
+  - id: lucefin-100cr6
+    where: "100Cr6: właściwości fizyczne, karta bez stanu cieplnego"
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chlodzenie
+  - wior
+  - materialy
+  - tolerancje
+---
+Dlaczego średnica wałka po ostygnięciu może znaleźć się poniżej dolnej granicy tolerancji, choć tuż po toczeniu odczyt mieścił się w polu tolerancji? Sprawdź to na stalowym wałku, który stygnie z 45 °C do 20 °C:
+
+<Diagram id="tech-cieplo-walek" />
+
+Ustaw odczyt 100,010 mm. Na ciepło wałek jest w polu tolerancji, a w 20 °C już nie.
+
+## Teoria \{#teoria}
+
+### Praca, ciepło, moc i temperatura \{#pojecia}
+
+* **Praca:** energia zużyta na skrawanie, w dżulach.
+* **Moc:** jak szybko tę energię się zużywa, w watach. Liczy ją artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment).
+* **Ciepło:** energia, która przepływa z miejsca cieplejszego do chłodniejszego.
+* **Temperatura:** mówi, jak gorące jest dane miejsce. Ta sama ilość ciepła mocno nagrzeje mały narożnik płytki, a duży wałek prawie wcale.
+
+Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Ta liczba nie mówi, ile ciepła zabiera wiór.
+
+### Gdzie powstaje ciepło \{#zrodla}
+
+Źródła są trzy, te same co [źródła sił](/technologia/proces/sily-skrawania#zrodla):
+
+* **Strefa ścinania:** materiał odkształca się i zamienia w [wiór](/technologia/proces/powstawanie-wiora).
+* **Natarcie:** wiór trze o powierzchnię natarcia.
+* **Przyłożenie:** ostrze trze o świeżą powierzchnię. Im bardziej zużyte, tym mocniej.
+
+### Gdzie jest najgoręcej \{#mapa}
+
+Wskaż punkt odczytu, a potem zmień jedną rzecz i porównaj wynik:
+
+<Diagram id="tech-cieplo-mapa" />
+
+Najgorętsze miejsce leży na natarciu, trochę za krawędzią. Wiór spływa po ostrzu i po drodze się nagrzewa. Według Zaleskiego i Matuszaka temperatura na natarciu jest 1,5–2 razy wyższa niż na przyłożeniu. W tym miejscu powstaje też [krater](/technologia/proces/zuzycie-ostrza).
+
+## Dokąd odpływa ciepło \{#odplyw}
+
+Ciepło odbierają wiór, przedmiot, narzędzie, ciecz i otoczenie. Największą część zwykle zabiera wiór, bo szybko odjeżdża z nagrzanym materiałem.
+
+Stałych procentów nie ma. Akbar i współautorzy toczyli stal 4140 węglikiem bez powłoki. Do narzędzia płynęło około 41% ciepła ze styku przy 100 m/min i około 17% przy 395 m/min. Przy jeszcze większej prędkości udział znów rósł. Dotyczy to tylko ciepła z tarcia o natarcie, a nie całej pracy skrawania.
+
+### Co zmieniają parametry \{#parametry}
+
+Zmieniaj jedną wielkość naraz, bo inaczej nie wiadomo, co zadziałało:
+
+* **Prędkość** działa najsilniej (Sandvik Coromant). Ciepła powstaje więcej w tym samym czasie, a przedmiot ma mniej czasu, żeby je odebrać.
+* **Posuw** zwiększa grubość warstwy. Moc rośnie, ale wiór jest grubszy i odbiera więcej ciepła. Temperatura rośnie słabiej niż przy zmianie prędkości.
+* **Ciecz** chłodzi głównie wiór, przedmiot i ostrze wokół styku. W sam styk pod wiórem dociera trudno. Dobór opisuje artykuł [Chłodzenie](/technologia/proces/chlodzenie).
+
+### Co zmienia materiał \{#material}
+
+Dwie właściwości brzmią podobnie, a opisują co innego:
+
+* **Przewodność cieplna λ** mówi, ile ciepła przepływa przez materiał.
+* **Dyfuzyjność cieplna a** mówi, jak szybko rozchodzi się zmiana temperatury. Materiał, który mieści dużo ciepła, nagrzewa się wolniej.
+
+<Diagram id="tech-cieplo-materialy" />
+
+Inconel 718 i stal 1.4301 słabo przewodzą, więc ciepło zostaje przy ostrzu. Stop 6082 szybko je rozprowadza i cały przedmiot robi się ciepły. Do tego rozszerza się około dwa razy mocniej niż stal C45.
+
+<Wzor f="a = \frac{\lambda}{\rho \cdot c_p}" legend="a — dyfuzyjność cieplna [m²/s]; \lambda — przewodność cieplna [W/(m·K)]; \rho — gęstość [kg/m³]; c_p — ciepło właściwe [J/(kg·K)]" caption="Dyfuzyjność cieplna" />
+
+## Toczenie i frezowanie \{#toczenie-i-frezowanie}
+
+Przy toczeniu ciągłym ostrze nagrzewa się na początku, a potem jego temperatura prawie się nie zmienia. Ząb frezu w każdym obrocie wchodzi w materiał, nagrzewa się, wychodzi i stygnie:
+
+<Diagram id="tech-cieplo-cykl" />
+
+Przy 1200 obr/min jeden obrót trwa 0,05 s. Wybrany ząb wraca do materiału co 0,05 s, niezależnie od liczby zębów. Więcej zębów skraca tylko odstęp między wejściami różnych zębów.
+
+Takie wahania mogą prowadzić do pęknięć cieplnych. Opisuje je artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+
+## Ciepło a wymiar \{#wymiar}
+
+Wymiary na rysunku dotyczą 20 °C (ISO 1), jeśli nie podano inaczej. Wymiar w innej temperaturze liczy się tak:
+
+<Wzor f="D_T = D_{20} \cdot [1 + \alpha \cdot (T - 20)]" legend="D_T — wymiar w temperaturze T [mm]; D_{20} — wymiar w 20 °C [mm]; \alpha — współczynnik rozszerzalności [1/K]; T — temperatura przedmiotu [°C]" caption="Wymiar w temperaturze T" />
+
+**Przykład.** Wałek ma w 20 °C średnicę 100 mm. Przyjęto do rachunku α = 11,5 · 10⁻⁶ 1/K i temperaturę 45 °C.
+
+<Wzor f="\Delta D = 100 \cdot 0,0000115 \cdot (45 - 20) = 0,02875\ \text{mm} \\ D_{45} = 100 + 0,02875 = 100,02875\ \text{mm}" caption="Przyrost średnicy, czyli 28,75 µm; Średnica na ciepło" kind="obliczenie" />
+
+W drugą stronę, od odczytu na ciepło do 20 °C, dzieli się przez ten sam nawias:
+
+<Wzor f="D_{20} = \frac{100,02875}{1 + 0,0000115 \cdot 25} = 100\ \text{mm}" caption="Średnica odniesiona do 20 °C" kind="obliczenie" />
+
+Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje. Przy ±0,015 mm jest większa niż połowa pola tolerancji.
+
+<Rozwin tytul="Dla zaawansowanych: bilans cieplny">
+  Bilans ma sens dopiero po wyznaczeniu granicy układu. Niech obejmuje strefę skrawania, czyli ostrze, wiór i przedmiot w pobliżu krawędzi:
+
+  <Wzor f="P = \Phi_w + \Phi_p + \Phi_n + \Phi_o + \frac{dU}{dt}" legend="P — moc skrawania [W]; \Phi_w — ciepło z wiórem [W]; \Phi_p — ciepło do przedmiotu [W]; \Phi_n — ciepło do narzędzia [W]; \Phi_o — ciepło do cieczy i otoczenia [W]; dU/dt — szybkość gromadzenia energii wewnątrz układu [W]" caption="Bilans cieplny strefy skrawania" />
+
+  Ostatni składnik jest duży na początku skrawania, gdy ostrze się nagrzewa. W stanie ustalonym spada prawie do zera. Przy frezowaniu zmienia znak w każdym obrocie: ostrze raz gromadzi energię, raz ją oddaje.
+</Rozwin>
+
+<Rozwin tytul="Dla zaawansowanych: jak mierzy się temperaturę">
+  Wynik zależy od miejsca pomiaru. Wybierz metodę:
+
+  <Diagram id="tech-cieplo-pomiar" />
+
+  Ograniczenia opisują Cichosz i współautorzy. Emisyjność mówi, jak mocno powierzchnia promieniuje. Błyszczący wiór i utleniony wiór o tej samej temperaturze dadzą w kamerze różne odczyty.
+
+  Badacze z NIST ominęli problem zasłoniętego styku. Użyli przezroczystego ostrza i oglądali styk kamerą na wylot.
+</Rozwin>
+
+## Na co uważać \{#na-co-uważać}
+
+* **Temperatura ostrza to nie temperatura wałka.** Ostrze może mieć kilkaset stopni, gdy wałek jest tylko ciepły w dotyku.
+* **Nie poprawiaj wymiaru dwa razy.** Jeśli przyrząd albo program pomiarowy przelicza wynik na 20 °C, nie odejmuj rozszerzalności jeszcze raz.
+* **Przyrząd też się nagrzewa.** Mikrometr i wzorzec mają własną temperaturę. Prosty wzór jej nie uwzględnia.
+* **Wałek stygnie nierówno.** Wzór zakłada jedną temperaturę w całym przekroju. Cienki koniec stygnie szybciej niż gruby.
+* **Barwa wióra nie jest termometrem.** Wyjaśnia to lekcja [Rodzaje i postacie wiórów](/technologia/proces/wior#barwa).
+* **Wynik przeliczenia nie rozstrzyga o zgodności.** Przy granicy tolerancji zmierz część ponownie, gdy ma temperaturę bliską 20 °C.
