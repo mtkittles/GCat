@@ -37,7 +37,7 @@ export function ChipRatio() {
   return (
     <Fig id="wsp" title="Grubość warstwy skrawanej i grubość wióra" h={236}
       legend={[["acc", "wiór"], ["cons", "płaszczyzna ścinania"], "stock", "dim"]}
-      caption={<>Wiór wychodzi grubszy niż warstwa, którą ostrze zdjęło; kąt ścinania φ, kąt natarcia γ i kąt przyłożenia α mierzy się w przekroju prostopadłym do krawędzi.</>}>
+      caption={<>h to grubość warstwy przed ostrzem, hch grubość wióra mierzona prostopadle do jego spływu. Kąt ścinania φ, kąt natarcia γ i kąt przyłożenia α leżą w przekroju prostopadłym do krawędzi.</>}>
       {(c) => (
         <g>
           <path d={dp([[8, S[1]], S, g.tip, [352, g.tip[1]], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />

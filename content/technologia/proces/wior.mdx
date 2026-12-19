@@ -5,9 +5,9 @@ dzial: proces
 typ: temat
 order: 10
 short: >-
-  Wiór pokazuje bez pomiarów, czy parametry pasują do materiału. Artykuł
-  wyjaśnia, jak powstaje, czym jest współczynnik spęczenia, skąd bierze się
-  narost i jak czytać kształt wióra przy toczeniu i wierceniu.
+  Kształt i barwa wióra są wskazówką, że ze skrawaniem dzieje się coś innego niż
+  zwykle. Jak wiór powstaje, czym jest spęczenie i jak czytać wióry z toczenia,
+  frezowania i wiercenia.
 obrobka:
   - toczenie
   - frezowanie
@@ -66,6 +66,14 @@ sources:
       długi (owija się wokół wiertła), wachlarzowy (duży posuw), segmentowy
       (dobre odprowadzenie), zygzakowaty (zapycha rowki), igłowy (drgania albo
       materiał kruchy, może się zbijać)
+  - id: sandvik-frez-problemy
+    where: >-
+      ponowne skrawanie wiórów przy rowkach i kieszeniach, zwłaszcza głębokich;
+      pomaga skierowane chłodziwo albo sprężone powietrze
+  - id: ccohs-tokarki
+    where: >-
+      wióry usuwa się dopiero po zatrzymaniu tokarki, odkurzaczem, szczotką albo
+      zgarniaczem
 powiazane:
   kody: []
   lekcje: []
@@ -77,7 +85,13 @@ tagi:
   - grubosc-wiora
   - chlodzenie
 ---
-Wiór to warstwa materiału, którą ostrze oddziela od przedmiotu. Jego kształt i kolor widać od razu, bez pomiarów. Dlatego wiór jest pierwszą informacją o tym, czy parametry skrawania pasują do materiału i narzędzia. Ten artykuł pokazuje, jak wiór powstaje i co z niego wyczytać.
+Wiór to materiał oddzielony przez ostrze. Zobacz, czy swobodnie opuszcza strefę skrawania. Długa wstęga może owinąć się wokół wałka i zarysować gotową powierzchnię. Kształt i barwa wióra są wskazówką. Sprawdź też stan ostrza, powierzchnię i wymiar części.
+
+## Bez sięgania do maszyny \{#bezpieczenstwo}
+
+<Note kind="warn">
+  W przykładach korzystasz z gotowych danych. Nie chwytaj wióra i nie próbuj odcinać go przy obracającym się przedmiocie. Jeśli wiór oplata detal, zatrzymaj obróbkę zgodnie z instrukcją maszyny. Usuń wióry odpowiednim przyrządem, dopiero gdy ustanie ruch, a maszyna jest zabezpieczona przed ponownym rozruchem.
+</Note>
 
 ## Teoria \{#teoria}
 
@@ -85,7 +99,7 @@ Wiór to warstwa materiału, którą ostrze oddziela od przedmiotu. Jego kształ
 
 <Diagram id="tech-tworzenie-wiora" />
 
-Ostrze wciska się w materiał. Warstwa przed krawędzią odkształca się plastycznie i ścina w wąskiej strefie, a potem oddziela jako wiór. Zaleski i Łozak opisują kilka stref odkształceń. Pierwsza kończy się na umownej płaszczyźnie ścinania, pochylonej pod kątem ścinania φ. Kolejne obejmują wiór, który ociera się o powierzchnię natarcia, i warstwę wierzchnią pod powierzchnią obrobioną.
+Ostrze wciska się w materiał. Warstwa przed krawędzią odkształca się plastycznie i ścina w wąskiej strefie, a potem oddziela jako wiór. Zaleski i Łozak opisują kilka stref odkształceń. Pierwsza ma pewną grubość, a na rysunku zastępuje ją umowna płaszczyzna ścinania. Jej pochylenie względem kierunku skrawania to kąt ścinania φ. Druga strefa obejmuje wiór, który ociera się o powierzchnię natarcia, trzecia warstwę wierzchnią pod powierzchnią obrobioną.
 
 Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Źródłami ciepła są odkształcenia plastyczne oraz tarcie na powierzchni natarcia i przyłożenia. Według tych autorów większość ciepła zwykle odbiera wiór. Temperatura na powierzchni natarcia jest przy wiórach ciągłych 1,5–2 razy wyższa niż na przyłożeniu.
 
@@ -93,27 +107,36 @@ Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciep
 
 <Diagram id="tech-speczenie-wiora" />
 
-Wiór jest grubszy i krótszy niż warstwa, z której powstał. Zaleski i Łozak definiują współczynnik spęczenia wióra jako stosunek pola przekroju wióra do pola przekroju warstwy skrawanej. Można go też liczyć ze stosunku długości warstwy do długości wióra. Na stanowisku mierzy się długość wiórów albo waży je i z gęstości materiału liczy przekrój.
+Wiór jest zwykle grubszy i krótszy niż warstwa, z której powstał. Na rysunku widać dwie różne grubości:
 
-<Wzor f="\Lambda_h = \frac{h_{ch}}{h} \\ r = \frac{1}{\Lambda_h}" legend="\Lambda_h — współczynnik spęczenia wióra; h — grubość warstwy skrawanej [mm]; h_{ch} — grubość wióra [mm]; r — współczynnik grubości wióra, zawsze mniejszy od 1" caption="Współczynnik spęczenia; Współczynnik grubości wióra" />
+* **h:** grubość warstwy skrawanej, przed ostrzem.
+* **hch:** grubość wióra, mierzona prostopadle do kierunku jego spływu.
 
-Zaleski i Matuszak podają przykładowe wartości: dla żeliwa ok. 1,1–1,3, dla aluminium nawet 10–11. Współczynnik zależy od materiału, grubości warstwy, geometrii ostrza i prędkości skrawania. Duży współczynnik oznacza silne odkształcenie wióra, a więc większe siły i więcej ciepła.
+Porównaj tę samą porcję materiału przed skrawaniem i po nim. Objętość się nie zmienia, więc pole przekroju razy długość daje tyle samo: A₀ · L₀ = A₁ · L₁. Zaleski i Łozak definiują współczynnik spęczenia właśnie z przekrojów albo z długości. Osobno liczy się spęczenie z samej grubości:
 
-Z współczynnika i kąta natarcia wynika kąt ścinania φ. Wzór dla skrawania ortogonalnego podają slajdy Michigan State University:
+<Wzor f="\Lambda_h = \frac{h_{ch}}{h} \\ \Lambda_A = \frac{A_1}{A_0} = \frac{L_0}{L_1} \\ \Lambda_A = \frac{b_{ch}}{b} \cdot \Lambda_h \\ r = \frac{h}{h_{ch}}" legend="\Lambda_h — spęczenie grubościowe [–]; \Lambda_A — spęczenie z przekrojów albo długości [–]; h, b — grubość i szerokość warstwy skrawanej [mm]; h_{ch}, b_{ch} — grubość i szerokość wióra [mm]; A_0, L_0 — pole przekroju [mm²] i długość [mm] warstwy; A_1, L_1 — pole przekroju [mm²] i długość [mm] wióra; r — współczynnik grubości wióra, dla wióra grubszego od warstwy mieści się między 0 a 1" caption="Spęczenie z grubości; Spęczenie z przekrojów i długości; Związek dla przekrojów prostokątnych; Współczynnik grubości wióra" />
 
-<Wzor f="\tan\varphi = \frac{r \cos\gamma}{1 - r \sin\gamma}" legend="\varphi — kąt ścinania; r — współczynnik grubości wióra; \gamma — kąt natarcia" caption="Kąt ścinania" />
+Oba współczynniki są równe tylko wtedy, gdy szerokość się nie zmienia. Zaleski i Matuszak podają przykładowe wartości z przekrojów: dla żeliwa ok. 1,1–1,3, dla aluminium nawet 10–11. Współczynnik zależy od materiału, grubości warstwy, geometrii ostrza i prędkości skrawania. Sam nie wystarcza do oceny sił ani ilości ciepła.
 
-**Przykład.** Warstwa ma h = 0,2 mm, zmierzony wiór hch = 0,5 mm, kąt natarcia 10°. Wartości przyjęte do rachunku.
+Ze współczynnika r i kąta natarcia wynika kąt ścinania φ. Wzór dla skrawania ortogonalnego podają slajdy Michigan State University:
 
-<Wzor f="\Lambda_h = 2,5,\ r = 0,4 \\ \tan\varphi = \frac{0,4 \cdot 0,985}{1 - 0,4 \cdot 0,174} \approx 0,423 \\ \varphi \approx 23^\circ" caption="Spęczenie i współczynnik grubości; Tangens kąta ścinania; Kąt ścinania" kind="obliczenie" />
+<Wzor f="\tan\varphi = \frac{r \cos\gamma}{1 - r \sin\gamma}" legend="\varphi — kąt ścinania [°]; r — współczynnik grubości wióra [–]; \gamma — kąt natarcia [°]" caption="Kąt ścinania" />
 
-Wynik mieści się w zakresie 10–35°, który MSU podaje jako typowy. Większy kąt ścinania oznacza mniejsze odkształcenie wióra.
+**Przykład z grubości.** Gotowe dane do rachunku: h = 0,2 mm, hch = 0,5 mm, kąt natarcia 10°.
 
-**Przykład: spęczenie z długości.** Zaleski i Łozak podają drugą metodę: porównanie długości. Przy toczeniu wałka Ø50 mm jeden obrót to droga ostrza ok. 157 mm. Zebrany wiór z jednego obrotu ma 63 mm długości. Wartości przyjęte do rachunku.
+<Wzor f="\Lambda_h = \frac{0,5}{0,2} = 2,5 \\ r = \frac{0,2}{0,5} = 0,4 \\ \tan\varphi = \frac{0,4 \cdot 0,985}{1 - 0,4 \cdot 0,174} \approx 0,423 \\ \varphi \approx 23^\circ" caption="Spęczenie grubościowe; Współczynnik grubości wióra; Tangens kąta ścinania; Kąt ścinania" kind="obliczenie" />
 
-<Wzor f="\Lambda_h = \frac{157}{63} \approx 2,5" caption="Spęczenie z długości warstwy i wióra" kind="obliczenie" />
+Wynik mieści się w zakresie 10–35°, który MSU podaje jako typowy. Przy tym samym kącie natarcia większy kąt ścinania oznacza w tym przykładzie mniejsze odkształcenie wióra.
 
-Oba sposoby dają tę samą wartość, bo objętość materiału w wiórze się nie zmienia. Wiór krótszy o tyle samo razy jest grubszy.
+**Przykład z długości.** Gotowe dane do rachunku, bez pobierania wióra z maszyny. Wałek ma Ø50 mm. Przy pominięciu posuwu jeden obrót to droga ostrza ok. 157 mm. Wiór z tego obrotu ma 63 mm.
+
+<Wzor f="L_0 = \pi \cdot 50 \approx 157\ \text{mm} \\ \Lambda_A = \frac{157}{63} \approx 2,5" caption="Długość warstwy; Spęczenie z długości" kind="obliczenie" />
+
+Oba wyniki są równe tylko dlatego, że w przykładzie przyjęto stałą szerokość. Gdy wiór jest o 10% szerszy od warstwy, to samo Λh = 2,5 daje inny wynik:
+
+<Wzor f="\Lambda_A = 1,10 \cdot 2,5 = 2,75 \\ \frac{L_1}{L_0} = \frac{1}{2,75} \approx 0,364" caption="Spęczenie przy szerokości większej o 10%; Długość wióra względem długości warstwy" kind="obliczenie" />
+
+Dwa razy grubszy wiór jest więc dwa razy krótszy tylko przy niezmienionej szerokości.
 
 Suwakami można sprawdzić, jak kąt natarcia i współczynnik grubości wióra zmieniają kąt ścinania i kształt wióra:
 
@@ -145,27 +168,38 @@ Katalog Sumitomo Electric dzieli wióry według sposobu powstawania na cztery ro
 
 <Diagram id="tech-narost" />
 
-Narost to materiał przyklejony do krawędzi. Sandvik Coromant opisuje go jako zgrzewanie wióra z płytką, częste przy materiałach lepkich: stali niskowęglowej, nierdzewnej i aluminium. Mała prędkość skrawania mu sprzyja. Zaleski i Matuszak dodają, że narost odrywa się z częstotliwością od kilku do kilkudziesięciu herców i pogarsza chropowatość. Narost zmienia geometrię krawędzi, więc zmienia też wymiar detalu.
+Narost to materiał przyklejony do krawędzi. Sandvik Coromant opisuje go jako zgrzewanie wióra z płytką, częste przy materiałach lepkich: stali niskowęglowej, nierdzewnej i aluminium. Mała prędkość skrawania mu sprzyja. Zaleski i Matuszak dodają, że narost odrywa się z częstotliwością od kilku do kilkudziesięciu herców. Może zwiększyć chropowatość i zmienić wymiar części, bo zmienia geometrię krawędzi. Narost to materiał przywarty do ostrza. Ubytek samego ostrza opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
 
 ## Kształt wióra przy toczeniu \{#kształt-wióra-przy-toczeniu}
 
-Przy toczeniu stali Mitsubishi Materials i Sumitomo Electric opisują kształt wióra literami od A do E. Dobre są typy C i D: krótkie zwoje, które same odpadają od strefy skrawania. Typ A to wiór splątany, który owija się wokół narzędzia i detalu. Typ E to drobne kawałki, rozprysk, drgania i wykruszenia. Sandvik Coromant wymienia trzy sposoby łamania wióra: samoczynnie, o narzędzie i o przedmiot. Opis obszaru pracy łamacza jest w artykule [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
+Przy toczeniu stali Mitsubishi Materials i Sumitomo Electric opisują kształt wióra literami od A do E:
+
+* **A:** nieregularna, splątana wstęga, która owija się wokół narzędzia i detalu.
+* **B:** długi, regularny wiór, który także może utrudniać odprowadzanie.
+* **C i D:** krótkie zwoje, w tym przykładzie korzystne.
+* **E:** drobne kawałki. Zwróć uwagę na rozprysk i ślady drgań.
+
+Liter nie przenosi się na żeliwo ani na frezowanie. Przy typie A najpierw sprawdź parę posuw–głębokość na wykresie łamacza, a dopiero potem zmieniaj prędkość. Pomaga w tym artykuł [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora). Sandvik Coromant wymienia trzy sposoby łamania wióra: samoczynnie, o narzędzie i o przedmiot.
+
+## Wióry przy frezowaniu \{#frezowanie}
+
+Ząb frezu wchodzi w materiał i z niego wychodzi. Krótki wiór jest tu naturalny. Gdy wióry zalegają w kieszeni, następny ząb może przeciąć je ponownie. Według Sandvik Coromant grozi to pęknięciem krawędzi. Sprawdź odprowadzanie wiórów i ślady na dnie. Grubość warstwy przed oddzieleniem liczy się w artykule [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 ## Wióry przy wierceniu \{#wióry-przy-wierceniu}
 
-Wiór w wiertle musi wyjść rowkiem z otworu. Mitsubishi Materials opisuje sześć kształtów:
+Rowek wiórowy odprowadza wiór z otworu. Mitsubishi Materials opisuje sześć kształtów:
 
 * **Stożkowy spiralny:** powstaje przy materiale ciągliwym i małym posuwie. Dobrze, gdy łamie się po kilku zwojach.
 * **Długi:** wychodzi bez zwijania i łatwo owija się wokół wiertła.
 * **Wachlarzowy:** łamany przez rowek i ściankę otworu przy dużym posuwie.
-* **Segmentowy:** wiór spiralny złamany o ściankę otworu. Odprowadza się dobrze.
+* **Segmentowy:** odcinek spirali złamanej o ściankę otworu. Odprowadza się dobrze. To inne zjawisko niż schodkowa budowa wióra przy tytanie.
 * **Zygzakowaty:** zgięty przez kształt rowka. Łatwo zapycha rowek.
 * **Igłowy:** łamany przez drgania albo przy materiale kruchym. Może się zbijać w rowku.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Wiór owinięty wokół narzędzia** niszczy obrobioną powierzchnię i jest niebezpieczny dla operatora. Sumitomo Electric zalicza go do typu A.
+* **Wiór owinięty wokół narzędzia** niszczy obrobioną powierzchnię i jest niebezpieczny dla operatora. Najpierw [zatrzymaj maszynę](#bezpieczenstwo). Sumitomo Electric zalicza taki wiór do typu A.
 * **Wiór rozdrobniony to nie zawsze dobry znak.** Według Sumitomo Electric typ E wiąże się z [drganiami](/technologia/proces/drgania), [wykruszeniami](/technologia/proces/zuzycie-ostrza), dużą siłą skrawania i wysoką temperaturą.
-* **Zmiana prędkości zmienia wiór.** Przy większej prędkości obszar łamania wióra się zawęża (Mitsubishi Materials). Po zmianie parametrów sprawdź wiór jeszcze raz.
+* **Zmiana prędkości zmienia wiór.** W przykładach Mitsubishi Materials przy większej prędkości obszar łamania wióra zwykle się zawęża. Po zmianie parametrów oceń wiór jeszcze raz, z bezpiecznej odległości.
 * **Narost a wymiar.** Przy materiałach lepkich i małej prędkości wymiar może się zmieniać z każdym oderwaniem narostu. Pomaga większa prędkość albo ostrzejsza krawędź (Sandvik Coromant).
 * **Zapychanie rowków przy wierceniu.** Wiór zygzakowaty i igłowy może się zbić w rowku wiertła. Kształt wióra sprawdź po pierwszych otworach.

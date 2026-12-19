@@ -45,6 +45,39 @@ export const sources: Record<string, Source> = {
     note: "Zestawienie kodów, formatu programu, parametrów i alarmów, a nie opis cykli. Szczegóły: OPERATOR'S MANUAL B-64604EN i PARAMETER MANUAL B-64610EN.",
     internal: "Zakres: rozdz. 3 (tabele kodów G), 4 (format programu), 7 (parametry), 8 (alarmy). Część tokarska B-64604EN-1, frezarska B-64604EN-2. Miejsca (strony) dla lekcji i kart bez wpisanej strony do uzupełnienia.",
   },
+  "fanuc-0if-tokarka": {
+    id: "fanuc-0if-tokarka", short: "FANUC — cykle tokarskie 0i-F", author: "FANUC",
+    title: "Series 0i-MODEL F — OPERATOR'S MANUAL, For Lathe System (instrukcja programowania tokarki)",
+    edition: "01", number: "B-64604EN-1/01", control: "Fanuc 0i-TF, kody ISO, system A",
+    url: "https://www.vmclathe.com/wp-content/uploads/2024/06/Fanuc-controller-%E5%8F%91%E9%82%A3%E7%A7%91%E8%8B%B1%E6%96%87.pdf", accessed: "12/2026",
+    note: "Kopia instrukcji w serwisie dostawcy maszyn, nie na stronie FANUC.",
+    internal: "Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L.",
+  },
+  "haas-g76-tokarka": {
+    id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
+    title: "G76 Threading Cycle, Multiple Pass (Group 00) — opis kodu G tokarki",
+    url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G76.html", accessed: "12/2026",
+    internal: "Strona z menu przed treścią; zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): przy skrawaniu jednostronnym pracuje krawędź prowadząca (leading edge).",
+  },
+  "patent-mns-wior": {
+    id: "patent-mns-wior", short: "US 6 764 645 — wtrącenia MnS a łamanie wióra", author: "USPTO",
+    title: "Steel for machine structural use having good machinability and chip-breakability (opis patentowy)",
+    url: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6764645", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026): łamliwość wióra rośnie z liczbą cząstek MnS na mm² (co najmniej 5 na 0,01% S). PDF bez warstwy tekstowej, właściciela patentu nie sprawdzono.",
+  },
+  "ccohs-tokarki": {
+    id: "ccohs-tokarki", short: "CCOHS — tokarki, bezpieczeństwo", author: "Canadian Centre for Occupational Health and Safety",
+    title: "Metalworking Machines – Lathes — zasady bezpiecznej pracy",
+    url: "https://www.ccohs.ca/oshanswers/safety_haz/metalworking/lathes.pdf", accessed: "12/2026",
+    note: "Zalecenia ogólne. Pierwszeństwo ma instrukcja obrabiarki i stanowiska.",
+    internal: "Potwierdzone WebFetch (18.12.2026): wióry usuwa się odkurzaczem, szczotką albo zgarniaczem dopiero po zatrzymaniu tokarki; rąk nie kładzie się na obracającym się przedmiocie; osłony i okulary.",
+  },
+  "schunk-rota-s2": {
+    id: "schunk-rota-s2", short: "SCHUNK — uchwyt ROTA-S plus 2.0", author: "SCHUNK",
+    title: "Manual chuck ROTA-S plus 2.0 — Translation of the original manual: siła zacisku, siła odśrodkowa, VDI 3106 i DIN EN 1550",
+    url: "https://cdn.mscdirect.com/global/images/ProductDataSheet/pds_rota-splus20operatingmanual_manual%20data%20sheet.pdf", accessed: "12/2026",
+    internal: "Zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): Fsp0 — siła początkowa na postoju, działa promieniowo na przedmiot przez szczęki; siła odśrodkowa zmniejsza ją albo zwiększa zależnie od tego, czy zacisk jest z zewnątrz do środka, czy od środka na zewnątrz; Sz ≥ 1,5 i Ssp ≥ 1,5 (VDI 3106); siła odśrodkowa najwyżej 67% siły początkowej (DIN EN 1550); wynik nie może przekroczyć siły wybitej na uchwycie.",
+  },
   sinumerik: {
     id: "sinumerik", short: "SINUMERIK — Podstawy programowania", author: "Siemens",
     title: "SINUMERIK 840D sl / 828D — Programming Manual, Fundamentals",
@@ -454,8 +487,9 @@ export const sources: Record<string, Source> = {
   "kurt-3400v": {
     id: "kurt-3400v", short: "Kurt — instrukcja imadła 3400V", author: "Kurt Workholding",
     title: "3400V Series Vise — tabela siły mocowania od momentu na rękojeści, mocowanie jednostronne (instrukcja producenta)",
-    url: "https://manuals.online/kurt/control-system/3400v-series/instruction-manual/1trjg", accessed: "12/2026",
-    internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): tabela 10–60 ft-lb → 1050–7500 lb (40 ft-lb → 4673 lb, 60 ft-lb → 7500 lb); bez przedłużek, kluczy udarowych i młotka; przy mocowaniu jednostronnym konieczny przedmiot zastępczy po drugiej stronie; konstrukcja AngLock dociska szczękę w dół.",
+    edition: "9.05.2024",
+    url: "https://www.kurtworkholding.com/wp-content/uploads/2024/05/Kurt-3400V_Manual_2024-05-09.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (18.12.2026), s. 4: 10 → 1050, 20 → 2200, 30 → 3450, 40 → 4650, 50 → 6250, 60 ft-lb → 7500 lb; wcześniej podawane 4673 lb przy 40 ft-lb pochodziło z kopii na manuals.online, nie z tego wydania. Bez przedłużek, kluczy udarowych i młotka; przy mocowaniu jednostronnym konieczny przedmiot zastępczy po drugiej stronie; konstrukcja AngLock dociska szczękę w dół.",
   },
   "kurt-hdl6": {
     id: "kurt-hdl6", short: "Kurt — instrukcja imadła HDL6", author: "Kurt Workholding",
@@ -492,6 +526,12 @@ export const sources: Record<string, Source> = {
     title: "Magnetic workholding brochure — szczelina powietrzna, minimalna grubość przedmiotu (katalog producenta)",
     url: "https://www.eclipsemagnetics.com/site/assets/files/2396/magnetic_workholding_brochure.pdf", accessed: "12/2026",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): pełną siłę mocowania daje przedmiot o minimalnej grubości; szczelina powietrzna zmniejsza siłę; rodzaj materiału zmienia siłę.",
+  },
+  "schmalz-cmb-hd": {
+    id: "schmalz-cmb-hd", short: "Schmalz — klocek podciśnieniowy CMB-HD", author: "J. Schmalz GmbH",
+    title: "Vacuum Block CMB-HD — instrukcja: mocowanie do obróbki, siła docisku i tarcia, opory boczne", edition: "01, 08/23", number: "30.30.01.03560",
+    url: "https://media.schmalz.com/MAM_Library/Dokumente/Montageanleitung/30/3030/303001/30300103560/2fa006c75f76_MONT_30.30.01.03560_en-EN.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (19.12.2026): nie każdą obróbkę da się wykonać z mocowaniem podciśnieniowym (s. 13); F = p · A, F_R = μ · F_N, przykład 300 × 200 mm przy −0,8 bar: 4800 N i ok. 1008 N przy μ = 0,21 (s. 13–14); siły teoretyczne sprawdzić własną próbą; chłodziwo zmniejsza tarcie, opory przejmują siły boczne, ale ograniczają dostęp (s. 12, 15); podciśnienie trzeba stale kontrolować (s. 8, 13).",
   },
   "schmalz-sila-trzymania": {
     id: "schmalz-sila-trzymania", short: "Schmalz — teoretyczna siła trzymania", author: "Schmalz",

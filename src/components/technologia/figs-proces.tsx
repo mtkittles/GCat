@@ -23,7 +23,7 @@ export function ChipFormation() {
   return (
     <Fig id="twr" title="Tworzenie wióra" h={232}
       legend={[["acc", "wiór"], ["bad", "strefy odkształceń"], "stock"]}
-      marks={[<>Strefa ścinania: materiał odkształca się plastycznie i oddziela jako wiór.</>, <>Strefa tarcia wióra o powierzchnię natarcia.</>, <>Strefa styku powierzchni przyłożenia z powierzchnią obrobioną.</>, <>Rowek łamacza wióra na powierzchni natarcia.</>, <>Płytka na podkładce, ustalona trzpieniem w gnieździe oprawki.</>]}
+      marks={[<><b>Strefa pierwotna:</b> materiał ścina się i oddziela jako wiór. Linia zastępuje obszar o pewnej grubości.</>, <><b>Strefa wtórna:</b> wiór ociera się o powierzchnię natarcia.</>, <><b>Strefa trzecia:</b> powierzchnia przyłożenia styka się z powierzchnią obrobioną.</>, <>Rowek łamacza wióra na powierzchni natarcia.</>, <>Płytka na podkładce, ustalona trzpieniem w gnieździe oprawki.</>]}
       caption={<>Przekrój prostopadły do krawędzi skrawającej: płytka negatywowa pochylona w oprawce, wiór spływa po natarciu i zwija się; strefy według Zaleskiego i Łozaka, proporcje poglądowe.</>}>
       {(c) => (
         <g>
