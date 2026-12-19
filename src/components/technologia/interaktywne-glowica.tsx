@@ -52,14 +52,14 @@ export function FaceMillPosition() {
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
-          <span>wejście <b>{Math.round(w.hWej * 100)}</b>%</span><span>wyjście <b>{Math.round(w.hWyj * 100)}</b>%</span>
+          <span>wiór na wejściu <b>{Math.round(w.hWej * 100)}</b>%</span><span>na wyjściu <b>{Math.round(w.hWyj * 100)}</b>%</span>
         </div>
         <p className="t83-dna">{opis} Głowica obejmuje Y od {String(y - DC / 2).replace("-", "−")} do {y + DC / 2} mm.</p>
       </div>}>
       {(c) => (
         <g ref={ref}>
           <rect x={xL} y={Y(B)} width={xR - xL} height={B * k} fill={c.hatch} className="p-con" />
-          <rect x={xL} y={Y(gora)} width={r1(cx - xL)} height={r1((gora - dol) * k)} className="panel-bg" />
+          <rect x={xL} y={Y(gora)} width={r1(cx - xL)} height={r1((gora - dol) * k)} className="matryca" />
           {gora < B && <rect x={xL} y={Y(B)} width={r1(cx - xL)} height={r1((B - gora) * k)} className="p-fill-bad" />}
           {dol > 0 && <rect x={xL} y={Y(dol)} width={r1(cx - xL)} height={r1(dol * k)} className="p-fill-bad" />}
           <line x1={xL - 12} y1={Y(B / 2)} x2={xR + 12} y2={Y(B / 2)} className="p-cons" />
@@ -118,8 +118,8 @@ export function DrillExit() {
           <rect x={30} y={Y(-t)} width={34} height={stol * k} className="holder" />
           <rect x={202} y={Y(-t)} width={34} height={stol * k} className="holder" />
           <rect x={20} y={Y(-t - stol)} width={226} height={14} className="holder" />
-          <T x={252} y={Y(-t - stol) + 12} cls="t-sm t-mut">stół</T>
-          <g transform={`rotate(90 ${xH} ${r1(tip)})`}><Wiertlo id="t84w" x0={xH - 150} xTip={xH} y={r1(tip)} d={d} lc={132} phi={phi} /></g>
+          <T x={xH} y={Y(-t - stol) + 30} anchor="middle" cls="t-sm t-mut">stół</T>
+          <g transform={`rotate(90 ${xH} ${r1(tip)})`}><Wiertlo id="t84w" x0={xH - 260} xTip={xH} y={r1(tip)} d={d} lc={245} phi={phi} /></g>
           <line x1={240} y1={Y(0)} x2={262} y2={Y(0)} className="p-ext" /><T x={266} y={Y(0) + 4} cls="t-sm t-mono">Z0</T>
           <line x1={240} y1={Y(-t)} x2={262} y2={Y(-t)} className="p-ext" /><T x={266} y={Y(-t) + 2} cls="t-sm t-mono">Z−30</T>
           <line x1={xH} y1={r1(tip)} x2={262} y2={r1(tip)} className={kolizja ? "p-bad" : "p-cons"} /><T x={266} y={r1(Math.max(tip + 4, Y(-t) + 16))} cls="t-sm t-mono t-b">Z{z2(z)}</T>
