@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { REF_UMOWNY, parseProgram, type Segment } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 import { dnaWejsc, drogaZ, ruchyCyklu, type CyklZ } from "@/lib/cykl-g83";
-import { opisRef } from "@/components/simulator/odczyt";
+import { opisRef, opisWrz } from "@/components/simulator/odczyt";
 
 /*
   Raport 01–09, paczka B2 (próba T04, karty 04.08, 04.11, 04.14, 06.07).
@@ -59,6 +59,84 @@ describe("powrót z dna", () => {
       const bez = parseProgram(`${GLOWA}G99 ${g} Z-20. R5. F600\nG80`).seconds;
       expect(parseProgram(`${GLOWA}G99 ${g} Z-20. R5. P500 F600\nG80`).seconds - bez).toBeCloseTo(0.5, 6);
     }
+  });
+});
+
+describe("G76 na frezarce (EMCO WinNC Fanuc 21MB, s. D23; FANUC B-64304EN-2/01, 5.1.3, s. 43–44)", () => {
+  type W = [string, number, number, number, string?];
+  const tor = (src: string, o = {}): W[] => parseProgram(GLOWA + src, o).segments.filter((s) => s.line >= 5)
+    .map((s) => [s.kind, ...[s.to.x, s.to.y, s.to.z].map((v) => +v.toFixed(4)), ...(s.kind !== "dwell" && s.wrz ? [s.wrz] : [])] as W);
+  const ostrz = (src: string) => validate(parseProgram(`${GLOWA}${src}\nG80\nM05\nM30`)).map((v) => v.msg).filter((m) => /Q/.test(m));
+
+  it("G98: odsunięcie o Q, wyjazd obok osi na poziom początkowy, powrót na oś i start wrzeciona", () => {
+    expect(tor("G98 G76 Z-25. R2. Q0.2 F127")).toEqual([["rapid", 30, 20, 2], ["linear", 30, 20, -25], ["rapid", 29.8, 20, -25, "stop"], ["rapid", 29.8, 20, 10, "stop"], ["rapid", 30, 20, 10, "start"]]);
+  });
+  it("G99: powrót na oś dopiero na R", () => {
+    expect(tor("G99 G76 Z-25. R2. Q0.2 F127").slice(-2)).toEqual([["rapid", 29.8, 20, 2, "stop"], ["rapid", 30, 20, 2, "start"]]);
+  });
+  it("kolejne otwory: przejazd z osi na oś, Q zostaje, dopóki nie ma nowego", () => {
+    const t = tor("G99 G76 X30. Y20. Z-25. R2. Q0.2 F127\nX50.\nX70. Q0.5\nX90.\nG80");
+    expect(t.filter((s) => s[0] === "rapid" && s[3] === -25).map((s) => s[1])).toEqual([29.8, 49.8, 69.5, 89.5]);
+    expect(t.filter((s) => s[4] === "start").map((s) => [s[1], s[3]])).toEqual([[30, 2], [50, 2], [70, 2], [90, 2]]);
+    expect(t.filter((s) => s[0] === "linear").map((s) => s[1])).toEqual([30, 50, 70, 90]);
+  });
+  it("tor inny niż w G86: to samo skrawanie, wyjazd G86 idzie po osi", () => {
+    const g76 = tor("G98 G76 Z-25. R2. Q0.2 F127"), g86 = tor("G98 G86 Z-25. R2. F127");
+    expect(g86).toEqual([["rapid", 30, 20, 2], ["linear", 30, 20, -25], ["rapid", 30, 20, 10, "start"]]);
+    expect(g76).not.toEqual(g86); expect(g76.slice(0, 2)).toEqual(g86.slice(0, 2));
+  });
+  it("kierunek odsunięcia: domyślnie X−, do zmiany opcją; opis nazywa to założeniem", () => {
+    for (const [k, x, y] of [["X+", 30.2, 20], ["X-", 29.8, 20], ["Y+", 30, 20.2], ["Y-", 30, 19.8]] as const) expect(tor("G98 G76 Z-25. R2. Q0.2 F127", { kierunekQ: k })[2].slice(1, 3), k).toEqual([x, y]);
+    expect(parseProgram(`${GLOWA}G98 G76 Z-25. R2. Q0.2 F127`).lines[5].description).toMatch(/Q0\.2 w −X \(założenie symulatora/);
+  });
+  it("znak Q bez znaczenia, cale przeliczone, P daje postój przed odsunięciem", () => {
+    expect(tor("G98 G76 Z-25. R2. Q-0.2 F127")).toEqual(tor("G98 G76 Z-25. R2. Q0.2 F127"));
+    const cale = parseProgram("G20 G90 G17\nG00 X1. Y1. Z1.\nG99 G76 Z-1. R.1 Q.01 F5.").segments;
+    expect(cale.at(-3)!.to.x).toBeCloseTo(25.4 - 0.254, 6);
+    expect(tor("G99 G76 Z-25. R2. Q0.2 P500 F127").map((s) => s[0])).toEqual(["rapid", "linear", "dwell", "rapid", "rapid", "rapid"]);
+  });
+  it("odczyt: wrzeciono stoi od dna do powrotu na oś, także w G86", () => {
+    const p = parseProgram(`${GLOWA}G98 G76 Z-25. R2. Q0.2 F127`), [cut, bok, gora, os] = p.segments.slice(-4);
+    expect([opisWrz(cut, true), opisWrz(bok, false), opisWrz(gora, true), opisWrz(os, false), opisWrz(os, true)]).toEqual([null, "wrzeciono stoi", "wrzeciono stoi", "wrzeciono stoi", null]);
+  });
+  it.each(["G73", "G83"])("Q wspólne z %s w obie strony, z ostrzeżeniem", (g) => {
+    const zWiercenia = `G99 ${g} X30. Y20. Z-10. R2. Q5. F100\nG76 X50. Z-25. F127`;
+    expect(tor(zWiercenia).find((s) => s[4] === "stop")).toEqual(["rapid", 45, 20, -25, "stop"]);
+    expect(ostrz(zWiercenia)).toEqual([expect.stringMatching(new RegExp(`G76 bez Q przejmuje Q5 z ${g}`))]);
+    const doWiercenia = `G99 G76 X30. Y20. Z-5. R2. Q0.5 F127\n${g} X50. Z-1. F100`;
+    expect(tor(doWiercenia).filter((s) => s[0] === "linear" && s[1] === 50)).toHaveLength(6);
+    expect(ostrz(doWiercenia)).toEqual([expect.stringMatching(new RegExp(`${g} bez Q przejmuje Q0\\.5 z G76`))]);
+    expect(ostrz(zWiercenia.replace("Z-25.", "Z-25. Q0.2"))).toEqual([]);
+  });
+  it("G80 kasuje Q: G76 bez Q nie odsuwa ostrza i dostaje ostrzeżenie", () => {
+    const src = "G99 G83 X30. Y20. Z-10. R2. Q5. F100\nG80\nG99 G76 X50. Z-25. R2. F127";
+    expect(tor(src).at(-1)).toEqual(["rapid", 50, 20, 2, "start"]);
+    expect(ostrz(src)).toEqual([expect.stringMatching(/G76 bez Q: ostrze nie odsunie się/)]);
+  });
+  it("Q w bloku bez wiercenia nie jest zapamiętane", () => {
+    expect(tor("G99 G76 Z-25. R2. Q0.2 F127\nQ3.\nX50.").filter((s) => s[4] === "stop").at(-1)).toEqual(["rapid", 49.8, 20, 2, "stop"]);
+  });
+});
+
+describe("dane modalne cyklu (FANUC B-64304EN-2/01, 5.1)", () => {
+  const dna = (src: string) => cyklAll(src).filter((s) => s.kind === "linear").map((s) => [s.to.x, s.to.z]);
+  const cyklAll = (src: string) => parseProgram(GLOWA + src).segments.filter((s) => s.line >= 5);
+  it("zmiana Z i R w kolejnym bloku działa, samo Z wierci w tym samym miejscu", () => {
+    expect(dna("G99 G81 X10. Z-5. R2. F100\nX30. Z-8.\nZ-9.\nX50. R4.")).toEqual([[10, -5], [30, -8], [30, -9], [50, -9]]);
+    expect(cyklAll("G99 G81 X10. Z-5. R2. F100\nX50. R4.").at(-1)!.to.z).toBe(4);
+  });
+  it("poziom początkowy zostaje przy zmianie cyklu po G99", () => {
+    expect(cyklAll("G99 G81 X10. Z-5. R2. F100\nG98 G85 X30. Z-8.").at(-1)!.to.z).toBe(10);
+  });
+  it("G00–G03 odwołuje cykl, w jednym bloku z cyklem daje błąd", () => {
+    expect(dna("G99 G81 X10. Z-5. R2. F100\nG00 X30.\nX50.")).toEqual([[10, -5]]);
+    expect(parseProgram(`${GLOWA}G00 G81 X10. Z-5. R2. F100`).lines[5].errors[0]).toMatch(/odwołuje cykl/);
+  });
+  it("G91: R od poziomu początkowego, Z od płaszczyzny R (jak na karcie G81–G83)", () => {
+    expect(osZ(cykl("G91 G99 G81 Z-17. R-8. F100"))).toEqual([["rap", 10, 2], ["cut", 2, -15], ["rap", -15, 2]]);
+  });
+  it("G28 w trybie cyklu to odjazd, a nie wiercenie", () => {
+    expect(dna("G99 G81 X10. Z-5. R2. F100\nG91 G28 X0. Y0.")).toEqual([[10, -5]]);
   });
 });
 

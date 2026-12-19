@@ -5,10 +5,11 @@ export type Vec3 = { x: number; y: number; z: number };
 export type Plane = 17 | 18 | 19;
 
 export interface CannedCycle {
-  code: number;        // 73, 81, 82, 83, 84, 85, 86, 89
+  code: number;        // 73, 76, 81, 82, 83, 84, 85, 86, 89
   z: number;           // dno otworu
   r: number;           // płaszczyzna R
-  q: number | null;    // głębokość zagłębienia (G73/G83)
+  q: number | null;    // krok (G73/G83) albo odsunięcie ostrza (G76) — jedna wartość modalna
+  qZ?: number | null;  // cykl, w którym podano to Q
   p: number | null;    // postój [ms]
   f: number | null;    // posuw
   retract: 98 | 99;    // powrót do punktu początkowego / do R
@@ -96,6 +97,8 @@ export interface RotaryA { from: number; to: number }
 export interface MultiAxis {
   /** Stan sterowania po bloku, który dał ten odcinek (podprogram wywołany dwa razy ma dwa stany). */
   st?: MachineState;
+  /** Wrzeciono stoi w czasie ruchu (G76, G86): „stop” — dalej też, „start” — rusza po jego zakończeniu. */
+  wrz?: "stop" | "start";
   /** Kąty A/B/C [°] na początku i końcu odcinka — gdy program używa osi obrotowych. */
   r?: { from: Rot3; to: Rot3 };
   /** Wierzchołek narzędzia idzie prosto w układzie detalu (TCP / płaszczyzna pochylona); bez — prosto idą osie maszyny. */

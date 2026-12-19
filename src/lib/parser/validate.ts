@@ -81,6 +81,13 @@ export function validate(program: Program, dialect: "fanuc" | "sinumerik" = "fan
     if (ms.includes(30) || ms.includes(2)) sawM30 = true;
     if (gs.some((g) => g <= 3) || l.segments.some((sg) => sg.kind !== "dwell")) sawMotion = true;
 
+    // Q jest wspólne: krok G73/G83 i odsunięcie G76 (FANUC B-64304EN-2/01, s. 44)
+    const cy = l.state.cycle;
+    if (cy && gs.includes(cy.code) && [73, 76, 83].includes(cy.code)) {
+      if (cy.code === 76 && !cy.q) out.push({ line: l.index, level: "warn", msg: "G76 bez Q: ostrze nie odsunie się od ścianki przed wyjazdem." });
+      else if (cy.q && cy.qZ && (cy.qZ === 76) !== (cy.code === 76)) out.push({ line: l.index, level: "warn", msg: `G${cy.code} bez Q przejmuje Q${+cy.q.toFixed(4)} z G${cy.qZ}: ${cy.code === 76 ? "to był krok, teraz będzie odsunięciem ostrza" : "to było odsunięcie ostrza, teraz będzie krokiem"}. Podaj Q w tym bloku.` });
+    }
+
     let plungeFlagged = false;
     for (const sg of l.segments) {
       if (!plungeFlagged && sg.kind === "rapid" && l.state.plane === 17 && sg.to.z < sg.from.z && sg.to.z < 0 && !l.state.cycle) {

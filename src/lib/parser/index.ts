@@ -141,7 +141,13 @@ function arcCenter(
 const planeName = (p: Plane) => (p === 17 ? "XY" : p === 18 ? "ZX" : "YZ");
 
 /** Interpretuje program (dialekt Fanuc/ISO) i zwraca segmenty ruchu + opis PL. */
+/** Kierunek odsunięcia ostrza w G76. Na maszynie ustawia go parametr (FANUC 5148), w programie go nie ma. */
+export type KierunekQ = "X+" | "X-" | "Y+" | "Y-";
+export const KIERUNEK_Q: KierunekQ = "X-";
+
 export interface ParseOptions {
+  /** Kierunek odsunięcia Q w G76 (frezarka); domyślnie KIERUNEK_Q — założenie symulatora. */
+  kierunekQ?: KierunekQ;
   /** Sterownik: na Sinumeriku G90/G92/G94 na tokarce nie są cyklami (system kodów jak na frezarce). */
   dialect?: "fanuc" | "sinumerik";
   /** Tokarka: X i I programowane średnicowo (Fanuc domyślnie). Geometria wewnętrzna liczona na promieniu. */
@@ -164,6 +170,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   const dia = !!opts.diameterX;
   // Tokarka Fanuc w systemie A: G90, G92, G94 to cykle pojedyncze, nie tryby wymiarowania/posuwu.
   const latheA = dia && opts.dialect !== "sinumerik";
+  const kierunekQ = opts.kierunekQ ?? KIERUNEK_Q;
   const rapidRate = opts.rapidRate ?? 20000;
   const kin: Kin = opts.kin ?? detectKin(source);
   // 4/5 osi: w trybie TCP i na płaszczyźnie pochylonej X Y Z programu opisują wierzchołek narzędzia
@@ -264,7 +271,8 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     for (const g of gs) {
       switch (g) {
         case 0: case 1: case 2: case 3:
-          s.motion = g as 0 | 1 | 2 | 3; s.lcycle = null; break;
+          // kod ruchu odwołuje cykl stały tak jak G80 (FANUC B-64304EN-2/01, 5.1, s. 14 i 33)
+          s.motion = g as 0 | 1 | 2 | 3; s.lcycle = null; s.cycle = null; break;
         case 4: {
           // Fanuc: X/U w sekundach, P w milisekundach. Sinumerik: F w sekundach, S w obrotach wrzeciona.
           const pv = get("P"), xv = get("X") ?? get("U"), fv = get("F"), sv = get("S");
@@ -432,7 +440,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
           break;
         case 76:
           if (dia) desc.push(words.some((w) => ["X", "U", "Z", "W"].includes(w.letter)) ? "Cykl gwintowania G76 — średnica rdzenia, długość, wysokość zwoju, pierwsze wejście, skok" : "Cykl gwintowania G76 — przejścia wykańczające, kąt, minimalne wejście, naddatek");
-          else { cycleCode = 86; desc.push("Dokładne wytaczanie G76 (frezarka) — orientacja wrzeciona i odsunięcie ostrza przed wycofaniem; tor jak G86"); }
+          else { cycleCode = 76; }
           break;
         case 74: case 75:
           if (dia) {
@@ -562,23 +570,32 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       }
     }
 
-    // Cykl stały: definicja albo powtórzenie w nowym punkcie
-    if (cycleCode !== null) {
-      const zv = get("Z"), rv = get("R");
-      if (zv === undefined || rv === undefined) {
+    // Cykl stały. Dane (Z, R, Q, P) zostają do zmiany albo odwołania cyklu, także po przejściu na inny cykl;
+    // Q jest wspólne dla G73, G83 i G76. Wiercenie wywołuje X, Y, Z albo R (FANUC B-64304EN-2/01, 5.1, s. 31–35 i 44).
+    if (cycleCode !== null && gs.some((g) => g <= 3)) {
+      errors.push(`G00–G03 w bloku z G${cycleCode} odwołuje cykl. Zapisz je w osobnych blokach.`);
+      cycleCode = null;
+    }
+    const innyRuch = gs.some((g) => [4, 10, 27, 28, 29, 30, 31, 43, 44, 49, 52, 53, 65, 92].includes(g)) || !!kwTrans || !!kwOther || !!c800;
+    const wierci = !innyRuch && ["X", "Y", "Z", "R"].some((l) => get(l) !== undefined);
+    if (cycleCode !== null || (s.cycle && wierci)) {
+      const bylo = s.cycle, zv = get("Z"), rv = get("R"), qv = get("Q");
+      if (!bylo && (zv === undefined || rv === undefined)) {
         errors.push(`Cykl G${cycleCode} wymaga Z (dno otworu) i R (płaszczyzna startu).`);
       } else {
         // Na płaszczyźnie pochylonej / z TCP głębokości liczą się w układzie programu (oś Z płaszczyzny).
-        const zRef = multiOn(s) ? state.prog.z : state.pos.z;
+        const initialZ = bylo?.initialZ ?? (multiOn(s) ? state.prog.z : state.pos.z);
+        // G91: R od poziomu początkowego, Z od płaszczyzny R (tamże, s. 34)
+        const r = rv === undefined ? bylo!.r : s.absolute ? rv : initialZ + rv;
+        const code = cycleCode ?? bylo!.code;
         s.cycle = {
-          code: cycleCode,
-          z: s.absolute ? zv : zRef + zv,
-          r: s.absolute ? rv : zRef + rv,
-          q: get("Q") ?? null,
-          p: get("P") ?? null,
+          code, r, initialZ,
+          z: zv === undefined ? bylo!.z : s.absolute ? zv : r + zv,
+          q: qv !== undefined ? Math.abs(qv) : bylo?.q ?? null,
+          qZ: qv !== undefined ? code : bylo?.qZ ?? null,
+          p: get("P") ?? bylo?.p ?? null,
           f: get("F") ?? s.feed,
           retract: cycleRetract,
-          initialZ: zRef,
         };
         if (s.cycle.f) s.feed = s.cycle.f;
       }
@@ -639,8 +656,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     }
 
     const cyc = s.cycle;
-    const hasXY = get("X") !== undefined || get("Y") !== undefined;
-    if (cyc && (cycleCode !== null || hasXY)) {
+    if (cyc && wierci) {
       const progTarget: Vec3 = { ...state.prog };
       (["x", "y"] as const).forEach((ax) => {
         const v = get(ax.toUpperCase());
@@ -649,20 +665,20 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       polarize(progTarget);
       if (multiOn(s)) {
         // ruchy cyklu liczone w układzie programu (oś wiercenia = Z płaszczyzny), potem na osie maszyny
-        const pSegs = cycleSegments(state.prog, progTarget, cyc, index);
+        const pSegs = cycleSegments(state.prog, progTarget, cyc, index, kierunekQ);
         const segs = pSegs.map((sg) => ({ ...sg, from: toMachine(sg.from, s), to: toMachine(sg.to, s), tcp: true }));
         segments.push(...segs);
         s.pos = segs.length ? segs[segs.length - 1].to : state.pos;
         s.prog = pSegs.length ? { ...pSegs[pSegs.length - 1].to } : { ...state.prog };
-        desc.push(cycleDescription(cyc, progTarget, dia));
+        desc.push(cycleDescription(cyc, progTarget, dia, kierunekQ));
       } else {
       const target: Vec3 = { ...progTarget };
       applyFrames(target, s);
-      const segs = cycleSegments(state.pos, target, cyc, index);
+      const segs = cycleSegments(state.pos, target, cyc, index, kierunekQ);
       segments.push(...segs);
       s.pos = segs.length ? segs[segs.length - 1].to : state.pos;
       s.prog = { ...progTarget, z: s.pos.z };
-      desc.push(cycleDescription(cyc, target, dia));
+      desc.push(cycleDescription(cyc, target, dia, kierunekQ));
       }
       if (cyc.p) dwellMs += cyc.p;
       tagRot(segments, state, s);
@@ -1129,6 +1145,7 @@ export const REF_UMOWNY = { mill: { x: 200, y: 150, z: 100 }, lathe: { x: 100, y
 
 const CYCLE_NAME: Record<number, string> = {
   73: "wiercenie głębokie z krótkim wycofaniem (G73)",
+  76: "wytaczanie dokładne (G76)",
   81: "wiercenie (G81)",
   82: "wiercenie z postojem na dnie (G82)",
   83: "wiercenie głębokie z pełnym wycofaniem (G83)",
@@ -1138,20 +1155,21 @@ const CYCLE_NAME: Record<number, string> = {
   89: "wytaczanie z postojem (G89)",
 };
 
-function cycleDescription(c: CannedCycle, target: Vec3, dia: boolean) {
+function cycleDescription(c: CannedCycle, target: Vec3, dia: boolean, kier: KierunekQ) {
   const parts = [`Cykl: ${CYCLE_NAME[c.code] ?? `G${c.code}`} w X${fmt(dia ? target.x * 2 : target.x)} Y${fmt(target.y)}`];
   parts.push(`do Z${fmt(c.z)}, start od R${fmt(c.r)}`);
   if (c.q && (c.code === 83 || c.code === 73)) parts.push(`co Q${fmt(c.q)}`);
+  if (c.code === 76) parts.push(c.q ? `na dnie wrzeciono staje w orientacji i ostrze odsuwa się o Q${fmt(c.q)} w ${kier[1] === "+" ? "+" : "−"}${kier[0]} (założenie symulatora, na maszynie kierunek ustawia parametr), po wyjeździe powrót na oś i start wrzeciona` : "bez Q — ostrze nie odsuwa się od ścianki");
   if (c.p) parts.push(`postój ${fmt(c.p / 1000)} s`);
   parts.push(c.retract === 98 ? "powrót do punktu początkowego (G98)" : "powrót do R (G99)");
   return parts.join(", ");
 }
 
 /** Rozwija cykl stały na elementarne ruchy — tak jak robi to sterownik. */
-function cycleSegments(from: Vec3, xy: Vec3, c: CannedCycle, line: number): Segment[] {
+function cycleSegments(from: Vec3, xy: Vec3, c: CannedCycle, line: number, kier: KierunekQ): Segment[] {
   const out: Segment[] = [];
   let cur: Vec3 = { ...from };
-  const move = (to: Vec3, kind: "rapid" | "linear") => { out.push({ kind, from: { ...cur }, to: { ...to }, line }); cur = { ...to }; };
+  const move = (to: Vec3, kind: "rapid" | "linear", wrz?: "stop" | "start") => { out.push({ kind, from: { ...cur }, to: { ...to }, line, ...(wrz ? { wrz } : {}) }); cur = { ...to }; };
 
   // przejazd nad otwór na bieżącej wysokości
   if (xy.x !== cur.x || xy.y !== cur.y) move({ ...cur, x: xy.x, y: xy.y }, "rapid");
@@ -1172,14 +1190,20 @@ function cycleSegments(from: Vec3, xy: Vec3, c: CannedCycle, line: number): Segm
     }
   } else {
     move({ ...cur, z: c.z }, "linear");
-    // G82 i G89: postój na dnie, narzędzie dalej się obraca (FANUC B-64304EN-2/01, 5.1.5 i 5.1.13)
-    if (c.p && (c.code === 82 || c.code === 89)) out.push({ kind: "dwell", from: { ...cur }, to: { ...cur }, seconds: c.p / 1000, line });
+    // G76, G82 i G89: postój P na dnie, narzędzie dalej się obraca (FANUC B-64304EN-2/01, 5.1.3, 5.1.5 i 5.1.13)
+    if (c.p && (c.code === 76 || c.code === 82 || c.code === 89)) out.push({ kind: "dwell", from: { ...cur }, to: { ...cur }, seconds: c.p / 1000, line });
   }
 
   // wyjście: G84, G85 i G89 wracają posuwem tylko do R (tamże, 5.1.8, 5.1.9, 5.1.13), dalej z G98 ruchem szybkim
   const backZ = c.retract === 98 ? c.initialZ : c.r;
   if (c.code === 84 || c.code === 85 || c.code === 89) move({ ...cur, z: c.r }, "linear");
-  if (cur.z !== backZ) move({ ...cur, z: backZ }, "rapid");
+  if (c.code === 76 && c.q) {
+    // orientacja, odsunięcie o Q, wyjazd obok osi na poziom G98/G99, powrót na oś, start wrzeciona (EMCO WinNC Fanuc 21MB, s. D23)
+    const os = { ...cur }, k = kier[0] === "X" ? "x" : "y";
+    move({ ...cur, [k]: cur[k] + (kier[1] === "+" ? c.q : -c.q) }, "rapid", "stop");
+    move({ ...cur, z: backZ }, "rapid", "stop");
+    move({ ...os, z: backZ }, "rapid", "start");
+  } else if (cur.z !== backZ) move({ ...cur, z: backZ }, "rapid", c.code === 76 || c.code === 86 ? "start" : undefined);
   return out;
 }
 

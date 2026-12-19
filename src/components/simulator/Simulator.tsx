@@ -56,7 +56,7 @@ import { segSeconds } from "@/lib/parser/stats";
 import { useMedia } from "@/lib/ui/prefs";
 import { useSimBarSlot } from "./simBarSlot";
 import { framed } from "./frame";
-import { KROK_SUWAKA, miejsce, opisObrotow, opisRef, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
+import { KROK_SUWAKA, miejsce, opisObrotow, opisRef, opisWrz, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
 import { progressAfterLine, progressAtLine } from "./seek";
 import { PROG_LINE_EVENT, progHash, type ProgLineDetail } from "@/lib/progHash";
 const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} aria-busy="true" aria-label="Wczytywanie edytora" /> });
@@ -1124,7 +1124,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const obr = st ? opisObrotow(obroty(st, curSeg?.kind === "rapid" ? inverseFrames(curSeg.to, st).x : progPos.x), st.units) : null;
   const obrWiersze = obr ? wierszeObrotow(obr) : ["n —"];
   const sTekst = mode === "lathe" ? obrWiersze : [st?.css != null ? `S ${st.css}` : st?.spindle != null ? `S ${st.spindle}` : "S --"];
-  const tSlowo = slowoT(activeToolNo, mode), xTekst = opisX(currentPos.x, mode), refTekst = opisRef(segments[segIdx]);
+  const tSlowo = slowoT(activeToolNo, mode), xTekst = opisX(currentPos.x, mode), refTekst = opisRef(segments[segIdx]), wrzTekst = opisWrz(segments[segIdx], progress >= marks[segIdx + 1] - 1e-9);
 
   const readProbe = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const m = mapRef.current; if (!m) return;
@@ -1453,7 +1453,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <div><span className="sa-k">Posuw F</span><b>{st?.feed ?? "—"}</b><small>{st?.feedMode === 95 ? "mm/obr" : "mm/min"}</small></div>
         {mode === "lathe" && obr
           ? <div><span className="sa-k">Obroty n</span><b>{obr.n}</b><small>{[obr.jedn, obr.uwaga].filter(Boolean).join(" · ")}</small><small>{obr.vc !== null ? `G96 · vc ${obr.vc}` : "G97 · stałe obroty"}</small></div>
-          : <div><span className="sa-k">Obroty S</span><b>{st?.spindle ?? "—"}</b><small>{st?.css ? `G96 · ${st.css} m/min` : "obr/min"}</small></div>}
+          : <div><span className="sa-k">Obroty S</span><b>{st?.spindle ?? "—"}</b><small>{st?.css ? `G96 · ${st.css} m/min` : "obr/min"}</small>{wrzTekst && <small>{wrzTekst}</small>}</div>}
       </section>
       <section className="sa-sec">
         <span className="sa-k">Narzędzie</span>
@@ -1489,7 +1489,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       <div className={`fs-coords${mode === "lathe" ? " is-lathe" : ""}`} tabIndex={0}>
         <span>{xTekst}</span>
         {mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}
-        <span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
+        <span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}{wrzTekst && <span title="Zatrzymane w cyklu od dna otworu do końca wyjazdu">{wrzTekst}</span>}
         {st?.rotary && (["a", "b", "c"] as const).filter((k) => st.rotary![k] !== undefined).map((k) => <span key={k}>{k.toUpperCase()} {fmt(st.rotary![k]!)}°</span>)}
         {offsetActive && <span title="W układzie programu">prog X {fmt(mode === "lathe" ? progPos.x * 2 : progPos.x)}{mode === "mill" ? ` Y ${fmt(progPos.y)}` : ""} Z {fmt(progPos.z)}</span>}
         <span>{st?.feed != null ? `F ${st.feed}` : "F --"}</span>
@@ -1530,7 +1530,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             {showcaseItems}
           </ol>
           <div className="showcase-state">
-            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}{wrzTekst && <span title="Zatrzymane w cyklu od dna otworu do końca wyjazdu">{wrzTekst}</span>}
             {st?.feed != null && <span>F {st.feed}</span>}
             {(mode === "lathe" || st?.spindle != null) && sTekst.map((x) => <span key={x[0]}>{x}</span>)}
             <span className="is-tool">{tSlowo} · {TOOL_LABEL[activeTool.kind]}</span>
@@ -1832,7 +1832,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         {!compact && !appLayout && learn && <div className="m-sim learn-wrap"><LearnPanel program={program} activeLine={activeLine} mode={mode} /></div>}
         {!compact && st && !asideOn && (
           <div className="sim-state m-sim" aria-label="Stan maszyny">
-            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}{wrzTekst && <span title="Zatrzymane w cyklu od dna otworu do końca wyjazdu">{wrzTekst}</span>}
             <span>G{st.motion ?? "--"}</span><span>G{st.plane}</span><span>{st.absolute ? "G90" : "G91"}</span>
             <span title="Aktywny układ współrzędnych">{wcsLabel(st)}</span>
             {zeroMark && <span title="Zero układu programu w maszynie (układ + G52 + G92 + TRANS)">zero X {fmt(mode === "lathe" ? zeroMark.x * 2 : zeroMark.x)}{mode === "mill" ? ` Y ${fmt(zeroMark.y)}` : ""} Z {fmt(zeroMark.z)}</span>}
