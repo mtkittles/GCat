@@ -53,8 +53,11 @@ sources:
       przy toczeniu, toczeniu rowków i gwintów
   - id: sandvik-silent-tools-poradnik
     where: >-
-      największy zalecany wysięg według rodzaju trzonka; tłumione typu 570-4C do
-      rowków i gwintów
+      największy zalecany wysięg według rodzaju trzonka, wersja krótka 4–7 × BD
+      i długa 7–10 × BD; tłumione typu 570-4C do rowków i gwintów; mocowanie
+      skróconego 570-3C najwyżej 3 × BD
+  - id: haas-tokarka-zeszyt
+    where: G97 z podanymi obrotami na początku i końcu pracy każdego narzędzia
   - id: mmc-wytaczak-ld
     where: >-
       L/D — wysięg od imaka do ostrza przez średnicę; wytaczak stalowy przy L/D
@@ -165,7 +168,7 @@ Przy trzonkach tłumionych wartość 5 × BD dla rowków i gwintów dotyczy typu
 
 **Przykład.** Otwór głębokości 60 mm wymaga wysięgu ok. 65 mm. Trzonek ⌀16 mm daje L/BD = 4,06. Dla stali to o 1 mm ponad zalecenie, czyli sygnał do sprawdzenia sztywności, a nie pewne drgania. Trzonek ⌀20 mm daje 3,25, a węglikowy ⌀16 mm ma granicę 96 mm. Nastaw z krótkiego wytaczaka nie przenoś automatycznie na długi.
 
-Trzonek zamocuj na długości co najmniej 4 × BD. Budowę opisuje [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+Trzonek zamocuj na długości co najmniej 4 × BD. Wyjątkiem jest wytaczak tłumiony 570-3C w wersji krótkiej, skrócony do minimalnej długości. Producent dopuszcza wtedy najwyżej 3 × BD, żeby zacisk nie objął mechanizmu tłumiącego. Budowę opisuje [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
 
 ## Na co uważać \{#na-co-uważać}
 
@@ -216,4 +219,4 @@ Przyjęto Z0 na czole, G99 w mm/obr i limit obrotów G50. Zacznie on działać d
 6. `G00 X51. Z2.` i `G01 Z-50. F0.1` toczą na gotowo, ap = 0,5 mm.
 7. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
 
-Na maszynie przed wymianą noża często przechodzi się na G97 z jawnie podanymi obrotami, a G96 włącza dopiero na znanej średnicy. Kolejność zależy od maszyny, więc sprawdź ją w instrukcji.
+Przed odjazdem do wymiany noża przejdź na G97 z jawnie podanymi obrotami. Przy G96 obroty spadają, gdy nóż oddala się od osi, i rosną, gdy wraca. Haas zaleca G97 z obrotami na początku i na końcu pracy każdego narzędzia, a G96 włącza się dopiero na średnicy skrawania. Kolejność bloków sprawdź w instrukcji swojej maszyny.

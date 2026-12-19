@@ -133,7 +133,7 @@ Tytuł karty 06.04 to teraz „Czas przejścia i czas cyklu”, adres bez zmian.
 | 04.05 rysunek i program | posuw w lewo na rysunku, w prawo w programie | jeden kierunek +X, przesuwana oś, niepokryty pas, grubość wióra na wejściu i wyjściu | ten sam test, zrzuty 390 i 1366 px |
 | 04.05 F836 | bez wyjaśnienia różnicy | kolumny „obliczono” (844) i „przyjęto” (836) | `tests/rachunki.test.ts` |
 
-Zostaje w kartach 04.05 i 06.08: próba na obrabiarce i weryfikacja przez Łukasza (status szkic). Wyjątku od mocowania 4 × BD dla 570-3C nie ma w tekście, bo nie udało się go potwierdzić w źródle.
+Zostaje w kartach 04.05 i 06.08: próba na obrabiarce i weryfikacja przez Łukasza (status szkic). Wyjątek od mocowania 4 × BD (570-3C w wersji krótkiej, skrócony do minimum: najwyżej 3 × BD), podział na wersję krótką i długą oraz G97 przed wymianą noża mają potwierdzenie w dokumentach Sandvik Coromant i Haas (19.12.2026).
 
 ## Materiały audytu w repo
 
