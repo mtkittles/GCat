@@ -214,6 +214,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig-ws .ia-play:disabled { opacity: .55; cursor: default; }
 .fig-ws .mht-chips { margin-bottom: .2rem; }
 .fig .p-fill-rap { fill: color-mix(in srgb, var(--amber) 30%, transparent); stroke: var(--amber); stroke-width: 1; }
+.fig .p-fill-arc { fill: color-mix(in srgb, var(--blue) 22%, transparent); stroke: var(--blue); stroke-width: 1; }
 
 /* Płytki ISO — grafiki interaktywne (2026-12-15) */
 .fig .tgp-mark { transition: transform .35s ease; }

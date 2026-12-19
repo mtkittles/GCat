@@ -5,8 +5,8 @@ dzial: obliczenia
 typ: temat
 order: 50
 short: >-
-  Ile materiału zamienia się w wiór w ciągu minuty: wzory na Q przy toczeniu,
-  frezowaniu i wierceniu z przykładami.
+  Jaką objętość materiału usuwasz w ciągu minuty, jak porównać dwa sposoby
+  obróbki zgrubnej i ile mocy to wymaga.
 obrobka:
   - toczenie
   - frezowanie
@@ -50,90 +50,90 @@ tagi:
   - ae
   - posuw
 ---
-Wydajność skrawania \[\[Q|Q]] to objętość materiału, którą narzędzie zamienia w wiór w ciągu minuty, w cm³/min. Służy do porównania wariantów obróbki zgrubnej. Z niej liczy się też moc skrawania, opisaną w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
-
-## Teoria \{#teoria}
-
-Wydajność to pole przekroju warstwy skrawanej pomnożone przez prędkość, z jaką ten przekrój się przesuwa.
-
-* **Frezowanie:** przekrój ma wymiary \[\[ap|ap]] × \[\[ae|ae]] i przesuwa się z posuwem minutowym \[\[posuw minutowy|vf]].
-* **Toczenie:** przekrój ma wymiary ap × \[\[posuw na obrót|fn]] i przesuwa się z prędkością skrawania \[\[Vc|Vc]].
-* **Wiercenie:** przekrojem jest pole otworu, które przesuwa się z posuwem minutowym vf.
-
-<Diagram id="tech-wydajnosc-frezowanie" />
-
-<Diagram id="tech-wydajnosc-toczenie" />
-
-Wszystkie wielkości we wzorze muszą mieć spójne jednostki. Wzory niżej dają wynik w cm³/min, gdy wymiary są w mm, posuw minutowy w mm/min, a prędkość skrawania w m/min.
-
-## Wzór i przykład \{#wzór-i-przykład}
-
-<Wzor f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000} \\ Q = V_c \cdot a_p \cdot f_n \\ Q = \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000}" legend="Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; V_c — prędkość skrawania [m/min]; f_n — posuw na obrót [mm/obr]; D — średnica wiertła [mm]" caption="Frezowanie; Toczenie; Wiercenie wiertłem dwuostrzowym" />
-
-Przykład ISCAR: głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, posuw na ostrze \[\[fz|fz]] = 0,25 mm. Najpierw obroty i posuw minutowy, potem wydajność.
-
-<Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty głowicy; Posuw minutowy; Wydajność" kind="obliczenie" />
-
-Toczenie z danymi z artykułu [Moc i moment](/technologia/obliczenia/moc-i-moment): Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Wiercenie wiertłem ⌀10 mm z posuwem minutowym 200 mm/min (wartości przyjęte do rachunku).
-
-<Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 10^2}{4} \cdot \frac{200}{1000} \approx 15,7\ \text{cm}^3\text{/min}" caption="Toczenie; Wiercenie" kind="obliczenie" />
-
-Ten sam wynik daje wiele kombinacji. Frez z ap = 5 mm i ae = 40 mm zbiera tyle samo co z ap = 20 mm i ae = 10 mm. W obu przypadkach przekrój ma 200 mm². Na tym opierają się strategie z dużą głębokością i małą szerokością, opisane w artykule [Frezowanie trochoidalne](/technologia/strategie/frezowanie-trochoidalne). Na rysunku niżej zmień ap, ae i vf i obserwuj, jak szybko napełnia się menzurka.
+Wydajność objętościowa skrawania \[\[Q|Q]] mówi, jaką objętość materiału usuwasz w jednostce czasu. Wyobraź sobie frez, który na prostym odcinku zbiera pas o głębokości 5 mm i szerokości 40 mm. Przy posuwie 600 mm/min w minutę usunie 120 000 mm³, czyli 120 cm³ litego materiału. Luźne wióry zajmą inną objętość.
 
 <Diagram id="tech-objetosc-wiora" />
 
-**Przykład: czas zdjęcia naddatku.** Z kostki trzeba zdjąć 500 cm³ materiału, a toczenie z przykładu daje 72 cm³/min. Czas samego skrawania to objętość podzielona przez wydajność, czyli niecałe 7 minut. Wartość 500 cm³ przyjęta do rachunku.
+Przekroje 5 × 40 mm i 20 × 10 mm mają po 200 mm², więc przy tym samym posuwie minutowym dają to samo Q. Nie znaczy to, że ostrze jest obciążone tak samo. Na tej różnicy opierają się strategie z dużą głębokością i małą szerokością, opisane w artykule [Frezowanie trochoidalne](/technologia/strategie/frezowanie-trochoidalne).
 
-<Wzor f="t = \frac{500}{72} \approx 6,9\ \text{min}" caption="Czas zdjęcia 500 cm³ przy Q = 72 cm³/min" kind="obliczenie" />
+## Pole przekroju razy prędkość \{#teoria}
 
-Suwakami można sprawdzić wydajność frezowania (wartości przyjęte do rachunku):
+<Diagram id="tech-wydajnosc-frezowanie" />
 
-<WzorSuwaki f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000}" wynik="Q" jednostka="cm³/min" oblicz="ap * ae * vf / 1000" zmienne="ap: a_p [mm] 0,5–20 co 0,5 = 5; ae: a_e [mm] 1–200 co 1 = 180; vf: v_f [mm/min] 50–3000 co 10 = 460" cyfry="1" caption="Wydajność frezowania: przelicz sam" />
+Przy frezowaniu przekrój \[\[ap|ap]] · \[\[ae|ae]] przesuwa się z \[\[posuw minutowy|posuwem minutowym vf]]. Przy toczeniu pole idealnego przekroju wynosi ap · \[\[posuw na obrót|fn]] i przesuwa się z prędkością skrawania \[\[Vc|Vc]]. Kształt tej warstwy zależy też od kąta przystawienia, co opisuje [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
-## Wydajność przy wierceniu \{#wiercenie}
+<Diagram id="tech-wydajnosc-toczenie" />
 
-Wzór dla wiertła z pola otworu i wzór Sandvik Coromant z prędkości skrawania dają to samo. Wystarczy podstawić posuw minutowy jako posuw na obrót razy obroty, a obroty wyrazić przez Vc i średnicę. Pole otworu skraca się wtedy ze średnicą w mianowniku.
+<Wzor f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000} \\ Q = V_c \cdot a_p \cdot f_n" legend="Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; V_c — prędkość skrawania [m/min]; f_n — posuw na obrót [mm/obr]" caption="Frezowanie; Toczenie" />
 
-<Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{f_n \cdot n}{1000} = \frac{V_c \cdot D \cdot f_n}{4}" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
+We wzorze na toczenie nie ma dzielenia przez 1000, bo znosi je Vc podana w metrach.
 
-**Przykład.** Wiertło ⌀12 mm z artykułu [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia): Vc = 90 m/min, posuw 0,2 mm/obr, 2387 obr/min.
+## Od katalogu do wyniku \{#wzór-i-przykład}
 
-<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 144}{4} \cdot \frac{477}{1000} \approx 54\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z pola otworu" kind="obliczenie" />
+**Przykład ISCAR.** Głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, posuw na ostrze \[\[fz|fz]] = 0,25 mm.
 
-## Porównanie wariantów \{#warianty}
+<Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty przyjęte po zaokrągleniu; Posuw minutowy; Wydajność" kind="obliczenie" />
 
-Wydajność pozwala porównać warianty obróbki zgrubnej, zanim powstanie program. Trzeba przy tym od razu sprawdzić moc, bo rośnie razem z Q.
+<WzorSuwaki f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000}" wynik="Q" jednostka="cm³/min" oblicz="ap * ae * vf / 1000" zmienne="ap: a_p [mm] 0,5–20 co 0,5 = 5; ae: a_e [mm] 1–200 co 1 = 180; vf: v_f [mm/min] 50–2000 co 1 = 459" cyfry="1" caption="Wydajność frezowania: przelicz sam" />
 
-**Przykład.** Z kieszeni trzeba zdjąć 300 cm³ stali. Wariant A: ap = 3 mm, ae = 30 mm, vf = 800 mm/min. Wariant B: ap = 12 mm, ae = 6 mm, vf = 2000 mm/min. Moc liczono dla kc = 2000 N/mm². Wszystkie wartości przyjęte do rachunku.
+**Przykład: toczenie.** Dane z artykułu [Moc i moment](/technologia/obliczenia/moc-i-moment): Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Z wałka trzeba usunąć 500 cm³ materiału. Zakładamy stałe Q podczas skrawania.
 
-<Wzor f="Q_A = \frac{3 \cdot 30 \cdot 800}{1000} = 72 \\ Q_B = \frac{12 \cdot 6 \cdot 2000}{1000} = 144 \\ t_A = \frac{300}{72} \approx 4,2\ \text{min} \\ t_B = \frac{300}{144} \approx 2,1\ \text{min}" caption="Wariant A [cm³/min]; Wariant B [cm³/min]; Wariant A: czas zdjęcia 300 cm³; Wariant B: czas zdjęcia 300 cm³" kind="obliczenie" />
+<Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ t = \frac{500}{72} \approx 6,9\ \text{min}" caption="Wydajność toczenia; Czas skrawania 500 cm³" kind="obliczenie" />
 
-Wariant B jest dwa razy szybszy, ale potrzebuje dwa razy większej mocy: ok. 4,8 kW netto zamiast 2,4 kW. Wymaga też freza o długości roboczej ponad 12 mm. O wyborze decyduje więc maszyna i narzędzie, a nie sam wzór.
+**Sprawdzenie na programie.** W artykule [Czas przejścia i czas cyklu](/technologia/obliczenia/czas-maszynowy) nóż toczy wałek z ⌀40 na ⌀36 mm na długości 60 mm i jest w materiale 12 s, czyli 0,2 min. Objętość to pierścień. Dobiegu się nie wlicza.
 
-Kolejność przy porównaniu wariantów:
+<Wzor f="V = \frac{\pi \cdot (40^2 - 36^2) \cdot 60}{4000} \approx 14,3\ \text{cm}^3 \\ Q = \frac{14,3}{0,2} \approx 72\ \text{cm}^3\text{/min}" caption="Objętość pierścienia; Średnia wydajność w materiale" kind="obliczenie" />
 
-1. Policz Q każdego wariantu.
-2. Policz moc netto z Q i kc, a potem moc napędu ze sprawnością maszyny.
-3. Porównaj moc i moment z wykresem wrzeciona przy obliczonych obrotach.
-4. Dopiero wtedy porównaj czasy.
+## Wiercenie \{#wiercenie}
 
-## Wydajność a moc \{#moc}
+Przy wierceniu w pełnym materiale przekrojem jest pole otworu, które przesuwa się z posuwem minutowym. Po podstawieniu n = 1000 · Vc / (π · D) w liczniku zostaje jeden czynnik D. Stąd krótszy wzór z prędkości skrawania.
 
-Wzory Sandvik Coromant na wydajność i moc przy toczeniu mają ten sam iloczyn Vc · ap · fn. Moc netto to więc wydajność razy \[\[kc|właściwa siła skrawania]], podzielona przez 60 000. Ta sama zależność wynika z wzorów dla frezowania.
+<Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000} = \frac{V_c \cdot D \cdot f_n}{4}" legend="D — średnica wiertła [mm]" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
 
-<Wzor f="P_c = \frac{Q \cdot k_c}{60 \cdot 10^3} \\ V = \frac{Q}{P_c} = \frac{60 \cdot 10^3}{k_c}" legend="P_c — moc netto [kW]; Q — wydajność [cm³/min]; k_c — właściwa siła skrawania [N/mm²]; V — wydajność właściwa [cm³/(kW·min)]" caption="Moc netto z wydajności; Wydajność właściwa" />
+**Przykład.** Wiertło ⌀12 mm, Vc = 90 m/min, posuw 0,2 mm/obr. W programie są wartości całkowite S2387 i F477 (wartości przyjęte do rachunku).
 
-**Przykład.** Toczenie z Q = 72 cm³/min i Kc = 3100 N/mm² z tabeli Mitsubishi Materials. Wynik zgadza się z mocą netto w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment).
+<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 12^2}{4} \cdot \frac{477}{1000} \approx 53,9\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z posuwu F477" kind="obliczenie" />
 
-<Wzor f="P_c = \frac{72 \cdot 3100}{60 \cdot 10^3} \approx 3,72\ \text{kW} \\ V = \frac{60 \cdot 10^3}{3100} \approx 19\ \text{cm}^3\text{/(kW·min)}" caption="Moc netto; Wydajność właściwa" kind="obliczenie" />
+Przy powiększaniu otworu z d do D zamiast pola koła podstaw pole pierścienia. Przy wierceniu z wycofaniem (G83) wzór dotyczy tylko chwil, gdy wiertło skrawa.
 
-Wydajność właściwa mówi, ile wióra daje jeden kilowat w minutę. Pluciński i Gąsienica-Samek (Wojskowa Akademia Techniczna) proponują ją jako wskaźnik skrawalności. Z zakresów kc1 ISCAR wychodzi, że aluminium daje kilka razy więcej wióra na kilowat niż stal hartowana.
+## Porównanie dwóch wariantów \{#warianty}
+
+Z kieszeni trzeba zdjąć 300 cm³ stali. Dla obu wariantów przyjmujemy kc = 2000 N/mm² i stałe warunki na całej drodze.
+
+<Table caption="Dwa warianty tej samej kieszeni (wartości przyjęte do rachunku)" uklad="liczby">
+  | Wielkość        | Wariant A  | Wariant B |
+  | --------------- | ---------- | --------- |
+  | ap × ae \[mm]   | 3 × 30     | 12 × 6    |
+  | vf \[mm/min]    | 800        | 2000      |
+  | Q \[cm³/min]    | 72         | 144       |
+  | Czas skrawania  | 4 min 10 s | 2 min 5 s |
+  | Moc netto \[kW] | 2,4        | 4,8       |
+</Table>
+
+Wariant B jest w rachunku dwa razy szybszy i przy stałym kc potrzebuje dwa razy większej mocy. Zanim go wybierzesz, sprawdź:
+
+1. Czy frez dopuszcza ap = 12 mm: długość ostrza, luz za nią i wysięg.
+2. Czy wrzeciono daje potrzebny moment przy tych obrotach. Opisuje to [Moc i moment](/technologia/obliczenia/moc-i-moment).
+3. Czy maszyna osiąga zadany posuw na krótkich odcinkach i w narożach.
+
+W narożach, na wejściu i przy wyjściu ae albo posuw się zmieniają. Wydajność całej kieszeni policz więc z usuniętej objętości i rzeczywistego czasu skrawania.
+
+## Ile materiału z jednego kilowata \{#moc}
+
+Moc netto to wydajność razy \[\[kc|właściwa siła skrawania]] podzielona przez 60 000. Po przekształceniu widać, jaką objętość usuwasz w minutę przy mocy skrawania 1 kW.
+
+<Wzor f="P_c = \frac{Q \cdot k_c}{60\,000} \\ \frac{Q}{P_c} = \frac{60\,000}{k_c}" legend="P_c — moc skrawania netto [kW]; k_c — właściwa siła skrawania [N/mm²]" caption="Moc netto; Wydajność na 1 kW [cm³/(kW·min)]" />
+
+<Wzor f="P_c = \frac{72 \cdot 3100}{60\,000} = 3,72\ \text{kW}" caption="Toczenie z Q = 72 cm³/min i kc = 3100 N/mm²" kind="obliczenie" />
+
+Pluciński i Gąsienica-Samek (Wojskowa Akademia Techniczna) proponują wydajność na jednostkę mocy jako wskaźnik skrawalności. Wykres porównuje grupy materiałów dla referencyjnego kc1, czyli dla warstwy grubości 1 mm. To nie są osiągi, których można oczekiwać na maszynie.
 
 <Diagram id="tech-wydajnosc-wlasciwa" />
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Jednostki.** Wymiary w mm, posuw minutowy w mm/min, prędkość skrawania w m/min. Mieszanie jednostek daje wynik błędny o rzędy wielkości.
-* **Większa wydajność to większa moc.** Moc skrawania rośnie proporcjonalnie do Q. Przed zwiększeniem ap, ae albo posuwu sprawdź moc i moment wrzeciona.
-* **Q opisuje obróbkę zgrubną.** Przy obróbce wykańczającej o parametrach decyduje jakość powierzchni, a nie objętość wióra.
-* **Kalkulator.** Kalkulator GCat pokazuje Q dla frezowania, toczenia i wiercenia razem z mocą i momentem.
+* **Jednostki.** Wymiary w mm, posuw minutowy w mm/min, prędkość skrawania w m/min.
+* **Moc rośnie z Q tylko przy stałym kc.** Większy posuw daje grubszą warstwę i mniejsze kc, więc moc rośnie wolniej niż Q.
+* **Q porównuje zgrubne usuwanie naddatku.** Przy wykańczaniu najpierw sprawdź wymiar, kształt i jakość powierzchni.
+
+Swoje dane sprawdzisz w [kalkulatorze](/kalkulator), który liczy Q razem z mocą i momentem.

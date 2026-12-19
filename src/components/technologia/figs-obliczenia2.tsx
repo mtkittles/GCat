@@ -1,49 +1,12 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
-import { ChipVolume, ChipWindow, PeckDrilling, SpindleLimits, TurningTimer } from "./interaktywne-obliczenia2";
+import { ChipVolume, ChipWindow, PeckDrilling, SpindleLimits, TimeNorm, TurningTimer } from "./interaktywne-obliczenia2";
 
 /*
   Rysunki paczki Obliczenia cz. 2 (2026-12-15): czas maszynowy, wydajność, moc i moment.
   Szerokość 360, tytuły paneli na y ≥ 40. Liczby — ze źródeł artykułów albo z ich przykładów.
 */
-
-/* ================= struktura normy czasu (PRz) ================= */
-function Box({ x, y, w, h, t, s, cls = "panel-bg", tc = "t-sm t-b" }: { x: number; y: number; w: number; h: number; t: string; s?: string; cls?: string; tc?: string }) {
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={6} className={cls} />
-      <T x={x + w / 2} y={y + (s ? h / 2 - 2 : h / 2 + 4)} anchor="middle" cls={tc}>{t}</T>
-      {s && <T x={x + w / 2} y={y + h / 2 + 12} anchor="middle" cls="t-sm t-mut">{s}</T>}
-    </g>
-  );
-}
-export function TimeNorm() {
-  const ln = (x1: number, y1: number, x2: number, y2: number) => <line x1={x1} y1={y1} x2={x2} y2={y2} className="p-ext" />;
-  return (
-    <Fig id="tst" title="Z czego składa się norma czasu operacji" h={250}
-      legend={[["acc", "czas główny: skrawanie"]]}
-      caption={<>Struktura normy czasu według Politechniki Rzeszowskiej; czas maszynowy z artykułu to czas główny tg.</>}>
-      {() => (
-        <g>
-          <Box x={110} y={44} w={140} h={36} t="tk = tpz/n + tj + tpt" tc="t-sm t-mono t-b" />
-          {ln(140, 80, 60, 98)}{ln(180, 80, 180, 98)}{ln(220, 80, 300, 98)}
-          <Box x={14} y={98} w={92} h={40} t="tpz / n" s="przygotowanie" />
-          <Box x={134} y={98} w={92} h={40} t="tj" s="czas jednostkowy" />
-          <Box x={254} y={98} w={92} h={40} t="tpt" s="przerwy techn." />
-          {ln(160, 138, 110, 156)}{ln(200, 138, 250, 156)}
-          <Box x={64} y={156} w={92} h={36} t="tw = tg + tp" tc="t-sm t-mono t-b" />
-          <Box x={204} y={156} w={92} h={36} t="tu = to + tf" tc="t-sm t-mono t-b" />
-          {ln(90, 192, 60, 206)}{ln(130, 192, 160, 206)}{ln(230, 192, 210, 206)}{ln(270, 192, 300, 206)}
-          <Box x={14} y={206} w={92} h={40} t="tg" s="czas główny" cls="mht-on" />
-          <Box x={114} y={206} w={92} h={40} t="tp" s="pomocniczy" />
-          <Box x={214} y={206} w={60} h={40} t="to" s="obsługa" />
-          <Box x={282} y={206} w={64} h={40} t="tf" s="potrzeby" />
-        </g>
-      )}
-    </Fig>
-  );
-}
 
 /* ================= droga noża: dobieg i wybieg ================= */
 export function ApproachOverrun() {
@@ -56,6 +19,9 @@ export function ApproachOverrun() {
         <rect x={x0} y={yS} width={xF - x0} height={34} className="p-con" fill="url(#tdb-h)" />
         {wy ? <rect x={xE - 20} y={yS} width={20} height={34} className="matryca" /> : <rect x={x0} y={yS - 14} width={xE - x0} height={48} className="p-con" fill="url(#tdb-h)" />}
         <line x1={xF + ld} y1={yC - 18} x2={xE - lw} y2={yC - 18} className="p-cut thick" markerEnd="url(#tdb-a-cut)" />
+        <line x1={xF} y1={yC - 18} x2={xE} y2={yC - 18} className="p-acc thick" />
+        <line x1={xF} y1={yS - 12} x2={xF} y2={yC + 14} className="p-cons" />
+        <T x={xF - 4} y={yS - 6} anchor="end" cls="t-sm t-mono">Z0</T>
         <Plytka k="C" tip={[xF + ld, yC - 18]} kier={45} s={1.6} />
         <line x1={xE - lw} y1={yC + 22} x2={xF + ld} y2={yC + 22} className="p-ext" />
         {[xE - lw, xE, xF, xF + ld].map((x, i) => <line key={i} x1={x} y1={yC + 16} x2={x} y2={yC + 28} className="p-ext" />)}
@@ -67,8 +33,8 @@ export function ApproachOverrun() {
   };
   return (
     <Fig id="tdb" title="Droga noża: dobieg i wybieg" h={250}
-      legend={[["cut", "posuw roboczy"], "stock", "dim"]}
-      caption={<>Droga L = l + ld + lw; wybieg przy toczeniu 1–5 mm, a przy toczeniu do odsadzenia wybiegu nie ma (MorekTECH).</>}>
+      legend={[["acc", "nóż w materiale"], ["cut", "posuw poza materiałem"], "stock"]}
+      caption={<>Cała strzałka to ruch z posuwem roboczym, a tylko jej środkowy odcinek zbiera materiał. Przy odsadzeniu ruch wzdłuż osi kończy się na ściance, więc wybiegu nie ma.</>}>
       {() => (
         <g>
           {panel(48, "toczenie z wybiegiem: L = ld + l + lw", true)}
@@ -83,8 +49,8 @@ export function ApproachOverrun() {
 export function TurningRemoval() {
   return (
     <Fig id="twt" title="Wydajność przy toczeniu: pasek ap × fn" h={236}
-      legend={[["acc", "przekrój warstwy skrawanej"], "stock", "dim"]}
-      caption={<>W ciągu minuty ostrze zbiera pasek o przekroju ap · fn i długości Vc metrów, stąd Q = Vc · ap · fn w cm³/min (Sandvik Coromant).</>}>
+      legend={[["acc", "pole ap · fn i kierunek skrawania"], ["cut", "kierunek posuwu"], "stock"]}
+      caption={<>W ciągu minuty ostrze zbiera pasek o polu przekroju ap · fn i długości Vc metrów, stąd Q = Vc · ap · fn w cm³/min. Grubość i szerokość warstwy zależą jeszcze od kąta przystawienia.</>}>
       {(c) => (
         <g>
           <ellipse cx={80} cy={130} rx={30} ry={72} className="matryca" />
@@ -93,8 +59,10 @@ export function TurningRemoval() {
           <path d="M 80 58 H 280 M 80 202 H 280" className="p-con" />
           <rect x={258} y={58} width={22} height={14} className="mht-on" />
           <Dim c={c} x1={258} y1={50} x2={280} y2={50} label="fn" />
+          <line x1={236} y1={50} x2={186} y2={50} className="p-cut thick" markerEnd={c.a("cut")} />
+          <T x={180} y={54} anchor="end" cls="t-sm t-b t-cut">posuw</T>
           <Dim c={c} x1={292} y1={58} x2={292} y2={72} label="ap" lside={-1} />
-          <path d="M 300 66 C 330 66 340 90 340 120" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
+          <path d="M 318 70 C 334 74 342 96 342 120" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
           <T x={344} y={140} anchor="end" cls="t-sm t-mono t-b t-acc">Vc</T>
           <path d="M 100 214 A 30 10 0 0 0 150 214" className="p-con" fill="none" markerEnd={c.a("dim")} />
           <T x={154} y={222} cls="t-sm t-mut">obrót detalu</T>
@@ -115,12 +83,12 @@ export function SpecificRemoval() {
     ["stopy żaroodporne", 2600, 3300],
     ["materiały hartowane", 4500, 4700],
   ];
-  const x0 = 128, x1 = 330, max = 90, X = (v: number) => x0 + (v / max) * (x1 - x0);
+  const x0 = 128, x1 = 318, max = 100, X = (v: number) => x0 + (v / max) * (x1 - x0);
   const y0 = 56, dy = 24, yb = y0 + dy * rows.length - 8;
   return (
-    <Fig id="twv" title="Wydajność właściwa: cm³ wióra na kW i minutę" h={252}
-      legend={[["acc", "zakres z kc1 grupy"]]}
-      caption={<>V = 60 000 / kc dla zakresów kc1 ISCAR; przy rzeczywistej grubości wióra kc jest większe, więc wartości to górne oszacowanie.</>}>
+    <Fig id="twv" title="Ile cm³ na minutę przy mocy 1 kW" h={252}
+      legend={[["acc", "zakres z referencyjnego kc1"]]}
+      caption={<>Porównanie dla referencyjnego kc1 z tabeli ISCAR, czyli dla warstwy grubości 1 mm. Przy cieńszej warstwie kc jest większe, a wynik mniejszy.</>}>
       {() => (
         <g>
           {[0, 30, 60, 90].map((v) => <g key={v}>
@@ -134,7 +102,7 @@ export function SpecificRemoval() {
               <g key={n}>
                 <T x={x0 - 8} y={y + 4} anchor="end" cls="t-sm">{n}</T>
                 <rect x={X(lo)} y={y - 6} width={Math.max(4, X(hi) - X(lo))} height={12} rx={4} className="mht-on" />
-                <T x={X(hi) + 6} y={y + 4} cls="t-sm t-mono t-mut">{Math.round(lo)}–{Math.round(hi)}</T>
+                <T x={X(hi) + 6} y={y + 4} cls="t-sm t-mono t-mut">{lo.toFixed(1).replace(".", ",")}–{hi.toFixed(1).replace(".", ",")}</T>
               </g>
             );
           })}
@@ -146,29 +114,33 @@ export function SpecificRemoval() {
 
 /* ================= moment = siła × ramię ================= */
 export function TorqueArm() {
-  const cx = 130, cy = 140, R = 70;
+  // skala 0,78 px/mm: oba wałki w tych samych proporcjach, ta sama siła 1860 N
+  const k = 0.78;
+  const walek = (c: Parameters<typeof Dim>[0]["c"], cx: number, cy: number, D: number, mc: string) => {
+    const R = (D / 2) * k, x = cx + R;
+    return (
+      <g key={D}>
+        <circle cx={cx} cy={cy} r={R} className="p-con" fill={c.hatch} />
+        <circle cx={cx} cy={cy} r={2.5} className="pt" />
+        <line x1={cx} y1={cy} x2={x - 2} y2={cy} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
+        <Plytka k="C" tip={[x, cy]} kier={0} s={1.3} />
+        <path d={`M ${x - 7} ${cy} V ${cy + 7} H ${x}`} className="p-ext" fill="none" />
+        <line x1={x} y1={cy} x2={x} y2={cy + 52} className="p-acc thick" markerEnd={c.a("acc")} />
+        <T x={x + 6} y={cy + 48} cls="t-sm t-mono t-b t-acc">Fc</T>
+        <T x={cx} y={232} anchor="middle" cls="t-sm t-mono">⌀{D}: ramię {D / 2} mm</T>
+        <T x={cx} y={248} anchor="middle" cls="t-sm t-mono t-b">{mc}</T>
+      </g>
+    );
+  };
   return (
-    <Fig id="tmr" title="Moment na wrzecionie: siła razy ramię" h={244}
-      legend={[["acc", "siła skrawania Fc"], ["cut", "moment Mc"], "stock", "dim"]}
-      caption={<>Siła skrawania działa na promieniu D/2, więc Mc = Fc · D / 2000 w Nm; ta sama siła na większej średnicy daje większy moment.</>}>
+    <Fig id="tmr" title="Ta sama siła, dwa ramiona" h={258}
+      legend={[["acc", "siła skrawania Fc na ostrzu"], "stock", "dim"]}
+      caption={<>Fc jest styczna do obwodu, czyli prostopadła do promienia. Przy tej samej sile 1860 N moment na ⌀200 mm jest ponad trzy razy większy niż na ⌀60 mm.</>}>
       {(c) => (
         <g>
-          <T x={20} y={46} cls="t-sm t-b">przekrój wałka, widok od czoła</T>
-          <circle cx={cx} cy={cy} r={R} className="p-con" fill={c.hatch} />
-          <circle cx={cx} cy={cy} r={3} className="pt" />
-          <line x1={cx} y1={cy} x2={cx + R} y2={cy} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={cx + R / 2} y={cy - 6} anchor="middle" cls="t-sm t-mono">D/2</T>
-          <Plytka k="C" tip={[cx + R, cy]} kier={0} s={2} />
-          <line x1={cx + R + 4} y1={cy + 2} x2={cx + R + 4} y2={cy + 62} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={cx + R + 10} y={cy + 50} cls="t-sm t-mono t-b t-acc">Fc</T>
-          <path d={`M ${cx - 40} ${cy - 30} A 50 50 0 0 1 ${cx + 30} ${cy - 40}`} className="p-cut thick" fill="none" markerEnd={c.a("cut")} />
-          <T x={cx - 46} y={cy - 40} anchor="end" cls="t-sm t-mono t-b">Mc</T>
-          <T x={250} y={90} cls="t-sm">Fc = kc · ap · fn</T>
-          <T x={250} y={110} cls="t-sm">Mc = Fc · D / 2000</T>
-          <T x={250} y={140} cls="t-sm t-mut">przykład:</T>
-          <T x={250} y={156} cls="t-sm t-mono">Fc = 1860 N</T>
-          <T x={250} y={172} cls="t-sm t-mono">D = 60 mm</T>
-          <T x={250} y={188} cls="t-sm t-mono t-b">Mc ≈ 56 Nm</T>
+          <T x={20} y={46} cls="t-sm t-b">przekrój wałka, skala wspólna</T>
+          {walek(c, 108, 136, 200, "Mc = 186 Nm")}
+          {walek(c, 276, 136, 60, "Mc ≈ 56 Nm")}
         </g>
       )}
     </Fig>

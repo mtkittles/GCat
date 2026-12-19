@@ -12,8 +12,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | scalone, PR #281 |
 | **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: #283, #284 |
 | **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | scalona, #285 |
-| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | PR #286 |
-| **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
+| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | scalona, #286 |
+| **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | PR #287 |
+| **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | po C2a |
 | **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
@@ -103,6 +104,23 @@ Decyzje Łukasza (19.12.2026): pełne π w całej Technologii od razu; 06.01–0
 W blokach `WzorSuwaki` jest nowe pole `warunek` („Granice wzoru” w panelu edytora): `lewa < prawa : komunikat` chowa wynik, `lewa <= prawa ~ uwaga` zostawia wynik z uwagą.
 
 Zostaje: reszta kart 05.02 (D) i 04.04 (E6), 06.04–08 (C2).
+
+## Paczka C2a: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T07 ten sam punkt pracy | moment liczony z mocy wejściowej (233 Nm), wniosek „moc mieści się z zapasem” | potrzeba i możliwości na wyjściu wrzeciona przy tych samych obrotach: ⌀200 wymaga 186 Nm i 3,72 kW, a ma 70 Nm i 1,40 kW; jedno obciążenie 266% | `tests/naped.test.ts`, `src/lib/naped.ts` |
+| 06.06 wykres | stałe kc 2000, punkt na brzegu poza skalą | kc z tabeli Mitsubishi dla wybranego posuwu, przyciski ⌀200 i ⌀60, poza 4500 obr/min komunikat zamiast punktu | ten sam test, zrzuty 390 i 1366 px |
+| 06.04 trzy czasy | jeden wynik 12,4 s | blok 12,4 s, oba G01 13,0 s, program 13,4 s; tabela porównana z parserem | ten sam test |
+| 06.04 G96 | wzór bez promienia granicznego | Rgr, start pod limitem i koniec przed osią | ten sam test |
+| 06.04 norma | drzewko symboli | pasek czasu na sztukę z wielkością partii | zrzuty |
+| 06.05 przykład ISCAR | suwak dawał 414 zamiast 413,1 | krok 1 i start 459 mm/min, powrót do przykładu | `tests/rachunki.test.ts` |
+| 06.05 menzurka | skala zmieniała się między wariantami | wspólna skala 300 cm³, gotowe zestawy 5 × 40, 20 × 10, A i B | zrzuty |
+| T06 mały wynik | 0,025 wyglądało jak 0 | dodatkowe miejsca po przecinku (`formatujWynik`) | `tests/naped.test.ts` |
+
+Decyzje Łukasza (19.12.2026): C2 w dwóch PR, karta 04.05 w całości (C2b), długość kart obliczeń do ok. 1000 słów.
+
+Tytuł karty 06.04 to teraz „Czas przejścia i czas cyklu”, adres bez zmian. Nie ma osobnego programu dla 06.06: sam tor w symulatorze nie mówi nic o obciążeniu wrzeciona.
 
 ## Materiały audytu w repo
 

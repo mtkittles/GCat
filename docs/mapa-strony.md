@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 373 |
+| Źródła w rejestrze | 375 |
 
 ## Drzewko
 
@@ -277,7 +277,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Prędkość skrawania i obroty wrzeciona  →  /technologia/obliczenia/predkosc-skrawania
     │   ├── Posuw na ostrze, na obrót i minutowy  →  /technologia/obliczenia/posuw
     │   ├── Grubość wióra i pocienienie  →  /technologia/obliczenia/grubosc-wiora
-    │   ├── Czas maszynowy  →  /technologia/obliczenia/czas-maszynowy
+    │   ├── Czas przejścia i czas cyklu  →  /technologia/obliczenia/czas-maszynowy
     │   ├── Wydajność skrawania Q  →  /technologia/obliczenia/wydajnosc-skrawania
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
@@ -451,9 +451,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 941 | 4 | 2 | 1 | 10 | podstawy | szkic |
 | [Posuw na ostrze, na obrót i minutowy](https://gcat.pl/technologia/obliczenia/posuw) | 875 | 4 | 1 | 1 | 8 | podstawy | szkic |
 | [Grubość wióra i pocienienie](https://gcat.pl/technologia/obliczenia/grubosc-wiora) | 585 | 5 | 0 | 1 | 10 | średni | szkic |
-| [Czas maszynowy](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 742 | 4 | 1 | 1 | 7 | podstawy | szkic |
-| [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 667 | 4 | 0 | 1 | 6 | podstawy | szkic |
-| [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 701 | 3 | 0 | 1 | 8 | średni | szkic |
+| [Czas przejścia i czas cyklu](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 765 | 4 | 1 | 0 | 7 | podstawy | szkic |
+| [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 583 | 4 | 0 | 1 | 6 | podstawy | szkic |
+| [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
 | [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 856 | 2 | 1 | 1 | 8 | średni | szkic |
 | [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 875 | 2 | 1 | 1 | 11 | średni | szkic |
 
