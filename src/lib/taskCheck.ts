@@ -42,7 +42,8 @@ export function runTaskChecks(src: string, checks: TaskCheck[], mode: "mill" | "
   const out: { ok: boolean; label: string; detail?: string }[] = [];
   const errs = [...prog.lines.flatMap((l) => l.errors), ...validate(prog).filter((i) => i.level === "error").map((i) => i.msg)];
   out.push({ ok: errs.length === 0, label: "Program bez błędów składni", detail: errs[0] });
-  const moves = prog.segments.filter((s) => s.kind !== "dwell");
+  // odjazd G28 do umownego punktu referencyjnego nie zmienia miejsca, w którym narzędzie skończyło pracę
+  const moves = prog.segments.filter((s) => s.kind !== "dwell" && !(s.kind === "rapid" && s.ref));
   const last = moves.length ? moves[moves.length - 1].to : null;
   const end = last && lathe ? { ...last, x: last.x * 2 } : last;
   const ctx = execContext(prog.lines, lathe);

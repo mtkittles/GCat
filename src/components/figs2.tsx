@@ -1,4 +1,4 @@
-import { Code, Dim, Fig, Grid, mapper, Pt, T } from "./fig";
+import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
 
 const deg = (a: number) => (a * Math.PI) / 180;
 
@@ -227,27 +227,28 @@ export function Groove() {
 
 /* ================= G76 (frezarka): wytaczanie dokładne ================= */
 export function FineBore() {
-  const z = (v: number) => 44 - v * 6;
-  const L = 130, Rr = 230;
+  // wysokości bez skali: Z20 (poziom początkowy), R2, Z0, Z−25
+  const yP = 48, yR = 84, y0 = 98, yD = 196, L = 120, Rr = 220, os = 170, q = 14;
   return (
-    <Fig id="g76m" code="G76" title="Wytaczanie z orientacją i odsunięciem ostrza" h={240} legend={["cut", "rap", "acc", "stock"]}
-      caption={<>Na dnie wrzeciono staje w stałej pozycji (<b>M19</b>), ostrze odsuwa się od ścianki o <b>Q</b> i narzędzie wyjeżdża szybkim ruchem, nie rysując otworu.</>}>
+    <Fig id="g76m" code="G76" title="Wytaczanie z orientacją i odsunięciem ostrza" h={252} legend={["cut", "rap", "acc", "stock"]}
+      caption={<>(1) dojazd do R, (2) posuw do Z, (3) orientacja wrzeciona, (4) odsunięcie ostrza o <b>Q</b>, (5) wyjazd szybki, (6) powrót na oś otworu. Z <b>G98</b> wyjazd kończy się na poziomie początkowym, z <b>G99</b> na R.</>}>
       {(c) => (
         <g>
-          <line x1={40} y1={z(2)} x2={330} y2={z(2)} className="p-cons" />
-          <T x={330} y={z(2) - 5} anchor="end" cls="t-mono t-acc">R</T>
-          <rect x={60} y={z(0)} width={L - 60} height={z(-24) - z(0)} fill={c.hatch} className="p-con" />
-          <rect x={Rr} y={z(0)} width={300 - Rr} height={z(-24) - z(0)} fill={c.hatch} className="p-con" />
-          <line x1={L} y1={z(-24)} x2={Rr} y2={z(-24)} className="p-con" />
-          <line x1={218} y1={z(2)} x2={218} y2={z(-20)} className="p-cut thick draw" pathLength={1} markerEnd={c.a("cut")} />
-          <rect x={196} y={z(-20) - 6} width={30} height={9} className="holder" />
-          <path d={`M 226 ${z(-20) - 6} l 4 4 l -4 5 z`} className="cutter" />
-          <line x1={212} y1={z(-20) + 12} x2={200} y2={z(-20) + 12} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={206} y={z(-20) + 26} anchor="middle" cls="t-mono t-acc t-b">Q</T>
-          <line x1={200} y1={z(-20)} x2={200} y2={z(4)} className="p-rap" markerEnd={c.a("rap")} />
-          <T x={150} y={z(-8)} anchor="middle" cls="t-mono">M19</T>
-          <T x={176} y={z(-8)} cls="t-rap">wyjazd</T>
-          <T x={236} y={z(-20) + 4} cls="t-mut">ścianka bez rysy</T>
+          {([[yP, "Z20 (G98)"], [yR, "R2 (G99)"], [yD, "Z−25"]] as const).map(([y, t]) => <g key={t}><line x1={40} y1={y} x2={262} y2={y} className="p-cons" /><T x={268} y={y + 4} cls="t-sm t-mono">{t}</T></g>)}
+          <T x={268} y={y0 + 12} cls="t-sm t-mono">Z0</T>
+          <rect x={50} y={y0} width={L - 50} height={118} fill={c.hatch} className="p-con" />
+          <rect x={Rr} y={y0} width={262 - Rr} height={118} fill={c.hatch} className="p-con" />
+          <line x1={L} y1={y0 + 118} x2={Rr} y2={y0 + 118} className="p-con" />
+          <rect x={os - q - 20} y={yD - 24} width={40} height={18} rx={2} className="holder" />
+          <path d={`M ${os - q + 20} ${yD - 10} l 30 0 l -8 10 l -22 0 z`} className="cutter" />
+          <line x1={os} y1={yP} x2={os} y2={yR} className="p-rap" markerEnd={c.a("rap")} />
+          <line x1={os} y1={yR} x2={os} y2={yD} className="p-cut thick draw" pathLength={1} markerEnd={c.a("cut")} />
+          <line x1={os} y1={yD + 8} x2={os - q} y2={yD + 8} className="p-acc thick" markerEnd={c.a("acc")} />
+          <line x1={os - q} y1={yD} x2={os - q} y2={yP} className="p-rap" markerEnd={c.a("rap")} />
+          <line x1={os - q} y1={yP - 8} x2={os} y2={yP - 8} className="p-rap" markerEnd={c.a("rap")} />
+          <Step x={os + 14} y={66} n={1} /><Step x={os + 14} y={136} n={2} /><Step x={os + 8} y={yD - 34} n={3} />
+          <Step x={os + 14} y={yD + 10} n={4} /><Step x={os - q - 14} y={136} n={5} /><Step x={os + 14} y={yP - 10} n={6} />
+          <T x={40} y={yD + 44} cls="t-sm">orientacja odbywa się w cyklu, bez osobnego bloku M19</T>
         </g>
       )}
     </Fig>

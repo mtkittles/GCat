@@ -20,6 +20,9 @@ sources:
       G83 — wiercenie z wycofaniem do płaszczyzny R po każdym kroku Q; powrót
       ruchem szybkim do luzu d nad poprzednią głębokością, d z parametru
     loc: rozdz. 4, s. 89; parametr 5115 — rozdz. 7.2.22, s. 238
+  - id: fanuc-0i-d-frezarka
+    where: G83 — krok Q i powrót nad poprzednie dno, odstęp z parametru 5115
+    loc: rozdz. 5.1.6, s. 49–50
   - id: haas
     where: Q, płaszczyzna R i wycofanie w G83
     url: >-
@@ -105,11 +108,15 @@ Czas wiercenia liczy się z drogi posuwu roboczego i posuwu minutowego. Otwór p
 
 W głębszym otworze wiercenie dzieli się na kroki. Na Fanucu cykl G83 po każdym kroku Q wycofuje wiertło ruchem szybkim do płaszczyzny R. Potem wraca szybko na luz d nad poprzednią głębokością, ustawiany parametrem sterowania. Wiór wychodzi z otworu, ale cykl trwa dłużej o drogę posuwu po luzach i o ruchy szybkie.
 
-**Przykład.** Otwór z programu niżej: Z−34, R2, Q10, posuw 478 mm/min. Luz d = 1 mm i posuw szybki 10 m/min przyjęto do rachunku. Wiertło wchodzi cztery razy, a droga posuwu rośnie z 36 do 39 mm.
+**Przykład.** Otwór z programu niżej: Z−34, R2, Q10, posuw 478 mm/min. Luz d = 1 mm i posuw szybki 10 m/min przyjęto do rachunku. Z0 leży na górnej powierzchni płyty, a ruch roboczy zaczyna się 2 mm nad nią, więc do dna jest 36 mm. Krok Q liczy się od płaszczyzny R: kolejne wejścia kończą się na Z−8, Z−18, Z−28 i Z−34. Ostatnie ma tylko 6 mm. Każde następne wejście zaczyna posuw 1 mm nad poprzednim dnem, więc droga posuwu rośnie z 36 do 39 mm.
 
-<Wzor f="T_{G81} = \frac{36}{478} \cdot 60 \approx 4,5\ \text{s} \\ T_{G83} = \frac{39}{478} \cdot 60 + \frac{165}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="Cykl G81: sam posuw roboczy; Cykl G83: posuw roboczy i 165 mm ruchów szybkich" kind="obliczenie" />
+Oba czasy liczone są od Z10 do powrotu na R2, bez rozpędzania osi. Ruchy szybkie to w G81 44 mm, a w G83 161 mm.
 
-Krok zmienia czas wyraźnie. Przy Q = 5 mm wiertło wchodzi siedem razy i cykl trwa ok. 6,9 s, przy Q = 20 mm dwa razy i ok. 5,1 s. Głębokość, od której potrzebne są wycofania, i zalecany krok podaje producent wiertła. Fanuc ma też cykl G73, który wycofuje wiertło tylko o niewielką wartość. Jest szybszy, ale wiór zostaje w otworze.
+<Wzor f="T_{G81} = \frac{36}{478} \cdot 60 + \frac{44}{10\,000} \cdot 60 \approx 4,8\ \text{s} \\ T_{G83} = \frac{39}{478} \cdot 60 + \frac{161}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="Cykl G81: 36 mm posuwem i 44 mm ruchem szybkim; Cykl G83: 39 mm posuwem i 161 mm ruchem szybkim" kind="obliczenie" />
+
+Krok zmienia czas wyraźnie. Przy Q = 5 mm wiertło wchodzi osiem razy i cykl trwa ok. 7,3 s, przy Q = 20 mm dwa razy i ok. 5,1 s. Głębokość, od której potrzebne są wycofania, i zalecany krok podaje producent wiertła. Fanuc ma też cykl G73, który wycofuje wiertło tylko o niewielką wartość. Krótkie cofnięcie pomaga łamać wiór, ale go nie wyprowadza.
+
+W bloku G83 litera Q to krok w milimetrach. We wzorze na wydajność Q oznacza objętość wióra na minutę.
 
 Na rysunku niżej porównaj oba cykle i zmień krok Q. Mały krok to więcej wycofań i dłuższy czas, za to wiór częściej opuszcza otwór.
 
@@ -153,6 +160,6 @@ Obroty i posuw z przykładu trafiają do programu wprost: S2389 i F478. Na freza
 1. `T1 M06` wymienia narzędzie na wiertło ⌀12 mm. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1.
 2. `S2389 M03` włącza obroty z przykładu rachunkowego, `M08` włącza chłodziwo.
 3. `G00 X30. Y20.` i `G00 Z10.` ustawiają wiertło nad środkiem otworu.
-4. `G99 G83 Z-34. R2. Q10. F478` wierci krokami po 10 mm do Z−34 z posuwem 478 mm/min. Po każdym kroku wiertło wraca do płaszczyzny R.
+4. `G99 G83 Z-34. R2. Q10. F478` wierci do Z−34 z posuwem 478 mm/min. Wejścia kończą się na Z−8, Z−18, Z−28 i Z−34, po każdym wiertło wraca do płaszczyzny R.
 5. `G80` kończy cykl, `G00 Z50.` wycofuje wiertło.
 6. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.

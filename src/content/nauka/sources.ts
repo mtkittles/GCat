@@ -85,6 +85,13 @@ export const sources: Record<string, Source> = {
     note: "Kopia instrukcji w serwisie naprawczym, nie na stronie FANUC.",
     internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — rozstrzygają to B-54024E/01 i B-62564E/02 (obroty z bloku przed G97). Seria sterowania do wpisania.",
   },
+  "fanuc-0i-d-frezarka": {
+    id: "fanuc-0i-d-frezarka", short: "FANUC 0i-D — frezarka, B-64304EN-2/01", author: "FANUC",
+    title: "Operator's Manual (For Machining Center System)", edition: "01", number: "B-64304EN-2/01",
+    url: "https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf", accessed: "12/2026",
+    note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój), G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70.",
+  },
   "fanuc-6t-b": {
     id: "fanuc-6t-b", short: "FANUC System 6T Model B, B-54024E/01", author: "FANUC",
     title: "FANUC System 6T-Model B. Operator's manual", edition: "01", number: "B-54024E/01",

@@ -34,10 +34,8 @@ export function szybkoPrzezMaterial(src: string, tools?: Record<string, Partial<
   let acc = 0;
   p.segments.forEach((s, i) => {
     const raw = p.lines[s.line].raw.trim();
-    // cykle G70–G76 liczą dosunięcia względem własnego naddatku; po G28 symulator nie pokazuje punktu
-    // referencyjnego, więc pierwszy ruch rysuje z poprzedniego miejsca (ograniczenie widoku, nie programu)
-    const poG28 = p.lines.slice(0, s.line).reverse().find((l) => /[XZUW]-?\d/.test(l.raw.replace(/\(.*?\)/g, "")));
-    if (s.kind === "rapid" && Math.abs(s.to.z - s.from.z) > 0.01 && !CYKL.test(raw) && !/\bG28\b/.test(poG28?.raw ?? "")) {
+    // cykle G70–G76 liczą dosunięcia względem własnego naddatku
+    if (s.kind === "rapid" && Math.abs(s.to.z - s.from.z) > 0.01 && !CYKL.test(raw)) {
       let worst = 0, at = "";
       for (let k = 1; k <= 400; k++) {
         const t = k / 400, x = s.from.x + (s.to.x - s.from.x) * t, z = s.from.z + (s.to.z - s.from.z) * t;

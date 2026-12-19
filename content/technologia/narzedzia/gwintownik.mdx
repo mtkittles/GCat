@@ -129,7 +129,7 @@ Przykład rachunkowy (obroty przyjęte do rachunku, nie zalecenie): gwint M10 ×
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Cykl G84 wkręca gwintownik do Z, w dnie odwraca obroty i wykręca go tym samym torem. Gwintowanie sztywne włącza na wielu sterowaniach kod M (np. M29 na Fanucu), a nazwę kodu ustala producent maszyny. Program poniżej nacina gwint M10 × 1,5 w otworze ⌀8,5 mm wywierconym wcześniej (artykuł [Wiertło kręte](/technologia/narzedzia/wiertlo-krete)), z wartościami z przykładu rachunkowego.
+Cykl G84 wkręca gwintownik do Z. Po osiągnięciu Z wrzeciono zmienia kierunek, a gwintownik wraca posuwem do płaszczyzny R. Z G98 jedzie stamtąd ruchem szybkim na poziom początkowy. Gwintowanie sztywne włącza na wielu sterowaniach kod M (np. M29 na Fanucu), a numer i sposób użycia tej funkcji ustala producent maszyny. Program poniżej nacina gwint M10 × 1,5 w otworze ⌀8,5 mm wywierconym wcześniej (artykuł [Wiertło kręte](/technologia/narzedzia/wiertlo-krete)), z wartościami z przykładu rachunkowego.
 
 <Diagram id="g84-depths" />
 

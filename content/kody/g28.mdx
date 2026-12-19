@@ -75,6 +75,11 @@ sources:
     loc: >-
       rozdz. 3.1, tab. 3.1, s. 71; rozdz. 4, s. 83; parametr 1015#4 ZRL — rozdz.
       7.2.7, s. 167; 1401#1 LRP — rozdz. 7.2.11, s. 171
+  - id: fanuc-30i-programowanie
+    where: >-
+      G28 — ruch szybki przez punkt pośredni do punktu referencyjnego, tylko
+      osie z bloku; G29 i G30
+    loc: rozdz. 6.1, s. 69–73
 example:
   src: |-
     G21 G90 G94 G17
@@ -124,6 +129,8 @@ Współrzędne w bloku G28 opisują **punkt pośredni**, a ich znaczenie zależy
 <Note kind="warn">
   Drugi etap prowadzi tam, gdzie producent ustawił punkt referencyjny. Na typowej frezarce pionowej to górne położenie osi Z, ale nie jest to reguła dla każdej maszyny. Przed użyciem G28 sprawdź jego położenie w dokumentacji maszyny i to, czy droga do niego jest wolna (zaciski, wysokie elementy, oś obrotowa).
 </Note>
+
+Program nie podaje położenia punktu referencyjnego, więc symulator przyjmuje umowne, poza detalem, i oznacza je jako „punkt ref. umowny”. Następny ruch zaczyna się stamtąd. Drogi i czasu tego odjazdu nie przenoś na maszynę.
 
 ## Kiedy się stosuje \{#kiedy-się-stosuje}
 

@@ -56,7 +56,7 @@ import { segSeconds } from "@/lib/parser/stats";
 import { useMedia } from "@/lib/ui/prefs";
 import { useSimBarSlot } from "./simBarSlot";
 import { framed } from "./frame";
-import { KROK_SUWAKA, miejsce, opisObrotow, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
+import { KROK_SUWAKA, miejsce, opisObrotow, opisRef, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
 import { progressAfterLine, progressAtLine } from "./seek";
 import { PROG_LINE_EVENT, progHash, type ProgLineDetail } from "@/lib/progHash";
 const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} aria-busy="true" aria-label="Wczytywanie edytora" /> });
@@ -310,7 +310,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     // frezarka: kadr obejmuje też półfabrykat i tor wzorcowy zadania (tokarka — bez zmian, pręt dokłada latheStockBox)
     if (!partSegs) return mode === "mill" ? framed(program.bounds, showStock && !compact && !showcase ? stockBox : undefined, refSegments) : program.bounds;
     const min = { x: 0, y: 0, z: 0 }, max = { x: 0, y: 0, z: 0 };
-    for (const sg of partSegs) for (const p of [sg.from, sg.to]) for (const k of ["x", "y", "z"] as const) { min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]); }
+    for (const [i, sg] of partSegs.entries()) for (const p of [...(opisRef(partSegs[i - 1]) ? [] : [sg.from]), ...(opisRef(sg) ? [] : [sg.to])]) for (const k of ["x", "y", "z"] as const) { min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]); }
     return { min, max };
   }, [partSegs, program, mode, showStock, compact, showcase, stockBox, refSegments]);
   const lengths = useMemo(() => segments.map(playLength), [segments]);
@@ -1098,6 +1098,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         mode === "mill"
           ? `X ${fmt(currentPos.x)}  Y ${fmt(currentPos.y)}  Z ${fmt(currentPos.z)}`
           : `${opisX(currentPos.x, mode)}  Z ${fmt(currentPos.z)}`,
+        ...(opisRef(segments[segIdx]) ? [opisRef(segments[segIdx])!] : []),
         `${slowoT(activeToolNo, mode)}  ${TOOL_LABEL[activeTool.kind]}${isLatheTool(activeTool.kind) ? ` rε${activeTool.d}` : ` ⌀${activeTool.d}`}${activeTool.tiltA || activeTool.tiltB ? `  A${activeTool.tiltA}° B${activeTool.tiltB}°` : ""}`,
         L ? `linia ${L.index + 1}: ${(L.raw.trim() || "—").slice(0, 34)}` : "koniec programu",
       ];
@@ -1123,7 +1124,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const obr = st ? opisObrotow(obroty(st, curSeg?.kind === "rapid" ? inverseFrames(curSeg.to, st).x : progPos.x), st.units) : null;
   const obrWiersze = obr ? wierszeObrotow(obr) : ["n —"];
   const sTekst = mode === "lathe" ? obrWiersze : [st?.css != null ? `S ${st.css}` : st?.spindle != null ? `S ${st.spindle}` : "S --"];
-  const tSlowo = slowoT(activeToolNo, mode), xTekst = opisX(currentPos.x, mode);
+  const tSlowo = slowoT(activeToolNo, mode), xTekst = opisX(currentPos.x, mode), refTekst = opisRef(segments[segIdx]);
 
   const readProbe = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const m = mapRef.current; if (!m) return;
@@ -1488,7 +1489,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       <div className={`fs-coords${mode === "lathe" ? " is-lathe" : ""}`} tabIndex={0}>
         <span>{xTekst}</span>
         {mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}
-        <span>Z {fmt(currentPos.z)}</span>
+        <span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
         {st?.rotary && (["a", "b", "c"] as const).filter((k) => st.rotary![k] !== undefined).map((k) => <span key={k}>{k.toUpperCase()} {fmt(st.rotary![k]!)}°</span>)}
         {offsetActive && <span title="W układzie programu">prog X {fmt(mode === "lathe" ? progPos.x * 2 : progPos.x)}{mode === "mill" ? ` Y ${fmt(progPos.y)}` : ""} Z {fmt(progPos.z)}</span>}
         <span>{st?.feed != null ? `F ${st.feed}` : "F --"}</span>
@@ -1529,7 +1530,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             {showcaseItems}
           </ol>
           <div className="showcase-state">
-            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
             {st?.feed != null && <span>F {st.feed}</span>}
             {(mode === "lathe" || st?.spindle != null) && sTekst.map((x) => <span key={x[0]}>{x}</span>)}
             <span className="is-tool">{tSlowo} · {TOOL_LABEL[activeTool.kind]}</span>
@@ -1831,7 +1832,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         {!compact && !appLayout && learn && <div className="m-sim learn-wrap"><LearnPanel program={program} activeLine={activeLine} mode={mode} /></div>}
         {!compact && st && !asideOn && (
           <div className="sim-state m-sim" aria-label="Stan maszyny">
-            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>{refTekst && <span title="Położenie punktu referencyjnego zna tylko maszyna, symulator przyjmuje umowne">{refTekst}</span>}
             <span>G{st.motion ?? "--"}</span><span>G{st.plane}</span><span>{st.absolute ? "G90" : "G91"}</span>
             <span title="Aktywny układ współrzędnych">{wcsLabel(st)}</span>
             {zeroMark && <span title="Zero układu programu w maszynie (układ + G52 + G92 + TRANS)">zero X {fmt(mode === "lathe" ? zeroMark.x * 2 : zeroMark.x)}{mode === "mill" ? ` Y ${fmt(zeroMark.y)}` : ""} Z {fmt(zeroMark.z)}</span>}

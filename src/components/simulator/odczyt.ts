@@ -41,6 +41,9 @@ export const zSuwaka = (v: number, total: number) => (v >= total - KROK_SUWAKA ?
 /** X na tokarce: średnica jak w programie i promień; frezarka: sama współrzędna. */
 export const opisX = (x: number, mode: "mill" | "lathe") => (mode === "lathe" ? `X ⌀${f2(x * 2)} · R ${f2(x)}` : `X ${f2(x)}`);
 
+/** Dopisek przy pozycji, gdy narzędzie jedzie do umownego punktu referencyjnego (G28, G30) albo w nim stoi. */
+export const opisRef = (sg: Segment | undefined) => (sg?.kind === "rapid" && sg.ref ? "punkt ref. umowny" : null);
+
 export interface OpisObrotow { tryb: "G96" | "G97"; vc: string | null; n: string; jedn: string; uwaga: string | null }
 
 /** Wartość zadana i obroty osobno. Brak danych jest nazwany, a nie zastąpiony starą liczbą. */

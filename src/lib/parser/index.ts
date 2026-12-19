@@ -744,6 +744,10 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       const g31 = gs.includes(31);
       if (s.motion === null && !g28 && !g31) {
         errors.push("Brak aktywnej funkcji ruchu (G00/G01/G02/G03).");
+      } else if (gs.includes(29) && state.mid) {
+        // G29 wraca przez punkt pośredni zapamiętany przy G28/G30 (tamże, seria M)
+        segments.push({ kind: "rapid", from, to: state.mid, line: index }, { kind: "rapid", from: state.mid, to: target, line: index });
+        desc.push(`Przez punkt pośredni do ${pt(target, s.plane, dia)}`);
       } else if (s.motion === 0 || g28) {
         segments.push({ kind: "rapid", from, to: target, line: index, ...(tcpMove ? { tcp: true } : {}) });
         if (!rotaryOnly) desc.push(`Szybki dojazd do ${pt(tcpMove ? progTarget : target, s.plane, dia)}`);
@@ -780,6 +784,17 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         }
       }
       s.pos = target; s.prog = progTarget;
+      // G28/G30: po punkcie pośrednim osie z bloku jadą do punktu referencyjnego (FANUC B-64304EN/03, 6.1, s. 69–73).
+      // Jego położenie zna tylko maszyna, więc symulator przyjmuje umowne, poza detalem.
+      if (gs.some((g) => g === 28 || g === 30) && !tcpMove) {
+        const ref = { ...target }, um = dia ? REF_UMOWNY.lathe : REF_UMOWNY.mill;
+        const osie = (["x", "y", "z"] as const).filter((ax) => get(ax.toUpperCase()) !== undefined || (dia && get(ax === "x" ? "U" : ax === "z" ? "W" : "Y") !== undefined));
+        for (const ax of osie) ref[ax] = Math.max(target[ax], um[ax]);
+        if (["x", "y", "z"].every((ax) => from[ax as keyof Vec3] === target[ax as keyof Vec3])) segments.pop();
+        segments.push({ kind: "rapid", from: target, to: ref, line: index, ref: true });
+        s.mid = target; s.pos = ref; s.prog = toProg(ref, s);
+        desc.push(`osie ${osie.map((ax) => ax.toUpperCase()).join(", ")} do punktu referencyjnego — położenie umowne, prawdziwe zależy od maszyny`);
+      }
       // 4. oś: kąt A na początku i końcu odcinka (ruch jednoczesny X/Y/Z + A w jednym bloku).
       const aPrev = state.rotary?.a, aNew = s.rotary?.a;
       if (aPrev !== undefined || aNew !== undefined) for (const sg of segments) if (sg.kind !== "dwell") sg.a = { from: aPrev ?? aNew ?? 0, to: aNew ?? aPrev ?? 0 };
@@ -1104,12 +1119,18 @@ export function applyFrames(p: Vec3, s: MachineState) {
   }
 }
 
+/**
+ * Umowny punkt referencyjny [mm] w układzie symulatora (tokarka: promień). Programu nie da się z niego odczytać:
+ * prawdziwe położenie ustawia producent w parametrach maszyny.
+ */
+export const REF_UMOWNY = { mill: { x: 200, y: 150, z: 100 }, lathe: { x: 100, y: 0, z: 200 } } as const;
+
 const CYCLE_NAME: Record<number, string> = {
   73: "wiercenie głębokie z krótkim wycofaniem (G73)",
   81: "wiercenie (G81)",
   82: "wiercenie z postojem na dnie (G82)",
   83: "wiercenie głębokie z pełnym wycofaniem (G83)",
-  84: "gwintowanie (G84)",
+  84: "gwintowanie (G84), na dnie nawrót wrzeciona i powrót posuwem do R",
   85: "wytaczanie z wyjściem na posuwie (G85)",
   86: "wytaczanie ze stopem wrzeciona (G86)",
   89: "wytaczanie z postojem (G89)",
@@ -1149,12 +1170,14 @@ function cycleSegments(from: Vec3, xy: Vec3, c: CannedCycle, line: number): Segm
     }
   } else {
     move({ ...cur, z: c.z }, "linear");
+    // G82 i G89: postój na dnie, narzędzie dalej się obraca (FANUC B-64304EN-2/01, 5.1.5 i 5.1.13)
+    if (c.p && (c.code === 82 || c.code === 89)) out.push({ kind: "dwell", from: { ...cur }, to: { ...cur }, seconds: c.p / 1000, line });
   }
 
-  // wyjście
+  // wyjście: G84, G85 i G89 wracają posuwem tylko do R (tamże, 5.1.8, 5.1.9, 5.1.13), dalej z G98 ruchem szybkim
   const backZ = c.retract === 98 ? c.initialZ : c.r;
-  if (c.code === 84 || c.code === 85 || c.code === 89) move({ ...cur, z: backZ }, "linear");
-  else move({ ...cur, z: backZ }, "rapid");
+  if (c.code === 84 || c.code === 85 || c.code === 89) move({ ...cur, z: c.r }, "linear");
+  if (cur.z !== backZ) move({ ...cur, z: backZ }, "rapid");
   return out;
 }
 
@@ -1168,8 +1191,12 @@ function pt(p: Vec3, plane: Plane, dia = false) {
 function computeBounds(segments: Segment[]) {
   const min: Vec3 = { x: 0, y: 0, z: 0 };
   const max: Vec3 = { x: 0, y: 0, z: 0 };
+  // umowny punkt referencyjny nie rozpycha kadru
+  const poza: Record<keyof Vec3, Set<number>> = { x: new Set(), y: new Set(), z: new Set() };
+  for (const sg of segments) if (sg.kind === "rapid" && sg.ref) for (const k of ["x", "y", "z"] as const) if (sg.to[k] !== sg.from[k]) poza[k].add(sg.to[k]);
   const add = (p: Vec3) => {
     (["x", "y", "z"] as const).forEach((k) => {
+      if (poza[k].has(p[k])) return;
       min[k] = Math.min(min[k], p[k]);
       max[k] = Math.max(max[k], p[k]);
     });

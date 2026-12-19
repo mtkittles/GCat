@@ -27,6 +27,8 @@ export interface MachineState {
   css?: number | null;
   /** Ostatnie S podane przy G96 — wraca, gdy po G97 blok G96 nie ma S (FANUC). */
   cssLast?: number | null;
+  /** Punkt pośredni z ostatniego G28/G30 (układ maszyny) — wraca przez niego G29. */
+  mid?: Vec3;
   /** Obroty `spindle` przeliczone z G96 w bloku G97 bez S. */
   zG96?: boolean;
   maxRpm?: number | null;
@@ -101,7 +103,8 @@ export interface MultiAxis {
 }
 
 export type Segment =
-  | ({ kind: "rapid"; from: Vec3; to: Vec3; line: number; a?: RotaryA } & MultiAxis)
+  /** `ref`: dojazd G28/G30 do umownego punktu referencyjnego. */
+  | ({ kind: "rapid"; from: Vec3; to: Vec3; line: number; a?: RotaryA; ref?: true } & MultiAxis)
   | ({ kind: "linear"; from: Vec3; to: Vec3; line: number; a?: RotaryA } & MultiAxis)
   | ({
       kind: "arc";
