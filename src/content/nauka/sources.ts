@@ -78,6 +78,25 @@ export const sources: Record<string, Source> = {
     url: "https://cdn.mscdirect.com/global/images/ProductDataSheet/pds_rota-splus20operatingmanual_manual%20data%20sheet.pdf", accessed: "12/2026",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): Fsp0 — siła początkowa na postoju, działa promieniowo na przedmiot przez szczęki; siła odśrodkowa zmniejsza ją albo zwiększa zależnie od tego, czy zacisk jest z zewnątrz do środka, czy od środka na zewnątrz; Sz ≥ 1,5 i Ssp ≥ 1,5 (VDI 3106); siła odśrodkowa najwyżej 67% siły początkowej (DIN EN 1550); wynik nie może przekroczyć siły wybitej na uchwycie.",
   },
+  "fanuc-30i-programowanie": {
+    id: "fanuc-30i-programowanie", short: "FANUC — programowanie, B-64304EN/03", author: "FANUC",
+    title: "CNC Programming manual — część wspólna dla tokarek i frezarek", edition: "03", number: "B-64304EN/03",
+    url: "https://cnchospital.com.tr/wp-content/uploads/2021/12/B-64304EN_03.pdf#page=127", accessed: "12/2026",
+    note: "Kopia instrukcji w serwisie naprawczym, nie na stronie FANUC.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — w symulatorze położenie w bloku G97. Seria sterowania do wpisania.",
+  },
+  "sinumerik-840d-nc": {
+    id: "sinumerik-840d-nc", short: "SINUMERIK 840D sl — NC programming", author: "Siemens",
+    title: "SINUMERIK 840D sl / 840DE sl — NC programming, Programming Manual", edition: "12/2019",
+    url: "https://cache.industry.siemens.com/dl/files/937/109777937/att_1014249/v1/840Dsl_ncprogramming_progr_man_1219_en-US.pdf?download=true", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026), 2.6.3: bez nowego S po G97 zostają ostatnie obroty ustawione przez G96 (G961, G962). To samo w ISO Turning 02/2012.",
+  },
+  "sinumerik-808d-toczenie": {
+    id: "sinumerik-808d-toczenie", short: "SINUMERIK 808D — toczenie, programowanie", author: "Siemens",
+    title: "SINUMERIK 808D. Toczenie, część 2: Programowanie (instrukcje Siemens)", edition: "12/2012",
+    url: "https://cache.industry.siemens.com/dl/files/673/67312673/att_81594/v1/808D_OPT_Part2_Programming_Siemens_1212_pol_pl-PL.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 1.5.1, s. 72: po G97 bez nowego S wrzeciono obraca się z ostatnią prędkością określoną przy aktywnym G96. Wersja oprogramowania V4.4.2.",
+  },
   sinumerik: {
     id: "sinumerik", short: "SINUMERIK — Podstawy programowania", author: "Siemens",
     title: "SINUMERIK 840D sl / 828D — Programming Manual, Fundamentals",

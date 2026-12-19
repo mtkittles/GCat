@@ -8,7 +8,7 @@ import type {
   Vec3,
   Word,
 } from "./types";
-import { czasOdcinka } from "./wrzeciono";
+import { czasOdcinka, obrotyG96 } from "./wrzeciono";
 import { axisByAxis, detectKin, eulerZXZ, lerpRot, mul as mulMat, mulV, rot3, solveAngles, tableMat, tr, type Kin } from "./kinematics";
 
 export * from "./types";
@@ -404,11 +404,23 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
           else { s.feedMode = 94; desc.push("Posuw w mm/min (G94)"); }
           break;
         case 95: s.feedMode = 95; desc.push("Posuw w mm/obr (G95)"); break;
-        case 96: s.css = get("S") ?? s.css ?? s.cssLast ?? null; s.cssLast = s.css; desc.push(`Stała prędkość skrawania ${s.css === null ? "bez S" : `${fmt(s.css)} ${s.units === "inch" ? "ft/min" : "m/min"}`} (G96)`); break;
+        case 96: {
+          // bez S wraca ostatnia prędkość z G96; gdy jej nie było, sterowanie przyjmuje 0 (FANUC B-64304EN/03, 9.3)
+          const jest = get("S") ?? s.css ?? s.cssLast ?? null;
+          s.css = s.cssLast = jest ?? 0;
+          desc.push(jest === null ? "Stała prędkość skrawania (G96) bez S — sterowanie przyjmuje 0" : `Stała prędkość skrawania ${fmt(jest)} ${s.units === "inch" ? "ft/min" : "m/min"} (G96)`);
+          break;
+        }
         case 97:
-          // po G96 stara wartość S z G97 już nie obowiązuje — bez nowego S obroty są nieznane
-          if (s.css != null && get("S") === undefined) s.spindle = null;
-          s.css = null; desc.push("Stałe obroty wrzeciona (G97)"); break;
+          // Bez nowego S po G96 zostają obroty przeliczone z prędkości skrawania (FANUC B-64304EN/03, s. 101; SINUMERIK 840D sl, 2.6.3),
+          // a nie liczba S z G96 ani stare S z G97. Średnica: położenie noża, w którym stoi blok G97.
+          if (s.css != null && get("S") === undefined) {
+            const n = obrotyG96(s, state.prog.x);
+            s.spindle = n === null ? null : Math.round(n); s.zG96 = true;
+            desc.push(n === null ? "Stałe obroty wrzeciona (G97) bez S — w osi i bez G50 obrotów nie da się przeliczyć"
+              : `Stałe obroty wrzeciona (G97) bez S — ${fmt(Math.round(n))} obr/min przeliczone z G96 S${fmt(s.css)} na ⌀${fmt(Math.abs(state.prog.x) * 2)}`);
+          } else desc.push("Stałe obroty wrzeciona (G97)");
+          s.css = null; break;
         case 50:
           if (dia) { s.maxRpm = get("S") ?? s.maxRpm ?? null; desc.push(`Limit obrotów wrzeciona ${fmt(get("S") ?? 0)} obr/min (G50)`); }
           else desc.push("Kasowanie skalowania (G50)");
@@ -522,7 +534,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     const isDwell = gs.includes(4);
     const f = get("F"); if (f !== undefined && !isDwell) { s.feed = f; }
     const sp = get("S"); if (sp !== undefined && !gs.includes(96) && !(dia && gs.includes(50)) && !isDwell) {
-      if (s.css != null) { s.css = sp; s.cssLast = sp; } else s.spindle = sp;
+      if (s.css != null) { s.css = sp; s.cssLast = sp; } else { s.spindle = sp; s.zG96 = false; }
     }
     const t = get("T"); if (t !== undefined) { s.tool = t; desc.push(`Wybierz narzędzie T${fmt(t)}`); }
 

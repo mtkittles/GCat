@@ -27,6 +27,8 @@ export interface MachineState {
   css?: number | null;
   /** Ostatnie S podane przy G96 — wraca, gdy po G97 blok G96 nie ma S (FANUC). */
   cssLast?: number | null;
+  /** Obroty `spindle` przeliczone z G96 w bloku G97 bez S. */
+  zG96?: boolean;
   maxRpm?: number | null;
   spindleOn: "cw" | "ccw" | "off";
   coolant: boolean;
