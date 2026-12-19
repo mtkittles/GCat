@@ -657,7 +657,7 @@ export const walekRowkiGwint: LibProgram = {
     { t: 101, op: "Planowanie czoła i toczenie zgrubne", how: "G01 do X−1,6; G71 U2 R0,5, naddatek U0,4 W0,1" },
     { t: 202, op: "Toczenie na gotowo: fazy, stopnie, promień R4", how: "G42 + G70 P10 Q20" },
     { t: 303, op: "Podcięcie pod gwint Ø20", how: "G75 X20 Z−24 P1000 Q1000" },
-    { t: 303, op: "Trzy rowki Ø28 co 8 mm", how: "M98 P3100 L3 — podprogram przesuwa się W−8" },
+    { t: 303, op: "Trzy rowki Ø28 co 8 mm", how: "M98 P3100 L3 — podprogram najpierw przesuwa się W−8, potem wcina rowek" },
     { t: 404, op: "Gwint M24×2", how: "G76 P010060 Q50, X21,55 Z−21 P1230 Q300 F2" },
     { t: 505, op: "Odcięcie detalu", how: "G01 X−0,5 F0,04 przy stałych obrotach G97" },
   ],
@@ -707,7 +707,7 @@ G00 X28. Z-23.
 G75 R0.5
 G75 X20. Z-24. P1000 Q1000 F0.05
 G00 X36.
-G00 Z-30.
+G00 Z-22.
 M98 P3100 L3
 G00 X54.
 G28 U0.
@@ -732,9 +732,9 @@ M05
 G28 U0.
 G28 W0.
 M30
-O3100 (ROWEK FI28 SZER.3 I PRZESUNIECIE O 8)
+O3100 (PRZESUNIECIE O 8 I ROWEK FI28 SZER.3)
+G00 W-8.
 G01 X28. F0.05
 G00 X36.
-W-8.
 M99`,
 };
