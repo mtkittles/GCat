@@ -25,9 +25,13 @@ describe("toczenie", () => {
     for (const k of ["c", "f", "p", "r"] as const) n[k].forEach((x, i) => expect(p[k][i]).toBeCloseTo(-x, 10));
     expect(Math.hypot(...n.r)).toBeCloseTo(Math.hypot(Math.hypot(...n.c), Math.hypot(...n.f), Math.hypot(...n.p)), 10);
   });
+  it("składowe na nożu są wzajemnie prostopadłe", () => {
+    const n = wektoryToczenia({ fc: 1, ff: 0.4, fp: 0.2, przedmiot: false }), il = (a: number[], b: number[]) => a.reduce((s, x, i) => s + x * b[i], 0);
+    expect([il(n.c, n.f), il(n.c, n.p), il(n.f, n.p)].map(Math.abs)).toEqual([0, 0, 0]);
+  });
   it("widok: przełącznik strony zmienia opis, rachunek kontrolny pokazuje 500 N", () => {
     const b = render(createElement(Toczenie3D));
-    expect(b.textContent).toContain("od osi wałka"); klik(b, "siły na przedmiot"); expect(b.textContent).toContain("do osi wałka"); expect(b.textContent).toContain("Fc′");
+    expect(b.querySelector(".si-konw")!.textContent).toContain("na narzędzie"); klik(b, "siły na przedmiot"); expect(b.querySelector(".si-konw")!.textContent).toContain("Siły działające na przedmiot"); expect(b.textContent).toContain("do osi wałka"); expect(b.textContent).toContain("Fc′");
     klik(b, "rachunek"); expect(b.textContent).toContain("500 N");
   });
 });
@@ -43,6 +47,9 @@ describe("frezowanie", () => {
   it("współbieżnie frez przez cały czas odpycha przedmiot, przeciwbieżnie siła normalna zmienia zwrot", () => {
     for (const ae of [1, 2, 4, 6]) expect(przebieg({ ...U, ae }).every((f) => f[1] >= -1e-9), `ae ${ae}`).toBe(true);
     const y = przebieg({ ...U, wsp: false }).map((f) => f[1]); expect(Math.min(...y)).toBeLessThan(-1); expect(Math.max(...y)).toBeGreaterThan(1);
+  });
+  it("Fa na frez zawsze w dół (prawe cięcie, prawa helisa)", () => {
+    for (const wsp of [true, false]) expect(przebieg({ ...U, wsp }).every((f) => f[2] <= 0)).toBe(true);
   });
   it("suma to suma wektorów zębów, a przebieg powtarza się co podziałkę", () => {
     const f = silyFrezu({ ...U, z: 4 }, 100); for (const i of [0, 1, 2]) expect(f.suma[i]).toBeCloseTo(f.zeby.reduce((s, z) => s + z.sila[i], 0), 10);

@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 407 |
+| Źródła w rejestrze | 408 |
 
 ## Drzewko
 
@@ -465,7 +465,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Jak powstaje wiór](https://gcat.pl/technologia/proces/powstawanie-wiora) | 822 | 3 | 0 | 0 | 9 | podstawy | szkic |
 | [Rodzaje i postacie wiórów](https://gcat.pl/technologia/proces/wior) | 1030 | 5 | 0 | 0 | 17 | podstawy | szkic |
-| [Siły skrawania](https://gcat.pl/technologia/proces/sily-skrawania) | 916 | 10 | 0 | 0 | 15 | średni | szkic |
+| [Siły skrawania](https://gcat.pl/technologia/proces/sily-skrawania) | 1034 | 10 | 0 | 0 | 17 | średni | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 895 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |

@@ -25,6 +25,7 @@ export default function Frezowanie3D() {
     <figure className="n3d t3d si" aria-label="Model 3D: siły przy frezowaniu" ref={ref as unknown as RefObject<HTMLElement | null>}>
       <div className="si-uklad">
         <div className="si-mod">
+          <p className="si-konw" aria-live="polite">{przedmiot ? "Siły działające na przedmiot" : "Siły działające na frez"}<small>{przedmiot ? "siły na frez mają przeciwne zwroty" : "siły na przedmiot mają przeciwne zwroty"}</small></p>
           <div className="n3d-view" ref={box}><div className="t3d-ety" ref={et} aria-hidden />{stan === "brak" && <div className="si-zast"><WidokFrezu u={u} kat={kat} suma={suma} przedmiot={przedmiot} /></div>}</div>
           <p className="wa-pod">{stan === "brak" ? "Rysunek zastępczy: ta przeglądarka nie pokazuje 3D." : "Przeciągnij w bok, żeby obrócić."}</p>
         </div>
@@ -37,7 +38,7 @@ export default function Frezowanie3D() {
             <line x1={X(kat)} x2={X(kat)} y1={8} y2={120} className="si-kur" />
             {KAN.map(([k], i) => <circle key={k} cx={X(kat)} cy={Y(F.suma[i])} r={3.2} className={`si-p si-k${k}`} />)}
           </svg>
-          <p className="si-leg">{KAN.map(([k, n], i) => <span key={k}><i className={`si-l${k}`} />{n} <b>{N(F.suma[i] * q)} N</b></span>)}</p>
+          <p className="si-leg">{KAN.map(([k, n], i) => <span key={k}><i className={`si-l${k}`} />{n}{przedmiot ? "′" : ""} <b>{N(F.suma[i] * q)} N</b></span>)}</p>
         </div>
       </div>
       <div className="fig-ws si-ster">
@@ -60,7 +61,7 @@ export default function Frezowanie3D() {
         </div>
         <p className="si-stan" aria-live={play ? "off" : "polite"}>Ostrza w materiale: {pracuje} z {z}.</p>
       </div>
-      <p className="n3d-cap">Wynik modelu, nie pomiar: aluminium AlMgSi0,5, frez ⌀8 z helisą 45°, fz 0,1 mm, współczynniki Gradišek i in. (2004), zmierzone przy ap 2 mm. Frez bez bicia i ugięcia. Ft i Fr to siły jednego zęba, a wykres pokazuje sumę w osiach obrabiarki.</p>
+      <p className="n3d-cap">Wynik modelu, nie pomiar: aluminium AlMgSi0,5, frez ⌀8 z helisą 45°, fz 0,1 mm, współczynniki Gradišek i in. (2004), zmierzone przy ap 2 mm. Zwrot Fa dotyczy frezowania obwodowego frezem prawotnącym z prawą helisą. Frez bez bicia i ugięcia. Ft i Fr to siły jednego zęba, a wykres pokazuje sumę w osiach obrabiarki.</p>
     </figure>
   );
 }

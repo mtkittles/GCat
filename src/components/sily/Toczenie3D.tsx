@@ -21,16 +21,17 @@ export default function Toczenie3D() {
     <figure className="n3d t3d si" aria-label="Model 3D: siły przy toczeniu wzdłużnym" ref={ref as unknown as RefObject<HTMLElement | null>}>
       <div className="si-uklad">
         <div className="si-mod">
+          <p className="si-konw" aria-live="polite">{przedmiot ? "Siły działające na przedmiot" : "Siły działające na narzędzie"}<small>{przedmiot ? "siły na narzędzie mają przeciwne zwroty" : "siły na przedmiot mają przeciwne zwroty"}</small></p>
           <div className="n3d-view" ref={box}><div className="t3d-ety" ref={et} aria-hidden />{stan === "brak" && <SchematToczenia s={s} przedmiot={przedmiot} wyp={wyp} />}</div>
-          <p className="wa-pod">{stan === "brak" ? "Rysunek zastępczy: ta przeglądarka nie pokazuje 3D." : "Przeciągnij w bok, żeby obrócić."} Nóż posuwa się w lewo, do uchwytu.</p>
+          <p className="wa-pod">{stan === "brak" ? "Rysunek zastępczy: ta przeglądarka nie pokazuje 3D." : "Przeciągnij w bok, żeby obrócić."} Nóż od strony operatora, posuw w lewo, do uchwytu. Składowe są do siebie prostopadłe w przestrzeni.</p>
         </div>
         <div className="si-panel fig-ws">
           <Przyciski radio label="Na co działają siły" v={na} set={setNa} items={[["noz", "siły na nóż"], ["przedmiot", "siły na przedmiot"]]} />
           <Przyciski radio label="Dane" v={dane} set={(v) => setDane(v as "pomiar" | "rachunek")} items={[["pomiar", "proporcje z pomiaru"], ["rachunek", "rachunek 300 i 400 N"]]} />
           <dl className="si-dl" aria-live="polite">
             <div className="sf-c"><dt>Fc{p}</dt><dd>{dane === "pomiar" ? "100%" : "400 N"}<small>stycznie, {przedmiot ? "przeciw obrotowi" : "zgodnie z ruchem powierzchni wałka"}</small></dd></div>
-            <div className="sf-f"><dt>Ff{p}</dt><dd>{dane === "pomiar" ? proc(s.ff) : "300 N"}<small>wzdłuż osi, {przedmiot ? "w stronę uchwytu" : "przeciw posuwowi"}</small></dd></div>
-            <div className="sf-p"><dt>Fp{p}</dt><dd>{dane === "pomiar" ? proc(s.fp) : "0 N"}<small>promieniowo, {przedmiot ? "do osi wałka" : "od osi wałka"}</small></dd></div>
+            <div className="sf-f"><dt>Ff{p}</dt><dd>{dane === "pomiar" ? proc(s.ff) : "300 N"}<small>wzdłuż osi, {przedmiot ? "w stronę uchwytu" : "przeciw posuwowi, od uchwytu"}</small></dd></div>
+            <div className="sf-p"><dt>Fp{p}</dt><dd>{dane === "pomiar" ? proc(s.fp) : "0 N"}<small>promieniowo, {przedmiot ? "do osi wałka" : "od osi wałka, do operatora"}</small></dd></div>
             <div className="sf-r"><dt>F{p}</dt><dd>{dane === "pomiar" ? `ok. ${proc(F)}` : "500 N"}<small>wypadkowa</small></dd></div>
           </dl>
           <div className="ia-akcje">

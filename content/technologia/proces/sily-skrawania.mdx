@@ -72,6 +72,16 @@ sources:
       ścinania; μ = tg β
   - id: mmc-sztywnosc-frez
     where: ugięcie pręta utwierdzonego, y = W · l³ / (3 · E · I)
+  - id: iscar-podstawy-frezow
+    where: >-
+      kierunek i kąt linii śrubowej wpływają na siłę osiową, która wciska frez
+      we wrzeciono albo go wyciąga; składowe Ft, Fr i Fa
+    loc: s. 28 i 40
+  - id: bianco-podstawy-frezowania
+    where: >-
+      zgodny kierunek cięcia i linii śrubowej: siła osiowa wyciąga frez z
+      gniazda wrzeciona
+    loc: rys. 2c
 powiazane:
   kody: []
   lekcje: []
@@ -96,15 +106,15 @@ Ostrze odkształca warstwę materiału i pokonuje tarcie. Wskaż trzy miejsca, w
 
 ### Toczenie wzdłużne \{#toczenie}
 
-Siłę rozkłada się na trzy prostopadłe kierunki, bo każda składowa robi co innego:
+Siłę rozkłada się na trzy prostopadłe kierunki, bo każda składowa robi co innego. Model zaczyna od sił działających na narzędzie:
 
 <Diagram id="tech-sily-toczenie" />
 
-* **Fc, siła główna:** działa stycznie do obwodu. Od niej zależy moment i moc wrzeciona. Według firmy Kistler zwykle jest największa, poza toczeniem na twardo.
-* **Ff, siła posuwowa:** działa wzdłuż osi. Przenosi ją napęd posuwu.
-* **Fp, siła promieniowa:** odpycha nóż od wałka, a wałek od noża. Najmocniej wpływa na średnicę.
+* **Fc, siła główna:** działa stycznie do obwodu. Na nóż w tym ustawieniu działa pionowo w dół, zgodnie z ruchem powierzchni wałka przy ostrzu. Od niej zależy moment i moc wrzeciona. Według firmy Kistler zwykle jest największa, poza toczeniem na twardo.
+* **Ff, siła posuwowa:** działa wzdłuż osi. Na nóż działa przeciw posuwowi, czyli od uchwytu. Przenosi ją napęd posuwu.
+* **Fp, siła promieniowa:** odpycha nóż od osi wałka, w stronę operatora. Wałek odpycha od noża. Najmocniej wpływa na średnicę.
 
-Przełącz widok na przedmiot. Zwroty się odwracają, a wartości zostają. To ta sama para sił widziana z drugiej strony.
+Przełącz widok na przedmiot. Siły działające na przedmiot mają przeciwne zwroty i te same wartości. Na grafikach oznacza je kreska, na przykład Fp′.
 
 Składowe dodaje się jak wektory, a nie jak zwykłe liczby:
 
@@ -123,6 +133,10 @@ Ząb frezu wchodzi w materiał i z niego wychodzi, więc siła zmienia się prze
 Siły zęba obracają się razem z frezem. Stół i wrzeciono odczuwają ich sumę w stałych osiach X, Y i Z. Gdy pracuje kilka zębów, dodaje się wektory, a nie same wartości.
 
 Porównaj kierunki frezowania. W tym modelu przy frezowaniu współbieżnym frez przez całą drogę zęba odpycha przedmiot od siebie. Przy przeciwbieżnym siła normalna może w trakcie skrawania zmienić zwrot i przyciągać ściankę do frezu.
+
+**Siła osiowa.** W modelu Fa działa na frez w dół, w stronę przedmiotu. Dotyczy to typowego frezowania obwodowego frezem prawotnącym z prawą linią śrubową. Taka siła sprzyja wyciąganiu frezu z oprawki. Przeciwna siła działa na przedmiot i sprzyja jego unoszeniu. Sprawdź więc zamocowanie frezu i przedmiotu.
+
+Nie przenoś tego zwrotu na frezowanie czołowe, zagłębianie osiowe ani inne geometrie ostrzy. ISCAR podaje, że zależnie od kierunku i kąta linii śrubowej siła osiowa może wciskać frez we wrzeciono albo go wyciągać.
 
 ### Wiercenie \{#wiercenie}
 
