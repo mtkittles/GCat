@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState, type CSSProperties } from "react";
 import { tex } from "@/components/Wzor";
-import { bladSuwakow, formatuj, licz, parsuj, parsujWarunki, parsujZmienne, poza } from "@/lib/wyrazenie";
+import { bladSuwakow, formatuj, formatujWynik, licz, parsuj, parsujWarunki, parsujZmienne, poza } from "@/lib/wyrazenie";
 
 /*
   <WzorSuwaki> (V3.3a) — wzór w ramce jak <Wzor>, pod nim suwaki zmiennych i wynik liczony na żywo.
@@ -51,7 +51,7 @@ export default function WzorSuwaki({ f, wynik, jednostka, oblicz, zmienne, cyfry
       <div className="ws-wynik" aria-live="polite">
         {wynik && <span dangerouslySetInnerHTML={{ __html: tex(wynik, false) }} />}
         <span className="ws-eq">=</span>
-        <b>{bezWyniku ? "—" : `${formatuj(v, d)}${jedn}`}</b>
+        <b>{bezWyniku ? "—" : `${formatujWynik(v, d)}${jedn}`}</b>
         {granica && <span className={`ws-granica${bezWyniku ? " is-brak" : ""}`}>{granica.tekst}</span>}
       </div>
       {zmienione && <div className="ws-reset"><button type="button" onClick={() => setIdx({})}>Wróć do wartości z przykładu</button></div>}

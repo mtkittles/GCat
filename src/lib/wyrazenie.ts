@@ -170,6 +170,16 @@ export function formatuj(v: number, cyfry = 2): string {
 }
 
 /**
+ * Wynik suwaków: tyle miejsc, ile chce autor, ale mała wartość nie znika w zaokrągleniu (0,0025 przy dwóch cyfrach
+ * to nadal 0,0025, a nie 0). Miejsca dochodzą, dopóki zaokrąglenie zmienia wynik o ponad 5%.
+ */
+export function formatujWynik(v: number, cyfry = 2): string {
+  let d = cyfry;
+  while (d < 6 && v !== 0 && Math.abs(Number(v.toFixed(d)) - v) > 0.05 * Math.abs(v)) d++;
+  return formatuj(v, d);
+}
+
+/**
  * Granice wzoru (atrybut `warunek`), wpisy rozdzielone średnikiem:
  *   lewa < prawa : komunikat      poza warunkiem wyniku nie ma, zostaje komunikat
  *   lewa < prawa ~ uwaga          poza warunkiem wynik zostaje, a pod nim stoi uwaga

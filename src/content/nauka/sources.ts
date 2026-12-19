@@ -1970,6 +1970,18 @@ export const sources: Record<string, Source> = {
     url: "https://www.ctemag.com/articles/spindle-power-and-torque-limitations", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): moc i moment silnika wrzeciona to dwa podstawowe ograniczenia; producent obrabiarki podaje wykresy mocy i momentu; dwie postacie: stały moment oraz stały moment, a potem stała moc.",
   },
+  "mazak-wrzeciono": {
+    id: "mazak-wrzeciono", short: "Mazak — moc ciągła i chwilowa wrzeciona", author: "Mazak",
+    title: "Get to Know Your Spindle’s True Capabilities — wykres mocy i momentu, moc ciągła a ograniczona czasem (blog producenta obrabiarek)",
+    url: "https://www.mazak.com/us-en/news-media/useful-information/blog/Get-to-Know-Your-Spindle-s-True-Capabilities/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): moc i moment podaje się jako ciągłe albo ograniczone czasem (ED liczone z 10 min, u innych 5 lub 30 min); wykres pokazuje pełną moc i moment oraz jak długo są dostępne.",
+  },
+  "mms-moment": {
+    id: "mms-moment", short: "Modern Machine Shop — przekładnia a moment wrzeciona", author: "Modern Machine Shop",
+    title: "On Power, Torque, Speed and Hogging Titanium — moment przy małych obrotach i rola przekładni",
+    url: "https://mmsonline.com/articles/on-power-torque-speed-and-hogging-titanium", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): silniki wrzecion nie dają największego momentu w całym zakresie obrotów; do zamiany mocy na moment przy małych obrotach zwykle potrzebna jest przekładnia.",
+  },
   "sirris-moment": {
     id: "sirris-moment", short: "Sirris — moment a granice obróbki", author: "Sirris",
     title: "Torque defines the real limit in machining",

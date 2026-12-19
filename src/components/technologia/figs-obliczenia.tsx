@@ -65,7 +65,7 @@ export function FaceMillPath() {
   return (
     <Fig id="tcd" title="Droga głowicy przy frezowaniu czołowym" h={196}
       legend={[["cut", "tor środka głowicy"], "tool", "stock", "dim"]}
-      caption={<>Głowica zaczyna przed materiałem i kończy, gdy cała wyjdzie poza przedmiot, więc droga jest dłuższa od przedmiotu o średnicę.</>}>
+      caption={<>Oś głowicy startuje promień przed przedmiotem i kończy promień za nim, więc jej droga jest dłuższa od przedmiotu o średnicę. Przy przesuniętym torze albo łuku wjazdu drogę odczytaj z programu.</>}>
       {(c) => (
         <g>
           <rect x={xa} y={y - 30} width={xb - xa} height={60} fill={c.hatch} className="p-con" />
@@ -77,11 +77,12 @@ export function FaceMillPath() {
           <T x={c2} y={y + R + 16} anchor="middle" cls="t-sm t-mut">koniec</T>
           <line x1={c1} y1={y - 4} x2={c1} y2={y - R - 26} className="p-ext" />
           <line x1={c2} y1={y - 4} x2={c2} y2={y - R - 26} className="p-ext" />
-          <Dim c={c} x1={c1} y1={y - R - 20} x2={c2} y2={y - R - 20} label="L = l + Dc" cls="t-mono t-b" />
+          <Dim c={c} x1={c1} y1={y - R - 20} x2={c2} y2={y - R - 20} label="L = Dc/2 + l + Dc/2" cls="t-mono t-b" />
           <Dim c={c} x1={xa} y1={y + 46} x2={xb} y2={y + 46} label="l" lside={1} />
           <line x1={xa} y1={y + 30} x2={xa} y2={y + 50} className="p-ext" />
           <line x1={xb} y1={y + 30} x2={xb} y2={y + 50} className="p-ext" />
-          <Dim c={c} x1={c1 - R} y1={y + R + 30} x2={c1 + R} y2={y + R + 30} label="Dc" lside={1} />
+          <Dim c={c} x1={c1} y1={y + R + 30} x2={xa} y2={y + R + 30} label="Dc/2" lside={1} />
+          <Dim c={c} x1={xb} y1={y + R + 30} x2={c2} y2={y + R + 30} label="Dc/2" lside={1} />
         </g>
       )}
     </Fig>
@@ -127,7 +128,7 @@ export function RemovalVolume() {
   return (
     <Fig id="tqf" title="Wydajność skrawania przy frezowaniu" h={206}
       legend={[["acc", "materiał zebrany w ciągu minuty"], "dim"]}
-      caption={<>Przekrój ap × ae przesuwa się w ciągu minuty o drogę vf; proporcje poglądowe.</>}>
+      caption={<>W ciągu minuty przekrój ap × ae przesuwa się o 600 mm i wycina 120 cm³ litego materiału. Proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <path d={P([A, B, sh(B), sh(A)])} className="p-fill-acc" />
@@ -140,7 +141,7 @@ export function RemovalVolume() {
           <Dim c={c} x1={x0} y1={y0 + h + 16} x2={x0 + w} y2={y0 + h + 16} label="ae" lside={1} />
           <line x1={C[0] + 8} y1={C[1] + 6} x2={sh(C)[0] + 8} y2={sh(C)[1] + 6} className="p-dim" markerEnd={c.a("dim")} />
           <T x={(C[0] + sh(C)[0]) / 2 + 22} y={(C[1] + sh(C)[1]) / 2 + 22} cls="t-mono t-dim">vf · 1 min</T>
-          <T x={180} y={196} anchor="middle" cls="t-mono">Q = ap · ae · vf / 1000</T>
+          <T x={180} y={196} anchor="middle" cls="t-mono">5 · 40 · 600 mm³ = 120 cm³ w minutę</T>
         </g>
       )}
     </Fig>

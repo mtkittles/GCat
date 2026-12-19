@@ -76,14 +76,14 @@ export function KappaDiag() {
 export function ChipAreaDiag() {
   return (
     <Fig id="chiparea" code="kc" title="Przekrój warstwy skrawanej i siła skrawania" h={190} legend={[["acc", "przekrój warstwy"], "dim", ["arc", "siła skrawania Fc"]]}
-      notes={<Code k="acc">Fc = kc · ap · f</Code>}
-      caption={<>Przy toczeniu ostrze zbiera w jednym obrocie warstwę o przekroju <b>ap · f</b>. Opór właściwy <b>kc</b> mówi, ile niutonów siły skrawania przypada na każdy milimetr kwadratowy tego przekroju.</>}>
+      notes={<Code k="acc">Fc = kc · ap · fn</Code>}
+      caption={<>Przy toczeniu ostrze zbiera w jednym obrocie warstwę o przekroju <b>ap · fn</b>. Opór właściwy <b>kc</b> mówi, ile niutonów siły skrawania przypada na każdy milimetr kwadratowy tego przekroju.</>}>
       {(c) => (
         <g>
           <rect x={70} y={48} width={64} height={104} className="p-fill-acc" />
           <rect x={70} y={48} width={64} height={104} className="p-acc" />
-          <T x={102} y={104} anchor="middle" cls="t-mono t-b">ap · f</T>
-          <Dim x1={70} y1={166} x2={134} y2={166} label="f" c={c} lside={1} cls="t-mono t-acc t-b" />
+          <T x={102} y={104} anchor="middle" cls="t-mono t-b">ap · fn</T>
+          <Dim x1={70} y1={166} x2={134} y2={166} label="fn" c={c} lside={1} cls="t-mono t-acc t-b" />
           <Dim x1={46} y1={48} x2={46} y2={152} label="ap" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <line x1={196} y1={56} x2={196} y2={140} className="p-arc thick" markerEnd={c.a("arc")} />
           <T x={208} y={92} cls="t-arc t-b">Fc — siła skrawania</T>
