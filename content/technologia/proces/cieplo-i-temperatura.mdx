@@ -144,15 +144,15 @@ Wymiary na rysunku dotyczą 20 °C (ISO 1), jeśli nie podano inaczej. Wymiar w 
 
 <Wzor f="D_T = D_{20} \cdot [1 + \alpha \cdot (T - 20)]" legend="D_T — wymiar w temperaturze T [mm]; D_{20} — wymiar w 20 °C [mm]; \alpha — współczynnik rozszerzalności [1/K]; T — temperatura przedmiotu [°C]" caption="Wymiar w temperaturze T" />
 
-**Przykład.** Wałek ma w 20 °C średnicę 100 mm. Przyjęto do rachunku α = 11,5 · 10⁻⁶ 1/K i temperaturę 45 °C.
+**Przykład.** Wałek ma w 20 °C średnicę 100 mm. Przyjęto do rachunku α = 11,5 · 10⁻⁶ 1/K i temperaturę 45 °C, czyli o 25 °C więcej niż 20 °C.
 
-<Wzor f="\Delta D = 100 \cdot 0,0000115 \cdot (45 - 20) = 0,02875\ \text{mm} \\ D_{45} = 100 + 0,02875 = 100,02875\ \text{mm}" caption="Przyrost średnicy, czyli 28,75 µm; Średnica na ciepło" kind="obliczenie" />
+<Wzor f="\Delta D = 100 \cdot 0,0000115 \cdot 25 = 0,02875 \\ D_{45} = 100 + 0,02875 = 100,02875" caption="Przyrost średnicy w mm, czyli 28,75 µm; Średnica na ciepło w mm" kind="obliczenie" />
 
 W drugą stronę, od odczytu na ciepło do 20 °C, dzieli się przez ten sam nawias:
 
 <Wzor f="D_{20} = \frac{100,02875}{1 + 0,0000115 \cdot 25} = 100\ \text{mm}" caption="Średnica odniesiona do 20 °C" kind="obliczenie" />
 
-Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje. Przy ±0,015 mm jest większa niż połowa pola tolerancji.
+Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje. Przy ±0,015 mm zajmuje prawie całe pole tolerancji, które ma 30 µm.
 
 <Rozwin tytul="Dla zaawansowanych: bilans cieplny">
   Bilans ma sens dopiero po wyznaczeniu granicy układu. Niech obejmuje strefę skrawania, czyli ostrze, wiór i przedmiot w pobliżu krawędzi:

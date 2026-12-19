@@ -24,7 +24,7 @@ export function strefa(x: number, y: number, h: number): Strefa {
   return 0;
 }
 /** Maksimum przypadku odniesienia po pełnym ustaleniu (K w skali modelu) = 100% na mapie; sprawdza to test. */
-export const MAX_ODN = 1110;
+export const MAX_ODN = 1114;
 export interface Pole { T: Float64Array; licz(iter: number): void; udzialy(): { wior: number; przedmiot: number; ostrze: number } }
 /** Przyrost temperatury w komórkach siatki (wiersz 0 na dole). Właściwa siła stała, zmienia się tylko to, co w `p`; `start` — pole z poprzedniego przypadku. */
 export function poleCiepla(p: Przypadek, start?: Float64Array): Pole {
@@ -32,13 +32,15 @@ export function poleCiepla(p: Przypadek, start?: Float64Array): Pole {
   const X = (i: number) => x0 + (i + 0.5) * dx, Y = (j: number) => y0 + (j + 0.5) * dx, I = (i: number, j: number) => j * nx + i;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) Z[I(i, j)] = strefa(X(i), Y(j), p.h);
   // bilans przy γ = 0: Fc · V = ścinanie (80%) + tarcie na natarciu (20%); moc na metr szerokości
-  const moc = KC * 1e6 * (p.h / 1000) * V, lc = hch, kolS: number[] = [], kolT: number[] = [];
+  const moc = KC * 1e6 * (p.h / 1000) * V, lc = hch, kolS: number[][] = Array.from({ length: nx }, () => []), kolT: number[] = [];
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const x = X(i), y = Y(j), k = I(i, j);
-    if (x <= 0 && y > 0 && y <= p.h && Math.abs(y + x * r) <= dx * 0.75) kolS.push(k);
+    if (x <= 0 && y > 0 && y <= p.h && Math.abs(y + x * r) <= dx * 0.75) kolS[i].push(k);
     if (y > 0 && y <= lc && i > 0 && X(i) > 0 && X(i - 1) <= 0) kolT.push(k);
   }
-  for (const k of kolS) Q[k] += (0.8 * moc) / kolS.length;
+  // każda kolumna wióra dostaje tyle samo ciepła, inaczej siatka rysuje w wiórze pasy
+  const kol = kolS.filter((a) => a.length);
+  for (const a of kol) for (const k of a) Q[k] += (0.8 * moc) / kol.length / a.length;
   for (const k of kolT) { Q[k] += (0.1 * moc) / kolT.length; Q[k - 1] += (0.1 * moc) / kolT.length; }
   const lam = (z: number) => (z === 3 ? OSTRZE.lam : z === 0 ? 0 : p.lam), w = p.ro * p.cp;
   for (let k = 0; k < T.length; k++) if (!Z[k]) T[k] = 0;

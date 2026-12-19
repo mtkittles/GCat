@@ -144,7 +144,7 @@ export function BuiltUpEdge() {
         <g>
           <path d={dp([[8, ch.S[1]], ch.S, bue.edge, [352, y1], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />
           <Chip g={ch} />
-          <Noz g={g} />
+          <Noz g={g} groove={false} />
           <path d={dp(bue.poly)} className="bue" />
           {deb.map(([x, y], i) => <path key={i} d={dp([[x - 4, y], [x - 2, y - 4], [x + 3, y - 3], [x + 5, y]])} className="bue" />)}
           <line x1={g.tip[0]} y1={g.tip[1]} x2={352} y2={g.tip[1]} className="p-cons" />

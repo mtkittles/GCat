@@ -23,7 +23,7 @@ export function TurnVsMill() {
   const tT = temperaturaToczenia(t, KONIEC), tF = temperaturaZeba(t, n, kat), faza = t < 60 ? "nagrzewa się" : t < KONIEC ? "blisko stanu ustalonego" : "po wyjściu z materiału stygnie";
   return (
     <Fig id="ctf" title="To samo miejsce ostrza: toczenie i frezowanie" h={244}
-      legend={[["bad", "temperatura względna"], ["acc", "kontakt z materiałem"], ["cons", "wejścia pozostałych zębów"]]}
+      legend={[["acc", "temperatura względna"], ["cut", "kontakt z materiałem"], ["cons", "wejścia pozostałych zębów"]]}
       caption={<>Model poglądowy: ten sam strumień ciepła i to samo miejsce na ostrzu, 100% to stan ustalony w toczeniu. Nagrzewanie środka pola styku o promieniu 0,5 mm, węglik, bez cieczy. Animacja jest {ZWOLN} razy wolniejsza od procesu.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
@@ -41,7 +41,7 @@ export function TurnVsMill() {
           <rect x={X(0)} y={28} width={r1(X(KONIEC) - X(0))} height={68} className="ctf-k" />{wejscia.map((w) => <rect key={w} x={X(w)} y={144} width={r1(Math.min(344, X(w + tk)) - X(w))} height={68} className="ctf-k" />)}
           {inne.map((w) => <line key={w} x1={X(w)} x2={X(w)} y1={144} y2={212} className="p-cons" />)}
           <line x1={40} x2={344} y1={34} y2={34} className="p-cons" /><line x1={40} x2={344} y1={150} y2={150} className="p-cons" />
-          <path d={linie[0]} className="p-bad thick" fill="none" /><path d={linie[1]} className="p-bad thick" fill="none" />
+          <path d={linie[0]} className="p-acc thick" fill="none" /><path d={linie[1]} className="p-acc thick" fill="none" />
           {[96, 212].map((y) => <g key={y}><line x1={40} x2={350} y1={y} y2={y} className="ax" markerEnd={c.a("dim")} /><line x1={40} x2={40} y1={y} y2={y - 72} className="ax" /><T x={36} y={y - 58} anchor="end" cls="t-tick">100%</T><T x={36} y={y + 4} anchor="end" cls="t-tick">0</T></g>)}
           <T x={46} y={22} cls="t-sm t-b">toczenie ciągłe</T><T x={46} y={138} cls="t-sm t-b">frezowanie, jeden ząb</T>
           {[0, 50, 100, 150].map((v) => <T key={v} x={X(v)} y={227} anchor="middle" cls="t-tick">{v}</T>)}<T x={344} y={240} anchor="end" cls="t-ax">czas procesu, ms</T>
@@ -60,12 +60,12 @@ export function ShaftCooling() {
   const ok = (v: number) => v <= GG && v >= GD, sl = (v: number) => (ok(v) ? "w polu tolerancji" : v > GG ? "powyżej górnej granicy" : "poniżej dolnej granicy"), w = wymiarW(d20, T1, al);
   return (
     <Fig id="cwr" title="Wałek ⌀100 ±0,015 stygnie do 20 °C" h={190}
-      legend={[["cut", "pole tolerancji"], ["bad", "odczyt na ciepło"], ["arc", "wymiar w 20 °C"]]}
+      legend={[["cut", "pole tolerancji"]]}
       caption={<>Tolerancja przyjęta do przykładu. Model zakłada jednakową temperaturę całego wałka i swobodne kurczenie. Nie uwzględnia temperatury przyrządu ani niepewności pomiaru.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
           <Suwak id={`${id}-d`} sym="odczyt" min={99.98} max={100.06} step={0.005} v={d} set={setD} txt={`${pl(d, 3)} mm`} />
-          <Suwak id={`${id}-t`} sym="T wałka" min={20} max={60} step={1} v={T1} set={setT1} txt={`${T1} °C`} />
+          <Suwak id={`${id}-t`} sym="temp." min={20} max={60} step={1} v={T1} set={setT1} txt={`${T1} °C`} />
         </div>
         <Przyciski radio label="Materiał" v={mat} set={setMat} items={[["stal", "stal, α 11,5"], ["1.4301", "1.4301, α 16"], ["6082", "6082 T6, α 23,1"]]} />
         <div className="ws-wynik" aria-live="polite"><span>w {T1} °C: <b>{pl(w, 4)} mm</b>, {sl(d)}</span><span>w 20 °C: <b>{pl(d20, 4)} mm</b>, {sl(d20)}</span><span>różnica: <b>{pl(dm, 2)} µm</b></span></div>

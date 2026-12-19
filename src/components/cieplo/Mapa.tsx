@@ -8,7 +8,7 @@ import { PASMA, pasmo } from "./skala";
 
 const { nx, ny, dx, x0, y0 } = SIATKA, K = 180, W = nx * dx * K, H = ny * dx * K;
 const X = (x: number) => Math.round((x - x0) * K * 10) / 10, Y = (y: number) => Math.round(H * 10 - (y - y0) * K * 10) / 10;
-const KROKOW = 30, PUNKT = { natarcie: "natarcie", krawedz: "krawędź", wior: "wiór", przedmiot: "przedmiot" } as const;
+const GE = 4, KROKOW = 30, PUNKT = { natarcie: "natarcie", krawedz: "krawędź", wior: "wiór", przedmiot: "przedmiot" } as const;
 type Pkt = keyof typeof PUNKTY;
 const proc = (v: number) => Math.round((100 * v) / MAX_ODN);
 
@@ -23,11 +23,17 @@ export default function Mapa() {
     const rysuj = () => {
       pole.current = P.T;
       if (ctx) {
-        const im = ctx.createImageData(nx, ny);
+        // puste komórki dostają wartość sąsiada, żeby krawędź mapy nie ciemniała; obraz 4× gęstszy od siatki, między komórkami liniowo
+        const V = new Float64Array(nx * ny), im = ctx.createImageData(nx * GE, ny * GE);
         for (let j = 0; j < ny; j++) for (let q = 0; q < nx; q++) {
           let v = P.T[j * nx + q];
-          if (!strefa(x0 + (q + 0.5) * dx, y0 + (j + 0.5) * dx, p.h)) { v = 0; for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const qq = q + a, jj = j + b; if (qq >= 0 && jj >= 0 && qq < nx && jj < ny) v = Math.max(v, P.T[jj * nx + qq]); } }
-          const c = PASMA[pasmo(proc(v))].rgb, k = ((ny - 1 - j) * nx + q) * 4; im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255;
+          if (!strefa(x0 + (q + 0.5) * dx, y0 + (j + 0.5) * dx, p.h)) for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const qq = q + a, jj = j + b; if (qq >= 0 && jj >= 0 && qq < nx && jj < ny) v = Math.max(v, P.T[jj * nx + qq]); }
+          V[j * nx + q] = v;
+        }
+        for (let a = 0; a < ny * GE; a++) for (let b = 0; b < nx * GE; b++) {
+          const x = Math.min(nx - 1, Math.max(0, (b + 0.5) / GE - 0.5)), y = Math.min(ny - 1, Math.max(0, ny - 0.5 - (a + 0.5) / GE)), i0 = Math.min(nx - 2, Math.floor(x)), j0 = Math.min(ny - 2, Math.floor(y)), fx = x - i0, fy = y - j0, o = j0 * nx + i0;
+          const c = PASMA[pasmo((100 / MAX_ODN) * ((1 - fy) * ((1 - fx) * V[o] + fx * V[o + 1]) + fy * ((1 - fx) * V[o + nx] + fx * V[o + nx + 1])))].rgb, k = (a * nx * GE + b) * 4;
+          im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255;
         }
         ctx.putImageData(im, 0, 0);
       }
@@ -46,7 +52,7 @@ export default function Mapa() {
       <p className="si-konw">Względne nagrzanie w przekroju<small>100% to najgorętsze miejsce w przypadku: C45, 200 m/min, 0,2 mm, na sucho</small></p>
       <div className="cm-uklad">
         <div className="cm-pole">
-          <canvas ref={cv} width={nx} height={ny} aria-hidden />
+          <canvas ref={cv} width={nx * GE} height={ny * GE} aria-hidden />
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={wyn ? `${opis}. Nagrzanie: natarcie ${wyn.t.natarcie}%, krawędź ${wyn.t.krawedz}%, wiór ${wyn.t.wior}%, przedmiot ${wyn.t.przedmiot}%` : "Mapa nagrzania"}>
             <path d={`M-2 -2H${X(-hch)}V${Y(hh)}H-2Z`} className="cm-pow" />
             <path d={`M${X(0)} ${Y(0)}L${W + 2} ${Y(((W + 2) / K + x0) * Math.tan((8 * Math.PI) / 180))}V${Y(0)}Z`} className="cm-pow" />

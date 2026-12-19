@@ -342,8 +342,10 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .cm-wyn { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin: 0; font-size: var(--fs-text); color: var(--ink); } .cm-wyn span { font-size: var(--fs-small); color: var(--ink-2); }
 .cm-par { display: grid; gap: .25rem; } .cm-par > span { font: 600 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink-2); }
 @container (min-width: 34rem) { .cm-uklad { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .cm .si-ster { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 1.6rem; } .cm .cm-par:last-child { grid-column: 1 / -1; } }
-.fig .ctf-k { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
-.fig .cwr-p { fill: color-mix(in srgb, var(--green, #22c55e) 20%, transparent); } .fig .cwr-c { fill: var(--red); } .fig .cwr-z { fill: var(--accent); }
+.fig .ctf-k { fill: color-mix(in srgb, var(--green) 16%, transparent); }
+/* wysoki rysunek ze sterowaniem obok, żeby na komputerze mieściły się na jednym ekranie */
+@media (min-width: 64rem) { .fig:has(.fig-obok) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: .9rem; align-items: start; } .fig:has(.fig-obok) > :is(.fig-head, .fig-legend, .fig-cap) { grid-column: 1 / -1; } .fig:has(.fig-obok) > .fig-notes { padding-top: 2rem; } }
+.fig .cwr-p { fill: color-mix(in srgb, var(--green) 20%, transparent); } .fig .cwr-c { fill: var(--red); } .fig .cwr-z { fill: var(--accent); }
 .fig .cmt-b { fill: color-mix(in srgb, var(--accent) 40%, var(--paper)); } .fig .cmt-b.is-on { fill: var(--accent); }
 .fig .cpo-v { fill: var(--paper); stroke: var(--accent); stroke-width: 1.6; }
 .ncy-st { margin: 0; min-height: 2.8em; font-size: var(--fs-text); line-height: 1.4; color: var(--ink); }

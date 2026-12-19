@@ -16,7 +16,7 @@ function Przekroj({ w, pow, hatch, y = 126 }: { w: number; pow?: (x: number) => 
   const g = nozGeo(176, y, 1, -6, 0), bue = bueGeo(g.tip, g.d, g.n, 26 * Math.max(w, 0.001)), jest = w > 0.04, root = jest ? bue.edge : g.tip;
   const ch = chipGeo({ tip: g.tip, d: g.d, n: g.n, h: 12 + (root[1] - g.tip[1]), phi: 22, root: jest ? root : undefined, lc: 40, r0: 40, sweep: 200 });
   const za: Pt[] = []; for (let x = 0; x <= 186; x += 2) za.push([root[0] + x, g.tip[1] + 5.2 * (pow ? pow(x) : w)]);
-  return { g, ch, el: <><path d={dp([[-4, ch.S[1]], ch.S, root, ...za, [364, 200], [-4, 200]])} fill={hatch} className="p-con" /><Chip g={ch} /><Noz g={g} />{jest && <path d={dp(bue.poly)} className="bue" />}</> };
+  return { g, ch, el: <><path d={dp([[-4, ch.S[1]], ch.S, root, ...za, [364, 200], [-4, 200]])} fill={hatch} className="p-con" /><Chip g={ch} /><Noz g={g} groove={false} />{jest && <path d={dp(bue.poly)} className="bue" />}</> };
 }
 
 /* ================= cykl narostu i profil ================= */
@@ -30,10 +30,10 @@ export function BueCycle() {
   const prof = (tr: Tryb, y: number) => Array.from({ length: 601 }, (_, i) => `${i ? "L" : "M"}${X((i / 600) * CYKLI)} ${r1(y + 9 * profil(tr, (i / 600) * CYKLI))}`).join("");
   const rows: [Tryb, string, number][] = [["brak", "bez narostu", 226], ["stabilny", "narost względnie stabilny", 260], ["niestabilny", "narost niestabilny", 298]];
   return (
-    <Fig id="ncy" title="Cykl narostu i ślad na powierzchni" h={346}
+    <Fig id="ncy" title="Cykl narostu i ślad na powierzchni" h={352}
       legend={[["bad", "narost"], ["acc", "wiór"], ["cons", "pierwotny zarys powierzchni"], "stock"]}
       caption={<>Schemat, nie pomiar. Wysokość profilu jest powiększona, a cykl ma przyjętą częstotliwość. Z takiego rysunku nie odczytuje się Ra ani Rz.</>}
-      notes={<div className="wzor-suwaki fig-ws">
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
         <p className="ncy-st" aria-live={play ? "off" : "polite"}><b>{tryb === "brak" ? "Bez narostu" : `${e + 1} z 5: ${ETAPY[e].n}`}.</b> {tryb === "stabilny" && e === 3 ? "Narost się utrzymuje. Wymiar zmienia się na początku, a potem prawie wcale." : ETAPY[e].opis}</p>
         <div className="ia-akcje">
           <Odtworz play={play} set={(v) => { if (v) { setT0(t); setPlay(true); } else zatrzymaj(); }} />
@@ -51,7 +51,7 @@ export function BueCycle() {
         const P = Przekroj({ w, hatch: k.hatch, pow: (x) => (c - x / PX < 0 ? 0 : profil(tryb, c - x / PX)) }), tip = P.g.tip, u = c % 1, od = tryb === "niestabilny" && u >= 0.88 ? (u - 0.88) / 0.12 : 0, q = P.ch.mid(30 + od * 90);
         return (
           <g ref={ref}>
-            <clipPath id={`${id}-k`}><rect x={0} y={34} width={360} height={150} /></clipPath>
+            <clipPath id={`${id}-k`}><rect x={0} y={0} width={360} height={184} /></clipPath>
             <g clipPath={`url(#${id}-k)`}><g transform={duze ? `translate(${r1(180 - tip[0] * 2.4)} ${r1(120 - tip[1] * 2.4)}) scale(2.4)` : undefined}>
               {P.el}
               <line x1={tip[0]} y1={tip[1]} x2={364} y2={tip[1]} className="p-cons" />
@@ -60,8 +60,9 @@ export function BueCycle() {
             </g></g>
             {!duze && <><T x={14} y={178} cls="t-sm">przedmiot →</T><T x={70} y={60} cls="t-sm">wiór</T><T x={286} y={60} cls="t-sm">ostrze</T></>}
             <line x1={0} x2={360} y1={186} y2={186} className="ax" />
-            {rows.map(([tr, n, y]) => <g key={tr} opacity={tr === tryb ? 1 : 0.55}><T x={16} y={y - 12} cls={tr === tryb ? "t-sm t-b" : "t-sm"}>{n}</T><line x1={16} x2={344} y1={y} y2={y} className="p-cons" /><path d={prof(tr, y)} className={tr === tryb ? "p-bad thick" : "p-con"} fill="none" /></g>)}
-            <line x1={X(c)} x2={X(c)} y1={200} y2={318} className="p-acc" /><circle cx={X(c)} cy={r1(rows.find(([tr]) => tr === tryb)![2] + 9 * profil(tryb, c))} r={4} className="p-fill-acc" />
+            <line x1={X(c)} x2={X(c)} y1={200} y2={318} className="p-acc" />
+            {rows.map(([tr, n, y]) => <g key={tr} opacity={tr === tryb ? 1 : 0.55}><T x={16} y={y - 12} cls={tr === tryb ? "t-sm t-b" : "t-sm"}>{n}</T><line x1={16} x2={344} y1={y} y2={y} className="p-cons" /><path d={prof(tr, y)} className="p-con" strokeWidth={tr === tryb ? 2.4 : 1.2} fill="none" /></g>)}
+            <circle cx={X(c)} cy={r1(rows.find(([tr]) => tr === tryb)![2] + 9 * profil(tryb, c))} r={4} className="p-fill-acc" />
             <line x1={16} x2={350} y1={318} y2={318} className="ax" markerEnd={k.a("dim")} />
             {[0, 1, 2, 3, 4, 5].map((v) => <T key={v} x={X(v)} y={331} anchor={v === 5 ? "end" : "middle"} cls="t-tick">{pl(v * L, L < 10 ? 1 : 0)}</T>)}<T x={350} y={344} anchor="end" cls="t-ax">droga skrawania, mm</T>
           </g>
@@ -90,7 +91,7 @@ export function AdhesionAtlas() {
         <Przyciski radio label="Prawa strona" v={b} set={setB} items={ZJ.map((x) => [x.k, x.n])} />
         <div className="nat-op" aria-live="polite">{z.map((x, i) => <dl key={i} className="mht-dl"><div><dt>{i ? "Prawa" : "Lewa"}</dt><dd><b>{x.n}</b></dd></div><div><dt>Gdzie</dt><dd>{x.gdzie}</dd></div><div><dt>Co się stało</dt><dd>{x.co}</dd></div><div><dt>Wygląd</dt><dd>{x.jak}</dd></div><div><dt>Wątpliwość</dt><dd>{x.bad}</dd></div></dl>)}</div>
       </div>}>
-      {() => <g>{z.map((x, i) => <g key={i}><WearPanel px={i ? 184 : 2} py={60} label={x.n} kind={x.kind} /></g>)}</g>}
+      {() => <g>{z.map((x, i) => <g key={i}><g transform={`translate(${i ? 269 : 91} 104) scale(1.42) translate(-87 -60)`}><WearPanel px={0} py={0} label="" kind={x.kind} /></g><T x={i ? 269 : 91} y={176} anchor="middle" cls="t-sm t-b">{x.n}</T></g>)}</g>}
     </Fig>
   );
 }
@@ -102,14 +103,14 @@ export function BueSpeed() {
     <Fig id="npr" title="Narost a prędkość skrawania" h={346}
       legend={[["bad", "narost"], ["acc", "wiór"], "stock"]}
       caption={<>Wykres jakościowy: ten sam materiał, posuw, głębokość, ostrze i sposób chłodzenia, zmienia się tylko prędkość. Osie celowo nie mają liczb, bo położenie szczytu zależy od warunków.</>}
-      notes={<div className="wzor-suwaki fig-ws">
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
         <div className="ws-rows ws-slowa"><Suwak id={`${id}-v`} sym="prędkość" min={2} max={100} step={1} v={v} set={setV} txt={v < 14 ? "bardzo mała" : v < 45 ? "mała" : v < 70 ? "średnia" : "duża"} /></div>
         <p className="t83-dna" aria-live="polite">{v < 14 ? "Bardzo mała prędkość: narost jest mały albo go nie ma." : w > 0.6 ? "Zakres sprzyjający narostowi. Materiał przywiera i zdąży się nawarstwić." : v < 45 ? "Narost maleje." : "Przy większej prędkości strefa styku jest cieplejsza, a narost zanika. Rośnie za to zużycie związane z temperaturą."}</p>
       </div>}>
       {(k) => { const P = Przekroj({ w, hatch: k.hatch }); return <g>
-        <clipPath id={`${id}-k`}><rect x={0} y={34} width={360} height={150} /></clipPath><g clipPath={`url(#${id}-k)`}>{P.el}<line x1={P.g.tip[0]} y1={P.g.tip[1]} x2={364} y2={P.g.tip[1]} className="p-cons" /></g>
+        <clipPath id={`${id}-k`}><rect x={0} y={0} width={360} height={184} /></clipPath><g clipPath={`url(#${id}-k)`}>{P.el}<line x1={P.g.tip[0]} y1={P.g.tip[1]} x2={364} y2={P.g.tip[1]} className="p-cons" /></g>
         <line x1={30} x2={350} y1={318} y2={318} className="ax" markerEnd={k.a("dim")} /><line x1={30} x2={30} y1={318} y2={212} className="ax" markerEnd={k.a("dim")} /><T x={38} y={214} cls="t-ax">wielkość narostu</T><T x={350} y={336} anchor="end" cls="t-ax">prędkość skrawania</T>
-        <path d={Array.from({ length: 101 }, (_, i) => `${i ? "L" : "M"}${X(i)} ${Y(narostOdPredkosci(i / 100))}`).join("")} className="p-bad thick" fill="none" />
+        <path d={Array.from({ length: 101 }, (_, i) => `${i ? "L" : "M"}${X(i)} ${Y(narostOdPredkosci(i / 100))}`).join("")} className="p-con thick" fill="none" />
         <line x1={X(v)} x2={X(v)} y1={318} y2={Y(w)} className="p-cons" /><circle cx={X(v)} cy={Y(w)} r={5} className="p-fill-acc" />
       </g>; }}
     </Fig>
@@ -122,7 +123,7 @@ export function ZorevModel() {
   const kr = (fn: (u: number) => number) => Array.from({ length: 121 }, (_, i) => `${i ? "L" : "M"}${X(i / 120)} ${Y(fn(i / 120))}`).join("");
   return (
     <Fig id="nzo" title="Naprężenia na natarciu: model Zoreva" h={224}
-      legend={[["cut", "naprężenie normalne σ"], ["bad", "naprężenie styczne τ"], ["cons", "μ · σ bez ograniczenia"]]}
+      legend={[["cut", "naprężenie normalne σ"], ["acc", "naprężenie styczne τ"], ["cons", "μ · σ bez ograniczenia"]]}
       caption={<>Wartości względne: 1 to wytrzymałość na ścinanie materiału w strefie styku. Przyjęto spadek naprężenia normalnego z kwadratem odległości.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-m`} sym="μ" min={0.2} max={1} step={0.05} v={mi} set={setMi} txt={pl(mi, 2)} /><Suwak id={`${id}-s`} sym="nacisk" min={1} max={6} step={0.5} v={s0} set={setS0} txt={pl(s0, 1)} /></div>
@@ -134,7 +135,7 @@ export function ZorevModel() {
         {x > 0.16 && <T x={r1((40 + X(x)) / 2)} y={204} anchor="middle" cls="t-sm">przyleganie</T>}<T x={r1((X(x) + 336) / 2)} y={204} anchor="middle" cls="t-sm">poślizg</T>
         <line x1={40} x2={350} y1={186} y2={186} className="ax" markerEnd={c.a("dim")} /><line x1={40} x2={40} y1={186} y2={40} className="ax" markerEnd={c.a("dim")} />
         <T x={34} y={Y(1) + 4} anchor="end" cls="t-tick">1</T><T x={34} y={190} anchor="end" cls="t-tick">0</T><T x={350} y={219} anchor="end" cls="t-ax">odległość od krawędzi</T>
-        <path d={kr((u) => sigma(u, s0))} className="p-cut thick" fill="none" /><path d={kr((u) => mi * sigma(u, s0))} className="p-cons" fill="none" /><path d={kr((u) => tau(u, s0, mi))} className="p-bad thick" fill="none" />
+        <path d={kr((u) => sigma(u, s0))} className="p-cut thick" fill="none" /><path d={kr((u) => mi * sigma(u, s0))} className="p-cons" fill="none" /><path d={kr((u) => tau(u, s0, mi))} className="p-acc thick" fill="none" />
       </g>}
     </Fig>
   );
