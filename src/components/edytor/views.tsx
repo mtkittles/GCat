@@ -28,6 +28,16 @@ function NoteView({ node }: V) {
   );
 }
 
+function RozwinView({ node, updateAttributes }: V) {
+  return (
+    <NodeViewWrapper as="section" className="rozwin ed-rozwin">
+      <div contentEditable={false}><Tag>Zwinięta część (na stronie otwiera się kliknięciem)</Tag>
+        <input className="ed-inline" aria-label="Tytuł zwiniętej części" value={String(node.attrs.tytul ?? "")} placeholder="Tytuł, np. Dla zaawansowanych: kąt ścinania" onChange={(e) => updateAttributes({ tytul: e.target.value })} /></div>
+      <NodeViewContent className="rozwin-tr" />
+    </NodeViewWrapper>
+  );
+}
+
 const PROG_LABEL: Record<string, string> = { codeFig: "Program do przeczytania", simFig: "Animacja z symulatorem", demoFig: "Animacja z tytułem" };
 
 function ProgramView({ node, updateAttributes, selected }: V) {
@@ -178,7 +188,7 @@ function TermView({ node, selected }: V) {
 }
 
 const VIEWS: Record<string, (p: V) => React.ReactNode> = {
-  note: NoteView, codeFig: ProgramView, simFig: ProgramView, demoFig: ProgramView,
+  note: NoteView, rozwin: RozwinView, codeFig: ProgramView, simFig: ProgramView, demoFig: ProgramView,
   diagram: DiagramView, rys: RysView, obraz: ObrazView, widget: WidgetView, dekoderIso: DekoderIsoView, narzedzie3d: Narzedzie3DView, wzorSuwaki: WzorSuwakiView, wzor: WzorView, raw: RawView, term: TermView,
 };
 

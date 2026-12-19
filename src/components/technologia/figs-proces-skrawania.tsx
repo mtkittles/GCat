@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
-import { ChipSliders, StabilitySliders } from "./interaktywne-proces";
+import { StabilitySliders } from "./interaktywne-proces";
+import { ChipGrid } from "./interaktywne-wior";
+import Atlas from "@/components/wiory/Atlas";
+import Quiz from "@/components/wiory/Quiz";
 
 /*
   Rysunki działu Proces skrawania, standard kompendium (T-1): wiór, zużycie, trwałość, drgania, chłodzenie.
@@ -539,7 +542,9 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-trwalosc-ekonomiczna": () => <EconomicLife />,
   "tech-rodzaje-drgan": () => <VibrationTypes />,
   "tech-wykres-stabilnosci": () => <StabilitySliders />,
-  "tech-wior-suwaki": () => <ChipSliders />,
+  "tech-wior-siatka": () => <ChipGrid />,
+  "tech-wior-atlas": () => <Atlas />,
+  "tech-wior-quiz": () => <Quiz />,
   "tech-test-mlotkowy": () => <TapTest />,
   "tech-rodzaje-cieczy": () => <FluidTypes />,
   "tech-refraktometr": () => <Refractometer />,

@@ -2412,6 +2412,40 @@ export const sources: Record<string, Source> = {
     url: "https://ouci.dntb.gov.ua/works/4KB61Vq7", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026), bibliografia, poz. 6: DIN 7190 (2001) zmniejszało wcisk o 0,8 Rz, DIN 7190 (2017) o 0,4 Rz.",
   },
+  "ksu-mechanika-skrawania": {
+    id: "ksu-mechanika-skrawania", short: "King Saud University — mechanika skrawania (wykład)", author: "Dr Saqib, King Saud University",
+    title: "Mechanics of Metal Cutting — Lecture 3",
+    url: "https://faculty.ksu.edu.sa/sites/default/files/lecture-03-mechanics_of_metal_cutting_-_dr_saqib.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): założenia modelu ortogonalnego (idealnie ostre ostrze, brak styku na przyłożeniu, płaska powierzchnia ścinania, brak spływu bocznego, wiór ciągły bez narostu); tg φ = r cos α / (1 − r sin α); Merchant φ = 45° + α/2 − β/2 przy założeniu najmniejszej siły; μ = tg β.",
+  },
+  "cambridge-barwy-nalotowe": {
+    id: "cambridge-barwy-nalotowe", short: "University of Cambridge — barwy nalotowe stali", author: "University of Cambridge, Phase Transformations Group",
+    title: "Oxide on Steel and Tempering Colours", url: "https://www.phase-trans.msm.cam.ac.uk/2008/Oxide/Oxide.html", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): barwy to interferencja w cienkiej warstwie tlenku; zależą od grubości warstwy; przy bardzo grubej warstwie interferencja zanika. Strona nie omawia wpływu czasu ani składu stali.",
+  },
+  "eth-baza-ck45": {
+    id: "eth-baza-ck45", short: "ETH Zürich — skrawanie Ti6Al4V i Ck45 na sucho", author: "H. Klippel, S. Süssmaier, M. Kuffa, K. Wegener (ETH Zürich, IWF)",
+    title: "Dry Cutting Experiments Database Ti6Al4V and Ck45", edition: "arXiv 2209.04197", url: "https://arxiv.org/abs/2209.04197", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026, część strony): temperatura wióra Ck45 oszacowana z barw nalotowych i tablic, ok. 200–360 °C; zależność od prędkości niemonotoniczna.",
+  },
+  "kesriklioglu-barwa-wiora": {
+    id: "kesriklioglu-barwa-wiora", short: "Kesriklioglu — chłodzenie zalewowe a temperatura skrawania (2022)", author: "S. Kesriklioglu",
+    title: "Ineffectiveness of flood cooling in reducing cutting temperatures during continuous machining", edition: "International Journal of Advanced Manufacturing Technology 122, 3957–3968, 2022",
+    url: "https://link.springer.com/article/10.1007/s00170-022-10093-7", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): barwa wióra może nie być wiarygodnym wskaźnikiem temperatury skrawania.",
+  },
+  "liu-inconel-wior": {
+    id: "liu-inconel-wior", short: "Liu i in. — powstawanie wióra z Inconelu 718 (przegląd 2021)", author: "Chun Liu, Min Wan, Weihong Zhang, Yun Yang",
+    title: "Chip Formation Mechanism of Inconel 718: A Review of Models and Approaches", edition: "Chinese Journal of Mechanical Engineering 34:34, 2021",
+    url: "https://link.springer.com/article/10.1186/s10033-021-00552-9", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch i WebSearch (19.12.2026): wióry ząbkowane/segmentowe w szerokim zakresie prędkości i posuwów; przy względnie małej prędkości i posuwie wiór ciągły; przy jeszcze większej prędkości segmenty się rozdzielają.",
+  },
+  "cep-100cr6-wior": {
+    id: "cep-100cr6-wior", short: "Čep i in. — wiór przy toczeniu na twardo (2008)", author: "Robert Čep, Miroslav Nešlušan, Branimir Barišić",
+    title: "Chip Formation Analysis during Hard Turning", edition: "Strojarstvo 50(6), 337–346, 2008",
+    url: "https://hrcak.srce.hr/file/63729", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (19.12.2026): 100Cr6, 62 HRC, vc 25–250 m/min, f 0,09 mm, ap 0,25 mm; wióry segmentowe, cienkie i długie, stosunek grubości < 1; przy mniejszej prędkości segmentacja słabnie.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

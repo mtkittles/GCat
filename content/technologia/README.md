@@ -44,7 +44,7 @@ powiazane:
   kalkulator: true
 ---
 Treść jak w kartach kodów (content/kody/README.md): nagłówki z kotwicą \{#…}, markery [[…]], komponenty
-<Diagram>, <Rys>, <Obraz>, <Note>, <Code>, <Sim>, <Demo>, <Widget>, <Table>, <Kolor>.
+<Diagram>, <Rys>, <Obraz>, <Note>, <Code>, <Sim>, <Demo>, <Widget>, <Table>, <Kolor>, <Rozwin tytul="…"> (blok zwinięty: teoria „Dla zaawansowanych”; bez nagłówków i bez zagnieżdżania).
 ```
 
 **Szablony** (`src/lib/edytor/szablony.ts`): Karta narzędzia — wstęp z zastosowaniem, obowiązkowe Budowa, Dobór, Na co uważać;

@@ -22,6 +22,7 @@ import { bladSuwakow, parsujZmienne } from "@/lib/wyrazenie";
   • ## Nagłówek {#kotwica} → <h2 id="kotwica">; kotwica musi być jawna i unikalna.
   • Dozwolone tylko znane komponenty (np. <Diagram id="…" />), bez wyrażeń {…} i import/export.
   • <Code>/<Sim>/<Demo> zawierają jeden blok ``` — jego treść staje się atrybutem `src`.
+  • <Rozwin tytul="…"> — zwinięta część z blokami w środku, bez nagłówków i bez zagnieżdżania.
   • Tabela GFM → <Table> (figure + klasy + data-label z nagłówka) jak blok `table` w Article.tsx.
   • file.data.gcat = { headings, diagrams, text, programs } — spis treści, „czy jest rysunek”, tekst do wyszukiwarki, programy.
   Standard treści (pilotaż 2026-11-22):
@@ -164,7 +165,7 @@ export function remarkGcat(opts: GcatRemarkOptions) {
       n?.position?.start.offset !== undefined && n.position.end.offset !== undefined ? source.slice(n.position.start.offset, n.position.end.offset) : "";
     const unesc = (x: string) => x.replace(/\\([!-/:-@[-`{-~])/g, "$1");
     const cells = (t: Table) => t.children.flatMap((r) => r.children.map((c) => unesc(raw(c).trim().replace(/^\|/, "").replace(/\|$/, "").trim())));
-    meta.text = tree.children.map((n): string => {
+    const tekst = (n: Nodes): string => {
       switch (n.type) {
         case "heading": return unesc(raw(n).replace(/^#+\s*/, "").replace(/\s*\\?\{#[^\s{}]+\}\s*$/, ""));
         case "paragraph": return unesc(raw(n));
@@ -178,11 +179,13 @@ export function remarkGcat(opts: GcatRemarkOptions) {
             return [typeof cap === "string" ? cap : "", typeof f === "string" ? texPlain(f) : "", typeof lg === "string" ? parseLegend(lg).map((x) => `${texPlain(x.sym)} ${x.desc}`).join(" ") : ""].join(" ").trim();
           }
           if (n.name === "Table") { const t = n.children.find((c): c is Table => c.type === "table"); return t ? cells(t).join(" ") : ""; }
+          if (n.name === "Rozwin") return [String(strAttr(n, "tytul") ?? ""), ...(n.children as Nodes[]).map(tekst)].join(" ");
           return "";
         }
         default: return "";
       }
-    }).join(" ").replace(/\*\*|`/g, "");
+    };
+    meta.text = tree.children.map(tekst).join(" ").replace(/\*\*|`/g, "");
 
     // 1. Nagłówki: jawna, unikalna kotwica {#id}.
     const ids = new Set<string>();
@@ -217,6 +220,13 @@ export function remarkGcat(opts: GcatRemarkOptions) {
           const id = strAttr(el, "id");
           if (typeof id !== "string") at(n, `<Diagram> wymaga id="…" (tekst)`);
           else if (!opts.diagramIds.has(id)) at(n, `<Diagram id="${id}" /> — nie ma takiego rysunku w diagrams.tsx`);
+        }
+        if (el.name === "Rozwin") {
+          const t = strAttr(el, "tytul");
+          if (typeof t !== "string" || !t.trim()) at(n, `<Rozwin> wymaga tytul="…" (napis na przycisku)`);
+          if (n.type === "mdxJsxTextElement") at(n, "<Rozwin>: znaczniki w osobnych wierszach, treść między pustymi liniami");
+          // nagłówek w zwiniętej części trafiłby do spisu treści, a kotwica do niewidocznego miejsca
+          visit(el as unknown as Nodes, (k) => { if (k.type === "heading") at(k, "<Rozwin>: bez nagłówków w środku (użyj pogrubienia)"); if (k !== (n as Nodes) && k.type === "mdxJsxFlowElement" && k.name === "Rozwin") at(k, "<Rozwin> nie może być w drugim <Rozwin>"); });
         }
         if (el.name === "Rys") {
           meta.diagrams++;

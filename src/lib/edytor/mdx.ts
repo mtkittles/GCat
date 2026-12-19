@@ -141,6 +141,12 @@ function block(n: RootContent, src: string): JSONContent[] {
         if (content.length !== kids.length) return [raw(n, src)];
         return [{ type: "note", attrs: { kind: attrOf(n, "kind") ?? "info" }, content: content.length ? content : [{ type: "paragraph" }] }];
       }
+      if (name === "Rozwin") {
+        const content = kids.flatMap((c) => block(c, src));
+        // blok nieznany edytorowi w środku: cała część zostaje źródłem, bez zmian w pliku
+        if (!content.length || JSON.stringify(content).includes('"type":"raw"')) return [raw(n, src)];
+        return [{ type: "rozwin", attrs: { tytul: attrOf(n, "tytul") ?? "" }, content }];
+      }
       if (name === "Table") {
         if (kids.length !== 1 || kids[0].type !== "table") return [raw(n, src)];
         return [table(kids[0], src, attrOf(n, "caption") ?? "", attrOf(n, "sort") ?? "", attrOf(n, "uklad") ?? "")];
@@ -286,6 +292,7 @@ function toMdast(n: JSONContent): RootContent | null {
       return a.caption || a.sort || a.uklad ? jsxBlock("Table", [["caption", a.caption], ["sort", a.sort], ["uklad", a.uklad]], [t]) : t;
     }
     case "note": return jsxBlock("Note", [["kind", a.kind]], (n.content ?? []).map(toMdast).filter(Boolean) as BlockContent[]);
+    case "rozwin": return jsxBlock("Rozwin", [["tytul", a.tytul]], (n.content ?? []).map(toMdast).filter(Boolean) as BlockContent[]);
     case "codeFig": return jsxBlock("Code", [["caption", a.caption]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
     case "simFig": return jsxBlock("Sim", [["mode", a.mode], ["caption", a.caption], ["name", a.name], ["widok", a.widok]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);
     case "demoFig": return jsxBlock("Demo", [["mode", a.mode], ["title", a.title], ["caption", a.caption], ["widok", a.widok]], [{ type: "code", lang: (a.lang as string) ?? null, value: textOf(n) } as Code]);

@@ -52,6 +52,11 @@ export function Note({ kind, children }: { kind: "tip" | "warn" | "info"; childr
   return <div role="note" className={`note note-${kind}`}>{children}</div>;
 }
 
+/** <Rozwin tytul="…">bloki</Rozwin> — część zwinięta na starcie: teoria „Dla zaawansowanych” albo odpowiedź na pytanie (decyzja 2026-12-19). Natywne <details>: treść jest w HTML. */
+export function Rozwin({ tytul, children }: { tytul: string; children?: ReactNode }) {
+  return <details className="rozwin"><summary>{tytul}</summary><div className="rozwin-tr">{children}</div></details>;
+}
+
 /** <Code caption="…">```…```</Code> — program do przeczytania (blok `code`); `src` wstawia plugin z bloku ```. */
 export function Code({ src, caption }: { src: string; caption?: string }) {
   return <figure className="grid gap-1"><pre tabIndex={0} className="syntax">{src}</pre>{caption && <figcaption className="cap">{rich(caption)}</figcaption>}</figure>;
@@ -156,6 +161,6 @@ export function Narzedzie3D({ id, caption }: { id: ModelId; caption?: string }) 
   return <Narzedzie3DView id={id}>{caption ? rich(caption) : null}</Narzedzie3DView>;
 }
 
-export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO, WzorSuwaki, Narzedzie3D } satisfies MDXComponents;
+export const mdxComponents = { Term, Diagram, Rys: RysBlock, Obraz, Note, Rozwin, Code, Sim, Demo, Widget, Table, Kolor, Wzor, DekoderISO, WzorSuwaki, Narzedzie3D } satisfies MDXComponents;
 
 export { componentNames, diagramIds } from "./names";
