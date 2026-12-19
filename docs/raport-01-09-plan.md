@@ -12,7 +12,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | scalone, PR #281 |
 | **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: #283, #284 |
 | **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | scalona, #285 |
-| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | PR `feat/raport-c1-obliczenia` |
+| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | PR #286 |
 | **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
 | **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
