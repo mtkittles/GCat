@@ -19,7 +19,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
 | **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292 i #293 |
 | **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294 i #295 |
-| **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | w przeglądzie |
+| **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | scalona, #296; atlas i wskazówki w osobnym PR |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
@@ -226,3 +226,5 @@ Gałąź `docs/audyt-01-09`, katalog `docs/audyt-01-09/`: raport, cztery prototy
 
 Odstępstwo: mapa pokazuje stan ustalony, więc nie ma przycisku pauzy. Pauza jest przy animacji toczenia i frezowania oraz przy cyklu narostu.
 Zostaje na później: import profili pomiarowych, zdjęcia do atlasu, pełny kalkulator rozszerzalności (E1d).
+
+Zamknięte (Łukasz, 19.12.2026): dostęp cieczy pod wiór (zwykłe zalewanie a strumień precyzyjny z klinem hydraulicznym), oględziny ostrza w stanie zastanym przed czyszczeniem, brak korekcji przy niestabilnym naroście, atlas z osobną cechą rozpoznawczą, wyglądem, możliwymi przyczynami i działaniem.

@@ -41,5 +41,5 @@ describe("prędkość i tarcie", () => {
     const N = 20000; let T = 0; for (let i = 0; i < N; i++) T += tau((i + 0.5) / N, 4, 0.6) / N; expect(miSrednie(4, 0.6)).toBeCloseTo(T / (4 / 3), 4); expect(miSrednie(4, 0.6)).toBeLessThan(0.6);
   });
   it("mały nacisk: samo tarcie Coulomba", () => { expect(przyleganie(1, 0.6)).toBe(0); expect(miSrednie(1, 0.6)).toBeCloseTo(0.6); expect(pokaz(ZorevModel).textContent).toContain("przyleganie: 35%"); });
-  it("atlas odróżnia przyrost materiału od ubytku", () => { const el = pokaz(AdhesionAtlas); expect(el.textContent).toContain("Przybyło obcego materiału."); klik(el, "krater"); expect(el.textContent).toContain("Ubyło materiału ostrza."); });
+  it("atlas odróżnia przyrost materiału od ubytku", () => { const el = pokaz(AdhesionAtlas); expect(el.textContent).toContain("Dodatkowy materiał obrabiany na ostrzu."); klik(el, "wykruszenie"); expect(el.textContent).toContain("Ubytek materiału ostrza."); for (const d of ["Cecha", "Wygląd", "Możliwe przyczyny", "Co zrobić"]) expect([...el.querySelectorAll("dt")].filter((x) => x.textContent === d)).toHaveLength(2); });
 });

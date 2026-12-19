@@ -73,23 +73,24 @@ export function BueCycle() {
 }
 
 /* ================= atlas pięciu zjawisk ================= */
-const ZJ: { k: string; n: string; kind: number; gdzie: string; co: string; jak: string; bad: string }[] = [
-  { k: "bue", n: "narost (BUE)", kind: 3, gdzie: "Na natarciu przy samej krawędzi, może wystawać przed nią.", co: "Przybyło obcego materiału.", jak: "Wypukła bryłka na krawędzi, często nierówna i lśniąca.", bad: "Pod narostem może być ukryte wykruszenie. Zobaczysz je dopiero po usunięciu materiału." },
-  { k: "bul", n: "warstwa (BUL)", kind: 9, gdzie: "Na natarciu, dalej od krawędzi, na śladzie wióra.", co: "Przybyło obcego materiału, ale cienką warstwą.", jak: "Płaska plama rozlana po natarciu. Krawędź zwykle zostaje widoczna.", bad: "Warstwę łatwo pomylić ze startą powłoką. Pochodzenie materiału potwierdza analiza składu." },
-  { k: "wyk", n: "wykruszenie", kind: 7, gdzie: "Na linii krawędzi.", co: "Ubyło materiału ostrza.", jak: "Ostre, nieregularne szczerby. Pod lupą widać wklęsłość, a nie wypukłość.", bad: "Przyczyną mogą być drgania, uderzenia albo oderwany narost. Sam wygląd tego nie rozstrzyga." },
-  { k: "kra", n: "krater", kind: 2, gdzie: "Na natarciu, za krawędzią.", co: "Ubyło materiału ostrza.", jak: "Gładkie zagłębienie w miejscu styku z wiórem.", bad: "Głębokość mierzy się przyrządem, bo na zdjęciu krater i przywarta warstwa bywają podobne." },
-  { k: "odk", n: "odkształcenie plastyczne", kind: 5, gdzie: "Na narożu i krawędzi.", co: "Materiał ostrza zmienił kształt.", jak: "Naroże jest opuszczone albo wybrzuszone, bez szczerb.", bad: "Porównaj zarys z nową płytką tego samego typu." },
+/* Cztery osobne opisy: cecha rozpoznawcza (co się stało z materiałem), wygląd (wskazówka, nie warunek), możliwe przyczyny, działania (Łukasz, 19.12.2026). */
+const ZJ: { k: string; n: string; kind: number; gdzie: string; cecha: string; jak: string; przy: string; co: string }[] = [
+  { k: "bue", n: "narost (BUE)", kind: 3, gdzie: "Na natarciu przy samej krawędzi, może wystawać przed nią.", cecha: "Dodatkowy materiał obrabiany na ostrzu.", jak: "Może wyglądać jak nieregularna, lśniąca bryłka. Połysk nie jest regułą.", przy: "Za mała prędkość, materiał skłonny do adhezji, mało ostra krawędź.", co: "Obejrzyj i sfotografuj stan zastany. Potem oczyść ostrze i sprawdź, czy pod narostem nie ma ubytku." },
+  { k: "bul", n: "warstwa (BUL)", kind: 9, gdzie: "Na natarciu, dalej od krawędzi, na śladzie wióra.", cecha: "Dodatkowy materiał obrabiany, ale w cienkiej warstwie.", jak: "Może wyglądać jak płaska plama. Bywa podobna do startej powłoki.", przy: "Przywieranie materiału na drodze wióra.", co: "Jeśli nie wiadomo, skąd pochodzi materiał, potrzebna jest analiza składu." },
+  { k: "wyk", n: "wykruszenie", kind: 7, gdzie: "Na linii krawędzi.", cecha: "Ubytek materiału ostrza.", jak: "Może wyglądać jak ostre szczerby. Brzegi mogą też być wygładzone dalszym skrawaniem.", przy: "Drgania, uderzenia, za kruchy gatunek, za słaba geometria albo oderwany narost.", co: "Wymień krawędź. Sprawdź zamocowanie, wysięg i dobór gatunku." },
+  { k: "kra", n: "krater", kind: 2, gdzie: "Na natarciu, za krawędzią.", cecha: "Ubytek materiału ostrza.", jak: "Zwykle zagłębienie w miejscu styku z wiórem. Na zdjęciu bywa podobne do przywartej warstwy.", przy: "Wysoka temperatura styku i reakcja materiału z ostrzem.", co: "Zmierz głębokość. Rozważ mniejszą prędkość albo gatunek z powłoką." },
+  { k: "odk", n: "odkształcenie plastyczne", kind: 5, gdzie: "Na narożu i krawędzi.", cecha: "Zmiana kształtu ostrza. Materiału nie przybyło i nie musiało ubyć.", jak: "Naroże może być opuszczone albo wybrzuszone.", przy: "Za wysoka temperatura i obciążenie dla danego gatunku.", co: "Porównaj zarys z nową płytką. Rozważ mniejszą prędkość i posuw albo twardszy gatunek." },
 ];
 export function AdhesionAtlas() {
   const [a, setA] = useState("bue"), [b, setB] = useState("bul"), z = [ZJ.find((x) => x.k === a)!, ZJ.find((x) => x.k === b)!];
   return (
     <Fig id="nat" title="Przybyło materiału czy ubyło ostrza?" h={186}
       legend={[["bad", "materiał przywarty"], ["acc", "ubytek albo odkształcenie"]]}
-      caption={<>Schematy bez skali, widok naroża od strony natarcia (góra) i przyłożenia (boki). Nie zastępują zdjęć spod mikroskopu.</>}
+      caption={<>Schematy bez skali, widok naroża od strony natarcia (góra) i przyłożenia (boki). Wygląd jest wskazówką i nie rozstrzyga, co było przyczyną.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <Przyciski radio label="Lewa strona" v={a} set={setA} items={ZJ.map((x) => [x.k, x.n])} />
-        <Przyciski radio label="Prawa strona" v={b} set={setB} items={ZJ.map((x) => [x.k, x.n])} />
-        <div className="nat-op" aria-live="polite">{z.map((x, i) => <dl key={i} className="mht-dl"><div><dt>{i ? "Prawa" : "Lewa"}</dt><dd><b>{x.n}</b></dd></div><div><dt>Gdzie</dt><dd>{x.gdzie}</dd></div><div><dt>Co się stało</dt><dd>{x.co}</dd></div><div><dt>Wygląd</dt><dd>{x.jak}</dd></div><div><dt>Wątpliwość</dt><dd>{x.bad}</dd></div></dl>)}</div>
+        <div className="cm-par"><span>lewa strona</span><Przyciski radio label="Lewa strona" v={a} set={setA} items={ZJ.map((x) => [x.k, x.n])} /></div>
+        <div className="cm-par"><span>prawa strona</span><Przyciski radio label="Prawa strona" v={b} set={setB} items={ZJ.map((x) => [x.k, x.n])} /></div>
+        <div className="nat-op" aria-live="polite">{z.map((x, i) => <dl key={i} className="mht-dl"><div><dt>{i ? "Prawa" : "Lewa"}</dt><dd><b>{x.n}</b></dd></div><div><dt>Gdzie</dt><dd>{x.gdzie}</dd></div><div><dt>Cecha</dt><dd><b>{x.cecha}</b></dd></div><div><dt>Wygląd</dt><dd>{x.jak}</dd></div><div><dt>Możliwe przyczyny</dt><dd>{x.przy}</dd></div><div><dt>Co zrobić</dt><dd>{x.co}</dd></div></dl>)}</div>
       </div>}>
       {() => <g>{z.map((x, i) => <g key={i}><g transform={`translate(${i ? 269 : 91} 104) scale(1.42) translate(-87 -60)`}><WearPanel px={0} py={0} label="" kind={x.kind} /></g><T x={i ? 269 : 91} y={176} anchor="middle" cls="t-sm t-b">{x.n}</T></g>)}</g>}
     </Fig>
