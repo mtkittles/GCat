@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 298 |
+| Strony publiczne w drzewku | 299 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 60 w 8 działach |
+| Artykuły Technologii | 61 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 71 z 71 |
+| Artykuły ze stanem „szkic” | 72 z 72 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 389 |
+| Źródła w rejestrze | 395 |
 
 ## Drzewko
 
@@ -243,7 +243,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (60 artykułów)
+### Obszar 2: Technologia (61 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -282,8 +282,9 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
     │   └── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
-    ├── Proces skrawania (5)  →  /technologia/proces
-    │   ├── Wiór i jego rodzaje  →  /technologia/proces/wior
+    ├── Proces skrawania (6)  →  /technologia/proces
+    │   ├── Jak powstaje wiór  →  /technologia/proces/powstawanie-wiora
+    │   ├── Rodzaje i postacie wiórów  →  /technologia/proces/wior
     │   ├── Zużycie ostrza  →  /technologia/proces/zuzycie-ostrza
     │   ├── Trwałość ostrza  →  /technologia/proces/trwalosc-ostrza
     │   ├── Drgania przy skrawaniu  →  /technologia/proces/drgania
@@ -326,10 +327,10 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── moc (2)  →  /technologia/tag/moc
         ├── wydajność (2)  →  /technologia/tag/wydajnosc
         ├── czas (2)  →  /technologia/tag/czas
-        ├── grubość-wióra (5)  →  /technologia/tag/grubosc-wiora
-        ├── wiór (6)  →  /technologia/tag/wior
+        ├── grubość-wióra (6)  →  /technologia/tag/grubosc-wiora
+        ├── wiór (7)  →  /technologia/tag/wior
         ├── κr (5)  →  /technologia/tag/kat-przystawienia
-        ├── geometria (1)  →  /technologia/tag/geometria
+        ├── geometria (2)  →  /technologia/tag/geometria
         ├── naroże (4)  →  /technologia/tag/naroze
         ├── płytka (12)  →  /technologia/tag/plytka
         ├── oprawka (4)  →  /technologia/tag/oprawka
@@ -461,7 +462,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Wiór i jego rodzaje](https://gcat.pl/technologia/proces/wior) | 1056 | 5 | 0 | 0 | 10 | podstawy | szkic |
+| [Jak powstaje wiór](https://gcat.pl/technologia/proces/powstawanie-wiora) | 746 | 3 | 0 | 0 | 6 | podstawy | szkic |
+| [Rodzaje i postacie wiórów](https://gcat.pl/technologia/proces/wior) | 944 | 5 | 0 | 0 | 15 | podstawy | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 895 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |

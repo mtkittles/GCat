@@ -78,8 +78,8 @@ describe("granice modeli (T06)", () => {
 });
 
 /* Jednostki w legendzie wzoru to zwykły tekst: zapis [\\mu\\text{m}] pokazywał się na stronie dosłownie. */
-it("legendy wzorów: jednostki w nawiasach bez poleceń LaTeX", () => {
+it("legendy wzorów: opis i jednostki bez poleceń LaTeX", () => {
   const zle = readdirSync("content", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".mdx"))
-    .flatMap((f) => [...readFileSync(`content/${f}`, "utf8").matchAll(/legend="([^"]*)"/g)].filter((m) => /\[[^\]]*\\[^\]]*\]/.test(m[1])).map(() => f));
+    .flatMap((f) => [...readFileSync(`content/${f}`, "utf8").matchAll(/legend="([^"]*)"/g)].filter((m) => m[1].split(";").some((w) => w.split(" — ").slice(1).join(" ").includes("\\"))).map(() => f));
   expect(zle).toEqual([]);
 });

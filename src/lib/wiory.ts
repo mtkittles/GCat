@@ -4,8 +4,8 @@
   Opisy ze źródeł artykułu; litera grupy ISO oznacza opisany przykład, nie stałą cechę całej grupy.
 */
 export type P3 = [number, number, number];
-/** Wstęga: oś, kierunek szerokości (jednostkowy) i szerokość w każdym punkcie. */
-export interface Wstega { os: P3[]; kier: P3[]; w: number[] }
+/** Wstęga: oś, kierunek szerokości (jednostkowy) i szerokość w każdym punkcie; `zew` — druga oś (grzbiet wióra o zmiennej grubości). */
+export interface Wstega { os: P3[]; kier: P3[]; w: number[]; zew?: P3[] }
 
 const T2 = Math.PI * 2;
 const norm = (v: P3): P3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
@@ -31,15 +31,27 @@ export const KSZTALTY_W: Record<KsztaltW, () => Wstega[]> = {
   jeden: () => [wst(26, (u) => { const a = u * T2 * 1.05; return { p: [0, (6 + 2.4 * u) * Math.cos(a), (6 + 2.4 * u) * Math.sin(a)], k: [1, 0, 0], w: 5 }; })],
   drobny: () => [[-13, 5, 1], [-5, -6, 4], [4, 6, -3], [12, -3, 3], [2, -1, -6], [-12, -5, -4], [14, 7, 2]].map((d, i) => przesun(wst(6, (u) => { const a = u * 2.1; return { p: [0, 3 * Math.cos(a), 3 * Math.sin(a)], k: [1, 0, 0], w: 3 }; }), d as P3, i * 1.1)),
   odlamki: () => [[-14, 4, 2], [-7, -5, -3], [0, 5, 4], [7, -4, 1], [14, 4, -3], [-2, -1, -6], [11, 9, 3], [-10, 10, -2], [4, -10, 4]].map((d, i) => przesun(wst(2, (u) => ({ p: [0, (u - 0.5) * (3.4 + (i % 3)), 0.6 * Math.sin(i + u * 3)], k: [1, 0.15 * (i % 2), 0.3], w: 2.2 + (i % 4) * 0.7 })), d as P3, i * 0.9)),
-  schodki: () => [wst(84, (u) => { const a = -0.3 + u * 3.3, z = (u * 21) % 1, r = 12 + 2.4 * z; return { p: [0, r * Math.cos(a) - 3, r * Math.sin(a) - 5], k: [1, 0, 0], w: 8 }; })],
+  // gładki spód (od strony natarcia) i ząbkowany grzbiet: zbocze łagodne, potem strome
+  schodki: () => { const luk = (r: (i: number) => number) => wst(80, (u) => { const a = -0.3 + u * 3.3, q = r(Math.round(u * 80)); return { p: [0, q * Math.cos(a) - 3, q * Math.sin(a) - 5], k: [1, 0, 0], w: 8 }; }); return [{ ...luk(() => 11.4), zew: luk((i) => 12.4 + [0, 0.8, 1.6, 2.4][i % 4]).os }]; },
   przecinek: () => [[-11, 2, 0], [2, -4, 3], [13, 4, -2]].map((d, i) => przesun(wst(16, (u) => { const a = u * T2 * 0.62; return { p: [0, (3.4 + 3.6 * u) * Math.cos(a), (3.4 + 3.6 * u) * Math.sin(a)], k: [1, 0, 0], w: 5.4 }; }), d as P3, i * 0.5)),
   stozek: () => [zwoj(4.2, 5.2, (u) => 1.6 + 6.6 * u, 4.2)],
   wstega: () => [wst(60, (u) => { const a = u * T2 * 1.6; return { p: [(u - 0.5) * 48, 2.6 * Math.sin(u * 7), 2 * Math.cos(u * 5)], k: [0.15, Math.cos(a), Math.sin(a)], w: 5 }; })],
   wachlarz: () => [[-9, 0, 0], [9, 1, 2]].map((d, i) => przesun(wst(14, (u) => { const a = 0.4 + u * 2.5; return { p: [2.5 * u, 6.4 * Math.cos(a), 6.4 * Math.sin(a)], k: [0.35, Math.cos(a), Math.sin(a)], w: 8 }; }), d as P3, i * 0.6)),
   segment: () => [[-10, 1, 0], [9, -1, 2]].map((d, i) => przesun(zwoj(0.95, 5, (u) => 3 + 4.6 * u, 4.6, -2, i), d as P3, i * 0.4)),
   zygzak: () => [wst(40, (u) => { const s = u * 10, k = Math.floor(s), t = s - k, y = (k % 2 ? 1 - 2 * t : 2 * t - 1) * 6.5; return { p: [(u - 0.5) * 34, y, 1.6 * Math.sin(u * 9)], k: [0, 0, 1], w: 5.4 }; })],
-  igly: () => Array.from({ length: 13 }, (_, i) => przesun(wst(3, (u) => ({ p: [(u - 0.5) * 11, 0, 0.5 * Math.sin(u * 3 + i)], k: [0, 0.3, 1], w: 0.95 })), [((i * 7) % 13) * 2 - 12, ((i * 5) % 11) * 1.7 - 8.5, ((i * 3) % 7) - 3], i * 0.8)),
+  igly: () => Array.from({ length: 13 }, (_, i) => przesun(wst(3, (u) => ({ p: [(u - 0.5) * 9, 0, 0.5 * Math.sin(u * 3 + i)], k: [0, 0.3, 1], w: 0.95 })), [(i % 5) * 6 - 12 + (i % 3), Math.floor(i / 5) * 7 - 7 + (i % 2) * 2, ((i * 3) % 5) - 2], i * 0.8)),
 };
+
+const dod = (p: P3, q: P3, s: number): P3 => [p[0] + q[0] * s, p[1] + q[1] * s, p[2] + q[2] * s];
+/** Cztery naroża przekroju w każdym punkcie wstęgi: spód lewy i prawy, grzbiet prawy i lewy; `gr` — grubość, gdy wstęga nie ma własnego grzbietu. */
+export function przekroje(s: Wstega, gr: number): [P3, P3, P3, P3][] {
+  const n = s.os.length;
+  return s.os.map((p, i) => {
+    const a = s.os[Math.max(0, i - 1)], b = s.os[Math.min(n - 1, i + 1)], k = s.kier[i], t: P3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], h = s.w[i] / 2;
+    const g = s.zew?.[i] ?? dod(p, norm([t[1] * k[2] - t[2] * k[1], t[2] * k[0] - t[0] * k[2], t[0] * k[1] - t[1] * k[0]]), gr);
+    return [dod(p, k, h), dod(p, k, -h), dod(g, k, -h), dod(g, k, h)];
+  });
+}
 
 /** Ściany wstęg rzutowane na ekran (widok z ukosa), od najdalszej; `j` 0…1 — jasność z kierunku ściany. */
 export function rzutWstegi(k: KsztaltW, wys: number, szer: number, obr = 0.62, poch = 0.42): { d: string; j: number }[] {
@@ -47,10 +59,10 @@ export function rzutWstegi(k: KsztaltW, wys: number, szer: number, obr = 0.62, p
   const R = ([x, y, z]: P3): P3 => { const x1 = x * co + z * so, z1 = -x * so + z * co; return [x1, y * cp - z1 * sp, y * sp + z1 * cp]; };
   const sciany: { p: P3[]; z: number; j: number }[] = [];
   for (const s of KSZTALTY_W[k]()) {
-    const br = s.os.map((p, i) => { const h = s.w[i] / 2, q = s.kier[i]; return [R([p[0] + q[0] * h, p[1] + q[1] * h, p[2] + q[2] * h]), R([p[0] - q[0] * h, p[1] - q[1] * h, p[2] - q[2] * h])] as [P3, P3]; });
-    for (let i = 1; i < br.length; i++) {
-      const p = [br[i - 1][0], br[i][0], br[i][1], br[i - 1][1]];
-      const a = [0, 1, 2].map((c) => p[1][c] - p[0][c]), b = [0, 1, 2].map((c) => p[3][c] - p[0][c]);
+    const br = przekroje(s, 0).map((q) => q.map(R)), pary = s.zew ? [[0, 1], [1, 2], [2, 3], [3, 0]] : [[0, 1]];   // cienka wstęga: sama powierzchnia
+    for (let i = 1; i < br.length; i++) for (const [c, e] of pary) {
+      const p = [br[i - 1][c], br[i][c], br[i][e], br[i - 1][e]];
+      const a = [0, 1, 2].map((m) => p[1][m] - p[0][m]), b = [0, 1, 2].map((m) => p[3][m] - p[0][m]);
       const n = norm([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
       sciany.push({ p, z: p.reduce((t, q) => t + q[2], 0), j: Math.min(1, Math.abs(n[0] * -0.35 + n[1] * 0.72 + n[2] * 0.6)) });
     }

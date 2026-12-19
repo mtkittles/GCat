@@ -269,7 +269,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .wa-rys path { stroke: color-mix(in srgb, #6b4a1e 55%, transparent); stroke-width: .35; stroke-linejoin: round; }
 .wa-j0 { fill: #7a5a30; } .wa-j1 { fill: #94703f; } .wa-j2 { fill: #b08a55; } .wa-j3 { fill: #cba873; } .wa-j4 { fill: #e6cb9c; }
 .wa-opis { display: grid; align-content: start; gap: .5rem; min-width: 0; }
-.wa-view { aspect-ratio: 5 / 3; }
+.wa .wa-view { aspect-ratio: 4 / 3; }
 .wa-zast { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; }
 .wa-zast .wa-rys { max-width: 20rem; }
 .wa-pod { margin: 0; font-size: var(--fs-label); color: var(--muted); }
@@ -277,10 +277,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .wa-ocena { margin: 0; padding-left: .6rem; border-left: 3px solid var(--line-strong); font-size: var(--fs-aux); color: var(--ink-2); }
 .wa-ocena.is-dobrze { border-color: var(--green); } .wa-ocena.is-uwaga { border-color: var(--amber-ink); }
 .wa-brak { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
-@container (min-width: 44rem) {
-  .wa-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .wa-lista { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); align-content: start; max-height: 33rem; overflow: hidden auto; }
-}
+.wa-mod, .wa-tr { display: grid; align-content: start; gap: .5rem; min-width: 0; }
+@container (min-width: 34rem) { .wa-opis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; } .wa .wa-view { aspect-ratio: 1; } }
 .wq-pyt { display: grid; gap: .6rem; align-items: center; }
 .wq-pyt .wa-rys { max-width: 11rem; }
 .wq-pyt p { margin: 0; font-weight: 600; line-height: 1.45; color: var(--ink); outline: none; }

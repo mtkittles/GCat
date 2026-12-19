@@ -44,8 +44,8 @@
   title: Proces skrawania
   short: Wiór, zużycie ostrza, trwałość, drgania i chłodzenie.
   zakres: >-
-    Rodzaje wióra, formy zużycia ostrza, trwałość narzędzia, drgania, frezowanie
-    współbieżne i przeciwbieżne, chłodzenie.
+    Powstawanie i rodzaje wióra, formy zużycia ostrza, trwałość narzędzia,
+    drgania, frezowanie współbieżne i przeciwbieżne, chłodzenie.
   icon: proces
   order: 40
 - slug: mocowanie

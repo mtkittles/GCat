@@ -40,19 +40,20 @@ export default function Atlas() {
             ))}
           </ul>
           <div className="wa-opis" id={`${id}-opis`} aria-live="polite">
-            <div className="n3d-view wa-view" ref={box}>
+            <div className="wa-mod"><div className="n3d-view wa-view" ref={box}>
               <div className="t3d-ety" ref={et} aria-hidden />
               {stan !== "gotowa" && <div className="wa-zast"><RysWiora k={w.ksztalt} w={300} h={180} /></div>}
             </div>
-            <p className="wa-pod">Schemat 3D, bez skali.{stan === "gotowa" ? " Przeciągnij w bok, żeby obrócić." : ""}</p>
-            <h4 className="wa-tyt">{w.nazwa}</h4>
+            <p className="wa-pod">Schemat 3D, bez skali.{stan === "gotowa" ? " Przeciągnij w bok, żeby obrócić." : ""}</p></div>
+            <div className="wa-tr">
+            <p className="wa-tyt">{w.nazwa}</p>
             <p className={`wa-ocena is-${w.ocena}`}>{w.oper}, postać {POSTAC[w.postac]}: {OCENA[w.ocena]}</p>
             <dl className="mht-dl">
               <div><dt>Co widać</dt><dd>{w.widac}</dd></div>
               <div><dt>Sprawdź</dt><dd>{w.sprawdz}</dd></div>
               <div><dt>Materiał</dt><dd>{w.grupy.length ? `opisany przykład dla grupy ${w.grupy.join(" i ")}` : "źródło nie wiąże tej postaci z grupą"}</dd></div>
               <div><dt>Źródło</dt><dd>{w.zrodlo}</dd></div>
-            </dl>
+            </dl></div>
           </div>
         </div>
       ) : <p className="wa-brak">Żaden wpis nie pasuje do tych filtrów. Zmień postać albo obróbkę.</p>}

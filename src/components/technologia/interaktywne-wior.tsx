@@ -39,7 +39,7 @@ export function ChipGrid() {
   const m1 = wzdluz(A, 104), m2: Pt = [m1[0] - Tp * C, m1[1] - Tp * S];
   const str = (n: string) => (s === n ? "p-acc" : "p-con");
   return (
-    <Fig id="wgr" title="Siatka na materiale: uruchom ruch" h={252}
+    <Fig id="wgr" title="Siatka na materiale" h={252}
       legend={[["acc", "wybrana strefa"], "dim"]}
       caption={<>Widok od strony ostrza, stała szerokość, wiór ciągły. Model nie pokazuje zwijania i pękania, a szerokości stref są umowne.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -48,7 +48,7 @@ export function ChipGrid() {
         <div className="ia-akcje">
           <Odtworz play={play} set={setPlay} />
           <button type="button" className="ia-play" disabled={play} onClick={() => setKrok((x) => x + 1)}>Krok</button>
-          <button type="button" className="ia-play" aria-pressed={blisko} onClick={() => setBlisko(!blisko)}>{blisko ? "Cały widok" : "Powiększ"}</button>
+          <button type="button" className="ia-play" aria-pressed={blisko} onClick={() => setBlisko(!blisko)}>{blisko ? "Cały widok" : "Zbliż ostrze"}</button>
           <button type="button" className="ia-play" disabled={dom} onClick={() => { setH(0.2); setT(0.5); setG(10); }}>Wróć do przykładu</button>
         </div>
         <div className="ws-rows">

@@ -321,7 +321,7 @@ export const przewodnikHref = (g: Grupa, t: Zakladka = "opis") => `${PRZEWODNIK}
 /** Artykuły, które objaśniają pojęcia danej zakładki — „Więcej w Technologii” pod panelem (adresy sprawdza test). */
 export const WIECEJ: Record<Zakladka, { href: string; label: string }[]> = {
   opis: [
-    { href: "/technologia/proces/wior", label: "Wiór" },
+    { href: "/technologia/proces/wior", label: "Rodzaje wiórów" },
     { href: "/technologia/proces/zuzycie-ostrza", label: "Zużycie ostrza" },
     { href: "/technologia/proces/chlodzenie", label: "Chłodzenie" },
     { href: "/technologia/plytki-iso/grupy-materialowe-iso-513", label: "Grupy ISO 513" },
