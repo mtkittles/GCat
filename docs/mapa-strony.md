@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 377 |
+| Źródła w rejestrze | 385 |
 
 ## Drzewko
 
@@ -437,12 +437,12 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 890 | 3 | 0 | 1 | 6 | podstawy | szkic |
-| [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 754 | 4 | 0 | 2 | 6 | podstawy | szkic |
+| [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 723 | 3 | 0 | 1 | 9 | podstawy | szkic |
+| [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 733 | 4 | 0 | 2 | 6 | podstawy | szkic |
 | [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 815 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 719 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 820 | 3 | 0 | 1 | 10 | średni | szkic |
-| [Oznaczenie oprawek tokarskich (ISO 5608)](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) | 716 | 3 | 0 | 1 | 7 | podstawy | szkic |
+| [Oznaczenie oprawek tokarskich (ISO 5608)](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) | 623 | 4 | 0 | 1 | 10 | podstawy | szkic |
 
 **Obliczenia**
 
@@ -455,7 +455,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 583 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
 | [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
-| [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 885 | 2 | 1 | 1 | 12 | średni | szkic |
+| [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 933 | 2 | 1 | 1 | 13 | średni | szkic |
 
 **Proces skrawania**
 

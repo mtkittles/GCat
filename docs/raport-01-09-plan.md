@@ -15,7 +15,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | scalona, #286 |
 | **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | scalona, #287 |
 | **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 |
-| **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
+| **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | w przeglądzie |
+| **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | po D1 |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
@@ -103,7 +104,7 @@ Decyzje Łukasza (19.12.2026): pełne π w całej Technologii od razu; 06.01–0
 
 W blokach `WzorSuwaki` jest nowe pole `warunek` („Granice wzoru” w panelu edytora): `lewa < prawa : komunikat` chowa wynik, `lewa <= prawa ~ uwaga` zostawia wynik z uwagą.
 
-Zostaje: reszta kart 05.02 (D) i 04.04 (E6), 06.04–08 (C2).
+Zostaje: 04.04 (E6).
 
 ## Paczka C2a: odbiór
 
@@ -134,6 +135,21 @@ Tytuł karty 06.04 to teraz „Czas przejścia i czas cyklu”, adres bez zmian.
 | 04.05 F836 | bez wyjaśnienia różnicy | kolumny „obliczono” (844) i „przyjęto” (836) | `tests/rachunki.test.ts` |
 
 Zostaje w kartach 04.05 i 06.08: próba na obrabiarce i weryfikacja przez Łukasza (status szkic). Wyjątek od mocowania 4 × BD (570-3C w wersji krótkiej, skrócony do minimum: najwyżej 3 × BD), podział na wersję krótką i długą oraz G97 przed wymianą noża mają potwierdzenie w dokumentach Sandvik Coromant i Haas (19.12.2026).
+
+## Paczka D1: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T08 kod płytki | TNMG 210408 z obcięcia 21,997 mm | symbol z tabeli kształt × okrąg wpisany: TNMG 220408; brak wpisu to „Sprawdź wymiar w katalogu” | `tests/dekoder-iso.test.ts`, `tests/plytki-interakcje.test.ts` |
+| T08 grubość i R | brak T3 | T3 i osobny zapis płytki okrągłej | ten sam test |
+| 05.06 pole 9 | „płytka o krawędzi 12 mm”, „Pasuje płytka” | symbol 12, okrąg 12,7 mm, krawędź 12,9 mm; „Szukaj płytki” i lista rzeczy do sprawdzenia | ten sam test |
+| 05.06 gniazdo | brak | grafika: CNMG, CCMT, DNMG i CNMG 16 w gnieździe PCLNR 2525M12, każde niezgodne pole opisane | ten sam test, zrzuty |
+| 05.06 pary bez kąta pomocniczego | gotowy kod PCPNR i PSFNL | „kombinacja teoretyczna”, osobny opis dla 0° i wartości ujemnej | ten sam test |
+| 05.06 odmiany | 13 liter, V jako odsadzona, brak H w wyborze | 21 liter z ISO 5608:2012, V prosta, H w wyborze | `tests/narzedzie3d.test.ts` (tabela = dane dekodera) |
+| 05.01 rysunek | pochylone boki przy CNMG | przełącznik N/C i powiększone naroże z promieniem | zrzuty 390 i 1366 px |
+| 05.02 | rada „do kształtu” bez warunku, animacja na końcu | wstęp od profilu, animacja po liście kształtów, zapas Δ i oś wałka | zrzuty |
+
+Decyzje Łukasza (19.12.2026): D w dwóch PR, strona katalogu „Płytki ISO” w D2, karty do ok. 1000 słów.
 
 ## Materiały audytu w repo
 
