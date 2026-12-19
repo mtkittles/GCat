@@ -24,7 +24,7 @@ export const WIDGETS = ["rij", "arc", "jog", "materialy"] as const;
 export const WIDGET_LABEL: Record<(typeof WIDGETS)[number], string> = { rij: "Kalkulator R ↔ I, J", arc: "Kalkulator łuku", jog: "Ręczny przesuw osi", materialy: "Wybór materiału obrabianego" };
 
 /** Bloki najwyższego poziomu, które pamiętają swoje źródło (oid). */
-export const TOP_TYPES = ["paragraph", "heading", "bulletList", "orderedList", "table", "note", "codeFig", "simFig", "demoFig", "diagram", "rys", "obraz", "widget", "dekoderIso", "wzorSuwaki", "narzedzie3d", "raw"];
+export const TOP_TYPES = ["paragraph", "heading", "bulletList", "orderedList", "table", "note", "rozwin", "codeFig", "simFig", "demoFig", "diagram", "rys", "obraz", "widget", "dekoderIso", "wzorSuwaki", "narzedzie3d", "raw"];
 
 const str = (name: string, def: string | null = "") => ({ default: def, parseHTML: (el: HTMLElement) => el.getAttribute(`data-${name}`) ?? def, renderHTML: (a: Record<string, unknown>) => (a[name] == null ? {} : { [`data-${name}`]: a[name] }) });
 
@@ -62,6 +62,18 @@ export const Note = Node.create({
   addAttributes() { return { kind: str("kind", "info") }; },
   parseHTML() { return [{ tag: "div[data-note]" }]; },
   renderHTML({ node, HTMLAttributes }) { return ["div", mergeAttributes(HTMLAttributes, { "data-note": "", role: "note", class: `note note-${node.attrs.kind}` }), 0]; },
+});
+
+/** <Rozwin tytul> — zwinięta część z dowolnymi blokami poza nagłówkiem; w edytorze pokazana otwarta. */
+export const Rozwin = Node.create({
+  name: "rozwin",
+  group: "block",
+  content: "block+",
+  defining: true,
+  isolating: true,
+  addAttributes() { return { tytul: str("tytul", "Dla zaawansowanych") }; },
+  parseHTML() { return [{ tag: "section[data-rozwin]" }]; },
+  renderHTML({ HTMLAttributes }) { return ["section", mergeAttributes(HTMLAttributes, { "data-rozwin": "", class: "rozwin" }), 0]; },
 });
 
 /** Program w treści: <Code> (do przeczytania), <Sim> (animacja z symulatorem), <Demo> (animacja z tytułem). Treść = tekst programu. */
@@ -155,6 +167,7 @@ export function gcatExtensions(o: { placeholder?: string } = {}): AnyExtension[]
     Term,
     Kolor,
     Note,
+    Rozwin,
     CodeFig,
     SimFig,
     DemoFig,

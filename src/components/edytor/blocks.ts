@@ -88,6 +88,7 @@ export function insertBlock(editor: Editor, content: JSONContent) {
 }
 
 export const NEW: Record<string, () => JSONContent> = {
+  rozwin: () => ({ type: "rozwin", attrs: { tytul: "Dla zaawansowanych" }, content: [{ type: "paragraph" }] }),
   codeFig: () => ({ type: "codeFig", attrs: { caption: "" }, content: [{ type: "text", text: "G00 X0. Y0." }] }),
   simFig: () => ({ type: "simFig", attrs: { mode: "mill", caption: "" }, content: [{ type: "text", text: "G21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06\nG00 G43 H1 Z50.\nS2000 M03\nG00 X0. Y0.\nG00 Z2.\nG01 Z-2. F100\nG01 X40. F300\nG00 Z50.\nM05\nM30" }] }),
   demoFig: () => ({ type: "demoFig", attrs: { mode: "mill", title: "", caption: "" }, content: [{ type: "text", text: "G21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06\nG00 G43 H1 Z50.\nS2000 M03\nG00 X0. Y0.\nG00 Z2.\nG01 Z-2. F100\nG01 X40. F300\nG00 Z50.\nM05\nM30" }] }),

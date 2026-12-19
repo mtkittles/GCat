@@ -16,8 +16,11 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | scalona, #287 |
 | **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 i #289 |
 | **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
-| **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | w przeglądzie |
-| **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
+| **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
+| **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | w przeglądzie |
+| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | po E1a |
+| **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | po E1b |
+| **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po A |
@@ -164,6 +167,23 @@ Decyzje Łukasza (19.12.2026): D w dwóch PR, strona katalogu „Płytki ISO” 
 | Katalog 05 | jeden opis, liczba kart bez komunikatu | dwa wejścia, „Wyświetlono 1 z 6”, miniatury wybrane w artykule (`miniatura`), odsyłacz do głowicy | ten sam test |
 
 Nowe pola treści: `lead`, `wejscia` i `dalej` w `dzialy.yaml` oraz `miniatura` w artykule.
+
+## Paczka E1a: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| 07.L01 osobna lekcja | teoria i rodzaje w jednym artykule | nowy `proces/powstawanie-wiora`: od pytania 0,20 → 0,50 mm, trzy strefy, h i hch, kontrprzykład 45,5% | strona, `tests/rachunki.test.ts` |
+| 07.L01 grafika | suwaki bez ruchu | siatka przechodząca przez linię ścinania: ruch, krok, zbliżenie, trzy strefy, h, hch i γ jako dane | `tests/wiory.test.ts` (φ 22,94°, stałe pole oczka, grubość wióra) |
+| 07.L01 Merchant | brak | w bloku zwiniętym: 35° z innych założeń niż 22,94°, β jako kąt tarcia | ten sam test |
+| 07.L02 rodzaj a postać | pomieszane | osobne pojęcia, sześć przykładów materiałów bez przypisania postaci do grupy | treść |
+| 07.L02 atlas | brak | 14 postaci z modelem 3D, trzy filtry, komunikat przy braku przykładu dla grupy; bez WebGL zostaje rysunek z tej samej geometrii | ten sam test, zrzuty 390 i 1366 px |
+| 07.L02 ćwiczenie | brak | 10 przypadków, w czterech prawidłowe „za mało danych” z listą braków | ten sam test |
+| 07.L02 barwa | „barwa jest wskazówką” bez wyjaśnienia | interferencja w tlenku, ograniczenia, porównanie tylko w tej samej obróbce | źródła: Cambridge, ETH Zürich, Kesriklioglu 2022 |
+| T11 | – | wejście prosto do `#atlas` i `#quiz`, ostrzeżenie przed atlasem, gotowe dane, bez zachęty do pobierania wióra | strona |
+
+Decyzje Łukasza (19.12.2026): E1 w trzech PR, podstawa do ok. 1000 słów i rozwinięcie w bloku „Dla zaawansowanych” (`<Rozwin tytul="…">`, w edytorze przycisk „Zwinięte”), atlas na modelach, pełne kalkulatory po E1.
+
+Zostaje: zdjęcia próbek (każde ze skalą, materiałem i warunkami obróbki). Do sprawdzenia przez Łukasza: rada w „Na co uważać” lekcji 07.L01, że grubszy i krótszy wiór przy tych samych nastawach to powód do obejrzenia ostrza, materiału i chłodzenia.
 
 ## Materiały audytu w repo
 

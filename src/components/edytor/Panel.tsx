@@ -61,7 +61,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
       const sel = e.state.selection;
       const node = sel instanceof NodeSelection ? sel.node : null;
       const ctx = node && ["term", "diagram", "rys", "obraz", "widget", "wzor", "dekoderIso", "wzorSuwaki", "narzedzie3d", "raw"].includes(node.type.name) ? { node, pos: sel.from }
-        : around(e, ["codeFig", "simFig", "demoFig", "table", "note", "heading"]);
+        : around(e, ["codeFig", "simFig", "demoFig", "table", "note", "heading", "rozwin"]);
       const top = topBlock(e);
       return { ctx: ctx ? { type: ctx.node.type.name, attrs: ctx.node.attrs as Record<string, unknown>, pos: ctx.pos, text: ctx.node.textContent } : null, top: top ? top.node.type.name : null, inTable: e.isActive("table") };
     },
@@ -100,6 +100,12 @@ function BlockPanel({ editor }: { editor: Editor }) {
     <Group title="Ramka">
       <Seg label="Rodzaj ramki" value={String(a.kind)} options={NOTE_KINDS.map((k) => [k, NOTE_LABEL[k]] as [string, string])} onChange={(v) => set({ kind: v })} />
       <Acts><Act icon="trash" onClick={() => editor.chain().focus().lift("note").run()}>Zdejmij ramkę</Act></Acts>
+    </Group>
+  );
+  else if (c?.type === "rozwin") body = (
+    <Group title="Zwinięta część">
+      <Text label="Tytuł" value={String(a.tytul ?? "")} onChange={(v) => set({ tytul: v })} hint="Na stronie widać tylko tytuł, treść otwiera się kliknięciem. W środku bez nagłówków." />
+      <Acts><Act icon="trash" onClick={() => editor.chain().focus().lift("rozwin").run()}>Zdejmij (treść zostaje)</Act></Acts>
     </Group>
   );
   else if (c?.type === "table") body = (

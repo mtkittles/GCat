@@ -134,6 +134,7 @@ export default function Toolbar({ editor, right }: { editor: Editor; right?: Rea
             </div>
           )}
         </Pop>
+        <Btn icon="note" label="Zwinięte" onClick={() => insertBlock(editor, NEW.rozwin())} title="Zwinięta część: teoria dla zaawansowanych albo odpowiedź na pytanie" />
       </div>
       <div className="rys-tools">
         <Btn icon="prog" label="Program" onClick={() => insertBlock(editor, NEW.codeFig())} title="Program do przeczytania (ramka kodu z podpisem)" />

@@ -1,0 +1,170 @@
+---
+title: Jak powstaje wiór
+slug: powstawanie-wiora
+dzial: proces
+typ: temat
+order: 5
+short: >-
+  Dlaczego wiór jest zwykle grubszy niż warstwa, którą zdejmuje ostrze. Strefy
+  odkształcenia, spęczenie wióra i kąt ścinania na ruchomej siatce.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-19
+sources:
+  - id: zaleski-lozak-lab
+    where: >-
+      strefy odkształceń w obszarze skrawania, płaszczyzna ścinania pod kątem φ;
+      współczynnik spęczenia z przekrojów albo długości
+    loc: ćw. 1, s. 7–12
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      współczynnik spęczenia wióra z przekrojów, dla żeliwa ok. 1,1–1,3, dla
+      aluminium ok. 10–11
+    loc: rozdz. 4.1–4.3
+  - id: msu-teoria-skrawania
+    where: >-
+      współczynnik grubości wióra r; tg φ = r cos γ / (1 − r sin γ); φ zwykle
+      10–35°; model Merchanta
+    loc: slajdy „Theory of chip formation”
+  - id: ksu-mechanika-skrawania
+    where: >-
+      założenia modelu ortogonalnego; równanie Merchanta i kąt tarcia β, μ = tg β
+  - id: cep-100cr6-wior
+    where: >-
+      toczenie zahartowanej stali 100Cr6 o twardości 62 HRC: wiór segmentowy,
+      cieńszy od warstwy skrawanej
+  - id: ccohs-tokarki
+    where: >-
+      wióry usuwa się dopiero po zatrzymaniu tokarki, odkurzaczem, szczotką albo
+      zgarniaczem
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - wior
+  - grubosc-wiora
+  - geometria
+---
+Dlaczego wiór ma 0,50 mm grubości, skoro ostrze oddziela warstwę o grubości 0,20 mm? Materiału nie przybyło. Wiór jest za to krótszy. Ostrze nie rozcina metalu jak nóż papieru, tylko ściska warstwę i przesuwa ją po sobie.
+
+## Zobacz odkształcenie \{#zobacz}
+
+Na bok materiału naniesiono równą siatkę. Patrz, co dzieje się z kwadratami, gdy dochodzą do ostrza.
+
+<Diagram id="tech-wior-siatka" />
+
+Przed krawędzią kwadraty są równe. Za umowną linią ścinania pochylają się i zwężają. Ta sama porcja metalu zajmuje teraz więcej miejsca na grubość, a mniej na długość.
+
+Zwiększ suwakiem hch. Wiór robi się grubszy i płynie wolniej. Grubości są tu danymi wejściowymi. Z samego kąta natarcia nie da się przewidzieć grubości wióra.
+
+## Teoria \{#teoria}
+
+### Trzy strefy \{#strefy}
+
+<Diagram id="tech-tworzenie-wiora" />
+
+Materiał odkształca się w trzech miejscach:
+
+* **Strefa I, przed krawędzią.** Tu warstwa ścina się i zamienia w wiór. Na rysunkach zastępuje ją jedna linia. W metalu ma ona pewną grubość.
+* **Strefa II, na powierzchni natarcia.** Spód wióra trze o ostrze i odkształca się jeszcze raz.
+* **Strefa III, pod powierzchnią przyłożenia.** Ostrze ociera się o świeżą powierzchnię części. Tu tworzy się jej warstwa wierzchnia.
+
+Zaleski i Łozak dzielą obszar skrawania dokładniej, na pięć stref. Trzy wystarczą, żeby powiązać objaw z miejscem. Ślady tarcia na spodzie wióra pochodzą ze strefy II, a zmiany pod obrobioną powierzchnią ze strefy III.
+
+### Dwie różne grubości \{#grubosci}
+
+<Diagram id="tech-speczenie-wiora" />
+
+Łatwo pomylić dwa oznaczenia:
+
+* **h:** grubość warstwy skrawanej, przed ostrzem. Jej obliczanie opisuje artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+* **hch:** grubość gotowego wióra, mierzona w poprzek kierunku, w którym spływa.
+
+W części książek hch ma symbol h₁. To ta sama wielkość.
+
+<Note kind="warn">
+  W przykładach korzystasz z gotowych danych. Nie pobieraj wióra z pracującej maszyny. Wióry usuwa się dopiero po zatrzymaniu, odpowiednim przyrządem, a nie ręką.
+</Note>
+
+### Spęczenie wióra \{#speczenie}
+
+Stosunek obu grubości to spęczenie grubościowe. Jego odwrotność nazywa się współczynnikiem grubości wióra:
+
+<Wzor f="\Lambda_h = \frac{h_{ch}}{h} \\ r = \frac{h}{h_{ch}}" legend="\Lambda_h — spęczenie grubościowe [–]; h — grubość warstwy skrawanej [mm]; h_{ch} — grubość wióra [mm]; r — współczynnik grubości wióra [–]" caption="Spęczenie grubościowe; Współczynnik grubości wióra" />
+
+Dane z początku lekcji, przyjęte do rachunku: h = 0,20 mm i hch = 0,50 mm.
+
+<Wzor f="\Lambda_h = \frac{0,50}{0,20} = 2,50 \\ r = \frac{0,20}{0,50} = 0,40" caption="Spęczenie grubościowe; Współczynnik grubości wióra" kind="obliczenie" />
+
+Wiór jest więc 2,5 raza grubszy od warstwy. Zaleski i Matuszak podają spęczenie liczone z przekrojów: dla żeliwa około 1,1–1,3, dla aluminium nawet 10–11. Zależy ono od materiału, grubości warstwy, geometrii ostrza i prędkości skrawania.
+
+Wiór nie musi być grubszy. Przy toczeniu zahartowanej stali 100Cr6 (62 HRC) Čep i współautorzy opisali wióry cieńsze od warstwy skrawanej. Samo spęczenie nie mówi też, jaka jest siła ani ile powstaje ciepła.
+
+### Czy dwa razy grubszy wiór jest dwa razy krótszy? \{#dlugosc}
+
+Tylko wtedy, gdy nie zmieni szerokości. Objętość porcji metalu zostaje taka sama, więc liczy się całe pole przekroju.
+
+<Rozwin tytul="Sprawdź na liczbach">
+  Przyjmij, że wiór jest dwa razy grubszy i o 10% szerszy od warstwy. Jego przekrój rośnie 2 · 1,10 = 2,20 raza, więc długość maleje tyle samo razy:
+
+  <Wzor f="\frac{L_1}{L_0} = \frac{1}{1,10 \cdot 2} \approx 0,455" legend="L_1 — długość wióra [mm]; L_0 — długość warstwy [mm]" caption="Długość wióra względem warstwy" kind="obliczenie" />
+
+  Wiór ma 45,5% długości warstwy, a nie 50%. Dla danych z tej lekcji (Λh = 2,50) i tej samej szerszej wstęgi wychodzi 36,4%.
+</Rozwin>
+
+### Skąd wiadomo, że nic nie zginęło \{#objetosc}
+
+Porównaj tę samą porcję materiału przed skrawaniem i po nim. Pole przekroju razy długość daje tyle samo. Spęczenie można więc liczyć z przekrojów albo z długości:
+
+<Wzor f="A_0 \cdot L_0 = A_1 \cdot L_1 \\ \Lambda_A = \frac{A_1}{A_0} = \frac{L_0}{L_1} \\ \Lambda_A = \frac{b_{ch}}{b} \cdot \Lambda_h" legend="A_0, L_0 — pole przekroju [mm²] i długość [mm] warstwy; A_1, L_1 — pole przekroju [mm²] i długość [mm] wióra; \Lambda_A — spęczenie z przekrojów [–]; b, b_{ch} — szerokość warstwy i wióra [mm]; \Lambda_h — spęczenie grubościowe [–]" caption="Stała objętość; Spęczenie z przekrojów albo długości; Związek z grubością" />
+
+**Przykład z długości.** Gotowe dane: wałek Ø50 mm, wiór z jednego obrotu ma 63 mm. Posuw pominięto.
+
+<Wzor f="L_0 = \pi \cdot 50 \approx 157\ \text{mm} \\ \Lambda_A = \frac{157}{63} \approx 2,5" caption="Długość warstwy; Spęczenie z długości" kind="obliczenie" />
+
+Wynik zgadza się z Λh = 2,50 tylko dlatego, że szerokość się nie zmieniła. Gdy wiór jest o 10% szerszy, spęczenie z przekrojów jest większe:
+
+<Wzor f="\Lambda_A = 1,10 \cdot 2,50 = 2,75 \\ \frac{L_1}{L_0} = \frac{1}{2,75} \approx 0,364" caption="Spęczenie z przekrojów; Długość wióra względem warstwy" kind="obliczenie" />
+
+### Kąt ścinania \{#kat-scinania}
+
+Linia, na której siatka się załamuje, jest pochylona pod kątem ścinania φ. W tym modelu przy tym samym kącie natarcia cieńszy wiór oznacza większy kąt φ i mniejsze odkształcenie. Widać to na siatce: zmniejsz hch, a kwadraty pochylą się mniej.
+
+<Rozwin tytul="Dla zaawansowanych: wzór na φ i model Merchanta">
+  Kąt ścinania wynika ze współczynnika r i kąta natarcia. Wzór dotyczy skrawania ortogonalnego: krawędź jest prostopadła do kierunku ruchu, ostrze idealnie ostre, a wiór ciągły i bez narostu. Podają go Michigan State University i King Saud University.
+
+  <Wzor f="\tan\varphi = \frac{r \cos\gamma}{1 - r \sin\gamma}" legend="\varphi — kąt ścinania [°]; r — współczynnik grubości wióra [–]; \gamma — kąt natarcia [°]" caption="Kąt ścinania z grubości wióra" />
+
+  Dla r = 0,40 i γ = 10°:
+
+  <Wzor f="\tan\varphi = \frac{0,40 \cdot 0,985}{1 - 0,40 \cdot 0,174} \approx 0,423 \\ \varphi \approx 23^\circ" caption="Tangens kąta ścinania; Kąt ścinania" kind="obliczenie" />
+
+  Wynik mieści się w zakresie 10–35°, który MSU podaje jako typowy.
+
+  Merchant wyprowadził kąt ścinania inaczej. Założył, że materiał ścina się tam, gdzie siła i praca skrawania są najmniejsze:
+
+  <Wzor f="\varphi_M = 45^\circ + \frac{\gamma - \beta}{2}" legend="\varphi_M — kąt ścinania według Merchanta [°]; \gamma — kąt natarcia [°]; \beta — kąt tarcia na powierzchni natarcia [°]" caption="Model Merchanta" />
+
+  Kąt β to kąt tarcia: jego tangens jest współczynnikiem tarcia. To nie kąt ostrza, który ma ten sam symbol. Dla γ = 10° i przyjętego β = 30°:
+
+  <Wzor f="\varphi_M = 45^\circ + \frac{10^\circ - 30^\circ}{2} = 35^\circ" caption="Kąt ścinania według Merchanta" kind="obliczenie" />
+
+  Wyniki 23° i 35° nie są sprzeczne. Pierwszy wynika z grubości wióra, drugi z założenia o najmniejszej sile i z przyjętego tarcia. Prawdziwy materiał umacnia się i nagrzewa, więc model Merchanta jest przybliżeniem.
+</Rozwin>
+
+## Na co uważać \{#na-co-uważać}
+
+* **Grubość wióra to nie posuw.** Z grubości samego wióra nie odczytasz posuwu na obrót ani na ząb.
+* **Grubszy i krótszy wiór przy tych samych nastawach** to sygnał, że zmieniły się warunki. Sprawdź ostrze, materiał i chłodzenie, zanim zmienisz program.
+* **Spęczenie porównuj tylko w tych samych warunkach.** Inny materiał lub inna geometria dają inną wartość bez żadnej usterki.
+
+Jak czytać gotowe wióry z toczenia, frezowania i wiercenia, pokazuje lekcja [Rodzaje i postacie wiórów](/technologia/proces/wior).

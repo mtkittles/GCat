@@ -105,6 +105,28 @@ describe("edytor: MDX ↔ dokument", () => {
   });
 });
 
+describe("edytor: blok zwinięty <Rozwin>", () => {
+  const ART = splitFile(readFileSync("content/technologia/proces/powstawanie-wiora.mdx", "utf8")).body;
+  it("artykuł z <Rozwin>: zapis bez zmian bajt w bajt, zmiana tytułu rusza tylko ten blok", () => {
+    const { p, doc } = load(ART);
+    expect(docToMdx(doc, p)).toBe(ART);
+    const r = doc.content!.filter((n) => n.type === "rozwin");
+    expect(r).toHaveLength(2);
+    r[0].attrs!.tytul = "Inny tytuł";
+    expect(docToMdx(doc, p)).toBe(ART.replace("Sprawdź na liczbach", "Inny tytuł"));
+  });
+  it("strona: natywne <details> zamknięte na starcie, treść jest w HTML", async () => {
+    const s = await html('<Rozwin tytul="Dla zaawansowanych">\n  Zdanie o modelu.\n</Rozwin>\n');
+    expect(s).toMatch(/<details class="rozwin"><summary>Dla zaawansowanych<\/summary>.*Zdanie o modelu/);
+    expect(s).not.toContain("open");
+  });
+  it.each([
+    ["<Rozwin>\n  Tekst.\n</Rozwin>\n", /wymaga tytul/],
+    ['<Rozwin tytul="A">\n  ### Nagłówek\n</Rozwin>\n', /bez nagłówków/],
+    ['<Rozwin tytul="A">\n  <Rozwin tytul="B">\n    Tekst.\n  </Rozwin>\n</Rozwin>\n', /w drugim/],
+  ])("walidacja odrzuca: %s", async (mdx, blad) => { await expect(compileContent(mdx, opts)).rejects.toThrow(blad); });
+});
+
 describe("edytor: plik i frontmatter", () => {
   it("plik bez zmian składa się z powrotem identycznie; zmiana pola nie rusza innych", () => {
     const src = readFileSync("content/kody/g00.mdx", "utf8");

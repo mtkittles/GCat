@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { Dim, Fig, T } from "@/components/fig";
-import { add, Chip, chipGeo, dp, mul, Noz, nozGeo, type Pt } from "./fig-skrawanie";
+import { Fig, T } from "@/components/fig";
+import { dp, type Pt } from "./fig-skrawanie";
 
 /*
   Rysunki z suwakami (standard paczek od 2026-12-15: 1–2 elementy interaktywne na paczkę).
@@ -18,51 +18,6 @@ function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: Reac
       </div>
       <output htmlFor={id} className="ws-val">{txt}</output>
     </div>
-  );
-}
-
-const pl = (x: number, d = 2) => x.toFixed(d).replace(".", ",");
-
-/* ================= wiór: kąt natarcia i współczynnik grubości wióra ================= */
-export function ChipSliders() {
-  const id = useId();
-  const [gamma, setGamma] = useState(10);
-  const [r, setR] = useState(0.4);
-  const h = 14;
-  const g = gamma * Math.PI / 180;
-  const phi = Math.atan((r * Math.cos(g)) / (1 - r * Math.sin(g))) * 180 / Math.PI;
-  const geo = nozGeo(214, 168, 0.95, gamma, gamma + 6);
-  const ch = chipGeo({ tip: geo.tip, d: geo.d, n: geo.n, h, phi, lc: Math.max(30, (h / r) * 1.3), r0: 44, sweep: 200 });
-  const m = ch.mid(Math.max(16, ch.hch * 0.8));
-  const ci = add(m.c, mul(m.nn, -ch.hch / 2)), co = add(m.c, mul(m.nn, ch.hch / 2));
-  const S: Pt = ch.S;
-  return (
-    <Fig id="wsi" title="Wiór: przesuń suwaki" h={236}
-      legend={[["acc", "wiór"], ["cons", "płaszczyzna ścinania"], "stock"]}
-      caption={<>Kąt ścinania liczony ze wzoru tg φ = r·cos γ / (1 − r·sin γ) (Michigan State University); grubość warstwy i szerokość stałe, geometria poglądowa.</>}
-      notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows">
-          <Suwak id={`${id}-g`} sym={<>γ <span className="sr-only">kąt natarcia</span></>} min={-8} max={20} step={1} v={gamma} set={setGamma} txt={`${gamma}°`} />
-          <Suwak id={`${id}-r`} sym={<>r <span className="sr-only">współczynnik grubości wióra</span></>} min={0.25} max={0.7} step={0.01} v={r} set={setR} txt={pl(r)} />
-        </div>
-        <div className="ws-wynik" aria-live="polite">
-          <span>φ ≈ <b>{pl(phi, 0)}°</b></span><span>Λh = 1/r ≈ <b>{pl(1 / r, 1)}</b></span>
-        </div>
-        {(phi < 10 || phi > 35) && <p className="ws-uwaga">Poza przedziałem orientacyjnym 10–35° podanym w źródle.</p>}
-        <div className="ia-akcje"><button type="button" className="ia-play" disabled={gamma === 10 && r === 0.4} onClick={() => { setGamma(10); setR(0.4); }}>Wróć do przykładu</button></div>
-      </div>}>
-      {(c) => (
-        <g>
-          <path d={dp([[8, S[1]], S, geo.tip, [352, geo.tip[1]], [352, 226], [8, 226]])} fill={c.hatch} className="p-con" />
-          <Chip g={ch} />
-          <Noz g={geo} an={gamma + 6} groove={false} />
-          <line x1={geo.tip[0]} y1={geo.tip[1]} x2={S[0]} y2={S[1]} className="p-cons thick" />
-          <Dim c={c} x1={24} y1={S[1]} x2={24} y2={geo.tip[1]} label="h" cls="t-mono t-b" lside={1} />
-          <Dim c={c} x1={ci[0]} y1={ci[1]} x2={co[0]} y2={co[1]} label="hch" cls="t-mono t-b" lside={-1} />
-          <T x={S[0] - 6} y={S[1] + 22} anchor="end" cls="t-sm t-mono t-acc">φ ≈ {pl(phi, 0)}°</T>
-        </g>
-      )}
-    </Fig>
   );
 }
 
