@@ -1485,7 +1485,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <span className="fs-line-no">{activeLineText ? String(activeLineText.index + 1).padStart(2, "0") : "—"}</span>
         <code>{activeLineText?.raw.trim() || "koniec programu"}</code>
       </div>
-      <div className="fs-coords" tabIndex={0}>
+      <div className={`fs-coords${mode === "lathe" ? " is-lathe" : ""}`} tabIndex={0}>
         <span>{xTekst}</span>
         {mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}
         <span>Z {fmt(currentPos.z)}</span>
