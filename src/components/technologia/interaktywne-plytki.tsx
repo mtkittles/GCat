@@ -238,16 +238,17 @@ export function BreakerFlow() {
   const broke = ph > breakAt;
   const fall = broke ? (ph - breakAt) / (1 - breakAt) : 0;
   const S = ch.S;
-  const OPIS = { dlugi: "Wiór za cienki dla rowka: zwija się na dużym promieniu i nie pęka (typ A–B).", dobry: "Rowek zwija wiór, wiór uderza w przedmiot albo w powierzchnię przyłożenia i pęka (typ C–D).", krotki: "Wiór za gruby dla rowka: zgniatany i łamany zbyt mocno, krótki i sklejony (typ E)." };
+  const OPIS = { dlugi: "Wiór za cienki dla rowka: zwija się na dużym promieniu i nie pęka (typ A–B).", dobry: "Rowek zwija wiór, wiór uderza w przedmiot albo w powierzchnię przyłożenia i pęka (typ C–D).", krotki: "Wiór za gruby dla rowka: rozpada się na bardzo krótkie odcinki (typ E)." };
   return (
     <Fig id="tlf" title="Łamacz wióra w przekroju: zmień posuw" h={240}
       legend={[["acc", "wiór"], ["tool", "płytka z rowkiem łamacza"], "stock"]}
-      caption={<>Mechanizm łamania według Mitsubishi Materials, typy wióra A–E według tego samego źródła; rowki i posuw poglądowe, bez wartości katalogowych.</>}
+      caption={<>Mechanizm łamania według Mitsubishi Materials, typy wióra A–E według tego samego źródła; scenariusz dydaktyczny, nie przewiduje wióra z konkretnej płytki.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Łamacz" v={typ} set={(x) => setTyp(x as "wyk" | "sr" | "zgr")} items={[["wyk", "wykańczający"], ["sr", "średni"], ["zgr", "zgrubny"]]} />
         <div className="ws-rows"><Suwak id={`${id}-f`} sym="f" min={1} max={10} step={1} v={f} set={setF} txt={f <= 3 ? "mały" : f <= 7 ? "średni" : "duży"} /></div>
+        <p className="ws-uwaga">Skala posuwu poglądowa: mały, średni, duży.</p>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
-        <dl className="mht-dl" aria-live="polite"><div><dt>Łamacz</dt><dd>{L.n}</dd></div><div><dt>Wiór</dt><dd>{OPIS[stan]}</dd></div></dl>
+        <dl className="mht-dl" aria-live="polite"><div><dt>Łamacz</dt><dd>{L.n}</dd></div><div><dt>Wiór</dt><dd>{OPIS[stan]}{stan === "dlugi" && <> Na maszynie: <a href="#bezpieczenstwo">najpierw ją zatrzymaj</a>.</>}</dd></div></dl>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -255,7 +256,7 @@ export function BreakerFlow() {
           {!broke && <Chip g={ch} />}
           {broke && <g transform={`translate(${r1(-20 * fall)} ${r1(60 * fall * fall)}) rotate(${r1(-30 * fall)} ${r1(S[0])} ${r1(S[1])})`} opacity={1 - 0.5 * fall}><Chip g={ch} /></g>}
           <Noz g={g} />
-          <T x={20} y={48} cls="t-sm t-b">{stan === "dobry" ? "wiór pęka" : stan === "dlugi" ? "wiór się nie łamie" : "wiór łamany za mocno"}</T>
+          <T x={20} y={48} cls="t-sm t-b">{stan === "dobry" ? "wiór pęka" : stan === "dlugi" ? "wiór się nie łamie" : "bardzo krótkie odcinki"}</T>
         </g>
       )}
     </Fig>

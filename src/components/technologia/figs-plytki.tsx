@@ -204,7 +204,7 @@ export function BreakerSections() {
   return (
     <Fig id="tlp" code="łamacz" title="Przekrój łamacza wióra" h={190}
       legend={[["acc", "zwijanie wióra"]]}
-      marks={[<>Fazka (ang. land) przy krawędzi skrawającej.</>, <>Rowek, w którym wiór się zwija.</>, <>Ścianka, o którą wiór się opiera.</>]}
+      marks={[<>Pas przy krawędzi skrawającej (ang. land).</>, <>Rowek, w którym wiór się zwija.</>, <>Ścianka, o którą wiór się opiera.</>]}
       caption={<>Przekrój prostopadły do krawędzi skrawającej; proporcje poglądowe.</>}>
       {(c) => (
         <g>
@@ -216,6 +216,9 @@ export function BreakerSections() {
               <path d={`M ${r.L[0] + 4} ${r.L[1] - 3} A ${i ? 26 : 14} ${i ? 26 : 14} 0 1 1 ${r.L[0] + (i ? 40 : 22)} ${r.L[1] - (i ? 36 : 22)}`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
             </g>
           ))}
+          <line x1={a.L[0] - 3} y1={a.L[1] + 2} x2={a.L[0] - 3} y2={150} className="p-ext" /><Step x={a.L[0] - 1} y={158} n={1} />
+          <line x1={a.B[0]} y1={a.B[1] + 2} x2={a.B[0] + 5} y2={150} className="p-ext" /><Step x={a.B[0] + 6} y={158} n={2} />
+          <line x1={a.W[0]} y1={a.W[1] + 2} x2={a.W[0] + 20} y2={150} className="p-ext" /><Step x={a.W[0] + 21} y={158} n={3} />
           <line x1={b.L[0] - 6} y1={b.L[1] + 2} x2={b.L[0] - 10} y2={150} className="p-ext" /><Step x={b.L[0] - 10} y={158} n={1} />
           <line x1={b.B[0]} y1={b.B[1] + 2} x2={b.B[0]} y2={150} className="p-ext" /><Step x={b.B[0]} y={158} n={2} />
           <line x1={b.W[0]} y1={b.W[1] + 2} x2={b.W[0] + 12} y2={150} className="p-ext" /><Step x={b.W[0] + 12} y={158} n={3} />
@@ -237,13 +240,13 @@ export function BreakerAreas() {
   return (
     <Fig id="tlo" code="f–ap" title="Obszar pracy łamacza wióra" h={214}
       legend={[["acc", "obszar dobrego łamania wióra"]]}
-      caption={<>Każda geometria łamie wiór tylko w swoim zakresie posuwu i głębokości; granice podaje katalog producenta dla danego materiału.</>}>
+      caption={<>Schemat bez skali. Zakresy mogą się pokrywać. Parametry odczytaj z karty płytki dla danego materiału.</>}>
       {(c) => (
         <g>
           <line x1={x0} y1={y0} x2={x0 + w} y2={y0} className="p-con" markerEnd={c.a("dim")} />
           <line x1={x0} y1={y0} x2={x0} y2={y0 - h - 8} className="p-con" markerEnd={c.a("dim")} />
-          <T x={x0 + w} y={y0 + 20} anchor="end" cls="t-sm t-mut">posuw f</T>
-          <T x={x0 - 6} y={y0 - h - 12} cls="t-sm t-mut">głębokość ap</T>
+          <T x={x0 + w} y={y0 + 20} anchor="end" cls="t-sm t-mut">posuw f [mm/obr]</T>
+          <T x={x0 - 6} y={y0 - h - 12} cls="t-sm t-mut">głębokość ap [mm]</T>
           {areas.map((a) => (
             <g key={a.l}>
               <rect x={a.b.x} y={a.b.y} width={a.b.w} height={a.b.h} rx={10} className="p-acc" fill="none" />
