@@ -99,7 +99,7 @@ export function TurningTimer() {
         <div className="ws-wynik" aria-live="polite">
           <span>posuw roboczy <b>{fmtS(cut)}</b></span><span>powroty <b>{fmtS(rap)}</b></span>
         </div>
-        <p className="t83-dna">W materiale {fmtS((iP * l * 60) / vf)}, dobieg {fmtS((iP * ld * 60) / vf)}. {iP === 1 ? "Jeden powrót to odjazd po przejściu." : `Powroty: ${iP - 1} między przejściami i jeden na końcu.`}</p>
+        <p className="t83-dna">W materiale {fmtS((iP * l * 60) / vf)}, dobieg {fmtS((iP * ld * 60) / vf)}. {iP === 1 ? "Jeden powrót to odjazd po przejściu." : `Powroty: ${iP === 2 ? "jeden" : iP - 1} między przejściami i jeden na końcu.`}</p>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -218,12 +218,12 @@ export function SpindleLimits() {
   };
   const cls = zle ? "p-fill-bad" : "p-fill-cut";
   const lewo = X(w.n) > 220, tx = r1(X(w.n) + (lewo ? -10 : 10)), kotw = lewo ? "end" as const : "start" as const;
-  const punkt = (y: number, ya: number, poza: boolean, txt: string) => (
+  const punkt = (y: number, ya: number, poza: boolean, txt: string, yt: number) => (
     <g>
       <line x1={r1(X(w.n))} y1={r1(y)} x2={r1(X(w.n))} y2={r1(ya)} className={zle ? "p-bad" : "p-cut"} />
       <circle cx={r1(X(w.n))} cy={r1(ya)} r={4} className="p-acc" fill="none" />
-      {poza ? <path d={`M ${r1(X(w.n) - 6)} ${r1(y + 5)} L ${r1(X(w.n))} ${r1(y - 5)} L ${r1(X(w.n) + 6)} ${r1(y + 5)} Z`} className={cls} /> : <circle cx={r1(X(w.n))} cy={r1(y)} r={drag ? 7 : 6} className={cls} />}
-      <T x={tx} y={r1(y + 4)} anchor={kotw} cls={`t-sm t-mono t-b ${zle ? "t-bad" : "t-cut"}`}>{txt}</T>
+      {poza ? <path d={`M ${r1(X(w.n) - 6)} ${r1(y + 5)} L ${r1(X(w.n))} ${r1(y - 5)} L ${r1(X(w.n) + 6)} ${r1(y + 5)} Z`} className={cls} /> : <circle cx={r1(X(w.n))} cy={r1(y)} r={drag ? 6 : 5} className={cls} />}
+      <T x={tx} y={r1(yt)} anchor={kotw} cls={`t-sm t-mono t-b ${zle ? "t-bad" : "t-cut"}`}>{txt}</T>
     </g>
   );
   return (
@@ -240,7 +240,7 @@ export function SpindleLimits() {
         </div>
         <div className="ws-wynik" aria-live="polite">
           <span>n ≈ <b>{Math.round(w.n)}</b></span>
-          <span>moment <b>{pl(w.moment, 1)}</b>{zakres && <> z {pl(w.mDost!, 1)}</>} Nm</span>
+          <span>moment <b>{pl(w.moment, 1)}</b>{zakres && <> z {pl(w.mDost!, w.mDost === WRZECIONO.mMax ? 0 : 1)}</>} Nm</span>
           <span>moc <b>{pl(w.moc, 2)}</b>{zakres && <> z {pl(w.pDost!, 2)}</>} kW</span>
         </div>
         <p className="t83-dna">kc = {kc} N/mm², Fc = {Math.round(w.fc)} N{zakres && <>, obciążenie {Math.round(w.obc! * 100)}%</>}. {opis}</p>
@@ -260,9 +260,9 @@ export function SpindleLimits() {
           <path d={pts.join(" ")} className="p-acc thick" fill="none" />
           <path d={mts.join(" ")} className="p-acc thick" fill="none" />
           {zakres ? <>
-            {punkt(YP(w.moc), YP(w.pDost!), w.moc > PX, `${pl(w.moc, 2)} kW`)}
-            {punkt(YM(w.moment), YM(w.mDost!), w.moment > MX, `${pl(w.moment, 0)} Nm`)}
-          </> : <T x={x1} y={yP1 + 4} anchor="end" cls="t-sm t-b t-bad">n ≈ {Math.round(w.n)}: poza zakresem</T>}
+            {punkt(YP(w.moc), YP(w.pDost!), w.moc > PX, `${pl(w.moc, 2)} kW`, w.n <= N_BAZOWE ? Math.min(yP0 - 4, Math.max(YP(w.moc), YP(w.pDost!)) + 13) : YP(w.moc) + (zle ? -8 : 16))}
+            {punkt(YM(w.moment), YM(w.mDost!), w.moment > MX, `${pl(w.moment, 0)} Nm`, zle && w.obc! > 1.3 ? YM(w.moment) + 4 : zle ? YM(w.moment) - 6 : Math.min(yM0 - 4, YM(w.moment) + 13))}
+          </> : <T x={x1} y={yP0 - 22} anchor="end" cls="t-sm t-b t-bad">n ≈ {Math.round(w.n)}: poza zakresem</T>}
           <rect x={x0} y={yP1 - 10} width={x1 - x0} height={yM0 - yP1 + 10} fill="transparent" style={{ cursor: "ew-resize", touchAction: "pan-y" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFromX(e); }}
             onPointerMove={(e) => { if (drag) setFromX(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />

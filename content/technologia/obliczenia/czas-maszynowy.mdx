@@ -69,7 +69,7 @@ Czas ruchu to droga podzielona przez \[\[posuw minutowy|posuw minutowy]]. Wynik 
 
 <Wzor f="v_f = 0,25 \cdot 1200 = 300\ \text{mm/min} \\ T_c = \frac{62}{300} \approx 0,207\ \text{min} = 12,4\ \text{s}" caption="Posuw minutowy; Przejście od Z2 do Z−60" kind="obliczenie" />
 
-Dobieg l_d to odcinek przed materiałem, a wybieg l_w za nim. Przy toczeniu do odsadzenia ruch wzdłuż osi kończy się na ściance, więc wybiegu nie ma. Przy wierceniu otworu przelotowego wybieg musi objąć też stożek wiertła. Liczy go artykuł [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia).
+Dobieg ld to odcinek przed materiałem, a wybieg lw za nim. Przy toczeniu do odsadzenia ruch wzdłuż osi kończy się na ściance, więc wybiegu nie ma. Przy wierceniu otworu przelotowego wybieg musi objąć też stożek wiertła. Liczy go artykuł [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia).
 
 <Diagram id="tech-dobieg-wybieg" />
 
@@ -96,17 +96,17 @@ Program toczy jedno przejście na wałku ⌀40 mm. Przyjęto tokarkę z posuwem 
 </Sim>
 
 <Table caption="Ten sam program, trzy wyniki" uklad="liczby">
-  | Co liczysz                 | Droga                 | Czas   |
-  | -------------------------- | --------------------- | ------ |
-  | Blok G01 Z-60.             | 62 mm                 | 12,4 s |
-  | Blok G01 X42.              | 3 mm                  | 0,6 s  |
-  | Oba ruchy robocze          | 65 mm                 | 13,0 s |
-  | Cały program w symulatorze | 65 mm i ruchy szybkie | 13,4 s |
+  | Co liczysz        | Droga       | Czas   |
+  | ----------------- | ----------- | ------ |
+  | `G01 Z-60.`       | 62 mm       | 12,4 s |
+  | `G01 X42.`        | 3 mm        | 0,6 s  |
+  | Oba ruchy robocze | 65 mm       | 13,0 s |
+  | Cały program      | razem z G00 | 13,4 s |
 </Table>
 
 Blok `G01 X42.` przesuwa nóż o 3 mm, bo X podaje średnicę. Dwa milimetry biegną po czole stopnia do ⌀40, a ostatni już poza materiałem. Posuw F0.25 obowiązuje dalej.
 
-Symulator dolicza ruchy szybkie z prędkością 20 m/min, przyjętą z góry. Nie zna czasu wymiany narzędzia, rozpędzania wrzeciona ani przyspieszeń osi twojej maszyny. Te czasy dodaj osobno, o ile nie pokrywają się z innymi czynnościami.
+Ostatni wiersz pochodzi ze statystyk symulatora. Dolicza on ruchy szybkie z prędkością 20 m/min, przyjętą z góry. Nie zna czasu wymiany narzędzia, rozpędzania wrzeciona ani przyspieszeń osi twojej maszyny. Te czasy dodaj osobno, o ile nie pokrywają się z innymi czynnościami.
 
 ### Przebieg programu \{#przebieg-programu}
 
@@ -140,7 +140,7 @@ Z dodatkowymi 5 mm luzu z każdej strony droga rośnie do 510 mm, a czas do ok. 
 
 ## Planowanie na G96 \{#planowanie-g96}
 
-Przy [G96](/kody/g96-g97) obroty rosną ku osi, a przy stałym posuwie na obrót razem z nimi rośnie posuw minutowy. Po osiągnięciu limitu wrzeciono utrzymuje stałe obroty. Dlatego drogę dzieli się na dwie części, na promieniu granicznym R_gr.
+Przy [G96](/kody/g96-g97) obroty rosną ku osi, a przy stałym posuwie na obrót razem z nimi rośnie posuw minutowy. Po osiągnięciu limitu wrzeciono utrzymuje stałe obroty. Dlatego drogę dzieli się na dwie części, na promieniu granicznym Rgr.
 
 <Wzor f="R_{gr} = \frac{1000 \cdot V_c}{2 \cdot \pi \cdot n_{max}} \\ T_1 = \frac{\pi \cdot (R_1^2 - R_{gr}^2)}{1000 \cdot V_c \cdot f_n} \\ T_2 = \frac{R_{gr}}{f_n \cdot n_{max}}" legend="R_{gr} — promień, na którym obroty dochodzą do limitu [mm]; V_c — prędkość skrawania [m/min]; n_{max} — limit obrotów [obr/min]; R_1 — promień początkowy [mm]; T_1, T_2 — czas do promienia granicznego i od niego do osi [min]; f_n — posuw na obrót [mm/obr]" caption="Promień graniczny; Część na stałej prędkości skrawania; Część na limicie obrotów" />
 
@@ -151,11 +151,11 @@ Przy [G96](/kody/g96-g97) obroty rosną ku osi, a przy stałym posuwie na obrót
 Razem to 0,205 min, czyli ok. 12,3 s. Wzór pomija rozpędzanie wrzeciona. Dwa przypadki szczególne:
 
 * **Start poniżej promienia granicznego:** cała droga biegnie na limicie obrotów.
-* **Koniec przed osią:** w T_2 zamiast R_gr podstaw różnicę promieni na limicie. Jeśli przejście kończy się przed R_gr, zostaje samo T_1 liczone do promienia końcowego.
+* **Koniec przed osią:** w T2 zamiast Rgr podstaw różnicę promieni na limicie. Jeśli przejście kończy się przed Rgr, zostaje samo T1 liczone do promienia końcowego.
 
 ## Od czasu skrawania do normy \{#norma-czasu}
 
-W normowaniu pracy czas główny t_g jest tylko jednym ze składników. Dochodzi czas pomocniczy t_p, na przykład mocowanie, i uzupełniający t_u na obsługę stanowiska i potrzeby fizjologiczne. Ustawienie maszyny t_pz rozkłada się na partię N sztuk.
+W normowaniu pracy czas główny tg jest tylko jednym ze składników. Dochodzi czas pomocniczy tp, na przykład mocowanie, i uzupełniający tu na obsługę stanowiska i potrzeby fizjologiczne. Ustawienie maszyny tpz rozkłada się na partię N sztuk.
 
 **Przykład.** Czas główny 0,5 min, pomocniczy 0,3 min, ustawienie 30 min na partię 50 sztuk. Czas uzupełniający to 12% czasu wykonania. Przerw technologicznych nie ma (wartości przyjęte do rachunku).
 

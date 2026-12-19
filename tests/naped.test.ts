@@ -46,7 +46,7 @@ describe("czas przejścia i cyklu (06.04)", () => {
     const g01 = p.segments.filter((s) => s.kind === "linear").map((s) => segSeconds(s, p));
     expect(g01.map((x) => Number(x.toFixed(3)))).toEqual([12.4, 0.6]);
     expect(computeStats(p).cutLength).toBeCloseTo(65, 6);
-    expect(computeStats(p).seconds.toFixed(1).replace(".", ",")).toBe(/Cały program w symulatorze *\|[^|]*\| *([\d,]+) s/.exec(mdx)![1]);
+    expect(computeStats(p).seconds.toFixed(1).replace(".", ",")).toBe(/Cały program *\|[^|]*\| *([\d,]+) s/.exec(mdx)![1]);
   });
   it("planowanie na G96: promień graniczny, start pod limitem i koniec przed limitem", () => {
     const g = { vc: 200, fn: 0.2, nMax: 3000 };

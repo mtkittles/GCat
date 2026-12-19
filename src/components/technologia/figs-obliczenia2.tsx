@@ -62,7 +62,7 @@ export function TurningRemoval() {
           <line x1={236} y1={50} x2={186} y2={50} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={180} y={54} anchor="end" cls="t-sm t-b t-cut">posuw</T>
           <Dim c={c} x1={292} y1={58} x2={292} y2={72} label="ap" lside={-1} />
-          <path d="M 300 66 C 330 66 340 90 340 120" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
+          <path d="M 318 70 C 334 74 342 96 342 120" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
           <T x={344} y={140} anchor="end" cls="t-sm t-mono t-b t-acc">Vc</T>
           <path d="M 100 214 A 30 10 0 0 0 150 214" className="p-con" fill="none" markerEnd={c.a("dim")} />
           <T x={154} y={222} cls="t-sm t-mut">obrót detalu</T>
