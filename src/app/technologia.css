@@ -180,6 +180,9 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig-notes .fig-ws { flex: 1 1 100%; display: grid; gap: .2rem; }
 .fig-ws .ws-wynik { gap: 1.1rem; font-size: var(--fs-text); flex-wrap: wrap; }
 .fig-ws .ws-sym { font: 600 var(--fs-small)/1 var(--font-mono); color: var(--ink); }
+.fig-ws .ws-uwaga { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.fig-ws .ws-uwaga.zle { color: var(--red-ink); font-weight: 600; }
+.fig-ws a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 /* mapa twardość–ciągliwość (interaktywne-materialy.tsx) */
 .fig .mht-blob { cursor: pointer; }
 .fig .mht-blob:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -206,6 +209,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig-ws .ia-akcje { display: flex; flex-wrap: wrap; gap: .4rem; }
 .fig-ws .ia-play { font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .8rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
 .fig-ws .ia-play[aria-pressed="true"] { background: var(--surface-2); }
+.fig-ws .ia-play:disabled { opacity: .55; cursor: default; }
 .fig-ws .mht-chips { margin-bottom: .2rem; }
 .fig .p-fill-rap { fill: color-mix(in srgb, var(--amber) 30%, transparent); stroke: var(--amber); stroke-width: 1; }
 
