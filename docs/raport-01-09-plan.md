@@ -17,8 +17,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 i #289 |
 | **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
 | **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
-| **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292; rady o geometrii i barwie w osobnym PR |
-| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | po E1a |
+| **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292 i #293 |
+| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | w przeglądzie |
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | po E1b |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
@@ -186,6 +186,22 @@ Decyzje Łukasza (19.12.2026): E1 w trzech PR, podstawa do ok. 1000 słów i roz
 Zostaje: zdjęcia próbek (każde ze skalą, materiałem i warunkami obróbki).
 
 Zamknięte (Łukasz, 19.12.2026): rady o zmianie geometrii i barwy wióra dostały treść od Łukasza i źródła z badań. Obie to jakościowa diagnostyka powtarzalnej operacji, a nie uniwersalne kryterium zużycia. Geometria: wiór może zgrubieć (SAE 304) albo się wydłużyć (Ti6Al4V). Doszło zdanie o kontroli ostrza i pobieraniu wiórów po zatrzymaniu maszyny, nigdy gołymi rękami.
+
+## Paczka E1b: odbiór
+
+| Wymaganie 07.L03 | Co jest | Dowód |
+|---|---|---|
+| dziesięć tematów, podstawa i rozwinięcie | `proces/sily-skrawania`, ok. 930 słów; Kienzle i koło Merchanta w blokach zwiniętych | audyt języka |
+| toczenie w 3D | Fc, Ff, Fp i F na nożu albo na przedmiocie, zwroty przeciwne, wartości te same; proporcje z pomiaru stali 4140, rachunek 400, 300 i 0 N → 500 N | `tests/sily.test.ts` |
+| frezowanie w 3D | siły zębów i suma, 2 lub 4 ostrza, ae, ap, kierunek, kąt zsynchronizowany z widokiem z góry i wykresem Fx, Fy, Fz; niutony ze współczynników Gradišek i in. | ten sam test (zwrot Fy współbieżnie i przeciwbieżnie, suma wektorów, powtarzalność co podziałkę) |
+| kąt przystawienia | osobna grafika dla toczenia i frezowania czołowego, w procentach, bo współczynniki modelu 3D dotyczą freza 90° | ten sam test |
+| wiercenie | krawędzie, ścin, siła osiowa w N, moment w Nm | zrzuty |
+| ugięcie | wspornik (wysięg × 2 = × 8) i wałek między podporami z baryłką | ten sam test |
+| pomiary | trzy kanały, odczyt czasu i wartości, próbkowanie 10 000, 2000 i 500 Hz; dane oznaczone jako wyliczone | ten sam test |
+| koło Merchanta | trzy pary składowych tej samej siły, γ i φ suwakami | ten sam test |
+| bez WebGL | rysunek zastępczy z tych samych wektorów | zrzut |
+
+Zostaje: pełny kalkulator ugięcia (E1d), import CSV (H). Przyszły plik: kolumny czasu i Fx, Fy, Fz, jednostki, osie, zwroty i częstotliwość próbkowania w nagłówku.
 
 ## Materiały audytu w repo
 

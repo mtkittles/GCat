@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
 import { StabilitySliders } from "./interaktywne-proces";
+import { DrillForces, FeedVsDepth, ForceSignal, ForceSources, KrSplit, MerchantCircle, Overhang, ShaftBarrel } from "./interaktywne-sily";
+import Toczenie3D from "@/components/sily/Toczenie3D";
+import Frezowanie3D from "@/components/sily/Frezowanie3D";
 import { ChipGrid } from "./interaktywne-wior";
 import Atlas from "@/components/wiory/Atlas";
 import Quiz from "@/components/wiory/Quiz";
@@ -542,6 +545,16 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-trwalosc-ekonomiczna": () => <EconomicLife />,
   "tech-rodzaje-drgan": () => <VibrationTypes />,
   "tech-wykres-stabilnosci": () => <StabilitySliders />,
+  "tech-sily-zrodla": () => <ForceSources />,
+  "tech-sily-toczenie": () => <Toczenie3D />,
+  "tech-sily-frezowanie": () => <Frezowanie3D />,
+  "tech-sily-wiercenie": () => <DrillForces />,
+  "tech-sily-posuw": () => <FeedVsDepth />,
+  "tech-sily-kat": () => <KrSplit />,
+  "tech-sily-walek": () => <ShaftBarrel />,
+  "tech-sily-wspornik": () => <Overhang />,
+  "tech-sily-pomiar": () => <ForceSignal />,
+  "tech-sily-merchant": () => <MerchantCircle />,
   "tech-wior-siatka": () => <ChipGrid />,
   "tech-wior-atlas": () => <Atlas />,
   "tech-wior-quiz": () => <Quiz />,
