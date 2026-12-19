@@ -13,8 +13,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: #283, #284 |
 | **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | scalona, #285 |
 | **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | scalona, #286 |
-| **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | PR #287 |
-| **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | po C2a |
+| **C2a** Obliczenia: czas, wydajność, napęd | czas bloku i cyklu, wydajność, moc i moment na wspólnym wale | 06.04–06 | T06, T07 | scalona, #287 |
+| **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | PR #288 |
 | **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
@@ -121,6 +121,19 @@ Zostaje: reszta kart 05.02 (D) i 04.04 (E6), 06.04–08 (C2).
 Decyzje Łukasza (19.12.2026): C2 w dwóch PR, karta 04.05 w całości (C2b), długość kart obliczeń do ok. 1000 słów.
 
 Tytuł karty 06.04 to teraz „Czas przejścia i czas cyklu”, adres bez zmian. Nie ma osobnego programu dla 06.06: sam tor w symulatorze nie mówi nic o obciążeniu wrzeciona.
+
+## Paczka C2b: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| 06.07 przelot | Z−34 bez wyjaśnienia | stożek 2,18 mm, pełna średnica 1,82 mm pod płytą, wolne miejsce na wierzchołek; suwak głębokości i kąta | `tests/obrobka-geometria.test.ts`, `src/lib/obrobka-geometria.ts` |
+| 06.07 czasy cykli | jeden przykład i liczby w tekście, dla Q20 podane 5,1 s | tabela G81, Q5, Q10, Q20 z drogami; Q20 to 5,2 s | ten sam test, model `cykl-g83` |
+| 06.08 trzy przejścia | obroty i czas liczone dla ⌀60 (1061 obr/min, 9,4 s) | ⌀56, ⌀52 i ⌀51: 1137, 1224 i 1560 obr/min; 9,1, 8,5 i 20,0 s; tabela i sumy porównane z parserem | ten sam test |
+| 06.08 wytaczanie | tabela wysięgu bez przykładu nastaw | przykład ⌀30 → ⌀32, L/BD, trzonki tłumione krótki i długi osobno | źródło Sandvik Coromant |
+| 04.05 rysunek i program | posuw w lewo na rysunku, w prawo w programie | jeden kierunek +X, przesuwana oś, niepokryty pas, grubość wióra na wejściu i wyjściu | ten sam test, zrzuty 390 i 1366 px |
+| 04.05 F836 | bez wyjaśnienia różnicy | kolumny „obliczono” (844) i „przyjęto” (836) | `tests/rachunki.test.ts` |
+
+Zostaje w kartach 04.05 i 06.08: próba na obrabiarce i weryfikacja przez Łukasza (status szkic). Wyjątku od mocowania 4 × BD dla 570-3C nie ma w tekście, bo nie udało się go potwierdzić w źródle.
 
 ## Materiały audytu w repo
 

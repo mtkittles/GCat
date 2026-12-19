@@ -325,10 +325,10 @@ export function TimeNorm() {
 /* ================= dobór toczenia: okno pracy łamacza i postać wióra ================= */
 type Stan = "dlugi" | "dobry" | "krotki" | "ap";
 const OPIS: Record<Stan, [string, string]> = {
-  dlugi: ["długi, splątany wiór (typ A–B)", "za mały posuw lub głębokość dla tej geometrii; zwiększ posuw albo weź łamacz wykańczający"],
-  dobry: ["wiór w kształcie przecinka lub krótkiej spirali (typ C–D)", "geometria pracuje w swoim obszarze"],
-  krotki: ["bardzo krótki, sklejony wiór (typ E)", "za duży posuw: uderzenia wióra, krótsza trwałość, ryzyko pęknięcia płytki"],
-  ap: ["wiór gruby, duże siły", "za duża głębokość: duża moc i siły skrawania, ryzyko pęknięcia płytki"],
+  dlugi: ["splątany (typ A) albo długi, regularny (typ B)", "Za mały posuw lub głębokość dla tej geometrii. Zwiększ posuw, jeśli pozwala powierzchnia, albo weź łamacz wykańczający."],
+  dobry: ["wiór w kształcie przecinka lub krótkiej spirali (typ C–D)", "Geometria pracuje w swoim obszarze."],
+  krotki: ["bardzo krótkie, rozpryskujące się odcinki (typ E)", "Za duży posuw dla tej geometrii: uderzenia wióra, krótsza trwałość, ryzyko pęknięcia płytki."],
+  ap: ["szeroki przekrój, duża siła", "Rośnie pole przekroju warstwy, a wraz z nim siła i moc. Zmniejsz ap albo weź mocniejszą geometrię."],
 };
 export function ChipWindow() {
   const [p, setP] = useState<Pt>([0.45, 0.4]);       // posuw i głębokość jako ułamek osi
@@ -359,7 +359,7 @@ export function ChipWindow() {
   return (
     <Fig id="tok" title="Obszar pracy łamacza: przeciągnij punkt" h={246}
       legend={[["acc", "obszar dobrego łamania wióra (geometria średnia)"], ["cut", "punkt pracy"]]}
-      caption={<>Obszar poglądowy jak w wykresach producentów; postacie wióra A–E według Mitsubishi Materials, skutki według Sandvik Coromant.</>}
+      caption={<>Schemat bez skali: granice dla konkretnej płytki i materiału podaje katalog. Postacie wióra A–E według Mitsubishi Materials, skutki według Sandvik Coromant.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Przykładowy punkt" v={stan} set={(k) => setP(k === "dlugi" ? [0.1, 0.1] : k === "krotki" ? [0.85, 0.4] : k === "ap" ? [0.45, 0.85] : [0.45, 0.4])}
           items={[["dlugi", "za mały posuw"], ["dobry", "w obszarze"], ["krotki", "za duży posuw"], ["ap", "za duża głębokość"]]} />
@@ -424,7 +424,7 @@ export function PeckDrilling() {
         <div className="ws-wynik" aria-live="polite">
           <span>wejścia <b>{dna.length}</b></span><span>ruch z posuwem F <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
         </div>
-        <p className="t83-dna">Dna wejść: {dna.map((z, i) => <span key={i}>{i > 0 && ", "}{i === wejscie - 1 ? <b>Z{z2(z)}</b> : `Z${z2(z)}`}</span>)}{cyc === "g83" && `. Krok Q liczy się od R${R_PL}`}{dna.length > 1 && dna[dna.length - 2] - dna[dna.length - 1] < Q ? `, ostatnie wejście ma ${dna[dna.length - 2] - dna[dna.length - 1]} mm` : ""}.</p>
+        <p className="t83-dna">Dna wejść: {dna.map((z, i) => <span key={i}>{i > 0 && ", "}{i === wejscie - 1 ? <b>Z{z2(z)}</b> : `Z${z2(z)}`}</span>)}{cyc === "g83" && `. Krok Q liczy się od R${R_PL}`}{dna.length > 1 && dna[dna.length - 2] - dna[dna.length - 1] < Q ? `, ostatnie wejście ma ${dna[dna.length - 2] - dna[dna.length - 1]} mm` : ""}. Posuwem w powietrzu: 2 mm nad płytą{dna.length > 1 && ` i po ${D_LUZ} mm luzu d przed ${dna.length === 2 ? "drugim wejściem" : `${dna.length - 1} kolejnymi wejściami`}`}.</p>
       </div>}>
       {(c) => (
         <g ref={ref}>

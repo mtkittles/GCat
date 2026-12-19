@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 375 |
+| Źródła w rejestrze | 377 |
 
 ## Drzewko
 
@@ -418,7 +418,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 278 | 1 | 0 | 0 | 10 | podstawy | szkic |
 | [Frez trzpieniowy walcowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 865 | 2 | 1 | 0 | 3 | podstawy | szkic |
 | [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 860 | 3 | 1 | 1 | 4 | średni | szkic |
-| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 813 | 4 | 1 | 0 | 10 | średni | szkic |
+| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
 | [Frez tarczowy i frez teowy](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 755 | 2 | 0 | 0 | 3 | średni | szkic |
 | [Frez fazowy](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 715 | 2 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 1003 | 3 | 1 | 0 | 2 | podstawy | szkic |
@@ -454,8 +454,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Czas przejścia i czas cyklu](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 765 | 4 | 1 | 0 | 7 | podstawy | szkic |
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 583 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
-| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 856 | 2 | 1 | 1 | 8 | średni | szkic |
-| [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 875 | 2 | 1 | 1 | 11 | średni | szkic |
+| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
+| [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 885 | 2 | 1 | 1 | 12 | średni | szkic |
 
 **Proces skrawania**
 

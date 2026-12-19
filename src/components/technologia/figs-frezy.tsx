@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion, Plytka } from "@/components/fig-narzedzia";
+import { FaceMillPosition } from "./interaktywne-glowica";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -220,47 +221,12 @@ export function EnteringAngles() {
   return (
     <Fig id="tka" code="κr" title="Kąt przystawienia głowicy — grubość wióra i kierunek siły" h={244}
       legend={[["acc", "krawędź i przekrój wióra"], "dim", "stock"]}
-      caption={<>Przekrój wzdłuż posuwu (posuw w lewo): im mniejszy kąt przystawienia, tym cieńszy wiór hex i bardziej osiowa siła F.</>}>
+      caption={<>Przekrój wzdłuż posuwu (posuw w lewo). Strzałki F pokazują tylko tendencję: im mniejszy kąt przystawienia, tym cieńszy wiór hex i większy udział siły osiowej.</>}>
       {(c) => (
         <g>
           <EnteringPanel x0={0} kr={90} ap={40} c={c} label="ścianka 90°" force="mała siła osiowa" />
           <EnteringPanel x0={120} kr={45} ap={40} c={c} label="planowanie ogólne" force="siły wyrównane" />
           <EnteringPanel x0={240} kr={10} ap={12} c={c} label="duży posuw, małe ap" force="duża siła osiowa" />
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= położenie głowicy względem przedmiotu (widok z góry) ================= */
-export function FaceMillPosition() {
-  const y0 = 70, y1 = 150, cx = 200, cy = 122, r = 55;
-  const inX = cx - Math.sqrt(r * r - (y1 - cy) ** 2), outX = cx - Math.sqrt(r * r - (cy - y0) ** 2);
-  return (
-    <Fig id="tkp" code="Dc ae" title="Położenie głowicy względem przedmiotu — widok z góry" h={244}
-      legend={[["cut", "wejście i wyjście ostrza"], ["cons", "oś przedmiotu"], "dim"]}
-      caption={<>Widok z góry: głowica Dc szersza od frezowanej powierzchni ae, oś przesunięta względem osi przedmiotu (M03, posuw w lewo).</>}>
-      {(c) => (
-        <g>
-          <rect x={30} y={y0} width={cx - 30} height={y1 - y0} fill={c.hatch} className="p-con" />
-          <rect x={cx} y={y0} width={330 - cx} height={y1 - y0} className="panel-bg" />
-          <line x1={cx} y1={y0} x2={330} y2={y0} className="p-con" /><line x1={cx} y1={y1} x2={330} y2={y1} className="p-con" />
-          <line x1={330} y1={y0} x2={330} y2={y1} className="p-con" />
-          <line x1={16} y1={(y0 + y1) / 2} x2={344} y2={(y0 + y1) / 2} className="axis-c" />
-          <T x={300} y={y0 + 18} anchor="middle" cls="t-sm t-mut">obrobione</T>
-          <circle cx={cx} cy={cy} r={r} className="cutter" />
-          {[0, 60, 120, 180, 240, 300].map((a) => { const [x, y] = at(cx, cy, r - 6, a); return <rect key={a} x={x - 4} y={y - 4} width={8} height={8} rx={1} className="holder" />; })}
-          <line x1={cx - 5} y1={cy} x2={cx + 5} y2={cy} className="p-dim" /><line x1={cx} y1={cy - 5} x2={cx} y2={cy + 5} className="p-dim" />
-          <path d={arc(cx, cy, r + 9, 20, 70)} className="rot" markerStart={c.a("dim")} />
-          <Pt x={inX} y={y1} dot="pt-cut" />
-          <Pt x={outX} y={y0} dot="pt-cut" />
-          <T x={inX - 6} y={y1 + 18} anchor="end" cls="t-sm">wejście: gruby wiór</T>
-          <T x={outX - 6} y={y0 - 10} anchor="end" cls="t-sm">wyjście: cienki wiór</T>
-          <Dim c={c} x1={24} y1={y0} x2={24} y2={y1} label="ae" lside={1} />
-          <line x1={cx - r} y1={cy} x2={cx - r} y2={214} className="p-ext" /><line x1={cx + r} y1={cy} x2={cx + r} y2={214} className="p-ext" />
-          <Dim c={c} x1={cx - r} y1={208} x2={cx + r} y2={208} label="Dc" lside={-1} />
-          <line x1={120} y1={228} x2={60} y2={228} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={128} y={232} cls="t-sm t-mut">posuw</T>
         </g>
       )}
     </Fig>
