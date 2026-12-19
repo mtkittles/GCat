@@ -32,7 +32,7 @@ export default function WzorSuwaki({ f, wynik, jednostka, oblicz, zmienne, cyfry
       <div className="wzor-f" dangerouslySetInnerHTML={{ __html: tex(f, true) }} />
       <div className="ws-rows">
         {dane.s.map((x) => {
-          const i = poz(x.nazwa, x.start, x.wartosci), val = x.wartosci[i], txt = `${formatuj(val, 4)}${x.jedn ? ` ${x.jedn}` : ""}`;
+          const i = poz(x.nazwa, x.start, x.wartosci), val = x.wartosci[i], txt = `${formatuj(val, 4)}${x.jedn && x.jedn !== "–" ? ` ${x.jedn}` : ""}`;
           return (
             <div key={x.nazwa} className="ws-row">
               <label htmlFor={`${id}-${x.nazwa}`} className="ws-sym" dangerouslySetInnerHTML={{ __html: tex(x.sym, false) }} />

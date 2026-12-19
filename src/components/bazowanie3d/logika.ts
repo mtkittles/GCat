@@ -81,7 +81,7 @@ export const KROKI_321: string[] = [
   "Podpora 3 leży poza linią 1–2, więc blokuje obrót wokół osi X. Trzy podpory wyznaczają płaszczyznę główną A.",
   "Oparcie 4 z boku blokuje przesuw wzdłuż Y.",
   "Oparcie 5 blokuje obrót wokół osi pionowej Z. Dwa oparcia wyznaczają bazę B.",
-  "Oparcie 6 z czoła blokuje ostatni przesuw, wzdłuż X: to baza C. Każde oparcie blokuje ruch tylko w jedną stronę, drugą blokuje docisk (Carr Lane).",
+  "Oparcie 6 z czoła blokuje ostatni przesuw, wzdłuż X: to baza C. Położenie jest ustalone, dopóki kostka dotyka oparć. Ten kontakt utrzymuje docisk. Zero nie potwierdza jeszcze, że siła mocowania wystarczy.",
 ];
 
 export function opis(tryb: Tryb, krok: number): string {

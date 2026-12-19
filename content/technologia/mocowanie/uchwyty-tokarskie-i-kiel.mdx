@@ -5,9 +5,8 @@ dzial: mocowanie
 typ: temat
 order: 40
 short: >-
-  Jak uchwyt szczękowy, uchwyt tulejkowy i kieł konika trzymają przedmiot na
-  tokarce, dlaczego siła zacisku maleje z obrotami i kiedy wałek trzeba
-  podeprzeć.
+  Porównaj uchwyt szczękowy z tulejkowym. Sprawdź, jak obroty wpływają na siłę
+  zacisku i kiedy warto rozważyć podparcie wałka kłem.
 obrobka:
   - toczenie
 poziom: 2
@@ -46,6 +45,11 @@ sources:
       wewnątrz; Fsp0 nie większa od siły wybitej na uchwycie; przykład 3000 N,
       2,668 kgm, 1200 obr/min — 4500 N, 42 131 N
     loc: s. 14–15
+  - id: schunk-rota-s2
+    where: >-
+      siła początkowa Fsp0 na postoju; siła odśrodkowa zmniejsza ją przy zacisku
+      z zewnątrz i zwiększa przy rozprężaniu; siła odśrodkowa najwyżej 67% siły
+      początkowej (DIN EN 1550)
   - id: optimum-uchwyt
     where: >-
       DIN EN 1550 — siła odśrodkowa najwyżej 67% siły zacisku na postoju;
@@ -85,46 +89,64 @@ tagi:
   - mocowanie
   - wysieg
 ---
-Na tokarce przedmiot obraca się razem z wrzecionem, więc mocowanie musi go wycentrować i przenieść moment skrawania. Musi go też utrzymać mimo siły odśrodkowej. Do tego służą uchwyt szczękowy, uchwyt tulejkowy i kieł konika, który podpiera drugi koniec długiego wałka.
+Po obróbce pierwszego końca wałka odwracasz go i zaciskasz na gotowym czopie. Czujnik wskazuje bicie. Co sprawdzisz, zanim zaczniesz toczyć drugi koniec? Odpowiedź dzieli się na trzy pytania:
+
+1. Co centruje i zaciska wałek?
+2. Co określa jego położenie wzdłuż osi?
+3. Co ogranicza ugięcie?
 
 ## Teoria \{#teoria}
 
 <Diagram id="tech-uchwyt-kiel" />
 
-**Uchwyt szczękowy.** Standardem tokarki CNC jest uchwyt trzyszczękowy z napędem. Trzy szczęki przesuwają się razem, więc uchwyt sam centruje wałek. Na szczękach bazowych mocuje się szczęki nakładane, twarde albo miękkie.
+**Uchwyt szczękowy.** Na tokarkach CNC często spotyka się uchwyt trzyszczękowy z napędem. Trzy szczęki przesuwają się razem, więc uchwyt sam centruje wałek. Liczba szczęk i sposób ich sterowania to dwie różne cechy. W uchwycie czteroszczękowym z niezależnym przesuwem wałek centruje operator. Na szczękach bazowych mocuje się szczęki nakładane, twarde albo miękkie.
 
-**Szczęki twarde i miękkie.** CNCCookbook ocenia szczęki twarde jako wygodne, ale mało dokładne i mało powtarzalne. Przy nich całą obróbkę robi się w jednym zamocowaniu. Szczęki miękkie toczy się na tokarce pod średnicę przedmiotu, co daje dużą dokładność. ATS Workholding podaje dla nich powtarzalność 0,0006–0,0012″ (ok. 15–30 µm). Przy toczeniu szczęki trzyma pierścień zaciśnięty w uchwycie, np. pierścień Haas. Szczęki ustawia się tak, żeby zaciskały przedmiot w połowie skoku (Modern Machine Shop).
+**Szczęki twarde i miękkie.** Przy szczękach twardych także można ponownie zamocować przedmiot. Jeśli dwa czopy mają wspólne wymaganie geometryczne, rozważ obróbkę w jednym zamocowaniu albo zaplanuj kontrolę po przełożeniu. Szczęki miękkie toczy się na tokarce pod średnicę przedmiotu. Ułatwia to uzyskanie właściwego styku, a wynik trzeba sprawdzić czujnikiem. Przy toczeniu szczęk obciąża je pierścień zaciśnięty w uchwycie, np. pierścień Haas. Położenie szczęk i dopuszczalny skok podaje instrukcja uchwytu. Modern Machine Shop radzi ustawić je tak, żeby zaciskały przedmiot w połowie skoku.
 
-**Siła odśrodkowa.** Szczęki mają masę, więc przy obrotach siła odśrodkowa odciąga je od osi. Rośnie ona z kwadratem obrotów i zmniejsza siłę zacisku. Wytyczna VDI 3106 opisuje, jak wyznaczyć dopuszczalne obroty uchwytu. Według instrukcji OPTIMUM norma DIN EN 1550 dopuszcza siłę odśrodkową najwyżej 67% siły zacisku na postoju. W przykładzie tej instrukcji uchwyt ⌀125 mm zaciska 17 kN na postoju. Przy 3800 obr/min siła odśrodkowa szczęk wynosi 4,4 kN, więc zostaje 12,6 kN.
+**Siła odśrodkowa.** Szczęki mają masę, więc przy obrotach siła odśrodkowa odpycha je od osi. Rośnie z kwadratem obrotów. Skutek zależy od sposobu zacisku:
 
-**Uchwyt tulejkowy.** Tuleja ściska wałek na całym obwodzie. Siła odśrodkowa nie ma w nim istotnego wpływu, a powtarzalność wynosi według ATS Workholding 0,0005″ (ok. 13 µm) albo lepiej. Tuleja zaciska tylko wąski zakres średnic, więc uchwyt tulejkowy pasuje do wałków do ok. 3″ (76 mm) i do pręta z podajnika. Jest dłuższy od uchwytu szczękowego i zabiera część drogi w osi Z.
+* **Z zewnątrz:** szczęki cisną do osi, a siła odśrodkowa zmniejsza skuteczną siłę zacisku.
+* **Rozprężnie w otworze:** szczęki cisną od osi, więc siła odśrodkowa ją zwiększa. Rośnie wtedy obciążenie przedmiotu i uchwytu.
 
-**Kieł i konik.** Długi wałek ugina się pod siłą skrawania. Według S. Askariego (DMG MORI) podparcie może być potrzebne, gdy stosunek L/D przekracza 2,5. Kennametal podaje regułę 3–5:1 dla toczenia wzdłużnego bez podparcia. Kieł konika wchodzi w nakiełek na czole wałka. Kieł obrotowy obraca się razem z przedmiotem i pozwala na większe obroty. Sandvik Coromant zaleca podparcie konikiem albo przeciwwrzecionem, jeśli maszyna je ma.
+W obu przypadkach obowiązują ograniczenia całego zestawu. Dopuszczalne obroty podaje producent uchwytu, a sposób ich wyznaczania opisuje wytyczna VDI 3106. SCHUNK i OPTIMUM podają za normą DIN EN 1550, że siła odśrodkowa może sięgać najwyżej 67% początkowej siły zacisku. W przykładzie OPTIMUM uchwyt ⌀125 mm zaciska z zewnątrz siłą 17 kN na postoju. Przy 3800 obr/min siła odśrodkowa szczęk wynosi 4,4 kN, więc zostaje 12,6 kN.
+
+<Diagram id="tech-uchwyt-obroty" />
+
+**Uchwyt tulejkowy.** Tuleja ściska wałek na całym obwodzie. ATS Workholding ocenia wpływ siły odśrodkowej jako nieistotny. Przed wyborem porównaj dane konkretnego systemu: zakres zacisku tulei, przelot uchwytu, długość zabudowy w osi Z i dopuszczalne obroty.
+
+**Kontrola po przełożeniu.** Wybierz powierzchnię kontrolną i przekrój, zapisz wysięg i punkt odniesienia. Skrajne wskazania w pełnym obrocie to na przykład −0,008 mm i +0,012 mm. Rozstęp wynosi 0,020 mm. To wynik jednego zamocowania w jednym przekroju. Powtarzalność uchwytu pokazuje dopiero seria ponownych zamocowań w tych samych warunkach. Z jednego przekroju nie wynika też współosiowość całego wałka.
+
+**Kieł i konik.** Długi wałek ugina się pod siłą skrawania, a mniejsze ugięcie występuje też przy krótkim wysięgu. Znaczenie mają przekrój, materiał, obciążenie i wymagana dokładność, dlatego jedna granica L/D nie wystarcza. Dwa źródła podają różne progi dla różnych założeń:
+
+* **S. Askari (DMG MORI):** podparcie może być potrzebne, gdy L/D przekracza 2,5.
+* **Kennametal:** reguła 3–5:1 dla toczenia wzdłużnego bez podparcia.
+
+Kieł konika wchodzi w nakiełek na czole wałka. Podpiera drugi koniec, ale nie zastępuje uchwytu. Kieł obrotowy obraca się razem z przedmiotem i pozwala na większe obroty. Gdy kieł nie może zająć czoła, wałek podpiera się podtrzymką. Toczenie między kłami to osobny sposób: moment przenosi wtedy zabierak, a nie szczęki.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-Instrukcja SCHUNK liczy siłę zacisku według VDI 3106:
+Instrukcja SCHUNK wyznacza potrzebną siłę początkową, czyli siłę zacisku na postoju, według VDI 3106:
 
-<Wzor f="F_{sp} = S_z \cdot F_{spz} \\ F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2 \\ F_{sp0} = S_{sp} \cdot (F_{sp} \pm F_c)" legend="F_{sp} — siła zacisku potrzebna podczas obróbki [N]; F_{spz} — siła skrawania [N]; S_z — współczynnik bezpieczeństwa siły skrawania, ≥ 1,5; F_c — siła odśrodkowa wszystkich szczęk [N]; \sum M_c — suma momentów odśrodkowych szczęk, masa razy promień środka ciężkości [kg·m]; n — obroty [obr/min]; F_{sp0} — siła zacisku na postoju [N]; S_{sp} — współczynnik bezpieczeństwa siły zacisku, ≥ 1,5; ± — plus przy zacisku z zewnątrz, minus od wewnątrz" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Siła zacisku na postoju" />
+<Wzor f="F_{sp} = S_z \cdot F_{spz} \\ F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2 \\ F_{sp0} = S_{sp} \cdot (F_{sp} \pm F_c)" legend="F_{sp} — siła zacisku potrzebna podczas obróbki [N]; F_{spz} — siła skrawania [N]; S_z — współczynnik bezpieczeństwa siły skrawania, ≥ 1,5; F_c — siła odśrodkowa wszystkich szczęk [N], nie główna siła skrawania; \sum M_c — suma iloczynów masy szczęk i promienia środka masy [kg·m]; n — obroty [obr/min]; F_{sp0} — siła początkowa na postoju [N]; S_{sp} — współczynnik bezpieczeństwa siły zacisku, ≥ 1,5; ± — plus przy zacisku z zewnątrz, minus przy rozprężaniu" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" />
 
-Przykład z instrukcji SCHUNK: siła skrawania 3000 N, suma momentów odśrodkowych 2,668 kg·m, obroty 1200 obr/min, zacisk z zewnątrz.
+Znak jest odwrotny niż na wykresie wyżej, bo szukasz innej wielkości. Wykres pokazuje, ile zacisku zostaje z ustalonej siły początkowej. Wzór pyta, jaką siłę początkową trzeba mieć.
 
-<Wzor f="F_{sp} = 1,5 \cdot 3000 = 4500\ \text{N} \\ F_c = 2,668 \cdot \left(\frac{3,14 \cdot 1200}{30}\right)^2 \approx 42\,131\ \text{N} \\ F_{sp0} = 1,5 \cdot (4500 + 42\,131) \approx 69\,947\ \text{N}" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Siła zacisku na postoju" kind="obliczenie" />
+Przykład z instrukcji SCHUNK: siła skrawania 3000 N, suma ΣMc = 2,668 kg·m, obroty 1200 obr/min, zacisk z zewnątrz.
 
-Przy tych obrotach siła odśrodkowa jest prawie dziesięć razy większa od potrzebnej siły zacisku. Siła na postoju nie może przekroczyć wartości wybitej na uchwycie (SCHUNK).
+<Wzor f="F_{sp} = 1,5 \cdot 3000 = 4500\ \text{N} \\ F_c = 2,668 \cdot \left(\frac{\pi \cdot 1200}{30}\right)^2 \approx 42\,131\ \text{N} \\ F_{sp0} = 1,5 \cdot (4500 + 42\,131) \approx 69\,947\ \text{N}" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" kind="obliczenie" />
 
-<WzorSuwaki f="F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2" wynik="F_c" jednostka="N" oblicz="m * (pi * n / 30)^2" zmienne="m: \sum M_c [kg·m] 0,1–5 co 0,1 = 2,7; n: n [obr/min] 100–4000 co 100 = 1200" cyfry="0" caption="Siła odśrodkowa szczęk: przelicz sam" />
+To wynik zadania producenta, a nie nastawa ciśnienia. Siła początkowa nie może przekroczyć wartości wybitej na uchwycie (SCHUNK). Siłę zacisku sprawdza się właściwym przyrządem, zgodnie z instrukcją uchwytu.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na tokarce Fanuc obroty przy stałej prędkości skrawania ogranicza G50 S. Opisuje to karta [G50](/kody/g50), a stałą prędkość skrawania — karta [G96 i G97](/kody/g96-g97). Granica w G50 nie może przekroczyć obrotów dopuszczalnych dla uchwytu i zamocowania.
+Na tokarce Fanuc obroty przy stałej prędkości skrawania ogranicza G50 S. Opisuje to karta [G50](/kody/g50), a stałą prędkość skrawania — karta [G96 i G97](/kody/g96-g97). Granica w G50 nie może przekroczyć obrotów dopuszczalnych dla całego zestawu: uchwytu, szczęk, przedmiotu i podparcia.
 
 Konikiem steruje się kodami M, które ustala producent maszyny. W tokarkach Haas M21 dosuwa konik, a M22 go cofa. Haas ostrzega, żeby nie używać M21, gdy konik ustawiono ręcznie. Konik najpierw odjedzie, a potem wróci do przedmiotu, który może wtedy wypaść. Na innej maszynie kody i docisk konika podaje jej dokumentacja.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Siła zacisku maleje z obrotami.** Zacisk sprawdzony ręką na postoju nie mówi, ile zostanie przy dużych obrotach. Liczy się go według danych producenta uchwytu.
-* **Duże szczęki nakładane.** Większa masa i większy promień środka ciężkości zwiększają moment odśrodkowy, więc siła odśrodkowa rośnie.
-* **Szczęki twarde przy przemocowaniu.** Po przełożeniu przedmiotu oś nie wraca w to samo miejsce. Do dokładnych współosiowości stosuje się szczęki miękkie albo tulejki.
-* **Długi wałek bez podparcia.** Powyżej L/D około 2,5–5 wałek ugina się pod siłą skrawania. Wtedy podpiera się go kłem.
-* **Ręczny konik i program.** Ruch konika z programu i ustawienie ręczne nie mogą się mieszać, jak w ostrzeżeniu Haas dla M21.
+* **Siła zacisku zmienia się z obrotami.** Przy zacisku z zewnątrz maleje. Próba na postoju nie mówi, ile zostanie przy dużych obrotach. Wynik rachunku nie zastępuje danych producenta i pomiaru siły.
+* **Duże szczęki nakładane.** Większa masa i większy promień środka ciężkości zwiększają ΣMc, więc siła odśrodkowa rośnie.
+* **Przełożenie przedmiotu.** Oś zwykle nie wraca dokładnie w to samo miejsce. Sprawdź bicie na gotowej powierzchni, zanim zaczniesz toczyć drugi koniec.
+* **Długi wałek bez podparcia.** Ugięcie zmienia średnicę na długości. Oceń je dla swojego przekroju, obciążenia i tolerancji.
+* **Ręczny konik i program.** Ruch z programu może na chwilę odebrać podparcie, jak w ostrzeżeniu Haas dla M21. Kody konika innej maszyny sprawdź w jej dokumentacji.

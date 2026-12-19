@@ -521,6 +521,12 @@ export const sources: Record<string, Source> = {
     url: "https://www.eclipsemagnetics.com/site/assets/files/2396/magnetic_workholding_brochure.pdf", accessed: "12/2026",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): pełną siłę mocowania daje przedmiot o minimalnej grubości; szczelina powietrzna zmniejsza siłę; rodzaj materiału zmienia siłę.",
   },
+  "schmalz-cmb-hd": {
+    id: "schmalz-cmb-hd", short: "Schmalz — klocek podciśnieniowy CMB-HD", author: "J. Schmalz GmbH",
+    title: "Vacuum Block CMB-HD — instrukcja: mocowanie do obróbki, siła docisku i tarcia, opory boczne", edition: "01, 08/23", number: "30.30.01.03560",
+    url: "https://media.schmalz.com/MAM_Library/Dokumente/Montageanleitung/30/3030/303001/30300103560/2fa006c75f76_MONT_30.30.01.03560_en-EN.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (19.12.2026): nie każdą obróbkę da się wykonać z mocowaniem podciśnieniowym (s. 13); F = p · A, F_R = μ · F_N, przykład 300 × 200 mm przy −0,8 bar: 4800 N i ok. 1008 N przy μ = 0,21 (s. 13–14); siły teoretyczne sprawdzić własną próbą; chłodziwo zmniejsza tarcie, opory przejmują siły boczne, ale ograniczają dostęp (s. 12, 15); podciśnienie trzeba stale kontrolować (s. 8, 13).",
+  },
   "schmalz-sila-trzymania": {
     id: "schmalz-sila-trzymania", short: "Schmalz — teoretyczna siła trzymania", author: "Schmalz",
     title: "Theoretical Holding Force of a Suction Cup — współczynniki tarcia i bezpieczeństwa (strona producenta)",
