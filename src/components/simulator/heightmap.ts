@@ -1,4 +1,4 @@
-import { pointAt, type Program } from "@/lib/parser";
+import { pointAt, type Program, stateOf } from "@/lib/parser";
 import { toolProfile } from "./cylinder";
 import type { PieceBox } from "./pieces";
 import { cuttingRadius, toolOf, type Setup } from "./setup";
@@ -46,7 +46,7 @@ export function carve(h: Float32Array, m: MillMeta, program: Program, lengths: n
     const t0 = Math.max(0, (from - segStart) / (len || 1));
     const t1 = Math.min(1, (to - segStart) / (len || 1));
     if (t1 <= t0) continue;
-    const tl = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, mode);
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
     const r = cuttingRadius(tl), prof = toolProfile(tl);
     const steps = Math.max(1, Math.ceil((len * (t1 - t0)) / (Math.min(m.cx, m.cy) * 0.7)));
     for (let k = 0; k <= steps; k++) {

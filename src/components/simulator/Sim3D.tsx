@@ -9,7 +9,7 @@ import { latheOutline } from "./latheInsert";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { circleOf, distOf, m3Text, snapAxis, v3, type M3, type P3, type Pick3, type Tool3 } from "./measure3d";
 import { STLExporter } from "three/examples/jsm/exporters/STLExporter.js";
-import { parseProgram, playLength, pointAt, tableMat, type Kin, type Rot3, type Segment, type Vec3 } from "@/lib/parser";
+import { parseProgram, playLength, pointAt, tableMat, type Kin, type Rot3, type Segment, type Vec3, stateOf } from "@/lib/parser";
 import { axisAt, rotAt, type PartSeg } from "./multiaxis";
 import { allChunks, voxCarve, voxChunkMesh, voxInit, voxMeta, type VoxMeta } from "./voxel";
 import { stockBoxes } from "./pieces";
@@ -67,7 +67,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   // narzędzie aktywne w bieżącym miejscu programu
   const activeToolNo = useMemo(() => {
     let acc = 0; let no: number | null = null;
-    program.segments.forEach((sg, i) => { if (progress >= acc) no = program.lines[sg.line]?.state.tool ?? no; acc += lengths[i]; });
+    program.segments.forEach((sg, i) => { if (progress >= acc) no = stateOf(program, sg)?.tool ?? no; acc += lengths[i]; });
     return no;
   }, [program, lengths, progress]);
   const tool: Tool = toolOf(setup, activeToolNo, mode);
@@ -382,7 +382,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       if (sg.kind === "rapid" && !rapid) return;
       let col = c[sg.kind];
       if (colorBy === "tool" && sg.kind !== "rapid") {
-        const hex = toolColor(program.lines[sg.line]?.state.tool ?? null, isLight());
+        const hex = toolColor(stateOf(program, sg)?.tool ?? null, isLight());
         col = tc.get(hex) ?? (tc.set(hex, new THREE.Color(hex)), tc.get(hex)!);
       }
       // proste dzielone co ~2 mm drogi — żeby wykonana część kończyła się tam, gdzie narzędzie
@@ -409,7 +409,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   // Widoczny zakres toru (cały / wykonany / ślad / bieżące narzędzie) — tylko zakres rysowania, bez przebudowy.
   // Efekt stoi po przebudowie toru i ma jej zależności: po nowym torze zakres liczy się w tej samej klatce.
   const total3d = useMemo(() => lengths.reduce((a, b) => a + b, 0), [lengths]);
-  const toolSpan = useMemo(() => (pathMode === "tool" ? toolSpanAt(lengths, (i) => program.lines[program.segments[i]?.line]?.state.tool ?? null, progress) : null), [pathMode, lengths, program, progress]);
+  const toolSpan = useMemo(() => (pathMode === "tool" ? toolSpanAt(lengths, (i) => stateOf(program, program.segments[i])?.tool ?? null, progress) : null), [pathMode, lengths, program, progress]);
   useEffect(() => {
     const st = sceneRef.current, at = pathAt.current; if (!st || !st.path || !at) return;
     const w = pathWindow(pathMode, progress, total3d, toolSpan);
@@ -1188,7 +1188,7 @@ function threadHoles(program: ReturnType<typeof parseProgram>, lengths: number[]
     const done = Math.min(1, Math.max(0, (progress - acc) / (len || 1)));
     acc += len;
     if (done <= 0 || sg.kind === "rapid") return;
-    const t = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, mode);
+    const t = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
     if (t.kind !== "tap" && t.kind !== "threadmill") return;
     const p = pointAt(sg, done);
     if (p.z >= 0) return;

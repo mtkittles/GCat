@@ -1,4 +1,4 @@
-import { pointAt, type Program } from "@/lib/parser";
+import { pointAt, type Program, stateOf } from "@/lib/parser";
 import type { Issue } from "@/lib/parser/validate";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 
@@ -154,9 +154,9 @@ export function carveCyl(h: Float32Array, m: CylMeta, program: Program, lengths:
     if (sg.kind === "rapid" || sg.kind === "dwell" || segEnd <= from || segStart >= to) return;
     const t0 = Math.max(0, (from - segStart) / (len || 1)), t1 = Math.min(1, (to - segStart) / (len || 1));
     if (t1 <= t0) return;
-    const tl = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, "mill");
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill");
     const rt = cuttingRadius(tl), prof = toolProfile(tl);
-    const a0 = sg.a?.from ?? program.lines[sg.line]?.state.rotary?.a ?? 0, a1 = sg.a?.to ?? a0;
+    const a0 = sg.a?.from ?? stateOf(program, sg)?.rotary?.a ?? 0, a1 = sg.a?.to ?? a0;
     // krok: oczko siatki wzdłuż X i po obwodzie (obrót o dA przesuwa powierzchnię o R·dA)
     const arcLen = (Math.abs(a1 - a0) * Math.PI / 180) * m.R;
     const steps = Math.max(1, Math.ceil(((len + arcLen) * (t1 - t0)) / (Math.min(m.cx, m.R * m.ct) * 0.7)));
@@ -243,7 +243,7 @@ export function cylCollisions(program: Program, setup: Setup): Issue[] {
   const f = fixtureOf(setup), out: Issue[] = [], seen = new Set<string>();
   for (const sg of program.segments) {
     if (sg.kind === "dwell") continue;
-    const tl = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, "mill"), rt = cuttingRadius(tl);
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), rt = cuttingRadius(tl);
     for (let k = 0; k <= 16; k++) {
       const p = pointAt(sg, k / 16);
       const jaw = f.grip > 0 && hitsAxisCylinder(p, rt, f, f.x0, f.x0 + f.grip, f.jawR);

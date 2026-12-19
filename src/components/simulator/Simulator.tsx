@@ -35,8 +35,7 @@ import {
   wcsLabel,
   type Kin,
   type Segment,
-  type Vec3,
-} from "@/lib/parser";
+  type Vec3, obroty, slowoT, stateOf } from "@/lib/parser";
 import { isMultiAxis, toPartFrame } from "./multiaxis";
 import { unionBox, voxCarve, voxInit, voxMeta, voxTopImage, type VoxMeta } from "./voxel";
 import { buildGeo, drawEnt, drawMeas, measOf, pickEnt, placeLin, radOf, type Ent, type Meas2, type MeasTool, type Pt2 } from "./measure2d";
@@ -57,7 +56,8 @@ import { segSeconds } from "@/lib/parser/stats";
 import { useMedia } from "@/lib/ui/prefs";
 import { useSimBarSlot } from "./simBarSlot";
 import { framed } from "./frame";
-import { progressAtLine } from "./seek";
+import { KROK_SUWAKA, miejsce, opisObrotow, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
+import { progressAfterLine, progressAtLine } from "./seek";
 import { PROG_LINE_EVENT, progHash, type ProgLineDetail } from "@/lib/progHash";
 const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} aria-busy="true" aria-label="Wczytywanie edytora" /> });
 const GcodePad = dynamic(() => import("./GcodePad"), { ssr: false });
@@ -423,21 +423,12 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const cumSecs = useMemo(() => cumulativeSeconds(segments, (sg) => segSeconds(sg, program)), [segments, program]);
 
   // aktualna linia i pozycja narzędzia
-  const { activeLine: motionLine, currentPos } = useMemo(() => {
-    let acc = 0; let pos: Vec3 = { x: 0, y: 0, z: 0 }; let active: number | null = null;
-    segments.forEach((sg, i) => {
-      const len = lengths[i];
-      const done = Math.min(1, Math.max(0, (progress - acc) / (len || 1)));
-      if (done > 0 && done < 1) { active = sg.line; pos = pointAt(sg, done); }
-      else if (done >= 1) { pos = sg.to; if (progress - acc - len < 1e-9 && progress < total) active = sg.line; }
-      acc += len;
-    });
-    if (progress >= total && segments.length) { active = null; pos = segments[segments.length - 1].to; }
-    if (progress === 0 && segments.length) { pos = segments[0].from; active = segments[0].line; }
-    return { activeLine: active as number | null, currentPos: pos };
-  }, [segments, progress, lengths, total]);
+  const { line: motionLine, i: segIdx, pos: currentPos } = useMemo(() => miejsce(segments, lengths, progress, total), [segments, progress, lengths, total]);
   // SINGLE BLOCK na bloku bez ruchu: podświetlona ta linia, nie ostatni ruch
   const activeLine = single && !playing && sbk && sbk.p === progress && stops[sbk.idx] ? stops[sbk.idx].line : motionLine;
+  // Stan sterowania dla tego odcinka (podprogram wywołany dwa razy ma dwa stany), dla bloku bez ruchu — z linii.
+  const st = activeLine === null ? program.final ?? program.lines.at(-1)?.state
+    : (activeLine === motionLine ? stateOf(program, segments[segIdx]) : undefined) ?? program.lines[activeLine]?.state;
   // Listy bloków zmieniają się przy zmianie bloku, nie w każdej klatce animacji. Bez memo cała lista
   // (setki <li>, kolorowanie składni) renderowała się przy każdej klatce odtwarzania.
   const showcaseItems = useMemo(() => program.lines.filter((l) => l.raw.trim()).map((l) => (
@@ -450,11 +441,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     <li key={l.index} className={`${l.index === activeLine ? "is-active" : ""} ${l.errors.length ? "has-error" : ""} ${l.segments.length ? "is-clickable" : ""}`}
       onClick={() => {
         if (!l.segments.length) return;
-        let acc = 0;
-        for (let i = 0; i < segments.length; i++) {
-          if (segments[i].line === l.index) { userPlay(false); setProgress(acc + 1e-3); return; }
-          acc += lengths[i];
-        }
+        const p = progressAtLine(segments, lengths, l.index);
+        if (p !== null) { userPlay(false); setProgress(p); }
       }}>
       <code>{l.raw || " "}</code>
       <span>{l.errors.length ? l.errors.join(" ") : l.description}</span>
@@ -462,11 +450,10 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   )), [program, activeLine, segments, lengths, userPlay]);
   /** Zero aktywnego układu programu w maszynie (G54–G59/G54.1 + G52 + G92 + TRANS); null, gdy pokrywa się z początkiem kanwy. */
   const zeroMark = useMemo<Vec3 | null>(() => {
-    const s0 = activeLine !== null ? program.lines[activeLine]?.state : program.lines.at(-1)?.state;
-    if (!s0) return null;
-    const f = frameShift(s0);
+    if (!st) return null;
+    const f = frameShift(st);
     return Math.hypot(f.x, f.y, f.z) > 1e-6 ? f : null;
-  }, [program, activeLine]);
+  }, [st]);
 
   // W pokazie lista kodu podąża za wykonywaną linią, ale przewijamy wyłącznie
   // wnętrze konsoli. scrollIntoView pociągnąłby za sobą całą stronę i wyrywał
@@ -502,7 +489,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   // Program wgrany z zewnątrz bywa calowy — podpowiadamy, gdy wykryjemy G20.
   const hasG20 = useMemo(() => program.lines.some((l) => l.words.some((w) => w.letter === "G" && w.value === 20)), [program]);
 
-  const activeToolNo = (activeLine !== null ? program.lines[activeLine]?.state.tool : program.lines.at(-1)?.state.tool) ?? usedTools[0] ?? null;
+  const activeToolNo = st?.tool ?? usedTools[0] ?? null;
   const activeTool = toolOf(setup, activeToolNo, mode);
 
   // Przerysowanie po zmianie rozmiaru kontenera — inaczej po obrocie telefonu
@@ -757,7 +744,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             for (const { i, d0, d1 } of carveRange(lengths, from, progress)) {
               const sg = segments[i];
               if (sg.kind === "rapid") continue;
-              const tl = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, mode);
+              const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
               lx.lineWidth = Math.max(1.5, cuttingRadius(tl) * 2 * scale);
               const n = pieces(sg, d0, d1, box, deeps[bi]);
               // kolejne kawałki o tej samej barwie — jedna ścieżka (jak dotąd: jedna na odcinek)
@@ -861,7 +848,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         const done = Math.min(1, Math.max(0, (progress - accN) / (len || 1)));
         accN += len;
         const nose = sg.kind === "rapid" || sg.kind === "dwell" || done <= 0 ? null
-          : noseOf(toolOf(setup, program.lines[sg.line]?.state.tool ?? null, mode));
+          : noseOf(toolOf(setup, stateOf(program, sg)?.tool ?? null, mode));
         if (!nose) { flush(); last = null; return; }
         const cont = open && last && lastR === nose.r && Math.hypot(sg.from.x - last.x, sg.from.z - last.z) < 1e-6;
         if (!cont) {
@@ -904,7 +891,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       const byR = new Map<number, Path2D>();
       for (const sg of refSegments) {
         if (Math.min(sg.from.z, sg.to.z) >= top - 0.01) continue; // nad materiałem nic nie zbiera
-        const r = cuttingRadius(toolOf(setup, refProgram.lines[sg.line]?.state.tool ?? null, mode));
+        const r = cuttingRadius(toolOf(setup, stateOf(refProgram, sg)?.tool ?? null, mode));
         const path = byR.get(r) ?? (byR.set(r, new Path2D()), byR.get(r)!);
         const n = sg.kind === "arc" ? 48 : 1;
         const [x0, y0] = P(sg.from); path.moveTo(x0, y0);
@@ -934,7 +921,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     const pmode: PathMode = bare ? "all" : pv.path;
     const byTool = !bare && pv.color === "tool";
     if (pmode !== "none") {
-      const toolAt = (i: number) => program.lines[segments[i]?.line]?.state.tool ?? null;
+      const toolAt = (i: number) => stateOf(program, segments[i])?.tool ?? null;
       const span: Span | null = pmode === "tool" ? toolSpanAt(lengths, toolAt, progress) : null;
       const win = pathWindow(pmode, progress, total, span);
       const colorOf = (i: number) => (byTool && segments[i].kind !== "rapid" ? toolColor(toolAt(i), light) : undefined);
@@ -1110,8 +1097,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       const rows = [
         mode === "mill"
           ? `X ${fmt(currentPos.x)}  Y ${fmt(currentPos.y)}  Z ${fmt(currentPos.z)}`
-          : `X ${fmt(currentPos.x * 2)}⌀  Z ${fmt(currentPos.z)}`,
-        `T${String(activeToolNo ?? 0).padStart(2, "0")}  ${TOOL_LABEL[activeTool.kind]}${isLatheTool(activeTool.kind) ? ` rε${activeTool.d}` : ` ⌀${activeTool.d}`}${activeTool.tiltA || activeTool.tiltB ? `  A${activeTool.tiltA}° B${activeTool.tiltB}°` : ""}`,
+          : `${opisX(currentPos.x, mode)}  Z ${fmt(currentPos.z)}`,
+        `${slowoT(activeToolNo, mode)}  ${TOOL_LABEL[activeTool.kind]}${isLatheTool(activeTool.kind) ? ` rε${activeTool.d}` : ` ⌀${activeTool.d}`}${activeTool.tiltA || activeTool.tiltB ? `  A${activeTool.tiltA}° B${activeTool.tiltB}°` : ""}`,
         L ? `linia ${L.index + 1}: ${(L.raw.trim() || "—").slice(0, 34)}` : "koniec programu",
       ];
       ctx.save();
@@ -1128,10 +1115,15 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
 
   }, [light, program, segments, progress, lengths, total, mode, compact, showcase, currentPos, setup, activeTool, activeLine, activeToolNo, probe, resizeTick, fs, showStock, comp, showComp, latheStockBox, appLayout, layout.hud, layout.zero, showRef, refSegments, refProgram, deviation, stockBox, zeroMark, viewBounds, multi, partSegs, kin, source, showPath, showRapid, showGrid, pv, cutZs, zoom, meas, picks, placing, pending, hover, measure, mTool]);
 
-  const st = activeLine !== null ? program.lines[activeLine]?.state : program.lines.at(-1)?.state;
   /** Bieżący punkt we współrzędnych programu (po odjęciu przesunięć układu i obrotu). */
   const progPos = st ? inverseFrames(currentPos, st) : currentPos;
   const offsetActive = !!zeroMark;
+  // obroty: przy G96 z bieżącej średnicy; w bloku G00 sterowanie liczy je dla punktu końcowego (FANUC)
+  const curSeg = activeLine === motionLine ? segments[segIdx] : undefined;
+  const obr = st ? opisObrotow(obroty(st, curSeg?.kind === "rapid" ? inverseFrames(curSeg.to, st).x : progPos.x), st.units) : null;
+  const obrWiersze = obr ? wierszeObrotow(obr) : ["n —"];
+  const sTekst = mode === "lathe" ? obrWiersze : [st?.css != null ? `S ${st.css}` : st?.spindle != null ? `S ${st.spindle}` : "S --"];
+  const tSlowo = slowoT(activeToolNo, mode), xTekst = opisX(currentPos.x, mode);
 
   const readProbe = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const m = mapRef.current; if (!m) return;
@@ -1142,16 +1134,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   };
 
   /** Opcja „klik w linię”: symulacja staje po wykonaniu klikniętej linii (narzędzie w jej punkcie końcowym). */
-  const jumpToLine = (idx: number) => {
-    let acc = 0, hit = -1;
-    for (let i = 0; i < segments.length; i++) {
-      if (segments[i].line > idx) break;
-      acc += lengths[i];
-      if (segments[i].line === idx) hit = i;
-    }
-    userPlay(false);
-    setProgress(hit >= 0 ? Math.max(0, acc - 1e-3) : acc);
-  };
+  const jumpToLine = (idx: number) => { userPlay(false); setProgress(progressAfterLine(segments, lengths, idx)); };
   const jumpOn = appLayout ? layout.jump : jumpLocal;
   const setJump = (v: boolean) => (appLayout ? setLayout({ jump: v }) : setJumpLocal(v));
   const onLineClick = jumpOn ? jumpToLine : undefined;
@@ -1392,8 +1375,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <OverrideKnob value={feed} onChange={setFeed} label="Override posuwu (FEED)" size={showcase ? 40 : 46} />
         <span className="sp-feed-cap" aria-hidden><b>FEED</b><span>%</span></span>
       </div>
-      <input type="range" className="sim-scrub" min={0} max={total || 1} step={0.1} value={progress}
-        onChange={(e) => { userPlay(false); setProgress(Number(e.target.value)); }} aria-label="Postęp programu" />
+      <input type="range" className="sim-scrub" min={0} max={total || 1} step={KROK_SUWAKA} value={progress}
+        onChange={(e) => { userPlay(false); setProgress(zSuwaka(Number(e.target.value), total)); }} aria-label="Postęp programu" />
     </div>
   );
 
@@ -1417,7 +1400,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     <span className="sa-line">
       <b>{activeLineText ? String(activeLineText.index + 1).padStart(2, "0") : "—"}</b>
       <code>{activeLineText?.raw.trim() || "koniec programu"}</code>
-      <span className="sa-line-pos">X {fmt(mode === "lathe" ? currentPos.x * 2 : currentPos.x)}{mode === "mill" ? ` Y ${fmt(currentPos.y)}` : ""} Z {fmt(currentPos.z)}</span>
+      <span className="sa-line-pos">{mode === "lathe" ? `X ⌀${fmt(currentPos.x * 2)}` : `X ${fmt(currentPos.x)}`}{mode === "mill" ? ` Y ${fmt(currentPos.y)}` : ""} Z {fmt(currentPos.z)}</span>
     </span>
   );
   const stateAside = asideOn && (
@@ -1448,7 +1431,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <BlockChanges program={program} activeLine={activeLine} mode={mode} />
       </section>
       <section className="sa-sec sa-pos" aria-label="Pozycja">
-        <span><i>X</i><SimDro v={mode === "lathe" ? currentPos.x * 2 : currentPos.x} live={playing} />{mode === "lathe" ? " ⌀" : ""}</span>
+        <span><i>{mode === "lathe" ? "X ⌀" : "X"}</i><SimDro v={mode === "lathe" ? currentPos.x * 2 : currentPos.x} live={playing} /></span>
+        {mode === "lathe" && <span title="Promień: odległość ostrza od osi"><i>R</i><SimDro v={currentPos.x} live={playing} /></span>}
         {mode === "mill" && <span><i>Y</i><SimDro v={currentPos.y} live={playing} /></span>}
         <span><i>Z</i><SimDro v={currentPos.z} live={playing} /></span>
         {st?.rotary && (["a", "b", "c"] as const).filter((k) => st.rotary![k] !== undefined).map((k) => <span key={k}><i>{k.toUpperCase()}</i>{fmt(st.rotary![k]!)}°</span>)}
@@ -1466,11 +1450,13 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       </section>
       <section className="sa-sec sa-fs">
         <div><span className="sa-k">Posuw F</span><b>{st?.feed ?? "—"}</b><small>{st?.feedMode === 95 ? "mm/obr" : "mm/min"}</small></div>
-        <div><span className="sa-k">Obroty S</span><b>{st?.spindle ?? "—"}</b><small>{st?.css ? `G96 · ${st.css} m/min` : "obr/min"}</small></div>
+        {mode === "lathe" && obr
+          ? <div><span className="sa-k">Obroty n</span><b>{obr.n}</b><small>{[obr.jedn, obr.uwaga].filter(Boolean).join(" · ")}</small><small>{obr.vc !== null ? `G96 · vc ${obr.vc}` : "G97 · stałe obroty"}</small></div>
+          : <div><span className="sa-k">Obroty S</span><b>{st?.spindle ?? "—"}</b><small>{st?.css ? `G96 · ${st.css} m/min` : "obr/min"}</small></div>}
       </section>
       <section className="sa-sec">
         <span className="sa-k">Narzędzie</span>
-        <span className="sa-tool"><b>T{String(activeToolNo ?? 0).padStart(2, "0")}</b> {TOOL_LABEL[activeTool.kind]} {isLatheTool(activeTool.kind) ? `rε${activeTool.d}` : `⌀${activeTool.d}`}</span>
+        <span className="sa-tool"><b title={mode === "lathe" && (activeToolNo ?? 0) >= 100 ? "dwie pierwsze cyfry: narzędzie, dwie ostatnie: korektor" : undefined}>{tSlowo}</b> {TOOL_LABEL[activeTool.kind]} {isLatheTool(activeTool.kind) ? `rε${activeTool.d}` : `⌀${activeTool.d}`}</span>
       </section>
       <section className="sa-sec">
         <span className="sa-k">Czas programu wg symulatora</span>
@@ -1500,14 +1486,14 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <code>{activeLineText?.raw.trim() || "koniec programu"}</code>
       </div>
       <div className="fs-coords" tabIndex={0}>
-        <span>X {fmt(mode === "lathe" ? currentPos.x * 2 : currentPos.x)}</span>
+        <span>{xTekst}</span>
         {mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}
         <span>Z {fmt(currentPos.z)}</span>
         {st?.rotary && (["a", "b", "c"] as const).filter((k) => st.rotary![k] !== undefined).map((k) => <span key={k}>{k.toUpperCase()} {fmt(st.rotary![k]!)}°</span>)}
         {offsetActive && <span title="W układzie programu">prog X {fmt(mode === "lathe" ? progPos.x * 2 : progPos.x)}{mode === "mill" ? ` Y ${fmt(progPos.y)}` : ""} Z {fmt(progPos.z)}</span>}
         <span>{st?.feed != null ? `F ${st.feed}` : "F --"}</span>
-        <span>{st?.spindle != null ? `S ${st.spindle}` : "S --"}</span>
-        <span className="is-tool">T{String(activeToolNo ?? 1).padStart(2, "0")}</span>
+        {sTekst.map((x) => <span key={x[0]}>{x}</span>)}
+        <span className="is-tool">{tSlowo}</span>
       </div>
       {st && (
         <div className="fs-mod" aria-label="Kody modalne">
@@ -1543,10 +1529,10 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             {showcaseItems}
           </ol>
           <div className="showcase-state">
-            <span>X {fmt(currentPos.x)}</span><span>Y {fmt(currentPos.y)}</span><span>Z {fmt(currentPos.z)}</span>
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>
             {st?.feed != null && <span>F {st.feed}</span>}
-            {st?.spindle != null && <span>S {st.spindle}</span>}
-            <span className="is-tool">T{String(activeToolNo ?? 1).padStart(2, "0")} · {TOOL_LABEL[activeTool.kind]}</span>
+            {(mode === "lathe" || st?.spindle != null) && sTekst.map((x) => <span key={x[0]}>{x}</span>)}
+            <span className="is-tool">{tSlowo} · {TOOL_LABEL[activeTool.kind]}</span>
           </div>
         </div>
       </div>
@@ -1845,17 +1831,17 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         {!compact && !appLayout && learn && <div className="m-sim learn-wrap"><LearnPanel program={program} activeLine={activeLine} mode={mode} /></div>}
         {!compact && st && !asideOn && (
           <div className="sim-state m-sim" aria-label="Stan maszyny">
-            <span>X {fmt(mode === "lathe" ? currentPos.x * 2 : currentPos.x)}{mode === "lathe" ? " ⌀" : ""}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>
+            <span>{xTekst}</span>{mode === "mill" && <span>Y {fmt(currentPos.y)}</span>}<span>Z {fmt(currentPos.z)}</span>
             <span>G{st.motion ?? "--"}</span><span>G{st.plane}</span><span>{st.absolute ? "G90" : "G91"}</span>
             <span title="Aktywny układ współrzędnych">{wcsLabel(st)}</span>
             {zeroMark && <span title="Zero układu programu w maszynie (układ + G52 + G92 + TRANS)">zero X {fmt(mode === "lathe" ? zeroMark.x * 2 : zeroMark.x)}{mode === "mill" ? ` Y ${fmt(zeroMark.y)}` : ""} Z {fmt(zeroMark.z)}</span>}
             {offsetActive && <span title="Bieżący punkt w układzie programu">prog X {fmt(mode === "lathe" ? progPos.x * 2 : progPos.x)}{mode === "mill" ? ` Y ${fmt(progPos.y)}` : ""} Z {fmt(progPos.z)}</span>}
             <span>G{st.comp}</span>
-            <span>F {st.feed ?? "--"}</span><span>S {st.spindle ?? "--"}</span>
+            <span>F {st.feed ?? "--"}</span>{sTekst.map((x) => <span key={x[0]}>{x}</span>)}
             <span>{st.spindleOn === "off" ? "M05" : st.spindleOn === "cw" ? "M03" : "M04"}</span>
             <span>{st.coolant ? "M08" : "M09"}</span>
             <span>czas {formatTime(program.seconds)}</span>
-            <span>T{String(activeToolNo ?? 0).padStart(2, "0")} {TOOL_LABEL[activeTool.kind]} {isLatheTool(activeTool.kind) ? `rε${activeTool.d}` : `⌀${activeTool.d}`}</span>
+            <span>{tSlowo} {TOOL_LABEL[activeTool.kind]} {isLatheTool(activeTool.kind) ? `rε${activeTool.d}` : `⌀${activeTool.d}`}</span>
           </div>
         )}
 
@@ -1983,7 +1969,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       {!compact && !showcase && (
         <StatusCapsule id={capId} target={stageRef} active={playing || held} playing={playing} held={held}
           block={blockLabel} elapsed={secondsAt(progress, lengths, cumSecs)} total={cumSecs[cumSecs.length - 1] ?? 0}
-          tool={`T${String(activeToolNo ?? 0).padStart(2, "0")}`} mode={runMode} feed={feed} onToggle={togglePlay}
+          tool={tSlowo} mode={runMode} feed={feed} onToggle={togglePlay}
           onBack={appLayout ? () => setMTab("sim") : undefined} />
       )}
     </div>

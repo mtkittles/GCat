@@ -1,4 +1,4 @@
-import type { Program, Segment, Vec3 } from "@/lib/parser";
+import { stateOf, type Program, type Segment, type Vec3 } from "@/lib/parser";
 import { cuttingRadius, isLatheTool, toolOf, type Setup, type Tool } from "./setup";
 
 /*
@@ -92,7 +92,7 @@ export interface CompResult {
 export function applyCompensation(program: Program, setup: Setup, mode: "mill" | "lathe"): CompResult {
   const P = mode === "mill" ? MILL : LATHE;
   const plane = mode === "mill" ? 17 : 18;
-  const comps = program.segments.map((sg) => program.lines[sg.line]?.state.comp ?? 40);
+  const comps = program.segments.map((sg) => stateOf(program, sg)?.comp ?? 40);
   const active = comps.some((c) => c === 41 || c === 42);
   if (!active) return { segments: program.segments, active: false };
 
@@ -101,7 +101,7 @@ export function applyCompensation(program: Program, setup: Setup, mode: "mill" |
     const c = comps[i];
     if (c === 40 || sg.kind === "rapid" || sg.kind === "dwell") return sg;
     if (sg.kind === "arc" && sg.plane !== plane) return sg;
-    const tool = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, mode);
+    const tool = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
     let r = 0, sh: [number, number] = [0, 0];
     if (mode === "mill") {
       if (isLatheTool(tool.kind)) return sg;

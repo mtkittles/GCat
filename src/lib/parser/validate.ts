@@ -1,5 +1,5 @@
 import type { Program, Vec3 } from "./types";
-import { pointAt, segmentLength } from "./index";
+import { pointAt, segmentLength, stateOf } from "./index";
 
 export interface StockBox { minX: number; maxX: number; minY: number; maxY: number; top: number; bottom: number }
 
@@ -108,7 +108,7 @@ export function validate(program: Program, dialect: "fanuc" | "sinumerik" = "fan
   {
     const cut = program.segments.filter((sg) => sg.kind !== "rapid");
     const comped = cut.filter((sg) => {
-      const c = program.lines[sg.line]?.state.comp;
+      const c = stateOf(program, sg)?.comp;
       return c === 41 || c === 42;
     });
     // Pierwszy blok z aktywną kompensacją to dojazd — nie należy do konturu.
@@ -123,7 +123,7 @@ export function validate(program: Program, dialect: "fanuc" | "sinumerik" = "fan
       }
       const closed = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) < 1.5;
       const ccw = area2 > 0;
-      const side = program.lines[comped[0].line]?.state.comp;
+      const side = stateOf(program, comped[0])?.comp;
       if (closed && Math.abs(area2 / 2) > 25) {
         if (ccw && side === 41) {
           out.push({ line: body[0].line, level: "warn", msg: "Kontur obchodzony przeciwnie do wskazówek zegara przy G41 — narzędzie idzie po wewnętrznej stronie. Dla konturu zewnętrznego użyj G42 albo odwróć kolejność bloków." });

@@ -1,4 +1,4 @@
-import { pointAt, segmentLength, type Program, type Segment } from "@/lib/parser";
+import { pointAt, segmentLength, stateOf, type Program, type Segment } from "@/lib/parser";
 import { noseOf } from "./compensation";
 import { latheOutline } from "./latheInsert";
 import { toolOf, type Setup } from "./setup";
@@ -86,8 +86,7 @@ export function carveLathe(pr: LatheProfile, program: Program, segments: Segment
     if (acc <= from || start >= to) return;
     const done = Math.min(1, Math.max(0, (to - start) / (len || 1)));
     if (done <= 0 || sg.kind === "rapid" || sg.kind === "dwell") return;
-    const ln = program.lines[sg.line];
-    const tool = toolOf(setup, ln?.state.tool ?? null, "lathe");
+    const tool = toolOf(setup, stateOf(program, sg)?.tool ?? null, "lathe");
 
     if (tool.kind === "drill") {
       const end = pointAt(sg, done);
@@ -98,7 +97,7 @@ export function carveLathe(pr: LatheProfile, program: Program, segments: Segment
 
     if (tool.kind === "threading" && sg.kind === "linear" && Math.abs(sg.to.x - sg.from.x) < 1e-6) {
       // zarys V: głębokość maleje z odległością od środka bruzdy (kąt 60° → √3)
-      const pitch = ln?.state.feed || 1.5;
+      const pitch = stateOf(program, sg)?.feed || 1.5;
       const end = pointAt(sg, done);
       const za = Math.min(sg.from.z, end.z), zb = Math.max(sg.from.z, end.z);
       const flank = 1 / Math.tan(((tool.angle || 60) / 2) * Math.PI / 180);
