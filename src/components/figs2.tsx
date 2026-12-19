@@ -438,14 +438,14 @@ export function Thinning() {
     );
   };
   return (
-    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", "acc"]}
+    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", ["cut", "warstwa: maksimum równe fz"], ["bad", "warstwa: maksimum mniejsze od fz"]]}
       notes={<Code k="acc">hex = fz · 2·√(ae/D − (ae/D)²)</Code>}
       caption={<>Frez o κr = 90° pracuje bokiem. Gdy <b>ae</b> jest mniejsze od połowy średnicy, największa grubość warstwy <b>hex</b> jest mniejsza niż <b>fz</b>.</>}>
       {() => (
         <g>
-          {panel(0, 40, true, "maksimum równe fz")}
+          {panel(0, 40, true, "pół średnicy")}
           <line x1={178} y1={30} x2={178} y2={206} className="p-cons" />
-          {panel(180, 10, false, "maksimum mniejsze od fz")}
+          {panel(180, 10, false, "mniej niż połowa")}
         </g>
       )}
     </Fig>
@@ -456,7 +456,7 @@ export function Thinning() {
 export function VcDiag() {
   const cx = 130, cy = 120, R = 86, r = 40;
   return (
-    <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={["cut", "arc", "dim"]}
+    <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={[["cut", "Vc na obwodzie"], ["arc", "Vc bliżej osi"], "dim"]}
       notes={<Code k="acc">Vc = π · D · n / 1000</Code>}
       caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
       {(c) => (
