@@ -2672,6 +2672,33 @@ export const sources: Record<string, Source> = {
     url: "https://link.springer.com/article/10.1007/s11249-025-02026-8", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (19.12.2026): trzy strefy: hamowania przy krawędzi (duży nacisk, małe naprężenie styczne), jednostajnego poślizgu ze stałym naprężeniem stycznym, sprężysta przy końcu styku z tarciem Coulomba; autorzy wolą ten podział od przylegania i poślizgu.",
   },
+  // raport 01–09, E1d: kalkulatory ugięcia i rozszerzalności
+  "etb-belka-kiel": {
+    id: "etb-belka-kiel", short: "Engineering ToolBox — belka utwierdzona i podparta", author: "Engineering ToolBox",
+    title: "Beams — Fixed at One End and Supported at the Other", url: "https://www.engineeringtoolbox.com/beams-fixed-end-d_560.html", accessed: "12/2026",
+    internal: "Wzór (1c) potwierdzony wyszukiwarką (19.12.2026): δF = F a³ b² (3L + b) / (12 L³ E I). Zgodny z wyprowadzeniem z warunku zerowego ugięcia w podporze (tests/ugiecie.test.ts).",
+  },
+  "kennametal-wytaczak": {
+    id: "kennametal-wytaczak", short: "Kennametal — ugięcie wytaczaka", author: "Kennametal",
+    title: "Boring Bar Deflection Calculator", url: "https://www.kennametal.com/en/resources/engineering-calculators/turning-calculators/boring-bar-deflection.html", accessed: "12/2026",
+    note: "Moduły Younga dotyczą wytaczaków Kennametal.",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): y = F L³ / (3 E I); E stal 206 843, metal ciężki 330 948, węglik 551 581 N/mm².",
+  },
+  "cte-wytaczak": {
+    id: "cte-wytaczak", short: "Cutting Tool Engineering — siły na wytaczaku", author: "Cutting Tool Engineering",
+    title: "Boring: calculating deflection (06/2006)", url: "https://www.ctemag.com/sites/www.ctemag.com/files/archive_pdf/0606-Boring.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wyszukiwarką (19.12.2026): wytaczak uginają tylko siły styczna i promieniowa; promieniowa odpycha go od ścianki otworu; posuwowa działa wzdłuż osi.",
+  },
+  "ijamt-frez-ugiecie": {
+    id: "ijamt-frez-ugiecie", short: "Model ugięcia freza (IJAMT 2014)", author: "The International Journal of Advanced Manufacturing Technology",
+    title: "A new CAD/CAM/CAE integration approach to predicting tool deflection of end mills", edition: "2014", url: "https://link.springer.com/article/10.1007/s00170-014-5760-4", accessed: "12/2026",
+    internal: "Abstrakt potwierdzony wyszukiwarką (19.12.2026): walec o 80% promienia narzędzia to zwykle stosowane, zgrubne przybliżenie ugięcia.",
+  },
+  "iso-14253-1": {
+    id: "iso-14253-1", short: "ISO 14253-1:2017 — reguły rozstrzygania", author: "ISO",
+    title: "Inspection by measurement of workpieces and measuring equipment — Part 1: Decision rules for verifying conformity or nonconformity with specifications", edition: "3, 2017", url: "https://www.iso.org/standard/70137.html", accessed: "12/2026",
+    internal: "Zakres potwierdzony na stronie ISO (19.12.2026): reguły z uwzględnieniem niepewności. Kalkulator używa prostej reguły całego przedziału wynik ± U, a nie reguły domyślnej normy (95% prawdopodobieństwa zgodności).",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

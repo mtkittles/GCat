@@ -75,7 +75,7 @@ const START = [
 const RESZTA = [
   { href: "/zadania", t: "Zadania", n: pl(exercises.length, "zadanie", "zadania", "zadań") },
   { href: "/programy", t: "Gotowe programy", n: pl(PROGRAMS.length, "program", "programy", "programów") },
-  { href: "/kalkulator", t: "Kalkulatory", n: "4 rodzaje obróbki" },
+  { href: "/kalkulator", t: "Kalkulatory", n: "skrawanie, ugięcie, temperatura" },
   { href: "/slownik", t: "Słownik CNC", n: pl(glossary.length, "hasło", "hasła", "haseł") },
   { href: "/fiszki", t: "Fiszki", n: "powtórki" },
   { href: "/labs", t: "GCat Labs", n: pl(wpisy.length, "wpis", "wpisy", "wpisów") },
