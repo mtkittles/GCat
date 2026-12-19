@@ -56,7 +56,7 @@ export function computeStats(program: Program): ProgramStats {
     const t = l.state.tool ?? 1;
     const st = perTool.get(t);
     if (st) st.blocks++;
-    if (l.words.some((w) => w.letter === "G" && [73, 81, 82, 83, 84, 85, 86, 89].includes(w.value))) cycles++;
+    if (l.words.some((w) => w.letter === "G" && ([73, 81, 82, 83, 84, 85, 86, 89].includes(w.value) || (w.value === 76 && l.state.cycle?.code === 76)))) cycles++;
     if (l.state.feed) feeds.push(l.state.feed);
   }
 

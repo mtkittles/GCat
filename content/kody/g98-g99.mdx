@@ -65,6 +65,9 @@ sources:
     loc: >-
       rozdz. 3.1, tab. 3.1, s. 74; rozdz. 3.2, tab. 3.2, s. 78; rozdz. 4, s.
       92–93
+  - id: fanuc-0i-d-frezarka
+    where: G84, G85 i G89 — powrót z dna posuwem, G98 i poziom początkowy
+    loc: rozdz. 5.1, s. 32, 57–61 i 69–70
   - id: sinumerik-cycles
     where: płaszczyzna wycofania RTP w cyklach wiercenia
     loc: rozdz. 2.1.2, s. 2-52–2-54
@@ -99,6 +102,8 @@ example:
 * **Płaszczyzna R** to poziom, od którego zaczyna się posuw roboczy. Podaje go adres R w bloku cyklu.
 
 Z G99 narzędzie wraca po otworze do R i na tej wysokości przejeżdża do następnego otworu. Z G98 wraca na poziom początkowy. Ruchy w osi Z są wtedy dłuższe, ale przejazd idzie nad przeszkodami niższymi niż ten poziom.
+
+G84, G85 i G89 wracają z dna posuwem, ale tylko do R. Z G98 dalszą drogę na poziom początkowy narzędzie pokonuje ruchem szybkim.
 
 <Diagram id="g98-g99" />
 

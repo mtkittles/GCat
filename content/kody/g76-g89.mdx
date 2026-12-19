@@ -20,7 +20,8 @@ seoTitle: G76 G87 G88 G89 — wytaczanie dokładne na frezarce
 desc: >-
   **G76.** W dnie otworu wrzeciono zatrzymuje się w stałej pozycji (orientacja,
   jak **M19**), ostrze odsuwa się o **Q** od ścianki i narzędzie wyjeżdża
-  szybko, nie rysując powierzchni.
+  szybko, nie rysując powierzchni. Na poziomie z G98 albo G99 wraca o Q na oś
+  otworu i wrzeciono rusza. Symulator odsuwa ostrze w stronę X−; to założenie.
 
 
   **G87.** Wytaczanie od spodu: narzędzie wchodzi zorientowane i odsunięte, na
@@ -63,14 +64,21 @@ pitfalls:
     ostrze w ściankę zamiast je odsunąć. Sprawdź go na pierwszym otworze przy
     zmniejszonym posuwie szybkim.
   - >-
-    Q w G76 to odsunięcie, a Q w G83 to głębokość kroku. Te same litery, inne
-    znaczenie.
+    Q w G76 to odsunięcie, a Q w G73 i G83 to głębokość kroku. Na Fanucu to
+    jedna wartość modalna: G76 bez Q po G83 z Q5. odsunąłby ostrze o 5 mm. Podaj
+    Q w bloku, który zaczyna cykl.
 sources:
   - id: fanuc
     where: G76, G87, G88, G89 — cykle wytaczania na frezarce
     loc: >-
       rozdz. 3.1, tab. 3.1, s. 73; rozdz. 4, s. 89 (wspólny schemat cykli); M05
       przed orientacją wrzeciona — parametr 5101#7 M5B, rozdz. 7.2.22, s. 236
+  - id: emco-fanuc-21mb
+    where: G76 — odsunięcie o Q, wyjazd i powrót o Q na oś otworu
+    loc: G76 Fine Drilling Cycle, s. D23
+  - id: fanuc-0i-d-frezarka
+    where: G76 — Q modalne, wspólne z krokiem G73 i G83; kierunek z parametru 5148
+    loc: rozdz. 5.1.3, s. 43–44
 example:
   src: |-
     G21 G90 G94 G17

@@ -52,7 +52,7 @@ function changes(program: Program, line: ParsedLine, dia: boolean) {
   return (
     <>
       {from && to && (
-        <p className="learn-move">{moves.length === 1 ? "Ruch" : `${moves.length} ruchy`}: <b>{pos(from)}</b> → <b>{pos(to)}</b>{moves.some((m) => m.kind === "rapid") && moves.every((m) => m.kind === "rapid") ? " (szybki przejazd)" : ""}</p>
+        <p className="learn-move">{moves.length === 1 ? "Ruch" : `${moves.length} ruchy`}: <b>{pos(from)}</b> → <b>{pos(to)}</b>{moves.some((m) => m.kind === "rapid") && moves.every((m) => m.kind === "rapid") ? " (szybki przejazd)" : ""}{moves.some((m) => m.kind === "rapid" && m.ref) ? ". Położenie punktu referencyjnego umowne, prawdziwe zależy od maszyny." : ""}</p>
       )}
       {rows.length > 0 ? (
         <table className="learn-tbl">

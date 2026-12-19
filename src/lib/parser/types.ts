@@ -5,10 +5,11 @@ export type Vec3 = { x: number; y: number; z: number };
 export type Plane = 17 | 18 | 19;
 
 export interface CannedCycle {
-  code: number;        // 73, 81, 82, 83, 84, 85, 86, 89
+  code: number;        // 73, 76, 81, 82, 83, 84, 85, 86, 89
   z: number;           // dno otworu
   r: number;           // płaszczyzna R
-  q: number | null;    // głębokość zagłębienia (G73/G83)
+  q: number | null;    // krok (G73/G83) albo odsunięcie ostrza (G76) — jedna wartość modalna
+  qZ?: number | null;  // cykl, w którym podano to Q
   p: number | null;    // postój [ms]
   f: number | null;    // posuw
   retract: 98 | 99;    // powrót do punktu początkowego / do R
@@ -27,6 +28,8 @@ export interface MachineState {
   css?: number | null;
   /** Ostatnie S podane przy G96 — wraca, gdy po G97 blok G96 nie ma S (FANUC). */
   cssLast?: number | null;
+  /** Punkt pośredni z ostatniego G28/G30 (układ maszyny) — wraca przez niego G29. */
+  mid?: Vec3;
   /** Obroty `spindle` przeliczone z G96 w bloku G97 bez S. */
   zG96?: boolean;
   maxRpm?: number | null;
@@ -94,6 +97,8 @@ export interface RotaryA { from: number; to: number }
 export interface MultiAxis {
   /** Stan sterowania po bloku, który dał ten odcinek (podprogram wywołany dwa razy ma dwa stany). */
   st?: MachineState;
+  /** Wrzeciono stoi w czasie ruchu (G76, G86): „stop” — dalej też, „start” — rusza po jego zakończeniu. */
+  wrz?: "stop" | "start";
   /** Kąty A/B/C [°] na początku i końcu odcinka — gdy program używa osi obrotowych. */
   r?: { from: Rot3; to: Rot3 };
   /** Wierzchołek narzędzia idzie prosto w układzie detalu (TCP / płaszczyzna pochylona); bez — prosto idą osie maszyny. */
@@ -101,7 +106,8 @@ export interface MultiAxis {
 }
 
 export type Segment =
-  | ({ kind: "rapid"; from: Vec3; to: Vec3; line: number; a?: RotaryA } & MultiAxis)
+  /** `ref`: dojazd G28/G30 do umownego punktu referencyjnego. */
+  | ({ kind: "rapid"; from: Vec3; to: Vec3; line: number; a?: RotaryA; ref?: true } & MultiAxis)
   | ({ kind: "linear"; from: Vec3; to: Vec3; line: number; a?: RotaryA } & MultiAxis)
   | ({
       kind: "arc";

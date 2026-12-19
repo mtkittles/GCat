@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 371 |
+| Źródła w rejestrze | 373 |
 
 ## Drzewko
 
@@ -421,13 +421,13 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 813 | 4 | 1 | 0 | 10 | średni | szkic |
 | [Frez tarczowy i frez teowy](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 755 | 2 | 0 | 0 | 3 | średni | szkic |
 | [Frez fazowy](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 715 | 2 | 1 | 0 | 3 | podstawy | szkic |
-| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 971 | 3 | 1 | 0 | 2 | podstawy | szkic |
+| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 1003 | 3 | 1 | 0 | 2 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 728 | 2 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 565 | 2 | 1 | 0 | 5 | podstawy | szkic |
-| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 715 | 3 | 1 | 0 | 5 | średni | szkic |
+| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 731 | 3 | 1 | 0 | 5 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 841 | 2 | 1 | 0 | 7 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 642 | 3 | 1 | 0 | 4 | średni | szkic |
-| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 690 | 3 | 0 | 0 | 4 | zaawansowany | szkic |
+| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 784 | 3 | 0 | 0 | 6 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 976 | 2 | 1 | 0 | 9 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 827 | 2 | 1 | 0 | 7 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 745 | 2 | 1 | 0 | 5 | średni | szkic |
@@ -454,7 +454,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Czas maszynowy](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 742 | 4 | 1 | 1 | 7 | podstawy | szkic |
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 667 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 701 | 3 | 0 | 1 | 8 | średni | szkic |
-| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 762 | 2 | 1 | 1 | 7 | średni | szkic |
+| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 856 | 2 | 1 | 1 | 8 | średni | szkic |
 | [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 875 | 2 | 1 | 1 | 11 | średni | szkic |
 
 **Proces skrawania**

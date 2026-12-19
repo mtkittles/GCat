@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
 import { Plytka, Wiertlo } from "@/components/fig-narzedzia";
+import { dnaWejsc, ruchyCyklu } from "@/lib/cykl-g83";
 import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
 
 /*
@@ -319,31 +320,17 @@ export function ChipWindow() {
 }
 
 /* ================= dobór wiercenia: cykl G83 z wycofaniem, stoper ================= */
-const VF83 = 478, R_PL = 2, D_LUZ = 1;              // posuw z przykładu, płaszczyzna R, luz d (parametr 5115) — przyjęte
+const VF83 = 478, START83 = 10, R_PL = 2, DNO83 = -34, D_LUZ = 1;   // posuw z przykładu, Z startu, płaszczyzna R, dno, luz d (parametr 5115) — przyjęte
 export function PeckDrilling() {
   const id = useId();
   const [cyc, setCyc] = useState<"g83" | "g81">("g83");
   const [Q, setQ] = useState(10);
   const [ref, t, play, setPlay] = useClock(true);
-  const depth = 34;
-  const k = 4, yTop = 76, xH = 150;                   // 4 px na mm
+  const k = 3.6, yTop = 86, xH = 150;                 // px na mm
   const Y = (z: number) => yTop - z * k;             // z: 0 = górna powierzchnia, w dół ujemne
-  const segs: Seg[] = [];
-  const P = (z: number): Pt => [xH, Y(z)];
-  if (cyc === "g81") {
-    segs.push({ k: "cut", a: P(R_PL), b: P(-depth), s: ((depth + R_PL) / VF83) * 60 });
-    segs.push({ k: "rap", a: P(-depth), b: P(R_PL), s: ((depth + R_PL) / V_RAP) * 60 });
-  } else {
-    let z = 0;
-    while (z > -depth) {
-      const next = Math.max(-depth, z - Q);
-      const start = z === 0 ? R_PL : z + D_LUZ;
-      if (z !== 0) segs.push({ k: "rap", a: P(R_PL), b: P(start), s: ((R_PL - start) / V_RAP) * 60 });
-      segs.push({ k: "cut", a: P(start), b: P(next), s: ((start - next) / VF83) * 60 });
-      segs.push({ k: "rap", a: P(next), b: P(R_PL), s: ((R_PL - next) / V_RAP) * 60 });
-      z = next;
-    }
-  }
+  const ruchy = ruchyCyklu({ kod: cyc === "g81" ? 81 : 83, start: START83, R: R_PL, Z: DNO83, Q, d: D_LUZ });
+  const dna = dnaWejsc(ruchy);
+  const segs: Seg[] = ruchy.map((m) => ({ k: m.k, a: [xH, Y(m.z0)], b: [xH, Y(m.z1)], s: (Math.abs(m.z1 - m.z0) / (m.k === "cut" ? VF83 : V_RAP)) * 60 }));
   const cut = sum(segs, "cut"), rap = sum(segs, "rap"), tot = cut + rap;
   const speed = tot / 8;
   const tr = (t * speed) % (tot * 1.15);
@@ -351,32 +338,37 @@ export function PeckDrilling() {
   const tipY = wq.p[1];
   const deepest = Math.max(...segs.slice(0, wq.i + 1).map((g, i) => (i === wq.i && g.k === "cut" ? tipY : g.k === "cut" ? g.b[1] : yTop)));
   const holeY = Math.max(yTop, deepest);
-  const pecks = segs.filter((g) => g.k === "cut").length;
+  const wejscie = segs.slice(0, wq.i + 1).filter((g) => g.k === "cut").length;
+  const z2 = (z: number) => String(z).replace("-", "−");
   const d = 12 * k;                                    // ⌀12 mm
   return (
     <Fig id="t83" title="Cykl G83: wiercenie z wycofaniem" h={256}
       legend={[["cut", "posuw roboczy"], ["rap", "ruch szybki"], "stock"]}
-      caption={<>Wiertło ⌀12 mm, płytka 30 mm, posuw 478 mm/min z przykładu; ruch szybki 10 m/min i luz d = 1 mm przyjęte do rachunku, animacja przyspieszona.</>}
+      caption={<>Wiertło ⌀12 mm, płytka 30 mm, posuw 478 mm/min z przykładu; ruch szybki 10 m/min i luz d = 1 mm przyjęte do rachunku. Czas liczony od Z10 do powrotu na R2, animacja przyspieszona.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Cykl" v={cyc} set={(x) => setCyc(x as "g83" | "g81")} items={[["g83", "G83 z wycofaniem"], ["g81", "G81 bez wycofania"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-q`} sym="Q" min={3} max={34} step={1} v={Q} set={setQ} txt={`${Q} mm`} />
+          <Suwak id={`${id}-q`} sym="Q" min={3} max={36} step={1} v={Q} set={setQ} txt={`${Q} mm`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
-          <span>wejścia <b>{pecks}</b></span><span>skrawanie <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
+          <span>wejścia <b>{dna.length}</b></span><span>ruch z posuwem F <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
         </div>
+        <p className="t83-dna">Dna wejść: {dna.map((z, i) => <span key={i}>{i > 0 && ", "}{i === wejscie - 1 ? <b>Z{z2(z)}</b> : `Z${z2(z)}`}</span>)}{cyc === "g83" && `. Krok Q liczy się od R${R_PL}`}{dna.length > 1 && dna[dna.length - 2] - dna[dna.length - 1] < Q ? `, ostatnie wejście ma ${dna[dna.length - 2] - dna[dna.length - 1]} mm` : ""}.</p>
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <T x={20} y={44} cls="t-sm t-b">przekrój płytki, Z{-depth}. R{R_PL}. Q{cyc === "g83" ? Q : "—"}</T>
-          <rect x={40} y={yTop} width={xH - d / 2 - 40} height={30 * k} className="p-con" fill={c.hatch} />
+          <T x={20} y={44} cls="t-sm t-b">Z−34. R2.{cyc === "g83" ? ` Q${Q}.` : ""}</T>
+          <rect x={40} y={yTop} width={r1(xH - d / 2 - 40)} height={30 * k} className="p-con" fill={c.hatch} />
           <rect x={xH + d / 2} y={yTop} width={260 - xH - d / 2} height={30 * k} className="p-con" fill={c.hatch} />
           {holeY < Y(-30) && <rect x={xH - d / 2} y={r1(holeY)} width={d} height={r1(Y(-30) - holeY)} className="p-con" fill={c.hatch} />}
           <line x1={30} y1={Y(R_PL)} x2={270} y2={Y(R_PL)} className="p-cons" />
-          <T x={272} y={Y(R_PL) + 4} cls="t-sm t-mono">R</T>
-          <line x1={30} y1={Y(-depth)} x2={270} y2={Y(-depth)} className="p-cons" />
-          <T x={272} y={Y(-depth) + 4} cls="t-sm t-mono">Z{-depth}</T>
+          <T x={272} y={Y(R_PL)} cls="t-sm t-mono">R2</T>
+          <T x={272} y={Y(0) + 11} cls="t-sm t-mono">Z0</T>
+          <T x={272} y={Y(-30) + 1} cls="t-sm t-mono">Z−30</T>
+          <line x1={30} y1={Y(DNO83)} x2={270} y2={Y(DNO83)} className="p-cons" />
+          <T x={272} y={Y(DNO83) + 8} cls="t-sm t-mono">Z−34</T>
+          {cyc === "g83" && dna.slice(0, -1).map((z) => <line key={z} x1={xH + d / 2 + 3} y1={r1(Y(z))} x2={xH + d / 2 + 13} y2={r1(Y(z))} className="p-acc" />)}
           <g transform={`rotate(90 ${xH} ${r1(tipY)})`}>
             <Wiertlo id="t83w" x0={xH - 150} xTip={xH} y={r1(tipY)} d={d} lc={130} phi={140} />
           </g>

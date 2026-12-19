@@ -127,7 +127,7 @@ Przy wierceniu posuw podaje się na obrót, a posuw minutowy liczy się z obrot�
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Płytki otwór wierci się cyklem G81, a otwór z płaskim dnem pogłębienia cyklem G82 z postojem w dnie. Głęboki otwór wierci się cyklem G83: po każdym kroku Q wiertło wraca do płaszczyzny R i wyprowadza wiór. Cykl G73 cofa wiertło tylko o niewielki odstęp, więc łamie wiór i działa szybciej.
+W G81 narzędzie dochodzi posuwem do zadanej głębokości i wraca. W G82 przed powrotem zatrzymuje się posuw osiowy, a narzędzie dalej się obraca. Kształt dna zależy od ostrza: wiertło ze stożkowym wierzchołkiem zostawia stożek także w G82. Głęboki otwór wierci się cyklem G83: po każdym kroku Q wiertło wraca do płaszczyzny R i wyprowadza wiór. Cykl G73 cofa wiertło tylko o niewielki odstęp, więc łamie wiór i działa szybciej.
 
 <Diagram id="g73" />
 
@@ -171,7 +171,7 @@ Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grub
 4. `G80` kończy cykl, `G00 Z50.` wycofuje nawiertak, `M05` zatrzymuje wrzeciono.
 5. `T2 M06` wymienia narzędzie na wiertło. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2.
 6. `S2997 M03` i `M08` włączają obroty z tabeli i chłodziwo.
-7. `G99 G83 Z-23. R2. Q4. F450` wierci otwór krokami po 4 mm i po każdym kroku wycofuje wiertło do R.
+7. `G99 G83 Z-23. R2. Q4. F450` wierci otwór i po każdym wejściu wycofuje wiertło do R. Krok liczy się od R2, więc wejścia kończą się na Z−2, −6, −10, −14, −18, −22 i −23. Ostatnie ma tylko 1 mm.
 8. `G80` kończy cykl. `G00 Z50.` wycofuje wiertło, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
 
 Kolejne lekcje: F5.1 (G81 i G82), F5.2 (G83 i G73), F5.4 (G98, G99 i G80), T6.2 (wiercenie na tokarce).

@@ -10,8 +10,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | Paczka | Zakres | Karty | Próby | Stan |
 |---|---|---|---|---|
 | **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | scalone, PR #281 |
-| **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: scalone, #283; źródła i testy: PR `feat/g97-bez-s-zrodlo` |
-| **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | do zrobienia |
+| **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: #283, #284 |
+| **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | PR `feat/raport-b2-cykle` |
 | **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | do zrobienia |
 | **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
 | **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
@@ -46,7 +46,7 @@ Kontrola całości: `tsc`, `lint`, `vitest`, `build`, audyty (nauka, programy, t
 
 - **Kierunek dosuwu G76.** Start przesuwał się od uchwytu, więc cięła krawędź tylna. Teraz przesuwa się w kierunku skrawania (Haas: pracuje krawędź prowadząca). To samo poprawiono w programie G32 i na rysunku dosuwu.
 - **Program `walek-rowki-gwint`.** Po trzecim rowku ruch szybki wchodził 4 mm w promień R4. Podprogram odjeżdża teraz przed czwartym `W-8.`.
-- **G28 w symulatorze.** Po G28 tor rysuje się z poprzedniego miejsca, a nie z punktu referencyjnego. Zadanie do paczki B2.
+- **G28 w symulatorze.** Po G28 tor rysuje się z poprzedniego miejsca, a nie z punktu referencyjnego. Zrobione w B2.
 
 ### Do sprawdzenia przez Łukasza
 
@@ -69,6 +69,23 @@ Znalezione poza raportem: podprogram wywołany drugim narzędziem zachowywał na
 Reguły obrotów według instrukcji FANUC: S z G96 wraca po G97, w bloku G00 liczy się punkt końcowy, G50 S ogranicza obroty przy G96. `G97` bez S zostawia obroty przeliczone z G96 na bieżącej średnicy, z limitem G50 (FANUC B-64304EN/03, 9.3, s. 101, źródło od Łukasza; SINUMERIK 840D sl, 2.6.3; SINUMERIK 808D, 1.5.1, s. 72). Odczyt dopisuje „z G96”. Obowiązują ostatnie obroty zadane przed ruchem w bloku G97 (FANUC B-54024E/01, 8.2.4, uwaga 10, s. 161, źródło od Łukasza; B-62564E/02, 10.2, s. 152–155). To wartość zadana, nie chwilowa prędkość wrzeciona. Kolejność poleceń w jednym bloku może zależeć od modelu sterowania i producenta obrabiarki, dlatego w przykładach dydaktycznych zalecamy jawne S przy G97. Czas bez G50 przyjmuje 4000 obr/min.
 
 Zostaje: tabele i teksty kart 04.15–04.18 (E8), obliczenia 06.01–06.08 (C1, C2), próba na prawdziwym telefonie.
+
+## Paczka B2: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T04 liczba wejść | diagram w 06.07 dzielił 34 mm: Q5 dawał 7 wejść, Q34 jedno; parser liczył dobrze | krok od R, 36 mm: Q5, Q10, Q34, Q36 to 8, 4, 2 i 1 wejście; Q9 i Q12 bez pustego wejścia na końcu | `tests/cykle-wiercenia.test.ts`, tor rysunku porównany z parserem |
+| 06.07 rachunek | 165 mm ruchów szybkich, G81 bez dojazdu i powrotu | oba cykle od Z10 do R2: G81 4,8 s, G83 5,9 s (161 mm), lista den wejść pod rysunkiem | ten sam test |
+| 04.11 G84 | z G98 posuw aż do poziomu początkowego (tak samo G85 i G89) | posuw do R, dalej ruch szybki | ten sam test |
+| 04.08 G82 | opis sugerował płaskie dno, symulator nie stał na dnie | kształt dna zależy od ostrza, postój P widać w odtwarzaczu (też G89) | ten sam test |
+| 04.14 G76 | „M19” jak osobny blok, brak poziomu Z20 | schemat z poziomami i sześcioma etapami, kod tylko do odczytu | zrzuty 390 i 1366 px |
+| G28 | osie nie ruszały się z miejsca | umowny punkt referencyjny poza detalem z dopiskiem, następny ruch zaczyna się stamtąd, G29 wraca przez punkt pośredni | ten sam test, `ruch-szybki-tokarka` bez wyjątku dla G28 |
+
+Decyzje Łukasza (19.12.2026): punkt umowny z dopiskiem, zakres „cykle i ich opisy”. Punkt umowny: frezarka X200 Y150 Z100, tokarka ⌀200 Z200. Nie wpływa na kadr. Źródła: FANUC B-64304EN-2/01, rozdz. 5.1; B-64304EN/03, rozdz. 6.1.
+
+Zostaje: S2387 F477 i reszta 06.07 (C), S2996, przekrój otworu przelotowego z Z−27,5, model Ø8,5, warunek naddatku przy wytaczaniu (E7).
+
+Uzupełnienie po uwadze Łukasza (19.12.2026): G76 ma własny tor. Orientacja na dnie, odsunięcie o Q, wyjazd obok osi, powrót na oś na poziomie G98 albo G99 i start wrzeciona (EMCO WinNC Fanuc 21MB, s. D23; FANUC B-64304EN-2/01, 5.1.3). Kierunek odsunięcia X− to założenie symulatora (`KIERUNEK_Q`, opcja `kierunekQ` parsera), na maszynie ustawia go parametr 5148. Dane cyklu są modalne: Q wspólne dla G73, G83 i G76, zmiana Z, R, Q i P w kolejnym bloku działa, poziom początkowy zostaje przy zmianie cyklu, G00–G03 odwołuje cykl, w G91 Z liczy się od R. Walidator ostrzega, gdy G76 nie ma Q albo przejmuje Q z wiercenia. Uruchomienia głowicy wytaczarskiej w symulatorze nadal nie ma.
 
 ## Materiały audytu w repo
 
