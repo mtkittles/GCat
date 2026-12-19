@@ -42,6 +42,16 @@ sources:
       szybkim; G85 — wyjazd na posuwie; G86 — zatrzymanie wrzeciona w dnie i
       wyjazd ruchem szybkim
     loc: rozdz. 3.1, tab. 3.1, s. 73
+  - id: emco-fanuc-21mb
+    where: >-
+      G76 — zatrzymanie w orientacji, odsunięcie o Q, wyjazd na poziom G98 albo
+      G99 i powrót o Q na oś otworu
+    loc: G76 Fine Drilling Cycle, s. D23
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      G76 — kierunek odsunięcia z parametru 5148; Q modalne, wspólne z krokiem
+      G73 i G83
+    loc: rozdz. 5.1.3, s. 43–44
 powiazane:
   kody:
     - g76-g89
@@ -118,16 +128,17 @@ Obroty liczy się dla średnicy wytaczanej. W wytaczaniu stopniowym i jednoostrz
 
 * **Wyjazd ruchem szybkim z obracającym się ostrzem przy ściance:** rysa na gotowej powierzchni. Przy wytaczaniu dokładnym stosuje się G76 z odsunięciem ostrza.
 * **Zły kierunek odsunięcia Q w G76:** kierunek ustawia parametr maszyny; źle ustawiony wbija ostrze w ściankę (karta G76).
+* **Brak Q w bloku G76:** Q jest modalne i wspólne z G73 i G83. Po wierceniu z `Q5.` cykl G76 bez własnego Q odsunąłby ostrze o 5 mm. Podawaj Q w każdym bloku, który zaczyna cykl.
 * **Pominięte odpychanie ostrza:** siła promieniowa odsuwa ostrze od ścianki, więc rzeczywista głębokość skrawania jest mniejsza od nastawionej.
 * **Maksymalna głębokość razem z maksymalnym posuwem:** drgania i przeciążenie maszyny przy wytaczaniu zgrubnym.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Po osiągnięciu Z cykl G76 zatrzymuje wrzeciono w określonym położeniu kątowym, odsuwa ostrze od ścianki o Q i wyjeżdża ruchem szybkim. G86 zatrzymuje wrzeciono bez odsunięcia i też wyjeżdża ruchem szybkim, więc ostrze może zostawić rysę. G85 wraca posuwem do R. Na tokarce G76 znaczy co innego: to cykl gwintowania.
+Po osiągnięciu Z cykl G76 zatrzymuje wrzeciono w określonym położeniu kątowym, odsuwa ostrze od ścianki o Q i wyjeżdża ruchem szybkim obok osi. Na poziomie z G98 albo G99 narzędzie wraca o Q na oś otworu i wrzeciono rusza. G86 zatrzymuje wrzeciono bez odsunięcia i też wyjeżdża ruchem szybkim, więc ostrze może zostawić rysę. G85 wraca posuwem do R. Na tokarce G76 znaczy co innego: to cykl gwintowania.
 
 <Diagram id="g76-g89" />
 
-Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cyklem G76 z wartościami z tabeli w „Parametrach startowych”. Symulator nie ma głowicy wytaczarskiej frezarki, dlatego program jest do odczytu.
+Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cyklem G76 z wartościami z tabeli w „Parametrach startowych”. Symulator nie ma głowicy wytaczarskiej frezarki, dlatego program jest do odczytu. Sam tor G76 rysuje z odsunięciem Q w stronę X−. To założenie, bo na maszynie kierunek ustawia parametr.
 
 <Code caption="Wytaczanie dokładne ⌀30 mm cyklem G76 z odsunięciem ostrza o 0,2 mm.">
   ```

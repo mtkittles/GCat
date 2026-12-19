@@ -90,7 +90,14 @@ export const sources: Record<string, Source> = {
     title: "Operator's Manual (For Machining Center System)", edition: "01", number: "B-64304EN-2/01",
     url: "https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf", accessed: "12/2026",
     note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój), G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70.",
+  },
+  "emco-fanuc-21mb": {
+    id: "emco-fanuc-21mb", short: "EMCO WinNC GE Series Fanuc 21MB", author: "EMCO Maier",
+    title: "EMCO WinNC GE Series Fanuc 21MB — Software description", edition: "C2003-7", number: "EN 1901",
+    url: "https://studylib.net/doc/26054340/fanuc21mb-en-c", accessed: "12/2026",
+    note: "Opis oprogramowania EMCO odwzorowującego sterowanie Fanuc 21MB; kopia w serwisie zewnętrznym.",
+    internal: "Potwierdzone WebFetch (19.12.2026), s. D23, G76 Fine Drilling Cycle: zorientowane zatrzymanie, odsunięcie o Q, wyjazd ruchem szybkim na płaszczyznę wycofania (G99) albo startu (G98), powrót o Q do położenia wyjściowego. Ponownego startu wrzeciona i modalności Q ten opis nie podaje — Q: fanuc-0i-d-frezarka, s. 44.",
   },
   "fanuc-6t-b": {
     id: "fanuc-6t-b", short: "FANUC System 6T Model B, B-54024E/01", author: "FANUC",

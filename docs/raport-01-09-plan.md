@@ -83,7 +83,9 @@ Zostaje: tabele i teksty kart 04.15–04.18 (E8), obliczenia 06.01–06.08 (C1, 
 
 Decyzje Łukasza (19.12.2026): punkt umowny z dopiskiem, zakres „cykle i ich opisy”. Punkt umowny: frezarka X200 Y150 Z100, tokarka ⌀200 Z200. Nie wpływa na kadr. Źródła: FANUC B-64304EN-2/01, rozdz. 5.1; B-64304EN/03, rozdz. 6.1.
 
-Zostaje: S2387 F477 i reszta 06.07 (C), S2996, przekrój otworu przelotowego z Z−27,5, model Ø8,5, warunek naddatku przy wytaczaniu (E7). W symulatorze G76 nadal rysuje się jak G86, bez odsunięcia Q.
+Zostaje: S2387 F477 i reszta 06.07 (C), S2996, przekrój otworu przelotowego z Z−27,5, model Ø8,5, warunek naddatku przy wytaczaniu (E7).
+
+Uzupełnienie po uwadze Łukasza (19.12.2026): G76 ma własny tor. Orientacja na dnie, odsunięcie o Q, wyjazd obok osi, powrót na oś na poziomie G98 albo G99 i start wrzeciona (EMCO WinNC Fanuc 21MB, s. D23; FANUC B-64304EN-2/01, 5.1.3). Kierunek odsunięcia X− to założenie symulatora (`KIERUNEK_Q`, opcja `kierunekQ` parsera), na maszynie ustawia go parametr 5148. Dane cyklu są modalne: Q wspólne dla G73, G83 i G76, zmiana Z, R, Q i P w kolejnym bloku działa, poziom początkowy zostaje przy zmianie cyklu, G00–G03 odwołuje cykl, w G91 Z liczy się od R. Walidator ostrzega, gdy G76 nie ma Q albo przejmuje Q z wiercenia. Uruchomienia głowicy wytaczarskiej w symulatorze nadal nie ma.
 
 ## Materiały audytu w repo
 
