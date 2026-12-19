@@ -48,8 +48,8 @@ export function opisObrotow(o: Obroty, units: "mm" | "inch" = "mm"): OpisObrotow
   const vc = o.tryb === 96 ? (o.zadane === null ? "brak S" : `${o.zadane} ${units === "inch" ? "ft/min" : "m/min"}`) : null;
   const tryb = o.tryb === 96 ? "G96" as const : "G97" as const;
   if (o.stoi) return { tryb, vc, n: "0", jedn: "obr/min", uwaga: "M05" };
-  if (o.n === null) return { tryb, vc, n: "—", jedn: "", uwaga: o.zadane === null ? "brak S" : "oś, brak limitu G50" };
-  return { tryb, vc, n: `${o.tryb === 96 ? "≈ " : ""}${Math.round(o.n)}`, jedn: "obr/min", uwaga: o.limit ? "limit G50" : null };
+  if (o.n === null) return { tryb, vc, n: "—", jedn: "", uwaga: o.zadane === null && !o.zG96 ? "brak S" : "oś, brak limitu G50" };
+  return { tryb, vc, n: `${o.tryb === 96 ? "≈ " : ""}${Math.round(o.n)}`, jedn: "obr/min", uwaga: o.limit ? "limit G50" : o.zG96 ? "z G96" : null };
 }
 
 /** Obroty w jednym wierszu odczytu, np. „G96 vc 180 m/min” i „n ≈ 2204 obr/min”. */

@@ -16,6 +16,14 @@ export const stateOf = (program: Program, sg: Segment | undefined): MachineState
 /** Prędkość skrawania G96 w m/min (w trybie calowym S oznacza ft/min). */
 const vcMetr = (st: MachineState) => (st.css ?? 0) * (st.units === "inch" ? 0.3048 : 1);
 
+/** Obroty z G96 na promieniu x [obr/min], przycięte do G50; null — oś bez limitu. */
+export function obrotyG96(st: MachineState, x: number): number | null {
+  const vc = vcMetr(st), d = 2 * Math.abs(x), max = st.maxRpm ?? Infinity;
+  if (vc <= 0) return 0;
+  const n = Math.min(max, d > 1e-6 ? (1000 * vc) / (Math.PI * d) : Infinity);
+  return Number.isFinite(n) ? n : null;
+}
+
 export interface Obroty {
   tryb: 96 | 97;
   /** wartość zadana w programie: prędkość skrawania (G96) albo obroty (G97); null — brak S */
@@ -25,17 +33,16 @@ export interface Obroty {
   /** obroty stoją na limicie G50 */
   limit: boolean;
   stoi: boolean;
+  /** G97 bez S: obroty przeliczone z G96 w chwili przełączenia */
+  zG96: boolean;
 }
 
 /** Obroty dla promienia x w układzie programu [mm] — bez dynamiki wrzeciona. */
 export function obroty(st: MachineState, x: number): Obroty {
   const stoi = st.spindleOn === "off";
-  if (st.css == null) return { tryb: 97, zadane: st.spindle, n: stoi ? 0 : st.spindle, limit: false, stoi };
-  const d = 2 * Math.abs(x), max = st.maxRpm ?? null;
-  const wolne = d > 1e-6 ? (1000 * vcMetr(st)) / (Math.PI * d) : Infinity;
-  const limit = max !== null && wolne >= max;
-  const n = limit ? max : Number.isFinite(wolne) ? wolne : null;
-  return { tryb: 96, zadane: st.css, n: stoi ? 0 : n, limit: !stoi && limit, stoi };
+  if (st.css == null) return { tryb: 97, zadane: st.spindle, n: stoi ? 0 : st.spindle, limit: false, stoi, zG96: !!st.zG96 };
+  const n = obrotyG96(st, x);
+  return { tryb: 96, zadane: st.css, n: stoi ? 0 : n, limit: !stoi && n !== null && n > 0 && n === st.maxRpm, stoi, zG96: false };
 }
 
 /** Średnia z max(k·|x|, b) na odcinku x0–x1: średni czas jednego obrotu przy G96 z limitem (bez całkowania numerycznego). */
