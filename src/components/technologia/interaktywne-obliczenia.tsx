@@ -19,13 +19,13 @@ const fmtN = (x: number) => Math.round(x).toLocaleString("pl-PL");
 const P = (pts: Pt[], close = true) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + (close ? " Z" : "");
 
 /** Zegar animacji: sekundy od startu, gdy rysunek widoczny i włączony; ok. 30 klatek/s. */
-export function useClock(on: boolean): [React.RefObject<SVGGElement | null>, number, boolean, (v: boolean) => void] {
+export function useClock(on: boolean, samo = true): [React.RefObject<SVGGElement | null>, number, boolean, (v: boolean) => void] {
   const ref = useRef<SVGGElement>(null);
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [inView, setInView] = useState(false);
   const [play, setPlay] = useState<boolean | null>(null);
   const [t, setT] = useState(0);
-  const playing = (play ?? !reduce) && inView && on;
+  const playing = (play ?? (samo && !reduce)) && inView && on;
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -44,7 +44,7 @@ export function useClock(on: boolean): [React.RefObject<SVGGElement | null>, num
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [playing]);
-  return [ref, t, play ?? !reduce, setPlay];
+  return [ref, t, play ?? (samo && !reduce), setPlay];
 }
 
 export function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sym: ReactNode; min: number; max: number; step: number; v: number; set: (x: number) => void; txt: string }) {

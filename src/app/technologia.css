@@ -351,3 +351,16 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .ncy-st { margin: 0; min-height: 2.8em; font-size: var(--fs-text); line-height: 1.4; color: var(--ink); }
 .nat-op { display: grid; gap: .8rem; } @container (min-width: 34rem) { .nat-op { grid-template-columns: 1fr 1fr; } }
 .fig .nzo-s { fill: color-mix(in srgb, var(--red) 10%, transparent); }
+
+/* ───────────── kalkulatory ugięcia i rozszerzalności (E1d) ───────────── */
+.kal { display: grid; gap: 1rem; min-width: 0; }
+.kal-uklad { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; } .kal-uklad > * { min-width: 0; }
+.kal-uklad > * { order: 3; } .kal-uklad > .kal-in { order: 0; } .kal-uklad > .kal-out { order: 1; } .kal-uklad > .kal-fig { order: 2; }      /* telefon: dane, wynik, rysunek */
+.kal .calc-out-v { white-space: nowrap; } @media (max-width: 479px) { .kal .calc-out.big .calc-out-v { font-size: var(--fs-h3); } }
+.kal-fig .fig { max-width: none; } .kal .calc-src { grid-column: 1 / -1; }
+.fig .kal-cz { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1.5; }
+.kal-lista { display: grid; gap: .45rem; margin: 0; padding-left: 1.1rem; list-style: disc; font-size: var(--fs-aux); line-height: 1.55; color: var(--ink-2); }
+.kal-gr { display: grid; gap: .4rem; font-size: var(--fs-text); line-height: 1.5; color: var(--ink); } .kal-gr p, .kal .note { margin: 0; }
+.kal-por { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; font-size: var(--fs-aux); }
+.kal-por li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 5.6rem; gap: .6rem; align-items: center; } .kal-por i { height: .8rem; border-radius: 3px; background: var(--accent); } .kal-por b { text-align: right; font: 600 var(--fs-small)/1.3 var(--font-mono); color: var(--ink); }
+@media (min-width: 1000px) { .kal-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "in fig" "out fig"; grid-template-rows: auto 1fr; } .kal-in { grid-area: in; } .kal-out { grid-area: out; } .kal-fig { grid-area: fig; position: sticky; top: 76px; } }

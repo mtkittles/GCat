@@ -33,7 +33,7 @@ const tagiPubl = tagi.filter((t) => artsByTag(t.slug).length > 0);
 const CZESCI: [string, Wezel[]][] = [
   ["Strona główna i strony wspólne", [
     w("Pulpit, strona główna", "/", [w("Wybór działu: trzy karty"), w("Jeden detal, od rysunku do pomiaru"), w("Zobacz, zanim przeczytasz: pole tolerancji, rzutowanie"), w("Policz i sprawdź od razu: kod, obroty, odchyłka pozycji"), w("Program, zanim trafi na maszynę"), w("Nowe artykuły"), w("Od czego zacząć i reszta serwisu")]),
-    w("Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie", "/kalkulator"), w(`Słownik CNC (${glossary.length} haseł, każde z własną kotwicą)`, "/slownik"), w(`Fiszki (${FLASHCARDS.length} kart: Słownik, Wzory, Kody G i M)`, "/fiszki"), w("Wyszukiwarka", "/szukaj"),
+    w("Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie", "/kalkulator", [w("Kalkulator ugięcia", "/kalkulator/ugiecie"), w("Kalkulator rozszerzalności cieplnej", "/kalkulator/rozszerzalnosc")]), w(`Słownik CNC (${glossary.length} haseł, każde z własną kotwicą)`, "/slownik"), w(`Fiszki (${FLASHCARDS.length} kart: Słownik, Wzory, Kody G i M)`, "/fiszki"), w("Wyszukiwarka", "/szukaj"),
     w("GCat Labs", "/labs", [...wpisy.map((x) => w(x.title, wpisHref(x))), w("Doświadczenie R10", "/labs/r10")]),
     w("Twój postęp", "/konto"), w("Regulamin", "/regulamin"), w("Polityka prywatności", "/polityka-prywatnosci"),
   ]],

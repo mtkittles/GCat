@@ -9,10 +9,8 @@ const statyczne = (s: string) => [...s.matchAll(/^\s*import\s+(?!type\b)[^;]*?fr
 
 describe("SEO-08 cz. 3", () => {
   test("kalkulator ładuje KaTeX dopiero w przeglądarce", () => {
-    const s = src("src/app/kalkulator/Calc.tsx");
-    expect(statyczne(s)).not.toContain("@/components/Wzor");
-    expect(statyczne(s)).not.toContain("katex");
-    expect(s).toContain('import("@/components/Wzor")');
+    for (const f of ["Calc", "pola", "ugiecie/Ugiecie", "rozszerzalnosc/Rozszerzalnosc"]) for (const m of ["@/components/Wzor", "katex"]) expect(statyczne(src(`src/app/kalkulator/${f}.tsx`)), f).not.toContain(m);
+    expect(src("src/app/kalkulator/pola.tsx")).toContain('import("@/components/Wzor")');
   });
   test("fiszki dostają talię z serwera", () => {
     const s = src("src/app/fiszki/Flashcards.tsx");

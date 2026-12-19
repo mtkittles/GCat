@@ -107,3 +107,12 @@ export function temperaturaZeba(t: number, n: number, kat: number): number {
 }
 /** Toczenie: skrawanie od 0 do `koniec`, potem stygnięcie. */
 export const temperaturaToczenia = (t: number, koniec: number) => skok(t) - skok(t - koniec);
+
+/* ───────────── granice tolerancji ───────────── */
+export type Polozenie = "wewnątrz" | "powyżej" | "poniżej" | "nierozstrzygnięte";
+/** Położenie wyniku względem granic. Przy niepewności U (mm) cały przedział wynik ± U musi leżeć po jednej stronie granicy. */
+export function polozenie(d: number, dolna: number, gorna: number, U = 0): Polozenie {
+  if (d - U > gorna) return "powyżej";
+  if (d + U < dolna) return "poniżej";
+  return d - U >= dolna && d + U <= gorna ? "wewnątrz" : "nierozstrzygnięte";
+}
