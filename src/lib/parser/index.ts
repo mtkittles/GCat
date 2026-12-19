@@ -412,8 +412,9 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
           break;
         }
         case 97:
-          // Bez nowego S po G96 zostają obroty przeliczone z prędkości skrawania (FANUC B-64304EN/03, s. 101; SINUMERIK 840D sl, 2.6.3),
-          // a nie liczba S z G96 ani stare S z G97. Średnica: położenie noża, w którym stoi blok G97.
+          // Bez nowego S zostają ostatnie obroty zadane przy G96, z bloku przed G97 (FANUC B-54024E/01, 8.2.4, uwaga 10; B-62564E/02, 10.2;
+          // B-64304EN/03, 9.3; SINUMERIK 840D sl, 2.6.3), a nie liczba S z G96 ani stare S z G97. Stąd położenie sprzed ruchu w tym bloku.
+          // To wartość zadana, nie chwilowa prędkość wrzeciona. Kolejność w bloku z ruchem może zależeć od sterowania i producenta maszyny.
           if (s.css != null && get("S") === undefined) {
             const n = obrotyG96(s, state.prog.x);
             s.spindle = n === null ? null : Math.round(n); s.zG96 = true;
