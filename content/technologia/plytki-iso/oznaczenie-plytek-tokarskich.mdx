@@ -21,8 +21,9 @@ sources:
       zakres normy; symbole obowiązkowe 5.1–5.7 (kształt, kąt przyłożenia, klasa
       tolerancji, mocowanie i łamacz, wielkość, grubość, naroże), symbole
       opcjonalne 6.2 (stan krawędzi) i 6.3 (kierunek posuwu); stany krawędzi E,
-      T, S, K, P
-    loc: spis treści DIN ISO 1832 (2017-02)
+      T, S, K, P; pozycje 10 i dalsze dla płytek z nakładkami, oznaczenie
+      producenta na końcu po kresce; tolerancje dla okręgu 12,7 mm
+    loc: spis treści DIN ISO 1832 (2017-02), podgląd ISO 1832:2017 rozdz. 4–5
   - id: iscar-poradnik-narzedzia
     where: >-
       siedem pierwszych symboli obowiązkowych; przykład CNMG 120404 — romb 80°,
@@ -51,6 +52,17 @@ sources:
       35°, W trygon 80°; naroże 00 — ostre; zapis calowy grubości w 1/16 cala i
       promienia w 1/64 cala
     loc: s. B2
+  - id: mmc-identyfikacja-plytek
+    where: >-
+      tabela symboli wielkości według kształtu i okręgu wpisanego: T
+      11/16/22/27/33, S i R 06/09/12/15/19, W 04/06/08
+  - id: walter-klucz-plytki
+    where: >-
+      długości krawędzi i symbole dla okręgu 12,7 mm: C 12 (12,9), D 15 (15,5),
+      S 12 (12,7), T 22 (22,1), W 08 (8,7); dla 15,875 mm: C 16, S 15, T 27, W
+      10
+  - id: sandvik-cnmg-wymiary
+    where: CNMG 12 04 08 — efektywna długość krawędzi LE 12,1 mm, IC 12,70 mm
   - id: iso3002-1
     where: >-
       powierzchnia natarcia, powierzchnia przyłożenia, krawędź skrawająca,
@@ -69,129 +81,123 @@ tagi:
   - iso
   - naroze
 ---
-Każda płytka wymienna ma oznaczenie według ISO 1832, np. CNMG 120408. Cztery litery opisują kształt płytki, a cyfry jej wymiary. Z oznaczenia odczytuje się, czy płytka pasuje do oprawki i jaki ma promień naroża. Ten sam promień wpisuje się do korekcji narzędzia.
+Na pudełku z płytkami znajdziesz na przykład CNMG 120408. C oznacza romb 80°, N kąt przyłożenia płytki 0°, M określa tolerancje, a G oznacza otwór walcowy i łamacz wióra po obu stronach. Kolejne trzy pola opisują wielkość, grubość i naroże. Wybierz znak, żeby zobaczyć jego znaczenie na płytce:
 
 <DekoderISO kod="CNMG 120408" />
 
+Masz płytkę i chcesz sprawdzić, czy wejdzie w oprawkę? Przejdź do artykułu [Oznaczenie oprawek](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608#czy-płytka-pasuje).
+
 ## Teoria \{#teoria}
+
+Rysunek łączy wymiary z miejscem w kodzie. Przełącz drugą literę i zobacz, jak zmieniają się boki płytki:
 
 <Diagram id="tech-plytka-wymiary" />
 
-Na rysunku d to średnica okręgu wpisanego, l długość krawędzi skrawającej, \[\[promień naroża płytki|rε]] promień naroża, s grubość, a \[\[kąt przyłożenia|α]] kąt przyłożenia.
+Na rysunku d to średnica okręgu wpisanego, l długość krawędzi, s grubość, a \[\[promień naroża płytki|rε]] promień naroża. Wymiar m to odległość od naroża do okręgu wpisanego. \[\[kąt przyłożenia|Kąt przyłożenia]] oznaczono przez α.
 
-Model poniżej składa płytkę z czterech pierwszych liter i promienia naroża. Części płytki na modelu:
+Zmień kształt płytki w modelu i obejrzyj jej naroże. Wymiary modelu są stałe i poglądowe:
 
 * **(1) Powierzchnia natarcia:** górna powierzchnia płytki. Po niej spływa wiór.
 * **(2) Powierzchnia przyłożenia:** boczna powierzchnia pod krawędzią skrawającą. W płytce pozytywowej jest pochylona o kąt przyłożenia α.
 * **(3) Krawędź skrawająca:** linia, w której powierzchnia natarcia styka się z powierzchnią przyłożenia.
 * **(4) Naroże:** łuk o promieniu rε między dwiema krawędziami skrawającymi.
 * **(5) Otwór:** służy do mocowania płytki w oprawce. Jego rodzaj podaje czwarta litera oznaczenia.
-* **(6) Łamacz wióra:** ukształtowanie powierzchni natarcia, które zwija i łamie wiór.
+* **(6) Łamacz wióra:** ukształtowanie powierzchni natarcia, które ułatwia zwijanie i łamanie wióra w określonym zakresie posuwu i głębokości.
 
 <Narzedzie3D id="plytka-iso" caption="Model poglądowy: okrąg wpisany 12,7 mm (T i V — 9,525 mm), grubość 4,76 mm, otwór i łamacz wióra uproszczone." />
 
-ISO 1832 ma siedem pozycji obowiązkowych i kilka opcjonalnych. Po kresce producent dopisuje własne oznaczenie łamacza wióra. Dalej opisano zapis metryczny płytek tokarskich.
+Więcej o kątach ostrza jest w artykule [Geometria ostrza](/technologia/narzedzia/geometria-ostrza). Dalej opisano zapis metryczny. Tabele zawierają wybór symboli najczęstszych w toczeniu.
 
-**1. Kształt.** Litera kształtu. Przy rombie i równoległoboku liczba w nazwie to kąt ostry naroża. Do czego służą poszczególne kształty, opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+**1. Kształt.** Do czego służą poszczególne kształty, opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
 
-<Table caption="Kształt płytki według ISO 1832 (pozycja 1)" sort="true">
+<Table caption="Kształt płytki (pozycja 1), wybór">
   | Litera | Kształt       | Kąt naroża |
   | ------ | ------------- | ---------- |
   | C      | romb          | 80°        |
   | D      | romb          | 55°        |
   | V      | romb          | 35°        |
-  | E      | romb          | 75°        |
-  | M      | romb          | 86°        |
-  | F      | romb          | 50°        |
-  | A      | równoległobok | 85°        |
-  | B      | równoległobok | 82°        |
   | K      | równoległobok | 55°        |
   | T      | trójkąt       | 60°        |
   | S      | kwadrat       | 90°        |
   | W      | trygon        | 80°        |
-  | P      | pięciokąt     | 108°       |
-  | H      | sześciokąt    | 120°       |
-  | O      | ośmiokąt      | 135°       |
-  | L      | prostokąt     | 90°        |
   | R      | okrągła       | brak       |
 </Table>
 
-**2. Kąt przyłożenia.** Litera N oznacza kąt przyłożenia 0°, czyli płytkę negatywową. Każdy inny kąt daje płytkę pozytywową.
+**2. Kąt przyłożenia.** N oznacza 0°, czyli płytkę negatywową. Litera z kątem większym od zera oznacza płytkę pozytywową.
 
-<Table caption="Kąt przyłożenia według ISO 1832 (pozycja 2)" sort="true" uklad="liczby">
-  | Litera          | N  | A  | B  | C  | P   | D   | E   | F   | G   |
-  | --------------- | -- | -- | -- | -- | --- | --- | --- | --- | --- |
-  | Kąt przyłożenia | 0° | 3° | 5° | 7° | 11° | 15° | 20° | 25° | 30° |
+<Table caption="Kąt przyłożenia (pozycja 2), wybór" uklad="liczby">
+  | Litera          | N  | B  | C  | P   | D   | E   |
+  | --------------- | -- | -- | -- | --- | --- | --- |
+  | Kąt przyłożenia | 0° | 5° | 7° | 11° | 15° | 20° |
 </Table>
 
-**3. Klasa tolerancji.** Litera łączy tolerancje trzech wymiarów: wysokości naroża m, średnicy okręgu wpisanego d i grubości s. Klasy A–J są szlifowane na obwodzie i nazywa się je płytkami „G”. W klasach K–U szlifuje się tylko powierzchnię górną i dolną, a płytki nazywa się „M”. Na tokarkach używa się głównie klas G i M, czasem J. Wartości tolerancji zależą od wielkości płytki i podaje je tabela normy albo katalog.
+**3. Klasa tolerancji.** Klasa określa dopuszczalne odchyłki wymiarów d, s i m. Ich wartości odczytaj dla danego kształtu i rozmiaru. Przy okręgu 12,7 mm klasa G dopuszcza ±0,025 mm na średnicy d, a klasa M kilka razy więcej. Mitsubishi Materials szlifuje płytki klasy G na obwodzie, a klasy M tylko od góry i od dołu.
 
-**4. Mocowanie i łamacz wióra.** Litera mówi, czy płytka ma otwór i jaki, oraz po ilu stronach ma łamacz wióra.
+**4. Mocowanie i łamacz wióra.** Litera mówi, jaki jest otwór i po ilu stronach płytka ma łamacz.
 
-| Litera | Otwór                 | Łamacz wióra      |
-| ------ | --------------------- | ----------------- |
-| N      | bez otworu            | bez łamacza       |
-| R      | bez otworu            | z jednej strony   |
-| F      | bez otworu            | z obu stron       |
-| A      | walcowy               | bez łamacza       |
-| M      | walcowy               | z jednej strony   |
-| G      | walcowy               | z obu stron       |
-| W      | z pogłębieniem 40–60° | bez łamacza       |
-| T      | z pogłębieniem 40–60° | z jednej strony   |
-| B      | z pogłębieniem 70–90° | bez łamacza       |
-| H      | z pogłębieniem 70–90° | z jednej strony   |
-| X      | wykonanie specjalne   | według producenta |
-
-Płytka z łamaczem z obu stron jest dwustronna: po zużyciu naroży z jednej strony można ją obrócić na drugą.
-
-**5. Wielkość.** Dwie cyfry od długości krawędzi skrawającej w milimetrach, bez części dziesiętnych. Przy płytce okrągłej od jej średnicy. Płytka CNMG 12… ma okrąg wpisany 12,7 mm.
-
-**6. Grubość.** Symbol grubości s. Litera T oznacza grubości pośrednie, np. T3.
-
-<Table caption="Grubość płytki według ISO 1832 (pozycja 6)" uklad="liczby">
-  | Symbol        | 02   | 03   | T3   | 04   | 05   | 06   | 07   |
-  | ------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-  | Grubość \[mm] | 2,38 | 3,18 | 3,97 | 4,76 | 5,56 | 6,35 | 7,94 |
+<Table caption="Otwór i łamacz wióra (pozycja 4), wybór">
+  | Litera | Otwór                 | Łamacz wióra    |
+  | ------ | --------------------- | --------------- |
+  | N      | bez otworu            | bez łamacza     |
+  | A      | walcowy               | bez łamacza     |
+  | M      | walcowy               | z jednej strony |
+  | G      | walcowy               | z obu stron     |
+  | W      | z pogłębieniem 40–60° | bez łamacza     |
+  | T      | z pogłębieniem 40–60° | z jednej strony |
 </Table>
 
-**7. Naroże.** Promień naroża rε w dziesiątych częściach milimetra: 04 to 0,4 mm, 08 to 0,8 mm, 12 to 1,2 mm. Symbol 00 oznacza naroże ostre, a M0 płytkę okrągłą.
+**5. Wielkość.** Długość boku pozwala oszacować rozmiar. Symbol sprawdź w tabeli dla danego kształtu. Dla trójkąta o średnicy okręgu wpisanego 12,7 mm jest to 22.
 
-**8. Stan krawędzi (opcjonalnie).** Krawędź ostra (F), zaokrąglona (E), z fazką (T) albo z fazką i zaokrąglona (S). Dalsze litery: z podwójną fazką (K), z podwójną fazką i zaokrąglona (P).
+<Table caption="Symbol wielkości według kształtu i okręgu wpisanego d [mm]" uklad="liczby">
+  | Kształt | 6,35 | 9,525 | 12,7 | 15,875 |
+  | ------- | ---- | ----- | ---- | ------ |
+  | C       | 06   | 09    | 12   | 16     |
+  | D       | 07   | 11    | 15   | 19     |
+  | V       | 11   | 16    | 22   | —      |
+  | T       | 11   | 16    | 22   | 27     |
+  | S       | 06   | 09    | 12   | 15     |
+  | W       | 04   | 06    | 08   | 10     |
+</Table>
 
-**9. Kierunek posuwu (opcjonalnie).** Płytka prawa (R), lewa (L) albo neutralna (N).
+**6. Grubość.** T3 oznacza grubość między 03 a 04.
 
-**10. Oznaczenie producenta.** Po kresce, np. CNMG 120408-MP. Każdy producent ma własny system: u ISCAR w CNMG 120404-F3P litera F oznacza łamacz głównie do obróbki wykańczającej, cyfra 3 obciążenie normalne, a P stal. Jak działa łamacz, opisuje artykuł [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
+<Table caption="Grubość płytki (pozycja 6), wybór" uklad="liczby">
+  | Symbol        | 02   | 03   | T3   | 04   | 06   |
+  | ------------- | ---- | ---- | ---- | ---- | ---- |
+  | Grubość \[mm] | 2,38 | 3,18 | 3,97 | 4,76 | 6,35 |
+</Table>
+
+**7. Naroże.** Promień rε w dziesiątych częściach milimetra: 04 to 0,4 mm, 08 to 0,8 mm, 12 to 1,2 mm. Symbol 00 oznacza naroże ostre. Płytka okrągła ma w tym miejscu 00 albo M0, zależnie od wykonania.
+
+**Znaki opcjonalne.** Po narożu może stać litera stanu krawędzi: F ostra, E zaokrąglona, T z fazką, S z fazką i zaokrągleniem. Następna litera to kierunek posuwu: R, L albo N.
+
+**Dopisek producenta.** W zapisie CNMG 120408-XM 2515 Sandvik Coromant oznaczył geometrię przez XM, a gatunek przez 2515. Zakres posuwu odczytaj z karty tego wykonania. Więcej jest w artykule [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-Symbol wielkości liczy się od długości krawędzi, a katalog podaje zwykle średnicę okręgu wpisanego d. Przy płytce rombowej wysokość rombu równa się średnicy okręgu wpisanego, więc:
+Katalog podaje zwykle średnicę okręgu wpisanego d. Długość boku płytki rombowej liczy się z niej tak:
 
-<Wzor f="l = \frac{d}{\sin \varepsilon}" legend="l — długość krawędzi płytki rombowej [mm]; d — średnica okręgu wpisanego [mm]; \varepsilon — kąt naroża płytki [°]" caption="Długość krawędzi płytki rombowej" />
+<Wzor f="l = \frac{d}{\sin \varepsilon}" legend="l — długość boku płytki rombowej [mm]; d — średnica okręgu wpisanego [mm]; \varepsilon — kąt naroża płytki [°]" caption="Długość boku płytki rombowej" />
 
-Przykład dla trzech płytek (średnice okręgu wpisanego 12,7 i 9,525 mm, czyli 4/8 i 3/8 cala):
+<Wzor f="l_C = \frac{12,7}{\sin 80^\circ} \approx 12,9\ \text{mm} \\ l_D = \frac{9,525}{\sin 55^\circ} \approx 11,6\ \text{mm} \\ l_V = \frac{9,525}{\sin 35^\circ} \approx 16,6\ \text{mm} \\ l_T = 12,7 \cdot \sqrt{3} \approx 22,0\ \text{mm}" caption="Romb 80°, symbol 12; Romb 55°, symbol 11; Romb 35°, symbol 16; Trójkąt, symbol 22" kind="obliczenie" />
 
-<Wzor f="l_C = \frac{12,7}{\sin 80^\circ} \approx 12,9\ \text{mm} \\ l_D = \frac{9,525}{\sin 55^\circ} \approx 11,6\ \text{mm} \\ l_V = \frac{9,525}{\sin 35^\circ} \approx 16,6\ \text{mm}" caption="Romb 80° (CNMG 12…); Romb 55° (DCMT 11…); Romb 35° (VBMT 16…)" kind="obliczenie" />
+Wzór daje bok z ostrymi wierzchołkami. Zaokrąglone naroże go skraca: dla CNMG 120408 Sandvik Coromant podaje efektywną długość krawędzi 12,1 mm.
 
-Symbol wielkości to część całkowita wyniku: 12, 11 i 16. Ten sam okrąg wpisany daje więc różne symbole wielkości przy różnych kształtach.
-
-Przy trójkącie bok jest dłuższy niż średnica okręgu wpisanego √3 razy. Okrąg 12,7 mm daje bok około 22,0 mm, czyli symbol 22, np. TNMG 220408. Trygon ma krótkie krawędzie: ten sam okrąg daje symbol 08, np. WNMG 080408.
-
-Złóż oznaczenie sam. Wybierz kształt, kąt przyłożenia, mocowanie, okrąg wpisany, grubość i promień naroża. Rysunek pokazuje płytkę z góry i z boku, a kod i wielkość liczą się z tych samych wzorów:
+Złóż oznaczenie sam i porównaj symbole wielkości dla tego samego okręgu:
 
 <Diagram id="tech-plytka-kod-budowa" />
 
-**Zapis calowy (ANSI).** Płytka CNMG 120408 w zapisie calowym to CNMG 432. Cyfry oznaczają okrąg wpisany w ósmych częściach cala, grubość w szesnastych i promień naroża w sześćdziesiątych czwartych:
+**Zapis calowy (ANSI).** CNMG 432 i CNMG 120408 to odpowiadające sobie oznaczenia wymiarowe. Cyfry 4, 3 i 2 to ósme, szesnaste i sześćdziesiąte czwarte części cala:
 
 <Wzor f="d = \frac{4}{8} \cdot 25,4 = 12,7\ \text{mm} \\ s = \frac{3}{16} \cdot 25,4 \approx 4,76\ \text{mm} \\ r_\varepsilon = \frac{2}{64} \cdot 25,4 \approx 0,79\ \text{mm}" caption="Okrąg wpisany; Grubość; Promień naroża" kind="obliczenie" />
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Symbol wielkości to nie średnica okręgu wpisanego:** CNMG 12… ma okrąg 12,7 mm, a DCMT 11… okrąg 9,525 mm.
-* **Litera M w trzeciej pozycji to klasa tolerancji:** nie ma związku z grupą materiałową M (stal nierdzewna) ani z łamaczem do obróbki średniej.
-* **Promień naroża z oznaczenia trafia do korekcji:** przy G41/G42 sterowanie liczy tor z promienia R i kierunku ostrza T w tabeli korekcji. Opisują to lekcje T4.1 i T4.2. Inny promień w tabeli niż na płytce zmienia fazy i łuki.
-* **Oznaczenie po kresce nie jest normą:** dwie płytki CNMG 120408 od różnych producentów różnią się łamaczem i zakresem posuwów. Zakres podaje katalog producenta.
-* **Zapis calowy i metryczny:** CNMG 432 i CNMG 120408 to ta sama płytka; promień 1/32 cala (0,79 mm) zapisuje się metrycznie jako 08.
+* **Ten sam okrąg, różne symbole:** CNMG 12, DNMG 15, TNMG 22 i WNMG 08 mają okrąg wpisany 12,7 mm.
+* **Litera M na trzeciej pozycji to klasa tolerancji:** nie ma związku z grupą materiałową M, czyli stalą nierdzewną.
+* **Promień naroża a korekcja:** przy G41/G42 sterowanie korzysta z promienia i orientacji ostrza wpisanych do tabeli korekcji. Opisują to lekcje T4.1 i T4.2. Na maszynie sprawdź oba wpisy według instrukcji sterowania.
+* **Ten sam kod, inne wykonanie:** dwie płytki CNMG 120408 mogą różnić się łamaczem i gatunkiem, więc mają różne zakresy posuwu.
 
 ## W symulatorze \{#w-symulatorze}
 
-Komentarz przy wymianie narzędzia z kodem płytki, np. `T0101 (NOZ CNMG 120408)`, ustawia w symulatorze tokarki kształt płytki i promień naroża 0,8 mm. Przykład programu jest w artykule [Nóż tokarski zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny).
+Otwórz program z artykułu [Nóż tokarski zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny). W komentarzu `T0101 (NOZ CNMG 120408)` zmień 08 na 04 i porównaj łuki oraz fazy. Komentarz ustawia tylko nóż w symulatorze GCat. Na obrabiarce nie zmienia korekcji.

@@ -130,7 +130,7 @@ export default function DekoderOprawki({ kod }: { kod: string }) {
   const odstep = new Set<PozOprId>(["wysokosc", "opcja"]);
   return (
     <figure className="fig dekoder">
-      <div className="dek-kod" role="group" aria-label={`Oznaczenie oprawki ${d.kod} — wybierz znak`}>
+      <div className="dek-kod" role="group" aria-label={`Oznaczenie oprawki ${d.kod} — wybierz pole`}>
         {d.znaki.map((x, i) => {
           const q = pozycjaOpr(x.poz);
           return (
@@ -148,9 +148,9 @@ export default function DekoderOprawki({ kod }: { kod: string }) {
         <p className="dek-poz">{p.nr ? `${p.nr}. ` : ""}{p.nazwa}{p.obowiazkowa ? "" : " — opcjonalnie"}</p>
         <p className="dek-odczyt"><b>{z.s}</b> — {z.odczyt ?? "znak spoza zestawienia; znaczenie podaje katalog producenta"}</p>
         <p className="dek-help">{p.opis}</p>
-        <p className="dek-help">Pasuje płytka <b className="font-mono">{d.plytka}</b> — kształt, kąt przyłożenia i wielkość jak w oznaczeniu oprawki.</p>
+        <p className="dek-help">Szukaj płytki <b className="font-mono">{d.plytka}</b>. Grubość, otwór, sposób mocowania i dopuszczone wykonania sprawdź w katalogu oprawki.</p>
       </div>
-      <figcaption className="cap">Wybierz znak oznaczenia oprawki, żeby zobaczyć jego znaczenie; rysunek poglądowy.</figcaption>
+      <figcaption className="cap">Wybierz pole kodu, żeby zobaczyć jego znaczenie; rysunek poglądowy.</figcaption>
     </figure>
   );
 }

@@ -76,3 +76,10 @@ describe("granice modeli (T06)", () => {
     expect(licz(parsuj("0,5 + 0.25"), {})).toBe(0.75);
   });
 });
+
+/* Jednostki w legendzie wzoru to zwykły tekst: zapis [\\mu\\text{m}] pokazywał się na stronie dosłownie. */
+it("legendy wzorów: jednostki w nawiasach bez poleceń LaTeX", () => {
+  const zle = readdirSync("content", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".mdx"))
+    .flatMap((f) => [...readFileSync(`content/${f}`, "utf8").matchAll(/legend="([^"]*)"/g)].filter((m) => /\[[^\]]*\\[^\]]*\]/.test(m[1])).map(() => f));
+  expect(zle).toEqual([]);
+});

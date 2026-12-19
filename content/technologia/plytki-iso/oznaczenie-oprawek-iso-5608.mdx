@@ -19,13 +19,12 @@ sources:
   - id: iso5608
     where: >-
       zakres: oprawki i kasety z trzonkiem prostokątnym do płytek wymiennych,
-      wytaczaki w ISO 6261; dziesięć pozycji, 1–9 obowiązkowe, 10 opcjonalna;
-      producent może dodać do trzech znaków po kresce; tabela 1 — C, M, P, S;
-      tabela 2 — kształty płytek; tabela 3 — odmiany A, B, D, E, F, G, H, J, K,
-      L, N, P z kątem przystawienia; kąt przyłożenia jak w ISO 1832 (N — 0°);
-      kierunek R, L, N; wysokość i szerokość trzonka w mm, dwie cyfry; przykład
-      CTGNR 3225M16Q
-    loc: rozdz. 3–4, tab. 1–5
+      chwyt walcowy w ISO 5609-1; pozycje 1–9 obowiązkowe, 10 opcjonalna; do
+      trzech znaków producenta po kresce; tabela 1 — C, M, P, S; tabela 3 —
+      odmiany A–Y z kątem przystawienia, trzonkiem i rodzajem pracy
+    loc: wyd. 2012, rozdz. 1–4, tab. 1 i 3
+  - id: iso5609-1
+    where: oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym
   - id: mmc-oprawki-oznaczenie
     where: >-
       klucz oznaczeń PCLNR 2525M16: D i M — podwójny docisk (Mitsubishi), P —
@@ -36,8 +35,12 @@ sources:
     where: PCLNR2525M12 — KAPR 95°, LF 150 mm, H 25 mm, B 25 mm, płytka CN..1204
   - id: tungaloy-oprawki-oznaczenie
     where: "kąty odmian w kluczu oznaczeń: K 75°, L 95°, N 63°, V 72,5°, J 93°"
-  - id: mmc-oznaczenie-plytek
-    where: wielkość płytki w oznaczeniu jako długość krawędzi skrawającej
+  - id: mmc-cnmg120408
+    where: L 12,9 mm, IC 12,7 mm, S 4,76 mm, RE 0,8 mm
+  - id: mmc-vbmt160404
+    where: L 16,61 mm, IC 9,525 mm, S 4,76 mm, AN 5°, RE 0,4 mm
+  - id: sandvik-svjbr-2020k16
+    where: oprawka SVJBR 2020K 16 — KAPR 93°, płytka wzorcowa VBMT 16 04 08
   - id: zaleski-matuszak-ubytkowa
     where: >-
       grubość warstwy skrawanej h = f · sin κr, szerokość b = ap / sin κr, pole
@@ -45,9 +48,8 @@ sources:
     loc: wzory 2.9–2.11, s. 28–29
   - id: sandvik-podrecznik-szkoleniowy
     where: >-
-      kąt przystawienia wynika z gniazda oprawki i kształtu płytki; zmienia
-      przekrój wióra i kierunek spływu; przy 45° hex ≈ fn · 0,71; płytka DNMG w
-      oprawkach o kącie 107,5°, 93° i 62,5°
+      kąt przystawienia wynika z gniazda oprawki i kształtu płytki; płytka DNMG
+      w oprawkach o kącie 107,5° i 93°
 powiazane:
   kody: []
   lekcje: []
@@ -61,90 +63,92 @@ tagi:
   - kat-przystawienia
   - noz
 ---
-Oprawka tokarska ma własne oznaczenie, niezależne od płytki. Norma ISO 5608 opisuje oznaczenie oprawek i kaset z trzonkiem prostokątnym do płytek wymiennych. Wytaczaki opisuje osobna norma, ISO 6261. Oznaczenie ma dziewięć pozycji obowiązkowych i jedną opcjonalną.
-
-## Teoria \{#teoria}
-
-<Diagram id="tech-oprawka-oznaczenie" />
-
-Przykład z karty produktu Mitsubishi Materials: **PCLNR 2525M12**. Kolejne pozycje według ISO 5608:
-
-<Table caption="Pozycje oznaczenia oprawki według ISO 5608 na przykładzie PCLNR 2525M12">
-  | Poz. | Znak | Znaczenie               | W przykładzie                   |
-  | ---- | ---- | ----------------------- | ------------------------------- |
-  | 1    | P    | sposób mocowania płytki | przez otwór (dźwignia)          |
-  | 2    | C    | kształt płytki          | romb 80°                        |
-  | 3    | L    | odmiana oprawki         | kąt przystawienia 95°           |
-  | 4    | N    | kąt przyłożenia płytki  | 0°, płytka negatywowa           |
-  | 5    | R    | kierunek                | prawa                           |
-  | 6    | 25   | wysokość trzonka h      | 25 mm                           |
-  | 7    | 25   | szerokość trzonka b     | 25 mm                           |
-  | 8    | M    | długość oprawki l₁      | 150 mm                          |
-  | 9    | 12   | wielkość płytki         | krawędź 12 mm (płytka CN..1204) |
-  | 10   | —    | tolerancje specjalne    | brak (pozycja opcjonalna)       |
-</Table>
-
-Kliknij znak w oznaczeniu, żeby zobaczyć, co oznacza i gdzie leży na oprawce. Dekoder pokazuje też, jaka płytka pasuje do oprawki.
+PCLNR 2525M12 to oznaczenie oprawki. Pierwsze pięć liter opisuje mocowanie, kształt płytki, odmianę oprawki, kąt przyłożenia płytki i kierunek pracy. Dwie kolejne pary cyfr to wysokość i szerokość trzonka. Wybierz pole, żeby zobaczyć jego znaczenie:
 
 <DekoderISO kod="PCLNR 2525M12" />
 
-**Sposób mocowania (1).** ISO 5608 przewiduje cztery litery. C to docisk od góry płytki bez otworu, a M docisk od góry i przez otwór. P to mocowanie przez otwór, a S śruba przez otwór. Mitsubishi Materials stosuje też własną literę D dla podwójnego docisku.
+## Czy płytka pasuje? \{#czy-płytka-pasuje}
 
-**Kształt płytki (2) i kąt przyłożenia (4).** Litery są te same co w oznaczeniu płytki według ISO 1832: C to romb 80°, D romb 55°, V romb 35°, N kąt przyłożenia 0°. Oprawka z literą N przyjmuje płytkę negatywową, np. CNMG.
+Porównaj trzy pola obu oznaczeń: kształt, kąt przyłożenia i wielkość. W oprawce stoją na pozycjach 2, 4 i 9, a na płytce na pozycjach 1, 2 i 5. Zmień płytkę i zobacz, co nie pasuje:
 
-**Odmiana oprawki (3).** Litera określa \[\[kąt przystawienia|kąt przystawienia]], trzonek (prosty albo odsadzony) i rodzaj pracy. Tabela podaje odmiany odczytane z normy i katalogu Tungaloy:
+<Diagram id="tech-gniazdo-plytka" />
 
-<Table caption="Odmiany oprawek według ISO 5608 (tab. 3) i katalogu Tungaloy">
-  | Litera | Kąt przystawienia | Trzonek   | Praca                          |
-  | ------ | ----------------- | --------- | ------------------------------ |
-  | A      | 90°               | prosty    | toczenie wzdłużne              |
-  | B      | 75°               | prosty    | toczenie wzdłużne              |
-  | D      | 45°               | prosty    | toczenie wzdłużne              |
-  | E      | 60°               | prosty    | toczenie wzdłużne              |
-  | F      | 90°               | odsadzony | planowanie                     |
-  | G      | 90°               | odsadzony | toczenie wzdłużne              |
-  | H      | 107,5°            | odsadzony | toczenie wzdłużne              |
-  | J      | 93°               | odsadzony | toczenie wzdłużne              |
-  | K      | 75°               | odsadzony | planowanie                     |
-  | L      | 95°               | odsadzony | toczenie wzdłużne i planowanie |
-  | N      | 63°               | prosty    | toczenie wzdłużne              |
-  | P      | 117,5°            | odsadzony | toczenie wzdłużne              |
-  | V      | 72,5°             | odsadzony | toczenie wzdłużne              |
+Zgodność trzech pól zawęża wybór, ale go nie kończy. Przed montażem sprawdź grubość, otwór, sposób mocowania i listę płytek dopuszczonych przez producenta. Znaki na płytce opisuje artykuł [Oznaczenie płytek](/technologia/plytki-iso/oznaczenie-plytek-tokarskich).
+
+## Teoria \{#teoria}
+
+Norma ISO 5608 dotyczy oprawek i kaset z trzonkiem prostokątnym. Oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym opisuje ISO 5609-1. Takie narzędzie pokazuje artykuł [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+
+<Diagram id="tech-oprawka-oznaczenie" />
+
+<Table caption="Pola oznaczenia oprawki na przykładzie PCLNR 2525M12">
+  | Pole kodu | Znaczenie              | W przykładzie              |
+  | --------- | ---------------------- | -------------------------- |
+  | 1. P      | mocowanie płytki       | przez otwór, dźwignią      |
+  | 2. C      | kształt płytki         | romb 80°                   |
+  | 3. L      | odmiana oprawki        | kąt przystawienia 95°      |
+  | 4. N      | kąt przyłożenia płytki | 0°, płytka negatywowa      |
+  | 5. R      | kierunek               | prawa                      |
+  | 6. 25     | wysokość trzonka       | 25 mm                      |
+  | 7. 25     | szerokość trzonka      | 25 mm                      |
+  | 8. M      | długość oprawki        | 150 mm                     |
+  | 9. 12     | wielkość płytki        | symbol 12, np. CNMG 120408 |
+  | 10. brak  | tolerancje specjalne   | pozycja opcjonalna         |
 </Table>
 
-Wybierz odmianę, kształt płytki i kierunek. Rysunek ustawia płytkę pod kątem przystawienia odmiany i pokazuje kierunek posuwu. Odmiany F i K pracują przy planowaniu, więc posuw idzie w stronę osi przedmiotu:
+**Mocowanie (1).** C to docisk od góry płytki bez otworu, a M docisk od góry i przez otwór. P oznacza mocowanie przez otwór. W pokazanej oprawce służy do tego dźwignia. S to śruba przez otwór. Producenci dodają własne litery, np. Mitsubishi Materials używa D dla podwójnego docisku.
+
+**Dwa znaczenia litery N.** Na pozycji 4 N oznacza kąt przyłożenia płytki 0°. Na pozycji 5 oznacza oprawkę neutralną, do pracy w obu kierunkach.
+
+**Długość (8).** Według Mitsubishi Materials H to 100 mm, K 125 mm, M 150 mm, P 170 mm, a R 200 mm.
+
+**Wielkość płytki (9).** 12 to symbol, a nie dokładny wymiar. Przykładowa CNMG 120408 ma krawędź długości 12,9 mm i średnicę okręgu wpisanego 12,7 mm.
+
+**Odmiana (3).** Litera określa \[\[kąt przystawienia|kąt przystawienia]] κr, trzonek i rodzaj pracy. Wybierz odmianę, kształt i kierunek. Przy pokazanym planowaniu narzędzie przesuwa się w stronę osi:
 
 <Diagram id="tech-oprawka-odmiana" />
 
-Ta sama płytka może pracować w kilku odmianach. Sandvik Coromant pokazuje płytkę DNMG w oprawkach o kącie 107,5°, 93° i 62,5°. Kąt przystawienia wynika z gniazda oprawki, a nie z płytki.
+<Table caption="Odmiany oprawek według ISO 5608, tab. 3" uklad="liczby">
+  | κr     | Wzdłużne | Planowanie |
+  | ------ | -------- | ---------- |
+  | 45°    | D, S     | —          |
+  | 50°    | M        | —          |
+  | 60°    | E, T     | W          |
+  | 63°    | N        | —          |
+  | 72,5°  | V        | —          |
+  | 75°    | B, R     | K          |
+  | 85°    | —        | Y          |
+  | 90°    | A, G     | C, F       |
+  | 93°    | J        | U          |
+  | 95°    | L        | L          |
+  | 107,5° | H        | —          |
+  | 117,5° | P        | —          |
+</Table>
 
-**Kierunek (5).** R oznacza oprawkę prawą, L lewą, a N oprawkę do pracy w obu kierunkach.
-
-**Wymiary trzonka (6, 7) i długość (8).** Wysokość i szerokość trzonka podaje się w milimetrach, dwiema cyframi (8 mm to 08). Długość koduje litera. Według Mitsubishi Materials: H to 100 mm, K 125 mm, M 150 mm, P 170 mm, R 200 mm.
-
-**Wielkość płytki (9).** Dwie cyfry, jak pierwsza liczba w oznaczeniu płytki. W PCLNR 2525M12 liczba 12 odpowiada płytce CN..1204, o okręgu wpisanym 12,7 mm.
+Trzonek prosty mają A, B, C, D, E, M, N i V, a pozostałe odsadzony. Kąt sprawdź na rysunku swojej oprawki, bo producenci stosują też własne litery. Ten sam kształt płytki występuje w kilku odmianach: Sandvik Coromant pokazuje DNMG w oprawkach o kącie 107,5° i 93°.
 
 ## Przykład \{#przykład}
 
+**Drugi odczyt.** W oprawce SVJBR 2020K16 litera S to śruba przez otwór, V romb 35°, J kąt przystawienia 93°, B kąt przyłożenia 5°, a R oprawka prawa. Trzonek ma 20 × 20 mm, K to długość 125 mm. 16 jest symbolem wielkości: płytka VBMT 160404 ma krawędź długości 16,61 mm.
+
+**Krawędź pomocnicza.** Jej kąt κr′ wynika z sumy kątów przy narożu: κr′ = 180° − κr − ε.
+
 <Diagram id="tech-katy-naroza-suma" />
 
-Odmiana zmienia trzy rzeczy: grubość wióra, długość pracującej krawędzi i luz krawędzi pomocniczej. Grubość h i szerokość b warstwy skrawanej:
+Płytka D w oprawce J daje 32°, a płytka V w oprawce J daje 52°. Większa wartość daje większy zakres profilowania w tym rzucie, ale nie jest dopuszczalnym kątem stoku. Sprawdź też promień naroża, korpus i zarys detalu. Rachunek i granice opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza#dostęp-do-konturu).
 
-<Wzor f="h = f \cdot \sin \kappa_r \\ b = \frac{a_p}{\sin \kappa_r}" legend="h — grubość warstwy [mm]; b — szerokość warstwy, czyli długość pracującej krawędzi [mm]; f — posuw na obrót [mm/obr]; a_p — głębokość skrawania [mm]; \kappa_r — kąt przystawienia" caption="Grubość warstwy; Szerokość warstwy" />
+**Warstwa skrawana.** Odmiana zmienia też grubość h i szerokość b warstwy przed odkształceniem. Nie są to wymiary trzonka, choć w katalogach oznacza się je tymi samymi literami.
 
-Przykład rachunkowy (wartości przyjęte do rachunku): posuw 0,3 mm/obr, \[\[ap|głębokość skrawania]] 4 mm, oprawka A (κr = 90°) i oprawka D (κr = 45°).
+<Wzor f="h = f \cdot \sin \kappa_r \\ b = \frac{a_p}{\sin \kappa_r}" legend="h — grubość warstwy [mm]; b — szerokość warstwy [mm]; f — posuw na obrót [mm/obr]; a_p — głębokość skrawania [mm]; \kappa_r — kąt przystawienia" caption="Grubość warstwy; Szerokość warstwy" />
 
-<Wzor f="h_A = 0,3 \cdot \sin 90^\circ = 0,3\ \text{mm} \\ b_A = \frac{4}{\sin 90^\circ} = 4\ \text{mm} \\ h_D = 0,3 \cdot \sin 45^\circ \approx 0,21\ \text{mm} \\ b_D = \frac{4}{\sin 45^\circ} \approx 5,7\ \text{mm}" caption="Grubość, oprawka A; Szerokość, oprawka A; Grubość, oprawka D; Szerokość, oprawka D" kind="obliczenie" />
+Przykład dla posuwu 0,3 mm/obr i \[\[ap|głębokości skrawania]] 4 mm (wartości przyjęte do rachunku), dla prostej części krawędzi:
 
-Odmiana N (κr = 63°) leży pomiędzy: h ≈ 0,27 mm i b ≈ 4,5 mm. Pole przekroju jest we wszystkich przypadkach to samo, 1,2 mm². W oprawce D wiór jest cieńszy i szerszy, więc obciążenie rozkłada się na dłuższą krawędź. Krawędź musi jednak mieć tę długość: przy płytce o krawędzi 12 mm pracuje prawie połowa krawędzi.
+<Wzor f="h_A = 0,3 \cdot \sin 90^\circ = 0,3\ \text{mm} \\ b_A = \frac{4}{\sin 90^\circ} = 4\ \text{mm} \\ h_D = 0,3 \cdot \sin 45^\circ \approx 0,21\ \text{mm} \\ b_D = \frac{4}{\sin 45^\circ} \approx 5,7\ \text{mm}" caption="Grubość, odmiana A; Szerokość, odmiana A; Grubość, odmiana D; Szerokość, odmiana D" kind="obliczenie" />
 
-**Drugi odczyt.** Oprawka SVJBR 2020K16 według tych samych tabel: S to mocowanie śrubą przez otwór, V płytka rombowa 35°, J odmiana o kącie przystawienia 93°. B oznacza kąt przyłożenia płytki 5°, R oprawkę prawą. Trzonek ma 20 × 20 mm, K to długość 125 mm, a 16 to płytka o krawędzi 16 mm, np. VBMT 160404. Luz krawędzi pomocniczej tej pary wynosi 180° − 93° − 35° = 52°, więc nóż nadaje się do kopiowania.
-
-Luz krawędzi pomocniczej liczy się z sumy kątów przy narożu: κr′ = 180° − κr − ε. Płytka C (ε = 80°) w oprawce L (κr = 95°) daje 5°, płytka D (ε = 55°) w oprawce J (κr = 93°) daje 32°. Duży luz pozwala zejść nożem po stoku konturu, co opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza#dostęp-do-konturu).
+Pole przekroju f · ap jest w obu przypadkach takie samo, 1,2 mm². W odmianie D wiór jest cieńszy i szerszy. Na krawędzi długości 12,9 mm szerokość 5,7 mm zajęłaby około 44%. Dopuszczalną głębokość odczytaj z karty płytki.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Oprawka i płytka muszą do siebie pasować:** kształt (2), kąt przyłożenia (4) i wielkość (9) w oznaczeniu oprawki odpowiadają pozycjom 1, 2 i 5 w oznaczeniu płytki. PCLNR 2525M12 przyjmie CNMG 120408, ale nie CCMT 120408.
-* **Kąt przystawienia wynika z oprawki:** ta sama płytka w oprawce L pracuje pod kątem 95°, a w oprawce N pod kątem 63°. Kąt przystawienia zmienia grubość wióra i kierunek sił (artykuł o geometrii ostrza).
-* **Litery spoza tabeli:** w próbce normy część liter tabeli 3 (m.in. M, Q, R, S, T) jest nieczytelna, a producenci stosują własne. Kąt sprawdzaj w katalogu konkretnej oprawki.
-* **Znaki po kresce:** producent może dopisać po kresce do trzech własnych znaków. Ich znaczenie podaje katalog, nie norma.
+* **CNMG i CCMT wyglądają z góry podobnie:** różni je druga litera. PCLNR 2525M12 jest przeznaczona do płytek N, a nie C.
+* **Symbol wielkości zmienia się z kształtem:** dla okręgu 12,7 mm romb C ma symbol 12, a romb D symbol 15.
+* **Znaki po kresce:** producent może dopisać do trzech własnych znaków. Ich znaczenie podaje katalog.

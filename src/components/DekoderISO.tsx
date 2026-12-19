@@ -119,16 +119,16 @@ function DekoderPlytki({ kod }: { kod: string }) {
           return (
             <button key={x.poz} type="button" aria-pressed={i === sel} onClick={() => setSel(i)}
               className={`${x.poz === "wielkosc" || x.poz === "krawedz" ? "is-gap" : ""}${x.poz === "lamacz" ? " is-dash" : ""}`}
-              aria-label={`${x.s} — pozycja ${q.nr}, ${q.nazwa.toLowerCase()}`}>
+              aria-label={`${x.s} — ${q.nr ? `pozycja ${q.nr}` : "po kresce"}, ${q.nazwa.toLowerCase()}`}>
               <span className="dek-s">{x.s}</span>
-              <span className="dek-nr" aria-hidden>{q.nr}</span>
+              <span className="dek-nr" aria-hidden>{q.nr || "+"}</span>
             </button>
           );
         })}
       </div>
       <Rysunek znaki={map} poz={z.poz} idp={idp} />
       <div className="dek-opis" aria-live="polite">
-        <p className="dek-poz">{p.nr}. {p.nazwa}{p.obowiazkowa ? "" : " — opcjonalnie"}</p>
+        <p className="dek-poz">{p.nr ? `${p.nr}. ` : ""}{p.nazwa}{p.obowiazkowa ? "" : " — opcjonalnie"}</p>
         <p className="dek-odczyt"><b>{z.s}</b> — {z.odczyt ?? "znak spoza zestawienia; znaczenie podaje katalog producenta"}</p>
         <p className="dek-help">{p.opis}</p>
       </div>
