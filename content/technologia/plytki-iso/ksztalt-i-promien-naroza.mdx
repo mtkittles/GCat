@@ -70,7 +70,7 @@ tagi:
   - naroze
   - chropowatosc
 ---
-Pierwsza litera oznaczenia płytki to jej kształt, a ostatnie dwie cyfry przed kreską — promień naroża. Te dwie cechy decydują o wytrzymałości ostrza, skłonności do drgań, kształcie wióra i chropowatości powierzchni. Dekoder pokazuje płytkę do kopiowania o małym kącie naroża:
+W kodzie VBMT 160404 litera V oznacza romb 35°, a końcowe 04 promień naroża 0,4 mm. Najpierw sprawdź, czy nóż zmieści się w konturze. Potem dobierz promień do głębokości skrawania, posuwu i sztywności zamocowania. Pozostałe znaki opisuje artykuł [Oznaczenie płytek](/technologia/plytki-iso/oznaczenie-plytek-tokarskich).
 
 <DekoderISO kod="VBMT 160404" />
 
@@ -78,28 +78,30 @@ Pierwsza litera oznaczenia płytki to jej kształt, a ostatnie dwie cyfry przed 
 
 <Diagram id="tech-plytki-ksztalty" />
 
-**Kąt naroża.** Duży kąt naroża daje mocniejszą krawędź i pozwala na większy posuw. Rośnie jednak siła skrawania i skłonność do drgań. Mały kąt naroża daje lepszy dostęp do konturu, mniejszą siłę i mniej drgań, ale krawędź jest słabsza i bardziej wrażliwa na ciepło.
+**Kąt naroża.** Duży kąt naroża daje mocniejszą krawędź, ale rosną siła skrawania i skłonność do drgań. Mały kąt naroża ułatwia dostęp do profilu i zmniejsza siłę, za to krawędź jest słabsza. Wybierz największy kąt naroża, który zapewnia dostęp do profilu z wymaganym zapasem.
 
 Typowe zastosowania kształtów:
 
-* **Romb 80° (C):** toczenie zgrubne i wykańczające czół i średnic.
+* **Romb 80° (C):** toczenie zgrubne i wykańczające średnic i czół.
 * **Romb 55° (D) i 35° (V):** kopiowanie konturu.
-* **Kwadrat (S):** płytka negatywowa ma osiem krawędzi, po cztery z każdej strony, i w przeliczeniu na krawędź kosztuje mniej niż inne kształty. Jednym nożem nie toczy jednak wzdłużnie i czoła.
-* **Trójkąt (T):** wiele naroży, ale słabsza krawędź.
-* **Trygon 80° (W):** wiele naroży przy mocnej krawędzi, do mniejszych głębokości skrawania.
-* **Płytka okrągła (R):** krawędź mocniejsza niż w innych kształtach i dobra powierzchnia. Przy małych i cienkich detalach łatwo wpada w drgania.
+* **Kwadrat (S):** mocne naroże 90°. Płytka dwustronna ma osiem krawędzi, jeśli obie strony nadają się do użycia. Przy stopniu sprawdź, czy wybrana oprawka pozwala obrobić średnicę i czoło.
+* **Trójkąt (T):** trzy naroża na stronę, krawędź słabsza niż w rombie 80°.
+* **Trygon (W):** też trzy naroża na stronę, ale po 80°. Krawędzie są krótsze, więc służy do mniejszych głębokości.
+* **Okrągła (R):** nie ma kąta naroża. Krawędź jest mocna, ale przy cienkich detalach łatwo o drgania.
 
-Model poniżej pokazuje te kształty w trzech wymiarach. Można zmienić kształt i promień naroża, a wymiary pokazują kąt naroża ε i promień naroża \[\[promień naroża płytki|rε]].
+Sprawdź to na konturze. Płytka schodzi po stoku, a krawędź pomocnicza ma się w nim zmieścić:
+
+<Diagram id="tech-kopiowanie-konturu" />
+
+Model poniżej pokazuje te kształty w trzech wymiarach. To płytki negatywowe z literą N, czyli o kącie przyłożenia 0°. Płytka VBMT z dekodera ma literę B i kąt 5°.
 
 <Narzedzie3D id="plytka-ksztalt" caption="Model poglądowy: płytka negatywowa z otworem i łamaczem z obu stron, okrąg wpisany 12,7 mm (T i V — 9,525 mm)." />
 
 **Wielkość i grubość.** Wielkość płytki dobiera się do długości krawędzi, która faktycznie pracuje w materiale. Ta długość zależy od \[\[ap|głębokości skrawania]] i \[\[kąt przystawienia|kąta przystawienia]]. Do obróbki ciężkiej stosuje się płytki większe i grubsze.
 
-**Promień naroża.** Typowe promienie w toczeniu to około 0,4–1,2 mm. Duży promień wzmacnia ostrze i daje gładszą powierzchnię przy tym samym posuwie, ale zwiększa siłę odporową, czyli siłę odpychającą nóż od detalu. Za duży promień pogarsza walcowość i wywołuje drgania, zwłaszcza przy smukłym detalu i małej głębokości skrawania. Dla wytrzymałości wybiera się więc możliwie duży promień, a przy drganiach mniejszy.
+**Promień naroża.** Typowe promienie w toczeniu to około 0,4–1,2 mm. Duży promień wzmacnia ostrze i przy tym samym posuwie zostawia niższe nierówności. Zwiększa też siłę odporową, która odpycha nóż od detalu. Za duży promień może sprzyjać ugięciu i drganiom smukłego wałka.
 
-**Promień a głębokość skrawania.** Głębokość skrawania dobiera się nie mniejszą niż promień naroża. Głębokość większa od promienia zwiększa siłę osiową, zmniejsza promieniową i ogranicza drgania. Przy małej głębokości wiór staje się cienki i może powstać narost, czyli materiał przyklejony do krawędzi, który pogarsza powierzchnię.
-
-**Promień a wiór.** Długi, niełamany wiór bywa skutkiem za dużego promienia naroża. Wiór, który uderza w płytkę i ją wykrusza, bywa skutkiem za małego.
+**Promień a głębokość skrawania.** Na początek wybierz \[\[promień naroża płytki|rε]] nie większe niż \[\[ap|ap]]. Przy większym zagłębieniu zmienia się kierunek obciążenia i może wzrosnąć udział siły osiowej. Sprawdź też zakres pracy łamacza w karcie płytki. Wpływ promienia na wiór opisuje artykuł [Łamacze wióra](/technologia/plytki-iso/lamacze-wiora).
 
 ## Dostęp do konturu \{#dostęp-do-konturu}
 
@@ -111,11 +113,9 @@ Przykład rachunkowy dla trzech typowych zestawów (κr oprawek według ISO 5608
 
 <Wzor f="C\ \text{w}\ L:\ 180^\circ - 95^\circ - 80^\circ = 5^\circ \\ D\ \text{w}\ J:\ 180^\circ - 93^\circ - 55^\circ = 32^\circ \\ V\ \text{w}\ J:\ 180^\circ - 93^\circ - 35^\circ = 52^\circ" caption="Płytka C, oprawka L; Płytka D, oprawka J; Płytka V, oprawka J" kind="obliczenie" />
 
-Zmierz nachylenie stoku β względem osi wałka. Gdy β jest mniejsze od κr′, zostaje zapas kątowy. Przy równości krawędź pomocnicza przylega do stoku i luzu nie ma. Powyżej wchodzi w materiał. Dla płytki V w oprawce J wartość 52° oznacza więc brak luzu, a nie kąt do programu. Producent podaje dla oprawki dopuszczalny kąt kopiowania, który uwzględnia luz krawędzi, więc wartość do programu bierze się z katalogu. Animacja pokazuje płytkę schodzącą po stoku; zmień β i zestaw płytki z oprawką:
+Zmierz nachylenie stoku β względem osi wałka. Gdy β jest mniejsze od κr′, zostaje zapas kątowy. Przy równości krawędź pomocnicza przylega do stoku i luzu nie ma. Powyżej wchodzi w materiał. Dla płytki V w oprawce J wartość 52° oznacza więc brak luzu, a nie kąt do programu. Dopuszczalny kąt kopiowania odczytaj z katalogu dla kompletnego narzędzia. Animacja wyżej pokazuje zapas Δ = κr′ − β dla tych samych trzech zestawów.
 
-<Diagram id="tech-kopiowanie-konturu" />
-
-Mitsubishi Materials zwraca uwagę, że duży kąt naroża ogranicza głębokie kopiowanie. Płytek trójkątnych w mocowaniu dźwigniowym nie stosuje się do kopiowania właśnie z powodu tego ograniczenia kąta.
+Mitsubishi Materials odradza kopiowanie płytką trójkątną w swoich oprawkach z dźwignią, bo ogranicza je kąt. Przy innej oprawce sprawdź jej katalog.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
@@ -123,7 +123,7 @@ Mitsubishi Materials zwraca uwagę, że duży kąt naroża ogranicza głębokie 
 
 Naroże zostawia na powierzchni ślady w odstępach równych posuwowi. Dla zwykłego zaokrąglonego naroża i posuwu małego względem promienia ich wysokość można oszacować ze wzoru poniżej. Wynik opisuje idealny profil geometryczny, więc nie porównuj go wprost z \[\[chropowatość|Ra]] na rysunku. Dla płytki wiper skorzystaj z danych producenta.
 
-<Wzor f="h \approx \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Wysokość nierówności" />
+<Wzor f="h \approx \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [µm]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Wysokość nierówności" />
 
 Przykład rachunkowy (wartości przyjęte do rachunku): posuw f = 0,2 mm/obr i trzy promienie naroża.
 
@@ -137,7 +137,7 @@ Dwukrotnie większy promień pozwala zwiększyć posuw około 1,4 raza przy tej 
 
 **Granica wzoru.** To przybliżenie dwóch jednakowych łuków, które przecinają się między śladami. Dokładny rachunek z twierdzenia Pitagorasa daje niewiele więcej, dopóki posuw jest mały:
 
-<Wzor f="h = 1000 \cdot \left(r_\varepsilon - \sqrt{r_\varepsilon^2 - \frac{f^2}{4}}\right)" legend="h — wysokość między dwoma łukami [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Model dwóch łuków" />
+<Wzor f="h = 1000 \cdot \left(r_\varepsilon - \sqrt{r_\varepsilon^2 - \frac{f^2}{4}}\right)" legend="h — wysokość między dwoma łukami [µm]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Model dwóch łuków" />
 
 <Table caption="Posuw 0,2 mm/obr: przybliżenie i model dwóch łuków" uklad="liczby">
   | Promień naroża | Przybliżenie | Dwa łuki |
@@ -153,5 +153,6 @@ Gdy posuw dochodzi do dwóch promieni naroża, łuki tylko się stykają. Przy w
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Zmiana promienia na tej samej oprawce:** trzeba wtedy poprawić korekcję wymiaru. Przy G41/G42 zmienia się też promień R w tabeli korekcji (lekcje T4.1 i T4.2).
-* **Gładka powierzchnia przy dużym posuwie:** pomaga płytka wiper, czyli płytka z narożem o specjalnym kształcie, które wygładza ślady posuwu. Druga droga to większy promień i mniejszy posuw. Wzór z tego artykułu nie dotyczy płytek wiper.
+* **Zmiana promienia na tej samej oprawce:** po zmianie płytki zmierz detal i sprawdź korekcję wymiaru. Nie dodawaj do X samej różnicy promieni. Przy G41/G42 wpisz nowy promień do tabeli korekcji (lekcje T4.1 i T4.2).
+* **Gładka powierzchnia przy dużym posuwie:** pomaga płytka wiper, której naroże wygładza ślady posuwu. Druga droga to większy promień albo mniejszy posuw.
+* **Symulator pokazuje tor:** promienie 0,4 i 0,8 mm możesz w nim porównać na łuku i fazie. Drgań, chropowatości i prześwitu korpusu nie sprawdzi.
