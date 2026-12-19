@@ -1,0 +1,420 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GCat • 20 demonstracji</title><style>body{background:#101113;color:#fafafa;font:16px/1.5 system-ui;max-width:980px;margin:4% auto;padding:16px}b,a{color:#ff994b}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}article{background:#1b1d21;padding:18px;border-radius:12px;border:1px solid #34383f;min-width:0}p{color:#c7cad0}pre{overflow:auto}summary{cursor:pointer}h3{margin:5px 0}a{display:inline-block;padding:8px 0}details{margin-top:10px}</style><b>GCAT / TECHNOLOGIA</b><h1>20 demonstracji obróbki CNC</h1><p>Wyłącznie do nauki w symulatorze. Kod i opisy są dostępne offline. Otwarcie przykładu w GCat wymaga internetu. Przed oceną widoku 3D sprawdź narzędzie i półfabrykat. Testy objęły parser i geometrię wybranych ruchów.</p><a href="#t">Toczenie (8)</a>　<a href="#f">Frezowanie (12)</a><h2 id="t">Toczenie</h2><p>Ustaw pręt Ø32 i sprawdź długość w symulatorze. X w średnicy. Dla O3107 potrzebny jest otwór wstępny Ø18.</p><section><article><b>O3101</b><h3>Planowanie czoła</h3><p>Pręt Ø32. Zebrać 0,5 mm z czoła.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwMSAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChDTk1HIDEyMDQwOClcbkc5NyBTNjAwIE0wM1xuRzAwIFgzNC4gWjIuXG5HMDAgWi0wLjVcbkcwMSBYMC4gRjAuMTJcbkcwMCBaMi5cbkcwMCBYNDAuXG5HMDAgWjUuXG5NMDVcbk0zMCIsIm1vZGUiOiJsYXRoZSIsIm5hbWUiOiJQbGFub3dhbmllIGN6b8WCYSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3101.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3101 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (CNMG 120408)
+G97 S600 M03
+G00 X34. Z2.
+G00 Z-0.5
+G01 X0. F0.12
+G00 Z2.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3102</b><h3>Toczenie wzdłużne</h3><p>Pręt Ø32 po planowaniu. Z0 na gotowym czole. Czop Ø30 na długości 40 mm.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwMiAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChDTk1HIDEyMDQwOClcbkc5NyBTNjAwIE0wM1xuRzAwIFgzNC4gWjIuXG5HMDAgWDMwLlxuRzAxIFotNDAuIEYwLjJcbkcwMSBYMzQuXG5HMDAgWjIuXG5HMDAgWDQwLlxuRzAwIFo1LlxuTTA1XG5NMzAiLCJtb2RlIjoibGF0aGUiLCJuYW1lIjoiVG9jemVuaWUgd3pkxYJ1xbxuZSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3102.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3102 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (CNMG 120408)
+G97 S600 M03
+G00 X34. Z2.
+G00 X30.
+G01 Z-40. F0.2
+G01 X34.
+G00 Z2.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3103</b><h3>Toczenie stożkowe</h3><p>Pręt Ø32. Średnica rośnie od 28 do 32 mm na długości 20 mm.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwMyAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChWQk1UIDE2MDQwNClcbkc5NyBTNjAwIE0wM1xuRzAwIFgzNC4gWjIuXG5HMDAgWDI4LlxuRzAxIFowLiBGMC4xMlxuRzAxIFgzMi4gWi0yMC5cbkcwMCBYMzYuXG5HMDAgWDQwLlxuRzAwIFo1LlxuTTA1XG5NMzAiLCJtb2RlIjoibGF0aGUiLCJuYW1lIjoiVG9jemVuaWUgc3Rvxbxrb3dlIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3103.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3103 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (VBMT 160404)
+G97 S600 M03
+G00 X34. Z2.
+G00 X28.
+G01 Z0. F0.12
+G01 X32. Z-20.
+G00 X36.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3104</b><h3>Toczenie profilowe</h3><p>Pręt Ø32. Czop Ø28, następnie łuk R2 do Ø32.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwNCAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChWQk1UIDE2MDQwNClcbkc5NyBTNjAwIE0wM1xuRzAwIFgzNC4gWjIuXG5HMDAgWDI4LlxuRzAxIFotMTguIEYwLjEyXG5HMDIgWDMyLiBaLTIwLiBSMi5cbkcwMCBYMzYuXG5HMDAgWDQwLlxuRzAwIFo1LlxuTTA1XG5NMzAiLCJtb2RlIjoibGF0aGUiLCJuYW1lIjoiVG9jemVuaWUgcHJvZmlsb3dlIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3104.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3104 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (VBMT 160404)
+G97 S600 M03
+G00 X34. Z2.
+G00 X28.
+G01 Z-18. F0.12
+G02 X32. Z-20. R2.
+G00 X36.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3105</b><h3>Rowkowanie</h3><p>Pręt Ø32. Wcięcie do Ø28 przy Z−12.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwNSAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChST1dLT1dZIDMgTU0pXG5HOTcgUzYwMCBNMDNcbkcwMCBYMzYuIFoyLlxuRzAwIFotMTIuXG5HMDEgWDI4LiBGMC4wOFxuRzAwIFgzNi5cbkcwMCBYNDAuXG5HMDAgWjUuXG5NMDVcbk0zMCIsIm1vZGUiOiJsYXRoZSIsIm5hbWUiOiJSb3drb3dhbmllIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3105.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3105 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (ROWKOWY 3 MM)
+G97 S600 M03
+G00 X36. Z2.
+G00 Z-12.
+G01 X28. F0.08
+G00 X36.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3106</b><h3>Przecinanie</h3><p>Pręt Ø32. Dojazd ostrza do osi przy Z−20. Model toru bez dynamiki oddzielanej części.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwNiAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChQUlpFQ0lOQUsgMiBNTSlcbkc5NyBTNjAwIE0wM1xuRzAwIFgzNi4gWjIuXG5HMDAgWi0yMC5cbkcwMSBYMC4gRjAuMDZcbkcwMCBYMzYuXG5HMDAgWDQwLlxuRzAwIFo1LlxuTTA1XG5NMzAiLCJtb2RlIjoibGF0aGUiLCJuYW1lIjoiUHJ6ZWNpbmFuaWUifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3106.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3106 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (PRZECINAK 2 MM)
+G97 S600 M03
+G00 X36. Z2.
+G00 Z-20.
+G01 X0. F0.06
+G00 X36.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3107</b><h3>Wytaczanie</h3><p>Tuleja Ø32 z gotowym otworem przelotowym Ø18. Wytoczenie do Ø20 na głębokość 15 mm. Bez otworu wstępnego oceniać wyłącznie tor.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwNyAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChOT1ogV0VXTi4gQ0NNVCAwNjAyMDQpXG5HOTcgUzYwMCBNMDNcbkcwMCBYMTYuIFoyLlxuRzAwIFgyMC5cbkcwMSBaLTE1LiBGMC4xMlxuRzAxIFgxNi5cbkcwMCBaMi5cbkcwMCBYNDAuXG5HMDAgWjUuXG5NMDVcbk0zMCIsIm1vZGUiOiJsYXRoZSIsIm5hbWUiOiJXeXRhY3phbmllIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3107.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3107 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (NOZ WEWN. CCMT 060204)
+G97 S600 M03
+G00 X16. Z2.
+G00 X20.
+G01 Z-15. F0.12
+G01 X16.
+G00 Z2.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article><article><b>O3108</b><h3>Nacinanie gwintu</h3><p>Pręt Ø32. Pojedyncze przejście G32 o skoku 2 mm. Pokaz synchronizacji, bez pełnego profilu gwintu.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzEwOCAoR0NBVCBERU1PIE9OTFkpXG5HMTggRzIxIEc0MCBHODAgRzk5XG5HNTRcblQwMTAxIChHV0lOVCA2MCBERUcpXG5HOTcgUzYwMCBNMDNcbkcwMCBYMzYuIFo0LlxuRzAwIFgzMS42XG5HMzIgWi0xNi4gRjIuXG5HMDAgWDM2LlxuRzAwIFo0LlxuRzAwIFg0MC5cbkcwMCBaNS5cbk0wNVxuTTMwIiwibW9kZSI6ImxhdGhlIiwibmFtZSI6Ik5hY2luYW5pZSBnd2ludHUifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Toczenie/O3108.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3108 (GCAT DEMO ONLY)
+G18 G21 G40 G80 G99
+G54
+T0101 (GWINT 60 DEG)
+G97 S600 M03
+G00 X36. Z4.
+G00 X31.6
+G32 Z-16. F2.
+G00 X36.
+G00 Z4.
+G00 X40.
+G00 Z5.
+M05
+M30</pre></details></article></section><h2 id="f">Frezowanie</h2><p>Płyta 80 × 50 × 12 mm. Zero w lewym dolnym narożu górnej powierzchni. Zacznij od porównania O3204 i O3205.</p><section><article><b>O3201</b><h3>Frezowanie czołowe</h3><p>Głowica Ø40. Dwa przejścia na głębokości 0,5 mm obejmują całą szerokość płyty.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwMSAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEdMT1dJQ0EgRkk0MClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFgtMjQuIFkxMi5cbkcwMCBaMi5cbkcwMSBaLTAuNSBGMTAwLlxuRzAxIFgxMDQuIEYzMjAuXG5HMDEgWTM4LlxuRzAxIFgtMjQuXG5HMDAgWjE1LlxuTTA1XG5NMzAiLCJtb2RlIjoibWlsbCIsInN0b2NrIjp7IngiOjgwLCJ5Ijo1MCwieiI6MTIsIm94IjowLCJveSI6MCwib3oiOjEyfSwibmFtZSI6IkZyZXpvd2FuaWUgY3pvxYJvd2UifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3201.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3201 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (GLOWICA FI40)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-24. Y12.
+G00 Z2.
+G01 Z-0.5 F100.
+G01 X104. F320.
+G01 Y38.
+G01 X-24.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3202</b><h3>Frezowanie walcowe</h3><p>Obróbka bocznej powierzchni na całej wysokości płyty. Frez wystaje 0,5 mm poniżej spodu. Model zakłada wolną przestrzeń pod krawędzią.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwMiAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg5MC4gWS0zLlxuRzAwIFoyLlxuRzAxIFotMTIuNSBGMTAwLlxuRzAxIFgtMTAuIEYzMDAuXG5HMDAgWjE1LlxuTTA1XG5NMzAiLCJtb2RlIjoibWlsbCIsInN0b2NrIjp7IngiOjgwLCJ5Ijo1MCwieiI6MTIsIm94IjowLCJveSI6MCwib3oiOjEyfSwibmFtZSI6IkZyZXpvd2FuaWUgd2FsY293ZSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3202.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3202 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X90. Y-3.
+G00 Z2.
+G01 Z-12.5 F100.
+G01 X-10. F300.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3203</b><h3>Frezowanie walcowo-czołowe</h3><p>Stopień o szerokości 4 mm i głębokości 3 mm. Wskaż ściankę i dno.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwMyAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg5MC4gWS0xLlxuRzAwIFoyLlxuRzAxIFotMy4gRjEwMC5cbkcwMSBYLTEwLiBGMzAwLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJGcmV6b3dhbmllIHdhbGNvd28tY3pvxYJvd2UifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3203.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3203 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X90. Y-1.
+G00 Z2.
+G01 Z-3. F100.
+G01 X-10. F300.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3204</b><h3>Frezowanie współbieżne</h3><p>Dolna krawędź, M03, przejazd od prawej do lewej. Obserwuj początek styku ostrza z materiałem.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwNCAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg5MC4gWS0zLlxuRzAwIFoyLlxuRzAxIFotMy4gRjEwMC5cbkcwMSBYLTEwLiBGMzAwLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJGcmV6b3dhbmllIHdzcMOzxYJiaWXFvG5lIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3204.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3204 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X90. Y-3.
+G00 Z2.
+G01 Z-3. F100.
+G01 X-10. F300.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3205</b><h3>Frezowanie przeciwbieżne</h3><p>Dolna krawędź, M03, przejazd od lewej do prawej. Porównaj z O3204.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwNSAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFgtMTAuIFktMy5cbkcwMCBaMi5cbkcwMSBaLTMuIEYxMDAuXG5HMDEgWDkwLiBGMzAwLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJGcmV6b3dhbmllIHByemVjaXdiaWXFvG5lIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3205.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3205 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-10. Y-3.
+G00 Z2.
+G01 Z-3. F100.
+G01 X90. F300.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3206</b><h3>Rowek otwarty</h3><p>Rowek szerokości 10 mm i głębokości 3 mm. Na przeciwległych ściankach występują różne kierunki skrawania.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwNiAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFgtMTAuIFkyNS5cbkcwMCBaMi5cbkcwMSBaLTMuIEYxMDAuXG5HMDEgWDkwLiBGMjYwLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJSb3dlayBvdHdhcnR5In0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3206.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3206 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-10. Y25.
+G00 Z2.
+G01 Z-3. F100.
+G01 X90. F260.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3207</b><h3>Kieszeń kołowa</h3><p>Kieszeń Ø30 mm, głębokość 2 mm. Frez Ø10 z możliwością zagłębiania osiowego. Trzy okręgi o promieniach 4, 7 i 10 mm.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwNyAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg0MC4gWTI1LlxuRzAwIFoyLlxuRzAxIFotMi4gRjEwMC5cbkcwMSBYNDQuIEYyNTAuXG5HMDMgSS00LiBKMC5cbkcwMSBYNDcuXG5HMDMgSS03LiBKMC5cbkcwMSBYNTAuXG5HMDMgSS0xMC4gSjAuXG5HMDEgWDQwLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJLaWVzemXFhCBrb8WCb3dhIn0" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3207.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3207 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X40. Y25.
+G00 Z2.
+G01 Z-2. F100.
+G01 X44. F250.
+G03 I-4. J0.
+G01 X47.
+G03 I-7. J0.
+G01 X50.
+G03 I-10. J0.
+G01 X40.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3208</b><h3>Kontur zewnętrzny</h3><p>Obrys 70 × 40 mm z narożami R5 na głębokości 2 mm. Promień toru środka freza wynosi 10 mm.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwOCAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFgtMTAuIFkxMC5cbkcwMCBaMi5cbkcwMSBaLTIuIEYxMDAuXG5HMDEgWDAuIEYyODAuXG5HMDEgWTQwLlxuRzAyIFgxMC4gWTUwLiBSMTAuXG5HMDEgWDcwLlxuRzAyIFg4MC4gWTQwLiBSMTAuXG5HMDEgWTEwLlxuRzAyIFg3MC4gWTAuIFIxMC5cbkcwMSBYMTAuXG5HMDIgWDAuIFkxMC4gUjEwLlxuRzAxIFgtMTAuXG5HMDAgWjE1LlxuTTA1XG5NMzAiLCJtb2RlIjoibWlsbCIsInN0b2NrIjp7IngiOjgwLCJ5Ijo1MCwieiI6MTIsIm94IjowLCJveSI6MCwib3oiOjEyfSwibmFtZSI6IktvbnR1ciB6ZXduxJl0cnpueSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3208.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3208 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-10. Y10.
+G00 Z2.
+G01 Z-2. F100.
+G01 X0. F280.
+G01 Y40.
+G02 X10. Y50. R10.
+G01 X70.
+G02 X80. Y40. R10.
+G01 Y10.
+G02 X70. Y0. R10.
+G01 X10.
+G02 X0. Y10. R10.
+G01 X-10.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3209</b><h3>Powierzchnia przestrzenna</h3><p>Jedenaście równoległych przejść freza kulistego Ø10. Zmiana Z między ścieżkami tworzy wypukły pas. Powiększony krok 3 mm uwidacznia ślady przejść.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIwOSAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogS1VMSVNUWSBGSTEwKVxuRzAwIEc0MyBIMDEgWjE1LlxuUzI0MDAgTTAzXG5HMDAgWC04LiBZMTAuXG5HMDAgWjIuXG5HMDEgWi0zLiBGMTAwLlxuRzAxIFg4OC4gRjMyMC5cbkcwMSBZMTMuIFotMi4yOFxuRzAxIFgtOC4gRjMyMC5cbkcwMSBZMTYuIFotMS43MlxuRzAxIFg4OC4gRjMyMC5cbkcwMSBZMTkuIFotMS4zMlxuRzAxIFgtOC4gRjMyMC5cbkcwMSBZMjIuIFotMS4wOFxuRzAxIFg4OC4gRjMyMC5cbkcwMSBZMjUuIFotMS4wMFxuRzAxIFgtOC4gRjMyMC5cbkcwMSBZMjguIFotMS4wOFxuRzAxIFg4OC4gRjMyMC5cbkcwMSBZMzEuIFotMS4zMlxuRzAxIFgtOC4gRjMyMC5cbkcwMSBZMzQuIFotMS43MlxuRzAxIFg4OC4gRjMyMC5cbkcwMSBZMzcuIFotMi4yOFxuRzAxIFgtOC4gRjMyMC5cbkcwMSBZNDAuIFotMy4wMFxuRzAxIFg4OC4gRjMyMC5cbkcwMCBaMTUuXG5NMDVcbk0zMCIsIm1vZGUiOiJtaWxsIiwic3RvY2siOnsieCI6ODAsInkiOjUwLCJ6IjoxMiwib3giOjAsIm95IjowLCJveiI6MTJ9LCJuYW1lIjoiUG93aWVyemNobmlhIHByemVzdHJ6ZW5uYSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3209.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3209 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ KULISTY FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-8. Y10.
+G00 Z2.
+G01 Z-3. F100.
+G01 X88. F320.
+G01 Y13. Z-2.28
+G01 X-8. F320.
+G01 Y16. Z-1.72
+G01 X88. F320.
+G01 Y19. Z-1.32
+G01 X-8. F320.
+G01 Y22. Z-1.08
+G01 X88. F320.
+G01 Y25. Z-1.00
+G01 X-8. F320.
+G01 Y28. Z-1.08
+G01 X88. F320.
+G01 Y31. Z-1.32
+G01 X-8. F320.
+G01 Y34. Z-1.72
+G01 X88. F320.
+G01 Y37. Z-2.28
+G01 X-8. F320.
+G01 Y40. Z-3.00
+G01 X88. F320.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3210</b><h3>Frezowanie gwintu</h3><p>Najpierw frez Ø10 wykonuje kieszeń Ø18. Następnie jednozwojny frez Ø8 pokonuje trzy obroty po torze R6. Z rośnie o 1,5 mm na obrót. To ilustracja skoku, bez oceny klasy gwintu.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIxMCAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg0NC4gWTI1LlxuRzAwIFoyLlxuRzAxIFowLiBGMTAwLlxuRzAzIEktNC4gSjAuIFotMi4gRjIwMC5cbkcwMyBJLTQuIEowLiBaLTQuXG5HMDMgSS00LiBKMC4gWi02LlxuRzAzIEktNC4gSjAuIFotOC5cbkcwMyBJLTQuIEowLlxuRzAwIFoxNS5cbk0wNVxuVDAyIE0wNiAoRlJFWiBETyBHV0lOVE9XIEZJOCBQMS41KVxuRzAwIEc0MyBIMDIgWjE1LlxuUzE4MDAgTTAzXG5HMDAgWDQwLiBZMjUuXG5HMDAgWjEuXG5HMDEgWi02LiBGOTAuXG5HMDEgWDQ2LiBGMTIwLlxuRzAzIEktNi4gSjAuIFotNC41XG5HMDMgSS02LiBKMC4gWi0zLlxuRzAzIEktNi4gSjAuIFotMS41XG5HMDEgWDQwLlxuRzAwIFozLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJGcmV6b3dhbmllIGd3aW50dSJ9" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3210.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3210 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X44. Y25.
+G00 Z2.
+G01 Z0. F100.
+G03 I-4. J0. Z-2. F200.
+G03 I-4. J0. Z-4.
+G03 I-4. J0. Z-6.
+G03 I-4. J0. Z-8.
+G03 I-4. J0.
+G00 Z15.
+M05
+T02 M06 (FREZ DO GWINTOW FI8 P1.5)
+G00 G43 H02 Z15.
+S1800 M03
+G00 X40. Y25.
+G00 Z1.
+G01 Z-6. F90.
+G01 X46. F120.
+G03 I-6. J0. Z-4.5
+G03 I-6. J0. Z-3.
+G03 I-6. J0. Z-1.5
+G01 X40.
+G00 Z3.
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3211</b><h3>Frezowanie trochoidalne</h3><p>Fragment wejścia w rowek. Osiem pętli o promieniu ruchu kołowego 5 mm z przesunięciem o 4 mm na obrót. Aproksymacja odcinkami G01 służy pokazaniu ruchu.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIxMSAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkk4KVxuRzAwIEc0MyBIMDEgWjE1LlxuUzI0MDAgTTAzXG5HMDAgWC0xMC4gWTIwLlxuRzAwIFoyLlxuRzAxIFotMi4gRjEwMC5cbkcwMSBYLTcuODM3IFkyMC4zODEgRjI4MC5cbkcwMSBYLTUuOTY0IFkyMS40NjRcbkcwMSBYLTQuNjMxIFkyMy4wODdcbkcwMSBYLTQuMDAwIFkyNS4wMDBcbkcwMSBYLTQuMTMxIFkyNi45MTNcbkcwMSBYLTQuOTY0IFkyOC41MzZcbkcwMSBYLTYuMzM3IFkyOS42MTlcbkcwMSBYLTguMDAwIFkzMC4wMDBcbkcwMSBYLTkuNjYzIFkyOS42MTlcbkcwMSBYLTExLjAzNiBZMjguNTM2XG5HMDEgWC0xMS44NjkgWTI2LjkxM1xuRzAxIFgtMTIuMDAwIFkyNS4wMDBcbkcwMSBYLTExLjM2OSBZMjMuMDg3XG5HMDEgWC0xMC4wMzYgWTIxLjQ2NFxuRzAxIFgtOC4xNjMgWTIwLjM4MVxuRzAxIFgtNi4wMDAgWTIwLjAwMFxuRzAxIFgtMy44MzcgWTIwLjM4MVxuRzAxIFgtMS45NjQgWTIxLjQ2NFxuRzAxIFgtMC42MzEgWTIzLjA4N1xuRzAxIFgwLjAwMCBZMjUuMDAwXG5HMDEgWC0wLjEzMSBZMjYuOTEzXG5HMDEgWC0wLjk2NCBZMjguNTM2XG5HMDEgWC0yLjMzNyBZMjkuNjE5XG5HMDEgWC00LjAwMCBZMzAuMDAwXG5HMDEgWC01LjY2MyBZMjkuNjE5XG5HMDEgWC03LjAzNiBZMjguNTM2XG5HMDEgWC03Ljg2OSBZMjYuOTEzXG5HMDEgWC04LjAwMCBZMjUuMDAwXG5HMDEgWC03LjM2OSBZMjMuMDg3XG5HMDEgWC02LjAzNiBZMjEuNDY0XG5HMDEgWC00LjE2MyBZMjAuMzgxXG5HMDEgWC0yLjAwMCBZMjAuMDAwXG5HMDEgWDAuMTYzIFkyMC4zODFcbkcwMSBYMi4wMzYgWTIxLjQ2NFxuRzAxIFgzLjM2OSBZMjMuMDg3XG5HMDEgWDQuMDAwIFkyNS4wMDBcbkcwMSBYMy44NjkgWTI2LjkxM1xuRzAxIFgzLjAzNiBZMjguNTM2XG5HMDEgWDEuNjYzIFkyOS42MTlcbkcwMSBYMC4wMDAgWTMwLjAwMFxuRzAxIFgtMS42NjMgWTI5LjYxOVxuRzAxIFgtMy4wMzYgWTI4LjUzNlxuRzAxIFgtMy44NjkgWTI2LjkxM1xuRzAxIFgtNC4wMDAgWTI1LjAwMFxuRzAxIFgtMy4zNjkgWTIzLjA4N1xuRzAxIFgtMi4wMzYgWTIxLjQ2NFxuRzAxIFgtMC4xNjMgWTIwLjM4MVxuRzAxIFgyLjAwMCBZMjAuMDAwXG5HMDEgWDQuMTYzIFkyMC4zODFcbkcwMSBYNi4wMzYgWTIxLjQ2NFxuRzAxIFg3LjM2OSBZMjMuMDg3XG5HMDEgWDguMDAwIFkyNS4wMDBcbkcwMSBYNy44NjkgWTI2LjkxM1xuRzAxIFg3LjAzNiBZMjguNTM2XG5HMDEgWDUuNjYzIFkyOS42MTlcbkcwMSBYNC4wMDAgWTMwLjAwMFxuRzAxIFgyLjMzNyBZMjkuNjE5XG5HMDEgWDAuOTY0IFkyOC41MzZcbkcwMSBYMC4xMzEgWTI2LjkxM1xuRzAxIFgwLjAwMCBZMjUuMDAwXG5HMDEgWDAuNjMxIFkyMy4wODdcbkcwMSBYMS45NjQgWTIxLjQ2NFxuRzAxIFgzLjgzNyBZMjAuMzgxXG5HMDEgWDYuMDAwIFkyMC4wMDBcbkcwMSBYOC4xNjMgWTIwLjM4MVxuRzAxIFgxMC4wMzYgWTIxLjQ2NFxuRzAxIFgxMS4zNjkgWTIzLjA4N1xuRzAxIFgxMi4wMDAgWTI1LjAwMFxuRzAxIFgxMS44NjkgWTI2LjkxM1xuRzAxIFgxMS4wMzYgWTI4LjUzNlxuRzAxIFg5LjY2MyBZMjkuNjE5XG5HMDEgWDguMDAwIFkzMC4wMDBcbkcwMSBYNi4zMzcgWTI5LjYxOVxuRzAxIFg0Ljk2NCBZMjguNTM2XG5HMDEgWDQuMTMxIFkyNi45MTNcbkcwMSBYNC4wMDAgWTI1LjAwMFxuRzAxIFg0LjYzMSBZMjMuMDg3XG5HMDEgWDUuOTY0IFkyMS40NjRcbkcwMSBYNy44MzcgWTIwLjM4MVxuRzAxIFgxMC4wMDAgWTIwLjAwMFxuRzAxIFgxMi4xNjMgWTIwLjM4MVxuRzAxIFgxNC4wMzYgWTIxLjQ2NFxuRzAxIFgxNS4zNjkgWTIzLjA4N1xuRzAxIFgxNi4wMDAgWTI1LjAwMFxuRzAxIFgxNS44NjkgWTI2LjkxM1xuRzAxIFgxNS4wMzYgWTI4LjUzNlxuRzAxIFgxMy42NjMgWTI5LjYxOVxuRzAxIFgxMi4wMDAgWTMwLjAwMFxuRzAxIFgxMC4zMzcgWTI5LjYxOVxuRzAxIFg4Ljk2NCBZMjguNTM2XG5HMDEgWDguMTMxIFkyNi45MTNcbkcwMSBYOC4wMDAgWTI1LjAwMFxuRzAxIFg4LjYzMSBZMjMuMDg3XG5HMDEgWDkuOTY0IFkyMS40NjRcbkcwMSBYMTEuODM3IFkyMC4zODFcbkcwMSBYMTQuMDAwIFkyMC4wMDBcbkcwMSBYMTYuMTYzIFkyMC4zODFcbkcwMSBYMTguMDM2IFkyMS40NjRcbkcwMSBYMTkuMzY5IFkyMy4wODdcbkcwMSBYMjAuMDAwIFkyNS4wMDBcbkcwMSBYMTkuODY5IFkyNi45MTNcbkcwMSBYMTkuMDM2IFkyOC41MzZcbkcwMSBYMTcuNjYzIFkyOS42MTlcbkcwMSBYMTYuMDAwIFkzMC4wMDBcbkcwMSBYMTQuMzM3IFkyOS42MTlcbkcwMSBYMTIuOTY0IFkyOC41MzZcbkcwMSBYMTIuMTMxIFkyNi45MTNcbkcwMSBYMTIuMDAwIFkyNS4wMDBcbkcwMSBYMTIuNjMxIFkyMy4wODdcbkcwMSBYMTMuOTY0IFkyMS40NjRcbkcwMSBYMTUuODM3IFkyMC4zODFcbkcwMSBYMTguMDAwIFkyMC4wMDBcbkcwMSBYMjAuMTYzIFkyMC4zODFcbkcwMSBYMjIuMDM2IFkyMS40NjRcbkcwMSBYMjMuMzY5IFkyMy4wODdcbkcwMSBYMjQuMDAwIFkyNS4wMDBcbkcwMSBYMjMuODY5IFkyNi45MTNcbkcwMSBYMjMuMDM2IFkyOC41MzZcbkcwMSBYMjEuNjYzIFkyOS42MTlcbkcwMSBYMjAuMDAwIFkzMC4wMDBcbkcwMSBYMTguMzM3IFkyOS42MTlcbkcwMSBYMTYuOTY0IFkyOC41MzZcbkcwMSBYMTYuMTMxIFkyNi45MTNcbkcwMSBYMTYuMDAwIFkyNS4wMDBcbkcwMSBYMTYuNjMxIFkyMy4wODdcbkcwMSBYMTcuOTY0IFkyMS40NjRcbkcwMSBYMTkuODM3IFkyMC4zODFcbkcwMSBYMjIuMDAwIFkyMC4wMDBcbkcwMCBaMTUuXG5NMDVcbk0zMCIsIm1vZGUiOiJtaWxsIiwic3RvY2siOnsieCI6ODAsInkiOjUwLCJ6IjoxMiwib3giOjAsIm95IjowLCJveiI6MTJ9LCJuYW1lIjoiRnJlem93YW5pZSB0cm9jaG9pZGFsbmUifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3211.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3211 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI8)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X-10. Y20.
+G00 Z2.
+G01 Z-2. F100.
+G01 X-7.837 Y20.381 F280.
+G01 X-5.964 Y21.464
+G01 X-4.631 Y23.087
+G01 X-4.000 Y25.000
+G01 X-4.131 Y26.913
+G01 X-4.964 Y28.536
+G01 X-6.337 Y29.619
+G01 X-8.000 Y30.000
+G01 X-9.663 Y29.619
+G01 X-11.036 Y28.536
+G01 X-11.869 Y26.913
+G01 X-12.000 Y25.000
+G01 X-11.369 Y23.087
+G01 X-10.036 Y21.464
+G01 X-8.163 Y20.381
+G01 X-6.000 Y20.000
+G01 X-3.837 Y20.381
+G01 X-1.964 Y21.464
+G01 X-0.631 Y23.087
+G01 X0.000 Y25.000
+G01 X-0.131 Y26.913
+G01 X-0.964 Y28.536
+G01 X-2.337 Y29.619
+G01 X-4.000 Y30.000
+G01 X-5.663 Y29.619
+G01 X-7.036 Y28.536
+G01 X-7.869 Y26.913
+G01 X-8.000 Y25.000
+G01 X-7.369 Y23.087
+G01 X-6.036 Y21.464
+G01 X-4.163 Y20.381
+G01 X-2.000 Y20.000
+G01 X0.163 Y20.381
+G01 X2.036 Y21.464
+G01 X3.369 Y23.087
+G01 X4.000 Y25.000
+G01 X3.869 Y26.913
+G01 X3.036 Y28.536
+G01 X1.663 Y29.619
+G01 X0.000 Y30.000
+G01 X-1.663 Y29.619
+G01 X-3.036 Y28.536
+G01 X-3.869 Y26.913
+G01 X-4.000 Y25.000
+G01 X-3.369 Y23.087
+G01 X-2.036 Y21.464
+G01 X-0.163 Y20.381
+G01 X2.000 Y20.000
+G01 X4.163 Y20.381
+G01 X6.036 Y21.464
+G01 X7.369 Y23.087
+G01 X8.000 Y25.000
+G01 X7.869 Y26.913
+G01 X7.036 Y28.536
+G01 X5.663 Y29.619
+G01 X4.000 Y30.000
+G01 X2.337 Y29.619
+G01 X0.964 Y28.536
+G01 X0.131 Y26.913
+G01 X0.000 Y25.000
+G01 X0.631 Y23.087
+G01 X1.964 Y21.464
+G01 X3.837 Y20.381
+G01 X6.000 Y20.000
+G01 X8.163 Y20.381
+G01 X10.036 Y21.464
+G01 X11.369 Y23.087
+G01 X12.000 Y25.000
+G01 X11.869 Y26.913
+G01 X11.036 Y28.536
+G01 X9.663 Y29.619
+G01 X8.000 Y30.000
+G01 X6.337 Y29.619
+G01 X4.964 Y28.536
+G01 X4.131 Y26.913
+G01 X4.000 Y25.000
+G01 X4.631 Y23.087
+G01 X5.964 Y21.464
+G01 X7.837 Y20.381
+G01 X10.000 Y20.000
+G01 X12.163 Y20.381
+G01 X14.036 Y21.464
+G01 X15.369 Y23.087
+G01 X16.000 Y25.000
+G01 X15.869 Y26.913
+G01 X15.036 Y28.536
+G01 X13.663 Y29.619
+G01 X12.000 Y30.000
+G01 X10.337 Y29.619
+G01 X8.964 Y28.536
+G01 X8.131 Y26.913
+G01 X8.000 Y25.000
+G01 X8.631 Y23.087
+G01 X9.964 Y21.464
+G01 X11.837 Y20.381
+G01 X14.000 Y20.000
+G01 X16.163 Y20.381
+G01 X18.036 Y21.464
+G01 X19.369 Y23.087
+G01 X20.000 Y25.000
+G01 X19.869 Y26.913
+G01 X19.036 Y28.536
+G01 X17.663 Y29.619
+G01 X16.000 Y30.000
+G01 X14.337 Y29.619
+G01 X12.964 Y28.536
+G01 X12.131 Y26.913
+G01 X12.000 Y25.000
+G01 X12.631 Y23.087
+G01 X13.964 Y21.464
+G01 X15.837 Y20.381
+G01 X18.000 Y20.000
+G01 X20.163 Y20.381
+G01 X22.036 Y21.464
+G01 X23.369 Y23.087
+G01 X24.000 Y25.000
+G01 X23.869 Y26.913
+G01 X23.036 Y28.536
+G01 X21.663 Y29.619
+G01 X20.000 Y30.000
+G01 X18.337 Y29.619
+G01 X16.964 Y28.536
+G01 X16.131 Y26.913
+G01 X16.000 Y25.000
+G01 X16.631 Y23.087
+G01 X17.964 Y21.464
+G01 X19.837 Y20.381
+G01 X22.000 Y20.000
+G00 Z15.
+M05
+M30</pre></details></article><article><b>O3212</b><h3>Interpolacja śrubowa</h3><p>Frez Ø10 schodzi po linii śrubowej R4. Cztery obroty po 1 mm oraz jeden okrąg na stałej głębokości wyrównujący dno Ø18.</p><a href="https://gcat.pl/symulator?kod=eyJzcmMiOiJPMzIxMiAoR0NBVCBERU1PIE9OTFkpXG5HMjEgRzE3IEc5MCBHOTQgRzQwIEc4MCBHNTRcblQwMSBNMDYgKEZSRVogRkkxMClcbkcwMCBHNDMgSDAxIFoxNS5cblMyNDAwIE0wM1xuRzAwIFg0NC4gWTI1LlxuRzAwIFoyLlxuRzAxIFowLiBGMTAwLlxuRzAzIEktNC4gSjAuIFotMS4gRjIwMC5cbkcwMyBJLTQuIEowLiBaLTIuXG5HMDMgSS00LiBKMC4gWi0zLlxuRzAzIEktNC4gSjAuIFotNC5cbkcwMyBJLTQuIEowLlxuRzAwIFoxNS5cbk0wNVxuTTMwIiwibW9kZSI6Im1pbGwiLCJzdG9jayI6eyJ4Ijo4MCwieSI6NTAsInoiOjEyLCJveCI6MCwib3kiOjAsIm96IjoxMn0sIm5hbWUiOiJJbnRlcnBvbGFjamEgxZtydWJvd2EifQ" target="_blank" rel="noopener">Otwórz w GCat ↗</a>　<a href="Frezowanie/O3212.txt">Plik TXT</a><details><summary>Pokaż kod</summary><pre>O3212 (GCAT DEMO ONLY)
+G21 G17 G90 G94 G40 G80 G54
+T01 M06 (FREZ FI10)
+G00 G43 H01 Z15.
+S2400 M03
+G00 X44. Y25.
+G00 Z2.
+G01 Z0. F100.
+G03 I-4. J0. Z-1. F200.
+G03 I-4. J0. Z-2.
+G03 I-4. J0. Z-3.
+G03 I-4. J0. Z-4.
+G03 I-4. J0.
+G00 Z15.
+M05
+M30</pre></details></article></section></html>

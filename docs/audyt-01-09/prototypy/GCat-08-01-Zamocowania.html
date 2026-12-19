@@ -1,0 +1,26 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCat · Co ustala położenie części?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0c10;color:#edf1f7;font:16px/1.5 system-ui}main{max-width:730px;margin:auto;padding:clamp(12px,4vw,36px)}small{color:#ff994b;font-weight:bold;letter-spacing:.13em}h1{font-size:clamp(23px,5vw,32px);line-height:1.15;margin:12px 0 20px}section{display:flex;gap:7px;flex-wrap:wrap}button{border:1px solid #465063;background:#171d25;color:inherit;padding:10px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px;min-height:44px}button[aria-pressed=true]{color:#ffac6a;border-color:#ff8b38;background:#302016}button:focus-visible{outline:3px solid #67ccff}svg{display:block;width:100%;margin:12px 0;border-radius:14px;background:#111720}g{stroke:#bccada;stroke-width:1.5;fill:#344152}g.active{fill:#93481e;stroke:#ff9b50;stroke-width:2.5}text{fill:white;font:bold 17px system-ui;stroke:none;text-anchor:middle}circle{fill:#111720}article{padding:15px 18px;background:#151b23;border-left:3px solid #ff9341;border-radius:6px;margin-top:16px}p{margin:5px 0;color:#ccdae7}footer{font-size:13px;color:#99a8ba;margin:16px 0}#quiz{margin-top:16px}#answer{color:#9fe0c6}
+</style><main><small>GCAT　 /　 MOCOWANIE　 08.01</small><h1>Co ustala położenie części?</h1>
+<section id="tabs"><button onclick="switchTo(0)">Kostka w imadle</button><button onclick="switchTo(1)">Wałek w uchwycie</button></section>
+<svg viewBox="0 0 520 254" role="img" id="fig"></svg><section id="items"></section>
+<article aria-live="polite"><strong id="head"></strong><p id="desc"></p></article>
+<button id="quiz" onclick="ask()">Sprawdź się</button><p id="question"></p><section id="choices"></section><p id="answer" aria-live="polite"></p>
+<footer>Schemat poglądowy · Wybierz numer na rysunku lub nazwę elementu. Podświetlenie oznacza wybrany element. Model nie wyznacza sił mocowania.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let mode=0;
+const parts=[
+[['Szczęka stała','Wyznacza położenie bocznej powierzchni kostki. Szczęka ruchoma dociska do niej przedmiot.','M130 29H410V72H130Z',270,50],
+['Szczęka ruchoma','Dociska kostkę do szczęki stałej. Sam docisk nie zapewnia powtarzalnego położenia wzdłuż szczęk.','M130 182H410V225H130Z',270,204],
+['Opór boczny','Wyznacza położenie kostki wzdłuż szczęk. To od niego zależy powtarzalność położenia lewego czoła w tym ustawieniu.','M92 105H146V149H92Z',119,126],
+['Podkładki równoległe','Podpierają kostkę i ustalają jej wysokość. Widoczne linią przerywaną pod półprzezroczystym przedmiotem.','M130 75H410V103H130Z M130 151H410V179H130Z',256,89]],
+[['Szczęki uchwytu','W tym uchwycie samocentrującym szczęki centrują wałek na powierzchni walcowej i zaciskają go. Widok uproszczony przedstawia obrys strefy chwytu.','M86 46H186V93H86Z M86 161H186V208H86Z',134,69],
+['Opór osiowy','Lewe czoło wałka przylega do oporu. W tym przykładzie opór określa, jak głęboko wałek wchodzi w uchwyt.','M36 108H112V146H36Z',78,127],
+['Kieł konika','Kieł współpracuje z nakiełkiem i podpiera wysunięty koniec wałka. Ogranicza ugięcie podczas obróbki.','M362 127L425 91H488V163H425Z',451,127]]];
+function switchTo(m){mode=m;[...el('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));el('items').innerHTML=parts[m].map((p,i)=>'<button onclick="show('+i+')">'+(i+1)+' · '+p[0]+'</button>').join('');for(let id of ['question','answer','choices'])el(id).replaceChildren();show(0)}
+function show(n){let a=parts[mode];el('fig').setAttribute('aria-label',mode?'Wałek w uchwycie, widok wzdłużny. Wybrano '+a[n][0]:'Imadło z góry. Wybrano '+a[n][0]);el('fig').innerHTML=(mode?'<g><path d="M25 29H105V225H25Z"/><path fill="#506175" d="M112 93H385V114L362 127L385 140V161H112Z"/></g><path stroke="#b3bfce" stroke-dasharray="10 5 2 5" d="M15 127H502"/>':'<g><rect x="146" y="72" width="247" height="110" fill="#506175"/></g>')+a.map((p,i)=>'<g style="cursor:pointer" onclick="show('+i+')" class="'+(i===n?'active':'')+'"><path '+(!mode&&i===3?'stroke-dasharray="6 4" fill-opacity=".55" ':'')+'d="'+p[2]+'"/><circle cx="'+p[3]+'" cy="'+p[4]+'" r="13"/><text x="'+p[3]+'" y="'+(p[4]+6)+'">'+(i+1)+'</text></g>').join('')+'<text x="260" y="'+(mode?117:133)+'">'+(mode?'Wałek':'Kostka')+'</text>';[...el('items').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));el('head').textContent=a[n][0];el('desc').textContent=a[n][1]}
+function ask(){el('answer').textContent='';el('question').textContent=mode?'Co wyznacza głębokość wsunięcia wałka w tym przykładzie?':'Co ustala położenie kostki wzdłuż szczęk?';el('choices').innerHTML=parts[mode].map((p,i)=>'<button onclick="check('+i+')">'+p[0]+'</button>').join('')}
+function check(i){show(i);el('answer').textContent=i===(mode?1:2)?'Tak. '+parts[mode][i][1]:'Spróbuj ponownie. '+parts[mode][i][1]}
+switchTo(0)
+</script></html>

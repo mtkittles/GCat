@@ -1,0 +1,31 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCat • Dobór frezu</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:5vw 18px;font:16px/1.5 system-ui;background:#0d1014;color:#edf2f7}b,a,output{color:#ff994b}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em;margin:12px 0}h2{font-size:22px;margin-top:0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}button,select{cursor:pointer;background:#202733;border:1px solid #394351;border-radius:9px;color:white;font:inherit;padding:9px 13px}button[aria-pressed=true]{background:#ff953f;color:#151515}main{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid #394351;border-radius:16px;background:#141a22;overflow:hidden}section,aside{padding:20px}section{align-self:center;text-align:center}aside{background:#1b222c}svg{width:100%;display:block}small,p{color:#bcc8d4}label{display:block;margin:10px 0}input{width:100%;accent-color:#ff953f}output{float:right}#result{color:#8ed8ff;font-weight:600}summary{cursor:pointer;margin-top:14px}a{display:inline-block;margin-top:12px}@media(max-width:700px){main{grid-template-columns:1fr}section{padding:10px}button{font-size:14px}}
+</style>
+<b>GCat</b>　<small>TECHNOLOGIA　/　FREZOWANIE</small><h1>Co chcesz wykonać?</h1>
+<nav id="options"></nav><main><section><svg viewBox="0 0 360 245" role="img" id="drawing"></svg><small>Przekrój poglądowy • <b>profil obrabiany</b></small></section>
+<aside><h2 id="title"></h2><p id="entry"></p><div id="ctrl"></div><div id="result" aria-live="polite"></div><a id="lesson">Otwórz kartę narzędzia ↗</a></aside></main>
+<details><summary>Jak odczytać R2 na rysunku kieszeni?</summary><p>Sprawdź, do której powierzchni biegnie linia odniesienia. Promień między dnem i ścianką możesz wykonać narożem frezu Ø10 R2. W widoku z góry obwód tego samego narzędzia ma promień 5 mm. Przy pionowej osi nie zmieści się on w wewnętrznym narożu R2 między dwiema ściankami.</p></details>
+<p><small>Prototyp dydaktyczny. Narzędzia pokazano nad przekrojem. Schematy nie odwzorowują ruchu ani wymiarów oprawki. Sprawdź dopuszczalne wejście w dokumentacji narzędzia.</small></p>
+<script>
+const $=id=>document.getElementById(id),links=["frez-trzpieniowy-walcowy","frez-kulisty-i-z-narozem","glowica-frezowa","frez-tarczowy-i-teowy","frez-fazowy"]
+const rows=[
+['Płaskie dno','Frez palcowy z płaskim czołem',0,'Przy zamkniętej kieszeni sprawdź, czy frez pozwala wejść po rampie lub linii śrubowej.','M98 140V196H262V140','M139 55V115H221V55'],
+['Powierzchnia 3D','Frez kulisty',1,'Poniżej widzisz ślad jednego przejścia. Przy wykańczaniu zwróć uwagę na odstęp między torami.','M120 140A60 60 0 0 0 240 140','M139 50V74A41 41 0 0 0 221 74V50'],
+['Promień przy dnie','Frez z promieniem naroża',1,'Płaski fragment czoła kształtuje dno. Promień na obwodzie tworzy przejście w ściankę.','M98 140V176Q98 196 118 196H242Q262 196 262 176V140','M139 55V100Q139 115 154 115H206Q221 115 221 100V55'],
+['Planowanie','Głowica do frezowania czołowego',2,'Rozpocznij z boku. Przy odpowiedniej ilości miejsca rozważ wejście po łuku.','M25 140H335','M52 56H308V94L287 115H73L52 94Z'],
+['Faza','Frez do fazowania',4,'Kąt pełny stożka wynosi 90°. Faza ma 45°. Przy nawiercaniu sprawdź przeznaczenie konkretnej odmiany.','M180 140L215 175','M120 53L180 113L240 53Z'],
+['Rowek otwarty','Frez tarczowy',3,'Zapewnij miejsce na trzpień i korpus. Na przekroju wzdłuż osi narzędzia widać grubość tarczy.','M155 140V198H205V140','M155 18H205V115H155Z'],
+['Rowek teowy','Frez do rowków teowych',3,'Tarcza wjeżdża od otwartego końca. Szyjka musi mieć luz w górnym rowku.','M150 140V176H120V212H240V176H210V140','M162 54V79H120V115H240V79H198V54']]
+let i=0
+$('options').innerHTML=rows.map((r,j)=>'<button onclick="pick('+j+')">'+r[0]+'</button>').join('')
+function pick(j){i=j;let [key,name,id,msg]=rows[i];$('title').textContent=name;$('lesson').href='https://gcat.pl/technologia/narzedzia/'+links[id];$('entry').textContent=msg;document.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('ctrl').innerHTML=i===6?'<label>Etap <select id="phase" onchange="paint()"><option value="1">1 · Rowek prosty</option><option value="2" selected>2 · Podcięcie</option></select></label>':(i===1||i===2?'<details ontoggle="paint()"><summary>Oblicz średnicę efektywną</summary><p>Oś prostopadła do płaszczyzny. Kontakt od czoła. Wymiary w mm.</p>'+[['D','Średnica',2,30,i===1?10:12],['ap','Głębokość',0,15,i===1?1:.5],...(i===1?[['step','Odstęp torów',.1,10,3]]:[['radius','Promień naroża',.1,6,1.5]])].map(([id,t,a,b,v])=>'<label>'+t+'<output id="o'+id+'"></output><input type="range" id="'+id+'" min="'+a+'" max="'+b+'" value="'+v+'" step="0.1" oninput="paint()"></label>').join('')+'<p id="calc"></p></details>':'');paint()}
+function paint(){let [,name,,,cut,tool]=rows[i],first=i===6&&$('phase').value==='1'
+if(first){cut='M150 140V212H210V140';tool='M150 55V115H210V55';name='Frez palcowy Ø10'}
+let end=i===4?'V226H25V140Z':'H335V226H25V140Z'
+$('drawing').setAttribute('aria-label',name+' — '+rows[i][0])
+$('drawing').innerHTML='<defs><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#455365"/></pattern></defs><path fill="url(#g)" stroke="#97a5b7" d="M25 140'+cut.replace('M','H').replace(/^(H[0-9]+) 140/,'$1')+end+'"/><path stroke="#ff9039" stroke-width="4" fill="none" d="'+cut+'"/><path fill="#64788b" d="'+(i===5?'M80 48H280V75H80Z':'M162 14H198V65H162Z')+'"/><path fill="#516478" stroke="#b7cadd" stroke-width="2" d="'+tool+'Z"/><path stroke="#89cfff" stroke-dasharray="6 4" d="'+(i===5?'M64 61H298':'M180 6V128')+'"/>'
+$('result').textContent=i===6?(first?'T1 · 10 × 14 mm':'T2 · Ø20 × 6 mm · podcięcie po 5 mm'):''
+if(i===1||i===2){let val=k=>{let v=+$(k).value;$('o'+k).textContent=fmt(v);return v},fmt=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:4}),D=val('D'),ap=val('ap'),r=i===1?D/2:val('radius'),s=i===1?val('step'):0,de=ap>=r?D:D-2*r+2*Math.sqrt(ap*(2*r-ap));$('calc').textContent=!ap?'Brak zagłębienia':i===2&&2*r>=D?'Promień musi być mniejszy niż D/2.':'Dₑ = '+fmt(de)+' mm'+(i===1?(s>de?' · Pomiędzy torami pozostanie materiał.':' · Grzbiet h = '+fmt(r-Math.sqrt(r*r-s*s/4))+' mm'):'')}}
+pick(0)
+</script></html>

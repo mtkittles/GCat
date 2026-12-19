@@ -1,0 +1,56 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCat • Powstawanie wióra</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#0c1015;color:#f1f5f9;font:16px/1.53 system-ui;padding:32px 4%}header{font-weight:700;color:#ffa259;letter-spacing:1px}h1{font-size:clamp(29px,4vw,47px);line-height:1.13;letter-spacing:-.04em;margin:26px 0 12px}p,small{color:#c3ceda}article{display:grid;grid-template-columns:1.9fr 1fr;border:1px solid #354354;border-radius:16px;overflow:hidden;margin:22px 0;background:#111922}section{align-self:center;min-width:0}aside{padding:18px;background:#192330}button{background:#202d3b;color:white;padding:9px 12px;border:1px solid #435160;border-radius:9px;font:inherit;cursor:pointer}button[aria-pressed=true],#run{background:#ff983a;color:#12171f}nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px;font-size:14px}svg{display:block;width:100%;background:#101820}svg text{font:15px system-ui;paint-order:stroke;stroke:#101820;stroke-width:4px;stroke-linejoin:round}label{display:block;margin:10px 0;font-size:15px}output,b,a,summary{color:#ffac63}output{float:right}input{accent-color:#ff983a}input[type=range]{width:100%}#msg{padding:0 15px;min-height:70px}#res{background:#0f151e;padding:12px;border-radius:10px;margin:12px 0;color:#9be2fc}details{border-top:1px solid #374354;padding:15px 0}summary{cursor:pointer;font-weight:650}button:focus-visible,summary:focus-visible{outline:3px solid #80d5ff}@media(max-width:770px){article{display:block}body{padding:20px 12px}nav{padding:9px}svg text{font-size:18px}#msg{min-height:0}}
+</style>
+<header>GCat　/　PROCES SKRAWANIA　 01</header>
+<h1>Jak powstaje wiór?</h1>
+<p>Warstwa ma 0,20 mm grubości. Dlaczego po przejściu przez strefę ścinania wiór ma 0,50 mm? Uruchom ruch i obserwuj, jak zmienia się kształt kratek.</p>
+<article><section>
+<nav><button id="run">▶ Uruchom</button><button onclick="stopNow();phase+=7;draw()">Krok</button><button id="zoom" onclick="zoomed=!zoomed;draw()">Powiększ</button><label><input id="labels" type="checkbox" checked onchange="draw()"> Opisy</label></nav>
+<svg id="v" viewBox="0 0 540 345" role="img" aria-label="Skrawanie ortogonalne. Materiał przemieszcza się w prawo. Wiór płynie ku górze po powierzchni natarcia."></svg>
+<nav id="zones"><button onclick="zone(0)">I · Ścinanie</button><button onclick="zone(1)">II · Natarcie</button><button onclick="zone(2)">III · Przyłożenie</button></nav>
+<p id="msg" aria-live="polite"></p></section><aside><b>Dane przekroju</b>
+<label>Warstwa h <output id="oh"></output><input type="range" id="h" min="0.12" max="0.30" step="0.01" value=".20"></label>
+<label>Wiór h₁ <output id="ot"></output><input type="range" id="t" min=".32" max=".65" step=".01" value=".50"></label>
+<label>Kąt natarcia γ <output id="og"></output><input type="range" id="g" min="-8" max="18" value="10"></label>
+<div id="res"></div><button onclick="resetAll()">Wróć do przykładu</button>
+<p><small>Widok względem ostrza. Przekrój 2D o stałej szerokości. Grubości podajesz niezależnie. Zmiana γ przy zachowanym stosunku grubości zmienia geometrię modelu.</small></p></aside></article>
+<details open><summary>Spęczenie grubościowe a przekrojowe</summary>
+<p>Λₕ = h₁ / h. Jeśli wiór rozszerza się również na boki, uwzględnij jego szerokość. Dla prostokątnych przekrojów Λₐ = (b₁ / b) · Λₕ. Przy stałej gęstości i zachowaniu masy tej samej porcji materiału Λₐ = L₀ / L₁.</p>
+<label>Zmiana szerokości wióra w oddzielnym przykładzie <output id="ow"></output><input id="w" type="range" min="0" max="30" value="10"></label><p id="area"></p></details>
+<details><summary>Dla zaawansowanych · geometria i model Merchanta</summary>
+<p>W modelu skrawania ortogonalnego r = h/h₁. Z geometrii przekroju wynika tan φ = r cos γ / (1 − r sin γ). Ten wzór wykorzystuje rysunek. Kąt φ mierzymy od kierunku skrawania do umownej płaszczyzny ścinania.</p>
+<p>Model Merchanta szacuje kąt z innych danych. Przy założeniu minimalizacji siły skrawania i stałego naprężenia ścinającego otrzymujemy φᴍ = 45° + (γ − β)/2. Tu β oznacza kąt tarcia na powierzchni natarcia. Nie należy go mylić z kątem klina ostrza.</p>
+<label>Założony kąt tarcia β <output id="ob"></output><input id="b" type="range" min="15" max="50" value="30"></label><p id="mer"></p>
+<p>Model zakłada wiór ciągły i uproszczone warunki tarcia. Rzeczywista strefa ścinania ma skończoną grubość. Animacja zmienia kierunek przepływu na linii. Kolorowe obszary pokazują położenie stref, a ich szerokość jest umowna. Model nie oblicza rozkładu naprężeń ani temperatury.</p>
+<a href="https://faculty.ksu.edu.sa/sites/default/files/lecture-03-mechanics_of_metal_cutting_-_dr_saqib.pdf">Mechanics of Metal Cutting · KSU</a></details>
+<details><summary>Sprawdź się · czy dwukrotnie grubszy wiór jest o połowę krótszy?</summary><p>Tak, jeżeli porównujesz tę samą porcję materiału przy stałej gęstości, prostokątnych przekrojach i niezmienionej szerokości. Przy wzroście szerokości o 10% długość wyniesie około 45,5% długości początkowej.</p></details>
+<script>
+const $=id=>document.getElementById(id),num=k=>+$(k).value,fmt=(n,f=2)=>n.toFixed(f).replace('.',',')
+let phase=0,zoomed=false,active=0,playing=false,last=0,raf
+function zone(i){active=i;document.querySelectorAll('#zones button').forEach((el,k)=>el.setAttribute('aria-pressed',i===k));$('msg').textContent=['I · Przed krawędzią materiał odkształca się plastycznie. Siatka zmienia kierunek wzdłuż umownej linii ścinania.','II · Wiór płynie po powierzchni natarcia. W pobliżu styku z narzędziem ulega dalszemu odkształceniu.','III · Tuż za krawędzią powierzchnia przyłożenia może stykać się z nowo obrobioną powierzchnią. Obszar kontaktu pokazano umownie.'][i];draw()}
+function draw(){
+let h=num('h'),t=num('t'),g=num('g'),r=h/t,G=g*Math.PI/180,C=Math.cos(G),S=Math.sin(G),H=180*h,T=180*t,X=304,Y=245,K=(1/r-S)/C,phi=Math.atan(1/K)*180/Math.PI
+let A=[X,Y],B=[X-K*H,Y-H],move=([x,y],d)=>[x+S*d,y-C*d],U=move(A,320),V=move(B,320),svg=''
+let path=(arr,c,width=1,fill='none',close=false,opacity=1)=>svg+='<path d="M'+arr.join(' L')+(close?' Z':'')+'" stroke="'+c+'" stroke-width="'+width+'" fill="'+fill+'" opacity="'+opacity+'"/>',txt=(x,y,s,color='#e7eef6')=>svg+='<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="middle">'+s+'</text>',poly=(arr,c)=>path(arr,c,1,c,true)
+poly([[0,Y-H],B,V,U,A,[540,Y],[540,345],[0,345]],'#31485b')
+for(let u=0;u<=H+.001;u+=H/5){let P=[X-K*u,Y-u];path([[0,Y-u],P,move(P,330)],'#9cc9d9',1)}
+for(let q=phase%20-320;q<1960;q+=20){let point=u=>{let P=[X-K*u,Y-u];return q+K*u<0?[X+q,Y-u]:move(P,r*(q+K*u))};let a=[point(0)];if(q<0&&-q/K<H)a.push(point(-q/K));a.push(point(H));path(a,'#9cc9d9',1)}
+poly([A,move(A,195),[515,Y-195*C],[515,215]],'#566271')
+path([move(A,195),A,[515,215]],'#dee3eb',2)
+let colors=['#ff922e','#ff5959','#ffdc54']
+;[[A,B],[A,move(A,87)],[A,[334,243]]].forEach((pts,j)=>{path(pts,colors[j],j===active?11:5,'none',false,.74);path(pts,colors[j],2)})
+let arrow=(p,q,both=false)=>{path([p,q],'#77d8ff',2);function tip([x,y],[u,v]){let a=Math.atan2(y-v,x-u);path([[x-8*Math.cos(a-.45),y-8*Math.sin(a-.45)],[x,y],[x-8*Math.cos(a+.45),y-8*Math.sin(a+.45)]],'#77d8ff',2)}tip(q,p);if(both)tip(p,q)}
+arrow([34,302],[135,302]);arrow(move(A,104).map((v,i)=>v-22*(i?S:C)),move(A,156).map((v,i)=>v-22*(i?S:C)))
+if($('labels').checked){txt(88,328,'ruch materiału');txt(437,161,'ostrze');txt(416,292,'po obróbce');txt(73,Y-H-18,'warstwa');arrow([90,Y-H],[90,Y],true);txt(68,Y-H/2+6,'h');let p=move(A,190),q=[p[0]-T*C,p[1]-T*S];arrow(p,q,true);txt((p[0]+q[0])/2,(p[1]+q[1])/2-12,'h₁');txt(X-K*H/2-5,Y-H/2+26,'I',colors[0]);txt(X+S*60+19,Y-C*60,'II',colors[1]);txt(337,264,'III',colors[2])}
+$('v').setAttribute('viewBox',zoomed?'146 90 306 196':'0 0 540 345');$('zoom').textContent=zoomed?'Cały widok':'Powiększ';$('v').innerHTML=svg
+$('oh').textContent=fmt(h)+' mm';$('ot').textContent=fmt(t)+' mm';$('og').textContent=g+'°';$('res').innerHTML='Λₕ = '+fmt(1/r)+'　 r = '+fmt(r)+'<br>Kąt ścinania φ = '+fmt(phi)+'°'
+$('ow').textContent='+'+num('w')+'%';$('area').textContent='Spęczenie przekrojowe Λₐ = '+fmt((1+num('w')/100)/r)+'. Długość wióra stanowi '+fmt(100*r/(1+num('w')/100),1)+'% długości początkowej.'
+$('ob').textContent=num('b')+'°';$('mer').textContent='Model Merchanta daje '+fmt(45+(g-num('b'))/2,1)+'°. Z podanych grubości wynika '+fmt(phi)+'°. Te wyniki mogą się różnić.'
+}
+function tick(time){if(!playing)return;phase+=Math.min(time-last,60)*.045;last=time;draw();raf=requestAnimationFrame(tick)}
+function stopNow(){playing=false;cancelAnimationFrame(raf);$('run').textContent='▶ Uruchom'}
+$('run').onclick=()=>{if(playing)return stopNow();playing=true;last=performance.now();$('run').textContent='Ⅱ Pauza';raf=requestAnimationFrame(tick)}
+function resetAll(){stopNow();phase=0;zoomed=false;['h','t','g','w','b'].forEach((k,i)=>$(k).value=[.2,.5,10,10,30][i]);$('labels').checked=true;zone(0)}
+document.querySelectorAll('input[type=range]').forEach(x=>x.oninput=draw);resetAll()
+</script></html>

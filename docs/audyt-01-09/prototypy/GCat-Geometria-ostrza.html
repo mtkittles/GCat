@@ -1,0 +1,81 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometria ostrza • GCat</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:26px 4%;background:#0b0c0e;color:#f5f5f5;font:16px/1.6 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #333;padding-bottom:15px}b,output,a,summary{color:#ff994d}header b{font:800 22px system-ui}small,.tag{font:12px monospace;letter-spacing:1px;color:#aab4bf}h1{font-size:clamp(34px,6vw,57px);letter-spacing:-.05em;margin:28px 0 8px;line-height:1.1}h2{font-size:22px;line-height:1.25}p{color:#ccd0d5;max-width:82ch}button,select{background:#1b1e23;color:white;border:1px solid #3d4149;border-radius:9px;padding:10px 13px;font:600 14px system-ui;cursor:pointer}button[aria-pressed=true]{color:#111;background:#ff8a36;border-color:#ff8a36}input{width:100%;accent-color:#ff8532}input[type=checkbox]{width:auto}label{display:block;font-size:14px;margin:12px 0}output{float:right;font:600 15px monospace}section{display:grid;grid-template-columns:1.7fr 1fr;border:1px solid #333b44;border-radius:17px;overflow:hidden;background:#15171a;margin:15px 0 24px}aside{padding:16px 21px}aside p,figcaption{font-size:14px}figure{display:flex;margin:0;flex-direction:column;justify-content:center;min-width:0;background-color:#101419;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:22px 22px}figcaption{padding:14px 18px;color:#c8d1dc}svg{display:block;width:100%;height:auto}svg text{font:14px system-ui;paint-order:stroke;stroke:#101419;stroke-width:3px;stroke-linejoin:round}#res{padding:12px;background:#0d1013;border-radius:10px;font:16px/1.7 monospace;color:#f9b376}summary{cursor:pointer;font-weight:650}details{border-top:1px solid #373b41;padding:17px 0}a{margin-right:12px}sub{font-size:.76em}strong{color:#fff}@media(max-width:760px){section{grid-template-columns:1fr}body{padding:16px}button{padding:10px 9px}aside{padding:12px 16px}nav button{flex:1}svg text{font-size:15px}}
+</style>
+<header><b>GCat</b><small>TECHNOLOGIA / NARZĘDZIA / 01</small></header>
+<h1>Geometria ostrza</h1>
+<p>Dwa noże toczą ten sam wałek przy takim samym posuwie i tej samej głębokości skrawania. Jeden wymaga mniejszej siły, drugi lepiej znosi uderzenia. Jak wpływa na to kształt ostrza?</p>
+<p><strong>Geometrię ostrza</strong> opisują m.in. kąty między jego powierzchniami i płaszczyznami odniesienia. Punkt A na krawędzi wyznacza miejsce przekroju.</p>
+<nav><button onclick="show(0)">01 Klin</button><button onclick="show(1)">02 Rzut z góry</button><button onclick="show(2)">03 Model 3D</button></nav>
+<section><figure><svg id="view" viewBox="0 0 440 306" role="img"></svg><figcaption id="cap"></figcaption></figure>
+<aside><div class="tag" id="tag"></div><h2 id="ttl"></h2><div id="ctrl"></div><div id="res" aria-live="polite"></div><p id="desc"></p><div class="row"><button onclick="preset(0)">Z ilustracji</button><button onclick="preset(1)">Z przykładu</button></div></aside></section>
+<h2>Co widać na ostrzu?</h2>
+<p>Po <strong>powierzchni natarcia</strong> A<sub>γ</sub> spływa wiór. <strong>Powierzchnia przyłożenia</strong> A<sub>α</sub> jest zwrócona ku powierzchni przedmiotu w strefie skrawania. Odpowiedni kąt przyłożenia ogranicza tarcie za krawędzią. Główna krawędź S łączy się z pomocniczą S′ w narożu. Krawędź pomocnicza może uczestniczyć w kształtowaniu powierzchni obrobionej.</p>
+<p>Przy stałym kącie przyłożenia większy dodatni kąt natarcia zmniejsza kąt ostrza. Skrawanie zwykle wymaga wtedy mniejszej siły, ale cieńszy klin może łatwiej się wykruszyć. O trwałości decydują też materiał narzędzia, przygotowanie krawędzi i warunki obróbki.</p>
+<details><summary>Jak wybrać płaszczyznę pomiaru?</summary>
+<p>W układzie narzędzia wszystkie cztery płaszczyzny przechodzą przez A. Płaszczyznę podstawową P<sub>r</sub> przyjmujemy tu prostopadle do założonego kierunku ruchu głównego. Płaszczyzna krawędzi P<sub>s</sub> jest styczna do krawędzi i prostopadła do P<sub>r</sub>. Płaszczyzna ortogonalna P<sub>o</sub> jest prostopadła do obu. Boczna P<sub>f</sub> jest prostopadła do P<sub>r</sub> i równoległa do założonego kierunku posuwu.</p>
+<p>W P<sub>o</sub> mierzymy kąt natarcia γ<sub>o</sub> względem śladu P<sub>r</sub>, kąt przyłożenia α<sub>o</sub> względem śladu P<sub>s</sub> i kąt ostrza β<sub>o</sub> między śladami powierzchni ostrza. W P<sub>r</sub> mierzymy kąt przystawienia κ<sub>r</sub> między śladami P<sub>f</sub> i P<sub>s</sub>. Uwzględnij zwrot posuwu, bo κ<sub>r</sub> może przekraczać 90°. Dla przyjętej konwencji ψ<sub>r</sub> = 90° − κ<sub>r</sub>. Przy porównywaniu katalogów sprawdź definicję „lead angle”.</p>
+<p>Kąt pochylenia λ<sub>s</sub> mierzymy w P<sub>s</sub> między styczną do krawędzi a P<sub>r</sub>. W widoku krawędzi patrzymy od naroża wzdłuż S. Wznoszenie krawędzi przeciwnie do założonego ruchu głównego oznacza tu znak dodatni. Pochylenie wpływa na kierunek spływu wióra. Znaczenie ma również geometria łamacza.</p>
+<p>Podane kąty dotyczą układu narzędzia. Kąty robocze mogą się różnić, gdy uwzględnimy rzeczywisty ruch względny i ustawienie narzędzia.</p></details>
+<details><summary>Toczenie i frezowanie • kiedy warstwa jest cieńsza?</summary>
+<p>W toczeniu wzdłużnym dla prostoliniowej krawędzi, z pominięciem wpływu zaokrąglenia naroża, grubość warstwy przed odkształceniem wynosi w przybliżeniu h = f sin κ<sub>r</sub>. Dla posuwu 0,20 mm/obr otrzymasz 0,1992 mm przy 95°, 0,2000 mm przy 90° oraz 0,1414 mm przy 45°. Zmniejszając kąt z 95° do 90°, nieznacznie zwiększasz grubość.</p>
+<p>Przy tej samej głębokości skrawania mniejszy kąt w zakresie do 90° wydłuża obciążony odcinek prostej krawędzi. Wzrost siły promieniowej może sprzyjać ugięciu smukłego wałka. We frezowaniu grubość zależy również od położenia ostrza w łuku styku i szerokości skrawania. <a href="https://gcat.pl/technologia/obliczenia/grubosc-wiora">Grubość wióra</a></p></details>
+<details><summary>Sprawdź się • co zmieni przejście z γₒ = +6° na −6° przy αₒ = 7°?</summary><p>Kąt ostrza rośnie z 77° do 89°. Klin jest masywniejszy. Wybierz „Z przykładu” w zakładce Klin i przesuń suwak natarcia w lewo.</p></details>
+<details><summary>Źródła i ograniczenia modelu</summary><p><a href="https://faculty.sustech.edu.cn/wp-content/uploads/2021/08/2021082414315336.pdf">ISO 3002-1, pkt 3.4, 4, 5.1 i 5.3</a> Definicje i znaki kątów.<br><a href="https://m6.pk.edu.pl/materialy/1_TOCZENIE.pdf#page=5">Politechnika Krakowska</a> Geometria noża tokarskiego.<br><a href="https://data.mmc-carbide.com/8216/7229/8239/catalog_c009a_technical_data.pdf#page=11">Mitsubishi Materials C009A</a> Wpływ geometrii na skrawanie.<br><a href="https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/downloads/global/technical%20guides/en-gb/c-2920-034.pdf#page=74">Sandvik Coromant</a> Grubość warstwy we frezowaniu.</p><p>Autorskie przykłady GCat. Zakresy suwaków służą ilustracji geometrii. Model idealizuje ostrze i nie oblicza sił, trwałości ani nastaw maszyny.</p></details>
+<script>
+const $=id=>document.getElementById(id),R=Math.PI/180,cos=a=>Math.cos(a*R),sin=a=>Math.sin(a*R),tan=a=>Math.tan(a*R),or='#ff913a',bl='#50c9ff',gn='#58da97',vi='#bf9bff',wt='#eef3f8',mut='#99a7b9',fmt=(x,n=0)=>x.toFixed(n).replace('.',',')
+let m=0,s={a:8,g:10,k:75,e:80,r:.8,f:.2,d:2,l:0,u:32,v:26,pr:true,ps:true,po:false,pf:false},svg
+function preset(i){Object.assign(s,i?{a:7,g:6,k:95,e:80}:{a:8,g:10,k:75,e:80},{l:0,u:32,v:26,r:.8,f:.2,d:2});show(m)}
+function show(i){m=i;document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+$('tag').textContent=['PRZEKRÓJ W Pₒ','PŁASZCZYZNA Pᵣ','RZUT RÓWNOLEGŁY'][i];$('ttl').textContent=['Kąty klina','Naroże płytki','Płaszczyzny odniesienia'][i]
+let cfg=[[['a','αₒ · Przyłożenie',3,16,1],['g','γₒ · Natarcie',-15,24,1]],[['k','κᵣ · Przystawienie',45,105,1],['r','Promień naroża',0,1.6,.1,' mm'],['f','Posuw',.05,.5,.01,' mm/obr'],['d','Głębokość',.2,4,.1,' mm']],[['l','λₛ · Pochylenie',-15,15,1],['u','Obrót',-180,180,1],['v','Elewacja',-80,80,1]]][i]
+$('ctrl').innerHTML=(i===1?'<label>Płytka <select id="shape" onchange="s.e=+this.value;show(1)">'+[[80,'C · 80°'],[55,'D · 55°'],[35,'V · 35°'],[60,'T · 60°'],[90,'S · 90°']].map(([n,t])=>'<option value="'+n+'" '+(n===s.e?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+cfg.map(([k,t,min,max,step,unit])=>'<label>'+t+'<output id="o'+k+'"></output><input type="range" min="'+min+'" max="'+(k==='k'?Math.min(max,179-s.e):max)+'" step="'+step+'" value="'+s[k]+'" oninput="s. '+k+'=+this.value;draw()"></label>').join('')+(i===2?'<div class="row">'+['pr','ps','po','pf'].map((k,j)=>'<label style="color:'+ [bl,or,gn,vi][j]+'"><input type="checkbox" '+(s[k]?'checked':'')+' onchange="s.'+k+'=this.checked;draw()">'+['Pᵣ','Pₛ','Pₒ','P<sub>f</sub>'][j]+'</label>').join('')+'</div>':'');draw()}
+function draw(){s.k=Math.min(s.k,179-s.e);let {a,g,k,e,r,f,d,l,u,v}=s
+for(let key of ['a','g','k','r','f','d','l','u','v'])if($('o'+key))$('o'+key).textContent=fmt(s[key],key==='f'?2:['r','d'].includes(key)?1:0)+({r:' mm',f:' mm/obr',d:' mm'}[key]||'°')
+svg='';let line=(p,q,c=mut,w=1.3,dash='')=>svg+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',txt=(x,y,t,c=wt,h='middle')=>svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+h+'" fill="'+c+'">'+t+'</text>',poly=(pts,c,fill,op=.85)=>svg+='<polygon points="'+pts.join(' ')+'" stroke="'+c+'" fill="'+fill+'" fill-opacity="'+op+'"/>',path=(arr,c,w=2)=>svg+='<polyline points="'+arr.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n)),arc=(p,r,a,b,c)=>path(seq(60,t=>[p[0]+r*cos(a+t*(b-a)),p[1]+r*sin(a+t*(b-a))]),c)
+function say(cap,res,desc){$('cap').textContent=cap;$('res').innerHTML=res;$('desc').textContent=desc}
+if(m===0){
+let A=[161,232],p=t=>[161+170*t*tan(g),232-170*t],q=t=>[161+224*t,232-224*t*tan(a)]
+poly([A,p(1),[394,62],[394,q(1)[1]],q(1)],mut,'#34414e')
+line([161,22],[161,268],bl,1.4,'5 4');line([50,232],[415,232],gn,1.4,'5 4')
+line(A,p(1),or,3);line(A,q(1),or,3);arc(A,78,-90+g,-a,wt);arc(A,127,-a,0,gn);if(g)arc(A,119,-90,-90+g,bl)
+txt(139,28,'Pᵣ',bl);txt(409,252,'Pₛ',gn);txt(145,251,'A');txt(249,183,'βₒ');txt(76,99,'γₒ = '+g+'°',bl);line([110,101],[161+119*sin(g/2),232-119*cos(g/2)],bl)
+txt(339,278,'αₒ = '+a+'°',gn);line([322,261],[161+127*cos(a/2),232-127*sin(a/2)],gn)
+txt(319,45,'natarcie',or);line([295,50],p(.89),or);txt(338,146,'przyłożenie',or);line([338,152],q(.8),or)
+say('Ślady płaszczyzn Pᵣ i Pₛ przecinają się w punkcie A. Pomarańczowe linie wyznaczają klin.','βₒ = 90° − αₒ − γₒ<br>βₒ = '+(90-a-g)+'°',g<0?'Ujemne natarcie zwiększa kąt ostrza przy stałym kącie przyłożenia.':'Zmień znak kąta natarcia i porównaj kształt klina.')}
+else if(m===1){
+let b=180-e-k,L=24,x=205,y=85,Rn=r*L,N=t=>[x-Rn*sin(t),y+Rn*(1-cos(t))],left=N(k),right=N(-b),ray=(p,t,n)=>[p[0]+n*cos(t),p[1]+n*sin(t)],B=ray(left,180-k,137),C=ray(right,b,137),V=[left[0]+sin(b)*0,left[1]]
+let vtx=ray(left,180-k,-Rn/tan(e/2)),edge=seq(70,t=>N(k-(k+b)*t))
+poly([[15,20],[425,20],[425,y],[x,y],[x,y+d*L],[15,y+d*L]],'#526573','#23303a')
+line([18,y],[422,y],vi,1,'4 4');line([60,y+d*L],[60,y],bl,2);txt(34,y+d*L/2+5,'aₚ',bl)
+poly([B,...edge,C],'#79848d','#374554');line(left,vtx,mut,1,'4 3');line(right,vtx,mut,1,'4 3')
+line([19,49],[103,49],wt);line([19,49],[28,44],wt);line([19,49],[28,54],wt);txt(64,39,'posuw');txt(370,74,'ślad P<tspan baseline-shift="sub" font-size="10">f</tspan>',vi)
+let h0=r*(1-cos(k)),z=Math.min(d,h0),theta=r?Math.acos(Math.max(-1,Math.min(1,1-z/r))):0,straight=Math.max(0,d-h0)/sin(k)
+let end=ray(left,180-k,straight*L);path([...seq(50,t=>N(theta/R*t)),...(straight?[end]:[])],or,4)
+txt(B[0],Math.min(265,B[1]+16),'S',or);txt(C[0],C[1]+19,'S′');line([vtx[0]-52,vtx[1]],[vtx[0]+52,vtx[1]],vi,1,'3 3');arc(vtx,49,180-k,180,bl);arc(vtx,42,b,180-k,wt);arc(vtx,50,0,b,gn)
+txt(220,288,'κᵣ = '+k+'°     εᵣ = '+e+'°     κ′ᵣ = '+b+'°')
+say('Powiększenie naroża. Pomarańczowy odcinek biegnie od powierzchni obrobionej do granicy naddatku. Kreski wskazują teoretyczny wierzchołek.','κ′ᵣ = '+b+'° · ψᵣ = '+(90-k)+'°<br>Łuk i odcinek ≈ '+fmt(r*theta+straight,2)+' mm<br>'+(straight?'h na prostej ≈ '+fmt(f*sin(k),4)+' mm':'Pracuje tylko naroże'), 'Długość geometryczna dla jednego zarysu, bez śladu poprzedniego obrotu i krawędzi pomocniczej. Zakres κᵣ ogranicza wybrany kształt płytki.')}
+else{
+let proj=([x,y,z])=>[220+cos(u)*x-sin(u)*y,128+sin(v)*(sin(u)*x+cos(u)*y)-cos(v)*z]
+let E=(x,y,z)=>proj([x,y,z+x*tan(l)]),A=proj([0,0,0])
+let plane=(p,c)=>poly(p.map(proj),c,c,.14),xz=t=>[[-95,-67],[95,-67],[95,67],[-95,67]].map(([x,z])=>[x*cos(t),x*sin(t),z])
+if(s.pr)plane([[-94,-80,0],[94,-80,0],[94,80,0],[-94,80,0]],bl)
+if(s.pf)plane(xz(-k),vi)
+if(s.ps)plane(xz(0),or)
+if(s.po)plane(xz(90),gn)
+let face=(x)=>[E(x,0,0),E(x,60,60*tan(g)),E(x,60,60*tan(g)-44),E(x,44*tan(a),-44)]
+let lo=face(-67),hi=face(67)
+poly(lo,mut,'#647586',.48);poly(hi,mut,'#647586',.48)
+for(let i of [1,3])poly([lo[0],hi[0],hi[i],lo[i]],wt,i===1?'#588196':'#455468',.62)
+line(lo[0],hi[0],or,3);line(A,proj([0,0,-80]),gn,2,'4 3');txt(A[0]-8,A[1]-9,'A');txt(hi[0][0]+11,hi[0][1],'S',or)
+line([14,226],[426,226],'#46505b');txt(14,250,'Widok w Pₛ',wt,'start');txt(14,276,'λₛ = '+l+'°',or,'start')
+line([140,266],[415,266],bl,1,'4 4');line([172,266+96*tan(l)],[364,266-96*tan(l)],or,3);line([268,264],[268,268],wt,5);txt(268,253,'A');txt(393,249,'Pᵣ',bl)
+line([118,245],[118,288],gn);line([118,288],[113,280],gn);line([118,288],[123,280],gn);txt(106,276,'v꜀',gn)
+say('Lokalny fragment ostrza. Przeciągnij model, aby obrócić widok. W dolnym rzucie kierunek od naroża biegnie w prawo, a ruch główny w dół.','λₛ = '+l+'° · κᵣ = '+k+'°','Włączaj płaszczyzny osobno. Przy κᵣ = 90° płaszczyzny Pₒ i Pf pokrywają się. Dolny rzut pozostaje nieruchomy.')}
+$('view').innerHTML=svg;$('view').setAttribute('aria-label',$('ttl').textContent+'. '+$('cap').textContent);$('view').style.touchAction=m===2?'none':'auto'}
+let drag=null;const canvas=$('view')
+canvas.onpointerdown=e=>{if(m===2){drag=[e.clientX,e.clientY,s.u,s.v];canvas.setPointerCapture(e.pointerId)}}
+canvas.onpointermove=e=>{if(!drag||m!==2)return;let [x,y,u,v]=drag;s.u=Math.round(Math.max(-180,Math.min(180,u+e.clientX-x)));s.v=Math.round(Math.max(-80,Math.min(80,v+e.clientY-y)));let sliders=document.querySelectorAll('input[type=range]');sliders[1].value=s.u;sliders[2].value=s.v;draw()}
+canvas.onlostpointercapture=canvas.onpointerup=()=>drag=null;show(0)
+</script></html>
