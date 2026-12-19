@@ -307,6 +307,12 @@ export const sources: Record<string, Source> = {
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-apply-coolant-and-cutting-fluid-in-turning", accessed: "11/2026",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): obróbka na sucho bywa korzystna ze względu na środowisko i koszt; chłodziwo precyzyjne nad płytką (dysza na strefę skrawania od strony natarcia) obniża temperaturę i poprawia kontrolę wióra, przy wysokim ciśnieniu pomaga łamać wiór; chłodziwo pod płytką skuteczne już przy niskim ciśnieniu, wyższe ciśnienie bardziej wydłuża trwałość.",
   },
+  "sandvik-klin-hydrauliczny": {
+    id: "sandvik-klin-hydrauliczny", short: "Sandvik Coromant — chłodziwo precyzyjne w lotnictwie", author: "Sandvik Coromant",
+    title: "Precision coolant advantages for machining aerospace materials (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/industry-solutions/aerospace/aero-knowledge/precision-coolant-advantages-for-aerospace", accessed: "12/2026",
+    internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (19.12.2026): strumienie tworzą klin hydrauliczny między płytką a wiórem, skracają styk i obniżają temperaturę.",
+  },
   "sandvik-frezowanie-na-sucho": {
     id: "sandvik-frezowanie-na-sucho", short: "Sandvik Coromant — frezowanie na sucho czy z cieczą", author: "Sandvik Coromant",
     title: "Dry milling or with cutting fluid — pęknięcia termiczne, frezowanie na sucho (strona producenta)",
@@ -2612,6 +2618,23 @@ export const sources: Record<string, Source> = {
     title: "A SEM and EDS insight into the BUL and BUE differences in the turning processes of AA2024 Al–Cu alloy", edition: "International Journal of Machine Tools and Manufacture 42, 215–220, 2002",
     url: "https://bibrepo.uca.es/articuloscientificos/31847808.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (19.12.2026): BUE przy krawędzi, BUL rozlany po natarciu dalej od krawędzi.",
+  },
+  "sandvik-gwint-problemy": {
+    id: "sandvik-gwint-problemy", short: "Sandvik Coromant — problemy przy toczeniu gwintów", author: "Sandvik Coromant",
+    title: "Troubleshooting for thread turning (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/troubleshooting-thread-turning", accessed: "12/2026",
+    internal: "Wskazał Łukasz (wersja fi-fi). Strona renderowana skryptem; potwierdzone wyszukiwarką (19.12.2026): narost (A) i wykruszenie krawędzi (B) często razem. O kolejności oględzin nie mówi: to dobra praktyka zatwierdzona przez Łukasza.",
+  },
+  "bloul-narost": {
+    id: "bloul-narost", short: "Bloul, Chanal, Meziane — parametry, zużycie i powierzchnia (2024)", author: "Benattia Bloul, Hélène Chanal, Merzouk Meziane",
+    title: "Study of the influence of cutting parameters on tool wear and the state of the machined surface", edition: "Advances in Mechanical Engineering 16(9), 2024",
+    url: "https://journals.sagepub.com/doi/10.1177/16878132241273550", accessed: "12/2026",
+    internal: "Wskazał Łukasz; potwierdzone WebFetch (19.12.2026): narost nie jest zużyciem, powoduje niedokładność wymiaru i gorszą powierzchnię, powstaje głównie przy za małej prędkości. Kolejność: stabilizacja, ponowny pomiar, korekcja — praktyka zatwierdzona przez Łukasza.",
+  },
+  "boothroyd-knight": {
+    id: "boothroyd-knight", short: "Boothroyd, Knight — Fundamentals of Machining and Machine Tools (1989)", author: "Geoffrey Boothroyd, Winston A. Knight",
+    title: "Fundamentals of Machining and Machine Tools", edition: "2, Marcel Dekker, 1989",
+    internal: "Wskazał Łukasz (s. 152 pliku PDF). Z pliku odczytano tylko kartę tytułową i indeks (19.12.2026): wpływ narostu na trwałość i zużycie s. 136, na chropowatość s. 168. Bez odnośnika: kopia w sieci nie pochodzi od wydawcy.",
   },
   "seco-adhezja": {
     id: "seco-adhezja", short: "Seco — zużycie adhezyjne", author: "Seco Tools",

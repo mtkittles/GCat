@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Fig, Step, T } from "@/components/fig";
-import { add, Chip, chipGeo, corner, dp, mul, Naroze, Noz, nozGeo, type Pt, rotV, sub, unit } from "./fig-skrawanie";
+import { add, Chip, chipGeo, corner, dp, mul, Naroze, Noz, nozGeo, type Pt, rotV, smooth, sub, unit } from "./fig-skrawanie";
 
 /*
   Rysunki V3.4a (dział Proces skrawania: wiór, zużycie ostrza, trwałość) — styl jak figs-plytki.tsx:
@@ -70,7 +70,10 @@ export function WearPanel({ px, py, label, kind }: { px: number; py: number; lab
     <path d={lens(15, 12, 7.5, 3.6)} className="wear-soft" />
     <path d={lens(15, 7, 7.8, 1.9)} className="wear" />
   </>;
-  if (kind === 3) marks = <path d={dp([[3, 0, 0], [3, -3, 5], [6, -4.5, 11], [12, -4, 14], [18, -2, 11], [21, 1, 5], [20, 6, 0], [13, 7.5, 0], [6, 6, 0]].map(([u, v, z]) => c.onTopA(u, v, z)))} className="bue" />;
+  if (kind === 3) marks = <>
+    <path d={smooth([[2, 0.5, 0], [6, -2, -1], [11, -1, -3], [16, -2.5, -2], [22, -1, -2], [26, 1, 0], [25, 5, 3], [20, 6, 6], [15, 8, 5], [10, 6, 7], [5, 5, 4]].map(([u, v, z]) => c.onTopA(u, v, z)), true)} className="bue" />
+    <path d={smooth([[6, 2, 2], [11, 2.5, 4], [16, 3, 3], [21, 2.5, 4]].map(([u, v, z]) => c.onTopA(u, v, z)))} className="bue" style={{ fill: "none" }} />
+  </>;
   if (kind === 4) marks = <>
     <path d={band(0, 26, () => 2)} className="wear" />
     <path d={dp([c.onFlA(26.5, 0), c.onFlA(30, 10), c.onFlA(33.5, 0)])} className="wear" />

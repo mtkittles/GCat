@@ -226,3 +226,5 @@ Gałąź `docs/audyt-01-09`, katalog `docs/audyt-01-09/`: raport, cztery prototy
 
 Odstępstwo: mapa pokazuje stan ustalony, więc nie ma przycisku pauzy. Pauza jest przy animacji toczenia i frezowania oraz przy cyklu narostu.
 Zostaje na później: import profili pomiarowych, zdjęcia do atlasu, pełny kalkulator rozszerzalności (E1d).
+
+Zamknięte (Łukasz, 19.12.2026): dostęp cieczy pod wiór (zwykłe zalewanie a strumień precyzyjny z klinem hydraulicznym), oględziny ostrza w stanie zastanym przed czyszczeniem, brak korekcji przy niestabilnym naroście, atlas z osobną cechą rozpoznawczą, wyglądem, możliwymi przyczynami i działaniem.
