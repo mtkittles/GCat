@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, Step, T } from "@/components/fig";
+import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
 
 /*
@@ -199,23 +199,26 @@ export function ThreadingTool() {
 
 /* ================= sposoby dosuwu przy toczeniu gwintu ================= */
 export function ThreadInfeed() {
-  const sy = 46, H = 64, t30 = Math.tan(rad(30)), t27 = Math.tan(rad(26)), cxs = [48, 136, 224, 312];
+  const sy = 56, H = 64, t30 = Math.tan(rad(30)), t27 = Math.tan(rad(26)), cxs = [48, 136, 224, 312];
   const ds = [16, 32, 48, 64];
   const v = (ax: number, ay: number) => `M ${ax - (ay - sy) * t30 - 6} ${sy - 8} L ${ax} ${ay} L ${ax + (ay - sy) * t30 + 6} ${sy - 8}`;
   const apex = (k: number, cx: number, d: number, i: number): [number, number] => {
     const y = sy + d;
     if (k === 0) return [cx, y];
-    if (k === 1) return [cx - (H - d) * t30, y];
-    if (k === 2) return [cx - (H - d) * t27, y];
+    // posuw w lewo (do uchwytu): nóż schodzi po prawym boku bruzdy i przesuwa się w lewo, tnie krawędź prowadząca
+    if (k === 1) return [cx + (H - d) * t30, y];
+    if (k === 2) return [cx + (H - d) * t27, y];
     return [cx + (i % 2 ? 1 : -1) * (H - d) * t30 * 0.5, y];
   };
   const names = ["promieniowy", "wzdłuż boku", "zmodyfikowany", "naprzemienny"];
   return (
-    <Fig id="tdg" code="dosuw" title="Sposoby dosuwu przy toczeniu gwintu" h={196}
-      legend={[["acc", "kierunek dosuwu"], ["cons", "kolejne przejścia"], "stock"]}
-      caption={<>Zarys bruzdy gwintu zewnętrznego i położenia wierzchołka płytki w kolejnych przejściach; proporcje poglądowe.</>}>
+    <Fig id="tdg" code="dosuw" title="Sposoby dosuwu przy toczeniu gwintu" h={184}
+      legend={[["acc", "kierunek dosuwu"], ["cut", "posuw do uchwytu"], ["cons", "kolejne przejścia"], "stock"]}
+      caption={<>Zarys 60° bruzdy gwintu zewnętrznego i położenia wierzchołka płytki w kolejnych przejściach; uchwyt po lewej, proporcje poglądowe.</>}>
       {(c) => (
         <g>
+          <line x1={122} y1={22} x2={52} y2={22} className="p-cut" markerEnd={c.a("cut")} />
+          <T x={130} y={26} cls="t-sm">posuw</T>
           {cxs.map((cx, k) => {
             const w = H * t30;
             const pts = ds.map((d, i) => apex(k, cx, d, i));
@@ -237,10 +240,60 @@ export function ThreadInfeed() {
   );
 }
 
+/* ================= powrót po przejściu gwintu: skos przez materiał i trzy osobne ruchy ================= */
+export function ThreadReturn() {
+  // M20×1,5, szóste przejście: koniec Z-25, wycofanie na X24, kolejny start X18,12 przed czołem
+  const zK = -25, zS = 4.48, rO = 10, rW = 12, rD = 9.06;
+  const X = (z: number) => Math.round((20 + (z + 31) * 8.4) * 10) / 10;
+  const zx = zK + ((zS - zK) * (rW - rO)) / (rW - rD);          // przecięcie skosu z obrysem ⌀20
+  const pas = (y0: number, dobrze: boolean, c: Ctx) => {
+    const R = (r: number) => Math.round((y0 + (12.6 - r) * 17) * 10) / 10;
+    return (
+      <g>
+        <path d={`M ${X(-31)} ${R(rO)} H ${X(0)} V ${R(7.4)} H ${X(-31)}`} fill={c.hatch} className="p-con" />
+        <line x1={X(-31)} y1={R(rD)} x2={X(0)} y2={R(rD)} className="p-cons" />
+        {dobrze ? (
+          <>
+            <line x1={X(zK)} y1={R(rD)} x2={X(zK)} y2={R(rW)} className="p-rap" markerEnd={c.a("rap")} />
+            <line x1={X(zK)} y1={R(rW)} x2={X(zS)} y2={R(rW)} className="p-rap" markerEnd={c.a("rap")} />
+            <line x1={X(zS)} y1={R(rW)} x2={X(zS)} y2={R(rD)} className="p-rap" markerEnd={c.a("rap")} />
+            <line x1={X(zS)} y1={R(rD)} x2={X(zK) + 3} y2={R(rD)} className="p-cut" markerEnd={c.a("cut")} />
+            <Step x={X(zK) - 13} y={R(11)} n={1} /><Step x={X(-11)} y={R(rW)} n={2} /><Step x={X(zS) + 13} y={R(10.7)} n={3} /><Step x={X(-11)} y={R(rD)} n={4} />
+          </>
+        ) : (
+          <>
+            <line x1={X(zK)} y1={R(rD)} x2={X(zK)} y2={R(rW)} className="p-rap" markerEnd={c.a("rap")} />
+            <line x1={X(zK)} y1={R(rW)} x2={X(zS)} y2={R(rD)} className="p-bad thick" markerEnd={c.a("bad")} />
+            <circle cx={X(zx)} cy={R(rO)} r={6} className="p-bad" />
+            <T x={X(zx) - 4} y={R(11.35)} anchor="middle" cls="t-sm t-b t-bad">{`wejście w ⌀20 przy Z${zx.toFixed(1).replace("-", "−").replace(".", ",")}`}</T>
+          </>
+        )}
+        <T x={X(-31) + 5} y={R(7.4) - 5} cls="t-sm">pręt ⌀20</T>
+      </g>
+    );
+  };
+  return (
+    <Fig id="tgr" code="G32" title="Powrót przed kolejne przejście gwintu" h={268}
+      legend={[["rap", "ruch szybki"], ["cut", "przejście gwintu"], ["bad", "skos przez materiał"], ["cons", "dno gwintu"], "stock"]}
+      caption={<>Górą jeden blok z X i Z naraz, dołem trzy osobne ruchy; dane szóstego przejścia M20×1,5, tor prostoliniowy, oś X powiększona.</>}
+      marks={[<>Wycofanie w X na ⌀24, ponad materiał.</>, <>Powrót w Z przed czoło, nadal na ⌀24.</>, <>Dopiero tu dosunięcie w X na głębokość przejścia.</>, <>Przejście ze skokiem 1,5 mm do Z−25. Tam potrzebny jest wybieg, np. rowek. Ten pręt go nie ma.</>]}>
+      {(c) => (
+        <g>
+          <T x={20} y={16} cls="t-sm t-b t-bad">G00 X18.12 Z4.479 w jednym bloku</T>
+          {pas(26, false, c)}
+          <T x={20} y={150} cls="t-sm t-b">G00 X24. → G00 Z4.479 → G00 X18.12</T>
+          {pas(160, true, c)}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const nozeFigs: Record<string, () => ReactNode> = {
   "tech-noz-zewnetrzny": () => <ExternalTool />,
   "tech-noz-wewnetrzny": () => <BoringBar />,
   "tech-przecinak": () => <PartingTool />,
   "tech-noz-gwint": () => <ThreadingTool />,
   "tech-dosuw-gwint": () => <ThreadInfeed />,
+  "tech-gwint-powrot": () => <ThreadReturn />,
 };
