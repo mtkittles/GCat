@@ -45,7 +45,7 @@
   short: Wiór, siły, ciepło, narost, zużycie ostrza, trwałość, drgania i chłodzenie.
   zakres: >-
     Powstawanie i rodzaje wióra, siły skrawania, ciepło i temperatura, tarcie i
-    narost, formy zużycia ostrza, trwałość narzędzia, drgania, frezowanie współbieżne i przeciwbieżne, chłodzenie.
+    narost, formy zużycia ostrza, trwałość narzędzia, drgania, frezowanie współbieżne i przeciwbieżne, chłodzenie, przygotowanie i kontrola cieczy.
   icon: proces
   order: 40
 - slug: mocowanie
