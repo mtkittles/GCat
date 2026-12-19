@@ -1,6 +1,6 @@
 import { mono } from "./canvasFont";
 import { isLight } from "./simTheme";
-import { pointAt, type Program, type Segment, type Vec3 } from "@/lib/parser";
+import { pointAt, type Program, type Segment, type Vec3, stateOf } from "@/lib/parser";
 import { angleAt, carveCyl, contactAngle, cylIndex, cylInit, cylMeta, fixtureOf, type CylMeta } from "./cylinder";
 import { cuttingRadius, toolOf, type Setup } from "./setup";
 
@@ -103,7 +103,7 @@ export function drawUnrolled(ctx: CanvasRenderingContext2D, W: number, H: number
     const done = Math.min(1, Math.max(0, (progress - acc) / (len || 1)));
     acc += len;
     if (sg.kind === "dwell") return;
-    const a0 = sg.a?.from ?? program.lines[sg.line]?.state.rotary?.a ?? 0, a1 = sg.a?.to ?? a0;
+    const a0 = sg.a?.from ?? stateOf(program, sg)?.rotary?.a ?? 0, a1 = sg.a?.to ?? a0;
     const n = Math.max(2, Math.min(240, Math.ceil(len / 0.5)));
     const draw = (t0: number, t1: number, alpha: number, width: number) => {
       if (t1 <= t0) return;
@@ -127,7 +127,7 @@ export function drawUnrolled(ctx: CanvasRenderingContext2D, W: number, H: number
 
   // narzędzie
   const aNow = angleAt({ ...program, segments }, lengths, progress);
-  const toolNo = (() => { let a2 = 0, no: number | null = null; segments.forEach((sg, i) => { if (progress >= a2) no = program.lines[sg.line]?.state.tool ?? no; a2 += lengths[i]; }); return no; })();
+  const toolNo = (() => { let a2 = 0, no: number | null = null; segments.forEach((sg, i) => { if (progress >= a2) no = stateOf(program, sg)?.tool ?? no; a2 += lengths[i]; }); return no; })();
   const rt = cuttingRadius(toolOf(setup, toolNo, "mill"));
   const [tx, ty] = P(o.currentPos.x, contactAngle(o.currentPos.y, aNow, R));
   ctx.save(); ctx.strokeStyle = COL.tool; ctx.lineWidth = 1.5;

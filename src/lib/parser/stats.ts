@@ -1,4 +1,4 @@
-import { segmentLength, type Program, type Segment } from "./index";
+import { czasOdcinka, inverseFrames, obroty, segmentLength, stateOf, type Program, type Segment } from "./index";
 
 export interface ToolStat {
   tool: number;
@@ -23,16 +23,8 @@ export interface ProgramStats {
   spindle: { min: number; max: number } | null;
 }
 
-/** Czas odcinka [s] przy zaprogramowanym posuwie; G00 umownie 20 m/min. */
-export const segSeconds = (sg: Segment, program: Program, rapidRate = 20000) => {
-  if (sg.kind === "dwell") return sg.seconds;
-  const len = segmentLength(sg);
-  if (sg.kind === "rapid") return (len / rapidRate) * 60;
-  const l = program.lines[sg.line];
-  let f = l?.state.feed ?? 200;
-  if (l?.state.feedMode === 95) f *= l.state.spindle ?? 1000;
-  return (len / Math.max(1, f)) * 60;
-};
+/** Czas odcinka [s] — ten sam rachunek co `program.seconds` (G96 z limitem, posuw na obrót, G00 umownie 20 m/min). */
+export const segSeconds = (sg: Segment, program: Program, rapidRate = 20000) => czasOdcinka(sg, stateOf(program, sg), segmentLength(sg), rapidRate);
 
 /** Podsumowanie programu: czas, drogi, zakresy i rozbicie na narzędzia. */
 export function computeStats(program: Program): ProgramStats {
@@ -42,11 +34,13 @@ export function computeStats(program: Program): ProgramStats {
 
   for (const sg of program.segments) {
     const len = segmentLength(sg);
-    const t = program.lines[sg.line]?.state.tool ?? 1;
+    const st0 = stateOf(program, sg), t = st0?.tool ?? 1;
     const secs = segSeconds(sg, program);
     seconds += secs;
     if (sg.kind === "rapid") rapidLength += len; else if (sg.kind !== "dwell") cutLength += len;
     if (sg.kind === "arc") arcs++;
+    // obroty w ruchach roboczych: przy G96 z bieżącej średnicy i limitu G50
+    if (st0 && (sg.kind === "linear" || sg.kind === "arc")) for (const p of [sg.from, sg.to]) { const n = obroty(st0, inverseFrames(p, st0).x).n; if (n) spins.push(n); }
 
     const st = perTool.get(t) ?? { tool: t, seconds: 0, cutLength: 0, rapidLength: 0, minZ: 0, blocks: 0 };
     st.seconds += secs;
@@ -64,7 +58,6 @@ export function computeStats(program: Program): ProgramStats {
     if (st) st.blocks++;
     if (l.words.some((w) => w.letter === "G" && [73, 81, 82, 83, 84, 85, 86, 89].includes(w.value))) cycles++;
     if (l.state.feed) feeds.push(l.state.feed);
-    if (l.state.spindle) spins.push(l.state.spindle);
   }
 
   return {
@@ -73,6 +66,6 @@ export function computeStats(program: Program): ProgramStats {
     bounds: program.bounds,
     tools: [...perTool.values()].sort((a, b) => a.tool - b.tool),
     feeds: feeds.length ? { min: Math.min(...feeds), max: Math.max(...feeds) } : null,
-    spindle: spins.length ? { min: Math.min(...spins), max: Math.max(...spins) } : null,
+    spindle: spins.length ? { min: Math.round(Math.min(...spins)), max: Math.round(Math.max(...spins)) } : null,
   };
 }

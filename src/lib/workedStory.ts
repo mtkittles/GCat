@@ -1,4 +1,4 @@
-import { parseProgram, pointAt, type Segment, type Vec3 } from "@/lib/parser";
+import { parseProgram, pointAt, type Segment, type Vec3, stateOf } from "@/lib/parser";
 import type { WorkedStep, WorkedStory } from "@/lib/lesson";
 import { applyCompensation } from "@/components/simulator/compensation";
 import { defaultSetup, defaultTool, makeTool } from "@/components/simulator/setup";
@@ -108,7 +108,7 @@ export function storyGeometry(story: WorkedStory, mode: StoryMode = "mill", focu
   // otwory: zagłębienie w osi Z w bloku cyklu wiercenia (frezarka)
   const holes: StoryGeo["holes"] = [];
   if (!lathe) for (const sg of prog.segments) {
-    if (sg.kind !== "linear" || !prog.lines[sg.line]?.state.cycle || sg.to.z >= sg.from.z) continue;
+    if (sg.kind !== "linear" || !stateOf(prog, sg)?.cycle || sg.to.z >= sg.from.z) continue;
     if (Math.hypot(sg.to.x - sg.from.x, sg.to.y - sg.from.y) > 1e-9) continue;
     if (!holes.some((h) => Math.hypot(h.x - sg.to.x, h.y - sg.to.y) < 1e-6)) holes.push({ x: sg.to.x, y: sg.to.y, line: sg.line });
   }

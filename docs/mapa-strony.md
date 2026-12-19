@@ -448,7 +448,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 816 | 4 | 1 | 1 | 10 | podstawy | szkic |
+| [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 865 | 4 | 1 | 1 | 10 | podstawy | szkic |
 | [Posuw na ostrze, na obrót i minutowy](https://gcat.pl/technologia/obliczenia/posuw) | 848 | 4 | 1 | 1 | 8 | podstawy | szkic |
 | [Grubość wióra i pocienienie](https://gcat.pl/technologia/obliczenia/grubosc-wiora) | 758 | 5 | 0 | 1 | 10 | średni | szkic |
 | [Czas maszynowy](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 742 | 4 | 1 | 1 | 7 | podstawy | szkic |

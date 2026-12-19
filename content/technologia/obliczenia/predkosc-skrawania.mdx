@@ -119,7 +119,7 @@ Przy planowaniu i toczeniu profilu średnica zmienia się w trakcie przejścia. 
 
 <Diagram id="tech-vc-srednica" />
 
-**Przykład.** Program z sekcji „W G-kodzie” toczy przy G97 S1000 i przy G96 S200 z limitem G50 S3000. Przy stałych obrotach Vc na ⌀100 mm to 314 m/min, a na ⌀50 mm już 157 m/min. Przy G96 sterowanie trzyma 200 m/min, dopóki obroty nie dojdą do limitu. Granica wypada na średnicy ok. 21 mm.
+**Przykład.** Na wykresie porównujesz dwie nastawy dla tego samego czoła: G97 S1000 oraz G96 S200 z limitem G50 S3000. Przy stałych obrotach Vc na ⌀100 mm to 314 m/min, a na ⌀50 mm już 157 m/min. Przy G96 sterowanie trzyma 200 m/min, dopóki obroty nie dojdą do limitu. Granica wypada na średnicy ok. 21 mm.
 
 <Wzor f="D = \frac{1000 \cdot 200}{3,14 \cdot 3000} \approx 21\ \text{mm}" caption="Średnica, na której obroty przy G96 S200 osiągają limit 3000 obr/min" kind="obliczenie" />
 
@@ -137,7 +137,9 @@ Poniżej tej średnicy obroty stoją na limicie, a prędkość skrawania maleje 
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na frezarce adres S to zawsze obroty, a Vc przelicza się samemu albo w kalkulatorze. Na tokarce G96 S podaje Vc, a G97 S obroty. Program poniżej planuje czoło i toczy jedno przejście wzdłużne na stałej prędkości skrawania z limitem obrotów.
+Na frezarce adres S to zawsze obroty, a Vc przelicza się samemu albo w kalkulatorze. Na tokarce G96 S podaje Vc, a G97 S obroty. Program poniżej planuje czoło i toczy jedno przejście wzdłużne przy G96 S200. G50 S3000 ogranicza obroty. Dopiero przed odjazdem G97 S1000 ustala 1000 obr/min.
+
+Odtwarzacz pokazuje osobno zadaną prędkość skrawania i obliczone z niej obroty. X podaje jako średnicę z programu i promień R. To rachunek dla bieżącego punktu, bez rozpędzania wrzeciona.
 
 <Sim mode="lathe" caption="G50 S3000 — limit obrotów, G96 S200 — Vc 200 m/min, G97 S1000 — stałe obroty przed odjazdem.">
   ```
@@ -165,8 +167,8 @@ Na frezarce adres S to zawsze obroty, a Vc przelicza się samemu albo w kalkulat
 1. `T0101` wybiera narzędzie 1 z korekcją 1.
 2. `G50 S3000` ustawia limit obrotów 3000 obr/min. `G96 S200 M03` włącza stałą prędkość skrawania 200 m/min, wrzeciono w prawo.
 3. `G00 X62. Z0.` ustawia nóż ruchem szybkim przed czołem.
-4. `G01 X-1.6 F0.15` planuje czoło aż za oś. Średnica maleje, więc sterowanie podnosi obroty, najwyżej do limitu.
+4. `G01 X-1.6 F0.15` planuje czoło aż za oś. Średnica maleje, więc sterowanie podnosi obroty, najwyżej do limitu. W odtwarzaczu od ⌀21,2 mm przy obrotach stoi „limit G50”.
 5. `G00 Z2.` i `G00 X56.` odsuwają nóż od czoła i ustawiają go na średnicy 56 mm.
-6. `G01 Z-30. F0.25` toczy przejście wzdłużne na długości 30 mm. `G01 X62.` wyprowadza nóż ponad materiał.
+6. `G01 Z-30. F0.25` toczy przejście wzdłużne na długości 30 mm. Na ⌀56 mm wychodzi ok. 1137 obr/min. `G01 X62.` wyprowadza nóż ponad materiał.
 7. `G00 Z2.` odsuwa nóż, a `G97 S1000` przed odjazdem wraca do stałych obrotów 1000 obr/min.
 8. `G00 X100. Z50.` odjeżdża ruchem szybkim, `M05` zatrzymuje wrzeciono, `M30` kończy program.

@@ -1,5 +1,5 @@
 "use client";
-import { activeOffset, frameShift, wcsLabel, type MachineState, type ParsedLine, type Program } from "@/lib/parser";
+import { activeOffset, frameShift, slowoT, wcsLabel, type MachineState, type ParsedLine, type Program } from "@/lib/parser";
 
 /*
   Tryb nauki: dla wykonywanego bloku pokazuje, co się zmieniło w stanie maszyny
@@ -27,10 +27,10 @@ function describe(s: MachineState | undefined, dia: boolean): Record<string, str
     ...(vz(frameShift(s)) ? {} : { "Zero programu w maszynie": vec(frameShift(s), dia) }),
     "Korekcja R": `G${s.comp}`,
     "Posuw": s.feed === null ? "—" : `F${fmt(s.feed)} ${s.feedMode === 95 ? "mm/obr" : "mm/min"}`,
-    "Obroty": s.spindle === null ? "—" : `S${fmt(s.spindle)}${s.css ? " (G96 m/min)" : ""}`,
+    "Obroty": s.css != null ? `G96 S${fmt(s.css)} ${s.units === "inch" ? "ft/min" : "m/min"}` : s.spindle === null ? "—" : `${dia ? "G97 " : ""}S${fmt(s.spindle)} obr/min`,
     "Wrzeciono": s.spindleOn === "off" ? "M05" : s.spindleOn === "cw" ? "M03" : "M04",
     "Chłodziwo": s.coolant ? "M08" : "M09",
-    "Narzędzie": s.tool === null ? "—" : `T${String(s.tool).padStart(2, "0")}`,
+    "Narzędzie": s.tool === null ? "—" : slowoT(s.tool, dia ? "lathe" : "mill"),
     "Cykl": s.cycle ? `G${s.cycle.code} (${s.cycle.retract === 98 ? "G98" : "G99"})` : "—",
     ...(dia && s.maxRpm ? { "Limit obrotów": `G50 S${fmt(s.maxRpm)}` } : {}),
     "TCP (wierzchołek narzędzia)": s.tcp ? "wł. (G43.4 / TRAORI)" : "wył.",

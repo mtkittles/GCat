@@ -39,7 +39,7 @@ export function toPartFrame(segs: Segment[], kin: Kin): PartSeg[] {
     }
     const r0 = sg.r?.from ?? { a: 0, b: 0, c: 0 }, r1 = sg.r?.to ?? r0;
     last = r1;
-    const base = { line: sg.line, ...(sg.tcp ? { tcp: true } : {}) };
+    const base = { line: sg.line, st: sg.st, ...(sg.tcp ? { tcp: true } : {}) };
     // stały obrót: odcinek prosty zostaje prosty; łuk — tylko bez obrotu (inaczej leży w pochylonej płaszczyźnie)
     if (rotSame(r0, r1)) {
       const ax = toolAxis(kin, r0);

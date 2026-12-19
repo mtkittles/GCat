@@ -2350,6 +2350,8 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .is-app .m-hud .fs-coords { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .is-app .m-hud .fs-coords::-webkit-scrollbar { display: none; }
   .is-app .m-hud .fs-coords span { flex: none; }
+  /* tokarka: prędkość skrawania i obroty muszą być widoczne bez przewijania */
+  .is-app .m-hud .fs-coords.is-lathe { flex-wrap: wrap; }
 
   /* odtwarzacz niższy */
   .is-app > .wb-main > .sim-controls { padding: .45rem .5rem .3rem; gap: .4rem; }

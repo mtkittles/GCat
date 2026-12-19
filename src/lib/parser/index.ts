@@ -8,9 +8,11 @@ import type {
   Vec3,
   Word,
 } from "./types";
+import { czasOdcinka } from "./wrzeciono";
 import { axisByAxis, detectKin, eulerZXZ, lerpRot, mul as mulMat, mulV, rot3, solveAngles, tableMat, tr, type Kin } from "./kinematics";
 
 export * from "./types";
+export { czasOdcinka, LIMIT_DOMYSLNY, obroty, slowoT, stateOf, type Obroty } from "./wrzeciono";
 export { axisByAxis, detectKin, eulerZXZ, lerpRot, mulV, rot3, solveAngles, tableMat, toolAxis, tr, type Kin, type Mat3, type Rot3 } from "./kinematics";
 
 export const initialState = (units: "mm" | "inch" = "mm"): MachineState => ({
@@ -194,6 +196,8 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   const lineMap = new Map<number, ParsedLine>();
   const record = (l: ParsedLine) => { if (!lineMap.has(l.index)) lineMap.set(l.index, l); };
 
+  /** Odcinki dodane od pozycji `from` (cykle tokarskie) dostają bieżący stan sterowania. */
+  const tagState = (from: number) => { for (let k = from; k < allSegments.length; k++) allSegments[k].st ??= state; };
   const step = (raw: string, index: number) => {
     // Sinumerik CYCLE800(…) — nawias to lista parametrów, nie komentarz.
     // (komentarze: po średniku i w nawiasach — poza nawiasem parametrów samego CYCLE800)
@@ -230,6 +234,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     const desc: string[] = [];
     const s: MachineState = { ...state, pos: { ...state.pos }, prog: { ...state.prog } };
     const segments: Segment[] = [];
+    const emit = () => { for (const sg of segments) sg.st = s; allSegments.push(...segments); };
 
     const gs = words.filter((w) => w.letter === "G").map((w) => w.value);
     let cycleCode: number | null = null;
@@ -399,8 +404,11 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
           else { s.feedMode = 94; desc.push("Posuw w mm/min (G94)"); }
           break;
         case 95: s.feedMode = 95; desc.push("Posuw w mm/obr (G95)"); break;
-        case 96: s.css = get("S") ?? s.css ?? null; desc.push(`Stała prędkość skrawania ${fmt(get("S") ?? 0)} m/min (G96)`); break;
-        case 97: s.css = null; desc.push("Stałe obroty wrzeciona (G97)"); break;
+        case 96: s.css = get("S") ?? s.css ?? s.cssLast ?? null; s.cssLast = s.css; desc.push(`Stała prędkość skrawania ${s.css === null ? "bez S" : `${fmt(s.css)} ${s.units === "inch" ? "ft/min" : "m/min"}`} (G96)`); break;
+        case 97:
+          // po G96 stara wartość S z G97 już nie obowiązuje — bez nowego S obroty są nieznane
+          if (s.css != null && get("S") === undefined) s.spindle = null;
+          s.css = null; desc.push("Stałe obroty wrzeciona (G97)"); break;
         case 50:
           if (dia) { s.maxRpm = get("S") ?? s.maxRpm ?? null; desc.push(`Limit obrotów wrzeciona ${fmt(get("S") ?? 0)} obr/min (G50)`); }
           else desc.push("Kasowanie skalowania (G50)");
@@ -513,7 +521,9 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     // W bloku G04 adresy F i S (Sinumerik) oznaczają czas postoju, nie posuw i obroty.
     const isDwell = gs.includes(4);
     const f = get("F"); if (f !== undefined && !isDwell) { s.feed = f; }
-    const sp = get("S"); if (sp !== undefined && !gs.includes(96) && !(dia && gs.includes(50)) && !isDwell) { s.spindle = sp; }
+    const sp = get("S"); if (sp !== undefined && !gs.includes(96) && !(dia && gs.includes(50)) && !isDwell) {
+      if (s.css != null) { s.css = sp; s.cssLast = sp; } else s.spindle = sp;
+    }
     const t = get("T"); if (t !== undefined) { s.tool = t; desc.push(`Wybierz narzędzie T${fmt(t)}`); }
 
     for (const m of ms) {
@@ -521,8 +531,8 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         case 0: desc.push("Stop programu (M00)"); break;
         case 1: desc.push("Stop warunkowy (M01)"); break;
         case 2: desc.push("Koniec programu (M02)"); break;
-        case 3: s.spindleOn = "cw"; desc.push(`Wrzeciono w prawo${s.spindle ? ` S${fmt(s.spindle)}` : ""} (M03)`); break;
-        case 4: s.spindleOn = "ccw"; desc.push(`Wrzeciono w lewo${s.spindle ? ` S${fmt(s.spindle)}` : ""} (M04)`); break;
+        case 3: s.spindleOn = "cw"; desc.push(`Wrzeciono w prawo${s.css == null && s.spindle ? ` S${fmt(s.spindle)}` : ""} (M03)`); break;
+        case 4: s.spindleOn = "ccw"; desc.push(`Wrzeciono w lewo${s.css == null && s.spindle ? ` S${fmt(s.spindle)}` : ""} (M04)`); break;
         case 5: s.spindleOn = "off"; desc.push("Stop wrzeciona (M05)"); break;
         case 6: desc.push("Wymiana narzędzia (M06)"); break;
         case 8: s.coolant = true; desc.push("Chłodziwo włączone (M08)"); break;
@@ -610,7 +620,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       s.lcycle = { ...lc, end: progEnd, r: R };
       s.pos = st0; s.prog = { ...state.prog };
       record({ index, raw, words, comment, segments, state: s, description: desc.filter(Boolean).join(" · "), errors });
-      allSegments.push(...segments);
+      emit();
       state = s;
       return;
     }
@@ -644,7 +654,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       if (cyc.p) dwellMs += cyc.p;
       tagRot(segments, state, s);
       record({ index, raw, words, comment, segments, state: s, description: desc.filter(Boolean).join(" · "), errors });
-      allSegments.push(...segments);
+      emit();
       state = s;
       return;
     }
@@ -770,7 +780,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
 
     tagRot(segments, state, s);
     record({ index, raw, words, comment, segments, state: s, description: desc.filter(Boolean).join(" · "), errors });
-    allSegments.push(...segments);
+    emit();
     state = s;
   };
 
@@ -1010,7 +1020,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         step(src[i], i);
         const c = clean(src[i]);
         const lc = hasLatheCycle ? latheCycle(c) : null;
-        if (lc) latheCycleAt(Number(lc[1]), i, c);
+        if (lc) { const n0 = allSegments.length; latheCycleAt(Number(lc[1]), i, c); tagState(n0); }
         if (retRe.test(c)) return true;
         if (depth === 0 && endRe.test(c)) return true;
         if (isCall(c)) {
@@ -1038,24 +1048,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   }
   lines.push(...[...lineMap.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]));
 
-  for (const sg of allSegments) {
-    // Sam obrót osi A: posuw F liczony w °/min (Fanuc), szybki — umownie 3000 °/min.
-    const rotDeg = sg.kind !== "dwell" && sg.a ? Math.abs(sg.a.to - sg.a.from) : 0;
-    const len = segmentLength(sg) || rotDeg;
-    if (sg.kind === "rapid") seconds += (len / (rotDeg && !segmentLength(sg) ? 3000 : rapidRate)) * 60;
-    else {
-      const ln = lines[sg.line];
-      let f = ln?.state.feed ?? 200;
-      if (ln?.state.feedMode === 95) {
-        // Przy G96 obroty zależą od średnicy: n = 1000 · vc / (π · D), ograniczone przez G50.
-        const css = ln.state.css;
-        const d = Math.max(1, Math.abs(sg.from.x) + Math.abs(sg.to.x)); // średnia średnica (x to promień)
-        const rpm = css ? Math.min(ln.state.maxRpm ?? 4000, (1000 * css) / (Math.PI * d)) : (ln.state.spindle ?? 1000);
-        f = f * rpm;
-      }
-      seconds += (len / Math.max(1, f)) * 60;
-    }
-  }
+  for (const sg of allSegments) if (sg.kind !== "dwell") seconds += czasOdcinka(sg, sg.st ?? lines[sg.line]?.state, segmentLength(sg), rapidRate);
   seconds += dwellMs / 1000;
 
   // Pierwszy ruch programu to pozycjonowanie z nieznanego miejsca (baza maszyny).
@@ -1069,7 +1062,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   }
 
   const bounds = computeBounds(allSegments);
-  return { lines, segments: allSegments, bounds, seconds };
+  return { lines, segments: allSegments, bounds, seconds, final: state };
 }
 
 /** Odwrotność applyFrames — przelicza pozycję maszynową na współrzędne programu. */

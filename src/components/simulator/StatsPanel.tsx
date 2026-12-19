@@ -1,6 +1,6 @@
 "use client";
 import { useMemo } from "react";
-import type { Program } from "@/lib/parser";
+import { slowoT, type Program } from "@/lib/parser";
 import { computeStats } from "@/lib/parser/stats";
 import { formatTime } from "@/lib/parser/validate";
 import { TOOL_LABEL, toolOf, type Setup } from "./setup";
@@ -51,7 +51,7 @@ export default function StatsPanel({ program, setup, mode }: { program: Program;
               const share = s.seconds > 0 ? Math.round((t.seconds / s.seconds) * 100) : 0;
               return (
                 <tr key={t.tool}>
-                  <td><span className="font-mono font-bold">T{String(t.tool).padStart(2, "0")}</span> <span className="text-muted">{TOOL_LABEL[tool.kind]} ⌀{tool.d}</span></td>
+                  <td><span className="font-mono font-bold">{slowoT(t.tool, mode)}</span> <span className="text-muted">{TOOL_LABEL[tool.kind]} ⌀{tool.d}</span></td>
                   <td className="font-mono">{formatTime(t.seconds)}</td>
                   <td><span className="share"><i style={{ width: `${share}%` }} />{share}%</span></td>
                   <td className="font-mono">{m1(t.cutLength)}</td>
@@ -64,8 +64,8 @@ export default function StatsPanel({ program, setup, mode }: { program: Program;
 
         <p className="setup-hint">
           {s.feeds && <>Posuwy: {s.feeds.min}–{s.feeds.max}. </>}
-          {s.spindle && <>Obroty: {s.spindle.min}–{s.spindle.max} obr/min. </>}
-          Czas jest szacunkowy — nie uwzględnia przyspieszeń osi ani wymiany narzędzi.
+          {s.spindle && <>Obroty w ruchach roboczych: {s.spindle.min}–{s.spindle.max} obr/min. </>}
+          Czas jest szacunkowy — nie uwzględnia przyspieszeń osi, rozpędzania wrzeciona ani wymiany narzędzi.
         </p>
       </div>
     </details>

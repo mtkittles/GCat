@@ -1576,7 +1576,7 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 .sa-mod { display: flex; flex-wrap: wrap; gap: .3rem; }
 .sa-mod span { padding: .2rem .42rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-2); font: 600 var(--fs-label)/1 var(--font-mono); color: var(--ink-2); }
 .sa-fs { grid-template-columns: 1fr 1fr; gap: .6rem; }
-.sa-fs > div { display: grid; gap: .15rem; }
+.sa-fs > div { display: grid; gap: .15rem; align-content: start; }
 .sa-fs b { font: 650 var(--fs-h2)/1.1 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .sa-fs small { font-size: var(--fs-label); color: var(--muted); }
 .sa-tool { font-size: var(--fs-aux); line-height: 1.4; color: var(--ink-2); }

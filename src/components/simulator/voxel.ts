@@ -1,4 +1,4 @@
-import { pointAt, type Program } from "@/lib/parser";
+import { pointAt, type Program, stateOf } from "@/lib/parser";
 import { toolProfile } from "./cylinder";
 import { axisAt, type PartSeg } from "./multiaxis";
 import type { PieceBox } from "./pieces";
@@ -102,7 +102,7 @@ export function voxCarve(f: Float32Array, m: VoxMeta, segs: PartSeg[], lengths: 
     if (sg.kind === "rapid" || sg.kind === "dwell" || s1 <= from || s0 >= to) continue;
     const t0 = Math.max(0, (from - s0) / (len || 1)), t1 = Math.min(1, (to - s0) / (len || 1));
     if (t1 < t0) continue;
-    const tl = toolOf(setup, program.lines[sg.line]?.state.tool ?? null, "mill");
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill");
     const r = cuttingRadius(tl), prof = toolProfile(tl);
     const L = Math.max(tl.len || 0, 3 * r, 20);
     const a0 = axisAt(sg, t0), a1 = axisAt(sg, t1);

@@ -25,6 +25,8 @@ export interface MachineState {
   spindle: number | null;
   /** Tokarka: stała prędkość skrawania G96 [m/min] i limit obrotów G50. */
   css?: number | null;
+  /** Ostatnie S podane przy G96 — wraca, gdy po G97 blok G96 nie ma S (FANUC). */
+  cssLast?: number | null;
   maxRpm?: number | null;
   spindleOn: "cw" | "ccw" | "off";
   coolant: boolean;
@@ -88,6 +90,8 @@ export interface Word {
 export interface RotaryA { from: number; to: number }
 /** Wspólne pola ruchu 4/5-osiowego: kąty stołu na początku i końcu odcinka oraz sposób interpolacji. */
 export interface MultiAxis {
+  /** Stan sterowania po bloku, który dał ten odcinek (podprogram wywołany dwa razy ma dwa stany). */
+  st?: MachineState;
   /** Kąty A/B/C [°] na początku i końcu odcinka — gdy program używa osi obrotowych. */
   r?: { from: Rot3; to: Rot3 };
   /** Wierzchołek narzędzia idzie prosto w układzie detalu (TCP / płaszczyzna pochylona); bez — prosto idą osie maszyny. */
@@ -110,7 +114,7 @@ export type Segment =
   /** Postój (G04): brak ruchu, from i to to ten sam punkt. `seconds` to realny czas z programu,
       niezależny od geometrii — używany zarówno do statystyk, jak i do tego, żeby odtwarzacz
       rzeczywiście się na nim zatrzymał. */
-  | { kind: "dwell"; from: Vec3; to: Vec3; seconds: number; line: number };
+  | { kind: "dwell"; from: Vec3; to: Vec3; seconds: number; line: number; st?: MachineState };
 
 export interface ParsedLine {
   index: number;
@@ -128,5 +132,7 @@ export interface Program {
   /** Szacowany czas cyklu w sekundach (posuwy + przejazdy + postoje). */
   seconds: number;
   segments: Segment[];
+  /** Stan sterowania po ostatnim wykonanym bloku (nie po ostatniej linii pliku — tam może stać podprogram). */
+  final?: MachineState;
   bounds: { min: Vec3; max: Vec3 };
 }

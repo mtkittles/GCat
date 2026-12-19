@@ -1,4 +1,4 @@
-import { activeOffset, pointAt, type Program, type Segment, type Vec3 } from "@/lib/parser";
+import { activeOffset, pointAt, type Program, type Segment, type Vec3, stateOf } from "@/lib/parser";
 import { isLatheTool, type Setup } from "./setup";
 
 /*
@@ -23,7 +23,7 @@ export function pieceOrigins(program: Program, segments: Segment[], perWcs: bool
   const seen = new Map<string, Vec3>();
   for (const sg of segments) {
     if (sg.kind === "rapid" || sg.kind === "dwell") continue;
-    const s = program.lines[sg.line]?.state; if (!s) continue;
+    const s = stateOf(program, sg); if (!s) continue;
     const v = pieceOrigin(s);
     if (!seen.has(key(v))) seen.set(key(v), v);
   }
@@ -66,7 +66,7 @@ export function stockBoxes(program: Program, segments: Segment[], setup: Setup, 
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, mz = 0;
     for (const sg of segments) {
       if (sg.kind === "rapid" || sg.kind === "dwell") continue;
-      if (perWcs) { const s = program.lines[sg.line]?.state; if (!s || key(pieceOrigin(s)) !== key(o)) continue; }
+      if (perWcs) { const s = stateOf(program, sg); if (!s || key(pieceOrigin(s)) !== key(o)) continue; }
       const n = sg.kind === "arc" ? 20 : 10;
       for (let k = 0; k <= n; k++) { const p = pointAt(sg, k / n); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); mz = Math.min(mz, p.z); }
     }
