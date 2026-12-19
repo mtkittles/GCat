@@ -101,12 +101,12 @@ export function HardnessToughnessMap() {
 /* ================= materiał obrabiany a wiór: animacja toczenia ================= */
 const r1m = (x: number) => Math.round(x * 10) / 10;
 type MatK = "p" | "m" | "k" | "n" | "s";
-const OBR: Record<MatK, { n: string; wior: string; uwaga: string; kv: string; sweep: number; r0: number; breakAt: number | null; bue?: boolean; layer?: boolean; heat?: boolean; frag?: boolean }> = {
-  p: { n: "stal niestopowa", wior: "ciągły; łamie go łamacz wióra, stal poniżej 0,25% C łamie się słabo", uwaga: "zużycie kraterowe i narost; dobór łamacza do operacji", kv: "C45 = 1 (stal automatowa 1,2–1,5)", sweep: 300, r0: 40, breakAt: 0.85 },
-  m: { n: "stal austenityczna", wior: "ciągły, długi; materiał umacnia się pod ostrzem", uwaga: "ostra krawędź i cięcie pod warstwą umocnioną", kv: "0,4–0,6", sweep: 330, r0: 42, breakAt: null, layer: true },
-  k: { n: "żeliwo szare", wior: "łamliwy, odrywany; grafit łamie wiór", uwaga: "siły ponad 2 razy mniejsze niż przy stali; zużycie ścierne", kv: "0,9–1,0", sweep: 50, r0: 22, breakAt: 0.3, frag: true },
-  n: { n: "aluminium", wior: "miękki materiał, skłonny do narostu na ostrzu", uwaga: "płytki pozytywowe z ostrymi krawędziami", kv: "duraluminium 4,0–6,0", sweep: 320, r0: 42, breakAt: null, bue: true },
-  s: { n: "stop tytanu", wior: "ciepło zostaje przy ostrzu: tytan przewodzi je 10–20% tak dobrze jak stal", uwaga: "chłodziwo pod ciśnieniem 100–1000 bar", kv: "0,15–0,4", sweep: 260, r0: 38, breakAt: 0.9, heat: true },
+const OBR: Record<MatK, { n: string; wior: string; cieplo?: string; uwaga: string; kv: string; sweep: number; r0: number; breakAt: number | null; bue?: boolean; layer?: boolean; heat?: boolean; frag?: boolean }> = {
+  p: { n: "stal niestopowa", wior: "ciągły; łamie go łamacz wióra, stal poniżej 0,25% C łamie się słabo", uwaga: "dobór łamacza do operacji, krater i narost na ostrzu", kv: "C45 = 1 (stal automatowa 1,2–1,5)", sweep: 300, r0: 40, breakAt: 0.85 },
+  m: { n: "stal austenityczna", wior: "ciągły, długi; materiał umacnia się pod ostrzem", uwaga: "czy krawędź jest ostra i tnie pod warstwą umocnioną", kv: "0,4–0,6", sweep: 330, r0: 42, breakAt: null, layer: true },
+  k: { n: "żeliwo szare", wior: "łamliwy, odrywany; grafit łamie wiór", uwaga: "zużycie ścierne; pierwsze przejście po twardszym naskórku odlewu", kv: "0,9–1,0", sweep: 50, r0: 22, breakAt: 0.3, frag: true },
+  n: { n: "aluminium", wior: "ciągły; miękki materiał może tworzyć narost na ostrzu", uwaga: "ostrość krawędzi i ślady narostu", kv: "duraluminium 4,0–6,0", sweep: 320, r0: 42, breakAt: null, bue: true },
+  s: { n: "stop tytanu", wior: "może mieć budowę segmentową", cieplo: "niewielka przewodność cieplna stopu sprzyja wzrostowi temperatury w pobliżu krawędzi skrawającej", uwaga: "doprowadzenie chłodziwa i stan ostrza", kv: "0,15–0,4", sweep: 260, r0: 38, breakAt: 0.9, heat: true },
 };
 
 export function MaterialChips() {
@@ -126,8 +126,8 @@ export function MaterialChips() {
   const shift = (t * 40) % 24;                                       // znaczniki na detalu: ruch względny
   return (
     <Fig id="mwi" title="Materiał a wiór: wybierz materiał" h={246}
-      legend={[["acc", "wiór"], ["bad", "narost albo strefa ciepła"], ["cons", "warstwa umocniona"], "stock"]}
-      caption={<>Postać wióra według Mitsubishi Materials, Sandvik Coromant oraz Zaleskiego i Matuszaka; rysunek poglądowy, proporcje i tempo umowne.</>}
+      legend={[["acc", "wiór"], ["bue", "narost"], ["cieplo", "strefa cieplna"], ["cons", "warstwa umocniona"], "stock"]}
+      caption={<>Postać wióra według Mitsubishi Materials, Sandvik Coromant oraz Zaleskiego i Matuszaka; przykład poglądowy, kształt wióra zależy też od warunków skrawania.</>}
       notes={<div className="mht-panel fig-ws">
         <div className="mht-chips" role="group" aria-label="Materiał obrabiany">
           {(Object.keys(OBR) as MatK[]).map((q) => <button key={q} type="button" aria-pressed={q === k} onClick={() => setK(q)}>{OBR[q].n}</button>)}
@@ -135,8 +135,9 @@ export function MaterialChips() {
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Wiór</dt><dd>{m.wior}</dd></div>
-          <div><dt>Na co uważać</dt><dd>{m.uwaga}</dd></div>
-          <div><dt>Skrawalność kv</dt><dd>{m.kv}</dd></div>
+          {m.cieplo && <div><dt>Ciepło</dt><dd>{m.cieplo}</dd></div>}
+          <div><dt>Co sprawdzić</dt><dd>{m.uwaga}</dd></div>
+          <div><dt>Wskaźnik kv</dt><dd>{m.kv}</dd></div>
         </dl>
       </div>}>
       {(c) => (
@@ -150,10 +151,12 @@ export function MaterialChips() {
           {m.frag && [0, 1, 2].map((i) => { const q = (ph + i / 3) % 1; const x = S[0] - 6 - q * 70, y = S[1] - 10 - 40 * q + 120 * q * q; return <path key={i} d={dp([[x, y], [x + 6, y - 4], [x + 10, y + 2], [x + 4, y + 6]])} className="chip" />; })}
           <Noz g={g} />
           {bue && <path d={dp(bue.poly)} className="bue" />}
-          {m.heat && <circle cx={g.tip[0]} cy={g.tip[1] - 4} r={r1m(16 + 3 * Math.sin(t * 4))} className="p-fill-bad" opacity={0.6} />}
+          {m.heat && <circle cx={g.tip[0]} cy={g.tip[1] - 4} r={r1m(16 + 3 * Math.sin(t * 4))} className="p-fill-rap" opacity={0.85} />}
           <line x1={20} y1={212} x2={80} y2={212} className="p-con" markerStart={c.a("dim")} />
           <T x={88} y={216} cls="t-sm t-mut">ruch narzędzia względem detalu</T>
           <T x={20} y={48} cls="t-sm t-b">{m.n}</T>
+          {bue && <><line x1={g.tip[0] - 12} y1={y1 - 4} x2={g.tip[0] - 34} y2={y1 + 24} className="p-ext" /><T x={g.tip[0] - 38} y={y1 + 34} anchor="end" cls="t-sm t-b">narost</T></>}
+          {m.heat && <><line x1={g.tip[0] - 6} y1={g.tip[1] + 12} x2={g.tip[0] - 28} y2={g.tip[1] + 28} className="p-ext" /><T x={g.tip[0] - 32} y={g.tip[1] + 36} anchor="end" cls="t-sm t-b">strefa cieplna</T></>}
         </g>
       )}
     </Fig>

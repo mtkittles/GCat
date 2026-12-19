@@ -109,7 +109,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
         { k: "Sandvik — geometria", v: "-PF wykańczanie, -PM obróbka średnia, -PR zgrubna", src: ["sandvik-tmax-p"] },
         { k: "ISCAR — gatunek", v: "IC8250 (CVD, P10–P35) do ogólnej obróbki stali", src: ["iscar-ic8250"] },
         { k: "Krawędź", v: "stal niestopowa: ostre krawędzie, lekka geometria i duża Vc przeciw narostowi", src: ["sandvik-toczenie-materialy"] },
-        { k: "Powyżej 450 HB", v: "twardszy materiał ostrza: gatunek do żeliwa, ceramika albo CBN", src: ["sandvik-toczenie-materialy"] },
+        { k: "Twardość ponad 450 HB", v: "sprawdź zakres twardości gatunku w tabeli; Sandvik Coromant wskazuje wtedy twardszy materiał ostrza", src: ["sandvik-toczenie-materialy"] },
       ],
       frez: [
         { k: "Sandvik — gatunek", v: "GC4330 do zgrubnego frezowania czołowego, GC4340 do zgrubnego frezowania bokiem i rowków, GC1130 od wykańczania do lekkiej obróbki zgrubnej", src: ["sandvik-frez-gatunki-stal"] },
@@ -123,7 +123,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
     problemy: [
       { objaw: "Narost na ostrzu, rozmazana powierzchnia (stal niestopowa)", rada: "Zwiększ Vc, użyj ostrej krawędzi i lekkiej geometrii.", src: ["sandvik-toczenie-materialy"] },
       { objaw: "Wiór się nie łamie", rada: "Dobierz geometrię do operacji: -PF, -PM albo -PR.", src: ["sandvik-tmax-p", "sandvik-toczenie-materialy"] },
-      { objaw: "Szybkie zużycie przy twardości powyżej 450 HB", rada: "Przejdź na twardszy materiał ostrza: gatunek do żeliwa, ceramikę albo CBN.", src: ["sandvik-toczenie-materialy"] },
+      { objaw: "Szybkie zużycie przy twardości powyżej 450 HB", rada: "Sprawdź, czy tabela gatunku obejmuje tę twardość i rodzaj obróbki. Potem rozważ twardszy materiał ostrza.", src: ["sandvik-toczenie-materialy"] },
     ],
   },
   M: {
@@ -224,8 +224,8 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
     wior: { t: "Lepki; materiał umacnia się podczas skrawania.", src: ["sandvik-materialy-obrabiane"] },
     zuzycie: { t: "Ciepło zostaje w ostrzu; narost; karb na maksymalnej głębokości skrawania.", src: ["mmc-grupy-materialow", "sandvik-materialy-obrabiane", "sandvik-hrsa-msc"] },
     ostrze: { t: "Ostra geometria, gatunek odporny na temperaturę, np. IC806 (PVD).", src: ["mmc-grupy-materialow", "iscar-ic806"] },
-    chlodzenie: { t: "Chłodziwo pod ciśnieniem 100–1000 bar; trwałość często dłuższa o 50%.", src: ["sandvik-precyzyjne-chlodziwo"] },
-    krotko: { wior: "lepki, umocnienie", zuzycie: "ciepło, karb", ostrze: "węglik PVD, ceramika", chlodzenie: "100–1000 bar" },
+    chlodzenie: { t: "Sprawdź, czy strumień dociera do strefy skrawania. Ciśnienie i przepływ według dokumentacji narzędzia i obrabiarki.", src: ["sandvik-precyzyjne-chlodziwo"] },
+    krotko: { wior: "lepki, umocnienie", zuzycie: "ciepło, karb", ostrze: "węglik PVD, ceramika", chlodzenie: "strumień w strefę skrawania" },
     narzedzie: {
       tocz: [
         { k: "Sandvik — gatunek", v: "GC1105 w dobrych warunkach, GC1115 w średnich, GC1125 w trudnych; S205 (CVD) do półwykańczania i wykańczania przy większej Vc", src: ["sandvik-tmax-p", "sandvik-toczenie-hrsa-gatunki"] },
@@ -244,7 +244,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
     },
     problemy: [
       { objaw: "Karb na maksymalnej głębokości skrawania", rada: "Płytki okrągłe i geometria pozytywowa.", src: ["sandvik-hrsa-msc"] },
-      { objaw: "Przegrzanie ostrza, krótka trwałość", rada: "Chłodziwo pod wysokim ciśnieniem; Vc wpływa na temperaturę najmocniej.", src: ["sandvik-precyzyjne-chlodziwo"] },
+      { objaw: "Przegrzanie ostrza, krótka trwałość", rada: "Sprawdź Vc, bo wpływa na temperaturę najmocniej, oraz to, czy chłodziwo dociera do krawędzi.", src: ["sandvik-precyzyjne-chlodziwo"] },
       { objaw: "Duże, zmienne siły skrawania", rada: "Geometria pozytywowa.", src: ["sandvik-hrsa-msc"] },
     ],
   },

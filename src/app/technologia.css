@@ -204,6 +204,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .lg-wc { height: 9px !important; border: 1px solid var(--ink-2) !important; background: color-mix(in srgb, var(--ink) 34%, var(--surface)); }
 .lg-co { height: 9px !important; border: 0 !important; background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
 .lg-matryca { height: 9px !important; border: 1px solid var(--line-strong) !important; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
+.lg-bue { height: 9px !important; border: 1px solid var(--red) !important; background: color-mix(in srgb, var(--red) 48%, var(--surface)); }
+.lg-cieplo { height: 9px !important; border: 1px solid var(--amber) !important; background: color-mix(in srgb, var(--amber) 30%, var(--surface)); border-radius: 999px; }
 .lg-grafit { height: 9px !important; border: 0 !important; background: var(--ink-2); }
 /* grafiki interaktywne (interaktywne-obliczenia.tsx) */
 .fig-ws .ia-akcje { display: flex; flex-wrap: wrap; gap: .4rem; }

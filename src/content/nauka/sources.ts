@@ -59,6 +59,12 @@ export const sources: Record<string, Source> = {
     url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G76.html", accessed: "12/2026",
     internal: "Strona z menu przed treścią; zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): przy skrawaniu jednostronnym pracuje krawędź prowadząca (leading edge).",
   },
+  "patent-mns-wior": {
+    id: "patent-mns-wior", short: "US 6 764 645 — wtrącenia MnS a łamanie wióra", author: "USPTO",
+    title: "Steel for machine structural use having good machinability and chip-breakability (opis patentowy)",
+    url: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6764645", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026): łamliwość wióra rośnie z liczbą cząstek MnS na mm² (co najmniej 5 na 0,01% S). PDF bez warstwy tekstowej, właściciela patentu nie sprawdzono.",
+  },
   "ccohs-tokarki": {
     id: "ccohs-tokarki", short: "CCOHS — tokarki, bezpieczeństwo", author: "Canadian Centre for Occupational Health and Safety",
     title: "Metalworking Machines – Lathes — zasady bezpiecznej pracy",
