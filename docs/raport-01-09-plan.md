@@ -17,7 +17,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **C2b** Obliczenia: wiercenie, toczenie, głowica | nastawy wiercenia, tabela przejść tokarskich, wytaczanie, cała karta głowicy | 06.07, 06.08, 04.05 | T07 | scalona, #288 i #289 |
 | **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
 | **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
-| **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | w przeglądzie |
+| **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292; rady o geometrii i barwie w osobnym PR |
 | **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | po E1a |
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | po E1b |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
@@ -183,7 +183,9 @@ Nowe pola treści: `lead`, `wejscia` i `dalej` w `dzialy.yaml` oraz `miniatura` 
 
 Decyzje Łukasza (19.12.2026): E1 w trzech PR, podstawa do ok. 1000 słów i rozwinięcie w bloku „Dla zaawansowanych” (`<Rozwin tytul="…">`, w edytorze przycisk „Zwinięte”), atlas na modelach, pełne kalkulatory po E1.
 
-Zostaje: zdjęcia próbek (każde ze skalą, materiałem i warunkami obróbki). Do sprawdzenia przez Łukasza: rada w „Na co uważać” lekcji 07.L01, że grubszy i krótszy wiór przy tych samych nastawach to powód do obejrzenia ostrza, materiału i chłodzenia.
+Zostaje: zdjęcia próbek (każde ze skalą, materiałem i warunkami obróbki).
+
+Zamknięte (Łukasz, 19.12.2026): rady o zmianie geometrii i barwy wióra dostały treść od Łukasza i źródła z badań. Obie to jakościowa diagnostyka powtarzalnej operacji, a nie uniwersalne kryterium zużycia. Geometria: wiór może zgrubieć (SAE 304) albo się wydłużyć (Ti6Al4V). Doszło zdanie o kontroli ostrza i pobieraniu wiórów po zatrzymaniu maszyny, nigdy gołymi rękami.
 
 ## Materiały audytu w repo
 
