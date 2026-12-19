@@ -18,8 +18,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
 | **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
 | **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292 i #293 |
-| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294; konwencja sił w osobnym PR |
-| **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | po E1b |
+| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294 i #295 |
+| **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | w przeglądzie |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
@@ -208,3 +208,21 @@ Zostaje: pełny kalkulator ugięcia (E1d), import CSV (H). Przyszły plik: kolum
 ## Materiały audytu w repo
 
 Gałąź `docs/audyt-01-09`, katalog `docs/audyt-01-09/`: raport, cztery prototypy HTML i 20 programów. Przed E1 przejrzeć `prototypy/GCat-Powstawanie-wiora.html`, przed E4 `GCat-08-01-Zamocowania.html`, przed E6 `GCat-Geometria-ostrza.html` i `GCat-Dobor-frezu.html`, przed F `demonstracje/`.
+
+## Paczka E1c: odbiór
+
+| Wymaganie | Dowód |
+|---|---|
+| 07.L04: dziesięć tematów | `proces/cieplo-i-temperatura.mdx`; bilans i pomiar w blokach „Dla zaawansowanych” |
+| Mapa względnego nagrzania, strzałki, porównanie, jedna skala | `components/cieplo/Mapa.tsx`, model w `lib/cieplo.ts`; legenda o rosnącej jasności (test) |
+| Toczenie i frezowanie na wspólnej osi czasu, 1200 obr/min = 0,05 s na obrót | `tech-cieplo-cykl`, `tests/cieplo.test.ts` |
+| Sześć materiałów ze stanem, temperaturą danych i źródłem | `lib/materialy-cieplne.ts`; brak stanu zahartowanego 100Cr6 opisany na rysunku |
+| Rozszerzalność w obie strony: 28,75 µm, 100,02875 mm, T = 20 °C bez zmiany | `tech-cieplo-walek`, `tests/cieplo.test.ts` |
+| 99,5% nie jest udziałem wióra, brak stałych procentów odbiorników | tekst lekcji, dane Akbar i in. z warunkami |
+| 07.L05: dziesięć tematów, pięć etapów narostu z profilem | `proces/tarcie-i-narost.mdx`, `tech-narost-cykl`, `lib/narost.ts`, `tests/narost.test.ts` |
+| Atlas BUE, BUL, wykruszenie, krater, odkształcenie | `tech-narost-atlas` (schematy; zdjęcia później) |
+| Wykres prędkości bez liczb, model Zoreva | `tech-narost-predkosc`, `tech-tarcie-zorev` |
+| Spójność artykułów | `wior` (kotwica `#narost` zostaje), `zuzycie-ostrza`, `chlodzenie` (rada o cieczy z wyjątkiem dla aluminium) |
+
+Odstępstwo: mapa pokazuje stan ustalony, więc nie ma przycisku pauzy. Pauza jest przy animacji toczenia i frezowania oraz przy cyklu narostu.
+Zostaje na później: import profili pomiarowych, zdjęcia do atlasu, pełny kalkulator rozszerzalności (E1d).

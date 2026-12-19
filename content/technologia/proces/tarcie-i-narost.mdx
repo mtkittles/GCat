@@ -1,0 +1,178 @@
+---
+title: Tarcie i narost na ostrzu
+slug: tarcie-i-narost
+dzial: proces
+typ: temat
+order: 18
+miniatura: tech-narost
+short: >-
+  Jak materiał przywiera do ostrza, rośnie i odpada. Co narost robi z
+  powierzchnią i wymiarem i jak odróżnić go od zużycia.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-19
+sources:
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      narost przy materiałach plastycznych w określonym zakresie prędkości,
+      zrywany od kilku do kilkudziesięciu razy na sekundę, pogarsza chropowatość
+    loc: rozdz. 4
+  - id: song-narost
+    where: >-
+      A6063 i stal niskowęglowa: narost tylko w wąskim zakresie małych
+      prędkości, zanika ze wzrostem prędkości, cykl okresowy
+  - id: carrilero-bue-bul
+    where: >-
+      stop AA2024: narost przy krawędzi, warstwa przywartego materiału dalej na
+      natarciu
+  - id: seco-adhezja
+    where: >-
+      przywieranie pod naciskiem i w podwyższonej temperaturze; oderwanie może
+      zabrać fragmenty krawędzi
+  - id: seco-narost
+    where: >-
+      narastające warstwy zmieniają zarys i mogą się oderwać; większa prędkość i
+      ostrzejsze narzędzie
+  - id: sandvik-zuzycie-ostrza
+    where: "narost: mała prędkość, stal niskowęglowa, stal nierdzewna i aluminium"
+  - id: mmc-uszkodzenia-ostrza
+    where: >-
+      narost: większa prędkość, większy kąt natarcia, ciecz o dobrym smarowaniu
+  - id: sandvik-frez-problemy
+    where: >-
+      narost przy frezowaniu: większa prędkość, wyłączona ciecz, ostra płytka z
+      gładkim natarciem, geometria dodatnia
+  - id: sandvik-frezowanie-materialy
+    where: >-
+      aluminium: ciecz stosuje się, żeby uniknąć mazania materiału na
+      krawędziach i poprawić powierzchnię
+  - id: seco-iso-n
+    where: "aluminium: duża prędkość, ostra geometria i emulsja przeciw narostowi"
+  - id: ozlu-tarcie
+    where: >-
+      strefa przylegania ze stałym naprężeniem stycznym i strefa poślizgu z
+      tarciem Coulomba
+  - id: zhou-tarcie-mikro
+    where: >-
+      model Zoreva: w strefie przylegania naprężenie styczne równe wytrzymałości
+      na ścinanie
+  - id: fotosprezystosc-tarcie
+    where: >-
+      pomiar naprężeń na natarciu: trzy strefy, tarcie Coulomba tylko przy końcu
+      styku
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - wior
+  - zuzycie
+  - chropowatosc
+---
+Po toczeniu wałka ze stali niskowęglowej na powierzchni widać miejscowe wyrwania. Średnica w kolejnych przekrojach jest różna. Podczas oględzin ostrza, po zatrzymaniu maszyny, zauważasz przy krawędzi fragment materiału. Jak rozpoznać, czy to narost, i sprawdzić, czy mógł wpłynąć na wymiar?
+
+**Narost** (ang. built-up edge, BUE) to nagromadzony, silnie odkształcony materiał przedmiotu, który przywarł do narzędzia przy krawędzi. Może przejąć część jej pracy.
+
+## Teoria \{#teoria}
+
+### Gdzie materiał trze o ostrze \{#styk}
+
+* **Natarcie:** po nim spływa wiór. Nacisk przy krawędzi jest bardzo duży.
+* **Przyłożenie:** ociera się o nie świeżo obrobiona powierzchnia.
+
+Wiór nie ślizga się jednakowo na całej długości styku. Przy krawędzi nacisk jest tak duży, że materiał przywiera, a wiór ścina się wewnątrz siebie. To **strefa przylegania**. Dalej nacisk maleje i wiór zwyczajnie trze o płytkę. To **strefa poślizgu**.
+
+### Adhezja \{#adhezja}
+
+Adhezja to przywieranie dwóch materiałów do siebie. Wiór odsłania czysty, świeży metal i dociska go do ostrza. Powstaje połączenie podobne do zgrzania (Seco).
+
+To, co przywarło, pochodzi z **przedmiotu**, a nie z ostrza. Dlatego sam narost nie jest ubytkiem płytki.
+
+### Cykl narostu \{#cykl}
+
+Przejdź krokami przez pięć etapów i patrz na znacznik na profilu:
+
+<Diagram id="tech-narost-cykl" />
+
+Zaleski i Matuszak podają, że narost odrywa się od kilku do kilkudziesięciu razy na sekundę. Częstotliwość zależy od materiału i warunków. Jednej liczby dla wszystkich nie ma.
+
+## Co zmienia narost \{#skutki}
+
+<Diagram id="tech-narost" />
+
+* **Geometria ostrza.** Skrawa zaokrąglony przód narostu, a nie krawędź płytki. Kąt natarcia też jest inny.
+* **Wymiar.** Narost wystający przed krawędź skrawa głębiej. Przy toczeniu zewnętrznym średnica może wyjść mniejsza.
+* **Powierzchnia.** Oderwane cząstki mogą zostać na detalu. W miejscach oderwania zmienia się głębokość.
+
+Narost względnie stabilny głównie przesuwa wymiar. Niestabilny daje powierzchnię, która zmienia się wzdłuż drogi skrawania. Nie oznacza to, że stabilny narost jest bezpieczny, bo w każdej chwili może się oderwać.
+
+Sama zmiana średnicy nie wskazuje przyczyny. Podobnie działają [ugięcie wałka](/technologia/proces/sily-skrawania), [nagrzanie](/technologia/proces/cieplo-i-temperatura#wymiar) i zużycie ostrza.
+
+## Kiedy narost powstaje \{#warunki}
+
+Sprzyjają mu materiały wykazujące skłonność do adhezji. Sandvik Coromant wymienia stal niskowęglową, stal nierdzewną i aluminium. Drugi warunek to prędkość:
+
+<Diagram id="tech-narost-predkosc" />
+
+Dwa opisane przypadki:
+
+<Table caption="Narost w dwóch badaniach">
+  | Badanie                        | Materiał                      | Co zaobserwowano                                                                         |
+  | ------------------------------ | ----------------------------- | ---------------------------------------------------------------------------------------- |
+  | Song, He i Ihara, 2016         | stop A6063, stal niskowęglowa | narost tylko w wąskim zakresie małych prędkości; powstawał i odrywał się okresowo        |
+  | Carrilero i współautorzy, 2002 | stop AA2024                   | narost przy krawędzi (BUE) i osobno warstwa rozlana po natarciu, dalej od krawędzi (BUL) |
+</Table>
+
+## Jak go ograniczyć \{#ograniczanie}
+
+Zacznij od operacji i materiału, bo rady nie są uniwersalne:
+
+<Table caption="Zalecenia producentów przeciw narostowi">
+  | Operacja i materiał          | Zalecenie                                                                          | Źródło                 |
+  | ---------------------------- | ---------------------------------------------------------------------------------- | ---------------------- |
+  | ogólnie, płytki z węglika    | większa prędkość, większy kąt natarcia, ciecz o dobrym smarowaniu                  | Mitsubishi Materials   |
+  | frezowanie płytkami, ogólnie | większa prędkość, ostra płytka z gładkim natarciem, geometria dodatnia, bez cieczy | Sandvik Coromant       |
+  | frezowanie aluminium         | duża prędkość, ostra geometria i ciecz                                             | Sandvik Coromant, Seco |
+</Table>
+
+Przy cieczy rady się różnią, bo działa ona na dwa sposoby. **Smarowanie** utrudnia przywieranie. **Chłodzenie** obniża temperaturę, a chłodniejszy styk może narostowi sprzyjać. Przy aluminium przeważa smarowanie. Przy frezowaniu stali Sandvik Coromant zaleca podnieść temperaturę i pracować bez cieczy.
+
+Prędkość zwiększaj w zakresie podanym dla płytki i po sprawdzeniu zamocowania. Po każdej zmianie obejrzyj ostrze i zmierz część.
+
+## Narost a zużycie \{#atlas}
+
+Zapytaj najpierw: czy czegoś przybyło, czy ubyło?
+
+<Diagram id="tech-narost-atlas" />
+
+Jedno może prowadzić do drugiego. Oderwanie narostu może uszkodzić krawędź, jeśli zabierze ze sobą cząstki płytki. Wtedy mówimy o **zużyciu adhezyjnym**. Pozostałe formy opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
+
+<Rozwin tytul="Dla zaawansowanych: modele tarcia">
+  Model Coulomba zakłada, że opór tarcia rośnie razem z naciskiem:
+
+  <Wzor f="\tau = \mu \cdot \sigma" legend="\tau — naprężenie styczne na natarciu [MPa]; \mu — współczynnik tarcia [–]; \sigma — naprężenie normalne, czyli nacisk [MPa]" caption="Tarcie Coulomba" />
+
+  Przy krawędzi ten wzór dawałby naprężenie większe, niż materiał wióra wytrzyma. Zorev przyjął więc granicę. W strefie przylegania naprężenie styczne równa się wytrzymałości materiału na ścinanie i dalej nie rośnie:
+
+  <Wzor f="\tau = \min(\mu \cdot \sigma,\ k)" legend="\tau — naprężenie styczne [MPa]; \mu — współczynnik tarcia w strefie poślizgu [–]; \sigma — naprężenie normalne [MPa]; k — wytrzymałość na ścinanie materiału przy ostrzu [MPa]" caption="Model Zoreva" />
+
+  <Diagram id="tech-tarcie-zorev" />
+
+  Dlatego jeden współczynnik tarcia dla całego styku jest tylko średnią. Zmienia się z naciskiem, choć sam materiał i ostrze pozostają te same.
+
+  Model Zoreva też jest uproszczeniem. Mathews, Chawla i Sagapuram zmierzyli naprężenia metodą fotosprężystą i wyróżnili trzy strefy. Tuż przy krawędzi naprężenie styczne było małe, dalej prawie stałe, a tarcie Coulomba wystąpiło dopiero przy końcu styku. Powłoka zmienia μ i skłonność do przywierania. Zaokrąglenie krawędzi zmienia nacisk tuż przy niej, a model Zoreva zakłada ostrze idealnie ostre.
+</Rozwin>
+
+## Na co uważać \{#na-co-uważać}
+
+* **Nie zdrapuj narostu przed oględzinami.** Zrób najpierw zdjęcie ostrza. Usunięcie materiału może odsłonić wykruszenie, które było pod nim ukryte.
+* **Oglądaj ostrze po bezpiecznym zatrzymaniu maszyny.** Nie dotykaj krawędzi ani wiórów gołą ręką.
+* **Nie oceniaj po samym kolorze.** Przywarta warstwa, starta powłoka i krater bywają podobne. Pochodzenie materiału potwierdza analiza składu.
+* **Nie poprawiaj korekcji, dopóki narost się zmienia.** Następna część może mieć inny wymiar. Najpierw usuń przyczynę.
