@@ -41,12 +41,12 @@ export function utworz(el: HTMLElement, po: () => void): ScenaF | null {
   return {
     ustaw(u) {
       ksztalt(u.z); material(u); frez.rotation.y = -u.kat * RAD;
-      const { zeby, suma } = silyFrezu(u, u.kat), q = u.przedmiot ? -1 : 1, l: Strzalka[] = [];
+      const { zeby, suma } = silyFrezu(u, u.kat), q = u.przedmiot ? -1 : 1, pr = u.przedmiot ? "′" : "", l: Strzalka[] = [];
       const sc = (v: V): V => [v[0] * NPS * q, v[2] * NPS * q, -v[1] * NPS * q];
-      if (u.suma) l.push({ od: [0, (u.ap * M) / 2, 0], wek: sc(suma), k: "r", t: "F" });
+      if (u.suma) l.push({ od: [0, (u.ap * M) / 2, 0], wek: sc(suma), k: "r", t: `F${pr}` });
       else for (const t of zeby) if (t.ft > 0) {
         const [x, z] = poz(t.kt), s = Math.sin(t.kt * RAD), c = Math.cos(t.kt * RAD), od: V = [x, t.wys * M, z];
-        l.push({ od, wek: sc([-t.ft * c, t.ft * s, 0]), k: "c", t: "Ft" }, { od, wek: sc([-t.fr * s, -t.fr * c, 0]), k: "f", t: "Fr" }, { od, wek: sc([0, 0, -t.fa]), k: "p", t: "Fa" });
+        l.push({ od, wek: sc([-t.ft * c, t.ft * s, 0]), k: "c", t: `Ft${pr}` }, { od, wek: sc([-t.fr * s, -t.fr * c, 0]), k: "f", t: `Fr${pr}` }, { od, wek: sc([0, 0, -t.fa]), k: "p", t: `Fa${pr}` });
       }
       st.ustaw(l); gotowe = true; S.render();
     },

@@ -18,7 +18,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **D1** ISO: kody i geometria | symbole wielkości z tabeli, dostęp do konturu, zgodność płytki z oprawką | 05.01, 05.02, 05.06 | T08 | scalona, #290 |
 | **D2** ISO: materiał i gatunek | łamacze, grupy, gatunki, strona katalogu | 05, 05.03–05 | T08, T11 | scalona, #291 |
 | **E1a** Proces 1: wiór | powstawanie wióra na ruchomej siatce, atlas, ćwiczenie „Rozpoznaj wiór”, blok zwinięty | 07.L01, 07.L02 | T11 | scalona, #292 i #293 |
-| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | w przeglądzie |
+| **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294; konwencja sił w osobnym PR |
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | po E1b |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | po E1c |
 | **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
@@ -200,6 +200,8 @@ Zamknięte (Łukasz, 19.12.2026): rady o zmianie geometrii i barwy wióra dosta�
 | pomiary | trzy kanały, odczyt czasu i wartości, próbkowanie 10 000, 2000 i 500 Hz; dane oznaczone jako wyliczone | ten sam test |
 | koło Merchanta | trzy pary składowych tej samej siły, γ i φ suwakami | ten sam test |
 | bez WebGL | rysunek zastępczy z tych samych wektorów | zrzut |
+
+Zamknięte (Łukasz, 19.12.2026): zwroty Fc, Ff i Fp na nożu oraz Fa na frezie. Każda grafika mówi, na co działają siły; siły na przedmiot mają kreskę i przeciwny zwrot. Zwrot Fa opisany tylko dla frezowania obwodowego frezem prawotnącym z prawą linią śrubową.
 
 Zostaje: pełny kalkulator ugięcia (E1d), import CSV (H). Przyszły plik: kolumny czasu i Fx, Fy, Fz, jednostki, osie, zwroty i częstotliwość próbkowania w nagłówku.
 

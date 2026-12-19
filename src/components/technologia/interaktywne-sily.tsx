@@ -48,7 +48,7 @@ export function DrillForces() {
   return (
     <Fig id="swi" title="Siły na wiertle" h={258}
       legend={[["cut", "posuw"], ["con", "wiertło i materiał"], ["bad", "siły na krawędziach"]]}
-      caption={<>Widok z boku i od czoła. Długości strzałek są umowne.</>}
+      caption={<>Siły i moment działające na wiertło, widok z boku i od czoła. Długości strzałek są umowne.</>}
       marks={[<><b>Krawędzie główne:</b> dwie, skrawają materiał i dają moment.</>, <><b>Ścin:</b> dociska materiał w osi wiertła. Według Mitsubishi Materials daje 50–70% siły osiowej.</>, <><b>Siła osiowa</b> w niutonach: działa wzdłuż osi, przeciw posuwowi.</>, <><b>Moment</b> w niutonometrach: hamuje obrót wrzeciona.</>]}>
       {(c) => (
         <g>
@@ -119,8 +119,8 @@ export function KrSplit() {
   const n: Pt = [Math.sin(kr * RAD), (t ? 1 : -1) * Math.cos(kr * RAD)];
   return (
     <Fig id="skr" title="Kąt przystawienia rozdziela siłę" h={250}
-      legend={[["cut", t ? "wzdłuż posuwu" : "promieniowo"], ["arc", t ? "promieniowo, zgina wałek" : "wzdłuż osi, dociska przedmiot"], ["cons", "siła w płaszczyźnie rysunku"]]}
-      caption={<>Model prostej krawędzi: siła prostopadła do krawędzi ma stałą wartość 100%. Naroże płytki dodaje siłę w drugim kierunku, więc przy 90° nie spada ona naprawdę do zera.</>}
+      legend={[["cut", t ? "wzdłuż posuwu" : "promieniowo"], ["arc", t ? "promieniowo" : "wzdłuż osi"], ["cons", "siła w płaszczyźnie rysunku"]]}
+      caption={<>Siły działające na narzędzie. Model prostej krawędzi: siła prostopadła do krawędzi ma stałą wartość 100%. Naroże płytki dodaje siłę w drugim kierunku, więc przy 90° nie spada ona naprawdę do zera.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Obróbka" v={op} set={(v) => { setOp(v); setKr(90); }} items={[["t", "toczenie"], ["f", "frezowanie czołowe"]]} />
         <div className="ws-rows"><Suwak id={`${id}-k`} sym={<>κr <span className="sr-only">kąt przystawienia</span></>} min={t ? 45 : 10} max={90} step={5} v={kr} set={setKr} txt={`${kr}°`} /></div>
@@ -156,7 +156,7 @@ export function ShaftBarrel() {
   return (
     <Fig id="swk" title="Wałek ugina się pod nożem" h={240}
       legend={[["con", "wałek"], ["acc", "zarys po toczeniu"], ["cons", "wymiar zadany"]]}
-      caption={<>Wałek podparty na obu końcach, sztywny nóż i podpory, stała siła. Ugięcie powiększone umownie, a przy rzeczywistej obróbce dochodzi podatność konika i wrzeciennika.</>}
+      caption={<>Fp′ to siła działająca na wałek. Wałek podparty na obu końcach, sztywny nóż i podpory, stała siła. Ugięcie powiększone umownie, a przy rzeczywistej obróbce dochodzi podatność konika i wrzeciennika.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-x`} sym="nóż" min={2} max={98} step={1} v={p} set={(v) => { setPlay(false); setX(v); }} txt={`${p}%`} /></div>
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}><span>ugięcie w tym miejscu: <b>{pl(100 * ugiecieWalka(a, 1))}%</b> największego</span></div>
@@ -169,7 +169,7 @@ export function ShaftBarrel() {
           <line x1={X(0)} x2={X(100)} y1={Y0 + R} y2={Y0 + R} className="p-cons" /><line x1={X(0)} x2={X(100)} y1={Y0 - R} y2={Y0 - R} className="p-cons" />
           <path d={`M${X(0)} ${Y0}l-16 -12h-24v24h24zM${X(100)} ${Y0}l16 -12h24v24h-24z`} className="cutter" />
           <path d={`M${X(p)} ${Y0 + R}l14 8v42h-22v-42z`} className="cutter" />
-          <Strz od={[X(p), Y0 + R]} w={[0, -44]} k="p" t="Fp" gr={3} />
+          <Strz od={[X(p), Y0 + R]} w={[0, -44]} k="p" t="Fp′" gr={3} />
           <path d={`${lin(0, 100, (u) => 220 - (gotowy(u) - R))}`} className="p-acc thick" fill="none" /><line x1={X(0)} x2={X(100)} y1={221} y2={221} className="p-cons" />
           <T x={X(50)} y={234} anchor="middle" cls="t-sm">nadmiar, który zostaje po całym przejściu</T>
         </g>
@@ -257,7 +257,7 @@ export function MerchantCircle() {
   return (
     <Fig id="skm" title="Koło sił Merchanta" h={262}
       legend={[["acc", "wypadkowa R"], ["bad", "pierwsza składowa pary"], ["arc", "druga składowa pary"]]}
-      caption={<>Skrawanie ortogonalne. Fc = 400 N i Fd = 200 N to dane przyjęte do pokazu. Materiał płynie w prawo, a siły narysowano od wierzchołka ostrza.</>}
+      caption={<>Siły działające na narzędzie, skrawanie ortogonalne. Fc = 400 N i Fd = 200 N to dane przyjęte do pokazu. Materiał płynie w prawo, a siły narysowano od wierzchołka ostrza.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Para składowych" v={co} set={setCo} items={[["d", "Fc i Fd: siłomierz"], ["n", "F i N: natarcie"], ["s", "Fs i Fn: ścinanie"]]} />
         <div className="ws-rows">

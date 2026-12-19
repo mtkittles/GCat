@@ -2032,7 +2032,7 @@ export const sources: Record<string, Source> = {
     id: "iscar-podstawy-frezow", short: "ISCAR — podstawy frezów", author: "ISCAR",
     title: "Milling Applications and Cutter Basics Guide — symbole, geometria freza, podziałka kątowa",
     url: "https://www.iscar.com/Catalogs/Publication/english_1/Milling_Applications_and_Cutter_Basics_Guide/Milling_Applications_and_Cutter_Basics_Guide.pdf", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): wykaz symboli, φ — angular pitch (pitch angle), rozdział Pitch of a Milling Cutter.",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): wykaz symboli, φ — angular pitch (pitch angle), rozdział Pitch of a Milling Cutter. WebFetch (19.12.2026, adres wskazał Łukasz): s. 28 — kierunek i kąt linii śrubowej wpływają na siłę osiową, która może wcisnąć frez we wrzeciono albo go wyciągnąć; s. 40 — Ft, Fr, Fa. Unoszenie przedmiotu na s. 12 i 45 dotyczy frezowania przeciwbieżnego, nie linii śrubowej.",
   },
   "sandvik-silent-tools-poradnik": {
     id: "sandvik-silent-tools-poradnik", short: "Sandvik Coromant — poradnik Silent Tools, toczenie", author: "Sandvik Coromant",
@@ -2514,6 +2514,11 @@ export const sources: Record<string, Source> = {
     id: "song-silomierz-tokarka", short: "Song i in. — oprawka z pomiarem siły do tokarki (2023)", author: "Wandong Song, Jingjie Zhang, Guangchun Xiao, Mingdong Yi, Zhaoqiang Chen, Li Wang, Jun Chen, Chonghai Xu",
     title: "Accurate Cutting-Force Measurement with Smart Tool Holder in Lathe", edition: "Sensors 23(9), 4419, 2023", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10181587", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (19.12.2026): czujniki piezoelektryczne nie mierzą dokładnie siły stałej i są drogie; tensometry nadają się do sygnałów o małej częstotliwości, np. na tokarce.",
+  },
+  "bianco-podstawy-frezowania": {
+    id: "bianco-podstawy-frezowania", short: "Bianco Gianfranco — podstawy frezowania", author: "Bianco Gianfranco (strona producenta)",
+    title: "Basic of milling", url: "https://www.biancogianfranco.com/Agg%20Area%20UK/Milling%20cutters/%282%29%20-%20Basic%20of%20milling.pdf", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026): rys. 2c, prawe cięcie i prawa linia śrubowa — siła osiowa przeciwna do gniazda wrzeciona, wyciąga frez. O unoszeniu przedmiotu nie mówi.",
   },
 };
 
