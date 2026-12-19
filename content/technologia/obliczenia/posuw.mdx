@@ -59,100 +59,77 @@ tagi:
   - fz
   - obroty
 ---
-Posuw mówi, jak szybko narzędzie przesuwa się względem materiału. Katalog narzędzi podaje go w jednostce związanej z ostrzem: przy frezowaniu na jedno ostrze, przy toczeniu i wierceniu na jeden obrót. Sterowanie potrzebuje posuwu w jednostce wybranej kodem G, czyli w mm/min albo w mm/obr. Dlatego posuw z katalogu zwykle trzeba przeliczyć.
+Katalog podaje 0,04 mm na ostrze. Jaką wartość F wpisać na frezarce przy G94? Posuw na ostrze i posuw na obrót opisują drogę narzędzia. Posuw minutowy mówi, jaką drogę pokonuje ono względem przedmiotu w ciągu minuty. Sterowanie potrzebuje tej wielkości, którą wybrano kodem G, więc wartość z katalogu zwykle trzeba przeliczyć.
 
 ## Teoria \{#teoria}
 
-<Diagram id="f23-fz" />
-
-W obliczeniach występują trzy wielkości:
-
-* **Posuw na ostrze \[\[fz|fz]], mm:** droga freza między pracą dwóch kolejnych ostrzy. Od niego zależy obciążenie jednego ostrza.
-* **Posuw na obrót \[\[posuw na obrót|fn]], mm/obr:** droga narzędzia w czasie jednego obrotu wrzeciona. Przy frezie to posuw na ostrze razy liczba ostrzy.
-* **Posuw minutowy \[\[posuw minutowy|vf]], mm/min:** droga narzędzia w ciągu minuty. Tę wartość wpisuje się jako F przy posuwie na minutę.
-
 <Diagram id="feeds" />
 
-Przy frezowaniu posuw minutowy liczy się z posuwu na ostrze, liczby ostrzy i obrotów. Przy toczeniu i wierceniu wystarczy posuw na obrót i obroty. W arkuszu wzorów Sandvik Coromant liczbę ostrzy oznacza się zc i nazywa liczbą ostrzy skrawających.
+* **Posuw na obrót \[\[posuw na obrót|fn]], mm/obr:** droga narzędzia w czasie jednego obrotu wrzeciona.
+* **Posuw na ostrze \[\[fz|fz]], mm:** część tej drogi przypadająca na jedno ostrze freza. Przy równej podziałce o tyle przesuwa się oś freza między kolejnymi ostrzami.
+* **Posuw minutowy \[\[posuw minutowy|vf]], mm/min:** droga narzędzia w ciągu minuty. Tę wartość wpisuje się jako F przy posuwie na minutę.
+
+Liczba zc to liczba efektywnych ostrzy przypadających na obrót. Podaje ją katalog narzędzia. Nie licz tylko tych ostrzy, które w danej chwili dotykają materiału. Przy nierównej podziałce fz jest wartością średnią.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-<Wzor f="v_f = f_z \cdot z \cdot n \\ f_z = \frac{v_f}{z \cdot n}" legend="v_f — posuw minutowy [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]" caption="Posuw minutowy przy frezowaniu; Posuw na ostrze" />
+Najpierw jeden obrót, potem minuta:
+
+<Wzor f="f_n = f_z \cdot z_c \\ v_f = f_n \cdot n \\ f_z = \frac{v_f}{z_c \cdot n}" legend="f_n — posuw na obrót [mm/obr]; f_z — posuw na ostrze [mm]; z_c — liczba efektywnych ostrzy; v_f — posuw minutowy [mm/min]; n — obroty wrzeciona [obr/min]" caption="Posuw na obrót freza; Posuw minutowy; Posuw na ostrze z wartości F" />
 
 Przykład Mitsubishi Materials: głowica z 10 płytkami, 500 obr/min, posuw na ostrze 0,1 mm.
 
 <Wzor f="v_f = 0,1 \cdot 10 \cdot 500 = 500\ \text{mm/min}" caption="Posuw minutowy głowicy" kind="obliczenie" />
 
-Przy toczeniu i wierceniu narzędzie przesuwa się o posuw na obrót w każdym obrocie wrzeciona.
-
-<Wzor f="v_f = f_n \cdot n \\ f_n = \frac{v_f}{n}" legend="v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]; n — obroty wrzeciona [obr/min]" caption="Posuw minutowy przy toczeniu i wierceniu; Posuw na obrót" />
-
-Przykład Mitsubishi Materials: wrzeciono 500 obr/min, narzędzie przesuwa się o 120 mm na minutę.
+Przy toczeniu i wierceniu katalog podaje od razu fn. Pomnóż go przez prędkość obrotową wrzeciona. W drugą stronę: 500 obr/min i 120 mm/min (przykład Mitsubishi Materials).
 
 <Wzor f="f_n = \frac{120}{500} = 0,24\ \text{mm/obr}" caption="Posuw na obrót" kind="obliczenie" />
 
-Suwakami można sprawdzić, jak posuw minutowy freza zależy od posuwu na ostrze, liczby ostrzy i obrotów (wartości przyjęte do rachunku):
-
-<WzorSuwaki f="v_f = f_z \cdot z \cdot n" wynik="v_f" jednostka="mm/min" oblicz="fz * z * n" zmienne="fz: f_z [mm] 0,02–0,3 co 0,01 = 0,05; z: z 1–12 co 1 = 4; n: n [obr/min] 500–12000 co 100 = 4800" cyfry="0" caption="Posuw minutowy freza: przelicz sam" />
-
-## Posuw a liczba ostrzy \{#liczba-ostrzy}
-
-Zaleski i Matuszak zapisują ten sam związek od strony obrotu: posuw na ostrze to posuw na obrót podzielony przez liczbę ostrzy. Przy tym samym posuwie minutowym i tych samych obrotach więcej ostrzy oznacza cieńszą warstwę na każde ostrze.
-
-<Diagram id="tech-frez-posuw" />
-
-Zmień liczbę ostrzy przy tym samym fz: ślady zagęszczają się, a posuw minutowy rośnie. Ten sam związek działa w drugą stronę, co pokazuje przykład.
-
-**Przykład.** Program ma F400 przy S2000. Operator zamienia frez dwuostrzowy na czteroostrzowy tej samej średnicy i nie zmienia programu. Wartości przyjęte do rachunku.
-
-<Wzor f="f_z = \frac{400}{2 \cdot 2000} = 0,10\ \text{mm} \\ f_z = \frac{400}{4 \cdot 2000} = 0,05\ \text{mm}" caption="Frez z = 2; Frez z = 4 przy tym samym F" kind="obliczenie" />
-
-Każde ostrze zbiera teraz warstwę o połowę cieńszą. Żeby wrócić do 0,10 mm na ostrze, trzeba podwoić F do 800 mm/min. Sandvik Coromant wskazuje za cienki wiór jako częstą przyczynę słabej wydajności frezowania: ostrze zaczyna trzeć zamiast skrawać.
+<WzorSuwaki f="v_f = f_z \cdot z_c \cdot n" wynik="v_f" jednostka="mm/min" oblicz="fz * z * n" zmienne="fz: f_z [mm] 0,02–0,3 co 0,01 = 0,05; z: z_c 1–12 co 1 = 4; n: n [obr/min] 500–12000 co 100 = 4800" cyfry="0" warunek="fz * z * n <= 10000 ~ To wynik obliczony. Sprawdź największy posuw roboczy maszyny. Gdy go ograniczysz, przelicz fz." caption="Posuw minutowy freza: przelicz sam" />
 
 ## Przeliczenie krok po kroku \{#krok-po-kroku}
 
-1. Odczytaj z katalogu prędkość skrawania i posuw na ostrze albo na obrót dla gatunku ostrza i materiału.
-2. Policz obroty z Vc i średnicy, jak w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
-3. Przy frezowaniu sprawdź kąt przystawienia i szerokość skrawania. Mogą wymagać korekty posuwu na ostrze.
-4. Policz posuw minutowy i wpisz go jako F przy posuwie na minutę albo wpisz posuw na obrót przy posuwie na obrót.
-5. Porównaj F z możliwościami maszyny i sprawdź przy pierwszej sztuce wiór i dźwięk skrawania.
+1. Odczytaj z katalogu prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze albo na obrót dla gatunku ostrza i materiału. Sprawdź, dla jakiej szerokości i głębokości skrawania je podano.
+2. Policz obroty i ogranicz je do możliwości maszyny. Wybór średnicy opisuje artykuł [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
+3. Policz posuw dla obrotów, które naprawdę ustawisz.
+4. Sprawdź tryb posuwu. W trybie minutowym wpisz jako F wartość vf, a w trybie na obrót wartość fn.
+5. Porównaj posuw w mm/min z limitem osi. Przy G96 i posuwie na obrót weź największe przewidywane obroty.
 
-## Posuw a chropowatość przy toczeniu \{#chropowatosc}
+## Zmiana liczby ostrzy \{#liczba-ostrzy}
 
-Przy toczeniu naroże płytki zostawia na powierzchni ślad co jeden posuw na obrót. Mitsubishi Materials podaje teoretyczną wysokość nierówności z posuwu i \[\[promień naroża płytki|promienia naroża]]. Posuw jest we wzorze w kwadracie, więc ma większy wpływ niż promień.
+To, co się zmieni, zależy od tego, co zostaje stałe. Ustaw 2000 obr/min i 0,10 mm na ostrze, a potem zmień liczbę ostrzy z dwóch na cztery. Między przejściami kolejnych ostrzy oś freza wciąż przesuwa się o 0,10 mm. W ciągu minuty pokonuje jednak dwa razy dłuższą drogę.
 
-<Diagram id="tech-slad-posuwu" />
+Teraz zostaw w programie `G94 F400` i te same obroty. Po zmianie freza na czteroostrzowy na jedno ostrze przypada 0,05 mm.
 
-<Wzor f="h = \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Teoretyczna wysokość nierówności" />
+<Diagram id="tech-frez-posuw" />
 
-**Przykład.** Płytka z promieniem 0,8 mm toczy z posuwem 0,2 i 0,1 mm/obr. Wartości przyjęte do rachunku.
+<Table caption="Dwie próby przy n = 2000 obr/min (wartości przyjęte do rachunku)" uklad="liczby">
+  | Co zostaje stałe | zc | fn \[mm/obr] | vf \[mm/min] | fz \[mm] |
+  | ---------------- | -- | ------------ | ------------ | -------- |
+  | punkt wyjścia    | 2  | 0,20         | 400          | 0,10     |
+  | fz               | 4  | 0,40         | 800          | 0,10     |
+  | F400 przy G94    | 4  | 0,20         | 400          | 0,05     |
+</Table>
 
-<Wzor f="h = \frac{0,2^2}{8 \cdot 0,8} \cdot 1000 \approx 6,3\ \mu\text{m} \\ h = \frac{0,1^2}{8 \cdot 0,8} \cdot 1000 \approx 1,6\ \mu\text{m}" caption="Posuw 0,2 mm/obr; Posuw 0,1 mm/obr" kind="obliczenie" />
+Żeby po wymianie freza zachować 0,10 mm na ostrze, z obliczeń wynika F800. Zanim zmienisz nastawę, sprawdź zalecenia dla nowego freza, szerokość i głębokość skrawania, odprowadzanie wiórów i możliwości maszyny.
 
-Połowa posuwu daje nierówność cztery razy niższą, ale też dwa razy dłuższy czas przejścia. Zmierzona chropowatość zależy jeszcze od drgań, zużycia ostrza i materiału. Dobór promienia naroża opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+## Posuw na ostrze a grubość warstwy \{#grubosc-warstwy}
 
-## Posuw przy wierceniu \{#wiercenie}
+Posuw na ostrze opisuje przesunięcie freza. Grubość warstwy skrawanej zmienia się w czasie przejścia ostrza.
 
-Sandvik Coromant liczy posuw minutowy wiertła tak samo jak przy toczeniu: posuw na obrót razy obroty. Katalog wierteł podaje posuw na obrót dla średnicy i materiału.
+<Diagram id="f23-fz" />
 
-**Przykład.** Wiertło ⌀10 mm, \[\[Vc|Vc]] = 80 m/min, fn = 0,2 mm/obr. Wartości przyjęte do rachunku.
-
-<Wzor f="n = \frac{1000 \cdot 80}{3,14 \cdot 10} \approx 2548\ \text{obr/min} \\ v_f = 0,2 \cdot 2548 \approx 510\ \text{mm/min}" caption="Obroty wiertła; Posuw minutowy" kind="obliczenie" />
-
-## Na co uważać \{#na-co-uważać}
-
-* **Jednostka F zależy od kodu G.** Na frezarce Fanuc F przy G94 to mm/min, a przy G95 to mm/obr. Na tokarce Fanuc w systemie A te same tryby wybierają G98 i G99.
-* **G98 i G99 na frezarce znaczą co innego.** Tam to poziom powrotu w cyklach wiercenia, a nie jednostka posuwu.
-* **Zmiana obrotów zmienia posuw na ostrze.** Przy G94 posuw minutowy zostaje taki sam. Gdy obroty rosną, a F zostaje, każde ostrze zbiera cieńszy wiór.
-* **Posuw na ostrze to nie grubość wióra.** Przy \[\[kąt przystawienia|kącie przystawienia]] mniejszym niż 90° i przy frezowaniu bokiem wiór jest cieńszy niż fz. Opisuje to artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+Przy prostym ostrzu i \[\[kąt przystawienia|kącie przystawienia]] 90° największa grubość jest równa fz, jeśli frez pracuje na co najmniej połowie średnicy. Przy węższym przejściu bocznym jest mniejsza. Frez ⌀10 mm na szerokości 1 mm i z fz = 0,10 mm daje najwyżej 0,06 mm. Kiedy i jak to korygować, opisuje artykuł [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Program frezuje rowek frezem ⌀8 mm o trzech ostrzach. Prędkość skrawania 120 m/min i posuw na ostrze 0,04 mm to wartości przyjęte do rachunku, a nie zalecenie. Najpierw obroty, potem posuw minutowy:
+Odpowiedź na pytanie z początku: frez ⌀8 mm o trzech ostrzach, Vc = 120 m/min, fz = 0,04 mm (wartości przyjęte do rachunku).
 
-<Wzor f="n = \frac{1000 \cdot 120}{3,14 \cdot 8} \approx 4777\ \text{obr/min} \\ v_f = 0,04 \cdot 3 \cdot 4777 \approx 573\ \text{mm/min}" caption="Obroty freza ⌀8 mm; Posuw minutowy" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 8} \approx 4775\ \text{obr/min} \\ v_f = 0,04 \cdot 3 \cdot 4775 = 573\ \text{mm/min}" caption="Obroty freza ⌀8 mm; Posuw minutowy" kind="obliczenie" />
 
-<Sim mode="mill" caption="Rowek szerokości 8 mm i głębokości 2 mm, F z przeliczenia posuwu na ostrze.">
+Program frezuje rowek tym frezem. Założenia: G54 w narożu na górnej powierzchni, materiał X0–80, Y0–40, Z0 do −20, zaciski poza torem, oś freza prowadzona środkiem rowka (G40).
+
+<Sim mode="mill" caption="Rowek szerokości 8 mm i głębokości 2 mm: F200 w powietrzu, F573 w materiale.">
   ```
   (POLFABRYKAT 80X40X20)
   G21 G90 G94 G17
@@ -160,7 +137,7 @@ Program frezuje rowek frezem ⌀8 mm o trzech ostrzach. Prędkość skrawania 12
   G54
   T2 M06 (FREZ FI8)
   G00 G43 H2 Z50.
-  S4777 M03
+  S4775 M03
   G00 X-10. Y20.
   G00 Z5.
   G01 Z-2. F200
@@ -175,8 +152,34 @@ Program frezuje rowek frezem ⌀8 mm o trzech ostrzach. Prędkość skrawania 12
 
 1. `G21 G90 G94 G17` ustawia milimetry, wymiary absolutne, posuw w mm/min i płaszczyznę XY.
 2. `T2 M06` wymienia narzędzie na frez ⌀8. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2.
-3. `S4777 M03` włącza obroty z rachunku, w prawo.
-4. `G00 X-10. Y20.` i `G00 Z5.` ustawiają frez ruchem szybkim przed materiałem, w osi rowka.
-5. `G01 Z-2. F200` opuszcza frez na głębokość rowka poza materiałem.
-6. `G01 X90. F573` frezuje rowek na całej długości z posuwem minutowym z rachunku.
+3. `S4775 M03` włącza obroty z rachunku, w prawo.
+4. `G00 X-10. Y20.` i `G00 Z5.` ustawiają frez przed materiałem, w osi rowka. Do krawędzi freza zostaje 6 mm.
+5. `G01 Z-2. F200` opuszcza frez na głębokość rowka. To 7 mm poza materiałem, czyli ok. 2,1 s.
+6. `G01 X90. F573` frezuje rowek. Blok ma 100 mm i trwa ok. 10,5 s, choć materiał ma 80 mm. Różnicę między drogą a długością opisuje [Czas maszynowy](/technologia/obliczenia/czas-maszynowy).
 7. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono, `M30` kończy program.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Jednostka F zależy od kodu G.** Na frezarce Fanuc F przy G94 to mm/min, a przy G95 mm/obr. Na tokarce Fanuc w systemie A te same tryby wybierają G98 i G99. Liczby 573 z programu nie przenoś do trybu na obrót, tam byłoby to 0,12.
+* **G98 i G99 na frezarce znaczą co innego.** Tam to poziom powrotu w cyklach wiercenia.
+* **Zmiana obrotów przy G94.** Posuw minutowy zostaje, więc zmienia się posuw na ostrze. Po ograniczeniu obrotów przelicz F.
+
+## Posuw przy wierceniu \{#wiercenie}
+
+Posuw minutowy wiertła to posuw na obrót razy obroty. Przykład: wiertło ⌀10 mm, Vc = 80 m/min, fn = 0,2 mm/obr (wartości przyjęte do rachunku).
+
+<Wzor f="n = \frac{1000 \cdot 80}{\pi \cdot 10} \approx 2546\ \text{obr/min} \\ v_f = 0,2 \cdot 2546 \approx 509\ \text{mm/min}" caption="Obroty wiertła; Posuw minutowy" kind="obliczenie" />
+
+Resztę rachunku dla wiertła prowadzi [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia).
+
+## Posuw a ślad po nożu przy toczeniu \{#chropowatosc}
+
+Naroże płytki zostawia na wałku ślad co jeden posuw na obrót. Jego wysokość można oszacować z posuwu i \[\[promień naroża płytki|promienia naroża]]. Wzór zakłada, że ślad tworzy samo zaokrąglone naroże i że posuw jest mały względem promienia.
+
+<Diagram id="tech-slad-posuwu" />
+
+<Wzor f="h_{teor} \approx \frac{f_n^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h_{teor} — obliczona wysokość śladu [\mu\text{m}]; f_n — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Teoretyczna wysokość śladu posuwu" />
+
+<Wzor f="h_{teor} = \frac{0,2^2}{8 \cdot 0,8} \cdot 1000 \approx 6,3\ \mu\text{m} \\ h_{teor} = \frac{0,1^2}{8 \cdot 0,8} \cdot 1000 \approx 1,6\ \mu\text{m}" caption="Promień 0,8 mm, posuw 0,2 mm/obr; Promień 0,8 mm, posuw 0,1 mm/obr" kind="obliczenie" />
+
+Przy stałym promieniu połowa posuwu zmniejsza obliczony ślad około czterokrotnie. Czas ruchu roboczego przy tych samych obrotach się podwaja. To nie jest wynik pomiaru \[\[chropowatość|Ra]] ani Rz. Granice wzoru i dobór promienia opisuje artykuł [Kształt i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).

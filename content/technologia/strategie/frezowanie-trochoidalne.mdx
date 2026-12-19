@@ -73,9 +73,9 @@ Rowek frezem o średnicy równej szerokości rowka to skrawanie pełną średnic
 
 <Wzor f="B \geq 1,6 \cdot D_c \\ f_z = \frac{h_{max} \cdot D_c}{2 \cdot \sqrt{D_c \cdot a_e - a_e^2}}" legend="B — szerokość rowka [mm]; D_c — średnica freza [mm]; f_z — posuw na ząb [mm]; h_{max} — zamierzona największa grubość wióra [mm]; a_e — szerokość skrawania, krok pętli [mm]" caption="Najmniejsza szerokość rowka (Seco Tools); Posuw na ząb z pocienieniem wióra (Helical Solutions)" />
 
-Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z 4 ostrzami, rowek 16 mm, krok 1,5 mm (15% średnicy), h_max 0,05 mm, 4777 obr/min.
+Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z 4 ostrzami, rowek 16 mm, krok 1,5 mm (15% średnicy), h_max 0,05 mm, 4775 obr/min.
 
-<Wzor f="B = 1,6 \cdot 10 = 16\ \text{mm} \\ f_z = \frac{0,05 \cdot 10}{2 \cdot \sqrt{10 \cdot 1,5 - 1,5^2}} \approx 0,07\ \text{mm} \\ v_f = 0,07 \cdot 4 \cdot 4777 \approx 1340\ \text{mm/min}" caption="Szerokość rowka; Posuw na ząb; Posuw minutowy" kind="obliczenie" />
+<Wzor f="B = 1,6 \cdot 10 = 16\ \text{mm} \\ f_z = \frac{0,05 \cdot 10}{2 \cdot \sqrt{10 \cdot 1,5 - 1,5^2}} \approx 0,07\ \text{mm} \\ v_f = 0,07 \cdot 4 \cdot 4775 \approx 1337\ \text{mm/min}" caption="Szerokość rowka; Posuw na ząb; Posuw minutowy" kind="obliczenie" />
 
 Helical Solutions zaznacza, że na łuku wewnętrznym posuw na krawędzi jest większy niż w środku freza, więc posuw trzeba jeszcze zmniejszyć. Korektę dla łuku opisuje artykuł [Wejście w materiał](/technologia/strategie/wejscie-w-material).
 
@@ -93,7 +93,7 @@ Program niżej robi rowek 16 mm frezem ⌀10 na głębokości 10 mm. Jedna pętl
   (POLFABRYKAT 70X50X20)
   T1 M06 (FREZ FI10)
   G00 G43 H1 Z50.
-  S4777 M03
+  S4775 M03
   G00 X-4.5 Y20.
   G00 Z2.
   G01 Z-10. F300
@@ -104,7 +104,7 @@ Program niżej robi rowek 16 mm frezem ⌀10 na głębokości 10 mm. Jedna pętl
   M30
   O1000 (PETLA TROCHOIDY)
   G91
-  G03 X0. Y6. I0. J3. F1340
+  G03 X0. Y6. I0. J3. F1337
   G03 X1.5 Y-6. I0.75 J-3.
   G90
   M99
@@ -116,7 +116,7 @@ Program niżej robi rowek 16 mm frezem ⌀10 na głębokości 10 mm. Jedna pętl
 1. `G00 X-4.5 Y20.` ustawia środek freza przed detalem, na dolnym punkcie pierwszej pętli. Środek rowka leży na Y23.
 2. `G01 Z-10. F300` schodzi na pełną głębokość poza materiałem.
 3. `M98 P1000 L12` wywołuje podprogram pętli 12 razy.
-4. `G03 X0. Y6. I0. J3. F1340` to przednia połowa pętli: półokrąg o promieniu 3 mm od Y20 do Y26. Ostrza zbierają sierp materiału przy czole rowka.
+4. `G03 X0. Y6. I0. J3. F1337` to przednia połowa pętli: półokrąg o promieniu 3 mm od Y20 do Y26. Ostrza zbierają sierp materiału przy czole rowka.
 5. `G03 X1.5 Y-6. I0.75 J-3.` wraca tylną połową do dołu pętli i przesuwa środek o 1,5 mm w X.
 6. `G90` i `M99` przywracają tryb bezwzględny i wracają do programu głównego.
 7. `G01 Y23.` po ostatniej pętli odsuwa frez na środek rowka, od ścian.

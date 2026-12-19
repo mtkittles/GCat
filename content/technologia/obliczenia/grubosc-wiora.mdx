@@ -5,8 +5,8 @@ dzial: obliczenia
 typ: temat
 order: 30
 short: >-
-  Jak kąt przystawienia i mała szerokość skrawania pocieniają wiór i jak
-  skorygować posuw, żeby ostrze skrawało, a nie tarło.
+  Kiedy warstwa skrawana jest cieńsza niż posuw na ostrze i kiedy trzeba
+  skorygować posuw, a kiedy producent zrobił to już w katalogu.
 obrobka:
   - frezowanie
   - toczenie
@@ -31,15 +31,14 @@ sources:
     where: >-
       hex = 2 × fz × √((ae/DC) × (1 – ae/DC)) dla frezowania obwodowego; przy
       rowku hex = fz; zbyt cienki wiór — tarcie zamiast skrawania, hałas,
-      przypalenia, szybsze zużycie, gorsza powierzchnia; przy ae/DC poniżej 10%
-      posuw często trzeba zwiększyć kilkukrotnie
+      przypalenia, szybsze zużycie, gorsza powierzchnia
   - id: zaleski-matuszak-ubytkowa
     where: >-
       grubość warstwy skrawanej h = f · sin κr, szerokość b = ap / sin κr, pole
       przekroju AD = h · b = f · ap
     loc: wzory 2.9–2.11, s. 28–29
   - id: machinerys-handbook-hm
-    where: kąt przyporu przy frezowaniu bokiem cos AE = 1 − 2 · (ar/D)
+    where: kąt zaangażowania przy frezowaniu bokiem cos AE = 1 − 2 · (ar/D)
   - id: arxiv-kienzle
     where: model Kienzlego Fc = kc1.1 · b · h^(1−mc); kc1.1 przy b = h = 1 mm
   - id: sandvik-kc
@@ -64,104 +63,86 @@ tagi:
   - ae
   - kat-przystawienia
 ---
-Producent narzędzia dobiera ostrze do grubości wióra, a w programie ustawia się posuw. Są równe przy frezie o \[\[kąt przystawienia|kącie przystawienia]] 90°, który pracuje na co najmniej połowie średnicy. Przy mniejszym kącie albo mniejszej szerokości skrawania wiór jest cieńszy niż posuw na ostrze \[\[fz|fz]]. Bez korekty posuwu ostrze pracuje za lekko.
+Posuw na ostrze \[\[fz|fz]] mówi, o ile przesuwa się oś freza między przejściami kolejnych ostrzy. Największa grubość warstwy skrawanej \[\[pocienianie wióra|hex]] mówi, jak gruby pas materiału bierze ostrze, zanim go odkształci. Gotowy wiór ma już inny kształt i grubość. Te dwie liczby bywają równe, ale nie zawsze.
 
 ## Teoria \{#teoria}
 
-Maksymalna grubość wióra \[\[pocienianie wióra|hex]] to grubość materiału, który ścina jedno ostrze, mierzona prostopadle do krawędzi skrawającej. Zmniejszają ją dwa czynniki.
-
-**Kąt przystawienia κr.** Przy kącie 90° krawędź stoi prostopadle do kierunku posuwu i hex = fz. Przy mniejszym kącie ten sam posuw rozkłada się na dłuższą krawędź, więc wiór jest cieńszy. Tak samo jest przy toczeniu: według podręcznika Sandvik Coromant przy kącie 45° wiór ma około 0,71 posuwu na obrót.
-
-<Diagram id="tech-kat-grubosc-wiora" />
-
-**Szerokość skrawania \[\[ae|ae]] przy frezowaniu bokiem.** Gdy frez pracuje na mniej niż połowie średnicy, ostrze wychodzi z materiału, zanim wiór osiągnie grubość fz. Im mniejsze ae względem średnicy freza Dc, tym cieńszy wiór.
+Przy prostym ostrzu o \[\[kąt przystawienia|kącie przystawienia]] κr = 90° i frezie pracującym na co najmniej połowie średnicy hex = fz. Dwie rzeczy zmniejszają grubość warstwy: węższe przejście boczne i mniejszy kąt przystawienia.
 
 <Diagram id="thinning" />
 
-Według Sandvik Coromant za cienki wiór obniża wydajność frezowania częściej niż inne błędy. Ostrze zaczyna trzeć zamiast skrawać. Za gruby wiór przeciąża krawędź i może ją wyłamać.
+**Szerokość skrawania \[\[ae|ae]].** Przy wąskim przejściu bocznym ostrze pracuje na krótkim łuku. Przy frezowaniu współbieżnym zaczyna od najgrubszej warstwy i kończy przy grubości bliskiej zeru. Przy przeciwbieżnym kolejność jest odwrotna. Długość łuku opisuje kąt zaangażowania φ:
+
+<Wzor f="\cos \varphi = 1 - 2 \cdot \frac{a_e}{D_c}" legend="\varphi — kąt zaangażowania; a_e — szerokość skrawania [mm]; D_c — średnica freza na danej głębokości [mm]" caption="Kąt zaangażowania przy frezowaniu bokiem" />
+
+**Kąt przystawienia κr.** Przy mniejszym kącie ten sam posuw rozkłada się na dłuższą krawędź, więc warstwa jest cieńsza.
+
+<Diagram id="tech-kat-grubosc-wiora" />
+
+## Najpierw sprawdź, co podaje katalog \{#kolejnosc}
+
+1. **Masz fz dla swoich warunków.** Producent podał posuw dla Twojej szerokości i głębokości skrawania. Wpisz go bez korekty.
+2. **Masz fz dla innych warunków.** Skorzystaj z tabeli korekt albo kalkulatora producenta.
+3. **Masz docelowe hex.** Policz fz z geometrii freza i toru (wzory niżej).
+4. **Sprawdź CAM.** Część programów sama koryguje posuw przy małym ae.
+
+Korekta zrobiona dwa razy przeciąża ostrze. Przykład: frez ⌀20 mm, ae = 2 mm, katalog podaje już skorygowane 0,17 mm. Kolejne dzielenie przez 0,6 dałoby 0,28 mm, a grubość warstwy 0,17 mm zamiast zamierzonych 0,10 mm.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-Kąt przystawienia: posuw na ostrze, który daje zadaną grubość wióra.
+**Frez 90° pracujący bokiem.** Wzór Tungaloy dotyczy ae mniejszego od połowy średnicy. Od połowy w górę współczynnik wynosi 1.
 
-<Wzor f="f_z = \frac{h_{ex}}{\sin \kappa_r}" legend="f_z — posuw na ostrze [mm]; h_{ex} — największa grubość wióra [mm]; \kappa_r — kąt przystawienia" caption="Posuw na ostrze przy kącie przystawienia mniejszym niż 90°" />
+<Wzor f="C = 2 \cdot \sqrt{\frac{a_e}{D_c} \cdot \left(1 - \frac{a_e}{D_c}\right)} \\ h_{ex} = f_z \cdot C" legend="C — współczynnik pocienienia; h_{ex} — największa grubość warstwy [mm]; f_z — posuw na ostrze [mm]; a_e — szerokość skrawania [mm]; D_c — średnica freza [mm]" caption="Współczynnik pocienienia; Grubość warstwy przy κr = 90°" />
 
-Przykład z tabeli Sandvik Coromant: głowica 45°, grubość wióra 0,15 mm. Współczynnik dla 45° wynosi 1,4.
+Przykład Sandvik Coromant: frez ⌀20 mm, ae = 2 mm, docelowa grubość 0,1 mm.
 
-<Wzor f="f_z = \frac{0,15}{\sin 45^{\circ}} \approx 0,21\ \text{mm}" caption="Głowica 45°" kind="obliczenie" />
+<Wzor f="C = 2 \cdot \sqrt{0,1 \cdot 0,9} = 0,6 \\ f_z = \frac{0,1}{0,6} \approx 0,17\ \text{mm}" caption="Współczynnik przy ae/Dc = 0,1; Posuw na ostrze" kind="obliczenie" />
 
-Szerokość skrawania: wzór Tungaloy dla frezowania bokiem przy ae nie większym niż połowa średnicy.
-
-<Wzor f="h_{ex} = 2 \cdot f_z \cdot \sqrt{\frac{a_e}{D_c} \cdot \left(1 - \frac{a_e}{D_c}\right)}" legend="h_{ex} — największa grubość wióra [mm]; f_z — posuw na ostrze [mm]; a_e — szerokość skrawania [mm]; D_c — średnica freza [mm]" caption="Grubość wióra przy frezowaniu bokiem" />
-
-Przykład Sandvik Coromant: frez ⌀20 mm, ae = 2 mm, czyli 10% średnicy, wymagana grubość wióra 0,1 mm. Najpierw pierwiastek, potem posuw.
-
-<Wzor f="2 \cdot \sqrt{0,1 \cdot 0,9} = 0,6 \\ f_z = \frac{0,1}{0,6} \approx 0,17\ \text{mm}" caption="Współczynnik pocienienia przy ae/Dc = 0,1; Posuw na ostrze" kind="obliczenie" />
-
-Posuw rośnie więc o około 70% w stosunku do posuwu przy pełnej grubości wióra.
-
-Suwakami można sprawdzić, jak grubość wióra zależy od posuwu na ostrze i od stosunku ae do średnicy (wartości przyjęte do rachunku):
-
-<WzorSuwaki f="h_{ex} = 2 \cdot f_z \cdot \sqrt{\frac{a_e}{D_c} \cdot \left(1 - \frac{a_e}{D_c}\right)}" wynik="h_{ex}" jednostka="mm" oblicz="2 * fz * sqrt(a * (1 - a))" zmienne="fz: f_z [mm] 0,02–0,3 co 0,01 = 0,1; a: a_e/D_c 0,02–0,5 co 0,01 = 0,1" cyfry="3" caption="Grubość wióra przy frezowaniu bokiem: przelicz sam" />
-
-## Przekrój warstwy przy toczeniu \{#toczenie}
-
-Zaleski i Matuszak opisują warstwę skrawaną przy toczeniu trzema wielkościami. Grubość h mierzy się prostopadle do krawędzi, szerokość b wzdłuż krawędzi. Ich iloczyn to pole przekroju AD.
-
-<Wzor f="h = f \cdot \sin \kappa_r \\ b = \frac{a_p}{\sin \kappa_r} \\ A_D = h \cdot b = f \cdot a_p" legend="h — grubość warstwy [mm]; b — szerokość warstwy [mm]; f — posuw na obrót [mm/obr]; a_p — głębokość skrawania [mm]; \kappa_r — kąt przystawienia; A_D — pole przekroju [mm²]" caption="Grubość warstwy; Szerokość warstwy; Pole przekroju" />
-
-<Diagram id="tech-przekroj-warstwy" />
-
-**Przykład.** Toczenie z f = 0,4 mm/obr i \[\[ap|ap]] = 2 mm nożem 90° i nożem 45°. Wartości przyjęte do rachunku.
-
-<Wzor f="h = 0,4,\ b = 2 \\ h = 0,4 \cdot 0,707 \approx 0,28 \\ b = \frac{2}{0,707} \approx 2,83 \\ A_D = 0,4 \cdot 2 = 0,8" caption="Nóż 90°: h i b [mm]; Nóż 45°: grubość h [mm]; Nóż 45°: szerokość b [mm]; Pole przekroju w obu przypadkach [mm²]" kind="obliczenie" />
-
-Pole przekroju się nie zmienia, więc objętość zdejmowanego materiału też nie. Zmienia się tylko kształt warstwy: przy 45° jest cieńsza i rozłożona na dłuższej krawędzi.
-
-## Kąt przyporu przy frezowaniu bokiem \{#kat-przyporu}
-
-Przy frezowaniu bokiem ostrze skrawa tylko na części obrotu, na łuku przyporu φ. Machinery's Handbook podaje jego cosinus z udziału szerokości skrawania w średnicy freza.
-
-<Wzor f="\cos \varphi = 1 - 2 \cdot \frac{a_e}{D_c}" legend="\varphi — kąt przyporu; a_e — szerokość skrawania [mm]; D_c — średnica freza [mm]" caption="Kąt przyporu przy frezowaniu bokiem" />
+Z rachunku wychodzi posuw większy o dwie trzecie, a po zaokrągleniu do 0,17 mm o 70%. Sprawdź to na rysunku i wybierz, którą liczbę znasz z katalogu.
 
 <Diagram id="tech-frezowanie-bokiem" />
 
-Przesuń suwak ae/Dc: przy małej szerokości łuk przyporu się skraca, a wiór między torami dwóch kolejnych ostrzy robi się cieńszy niż fz.
+**Głowica o mniejszym kącie.** Przy co najmniej połowie średnicy w materiale liczy się tylko kąt. Przykład z tabeli Sandvik Coromant: głowica 45°, hex = 0,15 mm.
 
-**Przykład.** Frez ⌀20 mm z poprzedniego przykładu pracuje na ae = 2 mm, a potem na ae = 10 mm.
+<Wzor f="f_z = \frac{h_{ex}}{\sin \kappa_r}" legend="f_z — posuw na ostrze [mm]; h_{ex} — największa grubość warstwy [mm]; \kappa_r — kąt przystawienia" caption="Posuw na ostrze przy kącie mniejszym niż 90°" />
 
-<Wzor f="\cos \varphi = 1 - 2 \cdot 0,1 = 0,8 \\ \varphi \approx 36,9^\circ \\ \cos \varphi = 1 - 2 \cdot 0,5 = 0 \\ \varphi = 90^\circ" caption="ae = 2 mm; Kąt przyporu; ae = 10 mm; Kąt przyporu" kind="obliczenie" />
+<Wzor f="f_z = \frac{0,15}{\sin 45^{\circ}} \approx 0,21\ \text{mm}" caption="Głowica 45°" kind="obliczenie" />
 
-Przy ae = 2 mm ostrze skrawa przez ok. 10% obrotu, czyli 36,9° z 360°. Na tak krótkim łuku grubość wióra nie dochodzi do fz, co opisuje wzór Tungaloy wyżej.
+**Oba wpływy naraz.** Współczynniki się mnożą. Suwaki liczą fz z docelowego hex, nie z posuwu już skorygowanego. Rachunek dotyczy prostej krawędzi. Płytki okrągłe i frezy kuliste mają inną geometrię.
 
-## Grubość wióra a siła \{#sila}
-
-Grubość wióra zmienia też siłę skrawania. Sandvik Coromant definiuje \[\[kc|kc1]] jako siłę dla wióra o przekroju 1 mm² i grubości 1 mm i podaje, że cieńszy wiór ma większe kc. Model Kienzlego, stosowany w bazie pomiarów stali Ck45 i stopu Ti6Al4V, opisuje to potęgą grubości.
-
-<Wzor f="k_c = k_{c1} \cdot h^{-m_c} \\ F_c = k_c \cdot A_D" legend="k_c — właściwa siła skrawania [N/mm²]; k_{c1} — właściwa siła przy h = 1 mm [N/mm²]; h — grubość wióra [mm]; m_c — wykładnik zależny od materiału; F_c — siła skrawania [N]; A_D — pole przekroju [mm²]" caption="Właściwa siła skrawania; Siła skrawania" />
-
-<Diagram id="tech-kc-grubosc" />
-
-**Przykład.** Dalej toczenie z f = 0,4 mm/obr i ap = 2 mm. Przyjęto kc1 = 1500 N/mm², z zakresu ISCAR dla stali niestopowej, i mc = 0,29, wartość ogólną Sandvik Coromant.
-
-<Wzor f="k_c = 1500 \cdot 0,4^{-0,29} \approx 1957 \\ F_c \approx 1957 \cdot 0,8 \approx 1565 \\ k_c = 1500 \cdot 0,28^{-0,29} \approx 2163 \\ F_c \approx 2163 \cdot 0,8 \approx 1731" caption="Nóż 90°: kc [N/mm²]; Nóż 90°: Fc [N]; Nóż 45°: kc [N/mm²]; Nóż 45°: Fc [N]" kind="obliczenie" />
-
-Przy tym samym przekroju nóż 45° potrzebuje o ok. 11% większej siły. Cieńszy wiór chroni krawędź, ale kosztuje moc. Moc z siły liczy artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment).
-
-## Kolejność obliczeń \{#kolejnosc}
-
-1. Odczytaj z katalogu zalecaną grubość wióra hex albo posuw na ostrze fz.
-2. Jeśli katalog podaje hex, uwzględnij kąt przystawienia: fz = hex / sin κr.
-3. Przy frezowaniu bokiem z ae poniżej połowy średnicy podziel fz przez współczynnik pocienienia.
-4. Policz obroty z \[\[Vc|Vc]] i średnicy efektywnej, a potem posuw minutowy.
-5. Sprawdź, czy wynikowa siła i moc mieszczą się w możliwościach maszyny i narzędzia.
-
-Przy obu korektach naraz, czyli głowicy 45° pracującej wąskim pasem, współczynniki się mnożą. Wtedy wynikowy posuw na ostrze może być kilka razy większy od grubości wióra z katalogu.
+<WzorSuwaki f="f_z = \frac{h_{ex}}{\sin \kappa_r \cdot C}" wynik="f_z" jednostka="mm" oblicz="h / (sin(k) * 2 * sqrt(a * (1 - a)))" zmienne="h: h_{ex} [mm] 0,02–0,3 co 0,01 = 0,1; k: \kappa_r [°] 10–90 co 5 = 90; a: a_e/D_c 0,02–0,5 co 0,01 = 0,1" cyfry="3" warunek="h / (sin(k) * 2 * sqrt(a * (1 - a))) <= 3 * h ~ Posuw ponad trzy razy większy od hex. Sprawdź największe fz freza i obciążenie w narożach." caption="Posuw na ostrze z docelowej grubości warstwy: przelicz sam" />
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Wzór dotyczy ae do połowy średnicy.** Przy rowku i przy ae od połowy średnicy w górę frez 90° daje hex = fz.
-* **Mała szerokość skrawania bez korekty posuwu.** Według Tungaloy objawy to hałas, przypalenia, szybkie zużycie i gorsza powierzchnia. Przy ae poniżej 10% średnicy posuw często trzeba zwiększyć kilkukrotnie.
-* **Korekta ma przywrócić grubość z katalogu.** Posuw podnosi się po to, żeby wiór miał grubość zalecaną dla ostrza. Wiór grubszy niż zalecany przeciąża krawędź.
-* **Wartość z katalogu.** Sprawdź, czy producent podaje dla freza grubość wióra hex, czy posuw na ostrze fz. Od tego zależy, czy trzeba przeliczać.
-* **Toczenie.** Kąt przystawienia działa tak samo, tylko zamiast fz jest posuw na obrót. Nóż 95° daje wiór prawie tak gruby jak posuw, nóż 45° około 0,71 posuwu (patrz Teoria).
+* **Naroże toru.** Szerokość skrawania w narożu wewnętrznym rośnie, a z nią grubość warstwy. Przed zwiększeniem posuwu sprawdź największe obciążenie na całej ścieżce.
+* **Za cienka warstwa.** Według Sandvik Coromant to częsta przyczyna słabej wydajności frezowania, bo ostrze trze zamiast skrawać. Granica zależy też od zaokrąglenia krawędzi, bicia i materiału. Sam hałas nie wskazuje przyczyny.
+* **Za gruba warstwa.** Przeciąża krawędź i może ją wyłamać.
+* **Średnica.** Przy małej głębokości podstaw średnicę, na której ostrze naprawdę skrawa, a nie nominalną.
+
+## Przekrój warstwy przy toczeniu \{#toczenie}
+
+Przy toczeniu zamiast fz jest posuw na obrót \[\[posuw na obrót|fn]]. Grubość h mierzy się prostopadle do krawędzi, szerokość b wzdłuż niej. Wzory dotyczą prostej części ostrza, bez naroża.
+
+<Wzor f="h = f_n \cdot \sin \kappa_r \\ b = \frac{a_p}{\sin \kappa_r} \\ A_D = h \cdot b = f_n \cdot a_p" legend="h — grubość warstwy [mm]; b — szerokość warstwy [mm]; f_n — posuw na obrót [mm/obr]; a_p — głębokość skrawania [mm]; \kappa_r — kąt przystawienia; A_D — pole przekroju [mm²]" caption="Grubość warstwy; Szerokość warstwy; Pole przekroju" />
+
+<Diagram id="tech-przekroj-warstwy" />
+
+**Przykład.** fn = 0,4 mm/obr i \[\[ap|ap]] = 2 mm, nóż 45° (wartości przyjęte do rachunku). Nóż 90° daje po prostu h = 0,4 mm i b = 2 mm.
+
+<Wzor f="h = 0,4 \cdot \sin 45^{\circ} \approx 0,28\ \text{mm} \\ b = \frac{2}{\sin 45^{\circ}} \approx 2,83\ \text{mm} \\ A_D = 0,4 \cdot 2 = 0,8\ \text{mm}^2" caption="Grubość; Szerokość; Pole, takie samo dla obu noży" kind="obliczenie" />
+
+Pole jest to samo, więc przy tej samej prędkości skrawania nie zmienia się też ilość zdejmowanego materiału. Zmienia się kształt warstwy.
+
+## Grubość warstwy a siła \{#sila}
+
+Im cieńsza warstwa, tym większa siła na 1 mm² przekroju, czyli \[\[kc|kc]]. Model Kienzlego opisuje to potęgą grubości. Jest empiryczny, więc nie stosuje się go dla grubości bliskiej zeru.
+
+<Wzor f="k_c = k_{c1} \cdot h^{-m_c} \\ F_c = k_c \cdot A_D" legend="k_c — właściwa siła skrawania [N/mm²]; k_{c1} — właściwa siła przy h = 1 mm [N/mm²]; h — grubość warstwy [mm]; m_c — wykładnik zależny od materiału; F_c — siła skrawania [N]; A_D — pole przekroju [mm²]" caption="Właściwa siła skrawania; Siła skrawania" />
+
+<Diagram id="tech-kc-grubosc" />
+
+**Przykład.** Te same dwa noże. Przyjęto kc1 = 1500 N/mm², z zakresu ISCAR dla stali niestopowej, i mc = 0,29, wartość ogólną Sandvik Coromant.
+
+<Wzor f="F_c = 1500 \cdot 0,4^{-0,29} \cdot 0,8 \approx 1565\ \text{N} \\ F_c = 1500 \cdot (0,4 \cdot \sin 45^{\circ})^{-0,29} \cdot 0,8 \approx 1731\ \text{N}" caption="Nóż 90°, kc ≈ 1957 N/mm²; Nóż 45°, kc ≈ 2163 N/mm²" kind="obliczenie" />
+
+Przy tym samym polu przekroju model przewiduje wzrost głównej siły skrawania o 10,6%. Przy stałej prędkości skrawania o tyle samo rośnie moc. Zmiana kąta zmienia też kierunki obciążenia. Jak z siły policzyć moc, opisuje artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment).

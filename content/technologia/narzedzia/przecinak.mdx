@@ -107,9 +107,9 @@ Posuw zmniejszony przy osi i prędkość skrawania przy małej średnicy:
 
 <Wzor f="f_o = f \cdot (1 - r) \\ V_c = \frac{\pi \cdot D \cdot n}{1000}" legend="f_o — posuw przy osi [mm/obr]; f — posuw na pełnej średnicy [mm/obr]; r — zmniejszenie posuwu jako ułamek (0,75 = 75%) [–]; V_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Posuw przy osi; Prędkość skrawania" />
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): pręt ⌀40 mm, f = 0,1 mm/obr, zmniejszenie o 75%, G96 S120 i limit G50 S2500. Przy ⌀4 mm, czyli 2 mm przed osią, obroty z G96 wynosiłyby 9554 obr/min, więc sterowanie trzyma limit 2500 obr/min.
+Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): pręt ⌀40 mm, f = 0,1 mm/obr, zmniejszenie o 75%, G96 S120 i limit G50 S2500. Przy ⌀4 mm, czyli 2 mm przed osią, obroty z G96 wynosiłyby 9549 obr/min, więc sterowanie trzyma limit 2500 obr/min.
 
-<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ V_c = \frac{3,14 \cdot 4 \cdot 2500}{1000} \approx 31\ \text{m/min}" caption="Posuw przy osi; Prędkość skrawania przy ⌀4 i limicie obrotów" kind="obliczenie" />
+<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ V_c = \frac{\pi \cdot 4 \cdot 2500}{1000} \approx 31\ \text{m/min}" caption="Posuw przy osi; Prędkość skrawania przy ⌀4 i limicie obrotów" kind="obliczenie" />
 
 Przy ⌀4 prędkość skrawania spada więc z 120 do około 31 m/min, mimo stałej prędkości skrawania w programie.
 

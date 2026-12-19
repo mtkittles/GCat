@@ -15,7 +15,7 @@ formulas:
       - Mc — moment skrawania, Nm
       - Pc — moc skrawania, kW
       - n — obroty wrzeciona, obr/min
-    example: 'Pc 1,8 kW, n 2389 obr/min: Mc = 1,8 · 30 000 / (3,14 · 2389) ≈ 7,2 Nm.'
+    example: 'Pc 1,8 kW, n 2387 obr/min: Mc = 1,8 · 30 000 / (π · 2387) ≈ 7,2 Nm.'
 see: []
 diagram: ''
 sources:

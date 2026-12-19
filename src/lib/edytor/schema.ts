@@ -102,8 +102,8 @@ export const WzorNode = atomBlock("wzor", { f: str("f"), legend: str("legend"), 
 export const DekoderIsoNode = atomBlock("dekoderIso", { kod: str("kod", "CNMG 120408") });
 /** <Narzedzie3D id caption> — obracany model narzędzia (V3.5c) */
 export const Narzedzie3DNode = atomBlock("narzedzie3d", { id: str("id", "noz-tokarski-zewnetrzny"), caption: str("caption") });
-/** <WzorSuwaki f wynik jednostka oblicz zmienne cyfry caption> — wzór z suwakami i wynikiem na żywo (V3.3a) */
-export const WzorSuwakiNode = atomBlock("wzorSuwaki", { f: str("f"), wynik: str("wynik"), jednostka: str("jednostka"), oblicz: str("oblicz"), zmienne: str("zmienne"), cyfry: str("cyfry"), caption: str("caption") });
+/** <WzorSuwaki f wynik jednostka oblicz zmienne cyfry warunek caption> — wzór z suwakami i wynikiem na żywo (V3.3a) */
+export const WzorSuwakiNode = atomBlock("wzorSuwaki", { f: str("f"), wynik: str("wynik"), jednostka: str("jednostka"), oblicz: str("oblicz"), zmienne: str("zmienne"), cyfry: str("cyfry"), warunek: str("warunek"), caption: str("caption") });
 /** Blok, którego edytor nie zna — zostaje w pliku bez zmian (źródło MDX widoczne i edytowalne jako tekst). */
 export const RawNode = atomBlock("raw", { src: str("src") });
 

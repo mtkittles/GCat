@@ -264,11 +264,12 @@ export function CastIronGraphite() {
 /* ================= prędkość skrawania w funkcji średnicy: G97 i G96 z limitem ================= */
 export function VcVsDiameter() {
   const x0 = 50, y0 = 206, X = (d: number) => x0 + d * 2.4, Y = (v: number) => y0 - v * 0.45;
-  const dLim = (1000 * 200) / (Math.PI * 3000);
+  const dLim = (1000 * 200) / (Math.PI * 3000);   // tu zaczyna działać limit G50
+  const dRowne = (1000 * 200) / (Math.PI * 1000); // tu oba tryby dają tę samą Vc
   return (
     <Fig id="tvd" title="Vc w funkcji średnicy na tokarce" h={248}
       legend={[["cut", "G97 S1000 — stałe obroty"], ["acc", "G96 S200, limit 3000 obr/min"]]}
-      caption={<>Przy stałych obrotach Vc maleje liniowo ze średnicą; przy G96 jest stała, dopóki obroty nie dojdą do limitu.</>}>
+      caption={<>Przy stałych obrotach Vc maleje liniowo ze średnicą; przy G96 jest stała, dopóki obroty nie dojdą do limitu na ⌀21 mm. Na ⌀64 mm obie nastawy dają tę samą Vc.</>}>
       {(c) => (
         <g>
           <Axes c={c} x0={x0} y0={y0} x1={346} y1={44} xl="D [mm]" yl="Vc [m/min]" />
@@ -291,6 +292,8 @@ export function VcVsDiameter() {
           <T x={X(dLim) + 6} y={Y(200) + 18} cls="t-sm t-mono">D ≈ 21 mm</T>
           <circle cx={X(50)} cy={Y(157)} r={3.5} className="pt" />
           <T x={X(50) + 8} y={Y(157) + 14} cls="t-sm t-mono">157 m/min</T>
+          <circle cx={X(dRowne)} cy={Y(200)} r={3.5} className="pt" />
+          <T x={X(dRowne) + 4} y={Y(200) + 18} cls="t-sm t-mono">D ≈ 64 mm</T>
           <circle cx={X(100)} cy={Y(314)} r={3.5} className="pt" />
           <T x={X(100) - 6} y={Y(314) - 8} anchor="end" cls="t-sm t-mono">314 m/min</T>
           <T x={X(30)} y={Y(200) - 8} cls="t-sm t-mono t-acc">200 m/min</T>
@@ -347,15 +350,15 @@ function Scallops({ x, y, f, hpx, n, c, fl, hl, di }: { x: number; y: number; f:
 
 export function FeedMarks() {
   return (
-    <Fig id="tsl" title="Ślad posuwu przy toczeniu: rε = 0,8 mm" h={236}
+    <Fig id="tsl" title="Ślad posuwu przy toczeniu: promień naroża 0,8 mm" h={236}
       legend={["stock", ["cons", "dno nierówności"], "dim"]}
-      caption={<>Skala pionowa powiększona; połowa posuwu daje nierówność cztery razy niższą, według wzoru h = f² / (8 · rε) · 1000.</>}>
+      caption={<>Skala pionowa powiększona; h to wysokość obliczona z geometrii, a nie wynik pomiaru Ra ani Rz.</>}>
       {(c) => (
         <g>
-          <T x={24} y={46} cls="t-sm t-b">f = 0,2 mm/obr</T>
-          <Scallops x={24} y={68} f={60} hpx={30} n={4} c={c} fl="f" hl="h ≈ 6,3 µm" di={2} />
-          <T x={24} y={156} cls="t-sm t-b">f = 0,1 mm/obr</T>
-          <Scallops x={24} y={178} f={30} hpx={7.5} n={8} c={c} fl="f" hl="h ≈ 1,6 µm" di={5} />
+          <T x={24} y={46} cls="t-sm t-b">fn = 0,2 mm/obr</T>
+          <Scallops x={24} y={68} f={60} hpx={30} n={4} c={c} fl="fn" hl="h ≈ 6,3 µm" di={2} />
+          <T x={24} y={156} cls="t-sm t-b">fn = 0,1 mm/obr</T>
+          <Scallops x={24} y={178} f={30} hpx={7.5} n={8} c={c} fl="fn" hl="h ≈ 1,6 µm" di={5} />
         </g>
       )}
     </Fig>
@@ -391,7 +394,7 @@ export function UncutSection() {
   return (
     <Fig id="tpw" title="Przekrój warstwy: f = 0,4 mm, ap = 2 mm" h={248}
       legend={[["allow", "warstwa skrawana"], ["acc", "krawędź skrawająca"], "dim"]}
-      caption={<>Pole przekroju f · ap jest w obu przypadkach takie samo; mniejszy kąt κr daje cieńszą i szerszą warstwę.</>}>
+      caption={<>Pole przekroju f · ap jest w obu przypadkach takie samo; mniejszy kąt κr daje cieńszą i szerszą warstwę. Wymiary w mm.</>}>
       {(c) => (
         <g>
           <T x={40} y={48} cls="t-sm t-b">κr = 90°</T>
@@ -413,7 +416,7 @@ export function KcVsThickness() {
   const kc = (h: number) => 1500 * h ** -0.29;
   const pts: string[] = [];
   for (let h = 0.05; h <= 0.5001; h += 0.01) pts.push(`${pts.length ? "L" : "M"} ${X(h).toFixed(1)} ${Y(kc(h)).toFixed(1)}`);
-  const marks: [number, string][] = [[0.4, "κr 90°"], [0.2828, "κr 45°"]];
+  const marks: [number, string][] = [[0.4, "κr 90°"], [0.4 * Math.SQRT1_2, "κr 45°"]];
   return (
     <Fig id="tkc" title="Cieńszy wiór, większa właściwa siła skrawania" h={248}
       legend={[["acc", "kc = kc1 · h^−mc"], ["cut", "przykład z artykułu"]]}

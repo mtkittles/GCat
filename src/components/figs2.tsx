@@ -440,12 +440,12 @@ export function Thinning() {
   return (
     <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", "acc"]}
       notes={<Code k="acc">hex = fz · 2·√(ae/D − (ae/D)²)</Code>}
-      caption={<>Gdy frez pracuje bokiem płycej niż na połowę średnicy, najgrubszy wiór <b>hex</b> jest cieńszy niż posuw na ostrze <b>fz</b>. Bez podniesienia posuwu ostrze trze zamiast skrawać.</>}>
+      caption={<>Frez o κr = 90° pracuje bokiem. Gdy <b>ae</b> jest mniejsze od połowy średnicy, największa grubość warstwy <b>hex</b> jest mniejsza niż <b>fz</b>.</>}>
       {() => (
         <g>
-          {panel(0, 40, true, "pełny wiór")}
+          {panel(0, 40, true, "maksimum równe fz")}
           <line x1={178} y1={30} x2={178} y2={206} className="p-cons" />
-          {panel(180, 10, false, "wiór pocieniony")}
+          {panel(180, 10, false, "maksimum mniejsze od fz")}
         </g>
       )}
     </Fig>
@@ -458,7 +458,7 @@ export function VcDiag() {
   return (
     <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={["cut", "arc", "dim"]}
       notes={<Code k="acc">Vc = π · D · n / 1000</Code>}
-      caption={<>Przy tych samych obrotach punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
+      caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
       {(c) => (
         <g>
           <circle cx={cx} cy={cy} r={R} fill={c.hatch} className="p-con" />
@@ -468,7 +468,7 @@ export function VcDiag() {
           <line x1={cx} y1={cy - R} x2={cx + 62} y2={cy - R} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={cx + 68} y={cy - R + 4} cls="t-cut t-b">Vc</T>
           <line x1={cx} y1={cy - r} x2={cx + 29} y2={cy - r} className="p-arc thick" markerEnd={c.a("arc")} />
-          <T x={cx + 34} y={cy - r + 4} cls="t-arc">mniejsza</T>
+          <T x={cx + 34} y={cy - r + 4} cls="t-arc">mniejsza Vc</T>
           <Dim x1={cx - R} y1={cy + 6} x2={cx + R} y2={cy + 6} label="D" c={c} lside={1} cls="t-mono t-b" />
           <Pt x={cx} y={cy} dot="pt" />
           <T x={242} y={80} cls="t-mut">na zewnątrz:</T>

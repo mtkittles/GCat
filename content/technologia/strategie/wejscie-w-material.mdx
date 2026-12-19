@@ -83,11 +83,11 @@ Tungaloy liczy helisę z drogi środka freza w jednym obrocie:
 
 Przykład Tungaloy: otwór ⌀50 mm, frez ⌀10 mm, skok 5 mm.
 
-<Wzor f="L = (50 - 10) \cdot 3,14 \approx 125,7\ \text{mm} \\ \theta = \arctan\frac{5}{125,7} \approx 2,3^\circ" caption="Droga środka freza; Kąt helisy" kind="obliczenie" />
+<Wzor f="L = (50 - 10) \cdot \pi \approx 125,7\ \text{mm} \\ \theta = \arctan\frac{5}{125,7} \approx 2,3^\circ" caption="Droga środka freza; Kąt helisy" kind="obliczenie" />
 
 Program niżej robi kieszeń ⌀18 mm frezem ⌀10 mm ze skokiem 0,4 mm. Posuw na krawędzi 600 mm/min przyjęto do rachunku.
 
-<Wzor f="L = (18 - 10) \cdot 3,14 \approx 25,1\ \text{mm} \\ \theta = \arctan\frac{0,4}{25,1} \approx 0,9^\circ \\ F_{s} = 600 \cdot \frac{18 - 10}{18} \approx 267\ \text{mm/min}" caption="Droga środka freza; Kąt helisy; Posuw środka freza" kind="obliczenie" />
+<Wzor f="L = (18 - 10) \cdot \pi \approx 25,1\ \text{mm} \\ \theta = \arctan\frac{0,4}{25,1} \approx 0,9^\circ \\ F_{s} = 600 \cdot \frac{18 - 10}{18} \approx 267\ \text{mm/min}" caption="Droga środka freza; Kąt helisy; Posuw środka freza" kind="obliczenie" />
 
 Kąt 0,9° mieści się w zakresie Seco Tools. Otwór ⌀18 mm jest mniejszy od 2 × 10 mm, więc na dnie nie zostaje czop.
 
@@ -105,7 +105,7 @@ Helisę programuje się kodem G02 albo G03 w płaszczyźnie G17 z dopisanym Z. K
   (POLFABRYKAT 70X50X20)
   T1 M06 (FREZ FI10)
   G00 G43 H1 Z50.
-  S4777 M03
+  S4775 M03
   G00 X39. Y25.
   G00 Z1.
   G01 Z0. F200

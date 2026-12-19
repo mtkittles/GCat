@@ -320,7 +320,7 @@ export function ChipWindow() {
 }
 
 /* ================= dobór wiercenia: cykl G83 z wycofaniem, stoper ================= */
-const VF83 = 478, START83 = 10, R_PL = 2, DNO83 = -34, D_LUZ = 1;   // posuw z przykładu, Z startu, płaszczyzna R, dno, luz d (parametr 5115) — przyjęte
+const VF83 = 477, START83 = 10, R_PL = 2, DNO83 = -34, D_LUZ = 1;   // posuw z przykładu, Z startu, płaszczyzna R, dno, luz d (parametr 5115) — przyjęte
 export function PeckDrilling() {
   const id = useId();
   const [cyc, setCyc] = useState<"g83" | "g81">("g83");
@@ -344,7 +344,7 @@ export function PeckDrilling() {
   return (
     <Fig id="t83" title="Cykl G83: wiercenie z wycofaniem" h={256}
       legend={[["cut", "posuw roboczy"], ["rap", "ruch szybki"], "stock"]}
-      caption={<>Wiertło ⌀12 mm, płytka 30 mm, posuw 478 mm/min z przykładu; ruch szybki 10 m/min i luz d = 1 mm przyjęte do rachunku. Czas liczony od Z10 do powrotu na R2, animacja przyspieszona.</>}
+      caption={<>Wiertło ⌀12 mm, płytka 30 mm, posuw 477 mm/min z przykładu; ruch szybki 10 m/min i luz d = 1 mm przyjęte do rachunku. Czas liczony od Z10 do powrotu na R2, animacja przyspieszona.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Cykl" v={cyc} set={(x) => setCyc(x as "g83" | "g81")} items={[["g83", "G83 z wycofaniem"], ["g81", "G81 bez wycofania"]]} />
         <div className="ws-rows">

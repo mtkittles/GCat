@@ -47,7 +47,7 @@ export function KrChip() {
   return (
     <Fig id="tkw" title="Kąt przystawienia freza a grubość wióra" h={200}
       legend={[["acc", "krawędź skrawająca i hex"], ["cons", "tor poprzedniego ostrza"], "stock"]}
-      caption={<>Przekrój wióra między dwoma kolejnymi ostrzami przy tym samym posuwie na ostrze fz; proporcje poglądowe.</>}>
+      caption={<>Przekrój wióra między dwoma kolejnymi ostrzami przy tym samym posuwie na ostrze fz; frez pracuje na co najmniej połowie średnicy, proporcje poglądowe.</>}>
       {(c) => (
         <g>
           {panel(0, 90, "hex = fz", c)}

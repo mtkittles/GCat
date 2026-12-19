@@ -115,7 +115,7 @@ Dlatego frez i \[\[wysięg narzędzia|wysięg]] dobiera się tak krótkie, jak p
   | ostrza z                | 4            | —           |
   | Vc                      | 150 m/min    | —           |
   | fz                      | 0,05 mm      | —           |
-  | obroty n                | 4777 obr/min | S4777       |
+  | obroty n                | 4775 obr/min | S4775       |
   | \[\[posuw minutowy]] vf | 955 mm/min   | F955        |
 </Table>
 
@@ -139,7 +139,7 @@ Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włą
   G54
   T1 M06
   G00 G43 H1 Z50.
-  S4777 M03
+  S4775 M03
   G00 X-15. Y-15.
   G00 Z5.
   G01 Z-3. F300
@@ -158,7 +158,7 @@ Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włą
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na frez T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i podjeżdża ruchem szybkim na Z50.
-2. `S4777 M03` włącza obroty z tabeli, w prawo.
+2. `S4775 M03` włącza obroty z tabeli, w prawo.
 3. `G00 X-15. Y-15.` i `G00 Z5.` ustawiają frez ruchem szybkim nad punktem poza materiałem.
 4. `G01 Z-3. F300` opuszcza frez na głębokość 3 mm ruchem roboczym, nadal poza materiałem.
 5. `G41 D1 X0. Y0. F955` włącza korekcję promienia po lewej stronie konturu i prowadzi frez do naroża obrysu z posuwem z tabeli.

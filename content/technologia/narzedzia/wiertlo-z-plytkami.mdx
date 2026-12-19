@@ -114,7 +114,7 @@ Maksymalne przesunięcie podaje katalog wiertła. ISCAR podaje zakres 0,8–3,5 
   | -------------- | ------------ | ----------- |
   | wiertło        | ⌀20 mm       | T0505       |
   | Vc             | 150 m/min    | —           |
-  | obroty n       | 2389 obr/min | G97 S2389   |
+  | obroty n       | 2387 obr/min | G97 S2387   |
   | posuw f        | 0,08 mm/obr  | G99, F0.08  |
   | otwór          | ⌀20,4 mm     | —           |
   | przesunięcie e | 0,2 mm       | X0.4        |
@@ -144,7 +144,7 @@ Na frezarce wiertło z płytkami pracuje w cyklach G81 i G83 jak wiertło kręte
   G18 G21 G40 G80 G99
   G54
   T0505 (WIERTLO FI20)
-  G97 S2389 M03
+  G97 S2387 M03
   M08
   G00 X0.4 Z2.
   G01 Z-40. F0.08
@@ -159,7 +159,7 @@ Na frezarce wiertło z płytkami pracuje w cyklach G81 i G83 jak wiertło kręte
 ### Przebieg programu \{#przebieg-programu}
 
 1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję promienia i cykle, włącza posuw na obrót.
-2. `T0505` wybiera wiertło z korekcją 05. `G97 S2389 M03` włącza stałe obroty z tabeli.
+2. `T0505` wybiera wiertło z korekcją 05. `G97 S2387 M03` włącza stałe obroty z tabeli.
 3. `G00 X0.4 Z2.` ustawia wiertło 2 mm przed czołem, przesunięte o 0,2 mm od osi.
 4. `G01 Z-40. F0.08` wierci na głębokość 40 mm z posuwem 0,08 mm/obr.
 5. `G00 Z2.` wycofuje wiertło z otworu, `G00 X100. Z100.` odjeżdża od detalu.

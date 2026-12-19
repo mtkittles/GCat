@@ -93,7 +93,7 @@ Przykład Mitsubishi Materials: toczenie stali miękkiej, \[\[Vc|Vc]] = 120 m/mi
 
 Przykład ISCAR: frez ⌀16 mm o 4 ostrzach, Vc = 120 m/min, \[\[fz|fz]] = 0,1 mm, przekrój 4 × 9,5 mm, kc z poprzedniego przykładu.
 
-<Wzor f="v_f = 0,1 \cdot 4 \cdot 2387 \approx 954,8\ \text{mm/min} \\ P_c = \frac{4 \cdot 9,5 \cdot 954,8 \cdot 3745}{60 \cdot 10^6} \approx 2,26\ \text{kW} \\ M_c = \frac{2,26 \cdot 30 \cdot 10^3}{3,14 \cdot 2387} \approx 9\ \text{Nm}" caption="Posuw minutowy przy 2387 obr/min; Moc skrawania; Moment na wrzecionie" kind="obliczenie" />
+<Wzor f="v_f = 0,1 \cdot 4 \cdot 2387 \approx 954,8\ \text{mm/min} \\ P_c = \frac{4 \cdot 9,5 \cdot 954,8 \cdot 3745}{60 \cdot 10^6} \approx 2,26\ \text{kW} \\ M_c = \frac{2,26 \cdot 30 \cdot 10^3}{\pi \cdot 2387} \approx 9\ \text{Nm}" caption="Posuw minutowy przy 2387 obr/min; Moc skrawania; Moment na wrzecionie" kind="obliczenie" />
 
 ## Moment z siły skrawania \{#moment-z-sily}
 
@@ -105,7 +105,7 @@ kc to siła na 1 mm² przekroju warstwy, więc siła skrawania przy toczeniu to 
 
 **Przykład.** Dane Mitsubishi Materials: Kc = 3100 N/mm², ap = 3 mm, posuw 0,2 mm/obr, toczenie na ⌀60 mm przy Vc = 120 m/min (średnica przyjęta do rachunku). Moment z siły zgadza się z momentem ze wzoru Sandvik Coromant.
 
-<Wzor f="F_c = 3100 \cdot 3 \cdot 0,2 = 1860\ \text{N} \\ M_c = \frac{1860 \cdot 60}{2000} \approx 56\ \text{Nm} \\ n = \frac{1000 \cdot 120}{3,14 \cdot 60} \approx 637 \\ M_c = \frac{3,72 \cdot 30 \cdot 10^3}{3,14 \cdot 637} \approx 56\ \text{Nm}" caption="Siła skrawania; Moment z siły; Obroty [obr/min]; Moment z mocy netto 3,72 kW" kind="obliczenie" />
+<Wzor f="F_c = 3100 \cdot 3 \cdot 0,2 = 1860\ \text{N} \\ M_c = \frac{1860 \cdot 60}{2000} \approx 56\ \text{Nm} \\ n = \frac{1000 \cdot 120}{\pi \cdot 60} \approx 637 \\ M_c = \frac{3,72 \cdot 30 \cdot 10^3}{\pi \cdot 637} \approx 56\ \text{Nm}" caption="Siła skrawania; Moment z siły; Obroty [obr/min]; Moment z mocy netto 3,72 kW" kind="obliczenie" />
 
 Suwakami można sprawdzić moc netto przy toczeniu (wartości przyjęte do rachunku). Dla danych Mitsubishi wychodzi 3,72 kW, a po podzieleniu przez sprawność 0,8 wychodzi 4,65 kW jak wyżej.
 
@@ -121,7 +121,7 @@ Moment potrzebny do skrawania zależy od siły i średnicy, a nie od obrotów. D
 
 **Przykład.** Te same parametry jak wyżej, ale średnica 200 mm. Moc napędu ze sprawnością 0,8 to 4,65 kW, jak w przykładzie Mitsubishi. Wrzeciono 11 kW z momentem 70 Nm poniżej 1500 obr/min przyjęto do rachunku.
 
-<Wzor f="n = \frac{1000 \cdot 120}{3,14 \cdot 200} \approx 191 \\ M = \frac{4,65 \cdot 9550}{191} \approx 233\ \text{Nm}" caption="Obroty [obr/min]; Moment po stronie napędu" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 200} \approx 191 \\ M = \frac{4,65 \cdot 9550}{191} \approx 233\ \text{Nm}" caption="Obroty [obr/min]; Moment po stronie napędu" kind="obliczenie" />
 
 Moc mieści się z dużym zapasem, ale wrzeciono daje tylko 70 Nm. Trzeba zmniejszyć ap albo posuw, albo użyć maszyny z większym momentem.
 

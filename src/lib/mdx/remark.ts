@@ -237,13 +237,13 @@ export function remarkGcat(opts: GcatRemarkOptions) {
           if (typeof lg === "string") for (const it of parseLegend(lg)) { const e = texError(it.sym); if (e) at(n, `<Wzor> legenda „${it.sym}”: błąd zapisu symbolu — ${e}`); }
         }
         if (el.name === "WzorSuwaki") {
-          const f = strAttr(el, "f"), ob = strAttr(el, "oblicz"), zm = strAttr(el, "zmienne"), cy = strAttr(el, "cyfry"), wy = strAttr(el, "wynik");
+          const f = strAttr(el, "f"), ob = strAttr(el, "oblicz"), zm = strAttr(el, "zmienne"), cy = strAttr(el, "cyfry"), wy = strAttr(el, "wynik"), wa = strAttr(el, "warunek");
           if (typeof f !== "string" || !f.trim()) at(n, `<WzorSuwaki> wymaga f="…" (zapis LaTeX wzoru)`);
           else { const e = texError(f); if (e) at(n, `<WzorSuwaki>: błąd zapisu wzoru — ${e}`); }
           if (typeof wy === "string") { const e = texError(wy); if (e) at(n, `<WzorSuwaki wynik="${wy}">: błąd zapisu symbolu — ${e}`); }
           if (typeof ob !== "string" || typeof zm !== "string") at(n, `<WzorSuwaki> wymaga oblicz="…" i zmienne="…"`);
           else {
-            const e = bladSuwakow({ oblicz: ob, zmienne: zm, cyfry: typeof cy === "string" ? cy : undefined }); if (e) at(n, `<WzorSuwaki>: ${e}`);
+            const e = bladSuwakow({ oblicz: ob, zmienne: zm, cyfry: typeof cy === "string" ? cy : undefined, warunek: typeof wa === "string" ? wa : undefined }); if (e) at(n, `<WzorSuwaki>: ${e}`);
             else for (const x of parsujZmienne(zm)) { const t = texError(x.sym); if (t) at(n, `<WzorSuwaki> symbol „${x.sym}”: ${t}`); }
           }
         }

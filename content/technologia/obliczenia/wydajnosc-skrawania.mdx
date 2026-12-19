@@ -72,11 +72,11 @@ Wszystkie wielkości we wzorze muszą mieć spójne jednostki. Wzory niżej daj�
 
 Przykład ISCAR: głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, posuw na ostrze \[\[fz|fz]] = 0,25 mm. Najpierw obroty i posuw minutowy, potem wydajność.
 
-<Wzor f="n = \frac{1000 \cdot 120}{3,14 \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty głowicy; Posuw minutowy; Wydajność" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty głowicy; Posuw minutowy; Wydajność" kind="obliczenie" />
 
 Toczenie z danymi z artykułu [Moc i moment](/technologia/obliczenia/moc-i-moment): Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Wiercenie wiertłem ⌀10 mm z posuwem minutowym 200 mm/min (wartości przyjęte do rachunku).
 
-<Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ Q = \frac{3,14 \cdot 10^2}{4} \cdot \frac{200}{1000} \approx 15,7\ \text{cm}^3\text{/min}" caption="Toczenie; Wiercenie" kind="obliczenie" />
+<Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 10^2}{4} \cdot \frac{200}{1000} \approx 15,7\ \text{cm}^3\text{/min}" caption="Toczenie; Wiercenie" kind="obliczenie" />
 
 Ten sam wynik daje wiele kombinacji. Frez z ap = 5 mm i ae = 40 mm zbiera tyle samo co z ap = 20 mm i ae = 10 mm. W obu przypadkach przekrój ma 200 mm². Na tym opierają się strategie z dużą głębokością i małą szerokością, opisane w artykule [Frezowanie trochoidalne](/technologia/strategie/frezowanie-trochoidalne). Na rysunku niżej zmień ap, ae i vf i obserwuj, jak szybko napełnia się menzurka.
 
@@ -96,9 +96,9 @@ Wzór dla wiertła z pola otworu i wzór Sandvik Coromant z prędkości skrawani
 
 <Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{f_n \cdot n}{1000} = \frac{V_c \cdot D \cdot f_n}{4}" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
 
-**Przykład.** Wiertło ⌀12 mm z artykułu [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia): Vc = 90 m/min, posuw 0,2 mm/obr, 2389 obr/min.
+**Przykład.** Wiertło ⌀12 mm z artykułu [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia): Vc = 90 m/min, posuw 0,2 mm/obr, 2387 obr/min.
 
-<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{3,14 \cdot 144}{4} \cdot \frac{478}{1000} \approx 54\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z pola otworu" kind="obliczenie" />
+<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 144}{4} \cdot \frac{477}{1000} \approx 54\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z pola otworu" kind="obliczenie" />
 
 ## Porównanie wariantów \{#warianty}
 
@@ -106,7 +106,7 @@ Wydajność pozwala porównać warianty obróbki zgrubnej, zanim powstanie progr
 
 **Przykład.** Z kieszeni trzeba zdjąć 300 cm³ stali. Wariant A: ap = 3 mm, ae = 30 mm, vf = 800 mm/min. Wariant B: ap = 12 mm, ae = 6 mm, vf = 2000 mm/min. Moc liczono dla kc = 2000 N/mm². Wszystkie wartości przyjęte do rachunku.
 
-<Wzor f="Q_A = \frac{3 \cdot 30 \cdot 800}{1000} = 72 \\ Q_B = \frac{12 \cdot 6 \cdot 2000}{1000} = 144 \\ t_A = \frac{300}{72} \approx 4,2\ \text{min},\ t_B \approx 2,1\ \text{min}" caption="Wariant A [cm³/min]; Wariant B [cm³/min]; Czas zdjęcia 300 cm³" kind="obliczenie" />
+<Wzor f="Q_A = \frac{3 \cdot 30 \cdot 800}{1000} = 72 \\ Q_B = \frac{12 \cdot 6 \cdot 2000}{1000} = 144 \\ t_A = \frac{300}{72} \approx 4,2\ \text{min} \\ t_B = \frac{300}{144} \approx 2,1\ \text{min}" caption="Wariant A [cm³/min]; Wariant B [cm³/min]; Wariant A: czas zdjęcia 300 cm³; Wariant B: czas zdjęcia 300 cm³" kind="obliczenie" />
 
 Wariant B jest dwa razy szybszy, ale potrzebuje dwa razy większej mocy: ok. 4,8 kW netto zamiast 2,4 kW. Wymaga też freza o długości roboczej ponad 12 mm. O wyborze decyduje więc maszyna i narzędzie, a nie sam wzór.
 

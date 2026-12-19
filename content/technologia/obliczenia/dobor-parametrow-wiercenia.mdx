@@ -94,13 +94,13 @@ Wydajność, moc netto, moment i siła posuwowa:
 
 Przykład (wartości przyjęte do rachunku): wiertło z węglika ⌀12 mm, kąt wierzchołkowy 140°, Vc = 90 m/min, fn = 0,2 mm/obr, właściwy opór skrawania \[\[kc|kc]] = 2000 N/mm². \[\[kąt przystawienia|Kąt przystawienia]] to połowa kąta wierzchołkowego: κr = 70°.
 
-<Wzor f="n = \frac{90 \cdot 1000}{3,14 \cdot 12} \approx 2389\ \text{obr/min} \\ v_f = 0,2 \cdot 2389 \approx 478\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
+<Wzor f="n = \frac{90 \cdot 1000}{\pi \cdot 12} \approx 2387\ \text{obr/min} \\ v_f = 0,2 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
 
-<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ P_c = \frac{90 \cdot 12 \cdot 0,2 \cdot 2000}{240 \cdot 10^3} = 1,8\ \text{kW} \\ M_c = \frac{1,8 \cdot 30 \cdot 10^3}{3,14 \cdot 2389} \approx 7,2\ \text{Nm} \\ F_f \approx 0,5 \cdot 2000 \cdot 6 \cdot 0,2 \cdot \sin 70° \approx 1128\ \text{N}" caption="Wydajność; Moc netto; Moment; Siła posuwowa" kind="obliczenie" />
+<Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ P_c = \frac{90 \cdot 12 \cdot 0,2 \cdot 2000}{240 \cdot 10^3} = 1,8\ \text{kW} \\ M_c = \frac{1,8 \cdot 30 \cdot 10^3}{\pi \cdot 2387} \approx 7,2\ \text{Nm} \\ F_f \approx 0,5 \cdot 2000 \cdot 6 \cdot 0,2 \cdot \sin 70° \approx 1128\ \text{N}" caption="Wydajność; Moc netto; Moment; Siła posuwowa" kind="obliczenie" />
 
 Czas wiercenia liczy się z drogi posuwu roboczego i posuwu minutowego. Otwór przelotowy w płytce 30 mm z wyjściem stożka to droga około 34 mm:
 
-<Wzor f="T_c = \frac{l_m}{v_f} = \frac{34}{478} \approx 0,071\ \text{min} \approx 4,3\ \text{s}" legend="T_c — czas wiercenia [min]; l_m — droga posuwu roboczego [mm]" caption="Czas wiercenia" kind="obliczenie" />
+<Wzor f="T_c = \frac{l_m}{v_f} = \frac{34}{477} \approx 0,071\ \text{min} \approx 4,3\ \text{s}" legend="T_c — czas wiercenia [min]; l_m — droga posuwu roboczego [mm]" caption="Czas wiercenia" kind="obliczenie" />
 
 <WzorSuwaki f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240 \cdot 10^3}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: V_c [m/min] 20–300 co 5 = 90; d: D_c [mm] 3–40 co 0,5 = 12; f: f_n [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
 
@@ -108,11 +108,11 @@ Czas wiercenia liczy się z drogi posuwu roboczego i posuwu minutowego. Otwór p
 
 W głębszym otworze wiercenie dzieli się na kroki. Na Fanucu cykl G83 po każdym kroku Q wycofuje wiertło ruchem szybkim do płaszczyzny R. Potem wraca szybko na luz d nad poprzednią głębokością, ustawiany parametrem sterowania. Wiór wychodzi z otworu, ale cykl trwa dłużej o drogę posuwu po luzach i o ruchy szybkie.
 
-**Przykład.** Otwór z programu niżej: Z−34, R2, Q10, posuw 478 mm/min. Luz d = 1 mm i posuw szybki 10 m/min przyjęto do rachunku. Z0 leży na górnej powierzchni płyty, a ruch roboczy zaczyna się 2 mm nad nią, więc do dna jest 36 mm. Krok Q liczy się od płaszczyzny R: kolejne wejścia kończą się na Z−8, Z−18, Z−28 i Z−34. Ostatnie ma tylko 6 mm. Każde następne wejście zaczyna posuw 1 mm nad poprzednim dnem, więc droga posuwu rośnie z 36 do 39 mm.
+**Przykład.** Otwór z programu niżej: Z−34, R2, Q10, posuw 477 mm/min. Luz d = 1 mm i posuw szybki 10 m/min przyjęto do rachunku. Z0 leży na górnej powierzchni płyty, a ruch roboczy zaczyna się 2 mm nad nią, więc do dna jest 36 mm. Krok Q liczy się od płaszczyzny R: kolejne wejścia kończą się na Z−8, Z−18, Z−28 i Z−34. Ostatnie ma tylko 6 mm. Każde następne wejście zaczyna posuw 1 mm nad poprzednim dnem, więc droga posuwu rośnie z 36 do 39 mm.
 
 Oba czasy liczone są od Z10 do powrotu na R2, bez rozpędzania osi. Ruchy szybkie to w G81 44 mm, a w G83 161 mm.
 
-<Wzor f="T_{G81} = \frac{36}{478} \cdot 60 + \frac{44}{10\,000} \cdot 60 \approx 4,8\ \text{s} \\ T_{G83} = \frac{39}{478} \cdot 60 + \frac{161}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="Cykl G81: 36 mm posuwem i 44 mm ruchem szybkim; Cykl G83: 39 mm posuwem i 161 mm ruchem szybkim" kind="obliczenie" />
+<Wzor f="T_{G81} = \frac{36}{477} \cdot 60 + \frac{44}{10\,000} \cdot 60 \approx 4,8\ \text{s} \\ T_{G83} = \frac{39}{477} \cdot 60 + \frac{161}{10\,000} \cdot 60 \approx 5,9\ \text{s}" caption="Cykl G81: 36 mm posuwem i 44 mm ruchem szybkim; Cykl G83: 39 mm posuwem i 161 mm ruchem szybkim" kind="obliczenie" />
 
 Krok zmienia czas wyraźnie. Przy Q = 5 mm wiertło wchodzi osiem razy i cykl trwa ok. 7,3 s, przy Q = 20 mm dwa razy i ok. 5,1 s. Głębokość, od której potrzebne są wycofania, i zalecany krok podaje producent wiertła. Fanuc ma też cykl G73, który wycofuje wiertło tylko o niewielką wartość. Krótkie cofnięcie pomaga łamać wiór, ale go nie wyprowadza.
 
@@ -132,7 +132,7 @@ Na rysunku niżej porównaj oba cykle i zmień krok Q. Mały krok to więcej wyc
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Obroty i posuw z przykładu trafiają do programu wprost: S2389 i F478. Na frezarce przy G94 posuw F jest w mm/min, więc wpisuje się vf. Program wierci otwór ⌀12 mm przez płytkę grubości 30 mm cyklem G83, z wyprowadzeniem wióra co 10 mm.
+Obroty i posuw z przykładu trafiają do programu wprost: S2387 i F477. Na frezarce przy G94 posuw F jest w mm/min, więc wpisuje się vf. Program wierci otwór ⌀12 mm przez płytkę grubości 30 mm cyklem G83, z wyprowadzeniem wióra co 10 mm.
 
 <Sim mode="mill" caption="Otwór ⌀12 mm przez płytkę 30 mm: S i F z przykładu rachunkowego, cykl G83 z krokiem 10 mm." widok="3d">
   ```
@@ -142,11 +142,11 @@ Obroty i posuw z przykładu trafiają do programu wprost: S2389 i F478. Na freza
   G54
   T1 M06 (WIERTLO FI12 140ST)
   G00 G43 H1 Z50.
-  S2389 M03
+  S2387 M03
   M08
   G00 X30. Y20.
   G00 Z10.
-  G99 G83 Z-34. R2. Q10. F478
+  G99 G83 Z-34. R2. Q10. F477
   G80
   G00 Z50.
   M09
@@ -158,8 +158,8 @@ Obroty i posuw z przykładu trafiają do programu wprost: S2389 i F478. Na freza
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na wiertło ⌀12 mm. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1.
-2. `S2389 M03` włącza obroty z przykładu rachunkowego, `M08` włącza chłodziwo.
+2. `S2387 M03` włącza obroty z przykładu rachunkowego, `M08` włącza chłodziwo.
 3. `G00 X30. Y20.` i `G00 Z10.` ustawiają wiertło nad środkiem otworu.
-4. `G99 G83 Z-34. R2. Q10. F478` wierci do Z−34 z posuwem 478 mm/min. Wejścia kończą się na Z−8, Z−18, Z−28 i Z−34, po każdym wiertło wraca do płaszczyzny R.
+4. `G99 G83 Z-34. R2. Q10. F477` wierci do Z−34 z posuwem 477 mm/min. Wejścia kończą się na Z−8, Z−18, Z−28 i Z−34, po każdym wiertło wraca do płaszczyzny R.
 5. `G80` kończy cykl, `G00 Z50.` wycofuje wiertło.
 6. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
