@@ -283,6 +283,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
         const r = readMdx(file, artykulSchema);
         if (!r) continue;
         if (r.data.slug !== f.slice(0, -4)) fail(file, [{ message: `slug „${r.data.slug}” ≠ nazwa pliku „${f}”` }]);
+        if (r.data.miniatura && !diagramIds.has(r.data.miniatura)) fail(file, [{ message: `miniatura „${r.data.miniatura}” — nie ma takiego rysunku w diagrams.tsx` }]);
         if (r.data.dzial !== dir) fail(file, [{ message: `dzial „${r.data.dzial}” ≠ katalog „${dir}”` }]);
         checkMarkers(file, r.data);
         const { code: body, meta } = await tryCompileMeta(file, r.body);
@@ -330,6 +331,8 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   dup(arts, (a) => `${a.data.dzial}/${a.data.slug}`, (a) => a.file, "artykuł");
   dup(arts, (a) => `${a.data.dzial}#${a.data.order}`, (a) => a.file, "order artykułu w dziale");
   const artKeys = new Set(arts.map((a) => `${a.data.dzial}/${a.data.slug}`));
+  for (const d of out.technologia.dzialy) for (const r of [...d.wejscia.flatMap((w) => [w.artykul, w.potem]), ...(d.dalej ? [d.dalej.artykul] : [])])
+    if (!artKeys.has(r)) fail(path.join(techDir, "dzialy.yaml"), [{ message: `dział „${d.slug}”: nie ma artykułu „${r}”` }]);
   const anchors = new Set(out.slownik.map((h) => h.data.anchor));
   const checkPowiazane = (a: { file: string; data: { powiazane: Artykul["powiazane"] } }, self: string) => {
     const p = a.data.powiazane;

@@ -40,7 +40,7 @@ export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: strin
     key: `${d.dzial}/${d.slug}`, title: d.title, slug: d.slug, dzial: d.dzial, typ: d.typ, order: d.order, short: d.short, ...(d.seoTitle ? { seoTitle: d.seoTitle } : {}),
     obrobka: d.obrobka, poziom: d.poziom, normy: d.normy, tagi: d.tagi, stan: d.stan, plan: d.plan, dodano: d.dodano,
     sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
-    powiazane: d.powiazane, headings: a.meta.headings, thumb: a.thumb, minutes: a.minutes,
+    powiazane: d.powiazane, headings: a.meta.headings, thumb: d.miniatura ? { kind: "diagram", id: d.miniatura } : a.thumb, minutes: a.minutes,
   };
 }
 

@@ -101,6 +101,8 @@ export type Haslo = z.infer<typeof hasloSchema>;
 
 /** Ikony działów (src/components/technologia/icons.tsx). */
 export const DZIAL_IKONY = ["frez", "plytka", "wzory", "proces", "mocowanie", "materialy", "strategie", "technologia", "tolerancje", "rzuty", "chropowatosc"] as const;
+/** odnośnik do artykułu: <dział>/<slug> */
+export const artykulRef = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/, "artykuł: <dział>/<slug>");
 export const dzialSchema = z.strictObject({
   /** = nazwa katalogu; adres /technologia/<slug>, w obszarze Pomiar i jakość /pomiar/<slug> */
   slug,
@@ -111,6 +113,12 @@ export const dzialSchema = z.strictObject({
   short: text,
   /** zakres tematów (pokazywany, dopóki dział nie ma artykułów) */
   zakres: text,
+  /** wstęp pod tytułem strony działu; "" = `short` */
+  lead: z.string().default(""),
+  /** drogi wejścia na stronie działu: napis → artykuł i sugerowany następny krok */
+  wejscia: z.array(z.strictObject({ napis: text, opis: text, artykul: artykulRef, potem: artykulRef })).default([]),
+  /** odsyłacz pod listą do artykułu z innego działu */
+  dalej: z.strictObject({ napis: text, artykul: artykulRef }).optional(),
   icon: z.enum(DZIAL_IKONY),
   order: z.number().int().positive(),
   /** kafel podwójnej szerokości na /technologia */
@@ -137,8 +145,6 @@ export type Tag = z.infer<typeof tagSchema>;
 export const ARTYKUL_TYPY = ["narzedzie", "temat", "porownanie"] as const;
 export const OBROBKI = ["frezowanie", "toczenie", "wiercenie"] as const;
 const sourcesField = z.array(z.strictObject({ id: text, where: text, loc: z.string().default(""), url: z.string().default("") })).default([]);
-/** odnośnik do artykułu: <dział>/<slug> */
-export const artykulRef = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/, "artykuł: <dział>/<slug>");
 
 /** Powiązania artykułu Technologii i wpisu Labs z kartami, lekcjami, hasłami i artykułami. */
 const powiazaneField = z.strictObject({
@@ -167,6 +173,8 @@ export const artykulSchema = z.strictObject({
   short: text,
   /** tytuł w Google, gdy „tytuł — GCat” przekracza 60 znaków (SEO U2); do 53 znaków */
   seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").optional(),
+  /** rysunek na liście działu (id z rejestru diagramów); brak = pierwszy rysunek z treści */
+  miniatura: text.optional(),
   obrobka: z.array(z.enum(OBROBKI)).min(1),
   poziom: level123,
   normy: z.array(text).default([]),

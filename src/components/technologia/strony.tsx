@@ -36,7 +36,19 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
   return (
     <div className="grid gap-5 tech">
       <PageHead crumbs={[{ href: "/", label: "GCat" }, { href: BAZA[obszar].href, label: BAZA[obszar].title }, { label: d.title }]}
-        icon={<DzialIcon icon={d.icon} />} title={d.title} count={pub.length ? artykulow(pub.length) : "w przygotowaniu"} lead={d.short} />
+        icon={<DzialIcon icon={d.icon} />} title={d.title} count={pub.length ? artykulow(pub.length) : "w przygotowaniu"} lead={d.lead || d.short} />
+      {d.wejscia.length > 0 && (
+        <nav aria-label="Od czego zacząć">
+          <ul className="tech-wej">
+            {d.wejscia.map((w) => { const a = artByKey(w.artykul), p = artByKey(w.potem); return a && p && (
+              <li key={w.artykul}>
+                <Link href={artHref(a)}>{w.napis}</Link>
+                <span>{w.opis} Potem: <Link href={artHref(p)}>{p.title}</Link>.</span>
+              </li>
+            ); })}
+          </ul>
+        </nav>
+      )}
       {pub.length === 0 && (
         <section className="tech-empty">
           <p className="tech-k">Zakres działu</p>
@@ -45,6 +57,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
         </section>
       )}
       <TechDzialList arts={arts} thumbs={thumbs} />
+      {d.dalej && (() => { const a = artByKey(d.dalej.artykul); return a && <p className="tech-dalej">{d.dalej.napis} <Link href={artHref(a)}>{a.title}</Link>.</p>; })()}
       {inne.length > 0 && (
         <nav className="tech-other" aria-label={`Inne działy: ${BAZA[obszar].title}`}>
           {inne.map((x) => <Link key={x.slug} href={dzialHref(x.slug)} className="pill-f"><DzialIcon icon={x.icon} width={15} height={15} />{x.title}</Link>)}

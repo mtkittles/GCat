@@ -59,7 +59,20 @@ export function Suwak({ id, sym, min, max, step, v, set, txt }: { id: string; sy
   );
 }
 
-export function Przyciski({ items, v, set, label }: { items: [string, string][]; v: string; set: (k: string) => void; label: string }) {
+/** Rząd przycisków jednokrotnego wyboru; `radio` — grupa radiowa (jeden przystanek Tab, strzałki zmieniają wybór). */
+export function Przyciski({ items, v, set, label, radio = false }: { items: [string, string][]; v: string; set: (k: string) => void; label: string; radio?: boolean }) {
+  if (radio) return (
+    <div className="mht-chips" role="radiogroup" aria-label={label} onKeyDown={(e) => {
+      const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const i = (items.findIndex(([k]) => k === v) + d + items.length) % items.length;
+      set(items[i][0]);
+      (e.currentTarget.children[i] as HTMLElement).focus();
+    }}>
+      {items.map(([k, n]) => <button key={k} type="button" role="radio" aria-checked={k === v} tabIndex={k === v ? 0 : -1} onClick={() => set(k)}>{n}</button>)}
+    </div>
+  );
   return (
     <div className="mht-chips" role="group" aria-label={label}>
       {items.map(([k, n]) => <button key={k} type="button" aria-pressed={k === v} onClick={() => set(k)}>{n}</button>)}

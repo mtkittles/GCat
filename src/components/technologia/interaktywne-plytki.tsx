@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
 import { dlugoscKrawedzi, GRUBOSCI, KSZTALTY, PRZYLOZENIA, symbolWielkosci, TYPY } from "@/lib/iso1832";
@@ -11,7 +11,7 @@ import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
 
 /*
   Grafiki interaktywne działu Płytki ISO (paczka 2026-12-15): budowa kodu płytki i oprawki, dostęp do konturu,
-  praca łamacza, dobór gatunku i numer grupy zastosowania ISO 513. Dane z lib/iso1832, lib/iso5608, lib/plytka2d.
+  praca łamacza. Gatunki i grupy ISO 513: `interaktywne-gatunki.tsx`. Dane z lib/iso1832, lib/iso5608, lib/plytka2d.
 */
 
 type Pt = [number, number];
@@ -322,7 +322,7 @@ export function ProfileAccess() {
 const LAMACZE: Record<"wyk" | "sr" | "zgr", { n: string; r0: number; lo: number; hi: number; groove: number }> = {
   wyk: { n: "wykańczający: wąski rowek", r0: 18, lo: 1, hi: 4, groove: 0.7 },
   sr: { n: "średni", r0: 28, lo: 3, hi: 7, groove: 1 },
-  zgr: { n: "zgrubny: szeroki rowek, fazka ujemna", r0: 40, lo: 6, hi: 10, groove: 1.4 },
+  zgr: { n: "zgrubny: szeroki rowek, pas o ujemnym pochyleniu", r0: 40, lo: 6, hi: 10, groove: 1.4 },
 };
 export function BreakerFlow() {
   const id = useId();
@@ -361,117 +361,6 @@ export function BreakerFlow() {
           {broke && <g transform={`translate(${r1(-20 * fall)} ${r1(60 * fall * fall)}) rotate(${r1(-30 * fall)} ${r1(S[0])} ${r1(S[1])})`} opacity={1 - 0.5 * fall}><Chip g={ch} /></g>}
           <Noz g={g} />
           <T x={20} y={48} cls="t-sm t-b">{stan === "dobry" ? "wiór pęka" : stan === "dlugi" ? "wiór się nie łamie" : "bardzo krótkie odcinki"}</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= dobór gatunku: obróbka i warunki → położenie na skali ================= */
-const OBR = [["wyk", "wykańczająca"], ["sr", "średnia"], ["zgr", "zgrubna"]] as const;
-const WAR = [["dobre", "dobre"], ["srednie", "średnie"], ["trudne", "trudne"]] as const;
-export function GradeChooser() {
-  const [o, setO] = useState(1);
-  const [w, setW] = useState(0);
-  const num = 5 + o * 15 + w * 10;                    // od P05 do P45
-  const x0 = 30, x1 = 330, X = (n: number) => x0 + ((n - 1) / 49) * (x1 - x0), y = 120;
-  return (
-    <Fig id="tgp" title="Dobór gatunku: obróbka i warunki" h={220}
-      legend={[["acc", "położenie gatunku na skali"]]}
-      caption={<>Kierunki według ISO 513: niższy numer to większa prędkość i odporność na ścieranie, wyższy to większy posuw i ciągliwość; położenie poglądowe.</>}
-      notes={<div className="mht-panel fig-ws">
-        <Przyciski label="Rodzaj obróbki" v={String(o)} set={(x) => setO(Number(x))} items={OBR.map(([, n], i) => [String(i), n])} />
-        <Przyciski label="Warunki skrawania" v={String(w)} set={(x) => setW(Number(x))} items={WAR.map(([, n], i) => [String(i), n])} />
-        <dl className="mht-dl" aria-live="polite">
-          <div><dt>Obszar</dt><dd>ok. P{String(num).padStart(2, "0")}</dd></div>
-          <div><dt>Gatunek</dt><dd>{num < 20 ? "twardszy: odporny na ścieranie i ciepło, do większych prędkości" : num < 35 ? "środek skali: kompromis twardości i ciągliwości" : "ciągliwszy: znosi uderzenia i większy posuw, szybciej się zużywa"}</dd></div>
-        </dl>
-      </div>}>
-      {(c) => (
-        <g>
-          <defs><linearGradient id="tgp-gr" x1="0" x2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity="0.55" /><stop offset="1" stopColor="var(--green)" stopOpacity="0.55" /></linearGradient></defs>
-          <rect x={x0} y={y - 10} width={x1 - x0} height={20} rx={10} fill="url(#tgp-gr)" />
-          {[1, 10, 20, 30, 40, 50].map((n) => <g key={n}>
-            <line x1={X(n)} y1={y + 12} x2={X(n)} y2={y + 18} className="p-con" />
-            <T x={X(n)} y={y + 32} anchor="middle" cls="t-tick">P{String(n).padStart(2, "0")}</T>
-          </g>)}
-          <line x1={170} y1={64} x2={x0} y2={64} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={x0} y={56} cls="t-sm t-acc t-b">twardszy, większa Vc</T>
-          <line x1={190} y1={64} x2={x1} y2={64} className="p-cut" markerEnd={c.a("cut")} />
-          <T x={x1} y={56} anchor="end" cls="t-sm t-b">ciągliwszy, większy posuw</T>
-          <g className="tgp-mark" style={{ transform: `translateX(${r1(X(num) - x0)}px)` }}>
-            <path d={`M ${x0} ${y - 14} l -8 -14 h 16 z`} className="p-fill-acc" />
-            <circle cx={x0} cy={y} r={9} className="mht-on" />
-            <T x={x0} y={y + 58} anchor="middle" cls="t-sm t-mono t-b">P{String(num).padStart(2, "0")}</T>
-          </g>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= grupy ISO 513: kolor i numer grupy zastosowania ================= */
-const GR: { k: string; n: string; max: number; col: string; mat: string }[] = [
-  { k: "P", n: "stal", max: 50, col: "#2563eb", mat: "stal i staliwo, bez austenitycznych stali nierdzewnych" },
-  { k: "M", n: "stal nierdzewna", max: 40, col: "#eab308", mat: "stal nierdzewna austenityczna i austenityczno-ferrytyczna" },
-  { k: "K", n: "żeliwo", max: 40, col: "#dc2626", mat: "żeliwo szare, sferoidalne i ciągliwe" },
-  { k: "N", n: "nieżelazne", max: 30, col: "#16a34a", mat: "aluminium i inne metale nieżelazne, materiały niemetalowe" },
-  { k: "S", n: "żaroodporne", max: 30, col: "#92400e", mat: "stopy żaroodporne na bazie żelaza, niklu i kobaltu, tytan" },
-  { k: "H", n: "twarde", max: 30, col: "#6b7280", mat: "stal hartowana, żeliwo hartowane i zabielone" },
-];
-export function GroupNumbers() {
-  const [gi, setGi] = useState(0);
-  const [num, setNum] = useState(25);
-  const [drag, setDrag] = useState(false);
-  const gRef = useRef<SVGGElement>(null);
-  const g = GR[gi];
-  const n = Math.min(num, g.max);
-  const x0 = 40, x1 = 320, X = (v: number) => x0 + ((v - 1) / 49) * (x1 - x0), y = 150;
-  const setFrom = (e: RPointerEvent<SVGRectElement>) => {
-    const svg = gRef.current?.ownerSVGElement; if (!svg) return;
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    const m = svg.getScreenCTM(); if (!m) return;
-    const q = pt.matrixTransform(m.inverse());
-    const v = Math.round((1 + ((q.x - x0) / (x1 - x0)) * 49) / 5) * 5;
-    setNum(Math.max(1, Math.min(g.max, v || 1)));
-  };
-  const lab = `${g.k}${String(n).padStart(2, "0")}`;
-  return (
-    <Fig id="tgn" title="Grupa ISO 513: przeciągnij numer" h={232}
-      legend={[["acc", "numer grupy zastosowania"]]}
-      caption={<>Grupy, kolory i zakresy numerów według ISO 513 (tab. 5): P do 50, M i K do 40, N, S i H do 30.</>}
-      notes={<div className="mht-panel fig-ws">
-        <Przyciski label="Grupa" v={String(gi)} set={(x) => setGi(Number(x))} items={GR.map((q, i) => [String(i), `${q.k} — ${q.n}`])} />
-        <div className="ia-akcje">
-          <button type="button" className="ia-play" onClick={() => setNum(Math.max(1, n === 5 ? 1 : n - 5))}>− 5</button>
-          <button type="button" className="ia-play" onClick={() => setNum(Math.min(g.max, n === 1 ? 5 : n + 5))}>+ 5</button>
-        </div>
-        <dl className="mht-dl" aria-live="polite">
-          <div><dt>Grupa {g.k}</dt><dd>{g.mat}</dd></div>
-          <div><dt>{lab}</dt><dd>{n <= g.max * 0.35 ? "niski numer: większa prędkość, większa odporność na ścieranie" : n >= g.max * 0.7 ? "wysoki numer: większy posuw, większa ciągliwość" : "środek skali grupy"}</dd></div>
-        </dl>
-      </div>}>
-      {(c) => (
-        <g ref={gRef}>
-          <rect x={20} y={46} width={64} height={40} rx={6} fill={g.col} />
-          <T x={52} y={73} anchor="middle" cls="t-b tgn-lit">{g.k}</T>
-          <T x={96} y={62} cls="t-sm t-b">grupa {g.k}: {g.n}</T>
-          <T x={96} y={78} cls="t-sm t-mut">kolor grupy według ISO 513</T>
-          <rect x={x0} y={y - 9} width={X(g.max) - x0} height={18} rx={9} fill={g.col} opacity={0.35} />
-          <rect x={X(g.max)} y={y - 9} width={x1 - X(g.max)} height={18} rx={9} className="matryca" opacity={0.5} />
-          {[1, 10, 20, 30, 40, 50].map((v) => <g key={v} opacity={v > g.max ? 0.35 : 1}>
-            <line x1={X(v)} y1={y + 11} x2={X(v)} y2={y + 17} className="p-con" />
-            <T x={X(v)} y={y + 31} anchor="middle" cls="t-tick">{String(v).padStart(2, "0")}</T>
-          </g>)}
-          <line x1={X(Math.min(25, g.max / 2))} y1={112} x2={x0} y2={112} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={x0} y={104} cls="t-sm t-acc">prędkość, odporność na ścieranie</T>
-          <line x1={X(Math.max(26, g.max / 2 + 1))} y1={112} x2={X(g.max)} y2={112} className="p-cut" markerEnd={c.a("cut")} />
-          <T x={x1} y={104} anchor="end" cls="t-sm">posuw, ciągliwość</T>
-          <circle cx={r1(X(n))} cy={y} r={drag ? 12 : 11} fill={g.col} stroke="var(--ink)" strokeWidth={1.5} />
-          <T x={r1(X(n))} y={y + 52} anchor="middle" cls="t-mono t-b">{lab}</T>
-          <rect x={x0 - 10} y={y - 20} width={x1 - x0 + 20} height={40} fill="transparent" style={{ cursor: "ew-resize", touchAction: "pan-y" }}
-            onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
-            onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
         </g>
       )}
     </Fig>

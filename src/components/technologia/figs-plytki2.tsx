@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
 import { katyNaroza } from "@/lib/plytka2d";
-import { BreakerFlow, GradeChooser, GroupNumbers, HolderBuilder, InsertBuilder, InsertDims, PocketCheck, ProfileAccess } from "./interaktywne-plytki";
+import { BreakerMap, CoatingLayers, GradeChooser, GroupNumbers } from "./interaktywne-gatunki";
+import { BreakerFlow, HolderBuilder, InsertBuilder, InsertDims, PocketCheck, ProfileAccess } from "./interaktywne-plytki";
 
 /* Płytki ISO — rysunki statyczne paczki 2026-12-15 i rejestr grafik interaktywnych działu. */
 
@@ -45,6 +46,8 @@ export function AngleSum() {
 }
 
 export const plytki2Figs: Record<string, () => ReactNode> = {
+  "tech-lamacz-obszar": () => <BreakerMap />,
+  "tech-powloka-warstwy": () => <CoatingLayers />,
   "tech-plytka-wymiary": () => <InsertDims />,
   "tech-gniazdo-plytka": () => <PocketCheck />,
   "tech-plytka-kod-budowa": () => <InsertBuilder />,
