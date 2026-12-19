@@ -2446,6 +2446,36 @@ export const sources: Record<string, Source> = {
     url: "https://hrcak.srce.hr/file/63729", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (19.12.2026): 100Cr6, 62 HRC, vc 25–250 m/min, f 0,09 mm, ap 0,25 mm; wióry segmentowe, cienkie i długie, stosunek grubości < 1; przy mniejszej prędkości segmentacja słabnie.",
   },
+  "silva-304-wior": {
+    id: "silva-304-wior", short: "Sousa e Silva i in. — zużycie ostrza a wiór ze stali 304 (2025)", author: "F. C. Sousa e Silva, C. G. do Nascimento, L. L. T. Vaughan, F. J. R. Cangue, J. A. G. de Sousa",
+    title: "Monitoring coated carbide tool wear via chip analysis in high-temperature machining", edition: "Matéria (Rio de Janeiro), vol. 30, 2025",
+    url: "https://new.scielo.br/j/rmat/a/5htCdW8FxBBQvkvg54RKgjg/?lang=en", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026): toczenie SAE 304 na sucho, płytki z TiN, vc 130–170 m/min; grubość wióra rośnie ze zużyciem (ANOVA p = 0,004), wiór ciemnieje; długości nie podano.",
+  },
+  "palanisamy-ti64-wior": {
+    id: "palanisamy-ti64-wior", short: "Palanisamy i in. — ciśnienie chłodziwa a wiór z Ti6Al4V (2009)", author: "Suresh Palanisamy, Stuart D. McDonald, Matthew S. Dargusch",
+    title: "Effects of coolant pressure on chip formation while turning Ti6Al4V alloy", edition: "International Journal of Machine Tools and Manufacture 49(9), 739–743, 2009",
+    url: "https://doi.org/10.1016/j.ijmachtools.2009.02.010", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026, strona skrócona): przy 6 bar wióry rurkowe średnio 30 mm z nową płytką i 210 mm pod koniec trwałości.",
+  },
+  "demirpolat-lozyskowa-mql": {
+    id: "demirpolat-lozyskowa-mql", short: "Demirpolat i in. — toczenie stali łożyskowej na sucho i z MQL (2023)", author: "Havva Demirpolat, Rüstem Binali, Abhishek D. Patange, Sujit S. Pardeshi, Sakthivel Gnanasekaran",
+    title: "Comparison of Tool Wear, Surface Roughness, Cutting Forces, Tool Tip Temperature, and Chip Shape During Sustainable Turning of Bearing Steel", edition: "Materials 16(12), 4408, 2023",
+    url: "https://doi.org/10.3390/ma16124408", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026), rozdz. 3.5: AISI 52100, kształt wióra zależy od parametrów, temperatury i smarowania. Praca NIE wiąże kształtu ani długości wióra ze zużyciem ostrza, więc w tym celu jej nie cytować.",
+  },
+  "pagani-barwa-wiora": {
+    id: "pagani-barwa-wiora", short: "Pagani i in. — zużycie ostrza z barwy wióra (2020)", author: "Luca Pagani, Paolo Parenti, Salvatore Cataldo, Paul J. Scott, Massimiliano Annoni",
+    title: "Indirect cutting tool wear classification using deep learning and chip colour analysis", edition: "International Journal of Advanced Manufacturing Technology 111, 1099–1114, 2020",
+    url: "https://doi.org/10.1007/s00170-020-06055-6", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026, PDF): toczenie zgrubne 25CrMo4, CVD, vc 180, f 0,3, ap 1,5, próby końcowe na sucho; ponad 95% trafności z kanału H; barwa mocno zależy od materiału i parametrów, zakres: stabilna produkcja.",
+  },
+  "chen-barwa-wiora": {
+    id: "chen-barwa-wiora", short: "Chen, Luo — barwa wióra a prognoza zużycia (2020)", author: "Shao-Hsien Chen, Zhi-Rong Luo",
+    title: "Study of using cutting chip color to the tool wear prediction", edition: "International Journal of Advanced Manufacturing Technology 109, 823–839, 2020",
+    url: "https://doi.org/10.1007/s00170-020-05354-2", accessed: "12/2026",
+    internal: "Wskazał Łukasz; treść potwierdzona WebFetch (19.12.2026): frezowanie czołowe stali nierdzewnej 2316 na formy; barwa przesuwa się od jasnożółtej ku żółtobrązowej ze zużyciem; jeden materiał i układ kamery.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */
