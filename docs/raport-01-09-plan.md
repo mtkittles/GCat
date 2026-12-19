@@ -9,8 +9,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 
 | Paczka | Zakres | Karty | Próby | Stan |
 |---|---|---|---|---|
-| **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | PR `feat/raport-a-ryzyko` |
-| **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | do zrobienia |
+| **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | scalone, PR #281 |
+| **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | PR `feat/raport-b1-odczyty` |
 | **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | do zrobienia |
 | **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | do zrobienia |
 | **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
@@ -50,6 +50,26 @@ Kontrola całości: `tsc`, `lint`, `vitest`, `build`, audyty (nauka, programy, t
 
 ### Do sprawdzenia przez Łukasza
 
-- dosuw gwintu: krawędź prowadząca od strony uchwytu, start przesuwany ku uchwytowi,
+- ~~dosuw gwintu: krawędź prowadząca od strony uchwytu, start przesuwany ku uchwytowi~~ potwierdzone przez Łukasza 19.12.2026,
 - tabela Kurt 3400V: moment na rękojeści a moment na śrubie stołu,
 - granica 48 HRC (Sandvik Coromant) i 45 HRC (ISCAR) w opisie twardości.
+
+## Paczka B1: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T02 średnica | pokaz w artykule: X w promieniu bez opisu, zbędne Y 0 | `X ⌀36.00 · R 18.00` we wszystkich odczytach tokarki, współrzędne toru bez zmian | `tests/odczyt-odtwarzacza.test.ts` |
+| T03 obroty | przy G96 zostawało S1200 z wiercenia | osobno `G96 vc 180 m/min` i `n ≈ 2204 obr/min`, limit G50, M05 i brak danych nazwane | ten sam test, próba w przeglądarce z karty 04.16 |
+| T03 stan | skok do linii konturu G70 albo podprogramu trafiał w inny blok, koniec suwaka dawał 99,99 | krok, cofnięcie, suwak i skok liczą się z jednej funkcji | ten sam test na 17 programach tokarskich |
+| T03 narzędzie | T404 | T0404 | ten sam test |
+| Czas przy G96 | kapsuła i podsumowanie liczyły z 1000 obr/min albo ze starego S | jeden rachunek z bieżącej średnicy i limitu: 12,31 s (06.04), 41,44 s (06.08) | ten sam test |
+
+Znalezione poza raportem: podprogram wywołany drugim narzędziem zachowywał narzędzie i tryb z pierwszego wywołania. Dotyczyło to też zdejmowania materiału. Teraz każdy odcinek ma własny stan sterowania (`stateOf`).
+
+Reguły obrotów według instrukcji FANUC: S z G96 wraca po G97, w bloku G00 liczy się punkt końcowy, G50 S ogranicza obroty przy G96. `G97` bez S pokazuje „brak S”, bo obroty zależą wtedy od sterowania. Czas bez G50 przyjmuje 4000 obr/min.
+
+Zostaje: tabele i teksty kart 04.15–04.18 (E8), obliczenia 06.01–06.08 (C1, C2), próba na prawdziwym telefonie.
+
+## Materiały audytu w repo
+
+Gałąź `docs/audyt-01-09`, katalog `docs/audyt-01-09/`: raport, cztery prototypy HTML i 20 programów. Przed E1 przejrzeć `prototypy/GCat-Powstawanie-wiora.html`, przed E4 `GCat-08-01-Zamocowania.html`, przed E6 `GCat-Geometria-ostrza.html` i `GCat-Dobor-frezu.html`, przed F `demonstracje/`.
