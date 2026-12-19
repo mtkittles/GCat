@@ -44,25 +44,30 @@ export function poleCiepla(p: Przypadek, start?: Float64Array): Pole {
   for (const k of kolT) { Q[k] += (0.1 * moc) / kolT.length; Q[k - 1] += (0.1 * moc) / kolT.length; }
   const lam = (z: number) => (z === 3 ? OSTRZE.lam : z === 0 ? 0 : p.lam), w = p.ro * p.cp;
   for (let k = 0; k < T.length; k++) if (!Z[k]) T[k] = 0;
-  const licz = (iter: number) => { for (let n = 0; n < iter; n++) {
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const k = I(i, j), z = Z[k]; if (!z) continue;
-      let a = 0, b = Q[k];
-      const sas = (ii: number, jj: number, wplyw: number) => {
-        const poza = ii < 0 || jj < 0 || ii >= nx || jj >= ny;
-        if (poza) { if (z === 3) a += OSTRZE.lam * 0.25; a += wplyw; return; }       // dalsza część ostrza odbiera ciepło; materiał wpływa zimny
-        const q = I(ii, jj), zq = Z[q];
-        if (!zq) { if (p.ciecz) a += ALFA_CIECZ * d; a += wplyw; return; }
-        // na styku wiór–przedmiot przed ostrzem ciepło przechodzi, przedmiot pod przyłożeniem nie dotyka ostrza
-        const l1 = lam(z), l2 = lam(zq), styk = z === zq || z + zq === 3 ? 1 : z + zq === 5 ? 1 : 0, g = styk ? (2 * l1 * l2) / (l1 + l2) : 0;
-        a += g + wplyw; b += (g + wplyw) * T[q];
-      };
-      const u = z === 1 ? w * V * d : 0, v = z === 2 ? w * V * r * d : 0;
-      // wiór przy płaszczyźnie ścinania dostaje materiał z lewej (z warstwy), dalej tylko z dołu
-      const zLewej = z === 2 && i > 0 && Z[k - 1] === 1 ? 1 : 0;
-      sas(i - 1, j, z === 1 ? u : zLewej ? v : 0); sas(i + 1, j, 0); sas(i, j - 1, z === 2 && !zLewej ? v : 0); sas(i, j + 1, 0);
-      if (a > 0) T[k] += 1.25 * (b / a - T[k]);
-    }
+  // współczynniki sąsiadów liczone raz: W, E, S, N i suma w mianowniku
+  const N = nx * ny, cW = new Float64Array(N), cE = new Float64Array(N), cS = new Float64Array(N), cN = new Float64Array(N), odw = new Float64Array(N), akt: number[] = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = I(i, j), z = Z[k]; if (!z) continue;
+    let a = 0;
+    const sas = (ii: number, jj: number, wplyw: number): number => {
+      a += wplyw;
+      if (ii < 0 || jj < 0 || ii >= nx || jj >= ny) { if (z === 3) a += OSTRZE.lam * 0.25; return 0; }       // dalsza część ostrza odbiera ciepło; materiał wpływa zimny
+      const zq = Z[I(ii, jj)];
+      if (!zq) { if (p.ciecz) a += ALFA_CIECZ * d; return 0; }
+      // na styku wiór–przedmiot przed ostrzem ciepło przechodzi, przedmiot pod przyłożeniem nie dotyka ostrza
+      const l1 = lam(z), l2 = lam(zq), g = z === zq || z + zq === 3 || z + zq === 5 ? (2 * l1 * l2) / (l1 + l2) : 0;
+      a += g; return g + wplyw;
+    };
+    const u = z === 1 ? w * V * d : 0, v = z === 2 ? w * V * r * d : 0;
+    // wiór przy płaszczyźnie ścinania dostaje materiał z lewej (z warstwy), dalej tylko z dołu
+    const zLewej = z === 2 && i > 0 && Z[k - 1] === 1;
+    cW[k] = sas(i - 1, j, z === 1 ? u : zLewej ? v : 0); cE[k] = sas(i + 1, j, 0); cS[k] = sas(i, j - 1, z === 2 && !zLewej ? v : 0); cN[k] = sas(i, j + 1, 0);
+    if (a > 0) { odw[k] = 1.25 / a; akt.push(k); }
+  }
+  const A = Int32Array.from(akt), o = (q: number) => (q >= 0 && q < N ? T[q] : 0);
+  const licz = (iter: number) => { for (let n = 0; n < iter; n++) for (let m = 0; m < A.length; m++) {
+    const k = A[m], b = Q[k] + cW[k] * o(k - 1) + cE[k] * o(k + 1) + cS[k] * o(k - nx) + cN[k] * o(k + nx);
+    T[k] = -0.25 * T[k] + b * odw[k];
   } };
   /** Dokąd odpływa ciepło w tym modelu: z wiórem, z przedmiotem i przez ostrze (ułamki mocy). */
   const udzialy = () => {
