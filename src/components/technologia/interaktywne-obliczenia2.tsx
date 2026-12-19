@@ -354,7 +354,7 @@ export function PeckDrilling() {
         <div className="ws-wynik" aria-live="polite">
           <span>wejścia <b>{dna.length}</b></span><span>ruch z posuwem F <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
         </div>
-        <p className="t83-dna">Dna wejść: {dna.map((z, i) => <span key={i}>{i > 0 && ", "}{i === wejscie - 1 ? <b>Z{z2(z)}</b> : `Z${z2(z)}`}</span>)}. Krok Q liczy się od R{R_PL}{dna.length > 1 && dna[dna.length - 2] - dna[dna.length - 1] < Q ? `, ostatnie wejście ma ${dna[dna.length - 2] - dna[dna.length - 1]} mm` : ""}.</p>
+        <p className="t83-dna">Dna wejść: {dna.map((z, i) => <span key={i}>{i > 0 && ", "}{i === wejscie - 1 ? <b>Z{z2(z)}</b> : `Z${z2(z)}`}</span>)}{cyc === "g83" && `. Krok Q liczy się od R${R_PL}`}{dna.length > 1 && dna[dna.length - 2] - dna[dna.length - 1] < Q ? `, ostatnie wejście ma ${dna[dna.length - 2] - dna[dna.length - 1]} mm` : ""}.</p>
       </div>}>
       {(c) => (
         <g ref={ref}>

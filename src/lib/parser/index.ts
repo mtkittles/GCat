@@ -790,10 +790,12 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         const ref = { ...target }, um = dia ? REF_UMOWNY.lathe : REF_UMOWNY.mill;
         const osie = (["x", "y", "z"] as const).filter((ax) => get(ax.toUpperCase()) !== undefined || (dia && get(ax === "x" ? "U" : ax === "z" ? "W" : "Y") !== undefined));
         for (const ax of osie) ref[ax] = Math.max(target[ax], um[ax]);
-        if (["x", "y", "z"].every((ax) => from[ax as keyof Vec3] === target[ax as keyof Vec3])) segments.pop();
+        const i = desc.findIndex((t) => t.startsWith("Szybki dojazd"));
+        if ((["x", "y", "z"] as const).every((ax) => from[ax] === target[ax])) { segments.pop(); if (i >= 0) desc.splice(i, 1); }
+        else if (i >= 0) desc[i] = desc[i].replace("Szybki dojazd do", "przez punkt pośredni");
         segments.push({ kind: "rapid", from: target, to: ref, line: index, ref: true });
         s.mid = target; s.pos = ref; s.prog = toProg(ref, s);
-        desc.push(`osie ${osie.map((ax) => ax.toUpperCase()).join(", ")} do punktu referencyjnego — położenie umowne, prawdziwe zależy od maszyny`);
+        desc.push(`${osie.length > 1 ? "osie" : "oś"} ${osie.map((ax) => ax.toUpperCase()).join(", ")}, położenie umowne — prawdziwe zależy od maszyny`);
       }
       // 4. oś: kąt A na początku i końcu odcinka (ruch jednoczesny X/Y/Z + A w jednym bloku).
       const aPrev = state.rotary?.a, aNew = s.rotary?.a;

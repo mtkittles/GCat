@@ -69,7 +69,7 @@ describe("G28: umowny punkt referencyjny", () => {
     expect(r).toMatchObject({ ref: true, from: { x: 30, y: 20, z: 10 }, to: { x: 30, y: 20, z: REF_UMOWNY.mill.z } });
     expect(dalej.from).toEqual(r.to);
     expect(opisRef(r)).toBe("punkt ref. umowny"); expect(opisRef(dalej)).toBeNull();
-    expect(p.lines[5].description).toMatch(/położenie umowne/);
+    expect(p.lines[5].description).toBe("Wymiarowanie przyrostowe (G91) · Powrót do punktu referencyjnego (G28) · oś Z, położenie umowne — prawdziwe zależy od maszyny");
   });
   it("G90 G28 Z0 schodzi najpierw do punktu pośredniego", () => {
     expect(konce(`${GLOWA}G90 G28 Z0.`).slice(-2)).toEqual([[30, 20, 0], [30, 20, REF_UMOWNY.mill.z]]);

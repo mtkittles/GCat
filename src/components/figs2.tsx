@@ -248,7 +248,7 @@ export function FineBore() {
           <line x1={os - q} y1={yP - 8} x2={os} y2={yP - 8} className="p-rap" markerEnd={c.a("rap")} />
           <Step x={os + 14} y={66} n={1} /><Step x={os + 14} y={136} n={2} /><Step x={os + 8} y={yD - 34} n={3} />
           <Step x={os + 14} y={yD + 10} n={4} /><Step x={os - q - 14} y={136} n={5} /><Step x={os + 14} y={yP - 10} n={6} />
-          <T x={40} y={yD + 44} cls="t-sm">orientacja odbywa się w cyklu, bez osobnego bloku M19</T>
+          <T x={40} y={yD + 44} cls="t-sm">narzędzie po odsunięciu, orientacja w cyklu (bez bloku M19)</T>
         </g>
       )}
     </Fig>
