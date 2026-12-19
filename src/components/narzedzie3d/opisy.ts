@@ -235,7 +235,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Łamacz wióra",
-      "opis": "ukształtowanie powierzchni natarcia, które zwija i łamie wiór."
+      "opis": "ukształtowanie powierzchni natarcia, które ułatwia zwijanie i łamanie wióra w określonym zakresie posuwu i głębokości."
     }
   ],
   "noz-tokarski-wewnetrzny": [

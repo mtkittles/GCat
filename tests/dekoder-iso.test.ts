@@ -1,4 +1,4 @@
-import { dekodujOprawke, toOprawka } from "../src/lib/iso5608";
+import { dekodujOprawke, ODMIANY, porownajPlytke, toOprawka } from "../src/lib/iso5608";
 import { getSchema, type JSONContent } from "@tiptap/core";
 import { Node as PMNode } from "@tiptap/pm/model";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -8,7 +8,7 @@ import { gcatExtensions } from "@/lib/edytor/schema";
 import { compileContent, renderContent } from "@/lib/mdx/compile";
 import { componentNames, diagramIds, mdxComponents } from "@/lib/mdx/components";
 import { liveSources } from "@/lib/mdx/live";
-import { dekoduj, POZYCJE } from "@/lib/iso1832";
+import { dekoduj, dlugoscKrawedzi, okragZSymbolu, POZYCJE, symbolWielkosci, WIELKOSCI } from "@/lib/iso1832";
 
 /* V3.2a — <DekoderISO>: odczyt oznaczenia ISO 1832, blok edytora, sprawdzanie w treści. */
 
@@ -98,5 +98,40 @@ describe("ISO 5608 — oprawki", () => {
     expect(toOprawka("CNMG 120408")).toBe(false);
     expect(toOprawka("CNMG 120408-MP")).toBe(false);
     expect(dekodujOprawke("PCLNR 25M12").blad).toBeTruthy();
+  });
+});
+
+/* Raport 05.01/05.06, test T08: kod, podświetlenie i tabela z jednego źródła; nieznana kombinacja ma wyjaśnienie. */
+describe("symbol wielkości — tabela kształt × okrąg wpisany", () => {
+  it("przykłady z katalogów: C12, D11, V16, T22, W08", () => {
+    expect([["C", 12.7], ["D", 9.525], ["V", 9.525], ["T", 12.7], ["W", 12.7], ["D", 12.7], ["S", 15.875]].map(([k, d]) => symbolWielkosci(k as string, d as number)))
+      .toEqual(["12", "11", "16", "22", "08", "15", "15"]);
+  });
+  it("długość krawędzi z rachunku leży najwyżej 1 mm od symbolu, a obcięcie samo nie wystarcza dla T", () => {
+    for (const [k, w] of Object.entries(WIELKOSCI)) for (const [d, sym] of Object.entries(w)) {
+      const l = dlugoscKrawedzi(k, Number(d));
+      expect(l - Number(sym), `${k} ${d}`).toBeGreaterThan(-0.01);
+      expect(l - Number(sym), `${k} ${d}`).toBeLessThan(1);
+      expect(okragZSymbolu(k, sym)).toBe(Number(d));
+    }
+    expect(Math.floor(dlugoscKrawedzi("T", 12.7))).toBe(21);
+  });
+  it("brak wpisu: null i wyjaśnienie w dekoderze", () => {
+    expect(symbolWielkosci("V", 19.05)).toBeNull();
+    expect(odczyt("CNMG 990408").wielkosc[1]).toMatch(/sprawdź w katalogu/);
+    expect(odczyt("CNMG 120408").wielkosc[1]).toMatch(/12,7 mm.*12,9 mm/);
+  });
+  it("oprawka: wielkość opisana symbolem, porównanie z płytką nazywa niezgodne pole", () => {
+    expect(dekodujOprawke("SVJBR 2020K16").znaki[8].odczyt).toMatch(/symbol wielkości 16.*9,525 mm.*16,6 mm/);
+    const zle = (p: string) => porownajPlytke("PCLNR 2525M12", p).filter((x) => !x.ok).map((x) => x.pole);
+    expect(zle("CNMG 120408")).toEqual([]);
+    expect(zle("CCMT 120408")).toEqual(["kąt przyłożenia"]);
+    expect(zle("DNMG 150608")).toEqual(["kształt", "wielkość"]);
+    expect(zle("CNMG 160608")).toEqual(["wielkość"]);
+  });
+  it("odmiany z tabeli 3 normy: V z trzonkiem prostym, S 45° odsadzona", () => {
+    expect(ODMIANY.V.slice(0, 2)).toEqual([72.5, "prosty"]);
+    expect(ODMIANY.S.slice(0, 2)).toEqual([45, "odsadzony"]);
+    expect(Object.keys(ODMIANY)).toHaveLength(21);
   });
 });

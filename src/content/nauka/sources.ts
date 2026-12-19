@@ -1505,7 +1505,7 @@ export const sources: Record<string, Source> = {
     edition: "2017 (wydanie 6), potwierdzona 2022",
     url: "https://www.iso.org/standard/69202.html", accessed: "11/2026",
     note: "Pozycje 1–7 obowiązkowe (rozdz. 5.1–5.7), stan krawędzi i kierunek posuwu opcjonalne (rozdz. 6.2–6.3); wartości tolerancji, wielkości i grubości w tabelach i załącznikach A–B normy.",
-    internal: "Tekstu normy nie czytano. Zakres i spis treści: strona ISO i spis treści DIN ISO 1832 udostępniony przez DIN (din.de, plik toc-2649995). Litery i wartości z katalogów producentów (kennametal-plytki-oznaczenie, iscar-poradnik-narzedzia, kyocera-plytki-oznaczenie).",
+    internal: "Tekstu normy nie czytano. Zakres i spis treści: strona ISO i spis treści DIN ISO 1832 udostępniony przez DIN (din.de, plik toc-2649995). Podgląd ISO 1832:2017 (iteh, 69202): lista pozycji 1–13, rozdz. 4–5, tolerancje G i M dla okręgu 12,7 mm. Litery i wartości z katalogów producentów (kennametal-plytki-oznaczenie, iscar-poradnik-narzedzia, kyocera-plytki-oznaczenie).",
   },
   // Labs (2026-12-07) — wiertło pod gwint: wymiary nominalne i granice średnicy wewnętrznej gwintu 6H
   iso724: {
@@ -1534,10 +1534,48 @@ export const sources: Record<string, Source> = {
   // V3.2f — oznaczenie oprawek ISO 5608 (wpisy obok ISO 1832, żeby nie zderzać się z końcem rejestru)
   iso5608: {
     id: "iso5608", short: "ISO 5608", author: "ISO",
-    title: "ISO 5608:1995 — Turning and copying tool holders and cartridges for indexable inserts — Designation",
-    url: "https://www.iso.org/standard/21905.html", accessed: "11/2026",
-    note: "Pozycje 1–9 obowiązkowe, 10 (tolerancje specjalne) opcjonalna; producent może dodać do trzech znaków po kresce. Wytaczaki — ISO 6261.",
-    internal: "Czytano próbkę normy (iteh, rozdz. 1–4.8). Tabela 3 (odmiany) w próbce częściowo nieczytelna dla liter M i Q–Y; tabela 6 (długości) poza próbką.",
+    title: "ISO 5608:2012 — Turning and copying tool holders and cartridges for indexable inserts — Designation",
+    edition: "2012 (wydanie 4), potwierdzona 2023",
+    url: "https://www.iso.org/standard/60180.html", accessed: "12/2026",
+    note: "Pozycje 1–9 obowiązkowe, 10 (tolerancje specjalne) opcjonalna; producent może dodać do trzech znaków po kresce. Oprawki z chwytem walcowym opisuje ISO 5609-1.",
+    internal: "Czytano podgląd wydania 2012 (cdn.standards.iteh.ai/samples/60180): rozdz. 1–4, tab. 1 i 3 w całości (A–Y bez Q, X, Z). Opis wielkości płytki (poz. 9) i tabela długości poza podglądem — z katalogów producentów.",
+  },
+  "iso5609-1": {
+    id: "iso5609-1", short: "ISO 5609-1", author: "ISO",
+    title: "ISO 5609-1:2012 — Tool holders for internal turning with cylindrical shank for indexable inserts — Part 1: Designation, styles, dimensions and calculation for corrections",
+    edition: "2012", url: "https://www.iso.org/standard/60124.html", accessed: "12/2026",
+    note: "Oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym; zastąpiła ISO 6261:2011.",
+    internal: "Czytano opis normy na stronie ISO i BSI, bez tekstu.",
+  },
+  "walter-klucz-plytki": {
+    id: "walter-klucz-plytki", short: "Walter — klucz oznaczeń płytek", author: "Walter",
+    title: "Designation key for Walter Turn cutting inserts (PDF) — symbol wielkości i długość krawędzi dla okręgu wpisanego",
+    url: "https://cdn.walter-tools.com/files/sitecollectiondocuments/technicalinformation/en-gb/turning-designation-key-walter-turn-cutting-inserts-en-gb.pdf", accessed: "12/2026",
+  },
+  "mmc-identyfikacja-plytek": {
+    id: "mmc-identyfikacja-plytek", short: "Mitsubishi Materials — klucz oznaczeń płytek", author: "Mitsubishi Materials",
+    title: "Turning inserts — Identification, tabela symboli wielkości według kształtu i okręgu wpisanego",
+    url: "https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html", accessed: "12/2026",
+  },
+  "mmc-cnmg120408": {
+    id: "mmc-cnmg120408", short: "Mitsubishi Materials — płytka CNMG120408", author: "Mitsubishi Materials",
+    title: "CNMG120408 — karta produktu (L 12,9 mm, IC 12,7 mm, S 4,76 mm, RE 0,8 mm)",
+    url: "https://mmusec.mmc-carbide.com/products/644578", accessed: "12/2026",
+  },
+  "mmc-vbmt160404": {
+    id: "mmc-vbmt160404", short: "Mitsubishi Materials — płytka VBMT160404-LS", author: "Mitsubishi Materials",
+    title: "VBMT160404-LS — karta produktu (L 16,61 mm, IC 9,525 mm, S 4,76 mm, AN 5°, RE 0,4 mm)",
+    url: "https://mmusec.mmc-carbide.com/products/10610503", accessed: "12/2026",
+  },
+  "sandvik-svjbr-2020k16": {
+    id: "sandvik-svjbr-2020k16", short: "Sandvik Coromant — oprawka SVJBR 2020K 16", author: "Sandvik Coromant",
+    title: "SVJBR 2020K 16 (CoroTurn 107) — karta produktu: KAPR 93°, płytka wzorcowa VBMT 16 04 08",
+    url: "https://www.sandvik.coromant.com/en-us/product-details?c=SVJBR+2020K+16", accessed: "12/2026",
+  },
+  "sandvik-cnmg-wymiary": {
+    id: "sandvik-cnmg-wymiary", short: "Sandvik Coromant — płytki CNMG, tabela wymiarów", author: "Sandvik Coromant",
+    title: "Katalog uzupełniający, T-Max P, CNMG 12 04 04/08/12 — efektywna długość krawędzi LE 12,5 / 12,1 / 11,7 mm",
+    url: "https://epublications.sandvik.coromant.com/frontend/catalogs/1151657/1/pdf/print/bk_19.pdf", accessed: "12/2026",
   },
   "mmc-oprawki-oznaczenie": {
     id: "mmc-oprawki-oznaczenie", short: "Mitsubishi Materials — oznaczenie oprawek zewnętrznych", author: "Mitsubishi Materials",

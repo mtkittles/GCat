@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { docToMdx, mdxToDoc } from "@/lib/edytor/mdx";
 import { gcatExtensions } from "@/lib/edytor/schema";
 import { dekoduj } from "@/lib/iso1832";
+import { ODMIANY } from "@/lib/iso5608";
 import { compileContent, renderContent } from "@/lib/mdx/compile";
 import { componentNames, diagramIds, mdxComponents } from "@/lib/mdx/components";
 import { liveSources } from "@/lib/mdx/live";
@@ -26,10 +27,15 @@ describe("nóż tokarski — oznaczenia", () => {
       expect(d.blad, kodPlytki(o, r)).toBeUndefined();
     }
   });
-  it("kąty odmian oprawek są w tabeli artykułu o ISO 5608; κr + εr + κr′ = 180°", () => {
+  it("tabela odmian w artykule o ISO 5608 = dane dekodera; κr + εr + κr′ = 180°", () => {
     const art = readFileSync("content/technologia/plytki-iso/oznaczenie-oprawek-iso-5608.mdx", "utf8");
+    // wiersz „| 93° | J | U |”: kąt, litery do toczenia wzdłużnego, litery do planowania
+    const wiersze = [...art.matchAll(/^\s*\|\s*([\d,]+)°\s*\|([^|]*)\|([^|]*)\|\s*$/gm)];
+    const z = wiersze.flatMap(([, kat, w, p]) => [...(w.match(/[A-Z]/g) ?? []).map((l) => `${l} ${kat} wzdłużne`), ...(p.match(/[A-Z]/g) ?? []).map((l) => `${l} ${kat} planowanie`)]);
+    const dane = Object.entries(ODMIANY).flatMap(([l, [kat, , praca]]) => ["wzdłużne", "planowanie"].filter((x) => praca.includes(x)).map((x) => `${l} ${String(kat).replace(".", ",")} ${x}`));
+    expect(z.sort()).toEqual(dane.sort());
     for (const o of PLYTKI) {
-      expect(art, `${o.odmiana} ${o.kr}°`).toMatch(new RegExp(`\\|\\s*${o.odmiana}\\s*\\|\\s*${o.kr}°`));
+      expect(ODMIANY[o.odmiana][0]).toBe(o.kr);
       expect(o.kr + katNaroza(o.k) + katPomocniczy(o)).toBe(180);
       expect(katPomocniczy(o)).toBeGreaterThan(0);
     }
