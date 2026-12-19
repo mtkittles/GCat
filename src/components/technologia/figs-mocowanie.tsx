@@ -358,7 +358,7 @@ export function Locate321() {
       legend={[["acc", "docisk utrzymuje kontakt z oparciami"], "stock"]}
       marksFrom={["A", "B", "C"]}
       marks={[<><b>3 styki na spodzie.</b> Wyznaczają Z oraz obroty wokół X i Y.</>, <><b>2 styki z boku.</b> Wyznaczają Y i obrót wokół Z.</>, <><b>1 styk z czoła.</b> Wyznacza X.</>]}
-      caption={<>Klocek w widoku z przodu (XZ) i z góry (XY). Linia przerywana: styk w głębi albo pod spodem. Układ punktów to model, proporcje poglądowe.</>}>
+      caption={<>Klocek w widoku z przodu (XZ) i z góry (XY), linia przerywana to styk w głębi albo pod spodem. Układ punktów to model, proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <line x1={180} y1={8} x2={180} y2={228} className="p-cons" />

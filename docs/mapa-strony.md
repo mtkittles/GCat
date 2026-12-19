@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 360 |
+| Źródła w rejestrze | 366 |
 
 ## Drzewko
 
@@ -431,7 +431,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 976 | 2 | 1 | 0 | 9 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 827 | 2 | 1 | 0 | 7 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 745 | 2 | 1 | 0 | 5 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1146 | 3 | 2 | 0 | 11 | zaawansowany | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1348 | 4 | 2 | 0 | 13 | zaawansowany | szkic |
 
 **Płytki ISO**
 
@@ -439,7 +439,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 890 | 3 | 0 | 1 | 6 | podstawy | szkic |
 | [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 677 | 4 | 0 | 2 | 6 | podstawy | szkic |
-| [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 692 | 3 | 0 | 0 | 6 | podstawy | szkic |
+| [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 815 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 719 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 820 | 3 | 0 | 1 | 10 | średni | szkic |
 | [Oznaczenie oprawek tokarskich (ISO 5608)](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) | 716 | 3 | 0 | 1 | 7 | podstawy | szkic |
@@ -461,11 +461,11 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Wiór i jego rodzaje](https://gcat.pl/technologia/proces/wior) | 841 | 5 | 0 | 0 | 8 | podstawy | szkic |
+| [Wiór i jego rodzaje](https://gcat.pl/technologia/proces/wior) | 1056 | 5 | 0 | 0 | 10 | podstawy | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 895 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |
-| [Chłodzenie i obróbka na sucho](https://gcat.pl/technologia/proces/chlodzenie) | 821 | 5 | 0 | 0 | 13 | podstawy | szkic |
+| [Chłodzenie i obróbka na sucho](https://gcat.pl/technologia/proces/chlodzenie) | 845 | 5 | 0 | 0 | 13 | podstawy | szkic |
 
 **Mocowanie**
 
@@ -474,16 +474,16 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 545 | 1 | 0 | 0 | 8 | średni | szkic |
 | [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 464 | 1 | 0 | 0 | 7 | średni | szkic |
 | [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 469 | 1 | 0 | 1 | 9 | średni | szkic |
-| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 585 | 1 | 0 | 1 | 11 | średni | szkic |
-| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 633 | 2 | 0 | 1 | 8 | podstawy | szkic |
-| [Bazowanie i mocowanie przedmiotu](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 761 | 2 | 0 | 1 | 8 | średni | szkic |
+| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 789 | 2 | 0 | 0 | 12 | średni | szkic |
+| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 793 | 2 | 0 | 1 | 8 | podstawy | szkic |
+| [Bazowanie i mocowanie przedmiotu](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 944 | 2 | 0 | 1 | 10 | średni | szkic |
 
 **Materiały**
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Materiały narzędziowe — od HSS do PCD](https://gcat.pl/technologia/materialy/materialy-narzedziowe) | 1072 | 4 | 0 | 0 | 14 | podstawy | szkic |
-| [Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 838 | 4 | 0 | 1 | 35 | podstawy | szkic |
+| [Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 1013 | 4 | 0 | 1 | 36 | podstawy | szkic |
 
 **Strategie obróbki**
 

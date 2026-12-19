@@ -240,7 +240,7 @@ export function BreakerAreas() {
   return (
     <Fig id="tlo" code="f–ap" title="Obszar pracy łamacza wióra" h={214}
       legend={[["acc", "obszar dobrego łamania wióra"]]}
-      caption={<>Schemat bez skali. Zakresy mogą się pokrywać. Parametry odczytaj z karty płytki dla danego materiału.</>}>
+      caption={<>Schemat bez skali, zakresy mogą się pokrywać. Parametry odczytaj z karty płytki dla danego materiału.</>}>
       {(c) => (
         <g>
           <line x1={x0} y1={y0} x2={x0 + w} y2={y0} className="p-con" markerEnd={c.a("dim")} />
