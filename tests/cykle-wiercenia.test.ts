@@ -29,10 +29,10 @@ describe("T04: liczba wejść G83 od R2 do Z−34", () => {
   });
   it("dna i drogi z rachunku w artykule", () => {
     expect(dnaWejsc(model({}))).toEqual([-8, -18, -28, -34]);
-    for (const [Q, cut, rap, s] of [[5, 43, 317, 7.3], [10, 39, 161, 5.86], [20, 37, 83, 5.14], [34, 37, 111, 5.31]]) {
+    for (const [Q, cut, rap, s] of [[5, 43, 317, 7.31], [10, 39, 161, 5.87], [20, 37, 83, 5.15], [34, 37, 111, 5.32]]) {
       const r = model({ Q });
       expect([drogaZ(r, "cut"), drogaZ(r, "rap")], `Q${Q}`).toEqual([cut, rap]);
-      expect((cut / 478 + rap / 10000) * 60).toBeCloseTo(s, 2);
+      expect((cut / 477 + rap / 10000) * 60).toBeCloseTo(s, 2);
     }
     const g81 = model({ kod: 81 });
     expect([drogaZ(g81, "cut"), drogaZ(g81, "rap")]).toEqual([36, 44]);

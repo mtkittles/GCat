@@ -111,7 +111,7 @@ Przykład rachunkowy dla trzech typowych zestawów (κr oprawek według ISO 5608
 
 <Wzor f="C\ \text{w}\ L:\ 180^\circ - 95^\circ - 80^\circ = 5^\circ \\ D\ \text{w}\ J:\ 180^\circ - 93^\circ - 55^\circ = 32^\circ \\ V\ \text{w}\ J:\ 180^\circ - 93^\circ - 35^\circ = 52^\circ" caption="Płytka C, oprawka L; Płytka D, oprawka J; Płytka V, oprawka J" kind="obliczenie" />
 
-Kontur schodzący pod kątem β większym od κr′ wchodzi pod krawędź pomocniczą. Płytka C w oprawce L zejdzie więc tylko po stoku łagodniejszym niż 5°, a płytka V po stoku do 52°. To geometryczna granica bez zapasu. Producent podaje dla oprawki dopuszczalny kąt kopiowania, który uwzględnia luz krawędzi, więc wartość do programu bierze się z katalogu. Animacja pokazuje płytkę schodzącą po stoku; zmień β i zestaw płytki z oprawką:
+Zmierz nachylenie stoku β względem osi wałka. Gdy β jest mniejsze od κr′, zostaje zapas kątowy. Przy równości krawędź pomocnicza przylega do stoku i luzu nie ma. Powyżej wchodzi w materiał. Dla płytki V w oprawce J wartość 52° oznacza więc brak luzu, a nie kąt do programu. Producent podaje dla oprawki dopuszczalny kąt kopiowania, który uwzględnia luz krawędzi, więc wartość do programu bierze się z katalogu. Animacja pokazuje płytkę schodzącą po stoku; zmień β i zestaw płytki z oprawką:
 
 <Diagram id="tech-kopiowanie-konturu" />
 
@@ -121,9 +121,9 @@ Mitsubishi Materials zwraca uwagę, że duży kąt naroża ogranicza głębokie 
 
 <Diagram id="tech-naroze-nierownosci" />
 
-Naroże zostawia na powierzchni ślady w odstępach równych posuwowi. Ich teoretyczną wysokość opisuje wzór:
+Naroże zostawia na powierzchni ślady w odstępach równych posuwowi. Dla zwykłego zaokrąglonego naroża i posuwu małego względem promienia ich wysokość można oszacować ze wzoru poniżej. Wynik opisuje idealny profil geometryczny, więc nie porównuj go wprost z \[\[chropowatość|Ra]] na rysunku. Dla płytki wiper skorzystaj z danych producenta.
 
-<Wzor f="h = \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Wysokość nierówności" />
+<Wzor f="h \approx \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" legend="h — teoretyczna wysokość nierówności [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Wysokość nierówności" />
 
 Przykład rachunkowy (wartości przyjęte do rachunku): posuw f = 0,2 mm/obr i trzy promienie naroża.
 
@@ -131,16 +131,27 @@ Przykład rachunkowy (wartości przyjęte do rachunku): posuw f = 0,2 mm/obr i t
 
 Ten sam wzór przekształcony daje posuw dla zadanej wysokości nierówności. Przykład: h = 3,2 µm przy promieniu 0,8 mm.
 
-<Wzor f="f = \sqrt{\frac{8 \cdot r_\varepsilon \cdot h}{1000}} \\ f = \sqrt{\frac{8 \cdot 0,8 \cdot 3,2}{1000}} \approx 0,14\ \text{mm/obr}" caption="Wzór przekształcony; Posuw dla h = 3,2 µm" kind="obliczenie" />
+<Wzor f="f \approx \sqrt{\frac{8 \cdot r_\varepsilon \cdot h}{1000}} \\ f = \sqrt{\frac{8 \cdot 0,8 \cdot 3,2}{1000}} \approx 0,14\ \text{mm/obr}" caption="Wzór przekształcony; Posuw dla h = 3,2 µm" kind="obliczenie" />
 
 Dwukrotnie większy promień pozwala zwiększyć posuw około 1,4 raza przy tej samej wysokości nierówności, bo posuw rośnie z pierwiastkiem promienia.
 
-Suwakami można sprawdzić, jak wysokość nierówności zmienia się z posuwem i promieniem naroża (wartości przyjęte do rachunku):
+**Granica wzoru.** To przybliżenie dwóch jednakowych łuków, które przecinają się między śladami. Dokładny rachunek z twierdzenia Pitagorasa daje niewiele więcej, dopóki posuw jest mały:
 
-<WzorSuwaki f="h = \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" wynik="h" jednostka="µm" oblicz="f^2 / (8 * r) * 1000" zmienne="f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2; r: r_\varepsilon [mm] 0,2 | 0,4 | 0,8 | 1,2 | 1,6 | 2,4 = 0,8" cyfry="2" caption="Wysokość nierówności: przelicz sam" />
+<Wzor f="h = 1000 \cdot \left(r_\varepsilon - \sqrt{r_\varepsilon^2 - \frac{f^2}{4}}\right)" legend="h — wysokość między dwoma łukami [\mu\text{m}]; f — posuw na obrót [mm/obr]; r_\varepsilon — promień naroża [mm]" caption="Model dwóch łuków" />
+
+<Table caption="Posuw 0,2 mm/obr: przybliżenie i model dwóch łuków" uklad="liczby">
+  | Promień naroża | Przybliżenie | Dwa łuki |
+  | -------------- | ------------ | -------- |
+  | 0,4 mm         | 12,50 µm     | 12,70 µm |
+  | 0,8 mm         | 6,25 µm      | 6,27 µm  |
+  | 1,2 mm         | 4,17 µm      | 4,17 µm  |
+</Table>
+
+Gdy posuw dochodzi do dwóch promieni naroża, łuki tylko się stykają. Przy większym nie mają wspólnego punktu i wzór nic nie mówi o powierzchni. Suwaki pokazują wtedy komunikat zamiast liczby (wartości przyjęte do rachunku):
+
+<WzorSuwaki f="h \approx \frac{f^2}{8 \cdot r_\varepsilon} \cdot 1000" wynik="h" jednostka="µm" oblicz="f^2 / (8 * r) * 1000" zmienne="f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2; r: r_\varepsilon [mm] 0,2 | 0,4 | 0,8 | 1,2 | 1,6 | 2,4 = 0,8" cyfry="2" warunek="f < 2 * r : Osiągnięto granicę modelu łuków. Zmniejsz posuw lub zwiększ promień.; f <= r ~ Blisko granicy modelu: przybliżenie zaniża wynik o ponad 7%." caption="Wysokość nierówności: przelicz sam" />
 
 ## Na co uważać \{#na-co-uważać}
 
-* **h to wartość teoretyczna:** wynik ze wzoru nie jest chropowatością \[\[chropowatość|Ra]] z rysunku. Zmierzoną powierzchnię pogarszają drgania, zużycie ostrza i narost.
 * **Zmiana promienia na tej samej oprawce:** trzeba wtedy poprawić korekcję wymiaru. Przy G41/G42 zmienia się też promień R w tabeli korekcji (lekcje T4.1 i T4.2).
 * **Gładka powierzchnia przy dużym posuwie:** pomaga płytka wiper, czyli płytka z narożem o specjalnym kształcie, które wygładza ślady posuwu. Druga droga to większy promień i mniejszy posuw. Wzór z tego artykułu nie dotyczy płytek wiper.

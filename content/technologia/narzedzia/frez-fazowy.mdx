@@ -99,7 +99,7 @@ Dane programu z sekcji „W G-kodzie” (wartości przyjęte do rachunku, nie za
   | ostrza z                | 2            | —           |
   | Vc                      | 100 m/min    | —           |
   | fz                      | 0,025 mm     | —           |
-  | obroty n                | 7962 obr/min | S7962       |
+  | obroty n                | 7958 obr/min | S7958       |
   | \[\[posuw minutowy]] vf | 398 mm/min   | F398        |
 </Table>
 
@@ -124,7 +124,7 @@ Frez fazowy wybiera się adresem T i zmianą narzędzia M06, korekcję długośc
   G54
   T1 M06 (FREZ FAZOWY FI10 90ST)
   G00 G43 H1 Z50.
-  S7962 M03
+  S7958 M03
   G00 X-1.5 Y-10.
   G00 Z5.
   G01 Z-2.5 F300
@@ -142,7 +142,7 @@ Frez fazowy wybiera się adresem T i zmianą narzędzia M06, korekcję długośc
 ### Przebieg programu \{#przebieg-programu}
 
 1. `T1 M06` wymienia narzędzie na frez fazowy T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1 i podjeżdża ruchem szybkim na Z50.
-2. `S7962 M03` włącza obroty z tabeli, w prawo.
+2. `S7958 M03` włącza obroty z tabeli, w prawo.
 3. `G00 X-1.5 Y-10.` i `G00 Z5.` ustawiają frez ruchem szybkim przed płytą, na torze 1,5 mm od lewej krawędzi.
 4. `G01 Z-2.5 F300` opuszcza wierzchołek na głębokość 2,5 mm, nadal poza materiałem.
 5. `G01 Y41.5 F398` fazuje lewą krawędź z posuwem z tabeli.

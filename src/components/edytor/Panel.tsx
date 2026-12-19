@@ -170,10 +170,12 @@ function BlockPanel({ editor }: { editor: Editor }) {
       <Text label="Wynik (symbol)" mono value={String(a.wynik ?? "")} placeholder="h" onChange={(v) => set({ wynik: v || null })} />
       <Text label="Jednostka wyniku" value={String(a.jednostka ?? "")} placeholder="µm" onChange={(v) => set({ jednostka: v || null })} />
       <Text label="Obliczenie" mono value={String(a.oblicz ?? "")} placeholder="f^2 / (8 * r) * 1000" onChange={(v) => set({ oblicz: v })}
-        hint={bladSuwakow({ oblicz: String(a.oblicz ?? ""), zmienne: String(a.zmienne ?? ""), cyfry: a.cyfry ? String(a.cyfry) : undefined }) ?? "Działania + − * / ^, nawiasy, sqrt, sin, cos, tan (stopnie), pi. Nazwy zmiennych jak w polu Suwaki."} />
+        hint={bladSuwakow({ oblicz: String(a.oblicz ?? ""), zmienne: String(a.zmienne ?? ""), cyfry: a.cyfry ? String(a.cyfry) : undefined, warunek: a.warunek ? String(a.warunek) : undefined }) ?? "Działania + − * / ^, nawiasy, sqrt, sin, cos, tan (stopnie), pi. Nazwy zmiennych jak w polu Suwaki."} />
       <Text label="Suwaki" mono rows={4} value={String(a.zmienne ?? "")} placeholder="f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2; r: r_\varepsilon [mm] 0,4 | 0,8 | 1,2 = 0,8" onChange={(v) => set({ zmienne: v })}
         hint="Wpisy rozdzielone średnikiem: nazwa: symbol [jednostka] od–do co krok = start, albo lista w1 | w2 | w3 = start." />
       <Text label="Miejsca po przecinku" mono value={String(a.cyfry ?? "")} placeholder="2" onChange={(v) => set({ cyfry: v || null })} />
+      <Text label="Granice wzoru" mono rows={3} value={String(a.warunek ?? "")} placeholder="f < 2 * r : Zmniejsz posuw albo zwiększ promień." onChange={(v) => set({ warunek: v || null })}
+        hint="Wpisy rozdzielone średnikiem. „warunek : komunikat” chowa wynik poza granicą, „warunek ~ uwaga” zostawia wynik z uwagą." />
     </Group>
   );
   else if (c?.type === "wzor") body = (

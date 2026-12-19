@@ -112,8 +112,8 @@ Dla wiertła ⌀8,5 mm o kącie 140° i 118°:
   | wiertło                 | ⌀8,5 mm, węglik | T2          |
   | Vc                      | 80 m/min        | —           |
   | posuw f                 | 0,15 mm/obr     | —           |
-  | obroty n                | 2997 obr/min    | S2997       |
-  | \[\[posuw minutowy]] vf | 450 mm/min      | F450        |
+  | obroty n                | 2996 obr/min    | S2996       |
+  | \[\[posuw minutowy]] vf | 449 mm/min      | F449        |
 </Table>
 
 Przy wierceniu posuw podaje się na obrót, a posuw minutowy liczy się z obrotów: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
@@ -150,11 +150,11 @@ Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grub
   M05
   T2 M06 (WIERTLO FI8.5 140ST)
   G00 G43 H2 Z50.
-  S2997 M03
+  S2996 M03
   M08
   G00 X30. Y20.
   G00 Z10.
-  G99 G83 Z-23. R2. Q4. F450
+  G99 G83 Z-23. R2. Q4. F449
   G80
   G00 Z50.
   M09
@@ -170,8 +170,8 @@ Program poniżej wierci otwór przelotowy ⌀8,5 mm pod gwint M10 w płytce grub
 3. `G99 G81 Z-1. R2. F200` nawierca wgłębienie na głębokość 1 mm i wraca do płaszczyzny R.
 4. `G80` kończy cykl, `G00 Z50.` wycofuje nawiertak, `M05` zatrzymuje wrzeciono.
 5. `T2 M06` wymienia narzędzie na wiertło. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2.
-6. `S2997 M03` i `M08` włączają obroty z tabeli i chłodziwo.
-7. `G99 G83 Z-23. R2. Q4. F450` wierci otwór i po każdym wejściu wycofuje wiertło do R. Krok liczy się od R2, więc wejścia kończą się na Z−2, −6, −10, −14, −18, −22 i −23. Ostatnie ma tylko 1 mm.
+6. `S2996 M03` i `M08` włączają obroty z tabeli i chłodziwo.
+7. `G99 G83 Z-23. R2. Q4. F449` wierci otwór i po każdym wejściu wycofuje wiertło do R. Krok liczy się od R2, więc wejścia kończą się na Z−2, −6, −10, −14, −18, −22 i −23. Ostatnie ma tylko 1 mm.
 8. `G80` kończy cykl. `G00 Z50.` wycofuje wiertło, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
 
 Kolejne lekcje: F5.1 (G81 i G82), F5.2 (G83 i G73), F5.4 (G98, G99 i G80), T6.2 (wiercenie na tokarce).

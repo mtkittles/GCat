@@ -148,7 +148,7 @@ function WzorSuwakiView({ node, selected }: V) {
   return (
     <NodeViewWrapper className={`ed-atom ed-wzor${selected ? " is-sel" : ""}`} data-drag-handle>
       <Tag>Wzór z suwakami</Tag>
-      <div contentEditable={false}><WzorSuwaki f={a.f ?? ""} wynik={a.wynik || undefined} jednostka={a.jednostka || undefined} oblicz={a.oblicz ?? ""} zmienne={a.zmienne ?? ""} cyfry={a.cyfry || undefined} caption={a.caption || undefined} /></div>
+      <div contentEditable={false}><WzorSuwaki f={a.f ?? ""} wynik={a.wynik || undefined} jednostka={a.jednostka || undefined} oblicz={a.oblicz ?? ""} zmienne={a.zmienne ?? ""} cyfry={a.cyfry || undefined} warunek={a.warunek || undefined} caption={a.caption || undefined} /></div>
     </NodeViewWrapper>
   );
 }

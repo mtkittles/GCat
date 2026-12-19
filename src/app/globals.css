@@ -3531,6 +3531,11 @@ a.rys-btn { text-decoration: none; }
 .ws-wynik .katex .mathnormal { font-size: var(--fs-math-var); }
 .ws-wynik b { font-family: var(--font-mono); font-weight: 600; }
 .ws-eq { color: var(--muted); }
+.wzor-suwaki .ws-wynik:has(.ws-granica) { flex-wrap: wrap; }
+.ws-granica { flex-basis: 100%; text-align: center; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.ws-granica.is-brak { color: var(--red-ink); }
+.ws-reset { display: flex; justify-content: center; padding-top: .5rem; }
+.ws-reset button { font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .8rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
 
 /* lista oznaczeń pod rysunkiem: numer w kółku jak znacznik na rysunku (.fig .step), bez kropek listy */
 .article ul.oznaczenia { list-style: none; padding-left: 0; display: grid; gap: .55rem; }

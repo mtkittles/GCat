@@ -6,9 +6,9 @@ import { Code, Dim, Fig, T } from "./fig";
 export function FeedsDiag() {
   const top = 78, f = 20, marks = [150, 130, 110, 90];
   return (
-    <Fig id="feeds" code="F" title="Posuw na obrót f i posuw minutowy Vf" h={212} legend={[["acc", "posuw na obrót f"], ["cut", "posuw minutowy Vf"], "stock"]}
-      notes={<><Code k="cut">Vf = f · n</Code><Code k="acc">frezowanie: f = fz · z</Code></>}
-      caption={<>Posuw na obrót <b>f</b> to droga narzędzia na jeden obrót wrzeciona, posuw minutowy <b>Vf</b> — droga na minutę.</>}>
+    <Fig id="feeds" code="F" title="Posuw na obrót fn i posuw minutowy vf" h={212} legend={[["acc", "posuw na obrót fn"], ["cut", "posuw minutowy vf"], "stock"]}
+      notes={<><Code k="cut">vf = fn · n</Code><Code k="acc">frezowanie: fn = fz · z</Code></>}
+      caption={<>Posuw na obrót <b>fn</b> to droga narzędzia na jeden obrót wrzeciona, posuw minutowy <b>vf</b> — droga na minutę.</>}>
       {(c) => (
         <g>
           <T x={86} y={22} anchor="middle" cls="t-b">jeden obrót</T>
@@ -17,18 +17,18 @@ export function FeedsDiag() {
           {marks.map((x) => <line key={x} x1={x} y1={top} x2={x} y2={top + 84} className="p-cons" />)}
           <path d={`M ${marks[3]} ${top} l -9 -30 h 26 l -5 30 z`} className="p-fill-acc" />
           <path d={`M ${marks[3]} ${top} l -9 -30 h 26 l -5 30 z`} className="p-acc" />
-          <Dim x1={marks[2]} y1={top - 10} x2={marks[1]} y2={top - 10} label="f" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <Dim x1={marks[2]} y1={top - 10} x2={marks[1]} y2={top - 10} label="fn" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <path d="M 156 96 A 10 26 0 0 1 156 144" className="rot" markerEnd={c.a("dim")} />
           <T x={172} y={104} cls="t-mono">n</T>
-          <T x={86} y={186} anchor="middle" cls="t-mut">ślady co f na powierzchni</T>
+          <T x={86} y={186} anchor="middle" cls="t-mut">odstęp śladów fn</T>
 
           <line x1={184} y1={34} x2={184} y2={196} className="p-cons" />
           <T x={272} y={22} anchor="middle" cls="t-b">jedna minuta</T>
           <line x1={202} y1={120} x2={340} y2={120} className="p-cut thick" markerEnd={c.a("cut")} />
           {Array.from({ length: 6 }, (_, i) => <line key={i} x1={202 + i * f} y1={112} x2={202 + i * f} y2={128} className="p-dim" />)}
-          <Dim x1={202} y1={104} x2={202 + f} y2={104} label="f" c={c} lside={-1} cls="t-mono t-acc t-b" />
-          <T x={272} y={150} anchor="middle" cls="t-cut t-b">Vf — droga w ciągu minuty</T>
-          <T x={272} y={168} anchor="middle" cls="t-mut">n obrotów po f każdy</T>
+          <Dim x1={202} y1={104} x2={202 + f} y2={104} label="fn" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <T x={272} y={150} anchor="middle" cls="t-cut t-b">vf — droga w ciągu minuty</T>
+          <T x={272} y={168} anchor="middle" cls="t-mut">n obrotów, każdy po fn</T>
         </g>
       )}
     </Fig>

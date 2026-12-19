@@ -174,7 +174,7 @@ export function ProfileAccess() {
   const [beta, setBeta] = useState(30);
   const [ref, t, play, setPlay] = useClock(true);
   const kr = ODMIANY[KOP[k]][0], eps = katyNaroza(k)[0], krP = 180 - kr - eps;
-  const ok = beta < krP;
+  const ok = beta <= krP, styk = beta === krP;
   // kontur: od prawej poziomo, potem w dół pod kątem β, potem poziomo w lewo
   const yA = 96, yB = 176, xA = 250, dxs = (yB - yA) / Math.tan(rad(Math.max(beta, 1))), xB = xA - dxs;
   const L1 = 340 - xA, L2 = Math.hypot(xA - xB, yB - yA), L3 = Math.max(0, xB - 30), Ltot = L1 + L2 + L3;
@@ -196,8 +196,9 @@ export function ProfileAccess() {
         <div className="ws-rows"><Suwak id={`${id}-b`} sym="β" min={0} max={60} step={1} v={beta} set={setBeta} txt={`${beta}°`} /></div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
-          <span>κr′ = <b>{pl(krP)}°</b></span><span>{ok ? <>zapas <b>{pl(krP - beta)}°</b></> : <b className="t-bad">kolizja</b>}</span>
+          <span>κr′ = <b>{pl(krP)}°</b></span><span>{styk ? <b>brak luzu</b> : ok ? <>zapas <b>{pl(krP - beta)}°</b></> : <b className="t-bad">krawędź wcina się o {pl(beta - krP)}°</b>}</span>
         </div>
+        <p className="t83-dna">{styk ? "Krawędź pomocnicza przylega do stoku. To granica geometryczna, w programie potrzebny jest zapas." : ok ? "β mniejsze od κr′: między krawędzią pomocniczą a stokiem zostaje zapas kątowy." : "β większe od κr′: krawędź pomocnicza wchodzi w materiał."}</p>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -207,7 +208,6 @@ export function ProfileAccess() {
           <path d={`M ${r1(xB + 30)} ${yB} A 30 30 0 0 0 ${r1(xB + 30 * Math.cos(rad(beta)))} ${r1(yB - 30 * Math.sin(rad(beta)))}`} className="p-acc thick" fill="none" />
           <Plytka k={k} tip={[r1(tip[0]), r1(tip[1])]} kier={kier} s={3.4} cls={bad ? "p-fill-bad" : "ins"} />
           <line x1={r1(tip[0])} y1={r1(tip[1])} x2={r1(te[0])} y2={r1(te[1])} className={bad ? "p-bad thick" : "p-cons"} />
-          {bad && <T x={r1(tip[0] + 10)} y={r1(tip[1] + 30)} cls="t-sm t-b t-bad">krawędź pomocnicza wcina się w kontur</T>}
         </g>
       )}
     </Fig>

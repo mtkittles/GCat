@@ -104,6 +104,7 @@ export function FaceTurning() {
         </div>
         <div className="ia-akcje">
           <button type="button" className="ia-play" onClick={() => { setT0(t); setAuto(true); setPlay(true); }}>Planuj od ⌀100 do osi</button>
+          <button type="button" className="ia-play" onClick={() => { setAuto(false); setMode("g96"); setD(10); }}>Pokaż limit na ⌀10</button>
           <Odtworz play={play} set={setPlay} />
         </div>
         <div className="ws-wynik" aria-live="polite">
@@ -133,8 +134,9 @@ export function FaceTurning() {
           <rect x={bx} y={134} width={(bw * Math.min(vc, 320)) / 320} height={10} rx={5} className="mht-on" />
           <T x={bx + bw} y={160} anchor="end" cls="t-sm t-mono">{fmtN(vc)} m/min</T>
           <T x={bx} y={190} cls="t-sm t-mono t-b t-acc">⌀{pl(Dnow)} mm</T>
-          {mode === "g96" && Dnow < dLim && <T x={bx} y={208} cls="t-sm t-bad">obroty na limicie</T>}
-          {mode === "g97" && <T x={bx} y={208} cls="t-sm t-mut">Vc maleje ze średnicą</T>}
+          {mode === "g96" && Dnow < dLim && <T x={bx} y={208} cls="t-sm t-bad">limit obrotów G50</T>}
+          {mode === "g97" && Dnow > 0 && <T x={bx} y={208} cls="t-sm t-mut">Vc maleje ze średnicą</T>}
+          {Dnow === 0 && <T x={bx} y={226} cls="t-sm t-mut">w osi Vc = 0</T>}
         </g>
       )}
     </Fig>
@@ -145,15 +147,19 @@ export function FaceTurning() {
 export function MillTeethFeed() {
   const id = useId();
   const [z, setZ] = useState(2);
-  const [fz, setFz] = useState(0.1);
+  const [fzZad, setFz] = useState(0.1);
   const [n, setN] = useState(2000);
+  // co zostaje stałe: posuw na ostrze (katalog) albo F z programu przy G94
+  const [stale, setStale] = useState<"fz" | "vf">("fz");
+  const [vfZad, setVf] = useState(400);
+  const fz = stale === "fz" ? fzZad : vfZad / (z * n);
   const [ref, t, play, setPlay] = useClock(true);
   const [revs, setRevs] = useState(0);
   const lastT = useRef(0);
   // obroty całkowane w czasie: n/4000 obr/s (poglądowo), więc zmiana suwaka nie przeskakuje
   useEffect(() => { const dt = t - lastT.current; lastT.current = t; if (dt > 0) setRevs((x) => x + (dt * n) / 4000); }, [t, n]);
   const R = 42, cy = 140, SC = 110;            // SC: px na mm posuwu (powiększenie)
-  const adv = fz * z * SC;                     // przesuw na obrót w px
+  const adv = Math.min(fz, 0.25) * z * SC;     // przesuw na obrót w px
   const x0 = 70, span = 150;
   const travel = (revs * adv) % span, cx = x0 + travel;
   const rot = revs * 360;
@@ -167,17 +173,23 @@ export function MillTeethFeed() {
   return (
     <Fig id="tfp" title="Frez w rowku: ślady kolejnych ostrzy" h={250}
       legend={[["acc", "ostrze"], ["cut", "ślad ostrza"], "stock"]}
-      caption={<>Każde ostrze zbiera warstwę fz; przy tym samym fz więcej ostrzy albo większe obroty dają większy posuw minutowy vf = fz · z · n. Odstępy śladów powiększone.</>}
+      caption={<>Odstęp kolejnych śladów to fz. Skala odstępów jest powiększona i taka sama w obu próbach, więc można je porównać.</>}
       notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Co zostaje stałe" v={stale} set={(k) => { if (k === "vf") setVf(Math.round(fzZad * z * n)); else setFz(Math.min(0.2, Math.max(0.02, Math.round(fz * 100) / 100))); setStale(k as "fz" | "vf"); }}
+          items={[["fz", "Zachowaj fz"], ["vf", "Zachowaj vf (G94 F)"]]} />
         <Przyciski label="Liczba ostrzy z" v={String(z)} set={(k) => setZ(Number(k))} items={[["1", "z = 1"], ["2", "z = 2"], ["3", "z = 3"], ["4", "z = 4"], ["6", "z = 6"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-f`} sym="fz" min={0.02} max={0.2} step={0.01} v={fz} set={setFz} txt={`${pl(fz, 2)} mm`} />
+          {stale === "fz"
+            ? <Suwak id={`${id}-f`} sym="fz" min={0.02} max={0.2} step={0.01} v={fzZad} set={setFz} txt={`${pl(fzZad, 2)} mm`} />
+            : <Suwak id={`${id}-v`} sym="vf" min={100} max={2400} step={20} v={Math.min(2400, vfZad)} set={setVf} txt={`${fmtN(vfZad)} mm/min`} />}
           <Suwak id={`${id}-n`} sym="n" min={1000} max={6000} step={100} v={n} set={setN} txt={`${fmtN(n)} obr/min`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
-          <span>fn = fz · z = <b>{pl(fz * z, 2)}</b> mm/obr</span><span>vf ≈ <b>{fmtN(vf)}</b> mm/min</span>
+          <span>fn = <b>{pl(fz * z, 2)}</b> mm/obr</span>
+          {stale === "fz" ? <span>vf = <b>{fmtN(vf)}</b> mm/min</span> : <span>fz = <b>{pl(fz, 3)}</b> mm</span>}
         </div>
+        <p className="t83-dna">{stale === "fz" ? "Stałe fz: zmiana z albo n zmienia vf, odstęp śladów zostaje." : "Stałe vf, jak F w programie: zmiana z albo n zmienia fz, czyli odstęp śladów."}</p>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -216,14 +228,16 @@ export function MillTeethFeed() {
 export function SideMillingChip() {
   const id = useId();
   const [a, setA] = useState(0.1);
-  const [fz, setFz] = useState(0.1);
+  // dana z katalogu: posuw na ostrze dla tych warunków albo docelowa grubość hex
+  const [dana, setDana] = useState<"fz" | "hex">("fz");
+  const [wej, setWej] = useState(0.1);
   const [ref, t, play, setPlay] = useClock(true);
   const cx = 150, cy = 150, R = 66, K = 250;   // K: px na mm grubości (powiększenie)
-  const f = fz * K;
   const xs = cx + R - 2 * R * Math.min(a, 1);
   const phi = Math.acos(Math.max(-1, 1 - 2 * a));            // kąt przyporu [rad]
   const ratio = a >= 0.5 ? 1 : Math.sin(phi);
-  const hex = fz * ratio;
+  const fz = dana === "fz" ? wej : wej / ratio, hex = fz * ratio;
+  const f = Math.min(fz, 0.3) * K;                           // na rysunku najwyżej 0,3 mm
   // promień do poprzedniego toru (środek o f niżej) wzdłuż promienia pod kątem θ (θ od +x w górę)
   const sPrev = (th: number) => {
     const ux = Math.cos(th), uy = -Math.sin(th);
@@ -262,14 +276,16 @@ export function SideMillingChip() {
       legend={[["acc", "wiór zbierany przez ostrze"], ["allow", "wiór do zebrania"], ["cons", "tor poprzedniego ostrza"], "stock"]}
       caption={<>Wiór leży między torem bieżącego i poprzedniego ostrza; przy ae poniżej połowy średnicy jego grubość hex = fz · sin φ jest mniejsza niż fz. Grubość wióra powiększona.</>}
       notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Co znasz z katalogu" v={dana} set={(k) => { setDana(k as "fz" | "hex"); setWej(0.1); }} items={[["fz", "Mam gotowe fz"], ["hex", "Mam docelowe hex"]]} />
         <div className="ws-rows">
           <Suwak id={`${id}-a`} sym="ae/Dc" min={0.02} max={1} step={0.01} v={a} set={setA} txt={pl(a, 2)} />
-          <Suwak id={`${id}-f`} sym="fz" min={0.05} max={0.3} step={0.01} v={fz} set={setFz} txt={`${pl(fz, 2)} mm`} />
+          <Suwak id={`${id}-f`} sym={dana} min={0.05} max={dana === "fz" ? 0.3 : 0.2} step={0.01} v={wej} set={setWej} txt={`${pl(wej, 2)} mm`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
-          <span>φ ≈ <b>{pl((phi * 180) / Math.PI)}°</b></span><span>hex ≈ <b>{pl(hex, 3)}</b> mm</span><span>fz dla hex 0,1: <b>{pl(0.1 / ratio, 2)}</b> mm</span>
+          <span>φ ≈ <b>{pl((phi * 180) / Math.PI)}°</b></span>{dana === "fz" ? <span>hex ≈ <b>{pl(hex, 3)}</b> mm</span> : <span>fz ≈ <b>{pl(fz, 3)}</b> mm</span>}
         </div>
+        <p className="t83-dna">{dana === "fz" ? "Gotowe fz dla tych warunków wpisujesz bez korekty. Rysunek pokazuje tylko, jaką warstwę daje." : "fz liczone z docelowego hex dla κr = 90°. Drugi raz go nie koryguj."}</p>
       </div>}>
       {(c) => (
         <g ref={ref}>

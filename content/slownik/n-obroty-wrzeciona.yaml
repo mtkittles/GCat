@@ -19,9 +19,7 @@ formulas:
       - >-
         D — średnica narzędzia (frezowanie, wiercenie) albo obrabiana średnica
         detalu (toczenie), mm
-    example: >-
-      Vc 400 m/min, średnica 100 mm: n = 400 · 1000 / (3,14 · 100) = 1274
-      obr/min.
+    example: 'Vc 400 m/min, średnica 100 mm: n = 400 · 1000 / (π · 100) ≈ 1273 obr/min.'
 see:
   - m03-m05
   - g96-g97

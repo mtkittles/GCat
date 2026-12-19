@@ -109,7 +109,7 @@ const ATOMS: Record<string, { type: string; attrs: string[] }> = {
   Wzor: { type: "wzor", attrs: ["f", "legend", "caption", "kind"] },
   DekoderISO: { type: "dekoderIso", attrs: ["kod"] },
   Narzedzie3D: { type: "narzedzie3d", attrs: ["id", "caption"] },
-  WzorSuwaki: { type: "wzorSuwaki", attrs: ["f", "wynik", "jednostka", "oblicz", "zmienne", "cyfry", "caption"] },
+  WzorSuwaki: { type: "wzorSuwaki", attrs: ["f", "wynik", "jednostka", "oblicz", "zmienne", "cyfry", "warunek", "caption"] },
 };
 
 const slice = (n: Nodes, src: string) => src.slice(n.position!.start.offset!, n.position!.end.offset!);
@@ -296,7 +296,7 @@ function toMdast(n: JSONContent): RootContent | null {
     case "wzor": return jsxBlock("Wzor", [["f", a.f], ["legend", a.legend], ["caption", a.caption], ["kind", a.kind]]);
     case "dekoderIso": return jsxBlock("DekoderISO", [["kod", a.kod]]);
     case "narzedzie3d": return jsxBlock("Narzedzie3D", [["id", a.id], ["caption", a.caption]]);
-    case "wzorSuwaki": return jsxBlock("WzorSuwaki", [["f", a.f], ["wynik", a.wynik], ["jednostka", a.jednostka], ["oblicz", a.oblicz], ["zmienne", a.zmienne], ["cyfry", a.cyfry], ["caption", a.caption]]);
+    case "wzorSuwaki": return jsxBlock("WzorSuwaki", [["f", a.f], ["wynik", a.wynik], ["jednostka", a.jednostka], ["oblicz", a.oblicz], ["zmienne", a.zmienne], ["cyfry", a.cyfry], ["warunek", a.warunek], ["caption", a.caption]]);
     default: return null;
   }
 }

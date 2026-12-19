@@ -11,8 +11,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 |---|---|---|---|---|
 | **A** Ryzyko | powroty G32, wióry, mocowanie, chłodziwo | 04.18, 05.03, 07.L01, 07.01, 08.02–04, 09.02 | T01, T11, T15, T19 (część) | scalone, PR #281 |
 | **B1** Odtwarzacz: odczyty | X jako Ø i R, S i T, G96/G97, ten sam stan po odtworzeniu, cofnięciu i skoku | 04.15–18, 06.01, 06.04, 06.08 | T02, T03 | scalona, #282; G97 bez S: #283, #284 |
-| **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | PR `feat/raport-b2-cykle` |
-| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | do zrobienia |
+| **B2** Odtwarzacz: cykle | liczba wejść G83, diagram a parser, nawrót G84, G76 frezarski, ruch po G28 | 04.08, 04.11, 04.14, 06.07 | T04 | scalona, #285 |
+| **C1** Obliczenia: wspólne dane | jedno źródło liczb, granice modeli, reset, przecinek | 06.01–03, 05.02, 04.04 | T05, T06 | PR #286 |
 | **C2** Obliczenia: napęd i czas | czas bloku i cyklu, wydajność, moc, moment, przejścia tokarskie | 06.04–08, 04.05 | T06, T07 | do zrobienia |
 | **D** ISO | kod, wielkość, grupy, gatunki, oprawki | 05, 05.01, 05.04–06 | T08 | do zrobienia |
 | **E1** Proces 1 | podział wióra na L01 i L02, siły, ciepło, narost | 07.L01–L05 | T11 | po B–D |
@@ -86,6 +86,23 @@ Decyzje Łukasza (19.12.2026): punkt umowny z dopiskiem, zakres „cykle i ich o
 Zostaje: S2387 F477 i reszta 06.07 (C), S2996, przekrój otworu przelotowego z Z−27,5, model Ø8,5, warunek naddatku przy wytaczaniu (E7).
 
 Uzupełnienie po uwadze Łukasza (19.12.2026): G76 ma własny tor. Orientacja na dnie, odsunięcie o Q, wyjazd obok osi, powrót na oś na poziomie G98 albo G99 i start wrzeciona (EMCO WinNC Fanuc 21MB, s. D23; FANUC B-64304EN-2/01, 5.1.3). Kierunek odsunięcia X− to założenie symulatora (`KIERUNEK_Q`, opcja `kierunekQ` parsera), na maszynie ustawia go parametr 5148. Dane cyklu są modalne: Q wspólne dla G73, G83 i G76, zmiana Z, R, Q i P w kolejnym bloku działa, poziom początkowy zostaje przy zmianie cyklu, G00–G03 odwołuje cykl, w G91 Z liczy się od R. Walidator ostrzega, gdy G76 nie ma Q albo przejmuje Q z wiercenia. Uruchomienia głowicy wytaczarskiej w symulatorze nadal nie ma.
+
+## Paczka C1: odbiór
+
+| Próba | Co było | Co jest | Dowód |
+|---|---|---|---|
+| T05 rachunki | π raz 3,14, raz pełne; wyniki w tekście, tabelach i programach rozjeżdżały się o kilka obrotów | pełne π w całej Technologii, kartach kodów i słowniku; każdy wynik w bloku obliczeń jest zaokrągleniem podstawienia | `tests/rachunki.test.ts` przelicza wszystkie bloki, także w lekcjach |
+| T06 granice | suwaki podawały liczbę także poza zakresem wzoru | zamiast liczby „—” i powód, przy granicy uwaga, przycisk powrotu do przykładu | ten sam test: f 0,39, 0,40 i 0,41 przy rε 0,20; ap 0 i ap > rε |
+| 06.01 | program G96 bez porównania z G97 | dwa warianty tego samego czoła i tabela, limit na ⌀21, zgodność obu nastaw na ⌀64 | zrzuty 390 i 1366 px |
+| 06.02 | zmiana z przy stałym fz i przy stałym F wyglądała tak samo | przełącznik „Zachowaj fz / Zachowaj vf”, tabela „co zostaje stałe” | zrzuty |
+| 06.03 | ryzyko podwójnej korekty posuwu | najpierw pytanie, co podaje katalog, potem przełącznik „Mam gotowe fz / Mam docelowe hex” | próby 0,167, 0,236 i 0,212 mm w teście |
+| 05.02, 04.04 | brak zakresu wzoru, „do 52°” jak kąt do programu | zakres przed suwakiem, model dwóch łuków, przy równości „brak luzu”, wspólny wzór De | test |
+
+Decyzje Łukasza (19.12.2026): pełne π w całej Technologii od razu; 06.01–03 w całości, w 05.02 i 04.04 tylko kalkulatory i granice modeli.
+
+W blokach `WzorSuwaki` jest nowe pole `warunek` („Granice wzoru” w panelu edytora): `lewa < prawa : komunikat` chowa wynik, `lewa <= prawa ~ uwaga` zostawia wynik z uwagą.
+
+Zostaje: reszta kart 05.02 (D) i 04.04 (E6), 06.04–08 (C2).
 
 ## Materiały audytu w repo
 

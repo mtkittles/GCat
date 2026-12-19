@@ -169,10 +169,36 @@ export function formatuj(v: number, cyfry = 2): string {
   return `${neg ? "−" : ""}${cal}${u ? `,${u}` : ""}`;
 }
 
-export interface WzorSuwakiDane { oblicz: string; zmienne: string; cyfry?: string }
+/**
+ * Granice wzoru (atrybut `warunek`), wpisy rozdzielone średnikiem:
+ *   lewa < prawa : komunikat      poza warunkiem wyniku nie ma, zostaje komunikat
+ *   lewa < prawa ~ uwaga          poza warunkiem wynik zostaje, a pod nim stoi uwaga
+ * Po obu stronach wyrażenia jak w `oblicz`, znak <, <=, > albo >=. Przykład: f < 2 * r : Zmniejsz posuw.
+ */
+export interface Warunek { a: Wezel; b: Wezel; znak: "<" | "<=" | ">" | ">="; twardy: boolean; tekst: string }
+
+export function parsujWarunki(src: string): Warunek[] {
+  return src.split(";").map((e) => e.trim()).filter(Boolean).map((e) => {
+    const m = /^([^<>]+?)\s*(<=|>=|<|>)\s*([^<>:~]+?)\s*([:~])\s*(.+)$/.exec(e);
+    if (!m) throw new Error(`„${e}” — oczekiwany zapis „lewa < prawa : komunikat” albo „lewa < prawa ~ uwaga”`);
+    return { a: parsuj(m[1]), b: parsuj(m[3]), znak: m[2] as Warunek["znak"], twardy: m[4] === ":", tekst: m[5] };
+  });
+}
+
+/** Pierwszy niespełniony warunek: twarde przed uwagami; null — wzór ma zastosowanie. */
+export function poza(ws: readonly Warunek[], env: Record<string, number>): Warunek | null {
+  const ok = (w: Warunek) => {
+    const a = licz(w.a, env), b = licz(w.b, env), e = 1e-9;
+    return w.znak === "<" ? a < b - e : w.znak === "<=" ? a <= b + e : w.znak === ">" ? a > b + e : a >= b - e;
+  };
+  const zle = ws.filter((w) => !ok(w));
+  return zle.find((w) => w.twardy) ?? zle[0] ?? null;
+}
+
+export interface WzorSuwakiDane { oblicz: string; zmienne: string; cyfry?: string; warunek?: string }
 
 /** Kontrola bloku (remark przy buildzie i panel edytora): komunikat błędu albo null. */
-export function bladSuwakow({ oblicz, zmienne, cyfry }: WzorSuwakiDane): string | null {
+export function bladSuwakow({ oblicz, zmienne, cyfry, warunek }: WzorSuwakiDane): string | null {
   let w: Wezel, s: Suwak[];
   try { w = parsuj(oblicz); } catch (e) { return `oblicz: ${(e as Error).message}`; }
   try { s = parsujZmienne(zmienne); } catch (e) { return `zmienne: ${(e as Error).message}`; }
@@ -183,5 +209,12 @@ export function bladSuwakow({ oblicz, zmienne, cyfry }: WzorSuwakiDane): string 
   const env = Object.fromEntries(s.map((x) => [x.nazwa, x.start]));
   const v = licz(w, env);
   if (!Number.isFinite(v)) return "wynik dla wartości startowych nie jest liczbą (dzielenie przez zero?)";
+  if (warunek) {
+    let ws: Warunek[];
+    try { ws = parsujWarunki(warunek); } catch (e) { return `warunek: ${(e as Error).message}`; }
+    for (const x of ws) for (const n of [...zmienneWyrazenia(x.a), ...zmienneWyrazenia(x.b)]) if (!znane.has(n)) return `warunek używa zmiennej „${n}”, której nie ma w zmienne=…`;
+    const p = poza(ws, env);
+    if (p) return `wartości startowe nie spełniają warunku „${p.tekst}”`;
+  }
   return null;
 }

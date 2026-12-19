@@ -19,8 +19,8 @@ formulas:
       - D — bieżąca średnica, mm
     example: >-
       G96 S180: na ⌀60 to 955 obr/min, na ⌀10 już 5730 obr/min. Z G50 S3000
-      wrzeciono zatrzyma się na 3000 — od średnicy 1000 · 180 / (3,14 · 3000) ≈
-      19 mm w dół Vc spada poniżej 180.
+      wrzeciono zatrzyma się na 3000 — od średnicy 1000 · 180 / (π · 3000) ≈ 19
+      mm w dół Vc spada poniżej 180.
 see:
   - g50
   - g96-g97

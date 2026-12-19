@@ -417,7 +417,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Geometria ostrza](https://gcat.pl/technologia/narzedzia/geometria-ostrza) | 592 | 2 | 0 | 0 | 4 | średni | szkic |
 | [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 278 | 1 | 0 | 0 | 10 | podstawy | szkic |
 | [Frez trzpieniowy walcowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 865 | 2 | 1 | 0 | 3 | podstawy | szkic |
-| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 774 | 3 | 1 | 0 | 4 | średni | szkic |
+| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 860 | 3 | 1 | 1 | 4 | średni | szkic |
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 813 | 4 | 1 | 0 | 10 | średni | szkic |
 | [Frez tarczowy i frez teowy](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 755 | 2 | 0 | 0 | 3 | średni | szkic |
 | [Frez fazowy](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 715 | 2 | 1 | 0 | 3 | podstawy | szkic |
@@ -438,7 +438,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 890 | 3 | 0 | 1 | 6 | podstawy | szkic |
-| [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 677 | 4 | 0 | 2 | 6 | podstawy | szkic |
+| [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 754 | 4 | 0 | 2 | 6 | podstawy | szkic |
 | [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 815 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 719 | 3 | 0 | 0 | 7 | podstawy | szkic |
 | [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 820 | 3 | 0 | 1 | 10 | średni | szkic |
@@ -448,9 +448,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 865 | 4 | 1 | 1 | 10 | podstawy | szkic |
-| [Posuw na ostrze, na obrót i minutowy](https://gcat.pl/technologia/obliczenia/posuw) | 848 | 4 | 1 | 1 | 8 | podstawy | szkic |
-| [Grubość wióra i pocienienie](https://gcat.pl/technologia/obliczenia/grubosc-wiora) | 758 | 5 | 0 | 1 | 10 | średni | szkic |
+| [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 941 | 4 | 2 | 1 | 10 | podstawy | szkic |
+| [Posuw na ostrze, na obrót i minutowy](https://gcat.pl/technologia/obliczenia/posuw) | 875 | 4 | 1 | 1 | 8 | podstawy | szkic |
+| [Grubość wióra i pocienienie](https://gcat.pl/technologia/obliczenia/grubosc-wiora) | 585 | 5 | 0 | 1 | 10 | średni | szkic |
 | [Czas maszynowy](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 742 | 4 | 1 | 1 | 7 | podstawy | szkic |
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 667 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 701 | 3 | 0 | 1 | 8 | średni | szkic |

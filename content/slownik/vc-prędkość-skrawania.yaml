@@ -17,8 +17,8 @@ formulas:
         detalu (toczenie), mm
       - n — obroty wrzeciona, obr/min
     example: >-
-      Wałek ⌀50 mm, 2000 obr/min: Vc = 3,14 · 50 · 2000 / 1000 = 314 m/min. Ten
-      sam wałek na ⌀80 mm: 502 m/min.
+      Wałek ⌀50 mm, 2000 obr/min: Vc = π · 50 · 2000 / 1000 ≈ 314 m/min. Wałek
+      ⌀80 mm przy tych samych obrotach: 503 m/min.
 see:
   - g96-g97
 diagram: vc
