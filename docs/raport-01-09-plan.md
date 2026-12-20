@@ -21,7 +21,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294 i #295 |
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | scalona, #296 i #297 |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | scalona, #298 |
-| **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | w przeglądzie |
+| **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | scalona, #300 |
 | **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | po E2a |
 | **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | po E2b |
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | po E2c |

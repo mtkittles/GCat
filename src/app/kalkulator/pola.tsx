@@ -1,6 +1,6 @@
 "use client";
 /* Wspólne pola i wyniki kalkulatorów (/kalkulator, /kalkulator/ugiecie, /kalkulator/rozszerzalnosc): walidacja wpisu, pole z jednostką, wynik, wzór z podstawieniem. */
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import NumberFlow from "@number-flow/react";
 
 export const pl = (v: number | string) => String(v).replace(".", ",");
@@ -41,6 +41,9 @@ export function Field({ id, label, unit, value, onChange, rule, preset, onValid,
     setPrev(value);
     if (!focused && !err) setText(String(value).replace(".", ","));
   }
+  // pole znika (zmiana trybu, powrót do przykładu) razem z błędnym wpisem, więc zabiera też swoje ostrzeżenie
+  const zwolnij = useEffectEvent(() => onValid(id, true));
+  useEffect(() => () => zwolnij(), []);
   const msgId = `${id}-msg`;
   return (
     <label className={`calc-field${err ? " is-invalid" : ""}`}>

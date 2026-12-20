@@ -24,9 +24,9 @@ function Zbiornik({ czesci, cel }: { czesci: { l: number; n: string; cls: string
 }
 
 export default function Ciecz({ children }: { children?: ReactNode }) {
-  const [t, setT] = useState<Tryb>("nowa"), [p, setP] = useState(START), [bad, setBad] = useState<Record<string, boolean>>({});
+  const [t, setT] = useState<Tryb>("nowa"), [p, setP] = useState(START), [bad, setBad] = useState<Record<string, boolean>>({}), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
   const ust = (k: keyof typeof START) => (v: number) => setP((s) => ({ ...s, [k]: v })), onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok })), stale = Object.entries(bad).some(([i, v]) => v && i.startsWith(`${t}-`));
-  const pole = (k: keyof typeof START, label: string, unit: string, max: number, zero = false) => <Field key={`${t}-${k}`} id={`${t}-${k}`} label={label} unit={unit} value={p[k]} onChange={ust(k)} rule={{ min: 0, max, minIncl: zero }} onValid={onValid} />;
+  const pole = (k: keyof typeof START, label: string, unit: string, max: number, zero = false) => <Field key={`${nr}-${t}-${k}`} id={`${t}-${k}`} label={label} unit={unit} value={p[k]} onChange={ust(k)} rule={{ min: 0, max, minIncl: zero }} onValid={onValid} />;
   const m = mieszanina(p.V, p.c), so = zOdczytu(p.brix, p.wsp), c0 = zOdczytu(p.b0, p.w0), d = dolewka(p.V0, c0, p.V1, p.c1), sama = d.ok && d.c < 0.05;
   return (
     <div className="calc-page kal">
@@ -51,7 +51,7 @@ export default function Ciecz({ children }: { children?: ReactNode }) {
           {t === "odczyt" && !stale && so > 100 && <p className="note note-warn">Stężenie powyżej 100% jest niemożliwe. Sprawdź odczyt i współczynnik.</p>}
           {t === "dolewka" && !stale && (!d.ok ? <p className="note note-warn">{POWOD[d.powod]}</p> : sama ? <p className="note note-warn">Bilans wskazuje samą wodę. FUCHS odradza dolewanie samej wody. Sprawdź kartę produktu i zmierz stężenie po wymieszaniu.</p> : <p className="calc-range">Gdybyś dolał te same {r2(d.V)} l o stężeniu 2,5%, w zbiorniku byłoby {r2(poDolaniu(p.V0, c0, d.V, 2.5))}%.</p>)}
           {!stale && t !== "odczyt" && (t === "nowa" || d.ok) && <p className="calc-range">Najpierw woda, potem koncentrat. Wymieszaj i zmierz stężenie jeszcze raz.</p>}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setBad({}); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setNr((n) => n + 1); }}>Wróć do przykładu</button></div></div>
         </section>
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
           {t === "nowa" && <Wz label="Koncentrat" f={String.raw`V_k &= V \cdot \frac{c}{100}`} sub={String.raw`&= ${tx(p.V)} \cdot \frac{${tx(p.c)}}{100} = \mathbf{${tx(m.koncentrat)}}\ \text{l}`} />}
