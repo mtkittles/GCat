@@ -61,6 +61,18 @@ sources:
     where: >-
       zapalenie skóry, astma zawodowa i alergiczne zapalenie pęcherzyków
       płucnych od mgły cieczy
+  - id: masterfluids-032
+    where: >-
+      olej obcy zawyża odczyt refraktometru; za wysokie stężenie — osady i
+      zapalenie skóry
+  - id: fuchs-przewodnik
+    where: >-
+      na pryzmat tylko emulsja bez wolnego oleju; za wysokie stężenie — piana i
+      podrażnienie skóry
+  - id: fuchs-kontrola
+    where: próbka w czystym naczyniu, nadmiar oleju obcego rozmywa granicę
+  - id: osha-ciecze
+    where: za wysokie stężenie — zapalenie skóry, pienienie i duże osady
 powiazane:
   kody:
     - m08-m09
@@ -78,7 +90,7 @@ W zbiorniku brakuje 40 litrów cieczy. Ile koncentratu potrzeba do uzupełnienia
 
 **Stężenie robocze** mówi, ile koncentratu jest w gotowej cieczy. To co innego niż zawartość oleju w koncentracie, od której zależy [rodzaj cieczy](/technologia/proces/chlodzenie#rodzaje-cieczy).
 
-Zakres stężenia podaje karta produktu. Za niskie sprzyja korozji, bakteriom i zużyciu narzędzi. Za wysokie zostawia lepki osad i częściej drażni skórę.
+Zakres stężenia podaje karta produktu. Za niskie sprzyja korozji, bakteriom i zużyciu narzędzi. Za wysokie może zwiększać ilość osadów, także lepkich, oraz ryzyko pienienia i podrażnienia skóry. To, czy osad jest lepki, zależy też od rodzaju cieczy i zanieczyszczeń.
 
 ### Nowa mieszanina \{#nowa}
 
@@ -91,7 +103,7 @@ Najpierw wlewa się wodę, potem koncentrat. Odwrotna kolejność grozi niestabi
 ## Pomiar refraktometrem \{#refraktometr}
 
 1. **Wyzeruj** przyrząd wodą, najlepiej tą samą, z której robisz emulsję.
-2. **Pobierz próbkę** spod powierzchni, nie z warstwy oleju, po wymieszaniu cieczy.
+2. **Pobierz próbkę** bez wolnego oleju i osadu, najlepiej z bezpiecznego punktu poboru w wymieszanym obiegu. Ze zbiornika nie bierz warstwy z powierzchni ani osadu z dna.
 3. **Odczytaj** granicę między jasnym a ciemnym polem.
 4. **Pomnóż** odczyt przez współczynnik z karty produktu.
 
@@ -99,7 +111,7 @@ Najpierw wlewa się wodę, potem koncentrat. Odwrotna kolejność grozi niestabi
 
 <Wzor f="c = R \cdot k_r" legend="c — stężenie [%]; R — odczyt refraktometru [°Bx]; k_r — współczynnik cieczy z karty produktu [–]" caption="Stężenie z odczytu refraktometru" />
 
-Bez współczynnika łatwo o duży błąd. Wynosi on od 0,9 dla niektórych emulsji do 3,4 dla cieczy syntetycznych (Master Fluid Solutions). Refraktometr nadaje się tylko do cieczy mieszających się z wodą.
+Bez współczynnika łatwo o duży błąd. Wynosi on od 0,9 dla niektórych emulsji do 3,4 dla cieczy syntetycznych (Master Fluid Solutions). Olej obcy może zawyżać odczyt, bo też załamuje światło. Refraktometr nadaje się tylko do cieczy mieszających się z wodą.
 
 ## Dolewka \{#dolewka}
 
@@ -144,8 +156,21 @@ Brytyjski urząd HSE zaleca co tydzień mierzyć stężenie i pH, sprawdzać ole
 
 CFU/ml to liczba kolonii z mililitra cieczy. W Polsce obowiązują procedury zakładu i krajowe przepisy BHP. Tabela pokazuje przykład, jak urząd ocenia ryzyko.
 
+## Na czym opierają się wskazówki \{#podstawy}
+
+<Table caption="Trzy rodzaje wskazówek w tej lekcji">
+  | Wskazówka                                           | Rodzaj                                              |
+  | --------------------------------------------------- | --------------------------------------------------- |
+  | kolejność mieszania, współczynnik, próbka bez oleju | zalecenie producenta: Master Fluid Solutions, FUCHS |
+  | skutki za wysokiego stężenia                        | producenci i urząd OSHA z USA                       |
+  | stężenie dolewki                                    | zasada fizyczna: bilans objętości                   |
+  | pobór próbki z wymieszanego obiegu                  | dobra praktyka                                      |
+  | usuwanie mokrych wiórów z części                    | dobra praktyka, bez bezpośredniego źródła           |
+</Table>
+
 ## Na co uważać \{#na-co-uważać}
 
+* **Nie zostawiaj mokrych wiórów na częściach.** Mogą zatrzymywać wilgoć i sprzyjać miejscowej korozji albo przebarwieniom. Nie dzieje się tak za każdym razem. Wióry usuwaj przy zatrzymanej maszynie i nigdy gołymi rękami.
 * **Mgła i skóra.** Wdychanie mgły cieczy może wywołać astmę zawodową, a kontakt ze skórą jej zapalenie (HSE). Objawy zgłoś służbie BHP lub lekarzowi medycyny pracy.
 * **Rękawice tylko przy zatrzymanej maszynie.** Przy wirujących częściach grożą wciągnięciem.
 * **Zapach zgniłych jaj.** Może oznaczać siarkowodór. Nie pochylaj się nad zbiornikiem, przewietrz i zgłoś to przełożonemu.

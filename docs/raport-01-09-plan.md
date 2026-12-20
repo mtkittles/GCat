@@ -261,3 +261,5 @@ Decyzje Łukasza (19.12.2026): E2 w trzech PR, kalkulator cieczy z trzema moduł
 | 07.L06B: nowa mieszanina 12 l i 188 l (T12), odczyt 4 °Bx × 1,5 = 6% | `lib/ciecz.ts`, `tests/ciecz.test.ts` |
 | Dolewka z bilansu: 160 l przy 5% do 200 l i 6% to 40 l o stężeniu 10%; blokada niemożliwych danych | ten sam test, `/kalkulator/ciecz` |
 | Diagnostyka bez doboru środków chemicznych | `tech-ciecz-objawy` |
+
+Weryfikacja Łukasza (20.12.2026): pięć wskazówek potwierdzonych i doprecyzowanych (przez narzędzie w głębokich kieszeniach, podział przepływu bez założenia 50/50, pobór próbki, mokre wióry, skutki za wysokiego stężenia). Obie lekcje mają tabelę „Na czym opierają się wskazówki”: zalecenie producenta, zasada fizyczna, dobra praktyka.

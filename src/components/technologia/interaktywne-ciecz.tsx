@@ -15,7 +15,7 @@ const pl = (x: number, d = 1) => x.toFixed(d).replace(".", ",").replace("-", "�
 const FR: Record<string, { n: string; cel: string; kiedy: string; uw: string }> = {
   sucho: { n: "na sucho", cel: "Mniejsze skoki temperatury ostrza.", kiedy: "Frezowanie zgrubne stali płytkami z węglika.", uw: "Wióry usuwa się powietrzem albo strategią obróbki. Ponowne skrawanie wiórów uszkadza ostrze." },
   zalew: { n: "zalewanie", cel: "Spłukiwanie wiórów i smarowanie.", kiedy: "Aluminium, wykańczanie stali nierdzewnej.", uw: "Strumień ma być obfity i ciągły. Przerywany nasila skoki temperatury." },
-  wewn: { n: "przez narzędzie", cel: "Ciecz dociera do ostrzy i wypycha wióry z kieszeni.", kiedy: "Głębokie kieszenie i rowki, gdy maszyna i frez mają kanały.", uw: "Potrzebne są właściwe ciśnienie, filtracja i oprawka z kanałem." },
+  wewn: { n: "przez narzędzie", cel: "Ciecz dociera do ostrzy i wypycha wióry z kieszeni.", kiedy: "Głębokie kieszenie i rowki, do których strumień z zewnątrz słabo dociera.", uw: "Nie jest najlepsze w każdej operacji. Wymaga kanałów w maszynie i frezie, filtracji i właściwego ciśnienia." },
   mql: { n: "mgła olejowa, MQL", cel: "Smarowanie małą ilością oleju.", kiedy: "Gdy liczy się tarcie i powierzchnia, a nie odbiór ciepła.", uw: "Prawie nie chłodzi i nie spłukuje wiórów. Mgła wymaga odciągu." },
 };
 /** Temperatura względna ostrza: na sucho i w MQL stygnie w powietrzu, w cieczy szybciej (przyjęte do schematu, nie pomiar). */
@@ -96,7 +96,7 @@ export function RefractometerRead() {
         {!cw && <div className="ws-rows"><Suwak id={`${id}-b`} sym="odczyt" min={0} max={12} step={0.5} v={b} set={setB} txt={`${pl(b)} °Bx`} /></div>}
         <Przyciski radio label="Współczynnik z karty produktu" v={w} set={setW} items={[["1", "współczynnik 1,0"], ["1.5", "współczynnik 1,5"], ["2.1", "współczynnik 2,1"]]} />
         <div className="ws-wynik" aria-live="polite">{cw && !cw.pokaz ? <span>Odczytaj granicę na skali i pomnóż przez współczynnik.</span> : roz ? <span>Granica jest rozmyta. Nie licz stężenia z takiego odczytu.</span> : <span>{pl(v)} °Bx × {w === "1" ? "1,0" : w.replace(".", ",")} = <b>{pl(zOdczytu(v, Number(w)), 2)}%</b></span>}</div>
-        {roz && <p className="t83-dna">Możliwe przyczyny to olej obcy, niestabilna emulsja albo brudny pryzmat. Oczyść i wyzeruj przyrząd, pobierz próbkę spod warstwy oleju, a gdy to nie pomoże, pytaj dostawcę cieczy.</p>}
+        {roz && <p className="t83-dna">Możliwe przyczyny to olej obcy, niestabilna emulsja albo brudny pryzmat. Oczyść i wyzeruj przyrząd, pobierz próbkę bez oleju i osadu, a gdy to nie pomoże, pytaj dostawcę cieczy.</p>}
         <div className="ia-akcje">
           <button type="button" className="ia-play" aria-pressed={roz} onClick={() => { setRoz(!roz); setCw(null); }}>Rozmyta granica</button>
           {cw && !cw.pokaz ? <button type="button" className="ia-play" onClick={() => setCw({ ...cw, pokaz: true })}>Pokaż wynik</button> : <button type="button" className="ia-play" onClick={() => { setRoz(false); setCw({ b: cel[nr % cel.length], pokaz: false }); setNr(nr + 1); }}>{cw ? "Następny odczyt" : "Ćwicz odczyt"}</button>}

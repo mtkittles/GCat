@@ -2775,6 +2775,36 @@ export const sources: Record<string, Source> = {
     url: "https://www.ctemag.com/sites/www.ctemag.com/files/archive_pdf/0310-treatmfws.pdf", accessed: "12/2026",
     internal: "Wyszukiwarka, 19.12.2026: twardość poniżej 75 ppm — ciecz może się pienić; twarda woda — nierozpuszczalne mydła; sole — korozja i osad.",
   },
+  "sandvik-qd": {
+    id: "sandvik-qd", short: "Sandvik Coromant — frezowanie rowków, CoroMill QD", author: "Sandvik Coromant",
+    title: "CoroMill QD: High-security groove milling (C-1040:107)",
+    url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/b951222c-41db-410d-b249-e6aa80b7a70e/c-1040-107.pdf", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: w głębokich i wąskich rowkach główną trudnością jest odprowadzanie wiórów; ciecz doprowadzona przez frez wypłukuje wióry.",
+  },
+  "masterfluids-032": {
+    id: "masterfluids-032", short: "Master Fluid Solutions — kontrola stężenia (biuletyn 032)", author: "Master Fluid Solutions",
+    title: "Technical Bulletin 032: Concentration Control of Coolants", edition: "2019",
+    url: "https://www.masterfluids.com/ap/en-ap/technical-information/technical-bulletin.php?tbid=032", accessed: "12/2026",
+    internal: "Sprawdzone 20.12.2026 (wskazał Łukasz): z czasem refraktometr pokazuje więcej, bo olej obcy też załamuje światło; za wysokie stężenie: zapalenie skóry, osady, większe zużycie cieczy.",
+  },
+  "fuchs-przewodnik": {
+    id: "fuchs-przewodnik", short: "FUCHS — przewodnik po cieczach obróbkowych", author: "FUCHS Lubricants Co.",
+    title: "Coolant Management Guide", edition: "01/2020",
+    url: "https://www.fuchs.com/us/en/products/download-center/download/file/208215-COOLANT-MANAGEMENT-GUIDE/#page=6", accessed: "12/2026",
+    internal: "Sprawdzone 20.12.2026 (wskazał Łukasz): na pryzmat tylko emulsja bez wolnego oleju; za wysokie stężenie: piana, mgła, dym, podrażnienie skóry i dróg oddechowych.",
+  },
+  "fuchs-kontrola": {
+    id: "fuchs-kontrola", short: "FUCHS — kontrola cieczy obróbkowych", author: "FUCHS",
+    title: "Monitoring of cutting fluids",
+    url: "https://www.fuchs.com/za/en/company/news/news-entry/3923-monitoring-of-cutting-fluids/", accessed: "12/2026",
+    internal: "Sprawdzone 20.12.2026 (wskazał Łukasz): próbka w czystym, przezroczystym naczyniu; nadmiar oleju obcego rozmywa granicę i daje niepewny odczyt.",
+  },
+  "osha-ciecze": {
+    id: "osha-ciecze", short: "OSHA — ciecze obróbkowe, poradnik", author: "Occupational Safety and Health Administration (USA)",
+    title: "Metalworking Fluids: Safety and Health Best Practices Manual",
+    url: "https://www.osha.gov/metalworking-fluids/manual", accessed: "12/2026",
+    internal: "Sprawdzone 20.12.2026 (wskazał Łukasz): za wysokie stężenie może powodować zapalenie skóry, pienienie i duże osady; za niskie sprzyja korozji.",
+  },
   "fuchs-piana": {
     id: "fuchs-piana", short: "FUCHS — piana w cieczach obróbkowych", author: "FUCHS",
     title: "Understanding and Managing Foam in Metalworking Fluids (MWF)",
