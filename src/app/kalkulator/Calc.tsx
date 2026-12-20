@@ -67,6 +67,8 @@ const NARZEDZIA: BentoItem[] = [
     short: "Przelicz odczyt ciepłej części na 20 °C i zobacz go na tle granic tolerancji.", foot: "kalkulator" },
   { key: "ciecz", href: "/kalkulator/ciecz", title: "Emulsja i dolewka", icon: <IcoInsert />,
     short: "Koncentrat i woda na nową mieszaninę, stężenie z refraktometru i dolewka z bilansu.", foot: "kalkulator" },
+  { key: "trwalosc", href: "/kalkulator/trwalosc", title: "Trwałość i koszt", icon: <IcoInsert />,
+    short: "Stałe Taylora z dwóch prób, prędkość najniższego kosztu i największej wydajności, koszt części.", foot: "kalkulator" },
   { key: "luk", href: "/kody/g02#kalkulator-zamiany-r-i-j", title: "Łuk: R ↔ I, J", icon: <IcoBook />,
     short: "Zamiana promienia na środek łuku i z powrotem, z podglądem geometrii.", foot: "karta G02" },
   { key: "gwint", href: "/labs/wiertlo-pod-gwint", title: "Wiertło pod gwint", icon: <IcoInsert />,
