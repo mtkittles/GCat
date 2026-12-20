@@ -246,6 +246,8 @@ Zamknięte (Łukasz, 19.12.2026): dostęp cieczy pod wiór (zwykłe zalewanie a 
 
 Model nie obejmuje podatności uchwytu, oprawki i maszyny, drgań ani temperatury przyrządu. Kalkulatory piszą to przy wyniku.
 
+Decyzja (Łukasz, 19.12.2026): przy podanej niepewności kalkulator rozszerzalności stosuje domyślną regułę ISO 14253-1:2017 (prawdopodobieństwo 95%), a nie zasadę całego przedziału wynik ± U.
+
 ## Paczka E2a: odbiór
 
 Decyzje Łukasza (19.12.2026): E2 w trzech PR, kalkulator cieczy z trzema modułami teraz, koszty i karta kontroli po E2, wirtualny mikroskop w E2b na schemacie.
