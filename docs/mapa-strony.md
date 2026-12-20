@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 306 |
+| Strony publiczne w drzewku | 307 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 65 w 8 działach |
@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 457 |
+| Źródła w rejestrze | 459 |
 
 ## Drzewko
 
@@ -33,7 +33,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 ├── Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie  →  /kalkulator
 │   ├── Kalkulator ugięcia  →  /kalkulator/ugiecie
 │   ├── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
-│   └── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
+│   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
+│   └── Kalkulator trwałości ostrza  →  /kalkulator/trwalosc
 ├── Słownik CNC (92 haseł, każde z własną kotwicą)  →  /slownik
 ├── Fiszki (227 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
 ├── Wyszukiwarka  →  /szukaj
@@ -475,7 +476,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Ciepło i temperatura przy skrawaniu](https://gcat.pl/technologia/proces/cieplo-i-temperatura) | 837 | 5 | 0 | 0 | 17 | średni | szkic |
 | [Tarcie i narost na ostrzu](https://gcat.pl/technologia/proces/tarcie-i-narost) | 776 | 5 | 0 | 0 | 16 | średni | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 912 | 4 | 0 | 0 | 6 | średni | szkic |
-| [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
+| [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 571 | 5 | 0 | 1 | 10 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |
 | [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
 | [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 609 | 3 | 0 | 0 | 16 | podstawy | szkic |

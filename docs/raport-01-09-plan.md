@@ -5,7 +5,7 @@ Ten plik mówi, co z raportu jest zrobione, czym to sprawdzono i co zostało. Ka
 
 ## Kolejność
 
-Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i D można robić po A w dowolnej kolejności.
+Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzja Łukasza (20.12.2026): po E3 najpierw E7 i E8, potem E4, E5 i E6. B, C i D można robić po A w dowolnej kolejności.
 
 | Paczka | Zakres | Karty | Próby | Stan |
 |---|---|---|---|---|
@@ -23,14 +23,14 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | scalona, #298 |
 | **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | scalona, #300 |
 | **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | po E2a |
-| **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | po E2b |
-| **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | po E2c |
+| **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | w przeglądzie |
+| **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | dodatek, bez terminu |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
-| **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po A |
-| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po C, D |
-| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po B, C |
-| **E7** Otwory i gwinty | wiertła, nawiertak, gwintownik, frez do gwintów, rozwiertak, wytaczadło | 04.08–04.14 | T04, T10 | po B2 |
-| **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po B1 |
+| **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
+| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
+| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
+| **E7** Otwory i gwinty | wiertła, nawiertak, gwintownik, frez do gwintów, rozwiertak, wytaczadło | 04.08–04.14 | T04, T10 | po E3 |
+| **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po E7 |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -265,3 +265,15 @@ Decyzje Łukasza (19.12.2026): E2 w trzech PR, kalkulator cieczy z trzema moduł
 | Diagnostyka bez doboru środków chemicznych | `tech-ciecz-objawy` |
 
 Weryfikacja Łukasza (20.12.2026): pięć wskazówek potwierdzonych i doprecyzowanych (przez narzędzie w głębokich kieszeniach, podział przepływu bez założenia 50/50, pobór próbki, mokre wióry, skutki za wysokiego stężenia). Obie lekcje mają tabelę „Na czym opierają się wskazówki”: zalecenie producenta, zasada fizyczna, dobra praktyka.
+
+## Paczka E2c: odbiór
+
+| Wymaganie | Dowód |
+|---|---|
+| m = 0,243529, C = 414,829, Tₑ 18,64 min, vₑ 203,47, T𝑤 6,21 min, v𝑤 265,88 | `lib/trwalosc.ts`, `tests/trwalosc.test.ts` (także minimum kosztu i czasu szukane wprost) |
+| Nachylenie −m, C przy T = 1 min, zakres prób i ekstrapolacja | `tech-taylor-log` |
+| Koszt i czas w dwóch panelach z jedną osią prędkości | `tech-trwalosc-ekonomiczna`, ten sam wykres w `/kalkulator/trwalosc` |
+| 1A: od liczby części do teorii; 12 pełnych części w 18 min | `tech-trwalosc-czesci`, kolejność sekcji |
+| 3A: osobny kalkulator; blokada niedodatnich danych, równych trwałości i m poza (0, 1) | `/kalkulator/trwalosc`, ten sam test |
+| 4A: ćwiczenie z rozrzutem krawędzi | `tech-trwalosc-rozrzut` |
+| T na krzywej zużycia w miejscu przecięcia z kryterium | `WearCurve` liczy je z tej samej krzywej |
