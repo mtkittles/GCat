@@ -3,6 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { liczba, obrotyPosuw, pozycja, szukajKodu } from "@/components/pulpit/rachunki";
 import { pasWydawcow, wydawca } from "@/components/pulpit/wydawcy";
 import { sources } from "@/content/nauka/sources";
+import { HOME_DEMO } from "@/content/homeDemo";
+import { KORPUS, WALEK } from "@/content/heroDetale";
+import { heroDetale } from "@/components/pulpit/heroData";
+import { PLYTKA, POLF, SKRAWANIE } from "@/components/pulpit/drogaData";
 import { gcodes } from "@/lib/gcodes";
 import { noweArtykuly, obszarDzialu } from "@/lib/technologia";
 
@@ -44,5 +48,19 @@ describe("strona główna — listy", () => {
   it("odnośniki modeli na żywo prowadzą do artykułów", () => {
     const h = [...readFileSync("src/components/pulpit/ModeleZywe.tsx", "utf8").matchAll(/href: "\/pomiar\/([^"]+)"/g)].map((m) => m[1]);
     expect(h).toHaveLength(2); for (const x of h) expect(existsSync(`content/technologia/${x}.mdx`), x).toBe(true);
+  });
+});
+
+describe("strona główna — uwagi raportu 01", () => {
+  it("programy Fanuc: każdy wymiar ma kropkę (3401#0 DPI)", () => {
+    for (const p of [HOME_DEMO, WALEK, KORPUS]) for (const l of p.split("\n").filter((x) => !x.startsWith("("))) for (const m of l.matchAll(/\b[XYZRIJK](-?[\d.]+)/g)) expect(m[1], l).toContain(".");
+  });
+  it("uzgodniony nagłówek i podpis", () => {
+    const s = readFileSync("src/app/page.tsx", "utf8");
+    expect(s).toContain("Nauka, symulacja i technologia obróbki CNC."); expect(s).toContain("Naucz się programować obrabiarki CNC, dobierać narzędzia i parametry skrawania oraz sprawdzać dokładność wykonania części. Korzystaj z interaktywnych modeli, kalkulatorów i symulatora G-kodu.");
+  });
+  it("gwint: bez „jednej nitki na przejście”", () => { for (const k of szukajKodu(gcodes, "gwint")) expect(k.short).not.toMatch(/nitka gwintu/); });
+  it("półfabrykat w scenie mocowania ten sam co w oknie programu, naddatek równy ae", () => {
+    const s = heroDetale()[0].stock; expect([s.x1 - s.x0, s.y1 - s.y0]).toEqual([POLF.w, POLF.h]); expect((POLF.w - PLYTKA.w) / 2).toBe(POLF.nadd); expect(SKRAWANIE.ae).toBe(POLF.nadd);
   });
 });

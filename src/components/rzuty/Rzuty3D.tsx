@@ -58,7 +58,9 @@ export default function Rzuty3D() {
         ))}
       </div>
       <div className="n3d-view" ref={box}>
-        {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Arkusz pod spodem działa z przyciskami." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
+        {stan === "brak" && <div className="n3d-msg n3d-brak"><svg viewBox="0 0 300 120" role="img" aria-label={metoda === "pierwszy" ? "Kopuła w przekroju: klocek zsuwa się w dół i na zewnątrz" : "Miska w przekroju: klocek wjeżdża w górę i na zewnątrz"}>
+            {metoda === "pierwszy" ? <><path d="M40 108A110 88 0 0 1 260 108" className="p-con thick" fill="none" /><path d="M138 8h24v14h-24z" className="p-acc" fill="none" /><path d="M236 62l20 13-8 12-20-13z" className="p-acc" fill="none" /><path d="M168 20Q206 28 226 54" className="p-cons" fill="none" /></> : <><path d="M40 12A110 88 0 0 0 260 12" className="p-con thick" fill="none" /><path d="M138 84h24v14h-24z" className="p-acc" fill="none" /><path d="M228 46l20-13 8 12-20 13z" className="p-acc" fill="none" /><path d="M168 88Q204 82 224 62" className="p-cons" fill="none" /></>}</svg><span>Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Arkusz pod spodem działa z przyciskami.</span></div>}
+        {stan !== "gotowa" && stan !== "brak" && <p className="n3d-msg">Model 3D ładuje się po przewinięciu do niego.</p>}
       </div>
       <div className="n3d-bar">
         <div className="n3d-grp" role="group" aria-label="Przesuń klocek">

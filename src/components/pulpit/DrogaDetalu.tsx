@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useLive } from "@/components/obszary/live";
 import { useMedia } from "@/lib/ui/prefs";
-import { iso, PLYTKA, POMIAR, SKRAWANIE, TOL_POZ, type IsoSeg } from "./drogaData";
+import { iso, PLYTKA, POLF, POMIAR, SKRAWANIE, TOL_POZ, type IsoSeg } from "./drogaData";
 import type { CodeLine } from "./heroData";
 
 /*
@@ -106,7 +106,8 @@ function Narzedzie({ t, s }: { t: number; s: number }) {
 
 /* ---------- 3. mocowanie: imadło w przekroju ---------- */
 function Mocowanie({ t }: { t: number }) {
-  const m = 4, x0 = 132, w = P.h * m, g = P.g * m, yTop = 112, yJ = yTop + 5 * m, yB = yTop + g;
+  // w imadle jest półfabrykat 90 × 60; gotowy kontur (przerywany) ma z każdej strony 5 mm naddatku i głębokość ap
+  const m = 200 / POLF.h, x0 = 132, w = POLF.h * m, g = POLF.g * m, yTop = 112, yJ = yTop + 5 * m, yB = yTop + g, xz = r1(x0 + POLF.nadd * m);
   const op = r1(46 * (1 - seg(t, 0.28, 0.6))), wl = r1(-64 * (1 - seg(t, 0, 0.26)));
   const f = seg(t, 0.6, 0.72), z = seg(t, 0.75, 0.9);
   return (
@@ -126,15 +127,17 @@ function Mocowanie({ t }: { t: number }) {
         <rect x={x0} y={yTop} width={w} height={g} className="dd-mat dd-detal" />
       </g>
       <g opacity={f}>
-        <text x={93} y={yJ + 50} textAnchor="middle" className="dd-lit">B</text><text x={232} y={yB + 30} textAnchor="middle" className="dd-lit">A</text>
+        <text x={232} y={yB + 30} textAnchor="middle" className="dd-lit">A</text>
+        <path d={`M${xz} ${yTop}v${r1(SKRAWANIE.ap * m)}M${r1(x0 + w - POLF.nadd * m)} ${yTop}v${r1(SKRAWANIE.ap * m)}`} className="dd-pom" /><path d={`M${xz} ${r1(yTop + SKRAWANIE.ap * m)}H${r1(x0 + w - POLF.nadd * m)}`} className="dd-pom" />
+        <text x={232} y={yTop + g - 9} textAnchor="middle" className="dd-mut">opór przy krótszym boku</text>
         <path d={`M${x0} ${yB}h${w}`} className="dd-baza" /><path d={`M${x0} ${yJ}V${yB}`} className="dd-baza" />
         <text x={232} y={yB + 48} textAnchor="middle" className="dd-mut">podkładki równoległe</text>
-        <text x={93} y={yJ + 68} textAnchor="middle" className="dd-mut">stała</text>
+        <text x={93} y={yJ + 46} textAnchor="middle" className="dd-mut">szczęka</text><text x={93} y={yJ + 62} textAnchor="middle" className="dd-mut">stała</text>
       </g>
       <g opacity={z}>
-        <circle cx={x0} cy={yTop} r={5} className="dd-fa" /><path d={`M${x0} ${yTop}h54M${x0} ${yTop}v-54`} className="dd-a" />
-        <text x={x0 + 60} y={yTop - 8} className="dd-mono dd-acc">Y</text><text x={x0 + 8} y={yTop - 48} className="dd-mono dd-acc">Z</text>
-        <text x={x0 - 10} y={yTop - 14} textAnchor="end" className="dd-mono dd-acc">G54</text>
+        <circle cx={xz} cy={yTop} r={5} className="dd-fa" /><path d={`M${xz} ${yTop}h54M${xz} ${yTop}v-54`} className="dd-a" />
+        <text x={xz + 60} y={yTop - 8} className="dd-mono dd-acc">Y</text><text x={xz + 8} y={yTop - 48} className="dd-mono dd-acc">Z</text>
+        <text x={xz - 10} y={yTop - 14} textAnchor="end" className="dd-mono dd-acc">G54</text>
       </g>
     </g>
   );
@@ -211,10 +214,10 @@ function Pomiar({ t }: { t: number }) {
 interface Etap { k: string; tyt: string; h: string; opis: string; href: string; link: string; obszar: string }
 const ETAPY: Etap[] = [
   { k: "rysunek", tyt: "Rysunek", h: "Rysunek mówi, co ma wyjść", opis: "Płytka 80 × 50 z kieszenią, dwoma rowkami i czterema otworami. Ramka tolerancji określa, gdzie mogą leżeć osie otworów.", href: "/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy", link: "Jak czytać ramkę tolerancji", obszar: "Pomiar i jakość" },
-  { k: "narzedzie", tyt: "Narzędzie", h: "Frez i parametry do tego konturu", opis: "Frez ⌀10 zbiera 5 mm w bok i 3 mm w głąb. Obroty i posuw wynikają z prędkości skrawania i posuwu na ostrze.", href: "/technologia/obliczenia", link: "Wzory i przykłady", obszar: "Technologia" },
-  { k: "mocowanie", tyt: "Mocowanie", h: "Bazy z rysunku wracają w imadle", opis: "Spód leży na podkładkach, a dłuższy bok przylega do szczęki stałej. To bazy A i B z ramki tolerancji.", href: "/technologia/mocowanie/imadlo-maszynowe", link: "Imadło krok po kroku", obszar: "Technologia" },
+  { k: "narzedzie", tyt: "Narzędzie", h: "Frez i parametry do tego konturu", opis: "Z każdej strony zostało 5 mm naddatku i tyle frez zbiera w bok. Odsunięcie toru o promień freza tego nie zmienia. Wartości są przykładowe.", href: "/technologia/obliczenia", link: "Wzory i przykłady", obszar: "Technologia" },
+  { k: "mocowanie", tyt: "Mocowanie", h: "Jak ustalić i zamocować przedmiot w imadle?", opis: "Trzy powierzchnie półfabrykatu ustalają jego położenie. Kontur z bazami B i C oraz otwory powstają w tym samym zamocowaniu, od jednego zera.", href: "/technologia/mocowanie/imadlo-maszynowe", link: "Imadło krok po kroku", obszar: "Technologia" },
   { k: "program", tyt: "Program", h: "G-kod prowadzi narzędzie", opis: "Tor z gotowego programu tej płytki. Ten sam kod otworzysz w symulatorze i zmienisz po swojemu.", href: "/symulator", link: "Otwórz w symulatorze", obszar: "Programowanie CNC" },
-  { k: "pomiar", tyt: "Pomiar", h: "Pomiar pokazuje, czy się udało", opis: "Sonda wyznacza osie otworów. Odchyłkę pozycji porównuje się z wartością z ramki.", href: "/pomiar", link: "Pomiar i jakość", obszar: "Pomiar i jakość" },
+  { k: "pomiar", tyt: "Pomiar", h: "Pomiar pokazuje, czy się udało", opis: "Sonda wyznacza środek otworu w jednym przekroju. To położenie w 2D, a nie przebieg osi na całej głębokości. Odchyłkę porównuje się z wartością z ramki.", href: "/pomiar", link: "Pomiar i jakość", obszar: "Pomiar i jakość" },
 ];
 
 export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; code: CodeLine[]; simHref: string }) {
@@ -255,8 +258,8 @@ export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; cod
 
   const dane: ReactNode = [
     <dl key="r" className="dd-dl"><div><dt>Naroża</dt><dd>R10</dd></div><div><dt>Otwory</dt><dd>4× ⌀6</dd></div><div><dt>Pozycja otworów</dt><dd>⌀0,2 od baz A, B, C</dd></div></dl>,
-    <dl key="n" className="dd-dl"><div><dt>Prędkość skrawania</dt><dd>{SKRAWANIE.vc} m/min</dd></div><div><dt>Obroty</dt><dd>{SKRAWANIE.n} obr/min</dd></div><div><dt>Posuw na ostrze, {SKRAWANIE.z} ostrza</dt><dd>{pl(SKRAWANIE.fz, 3)} mm</dd></div><div><dt>Posuw</dt><dd>{SKRAWANIE.vf} mm/min</dd></div></dl>,
-    <dl key="m" className="dd-dl"><div><dt>Nad szczękami</dt><dd>5 mm</dd></div><div><dt>Głębokość konturu</dt><dd>3 mm</dd></div><div><dt>Zero programu G54</dt><dd>lewe dolne naroże</dd></div></dl>,
+    <dl key="n" className="dd-dl"><div><dt>Półfabrykat</dt><dd>{POLF.w} × {POLF.h} × {POLF.g}, {POLF.mat}</dd></div><div><dt>Frez</dt><dd>⌀{SKRAWANIE.d}, {SKRAWANIE.z} ostrza, węglik</dd></div><div><dt>Głębokość ap, szerokość ae</dt><dd>{SKRAWANIE.ap} mm, {SKRAWANIE.ae} mm</dd></div><div><dt>Prędkość vc, obroty n</dt><dd>{SKRAWANIE.vc} m/min, {SKRAWANIE.n}</dd></div><div><dt>Na ostrze fz, posuw vf</dt><dd>{pl(SKRAWANIE.fz, 3)} mm, {SKRAWANIE.vf}</dd></div></dl>,
+    <dl key="m" className="dd-dl"><div><dt>Spód, baza A</dt><dd>podkładki</dd></div><div><dt>Dłuższy bok</dt><dd>szczęka stała</dd></div><div><dt>Krótszy bok</dt><dd>opór, ten sam dla serii</dd></div><div><dt>Nad szczękami, kontur</dt><dd>5 mm, 3 mm</dd></div><div><dt>Zero G54</dt><dd>naroże gotowej płytki</dd></div></dl>,
     <ol key="p" className="dd-code">{code.slice(od, od + 5).map((c, i) => <li key={od + i} className={od + i === line ? "is-on" : undefined}><em>{od + i + 1}</em><span className={c.k ? `k-${c.k}` : /^\s*\(/.test(c.t) ? "k-cm" : undefined}>{c.t}</span></li>)}</ol>,
     <dl key="q" className="dd-dl">{POMIAR.map((p) => { const ok = zm.some((z) => z.nr === p.nr); return <div key={p.nr} className={ok ? "is-ok" : "is-czeka"}><dt>Otwór {p.nr}</dt><dd>{ok ? <>⌀{pl(p.poz)} z ⌀{pl(TOL_POZ, 1)} <span className="dd-zg">zgodny</span></> : "—"}</dd></div>; })}</dl>,
   ][e];

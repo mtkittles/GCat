@@ -92,7 +92,9 @@ export default function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
       {r === "prostoliniowosc" && <Przyciski label="Element" v={el} set={(x) => setEl(x as Element)} items={[["tworzaca", "Tworząca"], ["os", "Oś wałka"]]} />}
       <div className="n3d-view" ref={box}>
         {stan === "gotowa" ? <span className="t3d-et" ref={et}>{r === "prostoliniowosc" && el === "os" ? "⌀" : ""}{(t / 1000).toFixed(2).replace(".", ",")}</span>
-          : <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Wykres pod spodem działa bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
+          : stan === "brak" ? <div className="n3d-msg n3d-brak">{r === "plaskosc" && <svg viewBox="0 0 300 110" role="img" aria-label="Przekrój: powierzchnia mieści się między dwiema równoległymi płaszczyznami">
+              <path d="M20 62C70 34 110 60 150 46S240 30 280 56V100H20Z" className="p-fill" /><path d="M20 62C70 34 110 60 150 46S240 30 280 56" className="p-acc thick" fill="none" /><path d="M10 32H290M10 68H290" className="p-cons" /><text x={150} y={22} textAnchor="middle">pole tolerancji t</text></svg>}<span>Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Wykres pod spodem działa bez niej.</span></div>
+          : <p className="n3d-msg">Model 3D ładuje się po przewinięciu do niego.</p>}
       </div>
       <Przyciski label="Kształt błędu" v={ksz} set={setKsz} items={KSZTALTY[r].map((k) => [k.id, k.n])} />
       <div className="ws-rows ws-slowa">

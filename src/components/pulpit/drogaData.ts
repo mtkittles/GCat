@@ -7,6 +7,8 @@ import type { HDetal } from "./heroData";
   przykładowe, odchyłka z tego samego wzoru co w artykule o ramce tolerancji (src/lib/gdt.ts).
 */
 export const PLYTKA = { w: 80, h: 50, r: 10, g: 12, kieszen: { x: 40, y: 25, d: 30 }, rowki: [[3, 20, 20, 10], [57, 20, 20, 10]] as const, otwory: [[12, 10], [68, 10], [68, 40], [12, 40]] as const, dOtw: 6 };
+/** Półfabrykat: naddatek 5 mm na stronę wokół 80 × 50; materiał przyjęty do przykładu. */
+export const POLF = { w: 90, h: 60, g: 12, nadd: 5, mat: "stal S235" };
 const S = 2400, F = 400, D = 10, Z = 3;
 export const SKRAWANIE = { d: D, z: Z, n: S, vf: F, vc: Math.round((Math.PI * D * S) / 1000), fz: F / (S * Z), ap: 3, ae: 5 };
 
