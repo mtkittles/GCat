@@ -13,6 +13,7 @@ import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interakty
 import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
 import { CoolantJets } from "./figs-drgania";
 import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
+import { WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest } from "./interaktywne-zuzycie";
 import { CostPanels, EdgeScatter, PartsPerEdge, TaylorLab } from "./interaktywne-trwalosc";
 import { AdhesionAtlas, BueCycle, BueSpeed, ZorevModel } from "./interaktywne-narost";
 
@@ -166,90 +167,22 @@ export function BuiltUpEdge() {
   );
 }
 
-/* ================= miejsca pomiaru zużycia ================= */
-export function WearMeasure() {
-  return (
-    <Fig id="zmb" title="Gdzie mierzy się zużycie ostrza" h={262}
-      legend={[["acc", "pasmo zużycia, krater"], ["cons", "granice stref"], "dim"]}
-      caption={<>Wskaźniki według PN-ISO 3685 (za Zaleskim i Matuszakiem): VBB w strefie B przyłożenia, VBmax tam, gdzie pasmo jest najszersze, KT na natarciu.</>}>
-      {(c) => (
-        <g>
-          <T x={14} y={46} cls="t-sm t-b">przyłożenie</T>
-          <rect x={14} y={60} width={250} height={70} className="holder" />
-          <path d="M 14 60 L 264 60 L 264 78 L 196 78 C 186 92 176 92 170 78 L 60 78 C 40 80 24 82 14 74 Z" className="p-fill-acc" />
-          <line x1={14} y1={60} x2={264} y2={60} className="p-con thick" />
-          {[44, 210].map((x) => <line key={x} x1={x} y1={52} x2={x} y2={136} className="p-cons" />)}
-          <T x={29} y={148} anchor="middle" cls="t-sm t-mono">C</T>
-          <T x={127} y={148} anchor="middle" cls="t-sm t-mono">B</T>
-          <T x={237} y={148} anchor="middle" cls="t-sm t-mono">N</T>
-          <Dim c={c} x1={290} y1={60} x2={290} y2={78} label="VBB" cls="t-mono t-acc t-b" lside={-1} />
-          <line x1={264} y1={78} x2={286} y2={78} className="p-ext" />
-          <T x={176} y={108} anchor="middle" cls="t-sm">VBmax</T>
-          <line x1={178} y1={98} x2={178} y2={90} className="p-ext" />
-          <T x={14} y={178} cls="t-sm t-b">natarcie, przekrój (krawędź po lewej)</T>
-          <path d={P([[14, 190], [70, 190], [90, 205], [140, 208], [160, 190], [300, 190], [300, 250], [14, 250]])} className="holder" />
-          <path d={P([[70, 190], [90, 205], [140, 208], [160, 190]])} className="p-fill-acc" />
-          <line x1={14} y1={190} x2={300} y2={190} className="p-ext" strokeDasharray="4 3" />
-          <Dim c={c} x1={186} y1={190} x2={186} y2={208} label="KT" cls="t-mono t-acc t-b" lside={-1} />
-          <line x1={140} y1={208} x2={182} y2={208} className="p-ext" />
-                  </g>
-      )}
-    </Fig>
-  );
-}
-
 /* ================= mechanizmy zużycia a prędkość ================= */
 export function WearMechanisms() {
   const x0 = 40, y0 = 210, x1 = 340, yT = 50;
   return (
     <Fig id="zmc" title="Mechanizmy zużycia a prędkość skrawania" h={250}
       legend={[["cut", "ścieranie"], ["bad", "adhezja, narost"], ["acc", "dyfuzja, reakcje chemiczne"]]}
-      caption={<>Schemat jakościowy według Sandvik Coromant i Zaleskiego: narost przy małej prędkości, ścieranie zawsze, reakcje chemiczne i krater rosną z prędkością i temperaturą.</>}>
+      caption={<>Schemat jakościowy według Sandvik Coromant i Zaleskiego, bez wartości. Razem z prędkością rośnie temperatura, a z nią udział dyfuzji i reakcji chemicznych.</>}>
       {(c) => (
         <g>
-          <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="prędkość, temperatura" yl="udział" />
+          <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="prędkość skrawania" yl="udział" />
           <path d={`M ${x0} ${y0 - 40} C 140 ${y0 - 60} 240 ${y0 - 74} ${x1 - 10} ${y0 - 90}`} className="p-cut thick" fill="none" />
           <path d={`M ${x0} ${y0 - 30} C 80 ${y0 - 120} 120 ${y0 - 120} 160 ${y0 - 30} C 180 ${y0 - 8} 220 ${y0 - 4} ${x1 - 10} ${y0 - 4}`} className="p-bad thick" fill="none" />
           <path d={`M ${x0} ${y0 - 4} C 160 ${y0 - 6} 240 ${y0 - 30} ${x1 - 10} ${yT + 20}`} className="p-acc thick" fill="none" />
           <T x={100} y={y0 - 124} anchor="middle" cls="t-sm">narost</T>
           <T x={330} y={yT + 14} anchor="end" cls="t-sm">krater</T>
-          <T x={330} y={y0 - 100} anchor="end" cls="t-sm">ścieranie</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= co zmienić przy danej formie zużycia ================= */
-export function WearActions() {
-  const rows: [string, string, string, string][] = [
-    ["przyłożenie", "↓", "↑*", "odporniejszy"],
-    ["krater", "↓", "↓", "powlekany"],
-    ["narost", "↑", "", "ostra krawędź"],
-    ["odkształcenie", "↓", "↓", "twardszy"],
-    ["pęknięcia term.", "", "", "na szok cieplny"],
-    ["wykruszenie", "", "↓", "ciągliwszy"],
-  ];
-  return (
-    <Fig id="zdg" title="Forma zużycia: co zmienić" h={270}
-      legend={[["acc", "kierunek zmiany"]]}
-      caption={<>Kierunki zmian według Sandvik Coromant i Mitsubishi Materials; * większy posuw, gdy był zbyt mały. Pełna lista przyczyn jest w tabeli artykułu.</>}>
-      {() => (
-        <g>
-          {[["forma", 14], ["Vc", 150], ["f", 196], ["gatunek", 236]].map(([t, x]) => <T key={t as string} x={x as number} y={50} cls="t-sm t-b">{t as string}</T>)}
-          <line x1={10} y1={58} x2={350} y2={58} className="p-con" />
-          {rows.map(([n, v, f, g], i) => {
-            const y = 82 + i * 30;
-            return (
-              <g key={n}>
-                {i % 2 === 0 && <rect x={10} y={y - 18} width={340} height={30} className="panel-bg" />}
-                <T x={14} y={y} cls="t-sm">{n}</T>
-                <T x={158} y={y} anchor="middle" cls="t-b t-acc">{v || "—"}</T>
-                <T x={200} y={y} anchor="middle" cls="t-b t-acc">{f || "—"}</T>
-                <T x={236} y={y} cls="t-sm">{g}</T>
-              </g>
-            );
-          })}
+          <T x={212} y={y0 - 78} anchor="middle" cls="t-sm">ścieranie</T>
         </g>
       )}
     </Fig>
@@ -449,7 +382,11 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-narost": () => <BuiltUpEdge />,
   "tech-pomiar-zuzycia": () => <WearMeasure />,
   "tech-mechanizmy-zuzycia": () => <WearMechanisms />,
-  "tech-zuzycie-co-zmienic": () => <WearActions />,
+  "tech-zuzycie-atlas": () => <WearAtlas />,
+  "tech-zuzycie-mikroskop": () => <WearMicroscope />,
+  "tech-zuzycie-proba": () => <WearTest />,
+  "tech-zuzycie-wymiar": () => <WearDimension />,
+  "tech-zuzycie-seria": () => <WearSeries />,
   "tech-trwalosc-czesci": () => <PartsPerEdge />,
   "tech-taylor-log": () => <TaylorLab />,
   "tech-trwalosc-ekonomiczna": () => <CostPanels />,

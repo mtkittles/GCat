@@ -3,12 +3,14 @@ anchor: vb-zużycie-przyłożenia
 order: 925
 aliases:
   - VB
+  - VBB
   - zużycie przyłożenia
   - starcie
 def: >-
-  Średnia szerokość pasma starcia na powierzchni przyłożenia ostrza, w
-  milimetrach. To najczęstsza i przewidywalna forma zużycia; gdy VB osiąga
-  przyjęte kryterium, kończy się trwałość ostrza.
+  Szerokość pasma starcia na powierzchni przyłożenia ostrza, w milimetrach. VBB
+  to średnia szerokość w środkowej strefie B krawędzi, a VBBmax największa
+  szerokość w tej strefie. Gdy wskaźnik osiąga przyjęte kryterium, kończy się
+  trwałość ostrza.
 formulas: []
 see: []
 diagram: ''

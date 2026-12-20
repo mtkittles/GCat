@@ -5,9 +5,9 @@ dzial: proces
 typ: temat
 order: 20
 short: >-
-  Każde ostrze się zużywa, ale tylko zużycie przyłożenia jest przewidywalne.
-  Artykuł pokazuje mechanizmy zużycia, sposób pomiaru według PN-ISO 3685 i to,
-  co zmienić przy każdej formie zużycia.
+  Jak rozpoznać osiem postaci zużycia ostrza, zmierzyć pasmo i krater oraz
+  zareagować, zanim część wyjdzie z tolerancji.
+miniatura: tech-zuzycie-atlas
 obrobka:
   - toczenie
   - frezowanie
@@ -21,11 +21,11 @@ dodano: 2026-11-29
 sources:
   - id: zaleski-matuszak-ubytkowa
     where: >-
-      zużycie mechaniczne (ścierne, wytrzymałościowe), adhezyjne, dyfuzyjne,
-      chemiczne i cieplne; ciągłe i nagłe; wskaźniki VBB, VBmax, VBC, VBN, KT,
-      KB wg PN-ISO 3685; krzywa VBB(t) w trzech okresach; kryterium VBB zależne
-      od materiału ostrza
-    loc: rozdz. 4.4
+      zużycie mechaniczne, adhezyjne, dyfuzyjne, chemiczne i cieplne; wskaźniki
+      VBB, VBmax, VBC, VBN, KF, KT, KM, KB, KE mierzone od pierwotnego położenia
+      krawędzi, wg PN-ISO 3685:1996; kryterium VBB zależne od materiału ostrza;
+      trwałość wymiarowa
+    loc: rozdz. 4.4, s. 56–61
   - id: dobrzynski-pcbn-zuzycie
     where: >-
       PN-ISO 3685 określa sposób pomiaru; VBB = 0,3 mm przy regularnym paśmie,
@@ -52,8 +52,20 @@ sources:
   - id: iso3685
     where: >-
       kryterium trwałości — ustalona wartość miary zużycia albo wystąpienie
-      zjawiska; miary zużycia i kryteria w załączniku C
-    loc: rozdz. 3.3; zał. C
+      zjawiska; co najmniej pięć punktów na krzywej zużycia, bez wyznaczania
+      trwałości przez ekstrapolację
+    loc: rozdz. 3.3; rozdz. 10, s. 14
+  - id: kennametal-frez-problemy
+    where: >-
+      zwykłe pasmo jest gładkie, wykruszenie poszarpane; przy wykruszeniu
+      sprawdzić sztywność i zamocowanie; zmieniać jedną rzecz naraz; płytki
+      frezarskie obracane zgrubnie przy 0,38–0,50 mm
+  - id: sandvik-frez-problemy
+    where: bicie narzędzia jako przyczyna nierównego zużycia; pęknięcia cieplne
+  - id: iscar-zuzycie-toczenie
+    where: >-
+      karb: zmienna głębokość skrawania, mniejszy kąt przystawienia; krater i
+      przyłożenie: mniejsza prędkość
 powiazane:
   kody: []
   lekcje: []
@@ -64,98 +76,131 @@ tagi:
   - zuzycie
   - vc
   - plytka
+  - pomiar
+  - tolerancje
 ---
-Każde ostrze się zużywa. Pytanie brzmi, czy zużywa się powoli i przewidywalnie, czy nagle. Po wyglądzie krawędzi można rozpoznać formę zużycia, jej przyczynę i to, co zmienić: prędkość, posuw, gatunek płytki albo geometrię. Ten artykuł prowadzi od mechanizmów, przez pomiar, do decyzji przy maszynie.
+Średnica kolejnych wałków rośnie, a na krawędzi płytki widać jasny pasek. Wygląd ostrza podpowiada, co sprawdzić. Najpierw ustal, czy na krawędzi przybyło materiału, czy go ubyło. Potem zmierz ślad i porównaj go z warunkami obróbki.
 
-## Teoria \{#teoria}
+## Co widać na ostrzu \{#formy-zużycia}
 
-Mitsubishi Materials dzieli uszkodzenia ostrza na dwie grupy:
+<Diagram id="tech-zuzycie-atlas" />
 
-* **Zużycie normalne:** ścieranie powierzchni przyłożenia i natarcia przez materiał obrabiany. Postępuje stopniowo.
-* **Zużycie nienormalne:** uszkodzenie, które pojawia się nagle. Narzędzie i parametry dobiera się tak, żeby go uniknąć.
+Równomierne, stopniowe zużycie przyłożenia zwykle najłatwiej kontrolować. Wykruszenie łatwo z nim pomylić. Kennametal podaje prostą różnicę: zwykłe pasmo jest drobne i gładkie, a ślad wykruszenia poszarpany jak ząbki piły.
 
-Zaleski i Matuszak opisują ten sam podział jako zużycie ciągłe i nagłe, katastroficzne. Zużycie przyłożenia jest pożądane, bo według Sandvik Coromant daje przewidywalną i stabilną trwałość. Pozostałe formy skracają ją w sposób trudny do przewidzenia.
-
-### Mechanizmy zużycia \{#mechanizmy}
-
-<Diagram id="tech-mechanizmy-zuzycia" />
-
-Zaleski i Matuszak wymieniają mechanizmy zużycia:
-
-* **Mechaniczne:** ścieranie przez twarde składniki materiału i wykruszanie pod obciążeniem.
-* **Adhezyjne:** przywarty materiał odrywa się i zabiera ze sobą cząstki ostrza. Samo przywieranie to dopiero [narost](/technologia/proces/tarcie-i-narost), czyli przyrost obcego materiału, a nie ubytek płytki.
-* **Dyfuzyjne:** w wysokiej temperaturze składniki ostrza przechodzą do wióra.
-* **Chemiczne i cieplne:** utlenianie i zmiękczenie materiału ostrza w wysokiej temperaturze.
-
-Sandvik Coromant przypisuje formy zużycia mechanizmom. Zużycie przyłożenia wynika ze ścierania. Krater powstaje przez reakcję chemiczną materiału z ostrzem i rośnie z prędkością skrawania. Narost wynika z adhezji i jest częstszy przy małej prędkości. Dlatego zmiana prędkości działa na różne formy zużycia w przeciwnych kierunkach.
-
-<Diagram id="tech-formy-zuzycia" />
+Oglądaj ostrze po bezpiecznym zatrzymaniu maszyny. Zrób zdjęcie przed czyszczeniem, bo [narost](/technologia/proces/tarcie-i-narost) może zasłaniać ubytek.
 
 ## Pomiar zużycia \{#pomiar}
 
 <Diagram id="tech-pomiar-zuzycia" />
 
-Sposób pomiaru określa norma PN-ISO 3685 (Dobrzyński i Marszałek). Zaleski i Matuszak wymieniają wskaźniki zużycia:
+Krawędź dzieli się na trzy strefy: C przy narożu, B w środku i N na końcu głębokości skrawania. Dla pasma w strefie B są dwa wskaźniki:
 
-* **Na powierzchni przyłożenia:** średnia szerokość pasma \[\[VB|VBB]] w strefie B, maksymalna szerokość VBmax, zużycie naroża VBC i karb VBN na końcu głębokości skrawania.
-* **Na powierzchni natarcia:** głębokość krateru KT i jego położenie, np. KB.
+* **VBB:** średnia szerokość pasma w strefie B, w milimetrach.
+* **VBBmax:** największa szerokość w tej samej strefie.
 
-Kryterium trwałości to ustalona wartość wskaźnika (ISO 3685). Dobrzyński i Marszałek podają za PN-ISO 3685 dwie wartości: VBB = 0,3 mm przy regularnym paśmie i VBBmax = 0,6 mm przy nieregularnym. Zaleski i Matuszak pokazują, że dopuszczalne zużycie zależy od materiału ostrza:
+Mierz od pierwotnego położenia krawędzi i prostopadle do niej. Naroże i karb oceniaj oddzielnie. Przy kolejnych pomiarach zachowaj tę samą krawędź, strefę, skalę, oświetlenie i ustawienie.
 
-<Table caption="Orientacyjne kryterium VBB (Zaleski, Matuszak)">
-  | Materiał ostrza  | VBB \[mm]    |
-  | ---------------- | ------------ |
-  | stal szybkotnąca | ok. 0,2–1    |
-  | węgliki spiekane | ok. 0,3–0,5  |
-  | ceramika         | ok. 0,15–0,3 |
+### Zmierz sam \{#mikroskop}
+
+<Diagram id="tech-zuzycie-mikroskop" />
+
+W nierównym paśmie średnia wygląda bezpiecznie, choć w jednym miejscu ubytek jest duży. Dlatego takie pasmo ocenia się po maksimum.
+
+### Kryterium \{#kryterium}
+
+<Note kind="info">
+  W badaniu trwałości noża tokarskiego przy równym paśmie stosuje się m.in. VBB = 0,30 mm, a przy nierównym VBBmax = 0,60 mm (PN-ISO 3685). To dwa osobne kryteria, a nie dwa kolejne alarmy. Nie przenoś ich automatycznie na frezy, wiertła ani każdą operację toczenia.
+</Note>
+
+<Table caption="Przykłady z literatury, poza kryteriami konkretnej próby (Zaleski, Matuszak)">
+  | Materiał ostrza  | Zakres VBB, mm |
+  | ---------------- | -------------- |
+  | stal szybkotnąca | ok. 0,2–1      |
+  | węgliki spiekane | ok. 0,3–0,5    |
+  | ceramika         | ok. 0,15–0,3   |
 </Table>
 
-### Pasmo regularne i nieregularne \{#pasmo}
+Dla płytek frezarskich Kennametal zaleca przy obróbce zgrubnej obrócenie płytki, gdy pasmo ma 0,38–0,50 mm.
 
-Średnia szerokość VBB dobrze opisuje pasmo równe na całej długości strefy B. Gdy pasmo ma rysy, wyrwania albo pojedyncze głębokie miejsca, średnia zaniża stan krawędzi. Dlatego PN-ISO 3685 przewiduje dwa kryteria (Dobrzyński i Marszałek): VBB = 0,3 mm przy paśmie regularnym i VBBmax = 0,6 mm przy nieregularnym. Karb VBN i zużycie naroża VBC leżą poza strefą B, więc mierzy się je osobno. Rosnący karb sygnalizuje problem z warstwą umocnioną albo naskórkiem, a nie zwykłe ścieranie.
+## Kiedy ostrze osiągnęło granicę \{#proba}
 
-Zużycia nagłego nie opisuje żadna krzywa. Wykruszenie albo pęknięcie może przyjść w pierwszej minucie pracy nowej krawędzi. Zamiast liczyć trwałość, usuwa się wtedy przyczynę z tabeli niżej.
+Obserwujesz tę samą krawędź noża tokarskiego. Pasmo w strefie B jest równe, a dla tej próby przyjęto granicę VBB = 0,30 mm.
 
-**Przykład.** Płytkę z węglika zmierzono pod mikroskopem: po 2 min VBB = 0,08 mm, po 12 min VBB = 0,18 mm. Oba pomiary leżą w okresie zużycia ustalonego. Wartości przyjęte do rachunku.
+<Diagram id="tech-zuzycie-proba" />
 
-<Wzor f="\frac{0,18 - 0,08}{12 - 2} = 0,01\ \text{mm/min} \\ t = 12 + \frac{0,3 - 0,18}{0,01} = 24\ \text{min}" caption="Tempo zużycia; Czas do kryterium VBB = 0,3 mm" kind="obliczenie" />
+**Przykład.** Granicę osiągnięto między 17. a 22. minutą. Wartości przyjęte do rachunku.
 
-Ostrze osiągnie kryterium po ok. 24 min skrawania, jeśli wcześniej nie wejdzie w okres zużycia przyspieszonego. Krzywą zużycia i trwałość opisuje artykuł [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).
+<Wzor f="t = 17 + \frac{0,30 - 0,24}{0,32 - 0,24} \cdot 5 = 20,75\ \text{min}" caption="Przybliżenie liniowe między pomiarami" kind="obliczenie" />
 
-### Zużycie a wymiar detalu \{#wymiar}
+To 20 min 45 s skrawania, czyli oszacowanie z danych próby, a nie czas bezpiecznej pracy. Termin wymiany w produkcji ustala się z uwzględnieniem wymiaru, powierzchni i ryzyka uszkodzenia.
 
-Zaleski i Matuszak odróżniają trwałość od trwałości wymiarowej. Przy obróbce dokładnej ostrze wymienia się nie wtedy, gdy jest zużyte, ale wtedy, gdy detal wychodzi z tolerancji. Pasmo zużycia na przyłożeniu cofa krawędź w głąb ostrza. Przy toczeniu średnica rośnie, przy wytaczaniu maleje.
+* **Nie przedłużaj krzywej.** ISO 3685 wymaga co najmniej pięciu punktów i nie pozwala wyznaczać trwałości poza zakresem pomiarów.
+* **Nie łącz krawędzi.** Po obróceniu płytki zaczyna się nowa seria.
+* **Trend nie ostrzega przed wszystkim.** Dotychczasowe pomiary mogą nie zapowiedzieć wykruszenia.
 
-**Przykład.** Kąt przyłożenia α = 6°, zużycie VBB = 0,3 mm. Krawędź cofa się w przybliżeniu o VB · tg α. To uproszczenie geometryczne, wartości przyjęte do rachunku.
+Jak czas zależy od prędkości, wyjaśnia lekcja [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).
 
-<Wzor f="\Delta r \approx 0,3 \cdot \tan 6^\circ \approx 0,032\ \text{mm} \\ \Delta d \approx 2 \cdot 0,032 \approx 0,06\ \text{mm}" caption="Cofnięcie krawędzi na promieniu; Zmiana średnicy" kind="obliczenie" />
+## Zużycie a wymiar części \{#wymiar}
 
-Przy tolerancji średnicy 0,05 mm detal wyjdzie z wymiaru wcześniej, niż ostrze osiągnie kryterium VBB. Dlatego przy wąskich tolerancjach stosuje się korektor zużycia w sterowaniu albo pomiar w trakcie serii. Tolerancje opisuje artykuł [Tolerancje ISO 286](/technologia/proces-technologiczny/tolerancje-iso-286).
+Zużyta krawędź cofa się w głąb ostrza. Przy toczeniu średnica wałka rośnie, a przy wytaczaniu średnica otworu maleje.
 
-## Formy zużycia \{#formy-zużycia}
+<Diagram id="tech-zuzycie-wymiar" />
 
-<Table caption="Formy zużycia ostrza według Sandvik Coromant i Mitsubishi Materials">
-  | Forma                    | Przyczyna                                                | Co zmienić                                                                        |
-  | ------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-  | zużycie przyłożenia      | ścieranie przez twarde składniki materiału, ciepło       | gatunek odporny na ścieranie, mniejsza \[\[Vc]]; przy małym posuwie większy posuw |
-  | krater                   | wiór wyrywa cząstki natarcia, wysoka temperatura         | gatunek powlekany, mniejsza Vc i posuw, większy kąt natarcia                      |
-  | narost                   | materiał przywiera do krawędzi, za niska temperatura     | większa Vc, większy kąt natarcia, chłodziwo smarujące, cermetal albo powłoka      |
-  | karb                     | warstwa umocniona albo naskórek odlewu na linii \[\[ap]] | mniejszy kąt przystawienia, większy promień naroża, płytka okrągła                |
-  | odkształcenie plastyczne | za wysoka temperatura i obciążenie dla gatunku           | twardszy gatunek, mniejsza Vc i posuw, większy promień naroża                     |
-  | pęknięcia termiczne      | szybkie zmiany temperatury, skrawanie przerywane         | gatunek odporny na szok cieplny, nadmuch powietrza albo stałe, obfite chłodziwo   |
-  | wykruszenie i pęknięcie  | uderzenia, drgania, przeciążenie krawędzi                | ciągliwszy gatunek, większy promień naroża, mniejszy posuw                        |
-  | łuszczenie               | naprężenia ściskające, np. przy materiałach hartowanych  | mniejszy posuw i Vc, mniejszy promień naroża                                      |
+**Przykład.** Wałek i otwór ⌀40,000 ±0,025 mm wykonano początkowo w środku pola. Kąt przyłożenia α = 6°, pasmo VBB = 0,30 mm. Wartości przyjęte do rachunku.
+
+<Wzor f="\Delta r \approx 0,30 \cdot \tan 6^\circ = 0,03153\ \text{mm} \\ d \approx 40 + 2 \cdot 0,03153 = 40,063\ \text{mm}" caption="Cofnięcie krawędzi; Średnica wałka" kind="obliczenie" />
+
+Wałek wychodzi 0,038 mm ponad granicę, choć ostrze dopiero osiąga VBB = 0,30 mm. Dlatego przy wąskiej tolerancji o wymianie decyduje wymiar. Zaleski i Matuszak nazywają to trwałością wymiarową. Pole ma szerokość 0,050 mm, ale od środka do granicy jest tylko 0,025 mm. Oznaczenia pól opisuje artykuł [Tolerancje ISO 286](/technologia/proces-technologiczny/tolerancje-iso-286).
+
+### Reaguj na trend \{#trend}
+
+<Diagram id="tech-zuzycie-seria" />
+
+Przy wykańczaniu kontroluj trend wymiaru. Reaguj, zanim kolejna część przekroczy granicę tolerancji. Sprawdź stan krawędzi i powtórz pomiar. Korekcję wprowadzaj według procedury stanowiska. Pękniętej płytki nie kompensuj korektorem.
+
+## Teoria \{#teoria}
+
+Zużycie ma zwykle kilka przyczyn naraz. Ich udział zmienia się z prędkością i temperaturą.
+
+<Diagram id="tech-mechanizmy-zuzycia" />
+
+* **Mechaniczne:** twarde składniki materiału ścierają ostrze, a obciążenie je wykrusza.
+* **Adhezyjne:** przywarty materiał odrywa się i zabiera cząstki ostrza.
+* **Dyfuzyjne:** w wysokiej temperaturze składniki ostrza przechodzą do wióra.
+* **Chemiczne i cieplne:** ostrze utlenia się i mięknie.
+
+Dlatego zmiana prędkości działa na różne postacie zużycia w przeciwnych kierunkach. Przy naroście pomaga zwykle większa prędkość, a przy kraterze mniejsza.
+
+<Rozwin tytul="Dla zaawansowanych: czego nie mówi VBB">
+  Model Δr ≈ VBB · tg α zakłada cofnięcie w kierunku promieniowym, stały kąt i brak innych zmian. Średnica zależy od naroża, a VBB mierzy środek krawędzi. Cofnięcie naroża opisuje osobny wskaźnik KE. Ma on znaczenie dla dokładności (Zaleski i Matuszak).
+
+  Na wymiar wpływają też [temperatura](/technologia/proces/cieplo-i-temperatura), ugięcie i narost. Dlatego z szerokości pasma nie wyznacza się wartości korekcji.
+</Rozwin>
+
+## Od objawu do kontroli \{#kontrola}
+
+Zmieniaj jedną rzecz naraz, inaczej nie dowiesz się, co pomogło. Ten sam ślad może mieć kilka przyczyn.
+
+<Table caption="Co sprawdzić przy każdej postaci (Sandvik Coromant, Mitsubishi Materials, ISCAR)">
+  | Objaw                     | Co sprawdzić i rozważyć                                                                                                             |
+  | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+  | pasmo na przyłożeniu      | Prędkość i odporność gatunku na ścieranie. Większy posuw tylko wtedy, gdy był za mały.                                              |
+  | krater                    | Prędkość i posuw. Przy nadmiernej prędkości rozważ jej obniżenie, a przy płytce bez powłoki gatunek powlekany.                      |
+  | narost                    | Zakres prędkości i ostrość krawędzi.                                                                                                |
+  | karb                      | Linię głębokości skrawania, umocnienie warstwy i naskórek. Pomaga zmienna głębokość albo mniejszy kąt przystawienia.                |
+  | odkształcenie plastyczne  | Prędkość, posuw i odporność gatunku na odkształcenie w wysokiej temperaturze. Sama twardość nie wystarcza do doboru.                |
+  | pęknięcia cieplne         | Cykl nagrzewania i sposób podania cieczy. Wybierz pracę na sucho albo stały, obfity strumień, zgodnie z zaleceniem do tej operacji. |
+  | wykruszenie lub pęknięcie | Sztywność, bicie, wysięg i wejście w materiał. Rozważ ciągliwszy gatunek.                                                           |
+  | łuszczenie                | Obciążenie krawędzi. Zmianę geometrii potwierdź w katalogu dla tego gatunku.                                                        |
 </Table>
 
-<Diagram id="tech-zuzycie-co-zmienic" />
+**Przykład z frezu.** Jeden ząb jest wykruszony, a pozostałe są podobnie zużyte. Najpierw sprawdź osadzenie płytki i [bicie](/technologia/mocowanie/bicie-i-wysieg), dopiero potem posuw na ząb.
 
-Narostowi sprzyjają materiały wykazujące skłonność do adhezji: stal niskowęglowa, stal nierdzewna i aluminium. Karb jest częsty przy stalach nierdzewnych i stopach żaroodpornych (Sandvik Coromant). Wpływ cieczy na pęknięcia termiczne opisuje artykuł [Chłodzenie](/technologia/proces/chlodzenie), a źródła wykruszeń artykuł [Drgania](/technologia/proces/drgania).
+Wpływ cieczy opisuje lekcja [Chłodzenie](/technologia/proces/chlodzenie), a drgań lekcja [Drgania](/technologia/proces/drgania). W wiertle składanym płytka wewnętrzna i zewnętrzna pracują w innych warunkach, więc oceniaj je osobno. Dobór warunków wiercenia jest w karcie [Dobór parametrów wiercenia](/technologia/obliczenia/dobor-parametrow-wiercenia).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Narost zmienia wymiar.** Narost wystaje z krawędzi i sam skrawa, więc głębokość skrawania i wymiar detalu się zmieniają. Oderwanie narostu może uszkodzić krawędź.
-* **Chłodziwo a pęknięcia termiczne.** Chłodziwo nasila pęknięcia termiczne przy skrawaniu przerywanym, typowym dla frezowania.
-* **Łuszczenie przy materiałach hartowanych.** Mitsubishi Materials ostrzega, że mniejsze zaokrąglenie krawędzi albo większy kąt natarcia osłabiają krawędź. Przy łuszczeniu nie są dobrym rozwiązaniem.
-* **Mierz w tym samym miejscu.** VBB mierzy się w strefie B, z dala od naroża i od karbu. Pomiar w narożu albo na karbie daje inną liczbę i myli ocenę trendu.
-* **Zużycie zależy od materiału.** Typowe objawy w każdej grupie P–H i rady producentów zebrano w przewodniku [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=m\&t=problemy).
-* **Kryterium dobiera się do zadania.** Wartości z tabeli są orientacyjne. Przy obróbce wykańczającej ostrze wymienia się wcześniej, bo liczy się powierzchnia i wymiar.
+* **Większy promień naroża nie zawsze pomaga.** Wzmacnia naroże, ale może zwiększyć [siłę odpychającą](/technologia/proces/sily-skrawania) i ugięcie smukłego wytaczadła.
+* **Promień naroża to nie zaokrąglenie krawędzi.** Pierwszy widać z góry płytki, drugie w przekroju krawędzi.
+* **Zużycie zależy od materiału.** Typowe objawy w grupach P–H zebrano w przewodniku [Materiały obrabiane](/technologia/materialy/materialy-obrabiane?g=m\&t=problemy).
+* **Uszkodzoną krawędź wymień.** Nie kończ serii na pękniętej płytce.
