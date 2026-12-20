@@ -156,19 +156,20 @@ export function WearMicroscope() {
 
 /* ================= próba: pięć pomiarów ================= */
 export function WearTest() {
-  const id = useId(), [widac, setWidac] = useState([true, true, true, true, true]), [prog, setProg] = useState(PROG), [eks, setEks] = useState(false), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
-  const czas = play ? Math.min(24, ((t - t0) * 5) % 34) : 24, p = PROBA.filter((x, i) => widac[i] && x.t <= czas), w = czasDoProgu(p, prog), X = (v: number) => r1(44 + v * 11), Y = (v: number) => r1(232 - v * 440);
+  const id = useId(), [widac, setWidac] = useState([true, true, true, true, true]), [prog, setProg] = useState(PROG), [eks, setEks] = useState(false), [t0, setT0] = useState(0), [stoj, setStoj] = useState(24), [ref, t, play, setPlay] = useClock(true, false);
+  const czas = play ? Math.min(24, ((t - t0) * 5) % 34) : stoj, p = PROBA.filter((x, i) => widac[i] && x.t <= czas), w = czasDoProgu(p, prog), X = (v: number) => r1(44 + v * 11), Y = (v: number) => r1(232 - v * 440);
+  const pauza = () => { setStoj(czas); setPlay(false); };          // pauza zostaje w swojej minucie, bez przyszłych pomiarów
   const te = PROBA[0].t + (prog - PROBA[0].vb) / tempo(PROBA[0], PROBA[2]), tw = "t" in w ? w.t : null;
   return (
     <Fig id="zpr" title="Próba: kiedy pasmo osiągnęło granicę" h={284}
       legend={[["acc", "pomiary VBB"], ["cons", "przyjęta granica"], ...(eks ? [["bad", "ekstrapolacja"] as ["bad", string]] : [])]}
       caption={<>Dane przykładowe dla jednej krawędzi. Czas oznacza wyłącznie czas skrawania, a wynik nie jest czasem bezpiecznej pracy.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="cm-par"><span>pomiary po minutach (kliknij, żeby ukryć)</span><div className="mht-chips" role="group" aria-label="Pomiary na wykresie">{PROBA.map((x, i) => <button key={x.t} type="button" aria-pressed={widac[i]} aria-label={`pomiar po ${x.t} min`} onClick={() => { setPlay(false); setWidac(widac.map((v, j) => (j === i ? !v : v))); }}>{x.t}</button>)}</div></div>
+        <div className="cm-par"><span>pomiary po minutach (kliknij, żeby ukryć)</span><div className="mht-chips" role="group" aria-label="Pomiary na wykresie">{PROBA.map((x, i) => <button key={x.t} type="button" aria-pressed={widac[i]} aria-label={`pomiar po ${x.t} min`} onClick={() => { pauza(); setWidac(widac.map((v, j) => (j === i ? !v : v))); }}>{x.t}</button>)}</div></div>
         <div className="ws-rows ws-slowa"><Suwak id={`${id}-p`} sym="granica" min={0.2} max={0.4} step={0.01} v={prog} set={setProg} txt={`${pl(prog)} mm`} /></div>
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}>{w.typ === "miedzy" ? <span>między {w.a.t}. a {w.b.t}. minutą, ok. <b>{minSek(w.t)}</b></span> : w.typ === "dokladnie" ? <span>zmierzono po <b>{minSek(w.t)}</b></span> : w.typ === "wczesniej" ? <span>granica przekroczona już w pierwszym pomiarze</span> : <span>Nie zarejestrowano osiągnięcia progu.</span>}</div>
         <p className="t83-dna">{w.typ === "miedzy" ? `Przybliżenie liniowe między sąsiednimi pomiarami ${pl(w.a.vb)} i ${pl(w.b.vb)} mm.` : w.typ === "brak" ? "Nie przedłużaj krzywej poza ostatni pomiar. Potrzebny jest kolejny pomiar tej samej krawędzi." : w.typ === "dokladnie" ? "Pomiar trafił w granicę, więc nic nie trzeba przybliżać." : "Nie wiadomo, kiedy to się stało. Pierwszy pomiar był za późno."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { setT0(t); setPlay(v); }} /><button type="button" className="ia-play" aria-pressed={eks} onClick={() => setEks(!eks)}>Pokaż prognozę z dwóch pomiarów</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setWidac([true, true, true, true, true]); setProg(PROG); setEks(false); }}>Od początku</button></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(czas < 24 ? t - czas / 5 : t); setPlay(true); } else pauza(); }} /><button type="button" className="ia-play" aria-pressed={eks} onClick={() => setEks(!eks)}>Pokaż prognozę z dwóch pomiarów</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setStoj(24); setWidac([true, true, true, true, true]); setProg(PROG); setEks(false); }}>Od początku</button></div>
         {eks && <p className="t83-dna" aria-live="polite"><b>Ekstrapolacja, nie wynik.</b> Prosta przez pomiary po 2 i 12 min wskazuje {minSek(te)}. {tw !== null && w.typ !== "wczesniej" && te - tw > 0.1 ? `W tej próbie granica minęła ${minSek(te - tw)} wcześniej, bo zużycie przyspieszyło.` : "Bez dalszych pomiarów nie ma jej czym sprawdzić."}</p>}
       </div>}>
       {(c) => <g ref={ref}>
@@ -180,7 +181,7 @@ export function WearTest() {
         <path d={p.map((x, i) => `${i ? "L" : "M"}${X(x.t)} ${Y(x.vb)}`).join("")} className="p-acc thick" fill="none" />
         {PROBA.map((x, i) => widac[i] && x.t <= czas ? <g key={x.t}><circle cx={X(x.t)} cy={Y(x.vb)} r={5} className="zpk" /><T x={X(x.t) + (i ? -5 : 6)} y={Y(x.vb) + (i ? -9 : 18)} anchor={i ? "end" : "start"} cls="t-mono t-sm">{pl(x.vb)}</T></g> : <circle key={x.t} cx={X(x.t)} cy={232} r={3} className="p-con" fill="none" />)}
         {tw !== null && w.typ !== "wczesniej" && <><line x1={X(tw)} x2={X(tw)} y1={Y(prog)} y2={232} className="p-ext" /><circle cx={X(tw)} cy={Y(prog)} r={4} className="cpo-v" /></>}
-        {play && <line x1={X(czas)} x2={X(czas)} y1={232} y2={56} className="p-con" strokeDasharray="2 4" />}
+        {czas < 24 && <><line x1={X(czas)} x2={X(czas)} y1={232} y2={56} className="p-con" strokeDasharray="2 4" /><T x={X(czas) + 5} y={224} cls="t-sm">po {Math.floor(czas)} min</T></>}
       </g>}
     </Fig>
   );
