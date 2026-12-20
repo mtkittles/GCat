@@ -5,9 +5,9 @@ dzial: proces
 typ: temat
 order: 30
 short: >-
-  Trwałość ostrza to minuty skrawania do kryterium zużycia. Artykuł pokazuje
-  krzywą zużycia, równanie Taylora z przykładem oraz trwałość ekonomiczną i
-  maksymalnej wydajności, czyli jak dobrać prędkość do kosztu.
+  Ile pełnych części zrobi jedna krawędź, jak prędkość skraca trwałość i przy
+  jakiej prędkości część jest najtańsza albo najszybsza.
+miniatura: tech-trwalosc-czesci
 obrobka:
   - toczenie
   - frezowanie
@@ -56,6 +56,12 @@ sources:
     loc: s. 1212–1214
   - id: purdue-wzory
     where: trwałość minimalnego kosztu (1/n − 1)(Tc + Ct/Co)
+  - id: machinerys-handbook-taylor
+    where: >-
+      prosta w skali logarytmicznej, C przy T = 1 min, wykładnik z dwóch
+      punktów; stałe dla jednego posuwu, głębokości i geometrii
+  - id: umons-wymiana-ostrzy
+    where: rozrzut trwałości prowadzi do ostrożnych czasów wymiany albo do braków
 powiazane:
   kody: []
   lekcje: []
@@ -67,82 +73,90 @@ tagi:
   - vc
   - czas
 ---
-Trwałość ostrza mówi, jak długo narzędzie skrawa, zanim trzeba je wymienić albo obrócić płytkę. Według normy ISO 3685 to czas skrawania potrzebny do osiągnięcia kryterium trwałości. Trwałość zależy przede wszystkim od prędkości skrawania, a zależność opisuje równanie Taylora. Z tego samego równania wynika prędkość, przy której detal kosztuje najmniej.
+Przy 200 m/min krawędź skrawała przez 20 minut. Po zwiększeniu prędkości do 250 m/min osiągnęła ten sam próg zużycia po 8 minutach. Który wariant pozwoli wykonać część taniej? Do odpowiedzi potrzebujesz jeszcze czasu skrawania jednej części, kosztu krawędzi i czasu jej wymiany.
+
+Wszystkie liczby w tej lekcji są przyjęte do rachunku.
+
+## Ile części zrobi krawędź \{#detale}
+
+<Diagram id="tech-trwalosc-czesci" />
+
+**Trwałość** to czas skrawania jednej krawędzi do przyjętego [kryterium zużycia](/technologia/proces/zuzycie-ostrza) (ISO 3685). Liczą się tylko pełne części. Gdy zmieniasz prędkość, zmienia się też czas skrawania części.
+
+Przy 1,5 min na część krawędź na 18,64 min wystarcza na 12 pełnych części:
+
+<Wzor f="12 \cdot 1,5 = 18\ \text{min} \\ 13 \cdot 1,5 = 19,5\ \text{min}" caption="Mieści się w trwałości; Już się nie mieści" kind="obliczenie" />
+
+* **Czas skrawania to nie czas cyklu.** Cykl obejmuje też dojazdy, wymiany i pomiar.
+* **Trwałość to nie żywotność.** Żywotność jest sumą trwałości wszystkich krawędzi. Płytka z czterema krawędziami po 20, 18, 21 i 17 min ma żywotność 76 min.
+* **Frez ma dwa czasy.** Ząb, który skrawa przez pół obrotu, styka się z materiałem przez połowę czasu pracy freza. Zapisz, który czas podajesz. ISO 3685 dotyczy noży tokarskich.
+
+### Rozrzut krawędzi \{#rozrzut}
+
+<Diagram id="tech-trwalosc-rozrzut" />
+
+Średnia nie chroni słabszych krawędzi. Limit wymiany ustal po próbach z kilkoma krawędziami i sprawdzaj go kontrolą ostrza i wymiaru. Licznik części ma wiele sterowań, ale nazwy i działanie parametrów zależą od sterowania.
 
 ## Teoria \{#teoria}
 
 <Diagram id="tech-krzywa-zuzycia" />
 
-Zużycie przyłożenia rośnie w czasie w trzech okresach:
+Zużycie najpierw rośnie szybko, potem w przybliżeniu w stałym tempie, a na końcu gwałtownie przyspiesza. Trwałość T odczytuje się tam, gdzie krzywa przecina kryterium. O wymianie decydują kryterium, trend wymiaru i stan ostrza.
 
-* **I — docieranie:** zużycie szybko rośnie, bo wygładzają się nierówności świeżej krawędzi.
-* **II — zużycie ustalone:** zużycie rośnie w stałym tempie. Tempo zależy od prędkości, geometrii, materiału i [chłodziwa](/technologia/proces/chlodzenie).
-* **III — zużycie przyspieszone:** zużycie gwałtownie rośnie, aż krawędź się zniszczy.
+### Równanie Taylora \{#taylor}
 
-Kryterium trwałości to według ISO 3685 ustalona wartość miary zużycia, np. szerokości pasma \[\[VB|VB]], albo wystąpienie zjawiska, np. wykruszenia. Narzędzie wymienia się przed okresem III. Sygnałem do wymiany bywa też gorsza powierzchnia, wzrost sił skrawania albo temperatury. Wartości kryterium i sposób pomiaru opisuje artykuł [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
-
-### Trwałość i żywotność \{#zywotnosc}
-
-Zaleski i Matuszak odróżniają okres trwałości od żywotności. Okres trwałości to czas skrawania jednej krawędzi do kryterium. Żywotność to suma okresów trwałości, aż całe narzędzie nie nadaje się do użytku. Dla wiertła ostrzonego kilka razy żywotność obejmuje wszystkie ostrzenia. Dla płytki wymiennej liczy się liczba krawędzi, z których każda ma swój okres trwałości.
-
-## Równanie Taylora \{#taylor}
-
-<Diagram id="tech-zuzycie-trzy-predkosci" />
-
-Gdy zmierzy się krzywe zużycia przy kilku prędkościach, każda daje inny czas do kryterium. Im większa prędkość, tym krótsza trwałość. Taylor opisał tę zależność potęgowo:
+Osobne próby przy różnych prędkościach dają osobne trwałości. Łączy je równanie Taylora:
 
 <Wzor f="V_c \cdot T^m = C" legend="V_c — prędkość skrawania [m/min]; T — trwałość [min]; m — wykładnik; C — stała [m/min]" caption="Równanie Taylora" />
 
-Zaleski i Matuszak zapisują to samo równanie z wykładnikiem s, gdzie s = 1/m. Podają zakres s od 1,25 do 12. Orientacyjnie s wynosi ok. 8 dla stali szybkotnącej, ok. 5 dla węglików i ok. 2 dla ceramiki. Odpowiada to m ok. 0,125, 0,2 i 0,5. Im mniejsze s, tym mniej trwałość reaguje na zmianę prędkości.
-
-### Przykład: stałe z dwóch prób \{#przyklad-stale}
-
-Stałe m i C wyznacza się z pomiarów dla danego materiału, narzędzia, posuwu i głębokości. Z dwóch prób przy różnych prędkościach wynika m, a potem C. Przykład z wartościami przyjętymi do rachunku: przy 200 m/min ostrze wytrzymało 20 min, przy 250 m/min 8 min.
-
-<Wzor f="m = \frac{\ln(200/250)}{\ln(8/20)} \approx 0,24 \\ C = 200 \cdot 20^{0,24} \approx 410\ \text{m/min}" caption="Wykładnik z dwóch prób; Stała" kind="obliczenie" />
-
 <Diagram id="tech-taylor-log" />
 
-W skali logarytmicznej obie próby leżą na prostej. Jej nachylenie to m, a przecięcie przy T = 1 min to C. Trzecia próba pozwala sprawdzić, czy punkty rzeczywiście układają się w prostą.
+W skali logarytmicznej model jest prostą. Gdy T leży na osi poziomej, a prędkość na pionowej, nachylenie wynosi **−m**. Stałą C odczytuje się przy T = 1 min.
 
-Z równania wynika, jak zmienia się trwałość, gdy zmienia się prędkość skrawania:
+**Przykład.** Dwie próby: 200 m/min i 20 min oraz 250 m/min i 8 min.
 
-<Wzor f="\frac{T_2}{T_1} = \left(\frac{V_{c1}}{V_{c2}}\right)^{1/m}" legend="T_1, T_2 — trwałość przed zmianą i po zmianie [min]; V_{c1}, V_{c2} — prędkość przed zmianą i po zmianie [m/min]" caption="Trwałość po zmianie prędkości" />
+<Wzor f="m = \frac{\ln(200/250)}{\ln(8/20)} = 0,2435 \\ C = 200 \cdot 20^{0,2435} = 414,8\ \text{m/min}" caption="Wykładnik z dwóch prób; Stała" kind="obliczenie" />
 
-Przy m = 0,25 (wartość przyjęta do rachunku) prędkość większa o 20% daje trwałość mniejszą o ponad połowę:
+Przez dwa punkty zawsze przechodzi prosta, więc zgodność z nimi nie potwierdza modelu. Potrzebna jest co najmniej trzecia próba. Stałe dotyczą jednego materiału, ostrza, posuwu, głębokości i kryterium.
 
-<Wzor f="\frac{T_2}{T_1} = \left(\frac{1}{1,2}\right)^{4} \approx 0,48" caption="Prędkość większa o 20%" kind="obliczenie" />
+<Rozwin tytul="Dla zaawansowanych: zapis logarytmiczny i wykładnik s">
+  Po zlogarytmowaniu równanie ma postać log v = log C − m · log T. Po zamianie osi nachylenie wynosi −1/m.
 
-Suwakami można sprawdzić, jak trwałość zmienia się z prędkością (wartości przyjęte do rachunku):
+  Zaleski i Matuszak używają wykładnika s = 1/m. Orientacyjnie s wynosi ok. 8 dla stali szybkotnącej, ok. 5 dla węglików i ok. 2 dla ceramiki. Im mniejsze s, tym słabiej trwałość reaguje na prędkość.
 
-<WzorSuwaki f="\frac{T_2}{T_1} = \left(\frac{V_{c1}}{V_{c2}}\right)^{1/m}" wynik="T_2/T_1" oblicz="1 / k ^ (1 / m)" zmienne="k: V_{c2}/V_{c1} 0,5–1,5 co 0,05 = 1,2; m: m 0,1–0,6 co 0,05 = 0,25" cyfry="2" caption="Trwałość po zmianie prędkości: przelicz sam" />
+  Osobny przykład, m = 0,25 i prędkość większa o 20%. Zostaje ok. 48% trwałości:
 
-## Trwałość ekonomiczna \{#ekonomiczna}
+  <Wzor f="\frac{T_2}{T_1} = \left(\frac{1}{1,2}\right)^{4} = 0,482" caption="Prędkość większa o 20%" kind="obliczenie" />
+
+  <WzorSuwaki f="\frac{T_2}{T_1} = \left(\frac{V_{c1}}{V_{c2}}\right)^{1/m}" wynik="T_2/T_1" oblicz="1 / k ^ (1 / m)" zmienne="k: V_{c2}/V_{c1} 0,5–1,5 co 0,05 = 1,2; m: m 0,1–0,6 co 0,05 = 0,25" cyfry="2" caption="Trwałość po zmianie prędkości: przelicz sam" />
+</Rozwin>
+
+## Najtaniej czy najszybciej \{#ekonomiczna}
+
+Samo równanie Taylora nie zna kosztów. Dodaj cenę krawędzi, stawkę maszyny i czas wymiany:
 
 <Diagram id="tech-trwalosc-ekonomiczna" />
 
-Szybsze skrawanie skraca czas maszyny na detal, ale zużywa więcej ostrzy i wymaga częstszych wymian. Wolniejsze oszczędza ostrza, ale wydłuża czas pracy maszyny. Gdzieś pomiędzy leży minimum kosztu. Jardzioch, Terelak-Tymczyna i Pawlukowicz podają dwa wzory: na trwałość maksymalnej wydajności i trwałość ekonomiczną.
+Przy 200 m/min część kosztuje 5,85 zł i zajmuje średnio 1,65 min. Przy 250 m/min kosztuje 6,30 zł i zajmuje 1,50 min. Wolniej jest taniej, a szybciej wydajniej.
 
-<Wzor f="T_w = \left(\frac{1}{m} - 1\right) t_z \\ T_e = \left(\frac{1}{m} - 1\right)\left(t_z + \frac{K_n}{K_o}\right)" legend="T_w — trwałość maksymalnej wydajności [min]; T_e — trwałość ekonomiczna [min]; t_z — czas wymiany ostrza [min]; K_n — koszt ostrza na jeden okres trwałości [zł]; K_o — koszt pracy obrabiarki [zł/min]" caption="Trwałość maksymalnej wydajności; Trwałość ekonomiczna" />
+<Wzor f="T_e = \left(\frac{1}{m} - 1\right)\left(t_z + \frac{K_n}{K_o}\right) \\ T_w = \left(\frac{1}{m} - 1\right) t_z" legend="T_e — trwałość dla najniższego kosztu [min]; T_w — trwałość dla największej wydajności [min]; t_z — czas wymiany krawędzi [min]; K_n — koszt jednej krawędzi [zł]; K_o — koszt pracy maszyny [zł/min]" caption="Najniższy koszt; Największa wydajność" />
 
-Wzory zakładają, że narzędzie skrawa przez cały czas maszynowy. Ten sam wzór, z innymi oznaczeniami, podają materiały Purdue University. Machinery's Handbook dodaje wniosek: trwałość ekonomiczna rośnie z ceną ostrza i maleje ze stawką maszyny. Prędkość ekonomiczną liczy się z równania Taylora, wstawiając Te.
+**Przykład.** Wymiana trwa 2 min, krawędź kosztuje 12 zł, a maszyna 180 zł/h, czyli 3 zł/min.
 
-**Przykład.** Stałe z poprzedniego przykładu: m = 0,24, C = 410 m/min. Wymiana płytki trwa tz = 2 min. Krawędź kosztuje 12 zł, stawka maszyny to 180 zł/h, czyli 3 zł/min. Wartości przyjęte do rachunku.
+<Wzor f="\frac{1}{0,2435} - 1 = 3,107 \\ T_e = 3,107 \cdot (2 + 12/3) = 18,64\ \text{min} \\ T_w = 3,107 \cdot 2 = 6,21\ \text{min}" caption="Czynnik z wykładnika; Najniższy koszt; Największa wydajność" kind="obliczenie" />
 
-<Wzor f="\frac{1}{m} - 1 = \frac{1}{0,24} - 1 \approx 3,17 \\ T_e = 3,17 \cdot (2 + 12/3) \approx 19\ \text{min} \\ V_e = \frac{410}{19^{0,24}} \approx 202\ \text{m/min}" caption="Współczynnik; Trwałość ekonomiczna; Prędkość ekonomiczna" kind="obliczenie" />
+<Note kind="warn">
+  Model przewiduje najniższy koszt przy ok. 203 m/min. Największą wydajność przewiduje przy ok. 266 m/min, czyli poza zakresem prób 200–250 m/min. Taki wynik wymaga osobnego sprawdzenia i nie określa dopuszczalnej nastawy obrabiarki.
+</Note>
 
-<Wzor f="T_w = 3,17 \cdot 2 = 6,34\ \text{min} \\ V_w = \frac{410}{6,34^{0,24}} \approx 263\ \text{m/min}" caption="Trwałość maksymalnej wydajności; Prędkość maksymalnej wydajności" kind="obliczenie" />
+Powyżej prędkości największej wydajności dłuższy łączny czas wymian przewyższa oszczędność czasu skrawania. Machinery's Handbook dodaje, że trwałość ekonomiczna rośnie z ceną krawędzi i maleje ze stawką maszyny.
 
-Minimalny koszt detalu wypada przy ok. 200 m/min. Gdy liczy się tylko liczba detali na zmianę, na przykład przy wąskim gardle linii, prędkość można podnieść do ok. 260 m/min. Każda prędkość powyżej Vw zmniejsza i wydajność, i zysk, bo wymiany zjadają zyskany czas.
-
-### Trwałość w liczbie detali \{#detale}
-
-Przy maszynie wygodniej liczyć detale niż minuty. Gdy czas skrawania jednego detalu wynosi 1,5 min, trwałość ekonomiczna 19 min daje ok. 12 detali na krawędź. Wartości przyjęte do rachunku. Liczbę detali można wpisać jako limit w zarządzaniu trwałością narzędzi, jeśli sterowanie ma taką funkcję. Nazwy parametrów i sposób działania zależą od sterowania i są do weryfikacji w jego dokumentacji. Po kilku krawędziach limit porównuje się z rzeczywistym zużyciem i poprawia.
+Wzory zakładają stały posuw i głębokość, jednakową wymianę oraz skrawanie przez cały czas pracy. Własne dane wpisz do [kalkulatora trwałości](/kalkulator/trwalosc).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Stałe tylko z pomiarów.** Równanie ma dwie stałe i nie uwzględnia grubości wióra. Według Johanssona i współautorów średni błąd modelu wyniósł 17,9%. Stosuje się je ostrożnie, w wąskim zakresie parametrów.
-* **Koszt zależy od danych wejściowych.** Machinery's Handbook zaznacza, że stawkę maszyny i wykładnik trzeba znać z rozsądną dokładnością. Błąd w m zmienia Te kilkukrotnie.
-* **Kryterium dobiera się do zadania.** Przy obróbce wykańczającej narzędzie wymienia się wcześniej, bo liczy się powierzchnia i wymiar.
-* **Zużycie nienormalne skraca trwałość nagle.** Równanie opisuje zużycie stopniowe. Narost, wykruszenie albo pęknięcie trzeba usunąć zmianą parametrów lub gatunku, opisaną w artykule [Zużycie ostrza](/technologia/proces/zuzycie-ostrza).
-* **Trwałość to minuty skrawania.** Liczbę detali na jedno ostrze dostaje się, dzieląc trwałość przez czas skrawania jednego detalu z artykułu [Czas maszynowy](/technologia/obliczenia/czas-maszynowy).
+* **Model się myli.** W pracy Johanssona i współautorów średni błąd modelu Taylora wyniósł 17,9%. To wynik dla ich danych, a nie stała niepewność każdej prognozy.
+* **Wykładnik waży dużo.** Dla m = 0,20 czynnik (1/m − 1) wynosi 4, a dla m = 0,30 już tylko 2,33.
+* **Przy wykańczaniu decyduje wymiar.** Krawędź wymienia się wcześniej, gdy trend zbliża się do granicy tolerancji.
+* **Nagłe uszkodzenie nie pasuje do równania.** Przy wykruszeniu najpierw usuń przyczynę, a dopiero potem licz trwałość.
+* **Czas skrawania części** policzysz według artykułu [Czas maszynowy](/technologia/obliczenia/czas-maszynowy).
