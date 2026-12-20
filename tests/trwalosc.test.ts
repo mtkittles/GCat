@@ -33,13 +33,14 @@ describe("grafiki", () => {
   it("części: zmiana czasu części liczy obie prędkości", () => { const el = pokaz(PartsPerEdge); expect(el.textContent).toContain("13 pełnych części"); expect(el.textContent).toContain("6 pełnych części"); wpisz(el.querySelector("input")!, "6"); expect(el.textContent).toContain("3 pełne części"); expect(el.textContent).toContain("1 pełna część"); });
   it("Taylor: między próbami bez ostrzeżenia, dalej ekstrapolacja", () => { const el = pokaz(TaylorLab), i = el.querySelector("input")!; wpisz(i, "200"); expect(el.querySelector(".ws-wynik")!.textContent).toContain("20,0 min"); expect(el.textContent).not.toContain("Ekstrapolacja"); wpisz(i, "260"); expect(el.textContent).toContain("Ekstrapolacja"); expect(el.textContent).toContain("−0,244"); });
   it("koszt: droższa krawędź przesuwa najniższy koszt ku mniejszej prędkości", () => { const el = pokaz(CostPanels), naj = () => Number(/Najtaniejok\. (\d+)/.exec(el.textContent!)![1]); expect(naj()).toBe(203); expect(el.textContent).toContain("266 m/min, T ≈ 6,2 min, poza zakresem prób"); wpisz(el.querySelectorAll("input")[1], "40"); expect(naj()).toBeLessThan(203); });
-  it("rozrzut: limity", () => { const el = pokaz(EdgeScatter); expect(el.textContent).toContain("3 z 8"); klik(el, "najsłabsza krawędź: 10"); expect(el.textContent).toContain("0 z 8"); });
+  it("rozrzut: limity", () => { const el = pokaz(EdgeScatter); expect(el.textContent).toContain("3 z 8"); klik(el, "najsłabsza z ośmiu: 10"); expect(el.textContent).toContain("0 z 8"); expect(el.textContent).toContain("następna może być słabsza"); });
 });
 
 describe("kalkulator trwałości", () => {
   it("przykład, ostrzeżenie o ekstrapolacji i blokady", () => {
     const el = pokaz(Trwalosc); expect(wynik(el, "Wykładnik m")).toBe("0,2435 "); expect(wynik(el, "Najniższy koszt przy")).toBe("203 m/min"); expect(el.textContent).toContain("największej wydajności (266)"); expect([...el.querySelectorAll("tbody tr")].map((r) => r.lastElementChild!.textContent)).toEqual(["12", "5", "9"]);
     wpisz(pole(el, "Próba 2: trwałość"), "20"); expect(el.textContent).toContain("tę samą trwałość"); expect(wynik(el, "Najniższy koszt przy")).toBeUndefined(); wpisz(pole(el, "Próba 2: trwałość"), "30"); expect(el.textContent).toContain("poza zakres od 0 do 1"); klik(el, "Wróć do przykładu"); expect(wynik(el, "Najniższy koszt przy")).toBe("203 m/min");
+    expect(wynik(el, "Koszt krawędzi")).toBe("12,00 zł"); expect(wynik(el, "Przy nominalnej liczbie")).toBe("9,00 zł"); wpisz(pole(el, "Krawędzie wykorzystane"), "2,4"); expect(wynik(el, "Koszt krawędzi")).toBe("15,00 zł"); wpisz(pole(el, "Krawędzie wykorzystane"), "5"); expect(el.textContent).toContain("nie może być więcej niż w płytce"); expect(wynik(el, "Koszt krawędzi")).toBeUndefined(); klik(el, "Wróć do przykładu");
     klik(el, "znam m i C"); expect(el.textContent).toContain("Nie podano zakresu prób"); expect(el.textContent).not.toContain("Ekstrapolacja.");
   });
 });

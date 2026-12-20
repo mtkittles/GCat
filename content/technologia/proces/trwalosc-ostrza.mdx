@@ -62,6 +62,17 @@ sources:
       punktów; stałe dla jednego posuwu, głębokości i geometrii
   - id: umons-wymiana-ostrzy
     where: rozrzut trwałości prowadzi do ostrożnych czasów wymiany albo do braków
+  - id: vagnorius-wymiana
+    where: >-
+      rozrzut trwałości: wczesna wymiana podnosi koszt narzędzi, późna grozi
+      uszkodzeniem części
+  - id: patino-wymiana
+    where: czas wymiany z rozkładu trwałości i wymaganej niezawodności
+  - id: boothroyd-knight
+    where: koszt krawędzi jako cena płytki przez średnią liczbę użytych krawędzi
+    loc: s. 185, równanie 6.27
+  - id: machinerys-handbook-krawedz
+    where: w praktyce przyjmuje się wykorzystanie 3 z 4 krawędzi
 powiazane:
   kody: []
   lekcje: []
@@ -89,13 +100,29 @@ Przy 1,5 min na część krawędź na 18,64 min wystarcza na 12 pełnych częśc
 
 * **Czas skrawania to nie czas cyklu.** Cykl obejmuje też dojazdy, wymiany i pomiar.
 * **Trwałość to nie żywotność.** Żywotność jest sumą trwałości wszystkich krawędzi. Płytka z czterema krawędziami po 20, 18, 21 i 17 min ma żywotność 76 min.
-* **Frez ma dwa czasy.** Ząb, który skrawa przez pół obrotu, styka się z materiałem przez połowę czasu pracy freza. Zapisz, który czas podajesz. ISO 3685 dotyczy noży tokarskich.
+* **Frez ma dwa czasy.** Przy kącie zaangażowania 180° i stałych obrotach punkt krawędzi jest w materiale przez połowę obrotu. To nie to samo co katalogowa trwałość freza. Zapisz, który czas podajesz. ISO 3685 dotyczy noży tokarskich.
+
+<Rozwin tytul="Dla zaawansowanych: czas kontaktu zęba freza">
+  Czas kontaktu w jednym obrocie wynika z samego ruchu narzędzia:
+
+  <Wzor f="t_k = \frac{\varphi}{360^\circ} \cdot \frac{60}{n}" legend="t_k — czas kontaktu w jednym obrocie [s]; \varphi — kąt zaangażowania [°]; n — obroty [obr/min]" caption="Czas kontaktu punktu krawędzi" />
+
+  **Przykład.** Kąt 180° i 3000 obr/min, wartości przyjęte do rachunku:
+
+  <Wzor f="t_k = \frac{180}{360} \cdot \frac{60}{3000} = 0,01\ \text{s}" caption="Połowa obrotu trwającego 0,02 s" kind="obliczenie" />
+
+  Wzór dotyczy jednego punktu krawędzi. Przy linii śrubowej kolejne fragmenty krawędzi wchodzą w materiał w różnych chwilach, więc cały ząb ma kontakt dłużej niż jeden punkt.
+</Rozwin>
 
 ### Rozrzut krawędzi \{#rozrzut}
 
 <Diagram id="tech-trwalosc-rozrzut" />
 
-Średnia nie chroni słabszych krawędzi. Limit wymiany ustal po próbach z kilkoma krawędziami i sprawdzaj go kontrolą ostrza i wymiaru. Licznik części ma wiele sterowań, ale nazwy i działanie parametrów zależą od sterowania.
+Limit planowanej wymiany ustalaj na podstawie prób na kilku krawędziach. Uwzględnij rozrzut ich trwałości, wymagania jakościowe i odpowiedni margines bezpieczeństwa. Nie opieraj limitu tylko na średniej i weryfikuj go kolejnymi wynikami z produkcji.
+
+Najsłabsza krawędź z kilku prób też nie gwarantuje bezpiecznego limitu. Następna może być jeszcze słabsza. Zbyt wczesna wymiana podnosi koszt narzędzi, a zbyt późna grozi uszkodzeniem części (Vagnorius i współautorzy).
+
+Wiele sterowań ma licznik części, ale nazwy i działanie parametrów zależą od sterowania.
 
 ## Teoria \{#teoria}
 
@@ -140,6 +167,12 @@ Samo równanie Taylora nie zna kosztów. Dodaj cenę krawędzi, stawkę maszyny 
 Przy 200 m/min część kosztuje 5,85 zł i zajmuje średnio 1,65 min. Przy 250 m/min kosztuje 6,30 zł i zajmuje 1,50 min. Wolniej jest taniej, a szybciej wydajniej.
 
 <Wzor f="T_e = \left(\frac{1}{m} - 1\right)\left(t_z + \frac{K_n}{K_o}\right) \\ T_w = \left(\frac{1}{m} - 1\right) t_z" legend="T_e — trwałość dla najniższego kosztu [min]; T_w — trwałość dla największej wydajności [min]; t_z — czas wymiany krawędzi [min]; K_n — koszt jednej krawędzi [zł]; K_o — koszt pracy maszyny [zł/min]" caption="Najniższy koszt; Największa wydajność" />
+
+**Koszt krawędzi** to cena płytki podzielona przez liczbę krawędzi, które rzeczywiście wykorzystujesz, a nie przez liczbę nominalną (Boothroyd i Knight). Płytka za 36 zł ma cztery krawędzie, ale średnio zużywasz trzy:
+
+<Wzor f="K_n = \frac{36}{3} = 12\ \text{zł}" caption="Koszt jednej wykorzystanej krawędzi" kind="obliczenie" />
+
+Z danych z produkcji średnia może wyjść ułamkowa, np. 3,4. Wzór nie obejmuje amortyzacji oprawki, czasu wymiany ani pozostałych kosztów produkcji.
 
 **Przykład.** Wymiana trwa 2 min, krawędź kosztuje 12 zł, a maszyna 180 zł/h, czyli 3 zł/min.
 

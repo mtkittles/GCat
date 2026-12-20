@@ -292,3 +292,5 @@ Skrót „co zmienić” (sześć wierszy) usunięty, bo powtarzał tabelę i by
 | 3A: osobny kalkulator; blokada niedodatnich danych, równych trwałości i m poza (0, 1) | `/kalkulator/trwalosc`, ten sam test |
 | 4A: ćwiczenie z rozrzutem krawędzi | `tech-trwalosc-rozrzut` |
 | T na krzywej zużycia w miejscu przecięcia z kryterium | `WearCurve` liczy je z tej samej krzywej |
+
+Weryfikacja Łukasza (20.12.2026): limit wymiany z prób na kilku krawędziach z marginesem (minimum z prób nie gwarantuje bezpiecznego limitu), czas kontaktu zęba freza z kinematyki, koszt krawędzi z liczby rzeczywiście wykorzystanych krawędzi (Boothroyd i Knight, s. 185, równanie 6.27).

@@ -121,8 +121,8 @@ export function EdgeScatter() {
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <div className="ws-rows ws-slowa"><Suwak id={`${id}-l`} sym="limit" min={8} max={15} step={1} v={lim} set={setLim} txt={`${lim} części`} /></div>
         <div className="ws-wynik" aria-live="polite"><span>po kryterium pracuje <b>{w.po} z 8</b> krawędzi</span></div>
-        <p className="t83-dna">{w.po === 0 ? `Żadna krawędź nie przekracza kryterium. Niewykorzystane zostaje ok. ${Math.round(w.niewykorzystane * 100)}% czasu.` : lim * ts <= sr ? "Limit wygląda dobrze przy średniej, ale słabsze krawędzie już go nie wytrzymują." : "Limit jest wyższy od średniej trwałości. Większość krawędzi kończy pracę po kryterium."}</p>
-        <Przyciski label="Przykładowe limity" v={String(lim)} set={(x) => setLim(Number(x))} items={[["12", "ze średniej: 12"], ["10", "najsłabsza krawędź: 10"]]} />
+        <p className="t83-dna">{w.po === 0 ? `W tej próbie żadna krawędź nie przekracza kryterium, ale następna może być słabsza. Potrzebny jest margines i dalsza kontrola. Niewykorzystane zostaje ok. ${Math.round(w.niewykorzystane * 100)}% czasu.` : lim * ts <= sr ? "Limit wygląda dobrze przy średniej, ale słabsze krawędzie już go nie wytrzymują." : "Limit jest wyższy od średniej trwałości. Większość krawędzi kończy pracę po kryterium."}</p>
+        <Przyciski label="Przykładowe limity" v={String(lim)} set={(x) => setLim(Number(x))} items={[["12", "ze średniej: 12"], ["10", "najsłabsza z ośmiu: 10"]]} />
       </div>}>
       {(c) => <g>
         {KRAWEDZIE.map((T0, i) => { const y = 46 + i * 22; return <g key={i}><T x={34} y={y + 12} anchor="end" cls="t-tick">{i + 1}</T><rect x={X(0)} y={y} width={r1(T0 * 12.6)} height={15} className="rtp" /><T x={X(0) + 6} y={y + 12} cls="t-mono t-sm">{pl(T0)}</T>{w.t > T0 && <rect x={X(T0)} y={y} width={r1((w.t - T0) * 12.6)} height={15} className="rtn" />}</g>; })}

@@ -12,6 +12,8 @@ export default function Page() {
   return <Trwalosc><Zrodla z={[
     { do: "Trwałość ekonomiczna i największej wydajności", s: S("jardzioch-trwalosc") },
     { do: "Stałe z dwóch punktów i prędkość ekonomiczna", s: S("machinerys-handbook-ekonomia") },
+    { do: "Koszt krawędzi (s. 185, równanie 6.27)", s: S("boothroyd-knight") },
+    { do: "Rozrzut trwałości i czas wymiany", s: S("vagnorius-wymiana") },
     { do: "Błędy modeli trwałości", s: S("johansson-trwalosc") },
     { do: "Definicja trwałości", s: S("iso3685") },
   ]} /></Trwalosc>;

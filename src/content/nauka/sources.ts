@@ -1873,6 +1873,24 @@ export const sources: Record<string, Source> = {
     url: "https://cdn.standards.iteh.ai/samples/9151/fa7bcfc3345a409091210d0fafe0676d/ISO-3685-1993.pdf", accessed: "11/2026",
     internal: "Rozdz. 10, s. 14 (co najmniej pięć punktów na krzywej, bez ekstrapolacji) odczytany w raporcie wdrożeniowym 01–09, nie w tej sesji. Poza tym czytana tylko próbka (spis treści, rozdz. 1–8.1): definicje 3.3 (kryterium trwałości), 3.4 (trwałość), 8.1; wartości kryteriów (rozdz. 8.2, załącznik C) nieczytane — w treści bez liczb.",
   },
+  "vagnorius-wymiana": {
+    id: "vagnorius-wymiana", short: "Vagnorius, Rausand, Sørby — czas wymiany ostrza (2010)", author: "Zydrunas Vagnorius, Marvin Rausand, Knut Sørby",
+    title: "Determining optimal replacement time for metal cutting tools", edition: "European Journal of Operational Research 206(2), 407–416, 2010",
+    url: "https://doi.org/10.1016/j.ejor.2010.03.023", accessed: "12/2026",
+    internal: "Wskazał Łukasz (20.12.2026), sprawdzone w streszczeniu: rzeczywista trwałość rzadko zgadza się z przewidywaną; wczesna wymiana podnosi koszt narzędzi, późna grozi uszkodzeniem części; model niezawodności z rozkładem Weibulla.",
+  },
+  "patino-wymiana": {
+    id: "patino-wymiana", short: "Patiño Rodriguez, Souza — niezawodność a wymiana ostrza (2010)", author: "Carmen Elena Patiño Rodriguez, Gilberto Francisco Martha de Souza",
+    title: "Reliability concepts applied to cutting tool change time", edition: "Reliability Engineering & System Safety 95(8), 866–873, 2010",
+    url: "https://doi.org/10.1016/j.ress.2010.03.005", accessed: "12/2026",
+    internal: "Wskazał Łukasz (20.12.2026), sprawdzone w streszczeniu: czas wymiany wyznaczany z rozkładu trwałości i wymaganej niezawodności procesu.",
+  },
+  "machinerys-handbook-krawedz": {
+    id: "machinerys-handbook-krawedz", short: "Machinery's Handbook 31 — koszt krawędzi", author: "Industrial Press",
+    title: "Machinery's Handbook, 31st Edition: Cost per Edge, Tools with Inserts", edition: "strona elektroniczna 1371",
+    url: "https://online.flippingbook.com/view/954192180/1371", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: koszt krawędzi = koszt płytki / liczba krawędzi + udział korpusu; w praktyce przyjmuje się, że skutecznie wykorzystuje się 3 z 4 krawędzi.",
+  },
   "umons-wymiana-ostrzy": {
     id: "umons-wymiana-ostrzy", short: "UMONS — wymiana płytek przy toczeniu", author: "Université de Mons",
     title: "Praca o polityce wymiany ostrzy skrawających (IFAC-PapersOnLine, 2020; tytuł opisowy)",
@@ -2658,7 +2676,7 @@ export const sources: Record<string, Source> = {
   "boothroyd-knight": {
     id: "boothroyd-knight", short: "Boothroyd, Knight — Fundamentals of Machining and Machine Tools (1989)", author: "Geoffrey Boothroyd, Winston A. Knight",
     title: "Fundamentals of Machining and Machine Tools", edition: "2, Marcel Dekker, 1989",
-    internal: "Wskazał Łukasz (s. 152 pliku PDF). Z pliku odczytano tylko kartę tytułową i indeks (19.12.2026): wpływ narostu na trwałość i zużycie s. 136, na chropowatość s. 168. Bez odnośnika: kopia w sieci nie pochodzi od wydawcy.",
+    internal: "Wskazał Łukasz (s. 152 pliku PDF). Z pliku odczytano tylko kartę tytułową i indeks (19.12.2026): wpływ narostu na trwałość i zużycie s. 136, na chropowatość s. 168. Koszt krawędzi: s. 185, równanie 6.27, odczytał Łukasz (20.12.2026). Bez odnośnika: kopia w sieci nie pochodzi od wydawcy.",
   },
   "seco-adhezja": {
     id: "seco-adhezja", short: "Seco — zużycie adhezyjne", author: "Seco Tools",
