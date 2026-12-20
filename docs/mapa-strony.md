@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 304 |
+| Strony publiczne w drzewku | 306 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 64 w 8 działach |
+| Artykuły Technologii | 65 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 75 z 75 |
+| Artykuły ze stanem „szkic” | 76 z 76 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 438 |
+| Źródła w rejestrze | 457 |
 
 ## Drzewko
 
@@ -32,7 +32,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   └── Od czego zacząć i reszta serwisu
 ├── Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie  →  /kalkulator
 │   ├── Kalkulator ugięcia  →  /kalkulator/ugiecie
-│   └── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
+│   ├── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
+│   └── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
 ├── Słownik CNC (92 haseł, każde z własną kotwicą)  →  /slownik
 ├── Fiszki (227 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
 ├── Wyszukiwarka  →  /szukaj
@@ -245,7 +246,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (64 artykułów)
+### Obszar 2: Technologia (65 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -284,7 +285,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
     │   └── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
-    ├── Proces skrawania (9)  →  /technologia/proces
+    ├── Proces skrawania (10)  →  /technologia/proces
     │   ├── Jak powstaje wiór  →  /technologia/proces/powstawanie-wiora
     │   ├── Rodzaje i postacie wiórów  →  /technologia/proces/wior
     │   ├── Siły skrawania  →  /technologia/proces/sily-skrawania
@@ -293,7 +294,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Zużycie ostrza  →  /technologia/proces/zuzycie-ostrza
     │   ├── Trwałość ostrza  →  /technologia/proces/trwalosc-ostrza
     │   ├── Drgania przy skrawaniu  →  /technologia/proces/drgania
-    │   └── Chłodzenie i obróbka na sucho  →  /technologia/proces/chlodzenie
+    │   ├── Chłodzenie i smarowanie podczas obróbki  →  /technologia/proces/chlodzenie
+    │   └── Przygotowanie i kontrola cieczy obróbkowych  →  /technologia/proces/kontrola-cieczy
     ├── Mocowanie (6)  →  /technologia/mocowanie
     │   ├── Oprawki do narzędzi z chwytem walcowym  →  /technologia/mocowanie/oprawki-narzedziowe
     │   ├── Złącza oprawki z wrzecionem  →  /technologia/mocowanie/zlacza-wrzeciona
@@ -346,7 +348,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── materiały (6)  →  /technologia/tag/materialy
         ├── zużycie (4)  →  /technologia/tag/zuzycie
         ├── drgania (4)  →  /technologia/tag/drgania
-        ├── chłodzenie (3)  →  /technologia/tag/chlodzenie
+        ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
         ├── chropowatość (12)  →  /technologia/tag/chropowatosc
         ├── wysięg (9)  →  /technologia/tag/wysieg
         ├── bicie (4)  →  /technologia/tag/bicie
@@ -361,7 +363,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── wejście (3)  →  /technologia/tag/wejscie
         ├── proces technologiczny (11)  →  /technologia/tag/proces
         ├── tolerancje (14)  →  /technologia/tag/tolerancje
-        ├── pomiar (11)  →  /technologia/tag/pomiar
+        ├── pomiar (12)  →  /technologia/tag/pomiar
         └── rysunek (2)  →  /technologia/tag/rysunek
 ```
 
@@ -475,7 +477,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 912 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 748 | 4 | 0 | 1 | 8 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |
-| [Chłodzenie i obróbka na sucho](https://gcat.pl/technologia/proces/chlodzenie) | 919 | 5 | 0 | 0 | 14 | podstawy | szkic |
+| [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
+| [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 609 | 3 | 0 | 0 | 16 | podstawy | szkic |
 
 **Mocowanie**
 

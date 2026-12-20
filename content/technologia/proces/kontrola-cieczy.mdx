@@ -1,0 +1,178 @@
+---
+title: Przygotowanie i kontrola cieczy obróbkowych
+slug: kontrola-cieczy
+dzial: proces
+typ: temat
+order: 51
+miniatura: tech-ciecz-odczyt
+short: >-
+  Jak przygotować emulsję, zmierzyć stężenie i policzyć dolewkę z bilansu. Co
+  oznaczają piana, zapach i osad i kiedy działać od razu.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-19
+sources:
+  - id: masterfluids-stezenie
+    where: >-
+      stężenie = odczyt × współczynnik; współczynniki od 0,9 do 3,4; najpierw
+      woda, potem koncentrat
+  - id: masterfluids-faq
+    where: >-
+      dolewka słabsza od stężenia roboczego, bo paruje woda: 2,5–3% przy 5%;
+      bakterie beztlenowe, olej obcy, piana
+  - id: fuchs-ciecze
+    where: >-
+      dolewka zwykle 1/3–1/2 stężenia początkowego; nie dolewać samej wody;
+      koncentrat do wody
+  - id: msc-ciecze
+    where: >-
+      przy aluminium więcej cieczy ubywa z wiórami, więc dolewka musi być
+      mocniejsza
+  - id: blaser-refraktometr
+    where: >-
+      zerowanie wodą, współczynnik produktu, rozmyta granica przy niestabilnej
+      emulsji albo oleju obcym
+  - id: hoffmann-refraktometr
+    where: refraktometr tylko do cieczy mieszających się z wodą
+  - id: cte-ciecze
+    where: >-
+      miękka woda sprzyja pianie, twarda tworzy nierozpuszczalne osady, sole
+      sprzyjają korozji
+  - id: fuchs-piana
+    where: >-
+      przyczyny piany: zassane powietrze, kawitacja, poziom w zbiorniku, wysokie
+      ciśnienie i przepływ, jakość wody
+  - id: castrol-problemy-cieczy
+    where: >-
+      wysokie stężenie i miękka woda jako przyczyny piany; korozja, osad i zapach
+  - id: hse-bakterie
+    where: test zanurzeniowy raz w tygodniu; progi 10⁴ i 10⁶ CFU/ml i działania
+  - id: hse-mw5
+    where: >-
+      cotygodniowy pomiar stężenia i pH, olej obcy poniżej 2%, zapisy przez co
+      najmniej pięć lat, rękawice tylko przy wyłączonej maszynie
+  - id: hse-zdrowie
+    where: >-
+      zapalenie skóry, astma zawodowa i alergiczne zapalenie pęcherzyków
+      płucnych od mgły cieczy
+  - id: masterfluids-032
+    where: >-
+      olej obcy zawyża odczyt refraktometru; za wysokie stężenie — osady i
+      zapalenie skóry
+  - id: fuchs-przewodnik
+    where: >-
+      na pryzmat tylko emulsja bez wolnego oleju; za wysokie stężenie — piana i
+      podrażnienie skóry
+  - id: fuchs-kontrola
+    where: próbka w czystym naczyniu, nadmiar oleju obcego rozmywa granicę
+  - id: osha-ciecze
+    where: za wysokie stężenie — zapalenie skóry, pienienie i duże osady
+powiazane:
+  kody:
+    - m08-m09
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - chlodzenie
+  - pomiar
+---
+W zbiorniku brakuje 40 litrów cieczy. Ile koncentratu potrzeba do uzupełnienia poziomu? Najpierw zmierz stężenie cieczy, która została. Z wiórami ubywa gotowa mieszanina, a przy parowaniu ubywa przede wszystkim woda. Przy tym samym ubytku potrzeby mogą się różnić.
+
+## Teoria \{#teoria}
+
+**Stężenie robocze** mówi, ile koncentratu jest w gotowej cieczy. To co innego niż zawartość oleju w koncentracie, od której zależy [rodzaj cieczy](/technologia/proces/chlodzenie#rodzaje-cieczy).
+
+Zakres stężenia podaje karta produktu. Za niskie sprzyja korozji, bakteriom i zużyciu narzędzi. Za wysokie może zwiększać ilość osadów, także lepkich, oraz ryzyko pienienia i podrażnienia skóry. To, czy osad jest lepki, zależy też od rodzaju cieczy i zanieczyszczeń.
+
+### Nowa mieszanina \{#nowa}
+
+**Przykład.** Pusty zbiornik na 200 l, stężenie docelowe 6%. Wartości przyjęte do rachunku.
+
+<Wzor f="V_k = 200 \cdot 0,06 = 12\ \text{l} \\ V_w = 200 - 12 = 188\ \text{l}" caption="Koncentrat; Woda" kind="obliczenie" />
+
+Najpierw wlewa się wodę, potem koncentrat. Odwrotna kolejność grozi niestabilną emulsją (Master Fluid Solutions, FUCHS). Sposób mieszania podaje karta produktu.
+
+## Pomiar refraktometrem \{#refraktometr}
+
+1. **Wyzeruj** przyrząd wodą, najlepiej tą samą, z której robisz emulsję.
+2. **Pobierz próbkę** bez wolnego oleju i osadu, najlepiej z bezpiecznego punktu poboru w wymieszanym obiegu. Ze zbiornika nie bierz warstwy z powierzchni ani osadu z dna.
+3. **Odczytaj** granicę między jasnym a ciemnym polem.
+4. **Pomnóż** odczyt przez współczynnik z karty produktu.
+
+<Diagram id="tech-ciecz-odczyt" />
+
+<Wzor f="c = R \cdot k_r" legend="c — stężenie [%]; R — odczyt refraktometru [°Bx]; k_r — współczynnik cieczy z karty produktu [–]" caption="Stężenie z odczytu refraktometru" />
+
+Bez współczynnika łatwo o duży błąd. Wynosi on od 0,9 dla niektórych emulsji do 3,4 dla cieczy syntetycznych (Master Fluid Solutions). Olej obcy może zawyżać odczyt, bo też załamuje światło. Refraktometr nadaje się tylko do cieczy mieszających się z wodą.
+
+## Dolewka \{#dolewka}
+
+Sprawdź, jak bardzo wynik zależy od tego, którędy ubyła ciecz:
+
+<Diagram id="tech-ciecz-dolewka" />
+
+* **Paruje woda:** stężenie w zbiorniku rośnie, więc dolewka ma być słabsza. Master Fluid Solutions podaje 2,5–3% przy stężeniu roboczym 5%, a FUCHS 1/3–1/2 stężenia początkowego.
+* **Ciecz wychodzi z wiórami:** stężenie się nie zmienia, więc dolewka ma mieć pełne stężenie. Dużo cieczy wynoszą na przykład wióry aluminiowe.
+
+Te zalecenia są dobrym punktem startu, ale nie zastąpią pomiaru. Dolewkę liczy się z bilansu:
+
+<Wzor f="c_d = \frac{V_1 \cdot c_1 - V_0 \cdot c_0}{V_1 - V_0}" legend="c_d — stężenie dolewki [%]; V_1 — poziom docelowy [l]; c_1 — stężenie docelowe [%]; V_0 — ilość cieczy w zbiorniku [l]; c_0 — zmierzone stężenie [%]" caption="Stężenie dolewki" />
+
+**Przykład.** Zostało 160 l o stężeniu 5%. Cel to 200 l i 6%.
+
+<Wzor f="c_d = \frac{200 \cdot 6 - 160 \cdot 5}{200 - 160} = 10\ \text{\%} \\ V_k = 40 \cdot 0,10 = 4\ \text{l}" caption="Stężenie dolewki; Koncentrat, do tego 36 l wody" kind="obliczenie" />
+
+Gdyby dolać 40 l o stężeniu 2,5%, w zbiorniku byłoby tylko 4,5%:
+
+<Wzor f="c = \frac{160 \cdot 5 + 40 \cdot 2,5}{200} = 4,5\ \text{\%}" caption="Stężenie po za słabej dolewce" kind="obliczenie" />
+
+Własne dane wpisz do [kalkulatora cieczy](/kalkulator/ciecz).
+
+## Co mówi ciecz \{#objawy}
+
+Wybierz objaw. Zobaczysz możliwe przyczyny i to, czego jeszcze nie wiesz:
+
+<Diagram id="tech-ciecz-objawy" />
+
+## Kontrola co tydzień \{#kontrola}
+
+Brytyjski urząd HSE zaleca co tydzień mierzyć stężenie i pH, sprawdzać olej obcy i robić test zanurzeniowy na bakterie. Wyniki warto zapisywać, bo dopiero szereg pomiarów pokazuje trend.
+
+<Table caption="Wynik testu zanurzeniowego i działanie według HSE">
+  | Wynik                         | Ocena          | Co zrobić                                                  |
+  | ----------------------------- | -------------- | ---------------------------------------------------------- |
+  | poniżej 10 000 CFU/ml         | dobra kontrola | utrzymać regularne kontrole                                |
+  | od 10 000 do 1 000 000 CFU/ml | do poprawy     | sprawdzić stan cieczy i ustawić ją według zaleceń dostawcy |
+  | od 1 000 000 CFU/ml           | brak kontroli  | działać od razu, zwykle spuścić ciecz i wyczyścić układ    |
+</Table>
+
+CFU/ml to liczba kolonii z mililitra cieczy. W Polsce obowiązują procedury zakładu i krajowe przepisy BHP. Tabela pokazuje przykład, jak urząd ocenia ryzyko.
+
+## Na czym opierają się wskazówki \{#podstawy}
+
+<Table caption="Trzy rodzaje wskazówek w tej lekcji">
+  | Wskazówka                                           | Rodzaj                                              |
+  | --------------------------------------------------- | --------------------------------------------------- |
+  | kolejność mieszania, współczynnik, próbka bez oleju | zalecenie producenta: Master Fluid Solutions, FUCHS |
+  | skutki za wysokiego stężenia                        | producenci i urząd OSHA z USA                       |
+  | stężenie dolewki                                    | zasada fizyczna: bilans objętości                   |
+  | pobór próbki z wymieszanego obiegu                  | dobra praktyka                                      |
+  | usuwanie mokrych wiórów z części                    | dobra praktyka, bez bezpośredniego źródła           |
+</Table>
+
+## Na co uważać \{#na-co-uważać}
+
+* **Nie zostawiaj mokrych wiórów na częściach.** Mogą zatrzymywać wilgoć i sprzyjać miejscowej korozji albo przebarwieniom. Nie dzieje się tak za każdym razem. Wióry usuwaj przy zatrzymanej maszynie i nigdy gołymi rękami.
+* **Mgła i skóra.** Wdychanie mgły cieczy może wywołać astmę zawodową, a kontakt ze skórą jej zapalenie (HSE). Objawy zgłoś służbie BHP lub lekarzowi medycyny pracy.
+* **Rękawice tylko przy zatrzymanej maszynie.** Przy wirujących częściach grożą wciągnięciem.
+* **Zapach zgniłych jaj.** Może oznaczać siarkowodór. Nie pochylaj się nad zbiornikiem, przewietrz i zgłoś to przełożonemu.
+* **Nie dodawaj środków chemicznych „na zapach”.** Najpierw stężenie, pH, olej obcy i czystość zbiornika. Środek i dawkę ustala dostawca cieczy.
+* **Zużyta ciecz to odpad.** Nie wylewa się jej do kanalizacji. Postępowanie określa karta charakterystyki i procedura zakładu.

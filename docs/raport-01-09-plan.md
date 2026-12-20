@@ -21,7 +21,10 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **E1b** Proces 1: siły | modele sił w toczeniu i frezowaniu, ugięcie, Kienzle, koło Merchanta | 07.L03 | – | scalona, #294 i #295 |
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | scalona, #296 i #297 |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | scalona, #298 |
-| **E2** Proces 2 | chłodzenie i smarowanie, stężenie, zużycie, trwałość | 07.L06A–L08 | T12, T13 | po B–D |
+| **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | w przeglądzie |
+| **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | po E2a |
+| **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | po E2b |
+| **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | po E2c |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po A |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po C, D |
@@ -244,3 +247,21 @@ Zamknięte (Łukasz, 19.12.2026): dostęp cieczy pod wiór (zwykłe zalewanie a 
 Model nie obejmuje podatności uchwytu, oprawki i maszyny, drgań ani temperatury przyrządu. Kalkulatory piszą to przy wyniku.
 
 Decyzja (Łukasz, 19.12.2026): przy podanej niepewności kalkulator rozszerzalności stosuje domyślną regułę ISO 14253-1:2017 (prawdopodobieństwo 95%), a nie zasadę całego przedziału wynik ± U.
+
+## Paczka E2a: odbiór
+
+Decyzje Łukasza (19.12.2026): E2 w trzech PR, kalkulator cieczy z trzema modułami teraz, koszty i karta kontroli po E2, wirtualny mikroskop w E2b na schemacie.
+
+| Wymaganie | Dowód |
+|---|---|
+| 07.L06A: funkcje cieczy, toczenie w 3D z trzema sposobami podania i oboma strumieniami | `proces/chlodzenie.mdx` (adres bez zmian), `components/ciecz/` |
+| Frezowanie: na sucho, zalewanie, przez narzędzie, MQL z cyklem cieplnym | `tech-ciecz-frezowanie` |
+| Wiercenie z głębokością, ruchem wiórów i zaleganiem | `tech-ciecz-wiercenie`, granica 3 × D według Sandvik Coromant |
+| Narost: bez bezwarunkowego wyłączania cieczy | tabela z wyjątkiem dla aluminium |
+| Wysokie ciśnienie, MQL, LN₂, CO₂, ryzyko gazów | bloki „Dla zaawansowanych” |
+| M08 to polecenie, nie potwierdzenie przepływu | sekcja „W G-kodzie” |
+| 07.L06B: nowa mieszanina 12 l i 188 l (T12), odczyt 4 °Bx × 1,5 = 6% | `lib/ciecz.ts`, `tests/ciecz.test.ts` |
+| Dolewka z bilansu: 160 l przy 5% do 200 l i 6% to 40 l o stężeniu 10%; blokada niemożliwych danych | ten sam test, `/kalkulator/ciecz` |
+| Diagnostyka bez doboru środków chemicznych | `tech-ciecz-objawy` |
+
+Weryfikacja Łukasza (20.12.2026): pięć wskazówek potwierdzonych i doprecyzowanych (przez narzędzie w głębokich kieszeniach, podział przepływu bez założenia 50/50, pobór próbki, mokre wióry, skutki za wysokiego stężenia). Obie lekcje mają tabelę „Na czym opierają się wskazówki”: zalecenie producenta, zasada fizyczna, dobra praktyka.

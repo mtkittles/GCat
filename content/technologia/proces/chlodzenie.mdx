@@ -1,16 +1,17 @@
 ---
-title: Chłodzenie i obróbka na sucho
+title: Chłodzenie i smarowanie podczas obróbki
 slug: chlodzenie
 dzial: proces
 typ: temat
 order: 50
+miniatura: tech-ciecz-wiercenie
 short: >-
-  Kiedy ciecz obróbkowa pomaga, a kiedy szkodzi. Artykuł opisuje rodzaje cieczy,
-  chłodziwo precyzyjne przy toczeniu, frezowanie na sucho, minimalne smarowanie
-  oraz pomiar i dolewanie emulsji z przykładami.
+  Kiedy ciecz ma chłodzić, kiedy smarować, a kiedy wypychać wióry. Toczenie,
+  frezowanie i wiercenie, praca na sucho, MQL i chłodzenie kriogeniczne.
 obrobka:
   - toczenie
   - frezowanie
+  - wiercenie
 poziom: 1
 normy: []
 stan: szkic
@@ -59,18 +60,7 @@ sources:
       jako odmiana chłodzenia
     loc: rozdz. 4.5
   - id: masterfluids-stezenie
-    where: >-
-      roztwór roboczy zwykle 5–10%; stężenie = odczyt refraktometru ×
-      współczynnik; współczynniki od 0,9 do 3,4; rodzaje koncentratów wg udziału
-      oleju; najpierw woda, potem koncentrat
-  - id: fuchs-ciecze
-    where: >-
-      koncentrat do wody; nie dolewać samej wody; dolewka zwykle o stężeniu
-      1/3–1/2 stężenia początkowego; pomiar przy stałym poziomie w zbiorniku
-  - id: hoffmann-refraktometr
-    where: >-
-      refraktometr tylko do cieczy mieszających się z wodą; współczynnik
-      korekcyjny cieczy, przykład 2,1 (odczyt 5% = 10,5%)
+    where: rodzaje koncentratów według udziału oleju
   - id: unist-mql
     where: >-
       DIN 69090 do 50 ml/h, wyjątkowo do 150 ml/h; zadaniem jest smarowanie;
@@ -79,6 +69,27 @@ sources:
     where: >-
       MQL jako obróbka prawie na sucho; zużycie od 10–100 ml/h do 2 l/h według
       różnych autorów
+  - id: sandvik-wiercenie-chlodziwo
+    where: >-
+      chłodzenie przez wiertło przy otworach głębszych niż 3 × D i materiałach
+      dających długi wiór; z zewnątrz przy płytkich otworach i dobrym wiórze;
+      wiercenie na sucho zwykle niezalecane
+  - id: iscar-wiercenie-chlodziwo
+    where: doprowadzenie przez kanały w wiertle, centralny albo skręcone
+  - id: cryo-review-2022
+    where: CO₂ jako czynnik chłodzący, łączenie z MQL
+  - id: tapoglou-cryo
+    where: >-
+      wrzenie azotu ok. −197 °C i CO₂ ok. −78 °C; różny mechanizm chłodzenia;
+      wymagane środki bezpieczeństwa
+  - id: stfc-kriogenika
+    where: gaz wypiera tlen; wentylacja, czujniki tlenu i ocena ryzyka
+  - id: hse-zdrowie
+    where: mgła cieczy może wywołać astmę zawodową, kontakt ze skórą jej zapalenie
+  - id: sandvik-qd
+    where: >-
+      głębokie i wąskie rowki: główną trudnością jest odprowadzanie wiórów,
+      ciecz doprowadzona przez frez je wypłukuje
 powiazane:
   kody:
     - m08-m09
@@ -92,93 +103,109 @@ tagi:
   - wior
   - zuzycie
 ---
-Ciecz obróbkowa obniża temperaturę ostrza i pomaga kontrolować wiór. Nie zawsze jednak pomaga. Przy frezowaniu bywa przyczyną [pęknięć ostrza](/technologia/proces/zuzycie-ostrza), a przy toczeniu decyduje o tym, jak łamie się [wiór](/technologia/proces/wior). Dlatego o chłodzeniu decyduje rodzaj obróbki, a nie przyzwyczajenie. Druga połowa artykułu dotyczy utrzymania emulsji, bo źle przygotowana ciecz psuje narzędzia i maszynę.
+Przy toczeniu długi wiór owija się wokół wałka. Przy frezowaniu na ostrzach pojawiają się drobne pęknięcia. W pierwszym przypadku warto sprawdzić, gdzie trafia strumień cieczy. W drugim ważne jest również to, jak często ostrze nagrzewa się i stygnie. Zacznij od ustalenia, czy chcesz przede wszystkim odprowadzić ciepło, ograniczyć tarcie czy usunąć wióry.
 
 ## Teoria \{#teoria}
 
-Zaleski i Matuszak podają, że ponad 99,5% pracy skrawania zamienia się w ciepło. Ciecz działa na dwa sposoby. **Chłodzenie** odbiera część ciepła. **Smarowanie** zmniejsza tarcie i utrudnia przywieranie materiału. Rozkład temperatury pokazuje lekcja [Ciepło i temperatura przy skrawaniu](/technologia/proces/cieplo-i-temperatura). Według Sandvik Coromant prędkość skrawania wpływa na temperaturę silniej niż inne czynniki, więc ciecz nie zastąpi doboru prędkości.
+Ciecz robi trzy różne rzeczy:
+
+* **Chłodzi:** odbiera ciepło z ostrza, wióra i przedmiotu.
+* **Smaruje:** zmniejsza tarcie i utrudnia [przywieranie materiału](/technologia/proces/tarcie-i-narost).
+* **Wypycha wióry:** z rowka, kieszeni albo otworu.
+
+Nie każda metoda robi wszystko naraz. Prędkość skrawania i tak wpływa na temperaturę najsilniej (Sandvik Coromant), więc ciecz nie zastąpi doboru prędkości. Skąd bierze się ciepło, wyjaśnia lekcja [Ciepło i temperatura](/technologia/proces/cieplo-i-temperatura).
 
 ### Rodzaje cieczy \{#rodzaje-cieczy}
 
 <Diagram id="tech-rodzaje-cieczy" />
 
-Zaleski i Matuszak dzielą ciecze na olejowe, emulsyjne i syntetyczne. Master Fluid Solutions dzieli koncentraty mieszane z wodą według udziału oleju:
-
-* **Emulsja:** co najmniej 40% oleju w koncentracie.
-* **Mikroemulsja:** 20–50% oleju.
-* **Półsyntetyczna:** 0–20% oleju.
-* **Syntetyczna:** bez oleju mineralnego.
-
-Olej nierozcieńczany stosuje się bez wody. Wybór konkretnej cieczy zależy od materiału, operacji i maszyny, więc decyduje karta produktu.
+Olej stosuje się bez rozcieńczania. Pozostałe koncentraty miesza się z wodą. Rysunek pokazuje podział według jednego dostawcy, Master Fluid Solutions. Zakresy nachodzą na siebie, a inny producent może je podać inaczej. O wyborze decyduje karta produktu, materiał i maszyna.
 
 ## Toczenie \{#toczenie}
 
-<Diagram id="tech-chlodziwo-dysze" />
+<Diagram id="tech-ciecz-toczenie" />
 
-Sandvik Coromant opisuje dwa strumienie chłodziwa precyzyjnego. Strumień nad płytką trafia w strefę skrawania od strony natarcia. Tworzy klin hydrauliczny między płytką a wiórem, dzięki czemu ciecz może dotrzeć głębiej niż przy zwykłym zalewaniu. Obniża temperaturę i poprawia kontrolę wióra, a pod wysokim ciśnieniem pomaga go łamać. Strumień pod płytką chłodzi powierzchnię przyłożenia. Działa już przy niskim ciśnieniu, a wyższe ciśnienie bardziej wydłuża trwałość.
+Strumień nad płytką tworzy klin hydrauliczny między płytką a wiórem. Dzięki temu ciecz może dotrzeć głębiej niż przy zwykłym zalewaniu. Przy wysokim ciśnieniu pomaga też łamać [wiór](/technologia/proces/wior). Strumień pod płytką chłodzi przyłożenie i działa już przy niskim ciśnieniu.
 
-W narzędziach do materiałów trudnoobrabialnych stosuje się też strumienie pod wysokim ciśnieniem. Ciśnienie i przepływ dobiera się według dokumentacji narzędzia i obrabiarki, z uwzględnieniem ograniczeń całego układu. Wpływ na trwałość zależy od materiału i operacji, więc nie da się go podać jednym procentem.
+Gdy obie dysze zasila jedna pompa, przepływ rozdziela się między nie, ale niekoniecznie po równo. Podział zależy od oporu kanałów i wylotów. Otwarcie drugiej dyszy może też zmienić ciśnienie i cały przepływ.
 
-Sandvik Coromant zauważa też, że toczenie na sucho bywa korzystne ze względu na środowisko i koszt, bo odpada zakup i utrzymanie cieczy. Warunkiem jest narzędzie dobrane do takiej pracy.
+Wpływ na trwałość zależy od materiału i operacji, więc nie podajemy jednego procentu. Gdy toczysz na sucho, dobierz do tego narzędzie, geometrię i gatunek z producentem.
 
 ## Frezowanie \{#frezowanie}
 
-<Diagram id="tech-cykl-cieplny-frezowanie" />
+Ząb frezu w każdym obrocie nagrzewa się i stygnie. Porównaj cztery sposoby:
 
-Frezowanie jest przerywane: ostrze na przemian nagrzewa się do około 1000 °C i stygnie. Według Sandvik Coromant ciecz pogłębia te zmiany i sprzyja pęknięciom termicznym. Frezowanie na sucho wydłuża trwałość krawędzi, a obróbkę zgrubną prowadzi się na sucho. Gdy frezuje się na mokro, ciecz podaje się obficie.
+<Diagram id="tech-ciecz-frezowanie" />
 
-<Table caption="Ciecz obróbkowa według Sandvik Coromant i ISCAR">
-  | Sytuacja                                       | Zalecenie                                                            |
-  | ---------------------------------------------- | -------------------------------------------------------------------- |
-  | toczenie, kłopot z wiórem                      | chłodziwo precyzyjne nad płytką, wyższe ciśnienie                    |
-  | toczenie, krótka trwałość                      | chłodziwo pod płytką                                                 |
-  | frezowanie zgrubne                             | na sucho                                                             |
-  | frezowanie wykańczające stali nierdzewnej      | ciecz albo mgła / minimalne smarowanie, gdy wymaga tego powierzchnia |
-  | pęknięcia termiczne                            | wyłączyć ciecz albo podawać ją obficie i bez przerw                  |
-  | narost przy frezowaniu płytkami, bez aluminium | wyłączyć ciecz i zwiększyć prędkość skrawania                        |
-  | frezowanie aluminium                           | stosować ciecz, żeby materiał nie przywierał do krawędzi             |
+<Table caption="Frezowanie płytkami z węglika według Sandvik Coromant i ISCAR">
+  | Sytuacja                            | Zalecenie                                                 |
+  | ----------------------------------- | --------------------------------------------------------- |
+  | stal, zgrubnie                      | na sucho                                                  |
+  | stal nierdzewna, zgrubnie           | na sucho, żeby ograniczyć pęknięcia cieplne               |
+  | stal nierdzewna, wykańczająco       | ciecz albo mgła, gdy wymaga tego powierzchnia             |
+  | aluminium                           | ciecz, żeby materiał nie przywierał do krawędzi           |
+  | pęknięcia cieplne                   | podawać ciecz obficie i bez przerw albo pracować na sucho |
+  | narost, materiał inny niż aluminium | wyłączyć ciecz i zwiększyć prędkość w zakresie płytki     |
 </Table>
+
+W głębokiej kieszeni albo wąskim rowku strumień z zewnątrz często nie dociera do dna. Wtedy warto rozważyć chłodzenie przez narzędzie, przede wszystkim dlatego, że pomaga wypłukać wióry. Nie jest to metoda najlepsza w każdej operacji. Przy zgrubnym frezowaniu stali nadal obowiązuje zalecenie pracy na sucho, a wióry można usuwać sprężonym powietrzem.
+
+Stopy tytanu i stopy żaroodporne mają własne zalecenia. Decyduje katalog narzędzia.
+
+## Wiercenie \{#wiercenie}
+
+W otworze ciecz musi dostać się do dna, a wióry muszą wyjść. Zmień głębokość i sposób doprowadzenia:
+
+<Diagram id="tech-ciecz-wiercenie" />
+
+Sandvik Coromant zaleca doprowadzenie przez wiertło przy otworach głębszych niż 3 × D i przy materiałach, które dają długi wiór. Ciecz z zewnątrz wystarcza w płytkich otworach, gdy wiór jest krótki. Wiercenia na sucho firma zwykle nie zaleca, a przy stalach nierdzewnych i stopach żaroodpornych odradza je całkowicie.
+
+<Rozwin tytul="Dla zaawansowanych: wysokie ciśnienie">
+  Strumień pod wysokim ciśnieniem skraca styk wióra z płytką i pomaga go łamać. Potrzebne są do tego odpowiednia pompa, filtracja, oprawka i płytka. Ciśnienie bez wystarczającego przepływu nie da efektu. Zakres podaje producent narzędzia i obrabiarki.
+</Rozwin>
 
 ## Minimalne smarowanie \{#mql}
 
 <Diagram id="tech-mql" />
 
-Minimalne smarowanie (MQL) podaje mgłę oleju w sprężonym powietrzu prosto w strefę skrawania. Unist podaje za normą DIN 69090 do 50 ml oleju na godzinę, wyjątkowo do 150 ml/h. Zadaniem jest smarowanie, a nie chłodzenie. Na wiórach zostaje mniej niż 2% cieczy, więc wióry są prawie suche. Boswell i współautorzy nazywają MQL obróbką prawie na sucho i zestawiają zużycie podawane przez różnych autorów: od 10–100 ml/h do 2 l/h. Chłodzenie zalewowe zużywa znacznie więcej cieczy.
+MQL podaje mgłę oleju w sprężonym powietrzu prosto w strefę skrawania. Unist podaje za normą DIN 69090 do 50 ml oleju na godzinę, wyjątkowo do 150 ml/h. Zadaniem jest smarowanie, a nie chłodzenie. Na wiórach zostaje mniej niż 2% cieczy, więc są prawie suche. Ta metoda nie spłukuje wiórów i wymaga odciągu mgły.
 
-Sandvik Coromant wskazuje mgłę lub minimalne smarowanie przy wykańczającym frezowaniu stali austenitycznej i duplex, gdy powierzchnia wymaga smarowania. Zgrubnie te same materiały frezuje się na sucho, żeby uniknąć pęknięć termicznych. MQL daje smarowanie bez zalewania ostrza cieczą.
+<Rozwin tytul="Dla zaawansowanych: chłodzenie kriogeniczne">
+  Zamiast cieczy podaje się skroplony gaz, który paruje w strefie skrawania i nie zostawia śladu na części:
 
-## Stężenie emulsji \{#stezenie}
+  * **Azot, LN₂:** wrze w około −197 °C. Chłodzi samą niską temperaturą.
+  * **Dwutlenek węgla, CO₂:** dociera w butli albo przewodzie pod ciśnieniem i ochładza się do około −78 °C dopiero przy rozprężeniu.
 
-<Diagram id="tech-refraktometr" />
+  Gaz chłodzi, ale słabo smaruje. Dlatego bada się układy łączone, na przykład CO₂ z MQL. Metodę stosuje się głównie w badaniach i przy materiałach trudnoobrabialnych, na przykład stopach tytanu.
 
-Master Fluid Solutions podaje typowe stężenie roztworu roboczego 5–10%. Stężenie mierzy się refraktometrem. Odczyt w stopniach Brix mnoży się przez współczynnik cieczy z karty produktu. Współczynniki wynoszą od 0,9 dla emulsji do 3,4 dla cieczy syntetycznych. Hoffmann podaje przykład współczynnika 2,1: odczyt 5 daje stężenie 10,5%. Refraktometr nadaje się tylko do cieczy mieszających się z wodą.
-
-<Wzor f="c = R \cdot k_r" legend="c — stężenie [%]; R — odczyt refraktometru [Brix]; k_r — współczynnik cieczy z karty produktu" caption="Stężenie z odczytu refraktometru" />
-
-**Przykład: nowa emulsja.** Zbiornik ma 200 l, docelowe stężenie 6%. Wartości przyjęte do rachunku.
-
-<Wzor f="V_k = 200 \cdot 0,06 = 12\ \text{l} \\ V_w = 200 - 12 = 188\ \text{l}" caption="Koncentrat; Woda" kind="obliczenie" />
-
-Według Master Fluid Solutions i FUCHS najpierw wlewa się wodę, potem koncentrat. Odwrotna kolejność grozi emulsją odwróconą. Po wymieszaniu refraktometr pokazuje 4,0 Brix, a współczynnik z karty wynosi 1,5 (przyjęte do rachunku). Stężenie: 4,0 · 1,5 = 6,0%, zgodnie z założeniem.
-
-**Przykład: dolewka.** W zbiorniku ubyło 40 l. FUCHS zaleca dolewać mieszankę o stężeniu 1/3–1/2 stężenia początkowego, a nigdy samą wodę. Przy 6% wychodzi 2–3%. Dla 2,5% (przyjęte do rachunku):
-
-<Wzor f="V_k = 40 \cdot 0,025 = 1\ \text{l}" caption="Koncentrat w dolewce" kind="obliczenie" />
-
-Do 39 l wody wlewa się 1 l koncentratu. Stężenie mierzy się przy stałym poziomie w zbiorniku, bo inaczej odczyty nie są porównywalne (FUCHS).
-
-### Utrzymanie cieczy \{#utrzymanie}
-
-FUCHS zaleca regularny pomiar stężenia, filtrację i obserwację cieczy. Sygnałem problemu są zmiana zapachu, osady i grzyby w zbiorniku. Wtedy samo dolanie koncentratu nie wystarczy i decyzję o wymianie podejmuje się z dostawcą cieczy. Przy minimalnym smarowaniu cieczy w zbiorniku jest mało, ale Unist wskazuje inne ryzyko. Przy dużej produkcji stosuje się suche filtry mgły z wykrywaniem iskier i gaszeniem.
+  Rozprężony gaz wypiera tlen z powietrza i grozi uduszeniem bez ostrzeżenia. Instalacja wymaga oceny ryzyka, wentylacji i czujników tlenu. Skroplony gaz powoduje też oparzenia zimnem.
+</Rozwin>
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M09](/kody/m08-m09) i lekcja F2.4. Przy frezowaniu na sucho program nie zawiera M08. Ciśnienie i rodzaj chłodzenia zależą od maszyny; kody chłodzenia przez wrzeciono i MQL są do weryfikacji w dokumentacji obrabiarki.
+Ciecz włącza się kodem M08, a wyłącza kodem M09. Opisują je karta [M08 i M09](/kody/m08-m09) i lekcja F2.4. Kod jest tylko poleceniem. Nie potwierdza, że ciecz naprawdę płynie: zawór może być zamknięty, dysza zatkana, a zbiornik pusty.
+
+Kody chłodzenia przez wrzeciono i MQL zależą od maszyny. Sprawdź je w instrukcji obrabiarki.
+
+## Stężenie i stan cieczy \{#stezenie}
+
+Jak przygotować emulsję, zmierzyć stężenie i policzyć dolewkę, pokazuje lekcja [Przygotowanie i kontrola cieczy](/technologia/proces/kontrola-cieczy).
+
+## Na czym opierają się wskazówki \{#podstawy}
+
+<Table caption="Trzy rodzaje wskazówek w tej lekcji">
+  | Wskazówka                                             | Rodzaj                                                                                     |
+  | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+  | na sucho czy z cieczą przy frezowaniu                 | zalecenie producenta: Sandvik Coromant, ISCAR                                              |
+  | przez wiertło powyżej 3 × D                           | zalecenie producenta: Sandvik Coromant                                                     |
+  | podział przepływu między dwie dysze                   | zasada fizyczna: bilans przepływu                                                          |
+  | przez narzędzie w głębokiej kieszeni                  | dobra praktyka; producent potwierdza, że w głębokich rowkach kluczowe jest usuwanie wiórów |
+  | najpierw sprawdzić strumień, potem zmieniać parametry | dobra praktyka                                                                             |
+</Table>
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Przerywany strumień jest gorszy niż brak cieczy.** Sandvik Coromant i ISCAR wymieniają zmienne podawanie cieczy jako przyczynę pęknięć termicznych.
-* **Temperaturę ustala głównie prędkość skrawania.** Działa silniej niż inne parametry. Chłodzenie nie zastąpi doboru prędkości.
-* **Obróbka na sucho wymaga dobranego narzędzia.** Sandvik Coromant przy toczeniu na sucho zaleca dobrać narzędzie, geometrię i gatunek płytki z producentem.
-* **Rada o naroście zależy od materiału.** Przy frezowaniu płytkami Sandvik Coromant zaleca zwykle wyłączyć ciecz i zwiększyć prędkość, żeby podnieść temperaturę. Aluminium jest wyjątkiem: tam ciecz stosuje się, żeby materiał nie przywierał. Przyczyny opisuje lekcja [Tarcie i narost na ostrzu](/technologia/proces/tarcie-i-narost).
-* **Sama woda w dolewce obniża stężenie.** Każda taka dolewka obniża stężenie poniżej zalecanego. Stężenie sprawdza się regularnie refraktometrem.
+* **Przerywany strumień bywa gorszy niż brak cieczy.** Sandvik Coromant i ISCAR wymieniają zmienne podawanie cieczy jako przyczynę pęknięć cieplnych.
+* **Rada zależy od materiału i operacji.** Zalecenia dla wiercenia nie przenoś na frezowanie, a zaleceń dla stali na aluminium.
+* **Sprawdź przepływ, zanim zmienisz parametry.** Zobacz, czy strumień trafia w ostrze, a filtr i dysza są drożne. Dyszę ustawiaj przy zatrzymanej maszynie.
+* **Mgła szkodzi.** Wdychanie mgły cieczy może wywołać astmę zawodową, a kontakt ze skórą jej zapalenie (HSE). Działaj przy zamkniętych osłonach i sprawnym odciągu.
