@@ -19,7 +19,7 @@ const CO = { walek: ["wałek", "Średnica"], otwor: ["otwór", "Średnica otworu
 const START = { d: 100.01, T: 45, al: 11.5, gd: 99.985, gg: 100.015, U: 0 };
 export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
   const id = useId(), [co, setCo] = useState<keyof typeof CO>("walek"), [kier, setKier] = useState("do20"), [juz, setJuz] = useState("nie"), [p, setP] = useState(START), [mat, setMat] = useState("stal"), [bad, setBad] = useState<Record<string, boolean>>({}), [Tz, setTz] = useState<number | null>(null), [t0, setT0] = useState({ t: 0, T: 45 });
-  const [ref, czas, play, setPlay] = useClock(true, false);
+  const [ref, czas, play, setPlay] = useClock(true, false), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
   const ust = (x: keyof typeof START) => (v: number) => { setP((s) => ({ ...s, [x]: v })); if (x === "T") { setPlay(false); setTz(null); } }, onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok }));
   const odczyt = kier === "do20", bez = odczyt && juz === "tak", d20 = !odczyt || bez ? p.d : wymiar20(p.d, p.T, p.al), dT = wymiarW(d20, p.T, p.al), dm = (dT - d20) * 1000, stopien = d20 * p.al * 1e-3;
   const bladGr = p.gd >= p.gg, stale = Object.values(bad).some(Boolean), pz = polozenie(d20, p.gd, p.gg), pT = polozenie(dT, p.gd, p.gg), oc = p.U > 0 && !bladGr ? ocenaISO(d20, p.gd, p.gg, p.U / 1000) : null;
@@ -27,7 +27,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
   const lo = Math.min(p.gd, d20 - p.U / 1000, dT), hi = Math.max(p.gg, d20 + p.U / 1000, dT), roz = Math.max(hi - lo, 1e-4), X = (v: number) => r1(30 + ((v - lo) / roz) * 300), podp = (x: number): "start" | "middle" | "end" => (x < 60 ? "start" : x > 300 ? "end" : "middle");
   const slowo = { "wewnątrz": "wewnątrz granic", "powyżej": "powyżej górnej granicy", "poniżej": "poniżej dolnej granicy" };
   const por = MAT_CIEPLNE.map((m) => ({ m, v: d20 * m.alfa * 1e-3 * (p.T - 20) })), pm = Math.max(...por.map((x) => Math.abs(x.v)), 1e-9);
-  const pole = (x: keyof typeof START, label: string, unit: string, max: number, zero = false) => <Field key={x} id={x} label={label} unit={unit} value={p[x]} onChange={(v) => { ust(x)(v); if (x === "al") setMat("wlasny"); }} rule={{ min: 0, max, minIncl: zero }} onValid={onValid} />;
+  const pole = (x: keyof typeof START, label: string, unit: string, max: number, zero = false) => <Field key={`${nr}-${x}`} id={x} label={label} unit={unit} value={p[x]} onChange={(v) => { ust(x)(v); if (x === "al") setMat("wlasny"); }} rule={{ min: 0, max, minIncl: zero }} onValid={onValid} />;
   return (
     <div className="calc-page kal">
       <PageHead title="Kalkulator rozszerzalności cieplnej" lead="Przelicz wymiar między temperaturą części a 20 °C i porównaj go z granicami tolerancji." crumbs={[{ href: "/", label: "Pulpit" }, { href: "/kalkulator", label: "Kalkulatory" }, { label: "Rozszerzalność" }]} />
@@ -80,7 +80,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
               <p className="calc-range">{oc.strefa ? `Zgodność wykazuje wynik od ${mm(oc.strefa[0])} do ${mm(oc.strefa[1])} mm.` : "Niepewność jest za duża dla tej tolerancji. Zgodności nie wykaże żaden wynik."} Umowa z klientem może określać inną regułę i wtedy ona obowiązuje.</p>
             </> : <p className="calc-range">To tylko położenie liczby względem granic, a nie decyzja o zgodności. Podaj niepewność pomiaru, żeby zastosować regułę ISO 14253-1.</p>}
           </div>)}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setMat("stal"); setKier("do20"); setJuz("nie"); setCo("walek"); setBad({}); setTz(null); setPlay(false); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setMat("stal"); setKier("do20"); setJuz("nie"); setCo("walek"); setNr((n) => n + 1); setTz(null); setPlay(false); }}>Wróć do przykładu</button></div></div>
         </section>
 
         <section className="calc-card kal-sz"><h2 className="calc-h">Ten sam wymiar, inne materiały</h2>

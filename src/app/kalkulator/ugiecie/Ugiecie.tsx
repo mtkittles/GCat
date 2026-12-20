@@ -31,7 +31,7 @@ const wynikTex = (mm: number) => { const v = mm * 1000; if (v === 0) return "0";
 
 export default function Ugiecie({ children }: { children?: ReactNode }) {
   const id = useId(), [k, setK] = useState<Przypadek>("uchwyt"), [dane, setDane] = useState(START), [u, setU] = useState(1), [odp, setOdp] = useState("od"), [bad, setBad] = useState<Record<string, boolean>>({}), [wz, setWz] = useState<{ opis: string; d: number } | null>(null), [t0, setT0] = useState({ t: 0, u: 1 });
-  const [ref, czas, play, setPlay] = useClock(true, false);
+  const [ref, czas, play, setPlay] = useClock(true, false), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
   const p = dane[k], ust = (x: keyof Dane) => (v: number) => setDane((s) => ({ ...s, [k]: { ...s[k], [x]: v } })), onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok }));
   const walek = k === "uchwyt" || k === "kiel" || k === "kly", narz = k === "wytaczak" || k === "frez", stale = Object.entries(bad).some(([i, v]) => v && i.startsWith(`${k}-`));
   const uMax = k === "kiel" || k === "kly" ? 0.98 : 1, fala = (x: number) => { const m = ((x % 2) + 2) % 2; return m > 1 ? 2 - m : m; };
@@ -40,7 +40,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
   const blad = (d: number) => (walek ? 2 * d : d), dOtw = k === "wytaczak" ? zmianaOtworu(p.D, del, delC) : 0, max = k === "kiel" || k === "kly" ? Array.from({ length: 401 }, (_, i) => i / 400).reduce((m, x) => { const d = podSila(pod, x * p.L, p.L, p.F, EI); return d > m.d ? { d, x } : m; }, { d: 0, x: 0 }) : null;
   const uwagi = [...ostrzezenia(p.L, p.d, Math.max(del, delC), k === "kiel" || k === "kly"), ...(k === "wytaczak" && p.d >= p.D ? ["Trzonek nie mieści się w otworze. Sprawdź średnice."] : []), ...(k === "scianka" && p.b < p.L ? ["Pasek jest węższy niż wysokość ścianki. Sąsiedni materiał usztywnia taki pasek, więc prawdziwe ugięcie może być mniejsze."] : [])];
   const wybor = (v: string) => { setPlay(false); setK(v as Przypadek); setU(v === "uchwyt" ? 1 : 0.6); }, mod = narz ? MOD_NARZ : MOD_CZ, naz = CASE.find((c) => c.k === k)!;
-  const pole = (x: keyof Dane, label: string, unit: string, maxV: number) => <Field key={`${k}-${x}`} id={`${k}-${x}`} label={label} unit={unit} value={p[x]} onChange={ust(x)} rule={{ min: 0, max: maxV }} onValid={onValid} />;
+  const pole = (x: keyof Dane, label: string, unit: string, maxV: number) => <Field key={`${nr}-${k}-${x}`} id={`${k}-${x}`} label={label} unit={unit} value={p[x]} onChange={ust(x)} rule={{ min: 0, max: maxV }} onValid={onValid} />;
   const wpl = k === "wytaczak" ? (dOtw < 0 ? "Otwór mniejszy o" : "Otwór większy o") : walek ? "Średnica większa o" : k === "scianka" ? "Ścianka grubsza o" : odp === "od" ? "Naddatek na ściance" : "Podcięcie ścianki", wplV = Math.abs(k === "wytaczak" ? dOtw : blad(del));
 
   /* ── rysunek ── */
@@ -113,7 +113,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
             <Out label={pion ? "Wysokość do grubości" : narz ? "Wysięg do średnicy" : "Długość do średnicy"} value={liczba(p.L / p.d)} unit=": 1" stale={stale} />
           </div>
           {!stale && uwagi.map((x) => <p key={x} className="note note-warn">{x}</p>)}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" disabled={stale} onClick={() => setWz({ opis: `${naz.n}, ${pion ? "t" : "d"} ${liczba(p.d)}, L ${liczba(p.L)} mm`, d: del })}>Zapamiętaj jako wariant 1</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setDane((s) => ({ ...s, [k]: START[k] })); setU(k === "uchwyt" ? 1 : 0.6); setBad({}); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" disabled={stale} onClick={() => setWz({ opis: `${naz.n}, ${pion ? "t" : "d"} ${liczba(p.d)}, L ${liczba(p.L)} mm`, d: del })}>Zapamiętaj jako wariant 1</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setDane((s) => ({ ...s, [k]: START[k] })); setU(k === "uchwyt" ? 1 : 0.6); setNr((n) => n + 1); }}>Wróć do przykładu</button></div></div>
           {wz && !stale && <p className="calc-range" aria-live="polite">Ugięcie względem wariantu 1 ({wz.opis}): <b>{liczba(del / wz.d)}×</b>, zmiana o <b>{liczba((del / wz.d - 1) * 100)}%</b>.</p>}
         </section>
 
