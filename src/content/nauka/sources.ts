@@ -1861,6 +1861,18 @@ export const sources: Record<string, Source> = {
     url: "https://cdn.standards.iteh.ai/samples/9151/fa7bcfc3345a409091210d0fafe0676d/ISO-3685-1993.pdf", accessed: "11/2026",
     internal: "Czytana tylko próbka (spis treści, rozdz. 1–8.1): definicje 3.3 (kryterium trwałości), 3.4 (trwałość), 8.1; wartości kryteriów (rozdz. 8.2, załącznik C) nieczytane — w treści bez liczb.",
   },
+  "umons-wymiana-ostrzy": {
+    id: "umons-wymiana-ostrzy", short: "UMONS — wymiana płytek przy toczeniu", author: "Université de Mons",
+    title: "Praca o polityce wymiany ostrzy skrawających (IFAC-PapersOnLine, 2020; tytuł opisowy)",
+    url: "https://orbi.umons.ac.be/bitstream/20.500.12907/25689/1/1-s2.0-S240589632030183X-main.pdf", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: rozrzut płytek, materiału i operacji sprawia, że próby prowadzą do bardzo ostrożnych czasów wymiany albo do braków.",
+  },
+  "machinerys-handbook-taylor": {
+    id: "machinerys-handbook-taylor", short: "Machinery's Handbook 31 — równanie Taylora", author: "Industrial Press",
+    title: "Machinery's Handbook, 31st Edition: Influence of Cutting Speed on Tool Life", edition: "strony elektroniczne 1350–1351",
+    url: "https://online.flippingbook.com/view/954192180/1350", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: prosta w skali logarytmicznej; C to prędkość przy T = 1 min; wykładnik z dwóch punktów; zakres trwałości do wyznaczania wykładnika dobiera się ostrożnie; stałe dotyczą jednego posuwu, głębokości i geometrii.",
+  },
   "johansson-trwalosc": {
     id: "johansson-trwalosc", short: "Johansson i in. — modele trwałości ostrza", author: "D. Johansson, S. Hägglund, V. Bushlya, J.-E. Ståhl",
     title: "Assessment of Commonly used Tool Life Models in Metal Cutting, Procedia Manufacturing 11 (2017) 602–609",

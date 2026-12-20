@@ -13,6 +13,7 @@ import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interakty
 import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
 import { CoolantJets } from "./figs-drgania";
 import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
+import { CostPanels, EdgeScatter, PartsPerEdge, TaylorLab } from "./interaktywne-trwalosc";
 import { AdhesionAtlas, BueCycle, BueSpeed, ZorevModel } from "./interaktywne-narost";
 
 /*
@@ -255,103 +256,6 @@ export function WearActions() {
   );
 }
 
-/* ================= trwałość przy trzech prędkościach ================= */
-export function WearAtSpeeds() {
-  const x0 = 44, y0 = 200, x1 = 340, yT = 46, crit = 110;
-  const ks = [1.25, 1.9, 3];
-  const curve = (k: number) => `M ${x0} ${y0} C ${x0 + 8} ${y0 - 30} ${x0 + 16} ${y0 - 40} ${x0 + 30} ${y0 - 42} L ${x0 + 30 + 190 / k} ${crit + 12} C ${x0 + 40 + 190 / k} ${crit + 4} ${x0 + 46 + 190 / k} ${crit - 20} ${x0 + 52 + 190 / k} ${yT + 20}`;
-  const Ts = ks.map((k) => x0 + 36 + 190 / k);
-  return (
-    <Fig id="tvb" title="Zużycie przy trzech prędkościach" h={246}
-      legend={[["acc", "VB w czasie"], ["cons", "kryterium VBB"], "dim"]}
-      caption={<>Im większa prędkość, tym szybciej zużycie dochodzi do kryterium; trzy pary prędkość–trwałość dają punkty do równania Taylora.</>}>
-      {(c) => (
-        <g>
-          <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="czas skrawania" yl="VB" />
-          <line x1={x0} y1={crit} x2={x1 - 10} y2={crit} className="p-cons" />
-          <T x={x0 + 8} y={crit - 6} cls="t-sm t-mut">VBB = 0,3 mm</T>
-          {ks.map((k, i) => <path key={k} d={curve(k)} className="p-acc thick" opacity={1 - i * 0.25} fill="none" />)}
-          {Ts.map((x, i) => (
-            <g key={i}>
-              <line x1={x} y1={crit} x2={x} y2={y0} className="p-ext" />
-              <T x={x} y={y0 + 16} anchor="middle" cls="t-sm t-mono">T{i + 1}</T>
-            </g>
-          ))}
-          <T x={Ts[2] - 6} y={crit - 40} anchor="end" cls="t-sm">v₃</T>
-          <T x={Ts[1] - 6} y={crit - 40} anchor="end" cls="t-sm">v₂</T>
-          <T x={Ts[0] - 6} y={crit - 40} anchor="end" cls="t-sm">v₁</T>
-          <T x={x0} y={y0 + 36} cls="t-sm t-mut">v₁ &lt; v₂ &lt; v₃, więc T₁ &gt; T₂ &gt; T₃</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= prosta Taylora w skali logarytmicznej ================= */
-export function TaylorLog() {
-  const X = (T: number) => 56 + Math.log10(T) * 110; // 1 → 56, 100 → 276
-  const Y = (v: number) => 206 - (Math.log10(v) - 2) * 220; // 100 → 206, 500 → 52
-  const C = 410, m = 0.24, vAt = (T: number) => C / T ** m;
-  return (
-    <Fig id="tty" title="Równanie Taylora w skali logarytmicznej" h={250}
-      legend={[["acc", "prosta Taylora"], ["cut", "punkty z prób"], "dim"]}
-      caption={<>W skali logarytmicznej zależność Vc od T jest prostą o nachyleniu m; dane przykładu z artykułu, przyjęte do rachunku.</>}>
-      {(c) => (
-        <g>
-          <Axes c={c} x0={56} y0={206} x1={346} y1={44} xl="T [min]" yl="Vc [m/min]" />
-          {[1, 10, 100].map((t) => (
-            <g key={t}>
-              <line x1={X(t)} y1={206} x2={X(t)} y2={212} className="p-con" />
-              <T x={X(t)} y={226} anchor="middle" cls="t-sm t-mono">{t}</T>
-            </g>
-          ))}
-          {[100, 200, 300, 500].map((v) => (
-            <g key={v}>
-              <line x1={50} y1={Y(v)} x2={56} y2={Y(v)} className="p-con" />
-              <T x={46} y={Y(v) + 4} anchor="end" cls="t-sm t-mono">{v}</T>
-            </g>
-          ))}
-          <line x1={X(1)} y1={Y(vAt(1))} x2={X(100)} y2={Y(vAt(100))} className="p-acc thick" />
-          {[[8, 250], [20, 200]].map(([t, v]) => <circle key={t} cx={X(t)} cy={Y(v)} r={5} className="p-fill-cut" />)}
-          <T x={X(8) + 8} y={Y(250) - 8} cls="t-sm t-mono">8 min · 250</T>
-          <T x={X(20) + 8} y={Y(200) - 8} cls="t-sm t-mono">20 min · 200</T>
-          <T x={X(10)} y={190} cls="t-sm t-mono">C ≈ 410 m/min przy T = 1</T>
-          <T x={X(3)} y={Y(vAt(3)) + 34} anchor="middle" cls="t-sm t-mono t-b">m ≈ 0,24</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= trwałość ekonomiczna ================= */
-export function EconomicLife() {
-  const x0 = 44, y0 = 206, x1 = 340, yT = 44;
-  const xs = Array.from({ length: 50 }, (_, i) => 0.25 + i * 0.03); // względna prędkość
-  const X = (v: number) => x0 + (v - 0.2) * 175;
-  const mach = (v: number) => 0.6 / v, tool = (v: number) => 0.12 * v ** 3;
-  const Y = (k: number) => y0 - k * 70;
-  const path = (f: (v: number) => number) => xs.filter((v) => Y(f(v)) > yT + 6).map((v, i) => `${i ? "L" : "M"} ${X(v).toFixed(1)} ${Y(f(v)).toFixed(1)}`).join(" ");
-  const sum = (v: number) => mach(v) + tool(v);
-  const ve = xs.reduce((b, v) => (sum(v) < sum(b) ? v : b), xs[0]);
-  return (
-    <Fig id="tte" title="Trwałość ekonomiczna a prędkość" h={250}
-      legend={[["cut", "koszt maszyny na sztukę"], ["bad", "koszt narzędzia na sztukę"], ["acc", "koszt razem"]]}
-      caption={<>Schemat: większa prędkość skraca czas maszyny, ale zużywa więcej ostrzy; minimum kosztu wyznacza prędkość i trwałość ekonomiczną.</>}>
-      {(c) => (
-        <g>
-          <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="prędkość skrawania" yl="koszt" />
-          <path d={path(mach)} className="p-cut thick" fill="none" />
-          <path d={path(tool)} className="p-bad thick" fill="none" />
-          <path d={path(sum)} className="p-acc thick" fill="none" />
-          <line x1={X(ve)} y1={Y(sum(ve))} x2={X(ve)} y2={y0} className="p-ext" />
-          <T x={X(ve) + 6} y={y0 - 8} cls="t-sm t-mono t-b">Ve</T>
-          <T x={X(ve)} y={Y(sum(ve)) - 10} anchor="middle" cls="t-sm">minimum</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
 /* ================= rodzaje drgań ================= */
 export function VibrationTypes() {
   const box = (x: number, y: number, w: number, t: string, cls = "panel-bg") => (
@@ -546,9 +450,10 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-pomiar-zuzycia": () => <WearMeasure />,
   "tech-mechanizmy-zuzycia": () => <WearMechanisms />,
   "tech-zuzycie-co-zmienic": () => <WearActions />,
-  "tech-zuzycie-trzy-predkosci": () => <WearAtSpeeds />,
-  "tech-taylor-log": () => <TaylorLog />,
-  "tech-trwalosc-ekonomiczna": () => <EconomicLife />,
+  "tech-trwalosc-czesci": () => <PartsPerEdge />,
+  "tech-taylor-log": () => <TaylorLab />,
+  "tech-trwalosc-ekonomiczna": () => <CostPanels />,
+  "tech-trwalosc-rozrzut": () => <EdgeScatter />,
   "tech-rodzaje-drgan": () => <VibrationTypes />,
   "tech-wykres-stabilnosci": () => <StabilitySliders />,
   "tech-sily-zrodla": () => <ForceSources />,

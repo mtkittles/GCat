@@ -374,3 +374,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .cdo-c { fill: color-mix(in srgb, var(--blue) 30%, var(--paper)); } .fig .cdo-k { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
 .cob-l { display: grid; gap: .15rem; margin: 0; padding-left: 1rem; list-style: disc; }
 .fig .cdo-w { fill: color-mix(in srgb, var(--blue) 60%, var(--paper)); }
+
+/* ───────────── trwałość ostrza (07.L08) ───────────── */
+.fig .rtp { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); stroke: var(--ink); stroke-width: .8; } .fig .rtc { fill: var(--paper); stroke: var(--ink-2); stroke-width: .8; } .fig .rtn { fill: color-mix(in srgb, var(--red) 34%, var(--paper)); stroke: var(--red); stroke-width: .8; stroke-dasharray: 3 2; }
+.fig .rtm { fill: var(--green); stroke: var(--paper); stroke-width: 1; } .fig .rtz { fill: color-mix(in srgb, var(--green) 13%, transparent); } .fig .zpt { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+.kal-tab { overflow-x: auto; } .kal-tab table { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); } .kal-tab :is(th, td) { padding: .4rem .35rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .kal-tab th { font-weight: 600; color: var(--ink-2); } .kal-tab :is(th:first-child) { text-align: left; }
