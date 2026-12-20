@@ -22,7 +22,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. B, C i 
 | **E1c** Proces 1: ciepło i narost | mapa nagrzania, wykres temperatury ostrza, rozszerzalność, narost w pięciu etapach | 07.L04, 07.L05 | – | scalona, #296 i #297 |
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | scalona, #298 |
 | **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | scalona, #300 |
-| **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | po E2a |
+| **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | w przeglądzie |
 | **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | po E2b |
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | po E2c |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
@@ -265,3 +265,18 @@ Decyzje Łukasza (19.12.2026): E2 w trzech PR, kalkulator cieczy z trzema moduł
 | Diagnostyka bez doboru środków chemicznych | `tech-ciecz-objawy` |
 
 Weryfikacja Łukasza (20.12.2026): pięć wskazówek potwierdzonych i doprecyzowanych (przez narzędzie w głębokich kieszeniach, podział przepływu bez założenia 50/50, pobór próbki, mokre wióry, skutki za wysokiego stężenia). Obie lekcje mają tabelę „Na czym opierają się wskazówki”: zalecenie producenta, zasada fizyczna, dobra praktyka.
+
+## Paczka E2b: odbiór
+
+| Wymaganie | Dowód |
+|---|---|
+| T13: koniec z wynikiem 24 min z dwóch punktów | `czasDoProgu` nie ekstrapoluje; prognoza tylko na życzenie, podpisana „Ekstrapolacja, nie wynik” |
+| Pięć pomiarów, 20,75 min, ukrywanie punktu, trafienie w próg, osobne krawędzie | `tech-zuzycie-proba`, `tests/zuzycie.test.ts` |
+| 1A: od śladu przez pomiar do mechanizmu | kolejność sekcji w `proces/zuzycie-ostrza.mdx` |
+| 2A: atlas ośmiu postaci i wirtualny mikroskop | `tech-zuzycie-atlas` (z ćwiczeniem), `tech-zuzycie-mikroskop` na schemacie ze skalą; zdjęcia później |
+| VBB i VBBmax, VBC, VBN, KT, KM, KB, KF od pierwotnej krawędzi | `tech-pomiar-zuzycia` |
+| 4A: wałek i otwór ⌀40 ±0,025, Δr = 0,03153 mm | `tech-zuzycie-wymiar`, bez wartości korekcji |
+| Trend serii, pomiar oddzielony od prognozy | `tech-zuzycie-seria` |
+| Tabela od objawu do kontroli, przykład z jednym wykruszonym zębem | sekcja „Od objawu do kontroli” |
+
+Skrót „co zmienić” (sześć wierszy) usunięty, bo powtarzał tabelę i był z nią niezgodny.
