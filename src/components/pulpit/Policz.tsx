@@ -10,7 +10,7 @@ import { liczba, obrotyPosuw, pozycja, szukajKodu, type KodMini } from "./rachun
 */
 const c = (v: number, d = 0) => v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
 function Pole({ sym, opis, ukryj, jedn, v, set, dodatnia }: { sym: ReactNode; opis: string; ukryj?: boolean; jedn: string; v: string; set: (s: string) => void; dodatnia?: boolean }) {
-  const id = useId(), n = liczba(v), blad = v.trim() === "" ? "Wpisz liczbę." : n === null ? "To nie jest liczba." : dodatnia && n <= 0 ? "Większa od zera." : null, zle = blad !== null;
+  const id = useId(), n = liczba(v), blad = v.trim() === "" ? "Wpisz liczbę." : n === null ? "To nie jest liczba." : dodatnia && n <= 0 ? "Musi być większe od zera." : null, zle = blad !== null;
   return (
     <div className="pl-pole">
       <label htmlFor={id}><b>{sym}</b> <span className={ukryj ? "sr-only" : undefined}>{opis}</span></label>
@@ -57,8 +57,8 @@ function Otwor({ on }: { on: boolean }) {
   return (
     <Karta on={on} ob="Pomiar i jakość" h="Położenie środka otworu w przekroju 2D" href="/pomiar/tolerancje-geometryczne/tolerancje-polozenia" link="Skąd ten wzór">
       <div className="pl-otw">
-        <svg viewBox="-60 -60 120 120" role="img" aria-label={w ? `Oś otworu ${w.ok === false ? "poza polem" : "w polu"} tolerancji` : "Pole tolerancji pozycji"}>
-          <path d="M-56 0H56M0 -56V56" className="pl-os" /><circle r="34" className={`pl-pole-t${w?.ok === false ? " is-zle" : ""}`} /><path d={`M0 0L${zl(px * s)} ${zl(py * s)}`} className="pl-wek" /><circle cx={zl(px * s)} cy={zl(py * s)} r="4.5" className="pl-pkt" />
+        <svg viewBox="-60 -60 120 120" role="img" aria-label={w && k ? `Środek otworu ${w.ok === false ? "poza polem" : "w polu"} tolerancji` : "Pole tolerancji pozycji"}>
+          <path d="M-56 0H56M0 -56V56" className="pl-os" /><circle r="34" className={`pl-pole-t${w?.ok === false ? " is-zle" : ""}`} />{w && k > 0 && <><path d={`M0 0L${zl(px * s)} ${zl(py * s)}`} className="pl-wek" /><circle cx={zl(px * s)} cy={zl(py * s)} r="4.5" className="pl-pkt" /></>}
         </svg>
         <div><Pole sym="Δx" opis="przesunięcie osi w X" ukryj jedn="mm" v={x} set={setX} /><Pole sym="Δy" opis="przesunięcie osi w Y" ukryj jedn="mm" v={y} set={setY} /><Pole sym="⌀t" opis="tolerancja pozycji" ukryj jedn="mm" v={t} set={setT} dodatnia /></div>
       </div>
