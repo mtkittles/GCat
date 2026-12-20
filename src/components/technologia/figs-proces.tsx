@@ -122,18 +122,22 @@ export function WearForms() {
 /* ================= krzywa zużycia przyłożenia w czasie i trwałość T ================= */
 export function WearCurve() {
   const x0 = 44, y0 = 176, x1 = 340, yTop = 30;
-  const crit = 82, tT = 262;
-  const curve = `M ${x0} ${y0} C ${x0 + 10} ${y0 - 40}, ${x0 + 24} ${y0 - 52}, ${x0 + 46} ${y0 - 56} L ${tT - 30} ${crit + 16} C ${tT - 4} ${crit + 8}, ${tT + 20} ${crit - 20}, ${tT + 40} ${yTop + 10}`;
+  const crit = 82, k = 262;
+  const curve = `M ${x0} ${y0} C ${x0 + 10} ${y0 - 40}, ${x0 + 24} ${y0 - 52}, ${x0 + 46} ${y0 - 56} L ${k - 30} ${crit + 16} C ${k - 4} ${crit + 8}, ${k + 20} ${crit - 20}, ${k + 40} ${yTop + 10}`;
+  // T leży tam, gdzie ta sama krzywa przecina kryterium (ostatni łuk Béziera)
+  const bez = (a: number, b: number, c2: number, d: number, u: number) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c2 + u ** 3 * d;
+  let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const u = (lo + hi) / 2; if (bez(crit + 16, crit + 8, crit - 20, yTop + 10, u) > crit) lo = u; else hi = u; }
+  const tT = Math.round(bez(k - 30, k - 4, k + 20, k + 40, lo) * 10) / 10;
   return (
     <Fig id="tkz" title="Zużycie przyłożenia w czasie" h={214}
-      legend={[["acc", "zużycie VB"], ["cons", "kryterium trwałości"], "dim"]}
+      legend={[["acc", "zużycie VBB"], ["cons", "kryterium trwałości"], "dim"]}
       caption={<>Trwałość T to czas skrawania, po którym zużycie osiąga przyjęte kryterium; kształt krzywej poglądowy.</>}>
       {(c) => (
         <g>
           <line x1={x0} y1={y0} x2={x1} y2={y0} className="ax" markerEnd={c.a("dim")} />
           <line x1={x0} y1={y0} x2={x0} y2={yTop - 6} className="ax" markerEnd={c.a("dim")} />
           <T x={x1} y={y0 + 34} anchor="end" cls="t-ax">czas skrawania</T>
-          <T x={x0 + 8} y={yTop} cls="t-ax">VB</T>
+          <T x={x0 + 8} y={yTop} cls="t-ax">VBB</T>
           <line x1={x0} y1={crit} x2={x1 - 10} y2={crit} className="p-cons" />
           <T x={x0 + 6} y={crit - 6} cls="t-sm t-mut">kryterium</T>
           <path d={curve} className="p-acc thick" />
@@ -141,7 +145,7 @@ export function WearCurve() {
           <T x={tT} y={y0 + 18} anchor="middle" cls="t-mono t-b">T</T>
           <T x={x0 + 22} y={y0 - 64} anchor="middle" cls="t-mono t-mut">I</T>
           <T x={(x0 + tT) / 2 + 10} y={crit + 52} anchor="middle" cls="t-mono t-mut">II</T>
-          <T x={tT + 30} y={yTop + 40} anchor="middle" cls="t-mono t-mut">III</T>
+          <T x={tT + 46} y={yTop + 62} anchor="middle" cls="t-mono t-mut">III</T>
         </g>
       )}
     </Fig>
