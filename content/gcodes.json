@@ -500,7 +500,7 @@
     "milling": false,
     "turning": true,
     "level": 3,
-    "short": "Ruch zsynchronizowany z obrotami: jedna nitka gwintu na przejście. G76 robi to samo wielokrotnie.",
+    "short": "Posuw zsynchronizowany z obrotami wrzeciona. Każde przejście pogłębia ten sam rowek śrubowy. G76 wykonuje kolejne przejścia w jednym cyklu.",
     "desc": "G33 (Sinumerik i część Fanuc) / G32 (Fanuc) prowadzi narzędzie ze skokiem F na obrót, startując zawsze od tego samego położenia kątowego wrzeciona — dzięki temu kolejne przejścia trafiają w tę samą nitkę. Głębokość dobierasz sam w każdym przejściu.",
     "syntax": {
       "fanuc": "G00 X23.2\nG32 Z-25 F1.5\nG00 X30\nG00 Z3\nG00 X22.8\nG32 Z-25 F1.5 ...",

@@ -28,7 +28,7 @@ export const OBSZAR: Record<ObszarKey, ObszarDef> = {
   },
   tech: {
     key: "tech", nr: "02", title: "Technologia", rail: "Tech", href: "/technologia",
-    lead: "Narzędzia, płytki, wzory, proces skrawania, mocowanie, materiały i strategie obróbki.",
+    lead: "Dobierz narzędzie i płytkę, policz parametry, zamocuj część i rozpoznaj problemy skrawania.",
   },
   pomiar: {
     key: "pomiar", nr: "03", title: "Pomiar i jakość", rail: "Pomiar", href: "/pomiar",

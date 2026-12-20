@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ResumeLesson } from "@/components/pulpit/types";
 import HeroCta from "@/components/pulpit/HeroCta";
 import HeroWindow from "@/components/pulpit/HeroWindow";
@@ -14,6 +14,7 @@ import { artHref, artsObszaru, artykulow, BAZA, dzialBySlug, noweArtykuly, obsza
 import { wpisy } from "@/lib/labs";
 import DrogaDetalu from "@/components/pulpit/DrogaDetalu";
 import { torIso } from "@/components/pulpit/drogaData";
+import Start from "@/components/pulpit/Start";
 import Reveal from "@/components/pulpit/Reveal";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { pasWydawcow } from "@/components/pulpit/wydawcy";
@@ -41,6 +42,7 @@ export const metadata = meta({
 const LESSONS: ResumeLesson[] = (["frezowanie", "toczenie"] as const).flatMap((t) =>
   readyLessons(t).map((l) => ({ track: t, id: l.id, title: l.title, href: lessonHref(t, l.slug!) })));
 const DETALE = heroDetale();
+const DPI = lessonHref("frezowanie", readyLessons("frezowanie").find((l) => l.id === "F1.1")!.slug!);
 const AUTHORS = pasWydawcow(Object.values(sources).map((s) => s.author));
 const KODY = gcodes.map(({ code, name, short, slug }) => ({ code, name, short, slug }));
 
@@ -49,12 +51,12 @@ const dzial = (slug: string, t?: string) => ({ href: `${BAZA[obszarDzialu(slug)]
 const OBSZARY: ObszarKarta[] = [
   {
     key: "cnc", href: OBSZAR.cnc.href!, title: OBSZAR.cnc.title, short: OBSZAR.cnc.lead, icon: <IcoCnc />, pv: <CncPreview />,
-    skroty: [{ href: "/nauka/frezowanie", t: "Frezowanie" }, { href: "/nauka/toczenie", t: "Toczenie" }, { href: "/kody", t: "Kody G i M" }, { href: "/symulator", t: "Symulator" }],
+    skroty: [{ href: "/nauka/start", t: "Plan na 7 dni" }, { href: "/nauka/frezowanie", t: "Frezowanie" }, { href: "/nauka/toczenie", t: "Toczenie" }, { href: "/kody", t: "Kody G i M" }, { href: "/symulator", t: "Symulator" }],
     foot: `${pl(LESSONS.length, "lekcja", "lekcje", "lekcji")}, ${pl(gcodes.length, "karta kodu", "karty kodów", "kart kodów")}`,
   },
   {
     key: "tech", href: OBSZAR.tech.href!, title: OBSZAR.tech.title, short: OBSZAR.tech.lead, icon: <IcoMill />, pv: <TechPreview />,
-    skroty: [dzial("narzedzia"), dzial("plytki-iso"), dzial("obliczenia", "Parametry i wzory"), dzial("mocowanie")],
+    skroty: [dzial("narzedzia"), dzial("plytki-iso"), dzial("obliczenia", "Parametry i wzory"), { href: "/kalkulator", t: "Kalkulatory" }, dzial("mocowanie")],
     foot: artykulow(ARTY.tech.length),
   },
   {
@@ -68,9 +70,9 @@ const DATA = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", t
 const NOWE = noweArtykuly(6).map((a) => ({ key: a.key, href: artHref(a), title: a.title, short: a.short, dzial: dzialBySlug(a.dzial)?.title ?? a.dzial, data: a.dodano }));
 
 const START = [
-  { h: "Uczę się od zera", p: "Nie musisz znać G-kodu ani maszyny.", k: [{ href: "/nauka/start", t: "Plan na 7 dni" }, { href: "/zadania/pierwszy-ruch", t: "Pierwsze ćwiczenie" }, { href: "/nauka/toczenie", t: "Ścieżka toczenia" }] },
-  { h: "Dobieram narzędzia i parametry", p: "Wiesz, co robisz, potrzebujesz liczb i zasad.", k: [{ href: "/technologia/obliczenia/predkosc-skrawania", t: "Prędkość skrawania i obroty" }, { href: "/technologia/plytki-iso/oznaczenie-plytek-tokarskich", t: "Oznaczenie płytek" }, { href: "/technologia/proces/zuzycie-ostrza", t: "Zużycie ostrza" }] },
-  { h: "Mierzę i sprawdzam części", p: "Od zapisu na rysunku do wyniku w raporcie.", k: [{ href: "/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy", t: "Ramka tolerancji i bazy" }, { href: "/pomiar/tolerancje-geometryczne/tolerancje-polozenia", t: "Tolerancje położenia" }, { href: "/pomiar/chropowatosc/parametry-chropowatosci", t: "Parametry chropowatości" }] },
+  { h: "Uczę się od zera", tab: "Od zera", p: "Nie musisz znać G-kodu ani maszyny.", k: [{ href: "/nauka/start", t: "Plan na 7 dni" }, { href: "/zadania/pierwszy-ruch", t: "Pierwsze ćwiczenie" }, { href: "/nauka/toczenie", t: "Ścieżka toczenia" }] },
+  { h: "Dobieram narzędzia i parametry", tab: "Dobór", p: "Wiesz, co robisz, potrzebujesz liczb i zasad.", k: [{ href: "/technologia/obliczenia/predkosc-skrawania", t: "Prędkość skrawania i obroty" }, { href: "/technologia/plytki-iso/oznaczenie-plytek-tokarskich", t: "Oznaczenie płytek" }, { href: "/technologia/proces/zuzycie-ostrza", t: "Zużycie ostrza" }] },
+  { h: "Mierzę i sprawdzam części", tab: "Pomiar", p: "Od zapisu na rysunku do wyniku w raporcie.", k: [{ href: "/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy", t: "Ramka tolerancji i bazy" }, { href: "/pomiar/tolerancje-geometryczne/tolerancje-polozenia", t: "Tolerancje położenia" }, { href: "/pomiar/chropowatosc/parametry-chropowatosci", t: "Parametry chropowatości" }] },
 ];
 const RESZTA = [
   { href: "/zadania", t: "Zadania", n: pl(exercises.length, "zadanie", "zadania", "zadań") },
@@ -93,7 +95,7 @@ export default function Home() {
           <p className="h3-eyebrow"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span className="h3-eyebrow-pl">{ROZWINIECIE.pl}</span></p>
           <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
           <div className="st-p">
-            <p className="h3-lead">Jak napisać program, czym i jak obrobić część, a na końcu jak ją zmierzyć. Wybierz dział albo zacznij od ćwiczenia.</p>
+            <p className="h3-lead">Naucz się programować obrabiarki CNC, dobierać narzędzia i parametry skrawania oraz sprawdzać dokładność wykonania części. Korzystaj z interaktywnych modeli, kalkulatorów i symulatora G-kodu.</p>
             <HeroCta lessons={LESSONS} />
           </div>
         </section>
@@ -132,6 +134,7 @@ export default function Home() {
           <p className="pz-lead">Symulator pokazuje tor narzędzia, zebrany materiał i błędy w kodzie. Wybierz płytkę, wałek albo korpus.</p>
         </header>
         <HeroWindow detale={DETALE} />
+        <p className="pl-uw">Na Fanucu wymiary mają tu kropkę. Bez niej liczba może oznaczać tysięczne części milimetra, zależnie od parametru 3401#0. Wyjaśnia to <Link href={DPI}>lekcja o budowie programu</Link>.</p>
       </section>
 
       <section className="pz" aria-labelledby="pz-nowe" data-rv>
@@ -151,14 +154,7 @@ export default function Home() {
 
       <section className="pz" aria-labelledby="pz-start" data-rv>
         <header className="pz-head"><h2 id="pz-start" className="pz-title">Od czego zacząć</h2></header>
-        <div className="zc">
-          {START.map((s) => (
-            <section key={s.h} className="zc-k">
-              <h3>{s.h}</h3><p>{s.p}</p>
-              <ol>{s.k.map((x) => <li key={x.href}><Link href={x.href}>{x.t}<ArrowRight aria-hidden /></Link></li>)}</ol>
-            </section>
-          ))}
-        </div>
+        <Start drogi={START} />
         <ul className="rs" aria-label="Pozostałe części serwisu">
           {RESZTA.map((r) => <li key={r.href}><Link href={r.href}><b>{r.t}</b><span>{r.n}</span><ArrowUpRight aria-hidden /></Link></li>)}
         </ul>

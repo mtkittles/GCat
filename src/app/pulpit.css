@@ -424,3 +424,21 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
   .nw { gap: 0; border-top: 1px solid var(--line); }
   .nw-k { gap: .3rem; padding: .8rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; } .nw-k p { display: none; } .nw-k h3 { font-size: var(--fs-text); }
 }
+
+/* ── F1 (raport 01, 2026-12-20): obliczenia w widżetach, wybór drogi i krótsza strona na telefonie ── */
+.pl-obl { font-size: var(--fs-small); color: var(--ink-2); } .pl-obl summary { min-height: 34px; display: inline-flex; align-items: center; color: var(--accent-ink); font-weight: 600; cursor: pointer; } .pl-obl p { margin: .2rem 0 0; line-height: 1.5; overflow-wrap: anywhere; } .pl-obl b { font-family: var(--font-mono); color: var(--ink); }
+.pl-pole { align-content: start; } .pl-otw .pl-blad { grid-column: 2; }
+.pl-blad { color: var(--red-ink); font-size: var(--fs-small); } .pz > .pl-uw a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.zc-w { display: grid; gap: .9rem; justify-items: start; } .zc-w > .zc { width: 100%; }
+@media (min-width: 900px) { .zc-tab { display: none; } }
+@media (max-width: 899px) { .zc-k.is-off { display: none; } }
+@media (max-width: 639px) {
+  .ob3-sk { flex-wrap: nowrap; margin-inline: -.95rem; padding-inline: .95rem; overflow-x: auto; scrollbar-width: none; } .ob3-sk::-webkit-scrollbar { display: none; } .ob3-sk li { flex: none; }
+  .ob3-pv { padding: .35rem .6rem; } .ob3-pv svg { max-height: 84px; }
+  .mz-txt li:nth-child(n + 2) { display: none; }
+  .mz-txt li::before { display: none; }
+  .dd-dl > div { padding: .34rem 0; } .dd-txt { min-height: 9.6rem; } .dd-dane { min-height: 9.8rem; }
+  .ob3-ft { display: none; }
+  .rs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } .rs a { align-content: center; min-height: 52px; padding: .5rem .6rem; } .rs b { padding-right: 0; } .rs span, .rs svg { display: none; }
+  .nw li:nth-child(n + 5) { display: none; }
+}

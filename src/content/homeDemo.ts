@@ -3,6 +3,7 @@
   Kontur bez kompensacji (G40): współrzędne to tor środka freza Ø10, odsunięty od krawędzi detalu o 5 mm —
   proste w X−5 / X85 / Y−5 / Y55, naroża R10 + 5 = R15. Ten sam tor i kierunek (G02, współbieżnie) co w lekcji F3.3.
   Półfabrykat w oknie strony głównej: 90 × 60 (naddatek 5 mm na stronę, heroData.ts).
+  Wymiary w zapisie Fanuc mają kropkę: bez niej znaczenie liczby zależy od parametru 3401#0 DPI (test strona-glowna).
 */
 export const HOME_DEMO = `(PLYTKA MOCUJACA 80 x 50)
 (DETAL 80 x 50 R10, ZERO W LEWYM DOLNYM NAROZU DETALU)
@@ -11,47 +12,47 @@ T01 M06 (FREZ FI10)
 G00 G43 H01 Z50.
 S2400 M03
 (KONTUR 80 x 50 R10 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM)
-G00 X-20 Y10 Z5
-G01 Z-3 F120
-G01 X-5 F400
-G01 Y40
-G02 X10 Y55 R15
-G01 X70
-G02 X85 Y40 R15
-G01 Y10
-G02 X70 Y-5 R15
-G01 X10
-G02 X-5 Y10 R15
-G00 Z5
+G00 X-20. Y10. Z5.
+G01 Z-3. F120
+G01 X-5. F400
+G01 Y40.
+G02 X10. Y55. R15.
+G01 X70.
+G02 X85. Y40. R15.
+G01 Y10.
+G02 X70. Y-5. R15.
+G01 X10.
+G02 X-5. Y10. R15.
+G00 Z5.
 (KIESZEN OKRAGLA FI30 W SRODKU - DWA PRZEJSCIA WOKOL X40 Y25)
-G00 X40 Y25
-G01 Z-2 F120
-G01 X34 F300
-G02 I6 J0
-G01 X30
-G02 I10 J0
-G01 X40
-G00 Z5
+G00 X40. Y25.
+G01 Z-2. F120
+G01 X34. F300
+G02 I6. J0.
+G01 X30.
+G02 I10. J0.
+G01 X40.
+G00 Z5.
 (DWA ROWKI POPRZECZNE)
-G00 X8 Y25
-G01 Z-2 F120
-G01 X18 F350
-G00 Z5
-G00 X62 Y25
-G01 Z-2 F120
-G01 X72 F350
-G00 Z5
+G00 X8. Y25.
+G01 Z-2. F120
+G01 X18. F350
+G00 Z5.
+G00 X62. Y25.
+G01 Z-2. F120
+G01 X72. F350
+G00 Z5.
 (CZTERY OTWORY MOCUJACE)
-G00 Z50
+G00 Z50.
 T02 M06 (WIERTLO FI6)
 G00 G43 H02 Z50.
 S1400 M03
-G99 G81 X12 Y10 Z-14 R2 F130
-X68
-Y40
-X12
+G99 G81 X12. Y10. Z-14. R2. F130
+X68.
+Y40.
+X12.
 G80
-G00 Z50
+G00 Z50.
 M30`;
 
 /** Pierwsze linie czterech operacji (komentarze w programie) — podział na rozdziały sekcji przewijanej. */

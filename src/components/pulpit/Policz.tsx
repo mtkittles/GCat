@@ -9,12 +9,13 @@ import { liczba, obrotyPosuw, pozycja, szukajKodu, type KodMini } from "./rachun
   pozycji otworu. Wartości na start przykładowe. Poniżej 1000 px widać jeden widżet naraz (zakładki, klasa is-off). Rachunki w rachunki.ts.
 */
 const c = (v: number, d = 0) => v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
-function Pole({ sym, opis, ukryj, jedn, v, set }: { sym: ReactNode; opis: string; ukryj?: boolean; jedn: string; v: string; set: (s: string) => void }) {
-  const id = useId(), zle = v.trim() !== "" && liczba(v) === null;
+function Pole({ sym, opis, ukryj, jedn, v, set, dodatnia }: { sym: ReactNode; opis: string; ukryj?: boolean; jedn: string; v: string; set: (s: string) => void; dodatnia?: boolean }) {
+  const id = useId(), n = liczba(v), blad = v.trim() === "" ? "Wpisz liczbę." : n === null ? "To nie jest liczba." : dodatnia && n <= 0 ? "Musi być większe od zera." : null, zle = blad !== null;
   return (
     <div className="pl-pole">
       <label htmlFor={id}><b>{sym}</b> <span className={ukryj ? "sr-only" : undefined}>{opis}</span></label>
-      <span className={zle ? "is-zle" : undefined}><input id={id} type="text" inputMode="decimal" autoComplete="off" value={v} aria-invalid={zle || undefined} onChange={(e) => set(e.target.value)} /><i>{jedn}</i></span>
+      <span className={zle ? "is-zle" : undefined}><input id={id} type="text" inputMode="decimal" autoComplete="off" value={v} aria-invalid={zle || undefined} aria-describedby={zle ? `${id}-b` : undefined} onChange={(e) => set(e.target.value)} /><i>{jedn}</i></span>
+      {zle && <small id={`${id}-b`} className="pl-blad" role="status">{blad}</small>}
     </div>
   );
 }
@@ -40,10 +41,11 @@ function Obroty({ on }: { on: boolean }) {
   return (
     <Karta on={on} ob="Technologia" h="Obroty i posuw freza" href="/kalkulator" link="Pełny kalkulator">
       <div className="pl-siatka">
-        <Pole sym="Vc" opis="prędkość" jedn="m/min" v={vc} set={setVc} /><Pole sym="D" opis="średnica" jedn="mm" v={d} set={setD} />
-        <Pole sym="fz" opis="na ostrze" jedn="mm" v={fz} set={setFz} /><Pole sym="z" opis="ostrza" jedn="szt." v={z} set={setZ} />
+        <Pole sym="Vc" opis="prędkość" jedn="m/min" v={vc} set={setVc} dodatnia /><Pole sym="D" opis="średnica" jedn="mm" v={d} set={setD} dodatnia />
+        <Pole sym="fz" opis="na ostrze" jedn="mm" v={fz} set={setFz} dodatnia /><Pole sym="z" opis="ostrza" jedn="szt." v={z} set={setZ} dodatnia />
       </div>
       <dl className="pl-wyn pl-dwa" aria-live="polite"><div><dt>Obroty n</dt><dd>{w ? c(w.n) : "—"}<small> obr/min</small></dd></div><div><dt>Posuw vf</dt><dd>{w?.vf ? c(w.vf) : "—"}<small> mm/min</small></dd></div></dl>
+      {w && <details className="pl-obl"><summary>Pokaż obliczenia</summary><p>n = 1000 · Vc / (π · D) = 1000 · {vc} / (π · {d}) = <b>{c(w.n)}</b> obr/min</p>{w.vf !== null && <p>vf = n · fz · z = {c(w.n)} · {fz} · {z} = <b>{c(w.vf)}</b> mm/min</p>}</details>}
       <p className="pl-uw">Wartości na start są przykładowe. Vc i fz weź z katalogu narzędzia.</p>
     </Karta>
   );
@@ -53,15 +55,16 @@ function Otwor({ on }: { on: boolean }) {
   // pole ⌀t zawsze tej samej wielkości; punkt poza rysunkiem zatrzymuje się na brzegu
   const k = tol && tol > 0 ? 34 / (tol / 2) : 0, px = (dx ?? 0) * k, py = -(dy ?? 0) * k, r = Math.hypot(px, py), s = r > 52 ? 52 / r : 1, zl = (v: number) => Math.round(v * 10) / 10;
   return (
-    <Karta on={on} ob="Pomiar i jakość" h="Czy otwór jest w tolerancji?" href="/pomiar/tolerancje-geometryczne/tolerancje-polozenia" link="Skąd ten wzór">
+    <Karta on={on} ob="Pomiar i jakość" h="Położenie środka otworu w przekroju 2D" href="/pomiar/tolerancje-geometryczne/tolerancje-polozenia" link="Skąd ten wzór">
       <div className="pl-otw">
-        <svg viewBox="-60 -60 120 120" role="img" aria-label={w ? `Oś otworu ${w.ok === false ? "poza polem" : "w polu"} tolerancji` : "Pole tolerancji pozycji"}>
-          <path d="M-56 0H56M0 -56V56" className="pl-os" /><circle r="34" className={`pl-pole-t${w?.ok === false ? " is-zle" : ""}`} /><path d={`M0 0L${zl(px * s)} ${zl(py * s)}`} className="pl-wek" /><circle cx={zl(px * s)} cy={zl(py * s)} r="4.5" className="pl-pkt" />
+        <svg viewBox="-60 -60 120 120" role="img" aria-label={w && k ? `Środek otworu ${w.ok === false ? "poza polem" : "w polu"} tolerancji` : "Pole tolerancji pozycji"}>
+          <path d="M-56 0H56M0 -56V56" className="pl-os" /><circle r="34" className={`pl-pole-t${w?.ok === false ? " is-zle" : ""}`} />{w && k > 0 && <><path d={`M0 0L${zl(px * s)} ${zl(py * s)}`} className="pl-wek" /><circle cx={zl(px * s)} cy={zl(py * s)} r="4.5" className="pl-pkt" /></>}
         </svg>
-        <div><Pole sym="Δx" opis="przesunięcie osi w X" ukryj jedn="mm" v={x} set={setX} /><Pole sym="Δy" opis="przesunięcie osi w Y" ukryj jedn="mm" v={y} set={setY} /><Pole sym="⌀t" opis="tolerancja pozycji" ukryj jedn="mm" v={t} set={setT} /></div>
+        <div><Pole sym="Δx" opis="przesunięcie osi w X" ukryj jedn="mm" v={x} set={setX} /><Pole sym="Δy" opis="przesunięcie osi w Y" ukryj jedn="mm" v={y} set={setY} /><Pole sym="⌀t" opis="tolerancja pozycji" ukryj jedn="mm" v={t} set={setT} dodatnia /></div>
       </div>
       <dl className="pl-wyn pl-dwa" aria-live="polite"><div><dt>Odchyłka pozycji</dt><dd>{w ? <>⌀{c(w.p, 3)}</> : "—"}<small> mm</small></dd></div><div className={w?.ok === true ? "is-ok" : w?.ok === false ? "is-zle" : undefined}><dt>Ocena</dt><dd>{!w || w.ok === null ? "—" : w.ok ? "zgodny" : "niezgodny"}</dd></div></dl>
-      <p className="pl-uw">Δx i Δy to różnica między zmierzonym a rysunkowym położeniem osi, bez premii Ⓜ.</p>
+      {w && <details className="pl-obl"><summary>Pokaż obliczenia</summary><p>⌀ = 2 · √(Δx² + Δy²) = 2 · √({c(dx!, 3)}² + {c(Math.abs(dy!), 3)}²) = <b>⌀{c(w.p, 3)}</b> mm</p></details>}
+      <p className="pl-uw">Jeden przekrój nie mówi o przebiegu osi na całej głębokości. Bez premii Ⓜ i bez niepewności pomiaru.</p>
     </Karta>
   );
 }

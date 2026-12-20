@@ -122,3 +122,6 @@
 .fig .chr-pole { fill: color-mix(in srgb, var(--accent) 30%, transparent); }
 .chr-chwyt { cursor: ns-resize; touch-action: none; }
 .t3d-os { fill: none; stroke: var(--ink-2); stroke-width: .8; }
+/* bez WebGL: prosty rysunek w miejscu modelu */
+.n3d-brak { align-content: center; gap: .6rem; } .n3d-brak svg { width: min(100%, 22rem); height: auto; max-height: 70%; } .n3d-brak text { font: 600 12px/1 var(--font-sans); fill: var(--ink); } .n3d-brak .p-fill { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); }
+.n3d-brak .p-acc { stroke: var(--accent); stroke-width: 2; } .n3d-brak .p-con { stroke: var(--ink); stroke-width: 2; } .n3d-brak .p-cons { stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 6 4; }

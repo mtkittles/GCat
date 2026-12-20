@@ -7,9 +7,9 @@ import { HOME_DEMO } from "@/content/homeDemo";
 describe("droga detalu", () => {
   it("parametry skrawania zgodne z programem (S, F, średnica freza)", () => {
     expect(HOME_DEMO).toContain(`S${SKRAWANIE.n} M03`);
-    expect(HOME_DEMO).toContain(`G01 X-5 F${SKRAWANIE.vf}`);
+    expect(HOME_DEMO).toContain(`G01 X-5. F${SKRAWANIE.vf}`);
     expect(HOME_DEMO).toContain(`(FREZ FI${SKRAWANIE.d})`);
-    expect(HOME_DEMO).toContain(`G01 Z-${SKRAWANIE.ap} F120`);
+    expect(HOME_DEMO).toContain(`G01 Z-${SKRAWANIE.ap}. F120`);
     expect(SKRAWANIE.vc).toBe(75);
     expect(SKRAWANIE.fz * SKRAWANIE.z * SKRAWANIE.n).toBeCloseTo(SKRAWANIE.vf, 6);
   });

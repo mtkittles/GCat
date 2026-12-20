@@ -5,7 +5,7 @@ Ten plik mówi, co z raportu jest zrobione, czym to sprawdzono i co zostało. Ka
 
 ## Kolejność
 
-Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzja Łukasza (20.12.2026): po E3 najpierw E7 i E8, potem E4, E5 i E6. B, C i D można robić po A w dowolnej kolejności.
+Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje Łukasza (20.12.2026): strona główna (F1) przed E3, a po E3 najpierw E7 i E8, potem E4, E5 i E6. B, C i D można robić po A w dowolnej kolejności.
 
 | Paczka | Zakres | Karty | Próby | Stan |
 |---|---|---|---|---|
@@ -23,8 +23,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzja
 | **E1d** Kalkulatory | pełne kalkulatory ugięcia i rozszerzalności cieplnej | 07.L03, 07.L04 | – | scalona, #298 |
 | **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | scalona, #300 |
 | **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | scalona, #302 |
-| **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | w przeglądzie |
+| **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | scalone (#303) |
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | dodatek, bez terminu |
+| **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | w przeglądzie |
 | **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
@@ -294,3 +295,19 @@ Skrót „co zmienić” (sześć wierszy) usunięty, bo powtarzał tabelę i by
 | T na krzywej zużycia w miejscu przecięcia z kryterium | `WearCurve` liczy je z tej samej krzywej |
 
 Weryfikacja Łukasza (20.12.2026): limit wymiany z prób na kilku krawędziach z marginesem (minimum z prób nie gwarantuje bezpiecznego limitu), czas kontaktu zęba freza z kinematyki, koszt krawędzi z liczby rzeczywiście wykorzystanych krawędzi (Boothroyd i Knight, s. 185, równanie 6.27).
+
+## Paczka F1: odbiór
+
+| Uwaga | Dowód |
+|---|---|
+| SG-01: zapis z kropką w każdym programie Fanuc na stronie głównej, zależność od 3401#0 z odnośnikiem do lekcji | `tests/strona-glowna.test.ts`, uwaga pod oknem programu |
+| SG-02: gwint bez „jednej nitki na przejście”; posuw zsynchronizowany z wrzecionem, ten sam rowek śrubowy | `content/kody/g33.mdx`, test |
+| SG-03: „Położenie środka otworu w przekroju 2D”, bez osi na całej głębokości, premii Ⓜ i niepewności | `Policz.tsx`, scena pomiaru |
+| SG-04: półfabrykat 90 × 60 × 12, stal S235, frez węglikowy ⌀10, ap 3 mm, ae 5 mm z naddatku (wartości przyjęte do przykładu) | `drogaData.ts` (`POLF`), test zgodności z oknem programu |
+| SG-05: „Jak ustalić i zamocować przedmiot w imadle?”; w imadle półfabrykat, opór przy krótszym boku, G54 w narożu gotowej płytki | scena 03 w `DrogaDetalu.tsx` |
+| SG-06: podpis i przyciski mieszczą się na 390 px | zrzuty 390 i 1366 px w obu motywach |
+| SG-07–09: opis Technologii przez czynności, skróty do planu na 7 dni i kalkulatorów | `obszary.ts`, `page.tsx` |
+| SG-10–12: rysunek 2D bez WebGL, „Pokaż obliczenia”, wyjaśnienie przy polu | `Tolerancja3D.tsx`, `Rzuty3D.tsx`, `tests/policz.test.ts` |
+| Telefon 390 px: 7417 → 6492 px | pomiar wysokości dokumentu |
+
+Na koniec kolejki (reszta F): wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu”, SG-13–18.
