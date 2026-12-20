@@ -358,6 +358,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .kal-uklad > * { order: 3; } .kal-uklad > .kal-in { order: 0; } .kal-uklad > .kal-out { order: 1; } .kal-uklad > .kal-fig { order: 2; }      /* telefon: dane, wynik, rysunek */
 .kal .calc-out-v { white-space: nowrap; } @media (max-width: 479px) { .kal .calc-out.big .calc-out-v { font-size: var(--fs-h3); } }
 .kal-fig .fig { max-width: none; } .kal .calc-src { grid-column: 1 / -1; }
+.fig .kal-strefa { fill: color-mix(in srgb, var(--green) 32%, transparent); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 3; }
 .fig .kal-cz { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1.5; }
 .kal-lista { display: grid; gap: .45rem; margin: 0; padding-left: 1.1rem; list-style: disc; font-size: var(--fs-aux); line-height: 1.55; color: var(--ink-2); }
 .kal-gr { display: grid; gap: .4rem; font-size: var(--fs-text); line-height: 1.5; color: var(--ink); } .kal-gr p, .kal .note { margin: 0; }

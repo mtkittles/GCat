@@ -2697,7 +2697,7 @@ export const sources: Record<string, Source> = {
   "iso-14253-1": {
     id: "iso-14253-1", short: "ISO 14253-1:2017 — reguły rozstrzygania", author: "ISO",
     title: "Inspection by measurement of workpieces and measuring equipment — Part 1: Decision rules for verifying conformity or nonconformity with specifications", edition: "3, 2017", url: "https://www.iso.org/standard/70137.html", accessed: "12/2026",
-    internal: "Zakres potwierdzony na stronie ISO (19.12.2026): reguły z uwzględnieniem niepewności. Kalkulator używa prostej reguły całego przedziału wynik ± U, a nie reguły domyślnej normy (95% prawdopodobieństwa zgodności).",
+    internal: "Treść wydania tożsamego IS 15371-1:2023 potwierdzona WebFetch (19.12.2026, services.bis.gov.in): domyślne progi 95% dla zgodności (4.2) i niezgodności (4.3), pas bezpieczeństwa 1,65 · uC przy szerokiej tolerancji (5.2.2, 5.3.2), do 1,96 · uC przy szerokości 3,92 · uC (zał. A); dostawca wykazuje zgodność, odbiorca niezgodność (6.2, 6.3); strony mogą uzgodnić inne progi. Kalkulator liczy prawdopodobieństwo wprost.",
   },
 };
 

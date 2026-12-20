@@ -109,10 +109,21 @@ export function temperaturaZeba(t: number, n: number, kat: number): number {
 export const temperaturaToczenia = (t: number, koniec: number) => skok(t) - skok(t - koniec);
 
 /* ───────────── granice tolerancji ───────────── */
-export type Polozenie = "wewnątrz" | "powyżej" | "poniżej" | "nierozstrzygnięte";
-/** Położenie wyniku względem granic. Przy niepewności U (mm) cały przedział wynik ± U musi leżeć po jednej stronie granicy. */
-export function polozenie(d: number, dolna: number, gorna: number, U = 0): Polozenie {
-  if (d - U > gorna) return "powyżej";
-  if (d + U < dolna) return "poniżej";
-  return d - U >= dolna && d + U <= gorna ? "wewnątrz" : "nierozstrzygnięte";
+export type Polozenie = "wewnątrz" | "powyżej" | "poniżej";
+/** Położenie liczby względem granic, bez niepewności: to nie jest decyzja o zgodności. */
+export const polozenie = (d: number, dolna: number, gorna: number): Polozenie => (d > gorna ? "powyżej" : d < dolna ? "poniżej" : "wewnątrz");
+/** Dystrybuanta rozkładu normalnego (erfc z dokładnością ok. 1e-7). */
+export const fi = (x: number) => { const e = 0.5 * erfc(Math.abs(x) / Math.SQRT2); return x < 0 ? e : 1 - e; };
+export const PROG_ISO = 0.95;
+export interface Ocena { wynik: "zgodność" | "niezgodność" | "strefa niepewności"; /** prawdopodobieństwo, że wymiar leży w granicach */ pc: number; /** przedział odczytów, przy których zgodność jest wykazana */ strefa: [number, number] | null }
+/**
+ * Domyślna reguła ISO 14253-1:2017 (4.2, 4.3, 5.2, 5.3): zgodność wykazana, gdy prawdopodobieństwo leżenia w granicach ≥ 95%,
+ * niezgodność, gdy prawdopodobieństwo leżenia za jedną z granic ≥ 95%. Rozkład normalny; `U` to niepewność rozszerzona w mm dla `k`.
+ */
+export function ocenaISO(d: number, dolna: number, gorna: number, U: number, k = 2): Ocena {
+  const u = U / k, pcW = (x: number) => fi((gorna - x) / u) - fi((dolna - x) / u), pc = pcW(d), s = (dolna + gorna) / 2;
+  let strefa: Ocena["strefa"] = null;
+  if (pcW(s) >= PROG_ISO) { let a = s, b = gorna; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (pcW(m) >= PROG_ISO) a = m; else b = m; } strefa = [2 * s - a, a]; }
+  const poza = Math.max(1 - fi((gorna - d) / u), fi((dolna - d) / u));
+  return { wynik: pc >= PROG_ISO ? "zgodność" : poza >= PROG_ISO ? "niezgodność" : "strefa niepewności", pc, strefa };
 }
