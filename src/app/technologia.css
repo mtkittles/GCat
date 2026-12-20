@@ -374,3 +374,9 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .cdo-c { fill: color-mix(in srgb, var(--blue) 30%, var(--paper)); } .fig .cdo-k { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
 .cob-l { display: grid; gap: .15rem; margin: 0; padding-left: 1rem; list-style: disc; }
 .fig .cdo-w { fill: color-mix(in srgb, var(--blue) 60%, var(--paper)); }
+
+/* ───────────── zużycie ostrza (07.L07): obraz mikroskopu ma stałe kolory w obu motywach ───────────── */
+.fig .zpk { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+.zmk-t { fill: #12161c; } .zmk-p { fill: #6d747f; } .zmk-w { fill: #dfe4ea; } .zmk-r { stroke: #8d96a2; stroke-width: .8; } .zmk-e { stroke: #7dd3fc; stroke-width: 1; stroke-dasharray: 5 4; }
+.zmk-lo { stroke: #12161c; stroke-width: 4.4; } .zmk-l { stroke: #ff8a2a; stroke-width: 2; } .zmk-g { fill: #ff8a2a; stroke: #12161c; stroke-width: 1; } .zmk-o { fill: #ff8a2a; fill-opacity: .28; stroke: #b45309; stroke-width: 1; }
+.zmk-b { fill: #12161c; } .zmk-s { fill: none; stroke: #ffffff; stroke-width: 1.4; } .fig svg .zmk-n { font: 600 10.5px/1 var(--font-mono); fill: #ffffff; stroke: none; }

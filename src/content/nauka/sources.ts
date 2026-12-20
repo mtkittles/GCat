@@ -1849,6 +1849,18 @@ export const sources: Record<string, Source> = {
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/wear-on-cutting-edges", accessed: "11/2026",
     internal: "Strona renderowana skryptem. Zdania potwierdzone wynikiem wyszukiwarki (11/2026): zużycie przyłożenia — najczęstsze i pożądane, przewidywalna trwałość, ścieranie twardymi składnikami; nadmierny krater osłabia krawędź; narost — zgrzewanie wióra, materiały lepkie (stal niskowęglowa, nierdzewna, aluminium), mała prędkość sprzyja; karb — adhezja i umocniona warstwa na linii głębokości, częsty w nierdzewnych i HRSA; odkształcenie plastyczne — zbyt wysoka temperatura dla gatunku, twardsze gatunki i grubsze powłoki pomagają; pęknięcia termiczne — skrawanie przerywane, chłodziwo nasila; wykruszenie — przeciążenie mechaniczne.",
   },
+  "iscar-zuzycie-toczenie": {
+    id: "iscar-zuzycie-toczenie", short: "ISCAR — zużycie płytek tokarskich", author: "ISCAR",
+    title: "Insert Wear Problems and Solutions: ISO Turn",
+    url: "https://www.iscar.com/products.aspx/countryid/3/productid/12344", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: karb — twarda powierzchnia materiału, zmieniać głębokość skrawania, mniejszy kąt przystawienia przy materiałach umacniających się; krater i przyłożenie — mniejsza prędkość; pęknięcia cieplne — skrawanie przerywane i zmienne podawanie cieczy.",
+  },
+  "kennametal-frez-problemy": {
+    id: "kennametal-frez-problemy", short: "Kennametal — problemy przy frezowaniu płytkami", author: "Kennametal",
+    title: "Troubleshooting Indexable Milling; Essential Tips for Troubleshooting Indexable Milling",
+    url: "https://www.kennametal.com/us/en/resources/technical-tips/milling/troubleshooting-indexable-milling.html", accessed: "12/2026",
+    internal: "Wyszukiwarka, 20.12.2026: zwykłe pasmo na przyłożeniu jest drobne i gładkie, wykruszenie ma poszarpany ślad jak ząbki piły i bywa mylone z pasmem albo karbem; przy wykruszeniu sprawdzić sztywność, zamocowanie części i mocowanie frezu; zmieniać jedną rzecz naraz; płytki frezarskie obraca się zgrubnie przy 0,38–0,50 mm.",
+  },
   "mmc-uszkodzenia-ostrza": {
     id: "mmc-uszkodzenia-ostrza", short: "Mitsubishi Materials — uszkodzenia ostrza i środki zaradcze", author: "Mitsubishi Materials",
     title: "Advanced workpiece materials — kurs: Types of cutting edge damage and solutions",
@@ -1859,7 +1871,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 3685:1993 Tool-life testing with single-point turning tools",
     edition: "2. wydanie, 1993-11-15",
     url: "https://cdn.standards.iteh.ai/samples/9151/fa7bcfc3345a409091210d0fafe0676d/ISO-3685-1993.pdf", accessed: "11/2026",
-    internal: "Czytana tylko próbka (spis treści, rozdz. 1–8.1): definicje 3.3 (kryterium trwałości), 3.4 (trwałość), 8.1; wartości kryteriów (rozdz. 8.2, załącznik C) nieczytane — w treści bez liczb.",
+    internal: "Rozdz. 10, s. 14 (co najmniej pięć punktów na krzywej, bez ekstrapolacji) odczytany w raporcie wdrożeniowym 01–09, nie w tej sesji. Poza tym czytana tylko próbka (spis treści, rozdz. 1–8.1): definicje 3.3 (kryterium trwałości), 3.4 (trwałość), 8.1; wartości kryteriów (rozdz. 8.2, załącznik C) nieczytane — w treści bez liczb.",
   },
   "johansson-trwalosc": {
     id: "johansson-trwalosc", short: "Johansson i in. — modele trwałości ostrza", author: "D. Johansson, S. Hägglund, V. Bushlya, J.-E. Ståhl",
