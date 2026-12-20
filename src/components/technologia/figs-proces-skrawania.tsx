@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
-import { StabilitySliders } from "./interaktywne-proces";
 import { DrillForces, FeedVsDepth, ForceSignal, ForceSources, KrSplit, MerchantCircle, Overhang, ShaftBarrel } from "./interaktywne-sily";
 import Toczenie3D from "@/components/sily/Toczenie3D";
 import Frezowanie3D from "@/components/sily/Frezowanie3D";
@@ -12,6 +11,7 @@ import Mapa from "@/components/cieplo/Mapa";
 import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interaktywne-cieplo";
 import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
 import { CoolantJets } from "./figs-drgania";
+import { HarmonicsLab, SpectrumQuiz, StabilityMap, TapTest } from "./interaktywne-drgania";
 import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
 import { WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest } from "./interaktywne-zuzycie";
 import { CostPanels, EdgeScatter, PartsPerEdge, TaylorLab } from "./interaktywne-trwalosc";
@@ -191,65 +191,21 @@ export function WearMechanisms() {
 
 /* ================= rodzaje drgań ================= */
 export function VibrationTypes() {
-  const box = (x: number, y: number, w: number, t: string, cls = "panel-bg") => (
-    <g key={t + x + y}>
-      <rect x={x} y={y} width={w} height={28} rx={4} className={cls} />
-      <rect x={x} y={y} width={w} height={28} rx={4} className="p-con" fill="none" />
-      <T x={x + w / 2} y={y + 18} anchor="middle" cls="t-sm">{t}</T>
-    </g>
-  );
+  const box = (x: number, y: number, w: number, t: string, cls = "panel-bg") => <g key={t}><rect x={x} y={y} width={w} height={30} rx={4} className={cls} /><rect x={x} y={y} width={w} height={30} rx={4} className="p-con" fill="none" /><T x={x + w / 2} y={y + 19} anchor="middle" cls="t-sm">{t}</T></g>;
   return (
-    <Fig id="dwy" title="Rodzaje drgań przy skrawaniu" h={250}
-      legend={[["acc", "drgania samowzbudne"], ["cut", "drgania wymuszone"]]}
-      caption={<>Podział według Shamoto: drgania wymuszone mają źródło poza procesem albo w nim samym, samowzbudne podtrzymuje sam proces.</>}>
-      {() => (
-        <g>
-          {box(14, 50, 160, "wymuszone", "p-fill-cut")}
-          {box(186, 50, 160, "samowzbudne", "p-fill-acc")}
-          {[["skrawanie przerywane", 90], ["wiór segmentowy", 126], ["łożyska, koła zębate", 162], ["niewyważenie, podłoże", 198]].map(([t, y]) => (
-            <g key={t as string}>
-              <path d={`M 26 78 L 26 ${(y as number) + 14} L 34 ${(y as number) + 14}`} className="p-cons" fill="none" />
-              {box(34, y as number, 140, t as string)}
-            </g>
-          ))}
-          {[["regeneracyjne", 90], ["sprzężenie postaci", 126]].map(([t, y]) => (
-            <g key={t as string}>
-              <path d={`M 198 78 L 198 ${(y as number) + 14} L 206 ${(y as number) + 14}`} className="p-cons" fill="none" />
-              {box(206, y as number, 140, t as string)}
-            </g>
-          ))}
-          <T x={206} y={186} cls="t-sm t-mut">proces sam</T>
-          <T x={206} y={202} cls="t-sm t-mut">podtrzymuje drgania</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= test młotkowy ================= */
-export function TapTest() {
-  const fx = (f: number) => 196 + f * 140, amp = (f: number) => 1 / Math.sqrt((1 - (f / 0.55) ** 2) ** 2 + (2 * 0.06 * f / 0.55) ** 2);
-  const fr = Array.from({ length: 70 }, (_, i) => i / 70).map((f, i) => `${i ? "L" : "M"} ${fx(f).toFixed(1)} ${(196 - Math.min(amp(f), 9) * 15).toFixed(1)}`).join(" ");
-  return (
-    <Fig id="dtm" title="Test młotkowy narzędzia" h={240}
-      legend={[["acc", "odpowiedź układu"], ["cons", "uderzenie młotkiem"]]}
-      caption={<>Młotek z czujnikiem siły pobudza narzędzie, akcelerometr mierzy drgania; z ich stosunku powstaje charakterystyka z częstotliwością własną fr.</>}>
+    <Fig id="dwy" title="Skąd drgania biorą energię" h={282}
+      legend={[["cut", "wymuszone"], ["acc", "samowzbudne, regeneracyjne"]]}
+      caption={<>Przy drganiach wymuszonych źródło działa z zewnątrz albo wynika z wejść ostrzy. Przy regeneracyjnych układ sam zamyka pętlę.</>}>
       {(c) => (
         <g>
-          <rect x={50} y={46} width={40} height={50} className="holder" />
-          <rect x={62} y={96} width={16} height={90} className="cutter" />
-          <rect x={80} y={160} width={14} height={12} className="p-fill-acc" />
-          <T x={98} y={170} cls="t-sm">akcelerometr</T>
-          <line x1={20} y1={170} x2={58} y2={170} className="p-cons thick" markerEnd={c.a("cons")} />
-          <rect x={10} y={150} width={14} height={40} rx={3} className="clamp" />
-          <T x={14} y={204} cls="t-sm">młotek</T>
-          <line x1={196} y1={196} x2={344} y2={196} className="ax" markerEnd={c.a("dim")} />
-          <line x1={196} y1={196} x2={196} y2={50} className="ax" markerEnd={c.a("dim")} />
-          <path d={fr} className="p-acc thick" fill="none" />
-          <line x1={fx(0.55)} y1={60} x2={fx(0.55)} y2={196} className="p-ext" />
-          <T x={fx(0.55)} y={212} anchor="middle" cls="t-sm t-mono t-b">fr</T>
-          <T x={344} y={228} anchor="end" cls="t-ax">częstotliwość</T>
-          <T x={204} y={54} cls="t-ax">podatność</T>
+          <T x={14} y={52} cls="t-sm t-b">Wymuszone: źródło pobudza układ</T>
+          {box(14, 62, 92, "siła okresowa", "p-fill-cut")}{box(134, 62, 92, "układ")}{box(254, 62, 92, "drgania")}
+          {["M106 77h22", "M226 77h22"].map((d) => <path key={d} d={d} className="p-con" markerEnd={c.a("dim")} />)}
+          <T x={14} y={110} cls="t-sm t-mut">wejścia ostrzy, niewyważenie, łożyska, podłoże</T>
+          <T x={14} y={146} cls="t-sm t-b">Regeneracyjne: pętla zwrotna</T>
+          {box(14, 158, 138, "fala na powierzchni", "p-fill-acc")}{box(208, 158, 138, "zmienna grubość h", "p-fill-acc")}{box(208, 222, 138, "zmienna siła", "p-fill-acc")}{box(14, 222, 138, "drgania układu", "p-fill-acc")}
+          {["M152 173h48", "M277 188v26", "M208 237h-48", "M83 222v-26"].map((d) => <path key={d} d={d} className="p-acc thick" markerEnd={c.a("acc")} fill="none" />)}
+          <T x={180} y={272} anchor="middle" cls="t-sm t-mut">w następnym obrocie albo przy następnym ostrzu</T>
         </g>
       )}
     </Fig>
@@ -392,7 +348,9 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-trwalosc-ekonomiczna": () => <CostPanels />,
   "tech-trwalosc-rozrzut": () => <EdgeScatter />,
   "tech-rodzaje-drgan": () => <VibrationTypes />,
-  "tech-wykres-stabilnosci": () => <StabilitySliders />,
+  "tech-wykres-stabilnosci": () => <StabilityMap />,
+  "tech-drgania-harmoniczne": () => <HarmonicsLab />,
+  "tech-drgania-widmo": () => <SpectrumQuiz />,
   "tech-sily-zrodla": () => <ForceSources />,
   "tech-sily-toczenie": () => <Toczenie3D />,
   "tech-sily-frezowanie": () => <Frezowanie3D />,

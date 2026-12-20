@@ -25,8 +25,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | scalona, #302 |
 | **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | scalone (#303) |
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | dodatek, bez terminu |
-| **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | w przeglądzie |
-| **E3** Proces 3 | drgania, diagnostyka wałka i kieszeni | 07.L09–L10 | T14 | po E1–E2 |
+| **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
+| **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | w przeglądzie |
+| **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | po E3a |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
@@ -311,3 +312,17 @@ Weryfikacja Łukasza (20.12.2026): limit wymiany z prób na kilku krawędziach z
 | Telefon 390 px: 7417 → 6492 px | pomiar wysokości dokumentu |
 
 Na koniec kolejki (reszta F): wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu”, SG-13–18.
+
+## Paczka E3a: odbiór
+
+| Wymaganie | Dowód |
+|---|---|
+| 1A: od objawu i kontroli do teorii | kolejność sekcji w `proces/drgania.mdx` |
+| 2A: osobne przypadki frezowania i wytaczania | sekcja „Dwa przypadki” |
+| 3A: faza 0 / 1,6 rad, dwa wymiary, „poprzedni obrót” i „poprzednie ostrze” | `tech-drgania-regeneracyjne` |
+| 4A: harmoniczne i limit 6000 obr/min, 83,33 / 333,33 / 1000 Hz, 4800 → 960 Hz, bez zielonego komunikatu | `tech-drgania-harmoniczne`, `tests/drgania.test.ts` |
+| Mapa: dwa punkty przy tym samym ap, osie n i ap, zakres ważności | `tech-wykres-stabilnosci`; granica z modelu `lib/drgania.ts` sprawdzona równaniem i symulacją w czasie |
+| Test młotkowy: oba sygnały, kierunki, przejście od FRF do modelu | `tech-test-mlotkowy` |
+| Rozpoznanie: usunięte „po tym można je odróżnić”, porównanie dwóch prób | `tech-drgania-widmo` |
+
+Decyzje Łukasza do E3 (20.12.2026): dwa PR (drgania, diagnostyka); w diagnostyce wszystkie osiem objawów i oba ćwiczenia; odpowiedzi trzymane tylko do zamknięcia karty.
