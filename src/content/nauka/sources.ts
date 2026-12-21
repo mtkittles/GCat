@@ -1000,6 +1000,21 @@ export const sources: Record<string, Source> = {
     url: "https://mtrc.utk.edu/wp-content/uploads/sites/45/2020/08/manu_142_11_110801.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): drgania regeneracyjne, gdy falistość z poprzedniego i bieżącego przejścia zmienia grubość wióra; Tobias — kieszenie stabilności („płatki”) zależne od obrotów; Tlusty — iloczyn obrotów i liczby ostrzy dopasować do pierwszej postaci giętnej wrzeciona, żeby pracować na najwyższym płatku; przy obrotach małych względem częstotliwości własnej stabilność rośnie przez tłumienie procesowe.",
   },
+  "seco-dlugi-wysieg": {
+    id: "seco-dlugi-wysieg", short: "Seco Tools — obróbka z długim wysięgiem", author: "Seco Tools",
+    title: "Overcome the ongoing challenges of long-reach machining", edition: "03.2019", url: "https://www.secotools.com/article/89275", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): podstawą ograniczania drgań jest jak największa sztywność elementów układu; źródłem drgań bywa też zużyte narzędzie albo zbyt mała głębokość skrawania.",
+  },
+  "seco-zuzycie-postacie": {
+    id: "seco-zuzycie-postacie", short: "Seco Tools — postacie zużycia narzędzi", author: "Seco Tools",
+    title: "Tool Wear Patterns & How to optimize them", url: "https://www.secotools.com/article/122073", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): narost to materiał przedmiotu przywarty do krawędzi, widoczny jako błyszczący materiał na natarciu albo przyłożeniu; po oderwaniu zabiera fragmenty krawędzi i prowadzi do wykruszeń.",
+  },
+  "sandvik-wytaczanie-wior": {
+    id: "sandvik-wytaczanie-wior", short: "Sandvik Coromant — wytaczanie, kontrola wióra", author: "Sandvik Coromant",
+    title: "How to apply boring", url: "https://www.sandvik.coromant.com/en-us/knowledge/boring/how-to-apply-boring", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): w otworach, zwłaszcza nieprzelotowych, długie wióry zbierają się w otworze, pogarszają powierzchnię i mogą zakleszczyć się, niszcząc płytkę.",
+  },
   "schmitz-mapa": {
     id: "schmitz-mapa", short: "T. Schmitz — model stabilności frezowania (2024)", author: "Tony Schmitz (University of Tennessee)",
     title: "Milling Stability Modeling by Sample Partitioning with Chatter Frequency-Based Test Point Selection", edition: "Journal of Manufacturing and Materials Processing 8, 109, 2024",

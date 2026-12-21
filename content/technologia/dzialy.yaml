@@ -46,6 +46,15 @@
   zakres: >-
     Powstawanie i rodzaje wióra, siły skrawania, ciepło i temperatura, tarcie i
     narost, formy zużycia ostrza, trwałość narzędzia, drgania, frezowanie współbieżne i przeciwbieżne, chłodzenie, przygotowanie i kontrola cieczy.
+  wejscia:
+    - napis: Rozpoznaj problem
+      opis: Zacznij od objawu i ustal, co sprawdzić najpierw.
+      artykul: proces/diagnostyka
+      potem: proces/drgania
+    - napis: Uczę się od początku
+      opis: Zobacz, jak powstaje wiór i skąd biorą się siły.
+      artykul: proces/powstawanie-wiora
+      potem: proces/wior
   icon: proces
   order: 40
 - slug: mocowanie

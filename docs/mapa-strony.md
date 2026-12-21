@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 307 |
+| Strony publiczne w drzewku | 308 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 65 w 8 działach |
+| Artykuły Technologii | 66 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 76 z 76 |
+| Artykuły ze stanem „szkic” | 77 z 77 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 468 |
+| Źródła w rejestrze | 471 |
 
 ## Drzewko
 
@@ -247,7 +247,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (65 artykułów)
+### Obszar 2: Technologia (66 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -286,7 +286,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
     │   └── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
-    ├── Proces skrawania (10)  →  /technologia/proces
+    ├── Proces skrawania (11)  →  /technologia/proces
     │   ├── Jak powstaje wiór  →  /technologia/proces/powstawanie-wiora
     │   ├── Rodzaje i postacie wiórów  →  /technologia/proces/wior
     │   ├── Siły skrawania  →  /technologia/proces/sily-skrawania
@@ -296,7 +296,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Trwałość ostrza  →  /technologia/proces/trwalosc-ostrza
     │   ├── Drgania przy skrawaniu  →  /technologia/proces/drgania
     │   ├── Chłodzenie i smarowanie podczas obróbki  →  /technologia/proces/chlodzenie
-    │   └── Przygotowanie i kontrola cieczy obróbkowych  →  /technologia/proces/kontrola-cieczy
+    │   ├── Przygotowanie i kontrola cieczy obróbkowych  →  /technologia/proces/kontrola-cieczy
+    │   └── Diagnostyka problemów skrawania  →  /technologia/proces/diagnostyka
     ├── Mocowanie (6)  →  /technologia/mocowanie
     │   ├── Oprawki do narzędzi z chwytem walcowym  →  /technologia/mocowanie/oprawki-narzedziowe
     │   ├── Złącza oprawki z wrzecionem  →  /technologia/mocowanie/zlacza-wrzeciona
@@ -336,7 +337,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── wydajność (2)  →  /technologia/tag/wydajnosc
         ├── czas (2)  →  /technologia/tag/czas
         ├── grubość-wióra (6)  →  /technologia/tag/grubosc-wiora
-        ├── wiór (9)  →  /technologia/tag/wior
+        ├── wiór (10)  →  /technologia/tag/wior
         ├── κr (6)  →  /technologia/tag/kat-przystawienia
         ├── geometria (2)  →  /technologia/tag/geometria
         ├── naroże (4)  →  /technologia/tag/naroze
@@ -347,8 +348,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── HSS (4)  →  /technologia/tag/hss
         ├── powłoki (2)  →  /technologia/tag/powloki
         ├── materiały (6)  →  /technologia/tag/materialy
-        ├── zużycie (4)  →  /technologia/tag/zuzycie
-        ├── drgania (4)  →  /technologia/tag/drgania
+        ├── zużycie (5)  →  /technologia/tag/zuzycie
+        ├── drgania (5)  →  /technologia/tag/drgania
         ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
         ├── chropowatość (12)  →  /technologia/tag/chropowatosc
         ├── wysięg (9)  →  /technologia/tag/wysieg
@@ -480,6 +481,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 868 | 6 | 0 | 0 | 11 | średni | szkic |
 | [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
 | [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 609 | 3 | 0 | 0 | 16 | podstawy | szkic |
+| [Diagnostyka problemów skrawania](https://gcat.pl/technologia/proces/diagnostyka) | 532 | 3 | 0 | 0 | 6 | średni | szkic |
 
 **Mocowanie**
 
