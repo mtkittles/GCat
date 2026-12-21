@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 464 |
+| Źródła w rejestrze | 468 |
 
 ## Drzewko
 
@@ -477,7 +477,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Tarcie i narost na ostrzu](https://gcat.pl/technologia/proces/tarcie-i-narost) | 776 | 5 | 0 | 0 | 16 | średni | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 890 | 7 | 0 | 0 | 9 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 716 | 5 | 0 | 1 | 14 | średni | szkic |
-| [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 769 | 4 | 0 | 1 | 7 | średni | szkic |
+| [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 868 | 6 | 0 | 0 | 11 | średni | szkic |
 | [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
 | [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 609 | 3 | 0 | 0 | 16 | podstawy | szkic |
 

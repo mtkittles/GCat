@@ -1000,6 +1000,29 @@ export const sources: Record<string, Source> = {
     url: "https://mtrc.utk.edu/wp-content/uploads/sites/45/2020/08/manu_142_11_110801.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): drgania regeneracyjne, gdy falistość z poprzedniego i bieżącego przejścia zmienia grubość wióra; Tobias — kieszenie stabilności („płatki”) zależne od obrotów; Tlusty — iloczyn obrotów i liczby ostrzy dopasować do pierwszej postaci giętnej wrzeciona, żeby pracować na najwyższym płatku; przy obrotach małych względem częstotliwości własnej stabilność rośnie przez tłumienie procesowe.",
   },
+  "schmitz-mapa": {
+    id: "schmitz-mapa", short: "T. Schmitz — model stabilności frezowania (2024)", author: "Tony Schmitz (University of Tennessee)",
+    title: "Milling Stability Modeling by Sample Partitioning with Chatter Frequency-Based Test Point Selection", edition: "Journal of Manufacturing and Materials Processing 8, 109, 2024",
+    url: "https://par.nsf.gov/servlets/purl/10543727", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): dwa główne wejścia modelu — FRF końcówki narzędzia i współczynniki modelu sił; test młotkowy: młotek z czujnikiem siły, lekki akcelerometr, parametry postaci fn, k, ζ; próba stabilna ma w widmie tylko częstotliwość przejścia ostrzy i jej wielokrotności, przy drganiach samowzbudnych pojawia się inna częstotliwość; w przykładzie leży w pobliżu częstotliwości własnych.",
+  },
+  "cte-drgania-widmo": {
+    id: "cte-drgania-widmo", short: "CTE — widmo stabilnego skrawania i drgań (S. Smith)", author: "Scott Smith (UNC Charlotte), Cutting Tool Engineering",
+    title: "Finding harmony in stable cutting", edition: "15.12.2010", url: "https://ctemag.com/?p=96505", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): bicie daje składową o częstotliwości obrotowej, wejścia ostrzy — częstotliwość przejścia i harmoniczne; częstotliwość drgań samowzbudnych leży blisko częstotliwości własnej, ale nie jest jej równa i nie wynika z przejścia ostrzy; potrzebne rzeczywiste obroty wrzeciona, bo mogą różnić się od zadanych.",
+  },
+  "insperger-sle": {
+    id: "insperger-sle", short: "Insperger i in. — rezonans a położenie powierzchni przy frezowaniu (2006)", author: "Tamás Insperger, Janez Gradišek, Martin Kalveram, Gábor Stépán, Klaus Winert, Edvard Govekar",
+    title: "Machine Tool Chatter and Surface Location Error in Milling Processes", edition: "Journal of Manufacturing Science and Engineering 128, s. 913–920, 2006",
+    url: "https://mm.bme.hu/~stepan/mm/journal2006/insperger_etal_ASME_JMSE.pdf", accessed: "12/2026",
+    internal: "Streszczenie potwierdzone WebFetch (12/2026): błąd położenia powierzchni jest duży przy obrotach, dla których stosunek częstotliwości dominującej narzędzia do częstotliwości przejścia ostrzy jest całkowity, z powodu dużej amplitudy okresowego ruchu bez drgań samowzbudnych; w pobliżu tych obrotów da się uzyskać duże stabilne głębokości i mały błąd.",
+  },
+  "cienkoscienne-normalna": {
+    id: "cienkoscienne-normalna", short: "Dong i in. — stabilność frezowania części cienkościennych (2021)", author: "Haoqi Dong, Yulei Ji, Xinzhi Wang, Qingzhen Bi i in.",
+    title: "Stability analysis of thin-walled parts end milling considering cutting depth regeneration effect", edition: "The International Journal of Advanced Manufacturing Technology 113, s. 3319–3328, 2021",
+    url: "https://link.springer.com/10.1007/s00170-021-06610-9", accessed: "12/2026",
+    internal: "Streszczenie potwierdzone WebFetch (12/2026): części cienkościenne mają małą sztywność w kierunku normalnym do powierzchni, co sprzyja drganiom.",
+  },
   "jemielniak-stabilnosc": {
     id: "jemielniak-stabilnosc", short: "Jemielniak i in. — granica stabilności przy toczeniu (PW 2012)", author: "Krzysztof Jemielniak, Mirosław Nejman, Dominika Śniegulska-Grądzka (Politechnika Warszawska)",
     title: "Analityczne i numeryczne wyznaczanie granicy stabilności przy toczeniu", edition: "Inżynieria Maszyn R. 17, z. 1, 2012",
