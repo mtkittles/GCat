@@ -1,0 +1,114 @@
+---
+title: Diagnostyka problemów skrawania
+slug: diagnostyka
+dzial: proces
+typ: temat
+order: 60
+short: >-
+  Od objawu do najbliższej kontroli: osiem grup objawów przy toczeniu i
+  frezowaniu, pytania z odpowiedzią „Nie wiem” i dwa ćwiczenia z wałkiem i
+  kieszenią.
+miniatura: tech-diagnostyka-kieszen
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-21
+sources:
+  - id: altintas-chatter
+    where: drgania wymuszone i samowzbudne; zmienna dynamika cienkich ścianek
+    loc: rozdz. 1 i 6
+  - id: seco-dlugi-wysieg
+    where: >-
+      sztywność układu jako podstawa ograniczania drgań; zużyte narzędzie jako
+      źródło drgań
+  - id: seco-zuzycie-postacie
+    where: narost jako przywarty materiał przedmiotu; po oderwaniu wykrusza krawędź
+  - id: sandvik-wytaczanie-wior
+    where: >-
+      długie wióry zalegają w otworze, pogarszają powierzchnię i mogą zniszczyć
+      płytkę
+  - id: sandvik-frez-problemy
+    where: "drgania: zużycie, bicie oprawki i mocowanie narzędzia"
+  - id: cienkoscienne-normalna
+    where: mała sztywność cienkich ścianek w kierunku normalnym
+    loc: streszczenie
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - drgania
+  - zuzycie
+  - wior
+---
+Ta lekcja zamyka dział. Nie uczy nowych zjawisk, tylko prowadzi od objawu do kontroli, którą warto zrobić najpierw. Szczegóły są w lekcjach, do których odsyła.
+
+<Note kind="warn">
+  Gdy grozi niebezpieczeństwo, podejrzewasz poluzowanie części albo pęknięcie narzędzia, przerwij obróbkę zgodnie z procedurą stanowiska. Oględziny rób po bezpiecznym zatrzymaniu i zabezpieczeniu maszyny przed uruchomieniem. Do czasu wyjaśnienia nie próbuj innych parametrów.
+</Note>
+
+## Rozpoznaj problem \{#rozpoznaj}
+
+<Diagram id="tech-diagnostyka" />
+
+Każde pytanie ma odpowiedź „Nie wiem”. Wtedy wynik zaczyna się od kontroli, która dostarczy brakujących danych. Po zmianie odpowiedzi znikają wnioski, które do niej już nie pasują.
+
+## Teoria \{#teoria}
+
+### Od objawu do kontroli \{#kolejnosc}
+
+Ten sam objaw może mieć kilka przyczyn. Regularne ślady mogą pochodzić z posuwu, z drgań albo ze zużytego ostrza. Dlatego diagnostyka idzie w trzech krokach:
+
+1. **Rozróżnienie.** Jedno pytanie dzieli objaw na prostsze przypadki, na przykład ślad regularny i pojedynczy.
+2. **Kontrola.** Wynik wskazuje jedną najbliższą kontrolę i mówi, dlaczego właśnie ją.
+3. **Rozstrzygnięcie.** Kontrola daje wynik „Potwierdzone”, „Wykluczone” albo „Brak danych”. Wykluczenie prowadzi do następnej kontroli.
+
+Narzędzie nie podaje procentów pewności. Kolejność kontroli wynika z tego, co łatwo sprawdzić i co najczęściej tłumaczy objaw, a nie z rachunku prawdopodobieństwa.
+
+### Jedna zmiana naraz \{#jedna-zmiana}
+
+Po każdej zmianie porównuj wynik w tym samym miejscu części i zapisz, co zmieniłeś. Dwie zmiany naraz nie pokażą, która z nich pomogła. Gdy nic nie zostało rozstrzygnięte, przekaż technologowi podsumowanie: objaw, odpowiedzi i wyniki kontroli.
+
+### Osiem grup objawów \{#objawy}
+
+<Table caption="Pierwsze rozróżnienie i lekcja, w której są szczegóły">
+  | Objaw                          | Pierwsze rozróżnienie                  | Szczegóły                                                                                                                                  |
+  | ------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+  | fale lub rysy na powierzchni   | regularne czy pojedyncze               | [Wiór](/technologia/proces/wior), [Narost](/technologia/proces/tarcie-i-narost), [Drgania](/technologia/proces/drgania)                    |
+  | wymiar zmienia się w serii     | skok czy stopniowy trend               | [Ciepło](/technologia/proces/cieplo-i-temperatura), [Zużycie](/technologia/proces/zuzycie-ostrza)                                          |
+  | głośniejsza obróbka, drgania   | w całym przejściu czy w jednym miejscu | [Siły](/technologia/proces/sily-skrawania), [Drgania](/technologia/proces/drgania)                                                         |
+  | szybkie zużycie ostrza         | która powierzchnia                     | [Zużycie](/technologia/proces/zuzycie-ostrza), [Trwałość](/technologia/proces/trwalosc-ostrza)                                             |
+  | wykruszenia krawędzi           | jedno ostrze czy kilka                 | [Siły](/technologia/proces/sily-skrawania), [Zużycie](/technologia/proces/zuzycie-ostrza)                                                  |
+  | wióry owijają się lub zalegają | długi wiór czy zaleganie               | [Jak powstaje wiór](/technologia/proces/powstawanie-wiora), [Wiór](/technologia/proces/wior), [Chłodzenie](/technologia/proces/chlodzenie) |
+  | przyklejony materiał           | osad czy ubytek materiału ostrza       | [Narost](/technologia/proces/tarcie-i-narost), [Zużycie](/technologia/proces/zuzycie-ostrza)                                               |
+  | piana, osad lub zapach cieczy  | co zmieniło się przy uzupełnieniu      | [Kontrola cieczy](/technologia/proces/kontrola-cieczy)                                                                                     |
+</Table>
+
+Dwa przykłady pokazują, dlaczego rozróżnienie jest potrzebne. Narost przy oderwaniu zabiera fragmenty krawędzi, więc wykruszenie może zacząć się od osadu (Seco Tools). Długi wiór w otworze pogarsza powierzchnię i może zniszczyć płytkę (Sandvik Coromant). Objaw na powierzchni ma wtedy przyczynę w wiórze, a nie w parametrach.
+
+## Ćwiczenie 1: toczenie zewnętrzne \{#cwiczenie-walek}
+
+Średnica wałka ma wymiar 30,000 ± 0,020 mm. Kolejne wyniki rosną o 5 µm na część, a ostatniemu brakuje 1 µm do górnej granicy. To odległość od granicy, a nie ocena zgodności, bo niepewność pomiaru jest nieznana.
+
+<Diagram id="tech-diagnostyka-walek" />
+
+Ćwiczenie nie proponuje korekcji X ani nie przewiduje braków. Nie przypisuje też winy ostrzu, zanim pomiary okażą się porównywalne.
+
+## Ćwiczenie 2: frezowanie kieszeni \{#cwiczenie-kieszen}
+
+Po zmianie oprawki na ściance pojawiły się regularne ślady. Cienka ścianka ma małą sztywność w kierunku prostopadłym do powierzchni, więc może drgać przy dobrze zamocowanej części.
+
+<Diagram id="tech-diagnostyka-kieszen" />
+
+## Na co uważać \{#na-co-uważać}
+
+* **Narzędzie nie zastępuje procedury.** O dalszej pracy, korekcji i wymianie decyduje procedura stanowiska.
+* **Przypadek szkoleniowy to nie dane z maszyny.** Liczby w ćwiczeniach są dydaktyczne.
+* **Wióry usuwaj po zatrzymaniu,** narzędziem, a nie gołą ręką.
+* **Ciecz oceniaj według karty produktu.** Zapach nie jest podstawą do dodawania środków chemicznych.

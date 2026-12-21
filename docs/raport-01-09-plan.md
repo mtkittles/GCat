@@ -26,8 +26,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | scalone (#303) |
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | dodatek, bez terminu |
 | **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
-| **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | w przeglądzie |
-| **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | po E3a |
+| **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
+| **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | w przeglądzie |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
@@ -326,3 +326,19 @@ Na koniec kolejki (reszta F): wejścia „Uczę się od podstaw” i „Szukam k
 | Rozpoznanie: usunięte „po tym można je odróżnić”, porównanie dwóch prób | `tech-drgania-widmo` |
 
 Decyzje Łukasza do E3 (20.12.2026): dwa PR (drgania, diagnostyka); w diagnostyce wszystkie osiem objawów i oba ćwiczenia; odpowiedzi trzymane tylko do zamknięcia karty.
+
+## Paczka E3b: odbiór
+
+| Wymaganie | Dowód |
+|---|---|
+| 1A: lekcja końcowa i skrót „Rozpoznaj problem” na karcie działu | `proces/diagnostyka.mdx` (order 60), `wejscia` działu `proces` w `dzialy.yaml` |
+| 2A: osiem grup objawów, toczenie z wytaczaniem i frezowanie | `OBJAWY` w `src/lib/diagnostyka.ts` |
+| 3A: pytania pojedynczo, „Nie wiem” w każdym, Wstecz i Zmień objaw | `Diagnoza`; test: każda ścieżka kończy się kontrolą z istniejącym odnośnikiem i kotwicą |
+| Zmiana odpowiedzi usuwa niepasujące wnioski, cofnięcie je zachowuje | `odpowiedz()`, `tests/diagnostyka.test.ts` |
+| Wynik: jedna kontrola, uzasadnienie, brakujące dane, inne przyczyny, „Potwierdzone / Wykluczone / Brak danych”, podsumowanie dla technologa, bez procentów | `wynik()` |
+| Zagrożenie: przerwanie zgodnie z procedurą, bez propozycji prób | ekran „Przerwij obróbkę”, test |
+| 4A: wałek 30,004…30,019, 1 µm do górnej granicy, tabela, bez linii trendu poza ostatnim pomiarem | `tech-diagnostyka-walek` |
+| 4A: kieszeń z czterema ściankami, zaznaczenie obrysem i listą pól | `tech-diagnostyka-kieszen` |
+| Stan do zamknięcia karty (decyzja Łukasza) | `sessionStorage`, klucz `gcat:diagnostyka:v1` |
+
+Atlasu z L05 i L07 ani suwaka harmonicznych nie kopiujemy: wynik odsyła do nich odnośnikiem.

@@ -12,6 +12,7 @@ import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interakty
 import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
 import { CoolantJets } from "./figs-drgania";
 import { HarmonicsLab, SpectrumQuiz, StabilityMap, TapTest } from "./interaktywne-drgania";
+import { Diagnoza, KieszenCwiczenie, WalekCwiczenie } from "./interaktywne-diagnostyka";
 import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
 import { WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest } from "./interaktywne-zuzycie";
 import { CostPanels, EdgeScatter, PartsPerEdge, TaylorLab } from "./interaktywne-trwalosc";
@@ -351,6 +352,9 @@ export const procesSkrawaniaFigs: Record<string, () => ReactNode> = {
   "tech-wykres-stabilnosci": () => <StabilityMap />,
   "tech-drgania-harmoniczne": () => <HarmonicsLab />,
   "tech-drgania-widmo": () => <SpectrumQuiz />,
+  "tech-diagnostyka": () => <Diagnoza />,
+  "tech-diagnostyka-walek": () => <WalekCwiczenie />,
+  "tech-diagnostyka-kieszen": () => <KieszenCwiczenie />,
   "tech-sily-zrodla": () => <ForceSources />,
   "tech-sily-toczenie": () => <Toczenie3D />,
   "tech-sily-frezowanie": () => <Frezowanie3D />,
