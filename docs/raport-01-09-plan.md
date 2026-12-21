@@ -27,11 +27,13 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E2d** Ciecz, reszta | koszty i karta kontroli z eksportem CSV i PDF | 07.L06B | – | dodatek, bez terminu |
 | **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
 | **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
-| **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | w przeglądzie |
+| **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
-| **E7** Otwory i gwinty | wiertła, nawiertak, gwintownik, frez do gwintów, rozwiertak, wytaczadło | 04.08–04.14 | T04, T10 | po E3 |
+| **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | w przeglądzie |
+| **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | po E7a |
+| **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | po E7b |
 | **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po E7 |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
@@ -342,3 +344,21 @@ Decyzje Łukasza do E3 (20.12.2026): dwa PR (drgania, diagnostyka); w diagnostyc
 | Stan do zamknięcia karty (decyzja Łukasza) | `sessionStorage`, klucz `gcat:diagnostyka:v1` |
 
 Atlasu z L05 i L07 ani suwaka harmonicznych nie kopiujemy: wynik odsyła do nich odnośnikiem.
+
+## Paczka E7a: odbiór
+
+Decyzje Łukasza do E7 (21.12.2026): trzy PR (wiertła i nawiertak, gwinty, rozwiertak i wytaczadło); pełny standard w każdej karcie; jeden wspólny program w symulatorze (płyta 60 × 40 × 20, X30 Y20, nawiertak, wiertło ⌀8,5, gwintownik M10 × 1,5), każda karta pokazuje program do swojej operacji.
+
+| Wymaganie | Dowód |
+|---|---|
+| 04.08: G82 bez obietnicy płaskiego dna, dwa profile dna (decyzja B) | `tech-wiertlo-cykle`, przełącznik G82 |
+| 04.08: siedem den G83 od R2, ostatnie wejście 1 mm (decyzja A) | `tech-wiertlo-cykle`, `tests/otwory.test.ts` (parser) |
+| 04.08: „Czy podana głębokość obejmuje stożek?” przed wzorem, 1,547 i 2,554 mm, pełna ⌀ do Z−21,453 | `tech-wiertlo-glebokosc` |
+| 04.08: „Dane przykładu”, mnożniki MMC tylko przy opisanym przypadku (decyzja C) | sekcja zwinięta „Dla zaawansowanych” |
+| 04.08: S2996, F449, Z0 na górze, wolne miejsce pod Z−23, model ⌀8,5 | tabela, `modele.ts`, tekst przed programem |
+| 04.09: dwie osie i przełącznik „Po przesunięciu”, X0.4 = 2e (decyzja B) | `tech-wiertlo-plytki-przesuniecie` |
+| 04.09: prędkość zero w osi, ok. 150 i 153 m/min, ok. 2341 obr/min dla 150 m/min na ⌀20,4 | `tech-wiertlo-plytki-predkosc` |
+| 04.09: ograniczenia WDX przed wzorem, „grozi uszkodzeniem płytki”, krążek przy wyjściu, toczenie WDX w sekcji zwiniętej, bez zakresu ISCAR 0,8–3,5 mm | treść karty |
+| 04.10: trzy stany kąta >, =, < (decyzja B), styk na brzegu wąskiego wgłębienia | `tech-nawiertak-katy`, `styk()` i `glebokoscStyku()` |
+| 04.10: faza po wierceniu jako osobny przykład 90° (decyzja C), ⌀9,5 i Z−4,75 | `tech-nawiertak-faza` |
+| 04.10: DIN 333 jako etykieta przy nakiełkach (decyzja A), G81 zamiast G82 w programie | `tech-nawiertak`, wspólny program |

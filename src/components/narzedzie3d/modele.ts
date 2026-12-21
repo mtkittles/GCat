@@ -28,7 +28,7 @@ export interface ModelCfg {
 }
 
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
-const D = (opcje: number[]) => opcje.map((v) => ({ v, label: String(v), aria: `Średnica ${v} mm` }));
+const D = (opcje: number[]) => opcje.map((v) => ({ v, label: String(v).replace(".", ","), aria: `Średnica ${String(v).replace(".", ",")} mm` }));
 const num = (p: Record<string, Wartosc>, k: string) => Number(p[k]);
 /** kąt wzniosu gwintu ⌀20 o skoku P (d2 = d − 0,6495 · P dla 60°, d − 0,6403 · P dla 55°); płytka V — podkładka 1° */
 const phiGw = (p: Record<string, Wartosc>) => {
@@ -72,7 +72,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
   "wiertlo-krete": {
     nazwa: "Wiertło kręte",
     parametry: [
-      { k: "d", label: "D", opis: "Średnica wiertła", opcje: D([6, 10, 16]) },
+      { k: "d", label: "D", opis: "Średnica wiertła", opcje: D([6, 8.5, 10, 16]) },
       { k: "kat", label: "φ", opis: "Kąt wierzchołkowy", opcje: [118, 140].map((v) => ({ v, label: `${v}°`, aria: `Kąt wierzchołkowy ${v}°` })) },
     ],
     start: { d: 10, kat: 118 },

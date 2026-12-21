@@ -63,7 +63,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Część robocza",
-      "opis": "odcinek z rowkami. Krótsze rowki dają sztywniejsze wiertło i dokładniejszy otwór, więc wiertło dobiera się nie dłuższe, niż wymaga głębokość."
+      "opis": "odcinek z rowkami. Dobierz rowki wystarczająco długie do odprowadzania wiórów. Ogranicz wysięg, zachowując odstęp oprawki od części i mocowania."
     },
     {
       "nazwa": "Rowek wiórowy",
@@ -75,29 +75,29 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Ścin",
-      "opis": "krótka krawędź w osi wiertła, łącząca obie krawędzie skrawające. Im dłuższy ścin, tym większa siła osiowa."
+      "opis": "krótka krawędź w osi, łącząca obie krawędzie skrawające. Im dłuższy ścin, tym większa siła osiowa."
     },
     {
       "nazwa": "Łysinka",
-      "opis": "wąski pas na obwodzie, który prowadzi wiertło po ściance otworu. Ma szerokość około 6–10% średnicy."
+      "opis": "wąski pas na obwodzie, który prowadzi wiertło po ściance otworu."
     },
     {
       "nazwa": "Rdzeń",
-      "opis": "środkowa część wiertła między rowkami. Grubszy rdzeń to sztywniejsze wiertło, ale dłuższy ścin."
+      "opis": "środkowa część między rowkami. Grubszy rdzeń to sztywniejsze wiertło, ale dłuższy ścin. Podszlifowanie przy wierzchołku skraca ścin i może zmniejszyć siłę osiową."
     }
   ],
   "nawiertak": [
     {
       "nazwa": "Część prowadząca",
-      "opis": "walcowy czubek nawiertaka do nakiełków. Wierci mały otwór na dnie nakiełka."
+      "opis": "wierci mały otwór na dnie nakiełka."
     },
     {
       "nazwa": "Stożek 60°",
-      "opis": "robi stożkową część nakiełka, na której opiera się kieł."
+      "opis": "wykonuje stożkową część nakiełka."
     },
     {
       "nazwa": "Nakiełek",
-      "opis": "stożkowe gniazdo w czole wałka. Kieł podpiera w nim wałek podczas toczenia."
+      "opis": "gniazdo w czole wałka, na którym opiera się kieł."
     }
   ],
   "rozwiertak": [
@@ -295,11 +295,11 @@ export const OPISY: Record<string, OpisCzesci[]> = {
   "wiertlo-z-plytkami": [
     {
       "nazwa": "Płytka środkowa",
-      "opis": "skrawa od osi otworu. Przy osi prędkość skrawania spada do zera."
+      "opis": "skrawa pasmo od osi otworu."
     },
     {
       "nazwa": "Płytka obwodowa",
-      "opis": "skrawa zewnętrzną część promienia i wyznacza średnicę otworu. Pracuje z pełną prędkością skrawania."
+      "opis": "skrawa zewnętrzne pasmo i wyznacza średnicę otworu."
     },
     {
       "nazwa": "Korpus z rowkami wiórowymi",
@@ -307,7 +307,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Kanał chłodziwa",
-      "opis": "doprowadza chłodziwo do płytek przez korpus."
+      "opis": "doprowadza ciecz do płytek przez korpus."
     }
   ],
   "wytaczadlo": [

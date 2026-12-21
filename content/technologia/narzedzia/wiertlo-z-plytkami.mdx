@@ -26,9 +26,8 @@ sources:
     where: >-
       wiertła z płytkami głównie do otworów o średniej i dużej średnicy i
       niewielkiej głębokości, zwykle do 4D; duży posuw na ostrze niepraktyczny z
-      powodu niewystarczającej sztywności wiertła; na tokarce przesunięcie osi o
-      0,8–3,5 mm zależnie od konstrukcji, na centrum obróbkowym — tuleje
-      mimośrodowe albo oprawki nastawne
+      powodu niewystarczającej sztywności wiertła; na centrum obróbkowym
+      przesunięcie przez tuleje mimośrodowe albo oprawki nastawne
     loc: Drilling Handbook, s. 102
   - id: sandvik-wiercenie-promieniowe
     where: >-
@@ -41,9 +40,10 @@ sources:
       płytka obwodowa równolegle do osi X maszyny; zmiana średnicy przesunięciem
       w X w kierunku dodatnim (powiększa otwór), w ujemnym niezalecana — oprawka
       może trafić w ściankę; środek płytki środkowej 0,15–0,2 mm poniżej osi
-      wrzeciona, płytka środkowa powyżej osi pęka; przy wytaczaniu głębokość
-      skrawania do 1/5 średnicy wiertła, najwyżej 5 mm; przy przelotowym
-      wierceniu osłona na wylatujący wiór; ciśnienie chłodziwa od 1,0 MPa
+      wrzeciona, ustawienie powyżej osi grozi uszkodzeniem płytki; przy
+      wytaczaniu głębokość skrawania do 1/5 średnicy wiertła, najwyżej 5 mm;
+      przy przelotowym wierceniu osłona na wylatujący wiór; ciśnienie chłodziwa
+      od 1,0 MPa
     loc: SCI General Catalog 2021–2022, s. J122
 powiazane:
   kody:
@@ -63,83 +63,87 @@ tagi:
   - plytka
   - posuw
 ---
-Wiertło z płytkami ma stalowy korpus i dwie płytki wymienne: środkową i obwodową. Każda skrawa część promienia otworu. Zużytą płytkę obraca się albo wymienia, a korpus zostaje. Wiertło wierci na frezarce (obraca się) i na tokarce (stoi, obraca się przedmiot).
-
-Wiertło z płytkami wierci otwory o średniej i dużej średnicy i niewielkiej głębokości. Przesunięte promieniowo wierci otwór większy niż jego średnica nominalna albo trafia w średnicę z ciaśniejszą tolerancją. Na tokarce może też wytaczać i toczyć, z małą głębokością skrawania.
+Wiertło z płytkami ma stalowy korpus i dwie płytki wymienne: środkową i obwodową. Zużytą płytkę obraca się albo wymienia, a korpus zostaje. Wierci otwory o średniej i dużej średnicy i niewielkiej głębokości, na frezarce i na tokarce.
 
 ## Budowa \{#budowa}
 
+W pokazanej konstrukcji dwie płytki skrawają częściowo pokrywające się pasma promienia. Przy osi obrotu prędkość skrawania wynosi zero. Największą prędkość osiąga zewnętrzne naroże płytki obwodowej.
+
 <Diagram id="tech-wiertlo-plytki" />
 
-* **(1) Płytka środkowa:** skrawa od osi otworu. Przy osi prędkość skrawania spada do zera.
-* **(2) Płytka obwodowa:** skrawa zewnętrzną część promienia i wyznacza średnicę otworu. Pracuje z pełną prędkością skrawania.
+* **(1) Płytka środkowa:** skrawa pasmo od osi otworu.
+* **(2) Płytka obwodowa:** skrawa zewnętrzne pasmo i wyznacza średnicę otworu.
 * **(3) Korpus z rowkami wiórowymi:** prowadzi wiór z obu płytek.
-* **(4) Kanał chłodziwa:** doprowadza chłodziwo do płytek przez korpus.
+* **(4) Kanał chłodziwa:** doprowadza ciecz do płytek przez korpus.
 
-Zakresy obu płytek zachodzą na siebie (zakładka na rysunku). Od tej zakładki zależy, o ile da się przesunąć wiertło, żeby zmienić średnicę otworu.
+<Diagram id="tech-wiertlo-plytki-predkosc" />
 
 <Narzedzie3D id="wiertlo-z-plytkami" caption="Płytka środkowa i obwodowa z zakładką zakresów, rowki wiórowe i wyloty chłodziwa; proporcje poglądowe." />
 
 ## Rodzaje \{#rodzaje}
 
-* **Według długości:** długość robocza podawana jako wielokrotność średnicy, np. 2 × D, 3 × D, 4 × D. ISCAR podaje, że wiertła z płytkami wiercą zwykle otwory nie głębsze niż 4D.
-* **Wiertło obrotowe i nieruchome:** to samo wiertło pracuje we wrzecionie frezarki albo w głowicy tokarki.
+**Długość robocza i sposób mocowania.** Długość roboczą podaje się jako wielokrotność średnicy, na przykład 2 × D, 3 × D albo 4 × D. Sprawdź dopuszczalną głębokość danego korpusu, dopływ chłodziwa i warunki odprowadzania wiórów. Zalecenia dotyczące przerywania skrawania podaje producent konkretnej rodziny wierteł.
+
+**Dwa układy ruchu.** Na frezarce wiertło obraca się we wrzecionie. Na tokarce w tym przykładzie obraca się przedmiot, a wiertło przesuwa się wzdłuż osi Z.
 
 ## Dobór \{#dobór}
 
-**Sztywność.** ISCAR zwraca uwagę, że duży posuw na ostrze jest tu niepraktyczny, bo wiertło jest za mało sztywne. Dlatego wiertło dobiera się możliwie krótkie, a oprawkę i mocowanie przedmiotu — sztywne. Przy przesunięciu promieniowym Sandvik Coromant zaleca mniejszy posuw z zalecanego zakresu.
+**Sztywność.** ISCAR zwraca uwagę, że wiertło z płytkami jest za mało sztywne na duży posuw na ostrze. Dobiera się więc możliwie krótkie wiertło oraz sztywną oprawkę i mocowanie.
 
-**Przesunięcie i średnica.** Przesunięcie osi o e powiększa średnicę otworu o 2e:
+**Przesunięcie na tokarce.** Korekta położenia pozwala zmienić średnicę. Według Sumitomo dla wierteł WDX:
 
-<Wzor f="D_o = D + 2 \cdot e" legend="D_o — średnica otworu [mm]; D — średnica wiertła [mm]; e — przesunięcie osi wiertła [mm]" caption="Średnica otworu po przesunięciu" />
+* W pokazanym montażu płytka obwodowa jest równoległa do osi X, a dodatnia korekta powiększa otwór. Ujemna grozi kontaktem oprawki ze ścianką.
+* Środek płytki środkowej leży konstrukcyjnie 0,15–0,2 mm poniżej osi wrzeciona. Tej wartości nie wpisuje się dodatkowo jako korekcji X. Ustawienie powyżej osi grozi uszkodzeniem płytki.
+* Największe przesunięcie podaje tabela korpusu. Nie traktuj go jako nastawy.
 
-Maksymalne przesunięcie podaje katalog wiertła. ISCAR podaje zakres 0,8–3,5 mm, zależnie od konstrukcji. Na centrum obróbkowym przesuwa się wiertło tuleją mimośrodową albo oprawką nastawną, a na tokarce — osią X.
+Na frezarce mimośród względem wrzeciona daje tuleja mimośrodowa albo oprawka nastawna. To co innego niż przesunięcie współrzędnych otworu w programie.
 
-**Ustawienie na tokarce** (według zaleceń Sumitomo dla wierteł WDX):
+<Diagram id="tech-wiertlo-plytki-przesuniecie" />
 
-* Płytka obwodowa leży równolegle do osi X maszyny.
-* Średnicę zmienia się przesunięciem w X w kierunku dodatnim, czyli powiększającym otwór. Przesunięcie w stronę ujemną nie jest zalecane, bo oprawka może trafić w ściankę otworu.
-* Środek płytki środkowej leży konstrukcyjnie 0,15–0,2 mm poniżej osi wrzeciona. Płytka środkowa ustawiona powyżej osi pęka.
-* Przy toczeniu i wytaczaniu wiertłem głębokość skrawania nie przekracza 1/5 średnicy wiertła i 5 mm.
-* Przy wierceniu przelotowym na tokarce potrzebna jest osłona na wylatujący wiór.
+Przesunięcie osi o e powiększa średnicę teoretyczną o 2e:
 
-## Parametry startowe \{#parametry-startowe}
-
-<Note kind="warn">
-  Prędkość skrawania \[\[Vc|Vc]], posuw na obrót \[\[posuw na obrót|f]] i ciśnienie chłodziwa podaje katalog producenta dla konkretnego wiertła, płytek i materiału. Ten artykuł nie podaje wartości zalecanych.
-</Note>
-
-<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | Wielkość       | Wartość      | W programie |
-  | -------------- | ------------ | ----------- |
-  | wiertło        | ⌀20 mm       | T0505       |
-  | Vc             | 150 m/min    | —           |
-  | obroty n       | 2387 obr/min | G97 S2387   |
-  | posuw f        | 0,08 mm/obr  | G99, F0.08  |
-  | otwór          | ⌀20,4 mm     | —           |
-  | przesunięcie e | 0,2 mm       | X0.4        |
-</Table>
-
-Przesunięcie osi wiertła dla otworu większego od średnicy nominalnej:
+<Wzor f="D_o = D + 2 \cdot e" legend="D_o — średnica teoretyczna otworu [mm]; D — średnica wiertła [mm]; e — przesunięcie osi wiertła w kierunku płytki obwodowej [mm]" caption="Średnica po przesunięciu" />
 
 <Wzor f="e = \frac{20,4 - 20}{2} = 0,2\ \text{mm}" caption="Przesunięcie osi wiertła" kind="obliczenie" />
 
-Na tokarce X podaje się jako średnicę, więc przesunięcie e = 0,2 mm to w programie X0.4.
+Przy programowaniu średnicowym osi X odpowiada temu X0.4 względem wycentrowanego narzędzia. To wynik geometryczny. Wykonaj otwór próbny i zmierz go przed kolejną korektą. Przesunięcie wartości średniej nie zmniejsza rozrzutu.
 
-Obroty liczy się dla średnicy wiertła, czyli dla płytki obwodowej: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator). Na tokarce wiercenie w osi programuje się w trybie stałych obrotów G97.
+## Dane przykładu \{#dane-przykladu}
+
+<Note kind="warn">
+  Prędkość skrawania \[\[Vc|Vc]], posuw na obrót \[\[posuw na obrót|f]] i ciśnienie chłodziwa podaje katalog producenta. Wartości poniżej służą tylko do rachunku.
+</Note>
+
+<Table caption="Dane programu z sekcji „W G-kodzie”, przyjęte do rachunku" uklad="liczby">
+  | Wielkość       | Wartość                                      | W programie |
+  | -------------- | -------------------------------------------- | ----------- |
+  | wiertło        | ⌀20 mm                                       | T0505       |
+  | obroty n       | 2387 obr/min                                 | G97 S2387   |
+  | Vc             | ok. 150 m/min na ⌀20, ok. 153 m/min na ⌀20,4 | —           |
+  | posuw f        | 0,08 mm/obr                                  | G99, F0.08  |
+  | przesunięcie e | 0,2 mm                                       | X0.4        |
+</Table>
+
+Obroty liczy się dla średnicy wiertła. Przy S2387 posuw minutowy wynosi 2387 · 0,08 ≈ 191 mm/min, a droga od Z2 do Z−40 trwa ok. 13 s bez przyspieszeń. Wzory: [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania), [Posuw](/technologia/obliczenia/posuw).
+
+## Teoria \{#teoria}
+
+### Dlaczego jedna płytka wyznacza średnicę \{#srednica}
+
+Każdy punkt krawędzi zakreśla okrąg wokół osi obrotu. Średnicę otworu wyznacza punkt najdalej od tej osi, czyli zewnętrzne naroże płytki obwodowej. Przesunięcie osi wiertła o e oddala to naroże o e, więc średnica rośnie o 2e. Płytka środkowa musi przy tym nadal przechodzić przez oś obrotu, inaczej w środku zostanie rdzeń.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Płytka środkowa powyżej osi:** płytka pęka. Wysokość ostrza na tokarce sprawdza się przy ustawianiu narzędzia.
-* **Przesunięcie w złą stronę:** oprawka ociera o ściankę otworu. Kierunek przesunięcia zależy od położenia płytki obwodowej.
-* **Za głęboki otwór:** wiertło z płytkami jest krótkie. Głębszy otwór wymaga wiertła krętego albo wiertła do głębokich otworów.
-* **G96 przy wierceniu w osi:** przy średnicy zero sterowanie podnosi obroty do limitu G50 (lekcja T6.2).
+* **Kontrola przed startem:** wysokość płytki środkowej, kierunek korekty X i wolna droga głowicy.
+* **Krążek przy wyjściu:** przy otworze przelotowym może zostać wyrzucony krążek materiału. Potrzebna jest osłona na wylatujące wióry i krążek.
+* **Za głęboki otwór:** sprawdź dopuszczalną głębokość korpusu, zamiast przenosić zasady z wiertła krętego.
+* **G96 przy wierceniu w osi:** przy średnicy zero sterowanie podnosi obroty do limitu G50, więc wierci się przy stałych obrotach G97 (lekcja T6.2).
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na frezarce wiertło z płytkami pracuje w cyklach G81 i G83 jak wiertło kręte. Na tokarce nieruchome wiertło wierci w osi posuwem w Z, przy stałych obrotach G97 i posuwie na obrót G99 (Fanuc, system A). Program poniżej wierci otwór ⌀20,4 mm wiertłem ⌀20 przesuniętym w X o 0,2 mm na stronę, z wartościami z przykładu rachunkowego.
+Przyjmujemy G54 z Z0 na czole przedmiotu i X0 na osi. T0505 wybiera narzędzie 05 z korekcją 05. Kierunek obrotów M03 zależy od montażu narzędzia. G99 na tej tokarce w systemie A oznacza posuw na obrót. Na frezarce w poprzednim przykładzie oznaczał powrót do R. Przed indeksacją głowicy i dojazdem do X0.4 Z2. narzędzie musi być w bezpiecznym położeniu. Przykład go nie pokazuje.
 
-<Sim mode="lathe" caption="Wiertło z płytkami ⌀20 przesunięte w X0.4: otwór ⌀20,4 mm na głębokość 40 mm.">
+<Sim mode="lathe" caption="Wiercenie na tokarce: oś wiertła ⌀20 przesunięta o 0,2 mm w stronę płytki obwodowej (X0.4), teoretyczna ⌀20,4. Punkt odniesienia narzędzia dochodzi do Z−40.">
   ```
   G18 G21 G40 G80 G99
   G54
@@ -159,10 +163,14 @@ Na frezarce wiertło z płytkami pracuje w cyklach G81 i G83 jak wiertło kręte
 ### Przebieg programu \{#przebieg-programu}
 
 1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję promienia i cykle, włącza posuw na obrót.
-2. `T0505` wybiera wiertło z korekcją 05. `G97 S2387 M03` włącza stałe obroty z tabeli.
-3. `G00 X0.4 Z2.` ustawia wiertło 2 mm przed czołem, przesunięte o 0,2 mm od osi.
-4. `G01 Z-40. F0.08` wierci na głębokość 40 mm z posuwem 0,08 mm/obr.
-5. `G00 Z2.` wycofuje wiertło z otworu, `G00 X100. Z100.` odjeżdża od detalu.
+2. `T0505` wybiera wiertło z korekcją 05. `G97 S2387 M03` włącza stałe obroty.
+3. `G00 X0.4 Z2.` ustawia wiertło 2 mm przed czołem, z osią przesuniętą o 0,2 mm.
+4. `G01 Z-40. F0.08` wierci do Z−40 z posuwem 0,08 mm/obr.
+5. `G00 Z2.` wycofuje wiertło. `G00 X100. Z100.` odjeżdża od detalu: sprawdź ten przejazd na swojej maszynie.
 6. `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
 
 Kolejne lekcje: T6.2 (wiercenie w osi na tokarce), T2.2 (G96 i G97).
+
+<Rozwin tytul="Dla zaawansowanych: toczenie i wytaczanie wiertłem WDX">
+  Sumitomo dopuszcza wiertłem WDX także toczenie i wytaczanie. Głębokość skrawania nie przekracza wtedy mniejszej z wartości: 1/5 średnicy wiertła i 5 mm. Dla ⌀20 daje to 4 mm. To osobna operacja niż wiercenie z przesunięciem. Wytaczanie opisuje artykuł [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+</Rozwin>
