@@ -431,9 +431,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
 | [Frez tarczowy i frez teowy](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 755 | 2 | 0 | 0 | 3 | średni | szkic |
 | [Frez fazowy](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 715 | 2 | 1 | 0 | 3 | podstawy | szkic |
-| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 1003 | 3 | 1 | 0 | 2 | podstawy | szkic |
-| [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 728 | 2 | 1 | 0 | 4 | średni | szkic |
-| [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 565 | 2 | 1 | 0 | 5 | podstawy | szkic |
+| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 887 | 4 | 1 | 0 | 3 | podstawy | szkic |
+| [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
+| [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |
 | [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 731 | 3 | 1 | 0 | 5 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 841 | 2 | 1 | 0 | 7 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 642 | 3 | 1 | 0 | 4 | średni | szkic |

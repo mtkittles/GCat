@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { Gwintownik, Wiertlo } from "@/components/fig-narzedzia";
+import { CykleWiercenia, FazaPoWierceniu, GlebokoscWiertla, KatyNawiertaka, PredkoscPlytek, PrzesuniecieWiertla } from "./interaktywne-otwory";
 
 /*
   Rysunki V3.1b (dział Narzędzia: otwory) — styl jak figs-frezy.tsx: szerokość 360, materiał kreskowany,
@@ -124,36 +125,11 @@ export function InsertDrill() {
 
 /* ================= nawiertak NC i nawiertak do nakiełków ================= */
 export function SpotCenterDrill() {
-  const sy = 64;                          // powierzchnia materiału — dwa górne panele
-  const spot = (c: Ctx, cx: number, ang: number, drill: number, ok: boolean) => {
-    const hs = 22, ds = hs / Math.tan(rad(ang / 2));               // stożek po nawiertaku
-    const hd = 14, dd = hd / Math.tan(rad(drill / 2));             // czubek wiertła
-    const yd = ok ? sy + ds - dd : sy + ds - dd + 6;
-    return (
-      <g>
-        <path d={P([[cx - 70, sy], [cx - hs, sy], [cx, sy + ds], [cx + hs, sy], [cx + 70, sy], [cx + 70, sy + 50], [cx - 70, sy + 50]])} fill={c.hatch} className="p-con" />
-        <path d={P([[cx - hd, yd - 40], [cx + hd, yd - 40], [cx + hd, yd - dd], [cx, yd], [cx - hd, yd - dd]])} className="cutter" />
-        <line x1={cx - hd} y1={yd - dd} x2={cx} y2={yd} className="p-acc thick" />
-        <line x1={cx + hd} y1={yd - dd} x2={cx} y2={yd} className="p-acc thick" />
-        {ok ? <circle cx={cx} cy={sy + ds} r={3} className="p-fill-cut" /> : <>
-          <circle cx={cx - hd + 1} cy={sy + (hs - hd) / Math.tan(rad(ang / 2)) + 1} r={3} className="p-fill-bad" />
-          <circle cx={cx + hd - 1} cy={sy + (hs - hd) / Math.tan(rad(ang / 2)) + 1} r={3} className="p-fill-bad" />
-        </>}
-      </g>
-    );
-  };
   return (
-    <Fig id="tnw" code="nawiertak" title="Nawiertak NC i nawiertak do nakiełków" h={244} legend={[["acc", "krawędź skrawająca"], ["bad", "pierwszy styk na narożach"], "stock"]}
-      caption={<>U góry nakiełek po nawiertaku NC i wejście wiertła, u dołu nawiertak do nakiełków i nakiełek z kłem; kąty poglądowe.</>}>
+    <Fig id="tnw" code="nawiertak" title="Nawiertak do nakiełków i nakiełek" h={108} legend={[["acc", "krawędź skrawająca"], "stock"]}
+      caption={<>Nakiełek to cecha przedmiotu, a nawiertak to narzędzie. W formie A według DIN 333 kieł opiera się na stożku 60°.</>}>
       {(c) => (
-        <g>
-          {spot(c, 90, 120, 118, true)}
-          {spot(c, 270, 90, 118, false)}
-          <T x={90} y={22} anchor="middle" cls="t-sm">φn ≥ φw: styk czubkiem</T>
-          <T x={270} y={22} anchor="middle" cls="t-sm">φn &lt; φw: styk narożami</T>
-          <line x1={180} y1={14} x2={180} y2={124} className="p-cons" />
-          {/* nawiertak do nakiełków: część prowadząca + stożek 60° */}
-          <line x1={10} y1={140} x2={350} y2={140} className="p-cons" />
+        <g transform="translate(0 -128)">
           <path d={P([[30, 174], [110, 174], [128, 184], [146, 184], [146, 192], [128, 192], [110, 202], [30, 202]])} className="cutter" />
           <line x1={110} y1={174} x2={128} y2={184} className="p-acc thick" />
           <line x1={110} y1={202} x2={128} y2={192} className="p-acc thick" />
@@ -161,7 +137,7 @@ export function SpotCenterDrill() {
           <line x1={20} y1={188} x2={160} y2={188} className="axis-c" />
           <line x1={128} y1={160} x2={128} y2={182} className="p-ext" /><Step x={128} y={154} n={1} />
           <line x1={104} y1={160} x2={118} y2={178} className="p-ext" /><Step x={98} y={154} n={2} />
-          {/* nakiełek w czole wałka i kieł */}
+          <T x={88} y={222} anchor="middle" cls="t-sm t-mut">nawiertak do nakiełków</T>
           <path d={P([[300, 160], [300, 172], [264, 172], [252, 182], [244, 182], [244, 194], [252, 194], [264, 204], [300, 204], [300, 216], [340, 216], [340, 160]])} fill={c.hatch} className="p-con" />
           <path d={P([[190, 168], [232, 168], [264, 188], [232, 208], [190, 208]])} className="holder" />
           <line x1={180} y1={188} x2={350} y2={188} className="axis-c" />
@@ -355,6 +331,12 @@ export const otworyFigs: Record<string, () => ReactNode> = {
   "tech-wiertlo-budowa": () => <TwistDrill />,
   "tech-wiertlo-plytki": () => <InsertDrill />,
   "tech-nawiertak": () => <SpotCenterDrill />,
+  "tech-wiertlo-glebokosc": () => <GlebokoscWiertla />,
+  "tech-wiertlo-cykle": () => <CykleWiercenia />,
+  "tech-wiertlo-plytki-przesuniecie": () => <PrzesuniecieWiertla />,
+  "tech-wiertlo-plytki-predkosc": () => <PredkoscPlytek />,
+  "tech-nawiertak-katy": () => <KatyNawiertaka />,
+  "tech-nawiertak-faza": () => <FazaPoWierceniu />,
   "tech-gwintowniki": () => <TapTypes />,
   "tech-frez-gwint": () => <ThreadMill />,
   "tech-rozwiertak": () => <Reamer />,
