@@ -121,7 +121,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
   "gwintownik": [
     {
       "nazwa": "Chwyt",
-      "opis": "część mocowana w oprawce."
+      "opis": "część mocowana w oprawce. Na jego końcu jest kwadrat napędowy."
     },
     {
       "nazwa": "Część gwintowana",
@@ -129,21 +129,21 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Nakrój",
-      "opis": "stożkowy początek części gwintowanej. Zwoje nakroju są ścięte i skrawają po kolei; dopiero za nakrojem gwintownik ma pełny zarys."
+      "opis": "stożkowy początek części gwintowanej. Zwoje nakroju są ścięte i skrawają po kolei, a dopiero za nakrojem gwintownik ma pełny zarys."
     },
     {
       "nazwa": "Rowki",
-      "opis": "odprowadzają wiór i doprowadzają chłodziwo. Gwintownik wygniatający nie ma rowków wiórowych."
+      "opis": "odprowadzają wiór i doprowadzają ciecz. Wygniatak nie ma rowków wiórowych, ale może mieć rowek smarowy."
     }
   ],
   "frez-do-gwintow": [
     {
       "nazwa": "Część robocza z zarysem gwintu",
-      "opis": "jeden ząb (frez jednozarysowy) albo kilka rzędów zębów w odstępie skoku (frez wielozarysowy)."
+      "opis": "jeden rząd zarysu wzdłuż osi, możliwy na kilku ostrzach (frez jednozarysowy), albo kilka rzędów w odstępie skoku (frez wielozarysowy)."
     },
     {
       "nazwa": "Rowki",
-      "opis": "proste albo śrubowe, jak we frezie trzpieniowym; odprowadzają wiór."
+      "opis": "proste albo śrubowe, jak we frezie trzpieniowym. Odprowadzają wiór."
     },
     {
       "nazwa": "Chwyt",

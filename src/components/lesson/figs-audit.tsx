@@ -16,7 +16,7 @@ export function TapDepths() {
   const xs = -12; // oś otworu
   return (
     <Fig id="g84dep" code="G84" title="Cztery różne głębokości (M10×1,5)" h={250} legend={["acc", "dim", "stock"]}
-      caption={<>Z w bloku G84 to <b>położenie końca gwintownika</b> na dnie cyklu: Z−19,5 = pełny gwint 15 mm + nakrój ok. 4,5 mm. Otwór musi być głębszy niż Z, a R5 to płaszczyzna startu posuwu.</>}>
+      caption={<>Z w bloku G84 to położenie końca gwintownika: Zk = −(15 + 4,5) mm = −19,5 mm. Pod nim zostaje miejsce na wióry, a niżej stożek wiertła.</>}>
       {(c) => (
         <g>
           {/* materiał z otworem */}
@@ -45,7 +45,8 @@ export function TapDepths() {
           {/* wymiary */}
           <Dim c={c} x1={m.X(4)} y1={m.Y(0)} x2={m.X(4)} y2={m.Y(-L)} label="pełny gwint 15" lside={1} />
           <Dim c={c} x1={m.X(4)} y1={m.Y(-L)} x2={m.X(4)} y2={m.Y(zTool)} label="nakrój ≈ 4,5" lside={1} />
-          <Dim c={c} x1={m.X(19)} y1={m.Y(0)} x2={m.X(19)} y2={m.Y(zHole)} label="otwór 22" lside={1} />
+          <Dim c={c} x1={m.X(19)} y1={m.Y(0)} x2={m.X(19)} y2={m.Y(zHole)} label="22 do końca części walcowej" lside={1} />
+          <T x={m.X(xs) + 44} y={m.Y(zTool - 1.25) + 4} cls="t-mut t-sm">miejsce na wióry</T>
           <T x={m.X(xs) + 44} y={m.Y(zHole - cone / 2) + 4} cls="t-mut t-sm">Ø8,5, stożek 118°</T>
         </g>
       )}

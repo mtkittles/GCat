@@ -1015,6 +1015,16 @@ export const sources: Record<string, Source> = {
     title: "How to apply boring", url: "https://www.sandvik.coromant.com/en-us/knowledge/boring/how-to-apply-boring", accessed: "12/2026",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): w otworach, zwłaszcza nieprzelotowych, długie wióry zbierają się w otworze, pogarszają powierzchnię i mogą zakleszczyć się, niszcząc płytkę.",
   },
+  "seco-t32-dystrybutor": {
+    id: "seco-t32-dystrybutor", short: "Seco T32 — gwintownik z ostrzem śrubowym (karta dystrybutora)", author: "Butler Bros (dystrybutor Seco Tools)",
+    title: "T32-PN08B93-8-32-21R Spiral Point Tap", url: "https://shop.butlerbros.com/catalogue/product/2739479", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): seria T32, ostrze śrubowe, otwory przelotowe, nakrój 3,5P–5P, grupa długości 3xD. Karta jednego narzędzia, nie zasada dla wszystkich gwintowników.",
+  },
+  "iscar-frez-gwint-70": {
+    id: "iscar-frez-gwint-70", short: "ISCAR — średnica freza do gwintów wewnętrznych", author: "ISCAR",
+    title: "Threading Handbook, Machining Diameter", url: "https://iscar.com/Catalogs/flipview/reference-user-guides/Threading_Handbook/files/basic-html/page221.html", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): przy frezowaniu gwintu wewnętrznego zalecana początkowa średnica freza zwykle do 70% średnicy zewnętrznej gwintu; przykład: gwint 20 mm, frez najwyżej 14 mm.",
+  },
   "schmitz-mapa": {
     id: "schmitz-mapa", short: "T. Schmitz — model stabilności frezowania (2024)", author: "Tony Schmitz (University of Tennessee)",
     title: "Milling Stability Modeling by Sample Partitioning with Chatter Frequency-Based Test Point Selection", edition: "Journal of Manufacturing and Materials Processing 8, 109, 2024",

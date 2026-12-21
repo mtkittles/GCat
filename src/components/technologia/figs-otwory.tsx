@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { Gwintownik, Wiertlo } from "@/components/fig-narzedzia";
+import { Wiertlo } from "@/components/fig-narzedzia";
+import { PosuwGwintowania, PrzekrojGwintu, RodzajeGwintownikow, TorFrezaGwint } from "./interaktywne-gwinty";
 import { CykleWiercenia, FazaPoWierceniu, GlebokoscWiertla, KatyNawiertaka, PredkoscPlytek, PrzesuniecieWiertla } from "./interaktywne-otwory";
 
 /*
@@ -150,48 +151,10 @@ export function SpotCenterDrill() {
   );
 }
 
-/* ================= gwintowniki: rowki a kierunek wióra ================= */
-export function TapTypes() {
-  const xs = [50, 140, 230, 320], y0 = 40, y1 = 160, yc = 136, hw = 18;
-  const typy = ["proste", "ostrze", "srubowe", "brak"] as const;
-  return (
-    <Fig id="tgw" code="gwintownik" title="Gwintowniki — rowki i kierunek odprowadzania wióra" h={232} legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
-      caption={<>Cztery rodzaje gwintowników w widoku z boku; strzałka pokazuje, dokąd uchodzi wiór.</>}>
-      {(c) => (
-        <g>
-          {xs.map((x, i) => (
-            <g key={x}>
-              <Gwintownik id={`tgw${i}`} x={x} yTip={y1} d={2 * hw} p={9} gw={y1 - y0} nakroj={y1 - yc} l={y1 - 16} rowki={typy[i]} />
-              <rect x={x - hw - 4} y={yc} width={2 * hw + 8} height={y1 - yc} className="p-cons" fill="none" />
-            </g>
-          ))}
-          {/* kierunki wióra */}
-          <T x={50} y={208} anchor="middle" cls="t-sm t-mut">(wiór w rowkach)</T>
-          <line x1={140 + 30} y1={150} x2={140 + 30} y2={182} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={230 + 30} y1={150} x2={230 + 30} y2={50} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={320} y={102} anchor="middle" cls="t-sm t-mut">bez</T>
-          <T x={320} y={114} anchor="middle" cls="t-sm t-mut">wióra</T>
-          {/* oznaczenia na gwintowniku z rowkami prostymi */}
-          <line x1={41} y1={28} x2={22} y2={28} className="p-ext" /><Step x={14} y={28} n={1} />
-          <line x1={32} y1={90} x2={22} y2={90} className="p-ext" /><Step x={14} y={90} n={2} />
-          <line x1={28} y1={150} x2={22} y2={150} className="p-ext" /><Step x={14} y={150} n={3} />
-          <line x1={54} y1={100} x2={88} y2={100} className="p-ext" /><Step x={95} y={100} n={4} />
-          <T x={50} y={196} anchor="middle" cls="t-sm">rowki proste</T>
-          <T x={140} y={196} anchor="middle" cls="t-sm">ostrze śrubowe</T>
-          <T x={140} y={208} anchor="middle" cls="t-sm t-mut">(wiór do przodu)</T>
-          <T x={230} y={196} anchor="middle" cls="t-sm">rowki śrubowe</T>
-          <T x={230} y={208} anchor="middle" cls="t-sm t-mut">(wiór do chwytu)</T>
-          <T x={320} y={196} anchor="middle" cls="t-sm">wygniatający</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
 /* ================= frez do gwintów: tor po helisie ================= */
 export function ThreadMill() {
   // widok z góry: otwór Do, frez D, tor środka o promieniu A = (Do − D)/2
-  const cx = 92, cy = 116, Ro = 62, Rt = 46, A = Ro - Rt;
+  const cx = 92, cy = 116, Ro = 62, Rt = 46, A = Ro - Rt, Rh = Ro * 14 / 16; // Ro: ⌀16 gwintu, Rh: ⌀14 przed obróbką
   const tx = cx + A, ty = cy;
   // przekrój: ścianki z zarysem gwintu, frez wieloostrzowy dosunięty do lewej ścianki
   const sx = 268, P0 = 14, yt = 40, yb = 194, wl = sx - 52, wr = sx + 52, dep = 8;
@@ -203,19 +166,21 @@ export function ThreadMill() {
   const tl = wl + dep, tr = tl + 46;    // frez: zęby sięgają dna zarysu lewej ścianki
   return (
     <Fig id="tfg" code="frez do gwintów" title="Frez do gwintów — tor środka po helisie" h={232} legend={["arc", ["cons", "tor środka"], "stock", "dim"]}
-      caption={<>Z lewej widok z góry na otwór, z prawej przekrój: w jednym obiegu narzędzie przesuwa się w Z o skok P.</>}>
+      caption={<>Z lewej widok z góry: tor osi freza o promieniu A wokół osi otworu. Z prawej przekrój: w jednym obiegu oś przesuwa się w Z o skok P.</>}>
       {(c) => (
         <g>
           {/* widok z góry */}
-          <path d={`M ${cx - Ro - 14} ${cy} a ${Ro + 14} ${Ro + 14} 0 1 0 ${2 * (Ro + 14)} 0 a ${Ro + 14} ${Ro + 14} 0 1 0 ${-2 * (Ro + 14)} 0 Z M ${cx - Ro} ${cy} a ${Ro} ${Ro} 0 1 0 ${2 * Ro} 0 a ${Ro} ${Ro} 0 1 0 ${-2 * Ro} 0 Z`} fill={c.hatch} fillRule="evenodd" className="p-con" />
+          <path d={`M ${cx - Ro - 14} ${cy} a ${Ro + 14} ${Ro + 14} 0 1 0 ${2 * (Ro + 14)} 0 a ${Ro + 14} ${Ro + 14} 0 1 0 ${-2 * (Ro + 14)} 0 Z M ${cx - Rh} ${cy} a ${Rh} ${Rh} 0 1 0 ${2 * Rh} 0 a ${Rh} ${Rh} 0 1 0 ${-2 * Rh} 0 Z`} fill={c.hatch} fillRule="evenodd" className="p-con" />
+          <circle cx={cx} cy={cy} r={Ro} className="p-cons" fill="none" />
           <circle cx={tx} cy={ty} r={Rt} className="holder" />
           <circle cx={cx} cy={cy} r={A} className="p-cons" />
           <path d={`M ${cx} ${cy} L ${cx + A / 2} ${cy + A / 2} A ${A / 2} ${A / 2} 0 0 0 ${tx} ${ty}`} className="p-arc thick" />
           <path d={arc(cx, cy, A, 0, 300)} className="p-arc" markerEnd={c.a("arc")} />
           <line x1={cx - 3} y1={cy} x2={cx + 3} y2={cy} className="p-sym" /><line x1={cx} y1={cy - 3} x2={cx} y2={cy + 3} className="p-sym" />
-          <Dim c={c} x1={cx - Ro} y1={cy - Ro - 26} x2={cx + Ro} y2={cy - Ro - 26} label="Do" lside={-1} />
+          <Dim c={c} x1={cx - Ro} y1={cy - Ro - 26} x2={cx + Ro} y2={cy - Ro - 26} label="Do ⌀16" lside={-1} />
+          <line x1={34} y1={56} x2={cx - Rh * 0.707} y2={cy - Rh * 0.707} className="p-ext" /><T x={6} y={52} cls="t-sm t-mut">⌀14 przed obróbką</T>
           <Dim c={c} x1={tx - Rt} y1={cy + Ro + 26} x2={tx + Rt} y2={cy + Ro + 26} label="D" lside={1} />
-          <T x={cx - 6} y={cy - A - 6} anchor="end" cls="t-sm t-mono">A</T>
+          <line x1={cx} y1={cy} x2={tx} y2={ty} className="p-dim" /><T x={(cx + tx) / 2} y={cy - 6} anchor="middle" cls="t-sm t-mono">A</T><circle cx={tx} cy={ty} r={2.5} className="p-fill-acc" />
           {/* przekrój: ścianki z zarysem, dno */}
           <path d={`M ${wl - 22} ${yt} L ${wl} ${yt}${zig(wl, -1)} L ${wl} ${yb} L ${wl - 22} ${yb} Z`} fill={c.hatch} className="p-con" />
           <path d={`M ${wr + 22} ${yt} L ${wr} ${yt}${zig(wr, 1)} L ${wr} ${yb} L ${wr + 22} ${yb} Z`} fill={c.hatch} className="p-con" />
@@ -228,6 +193,7 @@ export function ThreadMill() {
             <path key={y} d={`M ${tl} ${y} L ${tl - dep} ${y + P0 / 2} L ${tl} ${y + P0}`} className="p-acc" />
           ))}
           <line x1={(tl + tr) / 2} y1={yt + 14} x2={(tl + tr) / 2} y2={yb - 10} className="axis-c" />
+          <line x1={wr} y1={yt + 6 + 4 * P0} x2={wr + 34} y2={yt + 6 + 4 * P0} className="p-ext" /><line x1={wr} y1={yt + 6 + 5 * P0} x2={wr + 34} y2={yt + 6 + 5 * P0} className="p-ext" />
           <Dim c={c} x1={wr + 30} y1={yt + 6 + 4 * P0} x2={wr + 30} y2={yt + 6 + 5 * P0} label="P" lside={1} />
           {/* rowek wiórowy w przekroju i oznaczenia części */}
           <rect x={(tl + tr) / 2 + 6} y={yt + 26} width={8} height={yb - yt - 52} className="holder" />
@@ -337,7 +303,10 @@ export const otworyFigs: Record<string, () => ReactNode> = {
   "tech-wiertlo-plytki-predkosc": () => <PredkoscPlytek />,
   "tech-nawiertak-katy": () => <KatyNawiertaka />,
   "tech-nawiertak-faza": () => <FazaPoWierceniu />,
-  "tech-gwintowniki": () => <TapTypes />,
+  "tech-gwintowniki": () => <RodzajeGwintownikow />,
+  "tech-gwint-przekroj": () => <PrzekrojGwintu />,
+  "tech-gwint-posuw": () => <PosuwGwintowania />,
+  "tech-frez-gwint-tor": () => <TorFrezaGwint />,
   "tech-frez-gwint": () => <ThreadMill />,
   "tech-rozwiertak": () => <Reamer />,
   "tech-wytaczadlo": () => <BoringHeads />,
