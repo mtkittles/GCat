@@ -5,8 +5,9 @@ dzial: narzedzia
 typ: narzedzie
 order: 110
 short: >-
-  Narzędzie do nacinania gwintu wewnętrznego. Jakie są rodzaje gwintowników,
-  jaki otwór wywiercić pod gwint i jak gwintować na frezarce cyklem G84.
+  Gwintownik wykonuje gwint wewnętrzny w przygotowanym otworze. Dowiesz się,
+  którą głębokość wpisać w G84, jak posuw wynika ze skoku i jaki rodzaj
+  gwintownika wybrać do otworu.
 obrobka:
   - wiercenie
   - frezowanie
@@ -21,19 +22,18 @@ sources:
     where: >-
       cztery rodzaje: z rowkami prostymi, z ostrzem śrubowym, z rowkami
       śrubowymi i wygniatający; wybór zależy od otworu (przelotowy,
-      nieprzelotowy) i materiału; gwintownik wygniatający nie daje wióra, jeden
-      rodzaj do różnych materiałów i obu rodzajów otworów, stabilna konstrukcja
-      i mniejsze ryzyko złamania; rodzaj otworu decyduje o formie nakroju
+      nieprzelotowy) i materiału; gwintownik wygniatający nie daje wióra; rodzaj
+      otworu decyduje o formie nakroju
   - id: seco-gwintowniki
     where: >-
       rowki proste — materiały o krótkim wiórze, wiór częściowo w rowkach,
-      otwory przelotowe, długość gwintu do 1,5 × D; ostrze śrubowe — otwory
-      przelotowe, wiór pchany do przodu, nakrój B, do 3 × D; rowki śrubowe —
-      materiały o długim wiórze, wiór do chwytu, nakrój C w otworach
-      nieprzelotowych; wygniatający — bez wióra, inna średnica otworu; nakrój B
-      3,5–5 zwojów, C 2–3,5 zwoju, E 1,5–2 zwoju (mało miejsca pod gwintem);
-      oprawka z kompensacją osiową; gwintowanie sztywne — sterowanie wiąże
-      posuw, obroty i skok, równiejszy gwint i mniejsze ryzyko złamania
+      otwory przelotowe, długość gwintu do 1,5 × średnicy gwintownika; ostrze
+      śrubowe — otwory przelotowe, wiór pchany do przodu, nakrój B, do 3 × D;
+      rowki śrubowe — materiały o długim wiórze, wiór do chwytu, nakrój C w
+      otworach nieprzelotowych; wygniatający — bez wióra, inna średnica otworu;
+      nakrój B 3,5–5 zwojów, C 2–3,5 zwoju, E 1,5–2 zwoju (mało miejsca pod
+      gwintem); oprawka z kompensacją osiową; gwintowanie sztywne — sterowanie
+      wiąże posuw, obroty i skok, równiejszy gwint i mniejsze ryzyko złamania
   - id: iscar-gwintowniki
     where: formy nakroju według DIN 2197
   - id: sandvik-corotap
@@ -42,6 +42,10 @@ sources:
       gwintownik wygniatający wymaga większego otworu
   - id: haas-ap602
     where: F = skok × obroty przy G94 i F = skok przy G95 w cyklu G84
+  - id: seco-t32-dystrybutor
+    where: >-
+      gwintownik z ostrzem śrubowym serii T32 do otworów przelotowych, nakrój
+      3,5P–5P, grupa długości 3 × D (przykład jednej serii)
 powiazane:
   kody:
     - g84
@@ -59,94 +63,134 @@ tagi:
   - otwory
   - hss
 ---
-Gwintownik wykonuje gwint wewnętrzny w wywierconym wcześniej otworze. Na jeden obrót przesuwa się w osi dokładnie o skok gwintu, więc posuw musi wynikać z obrotów i skoku. Na frezarce gwintuje się cyklem G84.
+Gwintownikiem wykonasz gwint wewnętrzny w przygotowanym otworze. Najpierw sprawdź, czy wióry mogą wyjść po drugiej stronie części. W pokazanym gwincie jednochodowym M10 × 1,5 na jeden obrót narzędzie przesuwa się o 1,5 mm. Otwór pod ten gwint powstał w artykule [Wiertło kręte](/technologia/narzedzia/wiertlo-krete).
 
-Gwintownikiem wykonuje się gwinty wewnętrzne w otworach przelotowych i nieprzelotowych. Gwint przy samym dnie otworu nieprzelotowego albo gwint o dużej średnicy wykonuje się też frezem do gwintów (artykuł [Frez do gwintów](/technologia/narzedzia/frez-do-gwintow)).
+## Którą głębokość programuję? \{#glebokosc}
+
+<Diagram id="tech-gwint-przekroj" />
+
+Z0 leży na górnej powierzchni płyty. W tym przykładzie pierwszy pełny ząb znajduje się 7,5 mm za końcem gwintownika. Aby doszedł do dolnej powierzchni płyty, koniec narzędzia musi zejść do Z−27,5. Sprawdź wolne miejsce pod płytą, również na wióry. Rzeczywistą odległość do pełnego zarysu odczytaj z rysunku narzędzia.
+
+<Wzor f="Z_k = -(L_g + n_z \cdot P)" legend="Z_k — położenie końca gwintownika [mm]; L_g — długość pełnego gwintu od Z0 [mm]; n_z — długość nakroju w zwojach; P — skok gwintu [mm]" caption="Położenie końca gwintownika" />
+
+To granica geometryczna. Wzór zakłada, że przed nakrojem nie ma dodatkowego odcinka, wymiar zaczyna się przy Z0, a długość narzędzia mierzy się do jego końca. Uniwersalnego zapasu nie dodawaj.
+
+<Wzor f="Z_k = -(20 + 5 \cdot 1,5) = -27,5\ \text{mm} \\ Z_k = -(15 + 3 \cdot 1,5) = -19,5\ \text{mm}" caption="Przelotowy, nakrój B na 5 zwojach; Nieprzelotowy, nakrój C na 3 zwojach" kind="obliczenie" />
+
+W otworze nieprzelotowym pozostaw miejsce na nakrój i wióry. Gwint blisko dna, z uwzględnieniem luzu czołowego, wykonasz też [frezem do gwintów](/technologia/narzedzia/frez-do-gwintow).
 
 ## Budowa \{#budowa}
 
 <Diagram id="tech-gwintowniki" />
 
-* **(1) Chwyt:** część mocowana w oprawce.
+* **(1) Chwyt:** część mocowana w oprawce. Na jego końcu jest kwadrat napędowy.
 * **(2) Część gwintowana:** zwoje o zarysie gwintu, który powstaje w otworze.
-* **(3) Nakrój:** stożkowy początek części gwintowanej. Zwoje nakroju są ścięte i skrawają po kolei; dopiero za nakrojem gwintownik ma pełny zarys.
-* **(4) Rowki:** odprowadzają wiór i doprowadzają chłodziwo. Gwintownik wygniatający nie ma rowków wiórowych.
+* **(3) Nakrój:** stożkowy początek części gwintowanej. Zwoje nakroju są ścięte i skrawają po kolei, a dopiero za nakrojem gwintownik ma pełny zarys.
+* **(4) Rowki:** odprowadzają wiór i doprowadzają ciecz. Wygniatak nie ma rowków wiórowych, ale może mieć rowek smarowy.
 
-Model poniżej pokazuje gwintownik maszynowy w trzech wymiarach. Można zmienić gwint i rodzaj rowków. Ta sama bryła gwintownika pracuje w symulatorze.
-
-<Narzedzie3D id="gwintownik" caption="Model poglądowy: nakrój na 3 zwojach (forma C), zarys zwojów i rowków uproszczony." />
+<Narzedzie3D id="gwintownik" caption="Model C · przykład B: model ma nakrój na 3 zwojach (forma C), a program zakłada gwintownik z nakrojem B na 5 zwojach. Zarys zwojów i rowków uproszczony." />
 
 ## Rodzaje \{#rodzaje}
 
-Sandvik Coromant dzieli gwintowniki na cztery rodzaje. Wybór zależy od tego, czy otwór jest przelotowy, czy nieprzelotowy, i od materiału.
-
-<Table caption="Rodzaje gwintowników — według Seco Tools i Sandvik Coromant">
-  | Rodzaj         | Wiór                   | Otwór                      | Uwagi                                        |
-  | -------------- | ---------------------- | -------------------------- | -------------------------------------------- |
-  | rowki proste   | częściowo w rowkach    | przelotowy                 | materiały o krótkim wiórze, gwint do 1,5 × D |
-  | ostrze śrubowe | pchany do przodu       | przelotowy                 | nakrój B, gwint do 3 × D                     |
-  | rowki śrubowe  | wyprowadzany do chwytu | nieprzelotowy              | materiały o długim wiórze, często nakrój C   |
-  | wygniatający   | brak, materiał płynie  | przelotowy i nieprzelotowy | większy otwór, mniejsze ryzyko złamania      |
+<Table caption="Rodzaje gwintowników według Seco Tools i Sandvik Coromant, dla pokazanych geometrii">
+  | Rodzaj                        | Wiór                      | Otwór                      | Uwagi                                                   |
+  | ----------------------------- | ------------------------- | -------------------------- | ------------------------------------------------------- |
+  | rowki proste                  | częściowo w rowkach       | przelotowy                 | materiały o krótkim wiórze                              |
+  | ostrze śrubowe (spiral point) | kierowany przed narzędzie | przelotowy                 | skośne ostrze na nakroju, nakrój B                      |
+  | rowki śrubowe (spiral flute)  | kierowany ku chwytowi     | nieprzelotowy              | materiały o długim wiórze, często nakrój C              |
+  | wygniatak                     | brak, materiał płynie     | przelotowy i nieprzelotowy | inna średnica otworu, materiał podatny na odkształcenie |
 </Table>
+
+Dopuszczalną długość gwintu podaje producent dla serii. Na przykład Seco Tools podaje dla gwintowników z rowkami prostymi długość do 1,5 średnicy, a seria T32 z ostrzem śrubowym ma grupę długości 3 × D.
 
 **Formy nakroju** opisuje DIN 2197. Seco Tools podaje długości nakroju w zwojach:
 
-* **B, długi, 3,5–5 zwojów:** cienki wiór, mały nacisk na nakroju. Stosowany głównie w gwintownikach z ostrzem śrubowym.
-* **C, średni, 2–3,5 zwoju:** forma typowa dla otworów nieprzelotowych i gwintowników z rowkami śrubowymi.
-* **E, krótki, 1,5–2 zwoju:** gruby wiór, duży nacisk na nakroju. Do otworów, w których pod gwintem jest mało miejsca.
+* **B, 3,5–5 zwojów:** cienki wiór, mały nacisk na nakroju. Stosowany głównie w gwintownikach z ostrzem śrubowym.
+* **C, 2–3,5 zwoju:** forma typowa dla otworów nieprzelotowych i gwintowników z rowkami śrubowymi.
+* **E, 1,5–2 zwoju:** do otworów, w których pod gwintem jest mało miejsca.
 
 ## Dobór \{#dobór}
 
-**Otwór pod gwint.** Dla gwintownika skrawającego średnica otworu wynosi w przybliżeniu średnicę nominalną minus skok. Gwintownik wygniatający wymaga większego otworu; jego średnicę podaje producent, np. na chwycie narzędzia.
+**Otwór pod gwint.** Dla gwintownika skrawającego średnica otworu wynosi orientacyjnie średnicę nominalną minus skok. Potwierdź ją dla tolerancji gwintu i materiału.
 
 <Wzor f="D_{otw} \approx D - P" legend="D_{otw} — średnica otworu pod gwintownik skrawający [mm]; D — średnica nominalna gwintu [mm]; P — skok gwintu [mm]" caption="Otwór pod gwintownik skrawający" />
 
-**Głębokość.** Pełny gwint zaczyna się dopiero za nakrojem. W otworze nieprzelotowym otwór musi być głębszy od gwintu o nakrój i zapas na wiór, a koniec gwintownika (Z w G84) leży o nakrój niżej niż koniec pełnego gwintu.
+<Wzor f="D_{otw} = 10 - 1,5 = 8,5\ \text{mm}" caption="Otwór pod M10 × 1,5" kind="obliczenie" />
 
-<Wzor f="Z_k = -(L_g + n_z \cdot P)" legend="Z_k — położenie końca gwintownika [mm]; L_g — długość pełnego gwintu od Z0 [mm]; n_z — długość nakroju w zwojach; P — skok gwintu [mm]" caption="Położenie końca gwintownika" />
+Wygniatak wymaga materiału podatnego na odkształcenie plastyczne, właściwego smarowania i średnicy otworu z tolerancją według katalogu. Nie przenoś na niego otworu pod gwintownik skrawający.
 
-**Oprawka.** Gwintownik mocuje się w oprawce z kompensacją osiową (pływającą) albo, gdy maszyna ma gwintowanie sztywne, w oprawce sztywnej. Przy gwintowaniu sztywnym sterowanie samo wiąże posuw, obroty i skok, co daje równiejszy gwint i mniejsze ryzyko złamania. W oprawce pływającej gwintownik z rowkami śrubowymi bywa wciągany w otwór szybciej, niż wynika ze skoku.
+**Oprawka.** Oprawka z kompensacją osiową wyrównuje niewielkie różnice między posuwem a skokiem w osi. Kompensacja promieniowa wyrównuje przesunięcie osi otworu i narzędzia. Przy gwintowaniu sztywnym sterowanie wiąże posuw, obroty i skok. Żadna oprawka nie zastępuje dobrania posuwu do skoku.
 
-## Parametry startowe \{#parametry-startowe}
+## Teoria \{#teoria}
 
-<Note kind="warn">
-  Prędkość skrawania gwintownika podaje katalog producenta dla konkretnego narzędzia i materiału. Ten artykuł nie podaje wartości zalecanych. Posuw nie jest do wyboru: wynika ze skoku.
-</Note>
+### Synchronizacja obrotów i posuwu \{#synchronizacja}
+
+Gwintownik ma zwoje o stałym skoku, więc na jeden obrót musi przesunąć się w osi dokładnie o skok. Dla gwintu wielochodowego przesunięcie na obrót to liczba zaczepów razy podziałka osiowa.
+
+<Diagram id="tech-gwint-posuw" />
 
 <Wzor f="F = n \cdot P \\ F = P" legend="F — posuw w cyklu G84; n — obroty wrzeciona [obr/min]; P — skok gwintu [mm]" caption="Posuw przy G94 [mm/min]; Posuw przy G95 [mm/obr]" />
 
-Przykład rachunkowy (obroty przyjęte do rachunku, nie zalecenie): gwint M10 × 1,5 przelotowy przez płytkę 20 mm, gwintownik z ostrzem śrubowym i nakrojem B (przyjęto 5 zwojów), 400 obr/min.
+<Wzor f="F = 400 \cdot 1,5 = 600\ \text{mm/min}" caption="Przykład przy G94 i S400" kind="obliczenie" />
 
-<Wzor f="D_{otw} = 10 - 1,5 = 8,5\ \text{mm} \\ F = 400 \cdot 1,5 = 600\ \text{mm/min} \\ Z_k = -(20 + 5 \cdot 1,5) = -27,5\ \text{mm}" caption="Otwór pod gwint; Posuw przy G94; Koniec gwintownika" kind="obliczenie" />
+## Dane przykładu \{#dane-przykladu}
+
+<Note kind="warn">
+  Prędkość skrawania gwintownika podaje katalog producenta dla konkretnego narzędzia i materiału. Obroty poniżej służą tylko do rachunku. Posuw nie jest do wyboru: wynika ze skoku.
+</Note>
+
+Przy S400 prędkość na ⌀10 wynosi ok. 12,6 m/min. Droga od R5 do Z−27,5 ma 32,5 mm, czyli 3,25 s w dół przy stałym posuwie.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Posuw niezgodny ze skokiem:** gwintownik jest ciągnięty albo pchany względem zwojów, więc zrywa gwint albo pęka w otworze (lekcja F5.3).
-* **Z równe długości gwintu:** nakrój nie ma pełnego zarysu, więc ostatnie zwoje gwintu wychodzą niepełne.
-* **Za płytki otwór nieprzelotowy:** wiór i stożek wiertła nie mieszczą się pod gwintownikiem, który dochodzi do dna.
-* **Gwintownik wygniatający w otworze pod skrawający:** otwór jest za mały. Gwintownik wygniatający wymaga otworu o średnicy podanej przez producenta.
-* **Gwintownik z ostrzem śrubowym w otworze nieprzelotowym:** pcha wiór przed sobą, w stronę dna otworu.
+* **Posuw niezgodny ze skokiem:** gwintownik jest ciągnięty albo pchany względem zwojów. Może zerwać gwint albo pęknąć w otworze (lekcja F5.3).
+* **Z równe długości gwintu:** nakrój nie ma pełnego zarysu, więc ostatnie zwoje wychodzą niepełne.
+* **Za płytki otwór nieprzelotowy:** wiór i stożek wiertła nie mieszczą się pod gwintownikiem.
+* **Wygniatak w otworze pod skrawający:** otwór jest za mały.
+* **Ostrze śrubowe w otworze nieprzelotowym:** pcha wiór przed sobą, w stronę dna.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Cykl G84 wkręca gwintownik do Z. Po osiągnięciu Z wrzeciono zmienia kierunek, a gwintownik wraca posuwem do płaszczyzny R. Z G98 jedzie stamtąd ruchem szybkim na poziom początkowy. Gwintowanie sztywne włącza na wielu sterowaniach kod M (np. M29 na Fanucu), a numer i sposób użycia tej funkcji ustala producent maszyny. Program poniżej nacina gwint M10 × 1,5 w otworze ⌀8,5 mm wywierconym wcześniej (artykuł [Wiertło kręte](/technologia/narzedzia/wiertlo-krete)), z wartościami z przykładu rachunkowego.
+Cykl G84 wkręca gwintownik do Z. Po osiągnięciu Z wrzeciono zmienia kierunek, a gwintownik wraca posuwem do płaszczyzny R. Z G98 jedzie stamtąd ruchem szybkim na poziom początkowy. Gwintowanie sztywne włącza na wielu sterowaniach funkcja M. Numer i sposób użycia funkcji M ustala producent maszyny, więc przykład jej nie pokazuje. Jej brak w programie nie jest błędem samym w sobie.
 
-<Diagram id="g84-depths" />
+Program to cały wspólny przykład: nawiercanie, wiercenie i gwintowanie w X30 Y20. Przed T3 sprawdź G54, H3, mocowanie i prześwit pod detalem. Po wierceniu M09 wyłącza ciecz, więc przed gwintowaniem M08 włącza ją ponownie.
 
-<Sim mode="mill" caption="Gwint M10 × 1,5 przez płytkę 20 mm cyklem G84, posuw 600 mm/min przy 400 obr/min." widok="3d">
+<Sim mode="mill" caption="Wspólny przykład otworu pod M10: nawiercanie, wiercenie G83 i gwintowanie G84 z posuwem 600 mm/min przy 400 obr/min." widok="3d">
   ```
   (POLFABRYKAT 60X40X20)
   G21 G90 G94 G17
   G40 G49 G80
   G54
-  T3 M06 (GWINTOWNIK M10X1.5)
+  T1 M06 (NAWIERTAK FI10 142ST)
+  G00 G43 H1 Z50.
+  S2000 M03
+  G00 X30. Y20.
+  G00 Z10.
+  G99 G81 Z-1. R2. F200
+  G80
+  G00 Z50.
+  M05
+  T2 M06 (WIERTLO FI8.5 140ST)
+  G00 G43 H2 Z50.
+  S2996 M03
+  M08
+  G00 X30. Y20.
+  G00 Z10.
+  G99 G83 Z-23. R2. Q4. F449
+  G80
+  G00 Z50.
+  M09
+  M05
+  T3 M06 (GWINTOWNIK M10X1.5 FORMA B)
   G00 G43 H3 Z50.
   S400 M03
+  M08
   G00 X30. Y20.
   G00 Z10.
   G99 G84 Z-27.5 R5. F600
   G80
   G00 Z50.
+  M09
   M05
   M30
   ```
@@ -154,10 +198,10 @@ Cykl G84 wkręca gwintownik do Z. Po osiągnięciu Z wrzeciono zmienia kierunek,
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T3 M06` wymienia narzędzie na gwintownik. `G00 G43 H3 Z50.` włącza korekcję długości z rejestru H3.
-2. `S400 M03` włącza obroty prawe dla gwintu prawego.
-3. `G00 X30. Y20.` i `G00 Z10.` ustawiają gwintownik nad otworem.
-4. `G99 G84 Z-27.5 R5. F600` wkręca gwintownik od R5 do Z−27,5 z posuwem równym skokowi razy obroty, odwraca obroty i wykręca go do R.
-5. `G80` kończy cykl, `G00 Z50.` wycofuje narzędzie, `M05` zatrzymuje wrzeciono, `M30` kończy program.
+1. Nawiertak i wiertło przygotowują otwór ⌀8,5 jak w artykule [Wiertło kręte](/technologia/narzedzia/wiertlo-krete).
+2. `T3 M06` wymienia narzędzie na gwintownik. `G00 G43 H3 Z50.` włącza korekcję długości z rejestru H3.
+3. `S400 M03` włącza obroty prawe dla gwintu prawego. `M08` włącza ciecz.
+4. `G99 G84 Z-27.5 R5. F600` wkręca gwintownik od R5 do Z−27,5, po osiągnięciu Z odwraca obroty i wykręca go do R5.
+5. `G80` kończy cykl, `G00 Z50.` wycofuje narzędzie, `M09` i `M05` wyłączają ciecz i wrzeciono, `M30` kończy program.
 
 Kolejne lekcje: F5.3 (G84, gwintowanie), F5.4 (G98, G99 i G80).

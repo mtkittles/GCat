@@ -119,12 +119,13 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     nazwa: "Frez do gwintów",
     parametry: [
       { k: "d", label: "D", opis: "Średnica freza", opcje: D([6, 8, 12]) },
+      { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [3, 4].map((v) => ({ v, label: String(v), aria: `${v} ostrza` })) },
       { k: "P", label: "P", opis: "Skok gwintu", opcje: [1, 1.5, 2].map((v) => ({ v, label: fmt(v), aria: `Skok ${fmt(v)} mm` })) },
     ],
-    start: { d: 8, P: 1.5 },
-    buduj: (p) => gwint({ rodzaj: "frez", d: num(p, "d"), skok: num(p, "P") }),
+    start: { d: 12, P: 2, z: 4 },
+    buduj: (p) => gwint({ rodzaj: "frez", d: num(p, "d"), skok: num(p, "P"), z: num(p, "z") }),
     lista: "frez-do-gwintow",
-    info: (p) => [["D · P", `⌀${p.d} · ${fmt(num(p, "P"))} mm`], ["Zwoje", "pierścieniowe — skok daje G02/G03"]],
+    info: (p) => [["D · P · z", `⌀${p.d} · ${fmt(num(p, "P"))} mm · ${p.z}`], ["Zwoje", "pierścieniowe — skok daje G02/G03"]],
   },
   "frez-fazowy": {
     nazwa: "Frez fazowy",

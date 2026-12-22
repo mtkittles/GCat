@@ -31,8 +31,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
-| **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | w przeglądzie |
-| **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | po E7a |
+| **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
+| **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | w przeglądzie |
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | po E7b |
 | **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po E7 |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
@@ -362,3 +362,20 @@ Decyzje Łukasza do E7 (21.12.2026): trzy PR (wiertła i nawiertak, gwinty, rozw
 | 04.10: trzy stany kąta >, =, < (decyzja B), styk na brzegu wąskiego wgłębienia | `tech-nawiertak-katy`, `styk()` i `glebokoscStyku()` |
 | 04.10: faza po wierceniu jako osobny przykład 90° (decyzja C), ⌀9,5 i Z−4,75 | `tech-nawiertak-faza` |
 | 04.10: DIN 333 jako etykieta przy nakiełkach (decyzja A), G81 zamiast G82 w programie | `tech-nawiertak`, wspólny program |
+
+## Paczka E7b: odbiór
+
+Decyzje Łukasza do E7b (21.12.2026): G84 bez M29, z uwagą o funkcji M producenta maszyny; we frezie do gwintów oba tory w symulatorze; kwadrat napędowy podpisem na rysunku; rodzaje gwintowników 2 × 2 na telefonie.
+
+| Wymaganie | Dowód |
+|---|---|
+| 04.11 P1: przekrój zgodny z kodem (przelotowy, Z−27,5, nakrój B na 5 zwojach), nieprzelotowy pod przełącznikiem (decyzja B) | `tech-gwint-przekroj`, `tests/gwinty.test.ts` |
+| 04.11: rysunek G84 na karcie kodu: „22 do końca części walcowej”, Zk = −(15 + 4,5) mm, miejsce na wióry | `g84-depths` w `figs-audit.tsx` |
+| 04.11: przełącznik G94/G95 z jednostkami (decyzja A), 600 mm/min, 1,5 mm/obr, 3,25 s | `tech-gwint-posuw` |
+| 04.11: wspólny program z T3 i ponownym M08, parser bez ostrzeżeń | `src/content/otworM10.ts`, test |
+| 04.11: ostrze śrubowe i rowki śrubowe doprecyzowane, wygniatak krótko w tabeli (decyzja C), limity długości jako przykłady serii, kompensacja osiowa i promieniowa | treść karty |
+| 04.11: kwadrat podpisany, „Model C · przykład B”, telefon 2 × 2 | `RodzajeGwintownikow`, podpis modelu |
+| 04.12 P1: kontakt na prostej w (30,7071; 29,2929), suwak z obwiednią i napisem „kontakt”, widoki „Z góry” i „Przekrój”, XYZ pod rysunkiem (decyzje B i C) | `tech-frez-gwint-tor`, `pierwszyKontakt()` |
+| 04.12: wariant z wejściem półokręgiem od osi (Z−15,25, ΔZ 0,5 na półokręgu) jako drugi program, podpisany jako geometryczny do próby | drugi `<Sim>`, test łuków parsera |
+| 04.12: cztery ostrza w modelu i komentarzu T2 (decyzja A), F133, wskazówka 70% jako powód do sprawdzenia, korekcja bez podwójnego liczenia, kierunki G03 dla M03 | treść karty, `modele.ts` |
+| 04.12: rysunek budowy: ⌀14 przed obróbką osobno od ⌀16, A od osi otworu do osi freza, P między odpowiadającymi punktami | `tech-frez-gwint` |

@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 471 |
+| Źródła w rejestrze | 473 |
 
 ## Drzewko
 
@@ -434,8 +434,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 887 | 4 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |
-| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 731 | 3 | 1 | 0 | 5 | średni | szkic |
-| [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 841 | 2 | 1 | 0 | 7 | zaawansowany | szkic |
+| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 873 | 4 | 1 | 0 | 6 | średni | szkic |
+| [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 642 | 3 | 1 | 0 | 4 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 784 | 3 | 0 | 0 | 6 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 976 | 2 | 1 | 0 | 9 | podstawy | szkic |

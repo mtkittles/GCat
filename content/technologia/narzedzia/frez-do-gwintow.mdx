@@ -5,8 +5,8 @@ dzial: narzedzia
 typ: narzedzie
 order: 120
 short: >-
-  Jak frezem wykonać gwint ruchem po linii śrubowej (G02/G03 z ruchem w Z), w
-  którą stronę obiegać otwór i jak przeliczyć posuw — z gotowym programem.
+  Frez do gwintów wykonuje gwint ruchem po linii śrubowej. Prześledź tor osi
+  freza, sprawdź kierunek gwintu i oblicz posuw środka narzędzia.
 obrobka:
   - frezowanie
 poziom: 3
@@ -19,17 +19,18 @@ sources:
     where: >-
       jedno narzędzie do gwintów zewnętrznych i wewnętrznych, prawych i lewych,
       w otworach przelotowych i nieprzelotowych; różne średnice gwintu bez
-      wymiany narzędzia; długość gwintu w jednym przejściu; gwint przy dnie
-      otworu bez wybiegu; frez równoległy do osi gwintu, na jeden obieg przesuwa
+      wymiany narzędzia; frez równoległy do osi gwintu, na jeden obieg przesuwa
       się o skok
     loc: Threading Handbook, s. 154
   - id: sandvik-frezowanie-gwintow
     where: >-
-      tor daje gwint prawy albo lewy, frezowany współbieżnie albo
-      przeciwbieżnie; wejście i wyjście płynne, po łuku; maszyna z jednoczesnym
-      ruchem X, Y i Z; średnicę wyznaczają X i Y, skok — Z; gwint wewnętrzny
-      prawy: start przy dnie otworu, obieg przeciwnie do zegara w górę —
-      frezowanie współbieżne; gwint lewy: z góry w dół, też przeciwnie do zegara
+      średnica freza najwyżej 70% średnicy gwintu dla ograniczenia odchyłki
+      zarysu (przykład M30 × 3: ⌀21,7 — 0,07 mm, ⌀11,7 — 0,01 mm); tor daje
+      gwint prawy albo lewy, frezowany współbieżnie albo przeciwbieżnie; wejście
+      i wyjście płynne, po łuku; maszyna z jednoczesnym ruchem X, Y i Z;
+      średnicę wyznaczają X i Y, skok — Z; gwint wewnętrzny prawy: start przy
+      dnie otworu, obieg przeciwnie do zegara w górę — frezowanie współbieżne;
+      gwint lewy: z góry w dół, też przeciwnie do zegara
   - id: iscar-frez-gwint-program
     where: >-
       program według środka narzędzia; promień toru A = (Do − D)/2; wejście
@@ -51,6 +52,10 @@ sources:
     where: vc = Dcap · π · n / 1000 przy frezowaniu gwintów
   - id: sandvik-corotap
     where: średnica otworu pod gwint ≈ średnica nominalna minus skok
+  - id: iscar-frez-gwint-70
+    where: >-
+      przy gwincie wewnętrznym zalecana średnica freza zwykle do 70% średnicy
+      zewnętrznej gwintu
 powiazane:
   kody:
     - g02
@@ -69,88 +74,99 @@ tagi:
   - frez
   - weglik
 ---
-Frez do gwintów jest mniejszy od gwintu. Krąży po otworze albo wokół czopa i jednocześnie przesuwa się w osi Z, po linii śrubowej. Na jeden obieg przesuwa się o skok, więc powstaje gwint. Średnicę gwintu wyznacza tor w X i Y, a skok — ruch w Z.
+Przy frezowaniu gwintu wewnętrznego oś freza obiega oś otworu. W czasie jednego pełnego obiegu przesuwa się wzdłuż Z o 2 mm dla gwintu jednokrotnego M16 × 2. Wrzeciono wykonuje w tym czasie wiele obrotów. [Gwintownik](/technologia/narzedzia/gwintownik) przesuwa się o skok na każdy obrót wrzeciona, a frez na każdy obieg osi.
 
-Jednym frezem wykonuje się gwinty wewnętrzne i zewnętrzne, prawe i lewe, w otworach przelotowych i nieprzelotowych. Ta sama średnica freza obsługuje różne średnice gwintu o tym samym skoku. Frez nie ma nakroju, więc gwint dochodzi blisko dna otworu nieprzelotowego, bez wybiegu. Potrzebna jest maszyna z jednoczesnym ruchem w X, Y i Z.
+Przed przykładem przypomnij sobie lekcje F3.4 (I i J, pełny okrąg) i F6.3 (helisa). Tor tworzą bloki [G03](/kody/g02) z ruchem w Z.
+
+## Gdzie zaczyna się skrawanie? \{#kontakt}
+
+W przykładzie M16 × 2 otwór ma ⌀14, a obwiednia ostrzy ⌀12. Luz promieniowy przy osi wynosi 1 mm. Przesuń suwak i sprawdź, kiedy obwiednia dotyka ścianki.
+
+<Diagram id="tech-frez-gwint-tor" />
+
+W pokazanym programie frez zbliża się do ścianki po prostej. Przy tych średnicach zaczyna skrawać jeszcze na tym odcinku. Łuk łączy się stycznie z okręgiem roboczym. Po wyjściu z łuku frez kończy odsuwanie się od ścianki po prostej. Schemat producenta poprawnie opisuje tor, ale sam nie gwarantuje luzu przy dowolnej parze średnic.
 
 ## Budowa \{#budowa}
 
 <Diagram id="tech-frez-gwint" />
 
-* **(1) Część robocza z zarysem gwintu:** jeden ząb (frez jednozarysowy) albo kilka rzędów zębów w odstępie skoku (frez wielozarysowy).
-* **(2) Rowki:** proste albo śrubowe, jak we frezie trzpieniowym; odprowadzają wiór.
+* **(1) Część robocza z zarysem gwintu:** jeden rząd zarysu wzdłuż osi, możliwy na kilku ostrzach (frez jednozarysowy), albo kilka rzędów w odstępie skoku (frez wielozarysowy).
+* **(2) Rowki:** proste albo śrubowe, jak we frezie trzpieniowym. Odprowadzają wiór.
 * **(3) Chwyt:** część mocowana w oprawce.
 
-Na rysunku Do to średnica gwintu, D to średnica freza, a A to promień toru środka freza.
-
-Model poniżej pokazuje frez do gwintów w trzech wymiarach. Można zmienić średnicę i skok. Ta sama bryła freza pracuje w symulatorze.
-
-<Narzedzie3D id="frez-do-gwintow" caption="Model poglądowy: frez wielozarysowy o trzech ostrzach, zwoje pierścieniowe, część robocza 2 · D." />
+<Narzedzie3D id="frez-do-gwintow" caption="Model poglądowy: frez wielozarysowy ⌀12, skok 2, cztery ostrza jak w przykładzie. Zwoje pierścieniowe, część robocza 2 × D." />
 
 ## Rodzaje \{#rodzaje}
 
-* **Frez wielozarysowy:** kilka zarysów w rzędzie wykonuje całą długość gwintu w jednym obiegu. Ma stały skok, więc każdy skok wymaga innego narzędzia.
-* **Frez jednozarysowy:** jeden ząb wykonuje gwint obieg po obiegu. Jednym narzędziem wykonuje się różne skoki z zakresu narzędzia.
+* **Frez wielozarysowy:** kilka rzędów zarysu obejmuje w jednym obiegu długość gwintu w zakresie części roboczej. Ma stały skok, więc każdy skok wymaga innego narzędzia.
+* **Frez jednozarysowy:** jeden rząd zarysu wykonuje gwint obieg po obiegu. Jednym narzędziem wykonuje się różne skoki z jego zakresu.
 * **Monolityczny albo z płytką:** frez z węglika spiekanego albo korpus z płytką gwintową.
+
+Jeżeli producent dopuszcza oba zastosowania i dany profil, tym samym frezem można wykonywać gwinty wewnętrzne i zewnętrzne oraz różne średnice. Frez nie ma nakroju, więc gwint może dochodzić bliżej dna niż po gwintowniku, z zachowaniem luzu czołowego.
 
 ## Dobór \{#dobór}
 
-**Promień toru.** Program według środka narzędzia prowadzi środek freza po okręgu o promieniu A:
+**Średnica freza.** Sandvik Coromant zaleca przy gwincie wewnętrznym frez nie większy niż 70% średnicy gwintu, żeby ograniczyć odchyłkę zarysu. Przykład: ⌀12 przy M16 to 75%, a granica według tej wskazówki wynosi 11,2 mm. To powód do sprawdzenia freza w katalogu, a nie dowód niezgodności. Wskazówka nie zastępuje kontroli pierwszego kontaktu na torze.
 
-<Wzor f="A = \frac{D_o - D}{2}" legend="A — promień toru środka freza [mm]; D_o — średnica gwintu wewnętrznego [mm]; D — średnica freza [mm]" caption="Promień toru środka" />
+**Promień toru.** Program według środka narzędzia prowadzi oś freza po okręgu o promieniu A:
 
-**Kierunek obiegu.** Gwint wewnętrzny prawy frezuje się od dna w górę, obiegiem przeciwnie do ruchu wskazówek zegara (G03). Przy obrotach M03 to frezowanie współbieżne. Gwint lewy frezuje się z góry w dół, też obiegiem przeciwnie do ruchu wskazówek zegara.
+<Wzor f="A = \frac{D_o - D}{2}" legend="A — promień toru osi freza [mm]; D_o — średnica gwintu wewnętrznego [mm]; D — średnica freza [mm]" caption="Promień toru osi" />
 
-**Wejście i wyjście.** Frez wchodzi w materiał i wychodzi z niego po łuku stycznym do toru, z ruchem w Z. W przykładzie ISCAR łuk wejścia ma promień A/2, a Z przesuwa się na nim o 1/8 skoku.
+**Kierunek obiegu.** Dla M03 i pokazanej geometrii, patrząc od +Z, gwint wewnętrzny prawy frezuje się współbieżnie obiegiem G03 w górę, a lewy obiegiem G03 w dół. Dla gwintu zewnętrznego kierunki są inne, tej reguły nie przenoś na czop.
 
-**Posuw.** Posuw na ostrze dotyczy obwodu freza, a program prowadzi jego środek. Środek krąży po mniejszym okręgu, więc jego posuw jest mniejszy od posuwu na obwodzie:
+**Korekcja.** Ustal, czy programujesz kontur, czy tor osi. Sprawdź sposób przeliczania posuwu przez CAM i sterowanie i nie koryguj go dwa razy. ISCAR dopuszcza korekcję zużycia przy programie według toru osi. To co innego niż pełna korekcja promienia.
 
-<Wzor f="V_{fm} = f_z \cdot z \cdot n \\ V_f = V_{fm} \cdot \frac{D_o - D}{D_o}" legend="V_{fm} — posuw na obwodzie freza [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]; V_f — posuw środka freza [mm/min]; D_o — średnica gwintu [mm]; D — średnica freza [mm]" caption="Posuw na obwodzie; Posuw środka freza" />
+## Teoria \{#teoria}
 
-Z korekcją promienia (G41) programuje się tor na średnicy gwintu i posuw na obwodzie.
+### Posuw na obwodzie i posuw osi \{#posuw}
 
-## Parametry startowe \{#parametry-startowe}
+Posuw na ostrze dotyczy obwodu freza, a program prowadzi jego oś. Oś krąży po mniejszym okręgu, więc jej posuw jest mniejszy od posuwu na obwodzie:
+
+<Wzor f="V_{fm} = f_z \cdot z \cdot n \\ V_f = V_{fm} \cdot \frac{D_o - D}{D_o}" legend="V_{fm} — posuw na obwodzie freza [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]; V_f — posuw osi freza [mm/min]; D_o — średnica gwintu [mm]; D — średnica freza [mm]" caption="Posuw na obwodzie; Posuw osi freza" />
+
+## Dane przykładu \{#dane-przykladu}
 
 <Note kind="warn">
-  Prędkość skrawania \[\[Vc|Vc]], posuw na ostrze \[\[fz|fz]] i liczbę przejść promieniowych podaje katalog producenta freza. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[Vc|Vc]], posuw na ostrze \[\[fz|fz]] i liczbę przejść promieniowych podaje katalog producenta freza. Wartości poniżej służą tylko do rachunku.
 </Note>
 
-<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | Wielkość           | Wartość          | W programie |
-  | ------------------ | ---------------- | ----------- |
-  | gwint              | M16 × 2          | —           |
-  | frez D             | ⌀12 mm, 4 ostrza | T2          |
-  | Vc                 | 100 m/min        | —           |
-  | fz                 | 0,05 mm          | —           |
-  | obroty n           | 2653 obr/min     | S2653       |
-  | posuw na obwodzie  | 531 mm/min       | —           |
-  | posuw środka freza | 133 mm/min       | F133        |
+<Table caption="Dane programu z sekcji „W G-kodzie”, przyjęte do rachunku" uklad="liczby">
+  | Wielkość          | Wartość          | W programie |
+  | ----------------- | ---------------- | ----------- |
+  | gwint             | M16 × 2          | —           |
+  | frez D            | ⌀12 mm, 4 ostrza | T2          |
+  | Vc                | 100 m/min        | —           |
+  | fz                | 0,05 mm          | —           |
+  | obroty n          | 2653 obr/min     | S2653       |
+  | posuw na obwodzie | 531 mm/min       | —           |
+  | posuw osi freza   | 133 mm/min       | F133        |
 </Table>
 
-Promień toru i posuw środka freza z danych w tabeli:
+<Wzor f="n = \frac{100 \cdot 1000}{\pi \cdot 12} \approx 2653\ \text{obr/min} \\ A = \frac{16 - 12}{2} = 2\ \text{mm} \\ V_{fm} = 0,05 \cdot 4 \cdot 2653 \approx 531\ \text{mm/min} \\ V_f = 531 \cdot \frac{16 - 12}{16} \approx 133\ \text{mm/min}" caption="Obroty; Promień toru osi; Posuw na obwodzie; Posuw osi freza" kind="obliczenie" />
 
-<Wzor f="A = \frac{16 - 12}{2} = 2\ \text{mm} \\ V_f = 531 \cdot \frac{16 - 12}{16} \approx 133\ \text{mm/min}" caption="Promień toru środka; Posuw środka freza" kind="obliczenie" />
-
-Otwór pod gwint przyjęto jak pod gwintownik skrawający: 16 − 2 = 14 mm. Obroty i posuw na obwodzie: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+Przy trzech ostrzach ten sam rachunek daje ok. 100 mm/min. Liczbę ostrzy podaje komentarz przy T2. Otwór pod gwint przyjęto jak pod gwintownik skrawający: 16 − 2 = 14 mm. Wzory: [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania), [Posuw](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Posuw na obwodzie wpisany jako posuw środka:** przy programie według środka narzędzia ostrza pracują z większym posuwem niż zakładany.
-* **Zły kierunek obiegu albo ruchu w Z:** zamiast gwintu prawego powstaje lewy, albo frez pracuje przeciwbieżnie.
-* **Wejście promieniowe prosto w ściankę:** zamiast łuku stycznego frez wcina się na pełną głębokość zarysu w jednym miejscu.
-* **Skok freza wielozarysowego inny niż skok gwintu:** zęby przecinają zwoje.
+* **Posuw na obwodzie wpisany jako posuw osi:** przy programie według osi ostrza pracują z większym posuwem niż zakładany.
+* **Zły kierunek obiegu albo ruchu w Z:** zamiast gwintu prawego powstaje lewy albo frez pracuje przeciwbieżnie.
+* **Kontakt przed łukiem:** sprawdź, czy obwiednia nie dotyka ścianki już na odcinku prostym dojazdu i odjazdu.
+* **Skok freza wielozarysowego inny niż skok gwintu:** zarysy przecinają zwoje.
+* **Długość pełnego gwintu:** nie wywodź jej z samego Z dojazdu. Liczy się położenie pierwszego pełnego zarysu względem H2 i długość czynna freza.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Gwint frezuje się interpolacją śrubową: blok G02 albo G03 w płaszczyźnie G17 z ruchem w Z. Program poniżej wierci otwór ⌀14 mm, a potem frezuje gwint M16 × 2 na głębokość 15 mm, według środka narzędzia i wartości z tabeli w „Parametrach startowych”. Środek otworu leży w X30 Y30, więc tor środka freza to okrąg o promieniu 2 mm wokół tego punktu.
+Gwint frezuje się interpolacją śrubową: blok G02 albo G03 w płaszczyźnie G17 z ruchem w Z. Przyjmujemy G54 w narożu płyty 60 × 60 × 30, Z0 na górze. Środek otworu leży w X30 Y30, więc oś freza obiega okrąg o promieniu 2 mm. Wiertło ⌀14 ma kąt 140°, więc pełna średnica sięga ok. 17,45 mm pod powierzchnię. Przed zejściem do Z−15 sprawdź naroże wiertła, szyjkę freza i wióry w otworze.
 
-<Sim mode="mill" caption="Gwint M16 × 2 frezem wielozarysowym ⌀12: wejście po łuku, jeden obieg G03 w górę o skok, wyjście po łuku.">
+Pierwszy program to tor z karty, do ćwiczenia „Gdzie zaczyna się skrawanie?”. Prześledź tor osi freza, sprawdź kierunek gwintu i oblicz posuw środka narzędzia.
+
+<Sim mode="mill" caption="Ćwiczenie: tor z karty. Wejście po prostej i łuku R1, jeden obieg G03 w górę o skok, wyjście po łuku i prostej.">
   ```
   (POLFABRYKAT 60X60X30)
   G21 G90 G94 G17
   G40 G49 G80
   G54
-  T1 M06 (WIERTLO FI14)
+  T1 M06 (WIERTLO FI14 140ST)
   G00 G43 H1 Z50.
   S1500 M03
   M08
@@ -161,7 +177,7 @@ Gwint frezuje się interpolacją śrubową: blok G02 albo G03 w płaszczyźnie G
   G00 Z50.
   M09
   M05
-  T2 M06 (FREZ DO GWINTOW FI12 P2)
+  T2 M06 (FREZ DO GWINTOW FI12 P2 Z4)
   G00 G43 H2 Z50.
   S2653 M03
   M08
@@ -182,13 +198,49 @@ Gwint frezuje się interpolacją śrubową: blok G02 albo G03 w płaszczyźnie G
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T1 M06` wymienia narzędzie na wiertło ⌀14. `G99 G81 Z-20. R2. F150` wierci otwór pod gwint; obroty i posuw wiercenia przyjęto do przykładu.
-2. `T2 M06` wymienia narzędzie na frez do gwintów, `G00 G43 H2 Z50.` włącza korekcję długości. `S2653 M03` włącza obroty z tabeli.
-3. `G00 X30. Y30.` i `G00 Z2.` ustawiają frez w osi otworu. `G01 Z-15. F500` opuszcza go w osi na dno gwintu, bez skrawania.
-4. `G01 X31. Y29. F133` przesuwa środek freza na początek łuku wejścia z posuwem środka z tabeli.
-5. `G03 X32. Y30. R1. Z-14.75` wprowadza frez w materiał po łuku stycznym do toru, podnosząc go o 1/8 skoku.
-6. `G03 X32. Y30. I-2. J0. Z-12.75` wykonuje pełny obieg wokół środka otworu i podnosi frez o skok 2 mm.
-7. `G03 X31. Y31. R1. Z-12.5` wyprowadza frez z materiału po łuku, `G01 X30. Y30.` wraca do osi otworu.
-8. `G00 Z50.` wycofuje frez, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
+1. `T1 M06` wymienia narzędzie na wiertło ⌀14. `G99 G81 Z-20. R2. F150` wierci otwór. Przy S1500 to 0,1 mm/obr i ok. 66 m/min, wartości przyjęte do przykładu.
+2. `T2 M06` wymienia narzędzie na frez do gwintów, `G43 H2` włącza korekcję długości, `S2653 M03` włącza obroty.
+3. `G00 X30. Y30.`, `G00 Z2.` i `G01 Z-15. F500` opuszczają frez w osi otworu, bez kontaktu ze ścianką.
+4. `G01 X31. Y29. F133` przesuwa oś na początek łuku wejścia. Obwiednia dotyka ścianki już w X30,707 Y29,293.
+5. `G03 X32. Y30. R1. Z-14.75` dochodzi stycznie do okręgu roboczego i podnosi frez o 1/8 skoku.
+6. `G03 X32. Y30. I-2. J0. Z-12.75` wykonuje pełny obieg wokół osi otworu i podnosi frez o skok 2 mm.
+7. `G03 X31. Y31. R1. Z-12.5` wyprowadza frez po łuku. `G01 X30. Y30.` wraca do osi, a frez kończy skrawać na tej prostej.
+8. `G00 Z50.` wycofuje frez, `M09` i `M05` wyłączają ciecz i wrzeciono, `M30` kończy program.
+
+Drugi program to wariant geometryczny do próby, z wejściem półokręgiem od osi. Przy R1 długość półokręgu to π, czyli 1/4 obwodu toru R2, więc na półokręgu frez podnosi się o 0,5 mm. Profil wejścia, głębokość, narzędzie i warunki skrawania sprawdź u producenta. Nie przekazuj tego programu na obrabiarkę jako sprawdzonego.
+
+<Sim mode="mill" caption="Wariant do próby: wejście i wyjście półokręgiem od osi otworu, I i J liczone od początku każdego łuku.">
+  ```
+  (POLFABRYKAT 60X60X30)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T1 M06 (WIERTLO FI14 140ST)
+  G00 G43 H1 Z50.
+  S1500 M03
+  M08
+  G00 X30. Y30.
+  G00 Z10.
+  G99 G81 Z-20. R2. F150
+  G80
+  G00 Z50.
+  M09
+  M05
+  T2 M06 (FREZ DO GWINTOW FI12 P2 Z4)
+  G00 G43 H2 Z50.
+  S2653 M03
+  M08
+  G00 X30. Y30.
+  G00 Z2.
+  G01 Z-15.25 F500
+  G03 X32. Y30. I1. J0. Z-14.75 F133
+  G03 X32. Y30. I-2. J0. Z-12.75
+  G03 X30. Y30. I-1. J0. Z-12.25
+  G00 Z50.
+  M09
+  M05
+  M30
+  ```
+</Sim>
 
 Kolejne lekcje: F3.4 (I i J, pełny okrąg), F6.3 (kieszeń okrągła i helisa), F5.3 (gwintowanie gwintownikiem).
