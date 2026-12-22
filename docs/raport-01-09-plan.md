@@ -28,8 +28,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
 | **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
 | **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
-| **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | w przeglądzie |
-| **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | po E4a |
+| **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | scalone (#312) |
+| **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | w przeglądzie |
 | **E4c** Mocowanie narzędzia | złącza, oprawki, bicie i wysięg ze wspólnym czujnikiem | 08.05, 08.06, 08.08 | T16, T17 | po E4b |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
@@ -466,4 +466,21 @@ Decyzje Łukasza do E4 (22.12.2026): trzy PR (E4a przedmiot przy frezowaniu i ka
 | 08.03: przejazd czujnikiem 100 mm, trzy przebiegi A / B / C z ekstremami w punktach z raportu, ocena dopiero po całej drodze, ruch względny opisany; widok przylegania i uniesienia z odniesieniami Y / Z / X; tabela Kurt i model tarcia w rozwinięciu; 0,0254 mm CIMCO jako wymaganie ćwiczenia | `tech-imadlo-przejazd` (wspólna tarcza `components/czujnik/Tarcza.tsx`, `lib/mocowanie.ts`), `tech-imadlo-przyleganie`, testy rozstępu 0,040 / 0,030 / 0,010 mm |
 
 Kontrole: tsc, eslint, vitest (133 pliki, 1840 testów), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (trzy lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
+## Paczka E4b: odbiór
+
+Decyzje Łukasza do E4b (22.12.2026): ponowne zamocowanie na tulei z E8, porównanie podparcia na wałku ⌀40 × 120 z 08.01; w 08.07 model 3D z brył kart 04.15 i 04.16; ranking dokładności uchwytów w TIR (ATS) usunięty; wykres siły zacisku zostaje w lekcji, rachunek SCHUNK w rozwinięciu.
+
+| Wymaganie | Dowód |
+|---|---|
+| 08.04 1A: lekcja zaczyna się od ponownego zamocowania i pomiaru bicia; powierzchnia kontrolna, przekrój, wysięg i punkt odniesienia; −0,008 / +0,012 mm, rozstęp 20 µm; pojedynczy pomiar a seria zamocowań i współosiowość | `tech-przelozenie-bicie` (wspólna tarcza czujnika, tuleja z E8 na ⌀38, otwór ⌀26), test |
+| 08.04 2A: przekrój z nakiełkiem w czole, styk na stożku i luz, widok od czoła z trzema szczękami (z paczki A) | `tech-uchwyt-kiel` |
+| 08.04 3A: wykres zew. / rozprężny z przyciskiem „Wczytaj przykład SCHUNK”; rachunek 42 131 N i 69 947 N w rozwinięciu | `tech-uchwyt-obroty`, `<Rozwin>` |
+| 08.04 4A: uchwyt bez podparcia, z kłem i z podtrzymką na wałku z 08.01, toczenie między kłami w rozwinięciu; bez zbiorczego progu L/D; bez rankingu TIR | `tech-podparcie-walka` (model belki z `ugiecie.ts`), test zgodności z kalkulatorem ugięcia |
+| 08.04: miniatura bez numerów | `tech-mini-uchwyt` |
+| 08.07: nowa lekcja, otwarcie problemem po planowaniu (1A); model 3D z przełącznikiem nóż / wytaczak i widokiem od czoła, osobne nazwy głowicy, bloku, trzonka, gniazda, płytki i krawędzi (2A); ćwiczenie L i Lz z wariantami A / B, przesunięcie 12 mm zmienia oba wymiary przeciwnie, L = 34 za krótki (3A); VDI i BMT w rozwinięciu, lista kontroli w lekcji (4A) | `mocowanie-noza-i-wytaczaka.mdx`, `tech-mocowanie-noza-3d` (`components/mocowanie3d/`), `tech-wysokosc-ostrza` (bez prognozy średnicy występu), `tech-wysieg-wytaczaka`, testy |
+| 08.07: dane z tulei E8: otwór ⌀26 do Z−30, trzonek ⌀16, odstęp 5 mm, więc L ≥ 35 mm (zgodne z „Ustaw jak w programie” w karcie wytaczaka) | `ZAD_WYT` w `lib/mocowanie.ts`, test |
+| 08.07: Lz = 4 × D jako zalecenie Sandvik dla tulei, nie dopuszczalny wysięg; 2,5–5 × D w poradniku gwintowania | źródła `sandvik-ustawienie-toczenia`, `sandvik-ustawienie-gwintowania` |
+
+Kontrole: tsc, eslint, vitest (134 pliki, 1853 testy), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (dwie lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366, model 3D w czterech widokach.
 

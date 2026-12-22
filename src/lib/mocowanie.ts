@@ -81,3 +81,37 @@ export const PRZEBIEGI_IMADLO: Przebieg[] = [
   { k: "B", nazwa: "B", pkt: [[0, 0], [50, 0.03], [100, 0]], opis: "Zera na końcach, wychylenie w środku. Sprawdź powierzchnię płyty, kontakt końcówki i powtarzalność odczytu." },
   { k: "C", nazwa: "C", pkt: [[0, -0.005], [50, 0.005], [100, 0]], opis: "Spełnia warunek ćwiczenia." },
 ];
+
+/* ───────── 08.04: ponowne zamocowanie tulei i kontrola bicia (tuleja z E8, src/content/tulejaM36.ts) ───────── */
+
+/**
+  Model ćwiczenia: przekrój okrągły, oś przesunięta względem osi wrzeciona o e. Wskazanie czujnika w funkcji kąta obrotu θ:
+  w(θ) = w0 + e·cos θ. Dane z raportu 08.04: skrajne wskazania −0,008 i +0,012 mm, czyli e = 0,010 mm i w0 = +0,002 mm.
+*/
+export const BICIE = { e: 0.01, w0: 0.002 } as const;
+export const wskazanieBicia = (th: number, e: number = BICIE.e, w0: number = BICIE.w0) => w0 + e * Math.cos(th);
+
+/* ───────── 08.04: wałek z 08.01 (⌀40 × 120, wysunięty 80 mm) bez podparcia, z kłem i z podtrzymką ───────── */
+export type PodparcieWalka = "brak" | "kiel" | "podtrzymka";
+/** Podatność pod siłą w punkcie a [mm od czoła szczęk] dla wysięgu Lw, względem wspornika na końcu (model belki, ugiecie.ts). */
+export function ugiecieWzgledne(pod: PodparcieWalka, a: number, Lw: number): number {
+  const wsp = (x: number) => x ** 3 / 3;                                  // uchwyt: F·a³/(3EI)
+  const prz = (x: number) => (x ** 3 * (Lw - x) ** 2 * (3 * Lw + (Lw - x))) / (12 * Lw ** 3); // utwierdzenie + podpora przegubowa na końcu
+  const v = pod === "brak" ? wsp(a) : prz(a);
+  return v / wsp(Lw);
+}
+
+/* ───────── 08.07: wysięg i długość zamocowania wytaczaka na tulei z E8 ───────── */
+/** Dane zadania [mm]: trzonek ⌀16 (A16R, jak w E8a), głębokość otworu H = 30, odstęp czoła tulei od czoła części 5 mm (przyjęte). */
+export const ZAD_WYT = { D: 16, H: 30, odstep: 5, lzMin: 64, suma: 99 } as const;
+/** Wymagany wysięg: głębokość + odstęp czoła tulei od czoła części. */
+export const wysiegMin = () => ZAD_WYT.H + ZAD_WYT.odstep;
+/** Wariant przy wysunięciu trzonka o `p` mm względem wariantu A: wysięg rośnie, długość zamocowania maleje (cały wsunięty odcinek pracuje w tulei). */
+export function wariantWyt(p: number) {
+  const L = wysiegMin() + p, Lz = ZAD_WYT.suma - L;
+  return { L, Lz, ld: L / ZAD_WYT.D, zasieg: L >= wysiegMin(), zamocowanie: Lz >= ZAD_WYT.lzMin };
+}
+
+/* ───────── 08.07: wysokość ostrza przy planowaniu ───────── */
+/** Najmniejsza odległość toru punktu ostrza od osi przy planowaniu do X = xk (średnica) i odchyłce wysokości dh [mm]. */
+export const odlegloscOdOsi = (dh: number, xk = -1.6) => (xk <= 0 ? Math.abs(dh) : Math.hypot(xk / 2, dh));

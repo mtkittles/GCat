@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
+import { PodparcieWalka, PrzelozenieBicie, WysiegWytaczaka, WysokoscOstrza } from "./interaktywne-tokarka-mocowanie";
+import Mocowanie3D from "@/components/mocowanie3d/Mocowanie3D";
 import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
 
 /*
@@ -403,6 +405,47 @@ export function MiniImadlo() {
   );
 }
 
+/** 08.04: uchwyt trzyszczękowy i kieł, bez numerów */
+export function MiniUchwyt() {
+  return (
+    <Fig id="mu4" title="Uchwyty tokarskie i podparcie kłem" w={320} h={180}>
+      {(c) => (
+        <g>
+          <line x1={10} x2={310} y1={90} y2={90} className="axis-c" />
+          <path d={R4(14, 30, 40, 120)} className="holder" />
+          <path d={R4(54, 56, 40, 14)} className="p-fill-acc" /><path d={R4(54, 110, 40, 14)} className="p-fill-acc" />
+          <path d={R4(54, 70, 196, 40)} fill={c.hatch} className="p-con" />
+          <path d={P([[244, 90], [262, 78], [300, 78], [300, 102], [262, 102]])} className="p-fill-acc" />
+          <T x={74} y={46} anchor="middle" cls="t-sm t-acc">szczęki</T>
+          <T x={282} y={70} anchor="middle" cls="t-sm t-acc">kieł</T>
+          <T x={150} y={146} anchor="middle" cls="t-sm">zacisk · położenie · podparcie</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.07: nóż w bloku głowicy, oś wrzeciona */
+export function MiniNoz() {
+  return (
+    <Fig id="mu5" title="Mocowanie noża tokarskiego i wytaczaka" w={320} h={180}>
+      {(c) => (
+        <g>
+          <circle cx={110} cy={92} r={56} fill={c.hatch} className="p-con" />
+          <line x1={40} x2={180} y1={92} y2={92} className="axis-c" /><line x1={110} x2={110} y1={22} y2={162} className="axis-c" />
+          <path d={P([[166, 92], [180, 84], [232, 84], [232, 100], [180, 100]])} className="cutter" />
+          <path d={R4(232, 70, 40, 44)} className="holder" />
+          <path d={R4(272, 40, 30, 104)} className="holder" />
+          <line x1={150} x2={170} y1={92} y2={92} className="p-acc thick" />
+          <T x={252} y={130} anchor="middle" cls="t-sm">blok</T>
+          <T x={287} y={34} anchor="middle" cls="t-sm">głowica</T>
+          <T x={168} y={76} anchor="middle" cls="t-sm t-acc">ostrze na osi</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-oprawki-przekroj": () => <ChuckTypes />,
   "tech-zlacza-wrzeciona": () => <SpindleInterfaces />,
@@ -421,4 +464,11 @@ export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-mini-ustalanie": () => <MiniUstalanie />,
   "tech-mini-321": () => <Mini321 />,
   "tech-mini-imadlo": () => <MiniImadlo />,
+  "tech-mini-uchwyt": () => <MiniUchwyt />,
+  "tech-mini-noz": () => <MiniNoz />,
+  "tech-przelozenie-bicie": () => <PrzelozenieBicie />,
+  "tech-podparcie-walka": () => <PodparcieWalka />,
+  "tech-wysokosc-ostrza": () => <WysokoscOstrza />,
+  "tech-wysieg-wytaczaka": () => <WysiegWytaczaka />,
+  "tech-mocowanie-noza-3d": () => <Mocowanie3D />,
 };

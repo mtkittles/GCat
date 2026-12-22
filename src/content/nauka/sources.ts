@@ -594,6 +594,50 @@ export const sources: Record<string, Source> = {
     note: "Poradnik dla tokarek Haas.",
     internal: "Potwierdzone WebFetch (12/2026): niepodparty przedmiot drga; konik przy większym wysięgu, przy bardzo długim podtrzymka; nakiełek wierci się nawiertakiem 60°, nie pogłębiaczem, bo kieł nie usiądzie prawidłowo; przedmiot może się przesuwać w uchwycie (źle wytoczone szczęki miękkie, brud, zadziory).",
   },
+  // ── Technologia: mocowanie na tokarce (raport 01–09, E4b) ──
+  "gutenberg-planowanie": {
+    id: "gutenberg-planowanie", short: "Elementary lathe practice — planowanie", author: "Project Gutenberg (książka w domenie publicznej)",
+    title: "Elementary lathe practice, rozdz. o planowaniu końców wałka", number: "eBook #76925",
+    url: "https://gutenberg.org/cache/epub/76925/pg76925-images.html", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): nóż do toczenia przy planowaniu zostawia wypukłość przy środku; nóż nad osią nie skrawa w środku, pod osią skrawa źle (rys. 8–10).",
+  },
+  "otmt-sc4": {
+    id: "otmt-sc4", short: "OTMT — instrukcja tokarki SC4", author: "OTMT / Grizzly (instrukcja tokarki stołowej)",
+    title: "SC4 Lathe — instrukcja obsługi, ustawienie wysokości noża (s. 23)",
+    url: "https://www.manualslib.com/manual/640479/Otmt-Sc4.html?page=23", accessed: "12/2026",
+    note: "Tokarka konwencjonalna; zasada wysokości ostrza ta sama, sposób regulacji inny.",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): przy planowaniu ostrze za wysoko albo za nisko zostawia mały występ w środku czoła; planowanie to wygodny sposób sprawdzenia wysokości.",
+  },
+  "sandvik-ustawienie-toczenia": {
+    id: "sandvik-ustawienie-toczenia", short: "Sandvik Coromant — ustawienie narzędzi tokarskich", author: "Sandvik Coromant",
+    title: "Turning tool set-up (strona wiedzy producenta)",
+    url: "https://sandvik.coromant.com/en-gb/knowledge/general-turning/tool-set-up", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): przy długim wysięgu zalecana długość zamocowania 4 × średnica trzonka; tuleje EasyFix ustawiają wysokość ostrza zatrzaskiem w rowku trzonka.",
+  },
+  "sandvik-ustawienie-gwintowania": {
+    id: "sandvik-ustawienie-gwintowania", short: "Sandvik Coromant — ustawienie noża do gwintów", author: "Sandvik Coromant",
+    title: "Thread turning tool set-up (strona wiedzy producenta)",
+    url: "https://sandvik.coromant.com/en-us/knowledge/threading/thread-turning/thread-turning-tool-set-up", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): zalecana długość zamocowania 2,5–5 × średnica trzonka, zależnie od konstrukcji wytaczaka.",
+  },
+  "iscar-vdi": {
+    id: "iscar-vdi", short: "ISCAR — VDI DIN 69880", author: "ISCAR",
+    title: "Threading Handbook, s. 89: VDI DIN 69880",
+    url: "https://iscar.com/Catalogs/flipview/reference-user-guides/Threading_Handbook/files/basic-html/page89.html", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): VDI DIN 69880 to system szybkiej wymiany oprawek do tokarek z głowicą tarczową, głównie dla narzędzi stałych; sztywność z prostego chwytu i styku czołowego kołnierza.",
+  },
+  "novagrup-bmt": {
+    id: "novagrup-bmt", short: "Nova Grup — instrukcja oprawek BMT", author: "Nova Grup (dystrybutor oprawek)",
+    title: "BMT Live — instrukcja montażu oprawki na głowicy",
+    url: "https://ngt.novagrup.ro/userfiles/fdebc878-00d3-420b-9067-cc212a362ef1/prod_files/BMT LIVE INSTRUCTION.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): oprawka BMT przykręcona śrubami bezpośrednio do głowicy; przed montażem czysta powierzchnia styku; oprawki centrowane i ustawiane elementami głowicy.",
+  },
+  "themachinist-bmt": {
+    id: "themachinist-bmt", short: "The Machinist — oprawki BMT", author: "The Machinist (artykuł gościnny)",
+    title: "BMT tool disc & holders", edition: "2018-12-15",
+    url: "https://www.themachinist.in/products/4952/bmt-tool-disc-holders", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): oprawka BMT przylega do czoła tarczy, cztery śruby i cztery wpusty ustalające.",
+  },
   "travers-imadlo": {
     id: "travers-imadlo", short: "Travers — ustawienie imadła", author: "Travers Tool",
     title: "How to tram a vise on your milling machine (poradnik dystrybutora)",
@@ -1041,7 +1085,7 @@ export const sources: Record<string, Source> = {
   "seco-dlugi-wysieg": {
     id: "seco-dlugi-wysieg", short: "Seco Tools — obróbka z długim wysięgiem", author: "Seco Tools",
     title: "Overcome the ongoing challenges of long-reach machining", edition: "03.2019", url: "https://www.secotools.com/article/89275", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): podstawą ograniczania drgań jest jak największa sztywność elementów układu; źródłem drgań bywa też zużyte narzędzie albo zbyt mała głębokość skrawania.",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): podstawą ograniczania drgań jest jak największa sztywność elementów układu; źródłem drgań bywa też zużyte narzędzie albo zbyt mała głębokość skrawania. E4b (12/2026): wytaczak możliwie krótki, ale sięgający całego otworu; średnica możliwie duża, mieszcząca się w otworze z miejscem na wióry.",
   },
   "seco-zuzycie-postacie": {
     id: "seco-zuzycie-postacie", short: "Seco Tools — postacie zużycia narzędzi", author: "Seco Tools",

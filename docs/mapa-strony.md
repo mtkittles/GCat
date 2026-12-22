@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 309 |
+| Strony publiczne w drzewku | 310 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 67 w 8 działach |
+| Artykuły Technologii | 68 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 78 z 78 |
+| Artykuły ze stanem „szkic” | 79 z 79 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 492 |
+| Źródła w rejestrze | 499 |
 
 ## Drzewko
 
@@ -247,7 +247,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (67 artykułów)
+### Obszar 2: Technologia (68 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -298,13 +298,14 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Chłodzenie i smarowanie podczas obróbki  →  /technologia/proces/chlodzenie
     │   ├── Przygotowanie i kontrola cieczy obróbkowych  →  /technologia/proces/kontrola-cieczy
     │   └── Diagnostyka problemów skrawania  →  /technologia/proces/diagnostyka
-    ├── Mocowanie (7)  →  /technologia/mocowanie
+    ├── Mocowanie (8)  →  /technologia/mocowanie
     │   ├── Ustalanie, mocowanie i podparcie  →  /technologia/mocowanie/ustalanie-mocowanie-i-podparcie
     │   ├── Ustalanie i mocowanie przedmiotu według zasady 3-2-1  →  /technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu
     │   ├── Imadło maszynowe  →  /technologia/mocowanie/imadlo-maszynowe
     │   ├── Uchwyty tokarskie, tuleje zaciskowe i kieł  →  /technologia/mocowanie/uchwyty-tokarskie-i-kiel
     │   ├── Złącza oprawki z wrzecionem  →  /technologia/mocowanie/zlacza-wrzeciona
     │   ├── Oprawki do narzędzi z chwytem walcowym  →  /technologia/mocowanie/oprawki-narzedziowe
+    │   ├── Mocowanie noża tokarskiego i wytaczaka  →  /technologia/mocowanie/mocowanie-noza-i-wytaczaka
     │   └── Bicie i wysięg narzędzia  →  /technologia/mocowanie/bicie-i-wysieg
     ├── Materiały (2)  →  /technologia/materialy
     │   ├── Materiały narzędziowe — od HSS do PCD  →  /technologia/materialy/materialy-narzedziowe
@@ -353,9 +354,9 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── drgania (5)  →  /technologia/tag/drgania
         ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
         ├── chropowatość (12)  →  /technologia/tag/chropowatosc
-        ├── wysięg (9)  →  /technologia/tag/wysieg
+        ├── wysięg (10)  →  /technologia/tag/wysieg
         ├── bicie (4)  →  /technologia/tag/bicie
-        ├── mocowanie (10)  →  /technologia/tag/mocowanie
+        ├── mocowanie (11)  →  /technologia/tag/mocowanie
         ├── bazowanie (7)  →  /technologia/tag/bazowanie
         ├── gwint (3)  →  /technologia/tag/gwint
         ├── otwory (8)  →  /technologia/tag/otwory
@@ -491,9 +492,10 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Ustalanie, mocowanie i podparcie](https://gcat.pl/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) | 632 | 3 | 0 | 0 | 8 | podstawy | szkic |
 | [Ustalanie i mocowanie przedmiotu według zasady 3-2-1](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 1084 | 3 | 0 | 1 | 10 | średni | szkic |
 | [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 942 | 4 | 0 | 1 | 10 | podstawy | szkic |
-| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 789 | 2 | 0 | 0 | 12 | średni | szkic |
+| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 930 | 4 | 0 | 0 | 13 | średni | szkic |
 | [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 464 | 1 | 0 | 0 | 7 | średni | szkic |
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 545 | 1 | 0 | 0 | 8 | średni | szkic |
+| [Mocowanie noża tokarskiego i wytaczaka](https://gcat.pl/technologia/mocowanie/mocowanie-noza-i-wytaczaka) | 804 | 3 | 0 | 0 | 9 | podstawy | szkic |
 | [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 472 | 1 | 0 | 1 | 9 | średni | szkic |
 
 **Materiały**

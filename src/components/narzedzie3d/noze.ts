@@ -126,6 +126,7 @@ export interface WytaczakP {
   /** wysięg od tulei do wierzchołka [mm] */ L: number;
   /** długość krawędzi płytki; brak — jak w symulatorze (latheOutline) */ l?: number;
   kr?: number;
+  /** długość tulei (odcinek trzonka objęty mocowaniem) [mm]; brak — 1,6 · D (lekcja 08.07 podaje Lz) */ lz?: number;
 }
 const narzedzie = (t: Partial<Tool> & Pick<Tool, "kind">): Tool => ({ d: 0, flutes: 0, angle: 0, corner: 0, len: 0, tiltA: 0, tiltB: 0, ...t });
 
@@ -143,7 +144,7 @@ export function wytaczak(p: WytaczakP): Bryla {
   const otw = { c, rG: ic * 0.24, rD: ic * 0.15 };
   const R = p.D / 2, f = fWytaczaka(p.D);
   const xMax = Math.max(...ins.map((q) => q[0]));
-  const x0 = 0.6, x1 = xMax + 2.5, xT = p.L, lT = 1.6 * p.D, xK = xT + lT + 0.4 * p.D;
+  const x0 = 0.6, x1 = xMax + 2.5, xT = p.L, lT = p.lz ?? 1.6 * p.D, xK = xT + lT + 0.4 * p.D;
   const rh = Math.max(0.6, 0.07 * p.D), zc = -(s + rh + 0.4);
   const kanal = { c: [-f, zc] as Pt, r: rh };
   const przod = wzdluzX(kolo([-f, 0], R, 48, -s), x0, x1, [kanal]);

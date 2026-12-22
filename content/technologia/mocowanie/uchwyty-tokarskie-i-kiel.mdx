@@ -7,6 +7,7 @@ order: 40
 short: >-
   Porównaj uchwyt szczękowy z tulejkowym. Sprawdź, jak obroty wpływają na siłę
   zacisku i kiedy warto rozważyć podparcie wałka kłem.
+miniatura: tech-mini-uchwyt
 obrobka:
   - toczenie
 poziom: 2
@@ -21,10 +22,8 @@ sources:
     where: >-
       uchwyt trzyszczękowy z napędem to standard tokarki CNC; siła odśrodkowa
       rośnie z kwadratem obrotów i odciąga szczęki, w uchwycie tulejkowym nie ma
-      istotnego wpływu; szczęki miękkie powtarzają 0,0006–0,0012″ TIR, uchwyt
-      tulejkowy 0,0005″ TIR lub lepiej; uchwyt tulejkowy ma węższy zakres
-      średnic, najlepiej do 3″, jest dłuższy i zabiera drogę w Z, szybciej się
-      otwiera i zamyka
+      istotnego wpływu; uchwyt tulejkowy ma węższy zakres średnic, jest dłuższy
+      i zabiera drogę w Z, szybciej się otwiera i zamyka
   - id: cnccookbook-uchwyty
     where: >-
       uchwyt trzyszczękowy ze szczękami twardymi — mała dokładność i
@@ -71,6 +70,10 @@ sources:
     where: >-
       krótki wysięg narzędzia przeciw drganiom; podparcie przeciwwrzecionem albo
       konikiem, jeśli maszyna je ma
+  - id: haas-tg0092
+    where: >-
+      niepodparty przedmiot drga; przedmiot może się przesuwać w uchwycie przy
+      źle wytoczonych szczękach miękkich, brudzie albo zadziorach
   - id: haas-m21-m22
     where: >-
       M21 i M22 — konik do przodu i do tyłu (opcja); nie używać M21, gdy konik
@@ -89,11 +92,21 @@ tagi:
   - mocowanie
   - wysieg
 ---
-Po obróbce pierwszego końca wałka odwracasz go i zaciskasz na gotowym czopie. Czujnik wskazuje bicie. Co sprawdzisz, zanim zaczniesz toczyć drugi koniec? Odpowiedź dzieli się na trzy pytania:
+Po obróbce pierwszej strony odwracasz przedmiot i zaciskasz go na gotowej powierzchni. Czujnik wskazuje bicie. Co sprawdzisz, zanim zaczniesz toczyć drugą stronę? Najpierw zmierz bicie na gotowej powierzchni. Potem odpowiedz na trzy pytania z lekcji [Ustalanie, mocowanie i podparcie](/technologia/mocowanie/ustalanie-mocowanie-i-podparcie):
 
 1. Co centruje i zaciska wałek?
 2. Co określa jego położenie wzdłuż osi?
 3. Co ogranicza ugięcie?
+
+## Ponowne zamocowanie i bicie \{#bicie}
+
+Przykład pochodzi z tulei z kart noży tokarskich. Po przecięciu tuleję odwracasz i zaciskasz szczękami miękkimi na gotowej średnicy ⌀38, żeby splanować drugie czoło. Przed obróbką wybierz powierzchnię kontrolną i przekrój. Zapisz wysięg i punkt odniesienia. Tu czujnik dotyka otworu ⌀26, 5 mm od czoła.
+
+<Diagram id="tech-przelozenie-bicie" />
+
+Skrajne wskazania w pełnym obrocie wynoszą −0,008 mm i +0,012 mm. Rozstęp to 0,020 mm, czyli 20 µm. To wynik jednego zamocowania w jednym przekroju. Powtarzalność uchwytu pokazuje dopiero seria ponownych zamocowań w tych samych warunkach. Z jednego przekroju nie wynika też współosiowość całej tulei. Jeśli rysunek stawia wymaganie współosiowości, porównaj wynik z tym wymaganiem.
+
+**Szczęki twarde i miękkie.** Przy szczękach twardych także można ponownie zamocować przedmiot. Jeśli dwa czopy mają wspólne wymaganie geometryczne, rozważ obróbkę w jednym zamocowaniu albo zaplanuj kontrolę po przełożeniu. Szczęki miękkie toczy się na tokarce pod średnicę przedmiotu. Ułatwia to uzyskanie właściwego styku, a wynik trzeba sprawdzić czujnikiem. Przy toczeniu szczęk obciąża je pierścień zaciśnięty w uchwycie, np. pierścień Haas. Położenie szczęk i dopuszczalny skok podaje instrukcja uchwytu. Modern Machine Shop radzi ustawić je tak, żeby zaciskały przedmiot w połowie skoku.
 
 ## Teoria \{#teoria}
 
@@ -101,7 +114,7 @@ Po obróbce pierwszego końca wałka odwracasz go i zaciskasz na gotowym czopie.
 
 **Uchwyt szczękowy.** Na tokarkach CNC często spotyka się uchwyt trzyszczękowy z napędem. Trzy szczęki przesuwają się razem, więc uchwyt sam centruje wałek. Liczba szczęk i sposób ich sterowania to dwie różne cechy. W uchwycie czteroszczękowym z niezależnym przesuwem wałek centruje operator. Na szczękach bazowych mocuje się szczęki nakładane, twarde albo miękkie.
 
-**Szczęki twarde i miękkie.** Przy szczękach twardych także można ponownie zamocować przedmiot. Jeśli dwa czopy mają wspólne wymaganie geometryczne, rozważ obróbkę w jednym zamocowaniu albo zaplanuj kontrolę po przełożeniu. Szczęki miękkie toczy się na tokarce pod średnicę przedmiotu. Ułatwia to uzyskanie właściwego styku, a wynik trzeba sprawdzić czujnikiem. Przy toczeniu szczęk obciąża je pierścień zaciśnięty w uchwycie, np. pierścień Haas. Położenie szczęk i dopuszczalny skok podaje instrukcja uchwytu. Modern Machine Shop radzi ustawić je tak, żeby zaciskały przedmiot w połowie skoku.
+**Uchwyt tulejkowy.** Tuleja ściska wałek na całym obwodzie. ATS Workholding ocenia wpływ siły odśrodkowej jako nieistotny. Przed wyborem porównaj dane konkretnego systemu: zakres zacisku tulei, przelot uchwytu, długość zabudowy w osi Z i dopuszczalne obroty.
 
 **Siła odśrodkowa.** Szczęki mają masę, więc przy obrotach siła odśrodkowa odpycha je od osi. Rośnie z kwadratem obrotów. Skutek zależy od sposobu zacisku:
 
@@ -112,30 +125,38 @@ W obu przypadkach obowiązują ograniczenia całego zestawu. Dopuszczalne obroty
 
 <Diagram id="tech-uchwyt-obroty" />
 
-**Uchwyt tulejkowy.** Tuleja ściska wałek na całym obwodzie. ATS Workholding ocenia wpływ siły odśrodkowej jako nieistotny. Przed wyborem porównaj dane konkretnego systemu: zakres zacisku tulei, przelot uchwytu, długość zabudowy w osi Z i dopuszczalne obroty.
+Wykres pokazuje, ile zacisku zostaje z ustalonej siły początkowej. Rachunek potrzebnej siły początkowej według SCHUNK jest w rozwinięciu na końcu lekcji.
 
-**Kontrola po przełożeniu.** Wybierz powierzchnię kontrolną i przekrój, zapisz wysięg i punkt odniesienia. Skrajne wskazania w pełnym obrocie to na przykład −0,008 mm i +0,012 mm. Rozstęp wynosi 0,020 mm. To wynik jednego zamocowania w jednym przekroju. Powtarzalność uchwytu pokazuje dopiero seria ponownych zamocowań w tych samych warunkach. Z jednego przekroju nie wynika też współosiowość całego wałka.
+## Podparcie wałka \{#podparcie}
 
 **Kieł i konik.** Długi wałek ugina się pod siłą skrawania, a mniejsze ugięcie występuje też przy krótkim wysięgu. Znaczenie mają przekrój, materiał, obciążenie i wymagana dokładność, dlatego jedna granica L/D nie wystarcza. Dwa źródła podają różne progi dla różnych założeń:
 
 * **S. Askari (DMG MORI):** podparcie może być potrzebne, gdy L/D przekracza 2,5.
 * **Kennametal:** reguła 3–5:1 dla toczenia wzdłużnego bez podparcia.
 
-Kieł konika wchodzi w nakiełek na czole wałka. Podpiera drugi koniec, ale nie zastępuje uchwytu. Kieł obrotowy obraca się razem z przedmiotem i pozwala na większe obroty. Gdy kieł nie może zająć czoła, wałek podpiera się podtrzymką. Toczenie między kłami to osobny sposób: moment przenosi wtedy zabierak, a nie szczęki.
+Kieł konika wchodzi w nakiełek na czole wałka. Podpiera drugi koniec, ale nie zastępuje uchwytu. Kieł obrotowy obraca się razem z przedmiotem i pozwala na większe obroty. Gdy kieł nie może zająć czoła, wałek podpiera się podtrzymką.
 
-## Wzór i przykład \{#wzór-i-przykład}
+Wałek ⌀40 × 120 z lekcji o ustalaniu wystaje z uchwytu na 80 mm. Porównaj trzy sposoby podparcia i przesuń nóż wzdłuż wałka:
 
-Instrukcja SCHUNK wyznacza potrzebną siłę początkową, czyli siłę zacisku na postoju, według VDI 3106:
+<Diagram id="tech-podparcie-walka" />
 
-<Wzor f="F_{sp} = S_z \cdot F_{spz} \\ F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2 \\ F_{sp0} = S_{sp} \cdot (F_{sp} \pm F_c)" legend="F_{sp} — siła zacisku potrzebna podczas obróbki [N]; F_{spz} — siła skrawania [N]; S_z — współczynnik bezpieczeństwa siły skrawania, ≥ 1,5; F_c — siła odśrodkowa wszystkich szczęk [N], nie główna siła skrawania; \sum M_c — suma iloczynów masy szczęk i promienia środka masy [kg·m]; n — obroty [obr/min]; F_{sp0} — siła początkowa na postoju [N]; S_{sp} — współczynnik bezpieczeństwa siły zacisku, ≥ 1,5; ± — plus przy zacisku z zewnątrz, minus przy rozprężaniu" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" />
+Haas wymienia brak podparcia wśród przyczyn drgań przy toczeniu. Ugięcie dla własnego przekroju i siły policzy [kalkulator ugięcia](/kalkulator/ugiecie). Diagnostykę drgań opisuje lekcja [Drgania](/technologia/proces/drgania).
 
-Znak jest odwrotny niż na wykresie wyżej, bo szukasz innej wielkości. Wykres pokazuje, ile zacisku zostaje z ustalonej siły początkowej. Wzór pyta, jaką siłę początkową trzeba mieć.
+<Rozwin tytul="Dla zaawansowanych: potrzebna siła początkowa i toczenie między kłami">
+  Instrukcja SCHUNK wyznacza potrzebną siłę początkową, czyli siłę zacisku na postoju, według VDI 3106:
 
-Przykład z instrukcji SCHUNK: siła skrawania 3000 N, suma ΣMc = 2,668 kg·m, obroty 1200 obr/min, zacisk z zewnątrz.
+  <Wzor f="F_{sp} = S_z \cdot F_{spz} \\ F_c = \sum M_c \cdot \left(\frac{\pi \cdot n}{30}\right)^2 \\ F_{sp0} = S_{sp} \cdot (F_{sp} \pm F_c)" legend="F_{sp} — siła zacisku potrzebna podczas obróbki [N]; F_{spz} — siła skrawania [N]; S_z — współczynnik bezpieczeństwa siły skrawania, ≥ 1,5; F_c — siła odśrodkowa wszystkich szczęk [N], nie główna siła skrawania; \sum M_c — suma iloczynów masy szczęk i promienia środka masy [kg·m]; n — obroty [obr/min]; F_{sp0} — siła początkowa na postoju [N]; S_{sp} — współczynnik bezpieczeństwa siły zacisku, ≥ 1,5; ± — plus przy zacisku z zewnątrz, minus przy rozprężaniu" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" />
 
-<Wzor f="F_{sp} = 1,5 \cdot 3000 = 4500\ \text{N} \\ F_c = 2,668 \cdot \left(\frac{\pi \cdot 1200}{30}\right)^2 \approx 42\,131\ \text{N} \\ F_{sp0} = 1,5 \cdot (4500 + 42\,131) \approx 69\,947\ \text{N}" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" kind="obliczenie" />
+  Znak jest odwrotny niż na wykresie wyżej, bo szukasz innej wielkości. Wykres pokazuje, ile zacisku zostaje z ustalonej siły początkowej. Wzór pyta, jaką siłę początkową trzeba mieć.
 
-To wynik zadania producenta, a nie nastawa ciśnienia. Siła początkowa nie może przekroczyć wartości wybitej na uchwycie (SCHUNK). Siłę zacisku sprawdza się właściwym przyrządem, zgodnie z instrukcją uchwytu.
+  Przykład z instrukcji SCHUNK: siła skrawania 3000 N, suma ΣMc = 2,668 kg·m, obroty 1200 obr/min, zacisk z zewnątrz.
+
+  <Wzor f="F_{sp} = 1,5 \cdot 3000 = 4500\ \text{N} \\ F_c = 2,668 \cdot \left(\frac{\pi \cdot 1200}{30}\right)^2 \approx 42\,131\ \text{N} \\ F_{sp0} = 1,5 \cdot (4500 + 42\,131) \approx 69\,947\ \text{N}" caption="Siła zacisku podczas obróbki; Siła odśrodkowa szczęk; Potrzebna siła początkowa" kind="obliczenie" />
+
+  To wynik zadania producenta, a nie nastawa ciśnienia. Siła początkowa nie może przekroczyć wartości wybitej na uchwycie (SCHUNK). Siłę zacisku sprawdza się właściwym przyrządem, zgodnie z instrukcją uchwytu.
+
+  **Toczenie między kłami.** To osobny sposób mocowania. Oba końce przedmiotu leżą na kłach, a moment przenosi zabierak, a nie szczęki. Kieł konika w uchwycie szczękowym tylko podpiera drugi koniec i nie zastępuje uchwytu.
+</Rozwin>
 
 ## W G-kodzie \{#w-g-kodzie}
 
