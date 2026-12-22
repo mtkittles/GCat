@@ -5,7 +5,7 @@ Ten plik mówi, co z raportu jest zrobione, czym to sprawdzono i co zostało. Ka
 
 ## Kolejność
 
-Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje Łukasza (20.12.2026): strona główna (F1) przed E3, a po E3 najpierw E7 i E8, potem E4, E5 i E6. B, C i D można robić po A w dowolnej kolejności.
+Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje Łukasza (20.12.2026): strona główna (F1) przed E3, a po E3 najpierw E7 i E8, potem E4, E5 i E6. E4 w trzech PR (22.12.2026). B, C i D można robić po A w dowolnej kolejności.
 
 | Paczka | Zakres | Karty | Próby | Stan |
 |---|---|---|---|---|
@@ -28,14 +28,16 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
 | **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
 | **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
-| **E4** Mocowanie | nowe lekcje 08.01 i 08.07, czujnik z przejazdem, złącza, oprawki, bicie | 08.01–08.08 | T16, T17 | po E8 |
+| **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | w przeglądzie |
+| **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | po E4a |
+| **E4c** Mocowanie narzędzia | złącza, oprawki, bicie i wysięg ze wspólnym czujnikiem | 08.05, 08.06, 08.08 | T16, T17 | po E4b |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
 | **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | scalone (#310) |
-| **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | w przeglądzie |
+| **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | scalone (#311) |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -449,4 +451,19 @@ Decyzje Łukasza do E8b (22.12.2026): rowek wybiegowy toczy przecinak T03 (kolej
 | 04.18: płytka pełnoprofilowa i częściowoprofilowa, kontrola zadziorów zamiast „bez gratowania”, naddatek „na średnicy”, podkładka z tabeli systemu i kierunku linii śrubowej, ryzyko zmiany obrotów; rysunek z L, „dla jednego zaczynu L = P”, „przykład metryczny 60°”, trójkąty jako uproszczenie; model liczy φ dla ⌀36 | `ThreadingTool`, `modele.ts`, treść |
 
 Kontrole: tsc, eslint, vitest, build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (przecinak, nóż do gwintów, nóż zewnętrzny; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
+## Paczka E4a: odbiór
+
+Decyzje Łukasza do E4 (22.12.2026): trzy PR (E4a przedmiot przy frezowaniu i katalog, E4b toczenie, E4c narzędzie); jedna kostka 100 × 60 × 40 mm w 08.01–08.03; w 08.04 i 08.07 tuleja z E8; wspólny czujnik zegarowy jako SVG z ruchem.
+
+| Wymaganie | Dowód |
+|---|---|
+| 08: sześć wejść zachowane, dwa śródtytuły (przedmiot / narzędzie), puste grupy chowają się po filtrze, opis pod nagłówkiem z raportu, kolejność 08.01–08.08 | pole `grupy` w `dzialy.yaml` (schemat i kontrola w loaderze), `TechDzialList`, test „katalog działu Mocowanie” |
+| 08 decyzja 3A: osobne uproszczone miniatury bez numerów | `tech-mini-ustalanie`, `tech-mini-321`, `tech-mini-imadlo` |
+| 08: na karcie liczba norm zamiast wykazu | `TechDzialList` (`norm()`) |
+| 08.01: nowa lekcja, otwarcie zagadką 20/19 mm (1A), przesunięcie −1 / 0 / +1 i osobno wariant z oporem (2A), dwa widoki każdego układu (3A), pytania przy schematach (4A); kilka funkcji jednego elementu; bez wzorów na siłę zacisku | `ustalanie-mocowanie-i-podparcie.mdx`, `tech-zamocowania`, `tech-kostka-przesuniecie`, `tech-walek-opor`, testy 21 / 20 / 19 i 80 / 86 mm |
+| 08.02: powrót do kostki z 08.01, sześć stopni swobody i przypis o 12 zwrotach (1A), rzuty z osiami i grupami A, B, C podświetlanymi razem, licznik 6 → 3 → 1 → 0 (2A), zadzior z przeciąganym oparciem B2 i x od B1 (3A), inne mocowania i rachunek w rozwinięciu (4A), „Nadmiarowe ustalenie” z opisem, który styk traci kontakt | `tech-bazowanie-321`, `tech-bazowanie-zadzior`, model 3D na kostce 100 × 60 × 40 (oparcie B1 20 mm od czoła), testy 0,333 / 0,067 mm |
+| 08.03: przejazd czujnikiem 100 mm, trzy przebiegi A / B / C z ekstremami w punktach z raportu, ocena dopiero po całej drodze, ruch względny opisany; widok przylegania i uniesienia z odniesieniami Y / Z / X; tabela Kurt i model tarcia w rozwinięciu; 0,0254 mm CIMCO jako wymaganie ćwiczenia | `tech-imadlo-przejazd` (wspólna tarcza `components/czujnik/Tarcza.tsx`, `lib/mocowanie.ts`), `tech-imadlo-przyleganie`, testy rozstępu 0,040 / 0,030 / 0,010 mm |
+
+Kontrole: tsc, eslint, vitest (133 pliki, 1840 testów), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (trzy lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366.
 
