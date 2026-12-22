@@ -226,8 +226,8 @@ export function RowekWybiegowy() {
         <line x1={Z(4.5)} x2={Z(-21.5)} y1={Y(17.06) - 6} y2={Y(17.06) - 6} className="p-cut" markerEnd={c.a("cut")} />
         <Dim c={c} x1={Z(-23)} y1={Y(19) - 26} x2={Z(-20)} y2={Y(19) - 26} label="3" lside={-1} />
         <line x1={Z(-21.5)} x2={Z(-21.5)} y1={Y(19) - 16} y2={Y(16.5)} className="p-ext" strokeDasharray="2 2" />
-        <T x={Z(-21.5) + 30} y={Y(19) - 46} cls="t-sm">koniec przejść Z−21,5</T>
-        <line x1={Z(-21.5) + 28} y1={Y(19) - 50} x2={Z(-21.5) + 2} y2={Y(19) - 18} className="p-ext" />
+        <T x={Z(-21.5) + 34} y={Y(19) - 18} cls="t-sm">koniec przejść Z−21,5</T>
+        <line x1={Z(-21.5) + 32} y1={Y(19) - 22} x2={Z(-21.5) + 2} y2={Y(19) - 10} className="p-ext" />
         <T x={Z(-21.5)} y={Y(16.5) + 16} anchor="middle" cls="t-sm">⌀33</T>
         <T x={Z(-8)} y={Y(18) - 8} anchor="middle" cls="t-sm">M36 × 1,5 do Z−20</T>
         <T x={Z(-27)} y={Y(19) - 8} anchor="middle" cls="t-sm">⌀38</T>
