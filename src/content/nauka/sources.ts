@@ -556,6 +556,44 @@ export const sources: Record<string, Source> = {
     url: "https://www.cimco.com/docs/cncbook/en/AppxA_Project01.html", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): lewą śrubę dokręcić mocno (oś obrotu), prawą lekko; czujnik na szczęce stałej, przejazd w X, stukanie gumowym młotkiem aż wskazanie stałe; dokręcić prawą, potem lewą, sprawdzić ponownie.",
   },
+  // ── Technologia: mocowanie przedmiotu (raport 01–09, E4a) ──
+  "sbctc-frezarka": {
+    id: "sbctc-frezarka", short: "SBCTC — Introduction to Machining, frezarka", author: "Washington State Board for Community and Technical Colleges (SBCTC)",
+    title: "Introduction to Machining, rozdz. 9 cz. 2: Manual Vertical Milling Machines (podręcznik otwarty, CC BY 4.0)",
+    url: "https://openwa.pressbooks.pub/machining1/?p=691", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (12/2026): szczęka stała daje dokładną powierzchnię pionową prostopadłą do podstawy; szczęka ruchoma przesuwa się śrubą i dociska przedmiot do szczęki stałej; przedmiot dobija się do podkładek młotkiem z miękkim bijakiem.",
+  },
+  "utoronto-frezarka": {
+    id: "utoronto-frezarka", short: "University of Toronto — Module 2: The Mill", author: "University of Toronto, Mechanical & Industrial Engineering",
+    title: "Introduction to Machining, Module 2: The Mill (materiał warsztatu wydziałowego)",
+    url: "https://www.mie.utoronto.ca/wp-content/uploads/2016/10/MODULE-2-The-Mill.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): podkładki równoległe unoszą przedmiot ponad prowadnice szczęk imadła; przedmiot mocuje się na stole albo w imadle przykręconym do stołu.",
+  },
+  "uw-imadlo": {
+    id: "uw-imadlo", short: "UW–Madison — kostka w imadle", author: "University of Wisconsin–Madison, ECB Shops",
+    title: "Intermediate Training — Mill Part 1: Squaring Flat Stock (instrukcja warsztatu)",
+    url: "https://kb.wisc.edu/engr/teamlab/142546", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (12/2026): przedmiot na podkładkach, obrobiona krawędź przy szczęce stałej; po zaciśnięciu dobić młotkiem z miękkim bijakiem; lekko luźne podkładki nie są w tej instrukcji powodem do niepokoju.",
+  },
+  "ctemag-oporka": {
+    id: "ctemag-oporka", short: "CTE — opór w uchwycie tokarskim", author: "B. Taylor, Cutting Tool Engineering",
+    title: "The chuck stops here", edition: "2020-05-18",
+    url: "https://ctemag.com/node/35454", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór w uchwycie służy do powtarzalnego położenia części w Z i zamocowania prosto w szczękach; ustawianie bazy Z przy pracy z uchwytu.",
+  },
+  "travers-oporka": {
+    id: "travers-oporka", short: "Travers — opór tokarski", author: "Travers Tool",
+    title: "How To Choose & Use A Work Stop For Your Lathe (poradnik dystrybutora)", edition: "2021-11-09",
+    url: "https://solutions.travers.com/metalworking-machining/turning/how-to-choose-use-a-work-stop-for-your-lathe", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór pozwala szybko i dokładnie ustawić przedmiot i wracać do tego samego położenia przy kolejnych sztukach.",
+  },
+  "haas-tg0092": {
+    id: "haas-tg0092", short: "Haas — drgania na tokarce (TG0092)", author: "Haas Automation",
+    title: "Lathe Chatter — Troubleshooting, TG0092 (poradnik serwisowy)", number: "TG0092",
+    url: "https://www.haascnc.com/service/troubleshooting-and-how-to/troubleshooting/lathe-chatter---troubleshooting.html", accessed: "12/2026",
+    note: "Poradnik dla tokarek Haas.",
+    internal: "Potwierdzone WebFetch (12/2026): niepodparty przedmiot drga; konik przy większym wysięgu, przy bardzo długim podtrzymka; nakiełek wierci się nawiertakiem 60°, nie pogłębiaczem, bo kieł nie usiądzie prawidłowo; przedmiot może się przesuwać w uchwycie (źle wytoczone szczęki miękkie, brud, zadziory).",
+  },
   "travers-imadlo": {
     id: "travers-imadlo", short: "Travers — ustawienie imadła", author: "Travers Tool",
     title: "How to tram a vise on your milling machine (poradnik dystrybutora)",

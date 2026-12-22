@@ -56,7 +56,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
           <p className="text-muted">Pierwsze artykuły są w przygotowaniu.</p>
         </section>
       )}
-      <TechDzialList arts={arts} thumbs={thumbs} />
+      <TechDzialList arts={arts} thumbs={thumbs} grupy={d.grupy} />
       {d.dalej && (() => { const a = artByKey(d.dalej.artykul); return a && <p className="tech-dalej">{d.dalej.napis} <Link href={artHref(a)}>{a.title}</Link>.</p>; })()}
       {inne.length > 0 && (
         <nav className="tech-other" aria-label={`Inne działy: ${BAZA[obszar].title}`}>

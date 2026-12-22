@@ -1,13 +1,13 @@
 ---
-title: Bazowanie i mocowanie przedmiotu
+title: Ustalanie i mocowanie przedmiotu według zasady 3-2-1
 slug: bazowanie-i-mocowanie-przedmiotu
 dzial: mocowanie
 typ: temat
-order: 60
+order: 20
 short: >-
-  Zasada 3-2-1, czyli jak sześć punktów ustala położenie przedmiotu. Gdzie
-  kierować siły skrawania i docisk oraz co trzeba wiedzieć o łapach, płycie
-  magnetycznej i podciśnieniowej.
+  Gdzie rozmieścić podpory, opory i dociski przy obróbce prostopadłościanu?
+  Sześć stopni swobody, trzy grupy styków i wpływ zadzioru na położenie.
+miniatura: tech-mini-321
 obrobka:
   - frezowanie
   - wiercenie
@@ -75,78 +75,92 @@ tagi:
   - bazowanie
   - mocowanie
 ---
-Przedmiot na frezarce trzeba najpierw ustawić w powtarzalnym miejscu, a dopiero potem docisnąć. Ustawienie nazywa się bazowaniem, a docisk mocowaniem. Ten artykuł opisuje zasadę 3-2-1 i mocowania inne niż imadło.
+Kostka z lekcji [Ustalanie, mocowanie i podparcie](/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) przylega do spodu i boku przyrządu. Co jeszcze może się zmienić przy wkładaniu kolejnej sztuki? Może przesunąć się wzdłuż boku. Spód i bok tego nie zatrzymają, więc brakuje jeszcze jednego styku.
+
+Przedmiot na frezarce trzeba najpierw ustalić w powtarzalnym miejscu, a dopiero potem docisnąć. Ta lekcja opisuje zasadę 3-2-1 na tej samej kostce 100 × 60 × 40 mm.
 
 ## Teoria \{#teoria}
 
-**Stopnie swobody.** Swobodna bryła sztywna ma w przestrzeni sześć stopni swobody. Może się przesuwać wzdłuż trzech osi i obracać wokół każdej z nich. Każdy z tych ruchów ma dwa zwroty.
+**Sześć stopni swobody.** Swobodna bryła sztywna w przestrzeni ma sześć stopni swobody. Może się przesuwać wzdłuż trzech osi i obracać wokół każdej z nich. Każdy ruch ma dwa zwroty. Trzy podpory pod kostką, dwa oparcia przy jej boku oraz jedno oparcie przy czole wyznaczają jej położenie i orientację. Dociski utrzymują kontakt z tymi elementami podczas obróbki.
+
+<Note kind="info">
+  Carr Lane liczy przeciwne zwroty osobno, więc podaje 12 kierunków ruchu: 9 odbierają oparcia, 3 docisk. To inny sposób liczenia tego samego układu. Liczba 12 nie jest liczbą niezależnych współrzędnych bryły.
+</Note>
+
+Wybierz etap, żeby zobaczyć tę samą grupę styków w obu rzutach naraz:
 
 <Diagram id="tech-bazowanie-321" />
 
-**Zasada 3-2-1.** Sześć punktów ustala położenie i orientację prostopadłościanu, jeśli przedmiot zachowuje z nimi kontakt:
+| Grupa | Gdzie są styki                              | Co grupa dodatkowo wyznacza | Co zostaje                           |
+| ----- | ------------------------------------------- | --------------------------- | ------------------------------------ |
+| A     | trzy niewspółliniowe punkty na spodzie XY   | Z oraz obroty wokół X i Y   | X, Y i obrót wokół Z                 |
+| B     | dwa punkty na boku XZ, rozstawione wzdłuż X | Y i obrót wokół Z           | X                                    |
+| C     | jeden punkt na czole YZ                     | X                           | nic: położenie i orientacja ustalone |
 
-| Grupa | Gdzie są styki                       | Co wyznacza               | Co zostaje              |
-| ----- | ------------------------------------ | ------------------------- | ----------------------- |
-| A     | trzy punkty na spodzie, nie w linii  | Z oraz obroty wokół X i Y | X, Y i obrót wokół Z    |
-| B     | dwa punkty na boku, daleko od siebie | Y i obrót wokół Z         | X                       |
-| C     | jeden punkt na czole                 | X                         | nic: położenie ustalone |
+Zestawienie opisuje niezależne ograniczenia przy zachowanym kontakcie, prostopadłych bazach i właściwym rozmieszczeniu punktów. Styk jednostronny sam nie zapobiega odsunięciu, dlatego potrzebny jest docisk. Zero pozostałych stopni swobody nie mówi też, czy siła mocowania wystarczy.
 
-Dociski utrzymują kontakt z tymi punktami podczas obróbki. Sam styk nie powstrzyma odsunięcia od oparcia. Zero pozostałych stopni swobody nie mówi też, czy siła mocowania wystarczy.
-
-<Note kind="info">
-  Carr Lane liczy przeciwne zwroty osobno, więc podaje 12 kierunków ruchu: 9 odbierają oparcia, 3 docisk. To inny sposób liczenia tego samego układu, nie inna zasada.
-</Note>
-
-Model poniżej pokazuje to krok po kroku. Przycisk „Dalej” dokłada kolejne podpory, a strzałki znikają razem z odebranymi ruchami. Licznik schodzi z 6 przez 3 i 1 do 0. Tryby „Przestalenie” i „Oparcia za blisko” pokazują dwa typowe błędy.
+Model 3D pokazuje to krok po kroku. Przycisk „Dalej” dokłada kolejne styki, a strzałki znikają razem z odebranymi ruchami. Licznik schodzi z 6 przez 3 i 1 do 0.
 
 <Diagram id="tech-bazowanie-3d" />
 
-**Gdzie stawiać oparcia.** Carr Lane zaleca oparcia na powierzchniach obrobionych i jak najdalej od siebie. Wąski rozstaw zwiększa wpływ zadzioru i brudu na położenie. Dwa oparcia nie powinny blokować tego samego ruchu, bo przedmiot oprze się tylko o jedno z nich. Powierzchnię bazową najlepiej wybrać tak, jak zwymiarowano rysunek.
+## Rozstaw oparć i zadzior \{#rozstaw}
 
-**Przykład: zadzior i rozstaw oparć.** Wartości przyjęte do rachunku. Przy oparciu B2 został zadzior δ = 0,05 mm, więc kostka obraca się wokół oparcia B1. Przekrój, który kontrolujesz, leży x = 80 mm od B1. Rozstaw oparć to L:
+Carr Lane zaleca oparcia na powierzchniach obrobionych i jak najdalej od siebie. Wąski rozstaw zwiększa wpływ zadzioru i brudu na położenie. Sam jednak nie przesądza o kołysaniu.
 
-<Wzor f="\Delta \approx \frac{x \cdot \delta}{L}" legend="\Delta — przesunięcie w kontrolowanym przekroju [mm]; x — odległość przekroju od oparcia B1 [mm]; \delta — wysokość zadzioru przy B2 [mm]; L — rozstaw oparć B1 i B2 [mm]" caption="Przesunięcie od zadzioru, dla małych kątów" />
+<Diagram id="tech-bazowanie-zadzior" />
+
+**Przykład.** Wartości przyjęte do rachunku. Oparcie B1 stoi 20 mm od lewego czoła. Przy oparciu B2 został zadzior δ = 0,05 mm, więc kostka obraca się wokół B1. Kontrolowany przekrój to prawe czoło, x = 80 mm od B1. Rozstaw oparć to L:
+
+<Wzor f="\Delta \approx \frac{x \cdot \delta}{L}" legend="\Delta — przesunięcie w kontrolowanym przekroju [mm]; x — odległość przekroju od oparcia B1 [mm]; \delta — wysokość zadzioru przy B2 [mm]; L — rozstaw oparć B1 i B2 [mm]" caption="Przesunięcie od zadzioru, dla małych kątów (α ≈ δ/L w radianach)" />
 
 <Wzor f="\Delta_{12} = \frac{80 \cdot 0,05}{12} \approx 0,333\ \text{mm} \\ \Delta_{60} = \frac{80 \cdot 0,05}{60} \approx 0,067\ \text{mm}" caption="Oparcia 12 mm od siebie; Oparcia 60 mm od siebie" kind="obliczenie" />
 
-Ten sam zadzior daje pięć razy mniejsze przesunięcie, gdy oparcia stoją pięć razy dalej od siebie. Dlatego Carr Lane zaleca możliwie szeroki rozstaw.
+Ten sam zadzior daje pięć razy mniejsze przesunięcie, gdy oparcia stoją pięć razy dalej od siebie. Stosunek wynika z wartości przed zaokrągleniem. Długość całej kostki można wstawić za x tylko wtedy, gdy odpowiada ramieniu od B1 do kontrolowanego przekroju.
+
+## Nadmiarowe ustalenie \{#nadmiarowe-ustalenie}
+
+Dwa oparcia nie powinny wyznaczać tego samego ruchu. Przy czterech stałych podporach o niezależnie narzuconej wysokości przedmiot opiera się o przypadkowe trzy. Jedna podpora traci kontakt i z góry nie wiadomo która. Pokazuje to tryb „Nadmiarowe ustalenie” w modelu 3D.
+
+Inaczej działa dodatkowa podpora dopasowana po ustaleniu. Może ograniczać ugięcie, jeśli nie zmienia położenia części.
 
 **Gdzie kierować siły.** Główne siły skrawania mają przenosić oparcia, a nie docisk. Docisk kieruje się w stronę oparć albo najmocniejszej części przyrządu. Docisk skierowany na podparcie ogranicza ryzyko odkształcenia przedmiotu.
 
-**Zasada 3-2-1 w imadle.** Podkładki równoległe dają płaszczyznę spodu, a szczęka stała daje bok. Ogranicznik przy końcu szczęki daje oparcie z czoła. Szczęka ruchoma to docisk. W rzeczywistości szczęki i podkładki stykają się z przedmiotem całą powierzchnią, a sześć punktów to model do nauki. Szczegóły: [Imadło maszynowe](/technologia/mocowanie/imadlo-maszynowe).
+**Zasada 3-2-1 w imadle.** Podkładki równoległe dają płaszczyznę spodu, a szczęka stała daje bok. Opór przy końcu szczęki daje oparcie z czoła. Szczęka ruchoma to docisk. W rzeczywistości szczęki i podkładki stykają się z przedmiotem całą powierzchnią, a sześć punktów to model do nauki. Szczegóły: [Imadło maszynowe](/technologia/mocowanie/imadlo-maszynowe).
 
 ## Inne mocowania \{#inne-mocowania}
 
-| Mocowanie            | Kiedy                                               | Ograniczenia                                                                                             |
-| -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Imadło               | przedmioty prostopadłościenne do szerokości szczęk  | największe rozwarcie i szerokość szczęk to dwa osobne wymiary; obrabiana część musi wystawać nad szczęki |
-| Łapy dociskowe       | duże i nieregularne przedmioty na stole             | docisk zależy od śruby, momentu i proporcji ramion łapy (Carr Lane); łapy zasłaniają część powierzchni   |
-| Płyta magnetyczna    | przedmioty stalowe i żeliwne, dostęp z pięciu stron | tylko materiały ferromagnetyczne; siła spada przy szczelinie i cienkim przedmiocie                       |
-| Płyta podciśnieniowa | cienkie płyty, aluminium, tworzywa                  | mała siła boczna; potrzebna szczelna, płaska powierzchnia spodu                                          |
+Imadło to nie jedyny przyrząd. Porównanie łap, płyty magnetycznej i podciśnieniowej oraz uproszczony rachunek siły trzymania są w rozwinięciu.
 
-**Płyta magnetyczna.** Przedmiot musi leżeć na biegunach N i S, bo zamyka obwód magnetyczny (MPI). Siła spada przy szczelinie powietrznej i przy przedmiocie cieńszym niż minimalna grubość (Eclipse Magnetics). Siła trzymania z katalogu działa prostopadle do płyty. W karcie jednej płyty MPI to 160 N/cm². Przy pełnym styku i 50 cm² daje to 8000 N. Dla innej płyty SAV podaje, że siła w bok wynosi 15–30% siły trzymania, zależnie od chropowatości. Tych danych nie łączy się w jedną prognozę. Wartość w bok dla swojej płyty weź z jej instrukcji.
+<Rozwin tytul="Dla zaawansowanych: inne mocowania i rachunek siły trzymania">
+  | Mocowanie            | Kiedy                                               | Ograniczenia                                                                                             |
+  | -------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+  | Imadło               | przedmioty prostopadłościenne do szerokości szczęk  | największe rozwarcie i szerokość szczęk to dwa osobne wymiary; obrabiana część musi wystawać nad szczęki |
+  | Łapy dociskowe       | duże i nieregularne przedmioty na stole             | docisk zależy od śruby, momentu i proporcji ramion łapy (Carr Lane); łapy zasłaniają część powierzchni   |
+  | Płyta magnetyczna    | przedmioty stalowe i żeliwne, dostęp z pięciu stron | tylko materiały ferromagnetyczne; siła spada przy szczelinie i cienkim przedmiocie                       |
+  | Płyta podciśnieniowa | cienkie płyty, aluminium, tworzywa                  | mała siła boczna; potrzebna szczelna, płaska powierzchnia spodu                                          |
 
-**Płyta podciśnieniowa.** Ciśnienie atmosferyczne dociska przedmiot do płyty. Na poziomie morza daje to do ok. 14 psi (ok. 0,1 MPa). Przedmiot zrywa siła boczna i siła do góry. Boczną przenosi tarcie, a część obciążenia mogą przejąć opory boczne. Schmalz zaznacza, że nie każdą obróbkę da się wykonać z takim mocowaniem.
+  **Płyta magnetyczna.** Przedmiot musi leżeć na biegunach N i S, bo zamyka obwód magnetyczny (MPI). Siła spada przy szczelinie powietrznej i przy przedmiocie cieńszym niż minimalna grubość (Eclipse Magnetics). Siła trzymania z katalogu działa prostopadle do płyty. W karcie jednej płyty MPI to 160 N/cm². Przy pełnym styku i 50 cm² daje to 8000 N. Dla innej płyty SAV podaje, że siła w bok wynosi 15–30% siły trzymania, zależnie od chropowatości. Tych danych nie łączy się w jedną prognozę. Wartość w bok dla swojej płyty weź z jej instrukcji.
 
-## Wzór i przykład \{#wzór-i-przykład}
+  **Płyta podciśnieniowa.** Ciśnienie atmosferyczne dociska przedmiot do płyty. Na poziomie morza daje to do ok. 14 psi (ok. 0,1 MPa). Przedmiot zrywa siła boczna i siła do góry. Boczną przenosi tarcie, a część obciążenia mogą przejąć opory boczne. Schmalz zaznacza, że nie każdą obróbkę da się wykonać z takim mocowaniem.
 
-<Note kind="warn">
-  Ten rachunek nie potwierdza mocowania. Obejmuje tylko przesuw równolegle do płyty. Nie obejmuje momentu wywracającego, siły do góry ani drgań. O mocowaniu decydują też dane producenta i próba na Twoim przedmiocie.
-</Note>
+  <Note kind="warn">
+    Ten rachunek nie potwierdza mocowania. Obejmuje tylko przesuw równolegle do płyty. Nie obejmuje momentu wywracającego, siły do góry ani drgań. O mocowaniu decydują też dane producenta i próba na Twoim przedmiocie.
+  </Note>
 
-Docisk podciśnieniowy to różnica ciśnień razy pole efektywne, czyli obszar wewnątrz uszczelnienia. Nie jest to pole całego przedmiotu. Granicę przesuwu liczy się z tarcia i współczynnika bezpieczeństwa:
+  Docisk podciśnieniowy to różnica ciśnień razy pole efektywne, czyli obszar wewnątrz uszczelnienia. Nie jest to pole całego przedmiotu. Granicę przesuwu liczy się z tarcia i współczynnika bezpieczeństwa:
 
-<Wzor f="F_N = \Delta p \cdot A_{eff} \\ F_{gr} = \frac{\mu \cdot F_N}{S}" legend="F_N — siła docisku [N]; \Delta p — różnica ciśnień [MPa = N/mm²]; A_{eff} — pole objęte podciśnieniem, wewnątrz uszczelnienia [mm²]; F_{gr} — obliczona granica przesuwu ze współczynnikiem S [N]; \mu — współczynnik tarcia [–]; S — współczynnik bezpieczeństwa [–]" caption="Siła docisku podciśnienia; Granica przesuwu" />
+  <Wzor f="F_N = \Delta p \cdot A_{eff} \\ F_{gr} = \frac{\mu \cdot F_N}{S}" legend="F_N — siła docisku [N]; \Delta p — różnica ciśnień [MPa = N/mm²]; A_{eff} — pole objęte podciśnieniem, wewnątrz uszczelnienia [mm²]; F_{gr} — obliczona granica przesuwu ze współczynnikiem S [N]; \mu — współczynnik tarcia [–]; S — współczynnik bezpieczeństwa [–]" caption="Siła docisku podciśnienia; Granica przesuwu" />
 
-Załóżmy, że pole efektywne wynosi 30 000 mm², a różnica ciśnień 0,08 MPa. Przyjęty współczynnik tarcia to 0,2, a współczynnik bezpieczeństwa 2:
+  Załóżmy, że pole efektywne wynosi 30 000 mm², a różnica ciśnień 0,08 MPa. Przyjęty współczynnik tarcia to 0,2, a współczynnik bezpieczeństwa 2:
 
-<Wzor f="F_N = 0,08 \cdot 30\,000 = 2400\ \text{N} \\ \mu \cdot F_N = 0,2 \cdot 2400 = 480\ \text{N} \\ F_{gr} = \frac{480}{2} = 240\ \text{N}" caption="Docisk; Granica poślizgu; Granica ze współczynnikiem S" kind="obliczenie" />
+  <Wzor f="F_N = 0,08 \cdot 30\,000 = 2400\ \text{N} \\ \mu \cdot F_N = 0,2 \cdot 2400 = 480\ \text{N} \\ F_{gr} = \frac{480}{2} = 240\ \text{N}" caption="Docisk; Granica poślizgu; Granica ze współczynnikiem S" kind="obliczenie" />
 
-Wynik dotyczy przesuwu równolegle do płyty przy podanych założeniach. Do oceny konkretnej operacji potrzebne są jeszcze siły i momenty skrawania oraz wymagania producenta mocowania.
+  Wynik dotyczy przesuwu równolegle do płyty przy podanych założeniach. Do oceny konkretnej operacji potrzebne są jeszcze siły i momenty skrawania oraz wymagania producenta mocowania.
 
-**Skąd wziąć μ.** Schmalz podaje dla przyssawek μ = 0,2–0,3 przy powierzchni mokrej i 0,1–0,3 przy naoliwionej. To dane z przenoszenia przedmiotów. W instrukcji klocka do obróbki ten sam producent przyjmuje w przykładzie μ = 0,21 i każe sprawdzić siły własną próbą.
+  **Skąd wziąć μ.** Schmalz podaje dla przyssawek μ = 0,2–0,3 przy powierzchni mokrej i 0,1–0,3 przy naoliwionej. To dane z przenoszenia przedmiotów. W instrukcji klocka do obróbki ten sam producent przyjmuje w przykładzie μ = 0,21 i każe sprawdzić siły własną próbą.
 
-<WzorSuwaki f="F_{gr} = \frac{\mu \cdot \Delta p \cdot A_{eff}}{S}" wynik="F_{gr}" jednostka="N" oblicz="mu * p * A / s" zmienne="A: A_{eff} [mm²] 1000–100000 co 1000 = 30000; p: \Delta p [MPa] 0,02–0,09 co 0,01 = 0,08; mu: \mu [–] 0,1–0,6 co 0,05 = 0,2; s: S [–] 1,5–3 co 0,5 = 2" cyfry="0" caption="Obliczona granica przesuwu ze współczynnikiem S, nie wartość dopuszczalna" />
+  <WzorSuwaki f="F_{gr} = \frac{\mu \cdot \Delta p \cdot A_{eff}}{S}" wynik="F_{gr}" jednostka="N" oblicz="mu * p * A / s" zmienne="A: A_{eff} [mm²] 1000–100000 co 1000 = 30000; p: \Delta p [MPa] 0,02–0,09 co 0,01 = 0,08; mu: \mu [–] 0,1–0,6 co 0,05 = 0,2; s: S [–] 1,5–3 co 0,5 = 2" cyfry="0" caption="Obliczona granica przesuwu ze współczynnikiem S, nie wartość dopuszczalna" />
+</Rozwin>
 
 ## W G-kodzie \{#w-g-kodzie}
 

@@ -3,10 +3,11 @@ title: Imadło maszynowe
 slug: imadlo-maszynowe
 dzial: mocowanie
 typ: temat
-order: 50
+order: 30
 short: >-
   Jak ustawić szczękę stałą równolegle do osi X, sprawdzić przyleganie części do
   podkładek i odczytać z tabeli producenta siłę zacisku?
+miniatura: tech-mini-imadlo
 obrobka:
   - frezowanie
   - wiercenie
@@ -35,7 +36,8 @@ sources:
   - id: cimco-imadlo
     where: >-
       lewa śruba mocno, prawa lekko; czujnik na szczęce stałej, przejazd w X,
-      stukanie gumowym młotkiem; dokręcić prawą, potem lewą, sprawdzić ponownie
+      stukanie gumowym młotkiem; dokręcić prawą, potem lewą, sprawdzić ponownie;
+      w ćwiczeniu końcowa kontrola 0,001″ na pełnej szerokości szczęki
   - id: travers-imadlo
     where: >-
       po dokręceniu ponownie przejechać czujnikiem wzdłuż szczęki i sprawdzić,
@@ -52,6 +54,15 @@ sources:
     where: >-
       siły skrawania mają iść w oparcia, a docisk w stronę oparć albo
       najmocniejszej części przyrządu
+  - id: sbctc-frezarka
+    where: >-
+      szczęka stała daje powierzchnię prostopadłą do podstawy; szczęka ruchoma
+      dociska przedmiot do szczęki stałej; przedmiot dobija się do podkładek
+      młotkiem z miękkim bijakiem
+  - id: uw-imadlo
+    where: >-
+      obrobiona krawędź przy szczęce stałej; po zaciśnięciu przedmiot dobity
+      młotkiem z miękkim bijakiem
 powiazane:
   kody:
     - g54-g59
@@ -89,18 +100,6 @@ Części imadła:
 
 **Mocowanie.** W imadle z jedną szczęką ruchomą umieść przedmiot pośrodku szerokości szczęk. Jeśli leży tylko z jednej strony, Kurt każe włożyć po drugiej przedmiot zastępczy tej samej grubości. Imadło dokręca się rękojeścią z kompletu albo kluczem dynamometrycznym. Przedłużki i młotek niszczą łożysko oporowe i gwint śruby.
 
-**Siła mocowania od momentu.** Producent imadła podaje siłę mocowania dla momentu na rękojeści:
-
-<Table caption="Kurt 3400V: siła zacisku od momentu na rękojeści (instrukcja z 9.05.2024, s. 4)">
-  | Moment \[lbf·ft] | Moment \[N·m] | Siła \[lbf] | Siła \[kN] |
-  | ---------------- | ------------- | ----------- | ---------- |
-  | 40               | 54,2          | 4650        | 20,7       |
-  | 50               | 67,8          | 6250        | 27,8       |
-  | 60               | 81,3          | 7500        | 33,4       |
-</Table>
-
-Tabela dotyczy śruby zaciskającej w tym modelu. Inne imadło ma inną tabelę.
-
 ## Ustawienie imadła \{#ustawienie-imadła}
 
 <Diagram id="tech-imadlo-ustawienie" />
@@ -118,33 +117,61 @@ Odejmij najmniejsze wskazanie od największego i porównaj z wymaganiem dla swoj
 
 Młotka używa się tu tylko do korekty korpusu. Dobijanie rękojeści przy zaciskaniu niszczy śrubę i łożysko.
 
-## Wzór i przykład \{#wzór-i-przykład}
+Przejedź czujnikiem całą drogę i porównaj trzy przebiegi. Różnica wskazań na końcach pokazuje trend, a rozstęp całą zmianę wskazań. Rozstępu nie utożsamiaj z samym błędem kątowym ustawienia.
 
-<Note kind="warn">
-  Ten rachunek nie dobiera momentu dokręcenia i nie potwierdza mocowania. Pokazuje tylko, jak przyjęte tarcie zmienia wynik.
-</Note>
+<Diagram id="tech-imadlo-przejazd" />
 
-Przyjmijmy, że przesunięciu przedmiotu wzdłuż szczęk przeciwdziała tylko tarcie. W modelu liczy się jeden czynny styk. Carr Lane i Enerpac liczą siłę mocowania w ten sam sposób, z siły skrawania i współczynnika tarcia:
+W ćwiczeniu CIMCO podano 0,001 cala, czyli 0,0254 mm na pełnej szerokości szczęki. To wymaganie tego ćwiczenia, a nie ogólna tolerancja dla każdej części. Warunek 0,020 mm na 100 mm na rysunku jest przyjęty do ćwiczenia.
 
-<Wzor f="F_{sp} = \frac{S \cdot F_{\parallel}}{\mu}" legend="F_{sp} — siła normalna wymagana w modelu jednego styku [N]; F_{\parallel} — składowa siły skrawania równoległa do szczęk [N]; S — współczynnik bezpieczeństwa [–]; \mu — przyjęty współczynnik tarcia szczęka–przedmiot [–]" caption="Siła mocowania z tarcia" />
+## Osadzenie przedmiotu \{#osadzenie}
 
-Przykład (wartości przyjęte do rachunku): składowa 1500 N, współczynnik bezpieczeństwa 2 jak u Carr Lane. Współczynniki tarcia pochodzą z przykładów Carr Lane (0,19) i Enerpac (0,12, aluminium w chłodziwie).
+Kostka 100 × 60 × 40 mm z lekcji [Ustalanie, mocowanie i podparcie](/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) leży na dwóch podkładkach i przylega do szczęki stałej. Przy osadzaniu zaznacz styki: ze szczęką stałą, z podkładkami i z oporem. Instrukcje warsztatowe (SBCTC, UW–Madison) każą po zaciśnięciu dobić przedmiot do podkładek młotkiem z miękkim bijakiem. Potem sprawdź przyleganie zgodnie z procedurą stanowiska i dostęp narzędzia.
 
-<Wzor f="F_{sp} = \frac{2 \cdot 1500}{0,19} \approx 15\,789\ \text{N} \approx 15,8\ \text{kN} \\ F_{sp} = \frac{2 \cdot 1500}{0,12} = 25\,000\ \text{N} = 25\ \text{kN}" caption="μ = 0,19; μ = 0,12" kind="obliczenie" />
+<Diagram id="tech-imadlo-przyleganie" />
 
-Wyniki pokazują wpływ przyjętego tarcia. W przykładach zmienia się jednocześnie materiał i smarowanie, więc różnicy nie można przypisać samemu chłodziwu. Dobór mocowania wymaga jeszcze oceny:
+## Siła mocowania \{#sila-mocowania}
 
-* kierunków sił i momentu wywracającego,
-* ryzyka uniesienia i odkształcenia części,
-* ograniczeń konkretnego imadła.
+Tabelę siły zacisku i uproszczony model tarcia znajdziesz w rozwinięciu. Rachunek nie dobiera momentu dokręcenia.
 
-Carr Lane zaleca, żeby siły skrawania szły w oparcia, a nie w sam docisk. W imadle takim oparciem jest szczęka stała albo ogranicznik.
+<Rozwin tytul="Dla zaawansowanych: tabela producenta i model tarcia">
+  **Siła mocowania od momentu.** Producent imadła podaje siłę mocowania dla momentu na rękojeści:
 
-<WzorSuwaki f="F_{sp} = \frac{S \cdot F_{\parallel}}{\mu}" wynik="F_{sp}" jednostka="N" oblicz="s * fs / mu" zmienne="fs: F_{\parallel} [N] 100–5000 co 50 = 1500; s: S [–] 1–3 co 0,1 = 2; mu: \mu [–] 0,05–0,6 co 0,01 = 0,19" cyfry="0" caption="Jak tarcie wpływa na obliczoną siłę zacisku?" />
+  <Table caption="Kurt 3400V: siła zacisku od momentu na rękojeści (instrukcja z 9.05.2024, s. 4)">
+    | Moment \[lbf·ft] | Moment \[N·m] | Siła \[lbf] | Siła \[kN] |
+    | ---------------- | ------------- | ----------- | ---------- |
+    | 40               | 54,2          | 4650        | 20,7       |
+    | 50               | 67,8          | 6250        | 27,8       |
+    | 60               | 81,3          | 7500        | 33,4       |
+  </Table>
+
+  Tabela dotyczy śruby zaciskającej w tym modelu. Inne imadło ma inną tabelę.
+
+  <Note kind="warn">
+    Ten rachunek nie dobiera momentu dokręcenia i nie potwierdza mocowania. Pokazuje tylko, jak przyjęte tarcie zmienia wynik.
+  </Note>
+
+  Przyjmijmy, że przesunięciu przedmiotu wzdłuż szczęk przeciwdziała tylko tarcie. W modelu liczy się jeden czynny styk. Carr Lane i Enerpac liczą siłę mocowania w ten sam sposób, z siły skrawania i współczynnika tarcia:
+
+  <Wzor f="F_{sp} = \frac{S \cdot F_{\parallel}}{\mu}" legend="F_{sp} — siła normalna wymagana w modelu jednego styku [N]; F_{\parallel} — składowa siły skrawania równoległa do szczęk [N]; S — współczynnik bezpieczeństwa [–]; \mu — przyjęty współczynnik tarcia szczęka–przedmiot [–]" caption="Siła mocowania z tarcia" />
+
+  Przykład (wartości przyjęte do rachunku): składowa 1500 N, współczynnik bezpieczeństwa 2 jak u Carr Lane. Współczynniki tarcia pochodzą z przykładów Carr Lane (0,19) i Enerpac (0,12, aluminium w chłodziwie).
+
+  <Wzor f="F_{sp} = \frac{2 \cdot 1500}{0,19} \approx 15\,789\ \text{N} \approx 15,8\ \text{kN} \\ F_{sp} = \frac{2 \cdot 1500}{0,12} = 25\,000\ \text{N} = 25\ \text{kN}" caption="μ = 0,19; μ = 0,12" kind="obliczenie" />
+
+  Wyniki pokazują wpływ przyjętego tarcia. W przykładach zmienia się jednocześnie materiał i smarowanie, więc różnicy nie można przypisać samemu chłodziwu. Dobór mocowania wymaga jeszcze oceny:
+
+  * kierunków sił i momentu wywracającego,
+  * ryzyka uniesienia i odkształcenia części,
+  * ograniczeń konkretnego imadła.
+
+  Carr Lane zaleca, żeby siły skrawania szły w oparcia, a nie w sam docisk. W imadle takim oparciem jest szczęka stała albo ogranicznik.
+
+  <WzorSuwaki f="F_{sp} = \frac{S \cdot F_{\parallel}}{\mu}" wynik="F_{sp}" jednostka="N" oblicz="s * fs / mu" zmienne="fs: F_{\parallel} [N] 100–5000 co 50 = 1500; s: S [–] 1–3 co 0,1 = 2; mu: \mu [–] 0,05–0,6 co 0,01 = 0,19" cyfry="0" caption="Jak tarcie wpływa na obliczoną siłę zacisku?" />
+</Rozwin>
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Położenie przedmiotu w imadle program zna z przesunięcia punktu zerowego, np. G54. Opisuje to karta [G54–G59](/kody/g54-g59) i lekcja F0.3 o przesunięciach. Szczęka ruchoma zmienia położenie z szerokością przedmiotu, a szczęka stała nie. Dlatego zero w osi Y ustawia się zwykle od strony szczęki stałej.
+Położenie przedmiotu w imadle program zna z przesunięcia punktu zerowego, np. G54. Opisuje to karta [G54–G59](/kody/g54-g59) i lekcja F0.3 o przesunięciach. W pokazanej orientacji szczęka stała daje odniesienie w Y, podkładki w Z, a opór w X. Szczęka ruchoma zmienia położenie z szerokością przedmiotu, a szczęka stała nie. Dlatego zero w osi Y ustawia się zwykle od strony szczęki stałej.
 
 G54 wybiera zapisany układ współrzędnych. Sam nie sprawdza, czy kolejna sztuka leży w tym samym miejscu. Przedmiot trzeba dosunąć do tej samej szczęki, podkładek i ogranicznika, a powtarzalność sprawdzić według planu kontroli.
 

@@ -23,6 +23,8 @@
 /* UI-7: artykuły jako karty z podglądem (jak filary strony głównej): rysunek u góry na wnęce, tytuł, opis, odnośnik */
 .tech-list { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .tech-list > li { display: grid; }
+.tech-grupa { display: grid; gap: .7rem; }
+.tech-grupa-t { margin: .4rem 0 0; font: 600 var(--fs-h3)/1.3 var(--font-sans); letter-spacing: -.01em; }
 .tech-row {
   display: flex; flex-direction: column; gap: .2rem; padding: .5rem;
   border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); text-decoration: none;
@@ -415,3 +417,20 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .rz-lista, .rz-etapy { margin: 0; padding-left: 1.3rem; display: grid; gap: .2rem; font-size: var(--fs-small); line-height: 1.5; }
 .fig-notes .rz-lista { padding-left: 0; list-style: none; }
 .rz-etapy li[aria-current] { color: var(--accent-ink); font-weight: 700; }
+
+/* ───── Mocowanie przedmiotu (raport 01–09, E4a) ───── */
+.fig .mz-el { cursor: pointer; }
+.fig .mz-el path { fill: color-mix(in srgb, var(--ink) 22%, transparent); stroke: var(--ink-2); stroke-width: 1; }
+.fig .mz-el.is-on path { fill: color-mix(in srgb, var(--accent) 40%, transparent); stroke: var(--accent); stroke-width: 2; }
+.fig .mz-ruch { transition: transform .45s ease; }
+@media (prefers-reduced-motion: reduce) { .fig .mz-ruch { transition: none; } }
+.mz-pyt { display: grid; gap: .45rem; margin-top: .3rem; }
+.mz-q { margin: 0; font: 600 var(--fs-aux)/1.45 var(--font-sans); color: var(--ink); }
+.mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
+.mz-pyt .wq-odp { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+.fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
+.fig .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
+.fig .cz-kreska { stroke: var(--ink-2); stroke-width: 1; }
+.fig .cz-wskazowka { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+.fig .cz-os { fill: var(--ink); }
+.fig .mz-on { fill: var(--accent); stroke: var(--accent-ink); stroke-width: 1.2; }

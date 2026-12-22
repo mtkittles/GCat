@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Dim, Fig, Step, T } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
+import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
 
 /*
   Rysunki V3.4b cz. 1 (dział Mocowanie: oprawki, złącza wrzeciona, bicie i wysięg) — styl jak figs-oprawki.tsx:
@@ -319,13 +320,14 @@ export function ViseIndicate() {
           <circle cx={xL - 14} cy={(y0 + y1) / 2} r={7} className="cutter" />
           <circle cx={xR + 14} cy={(y0 + y1) / 2} r={7} className="holder" />
           <line x1={xL + 30} y1={jaw + 12} x2={xR - 30} y2={jaw + 12} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={180} y={jaw + 28} anchor="middle" cls="t-sm t-acc">X</T>
+          <T x={180} y={jaw + 28} anchor="middle" cls="t-sm t-acc">ruch końcówki względem szczęki</T>
           <circle cx={xL + 30} cy={jaw + 4} r={4} className="p-con" fill="none" />
           <circle cx={xR - 30} cy={jaw + 4} r={4} className="p-con" fill="none" strokeDasharray="2 2" />
           <circle cx={180} cy={jaw + 4} r={4} className="p-con" fill="none" strokeDasharray="2 2" />
-          <T x={180} y={y0 - 8} anchor="middle" cls="t-sm t-b">+0,03</T>
-          <T x={xL + 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
-          <T x={xR - 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
+          <T x={180} y={y0 - 8} anchor="middle" cls="t-sm t-b">+0,03 mm</T>
+          <T x={xL + 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00 mm</T>
+          <T x={xR - 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00 mm</T>
+          <T x={180} y={y0 - 22} anchor="middle" cls="t-sm t-mut">przejazd 100 mm</T>
           <line x1={xL - 14} y1={(y0 + y1) / 2 + 9} x2={xL - 14} y2={y1 + 10} className="p-ext" /><Step x={xL - 14} y={y1 + 16} n={1} />
           <line x1={xR + 14} y1={(y0 + y1) / 2 + 9} x2={xR + 14} y2={y1 + 10} className="p-ext" /><Step x={xR + 14} y={y1 + 16} n={2} />
           <line x1={xL + 30} y1={jaw + 8} x2={xL + 60} y2={y1 - 36} className="p-ext" /><Step x={xL + 66} y={y1 - 40} n={3} />
@@ -338,54 +340,63 @@ export function ViseIndicate() {
   );
 }
 
-/* ================= bazowanie 3-2-1 (rzut z przodu i z góry) ================= */
-export function Locate321() {
-  const triUp = (x: number, y: number) => tri(x, y, "up");
-  const tri = (x: number, y: number, dir: "up" | "right") => {
-    const s = 8;
-    const pts: Pt[] = dir === "up" ? [[x, y], [x - s, y + s * 1.4], [x + s, y + s * 1.4]]
-      : [[x, y], [x - s * 1.4, y - s], [x - s * 1.4, y + s]];
-    return <path d={P(pts)} className="cutter" />;
-  };
-  const os = (c: Ctx, x: number, y: number, pion: string) => (
-    <g>
-      <line x1={x} y1={y} x2={x + 24} y2={y} className="p-dim" markerEnd={c.a("dim")} /><T x={x + 30} y={y + 4} cls="t-sm t-mono">X</T>
-      <line x1={x} y1={y} x2={x} y2={y - 24} className="p-dim" markerEnd={c.a("dim")} /><T x={x - 3} y={y - 29} cls="t-sm t-mono">{pion}</T>
-    </g>
-  );
+/* ================= miniatury kart działu (raport 08, decyzja 3A: osobne uproszczone miniatury bez numerów) ================= */
+const R4 = (x: number, y: number, w: number, h: number) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
+
+/** 08.01: kostka w imadle z góry — co ustala, co dociska */
+export function MiniUstalanie() {
   return (
-    <Fig id="tbz" title="Ustalanie 3-2-1: trzy grupy styków" h={236}
-      legend={[["acc", "docisk utrzymuje kontakt z oparciami"], "stock"]}
-      marksFrom={["A", "B", "C"]}
-      marks={[<><b>3 styki na spodzie.</b> Wyznaczają Z oraz obroty wokół X i Y.</>, <><b>2 styki z boku.</b> Wyznaczają Y i obrót wokół Z.</>, <><b>1 styk z czoła.</b> Wyznacza X.</>]}
-      caption={<>Klocek w widoku z przodu (XZ) i z góry (XY), linia przerywana to styk w głębi albo pod spodem. Układ punktów to model, proporcje poglądowe.</>}>
+    <Fig id="mu1" title="Ustalanie, mocowanie i podparcie" w={320} h={180}>
       {(c) => (
         <g>
-          <line x1={180} y1={8} x2={180} y2={228} className="p-cons" />
-          <T x={97} y={20} anchor="middle" cls="t-b">Z przodu</T>
-          <T x={277} y={20} anchor="middle" cls="t-b">Z góry</T>
-          {/* z przodu: podpory A, w głębi trzecia */}
-          <path d={P([[34, 80], [160, 80], [160, 140], [34, 140]])} fill={c.hatch} className="p-con" />
-          {tri(52, 140, "up")}{tri(142, 140, "up")}
-          <path d={P([[97, 140], [89, 151], [105, 151]])} className="cutter" strokeDasharray="2 2" />
-          {tri(34, 110, "right")}
-          <line x1={97} y1={46} x2={97} y2={76} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={178} y1={110} x2={164} y2={110} className="p-acc" markerEnd={c.a("acc")} />
-          <Step x={97} y={174} n="A" />
-          <line x1={52} y1={152} x2={90} y2={171} className="p-ext" /><line x1={142} y1={152} x2={104} y2={171} className="p-ext" /><line x1={97} y1={152} x2={97} y2={166} className="p-ext" />
-          <Step x={13} y={110} n="C" />
-          {os(c, 20, 220, "Z")}
-          {/* z góry: B z boku, C z czoła, A pod spodem */}
-          <path d={P([[214, 70], [340, 70], [340, 150], [214, 150]])} fill={c.hatch} className="p-con" />
-          {triUp(232, 150)}{triUp(322, 150)}
-          {tri(214, 110, "right")}
-          {[[232, 134], [322, 134], [277, 84]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5} className="p-con" fill="none" strokeDasharray="2 2" />)}
-          <line x1={277} y1={40} x2={277} y2={66} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={358} y1={110} x2={344} y2={110} className="p-acc" markerEnd={c.a("acc")} />
-          <Step x={277} y={180} n="B" />
-          <line x1={232} y1={162} x2={270} y2={178} className="p-ext" /><line x1={322} y1={162} x2={284} y2={178} className="p-ext" />
-          <Step x={194} y={110} n="C" />
-          {os(c, 200, 220, "Y")}
+          <path d={R4(50, 34, 220, 16)} className="p-fill-acc" /><path d={R4(50, 34, 220, 16)} className="p-acc" fill="none" />
+          <path d={R4(64, 50, 170, 80)} fill={c.hatch} className="p-con" />
+          <path d={R4(50, 130, 220, 16)} className="holder" />
+          <path d={R4(50, 64, 14, 52)} className="p-fill-acc" /><path d={R4(50, 64, 14, 52)} className="p-acc" fill="none" />
+          <line x1={150} y1={170} x2={150} y2={150} className="p-acc thick" markerEnd={c.a("acc")} />
+          <T x={160} y={26} anchor="middle" cls="t-sm t-acc">ustala: szczęka stała</T>
+          <T x={44} y={94} anchor="end" cls="t-sm t-acc">opór</T>
+          <T x={160} y={174} cls="t-sm">dociska: szczęka ruchoma</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.02: trzy grupy styków 3-2-1 */
+export function Mini321() {
+  const tri = (x: number, y: number) => P([[x, y], [x - 8, y + 12], [x + 8, y + 12]]);
+  const triR = (x: number, y: number) => P([[x, y], [x - 12, y - 8], [x - 12, y + 8]]);
+  return (
+    <Fig id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={R4(90, 40, 170, 100)} fill={c.hatch} className="p-con" />
+          {[[110, 128], [240, 128], [175, 56]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} className="p-acc" fill="none" strokeWidth={2} />)}
+          {[[120, 140], [230, 140]].map(([x, y], i) => <path key={i} d={tri(x, y)} className="p-fill-acc" />)}
+          <path d={triR(90, 90)} className="p-fill-acc" />
+          <T x={175} y={170} anchor="middle" cls="t-sm t-acc">3 na spodzie · 2 z boku · 1 z czoła</T>
+          <T x={175} y={28} anchor="middle" cls="t-sm">widok z góry</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.03: imadło — szczęka stała i podkładki */
+export function MiniImadlo() {
+  return (
+    <Fig id="mu3" title="Imadło maszynowe" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={R4(40, 146, 240, 18)} className="holder" />
+          <path d={R4(70, 52, 26, 94)} className="p-fill-acc" /><path d={R4(70, 52, 26, 94)} className="p-acc" fill="none" />
+          <path d={R4(224, 52, 26, 94)} className="holder" />
+          <path d={R4(104, 108, 16, 38)} className="p-fill-acc" /><path d={R4(200, 108, 16, 38)} className="p-fill-acc" />
+          <path d={R4(96, 62, 128, 46)} fill={c.hatch} className="p-con" />
+          <line x1={292} y1={86} x2={254} y2={86} className="p-acc thick" markerEnd={c.a("acc")} />
+          <T x={83} y={40} anchor="middle" cls="t-sm t-acc">szczęka stała</T>
+          <T x={160} y={176} anchor="middle" cls="t-sm t-acc">podkładki</T>
         </g>
       )}
     </Fig>
@@ -400,5 +411,14 @@ export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-uchwyt-obroty": () => <ChuckForce />,
   "tech-imadlo-budowa": () => <ViseParts />,
   "tech-imadlo-ustawienie": () => <ViseIndicate />,
-  "tech-bazowanie-321": () => <Locate321 />,
+  "tech-bazowanie-321": () => <Rzuty321 />,
+  "tech-bazowanie-zadzior": () => <Zadzior />,
+  "tech-zamocowania": () => <Zamocowania />,
+  "tech-kostka-przesuniecie": () => <KostkaPrzesuniecie />,
+  "tech-walek-opor": () => <WalekOpor />,
+  "tech-imadlo-przejazd": () => <PrzejazdImadlo />,
+  "tech-imadlo-przyleganie": () => <Przyleganie />,
+  "tech-mini-ustalanie": () => <MiniUstalanie />,
+  "tech-mini-321": () => <Mini321 />,
+  "tech-mini-imadlo": () => <MiniImadlo />,
 };

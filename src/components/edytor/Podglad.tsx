@@ -82,7 +82,7 @@ export default function Podglad() {
     <>
       {error && <div className="ed-preview-err" role="alert"><b>Treść ma błędy — podgląd pokazuje ostatnią poprawną wersję.</b><pre>{error}</pre></div>}
       {st ? ("haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} dane={daneHasel([st.haslo])} /></div></div>
-        : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { obszar: "tech", slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", lead: "", wejscia: [], icon: "frez", order: 999, big: false }} body={st.body} />
+        : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { obszar: "tech", slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", lead: "", wejscia: [], grupy: [], icon: "frez", order: 999, big: false }} body={st.body} />
         : <CardView g={st.g} article={st.article} />) : !error && <p className="text-muted">Wczytuję podgląd…</p>}
     </>
   );
