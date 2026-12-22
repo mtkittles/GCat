@@ -39,14 +39,15 @@ export function TorZewnetrzny() {
   let u = play ? (jednoraz ? Math.min(t - t0, suma) : (t - t0) % (suma + 0.8)) : suma, i = 0;
   while (i < ruchy.length - 1 && u > czasy[i]) { u -= czasy[i]; i++; }
   const m = ruchy[i], f = Math.min(1, u / czasy[i]), x = m.a[0] + (m.b[0] - m.a[0]) * f, z = m.a[1] + (m.b[1] - m.a[1]) * f;
-  const Z = (zz: number) => r1(334 + zz * 6), Y = (r: number) => r1(206 - r * 7.4), rE = 0.8, koniec = !play || (jednoraz && t - t0 >= suma);
+  const zoom = etap !== "1", r0 = zoom ? 13.5 : -1, kY = zoom ? 18.5 : 7.4;
+  const Z = (zz: number) => r1(334 + zz * 6), Y = (r: number) => r1(210 - (r - r0) * kY), rE = 0.8, koniec = !play || (jednoraz && t - t0 >= suma);
   const g42 = !!m.g42 && !(etap === "3" && i === 1 && f < 1);
   const dz = m.b[1] - m.a[1], dr = (m.b[0] - m.a[0]) / 2, ln = Math.hypot(dz, dr) || 1;
   const cz = z + (rE * dr) / ln, cr = x / 2 - (rE * dz) / ln;     // środek naroża po prawej stronie toru (G42)
   const czolo = etap === "1" && !koniec ? 1 : 0;
   const zmien = (v: string) => { setEtap(v); setOdp(null); setT0(t); };
   return (
-    <Fig id="tzt" code="G71 G70 G42" title="Tor noża zewnętrznego: planowanie, G71, najazd z G42, G70" h={226}
+    <Fig id="tzt" code="G71 G70 G42" title="Tor noża zewnętrznego: planowanie, G71, najazd z G42, G70" h={232}
       legend={[["cut", "posuw"], ["rap", "szybko"], ["con", "kontur N10–N20"], ["acc", "naroże rε 0,8"], "allow", "stock"]}
       caption={<>Punkt P noża, X w średnicy, połowa przekroju nad osią. Poziomy G71 poglądowe; skala osiowa i promieniowa różne.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
@@ -67,17 +68,20 @@ export function TorZewnetrzny() {
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(t); setOdp(null); } setPlay(v); }} /></div>
       </div>}>
       {(c) => <g ref={ref}>
-        <line x1={10} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />
-        <rect x={Z(-48)} y={Y(20)} width={Z(czolo) - Z(-48)} height={Y(0) - Y(20)} fill={c.hatch} className="p-con" />
+        <defs><clipPath id="tzt-okno"><rect x={0} y={14} width={360} height={204} /></clipPath></defs>
+        <g clipPath="url(#tzt-okno)">
+        {!zoom && <line x1={10} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />}
+        <rect x={Z(-48)} y={Y(20)} width={Z(czolo) - Z(-48)} height={Y(Math.max(r0, 0)) - Y(20)} fill={c.hatch} className="p-con" />
         {etap !== "1" && <path d={`M${Z(-48)} ${Y(20)}L${Z(0)} ${Y(20)}L${Z(0)} ${Y(17)}L${Z(-0.9)} ${Y(18.2)}L${Z(-23.1)} ${Y(18.2)}L${Z(-24.1)} ${Y(19.2)}L${Z(-48)} ${Y(19.2)}Z`} className="allow" />}
         <path d={KONTUR.map(([xx, zz], k) => `${k ? "L" : "M"}${Z(zz)} ${Y(xx / 2)}`).join("")} fill="none" className="p-con thick" />
         {ruchy.map((r, k) => <line key={k} x1={Z(r.a[1])} y1={Y(r.a[0] / 2)} x2={Z(r.b[1])} y2={Y(r.b[0] / 2)} className={`${r.typ === "cut" ? "p-cut" : "p-rap"}${k === i && play ? " thick" : ""}`} opacity={k <= i ? 1 : 0.35} />)}
-        {g42 && <circle cx={Z(cz)} cy={Y(cr)} r={rE * 7} className="p-acc" fill="none" />}
+        {g42 && <ellipse cx={Z(cz)} cy={Y(cr)} rx={r1(rE * 6)} ry={r1(rE * kY)} className="p-acc" fill="none" />}
         <path d={`M${Z(z)} ${Y(x / 2)}l4 -14h22v-6h-26z`} className="cutter" />
         <circle cx={Z(z)} cy={Y(x / 2)} r={2.4} className="pt-acc" />
-        <T x={Z(0) + 3} y={Y(0) + 13} cls="t-sm t-mono">Z0</T>
-        <T x={Z(-45)} y={Y(0) + 13} anchor="middle" cls="t-sm t-mono">Z−45</T>
-        <T x={14} y={Y(0) - 4} cls="t-sm t-dim">oś</T>
+        </g>
+        <T x={Z(0) + 3} y={226} cls="t-sm t-mono">Z0</T>
+        <T x={Z(-45)} y={226} anchor="middle" cls="t-sm t-mono">Z−45</T>
+        <T x={14} y={zoom ? 208 : Y(0) - 4} cls="t-sm t-dim">{zoom ? "powiększenie: R 13,5–22, oś niżej" : "oś"}</T>
       </g>}
     </Fig>
   );
