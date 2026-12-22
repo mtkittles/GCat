@@ -121,7 +121,7 @@ Mitsubishi Materials podaje, że trzonek stalowy jest skłonny do drgań powyże
 
 <Diagram id="tech-tuleja-otwor" />
 
-Wiertło ⌀20 o kącie 140° kończy pełną średnicę na Z−31,36, za dnem toczenia Z−30. Przy 118° pełna średnica kończy się na Z−28,99. Wtedy na Z−30 otwór ma tylko ⌀16,64, a miejscowe ap pierwszego przejścia rośnie do 3,18 mm. Kąt i rzeczywistą długość wierzchołka bierze się z katalogu wiertła. Zmiana głębokości wymaga sprawdzenia dopuszczalnego dna na rysunku.
+Wiertło ⌀20 o kącie 140° kończy pełną średnicę na Z−31,36, za dnem toczenia Z−30. Przy 118° pełna średnica kończy się na Z−28,99. Wtedy na Z−30 otwór ma tylko ⌀16,64, a miejscowe \[\[ap|ap]] pierwszego przejścia rośnie do 3,18 mm. Kąt i rzeczywistą długość wierzchołka bierze się z katalogu wiertła. Zmiana głębokości wymaga sprawdzenia dopuszczalnego dna na rysunku.
 
 **Średnica i wysięg.** Zasada Sandvik Coromant: możliwie krótki wysięg i możliwie duża średnica narzędzia. Mitsubishi Materials dodaje, że trzonek zbyt bliski średnicy otworu utrudnia odprowadzanie wióra. Warunek wysięgu sprawdza się po przekroju:
 
@@ -154,7 +154,7 @@ Umowna granica 4 × D to 64 mm. Przy Z−30 i L = 35 mm między czołem tulei a 
 
 <Wzor f="n = \min\left(2500;\ \frac{1000 \cdot 180}{\pi \cdot 23}\right) = 2491,12\ \text{obr/min} \\ v_f = 0,15 \cdot 2491,12 = 373,67\ \text{mm/min}" legend="n — obroty [obr/min]; v_f — posuw minutowy [mm/min]" caption="Obroty na ⌀23 z limitem G50; Posuw minutowy" kind="obliczenie" />
 
-Limit G50 S2500 zaczyna działać poniżej ⌀22,92, więc obejmuje końcówkę odsunięcia do X22. Wiertło przy 1200 obr/min ma na obwodzie około 75,4 m/min. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [kalkulator](/kalkulator).
+Kolumna \[\[posuw minutowy|vf]] to iloczyn posuwu na obrót i obrotów. Limit G50 S2500 zaczyna działać poniżej ⌀22,92, więc obejmuje końcówkę odsunięcia do X22. Wiertło przy 1200 obr/min ma na obwodzie około 75,4 m/min. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
@@ -162,7 +162,7 @@ Limit G50 S2500 zaczyna działać poniżej ⌀22,92, więc obejmuje końcówkę 
 * **Kąt przystawienia poniżej 75°:** rośnie składowa promieniowa i trzonek się ugina.
 * **Wiór zostaje w otworze:** owija się wokół trzonka i rysuje powierzchnię. Pomaga chłodziwo przez trzonek i geometria łamiąca wiór.
 * **Wycofanie bez odsunięcia od ścianki:** nóż wraca w Z po gotowej powierzchni i może ją zarysować. Przed powrotem przesuwa się o 0,5 mm w kierunku osi, a dopiero potem wraca do Z2. Na Z−30 ten ruch może obrabiać dno stopnia, więc nie jest automatycznie ruchem w powietrzu.
-* **Naddatek na gotowo mniejszy niż promień naroża:** ap 0,20 mm przy rε 0,4 mm. Dobór uzasadnia geometria łamacza i zakres posuwów z katalogu.
+* **Naddatek na gotowo mniejszy niż promień naroża:** ap 0,20 mm przy \[\[promień naroża płytki|rε]] 0,4 mm. Dobór uzasadnia geometria łamacza i zakres posuwów z katalogu.
 * **Fazy i dno bez korekcji:** G40 przy prostym walcu nie rozwiązuje geometrii naroża na dnie. Promień przy dnie podaje rysunek (lekcja T4.1).
 
 ## W G-kodzie \{#w-g-kodzie}

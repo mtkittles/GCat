@@ -125,7 +125,7 @@ Płytka negatywowa ma nominalny kąt przyłożenia 0°, więc przyłożenie daje
 * **Płytka negatywowa i pozytywowa:** negatywowa ma nominalny kąt przyłożenia 0°. Sandvik Coromant podaje ją jako pierwszy wybór do toczenia zewnętrznego i ciężkich warunków. Pozytywowa ma kąt przyłożenia większy od zera, np. 7°, i mniejsze siły skrawania.
 * **Płytka wiper:** naroże o specjalnym kształcie. Przy tym samym posuwie daje gładszą powierzchnię, a przy tej samej chropowatości pozwala zwiększyć posuw.
 
-Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia/plytki-iso/oznaczenie-plytek-tokarskich), oprawek [Oznaczenie oprawek ISO 5608](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608), a kąty ostrza [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
+Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia/plytki-iso/oznaczenie-plytek-tokarskich). Oprawki opisuje [Oznaczenie oprawek ISO 5608](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608), a kąty ostrza [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
 
 ## Dobór \{#dobór}
 
@@ -135,7 +135,7 @@ Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia
 
 **Promień naroża.** Duży \[\[promień naroża płytki|promień naroża]] wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
 
-**Promień naroża a powierzchnia.** Teoretyczna wysokość śladów posuwu rośnie z kwadratem posuwu i maleje z promieniem naroża. Wzór dotyczy zwykłego łuku naroża, nie płytki wiper. Nie jest to zmierzone Ra: drgania, zużycie ostrza i narost zmieniają wynik. Więcej: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
+**Promień naroża a powierzchnia.** Teoretyczna wysokość śladów posuwu rośnie z kwadratem posuwu i maleje z promieniem naroża. Wzór dotyczy zwykłego łuku naroża, nie płytki wiper. Nie jest to zmierzone \[\[Rz|Ra]]: drgania, zużycie ostrza i narost zmieniają wynik. Więcej: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
 
 ## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
@@ -212,13 +212,13 @@ Tor noża można przejść etapami. Po planowaniu grafika pyta, gdzie stoi wierz
 ### Przebieg programu \{#przebieg-programu}
 
 1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję i cykle, włącza posuw na obrót.
-2. `T0101` wybiera nóż z korektorem 01. `G50 S3000` ogranicza obroty, `G96 S200 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
+2. `T0101` wybiera nóż z korektorem 01. `G50 S3000` ogranicza obroty, a `G96 S200 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
 3. `G00 X44. Z0.` i `G01 X-1.6 F0.15` planują czoło. X−1,6 to 0,8 mm za osią, czyli o promień naroża. Czy nóż może przejechać za oś, zależy od narzędzia.
-4. `G71 U2. R0.5` ustawia głębokość 2 mm na stronę i wycofanie 0,5 mm. `G71 P10 Q20 U0.4 W0.1 F0.25` toczy zgrubnie z posuwem 0,25 mm/obr. Zostawia 0,20 mm na stronę i 0,1 mm w Z.
+4. `G71 U2. R0.5` ustawia głębokość 2 mm na stronę i wycofanie 0,5 mm. Blok `G71 P10 Q20 U0.4 W0.1 F0.25` toczy zgrubnie z posuwem 0,25 mm/obr. Zostawia 0,20 mm na stronę i 0,1 mm w Z.
 5. `N10 G00 X30.` i `G01 X36. Z-1. F0.15` to faza na ⌀36. Start X30 Z2 leży na jej przedłużeniu, a na materiale faza ma 1 mm promieniowo i 1 mm osiowo, czyli 45°.
 6. `Z-23.` toczy ⌀36 pod gwint, `X38. Z-24.` fazę 1 × 45° na stopniu, `Z-45.` korpus ⌀38, `N20 X42.` kończy kontur.
-7. `G00 X50. Z5.` odjeżdża w wolną przestrzeń. `G42 G00 X42. Z2.` włącza korekcję ruchem o długości większej niż dwa promienie naroża.
-8. `G70 P10 Q20` wykańcza kontur posuwem 0,15 mm/obr z bloków konturu. `G40 G00 X100. Z100.` wyłącza korekcję przy odjeździe, `M09` wyłącza chłodziwo.
+7. `G00 X50. Z5.` odjeżdża w wolną przestrzeń. Potem `G42 G00 X42. Z2.` włącza korekcję ruchem o długości większej niż dwa promienie naroża.
+8. `G70 P10 Q20` wykańcza kontur posuwem 0,15 mm/obr z bloków konturu. Blok `G40 G00 X100. Z100.` wyłącza korekcję przy odjeździe, `M09` wyłącza chłodziwo.
 
 Przed próbą na maszynie sprawdź pozycję początkową, szczęki uchwytu, wysięg 60 mm, przejazd do Z−45 i wycofanie. Odległość od Z−45 do szczęk nie potwierdza prześwitu oprawki. Symulator pokazuje tor z korekcją według kierunku ostrza 3; obliczeń korekcji konkretnego sterowania nie zastępuje.
 
