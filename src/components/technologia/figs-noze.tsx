@@ -136,7 +136,7 @@ export function PartingTool() {
           <path d={P([[20, yt], [170, yt], [170, yb], [gx + w, yb], [gx + w, ytip], [gx, ytip], [gx, yb], [20, yb]])} fill={c.hatch} className="p-con" />
           <line x1={10} y1={ax} x2={180} y2={ax} className="axis-c" />
           <rect x={gx - 4} y={ax - 12} width={w + 8} height={24} className="p-cons" fill="none" />
-          <T x={gx + w + 8} y={ax - 14} cls="t-sm t-mut">obszar redukcji posuwu</T>
+          <T x={gx + w + 8} y={ax - 14} cls="t-sm t-mut">obszar redukcji</T>
           <path d={P([[gx, ytip], [gx + w, ytip], [gx + w, ytip + 14], [gx + w - 2, ytip + 16], [gx + 2, ytip + 16], [gx, ytip + 14]])} className="cutter" />
           <line x1={gx} y1={ytip} x2={gx + w} y2={ytip} className="p-acc thick" />
           <rect x={gx + 2} y={ytip + 16} width={w - 4} height={196 - ytip - 16} className="holder" />

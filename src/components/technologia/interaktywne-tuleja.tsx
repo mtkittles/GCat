@@ -174,9 +174,9 @@ export function PrzecinanieTulei() {
   const u = play ? Math.min(t - t0, suma) : suma;
   const X = u < 0.4 ? 44 : u < 0.4 + d1 ? 44 - (40 * (u - 0.4)) / d1 : u < 0.4 + d1 + d2 ? 4 - (3 * (u - 0.4 - d1)) / d2 : 1;
   const st = przecinanie(Math.max(X, 1)), konc = czasOdcinka(4, 1, 0.025, 2500);
-  const Z = (z: number) => r1(318 + z * 6.4), Y = (r: number) => r1(118 - r * 4.6), zL = -43, zR = -40;
+  const Z = (z: number) => r1(30 + (z + 52) * 11.4), Y = (r: number) => r1(196 - r * 8.2), zL = -43, zR = -40, rc = Math.max(X / 2, 0.5);
   return (
-    <Fig id="tpt" code="G01 G96" title="Przecinanie tulei: posuw przy osi i punkt odniesienia płytki" h={232}
+    <Fig id="tpt" code="G01 G96" title="Przecinanie tulei: posuw przy osi i punkt odniesienia płytki" h={222}
       legend={[["cut", "posuw 0,100"], ["acc", "posuw 0,025"], ["cons", "gotowe czoło Z−40"], "stock"]}
       caption={<>Płytka neutralna 3 mm, przekrój przez oś, skala osiowa i promieniowa różne. Ruch kończy się przy X1: jeśli część nadal jest połączona z prętem, zostaje rdzeń ⌀1 mm. Symulacja toru nie przewiduje chwili zerwania rdzenia.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
@@ -192,19 +192,21 @@ export function PrzecinanieTulei() {
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /></div>
       </div>}>
       {(c) => <g ref={ref}>
-        <path d={`M${Z(-50)} ${Y(20)}L${Z(-43)} ${Y(20)}L${Z(-43)} ${Y(X / 2 > 0.5 ? X / 2 : 0.5)}L${Z(-40)} ${Y(X / 2 > 0.5 ? X / 2 : 0.5)}L${Z(-40)} ${Y(19)}L${Z(-24)} ${Y(19)}L${Z(-24)} ${Y(0)}L${Z(-50)} ${Y(0)}Z`} fill={c.hatch} className="p-con" />
-        <path d={`M${Z(-40)} ${Y(19)}L${Z(-24)} ${Y(19)}L${Z(-24)} ${Y(10)}L${Z(-35)} ${Y(0)}L${Z(-40)} ${Y(0)}Z`} fill={c.hatch} className="p-con" />
+        <path d={`M${Z(-52)} ${Y(20)}L${Z(-45)} ${Y(20)}L${Z(-45)} ${Y(19)}L${Z(-43)} ${Y(19)}L${Z(-43)} ${Y(0)}L${Z(-52)} ${Y(0)}Z`} fill={c.hatch} className="p-con" />
+        <rect x={Z(-43)} y={Y(Math.min(rc, 19))} width={Z(-40) - Z(-43)} height={r1(Y(0) - Y(Math.min(rc, 19)))} fill={c.hatch} className="p-con" />
+        <path d={`M${Z(-40)} ${Y(19)}L${Z(-26)} ${Y(19)}L${Z(-26)} ${Y(13)}L${Z(-30)} ${Y(13)}L${Z(-30)} ${Y(10)}L${Z(-31.36)} ${Y(10)}L${Z(-35)} ${Y(0)}L${Z(-40)} ${Y(0)}Z`} fill={c.hatch} className="p-con" />
         <rect x={Z(-45)} y={Y(2)} width={Z(-38) - Z(-45)} height={Y(0) - Y(2)} className="p-cons" fill="none" strokeDasharray="3 3" />
-        <T x={Z(-38) + 4} y={Y(2) + 2} cls="t-sm">obszar redukcji</T>
+        <T x={Z(-38) + 4} y={Y(2) - 2} cls="t-sm">obszar redukcji</T>
         <line x1={20} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />
-        <line x1={Z(-40)} x2={Z(-40)} y1={Y(24)} y2={Y(-1)} className="p-cons" strokeDasharray="5 3" />
-        <rect x={Z(zL)} y={Y(X / 2)} width={Z(zR) - Z(zL)} height={r1(Y(X / 2 + 22) - Y(X / 2))} className="cutter" transform={`translate(0 ${r1(Y(X / 2 + 22) - Y(X / 2))})`} />
-        <line x1={Z(zL)} x2={Z(zR)} y1={Y(X / 2)} y2={Y(X / 2)} className={X > 4 ? "p-cut thick" : "p-acc thick"} />
-        <circle cx={Z(nar === "lewe" ? zL : zR)} cy={Y(X / 2)} r={3} className="pt-acc" />
-        <T x={Z(nar === "lewe" ? zL : zR)} y={Y(X / 2) - 6} anchor="middle" cls="t-sm t-b">P</T>
-        <T x={Z(-40)} y={226} anchor="middle" cls="t-sm t-mono">Z−40</T>
-        <T x={Z(-43) - 4} y={226} anchor="end" cls="t-sm t-mono">Z−43</T>
-        <T x={Z(-20)} y={Y(19) - 6} anchor="middle" cls="t-sm">tuleja</T>
+        <line x1={Z(-40)} x2={Z(-40)} y1={Y(23.5)} y2={Y(-1)} className="p-cons" strokeDasharray="5 3" />
+        <rect x={Z(zL)} y={Y(Math.min(rc + 22, 23.5))} width={Z(zR) - Z(zL)} height={Math.max(0, r1(Y(rc) - Y(Math.min(rc + 22, 23.5))))} className="cutter" />
+        <line x1={Z(zL)} x2={Z(zR)} y1={Y(rc)} y2={Y(rc)} className={X > 4 ? "p-cut thick" : "p-acc thick"} />
+        <circle cx={Z(nar === "lewe" ? zL : zR)} cy={Y(rc)} r={3} className="pt-acc" />
+        <T x={Z(nar === "lewe" ? zL : zR) + (nar === "lewe" ? -6 : 6)} y={Y(rc) - 6} anchor={nar === "lewe" ? "end" : "start"} cls="t-sm t-b">P</T>
+        <T x={Z(-40)} y={214} anchor="middle" cls="t-sm t-mono">Z−40</T>
+        <T x={Z(-43) - 4} y={214} anchor="end" cls="t-sm t-mono">Z−43</T>
+        <T x={Z(-33)} y={Y(19) - 6} anchor="middle" cls="t-sm">tuleja</T>
+        <T x={Z(-48.5)} y={Y(20) - 6} anchor="middle" cls="t-sm">pręt</T>
       </g>}
     </Fig>
   );
@@ -212,23 +214,24 @@ export function PrzecinanieTulei() {
 
 /* ================= 04.17/04.18: rowek wybiegowy za gwintem ================= */
 export function RowekWybiegowy() {
-  const Z = (z: number) => r1(330 + z * 12.5), Y = (r: number) => r1(208 - (r - 14) * 32);
-  const prof: [number, number][] = [[2, 18], [-20, 18], [-20, 16.5], [-23, 16.5], [-23, 18], [-24, 19], [-27, 19], [-27, 14], [2, 14]];
+  const Z = (z: number) => r1(322 + z * 9.6), Y = (r: number) => r1(196 - (r - 14) * 30);
+  const prof: [number, number][] = [[2, 18], [-20, 18], [-20, 16.5], [-23, 16.5], [-23, 18], [-24, 19], [-30, 19], [-30, 14], [2, 14]];
   return (
-    <Fig id="trw2" code="rowek" title="Rowek wybiegowy: koniec gwintu, wybieg i dno rowka" h={220}
+    <Fig id="trw2" code="rowek" title="Rowek wybiegowy: koniec gwintu, wybieg i dno rowka" h={222}
       legend={[["acc", "dno gwintu ⌀34,12"], ["cut", "przejście G32 i G76 do Z−21,5"], "stock", "dim"]}
       caption={<>Przekrój nad osią, skala promieniowa powiększona. Przecinak 3 mm zagłębia się raz z lewym narożem na Z−23; szerszy rowek wymaga kilku zagłębień albo cyklu G75 (lekcja T6.1).</>}>
       {(c) => <g>
         <path d={prof.map(([z, r], k) => `${k ? "L" : "M"}${Z(z)} ${Y(r)}`).join("") + "Z"} fill={c.hatch} className="p-con" />
         <line x1={Z(2)} x2={Z(-20)} y1={Y(17.06)} y2={Y(17.06)} className="p-acc" strokeDasharray="4 3" />
         <line x1={Z(4.5)} x2={Z(-21.5)} y1={Y(17.06) - 6} y2={Y(17.06) - 6} className="p-cut" markerEnd={c.a("cut")} />
-        <Dim c={c} x1={Z(-20)} y1={Y(19) - 30} x2={Z(-21.5)} y2={Y(19) - 30} label="1,5" lside={-1} />
-        <Dim c={c} x1={Z(-21.5)} y1={Y(19) - 30} x2={Z(-23)} y2={Y(19) - 30} label="1,5" lside={-1} />
-        <line x1={Z(-21.5)} x2={Z(-21.5)} y1={Y(19) - 34} y2={Y(16.5)} className="p-ext" />
+        <Dim c={c} x1={Z(-23)} y1={Y(19) - 26} x2={Z(-20)} y2={Y(19) - 26} label="3" lside={-1} />
+        <line x1={Z(-21.5)} x2={Z(-21.5)} y1={Y(19) - 16} y2={Y(16.5)} className="p-ext" strokeDasharray="2 2" />
+        <T x={Z(-21.5) + 30} y={Y(19) - 46} cls="t-sm">koniec przejść Z−21,5</T>
+        <line x1={Z(-21.5) + 28} y1={Y(19) - 50} x2={Z(-21.5) + 2} y2={Y(19) - 18} className="p-ext" />
         <T x={Z(-21.5)} y={Y(16.5) + 16} anchor="middle" cls="t-sm">⌀33</T>
         <T x={Z(-8)} y={Y(18) - 8} anchor="middle" cls="t-sm">M36 × 1,5 do Z−20</T>
-        <T x={Z(-25.5)} y={Y(19) - 8} anchor="middle" cls="t-sm">⌀38</T>
-        {[[0, "Z0"], [-20, "−20"], [-23, "−23"]].map(([z, s]) => <T key={s} x={Z(Number(z))} y={214} anchor="middle" cls="t-sm t-mono">{s}</T>)}
+        <T x={Z(-27)} y={Y(19) - 8} anchor="middle" cls="t-sm">⌀38</T>
+        {[[0, "Z0"], [-20, "−20"], [-23, "−23"]].map(([z, s]) => <T key={s} x={Z(Number(z))} y={216} anchor="middle" cls="t-sm t-mono">{s}</T>)}
       </g>}
     </Fig>
   );
