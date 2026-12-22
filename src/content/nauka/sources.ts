@@ -638,6 +638,19 @@ export const sources: Record<string, Source> = {
     url: "https://www.themachinist.in/products/4952/bmt-tool-disc-holders", accessed: "12/2026",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): oprawka BMT przylega do czoła tarczy, cztery śruby i cztery wpusty ustalające.",
   },
+  // ── Technologia: mocowanie narzędzia (raport 01–09, E4c1) ──
+  "bigdaishowa-big-plus": {
+    id: "bigdaishowa-big-plus", short: "BIG DAISHOWA — BIG-PLUS Dual Contact", author: "BIG DAISHOWA",
+    title: "BIG-PLUS Dual Contact Spindle System (katalog producenta)",
+    url: "https://catalog.bigdaishowa.com/view/987237610/", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): wrzeciono i oprawka wykonane tak, że szczelina między czołem wrzeciona a kołnierzem zamyka się razem ze stykiem stożka; oprawki standardowe pracują we wrzecionach BIG-PLUS i odwrotnie, ale bez jednoczesnego styku; standardowa oprawka 7:24 podparta na średnicy linii pomiarowej stożka.",
+  },
+  "doitpoms-ugiecie": {
+    id: "doitpoms-ugiecie", short: "DoITPoMS — ugięcie belki wspornikowej", author: "University of Cambridge, DoITPoMS",
+    title: "Beam deflection during cantilever bending",
+    url: "https://www.doitpoms.ac.uk/tlplib/thermal-expansion/derivation1.php", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): y = F·x²(3L − x)/(6EI), na końcu δ = F·L³/(3EI) dla belki utwierdzonej z siłą na końcu.",
+  },
   "travers-imadlo": {
     id: "travers-imadlo", short: "Travers — ustawienie imadła", author: "Travers Tool",
     title: "How to tram a vise on your milling machine (poradnik dystrybutora)",

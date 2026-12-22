@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 499 |
+| Źródła w rejestrze | 501 |
 
 ## Drzewko
 
@@ -493,10 +493,10 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Ustalanie i mocowanie przedmiotu według zasady 3-2-1](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 1084 | 3 | 0 | 1 | 10 | średni | szkic |
 | [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 942 | 4 | 0 | 1 | 10 | podstawy | szkic |
 | [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 930 | 4 | 0 | 0 | 13 | średni | szkic |
-| [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 464 | 1 | 0 | 0 | 7 | średni | szkic |
+| [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 685 | 2 | 0 | 0 | 8 | średni | szkic |
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 545 | 1 | 0 | 0 | 8 | średni | szkic |
 | [Mocowanie noża tokarskiego i wytaczaka](https://gcat.pl/technologia/mocowanie/mocowanie-noza-i-wytaczaka) | 804 | 3 | 0 | 0 | 9 | podstawy | szkic |
-| [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 472 | 1 | 0 | 1 | 9 | średni | szkic |
+| [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 629 | 3 | 0 | 0 | 10 | średni | szkic |
 
 **Materiały**
 
