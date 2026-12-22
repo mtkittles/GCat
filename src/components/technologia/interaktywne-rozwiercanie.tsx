@@ -92,7 +92,7 @@ export function PrzejscieRozwiercania() {
         <path d={P([[cxW - wl, Y(zW + L118 - 0.3)], [cxW, Y(zW - 0.3) + 6], [cxW + wl, Y(zW + L118 - 0.3)]], false)} className="p-ext" fill="none" strokeDasharray="3 3" />
         <line x1={cxW - wl - 6} x2={cxW + wl + 44} y1={Y(zW + L140)} y2={Y(zW + L140)} className="p-cons" />
         <T x={cxW + wl + 6} y={Y(zW + L140) + 13} cls="t-sm">pełna Ø: Z{pl(zW + L140)}</T>
-        <T x={cxW - wl - 6} y={Y(zW) + 4} anchor="end" cls="t-sm t-mono">Z−23</T>
+        <T x={cxW} y={Y(zW) + 14} anchor="middle" cls="t-sm t-mono">Z−23</T>
         <Step x={cxW - wl - 12} y={18} n={1} />
         {/* rozwiertak, nakrój 45° */}
         <path d={P([[cxR - wl - 1, 4], [cxR - wl - 1, Y(zR) - 9], [cxR - wl + 8, Y(zR)], [cxR + wl - 8, Y(zR)], [cxR + wl + 1, Y(zR) - 9], [cxR + wl + 1, 4]])} className="cutter" />
@@ -203,7 +203,7 @@ export function PomiarH7() {
 export function EtapyG76() {
   const [kier, setKier] = useState("od"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
   const etapy = etapyG76(20, 2, -25, 0.2, true), dl = [0.9, 2.6, 0.9, 0.9, 1.2, 0.9], suma = dl.reduce((s, x) => s + x, 0);
-  let u = play ? (t - t0) % (suma + 1) : suma, i = 0;
+  let u = play ? (t - t0) % (suma + 1) : dl[0] + dl[1] + dl[2] + dl[3], i = 0;
   while (i < etapy.length - 1 && u > dl[i]) { u -= dl[i]; i++; }
   const e = etapy[i], f = Math.min(1, u / dl[i]), sgn = kier === "od" ? -1 : 1, K = 70;
   const qx = (e.x0 + (e.x1 - e.x0) * f) * sgn * K, z = e.z0 + (e.z1 - e.z0) * f, Y = (zz: number) => r1(22 + (22 - zz) * 4.1);
