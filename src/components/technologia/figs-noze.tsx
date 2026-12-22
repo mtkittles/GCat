@@ -65,13 +65,13 @@ export function ExternalTool() {
           <path d={arc(tx, ty, 34, -krp, 0)} className="p-acc" />
           <T x={tx + 38} y={ty - 4} cls="t-sm t-acc t-b">κr′ 5°</T>
           {/* przekrój gniazda: oprawka, podkładka (4), płytka (2) */}
-          <g transform="translate(18 150)">
+          <g transform="translate(12 126)">
             <rect x={0} y={0} width={84} height={58} className="panel-bg" />
             <rect x={8} y={40} width={68} height={12} className="holder" />
             <rect x={16} y={31} width={52} height={9} fill={c.hatch} className="p-cons" />
             <rect x={16} y={21} width={52} height={10} className="cutter" />
             <T x={42} y={14} anchor="middle" cls="t-sm">gniazdo</T>
-            <line x1={72} y1={36} x2={90} y2={44} className="p-ext" /><Step x={96} y={48} n={4} />
+            <line x1={72} y1={36} x2={92} y2={36} className="p-ext" /><Step x={100} y={36} n={4} />
           </g>
         </g>
       )}

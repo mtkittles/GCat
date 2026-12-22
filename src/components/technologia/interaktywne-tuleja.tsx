@@ -87,7 +87,7 @@ export function TorZewnetrzny() {
 export function PrzekrojOtworu() {
   const [kat, setKat] = useState("140"), [pr, setPr] = useState("0"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
   const w = wiertlo(20, Number(kat), -35), p = PRZEJSCIA[Number(pr)], tab = tabelaWytaczania()[Number(pr)], dPrev = pr === "0" ? 20 : PRZEJSCIA[Number(pr) - 1].x;
-  const Z = (zz: number) => r1(318 + zz * 6.6), Y = (r: number) => r1(122 - r * 5.6);
+  const Z = (zz: number) => r1(304 + zz * 6.6), Y = (r: number) => r1(122 - r * 5.6);
   const etapy = [{ z0: 4, z1: 2, x0: p.x, x1: p.x, d: 0.4 }, { z0: 2, z1: -30, x0: p.x, x1: p.x, d: 2.6 }, { z0: -30, z1: -30, x0: p.x, x1: p.xo, d: 0.8 }], suma = etapy.reduce((a, e) => a + e.d, 0);
   let u = play ? Math.min(t - t0, suma) : suma, i = 0;
   while (i < etapy.length - 1 && u > etapy[i].d) { u -= etapy[i].d; i++; }
@@ -125,13 +125,13 @@ export function PrzekrojOtworu() {
         <rect x={Z(-30)} y={Y(p.x / 2)} width={Math.max(0, Z(Math.min(z, 0)) - Z(-30))} height={r1(Y(dPrev / 2) - Y(p.x / 2))} className="allow" />
         <line x1={10} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />
         <rect x={Z(z) + 4} y={Y(os + 8)} width={Z(5) - Z(z) - 4} height={r1(Y(os - 8) - Y(os + 8))} className="holder" />
-        <rect x={Z(5)} y={Y(os + 14)} width={30} height={r1(Y(os - 14) - Y(os + 14))} className="holder" />
+        <rect x={Z(5)} y={Y(os + 14)} width={22} height={r1(Y(os - 14) - Y(os + 14))} className="holder" />
         <path d={`M${Z(z)} ${Y(x / 2)}l12 0l0 ${r1(5.6 * 3.2)}l-10 2z`} className="cutter" />
         <circle cx={Z(z)} cy={Y(x / 2)} r={2.4} className="pt-acc" />
         <line x1={Z(z) + 30} x2={Z(z) + 30} y1={Y(os - 8)} y2={Y(-dPrev / 2)} className="p-arc thick" />
         <T x={Z(z) + 34} y={r1((Y(os - 8) + Y(-dPrev / 2)) / 2) + 4} cls="t-sm">{pl(ps.przeciwna, 1)}</T>
         {[[0, "Z0"], [-30, "Z−30"], [-35, "Z−35"]].map(([zz, s]) => <T key={s} x={Z(Number(zz))} y={244} anchor="middle" cls="t-sm t-mono">{s}</T>)}
-        <T x={Z(5) + 15} y={Y(os + 14) - 4} anchor="middle" cls="t-sm">tuleja</T>
+        <T x={Z(5) + 11} y={Y(os + 14) - 4} anchor="middle" cls="t-sm">tuleja</T>
       </g>}
     </Fig>
   );
@@ -139,12 +139,12 @@ export function PrzekrojOtworu() {
 
 /* ================= wspólny detal: tuleja z pręta ⌀40 ================= */
 export function RysunekTulei() {
-  const Z = (zz: number) => r1(300 + zz * 6.2), Y = (r: number) => r1(128 - r * 5.2), stz = 10 / Math.tan((70 * Math.PI) / 180);
+  const Z = (zz: number) => r1(300 + zz * 6.2), Y = (r: number) => r1(122 - r * 5), stz = 10 / Math.tan((70 * Math.PI) / 180);
   const zew: [number, number][] = [[0, 17], [-1, 18], [-20, 18], [-20, 16.5], [-23, 16.5], [-23, 18], [-24, 19], [-40, 19]];
   const wew: [number, number][] = [[0, 13], [-30, 13], [-30, 10], [-35 + stz, 10], [-35, 0]];
   const pol = (sg: 1 | -1) => [...zew, [-40, 0] as [number, number], ...[...wew].reverse()].map(([zz, r], k) => `${k ? "L" : "M"}${Z(zz)} ${Y(sg * r)}`).join("") + "Z";
   return (
-    <Fig id="ttu" code="tuleja" title="Wspólny przykład: tuleja z pręta ⌀40" h={250}
+    <Fig id="ttu" code="tuleja" title="Wspólny przykład: tuleja z pręta ⌀40" h={258}
       legend={["stock", "dim"]}
       caption={<>Przekrój osiowy. Gwint M36 × 1,5 od Z0 do Z−20, rowek wybiegowy 3 mm, otwór ⌀20 wiercony do Z−35 (140°) i wytaczany na ⌀26 do Z−30, przecięcie na długości 40 mm.</>}>
       {(c) => <g>
@@ -157,7 +157,7 @@ export function RysunekTulei() {
         <T x={Z(-31)} y={Y(10) + 14} anchor="middle" cls="t-sm">⌀20</T>
         <T x={Z(-21.5)} y={Y(16.5) + 14} anchor="middle" cls="t-sm">rowek</T>
         <T x={Z(0) + 4} y={Y(17) - 6} cls="t-sm">1 × 45°</T>
-        {[[0, "Z0"], [-20, "−20"], [-30, "−30"], [-40, "−40"]].map(([zz, s]) => <g key={s}><line x1={Z(Number(zz))} x2={Z(Number(zz))} y1={Y(-19) + 4} y2={Y(-19) + 18} className="p-ext" /><T x={Z(Number(zz))} y={Y(-19) + 30} anchor="middle" cls="t-sm t-mono">{s}</T></g>)}
+        {[[0, "Z0"], [-20, "−20"], [-30, "−30"], [-40, "−40"]].map(([zz, s]) => <g key={s}><line x1={Z(Number(zz))} x2={Z(Number(zz))} y1={Y(-19) + 4} y2={Y(-19) + 14} className="p-ext" /><T x={Z(Number(zz))} y={Y(-19) + 26} anchor="middle" cls="t-sm t-mono">{s}</T></g>)}
       </g>}
     </Fig>
   );
