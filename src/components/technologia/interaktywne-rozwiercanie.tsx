@@ -36,7 +36,7 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
           <div className="ws-row rz-pole"><label htmlFor={`${id}d`}>Zmierzona średnica przed obróbką [mm]</label>
             <input id={`${id}d`} inputMode="decimal" value={dTxt} onChange={(ev) => setDTxt(ev.target.value)} aria-invalid={!dOk} aria-describedby={`${id}dp`} />
             <span id={`${id}dp`} className="rz-pomoc">{dOk ? "Od 9,6 do 9,99 mm." : "Wpisz liczbę od 9,6 do 9,99 mm; rachunek używa 9,8."}</span></div>
-          <Suwak id={`${id}e`} sym="e" min={0} max={0.15} step={0.01} v={eR} set={setER} txt={`przesunięcie osi ${pl(eR)} mm`} />
+          <Suwak id={`${id}e`} sym="e" min={0} max={0.15} step={0.01} v={eR} set={setER} txt={`${pl(eR)} mm`} />
         </> : <Przyciski label="Oś otworu wstępnego" radio v={eW} set={setEW} items={[["0", "Oś zgodna"], ["0.15", "Przesunięta o 0,15"], ["0.25", "Przesunięta o 0,25"]]} />}
         <dl className="mht-dl" aria-live="polite">
           <div><dt>a (na Ø)</dt><dd>{pl(a, 3)} mm</dd></div>
@@ -65,9 +65,9 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
         {e > 0 && <><line x1={cx + ex} x2={cx + ex} y1={cy - 16} y2={cy + 16} className="p-cons" /><Dim c={c} x1={cx} y1={cy + 34} x2={cx + ex} y2={cy + 34} label="e" lside={1} /></>}
         <path d={P([tip, [tip[0] - 14 * Math.cos(fi - 0.35), tip[1] + 14 * Math.sin(fi - 0.35)], [tip[0] - 14 * Math.cos(fi + 0.35), tip[1] + 14 * Math.sin(fi + 0.35)]])} className="cutter" />
         <circle cx={tip[0]} cy={tip[1]} r={2.6} className={pod > 0 ? "pt-acc" : "pt-rap"} />
-        <T x={252} y={30} cls="t-sm">{roz ? `D = ${pl(D, 0)}` : "Ø30 — oś z programu"}</T>
-        <T x={252} y={46} cls="t-sm">{roz ? `d = ${pl(d)}` : "Ø29,6 — otwór wstępny"}</T>
-        <T x={252} y={210} cls="t-sm t-dim">warstwa ×{k}</T>
+        <T x={244} y={30} cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "Ø30: oś z programu"}</T>
+        <T x={244} y={46} cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "Ø29,6: otwór wstępny"}</T>
+        <T x={244} y={210} cls="t-sm t-dim">warstwa ×{k}</T>
       </g>}
     </Fig>
   );
@@ -75,31 +75,29 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
 
 /* ================= 04.13: dwa warunki przejścia przez płytę ================= */
 export function PrzejscieRozwiercania() {
-  const Y = (z: number) => r1(34 - z * 6.4), wl = 6.4 * 4.9, cxW = 92, cxR = 262;
+  const Y = (z: number) => r1(30 - z * 6.4), wl = 6.4 * 4.9, cxW = 92, cxR = 250;
   const L140 = stozek(9.8, 140), L118 = stozek(9.8, 118), zW = -23, zR = -22;
   return (
-    <Fig id="rzp" code="G81 G85" title="Dwa warunki przejścia przez płytę 20 mm" h={226}
+    <Fig id="rzp" code="G81 G85" title="Dwa warunki przejścia przez płytę 20 mm" h={232}
       legend={[["acc", "krawędź skrawająca"], ["cons", "koniec pełnej średnicy"], "stock"]}
       caption={<>Wiertło ⌀9,8 do Z−23 i rozwiertak ⌀10 do Z−22. Idealny stożek wiertła: rzeczywisty wierzchołek zależy od szlifu. Długość nakroju podaje rysunek rozwiertaka.</>}>
       {(c) => <g>
         {[[18, cxW - wl - 2], [cxW + wl + 2, cxR - wl - 2], [cxR + wl + 2, 342]].map(([x0, x1]) => <rect key={x0} x={x0} y={Y(0)} width={x1 - x0} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />)}
-        {([[0, "Z0"], [-20, "Z−20"]] as const).map(([z, s]) => <T key={s} x={16} y={Y(z) - 4} cls="t-sm t-mono">{s}</T>)}
+        <T x={18} y={Y(0) - 4} cls="t-sm t-mono">Z0</T><T x={18} y={Y(-20) + 13} cls="t-sm t-mono">Z−20</T>
         <line x1={18} x2={342} y1={Y(-20)} y2={Y(-20)} className="p-con" />
-        <T x={180} y={Y(-24.6)} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
+        <T x={180} y={Y(-26.6)} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
         {/* wiertło 140° */}
         <path d={P([[cxW - wl, 4], [cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)], [cxW + wl, 4]])} className="cutter" />
         <path d={P([[cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)]], false)} className="p-acc thick" fill="none" />
         <path d={P([[cxW - wl, Y(zW + L118 - 0.3)], [cxW, Y(zW - 0.3) + 6], [cxW + wl, Y(zW + L118 - 0.3)]], false)} className="p-ext" fill="none" strokeDasharray="3 3" />
         <line x1={cxW - wl - 6} x2={cxW + wl + 44} y1={Y(zW + L140)} y2={Y(zW + L140)} className="p-cons" />
-        <T x={cxW + wl + 6} y={Y(zW + L140) - 4} cls="t-sm">pełna Ø: Z{pl(zW + L140)}</T>
-        <T x={cxW} y={Y(zW) + 14} anchor="middle" cls="t-sm t-mono">Z−23</T>
+        <T x={cxW + wl + 6} y={Y(zW + L140) + 13} cls="t-sm">pełna Ø: Z{pl(zW + L140)}</T>
+        <T x={cxW - wl - 6} y={Y(zW) + 4} anchor="end" cls="t-sm t-mono">Z−23</T>
         <Step x={cxW - wl - 12} y={18} n={1} />
         {/* rozwiertak, nakrój 45° */}
         <path d={P([[cxR - wl - 1, 4], [cxR - wl - 1, Y(zR) - 9], [cxR - wl + 8, Y(zR)], [cxR + wl - 8, Y(zR)], [cxR + wl + 1, Y(zR) - 9], [cxR + wl + 1, 4]])} className="cutter" />
         <path d={`M${r1(cxR - wl - 1)} ${r1(Y(zR) - 9)}L${r1(cxR - wl + 8)} ${Y(zR)}M${r1(cxR + wl + 1)} ${r1(Y(zR) - 9)}L${r1(cxR + wl - 8)} ${Y(zR)}`} className="p-acc thick" />
-        <line x1={cxR + wl + 4} x2={cxR + wl + 34} y1={Y(zR) - 9} y2={Y(zR) - 9} className="p-cons" />
-        <T x={cxR - wl - 6} y={Y(zR) + 14} anchor="end" cls="t-sm t-mono">Z−22</T>
-        <T x={cxR + wl + 8} y={Y(zR) + 12} cls="t-sm">nakrój: z rysunku</T>
+                <T x={cxR + wl + 6} y={Y(zR) + 4} cls="t-sm t-mono">Z−22</T>
         <Step x={cxR + wl + 12} y={18} n={2} />
       </g>}
     </Fig>
@@ -110,13 +108,13 @@ export function PrzejscieRozwiercania() {
 export function CyklRozwiercania() {
   const [kod, setKod] = useState("85"), [pow, setPow] = useState("99"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
   const START = 10, R = 2, Z = -22, F = 100, g98 = pow === "98", ruchy = ruchyWytaczania(kod === "85" ? 85 : 86, START, R, Z, g98);
-  const czas = czasPosuwu(ruchy, F), Y = (z: number) => r1(30 + (12 - z) * 5.2), X0 = 172;
+  const czas = czasPosuwu(ruchy, F), Y = (z: number) => r1(22 + (12 - z) * 6), X0 = 186;
   const dl = ruchy.map((m) => (m.typ === "stop" ? 0.8 : m.typ === "szybko" ? Math.abs(m.z1 - m.z0) / 40 : (Math.abs(m.z1 - m.z0) / F) * 15)), suma = dl.reduce((s, x) => s + x, 0);
   let u = play ? ((t - t0) % (suma + 1)) : suma, i = 0;
   while (i < ruchy.length - 1 && u > dl[i]) { u -= dl[i]; i++; }
   const m = ruchy[i], z = m.z0 + (m.z1 - m.z0) * Math.min(1, dl[i] ? u / dl[i] : 1), stoi = !play ? false : m.typ === "stop" || (kod === "86" && i >= 2);
   return (
-    <Fig id="rzc" code="G85 G86" title="Wyjście z otworu: G85 i G86, powrót G99 i G98" h={250}
+    <Fig id="rzc" code="G85 G86" title="Wyjście z otworu: G85 i G86, powrót G99 i G98" h={262}
       legend={[["cut", "posuw"], ["rap", "szybko"], ["bad", "ryzyko zarysowania"], "stock"]}
       caption={<>Płyta 20 mm, otwór przelotowy, stała skala w Z. Strzałki rozsunięto dla czytelności, X i Y są stałe. Czas tylko ruchów na posuwie, bez przyspieszeń.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
@@ -137,13 +135,13 @@ export function CyklRozwiercania() {
         <path d={P([[80, 6], [80, Y(z) - 7], [87, Y(z)], [113, Y(z)], [120, Y(z) - 7], [120, 6]])} className="cutter" />
         <line x1={80} x2={87} y1={Y(z) - 7} y2={Y(z)} className="p-acc thick" /><line x1={120} x2={113} y1={Y(z) - 7} y2={Y(z)} className="p-acc thick" />
         {stoi && <T x={100} y={Y(z) + 16} anchor="middle" cls="t-sm t-acc t-b">stop wrzeciona</T>}
-        {([[START, "Z10 (start)"], [R, "R2"], [0, "Z0"], [-20, "Z−20"], [Z, "Z−22"]] as const).map(([zz, s]) => <g key={s}><line x1={X0 - 8} x2={X0 + 140} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={X0 + 144} y={Y(zz) + 4} cls="t-sm t-mono">{s}</T></g>)}
+        {([[START, "Z10"], [R, "R2"], [-20, "Z−20"], [Z, "Z−22"]] as const).map(([zz, s]) => <g key={s}><line x1={X0 - 4} x2={346} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={X0 - 8} y={Y(zz) + 4} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
         {ruchy.filter((x) => x.typ !== "stop").map((x, j) => {
-          const xx = X0 + 10 + j * 30, aktywny = play && ruchy.indexOf(x) === i;
+          const xx = X0 + 8 + j * 40, aktywny = play && ruchy.indexOf(x) === i;
           return <g key={j}><line x1={xx} x2={xx} y1={Y(x.z0)} y2={Y(x.z1) + (x.z1 > x.z0 ? 5 : -5)} className={`${x.typ === "posuw" ? "p-cut" : "p-rap"}${aktywny ? " thick" : ""}`} markerEnd={c.a(x.typ === "posuw" ? "cut" : "rap")} />
-            <T x={xx} y={Y(Math.min(x.z0, x.z1)) + 14} anchor="middle" cls="t-sm">{x.typ === "posuw" ? "posuw" : "szybko"}</T></g>;
+            <T x={xx + 4} y={r1((Y(x.z0) + Y(x.z1)) / 2) + 4} cls="t-sm">{x.typ === "posuw" ? "posuw" : "szybko"}</T></g>;
         })}
-        {kod === "86" && <><line x1={121} x2={121} y1={Y(-20)} y2={Y(0)} className="p-bad thick" /><T x={150} y={Y(-24.5)} cls="t-sm t-bad">ryzyko zarysowania</T></>}
+        {kod === "86" && <><line x1={121} x2={121} y1={Y(-20)} y2={Y(0)} className="p-bad thick" /><T x={20} y={Y(-25.2)} cls="t-sm t-bad">ryzyko zarysowania ściany</T></>}
       </g>}
     </Fig>
   );
@@ -224,7 +222,7 @@ export function EtapyG76() {
       {(c) => <g ref={ref}>
         <rect x={20} y={Y(0)} width={cx - Rw - 20} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />
         <rect x={cx + Rw} y={Y(0)} width={196 - cx - Rw} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />
-        {([[20, "Z20 (G98)"], [2, "R2"], [0, "Z0"], [-20, "Z−20"], [-25, "Z−25"]] as const).map(([zz, s]) => <g key={s}><line x1={200} x2={232} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={236} y={Y(zz) + 4} cls="t-sm t-mono">{s}</T></g>)}
+        {([[20, "Z20 (G98)"], [2, "R2"], [-20, "Z−20"], [-25, "Z−25"]] as const).map(([zz, s]) => <g key={s}><line x1={200} x2={232} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={236} y={Y(zz) + 4} cls="t-sm t-mono">{s}</T></g>)}
         <line x1={cx} x2={cx} y1={4} y2={Y(-27)} className="axis-c" />
         <rect x={cx - 26 + qx} y={4} width={52} height={Y(z) - 12} className="holder" />
         <path d={P([[cx + 18 + qx, Y(z) - 12], [tipX, Y(z) - 3], [tipX - 4, Y(z) + 2], [cx + 14 + qx, Y(z) - 4]])} className={kol ? "p-fill-bad" : "cutter"} />
@@ -277,8 +275,9 @@ export function NastawaSkali() {
         <path d="M120 22l-6-12h12z" className="pt-acc" />
         <rect x={232} y={94} width={92} height={16} className="holder" />
         <path d={P([[324 + Math.max(-14, Math.min(14, n.dr * 300)), 96], [338 + Math.max(-14, Math.min(14, n.dr * 300)), 102], [324 + Math.max(-14, Math.min(14, n.dr * 300)), 108]])} className="cutter" />
-        <line x1={240} x2={240 + Math.max(4, Math.min(80, Math.abs(n.dr) * 300))} y1={128} y2={128} className="p-cut thick" markerEnd={c.a("cut")} />
-        <T x={240} y={146} cls="t-sm">suwak: {pl(n.dr, 3)} mm promieniowo</T>
+        {dz !== 0 && <line x1={280} x2={280 + Math.sign(dz) * Math.max(10, Math.min(60, Math.abs(n.dr) * 300))} y1={128} y2={128} className="p-cut thick" markerEnd={c.a("cut")} />}
+        <T x={280} y={148} anchor="middle" cls="t-sm">suwak: {dz >= 0 ? "+" : ""}{pl(n.dr, 3)} mm</T>
+        <T x={280} y={162} anchor="middle" cls="t-sm t-dim">promieniowo</T>
         <T x={120} y={198} anchor="middle" cls="t-sm t-dim">przeciągnij skalę albo użyj przycisków</T>
       </g>}
     </Fig>

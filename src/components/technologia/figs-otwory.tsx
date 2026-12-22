@@ -211,7 +211,7 @@ export function ThreadMill() {
 export function Reamer() {
   const ax = 70, r = 20, x0 = 18, x1 = 110, x2 = 272, ch = 7, ex = 326, er = 20;
   return (
-    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={214} legend={[["acc", "krawędź skrawająca nakroju"], ["cut", "łysinka"], "allow", "stock"]}
+    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={220} legend={[["acc", "krawędź skrawająca nakroju"], ["cut", "łysinka"], ["allow", "warstwa naddatku"], "stock"]}
       caption={<>U góry rozwiertak z rowkami prostymi z boku i od czoła, u dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
       {(c) => (
         <g>
@@ -237,7 +237,7 @@ export function Reamer() {
           <line x1={306} y1={124} x2={280} y2={146} className="p-ext" /><Step x={312} y={118} n={4} />
           <Dim c={c} x1={90} y1={151} x2={90} y2={173} label="d" lside={1} />
           <Dim c={c} x1={190} y1={142} x2={190} y2={182} label="D" lside={1} />
-          <Dim c={c} x1={250} y1={173} x2={250} y2={182} label="a/2" lside={1} />
+          <line x1={250} y1={177} x2={262} y2={212} className="p-ext" /><T x={266} y={212} cls="t-sm">a/2</T>
         </g>
       )}
     </Fig>
