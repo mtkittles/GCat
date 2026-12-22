@@ -32,8 +32,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
-| **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | w przeglądzie |
-| **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | po E7b |
+| **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
+| **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | w przeglądzie |
 | **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po E7 |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
@@ -379,3 +379,30 @@ Decyzje Łukasza do E7b (21.12.2026): G84 bez M29, z uwagą o funkcji M producen
 | 04.12: wariant z wejściem półokręgiem od osi (Z−15,25, ΔZ 0,5 na półokręgu) jako drugi program, podpisany jako geometryczny do próby | drugi `<Sim>`, test łuków parsera |
 | 04.12: cztery ostrza w modelu i komentarzu T2 (decyzja A), F133, wskazówka 70% jako powód do sprawdzenia, korekcja bez podwójnego liczenia, kierunki G03 dla M03 | treść karty, `modele.ts` |
 | 04.12: rysunek budowy: ⌀14 przed obróbką osobno od ⌀16, A od osi otworu do osi freza, P między odpowiadającymi punktami | `tech-frez-gwint` |
+
+## Paczka E7c: odbiór
+
+Decyzje Łukasza do E7c (22.12.2026): wiertło ⌀9,8 z kątem 140°, jak w przykładzie M10; G76 jako schemat z ruchem i przełącznikiem kierunku Q; wybór „dokładna średnica / położenie osi” na końcu karty wiertła krętego; sprawdzian tłoczkowy jako druga metoda kontroli.
+
+| Wymaganie | Dowód |
+|---|---|
+| 04.13 P1: wymaganie Ø10 H7 = 10,000–10,015, H jako dolna odchyłka 0, pole 15 µm, nie ±15 | wstęp karty, `granicaH7()`, test |
+| 04.13: ćwiczenie kontroli (średnicówka, przekroje, kierunki, bez uśredniania, 10,018 o 3 µm ponad), sprawdzian jako druga metoda, lekcja kończy się pomiarem (decyzja B) | `tech-rozwiertak-pomiar`, sekcja „Kontrola po rozwiercaniu” |
+| 04.13 P1: dwa warunki przejścia: 140° daje 1,22 mm pełnej średnicy pod płytą (118° tylko 0,06), nakrój z rysunku narzędzia | `tech-rozwiertak-przejscie`, test |
+| 04.13: M09 przed wymianą, M08 po S500 M03, uwaga o M06 w symulatorze | program karty, test parsera |
+| 04.13: naddatek a i a/2 (decyzja C), pole zmierzonej średnicy, przesunięta oś (warstwa znika przy 0,10), tabela Hartner z podpisem o wierszu i serii, stal hartowana bez „stałego pomniejszenia” | `tech-rozwiertak-naddatek`, tabela, test |
+| 04.13: „Przykład obliczania posuwu”: F100 z dwóch par n · f, vc 30,79 i 15,71, 490 obr/min i F98, Taylor & Jones w części dla zaawansowanych | treść karty |
+| 04.13: G85/G86 z przełącznikiem, stała skala, płyta z otwartym dołem, Z−22, podpisy „posuw”/„szybko”, porównanie G98/G99, 28,8 + 15 = 43,8 s | `tech-rozwiertak-cykle`, test |
+| 04.13: budowa: rowki proste równolegle do osi, widok od czoła z łysinkami, odnośnik 4 do warstwy, a/2; „4 ostrza”; bez WebGL bez instrukcji obracania | `Reamer`, `modele.ts`, `ModelNarzedzia.tsx`, `Narzedzie3D.tsx` |
+| 04.13: język: lewy skręt i wióry do przodu, łysinki prowadzą, nakrój 45° w modelu, bez 0,05 mm i 5° w zasadach ogólnych, „nie zakładaj, że skoryguje tor” | treść karty, `opisy.ts` |
+| 04.13: schemat G85/G86 na karcie kodu: „ryzyko zarysowania”, strzałki rozsunięte | `BoreExit` w `figs3.tsx` |
+| 04.14 P1: start od porównania otworów (decyzja B): 0,20 / 0,05–0,35 / brak 0,05 mm, przełącznik „Oś zgodna / przesunięta”, minimalna głębokość płytki | `tech-wytaczadlo-naddatek`, test |
+| 04.14 P1: G76 do odczytu (FANUC 0i-D, frezarka), Z20, 27 mm posuwu, Z−25 punkt odniesienia, tekst o orientacji i luzie, G98, G80, sprawdzenie drogi do Z100; schemat z poziomami, ruchem i kierunkiem Q (decyzja C) | `tech-wytaczadlo-g76`, test `etapyG76()` |
+| 04.14: tabela: „T10 — wybór narzędzia” i „Ø30 — nastawa głowicy”; n = 1591,55, vf = 127,36; fn = 2fz i fn = fz; IT9 jako opis producenta | sekcja „Dane przykładu”, „Rodzaje” |
+| 04.14 P2: skala: śruba i suwak, CoroBore 825 0,25 / 0,50 / 0,010 mm, rozdzielczość ≠ tolerancja, pomiar przed korektą | `tech-wytaczadlo-nastawa` (przeciąganie skali), test `nastawa()` |
+| 04.14: rysunek głowic: Ø, ruch suwaka, odczyt, zakładki na telefonie; model startuje od Ø30 | `GlowiceWytaczarskie`, `modele.ts` |
+| 04.14: źródła: skala Sandvik, Haas G76, FANUC 0i-D zamiast niepotwierdzonej s. 73, bez ustawień Haas na FANUC | `sources.ts`, frontmatter |
+| 04.13/04.14: wybór „Potrzebuję dokładnej średnicy / Muszę poprawić położenie osi” po wiertle krętym | `tech-otwor-dalej` w `wiertlo-krete.mdx` |
+
+Kontrole: tsc, eslint, vitest (131 plików, 1805 testów), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (rozwiertak, wytaczadło, wiertło kręte, /kody/g85-g86, /kody/g76-g89; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
