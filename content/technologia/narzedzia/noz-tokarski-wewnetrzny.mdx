@@ -5,8 +5,8 @@ dzial: narzedzia
 typ: narzedzie
 order: 160
 short: >-
-  Nóż do toczenia otworów (wytaczak). Dlaczego wysięg ogranicza obróbkę, jak
-  dobrać trzonek i płytkę i jak usunąć wiór z wnętrza otworu.
+  Nóż do toczenia otworów (wytaczak). Czy zmieści się w otworze, jak wysięg
+  ogranicza obróbkę i jak wytoczyć otwór ⌀26 w tulei w trzech przejściach.
 obrobka:
   - toczenie
 poziom: 2
@@ -20,8 +20,8 @@ sources:
       długi wysięg i odprowadzanie wióra to główne trudności; narzędzie o
       możliwie krótkim wysięgu i dużej średnicy; płytki pozytywowe mają mniejsze
       siły skrawania; mały kąt naroża i mały promień naroża zmniejszają siły;
-      kąt przystawienia bliski 90°, nie mniejszy niż 75°; przy odsadzeniu
-      oprawka 91–95°, płytka trójkątna albo D (55°)
+      wiór musi opuścić otwór; kąt przystawienia bliski 90°, nie mniejszy niż
+      75°; przy odsadzeniu oprawka 91–95°, płytka trójkątna albo D (55°)
   - id: sandvik-wytaczaki-wysieg
     where: >-
       toczenie wewnętrzne jest wrażliwe na drgania — krótki wysięg, duże
@@ -46,8 +46,7 @@ sources:
     where: >-
       głębokość skrawania większa niż promień naroża zmniejsza ugięcie
       promieniowe płytki, co ważne w obróbce wewnętrznej; przy słabym
-      odprowadzaniu wióra w otworze chłodziwo nad i pod płytką, możliwie wysokie
-      ciśnienie
+      odprowadzaniu wióra w otworze chłodziwo nad i pod płytką
   - id: iso1832
     where: >-
       model: oznaczenie płytki pozytywowej CCMT i DCMT — kąt przyłożenia C = 7°,
@@ -55,6 +54,15 @@ sources:
   - id: fanuc
     where: G96 z limitem G50, G97 przy wierceniu w osi (system A)
     loc: rozdz. 3.2, tab. 3.2, s. 77
+  - id: sandvik-a16r-sducr07
+    where: >-
+      wytaczak A16R-SDUCR 07: Dmin 20 mm, trzonek ⌀16, ostrze 11 mm od osi
+      trzonka, κr 93°, płytka DCMT 07 02 04, chłodziwo przez narzędzie
+  - id: mmc-c16rsducr07
+    where: "odpowiednik Mitsubishi C16RSDUCR07: DMIN 20, DCON 16, KAPR 93°, WF 11"
+  - id: haas-tokarka-tnc
+    where: toczenie wewnętrzne G41; przykład wytaczaka z kierunkiem ostrza 2
+    loc: s. 60, 89
 powiazane:
   kody:
     - g96-g97
@@ -75,9 +83,9 @@ tagi:
   - drgania
   - wior
 ---
-Nóż tokarski wewnętrzny, czyli wytaczak, toczy otwory: walce, odsadzenia, fazy i rowki wewnętrzne. Ma okrągły trzonek z płytką na końcu. Wchodzi do otworu, więc jego średnicę i wysięg ogranicza sam otwór.
+Na tokarce obraca się detal. Wytaczak przesuwa się wzdłuż otworu i zbiera materiał z jego ścianki. Najpierw sprawdź średnicę i głębokość otworu wstępnego. Dobierz wytaczak, który zmieści się w otworze i pozostawi miejsce na wióry. Wysuń go tylko na tyle, ile wymaga obróbka i bezpieczny prześwit tulei. Po pomiarze małą odchyłkę średnicy możesz skorygować w korektorze zużycia X zgodnie z konwencją sterowania.
 
-Wytaczak toczy otwory po wierceniu: na wymiar, z odsadzeniami, fazami i promieniami. Średnicę otworu poprawia się korekcją narzędzia w X, bez zmiany programu.
+W porównaniu z [nożem zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny) odsunięcie od ścianki ma odwrotny kierunek: w stronę osi. Na frezarce średnicę ustawia się w głowicy [wytaczadła](/technologia/narzedzia/wytaczadlo), a na tokarce wynika z X w programie i korektora. Rowki wewnętrzne toczy się nożami specjalnymi.
 
 ## Budowa \{#budowa}
 
@@ -90,7 +98,7 @@ Wytaczak toczy otwory po wierceniu: na wymiar, z odsadzeniami, fazami i promieni
 
 Sandvik Coromant podaje dwie główne trudności toczenia wewnętrznego: długi wysięg i odprowadzanie wióra.
 
-<Narzedzie3D id="noz-tokarski-wewnetrzny" caption="Model poglądowy: płytka według oznaczenia ISO 1832, trzonek, kanał chłodziwa i tuleja uproszczone. Numery części jak w liście wyżej." />
+<Narzedzie3D id="noz-tokarski-wewnetrzny" caption="Model poglądowy: płytka według oznaczenia ISO 1832, trzonek, kanał chłodziwa i tuleja uproszczone. Przycisk „Ustaw jak w programie” ustawia DCMT 070204, ⌀16 i L = 35 mm. Numery części jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 
@@ -109,65 +117,96 @@ Mitsubishi Materials podaje, że trzonek stalowy jest skłonny do drgań powyże
 
 ## Dobór \{#dobór}
 
-**Średnica i wysięg.** Zasada Sandvik Coromant: możliwie krótki wysięg i możliwie duża średnica narzędzia. Mitsubishi Materials dodaje dwa warunki. Najmniejsza średnica obróbki z katalogu wytaczaka musi być mniejsza niż otwór. Trzonek zbyt bliski średnicy otworu utrudnia odprowadzanie wióra.
+**Czy narzędzie się zmieści?** Zacznij od przekroju otworu, nie od L/D. W przykładzie wytaczak A16R-SDUCR 07 ma Dmin 20 mm, a wiertło daje otwór ⌀20, czyli dokładnie najmniejszą średnicę z katalogu. Ostrze leży 11 mm od osi trzonka ⌀16, więc o luzie decyduje to położenie, a nie sama różnica 20 − 16.
+
+<Diagram id="tech-tuleja-otwor" />
+
+Wiertło ⌀20 o kącie 140° kończy pełną średnicę na Z−31,36, za dnem toczenia Z−30. Przy 118° pełna średnica kończy się na Z−28,99. Wtedy na Z−30 otwór ma tylko ⌀16,64, a miejscowe ap pierwszego przejścia rośnie do 3,18 mm. Kąt i rzeczywistą długość wierzchołka bierze się z katalogu wiertła. Zmiana głębokości wymaga sprawdzenia dopuszczalnego dna na rysunku.
+
+**Średnica i wysięg.** Zasada Sandvik Coromant: możliwie krótki wysięg i możliwie duża średnica narzędzia. Mitsubishi Materials dodaje, że trzonek zbyt bliski średnicy otworu utrudnia odprowadzanie wióra. Warunek wysięgu sprawdza się po przekroju:
 
 <Wzor f="\frac{L}{D} \le k" legend="L — wysięg od tulei do ostrza [mm]; D — średnica trzonka [mm]; k — graniczny zalecany stosunek wysięgu dla rodzaju trzonka (tabela wyżej) [–]" caption="Warunek wysięgu" />
 
-**Kąt przystawienia.** Według Sandvik Coromant \[\[kąt przystawienia|κr]] powinien być bliski 90°, nie mniejszy niż 75°. Przy toczeniu odsadzenia — 91–95°, z płytką trójkątną albo rombową 55° (D). Mitsubishi Materials wyjaśnia przyczynę: przy κr około 90° siła odporowa, która zgina wytaczak, jest bliska zera. Przy zbyt dużym kącie siła odporowa zmienia znak i otwór wychodzi większy od zaprogramowanego.
+<Wzor f="\frac{L}{D} = \frac{35}{16} = 2,1875 \approx 2,2 \le 4" caption="Wysięg trzonka stalowego w przykładzie" kind="obliczenie" />
+
+Umowna granica 4 × D to 64 mm. Przy Z−30 i L = 35 mm między czołem tulei a czołem detalu zostaje nominalnie 5 mm, jeśli L liczono osiowo do tego samego punktu. Sprawdź cały uchwyt i [bicie z wysięgiem](/technologia/mocowanie/bicie-i-wysieg).
+
+**Kąt przystawienia.** Według Sandvik Coromant \[\[kąt przystawienia|κr]] powinien być bliski 90°, nie mniejszy niż 75°. Przy toczeniu odsadzenia 91–95°, z płytką trójkątną albo rombową 55° (D). Kąt przystawienia bliski 90° zwykle ogranicza składową promieniową. Przy małym naddatku istotny jest także promień naroża.
 
 **Płytka.** Płytka pozytywowa, mały kąt naroża i mały promień naroża zmniejszają siły skrawania (Sandvik Coromant). Głębokość skrawania większa niż promień naroża zmniejsza ugięcie promieniowe płytki.
 
-**Wiór.** Wiór musi wyjść z otworu. Przy słabym odprowadzaniu Sandvik Coromant zaleca chłodziwo nad płytką i pod nią, z możliwie wysokim ciśnieniem.
+**Wiór i chłodziwo.** Wiór musi wyjść z otworu. Przy słabym odprowadzaniu Sandvik Coromant zaleca chłodziwo nad płytką i pod nią. Ciśnienie i przepływ dobiera się do limitów maszyny, tulei i narzędzia.
 
-## Parametry startowe \{#parametry-startowe}
+## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
 <Note kind="warn">
   Prędkość skrawania \[\[Vc|Vc]], posuw i głębokość skrawania podaje katalog producenta dla konkretnej płytki, wytaczaka i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | Wielkość      | Wartość        | W programie |
-  | ------------- | -------------- | ----------- |
-  | otwór         | ⌀26 × 30 mm    | —           |
-  | wytaczak      | stalowy ⌀16 mm | T0202       |
-  | wysięg L      | 35 mm          | —           |
-  | Vc            | 180 m/min      | G96 S180    |
-  | obroty na ⌀23 | 2491 obr/min   | —           |
-  | limit obrotów | 2500 obr/min   | G50 S2500   |
-  | posuw f       | 0,15 mm/obr    | F0.15       |
+<Table caption="Przejścia z programu: G96 S180, limit G50 S2500, D — średnica obrabiana. Wartości przyjęte do rachunku" uklad="liczby">
+  | Operacja      | ap na stronę | f \[mm/obr] | n \[obr/min] | vf \[mm/min] | Odsunięcie przed powrotem |
+  | ------------- | ------------ | ----------- | ------------ | ------------ | ------------------------- |
+  | wiercenie ⌀20 | —            | 0,10        | 1200         | 120          | wyjście osiowe            |
+  | ⌀20 → ⌀23     | 1,50         | 0,15        | 2491         | 374          | X23 → X22                 |
+  | ⌀23 → ⌀25,6   | 1,30         | 0,15        | 2238         | 336          | X25,6 → X24,6             |
+  | ⌀25,6 → ⌀26   | 0,20         | 0,08        | 2204         | 176          | X26 → X25                 |
 </Table>
 
-<Wzor f="\frac{L}{D} = \frac{35}{16} \approx 2,2 \le 4" caption="Wysięg trzonka stalowego" kind="obliczenie" />
+<Wzor f="n = \min\left(2500;\ \frac{1000 \cdot 180}{\pi \cdot 23}\right) = 2491,12\ \text{obr/min} \\ v_f = 0,15 \cdot 2491,12 = 373,67\ \text{mm/min}" legend="n — obroty [obr/min]; v_f — posuw minutowy [mm/min]" caption="Obroty na ⌀23 z limitem G50; Posuw minutowy" kind="obliczenie" />
 
-Stosunek 2,2 mieści się w granicy 4 × D dla trzonka stalowego ([Bicie i wysięg](/technologia/mocowanie/bicie-i-wysieg)). Obroty na pierwszym przejściu ⌀23 mm mieszczą się poniżej limitu G50. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+Limit G50 S2500 zaczyna działać poniżej ⌀22,92, więc obejmuje końcówkę odsunięcia do X22. Wiertło przy 1200 obr/min ma na obwodzie około 75,4 m/min. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
 * **Za długi wysięg:** drgania, gorsza powierzchnia i wykruszenia ostrza. Trzonek wysuwa się tylko na głębokość otworu z zapasem.
-* **Kąt przystawienia poniżej 75°:** rośnie siła odporowa i trzonek się ugina.
+* **Kąt przystawienia poniżej 75°:** rośnie składowa promieniowa i trzonek się ugina.
 * **Wiór zostaje w otworze:** owija się wokół trzonka i rysuje powierzchnię. Pomaga chłodziwo przez trzonek i geometria łamiąca wiór.
-* **Wycofanie bez odsunięcia od ścianki:** nóż wraca w Z po gotowej powierzchni i zostawia rysę. Przed wycofaniem w Z wytaczak odsuwa się do osi.
-* **Fazy i promienie bez korekcji promienia naroża:** jak przy nożu zewnętrznym, kontur wychodzi z błędem kształtu (lekcja T4.1).
+* **Wycofanie bez odsunięcia od ścianki:** nóż wraca w Z po gotowej powierzchni i może ją zarysować. Przed powrotem przesuwa się o 0,5 mm w kierunku osi, a dopiero potem wraca do Z2. Na Z−30 ten ruch może obrabiać dno stopnia, więc nie jest automatycznie ruchem w powietrzu.
+* **Naddatek na gotowo mniejszy niż promień naroża:** ap 0,20 mm przy rε 0,4 mm. Dobór uzasadnia geometria łamacza i zakres posuwów z katalogu.
+* **Fazy i dno bez korekcji:** G40 przy prostym walcu nie rozwiązuje geometrii naroża na dnie. Promień przy dnie podaje rysunek (lekcja T4.1).
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na tokarce Fanuc wytaczak pracuje jak nóż zewnętrzny, ale X rośnie w głąb materiału. Program najpierw wierci otwór ⌀20 wiertłem w osi, potem wytaczakiem toczy go na ⌀26 w trzech przejściach. Po każdym przejściu nóż odsuwa się o 0,5 mm na stronę w stronę osi i dopiero wtedy wraca w Z.
+Założenia jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#w-g-kodzie): FANUC, system A, X w średnicy, Z0 na czole tulei. Po toczeniu zewnętrznym wiertło ⌀20 w osi wierci otwór, a wytaczak toczy go na ⌀26 do Z−30 w trzech przejściach. Po każdym przejściu nóż przesuwa się o 0,5 mm w kierunku osi i dopiero wtedy wraca do Z2.
 
-<Sim mode="lathe" caption="Otwór ⌀26 na głębokość 30 mm: wiercenie ⌀20, dwa przejścia zgrubne i przejście wykańczające wytaczakiem.">
+<Sim mode="lathe" caption="Tuleja z pręta ⌀40: toczenie zewnętrzne, wiercenie ⌀20, dwa przejścia zgrubne i przejście wykańczające wytaczakiem." widok="3d">
   ```
   G18 G21 G40 G80 G99
   G54
-  (SUROWKA: PRET FI50, WYSIEG 50)
-  T0505 (WIERTLO FI20)
+  (SUROWKA: PRET FI40, WYSIEG 60)
+  T0101 (NOZ CNMG 120408)
+  G50 S3000
+  G96 S200 M03
+  M08
+  G00 X44. Z0.
+  G01 X-1.6 F0.15
+  G00 Z2.
+  G00 X42.
+  G71 U2. R0.5
+  G71 P10 Q20 U0.4 W0.1 F0.25
+  N10 G00 X30.
+  G01 X36. Z-1. F0.15
+  Z-23.
+  X38. Z-24.
+  Z-45.
+  N20 X42.
+  G00 X50. Z5.
+  G42 G00 X42. Z2.
+  G70 P10 Q20
+  G40 G00 X100. Z100.
+  M09
+  T0505 (WIERTLO FI20 140ST)
   G97 S1200 M03
   M08
   G00 X0. Z2.
   G01 Z-35. F0.1
   G00 Z2.
   G00 X100. Z100.
+  M09
   T0202 (WYTACZAK DCMT 070204)
   G50 S2500
   G96 S180 M03
+  M08
   G00 X23. Z2.
   G01 Z-30. F0.15
   G01 X22.
@@ -189,14 +228,14 @@ Na tokarce Fanuc wytaczak pracuje jak nóż zewnętrzny, ale X rośnie w głąb 
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję i cykle, włącza posuw na obrót.
-2. `T0505` wybiera wiertło ⌀20. `G97 S1200 M03` włącza stałe obroty — przy wierceniu w osi G96 podniósłby obroty do limitu.
-3. `G01 Z-35. F0.1` wierci otwór, `G00 Z2.` wycofuje wiertło, `G00 X100. Z100.` odjeżdża do wymiany.
-4. `T0202` wybiera wytaczak z płytką DCMT 070204 (rombowa 55°, promień naroża 0,4 mm). `G50 S2500` ogranicza obroty, `G96 S180 M03` włącza stałą prędkość skrawania.
-5. `G00 X23. Z2.` ustawia nóż przed otworem, `G01 Z-30. F0.15` toczy pierwsze przejście ⌀23.
-6. `G01 X22.` odsuwa nóż od ścianki w stronę osi, `G00 Z2.` wycofuje go z otworu.
-7. `G00 X25.6` i `G01 Z-30. F0.15` toczą drugie przejście, `G01 X24.6` odsuwa nóż, `G00 Z2.` wycofuje.
-8. `G00 X26.` i `G01 Z-30. F0.08` toczą otwór na gotowo, `G01 X25.` odsuwa nóż, `G00 Z2.` wycofuje.
-9. `G00 X100. Z100.` odjeżdża od detalu, `M09`, `M05` i `M30` kończą program.
+1. Bloki do `M09` po `G40 G00 X100. Z100.` toczą zewnętrzny kształt, jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#przebieg-programu).
+2. `T0505` wybiera wiertło ⌀20 o kącie 140°. `G97 S1200 M03` włącza stałe obroty, bo przy wierceniu w osi G96 podniósłby obroty do limitu. `M08` włącza chłodziwo.
+3. `G01 Z-35. F0.1` wierci otwór, `G00 Z2.` wycofuje wiertło, `G00 X100. Z100.` odjeżdża do wymiany, `M09` wyłącza chłodziwo.
+4. `T0202` wybiera wytaczak z płytką DCMT 070204 (rombowa 55°, promień naroża 0,4 mm). `G50 S2500` ogranicza obroty, `G96 S180 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
+5. `G00 X23. Z2.` i `G01 Z-30. F0.15` toczą pierwsze przejście ⌀23. `G01 X22.` przesuwa nóż o 0,5 mm w kierunku osi, `G00 Z2.` wycofuje go z otworu.
+6. Drugie przejście ⌀25,6 i wykańczające ⌀26 z F0,08 przebiegają tak samo.
+7. `G00 X100. Z100.` odjeżdża od detalu, `M09`, `M05` i `M30` kończą program.
+
+Sprawdź w instrukcji maszyny wymianę T0505 na T0202 przy aktywnych M03 i M08 oraz drogę szybką z X100 Z100 do X23 Z2. M08 nie gwarantuje przepływu przez trzonek: chłodziwo przez narzędzie wymaga odpowiedniej tulei i zasilania.
 
 Kolejne lekcje: T6.2 (wiercenie w osi), T2.2 (G96 i G97), T4.2 (kierunek ostrza wytaczaka).

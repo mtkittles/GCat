@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
+import { PrzekrojOtworu, RysunekTulei, TorZewnetrzny } from "./interaktywne-tuleja";
 
 /*
   Rysunki V3.1c (dział Narzędzia: noże tokarskie) — styl jak figs-otwory.tsx: szerokość 360, materiał kreskowany,
@@ -17,6 +18,7 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
 const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + " Z";
 
 /* ================= nóż tokarski zewnętrzny: oprawka, płytka, docisk, podkładka; κr ================= */
+
 export function ExternalTool() {
   const tx = 132, ty = 92, ap = 26, kr = 95, krp = 5, L = 62;
   const d1: [number, number] = [-Math.cos(rad(kr)), Math.sin(rad(kr))];   // krawędź główna
@@ -29,8 +31,8 @@ export function ExternalTool() {
   const grow = (p: [number, number], k: number): [number, number] => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k];
   return (
     <Fig id="tnz" code="nóż zewnętrzny" title="Nóż tokarski zewnętrzny — budowa" h={244}
-      legend={[["acc", "krawędź skrawająca i κr"], ["cons", "kierunek posuwu"], "stock"]}
-      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym; proporcje poglądowe.</>}>
+      legend={[["acc", "krawędź skrawająca, κr i κr′"], ["cons", "kierunek posuwu, podkładka"], "stock"]}
+      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym, w ramce przekrój gniazda. Przy κr 95° i εr 80° zostaje κr′ 5°; proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <line x1={10} y1={22} x2={350} y2={22} className="axis-c" />
@@ -56,8 +58,21 @@ export function ExternalTool() {
           <line x1={316} y1={170} x2={300} y2={190} className="p-ext" /><Step x={322} y={162} n={1} />
           <line x1={226} y1={70} x2={v2[0] - 12} y2={v2[1] + 14} className="p-ext" /><Step x={232} y={62} n={2} />
           <line x1={272} y1={118} x2={cx + 7} y2={cy - 3} className="p-ext" /><Step x={280} y={112} n={3} />
-          <line x1={250} y1={214} x2={grow(v3, 1.08)[0] - 4} y2={grow(v3, 1.08)[1] - 2} className="p-ext" /><Step x={256} y={222} n={4} />
+          
           <line x1={160} y1={50} x2={tx + 2} y2={ty - 2} className="p-ext" /><Step x={166} y={44} n={5} />
+          {/* κr′ między krawędzią pomocniczą a kierunkiem przeciwnym do posuwu */}
+          <line x1={tx} y1={ty} x2={tx + 46} y2={ty} className="p-cons" strokeDasharray="3 3" />
+          <path d={arc(tx, ty, 34, -krp, 0)} className="p-acc" />
+          <T x={tx + 38} y={ty - 4} cls="t-sm t-acc t-b">κr′ 5°</T>
+          {/* przekrój gniazda: oprawka, podkładka (4), płytka (2) */}
+          <g transform="translate(18 150)">
+            <rect x={0} y={0} width={84} height={58} className="panel-bg" />
+            <rect x={8} y={40} width={68} height={12} className="holder" />
+            <rect x={16} y={31} width={52} height={9} fill={c.hatch} className="p-cons" />
+            <rect x={16} y={21} width={52} height={10} className="cutter" />
+            <T x={42} y={14} anchor="middle" cls="t-sm">gniazdo</T>
+            <line x1={72} y1={36} x2={90} y2={44} className="p-ext" /><Step x={96} y={48} n={4} />
+          </g>
         </g>
       )}
     </Fig>
@@ -70,8 +85,8 @@ export function BoringBar() {
   const xt = 92, xc = 270;                                    // ostrze, czoło tulei mocującej
   return (
     <Fig id="tbb" code="nóż wewnętrzny" title="Nóż wewnętrzny (wytaczak) — wysięg i średnica trzonka" h={236}
-      legend={[["acc", "krawędź skrawająca"], "allow", "stock", "dim"]}
-      caption={<>Przekrój przez otwór; wytaczak skrawa od czoła w głąb, a sztywność zależy od stosunku wysięgu L do średnicy D.</>}>
+      legend={[["acc", "krawędź skrawająca"], ["arc", "kanał i wypływ chłodziwa"], "allow", "stock", "dim"]}
+      caption={<>Przekrój przez otwór; wytaczak skrawa od czoła w głąb, a sztywność zależy od stosunku wysięgu L do średnicy D trzonka.</>}>
       {(c) => (
         <g>
           {/* ścianki otworu (przedmiot w uchwycie z lewej) */}
@@ -81,8 +96,8 @@ export function BoringBar() {
           <line x1={10} y1={ax} x2={350} y2={ax} className="axis-c" />
           {/* trzonek z kanałem chłodziwa i tuleja */}
           <rect x={xt + 6} y={ax - rb} width={330 - xt} height={2 * rb} className="holder" />
-          <line x1={xt + 14} y1={ax - 8} x2={340} y2={ax - 8} className="p-cons" />
-          <path d={`M ${xt + 14} ${ax - 8} L ${xt + 8} ${yt + 14}`} className="p-cons" />
+          <line x1={340} y1={ax - 8} x2={xt + 14} y2={ax - 8} className="p-arc thick" />
+          <path d={`M ${xt + 14} ${ax - 8} L ${xt + 2} ${yt + 22}`} className="p-arc thick" markerEnd={c.a("arc")} />
           <rect x={xc} y={ax - rb - 12} width={80} height={2 * rb + 24} className="holder" />
           {/* płytka u góry, przy ściance */}
           <path d={P([[xt, yt], [xt + 22, yt], [xt + 22, yt + 14], [xt + 8, yt + 18]])} className="cutter" />
@@ -292,6 +307,9 @@ export function ThreadReturn() {
 export const nozeFigs: Record<string, () => ReactNode> = {
   "tech-noz-zewnetrzny": () => <ExternalTool />,
   "tech-noz-wewnetrzny": () => <BoringBar />,
+  "tech-tuleja": () => <RysunekTulei />,
+  "tech-tuleja-tor": () => <TorZewnetrzny />,
+  "tech-tuleja-otwor": () => <PrzekrojOtworu />,
   "tech-przecinak": () => <PartingTool />,
   "tech-noz-gwint": () => <ThreadingTool />,
   "tech-dosuw-gwint": () => <ThreadInfeed />,

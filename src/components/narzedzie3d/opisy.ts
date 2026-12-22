@@ -19,11 +19,11 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Podkładka",
-      "opis": "leży pod płytką, między płytką a gniazdem oprawki."
+      "opis": "leży pod płytką, między płytką a gniazdem oprawki. Pokazuje ją przekrój gniazda w ramce."
     },
     {
       "nazwa": "Naroże z promieniem rε",
-      "opis": "wykańcza powierzchnię. Od promienia naroża i posuwu zależy chropowatość."
+      "opis": "wykańcza powierzchnię. Od promienia naroża i posuwu zależy teoretyczna wysokość śladów posuwu."
     }
   ],
   "frez-trzpieniowy-walcowy": [

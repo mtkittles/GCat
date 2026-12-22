@@ -25,6 +25,8 @@ export interface ModelCfg {
   pomoc?: string;
   /** przyciski widoku (domyślnie izometria, z boku, od czoła) */
   widoki?: WidokModelu[];
+  /** parametry narzędzia z programu w artykule — przycisk „Ustaw jak w programie” */
+  program?: { p: Record<string, Wartosc>; opis: string };
 }
 
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
@@ -231,6 +233,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     widoki: ["izo", "gora", "bok", "czolo"],
     info: (p) => [["Płytka", kodWytaczaka(p.k as KsztaltWyt, num(p, "d"), num(p, "re"))], ["D · L", `⌀${p.d} · ${fmt(num(p, "ld") * num(p, "d"))} mm (L/D ${fmt(num(p, "ld"))})`], ["κr", `${KR_WYT[p.k as KsztaltWyt]}°`]],
     pomoc: "Wysięg L liczy się od tulei do ostrza; dla trzonka stalowego przy toczeniu L/D ≤ 4 (tabela wyżej).",
+    program: { p: { k: "D", re: 0.4, d: 16, ld: 35 / 16 }, opis: "DCMT 070204, trzonek ⌀16, L = 35 mm" },
   },
   przecinak: {
     nazwa: "Przecinak",
