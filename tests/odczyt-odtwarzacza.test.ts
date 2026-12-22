@@ -43,7 +43,7 @@ describe("T03: obroty i narzędzie", () => {
     expect(naX(26)).toMatchObject({ t: "T0202", f: 0.08, n: ["G96 vc 180 m/min", "n ≈ 2204 obr/min"] });
     expect(naX(25.6).n[1]).toBe("n ≈ 2238 obr/min");
     expect(naX(23).n[1]).toBe("n ≈ 2491 obr/min");
-    const wiercenie = p.segments.findIndex((s) => s.kind === "linear");
+    const wiercenie = p.segments.findIndex((s) => s.kind === "linear" && s.to.x === 0 && s.to.z === -35);
     expect(odczyt(p, M[wiercenie + 1]).n).toEqual(["n 1200 obr/min"]);
   });
   it("limit G50, oś i brak danych są nazwane", () => {
