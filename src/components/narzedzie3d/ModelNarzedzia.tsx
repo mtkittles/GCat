@@ -82,7 +82,7 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
       <dl className="n3d-info">
         {cfg.info(p).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
-      <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają.{czesci ? " Najedź na numer albo go dotknij, żeby podświetlić część." : ""}{cfg.pomoc ? ` ${cfg.pomoc}` : ""}</p>
+      {stan !== "brak" && <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają.{czesci ? " Najedź na numer albo go dotknij, żeby podświetlić część." : ""}{cfg.pomoc ? ` ${cfg.pomoc}` : ""}</p>}
       {children ? <figcaption className="cap">{children}</figcaption> : null}
     </figure>
   );

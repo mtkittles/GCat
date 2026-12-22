@@ -134,7 +134,7 @@ function NozModel({ children }: { children?: ReactNode }) {
         <div><dt>κr · εr · κr′</dt><dd>{opcja.kr}° · {er}° · {krp}°</dd></div>
         {przekroj && pomiar && <div><dt>γ · α w przekroju modelu</dt><dd>{fmt(Math.round(pomiar.gamma * 10) / 10)}° · {fmt(Math.round(pomiar.alfa * 10) / 10)}°</dd></div>}
       </dl>
-      <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają. Najedź na numer albo go dotknij, żeby podświetlić część. {przekroj ? "Przekrój prostopadły do krawędzi głównej: kreska pionowa to kierunek prędkości skrawania, linia w kolorze — powierzchnia przyłożenia." : null}</p>
+      {stan !== "brak" && <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają. Najedź na numer albo go dotknij, żeby podświetlić część. {przekroj ? "Przekrój prostopadły do krawędzi głównej: kreska pionowa to kierunek prędkości skrawania, linia w kolorze — powierzchnia przyłożenia." : null}</p>}
       {children ? <figcaption className="cap">{children}</figcaption> : null}
     </figure>
   );

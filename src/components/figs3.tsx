@@ -155,9 +155,9 @@ export function BoreExit() {
   const hr = 8, zb = -27;
   return (
     <Fig id="g85x" code="G85 G86" title="Dwa sposoby wyjścia z otworu" h={250}
-      legend={[["cut", "ruch na posuwie"], ["rap", "ruch szybki"], ["bad", "możliwa rysa"], "stock"]}
+      legend={[["cut", "ruch na posuwie"], ["rap", "ruch szybki"], ["bad", "ryzyko zarysowania"], "stock"]}
       notes={<><Code>G99 G85 X30. Y30. Z-25. R2. F80</Code><Code>G99 G86 X70. Y30. Z-25. R2. F120</Code></>}
-      caption={<><b>G85</b> wyjeżdża z dna Z−25 na posuwie, przy obracającym się wrzecionie. <b>G86</b> zatrzymuje wrzeciono na dnie i wyjeżdża ruchem szybkim do R2; ostrze może zostawić rysę na ściance.</>}>
+      caption={<><b>G85</b> wyjeżdża z dna Z−25 na posuwie, przy obracającym się wrzecionie. <b>G86</b> zatrzymuje wrzeciono na dnie i wyjeżdża ruchem szybkim do R2, więc ostrze przy ściance grozi jej zarysowaniem (strzałki rozsunięto dla czytelności, X i Y są stałe).</>}>
       {(c) => (
         <g>
           <rect x={m.X(12)} y={m.Y(0)} width={76 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
@@ -186,7 +186,7 @@ export function BoreExit() {
             );
           })}
           <line x1={m.X(70 + hr) - 1.5} y1={m.Y(-24)} x2={m.X(70 + hr) - 1.5} y2={m.Y(-1)} className="p-bad thick" />
-          <T x={m.X(70 + hr) + 5} y={m.Y(-9)} cls="t-bad t-b">rysa</T>
+          <T x={m.X(88)} y={m.Y(8)} anchor="end" cls="t-bad t-b">ryzyko zarysowania</T>
           <T x={m.X(70 - hr) - 4} y={m.Y(-25) + 4} anchor="end" cls="t-acc t-b">stop wrzeciona</T>
         </g>
       )}

@@ -1385,7 +1385,7 @@ export const sources: Record<string, Source> = {
   "hartner-rozwiertaki": {
     id: "hartner-rozwiertaki", short: "Hartner — katalog rozwiertaków", author: "Hartner",
     title: "Reibahlen / Reamers 2025 — rozwiertaki H7, zalecany naddatek na rozwiercanie (katalog producenta)",
-    edition: "2025",
+    edition: "2025 (z dopiskiem „Edition 2026”)",
     url: "https://www.hartner.de/wp-content/uploads/2025/12/HAR_Reibahlen_2025_EN_Web.pdf", accessed: "11/2026",
     note: "Naddatki dla rozwiertaków tego producenta; inne narzędzia — według ich katalogu.",
   },
@@ -1413,6 +1413,67 @@ export const sources: Record<string, Source> = {
     url: "https://web.mae.ufl.edu/designlab/Lab%20Resources/ReamingTips.pdf", accessed: "11/2026",
     note: "Wartości jako punkt wyjścia; dane konkretnego rozwiertaka podaje jego katalog.",
     internal: "Kopia materiału producenta na stronie uczelni (University of Florida); wydania nie podano.",
+  },
+  // raport 01–09, E7c: rozwiertak i wytaczadło
+  "kennametal-rozwiertaki": {
+    id: "kennametal-rozwiertaki", short: "Kennametal — podstawy rozwiercania", author: "Kennametal",
+    title: "Machining Guide: Reaming Tool Basics (Tech Tip 80)",
+    url: "https://www.kennametal.com/ca/en/resources/technical-tips/holemaking/tech-tip-80.html", accessed: "12/2026",
+    internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (22.12.2026): rozwiertak „idzie za otworem” — bicie i znoszenie z wiercenia zostają po rozwiercaniu; rozwiertak wymaga otworu wstępnego o określonej średnicy.",
+  },
+  "hurco-wytaczanie-rozwiercanie": {
+    id: "hurco-wytaczanie-rozwiercanie", short: "Hurco — operacje wytaczania i rozwiercania", author: "Hurco",
+    title: "Bore and Ream Operations (pomoc programowania warsztatowego frezarek Hurco)",
+    url: "https://support.hurco.com/wp-content/uploads/hurco_mill/Conversational_Programming/Bore_and_Ream_Operations.htm", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): przy rozwiercaniu narzędzie idzie za kierunkiem istniejącego otworu i nie prostuje go; głowica wytaczarska z pokrętłem nastawy głębokości ostrza.",
+  },
+  "nptel-otwory": {
+    id: "nptel-otwory", short: "NPTEL (IIT) — projektowanie otworów", author: "NPTEL, Indian Institutes of Technology",
+    title: "Design for Manufacturing, moduł 3, wykład 3 — wiercenie, rozwiercanie, wytaczanie",
+    url: "https://archive.nptel.ac.in/content/storage2/courses/107103012/module3/lec3.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): wytaczanie powiększa istniejący otwór; otwory wytaczane zaleca się, gdy wymagana jest dokładność średnicy, położenia, prostoliniowości albo kierunku.",
+  },
+  "bossard-tolerancje": {
+    id: "bossard-tolerancje", short: "Bossard — tolerancje ISO 286 (tabela)", author: "Bossard",
+    title: "Tolerancje podstawowe i pola tolerancji wymiarów wewnętrznych wg ISO 286 (karta techniczna F-082)",
+    url: "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-082-en.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): powyżej 6 do 10 mm H7 = 0 / +0,015, powyżej 18 do 30 mm H7 = 0 / +0,021.",
+  },
+  "wevolver-h7": {
+    id: "wevolver-h7", short: "Wevolver — tolerancja H7 (ISO 286)", author: "Wevolver",
+    title: "H7 Tolerance Explained: ISO 286 Hole Tolerance Charts",
+    url: "https://www.wevolver.com/article/h7-tolerance-explained-iso-286-hole-tolerance-charts", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): 10H7 = 10,000–10,015 mm, bo 10 należy do przedziału powyżej 6 do 10; H7 nie określa kształtu, walcowość i prostoliniowość wymagają osobnego oznaczenia (ISO 14405-1).",
+  },
+  "hoffmann-sprawdzian-h7": {
+    id: "hoffmann-sprawdzian-h7", short: "Hoffmann — sprawdziany tłoczkowe graniczne H7", author: "Hoffmann Group",
+    title: "Sprawdziany tłoczkowe graniczne H7 (karta danych, nr kat. 484000)",
+    url: "https://cdn.hoffmann-group.com/dsh/pl-PL/dsh_pl-pl_55026.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): sprawdziany tłoczkowe graniczne o tolerancji H7 ze stroną przechodnią i nieprzechodnią; strona przechodnia sprawdzianów roboczych z naddatkiem na ścieranie wg DIN 7164; tolerancje wg ISO 1938-1 i DIN 2245-1.",
+  },
+  "mitutoyo-srednicowki": {
+    id: "mitutoyo-srednicowki", short: "Mitutoyo — średnicówki czujnikowe (karta dystrybutora)", author: "Mitutoyo (Sumipol)",
+    title: "Bore Gages — Technical Data", url: "https://www.sumipol.com/en/?p=22297", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): do ustawienia średnicówki przed pomiarem służą pierścienie nastawcze i przyrząd do sprawdzania średnicówek.",
+  },
+  "sandvik-corobore-skala": {
+    id: "sandvik-corobore-skala", short: "Sandvik Coromant — skala CoroBore 825", author: "Sandvik Coromant",
+    title: "Setting scale for CoroBore 825 and Fine boring head 391.37A / 391.37B (Fine boring — how to apply)",
+    url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/299ea0ea-017f-4e91-b921-46947da5f3b8/setting_scale_for_corobore825.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): pełny obrót skali przesuwa płytkę o 0,25 mm promieniowo, średnica zmienia się o 0,5 mm; 50 działek, działka 0,010 mm na średnicy; noniusz 5 działek, 0,002 mm.",
+  },
+  "haas-g76-frezarka": {
+    id: "haas-g76-frezarka", short: "Haas — G76 na frezarce", author: "Haas Automation",
+    title: "G76 Fine Boring Canned Cycle (Group 09)",
+    url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=mill.value=G76.html", accessed: "12/2026",
+    control: "Haas NGC; nie przenosić ustawień Haas na FANUC",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): Q — wartość odsunięcia, zawsze przyrostowa; I, J — odsunięcie w X albo Y, gdy brak Q; P — postój na dnie; cykl używa ostatniego kierunku obrotów.",
+  },
+  "machinerys-handbook-31": {
+    id: "machinerys-handbook-31", short: "Machinery's Handbook, wyd. 31 — cykl G76", author: "Industrial Press",
+    title: "Machinery's Handbook, 31st Edition — CNC programming, Fig. 23 G76 Fixed Cycle", edition: "31",
+    note: "Cytowane bez odnośnika: dostępna kopia nie pochodzi od wydawcy.",
+    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): po osiągnięciu głębokości wrzeciono zatrzymuje się w orientacji, narzędzie odsuwa się o Q i wraca do poziomu R; przy ustawianiu wytaczadła operator kieruje wierzchołek ostrza przeciwnie do kierunku odsunięcia, w trybie orientacji (M19 w MDI).",
   },
   // V3.1c — noże tokarskie
   "sandvik-jakosc-toczenie": {

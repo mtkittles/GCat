@@ -97,7 +97,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     nazwa: "Rozwiertak maszynowy",
     parametry: [
       { k: "d", label: "D", opis: "Średnica rozwiertaka", opcje: D([6, 10, 16]) },
-      { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [4, 6, 8].map((v) => ({ v, label: String(v), aria: `${v} ostrzy` })) },
+      { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [4, 6, 8].map((v) => ({ v, label: String(v), aria: `${v} ${v === 4 ? "ostrza" : "ostrzy"}` })) },
     ],
     start: { d: 10, z: 6 },
     buduj: (p) => rozwiertak({ d: num(p, "d"), z: num(p, "z") }),
@@ -178,9 +178,9 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     nazwa: "Wytaczadło",
     parametry: [
       { k: "rodzaj", label: "Głowica", opis: "Rodzaj głowicy", opcje: [{ v: "zgrubna", label: "zgrubna" }, { v: "dokladna", label: "dokładna" }] },
-      { k: "d", label: "D", opis: "Średnica wytaczania", opcje: D([40, 63, 80]) },
+      { k: "d", label: "D", opis: "Średnica wytaczania", opcje: D([30, 40, 63]) },
     ],
-    start: { rodzaj: "zgrubna", d: 63 },
+    start: { rodzaj: "zgrubna", d: 30 },
     buduj: (p) => wytaczadlo({ rodzaj: p.rodzaj as "zgrubna", d: num(p, "d") }),
     lista: "wytaczadlo",
     info: (p) => [["Głowica", p.rodzaj === "zgrubna" ? "zgrubna · 2 płytki na tej samej średnicy" : "dokładna · 1 płytka, nastawa średnicy"], ["D", `⌀${p.d}`], ["Płytka", "romb 80° (C)"]],

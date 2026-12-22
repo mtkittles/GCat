@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Dim, Fig, Step, T } from "@/components/fig";
 import { Wiertlo } from "@/components/fig-narzedzia";
 import { PosuwGwintowania, PrzekrojGwintu, RodzajeGwintownikow, TorFrezaGwint } from "./interaktywne-gwinty";
+import { CyklRozwiercania, DalejOtwor, EtapyG76, GlowiceWytaczarskie, NastawaSkali, PomiarH7, PrzejscieRozwiercania, WarstwaNaddatku } from "./interaktywne-rozwiercanie";
 import { CykleWiercenia, FazaPoWierceniu, GlebokoscWiertla, KatyNawiertaka, PredkoscPlytek, PrzesuniecieWiertla } from "./interaktywne-otwory";
 
 /*
@@ -208,31 +209,35 @@ export function ThreadMill() {
 
 /* ================= rozwiertak: nakrój, część prowadząca, naddatek ================= */
 export function Reamer() {
-  const ax = 70, r = 20, x0 = 18, x1 = 110, x2 = 280, ch = 7;
-  const xs = [130, 160, 190, 220, 250];
+  const ax = 70, r = 20, x0 = 18, x1 = 110, x2 = 272, ch = 7, ex = 326, er = 20;
   return (
-    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={214} legend={[["acc", "krawędź skrawająca"], "allow", "stock"]}
-      caption={<>U góry rozwiertak w widoku z boku, u dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
+    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={220} legend={[["acc", "krawędź skrawająca nakroju"], ["cut", "łysinka"], ["allow", "warstwa naddatku"], "stock"]}
+      caption={<>U góry rozwiertak z rowkami prostymi z boku i od czoła, u dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
       {(c) => (
         <g>
-          <line x1={8} y1={ax} x2={300} y2={ax} className="axis-c" />
+          <line x1={8} y1={ax} x2={x2 + 10} y2={ax} className="axis-c" />
           <path d={`M ${x0 + 4} ${ax - 14} H ${x1} V ${ax + 14} H ${x0 + 4} L ${x0} ${ax + 10} V ${ax - 10} Z`} className="holder" />
           <path d={P([[x1, ax - r], [x2 - ch, ax - r], [x2, ax - r + ch], [x2, ax + r - ch], [x2 - ch, ax + r], [x1, ax + r]])} className="cutter" />
-          {xs.map((x) => <rect key={x} x={x - 4} y={ax - r} width={8} height={2 * r} className="holder" />)}
+          {[-12, 0, 12].map((y) => <line key={y} x1={x1 + 14} y1={ax + y} x2={x2 - ch - 4} y2={ax + y} className="p-con" />)}
           <line x1={x2 - ch} y1={ax - r} x2={x2} y2={ax - r + ch} className="p-acc thick" />
           <line x1={x2 - ch} y1={ax + r} x2={x2} y2={ax + r - ch} className="p-acc thick" />
+          {/* widok od czoła: sześć ostrzy, łysinki na obwodzie */}
+          <circle cx={ex} cy={ax} r={er} className="holder" />
+          {Array.from({ length: 6 }, (_, i) => { const [fx, fy] = at(ex, ax, er, i * 60 + 30), [gx, gy] = at(ex, ax, er * 0.55, i * 60 + 18); return <path key={i} d={`M ${fx.toFixed(1)} ${fy.toFixed(1)} L ${gx.toFixed(1)} ${gy.toFixed(1)} L ${at(ex, ax, er, i * 60 + 6)[0].toFixed(1)} ${at(ex, ax, er, i * 60 + 6)[1].toFixed(1)}`} className="panel-bg p-con" />; })}
+          {Array.from({ length: 6 }, (_, i) => <path key={i} d={arc(ex, ax, er, i * 60 + 32, i * 60 + 44)} className="p-cut thick" fill="none" />)}
           <line x1={64} y1={30} x2={64} y2={ax - 14} className="p-ext" /><Step x={64} y={22} n={1} />
-          <line x1={196} y1={30} x2={196} y2={ax - r} className="p-ext" /><Step x={196} y={22} n={2} />
-          <line x1={300} y1={34} x2={x2 - 3} y2={ax - r + 3} className="p-ext" /><Step x={306} y={28} n={3} />
+          <line x1={190} y1={30} x2={190} y2={ax - r} className="p-ext" /><Step x={190} y={22} n={2} />
+          <line x1={x2 + 6} y1={30} x2={x2 - 3} y2={ax - r + 3} className="p-ext" /><Step x={x2 + 10} y={24} n={3} />
           {/* przekrój otworu: przed (wiertło) i po (rozwiertak) */}
-          <rect x={40} y={124} width={280} height={18} fill={c.hatch} className="p-con" />
-          <rect x={40} y={182} width={280} height={18} fill={c.hatch} className="p-con" />
-          <rect x={40} y={142} width={280} height={6} className="allow" />
-          <rect x={40} y={176} width={280} height={6} className="allow" />
-          <line x1={20} y1={162} x2={340} y2={162} className="axis-c" />
-          <line x1={300} y1={146} x2={326} y2={118} className="p-ext" /><Step x={332} y={112} n={4} />
-          <Dim c={c} x1={90} y1={148} x2={90} y2={176} label="d" lside={1} />
-          <Dim c={c} x1={200} y1={142} x2={200} y2={182} label="D" lside={1} />
+          <rect x={40} y={124} width={250} height={18} fill={c.hatch} className="p-con" />
+          <rect x={40} y={182} width={250} height={18} fill={c.hatch} className="p-con" />
+          <rect x={40} y={142} width={250} height={9} className="allow" />
+          <rect x={40} y={173} width={250} height={9} className="allow" />
+          <line x1={20} y1={162} x2={310} y2={162} className="axis-c" />
+          <line x1={306} y1={124} x2={280} y2={146} className="p-ext" /><Step x={312} y={118} n={4} />
+          <Dim c={c} x1={90} y1={151} x2={90} y2={173} label="d" lside={1} />
+          <Dim c={c} x1={190} y1={142} x2={190} y2={182} label="D" lside={1} />
+          <line x1={250} y1={177} x2={262} y2={212} className="p-ext" /><T x={266} y={212} cls="t-sm">a/2</T>
         </g>
       )}
     </Fig>
@@ -240,58 +245,7 @@ export function Reamer() {
 }
 
 /* ================= głowice wytaczarskie w otworze: zgrubna i dokładna (przekrój) ================= */
-export function BoringHeads() {
-  const yt = 78, yb = 214, Rb = 52, ap = 11, yc = 150;   // yt — czoło detalu, yc — położenie ostrzy
-  const panel = (cx: number, kind: "two" | "one", c: Ctx) => {
-    const wall = (sgn: number) => {
-      const xin = cx + sgn * Rb, xpre = cx + sgn * (Rb - ap), xo = cx + sgn * (Rb + 22);
-      return <path d={P([[xo, yt], [xin, yt], [xin, yc], [xpre, yc + 4], [xpre, yb], [xo, yb]])} fill={c.hatch} className="p-con" />;
-    };
-    const cart = (sgn: number) => (
-      <g>
-        <rect x={Math.min(cx + sgn * 8, cx + sgn * (Rb - 10))} y={yc - 22} width={Rb - 18} height={14} className="holder" />
-        <path d={P([[cx + sgn * (Rb - 12), yc - 22], [cx + sgn * Rb, yc - 4], [cx + sgn * (Rb - 6), yc + 2], [cx + sgn * (Rb - 18), yc - 8]])} className="cutter" />
-        <line x1={cx + sgn * Rb} y1={yc - 4} x2={cx + sgn * (Rb - 6)} y2={yc + 2} className="p-acc thick" />
-      </g>
-    );
-    return (
-      <g>
-        {wall(-1)}{wall(1)}
-        <rect x={cx - 15} y={8} width={30} height={30} className="holder" />
-        <rect x={cx - 30} y={38} width={60} height={yc - 60} className="holder" />
-        {kind === "two" ? <>{cart(-1)}{cart(1)}</> : cart(1)}
-        {kind === "one" && (
-          <g>
-            <circle cx={cx - 8} cy={64} r={13} className="panel-bg" />
-            {Array.from({ length: 12 }, (_, i) => { const [x0, y0] = at(cx - 8, 64, 13, i * 30), [x1, y1] = at(cx - 8, 64, i % 3 ? 10 : 8, i * 30); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} className="p-acc" />; })}
-            <line x1={cx - 8} y1={64} x2={cx - 8} y2={54} className="p-con" />
-          </g>
-        )}
-        <line x1={cx} y1={4} x2={cx} y2={yb + 4} className="axis-c" />
-      </g>
-    );
-  };
-  return (
-    <Fig id="tbh" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" h={248} legend={[["acc", "krawędź skrawająca i podziałka"], "stock", "dim"]}
-      caption={<>Przekrój otworu: nad ostrzami otwór wytoczony, pod nimi wstępny, mniejszy o ap. Z lewej głowica zgrubna z dwoma ostrzami, z prawej dokładna z jednym ostrzem i podziałką nastawy (proporcje poglądowe).</>}>
-      {(c) => (
-        <g>
-          {panel(90, "two", c)}
-          {panel(270, "one", c)}
-          <line x1={180} y1={10} x2={180} y2={238} className="p-cons" />
-          <line x1={270 + Rb - ap} y1={yc + 2} x2={270 + Rb - ap} y2={yc - 42} className="p-ext" />
-          <Dim c={c} x1={270 + Rb - ap} y1={yc - 38} x2={270 + Rb} y2={yc - 38} label="ap" lside={-1} />
-          <line x1={58} y1={24} x2={76} y2={24} className="p-ext" /><Step x={50} y={24} n={1} />
-          <line x1={20} y1={yc + 22} x2={90 - Rb + 4} y2={yc - 2} className="p-ext" /><Step x={16} y={yc + 28} n={2} />
-          <line x1={344} y1={yc + 22} x2={270 + Rb - 2} y2={yc - 2} className="p-ext" /><Step x={346} y={yc + 28} n={3} />
-          <line x1={226} y1={44} x2={270 - 18} y2={58} className="p-ext" /><Step x={220} y={40} n={4} />
-          <T x={90} y={236} anchor="middle" cls="t-sm">zgrubna</T>
-          <T x={270} y={236} anchor="middle" cls="t-sm">dokładna</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
+export const BoringHeads = GlowiceWytaczarskie;
 
 export const otworyFigs: Record<string, () => ReactNode> = {
   "tech-wiertlo-budowa": () => <TwistDrill />,
@@ -310,4 +264,12 @@ export const otworyFigs: Record<string, () => ReactNode> = {
   "tech-frez-gwint": () => <ThreadMill />,
   "tech-rozwiertak": () => <Reamer />,
   "tech-wytaczadlo": () => <BoringHeads />,
+  "tech-rozwiertak-naddatek": () => <WarstwaNaddatku wariant="rozwiertak" />,
+  "tech-rozwiertak-przejscie": () => <PrzejscieRozwiercania />,
+  "tech-rozwiertak-cykle": () => <CyklRozwiercania />,
+  "tech-rozwiertak-pomiar": () => <PomiarH7 />,
+  "tech-wytaczadlo-naddatek": () => <WarstwaNaddatku wariant="wytaczadlo" />,
+  "tech-wytaczadlo-g76": () => <EtapyG76 />,
+  "tech-wytaczadlo-nastawa": () => <NastawaSkali />,
+  "tech-otwor-dalej": () => <DalejOtwor />,
 };
