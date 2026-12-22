@@ -115,3 +115,33 @@ export function wariantWyt(p: number) {
 /* ───────── 08.07: wysokość ostrza przy planowaniu ───────── */
 /** Najmniejsza odległość toru punktu ostrza od osi przy planowaniu do X = xk (średnica) i odchyłce wysokości dh [mm]. */
 export const odlegloscOdOsi = (dh: number, xk = -1.6) => (xk <= 0 ? Math.abs(dh) : Math.hypot(xk / 2, dh));
+
+/* ───────── 08.05–08.08: wspólny zespół wrzeciono → oprawka → frez (decyzja Łukasza 2026-12-22) ───────── */
+/** Złącze 7:24 wielkości 40 (SK40 / BT40), frez z węglika ⌀10 z czterema ostrzami, trzpień kontrolny ⌀12. */
+export const ZESPOL = { zlacze: "SK40", frez: { D: 10, z: 4 }, trzpien: 12 } as const;
+
+/** Zbieżność stożka kołowego C = (D − d) / L; zmiana średnicy na długości L. */
+export const zmianaSrednicy = (L: number, licznik: number, mianownik: number) => (L * licznik) / mianownik;
+export const ZBIEZNOSCI: [string, number, number][] = [["7:24", 7, 24], ["1:10 (HSK)", 1, 10], ["1:20 (Capto)", 1, 20]];
+
+/* ───────── 08.08: bicie na trzpieniu kontrolnym i promienie ostrzy ───────── */
+/** Pytanie otwierające 08.08: wskazania −0,004…+0,006 mm; model czystego mimośrodu: e = 5 µm, przesunięcie zera +0,001 mm. */
+export const BICIE_TRZPIEN = { e: 0.005, w0: 0.001 } as const;
+/** TIR = wskazanie największe − najmniejsze w pełnym obrocie. */
+export const tir = (w: number[]) => Math.max(...w) - Math.min(...w);
+/**
+  Promienie ostrzy względem osi wrzeciona, gdy oś freza jest przesunięta o e [mm]: ostrze k pod kątem φ0 + k·360°/z
+  od kierunku przesunięcia. Zwraca r_k − R [mm]. Dla dyskretnych ostrzy skrajne wartości nie muszą osiągać ±e.
+*/
+export function promienieOstrzy(R: number, e: number, z: number, phi0Deg = 0): number[] {
+  return Array.from({ length: z }, (_, k) => {
+    const a = ((phi0Deg + (k * 360) / z) * Math.PI) / 180;
+    return Math.hypot(R + e * Math.cos(a), e * Math.sin(a)) - R;
+  });
+}
+
+/* ───────── 08.08: ugięcie pręta utwierdzonego, siła poprzeczna na końcu ───────── */
+/** Linia ugięcia y(x) = F⊥·x²(3L − x)/(6EI), znormalizowana do 1 na końcu (x = L). */
+export const liniaUgiecia = (x: number, L: number) => (x * x * (3 * L - x)) / (2 * L ** 3);
+/** Stosunek ugięć dwóch wariantów przy tej samej sile i materiale: (L2/L1)³ · (D1/D2)⁴. */
+export const stosunekUgiec = (L1: number, D1: number, L2: number, D2: number) => (L2 / L1) ** 3 * (D1 / D2) ** 4;
