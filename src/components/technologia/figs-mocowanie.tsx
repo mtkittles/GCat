@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
+import { KostkaPrzesuniecie, WalekOpor, Zamocowania } from "./interaktywne-przedmiot";
 
 /*
   Rysunki V3.4b cz. 1 (dział Mocowanie: oprawki, złącza wrzeciona, bicie i wysięg) — styl jak figs-oprawki.tsx:
@@ -392,6 +393,70 @@ export function Locate321() {
   );
 }
 
+
+/* ================= miniatury kart działu (raport 08, decyzja 3A: osobne uproszczone miniatury bez numerów) ================= */
+const R4 = (x: number, y: number, w: number, h: number) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
+
+/** 08.01: kostka w imadle z góry — co ustala, co dociska */
+export function MiniUstalanie() {
+  return (
+    <Fig id="mu1" title="Ustalanie, mocowanie i podparcie" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={R4(50, 34, 220, 16)} className="p-fill-acc" /><path d={R4(50, 34, 220, 16)} className="p-acc" fill="none" />
+          <path d={R4(64, 50, 170, 80)} fill={c.hatch} className="p-con" />
+          <path d={R4(50, 130, 220, 16)} className="holder" />
+          <path d={R4(50, 64, 14, 52)} className="p-fill-acc" /><path d={R4(50, 64, 14, 52)} className="p-acc" fill="none" />
+          <line x1={150} y1={170} x2={150} y2={150} className="p-acc thick" markerEnd={c.a("acc")} />
+          <T x={160} y={26} anchor="middle" cls="t-sm t-acc">ustala: szczęka stała</T>
+          <T x={44} y={94} anchor="end" cls="t-sm t-acc">opór</T>
+          <T x={160} y={174} cls="t-sm">dociska: szczęka ruchoma</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.02: trzy grupy styków 3-2-1 */
+export function Mini321() {
+  const tri = (x: number, y: number) => P([[x, y], [x - 8, y + 12], [x + 8, y + 12]]);
+  const triR = (x: number, y: number) => P([[x, y], [x - 12, y - 8], [x - 12, y + 8]]);
+  return (
+    <Fig id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={R4(90, 40, 170, 100)} fill={c.hatch} className="p-con" />
+          {[[110, 128], [240, 128], [175, 56]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} className="p-acc" fill="none" strokeWidth={2} />)}
+          {[[120, 140], [230, 140]].map(([x, y], i) => <path key={i} d={tri(x, y)} className="p-fill-acc" />)}
+          <path d={triR(90, 90)} className="p-fill-acc" />
+          <T x={175} y={170} anchor="middle" cls="t-sm t-acc">3 na spodzie · 2 z boku · 1 z czoła</T>
+          <T x={175} y={28} anchor="middle" cls="t-sm">widok z góry</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.03: imadło — szczęka stała i podkładki */
+export function MiniImadlo() {
+  return (
+    <Fig id="mu3" title="Imadło maszynowe" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={R4(40, 146, 240, 18)} className="holder" />
+          <path d={R4(70, 52, 26, 94)} className="p-fill-acc" /><path d={R4(70, 52, 26, 94)} className="p-acc" fill="none" />
+          <path d={R4(224, 52, 26, 94)} className="holder" />
+          <path d={R4(104, 108, 16, 38)} className="p-fill-acc" /><path d={R4(200, 108, 16, 38)} className="p-fill-acc" />
+          <path d={R4(96, 62, 128, 46)} fill={c.hatch} className="p-con" />
+          <line x1={292} y1={86} x2={254} y2={86} className="p-acc thick" markerEnd={c.a("acc")} />
+          <T x={83} y={40} anchor="middle" cls="t-sm t-acc">szczęka stała</T>
+          <T x={160} y={176} anchor="middle" cls="t-sm t-acc">podkładki</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-oprawki-przekroj": () => <ChuckTypes />,
   "tech-zlacza-wrzeciona": () => <SpindleInterfaces />,
@@ -401,4 +466,10 @@ export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-imadlo-budowa": () => <ViseParts />,
   "tech-imadlo-ustawienie": () => <ViseIndicate />,
   "tech-bazowanie-321": () => <Locate321 />,
+  "tech-zamocowania": () => <Zamocowania />,
+  "tech-kostka-przesuniecie": () => <KostkaPrzesuniecie />,
+  "tech-walek-opor": () => <WalekOpor />,
+  "tech-mini-ustalanie": () => <MiniUstalanie />,
+  "tech-mini-321": () => <Mini321 />,
+  "tech-mini-imadlo": () => <MiniImadlo />,
 };

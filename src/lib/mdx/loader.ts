@@ -333,6 +333,14 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   const artKeys = new Set(arts.map((a) => `${a.data.dzial}/${a.data.slug}`));
   for (const d of out.technologia.dzialy) for (const r of [...d.wejscia.flatMap((w) => [w.artykul, w.potem]), ...(d.dalej ? [d.dalej.artykul] : [])])
     if (!artKeys.has(r)) fail(path.join(techDir, "dzialy.yaml"), [{ message: `dział „${d.slug}”: nie ma artykułu „${r}”` }]);
+  for (const d of out.technologia.dzialy) {
+    const w = d.grupy.flatMap((g) => g.artykuly);
+    const bad = [
+      ...w.filter((r) => !artKeys.has(r) || !r.startsWith(`${d.slug}/`)).map((r) => `dział „${d.slug}”, grupy: artykuł „${r}” nie należy do działu`),
+      ...w.filter((r, i) => w.indexOf(r) !== i).map((r) => `dział „${d.slug}”, grupy: „${r}” w dwóch grupach`),
+    ];
+    if (bad.length) fail(path.join(techDir, "dzialy.yaml"), bad.map((message) => ({ message })));
+  }
   const anchors = new Set(out.slownik.map((h) => h.data.anchor));
   const checkPowiazane = (a: { file: string; data: { powiazane: Artykul["powiazane"] } }, self: string) => {
     const p = a.data.powiazane;

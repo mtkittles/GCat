@@ -63,6 +63,22 @@
   zakres: >-
     Oprawki ER, Weldon, hydrauliczne i termokurczliwe, stożki SK/BT, HSK i Capto,
     bicie i wysięg, imadła, uchwyty tokarskie, kieł.
+  lead: >-
+    Zobacz, jak ustalić położenie przedmiotu i zamocować go do obróbki. Dowiedz
+    się, jak dobrać oprawkę, sprawdzić bicie narzędzia i ocenić wpływ wysięgu na
+    jego ugięcie.
+  grupy:
+    - tytul: Mocowanie przedmiotu
+      artykuly:
+        - mocowanie/ustalanie-mocowanie-i-podparcie
+        - mocowanie/bazowanie-i-mocowanie-przedmiotu
+        - mocowanie/imadlo-maszynowe
+        - mocowanie/uchwyty-tokarskie-i-kiel
+    - tytul: Mocowanie narzędzia
+      artykuly:
+        - mocowanie/zlacza-wrzeciona
+        - mocowanie/oprawki-narzedziowe
+        - mocowanie/bicie-i-wysieg
   icon: mocowanie
   order: 50
 - slug: materialy

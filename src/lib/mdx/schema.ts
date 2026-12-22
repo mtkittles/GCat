@@ -119,6 +119,8 @@ export const dzialSchema = z.strictObject({
   wejscia: z.array(z.strictObject({ napis: text, opis: text, artykul: artykulRef, potem: artykulRef })).default([]),
   /** odsyłacz pod listą do artykułu z innego działu */
   dalej: z.strictObject({ napis: text, artykul: artykulRef }).optional(),
+  /** śródtytuły listy artykułów działu (np. przedmiot / narzędzie); puste grupy po filtrowaniu się chowają */
+  grupy: z.array(z.strictObject({ tytul: text, artykuly: z.array(artykulRef).min(1) })).default([]),
   icon: z.enum(DZIAL_IKONY),
   order: z.number().int().positive(),
   /** kafel podwójnej szerokości na /technologia */

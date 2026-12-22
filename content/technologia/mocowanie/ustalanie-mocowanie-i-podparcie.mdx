@@ -1,0 +1,114 @@
+---
+title: Ustalanie, mocowanie i podparcie
+slug: ustalanie-mocowanie-i-podparcie
+dzial: mocowanie
+typ: temat
+order: 10
+short: >-
+  Co wyznacza położenie przedmiotu, co go dociska i gdzie potrzebne jest
+  dodatkowe podparcie? Dwa przykłady: kostka w imadle i wałek w uchwycie.
+miniatura: tech-mini-ustalanie
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-22
+sources:
+  - id: carrlane-bazowanie
+    where: >-
+      elementy ustalające wyznaczają położenie przedmiotu, docisk utrzymuje
+      kontakt z nimi; siły skrawania mają iść w oparcia
+  - id: sbctc-frezarka
+    where: >-
+      szczęka stała daje powierzchnię prostopadłą do podstawy; szczęka ruchoma
+      dociska przedmiot do szczęki stałej
+  - id: utoronto-frezarka
+    where: podkładki równoległe unoszą przedmiot ponad prowadnice szczęk imadła
+  - id: uw-imadlo
+    where: >-
+      przedmiot na podkładkach, obrobiona krawędź przy szczęce stałej, po
+      zaciśnięciu dobity młotkiem z miękkim bijakiem
+  - id: ctemag-oporka
+    where: >-
+      opór w uchwycie daje powtarzalne położenie części w osi Z i pomaga
+      zamocować ją prosto w szczękach
+  - id: travers-oporka
+    where: >-
+      opór pozwala wracać z kolejnymi sztukami do tego samego położenia
+  - id: cim-dlugie-walki
+    where: >-
+      konik podpiera koniec długiego przedmiotu; kieł obrotowy obraca się razem
+      z przedmiotem
+  - id: haas-tg0092
+    where: >-
+      niepodparty przedmiot drga; nakiełek wierci się nawiertakiem 60°, żeby kieł
+      dobrze w nim usiadł
+powiazane:
+  kody:
+    - g54-g59
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - bazowanie
+  - mocowanie
+---
+Dwie identyczne kostki obrabiasz w tym samym imadle. Program i zero przedmiotu się nie zmieniają. Obie kostki są mocno zaciśnięte, ale drugą przed zaciśnięciem przesunięto o 1 mm wzdłuż szczęk. Co stanie się z odległością osi otworu od lewej krawędzi?
+
+Mocne zaciśnięcie nie odpowiada na to pytanie. Położenie części wyznaczają inne elementy niż te, które ją trzymają. Ta lekcja rozdziela trzy funkcje zamocowania.
+
+## Trzy pytania przed obróbką \{#trzy-pytania}
+
+* **Ustalanie.** Co wyznacza położenie przedmiotu względem przyrządu? W imadle są to podkładki równoległe, szczęka stała i opór boczny.
+* **Mocowanie.** Co utrzymuje przedmiot w ustalonym położeniu podczas obróbki? W imadle szczęka ruchoma dociska kostkę do szczęki stałej.
+* **Podparcie.** Co przejmuje obciążenie i ogranicza ugięcie? Podkładki pod kostką przenoszą obciążenie i jednocześnie wyznaczają jej wysokość.
+
+Carr Lane opisuje to tak: elementy ustalające wyznaczają położenie, a docisk ma utrzymać z nimi kontakt. Główne siły skrawania mają iść w elementy ustalające, a nie w sam docisk.
+
+Jeden element może pełnić kilka funkcji. Wybierz element na schemacie albo przyciskiem i zaznacz, co według Ciebie robi.
+
+<Diagram id="tech-zamocowania" />
+
+Dodatkowa podpora może tylko ograniczać odkształcenie już ustalonego przedmiotu. Nie może zmieniać jego położenia. Więcej o tym w lekcji [Ustalanie według zasady 3-2-1](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
+
+## Frezowanie: kostka w imadle \{#kostka}
+
+Kostka ma wymiary 100 × 60 × 40 mm. Leży na dwóch podkładkach równoległych, które unoszą ją ponad prowadnice szczęk. Obrobiona ściana przylega do szczęki stałej, a szczęka ruchoma dociska do niej kostkę. Instrukcje warsztatowe (UW–Madison, SBCTC) każą po zaciśnięciu dobić przedmiot do podkładek młotkiem z miękkim bijakiem.
+
+Załóżmy, że oś otworu leży 20 mm od lewej krawędzi pierwszej kostki. Drugą kostkę przesunięto o 1 mm w prawo. Wiertło trafia w to samo miejsce względem stołu, więc odległość od lewej krawędzi wynosi teraz **19 mm**. Przesunięcie kostki w lewo dałoby 21 mm. Pomijamy pozostałe odchyłki.
+
+<Diagram id="tech-kostka-przesuniecie" />
+
+Opór boczny pozwala powtarzalnie ustalać położenie kolejnych kostek wzdłuż szczęk. Warunek: powierzchnie muszą do siebie prawidłowo przylegać, bez wiórów i zadziorów.
+
+<Rozwin tytul="Dla zaawansowanych: ustalenie a układ współrzędnych">
+  Ustalenie części w imadle i ustawienie układu współrzędnych przedmiotu to dwie czynności. W przykładzie zachowaliśmy tę samą korekcję układu (np. [G54](/kody/g54-g59)) i orientację osi. Jeśli położenie każdej kolejnej części mierzysz osobno i aktualizujesz układ, wynik może być inny. Wtedy przesunięta kostka dostanie otwór we właściwym miejscu, ale kosztem pomiaru przy każdej sztuce.
+</Rozwin>
+
+## Toczenie: wałek w uchwycie \{#walek}
+
+W uchwycie samocentrującym szczęki centrują wałek i zaciskają go na powierzchni walcowej. Ten sam element ustala oś wałka i go dociska. Lewe czoło przylega do oporu osiowego. To on określa głębokość wsunięcia wałka. CTE i Travers opisują opór jako sposób na powtarzalne położenie kolejnych sztuk w osi Z.
+
+Z drugiej strony kieł konika wchodzi w nakiełek i podpiera wysunięty koniec wałka. Ogranicza jego ugięcie podczas obróbki. Haas wymienia brak podparcia wśród przyczyn drgań przy toczeniu. Nakiełek wierci się nawiertakiem 60°, żeby kieł dobrze w nim usiadł.
+
+<Diagram id="tech-walek-opor" />
+
+Szczęki ustalają położenie osi, ale nie położenie wzdłuż niej. Dlatego dwa wałki tej samej długości mogą wystawać z uchwytu na różną długość. Pokazany układ to jeden z możliwych. Przy toczeniu w kłach rola kłów jest inna, a moment przenosi zabierak, nie szczęki. Rodzaje uchwytów i sposoby podparcia omawia lekcja [Uchwyty tokarskie i podparcie kłem](/technologia/mocowanie/uchwyty-tokarskie-i-kiel).
+
+## Co dalej \{#co-dalej}
+
+* Zasada 3-2-1 i dobór miejsc styku: [Ustalanie według zasady 3-2-1](/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu).
+* Ustawienie imadła i kontrola przylegania: [Imadło maszynowe](/technologia/mocowanie/imadlo-maszynowe).
+* Wzory na siłę zacisku pomijamy tu celowo. Schemat funkcji nie służy do doboru siły mocowania.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Mocno nie znaczy w tym samym miejscu.** Docisk utrzymuje przedmiot, ale położenie wyznaczają opory, podkładki i szczęka stała.
+* **Wiór lub zadzior na oporze.** Przedmiot opiera się wtedy o zanieczyszczenie, a nie o opór. Przed włożeniem kolejnej sztuki oczyść powierzchnie styku.
+* **Podpora, która przestawia część.** Dodatkowa podpora dosunięta zbyt mocno może unieść przedmiot z podkładek. Ma tylko dotykać już ustalonej części.
+* **Wałek bez oporu.** Szczęki nie wyznaczają położenia wzdłuż osi. Bez oporu długość wysunięcia zależy od tego, jak włożono sztukę.

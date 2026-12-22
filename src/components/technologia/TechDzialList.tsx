@@ -12,7 +12,11 @@ import { ArrowRight } from "lucide-react";
 */
 const OBR: Obrobka[] = ["frezowanie", "toczenie", "wiercenie"];
 
-export default function TechDzialList({ arts, thumbs }: { arts: TechArt[]; thumbs: Record<string, ReactNode> }) {
+const norm = (n: number) => `${n} ${n === 1 ? "norma" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "normy" : "norm"}`;
+
+export interface Grupa { tytul: string; artykuly: string[] }
+
+export default function TechDzialList({ arts, thumbs, grupy = [] }: { arts: TechArt[]; thumbs: Record<string, ReactNode>; grupy?: Grupa[] }) {
   const pro = useProAccess();
   const all = useMemo(() => arts.filter((a) => a.plan === "free" || pro), [arts, pro]);
   const [obr, setObr] = useState<Obrobka | null>(null);
@@ -20,6 +24,24 @@ export default function TechDzialList({ arts, thumbs }: { arts: TechArt[]; thumb
   const shown = all.filter((a) => (!obr || a.obrobka.includes(obr)) && (!lvl || a.poziom === lvl));
   const nObr = (o: Obrobka) => all.filter((a) => a.obrobka.includes(o) && (!lvl || a.poziom === lvl)).length;
   const nLvl = (l: 1 | 2 | 3) => all.filter((a) => a.poziom === l && (!obr || a.obrobka.includes(obr))).length;
+  const lista = (xs: TechArt[]) => (
+    <ul className="tech-list">
+      {xs.map((a) => (
+        <li key={a.key}>
+          <Link href={artHref(a)} className="tech-row" aria-labelledby={`t-${a.slug}`} aria-describedby={`o-${a.slug}`}>
+            {thumbs[a.key]}
+            <span className="tech-row-txt">
+              <span className="tech-k">{TYP_LABEL[a.typ]}{a.plan === "pro" ? " · Pro" : ""}{a.stan === "szkic" ? " · szkic" : ""}</span>
+              <b id={`t-${a.slug}`}>{a.title}</b>
+              <span className="tech-row-short" id={`o-${a.slug}`}>{a.short}</span>
+              <span className="tech-row-meta">{levelName(a.poziom)} · {a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")} · {a.minutes} min{a.normy.length ? ` · ${norm(a.normy.length)}` : ""}</span>
+              <span className="tech-row-go">Czytaj<ArrowRight aria-hidden /></span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <div className="grid gap-4">
       {all.length > 1 && (
@@ -42,22 +64,18 @@ export default function TechDzialList({ arts, thumbs }: { arts: TechArt[]; thumb
           <p className="tech-ile" role="status">Wyświetlono {shown.length} z {all.length}</p>
         </div>
       )}
-      <ul className="tech-list">
-        {shown.map((a) => (
-          <li key={a.key}>
-            <Link href={artHref(a)} className="tech-row" aria-labelledby={`t-${a.slug}`} aria-describedby={`o-${a.slug}`}>
-              {thumbs[a.key]}
-              <span className="tech-row-txt">
-                <span className="tech-k">{TYP_LABEL[a.typ]}{a.plan === "pro" ? " · Pro" : ""}{a.stan === "szkic" ? " · szkic" : ""}</span>
-                <b id={`t-${a.slug}`}>{a.title}</b>
-                <span className="tech-row-short" id={`o-${a.slug}`}>{a.short}</span>
-                <span className="tech-row-meta">{levelName(a.poziom)} · {a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")} · {a.minutes} min{a.normy.length ? ` · ${a.normy.join(", ")}` : ""}</span>
-                <span className="tech-row-go">Czytaj<ArrowRight aria-hidden /></span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {grupy.length === 0 ? lista(shown) : (() => {
+        const w = new Set(grupy.flatMap((g) => g.artykuly));
+        const reszta = shown.filter((a) => !w.has(a.key));
+        return [...grupy.map((g) => ({ tytul: g.tytul, arts: shown.filter((a) => g.artykuly.includes(a.key)) })), { tytul: "Pozostałe", arts: reszta }]
+          .filter((g) => g.arts.length > 0)
+          .map((g) => (
+            <section key={g.tytul} className="tech-grupa" aria-labelledby={`g-${g.tytul}`}>
+              <h2 id={`g-${g.tytul}`} className="tech-grupa-t">{g.tytul}</h2>
+              {lista(g.arts)}
+            </section>
+          ));
+      })()}
       {all.length > 0 && shown.length === 0 && <p className="text-muted">Brak artykułów dla wybranych filtrów.</p>}
     </div>
   );
