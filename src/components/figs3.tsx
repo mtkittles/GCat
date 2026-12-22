@@ -186,8 +186,7 @@ export function BoreExit() {
             );
           })}
           <line x1={m.X(70 + hr) - 1.5} y1={m.Y(-24)} x2={m.X(70 + hr) - 1.5} y2={m.Y(-1)} className="p-bad thick" />
-          <T x={m.X(70 + hr) + 5} y={m.Y(-9)} cls="t-bad t-b">ryzyko</T>
-          <T x={m.X(70 + hr) + 5} y={m.Y(-9) + 14} cls="t-bad t-b">zarysowania</T>
+          <T x={m.X(88)} y={m.Y(8)} anchor="end" cls="t-bad t-b">ryzyko zarysowania</T>
           <T x={m.X(70 - hr) - 4} y={m.Y(-25) + 4} anchor="end" cls="t-acc t-b">stop wrzeciona</T>
         </g>
       )}
