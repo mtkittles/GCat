@@ -64,7 +64,7 @@ export function utworzM(el: HTMLElement, start: StanM, onRender: () => void): Sc
 
   const M = (color: number, metal = 0.6, rough = 0.38, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: rough, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, ...extra });
   const mats = {
-    uchwyt: M(0x4a4f57, 0.6, 0.45), szczeka: M(0x6c727b), przedmiot: M(0xc9ced5, 0.7, 0.3),
+    uchwyt: M(0x4a4f57, 0.6, 0.45), szczeka: M(0x6c727b), przedmiot: M(0xc9ced5, 0.7, 0.3, { side: THREE.DoubleSide }),
     glowica: M(0x5b6068, 0.55, 0.5), blok: M(0x8a9099), korpus: M(0x9aa1aa, 0.75, 0.32), plytka: M(0x33373d, 0.6, 0.4),
     ostrze: M(0xc6cbd2, 0.9, 0.24), krawedz: new THREE.MeshStandardMaterial({ color: css("--accent", 0xf97316), emissive: css("--accent", 0xf97316), emissiveIntensity: 0.4 }),
   };
@@ -89,10 +89,10 @@ export function utworzM(el: HTMLElement, start: StanM, onRender: () => void): Sc
     etyk = [];
     const wyt = s.n === "wyt";
     // uchwyt i trzy szczęki (wysięg 60)
-    dodaj(obrotowa([[-130, 0], [-130, 80], [-60, 80], [-60, 0]]), mats.uchwyt);
+    dodaj(obrotowa([[-92, 0], [-92, 56], [-60, 56], [-60, 0]]), mats.uchwyt);
     for (const k of [0, 1, 2]) {
       const a = Math.PI / 2 + (k * 2 * Math.PI) / 3;
-      const g = pudlo(-60, -42, 20, 44, -11, 11); g.rotateX(a - Math.PI / 2);
+      const g = pudlo(-60, -44, 20, 40, -9, 9); g.rotateX(a - Math.PI / 2);
       dodaj(g, mats.szczeka);
     }
     // przedmiot: pręt ⌀40, przy wytaczaku z otworem ⌀26 do Z−30
@@ -134,10 +134,9 @@ export function utworzM(el: HTMLElement, start: StanM, onRender: () => void): Sc
     }
     // blok narzędziowy i wycinek głowicy rewolwerowej (oś głowicy równoległa do osi wrzeciona)
     if (!wyt) dodaj(pudlo(xBlok[0], xBlok[1], yBlok, yBlok + 44, zBlok[0], zBlok[1]), mats.blok);
-    const Rg = 150, yG = yBlok + 44 + Rg - 8;
-    const glow = new THREE.CylinderGeometry(Rg, Rg, 70, 48, 1, false, 1.5 * Math.PI - 0.32, 0.64);
-    glow.rotateZ(Math.PI / 2); glow.translate((xBlok[0] + xBlok[1]) / 2, yG, 0);
-    dodaj(glow, mats.glowica);
+    // wycinek głowicy: płyta za blokiem (uproszczenie, bez rzeczywistego kształtu tarczy)
+    const xm = (xBlok[0] + xBlok[1]) / 2, sz = Math.max(70, xBlok[1] - xBlok[0] + 30);
+    dodaj(pudlo(xm - sz / 2, xm + sz / 2, yBlok + 44, yBlok + 60, -40, 40), mats.glowica);
     etyk.push({ tekst: "blok", p: new THREE.Vector3(xBlok[1] + 4, yBlok + 22, zBlok[1] + 4) }, { tekst: "głowica rewolwerowa", p: new THREE.Vector3((xBlok[0] + xBlok[1]) / 2, yBlok + 70, 30) });
     const bb = new THREE.Box3().setFromObject(grupa);
     bb.getCenter(srodek); zasieg = bb.getSize(new THREE.Vector3()).length();
@@ -149,10 +148,10 @@ export function utworzM(el: HTMLElement, start: StanM, onRender: () => void): Sc
   let wid: WidokM = "izo";
   function widok(w: WidokM) {
     wid = w;
-    const c = srodek.clone().applyMatrix4(swiat.matrixWorld), d = zasieg * 1.15;
+    const c = srodek.clone().applyMatrix4(swiat.matrixWorld), d = zasieg * 1.05;
     camera.up.set(0, 1, 0);
     // three: x = Z tokarki, y = pion, z = −X (promień narzędzia od strony −z)
-    const dir = w === "izo" ? new THREE.Vector3(0.75, 0.6, -0.9) : w === "czolo" ? new THREE.Vector3(1, 0.02, 0) : new THREE.Vector3(0, 1, 0.0001);
+    const dir = w === "izo" ? new THREE.Vector3(1, 0.95, -0.3) : w === "czolo" ? new THREE.Vector3(1, 0.02, 0) : new THREE.Vector3(0, 1, 0.0001);
     if (w === "gora") camera.up.set(1, 0, 0);
     camera.position.copy(c).addScaledVector(dir.normalize(), d);
     controls.target.copy(c); camera.lookAt(c); controls.update(); render();
