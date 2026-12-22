@@ -5,8 +5,10 @@ dzial: mocowanie
 typ: temat
 order: 50
 short: >-
-  Jak oprawka narzędziowa łączy się z wrzecionem frezarki — stożki SK i BT, HSK,
-  Coromant Capto — i dlaczego oparcie także czołem daje sztywniejsze połączenie.
+  Porównaj złącza SK, BT, HSK i Coromant Capto. Zobacz, które powierzchnie
+  stykają się po zaciśnięciu oprawki i co sprawdzić przed jej doborem do
+  wrzeciona.
+miniatura: tech-mini-zlacze
 obrobka:
   - frezowanie
   - wiercenie
@@ -15,6 +17,7 @@ normy:
   - ISO 7388-1
   - ISO 7388-2
   - ISO 12164-1
+  - DIN 69893-5
   - ISO 26623-1
 stan: szkic
 plan: free
@@ -46,10 +49,17 @@ sources:
       zacisk zawsze przez trzpień, gniazdo centruje stożek bez styku czoła;
       wielkości SK30, SK40, SK50; trzpień wymienia się regularnie z powodu
       zużycia
+  - id: bigdaishowa-big-plus
+    where: >-
+      wrzeciono i oprawka BIG-PLUS wykonane tak, że szczelina między czołem
+      wrzeciona a kołnierzem zamyka się razem ze stykiem stożka; oprawka
+      standardowa we wrzecionie BIG-PLUS i odwrotnie pracuje, ale bez
+      jednoczesnego styku
   - id: iso12164-1
     where: >-
-      HSK forma A z rowkowanym kołnierzem do automatycznej wymiany, forma C bez
-      rowka do wymiany ręcznej; moment przez zabieraki na końcu chwytu i tarcie
+      ISO 12164-1:2023 wymienia typy A, AB, C, CB i EB; HSK forma A z rowkowanym
+      kołnierzem do automatycznej wymiany, forma C bez rowka do wymiany ręcznej;
+      moment przez zabieraki na końcu chwytu i tarcie
   - id: din69893-5
     where: >-
       HSK forma E do szybkoobrotowych wrzecion, moment przenoszony tarciem,
@@ -76,35 +86,59 @@ tagi:
   - mocowanie
   - bicie
 ---
-Oprawka siedzi we wrzecionie na stożku. Złącze musi wycentrować oprawkę, przenieść moment i utrzymać ją przy sile skrawania, która próbuje ją wygiąć. Frezarki mają zwykle jedno z trzech złączy: stożek 7:24 (SK, BT), HSK albo Coromant Capto. Stożka oprawki nie da się zmienić bez zmiany wrzeciona, więc rodzaj złącza wynika z maszyny.
+Na stole leżą dwie oprawki oznaczone SK40 i BT40. Obie mają stożek 7:24. Czy na tej podstawie możesz zamienić jedną na drugą?
+
+Nie. Sama zbieżność i oznaczenie wielkości nie przesądzają o zgodności. Sprawdź w dokumentacji obrabiarki typ i wielkość złącza oraz wykonanie kołnierza. Ważne są też współpraca z chwytakiem zmieniacza i zabierakami oraz wymagany trzpień zaciągowy. Warianty dopuszczone przez producenta oceniaj jako komplet.
+
+Ta lekcja dotyczy jednego styku w zespole wrzeciono → oprawka → frez: oprawki z wrzecionem. Drugą stronę oprawki, czyli mocowanie freza ⌀10, opisuje lekcja [Oprawki narzędziowe](/technologia/mocowanie/oprawki-narzedziowe). Pomiar bicia całego zespołu jest w lekcji [Bicie i wysięg narzędzia](/technologia/mocowanie/bicie-i-wysieg).
 
 ## Teoria \{#teoria}
 
+W tej lekcji porównamy trzy rodziny złączy: stożek 7:24, HSK i Coromant Capto. Spotyka się też inne rozwiązania, więc frezarka nie musi mieć żadnego z nich.
+
+W każdym złączu rozdzielamy trzy funkcje. Centrowanie ustala oś oprawki. Zacisk dociska ją osiowo do gniazda. Przenoszenie momentu chroni ją przed obróceniem we wrzecionie. Wybierz złącze i funkcję:
+
 <Diagram id="tech-zlacza-wrzeciona" />
 
-**Stożek 7:24 (SK, BT).** Według Sandvik Coromant stożek 7:24 pochodzi z 1927 roku. W latach 60. dostał rowek chwytaka i trzpień do automatycznej wymiany narzędzi i powstały odmiany MAS-BT (Azja), ISO/DIN (Europa) i CAT-V (Ameryka). Meusburger podaje, że SK opisuje ISO 7388-1 (dawniej DIN 69871), a BT — ISO 7388-2 (dawniej JIS B 6339). Odmiany różnią się między innymi kołnierzem, rowkiem chwytaka i rowkami zabieraków. Typowe wielkości to SK30, SK40 i SK50. Oprawkę wciąga do wrzeciona trzpień, a moment przenoszą zabieraki. Gniazdo centruje sam stożek, bez styku czoła kołnierza. Sandvik Coromant wskazuje dwie wady: małą sztywność na zginanie i ograniczone obroty.
+**Stożek 7:24 (SK, BT).** SK i BT to warianty tego samego stożka. Meusburger podaje, że SK opisuje ISO 7388-1 (dawniej DIN 69871), a BT ISO 7388-2 (dawniej JIS B 6339). Różnią się m.in. kołnierzem, rowkiem chwytaka i rowkami zabieraków. W typowym wrzecionie z automatyczną wymianą mechanizm zaciskowy chwyta trzpień zaciągowy i wciąga oprawkę do gniazda. Oprawkę centruje stożek, bez styku czoła kołnierza. Moment przenoszą zabieraki.
 
-**BIG-PLUS.** To odmiana stożka 7:24 z dokładniejszymi tolerancjami. Oprawka styka się z wrzecionem stożkiem i czołem kołnierza, ale nadal trzyma ją trzpień.
+**BIG-PLUS.** To odmiana stożka 7:24 ze stykiem stożka i czoła kołnierza naraz. BIG DAISHOWA podaje, że wymaga to wrzeciona i oprawki wykonanych w tym systemie. Oprawka standardowa we wrzecionie BIG-PLUS pracuje, ale bez jednoczesnego styku. To samo dotyczy oprawki BIG-PLUS we wrzecionie standardowym.
 
-**HSK.** ISO 12164-1 opisuje stożek wydrążony 1:10 z kołnierzem, który styka się czołem z wrzecionem. Cięgno zaciska oprawkę od środka segmentami, bez trzpienia. Według Sandvik Coromant przy tej samej sile cięgna kołnierz HSK dostaje dwa razy większą siłę zacisku niż stożek 7:24. Sztywność promieniowa jest do pięciu razy większa. Forma A ma rowek do automatycznej wymiany i przenosi moment zabierakami i tarciem, forma C służy do wymiany ręcznej. Forma E (DIN 69893-5) przenosi moment tylko tarciem i jest przeznaczona do wrzecion szybkoobrotowych. Wielkość odpowiada średnicy kołnierza: HSK-A 40, 50, 63, 80 i 100 (ISCAR).
+**HSK.** Krótki stożek wydrążony 1:10 przylega do gniazda razem z czołem kołnierza. Segmenty mechanizmu zaciskają oprawkę od wewnątrz, w wydrążeniu chwytu. Szczegóły zależą od wykonania. ISO 12164-1:2023 wymienia typy A, AB, C, CB i EB. W formie A moment przenoszą zabieraki i tarcie. Formę E opisuje osobno DIN 69893-5; nie jest tym samym co EB.
 
-**Coromant Capto.** ISO 26623-1 opisuje stożek wielokątny z kołnierzem stykającym się czołem. Przekrój to trójkąt o wypukłych bokach, więc moment przenosi sam kształt, bez zabieraków. Według Sandvik Coromant stożek ma zbieżność 1:20 i jest samohamowny. Oprawkę zaciskają segmenty w rowku albo śruba centralna. Gwintowany otwór pozwala składać zespół z modułów: przedłużek, redukcji i głowic.
+**Coromant Capto.** Coromant Capto to nazwa handlowa Sandvik Coromant. Wymiary i oznaczenia chwytu opisuje ISO 26623-1. Przekrój chwytu to wielokąt o wypukłych bokach, a zbieżność wynosi 1:20. Kołnierz przylega czołem. Moment przenosi kształt wielokąta, bez zabieraków.
 
-<Table caption="Złącza według Sandvik Coromant, ISO 12164-1, DIN 69893-5 i ISO 26623-1" sort="true">
-  | Złącze              | Stożek          | Styk czoła | Moment             | Zacisk              |
-  | ------------------- | --------------- | ---------- | ------------------ | ------------------- |
-  | SK, BT (ISO 7388)   | 7:24            | nie        | zabieraki          | trzpień             |
-  | BIG-PLUS            | 7:24            | tak        | zabieraki          | trzpień             |
-  | HSK-A (ISO 12164-1) | 1:10, wydrążony | tak        | zabieraki i tarcie | cięgno, segmenty    |
-  | HSK-E (DIN 69893-5) | 1:10, wydrążony | tak        | tarcie             | cięgno              |
-  | Capto (ISO 26623-1) | 1:20, wielokąt  | tak        | kształt            | segmenty albo śruba |
+## Jak odczytać zbieżność \{#zbieznosc}
+
+Dla stożka kołowego zbieżność to C = (D − d)/L. Zapis 7:24 oznacza zmianę średnicy o 7 mm na 24 mm długości. To nie jest kąt 7° ani zmiana promienia o 7 mm.
+
+<Diagram id="tech-zbieznosc" />
+
+<Table caption="Trzy funkcje złącza według Meusburger, BIG DAISHOWA, ISO 12164-1, DIN 69893-5 i Sandvik Coromant">
+  | Złącze      | Centrowanie           | Zacisk                        | Przenoszenie momentu |
+  | ----------- | --------------------- | ----------------------------- | -------------------- |
+  | SK, BT 7:24 | stożek                | trzpień zaciągowy             | zabieraki            |
+  | BIG-PLUS    | stożek i czoło (para) | trzpień zaciągowy             | zabieraki            |
+  | HSK-A       | stożek 1:10 i czoło   | od wewnątrz, w wydrążeniu     | zabieraki i tarcie   |
+  | HSK-E       | stożek 1:10 i czoło   | od wewnątrz, w wydrążeniu     | tarcie               |
+  | Capto       | wielokąt 1:20 i czoło | segmenty albo śruba centralna | kształt wielokąta    |
 </Table>
 
-Sandvik Coromant porównał złącza w badaniach WZL Aachen i Fraunhofer IPT. Capto C6 przeniosło moment 2,29 razy większy niż HSK-A 63, a sztywność złącza na zginanie była 1,65 razy większa. To dane producenta złącza Capto.
+## Po zmianie zespołu \{#po-zmianie}
+
+Inna oprawka albo przedłużka zmienia długość zespołu. Po zmianie sprawdź długość i odpowiedni wpis w tabeli narzędzi. W programowaniu opisanym na karcie [G43/G49](/kody/g43-g49) G43 włącza kompensację długości, a adres H wybiera jej rejestr. Sposób zapisu zależy od sterowania.
+
+<Rozwin tytul="Dla zaawansowanych: historia, sztywność i badania porównawcze">
+  Według Sandvik Coromant stożek 7:24 pochodzi z 1927 roku. W latach 60. dostał rowek chwytaka i trzpień do automatycznej wymiany. Powstały wtedy odmiany MAS-BT, ISO/DIN i CAT-V. Sandvik Coromant wskazuje dwie wady tego złącza: małą sztywność na zginanie i ograniczone obroty. Do dużych obrotów zaleca HSK E albo F.
+
+  Ten sam producent podaje, że przy tej samej sile cięgna kołnierz HSK dostaje dwa razy większą siłę zacisku niż stożek 7:24. Sztywność promieniowa ma być do pięciu razy większa. Wielkość HSK odpowiada średnicy kołnierza: HSK-A 40, 50, 63, 80 i 100 (ISCAR).
+
+  Sandvik Coromant przytacza badanie WZL Aachen z 2009 r. Porównano w nim Capto C6 z HSK-A 63. Stosunek wartości momentu w badaniu odporności na skręcanie wyniósł 2,29, a stosunek sztywności złącza przy zginaniu 1,65. To dane producenta złącza Capto w warunkach tego badania. Nie przeliczaj ich na dopuszczalne momenty pracy ani na wynik całej obrabiarki.
+</Rozwin>
 
 ## Na co uważać \{#na-co-uważać}
 
 * **SK i BT nie są zamienne.** Obie mają stożek 7:24, ale inny kołnierz i rowki. Rodzaj złącza i trzpienia podaje dokumentacja maszyny.
+* **Podwójny styk tylko w zgodnej parze.** Element standardowy dopuszczony przez producenta nie daje jednoczesnego styku stożka i czoła.
 * **Zużyty trzpień.** Meusburger zaleca regularną wymianę trzpienia z powodu zużycia.
-* **Duże obroty na stożku 7:24.** Sandvik Coromant wskazuje ograniczone obroty tego złącza. Do dużych obrotów zaleca HSK E albo F.
-* **Długość narzędzia.** Długość mierzy się od płaszczyzny odniesienia wrzeciona do punktu programowanego. Inna oprawka albo przedłużka zmienia tę długość, więc korektor H (G43) trzeba zmierzyć ponownie.
+* **Próba zamiany na maszynie.** Zgodność oprawki z wrzecionem sprawdzasz w dokumentacji, a nie przez wkładanie oprawki do wrzeciona.

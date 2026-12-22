@@ -373,10 +373,50 @@ export function ProbaBicia() {
   );
 }
 
+/** 08.05: stożek w gnieździe wrzeciona, styk podświetlony */
+export function MiniZlacze() {
+  return (
+    <Fig id="mu6" title="Złącza oprawki z wrzecionem" w={320} h={180}>
+      {(c) => (
+        <g>
+          <path d={P([[60, 14], [60, 110], [130, 110], [146, 40], [174, 40], [190, 110], [260, 110], [260, 14]])} fill={c.hatch} className="p-con" />
+          <path d={P([[130, 112], [146, 42], [174, 42], [190, 112]])} className="cutter" />
+          <path d={R4(108, 112, 104, 18)} className="cutter" /><path d={R4(138, 130, 44, 36)} className="cutter" />
+          <line x1={130} y1={112} x2={146} y2={42} className="p-acc thick" /><line x1={190} y1={112} x2={174} y2={42} className="p-acc thick" />
+          <line x1={108} y1={111} x2={212} y2={111} className="p-acc thick" />
+          <T x={244} y={136} anchor="middle" cls="t-sm t-acc">stożek i czoło</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/** 08.08: frez od czoła z przesuniętą osią */
+export function MiniBicie() {
+  return (
+    <Fig id="mu7" title="Bicie i wysięg narzędzia" w={320} h={180}>
+      {() => (
+        <g>
+          <circle cx={110} cy={90} r={56} className="p-cons" fill="none" />
+          <circle cx={122} cy={90} r={56} className="p-con" fill="none" />
+          {[0, 90, 180, 270].map((a) => <circle key={a} cx={Math.round(122 + 56 * Math.cos((a * Math.PI) / 180))} cy={Math.round(90 - 56 * Math.sin((a * Math.PI) / 180))} r={5} className="mz-on" />)}
+          <circle cx={110} cy={90} r={2.5} className="cz-os" /><circle cx={122} cy={90} r={2.5} className="p-fill-acc" />
+          <path d={R4(220, 20, 34, 40)} className="holder" />
+          <path d="M 230 60 Q 230 120 244 160 L 254 160 Q 244 120 244 60 Z" className="cutter" />
+          <T x={110} y={170} anchor="middle" cls="t-sm">bicie</T>
+          <T x={262} y={170} anchor="middle" cls="t-sm">ugięcie</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
 export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-oprawki-przekroj": () => <ChuckTypes />,
   "tech-zlacza-wrzeciona": () => <Zlacza />,
   "tech-zbieznosc": () => <Zbieznosc />,
+  "tech-mini-zlacze": () => <MiniZlacze />,
+  "tech-mini-bicie": () => <MiniBicie />,
   "tech-bicie-ostrzy": () => <BicieOstrzy />,
   "tech-ugiecie-warianty": () => <UgiecieWarianty />,
   "tech-proba-bicia": () => <ProbaBicia />,
