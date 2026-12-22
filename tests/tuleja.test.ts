@@ -4,26 +4,27 @@ import { readFileSync } from "node:fs";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { PrzekrojOtworu, TorZewnetrzny } from "@/components/technologia/interaktywne-tuleja";
-import { programDo } from "@/content/tulejaM36";
+import { DosuwGwintu, PrzecinanieTulei, PrzekrojOtworu, SynchronizacjaG32, TorZewnetrzny } from "@/components/technologia/interaktywne-tuleja";
+import { PRZEJSCIA_G32, programDo, programG32 } from "@/content/tulejaM36";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
-import { granicaLimitu, hTeor, obrotyG96, poziomyG71, przeswit, rKonturu, tabelaWytaczania, vcNa, wiertlo } from "@/lib/tuleja";
+import { czasOdcinka, d2Metr, granicaLimitu, hTeor, katWzniosu, obrotyG96, obrotyRozbiegu, poziomyG71, przecinanie, przejsciaG32, przeswit, rKonturu, tabelaWytaczania, vcNa, vfGwint, wiertlo, zPrzecinania } from "@/lib/tuleja";
 
-const sim = (plik: string) => {
-  const m = readFileSync(`content/technologia/narzedzia/${plik}.mdx`, "utf8").match(/<Sim mode="lathe"[^>]*>\s*```\n([\s\S]*?)\n\s*```/);
-  return m![1].split("\n").map((l) => l.replace(/^ {2}/, "")).join("\n");
-};
+const sims = (plik: string) => [...readFileSync(`content/technologia/narzedzia/${plik}.mdx`, "utf8").matchAll(/<Sim mode="lathe"[^>]*>\s*```\n([\s\S]*?)\n\s*```/g)]
+  .map((m) => m[1].split("\n").map((l) => l.replace(/^ {2}/, "")).join("\n"));
+const sim = (plik: string) => sims(plik)[0];
 const lathe = (src: string) => parseProgram(src, { diameterX: true });
 
 describe("wspólny program tulei", () => {
   it("karty pokazują program do swojej operacji", () => {
     expect(sim("noz-tokarski-zewnetrzny")).toBe(programDo("zewnetrzne"));
     expect(sim("noz-tokarski-wewnetrzny")).toBe(programDo("wytaczanie"));
+    expect(sim("przecinak")).toBe(programDo("przeciecie"));
+    expect(sims("noz-do-gwintow")).toEqual([programG32(), programDo("gwint")]);
   });
   it("parser i walidator bez uwag", () => {
-    for (const op of ["zewnetrzne", "wytaczanie"] as const) {
-      const p = lathe(programDo(op));
+    for (const src of [programDo("zewnetrzne"), programDo("wytaczanie"), programDo("przeciecie"), programG32()]) {
+      const p = lathe(src);
       expect(p.lines.flatMap((l) => l.errors)).toEqual([]); expect(validate(p)).toEqual([]);
     }
   });
@@ -36,6 +37,34 @@ describe("wspólny program tulei", () => {
     const src = programDo("wytaczanie");
     expect(src).toContain("G01 X-1.6 F0.15"); expect(src).toContain("G01 Z-35. F0.1"); expect((src.match(/G01 Z-30\./g) ?? []).length).toBe(3);
     expect(src).toMatch(/G01 X22\.\nG00 Z2\./);
+  });
+});
+
+describe("E8b: rowek, gwint, przecięcie", () => {
+  it("G76 i G32 kończą każde przejście na Z−21,5 w rowku, dno ⌀34,12", () => {
+    for (const src of [programDo("gwint"), programG32()]) {
+      const g = lathe(src).segments.filter((x) => x.kind === "linear" && x.to.z === -21.5 && x.from.z > 4);
+      expect(g.length).toBe(6); expect(Math.min(...g.map((x) => x.to.x)) * 2).toBeCloseTo(34.12, 6);
+    }
+  });
+  it("przejścia G32: X = 36 − 2a, Z = 5 − a · tg 29°, zgodne z programem", () => {
+    expect(przejsciaG32().map((p) => [p.x, p.z])).toEqual(PRZEJSCIA_G32.map(([x, z]) => [x, z]));
+    expect(programG32()).not.toMatch(/G00 X3\d\.\d+ Z/);
+  });
+  it("rowek Z−20…Z−23 ⌀33 lewym narożem na Z−23; przecięcie Z−43 + 3 = Z−40", () => {
+    const src = programDo("przeciecie");
+    expect(src).toMatch(/G00 Z-23\.\nG00 X40\.\nG01 X33\. F0\.05/); expect(src).toMatch(/G00 Z-43\.\nG01 X4\. F0\.1\nG01 X1\. F0\.025/);
+    expect(zPrzecinania(-40, 3, "lewe")).toBe(-43); expect(zPrzecinania(-40, 3, "prawe")).toBe(-40);
+  });
+  it("przecinanie: 955 / 2500 / 2500 obr/min, 120 / 31,42 / 7,85 m/min, 60 obrotów w 1,44 s", () => {
+    expect([40, 4, 1].map((x) => Math.round(przecinanie(x).n))).toEqual([955, 2500, 2500]);
+    expect(przecinanie(4).vc).toBeCloseTo(31.42, 2); expect(przecinanie(1).vc).toBeCloseTo(7.85, 2); expect(przecinanie(4).f).toBe(0.025);
+    expect(obrotyG96(120, 4, Infinity)).toBeCloseTo(9549.3, 1); expect(granicaLimitu(120, 2500)).toBeCloseTo(15.28, 2);
+    expect(czasOdcinka(4, 1, 0.025, 2500)).toEqual({ obr: 60, s: 1.44 });
+  });
+  it("gwint: d2 35,026, φ 0,78°, ISCAR 2,48°, vf 1200 i 2400, rozbieg 3,33 obr.", () => {
+    expect(d2Metr(36, 1.5)).toBeCloseTo(35.026, 3); expect(katWzniosu(1.5, d2Metr(36, 1.5))).toBeCloseTo(0.78, 2); expect(katWzniosu(2.5, 18.376)).toBeCloseTo(2.48, 2);
+    expect(vfGwint(800, 1.5)).toBe(1200); expect(vfGwint(800, 1.5, 2)).toBe(2400); expect(obrotyRozbiegu(5, 1.5)).toBeCloseTo(3.33, 2);
   });
 });
 
@@ -79,6 +108,14 @@ describe("grafiki", () => {
     const e = render(createElement(TorZewnetrzny));
     expect(e.textContent).toContain("⌀−1,60 · R −0,80"); klik(e, "0,8 mm za osią"); expect(e.textContent).toContain("Tak. X podaje średnicę");
     klik(e, "4. G70"); expect(e.textContent).toContain("G42, środek naroża");
+  });
+  it("przecinanie, G32 i dosuw: odczyty", () => {
+    const e = render(createElement(PrzecinanieTulei)); expect(e.textContent).toContain("Z−43"); expect(e.textContent).toContain("⌀1,00 · R 0,50");
+    klik(e, "Prawe naroże"); expect(e.textContent).toContain("Z−40");
+    act(() => root!.unmount()); el!.remove();
+    const g = render(createElement(SynchronizacjaG32)); expect(g.textContent).toContain("1200 mm/min"); klik(g, "2 (L = 3)"); expect(g.textContent).toContain("2400 mm/min");
+    act(() => root!.unmount()); el!.remove();
+    const d = render(createElement(DosuwGwintu)); expect(d.textContent).toContain("0,94 mm"); klik(d, "2"); expect(d.textContent).toContain("0,19 mm");
   });
   it("przekrój: 118° pokazuje miejscowe ap 3,18 mm", () => {
     const e = render(createElement(PrzekrojOtworu)); expect(e.textContent).toContain("Z−31,36");

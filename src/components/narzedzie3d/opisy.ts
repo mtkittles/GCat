@@ -277,7 +277,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Płytka gwintowa",
-      "opis": "ma zarys gwintu, np. 60° dla gwintu metrycznego. Płytka z pełnym zarysem toczy też wierzchołki zarysu, płytka V — tylko bruzdę."
+      "opis": "ma zarys gwintu, w przykładzie metrycznym 60°."
     },
     {
       "nazwa": "Podkładka",
