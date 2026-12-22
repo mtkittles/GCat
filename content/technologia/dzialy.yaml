@@ -78,6 +78,7 @@
       artykuly:
         - mocowanie/zlacza-wrzeciona
         - mocowanie/oprawki-narzedziowe
+        - mocowanie/mocowanie-noza-i-wytaczaka
         - mocowanie/bicie-i-wysieg
   icon: mocowanie
   order: 50

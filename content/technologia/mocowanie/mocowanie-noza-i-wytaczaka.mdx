@@ -1,0 +1,137 @@
+---
+title: Mocowanie noża tokarskiego i wytaczaka
+slug: mocowanie-noza-i-wytaczaka
+dzial: mocowanie
+typ: temat
+order: 70
+short: >-
+  Sprawdź, jak osadzić nóż w głowicy rewolwerowej, ocenić położenie ostrza
+  względem osi wrzeciona i odróżnić wysięg wytaczaka od długości jego
+  zamocowania.
+miniatura: tech-mini-noz
+obrobka:
+  - toczenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-22
+sources:
+  - id: gutenberg-planowanie
+    where: >-
+      nóż przy planowaniu zostawia wypukłość przy środku; nóż nad osią nie
+      skrawa w środku, pod osią skrawa źle
+  - id: otmt-sc4
+    where: >-
+      ostrze za wysoko albo za nisko zostawia mały występ w środku czoła;
+      planowanie pozwala sprawdzić wysokość ostrza
+  - id: seco-dlugi-wysieg
+    where: >-
+      wytaczak możliwie krótki, ale sięgający całego otworu; średnica możliwie
+      duża, która mieści się w otworze i zostawia miejsce na wióry
+  - id: sandvik-ustawienie-toczenia
+    where: >-
+      przy długim wysięgu zalecana długość zamocowania 4 × średnica trzonka;
+      tuleje EasyFix ustawiają wysokość ostrza zatrzaskiem w rowku trzonka
+  - id: sandvik-ustawienie-gwintowania
+    where: >-
+      zalecana długość zamocowania 2,5–5 × średnica trzonka, zależnie od
+      konstrukcji wytaczaka
+  - id: sandvik-a16r-sducr07
+    where: "wytaczak A16R-SDUCR 07: trzonek ⌀16, Dmin 20"
+  - id: iscar-vdi
+    where: >-
+      VDI DIN 69880: szybka wymiana oprawek w głowicy tarczowej, prosty chwyt i
+      styk czołowy kołnierza
+  - id: novagrup-bmt
+    where: >-
+      oprawka BMT przykręcona śrubami wprost do głowicy, przed montażem czysta
+      powierzchnia styku
+  - id: themachinist-bmt
+    where: oprawka BMT przylega do czoła tarczy, cztery śruby i cztery wpusty
+powiazane:
+  kody:
+    - g96-g97
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - mocowanie
+  - wysieg
+---
+Po planowaniu na środku czoła wałka pozostał niewielki występ. Program przewidywał dojście za oś, do X−1.6. Co sprawdzisz przed zmianą korekcji narzędzia?
+
+Jednym z możliwych powodów jest położenie czynnej krawędzi powyżej albo poniżej osi wrzeciona. Najpierw porównaj rzeczywiste osadzenie i orientację narzędzia z kartą ustawczą. Sprawdź stan naroża, wywołany numer narzędzia i korekcji oraz zaprogramowany koniec przejścia. Sam wygląd występu nie rozstrzyga o przyczynie.
+
+## Teoria \{#teoria}
+
+**Od głowicy do ostrza.** Głowica rewolwerowa trzyma blok narzędziowy. Nóż zewnętrzny ma trzonek prostokątny osadzony w gnieździe bloku. Wytaczak ma trzonek walcowy, w tym przykładzie w tulei rozciętej. Na trzonku jest gniazdo płytki, a w nim płytka z czynną krawędzią. Każdy z tych elementów ma własną nazwę, dlatego unikamy dla nich wspólnego słowa „oprawka”.
+
+Przykład pochodzi z tulei z kart noży tokarskich: pręt ⌀40, wysięg 60 mm, nóż CNMG 120408 i wytaczak ⌀16 w otworze ⌀26.
+
+<Diagram id="tech-mocowanie-noza-3d" />
+
+## Nóż zewnętrzny \{#noz-zewnetrzny}
+
+Przed osadzeniem oczyść powierzchnie ustalające bloku i trzonka. Trzonek ma przylegać do gniazda, a nóż pracować w kierunku zgodnym z programem. Obok szczęk zostaw wolną przestrzeń na dojazd. Śruba mocująca płytkę i śruby mocujące trzonek to osobne elementy. Moment dokręcania podaje producent danego systemu.
+
+Wysokość ostrza mierzy się względem linii przez środek osi wrzeciona. Odchyłkę Δh liczymy prostopadle do płaszczyzny roboczej XZ.
+
+<Diagram id="tech-wysokosc-ostrza" />
+
+Instrukcje tokarek opisują ten sam objaw. Ostrze za wysoko albo za nisko zostawia w środku czoła mały występ (OTMT). Dlatego planowanie bywa wygodnym sposobem sprawdzenia wysokości. Ostrze nad osią nie skrawa w samym środku, a pod osią skrawa źle (Elementary lathe practice). Skutek zależy jednak od położenia głowicy i orientacji noża, więc znak Δh nie ma jednego, uniwersalnego skutku.
+
+W typowej tokarce dwuosiowej przesunięcie w X zmienia położenie w płaszczyźnie roboczej. Nie usuwa mechanicznej odchyłki wysokości. Nie przejeżdżaj więc za oś „na zapas” i nie podkładaj przypadkowych podkładek. Kontrolę wykonaj metodą przewidzianą dla maszyny i narzędzia. Odróżnij jedno źle osadzone narzędzie od problemu z ustawieniem bloku albo głowicy. Ustawienie bloku i głowicy sprawdza się według dokumentacji maszyny.
+
+## Wytaczak \{#wytaczak}
+
+Na przekroju wzdłużnym rozróżniamy pięć wymiarów:
+
+* **D**: średnica trzonka, tu 16 mm,
+* **L**: wysięg od czoła tulei do czynnego naroża,
+* **Lz**: długość trzonka objęta mocowaniem,
+* **H**: wymagana głębokość obróbki, tu 30 mm,
+* **Dmin**: najmniejsza średnica otworu dla danego narzędzia z katalogu, tu 20 mm.
+
+Dmin nie jest średnicą trzonka. Sprawdź też obrys główki, śruby i płytki oraz miejsce na wióry. Przekrój poprzeczny pokazuje karta [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+
+Seco zaleca wytaczak możliwie krótki, ale sięgający całego otworu. Średnica ma być możliwie duża, o ile mieści się w otworze i zostawia miejsce na wióry. Sandvik Coromant podaje dla tulei zalecaną długość zamocowania 4 × D. W poradniku gwintowania ten sam producent podaje 2,5–5 × D, zależnie od konstrukcji wytaczaka. Długość zamocowania i dopuszczalny wysięg to dwa osobne warunki.
+
+<Diagram id="tech-wysieg-wytaczaka" />
+
+**Zadanie.** Wartości przyjęte do rachunku. Otwór ma głębokość 30 mm. Odstęp czoła tulei od czoła części przy najgłębszym położeniu ostrza wynosi 5 mm. Wymagany wysięg to więc co najmniej 35 mm. Z karty ustawienia przyjmujemy niezależny warunek Lz ≥ 64 mm.
+
+| Wariant | L     | L/D  | Lz    | Wynik kontroli geometrycznej                        |
+| ------- | ----- | ---- | ----- | --------------------------------------------------- |
+| A       | 35 mm | 2,19 | 64 mm | spełnia oba podane warunki                          |
+| B       | 47 mm | 2,94 | 52 mm | sięga do dna, ale za krótki odcinek jest zamocowany |
+
+W obu wariantach L + Lz = 99 mm, bo cały wsunięty odcinek pracuje w tulei. Wysunięcie o 12 mm zwiększa zasięg i zmniejsza długość zamocowania. Spełnienie obu warunków nie dopuszcza jeszcze zabiegu. Zostają wymagania narzędzia, średnica i profil otworu, droga dojazdu i wycofania, obciążenie oraz miejsce na wióry.
+
+<Rozwin tytul="Dla zaawansowanych: VDI i BMT">
+  Systemy VDI i BMT określają połączenie bloku z głowicą. Przekrój trzonka noża i średnica gniazda wytaczaka opisują inne połączenie: narzędzia z blokiem.
+
+  **VDI (DIN 69880).** Oprawka ma prosty chwyt walcowy, który wchodzi w otwór tarczy głowicy, i kołnierz przylegający czołem. ISCAR opisuje ten system jako szybką wymianę oprawek w głowicach tarczowych, głównie dla narzędzi stałych.
+
+  **BMT.** Oprawka przylega podstawą do czoła tarczy i jest przykręcona śrubami. The Machinist opisuje cztery śruby i cztery wpusty ustalające. Instrukcja oprawek BMT każe przed montażem oczyścić powierzchnię styku.
+
+  Szczegóły montażu zależą od wykonania głowicy i bloku. Sprawdź je w dokumentacji maszyny.
+</Rozwin>
+
+## Kontrola przed obróbką \{#kontrola}
+
+Po bezpiecznym zatrzymaniu i zabezpieczeniu maszyny zgodnie z jej instrukcją:
+
+1. Sprawdź osadzenie, mocowanie i stan narzędzia.
+2. Porównaj numer pozycji w głowicy, geometrię i korekcję z kartą ustawczą.
+3. Sprawdź obrys przy dojeździe, obróbce, wycofaniu i indeksowaniu głowicy. Uwzględnij sąsiednie narzędzia, uchwyt, szczęki i konik.
+
+Symulacja bez modeli tych elementów nie potwierdzi braku kolizji. Budowę i dobór narzędzi opisują karty [Nóż tokarski zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny) i [Nóż tokarski wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny). Ugięcie przy długim wysięgu liczy lekcja [Bicie i wysięg narzędzia](/technologia/mocowanie/bicie-i-wysieg).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Korekcja zamiast kontroli.** Występ na czole może mieć kilka przyczyn. Zmiana korekcji w X nie usunie odchyłki wysokości ostrza.
+* **Wysięg mylony z długością zamocowania.** Wysunięcie wytaczaka zwiększa zasięg, ale skraca odcinek trzymany w tulei.
+* **Dmin mylone ze średnicą trzonka.** Dmin dotyczy otworu i całego narzędzia, z płytką i główką.
+* **Indeksowanie głowicy.** Przy obrocie głowicy długie narzędzia mogą zahaczyć o uchwyt, szczęki albo konik.
