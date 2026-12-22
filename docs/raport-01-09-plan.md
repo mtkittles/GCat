@@ -29,8 +29,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
 | **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
 | **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | scalone (#312) |
-| **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | w przeglądzie |
-| **E4c** Mocowanie narzędzia | złącza, oprawki, bicie i wysięg ze wspólnym czujnikiem | 08.05, 08.06, 08.08 | T16, T17 | po E4b |
+| **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | scalone (#313) |
+| **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | w przeglądzie |
+| **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | po E4c1 |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
@@ -483,4 +484,22 @@ Decyzje Łukasza do E4b (22.12.2026): ponowne zamocowanie na tulei z E8, porówn
 | 08.07: Lz = 4 × D jako zalecenie Sandvik dla tulei, nie dopuszczalny wysięg; 2,5–5 × D w poradniku gwintowania | źródła `sandvik-ustawienie-toczenia`, `sandvik-ustawienie-gwintowania` |
 
 Kontrole: tsc, eslint, vitest (134 pliki, 1853 testy), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (dwie lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366, model 3D w czterech widokach.
+
+## Paczka E4c1: odbiór
+
+Decyzje Łukasza do E4c (22.12.2026): dwa PR (E4c1: 08.05 i 08.08; E4c2: 08.06); jeden zespół w 08.05–08.08: wrzeciono 7:24 wielkości 40 → oprawka → frez ⌀10 z czterema ostrzami, trzpień kontrolny ⌀12; w 08.08 prosty porównywacz ugięcia z odnośnikiem do kalkulatora; złącza jako SVG 2D.
+
+| Wymaganie | Dowód |
+|---|---|
+| 08.05 1A: otwarcie zagadką SK40 / BT40 z odpowiedzią o dokumentacji i komplecie; zespół wrzeciono → oprawka → frez, odnośniki do 08.06 i 08.08 | `zlacza-wrzeciona.mdx` |
+| 08.05 2A: przełączany przekrój 7:24 / BIG-PLUS / HSK-A / Capto z funkcjami „Centrowanie”, „Zacisk”, „Przenoszenie momentu”; profile gniazda i chwytu na wspólnych punktach, osobne zbieżności w skali, szczelina albo styk kołnierza, zacisk HSK od wewnątrz, pusta przestrzeń innym wypełnieniem, Capto o wypukłych bokach; pytanie o podwójny styk | `tech-zlacza-wrzeciona` (`Zlacza`), test wszystkich 12 opisów |
+| 08.05 3A: ćwiczenie zbieżności C = (D − d)/L, 7:24 to 7 mm średnicy na 24 mm, nie kąt i nie promień | `tech-zbieznosc`, test |
+| 08.05 4A: historia, sztywność HSK i badanie WZL (2,29 i 1,65 jako stosunki z badania, bez przeliczania na dopuszczalne momenty) w rozwinięciu; „trzy rodziny złączy”; mechanizm chwyta trzpień; BIG-PLUS wymaga pary; HSK typy z ISO 12164-1:2023, E osobno (DIN 69893-5 w normach karty); G43 włącza kompensację, H wybiera rejestr | treść, źródło `bigdaishowa-big-plus` |
+| 08.08 1A: jedna lekcja, dwie części; pytanie −0,004…+0,006 → 10 µm, e = 5 µm tylko w modelu | `bicie-i-wysieg.mdx` |
+| 08.08 2A: trzpień kontrolny z tarczą, min / max, TIR, „Ustaw e = 0”, ręczny obrót; frez czteroostrzowy obracany wokół osi wrzeciona z śladem wyróżnionego ostrza i położeniem ostrzy φ₀ (skrajne promienie nie zawsze ±e); legenda „mimośród e” | `tech-bicie-ostrzy` (`BicieOstrzy`, wspólna `Tarcza`), test |
+| 08.08 3A: linia ugięcia y(x) = F⊥·x²(3L − x)/(6EI), grot siły przy końcu, F⊥ i L; porównywacz z procentem, zapisem naukowym (4,52 · 10⁻⁹) i komunikatem o skrajnych proporcjach; tabela 2,3704 / 1,1431 / 0,4823 / 1,9531; 1,56 µm | `tech-ugiecie-warianty`, test zgodny z `ugiecie.ts` |
+| 08.08 4A: próba BIG DAISHOWA (15,24 → 2,03 µm, ok. +30%) jako dwa punkty bez linii prognozy; reguła 10% w rozwinięciu; „sześcioostrzowy jak trzyostrzowy” usunięte; zalecenie < 0,02 mm tylko jako zalecenie Sandvik; 4 × D nie jako granica drgań | `tech-proba-bicia`, treść |
+| Miniatury bez numerów | `tech-mini-zlacze`, `tech-mini-bicie` |
+
+Kontrole: tsc, eslint, vitest (135 plików, 1862 testy), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (dwie lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366.
 
