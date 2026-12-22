@@ -173,7 +173,7 @@ export function BicieOstrzy() {
   const [phi0, setPhi0] = useState(0);
   const [zrobione, setZrobione] = useState(0);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(false, false);
+  const [ref, t, play, setPlay] = useClock(true, false);
   const e = zero ? 0 : BICIE_TRZPIEN.e;
   const bieg = play ? (t - t0) * 90 : 0;
   const th = play ? bieg % 360 : deg;
