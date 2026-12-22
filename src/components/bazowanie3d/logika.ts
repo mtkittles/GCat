@@ -16,8 +16,8 @@ export const DOF_OPIS: Record<Dof, string> = {
   Rx: "obrót wokół X", Ry: "obrót wokół Y", Rz: "obrót wokół Z",
 };
 
-/** kostka 80 × 50 × 40 z rowkiem 14 × 10 wzdłuż X na górze */
-export const BLOK = { L: 80, B: 50, H: 40, rowekB: 14, rowekH: 10 } as const;
+/** kostka 100 × 60 × 40 z rowkiem 14 × 10 wzdłuż X na górze — ta sama co w 08.01 i 08.03 (lib/mocowanie.ts, KOSTKA) */
+export const BLOK = { L: 100, B: 60, H: 40, rowekB: 14, rowekH: 10 } as const;
 
 export interface Pin {
   nr: number;
@@ -36,13 +36,16 @@ const A = (nr: number, x: number, y: number, blok: Dof, zbedna?: boolean): Pin =
 const B = (nr: number, x: number, blok: Dof): Pin => ({ nr, p: [x, -BLOK.B / 2, 20], n: [0, 1, 0], blok, baza: "B" });
 const C = (nr: number, blok: Dof): Pin => ({ nr, p: [-BLOK.L / 2, 0, 20], n: [1, 0, 0], blok, baza: "C" });
 
-/** rozstaw oparć bazy B: poprawny i „za blisko” */
+/** rozstaw oparć bazy B: poprawny i „za blisko”; oparcie B1 zawsze 20 mm od lewego czoła, więc prawe czoło leży 80 mm od B1 (raport 08.02) */
 export const ROZSTAW = { dobry: 60, zly: 12 } as const;
+export const B1X = -BLOK.L / 2 + 20;
+/** odległość od oparcia B1 do kontrolowanego przekroju (prawe czoło) [mm] */
+export const X_KONTROLA = BLOK.L / 2 - B1X;
 
 export function piny(tryb: Tryb): Pin[] {
-  if (tryb === "przestalenie") return [A(1, -30, -16, "Tz"), A(2, 30, -16, "Ry"), A(3, -30, 16, "Rx"), A(4, 30, 16, "Rx", true), B(5, -30, "Ty"), B(6, 30, "Rz"), C(7, "Tx")];
-  const b = tryb === "blisko" ? ROZSTAW.zly / 2 : ROZSTAW.dobry / 2;
-  return [A(1, -30, -16, "Tz"), A(2, 30, -16, "Ry"), A(3, 0, 16, "Rx"), B(4, -b, "Ty"), B(5, b, "Rz"), C(6, "Tx")];
+  if (tryb === "przestalenie") return [A(1, -38, -20, "Tz"), A(2, 38, -20, "Ry"), A(3, -38, 20, "Rx"), A(4, 38, 20, "Rx", true), B(5, B1X, "Ty"), B(6, B1X + ROZSTAW.dobry, "Rz"), C(7, "Tx")];
+  const L = tryb === "blisko" ? ROZSTAW.zly : ROZSTAW.dobry;
+  return [A(1, -38, -20, "Tz"), A(2, 38, -20, "Ry"), A(3, 0, 20, "Rx"), B(4, B1X, "Ty"), B(5, B1X + L, "Rz"), C(6, "Tx")];
 }
 
 /** liczba podpór widocznych w danym kroku (tryby błędów pokazują komplet) */
@@ -67,8 +70,8 @@ export function wolne(tryb: Tryb, krok: number): Dof[] {
   return DOF.filter((d) => !z.has(d));
 }
 
-/** błąd położenia końca kostki od zanieczyszczenia δ pod jednym oparciem przy rozstawie L: kąt [°] i przesunięcie [mm] na długości l */
-export function bladRozstawu(delta: number, L: number, l = BLOK.L) {
+/** błąd położenia od zadzioru δ pod oparciem B2 przy rozstawie L (obrót wokół B1): kąt [°] i przesunięcie [mm] w przekroju l od B1 */
+export function bladRozstawu(delta: number, L: number, l = X_KONTROLA) {
   return { kat: (Math.atan(delta / L) * 180) / Math.PI, przes: (l * delta) / L };
 }
 
@@ -88,5 +91,5 @@ export function opis(tryb: Tryb, krok: number): string {
   if (tryb === "321") return KROKI_321[Math.max(0, Math.min(6, krok))];
   if (tryb === "przestalenie") return "Cztery podpory pod spodem odbierają te same stopnie swobody co trzy. To przestalenie (Łuszczewski): na nierównym spodzie kostka oprze się na trzech podporach i będzie się kiwać, a położenie zmieni się z każdą sztuką.";
   const z = bladRozstawu(0.05, ROZSTAW.zly), d = bladRozstawu(0.05, ROZSTAW.dobry);
-  return `Oparcia 4 i 5 stoją ${ROZSTAW.zly} mm od siebie. Zadzior 0,05 mm pod oparciem 5 (przyjęty do rachunku) obraca kostkę o ${pl(z.kat, 2)}°, a jej koniec przesuwa się o ${pl(z.przes, 2)} mm. Przy rozstawie ${ROZSTAW.dobry} mm byłoby to ${pl(d.kat, 2)}° i ${pl(d.przes, 2)} mm. Carr Lane zaleca oparcia jak najdalej od siebie. Na modelu kąt jest powiększony.`;
+  return `Oparcia 4 i 5 stoją ${ROZSTAW.zly} mm od siebie. Zadzior 0,05 mm przy oparciu 5 (przyjęty do rachunku) obraca kostkę wokół oparcia 4 o ${pl(z.kat, 2)}°, a prawe czoło, ${X_KONTROLA} mm od oparcia 4, przesuwa się o ${pl(z.przes, 2)} mm. Przy rozstawie ${ROZSTAW.dobry} mm byłoby to ${pl(d.kat, 2)}° i ${pl(d.przes, 2)} mm. Carr Lane zaleca oparcia jak najdalej od siebie. Na modelu kąt jest powiększony.`;
 }

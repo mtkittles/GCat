@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { BLOK, bladRozstawu, piny, ROZSTAW, wolne, zablokowane, type Dof, type Pin, type Tryb, type V3 } from "./logika";
+import { B1X, BLOK, bladRozstawu, piny, ROZSTAW, wolne, zablokowane, type Dof, type Pin, type Tryb, type V3 } from "./logika";
 
 export type WidokB = "izo" | "gora" | "przod" | "bok";
 export interface StanB { tryb: Tryb; krok: number; ruch: boolean }
@@ -84,7 +84,7 @@ export function utworz(el: HTMLElement, start: StanB, onRender: () => void): Sce
     const bg = g(new THREE.BoxGeometry(sx, sy, sz)); const mesh = new THREE.Mesh(bg, m); mesh.position.set(...c);
     mesh.add(new THREE.LineSegments(g(new THREE.EdgesGeometry(bg)), mLin)); swiat.add(mesh); return mesh;
   };
-  const plyta = box(130, 96, 8, [0, -4, -18]);
+  const plyta = box(L + 50, B + 46, 8, [0, -4, -18]);
   // słupki pod oparciami bazy B i C (zamiast pełnej listwy — widać podpory pod spodem)
   const slupek = (x: number, y: number, sx: number, sy: number) => box(sx, sy, 40, [x, y, 6]);
   const sl4 = slupek(0, -B / 2 - 19, 12, 10), sl5 = slupek(0, -B / 2 - 19, 12, 10);
@@ -182,7 +182,7 @@ export function utworz(el: HTMLElement, start: StanB, onRender: () => void): Sce
     aktywnyDof = null;
     if (s.tryb === "przestalenie") {
       // kiwanie po przekątnej 1–4: kostka opiera się raz na podporze 2, raz na 3
-      const a = v3([-30, -16, 0]), b = v3([30, 16, 0]);
+      const a = v3([-38, -20, 0]), b = v3([38, 20, 0]);
       const k = s.ruch ? Math.sin((t / OKRES) * 2 * Math.PI) : 1;
       return obrot(b.clone().sub(a).normalize(), k * 2.2 * RAD, a);
     }
@@ -190,7 +190,7 @@ export function utworz(el: HTMLElement, start: StanB, onRender: () => void): Sce
       // zadzior pod oparciem 5: obrót wokół osi pionowej przez oparcie 4 (kąt powiększony 10 ×, żeby był widoczny)
       const kat = (bladRozstawu(0.05, ROZSTAW.zly).kat * 25) * RAD;
       const k = s.ruch ? 0.5 - 0.5 * Math.cos((t / OKRES) * 2 * Math.PI) : 1;
-      return obrot(new THREE.Vector3(0, 0, 1), k * kat, v3([-ROZSTAW.zly / 2, -B / 2, 0]));
+      return obrot(new THREE.Vector3(0, 0, 1), k * kat, v3([B1X, -B / 2, 0]));
     }
     if (!s.ruch) return M;
     const fr = wolne("321", s.krok);
@@ -199,14 +199,14 @@ export function utworz(el: HTMLElement, start: StanB, onRender: () => void): Sce
     const d = fr[okres % fr.length]; aktywnyDof = d;
     const bez = s.krok === 0;
     const amp = bez ? Math.sin(faza * 2 * Math.PI) : Math.sin(faza * Math.PI);
-    const p1 = v3([-30, -16, 0]);
+    const p1 = v3([-38, -20, 0]);
     switch (d) {
       case "Tx": return M.makeTranslation(7 * amp, 0, 0);
       case "Ty": return M.makeTranslation(0, 7 * amp, 0);
       case "Tz": return M.makeTranslation(0, 0, 7 * amp);
       case "Rx": return obrot(new THREE.Vector3(1, 0, 0), 8 * RAD * amp, s.krok >= 1 ? p1 : srodek);
       case "Ry": return obrot(new THREE.Vector3(0, 1, 0), -8 * RAD * amp, s.krok >= 1 ? p1 : srodek);
-      case "Rz": return obrot(new THREE.Vector3(0, 0, 1), 10 * RAD * amp, s.krok >= 4 ? v3([-30, -B / 2, 0]) : srodek);
+      case "Rz": return obrot(new THREE.Vector3(0, 0, 1), 10 * RAD * amp, s.krok >= 4 ? v3([B1X, -B / 2, 0]) : srodek);
     }
   }
 
