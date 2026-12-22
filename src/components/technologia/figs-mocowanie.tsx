@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
-import { KostkaPrzesuniecie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
+import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
 
 /*
   Rysunki V3.4b cz. 1 (dział Mocowanie: oprawki, złącza wrzeciona, bicie i wysięg) — styl jak figs-oprawki.tsx:
@@ -415,6 +415,8 @@ export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-zamocowania": () => <Zamocowania />,
   "tech-kostka-przesuniecie": () => <KostkaPrzesuniecie />,
   "tech-walek-opor": () => <WalekOpor />,
+  "tech-imadlo-przejazd": () => <PrzejazdImadlo />,
+  "tech-imadlo-przyleganie": () => <Przyleganie />,
   "tech-mini-ustalanie": () => <MiniUstalanie />,
   "tech-mini-321": () => <Mini321 />,
   "tech-mini-imadlo": () => <MiniImadlo />,

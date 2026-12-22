@@ -89,7 +89,7 @@ export const KROKI_321: string[] = [
 
 export function opis(tryb: Tryb, krok: number): string {
   if (tryb === "321") return KROKI_321[Math.max(0, Math.min(6, krok))];
-  if (tryb === "przestalenie") return "Cztery podpory pod spodem odbierają te same stopnie swobody co trzy. To przestalenie (Łuszczewski): na nierównym spodzie kostka oprze się na trzech podporach i będzie się kiwać, a położenie zmieni się z każdą sztuką.";
+  if (tryb === "przestalenie") return "Nadmiarowe ustalenie (przestalenie, Łuszczewski): cztery stałe podpory pod spodem odbierają te same stopnie swobody co trzy. Na nierównym spodzie kostka oprze się na trzech z nich. Na modelu kiwa się na przekątnej 1–4, więc kontakt traci raz podpora 2, raz podpora 3. Położenie zmienia się z każdą sztuką.";
   const z = bladRozstawu(0.05, ROZSTAW.zly), d = bladRozstawu(0.05, ROZSTAW.dobry);
   return `Oparcia 4 i 5 stoją ${ROZSTAW.zly} mm od siebie. Zadzior 0,05 mm przy oparciu 5 (przyjęty do rachunku) obraca kostkę wokół oparcia 4 o ${pl(z.kat, 2)}°, a prawe czoło, ${X_KONTROLA} mm od oparcia 4, przesuwa się o ${pl(z.przes, 2)} mm. Przy rozstawie ${ROZSTAW.dobry} mm byłoby to ${pl(d.kat, 2)}° i ${pl(d.przes, 2)} mm. Carr Lane zaleca oparcia jak najdalej od siebie. Na modelu kąt jest powiększony.`;
 }

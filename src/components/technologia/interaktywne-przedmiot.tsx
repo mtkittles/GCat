@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { ELEMENTY, FUNKCJE, katZadzior, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
-import { Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { DROGA_IMADLO, ELEMENTY, FUNKCJE, katZadzior, odczyt, PRZEBIEGI_IMADLO, rozstep, WARUNEK_IMADLO, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
+import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Tarcza } from "@/components/czujnik/Tarcza";
 
 /*
   Dział Mocowanie, mocowanie przedmiotu (raport 01–09, paczka E4a, karty 08.01–08.03).
@@ -335,6 +336,104 @@ export function Zadzior() {
           <line x1={X(XK)} x2={X(XK)} y1={Y(60) - 12} y2={py + 8} className="p-cons" strokeDasharray="2 3" />
           <T x={X(XK) - 4} y={Y(60) - 16} anchor="end" cls="t-sm">przekrój x = {x}</T>
           {delta > 0 && <T x={X(XK) + 6} y={Y(30)} cls="t-sm t-acc t-b">Δ</T>}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= 08.03: przejazd czujnikiem wzdłuż szczęki stałej, trzy przebiegi ================= */
+const r1 = (x: number) => Math.round(x * 10) / 10;
+const zn3 = (v: number) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(3).replace(".", ",");
+export function PrzejazdImadlo() {
+  const id = useId();
+  const [k, setK] = useState("B");
+  const [sPos, setS] = useState(50);
+  const [t0, setT0] = useState(0);
+  const [ref, t, play, setPlay] = useClock(false, false);
+  const pb = PRZEBIEGI_IMADLO.find((x) => x.k === k)!;
+  const s = play ? Math.min(DROGA_IMADLO, (t - t0) * 25) : sPos;
+  const koniec = play && t - t0 > 4.4;
+  useEffect(() => { if (koniec) { setPlay(false); setS(DROGA_IMADLO); } }, [koniec, setPlay]);
+  const v = odczyt(pb, s), roz = rozstep(pb), dotad = rozstep(pb, s);
+  const x0 = 26, sc = 2.2, X = (q: number) => r1(x0 + q * sc);
+  const jy = 54, cy0 = 196, VY = (q: number) => r1(cy0 - (q + 0.01) * 1700); // wykres: −0,01…+0,045 mm
+  const pts: string[] = [];
+  for (let q = 0; q <= s + 1e-9; q += 1) pts.push(`${pts.length ? "L" : "M"} ${X(q)} ${VY(odczyt(pb, q))}`);
+  const caly = s >= DROGA_IMADLO - 1e-9;
+  const ok = roz.r <= WARUNEK_IMADLO + 1e-9;
+  return (
+    <Fig id="tpi" title="Przejazd czujnikiem wzdłuż szczęki stałej" h={226}
+      legend={[["acc", "wskazania z dotychczasowej drogi"], ["dim", "ruch końcówki względem szczęki"]]}
+      caption={<>Widok z góry i wykres wskazań nad tą samą drogą 100 mm. Na maszynie zwykle stół przesuwa imadło, a czujnik stoi; strzałka pokazuje ruch względny. Przebiegi symulowane, warunek ćwiczenia: rozstęp do 0,020 mm.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Przebieg" radio v={k} set={(x) => { setPlay(false); setK(x); }} items={PRZEBIEGI_IMADLO.map((x) => [x.k, `Przebieg ${x.nazwa}`])} />
+        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0} max={DROGA_IMADLO} step={1} v={Math.round(s)} set={(x) => { setPlay(false); setS(x); }} txt={`${Math.round(s)} mm`} /></div>
+        <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
+          <div><dt>Wskazanie</dt><dd>{zn3(v)} mm</dd></div>
+          <div><dt>Rozstęp</dt><dd>{caly ? <b>{zn3(roz.r).slice(1)} mm na 100 mm</b> : `${zn3(dotad.r).slice(1)} mm na ${Math.round(s)} mm (przejedź całą drogę)`}</dd></div>
+        </dl>
+        <p className="t83-dna">{caly ? `${ok ? "" : "Rozstęp przekracza warunek ćwiczenia. "}${pb.opis}` : "Końce nie wystarczą. Oceniaj dopiero po przejechaniu całej drogi."}</p>
+        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (x) setT0(t); setPlay(x); }} /></div>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          {/* imadło z góry: szczęka stała i końcówka czujnika */}
+          <path d={R(x0 - 8, jy - 16, DROGA_IMADLO * sc + 16, 14)} className="holder" />
+          <line x1={x0 - 8} x2={X(DROGA_IMADLO) + 8} y1={jy - 2} y2={jy - 2} className="p-acc thick" />
+          <T x={x0 - 8} y={jy - 22} cls="t-sm t-mut">szczęka stała</T>
+          <path d={R(X(s) - 9, jy + 14, 18, 22)} className="cutter" />
+          <line x1={X(s)} x2={X(s)} y1={jy + 14} y2={jy + 1} className="p-con" />
+          <circle cx={X(s)} cy={jy} r={2.4} className="cz-os" />
+          <line x1={X(30)} x2={X(70)} y1={jy + 50} y2={jy + 50} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={X(50)} y={jy + 62} anchor="middle" cls="t-sm t-mut">końcówka względem szczęki</T>
+          {/* wykres */}
+          <line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(0)} y2={VY(0)} className="axis-c" />
+          {[0, 0.02, 0.04].map((q) => <g key={q}><line x1={x0 - 3} x2={x0} y1={VY(q)} y2={VY(q)} className="ax" /><T x={x0 - 5} y={VY(q) + 3} anchor="end" cls="t-tick">{q.toFixed(2).replace(".", ",")}</T></g>)}
+          {[0, 50, 100].map((q) => <T key={q} x={X(q)} y={cy0 + 26} anchor="middle" cls="t-tick">{q}</T>)}
+          <T x={X(DROGA_IMADLO) + 4} y={cy0 + 26} cls="t-tick">mm</T>
+          <path d={pts.join(" ")} className="p-acc" fill="none" strokeWidth={2} />
+          <circle cx={X(s)} cy={VY(v)} r={3.2} className="p-fill-acc" />
+          {caly && <><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.max)} y2={VY(roz.max)} className="p-cons" strokeDasharray="3 3" /><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.min)} y2={VY(roz.min)} className="p-cons" strokeDasharray="3 3" /></>}
+          <Tarcza cx={308} cy={70} r={40} v={v} />
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= 08.03: przyleganie do podkładek i odniesienia G54 ================= */
+export function Przyleganie() {
+  const [st, setSt] = useState<"ok" | "uniesiona">("ok");
+  const u = st === "uniesiona";
+  const q = 1.7, bx = 116, bz = 160, hp = 30, kw = KOSTKA.szer * q, kh = KOSTKA.wys * q;
+  const kat = u ? -3.2 : 0;
+  return (
+    <Fig id="tpr" title="Kostka w imadle: przylega czy uniesiona?" h={212}
+      legend={[["acc", "odniesienia układu przedmiotu"], "stock"]}
+      caption={<>Przekrój poprzeczny przez szczęki, uniesienie powiększone. Szczęka stała daje odniesienie w Y, podkładki w Z, a opór przy końcu szczęki w X (poza przekrojem).</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Stan" radio v={st} set={(x) => setSt(x as "ok" | "uniesiona")} items={[["ok", "Przylega"], ["uniesiona", "Uniesiona przy szczęce ruchomej"]]} />
+        <p className="t83-dna" aria-live="polite">{u ? "Przy zaciskaniu szczęka ruchoma uniosła kostkę po swojej stronie. Wymiar w Z od podkładek przestaje się zgadzać, a górna płaszczyzna wyjdzie skośna. Po zaciśnięciu sprawdź przyleganie według procedury stanowiska." : "Kostka leży na obu podkładkach i przylega do szczęki stałej. Wiele instrukcji warsztatowych każe po zaciśnięciu dobić ją do podkładek młotkiem z miękkim bijakiem."}</p>
+      </div>}>
+      {(c) => (
+        <g>
+          <path d={R(bx - 50, bz, kw + 100, 16)} className="holder" />
+          <path d={R(bx - 26, bz - hp - kh + 18, 26, hp + kh - 18)} className="holder" />
+          <line x1={bx} x2={bx} y1={bz - hp - kh + 18} y2={bz} className="p-acc thick" />
+          <g className="mz-ruch" style={{ transform: `translateY(${u ? -6 : 0}px)` }}><path d={R(bx + kw, bz - hp - kh + 18, 26, hp + kh - 18)} className="holder" /></g>
+          <path d={R(bx + 4, bz - hp, 14, hp)} className="cutter" />
+          <path d={R(bx + kw - 18, bz - hp, 14, hp)} className="cutter" />
+          <line x1={bx + 4} x2={bx + kw - 4} y1={bz - hp} y2={bz - hp} className="p-acc" strokeDasharray="5 3" />
+          <g className="mz-ruch" style={{ transform: `rotate(${kat}deg)`, transformOrigin: `${bx}px ${bz - hp}px` }}>
+            <path d={R(bx, bz - hp - kh, kw, kh)} fill={c.hatch} className="p-con" />
+          </g>
+          <line x1={bx + kw + 60} x2={bx + kw + 30} y1={bz - hp - kh / 2 + 10} y2={bz - hp - kh / 2 + 10} className="p-acc thick" markerEnd={c.a("acc")} />
+          <T x={bx + kw + 62} y={bz - hp - kh / 2 + 6} cls="t-sm t-acc t-b">Fsp</T>
+          <T x={bx - 6} y={bz - hp - kh - 8} anchor="end" cls="t-sm t-acc">Y: szczęka stała</T>
+          <T x={bx + kw / 2} y={bz - hp + 22} anchor="middle" cls="t-sm t-acc">Z: podkładki</T>
+          {u && <T x={bx + kw - 10} y={bz - hp - 6} anchor="end" cls="t-sm t-b">szczelina</T>}
+          <T x={bx + kw / 2} y={bz + 32} anchor="middle" cls="t-sm t-mut">korpus imadła</T>
         </g>
       )}
     </Fig>

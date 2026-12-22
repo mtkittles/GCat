@@ -10,7 +10,7 @@ import type { EtykietaB, ScenaB, WidokB } from "./scena-bazowanie";
 
 const TRYBY: { k: Tryb; label: string }[] = [
   { k: "321", label: "Zasada 3-2-1" },
-  { k: "przestalenie", label: "Przestalenie" },
+  { k: "przestalenie", label: "Nadmiarowe ustalenie" },
   { k: "blisko", label: "Oparcia za blisko" },
 ];
 const WIDOKI: { k: WidokB; label: string }[] = [

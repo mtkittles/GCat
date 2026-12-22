@@ -429,3 +429,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
 .mz-pyt .wq-odp { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
 .fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
+.fig .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
+.fig .cz-kreska { stroke: var(--ink-2); stroke-width: 1; }
+.fig .cz-wskazowka { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+.fig .cz-os { fill: var(--ink); }
