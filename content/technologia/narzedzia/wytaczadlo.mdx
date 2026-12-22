@@ -5,9 +5,8 @@ dzial: narzedzia
 typ: narzedzie
 order: 140
 short: >-
-  Głowica do powiększania otworu na dokładny wymiar. Czym różni się głowica
-  zgrubna od dokładnej, jak ustawić średnicę i jakich cykli użyć (G76, G85,
-  G86).
+  Głowica do powiększania istniejącego otworu. Kiedy wytaczanie poprawi
+  położenie osi, jak nastawić średnicę i jak czytać cykl G76 na frezarce.
 obrobka:
   - frezowanie
   - wiercenie
@@ -17,41 +16,54 @@ stan: szkic
 plan: free
 dodano: 2026-11-28
 sources:
+  - id: nptel-otwory
+    where: >-
+      wytaczanie powiększa istniejący otwór; otwory wytaczane zaleca się, gdy
+      wymagana jest dokładność średnicy, położenia, prostoliniowości albo
+      kierunku
+  - id: hurco-wytaczanie-rozwiercanie
+    where: >-
+      rozwiertak idzie za kierunkiem istniejącego otworu i nie prostuje go;
+      głowica wytaczarska z pokrętłem nastawy ostrza
   - id: sandvik-wytaczanie-zgrubne
     where: >-
       wytaczanie wieloostrzowe (dwa albo trzy ostrza) — największa wydajność;
-      wytaczanie stopniowe przy dużej głębokości skrawania, posuw i powierzchnia
-      jak przy jednym ostrzu (fn = fz), tolerancja IT9 lub szersza;
-      jednoostrzowe przy trudnej kontroli wióra (materiały o długim wiórze) albo
-      małej mocy maszyny (fn = fz); sprawdzić moc i moment maszyny; nie łączyć
-      największej głębokości z największym posuwem; sztywne mocowanie z
+      wytaczanie stopniowe i jednoostrzowe: fn = fz; zastosowania zgrubne o
+      wymaganiach IT9 lub mniej dokładnych; sprawdzić moc i moment maszyny; nie
+      łączyć największej głębokości z największym posuwem; sztywne mocowanie z
       przyleganiem czołowym do wrzeciona
   - id: sandvik-wytaczanie-dokladne
     where: >-
-      wytaczanie dokładne wykańcza istniejący otwór w wąskiej tolerancji i z
-      dobrą powierzchnią; głębokości skrawania zwykle poniżej 0,5 mm; średnicę
-      nastawia się z dokładnością mikrometrów (do 2 µm); narzędziem zgrubnym z
-      jednym ostrzem wykańcza się otwory w tolerancji IT9 lub szerszej; kąt
-      przystawienia 92° pozwala obrabiać stopnie i otwory nieprzelotowe; siła
+      wytaczanie dokładne wykańcza istniejący otwór; dla głowic Sandvik
+      głębokości skrawania zwykle poniżej 0,5 mm, kąt przystawienia 92°; siła
       promieniowa odpycha ostrze i zmniejsza głębokość skrawania
+  - id: sandvik-corobore-skala
+    where: >-
+      pełny obrót skali przesuwa płytkę o 0,25 mm promieniowo, średnica zmienia
+      się o 0,5 mm; 50 działek po 0,010 mm na średnicy; noniusz 0,002 mm
   - id: sandvik-wzory-wiercenie
     where: n = vc · 1000 / (π · Dc), vf = fn · n
-  - id: fanuc
+  - id: fanuc-0i-d-frezarka
     where: >-
-      G76 — orientacja wrzeciona w dnie, odsunięcie ostrza o Q, wyjazd ruchem
-      szybkim; G85 — wyjazd na posuwie; G86 — zatrzymanie wrzeciona w dnie i
-      wyjazd ruchem szybkim
-    loc: rozdz. 3.1, tab. 3.1, s. 73
+      G76 — orientacja wrzeciona na dnie, odsunięcie o Q, kierunek z parametru
+      5148, Q modalne i wspólne z G73 i G83; G85 — powrót posuwem; G86 —
+      zatrzymanie wrzeciona i wyjazd szybki; G98 — powrót do poziomu
+      początkowego
+    loc: rozdz. 5.1, s. 32, 43–44, 60–64
   - id: emco-fanuc-21mb
     where: >-
       G76 — zatrzymanie w orientacji, odsunięcie o Q, wyjazd na poziom G98 albo
       G99 i powrót o Q na oś otworu
     loc: G76 Fine Drilling Cycle, s. D23
-  - id: fanuc-0i-d-frezarka
+  - id: haas-g76-frezarka
     where: >-
-      G76 — kierunek odsunięcia z parametru 5148; Q modalne, wspólne z krokiem
-      G73 i G83
-    loc: rozdz. 5.1.3, s. 43–44
+      Q — odsunięcie, zawsze przyrostowe; I albo J zamiast Q; P — postój na dnie
+  - id: machinerys-handbook-31
+    where: >-
+      przy ustawianiu wytaczadła do G76 wierzchołek ostrza kieruje się
+      przeciwnie do odsunięcia, w trybie orientacji wrzeciona; po powrocie na
+      poziom wycofania wrzeciono rusza
+    loc: rozdz. CNC programming, rys. 23
 powiazane:
   kody:
     - g76-g89
@@ -70,9 +82,13 @@ tagi:
   - drgania
   - wykanczanie
 ---
-Wytaczadło powiększa istniejący otwór albo poprawia jego jakość. Ostrze krąży po średnicy, na którą je nastawiono, więc średnicę otworu wyznacza nastawa narzędzia, a nie tor w X i Y. Na frezarce wytacza się cyklami G76, G85 i G86.
+Na frezarce ustaw oś wrzeciona w miejscu wyznaczonym przez X i Y. W głowicy ustaw odległość ostrza od osi obrotu. Dwukrotność tej odległości daje nominalną średnicę otworu. Wytaczanie może skorygować położenie otworu, jeśli na całym obwodzie pozostał materiał do zebrania. Po przejściu sprawdź średnicę i położenie względem baz z rysunku.
 
-Wytacza się otwory już istniejące: wywiercone, odlane albo wytoczone zgrubnie. Wytaczanie dokładne daje wąską tolerancję średnicy, dobrą powierzchnię i poprawne położenie otworu. Tym różni się od rozwiercania, które idzie za otworem wstępnym (artykuł [Rozwiertak](/technologia/narzedzia/rozwiertak)).
+Tym różni się od [rozwiertaka](/technologia/narzedzia/rozwiertak), który idzie za otworem wstępnym. Na tokarce obraca się detal, a otwór wytacza [nóż wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+
+<Diagram id="tech-wytaczadlo-naddatek" />
+
+Dla dwóch idealnych równoległych walców Ø29,6 i Ø30 naddatek promieniowy przy wspólnej osi wynosi (30 − 29,6) / 2 = 0,20 mm. Przy przesunięciu osi o 0,15 mm warstwa ma od 0,05 do 0,35 mm. Przy 0,25 mm po jednej stronie brakuje 0,05 mm materiału. Nawet przy dodatnich 0,05 mm sprawdź minimalną głębokość skrawania dla płytki.
 
 ## Budowa \{#budowa}
 
@@ -80,67 +96,82 @@ Wytacza się otwory już istniejące: wywiercone, odlane albo wytoczone zgrubnie
 
 * **(1) Korpus z chwytem:** łączy głowicę z wrzecionem. Sandvik Coromant zaleca mocowanie z przyleganiem czołowym do wrzeciona, bo jest sztywniejsze.
 * **(2) Ostrza głowicy zgrubnej:** dwie płytki na suportach po obu stronach osi.
-* **(3) Ostrze głowicy dokładnej:** jedna płytka na suporcie z precyzyjną nastawą średnicy.
-* **(4) Podziałka nastawy:** przesuwa suport z ostrzem o mikrometry.
+* **(3) Ostrze głowicy dokładnej:** jedna płytka na suwaku, który przesuwa nastawa średnicy.
+* **(4) Skala nastawy:** śrubą regulacyjną przesuwasz suwak z płytką. Ze skali odczytujesz zmianę nastawy. Sprawdź w instrukcji, czy skala podaje zmianę promienia, czy średnicy.
 
-<Narzedzie3D id="wytaczadlo" caption="Głowica zgrubna z dwiema płytkami i dokładna z jedną płytką i podziałką nastawy; proporcje poglądowe." />
+<Narzedzie3D id="wytaczadlo" caption="Głowica zgrubna z dwiema płytkami i dokładna z jedną płytką i skalą nastawy. Model startuje od Ø30 jak przykład programu; proporcje poglądowe." />
 
 ## Rodzaje \{#rodzaje}
 
 **Wytaczanie zgrubne:** głowica z jednym, dwoma albo trzema ostrzami, ustawiona na jeden z trzech sposobów:
 
-* **Wieloostrzowe (produktywne):** dwa albo trzy ostrza na tej samej średnicy. Daje dużą wydajność; Sandvik Coromant wskazuje je jako podstawowe ustawienie.
-* **Stopniowe:** ostrza na różnych średnicach i wysokościach dzielą dużą głębokość skrawania. Posuw na obrót i powierzchnia są jak przy jednym ostrzu; otwór wychodzi w tolerancji IT9 lub szerszej.
-* **Jednoostrzowe:** pracuje jedno ostrze. Pomaga, gdy wiór trudno kontrolować (materiały o długim wiórze) albo gdy moc maszyny jest mała.
+* **Wieloostrzowe:** dwa albo trzy ostrza na tej samej średnicy i wysokości. Daje największą wydajność. Dla dwóch jednakowo pracujących ostrzy posuw na obrót fn = 2 · fz.
+* **Stopniowe:** ostrza na różnych średnicach i wysokościach dzielą dużą głębokość skrawania. Każde ostrze zbiera swój stopień, więc fn = fz.
+* **Jednoostrzowe:** pracuje jedno ostrze, fn = fz. Pomaga, gdy wiór trudno kontrolować albo moc maszyny jest mała.
 
-**Wytaczanie dokładne:** głowica z jednym ostrzem i nastawą średnicy z dokładnością mikrometrów. Wykańcza otwór w wąskiej tolerancji, z dobrą powierzchnią i poprawnym położeniem.
+Producent opisuje zastosowania zgrubne o wymaganiach IT9 lub mniej dokładnych.
+
+**Wytaczanie dokładne:** głowica z jednym ostrzem i nastawą średnicy. Wykańcza istniejący otwór. Wynik potwierdza pomiar, nie odczyt skali.
 
 ## Dobór \{#dobór}
 
-**Głębokość skrawania.** Przy wytaczaniu dokładnym głębokość skrawania wynosi zwykle poniżej 0,5 mm. Przy zgrubnym liczy się moc i moment maszyny; Sandvik Coromant zaleca nie łączyć maksymalnej głębokości z maksymalnym posuwem.
+**Głębokość skrawania.** Sandvik Coromant podaje dla swoich głowic dokładnych głębokości zwykle poniżej 0,5 mm. Przy wytaczaniu zgrubnym liczy się moc i moment maszyny. Nie łącz największej głębokości z największym posuwem.
 
 <Wzor f="a_p = \frac{D - d}{2}" legend="a_p — głębokość skrawania [mm]; D — średnica po wytaczaniu [mm]; d — średnica otworu przed wytaczaniem [mm]" caption="Głębokość skrawania" />
 
-**Kąt przystawienia.** Większość głowic dokładnych Sandvik Coromant ma kąt przystawienia 92°, który pozwala obrabiać stopnie i otwory nieprzelotowe. Siła promieniowa odpycha ostrze od ścianki i zmniejsza rzeczywistą głębokość skrawania. Kąty ostrza opisuje artykuł [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
+**Kąt przystawienia.** Większość głowic dokładnych Sandvik Coromant ma kąt 92°, który pozwala obrabiać stopnie i otwory nieprzelotowe. Siła promieniowa odpycha ostrze od ścianki i zmniejsza rzeczywistą głębokość skrawania. Kąty ostrza opisuje artykuł [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
 
-**Nastawa średnicy.** Średnicę ustawia się podziałką nastawy głowicy, a wynik sprawdza pomiarem otworu.
+**Nastawa średnicy.** W głowicy CoroBore 825 pełny obrót skali przesuwa płytkę o 0,25 mm i zmienia średnicę o 0,50 mm. Jedna z 50 działek daje 0,010 mm na średnicy, noniusz 0,002 mm.
 
-## Parametry startowe \{#parametry-startowe}
+<Diagram id="tech-wytaczadlo-nastawa" />
+
+Rozdzielczość odczytu i tolerancja wykonanego otworu to różne wielkości. Przy ugięciu zmierz otwór przed korektą nastawy.
+
+## Dane przykładu \{#dane-przykladu}
 
 <Note kind="warn">
   Prędkość skrawania \[\[Vc|Vc]], posuw \[\[posuw na obrót|fn]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej głowicy, płytki i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-<Table caption="Dane programu z sekcji „W G-kodzie”, wytaczanie dokładne — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | Wielkość                | Wartość        | W programie |
-  | ----------------------- | -------------- | ----------- |
-  | otwór                   | ⌀29,6 → ⌀30 mm | T10         |
-  | ap                      | 0,2 mm         | —           |
-  | Vc                      | 150 m/min      | —           |
-  | posuw fn                | 0,08 mm/obr    | —           |
-  | obroty n                | 1592 obr/min   | S1592       |
-  | \[\[posuw minutowy]] vf | 127 mm/min     | F127        |
+<Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | Wielkość                | Wartość          | W programie |
+  | ----------------------- | ---------------- | ----------- |
+  | wybór narzędzia         | głowica dokładna | T10         |
+  | nastawa głowicy         | Ø30 mm           | —           |
+  | otwór wstępny           | Ø29,6 mm         | —           |
+  | ap                      | 0,2 mm           | —           |
+  | Vc                      | 150 m/min        | —           |
+  | posuw fn                | 0,08 mm/obr      | —           |
+  | obroty n                | 1592 obr/min     | S1592       |
+  | \[\[posuw minutowy]] vf | 127 mm/min       | F127        |
 </Table>
 
-Obroty liczy się dla średnicy wytaczanej. W wytaczaniu stopniowym i jednoostrzowym posuw na obrót równa się posuwowi na ostrze. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+Sam numer T10 nie ustawia średnicy. Ø30 nastawia się na głowicy przed pracą. Obroty liczy się dla średnicy wytaczanej:
+
+<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 30} = 1591,55\ \text{obr/min} \\ v_f = 0,08 \cdot 1592 = 127,36\ \text{mm/min}" caption="Obroty dla Ø30; Posuw minutowy po zaokrągleniu n" kind="obliczenie" />
+
+Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Wyjazd ruchem szybkim z obracającym się ostrzem przy ściance:** rysa na gotowej powierzchni. Przy wytaczaniu dokładnym stosuje się G76 z odsunięciem ostrza.
-* **Zły kierunek odsunięcia Q w G76:** kierunek ustawia parametr maszyny; źle ustawiony wbija ostrze w ściankę (karta G76).
-* **Brak Q w bloku G76:** Q jest modalne i wspólne z G73 i G83. Po wierceniu z `Q5.` cykl G76 bez własnego Q odsunąłby ostrze o 5 mm. Podawaj Q w każdym bloku, który zaczyna cykl.
-* **Pominięte odpychanie ostrza:** siła promieniowa odsuwa ostrze od ścianki, więc rzeczywista głębokość skrawania jest mniejsza od nastawionej.
-* **Maksymalna głębokość razem z maksymalnym posuwem:** drgania i przeciążenie maszyny przy wytaczaniu zgrubnym.
+* **Za mało materiału po jednej stronie:** wytaczanie nie poprawi położenia osi tam, gdzie ostrze nie dotyka ścianki.
+* **Wycofanie szybkie z ostrzem przy ściance:** ryzyko zarysowania wynika z kontaktu ze ścianką, niezależnie od tego, czy wrzeciono się obraca. G76 najpierw odsuwa ostrze.
+* **Zły kierunek odsunięcia Q w G76:** kierunek ustala parametr maszyny, a ostrze ustawia się przy orientacji wrzeciona. Źle dobrane wbija ostrze w ściankę.
+* **Brak Q w bloku G76:** na FANUC Q jest modalne i wspólne z G73 i G83. Po wierceniu z `Q5.` cykl G76 bez własnego Q odsunąłby ostrze o 5 mm.
+* **Ustawienia z innej maszyny:** nie przepisuj ustawień Haas na FANUC. Każde sterowanie ma własne parametry kierunku odsunięcia.
+* **Pominięte odpychanie ostrza:** siła promieniowa zmniejsza rzeczywistą głębokość skrawania. Zmierz otwór, zanim zmienisz nastawę.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Po osiągnięciu Z cykl G76 zatrzymuje wrzeciono w określonym położeniu kątowym, odsuwa ostrze od ścianki o Q i wyjeżdża ruchem szybkim obok osi. Na poziomie z G98 albo G99 narzędzie wraca o Q na oś otworu i wrzeciono rusza. G86 zatrzymuje wrzeciono bez odsunięcia i też wyjeżdża ruchem szybkim, więc ostrze może zostawić rysę. G85 wraca posuwem do R. Na tokarce G76 znaczy co innego: to cykl gwintowania.
+Na tokarce G76 oznacza cykl gwintowania. Tu chodzi o frezarkę z FANUC 0i-D. Założenia: G54, Z0 na czole płyty 80 × 60 × 20, otwór wstępny Ø29,6 przelotowy, oś X40 Y30. H10 mierzy do wierzchołka płytki.
 
-<Diagram id="g76-g89" />
+Po dojeździe X40 Y30 poziom początkowy to Z20. Od R2 do Z−25 jest 27 mm posuwu, w tym 2 mm nad detalem. Z−25 to położenie punktu odniesienia narzędzia, 5 mm pod płytą: sprawdź miejsce pod spodem. W otworze nieprzelotowym potrzebna jest geometria dna z rysunku i miejsce na ruch poprzeczny.
 
-Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cyklem G76 z wartościami z tabeli w „Parametrach startowych”. Symulator nie ma głowicy wytaczarskiej frezarki, dlatego program jest do odczytu. Sam tor G76 rysuje z odsunięciem Q w stronę X−. To założenie, bo na maszynie kierunek ustawia parametr.
+<Diagram id="tech-wytaczadlo-g76" />
 
-<Code caption="Wytaczanie dokładne ⌀30 mm cyklem G76 z odsunięciem ostrza o 0,2 mm.">
+Symulator GCat nie pokazuje osobno orientacji, odsunięcia, wyjazdu i powrotu do osi. Dlatego program jest do odczytu.
+
+<Code caption="Do odczytu: wytaczanie dokładne Ø30 cyklem G76 z odsunięciem osi narzędzia o 0,2 mm (FANUC 0i-D, frezarka).">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -162,10 +193,21 @@ Program poniżej wytacza dokładnie otwór ⌀30 mm na głębokość 25 mm cykle
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T10 M06` wymienia narzędzie na głowicę dokładną, `G00 G43 H10 Z50.` włącza korekcję długości.
-2. `S1592 M03` i `M08` włączają obroty z tabeli i chłodziwo.
-3. `G00 X40. Y30.` i `G00 Z20.` ustawiają głowicę nad otworem, na poziomie początkowym Z20.
-4. `G98 G76 Z-25. R2. Q0.2 F127` wytacza do Z−25, zatrzymuje wrzeciono w ustalonym położeniu, odsuwa ostrze o 0,2 mm i wraca ruchem szybkim do Z20. Sprawdź, czy płytka odchodzi od ścianki i czy po przeciwnej stronie zostaje luz. Kierunek odsunięcia ustawia parametr maszyny.
-5. `G80` kończy cykl, `G00 Z100.` wycofuje głowicę, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
+1. `T10 M06` wybiera głowicę dokładną nastawioną na Ø30. `G00 G43 H10 Z50.` włącza korekcję długości.
+2. `S1592 M03` i `M08` włączają obroty i chłodziwo. `G00 X40. Y30.` i `G00 Z20.` ustawiają głowicę nad otworem.
+3. `G98 G76 Z-25. R2. Q0.2 F127` wytacza od R2 do Z−25 na posuwie.
+4. Po osiągnięciu Z−25 wrzeciono zatrzymuje się w określonym położeniu kątowym. W tym przykładzie oś narzędzia przesuwa się o 0,2 mm. Sprawdź, czy przy tej orientacji płytka odchodzi od ścianki i czy po przeciwnej stronie zostaje luz.
+5. G98 wyznacza powrót do Z20. Tam oś wraca na środek otworu i wrzeciono rusza. `G80` odwołuje cykl.
+6. `G00 Z100.` wycofuje głowicę, `M09` i `M05` wyłączają chłodziwo i wrzeciono, `M30` kończy program.
+
+Sprawdź również powrót osi do środka, gabaryt korpusu, mocowanie oraz drogę do Z100. Dla porównania G85 wycofuje posuwem, a G86 zatrzymuje wrzeciono i wycofuje szybko bez zaprogramowanego odsunięcia.
 
 Kolejne lekcje: F5.1 (cykle wiercenia), F5.4 (G98, G99 i G80).
+
+<Rozwin tytul="Dla zaawansowanych: ustawienie ostrza i parametry odsunięcia">
+  Przy ustawianiu wytaczadła do G76 wierzchołek ostrza kieruje się przeciwnie do kierunku odsunięcia. Robi się to przy zorientowanym wrzecionie, na wielu maszynach przez M19 w trybie MDI. Numer i działanie tej funkcji ustala producent maszyny.
+
+  W FANUC 0i-D kierunek odsunięcia wybiera parametr 5148, a znak Q jest pomijany. Q jest modalne i wspólne z krokiem G73 i G83. Na Haas Q jest zawsze przyrostowe, a zamiast Q można podać przesunięcie w X albo Y adresem I albo J.
+
+  Sandvik Coromant podaje 92°, głębokości poniżej 0,5 mm i wariant trzyostrzowy dla własnych głowic. Nie uogólniaj tych danych na wszystkie głowice. Sprawdź katalog swojego narzędzia.
+</Rozwin>

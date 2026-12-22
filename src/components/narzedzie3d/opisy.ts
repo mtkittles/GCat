@@ -107,15 +107,15 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Część prowadząca",
-      "opis": "ostrza z łysinkami na obwodzie. Łysinki tylko prowadzą i centrują rozwiertak w otworze."
+      "opis": "wąskie powierzchnie na obwodzie ostrzy prowadzą narzędzie. Większość naddatku usuwa nakrój."
     },
     {
       "nazwa": "Nakrój",
-      "opis": "stożkowe ścięcie na czole, w rozwiertaku maszynowym pod kątem 45°. To ono skrawa."
+      "opis": "stożkowe ścięcie na czole, w tym modelu pod kątem 45°. To on skrawa."
     },
     {
-      "nazwa": "Naddatek",
-      "opis": "warstwa między otworem wstępnym o średnicy d a średnicą D po rozwierceniu, na rysunku przesadzona."
+      "nazwa": "Warstwa naddatku",
+      "opis": "w przekroju otworu, między otworem wstępnym d a średnicą D. Na stronę wynosi a/2."
     }
   ],
   "gwintownik": [
@@ -321,11 +321,11 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Ostrze głowicy dokładnej",
-      "opis": "jedna płytka na suporcie z precyzyjną nastawą średnicy."
+      "opis": "jedna płytka na suwaku, który przesuwa nastawa średnicy."
     },
     {
-      "nazwa": "Podziałka nastawy",
-      "opis": "przesuwa suport z ostrzem o mikrometry."
+      "nazwa": "Skala nastawy",
+      "opis": "śrubą regulacyjną przesuwasz suwak z płytką. Ze skali odczytujesz zmianę nastawy. Sprawdź w instrukcji, czy skala podaje zmianę promienia, czy średnicy."
     }
   ],
 };
