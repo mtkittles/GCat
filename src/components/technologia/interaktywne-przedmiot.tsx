@@ -95,7 +95,7 @@ function KostkaWidoki({ c, E }: { c: Ctx; E: Rys }) {
       {E("podkladki", 3, <><path d={R(bx + 3, bz - hp, 10, hp)} /><path d={R(bx + kyw - 13, bz - hp, 10, hp)} /></>)}
       <path d={R(bx, bz - hp - kzh, kyw, kzh)} fill={c.hatch} className="p-con" />
       {E("opor", 2, <><path d={R(bx + 8, bz - hp - kzh + 8, kyw - 16, kzh - 16)} strokeDasharray="3 3" fillOpacity={0.25} /></>)}
-      <T x={bx + kyw / 2} y={bz + 28} anchor="middle" cls="t-sm t-mut">opór (3) za przekrojem</T>
+      <T x={276} y={36} anchor="middle" cls="t-sm t-mut">opór (3) za przekrojem</T>
       <line x1={bx - 36} y1={186} x2={bx - 12} y2={186} className="p-dim" markerEnd={c.a("dim")} /><T x={bx - 8} y={190} cls="t-sm t-mono">Y</T>
       <line x1={bx - 36} y1={186} x2={bx - 36} y2={164} className="p-dim" markerEnd={c.a("dim")} /><T x={bx - 40} y={160} cls="t-sm t-mono">Z</T>
     </g>
@@ -186,7 +186,7 @@ type Wal = "a" | "b" | "opor";
 export function WalekOpor() {
   const [v, setV] = useState<Wal>("b");
   const ws = v === "b" ? 34 : WALEK.wsuniecie;
-  const s = 1.9, ay = 96, r = 17, xU = 64; // czoło uchwytu
+  const s = 1.9, ay = 96, r = 17, xU = 104; // czoło uchwytu
   const xL = xU - ws * s;
   return (
     <Fig id="two" title="Dwa wałki tej samej długości w tym samym uchwycie" h={190}
@@ -203,7 +203,7 @@ export function WalekOpor() {
       </div>}>
       {(c) => (
         <g>
-          <path d={R(8, ay - 64, xU - 8, 128)} className="holder" />
+          <path d={R(14, ay - 64, xU - 14, 128)} className="holder" />
           <path d={R(xU - 36 * s, ay - r - 14, 36 * s, 14)} className="cutter" />
           <path d={R(xU - 36 * s, ay + r, 36 * s, 14)} className="cutter" />
           {v === "opor" && <path d={R(xL - 8, ay - 12, 8, 24)} className="p-fill-acc" />}
@@ -237,7 +237,7 @@ export function Rzuty321() {
   const [e, setE] = useState<Etap>("A");
   const n = ETAPY.findIndex(([k]) => k === e);
   const jest = (g: Etap) => ETAPY.findIndex(([k]) => k === g) <= n;
-  const cls = (g: Etap) => (g === e ? "p-fill-acc p-acc" : "cutter");
+  const cls = (g: Etap) => (g === e ? "mz-on" : "cutter");
   const s = 1.3, fx = 24, fz = 150, tx = 204, ty = 150; // 1 mm = 1,3 jedn.
   const F = (x: number, z: number): Pt => [fx + x * s, fz - z * s];      // z przodu: X w prawo, Z w górę
   const G = (x: number, y: number): Pt => [tx + x * s, ty - y * s];      // z góry: X w prawo, Y w górę (bok B na dole)
@@ -354,7 +354,7 @@ export function PrzejazdImadlo() {
   const pb = PRZEBIEGI_IMADLO.find((x) => x.k === k)!;
   const s = play ? Math.min(DROGA_IMADLO, (t - t0) * 25) : sPos;
   const v = odczyt(pb, s), roz = rozstep(pb), dotad = rozstep(pb, s);
-  const x0 = 26, sc = 2.2, X = (q: number) => r1(x0 + q * sc);
+  const x0 = 42, sc = 2.06, X = (q: number) => r1(x0 + q * sc);
   const jy = 54, cy0 = 196, VY = (q: number) => r1(cy0 - (q + 0.01) * 1700); // wykres: −0,01…+0,045 mm
   const pts: string[] = [];
   for (let q = 0; q <= s + 1e-9; q += 1) pts.push(`${pts.length ? "L" : "M"} ${X(q)} ${VY(odczyt(pb, q))}`);
@@ -388,8 +388,8 @@ export function PrzejazdImadlo() {
           {/* wykres */}
           <line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(0)} y2={VY(0)} className="axis-c" />
           {[0, 0.02, 0.04].map((q) => <g key={q}><line x1={x0 - 3} x2={x0} y1={VY(q)} y2={VY(q)} className="ax" /><T x={x0 - 5} y={VY(q) + 3} anchor="end" cls="t-tick">{q.toFixed(2).replace(".", ",")}</T></g>)}
-          {[0, 50, 100].map((q) => <T key={q} x={X(q)} y={cy0 + 26} anchor="middle" cls="t-tick">{q}</T>)}
-          <T x={X(DROGA_IMADLO) + 4} y={cy0 + 26} cls="t-tick">mm</T>
+          {[0, 50, 100].map((q) => <T key={q} x={X(q)} y={cy0 + 26} anchor="middle" cls="t-tick">{q === 100 ? "100 mm" : q}</T>)}
+          <T x={x0 - 5} y={VY(0.045)} anchor="end" cls="t-tick">mm</T>
           <path d={pts.join(" ")} className="p-acc" fill="none" strokeWidth={2} />
           <circle cx={X(s)} cy={VY(v)} r={3.2} className="p-fill-acc" />
           {caly && <><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.max)} y2={VY(roz.max)} className="p-cons" strokeDasharray="3 3" /><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.min)} y2={VY(roz.min)} className="p-cons" strokeDasharray="3 3" /></>}
