@@ -33,8 +33,9 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
-| **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | w przeglądzie |
-| **E8** Toczenie | noże, wytaczak, przecinak, reszta karty 04.18 | 04.15–04.18 | T02, T10 | po E7 |
+| **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
+| **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | w przeglądzie |
+| **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | po E8a |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -405,4 +406,26 @@ Decyzje Łukasza do E7c (22.12.2026): wiertło ⌀9,8 z kątem 140°, jak w przy
 | 04.13/04.14: wybór „Potrzebuję dokładnej średnicy / Muszę poprawić położenie osi” po wiertle krętym | `tech-otwor-dalej` w `wiertlo-krete.mdx` |
 
 Kontrole: tsc, eslint, vitest (131 plików, 1805 testów), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (rozwiertak, wytaczadło, wiertło kręte, /kody/g85-g86, /kody/g76-g89; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
+## Paczka E8a: odbiór
+
+Decyzje Łukasza do E8 (22.12.2026): dwa PR (E8a: nóż zewnętrzny i wytaczak; E8b: przecinak i nóż do gwintów); jeden wspólny detal — tuleja z pręta ⌀40: korpus ⌀38, gwint M36 × 1,5 od Z0 do Z−20, rowek wybiegowy, otwór ⌀20 (wiertło 140°, Z−35) wytaczany na ⌀26 do Z−30, fazy 1 × 45°, przecięcie na 40 mm; G42 z najazdem z wolnej przestrzeni przed G70; pauza na Z0 i etap G70 jako grafika w karcie, symulator bez zmian; model wytaczaka z przyciskiem „Ustaw jak w programie”; przechwyt wrzecionem przeciwnym tylko uwagą (E8b).
+
+| Wymaganie | Dowód |
+|---|---|
+| Wspólny program tulei, każda karta pokazuje program do swojej operacji, parser i walidator bez uwag | `src/content/tulejaM36.ts`, `tests/tuleja.test.ts` |
+| 04.15 P1: faza z oboma wymiarami (decyzja A): start X30 Z2 na przedłużeniu, na materiale 1 × 1 mm, 45° | przebieg programu, `rKonturu()`, test |
+| 04.15 P1: G42 nie na ruchu zerowym — odjazd do X50 Z5 i najazd z G42 przed G70, G40 po G70, bez G41/G42 w P–Q; korektor 01 z rε i kierunkiem ostrza; tor z CAM bez podwójnej korekcji | program, test, „Na co uważać”, część dla zaawansowanych (FANUC 0i-F i Haas porównawczo) |
+| 04.15: odczyt „X ⌀ · R” (decyzja B), pauza na Z0 z pytaniem i osobny etap G70 w grafice karty | `tech-tuleja-tor` (`TorZewnetrzny`), test |
+| 04.15: system A, baza czoła i naddatek 1 mm do planowania, przejazd 0,8 mm za oś zależny od narzędzia, sprawdzenie szczęk i wysięgu; U2 promieniowo, U0,4 = 0,2 na stronę, W0,1, F0,25 a F0,15; naddatek 0,2 < rε opisany jako ryzyko bez zmiany na 0,8 | treść karty |
+| 04.15 rachunki: 1592/1675/1768 obr/min, limit poniżej ⌀21,22, h = 3,52 µm jako teoretyczna wysokość śladów posuwu, bez Ra i bez wiper | tabela, wzór, test |
+| 04.15 P2: tekst wstępu, „toczenie do stopnia 90°”, kąt przyłożenia 0° osobno od stron roboczych i łamacza, κr bliski 90° a składowa promieniowa, bez obietnicy braku drgań | treść karty |
+| 04.15: rysunek: przekrój gniazda z podkładką (4), κr′ 5° na powiększeniu | `ExternalTool` w `figs-noze.tsx` |
+| 04.16 P1: tabela przejść (ap, f, n, vf, odsunięcie), 2491,12 obr/min, limit poniżej ⌀22,92, wiertło 75,4 m/min, „przesuwa się o 0,5 mm w kierunku osi”, ruch na Z−30 może obrabiać dno | tabela, test `tabelaWytaczania()` |
+| 04.16 P1: „Czy narzędzie się zmieści?”: wiertło 140° (pełne ⌀20 do Z−31,36), przy 118° ⌀16,64 i ap 3,18 na Z−30; A16R-SDUCR 07 z Dmin 20 i WF 11, prześwit liczony z położenia ostrza (decyzja B przed L/D); 35/16 = 2,1875, 64 mm, 5 mm do czoła | `tech-tuleja-otwor` (`PrzekrojOtworu`), test `przeswit()`, `wiertlo()` |
+| 04.16: odczyt obrotów po zmianie narzędzia (decyzja C): G97 1200, potem G96 vc 180 i n ≈ 2491/2238/2204 | `tests/odczyt-odtwarzacza.test.ts` |
+| 04.16 P2: tekst wstępu, odwrotny kierunek odsunięcia, link do głowicy na frezarce, rowki jako odsyłacz, κr i promień naroża, ciśnienie chłodziwa do limitów, M08 nie gwarantuje przepływu przez trzonek, wymiana T0505 → T0202 | treść karty |
+| 04.16: kanał chłodziwa błękitem ze strzałką wypływu; model z przyciskiem „Ustaw jak w programie” | `BoringBar`, `modele.ts`, `ModelNarzedzia.tsx` |
+
+Kontrole: tsc, eslint, vitest, build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (nóż zewnętrzny i wytaczak; 390 i 1366, oba motywy), zrzuty 390 i 1366.
 

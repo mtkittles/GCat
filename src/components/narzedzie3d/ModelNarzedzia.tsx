@@ -60,6 +60,9 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
             {x.opcje.map((o) => <button key={String(o.v)} type="button" className="pill-f" aria-pressed={o.v === p[x.k]} aria-label={o.aria} onClick={() => setP({ ...p, [x.k]: o.v })}>{o.label}</button>)}
           </div>
         ))}
+        {cfg.program && <div className="n3d-grp" role="group" aria-label="Wymiary z programu">
+          <button type="button" className="pill-f" aria-pressed={Object.entries(cfg.program.p).every(([k, v]) => p[k] === v)} title={cfg.program.opis} onClick={() => setP({ ...p, ...cfg.program!.p })}>Ustaw jak w programie</button>
+        </div>}
       </div>
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Budowę narzędzia pokazuje rysunek wyżej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}

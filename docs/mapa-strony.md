@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 483 |
+| Źródła w rejestrze | 486 |
 
 ## Drzewko
 
@@ -438,8 +438,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 12 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1016 | 5 | 0 | 0 | 10 | zaawansowany | szkic |
-| [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 976 | 2 | 1 | 0 | 9 | podstawy | szkic |
-| [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 827 | 2 | 1 | 0 | 7 | średni | szkic |
+| [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 11 | podstawy | szkic |
+| [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1131 | 3 | 1 | 0 | 10 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 745 | 2 | 1 | 0 | 5 | średni | szkic |
 | [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1348 | 4 | 2 | 0 | 13 | zaawansowany | szkic |
 

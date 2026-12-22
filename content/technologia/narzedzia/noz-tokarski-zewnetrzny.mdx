@@ -5,8 +5,9 @@ dzial: narzedzia
 typ: narzedzie
 order: 150
 short: >-
-  Oprawka z płytką wymienną do toczenia zewnętrznego. Jak jest zbudowana i jak
-  kąt przystawienia oraz naroże płytki wpływają na obróbkę i chropowatość.
+  Oprawka z płytką wymienną do toczenia zewnętrznego. Budowa, kąt przystawienia,
+  naroże płytki i tor noża przy toczeniu tulei: planowanie, G71, najazd z G42 i
+  G70.
 obrobka:
   - toczenie
 poziom: 1
@@ -62,6 +63,17 @@ sources:
   - id: fanuc
     where: G71 i G70 na tokarce, G50 jako limit obrotów przy G96 (system A)
     loc: rozdz. 3.2, tab. 3.2, s. 77; rozdz. 4, s. 90
+  - id: fanuc-0if-tokarka
+    where: >-
+      przy korekcji promienia naroża G41 albo G42 podaje się przed cyklem
+      wielokrotnym (G70), a G40 po nim, poza blokami P–Q konturu
+  - id: haas-tokarka-tnc
+    where: >-
+      korekcję włącza ruch G00 albo G01, na początku najazdu pozycja nie jest
+      skorygowana; przed włączeniem korekcji co najmniej dwa promienie od
+      detalu; toczenie zewnętrzne G42; promień i kierunek ostrza w tabeli
+      korektorów; przykład zewnętrzny z kierunkiem 3
+    loc: s. 58–76
 powiazane:
   kody:
     - g71-g70
@@ -86,9 +98,9 @@ tagi:
   - kat-przystawienia
   - chropowatosc
 ---
-Nóż tokarski zewnętrzny składa się z oprawki i płytki wymiennej. Toczy powierzchnie zewnętrzne: walce, czoła, stożki, fazy i promienie. Płytka ma kilka naroży; zużyte naroże obraca się, a oprawka zostaje na maszynie.
+Tym nożem obrobisz czoło i zewnętrzną powierzchnię wałka. Sprawdź najpierw, czy oprawka i płytka zmieszczą się przy stopniu. Spośród pasujących płytek wybierz możliwie duży kąt naroża. Po zużyciu krawędzi obróć płytkę tak, aby w położeniu roboczym znalazła się kolejna dostępna krawędź.
 
-Nóż zewnętrzny toczy zgrubnie i na gotowo wałki, czopy, czoła i kontury zewnętrzne. Do obróbki zgrubnej dobiera się płytkę mocną: duży kąt naroża, duży promień naroża. Do wykańczania i kopiowania konturu — płytkę o mniejszym kącie naroża, która dojdzie do podcięć i promieni.
+Nóż składa się z oprawki i płytki wymiennej. Toczy walce, czoła, stożki, fazy i promienie. W tej karcie toczy z pręta ⌀40 zewnętrzny kształt tulei, wspólnej dla wszystkich noży tokarskich.
 
 ## Budowa \{#budowa}
 
@@ -97,73 +109,81 @@ Nóż zewnętrzny toczy zgrubnie i na gotowo wałki, czopy, czoła i kontury zew
 * **(1) Trzonek oprawki:** mocuje nóż w głowicy rewolwerowej albo w imaku.
 * **(2) Płytka wymienna:** ma krawędź główną, krawędź pomocniczą i naroże. Kształt płytki wyznacza kąt naroża.
 * **(3) Docisk płytki:** śruba, dźwignia albo docisk od góry. Trzyma płytkę w gnieździe.
-* **(4) Podkładka:** leży pod płytką, między płytką a gniazdem oprawki.
-* **(5) Naroże z promieniem rε:** wykańcza powierzchnię. Od promienia naroża i posuwu zależy chropowatość.
+* **(4) Podkładka:** leży pod płytką, między płytką a gniazdem oprawki. Pokazuje ją przekrój gniazda w ramce.
+* **(5) Naroże z promieniem rε:** wykańcza powierzchnię. Od promienia naroża i posuwu zależy teoretyczna wysokość śladów posuwu.
 
-Kąt przystawienia \[\[kąt przystawienia|κr]] to kąt między krawędzią skrawającą a kierunkiem posuwu (Sandvik Coromant). Wyznacza go oprawka razem z płytką. Kąty ostrza opisuje artykuł „Geometria ostrza”.
+Kąt przystawienia \[\[kąt przystawienia|κr]] to kąt między krawędzią skrawającą a kierunkiem posuwu (Sandvik Coromant). Wyznacza go oprawka razem z płytką. Kąt krawędzi pomocniczej liczy się z sumy κr + εr + κr′ = 180° (ISO 3002-1). Oprawka PCLNR z płytką CNMG 120408 ma κr 95° i εr 80°, więc zostaje κr′ 5°.
 
-Model poniżej pokazuje te same części w trzech wymiarach. Kształt płytki zmienia oprawkę: litera odmiany według ISO 5608 wyznacza kąt przystawienia, a kąt naroża wynika z kształtu (ISO 1832). Kąt krawędzi pomocniczej liczy się z sumy κr + εr + κr′ = 180° (ISO 3002-1).
-
-Płytka negatywowa ma kąt przyłożenia 0°, więc przyłożenie daje dopiero oprawka. Kyocera podaje dla oprawki PCLN kąt natarcia bocznego −6° i kąt pochylenia −6°. Przekrój prostopadły do krawędzi głównej pokazuje skutek: ujemny kąt natarcia i dodatni kąt przyłożenia.
+Płytka negatywowa ma nominalny kąt przyłożenia 0°, więc przyłożenie daje dopiero oprawka. Kyocera podaje dla oprawki PCLN kąt natarcia bocznego −6° i kąt pochylenia −6°. Lokalny kąt natarcia przy krawędzi zależy też od łamacza. Ile stron płytki jest roboczych, podaje jej katalog.
 
 <Narzedzie3D id="noz-tokarski-zewnetrzny" caption="Model poglądowy: wymiary płytki według oznaczenia ISO 1832, kształt oprawki i podkładki uproszczony, trzonek skrócony. Numery części jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 
-* **Według kształtu płytki:** rombowa 80° (C), rombowa 55° (D), trójkątna (T), kwadratowa (S), rombowa 35° (V), okrągła (R). Duży kąt naroża daje mocniejsze ostrze. Mały kąt naroża daje lepszy dostęp do konturu i mniej drgań, ale ostrze jest słabsze.
-* **Według kąta przystawienia:** oprawka do toczenia z podcięciem do kąta prostego (κr powyżej 90°), do toczenia wzdłużnego i planowania, do kopiowania konturu.
-* **Płytka negatywowa i pozytywowa:** negatywowa ma kąt przyłożenia 0° i obie strony robocze. Sandvik Coromant podaje ją jako pierwszy wybór do toczenia zewnętrznego i ciężkich warunków. Pozytywowa ma kąt przyłożenia większy od zera, np. 7°, i mniejsze siły skrawania.
+* **Według kształtu płytki:** rombowa 80° (C), rombowa 55° (D), trójkątna (T), kwadratowa (S), rombowa 35° (V), okrągła (R). Duży kąt naroża daje mocniejsze ostrze. Mały kąt naroża ułatwia dostęp do konturu, ale ostrze jest słabsze.
+* **Według kąta przystawienia:** oprawka do toczenia do stopnia 90° (κr powyżej 90°), do toczenia wzdłużnego i planowania, do kopiowania konturu.
+* **Płytka negatywowa i pozytywowa:** negatywowa ma nominalny kąt przyłożenia 0°. Sandvik Coromant podaje ją jako pierwszy wybór do toczenia zewnętrznego i ciężkich warunków. Pozytywowa ma kąt przyłożenia większy od zera, np. 7°, i mniejsze siły skrawania.
 * **Płytka wiper:** naroże o specjalnym kształcie. Przy tym samym posuwie daje gładszą powierzchnię, a przy tej samej chropowatości pozwala zwiększyć posuw.
 
-Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia/plytki-iso/oznaczenie-plytek-tokarskich), a oprawek artykuł [Oznaczenie oprawek ISO 5608](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608).
+Oznaczenie płytek opisuje artykuł [Oznaczenie płytek tokarskich](/technologia/plytki-iso/oznaczenie-plytek-tokarskich). Oprawki opisuje [Oznaczenie oprawek ISO 5608](/technologia/plytki-iso/oznaczenie-oprawek-iso-5608), a kąty ostrza [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
 
 ## Dobór \{#dobór}
 
-**Kąt przystawienia.** Kąt bliski 90° kieruje siły skrawania wzdłuż osi przedmiotu i ogranicza jego zginanie. Ma to znaczenie przy długich, smukłych wałkach. Mitsubishi Materials opisuje drugą stronę: mniejszy kąt κr, czyli większy kąt bocznej krawędzi, przedłuża trwałość ostrza. Pogarsza jednak kontrolę wióra i bardziej ugina smukły przedmiot.
+**Kąt przystawienia.** Przy toczeniu wzdłużnym κr bliski 90° ogranicza składową promieniową siły i zginanie przedmiotu. Główna siła styczna pozostaje. Ma to znaczenie przy długich, smukłych wałkach. Mitsubishi Materials opisuje drugą stronę: mniejszy kąt κr przedłuża trwałość ostrza. Pogarsza jednak kontrolę wióra i bardziej ugina smukły przedmiot.
 
-**Kształt płytki.** Kształt dobiera się do konturu, do którego nóż musi dojść, a w tym zakresie — możliwie duży kąt naroża dla wytrzymałości (Sandvik Coromant).
+**Kształt płytki.** Kształt dobiera się do konturu, do którego nóż musi dojść. W tym zakresie wybiera się możliwie duży kąt naroża dla wytrzymałości (Sandvik Coromant).
 
 **Promień naroża.** Duży \[\[promień naroża płytki|promień naroża]] wzmacnia ostrze i pozwala na większy posuw. Przy skłonności do drgań wybiera się mniejszy promień. Mniejszy promień także lepiej łamie wiór.
 
-**Promień naroża a chropowatość.** Wysokość nierówności rośnie z kwadratem posuwu i maleje z promieniem naroża: dwukrotnie większy posuw daje czterokrotnie wyższe nierówności. Wzór i przykład: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza). Wynik jest teoretyczny: drgania, zużycie ostrza i narost go zwiększają.
+**Promień naroża a powierzchnia.** Teoretyczna wysokość śladów posuwu rośnie z kwadratem posuwu i maleje z promieniem naroża. Wzór dotyczy zwykłego łuku naroża, nie płytki wiper. Nie jest to zmierzone \[\[Rz|Ra]]: drgania, zużycie ostrza i narost zmieniają wynik. Więcej: [Kształt płytki i promień naroża](/technologia/plytki-iso/ksztalt-i-promien-naroza).
 
-## Parametry startowe \{#parametry-startowe}
+## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
 <Note kind="warn">
   Prędkość skrawania \[\[Vc|Vc]], posuw \[\[posuw na obrót|f]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
 <Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | Wielkość             | Wartość      | W programie         |
-  | -------------------- | ------------ | ------------------- |
-  | Vc                   | 200 m/min    | G96 S200            |
-  | limit obrotów        | 3000 obr/min | G50 S3000           |
-  | obroty na ⌀40        | 1592 obr/min | —                   |
-  | obroty na ⌀26        | 2450 obr/min | —                   |
-  | posuw f              | 0,15 mm/obr  | F0.15               |
-  | rε                   | 0,8 mm       | T0101 (CNMG 120408) |
-  | chropowatość teor. h | 3,5 µm       | —                   |
+  | Wielkość                           | Wartość      | W programie         |
+  | ---------------------------------- | ------------ | ------------------- |
+  | Vc                                 | 200 m/min    | G96 S200            |
+  | limit obrotów                      | 3000 obr/min | G50 S3000           |
+  | obroty na ⌀40                      | 1592 obr/min | —                   |
+  | obroty na ⌀38                      | 1675 obr/min | —                   |
+  | obroty na ⌀36                      | 1768 obr/min | —                   |
+  | posuw f na gotowo                  | 0,15 mm/obr  | F0.15               |
+  | rε                                 | 0,8 mm       | T0101 (CNMG 120408) |
+  | teoretyczna wysokość śladów posuwu | 3,52 µm      | —                   |
 </Table>
 
-Przy stałej prędkości skrawania G96 sterowanie samo liczy obroty z bieżącej średnicy; obie wartości z tabeli mieszczą się poniżej limitu G50 (Fanuc, system A). Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+<Wzor f="n = \frac{1000 \cdot 200}{\pi \cdot 36} = 1768,39\ \text{obr/min} \\ h = \frac{1000 \cdot 0,15^2}{8 \cdot 0,8} = 3,52\ \mu\text{m}" legend="n — obroty [obr/min]; h — teoretyczna wysokość śladów posuwu [µm]" caption="Obroty na ⌀36; Wysokość śladów posuwu" kind="obliczenie" />
+
+Przy G96 sterowanie liczy obroty z bieżącej średnicy. Limit G50 S3000 zaczyna działać poniżej ⌀21,22, czyli przy planowaniu czoła. Bliżej osi prędkość skrawania spada. Dopuszczalne obroty sprawdza się dla całego zamocowania. Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Za duży promień naroża przy smukłym wałku:** rosną siły promieniowe i pojawiają się drgania. Mniejszy promień i kąt κr bliski 90° zmniejszają siłę zginającą przedmiot.
-* **Głębokość skrawania mniejsza niż promień naroża:** Sandvik Coromant zaleca głębokość większą niż promień naroża, bo zmniejsza to ugięcie promieniowe płytki.
-* **Profil z fazami i promieniami bez G41/G42:** promień naroża zostawia na fazach i łukach błąd kształtu (lekcja T4.1).
+* **Za duży promień naroża przy smukłym wałku:** rosną siły promieniowe i pojawiają się drgania. Mniejszy promień i κr bliski 90° zmniejszają siłę zginającą przedmiot.
+* **Naddatek na gotowo mniejszy niż promień naroża:** w programie zostaje 0,20 mm na stronę przy rε 0,8 mm. Sandvik Coromant zaleca głębokość większą niż promień naroża, bo zmniejsza to ugięcie promieniowe płytki. Sprawdź zakres ap i f łamacza do wykańczania i pomiar po pierwszej części.
+* **Profil z fazami bez G41/G42:** promień naroża zostawia na fazach i łukach błąd kształtu (lekcja T4.1). Korektor musi zawierać rε i kierunek ostrza. Komentarz z kodem płytki go nie ustawia.
+* **Tor z CAM liczony już z promieniem naroża:** wtedy nie dodaje się G42 drugi raz.
 * **G96 bez limitu G50:** przy małej średnicy obroty rosną do granicy wrzeciona.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Program planuje czoło, toczy czop ⌀26 i walec ⌀38 cyklem G71, a potem wykańcza kontur cyklem G70 z korekcją promienia naroża G42. Nóż rozpoznaje się z kodu płytki w komentarzu: CNMG 120408 to płytka rombowa 80° o promieniu naroża 0,8 mm.
+Założenia: FANUC, system A (G18, G21, G99), X w średnicy, G54 z Z0 na gotowym czole. Pręt ⌀40 wystaje 60 mm i ma 1 mm naddatku na czole. Nóż zewnętrzny toczy tylko zewnętrzny kształt tulei; otwór, rowek, gwint i przecięcie robią kolejne noże.
 
-<Sim mode="lathe" caption="Czop ⌀26 i walec ⌀38 z pręta ⌀40: G71 zgrubnie, G70 na gotowo z korekcją G42.">
+<Diagram id="tech-tuleja" />
+
+Tor noża można przejść etapami. Po planowaniu grafika pyta, gdzie stoi wierzchołek.
+
+<Diagram id="tech-tuleja-tor" />
+
+<Sim mode="lathe" caption="Tuleja z pręta ⌀40, nóż zewnętrzny: planowanie, G71 zgrubnie, najazd z G42, G70 na gotowo." widok="3d">
   ```
   G18 G21 G40 G80 G99
   G54
-  T0101 (NOZ CNMG 120408)
   (SUROWKA: PRET FI40, WYSIEG 60)
+  T0101 (NOZ CNMG 120408)
   G50 S3000
   G96 S200 M03
   M08
@@ -173,13 +193,13 @@ Program planuje czoło, toczy czop ⌀26 i walec ⌀38 cyklem G71, a potem wyka�
   G00 X42.
   G71 U2. R0.5
   G71 P10 Q20 U0.4 W0.1 F0.25
-  N10 G00 X22.
-  G01 X26. Z-2. F0.15
-  Z-25.
-  X36.
-  X38. Z-26.
+  N10 G00 X30.
+  G01 X36. Z-1. F0.15
+  Z-23.
+  X38. Z-24.
   Z-45.
   N20 X42.
+  G00 X50. Z5.
   G42 G00 X42. Z2.
   G70 P10 Q20
   G40 G00 X100. Z100.
@@ -191,14 +211,23 @@ Program planuje czoło, toczy czop ⌀26 i walec ⌀38 cyklem G71, a potem wyka�
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję promienia i cykle, włącza posuw na obrót.
-2. `T0101` wybiera nóż z korekcją 01. `G50 S3000` ogranicza obroty, `G96 S200 M03` włącza stałą prędkość skrawania.
-3. `G00 X44. Z0.` dojeżdża do czoła, `G01 X-1.6 F0.15` planuje czoło 0,8 mm za oś, czyli o promień naroża (X podaje się w średnicy).
-4. `G71 U2. R0.5` ustawia głębokość 2 mm na stronę i wycofanie 0,5 mm.
-5. `G71 P10 Q20 U0.4 W0.1 F0.25` toczy zgrubnie kontur N10–N20 z naddatkiem 0,4 mm na średnicy i 0,1 mm w Z.
-6. `N10 G00 X22.` zaczyna kontur, `G01 X26. Z-2. F0.15` toczy fazę, `Z-25.` czop ⌀26.
-7. `X38. Z-26.` toczy fazę na walcu, `Z-45.` walec ⌀38, `N20 X42.` kończy kontur.
-8. `G42 G00 X42. Z2.` włącza korekcję promienia naroża, `G70 P10 Q20` wykańcza kontur posuwem 0,15 mm/obr z konturu.
-9. `G40 G00 X100. Z100.` wyłącza korekcję i odjeżdża. `M09`, `M05` i `M30` kończą program.
+1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję i cykle, włącza posuw na obrót.
+2. `T0101` wybiera nóż z korektorem 01. `G50 S3000` ogranicza obroty, a `G96 S200 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
+3. `G00 X44. Z0.` i `G01 X-1.6 F0.15` planują czoło. X−1,6 to 0,8 mm za osią, czyli o promień naroża. Czy nóż może przejechać za oś, zależy od narzędzia.
+4. `G71 U2. R0.5` ustawia głębokość 2 mm na stronę i wycofanie 0,5 mm. Blok `G71 P10 Q20 U0.4 W0.1 F0.25` toczy zgrubnie z posuwem 0,25 mm/obr. Zostawia 0,20 mm na stronę i 0,1 mm w Z.
+5. `N10 G00 X30.` i `G01 X36. Z-1. F0.15` to faza na ⌀36. Start X30 Z2 leży na jej przedłużeniu, a na materiale faza ma 1 mm promieniowo i 1 mm osiowo, czyli 45°.
+6. `Z-23.` toczy ⌀36 pod gwint, `X38. Z-24.` fazę 1 × 45° na stopniu, `Z-45.` korpus ⌀38, `N20 X42.` kończy kontur.
+7. `G00 X50. Z5.` odjeżdża w wolną przestrzeń. Potem `G42 G00 X42. Z2.` włącza korekcję ruchem o długości większej niż dwa promienie naroża.
+8. `G70 P10 Q20` wykańcza kontur posuwem 0,15 mm/obr z bloków konturu. Blok `G40 G00 X100. Z100.` wyłącza korekcję przy odjeździe, `M09` wyłącza chłodziwo.
+
+Przed próbą na maszynie sprawdź pozycję początkową, szczęki uchwytu, wysięg 60 mm, przejazd do Z−45 i wycofanie. Odległość od Z−45 do szczęk nie potwierdza prześwitu oprawki. Symulator pokazuje tor z korekcją według kierunku ostrza 3; obliczeń korekcji konkretnego sterowania nie zastępuje.
 
 Kolejne lekcje: T2.2 (G96 i limit obrotów), T4.1 i T4.2 (korekcja promienia płytki), T5.1 (G71 i G70).
+
+<Rozwin tytul="Dla zaawansowanych: korekcja promienia naroża przy cyklach">
+  W FANUC 0i-F G41 albo G42 podaje się przed cyklem G70, a G40 po nim. Polecenie korekcji w blokach P–Q konturu wywołuje alarm. Haas pokazuje w swoim zeszycie inny zapis, z G42 w bloku P konturu. Dlatego zapis sprawdza się w instrukcji konkretnego sterowania.
+
+  Kierunek ostrza i promień naroża wpisuje się w tabeli korektorów. Haas podaje dla noża zewnętrznego kierunek 3, a dla wytaczaka 2. Numerację sprawdź w instrukcji maszyny, bo zależy od położenia głowicy.
+
+  Na początku ruchu najazdu pozycja nie jest jeszcze skorygowana. Dlatego najazd zaczyna się w odległości co najmniej dwóch promieni naroża od detalu.
+</Rozwin>

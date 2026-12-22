@@ -51,7 +51,7 @@ export const sources: Record<string, Source> = {
     edition: "01", number: "B-64604EN-1/01", control: "Fanuc 0i-TF, kody ISO, system A",
     url: "https://www.vmclathe.com/wp-content/uploads/2024/06/Fanuc-controller-%E5%8F%91%E9%82%A3%E7%A7%91%E8%8B%B1%E6%96%87.pdf", accessed: "12/2026",
     note: "Kopia instrukcji w serwisie dostawcy maszyn, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L.",
+    internal: "Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L.",
   },
   "haas-g76-tokarka": {
     id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
@@ -1413,6 +1413,27 @@ export const sources: Record<string, Source> = {
     url: "https://web.mae.ufl.edu/designlab/Lab%20Resources/ReamingTips.pdf", accessed: "11/2026",
     note: "Wartości jako punkt wyjścia; dane konkretnego rozwiertaka podaje jego katalog.",
     internal: "Kopia materiału producenta na stronie uczelni (University of Florida); wydania nie podano.",
+  },
+  // raport 01–09, E8: noże tokarskie, wspólna tuleja
+  "haas-tokarka-tnc": {
+    id: "haas-tokarka-tnc", short: "Haas — korekcja promienia naroża na tokarce", author: "Haas Automation",
+    title: "Lathe Programming Workbook — Tool Nose Compensation (G40, G41, G42), Tool Tip Direction Charts",
+    url: "https://ise.ncsu.edu/wp-content/uploads/sites/11/2013/08/LatheProgrammingWorkbook-xlwb.pdf", accessed: "12/2026",
+    control: "Haas; porównawczo, nie przenosić ustawień Haas na FANUC",
+    note: "Kopia zeszytu Haas na serwerze uczelni (NC State University).",
+    internal: "Potwierdzone WebFetch (22.12.2026): s. 58, 62 — korekcję włącza ruch G00 albo G01, na początku ruchu najazdu pozycja nie jest skorygowana; s. 72 — przed włączeniem korekcji co najmniej dwa promienie od detalu; s. 60 — toczenie zewnętrzne G42, wewnętrzne G41; s. 68–69 — promień w kolumnie RADIUS, kierunek ostrza w kolumnie TIP; s. 76 — przykład zewnętrzny z kierunkiem 3, s. 89 — wewnętrzny z kierunkiem 2; s. 79 — w Haas G42 w bloku P konturu.",
+  },
+  "sandvik-a16r-sducr07": {
+    id: "sandvik-a16r-sducr07", short: "Sandvik Coromant A16R-SDUCR 07 (karta dystrybutora)", author: "Sandvik Coromant (Government Veterans)",
+    title: "Indexable Boring Bar A16R-SDUCR07, CoroTurn 107",
+    url: "https://govets.com/sandvik-310-49440597.html", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (22.12.2026): Dmin 20 mm, trzonek 16 mm, odległość ostrza od osi 11,00 mm, kąt -3° (κr 93°), płytka DCMT 07 02 04 mocowana śrubą, chłodziwo przez narzędzie, trzonek stalowy, długość 200 mm.",
+  },
+  "mmc-c16rsducr07": {
+    id: "mmc-c16rsducr07", short: "Mitsubishi Materials C16RSDUCR07", author: "Mitsubishi Materials",
+    title: "Boring — S_SDUC_C — C16RSDUCR07 (karta produktu)",
+    url: "https://www.mitsubishicarbide.net/mhg/enuk/boring/10000119/20055589", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (22.12.2026): DMIN 20, DCON 16, KAPR 93°, WF 11; l/d 3–5 × D, do 7 × D z trzonkiem węglikowym.",
   },
   // raport 01–09, E7c: rozwiertak i wytaczadło
   "kennametal-rozwiertaki": {
