@@ -56,3 +56,36 @@ export function przeswit(xTip: number, dOtw: number, Dtrz = 16, WF = 11) {
   const os = xTip / 2 - WF;                  // przesunięcie osi trzonka od osi przedmiotu (w stronę ostrza dodatnie)
   return { os, przeciwna: os - Dtrz / 2 + dOtw / 2, odOstrza: dOtw / 2 - (os + Dtrz / 2) };
 }
+
+/* ---------- E8b: rowek, gwint M36 × 1,5, przecinanie ---------- */
+/** Średnica podziałowa gwintu metrycznego ISO 68-1: d2 = d − 0,6495 · P */
+export const d2Metr = (d: number, P: number) => d - 0.649519 * P;
+/** Kąt wzniosu φ = arctan[L / (π · d2)] [°], L = z · P */
+export const katWzniosu = (L: number, d2: number) => (Math.atan(L / (Math.PI * d2)) * 180) / Math.PI;
+/** Głębokości po przejściach (Sandvik Coromant): Δap_x = ap / √(n − 1) · √Y, Y = 0,3; 1; 2; …; n − 1 */
+export function glebokosci(ap: number, n: number) {
+  return Array.from({ length: n }, (_, i) => (ap / Math.sqrt(n - 1)) * Math.sqrt(i === 0 ? 0.3 : i));
+}
+/** Przejścia G32 z dosuwem zmodyfikowanym (29°): X = d − 2a, Z startu = Z0 − a · tg 29°, wartości zaokrąglone jak w tabeli */
+export function przejsciaG32(d = 36, ap = 0.94, n = 6, z0 = 5) {
+  return glebokosci(ap, n).map((a) => {
+    const ar = Math.round(a * 100) / 100;
+    return { a: ar, x: Math.round((d - 2 * ar) * 100) / 100, z: Math.round((z0 - ar * Math.tan((29 * Math.PI) / 180)) * 1000) / 1000 };
+  });
+}
+/** Posuw osi Z przy gwintowaniu [mm/min] i rozbieg w obrotach */
+export const vfGwint = (n: number, P: number, z = 1) => n * P * z;
+export const obrotyRozbiegu = (droga: number, P: number, z = 1) => droga / (P * z);
+
+/** Przecinanie: obroty i prędkość przy G96 z limitem, posuw z redukcją o udział r */
+export function przecinanie(X: number, vc = 120, limit = 2500, f = 0.1, r = 0.75, xRed = 4) {
+  const n = obrotyG96(vc, Math.max(X, 1e-9), limit);
+  return { n, vc: vcNa(X, n), f: X > xRed ? f : f * (1 - r) };
+}
+/** Czas ostatniego odcinka przecinania od X do Xk przy posuwie f i obrotach n [s] i liczba obrotów */
+export function czasOdcinka(x0: number, x1: number, f: number, n: number) {
+  const obr = (x0 - x1) / 2 / f;
+  return { obr, s: (obr / n) * 60 };
+}
+/** Z programowane przy punkcie odniesienia na lewym albo prawym narożu płytki o szerokości w, dla gotowego czoła na Zc */
+export const zPrzecinania = (zc: number, w: number, naroze: "lewe" | "prawe") => (naroze === "lewe" ? zc - w : zc);

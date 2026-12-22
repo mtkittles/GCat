@@ -32,10 +32,10 @@ export interface ModelCfg {
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
 const D = (opcje: number[]) => opcje.map((v) => ({ v, label: String(v).replace(".", ","), aria: `Średnica ${String(v).replace(".", ",")} mm` }));
 const num = (p: Record<string, Wartosc>, k: string) => Number(p[k]);
-/** kąt wzniosu gwintu ⌀20 o skoku P (d2 = d − 0,6495 · P dla 60°, d − 0,6403 · P dla 55°); płytka V — podkładka 1° */
+/** kąt wzniosu gwintu ⌀36 (tuleja z kart noży tokarskich) o skoku P (d2 = d − 0,6495 · P dla 60°, d − 0,6403 · P dla 55°); płytka V — podkładka 1° */
 const phiGw = (p: Record<string, Wartosc>) => {
   if (p.pl !== "pelny") return 1;
-  const P = Number(p.P), d2 = 20 - (Number(p.kat) === 55 ? 0.6403 : 0.6495) * P;
+  const P = Number(p.P), d2 = 36 - (Number(p.kat) === 55 ? 0.6403 : 0.6495) * P;
   return Math.round(katWzniosu(P, d2) * 100) / 100;
 };
 const GWINTY = [{ v: "M6", label: "M6×1", d: 6, P: 1 }, { v: "M10", label: "M10×1,5", d: 10, P: 1.5 }, { v: "M16", label: "M16×2", d: 16, P: 2 }];
@@ -246,7 +246,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     lista: "przecinak",
     widoki: ["izo", "gora", "bok", "czolo"],
     info: (p) => [["Szerokość płytki w", `${p.w} mm`], ["Krawędź", p.kr === "plaska" ? "płaska — przecinanie i rowki" : `pełny promień ${fmt(num(p, "w") / 2)} mm`]],
-    pomoc: "Czop (4) zostaje na przedmiocie — pokazuje go rysunek wyżej.",
+    pomoc: "Czop przy osi zostaje na przedmiocie albo na pręcie — opisuje go sekcja „Co zostaje na detalu?”.",
   },
   "noz-do-gwintow": {
     nazwa: "Nóż do gwintów",
@@ -263,7 +263,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     info: (p) => [
       ["Zarys · płytka", `${p.kat}° · ${p.pl === "pelny" ? `pełny zarys P ${fmt(num(p, "P"))} mm` : "V"}`],
       ...(p.pl === "pelny" ? [["Wysokość zarysu h", `${fmt(wysokoscZarysu(num(p, "kat"), num(p, "P")))} mm`] as [string, string]] : []),
-      ["Pochylenie φ", p.pl === "pelny" ? `${fmt(phiGw(p))}° (gwint ⌀20 × ${fmt(num(p, "P"))})` : "1° (podkładka standardowa)"],
+      ["Pochylenie φ", p.pl === "pelny" ? `${fmt(phiGw(p))}° (gwint ⌀36 × ${fmt(num(p, "P"))})` : "1° (podkładka standardowa)"],
     ],
     pomoc: "Podkładka pochyla płytkę o kąt wzniosu φ; ząb płytki V w modelu ma wysokość poglądową.",
   },

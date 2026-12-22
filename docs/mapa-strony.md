@@ -440,8 +440,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1016 | 5 | 0 | 0 | 10 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 11 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1131 | 3 | 1 | 0 | 10 | średni | szkic |
-| [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 745 | 2 | 1 | 0 | 5 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1348 | 4 | 2 | 0 | 13 | zaawansowany | szkic |
+| [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 6 | średni | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1605 | 6 | 2 | 0 | 13 | zaawansowany | szkic |
 
 **Płytki ISO**
 

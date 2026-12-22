@@ -5,9 +5,9 @@ dzial: narzedzia
 typ: narzedzie
 order: 180
 short: >-
-  Nóż tokarski z płytką do toczenia gwintów. Jak dobrać płytkę i na ile przejść
-  podzielić głębokość gwintu. Porównaj cykl G76 z osobno zapisanymi przejściami
-  G32.
+  Nóż tokarski z płytką do toczenia gwintów. Na przykładzie gwintu M36 × 1,5 na
+  tulei pokazuje, jak skok, płytka i dosuw prowadzą od jednego ruchu G32 do
+  cyklu G76.
 obrobka:
   - toczenie
 poziom: 3
@@ -19,9 +19,9 @@ sources:
   - id: sandvik-plytka-gwint
     where: >-
       trzy rodzaje płytek — z pełnym zarysem (osobna płytka na każdy skok i
-      zarys, naddatek 0,05–0,07 mm na ścięcie wierzchołków), V i wieloostrzowa;
-      płytka V nie ścina wierzchołków zarysu — średnicę toczy się przed
-      gwintowaniem; płytkę nachyla się o kąt równy kątowi wzniosu gwintu
+      zarys, naddatek 0,05–0,07 mm na średnicy na ścięcie wierzchołków), V i
+      wieloostrzowa; płytka V nie ścina wierzchołków zarysu — średnicę toczy się
+      przed gwintowaniem; płytkę nachyla się o kąt równy kątowi wzniosu gwintu
       podkładką, dla symetrycznego przyłożenia na bokach; standardowa podkładka
       w wielu oprawkach ma 1°; podkładki ujemne do gwintów lewych nożem prawym i
       odwrotnie
@@ -109,168 +109,207 @@ tagi:
   - noz
   - plytka
 ---
-Nóż do gwintów toczy gwint płytką o zarysie gwintu. Posuw na obrót równa się skokowi, a nóż przechodzi tę samą bruzdę kilka razy, za każdym razem głębiej. Sposób, w jaki nóż wchodzi w głąb bruzdy, nazywa się dosuwem.
+Przy toczeniu gwintu ruch noża jest zsynchronizowany z obrotem wrzeciona. Dla gwintu jednokrotnego nóż przesuwa się wzdłuż osi o jedną podziałkę P na obrót. Przy z zaczynach przesunięcie wynosi L = z × P. Nóż przechodzi tę samą bruzdę kilka razy, za każdym razem głębiej. Sposób, w jaki wchodzi w głąb bruzdy, nazywa się dosuwem.
 
-Nóż do gwintów toczy gwinty zewnętrzne i wewnętrzne, walcowe i stożkowe, o dowolnym skoku, na który jest płytka. Gwint w otworze o małej średnicy wykonuje się gwintownikiem albo frezem do gwintów.
+W tej karcie nóż toczy gwint M36 × 1,5 na wspólnej tulei. Gwint w otworze o małej średnicy wykonuje się [gwintownikiem](/technologia/narzedzia/gwintownik) albo [frezem do gwintów](/technologia/narzedzia/frez-do-gwintow).
 
 ## Budowa \{#budowa}
 
 <Diagram id="tech-noz-gwint" />
 
 * **(1) Oprawka:** trzyma płytkę i podkładkę, do gwintu zewnętrznego albo wewnętrznego.
-* **(2) Płytka gwintowa:** ma zarys gwintu, np. 60° dla gwintu metrycznego. Płytka z pełnym zarysem toczy też wierzchołki zarysu, płytka V — tylko bruzdę.
+* **(2) Płytka gwintowa:** ma zarys gwintu, w przykładzie metrycznym 60°.
 * **(3) Podkładka:** nachyla płytkę wzdłuż osi o kąt wzniosu gwintu φ.
 * **(4) Docisk płytki:** śruba albo docisk od góry.
 
-Kąt wzniosu φ to kąt zwoju na średnicy podziałowej d2 (Sandvik Coromant). Na rozwinięciu zwoju jest to kąt trójkąta o podstawie π · d2 i wysokości równej skokowi:
+Kąt wzniosu φ to kąt zwoju na średnicy podziałowej d2 (Sandvik Coromant). Na rozwinięciu zwoju jest to kąt trójkąta o podstawie π · d2 i wysokości L:
 
-<Wzor f="\varphi = \arctan \frac{P}{\pi \cdot d_2}" legend="\varphi — kąt wzniosu gwintu [°]; P — skok gwintu, przy gwincie wielokrotnym skok zwoju [mm]; d_2 — średnica podziałowa [mm]" caption="Kąt wzniosu" />
+<Wzor f="\varphi = \arctan \frac{L}{\pi \cdot d_2}" legend="\varphi — kąt wzniosu gwintu [°]; L — przesunięcie na obrót, L = z · P [mm]; d_2 — średnica podziałowa [mm]" caption="Kąt wzniosu" />
 
-Płytkę nachyla się o kąt równy kątowi wzniosu, żeby oba boki miały taki sam kąt przyłożenia. Standardowa podkładka w wielu oprawkach ma 1°. Przykład ISCAR (gwint d2 = 18,376 mm, skok 2,5 mm):
+Dla M36 × 1,5 średnica podziałowa według ISO 68-1 wynosi d2 = 36 − 0,6495 · 1,5 = 35,026 mm:
 
-<Wzor f="\varphi = \arctan \frac{2,5}{\pi \cdot 18,376} \approx 2,48^\circ" caption="Kąt wzniosu w przykładzie ISCAR" kind="obliczenie" />
+<Wzor f="\varphi = \arctan \frac{1,5}{\pi \cdot 35,026} = 0,78^\circ" caption="Kąt wzniosu gwintu tulei" kind="obliczenie" />
 
-Kąt 2,48° jest wyraźnie większy niż 1° standardowej podkładki, więc podkładkę dobiera się z tabeli producenta.
+Odrębny przykład ISCAR: d2 = 18,376 mm i L = 2,5 mm dają 2,48°. Podkładkę dobiera się z tabeli systemu, z uwzględnieniem kierunku linii śrubowej. Standardowa podkładka w wielu oprawkach ma 1°.
 
-<Narzedzie3D id="noz-do-gwintow" caption="Model poglądowy płytki leżącej na podkładce pochylonej o kąt wzniosu φ. Wysokość zarysu według ISO 68-1 (60°) i gwintu Whitwortha (55°), numery części jak w liście wyżej." />
+<Narzedzie3D id="noz-do-gwintow" caption="Model poglądowy płytki leżącej na podkładce pochylonej o kąt wzniosu φ. Wysokość zarysu według ISO 68-1 (60°) i gwintu Whitwortha (55°); rysunek wyżej pokazuje przykład metryczny 60°. Numery części jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 
 Sandvik Coromant dzieli płytki gwintowe na trzy rodzaje:
 
-* **Płytka z pełnym zarysem:** toczy bruzdę i wierzchołki zarysu na wymiar, bez gratowania. Na każdy skok i zarys potrzebna jest osobna płytka. Na średnicy zostawia się naddatek 0,05–0,07 mm, który płytka ścina razem z wierzchołkami.
-* **Płytka V:** toczy tylko bruzdę i pasuje do kilku skoków o tym samym kącie zarysu. Nie ścina wierzchołków — średnicę zewnętrzną śruby albo wewnętrzną nakrętki toczy się na wymiar przed gwintowaniem.
+* **Płytka z pełnym zarysem:** kształtuje również wierzchołki. Na każdy skok i zarys potrzebna jest osobna płytka. Sandvik Coromant podaje naddatek 0,05–0,07 mm na średnicy, który płytka ścina razem z wierzchołkami. Po gwintowaniu sprawdź zadziory.
+* **Płytka V (częściowoprofilowa):** toczy tylko bruzdę i pasuje do kilku skoków o tym samym kącie zarysu. Wymaga wcześniejszego przygotowania średnicy.
 * **Płytka wieloostrzowa:** ma dwa albo więcej zębów i potrzebuje mniej przejść.
 
 Według położenia i kierunku:
 
-* **Nóż zewnętrzny i wewnętrzny:** wewnętrzny ma okrągły trzonek jak wytaczak. Sandvik Coromant podaje dla gwintowania mniejszy wysięg niż dla toczenia (artykuł „Nóż tokarski wewnętrzny”).
+* **Nóż zewnętrzny i wewnętrzny:** wewnętrzny ma okrągły trzonek jak [wytaczak](/technologia/narzedzia/noz-tokarski-wewnetrzny). Sandvik Coromant podaje dla gwintowania mniejszy wysięg niż dla toczenia.
 * **Nóż prawy i lewy:** razem z kierunkiem posuwu i obrotów wyznacza gwint prawy albo lewy. Gwint lewy nożem prawym wymaga podkładki ujemnej.
 
 ## Dobór \{#dobór}
 
-**Sposób dosuwu.** Producenci (ISCAR, Mitsubishi Materials, Kennametal) opisują cztery sposoby:
+**Sposób dosuwu.** Producenci (ISCAR, Mitsubishi Materials, Kennametal, Sandvik Coromant) opisują cztery sposoby. Grafika pokazuje każdy z nich na tej samej bruździe i pozwala wybrać przejście:
 
 <Diagram id="tech-dosuw-gwint" />
 
-* **Promieniowy:** nóż wchodzi prostopadle do osi. Skrawają obie krawędzie, wiór zawija się z dwóch stron i trudno go odprowadzić. Zużycie jest równe. ISCAR podaje go do drobnych skoków i przejść wykańczających.
-* **Wzdłuż boku:** nóż wchodzi równolegle do jednego boku zarysu. Skrawa jedna krawędź, zwykle prowadząca, czyli ta od strony posuwu. Wiór wypływa w jedną stronę. Druga krawędź ociera się o bok, co pogarsza powierzchnię i zużywa tę krawędź.
-* **Zmodyfikowany wzdłuż boku:** kąt dosuwu jest o kilka stopni mniejszy niż kąt boku. Druga krawędź zdejmuje cienki wiór i nie ociera się. ISCAR podaje odchylenie 0,5–5° od boku, Kennametal 3–5°, Mitsubishi Materials w przykładzie 1–3°, a Sandvik Coromant dla płytek z łamaczem wióra 1°. Wszyscy czterej producenci podają go jako sposób zalecany.
-* **Naprzemienny:** kolejne przejścia skrawają na zmianę jedną i drugą krawędzią. Zużycie jest równe, ale sposób wymaga osobnego programu. Sandvik Coromant podaje go dla gwintów o dużym skoku.
+* **Promieniowy:** nóż wchodzi prostopadle do osi. Skrawają obie krawędzie, wiór zawija się z dwóch stron i trudno go odprowadzić. ISCAR podaje go do drobnych skoków i przejść wykańczających.
+* **Wzdłuż boku:** nóż wchodzi równolegle do jednego boku zarysu. Skrawa krawędź prowadząca, od strony posuwu. Druga krawędź ociera się o bok.
+* **Zmodyfikowany wzdłuż boku:** kąt dosuwu jest o kilka stopni mniejszy niż kąt boku. Druga krawędź zdejmuje cienki wiór. ISCAR podaje odchylenie 0,5–5° od boku, Kennametal 3–5°, Mitsubishi Materials w przykładzie 1–3°, a Sandvik Coromant dla płytek z łamaczem wióra 1°. Wszyscy czterej producenci podają go jako sposób zalecany.
+* **Naprzemienny:** kolejne przejścia skrawają na zmianę jedną i drugą krawędzią. Wymaga osobnego programu. Sandvik Coromant podaje go dla gwintów o dużym skoku.
 
-**Głębokość przejść.** Kolejne przejścia są coraz płytsze, żeby przekrój wióra był podobny w każdym przejściu. Sandvik Coromant i ISCAR podają ten sam wzór na głębokość po kolejnym przejściu:
+**Głębokość przejść.** Kolejne przejścia są coraz płytsze, żeby przekrój wióra był podobny. Sandvik Coromant i ISCAR podają ten sam wzór na głębokość skumulowaną, liczoną od średnicy zewnętrznej:
 
-<Wzor f="\Delta a_{px} = \frac{a_p}{\sqrt{n_{ap} - 1}} \cdot \sqrt{Y}" legend="\Delta a_{px} — głębokość po przejściu x, liczona od średnicy zewnętrznej [mm]; a_p — głębokość całkowita gwintu z naddatkiem [mm]; n_{ap} — liczba przejść [–]; Y — 0,3 dla 1. przejścia, 1 dla 2., x − 1 dla dalszych [–]" caption="Głębokość po przejściu x" />
+<Wzor f="\Delta a_{px} = \frac{a_p}{\sqrt{n_{ap} - 1}} \cdot \sqrt{Y}" legend="\Delta a_{px} — głębokość po przejściu x [mm]; a_p — głębokość całkowita gwintu z naddatkiem [mm]; n_{ap} — liczba przejść [–]; Y — 0,3 dla 1. przejścia, 1 dla 2., x − 1 dla dalszych [–]" caption="Głębokość po przejściu x" />
 
 Przykład Sandvik Coromant: skok 1,5 mm, \[\[ap|ap]] = 0,94 mm, 6 przejść.
 
 <Wzor f="\Delta a_{p1} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{0,3} \approx 0,23\ \text{mm} \\ \Delta a_{p2} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{1} \approx 0,42\ \text{mm} \\ \Delta a_{p6} = \frac{0,94}{\sqrt{5}} \cdot \sqrt{5} = 0,94\ \text{mm}" caption="Po 1. przejściu; Po 2. przejściu; Po 6. przejściu" kind="obliczenie" />
 
-Pełny szereg: 0,23; 0,42; 0,59; 0,73; 0,84; 0,94 mm, czyli wejścia od 0,23 do 0,10 mm. Ostatnie przejście nie może być za płytkie. Mitsubishi Materials podaje 0,025–0,05 mm. Kennametal zaleca nie mniej niż 0,05 mm, żeby uniknąć umocnienia materiału i ścierania ostrza.
+Z zaokrąglonych głębokości a program liczy X = 36 − 2a i start Z = 5 − a · tg 29°, od wspólnego Z5:
 
-## Parametry startowe \{#parametry-startowe}
+<Table caption="Przejścia G32 gwintu M36 × 1,5 z dosuwem zmodyfikowanym 29°" uklad="liczby">
+  | Przejście | Głębokość a \[mm] | Przyrost \[mm] | X \[mm] | Start Z \[mm] |
+  | --------- | ----------------- | -------------- | ------- | ------------- |
+  | 1         | 0,23              | 0,23           | 35,54   | 4,873         |
+  | 2         | 0,42              | 0,19           | 35,16   | 4,767         |
+  | 3         | 0,59              | 0,17           | 34,82   | 4,673         |
+  | 4         | 0,73              | 0,14           | 34,54   | 4,595         |
+  | 5         | 0,84              | 0,11           | 34,32   | 4,534         |
+  | 6         | 0,94              | 0,10           | 34,12   | 4,479         |
+</Table>
+
+Ostatnie przejście nie może być za płytkie. Mitsubishi Materials podaje 0,025–0,05 mm. Kennametal zaleca nie mniej niż 0,05 mm, żeby uniknąć umocnienia materiału i ścierania ostrza.
+
+## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
 <Note kind="warn">
   Prędkość skrawania, liczbę przejść i głębokość pierwszego przejścia podaje katalog producenta dla konkretnej płytki, skoku i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Gwint toczy się przy stałych obrotach G97. Posuw na obrót to skok, więc posuw minutowy osi Z rośnie z obrotami:
+Gwint toczy się przy stałych obrotach G97. Dla gwintu walcowego posuw osi Z to obroty razy przesunięcie na obrót:
 
-<Wzor f="v_f = n \cdot P" legend="v_f — posuw minutowy osi Z [mm/min]; n — obroty wrzeciona [obr/min]; P — skok gwintu [mm]" caption="Posuw minutowy przy gwintowaniu" />
+<Wzor f="v_f = n \cdot L" legend="v_f — posuw minutowy osi Z [mm/min]; n — obroty wrzeciona [obr/min]; L — przesunięcie na obrót, L = z · P [mm]" caption="Posuw minutowy przy gwintowaniu" />
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): gwint M20×1,5, S800, głębokość całkowita 0,94 mm z przykładu Sandvik Coromant.
+<Wzor f="v_f = 800 \cdot 1,5 = 1200\ \text{mm/min} \\ X_{dna} = 36 - 2 \cdot 0,94 = 34,12\ \text{mm}" caption="Posuw osi Z przy S800; Średnica dna bruzdy w programie" kind="obliczenie" />
 
-<Wzor f="v_f = 800 \cdot 1,5 = 1200\ \text{mm/min} \\ X_{dna} = 20 - 2 \cdot 0,94 = 18,12\ \text{mm}" caption="Posuw minutowy osi Z; Średnica dna bruzdy w programie" kind="obliczenie" />
+To 20 mm/s. Rozbieg 5 mm przed czołem to 3,33 obrotu. Dla dwóch zaczynów przy tym samym P = 1,5 i 800 obr/min posuw wyniósłby 2400 mm/min. Prędkość skrawania na ⌀36 przy S800 to 90,48 m/min (wartości przyjęte do rachunku). Czy rozbieg wystarcza na synchronizację, zależy od maszyny.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **G96 zamiast G97:** obroty zmieniają się ze średnicą i kolejne przejścia nie trafiają w ten sam zwój.
-* **Za krótki rozbieg:** pierwsze zwoje mają zły skok, bo oś Z nie zdążyła się rozpędzić. Start w Z leży co najmniej dwa skoki przed gwintem (karta G76).
+* **G96 zamiast G97:** obroty zmieniają się ze średnicą i kolejne przejścia mogą nie trafić w ten sam zwój.
+* **Zmiana obrotów albo korekty w trakcie serii:** kolejne przejście może przesunąć się względem bruzdy (lekcja T7.1). Przy G97 utrzymaj tę samą prędkość w całej serii.
+* **Za krótki rozbieg:** pierwsze zwoje mogą mieć zły skok, bo oś Z nie zdążyła się rozpędzić.
 * **Zła podkładka:** jeden bok płytki ociera się o zwój. Kąt podkładki dobiera się z kąta wzniosu.
-* **Płytka V na nietoczonej średnicy:** wierzchołki zarysu zostają ostre albo za wysokie. Średnicę toczy się przed gwintowaniem.
+* **Płytka V na nieprzygotowanej średnicy:** wierzchołki zarysu zostają ostre albo za wysokie.
 * **Dosuw promieniowy przy dużym skoku:** wiór zawija się z obu stron, rosną siły i drgania.
-* **Zmiana korekty obrotów w trakcie gwintowania:** kolejne przejście trafia obok zwoju (lekcja T7.1).
+* **Brak wybiegu:** nóż kończy przejście w materiale. Tuleja ma rowek wybiegowy od Z−20 do Z−23.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-<Note kind="warn">
-  Oba programy służą do nauki w symulatorze. Pręt ⌀20 nie ma rowka na wybieg noża, a programy go nie wykonują. Przed pracą na maszynie ustal miejsce wybiegu dla swojej płytki i skoku, sprawdź szczęki, bazę G54 i kierunek obrotów.
-</Note>
+Założenia jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#w-g-kodzie): FANUC, system A, X w średnicy, Z0 na gotowym czole. Średnicę ⌀36 toczy nóż zewnętrzny, a rowek wybiegowy ⌀33 od Z−20 do Z−23 [przecinak](/technologia/narzedzia/przecinak#w-g-kodzie). Gwint kończy się na Z−20, a przejścia na Z−21,5, w środku rowka. Szerokość i głębokość rowka sprawdź dla swojej płytki i dynamiki maszyny.
 
-**Cykl G76 (Fanuc 0i-F, system A).** Pierwszy blok: `P010060` to jedno przejście wykańczające, zerowa długość fazowania wyjścia i kąt narzędzia 60°. `Q50` ustala najmniejsze wejście 0,05 mm, a `R0.05` zostawia 0,05 mm na wykończenie. Drugi blok podaje punkt końcowy skrawania (X dna i Z końca gwintu), wysokość gwintu `P` i pierwsze wejście `Q` w mikrometrach oraz skok `F`.
+<Diagram id="tech-rowek-wybiegowy" />
 
-Przy kącie 60 nóż wchodzi pod kątem 30°, czyli wzdłuż boku zarysu, i skrawa jedną krawędzią. Cykl sam zmniejsza kolejne wejścia. Na maszynie zakres kąta, sposób dosuwu i wycofania sprawdza się w instrukcji sterowania. Na frezarce G76 oznacza inny cykl, wytaczanie dokładne.
+**Pojedynczy ruch G32.** Blok `G32 Z-21.5 F1.5` toczy jedno przejście: na każdy obrót wrzeciona nóż przesuwa się o 1,5 mm. Sterowanie zaczyna ruch zsynchronizowany ze znacznikiem wrzeciona.
 
-<Sim mode="lathe" caption="Gwint M20×1,5 cyklem G76: średnica dna ⌀18,12, wysokość 0,94 mm (P940), pierwsze wejście 0,4 mm (Q400).">
-  ```
-  G18 G21 G40 G80 G99
-  G54
-  (SUROWKA: PRET FI20, WYSIEG 50)
-  T0404 (NOZ DO GWINTOW 60ST)
-  G97 S800 M03
-  M08
-  G00 X24. Z5.
-  G76 P010060 Q50 R0.05
-  G76 X18.12 Z-25. P940 Q400 F1.5
-  G00 X100. Z100.
-  M09
-  M05
-  M30
-  ```
-</Sim>
+<Diagram id="tech-g32-synchronizacja" />
 
-### Przebieg programu \{#przebieg-programu}
-
-1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję i cykle, włącza posuw na obrót.
-2. `T0404` wybiera nóż do gwintów 60°. `G97 S800 M03` włącza stałe obroty.
-3. `G00 X24. Z5.` ustawia punkt startu cyklu 5 mm przed czołem, czyli ponad trzy skoki rozbiegu.
-4. `G76 P010060 Q50 R0.05` podaje jedno przejście wykańczające, fazowanie wyjścia 0, kąt 60°, najmniejsze wejście 0,05 mm i naddatek 0,05 mm.
-5. `G76 X18.12 Z-25. P940 Q400 F1.5` toczy gwint do Z-25 o średnicy dna 18,12 mm. Symulator wykonuje 6 przejść i każde kończy na Z-25. Głębokości rosną z pierwiastkiem numeru przejścia, jak w instrukcji Fanuc. Liczba przejść i tor na maszynie zależą od sterowania i jego parametrów.
-6. `G00 X100. Z100.` odjeżdża od detalu, `M09`, `M05` i `M30` kończą program.
-
-**Przejścia G32 z dosuwem zmodyfikowanym.** Program G32 robi dokładnie to, co zapisano, więc sposób dosuwu wybiera programista. Poniżej sześć przejść o głębokościach z szeregu Sandvik Coromant. Pierwsze wejście ma 0,23 mm, a nie 0,4 mm jak w programie z G76.
-
-Start każdego przejścia przesuwa się od Z5 w stronę uchwytu o głębokość razy tg 29°, czyli 1° mniej niż bok zarysu 60°. Dzięki temu tnie krawędź prowadząca, a druga zdejmuje tylko cienki wiór.
-
-<Wzor f="\Delta Z = \Delta a_p \cdot \tan 29^\circ \\ \Delta Z_1 = 0,23 \cdot 0,554 \approx 0,127\ \text{mm} \\ Z_1 = 5 - 0,127 = 4,873\ \text{mm}" caption="Przesunięcie startu w Z; Przesunięcie dla 1. przejścia; Start 1. przejścia" kind="obliczenie" />
-
-**Powrót noża.** Po przejściu nóż stoi w bruździe przy Z-25. Wycofanie w X, powrót w Z i dosunięcie w X to trzy osobne bloki. Połączenie powrotu z dosunięciem prowadzi nóż skosem przez gotowy gwint.
+**Powtórzenia G32.** Program G32 robi dokładnie to, co zapisano, więc sposób dosuwu wybiera programista. Sześć przejść ma głębokości z tabeli wyżej, a start przesuwa się w stronę uchwytu o głębokość razy tg 29°. Po każdym przejściu nóż wycofuje się w X, wraca w Z i dopiero potem dosuwa się w X. Połączenie powrotu z dosunięciem prowadziłoby nóż skosem przez gotowy gwint.
 
 <Diagram id="tech-gwint-powrot" />
 
-<Sim mode="lathe" caption="Gwint M20×1,5 w sześciu przejściach G32: głębokości 0,23–0,94 mm, powrót w trzech osobnych ruchach. Program bez rowka na wybieg, tylko do symulatora.">
+<Sim mode="lathe" caption="Tuleja, gwint M36 × 1,5 w sześciu przejściach G32: głębokości 0,23–0,94 mm, koniec w rowku na Z−21,5, powrót w trzech osobnych ruchach." widok="3d">
   ```
   G18 G21 G40 G80 G99
   G54
-  (SUROWKA: PRET FI20, WYSIEG 50)
+  (SUROWKA: PRET FI40, WYSIEG 60)
+  T0101 (NOZ CNMG 120408)
+  G50 S3000
+  G96 S200 M03
+  M08
+  G00 X44. Z0.
+  G01 X-1.6 F0.15
+  G00 Z2.
+  G00 X42.
+  G71 U2. R0.5
+  G71 P10 Q20 U0.4 W0.1 F0.25
+  N10 G00 X30.
+  G01 X36. Z-1. F0.15
+  Z-23.
+  X38. Z-24.
+  Z-45.
+  N20 X42.
+  G00 X50. Z5.
+  G42 G00 X42. Z2.
+  G70 P10 Q20
+  G40 G00 X100. Z100.
+  M09
+  T0505 (WIERTLO FI20 140ST)
+  G97 S1200 M03
+  M08
+  G00 X0. Z2.
+  G01 Z-35. F0.1
+  G00 Z2.
+  G00 X100. Z100.
+  M09
+  T0202 (WYTACZAK DCMT 070204)
+  G50 S2500
+  G96 S180 M03
+  M08
+  G00 X23. Z2.
+  G01 Z-30. F0.15
+  G01 X22.
+  G00 Z2.
+  G00 X25.6
+  G01 Z-30. F0.15
+  G01 X24.6
+  G00 Z2.
+  G00 X26.
+  G01 Z-30. F0.08
+  G01 X25.
+  G00 Z2.
+  G00 X100. Z100.
+  M09
+  T0303 (PRZECINAK 3MM)
+  G50 S2500
+  G96 S120 M03
+  M08
+  G00 X44. Z2.
+  G00 Z-23.
+  G00 X40.
+  G01 X33. F0.05
+  G00 X40.
+  G00 X100. Z100.
+  M09
   T0404 (NOZ DO GWINTOW 60ST)
   G97 S800 M03
   M08
-  G00 X24. Z5.
+  G00 X40. Z5.
   G00 Z4.873
-  G00 X19.54
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X35.54
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z4.767
-  G00 X19.16
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X35.16
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z4.673
-  G00 X18.82
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X34.82
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z4.595
-  G00 X18.54
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X34.54
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z4.534
-  G00 X18.32
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X34.32
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z4.479
-  G00 X18.12
-  G32 Z-25. F1.5
-  G00 X24.
+  G00 X34.12
+  G32 Z-21.5 F1.5
+  G00 X40.
   G00 Z5.
   G00 X100. Z100.
   M09
@@ -281,15 +320,99 @@ Start każdego przejścia przesuwa się od Z5 w stronę uchwytu o głębokość 
 
 ### Przebieg przejść G32 \{#przebieg-przejsc-g32}
 
-Początek i koniec programu są takie same jak w programie z G76.
+1. Bloki przed `T0404` toczą tuleję, otwór i rowek wybiegowy. `G97 S800 M03` włącza stałe obroty, `M08` chłodziwo, `G00 X40. Z5.` ustawia nóż przed czołem.
+2. `G00 Z4.873` i `G00 X35.54` ustawiają pierwsze przejście: najpierw Z, potem X na głębokość 0,23 mm.
+3. `G32 Z-21.5 F1.5` toczy przejście, a `G00 X40.` wycofuje nóż w rowku, jeszcze bez ruchu w Z.
+4. Przejścia 2–6 powtarzają ten układ z danymi z tabeli. Ostatnie kończy się na średnicy dna 34,12 mm.
+5. `G00 Z5.` wycofuje nóż przed czoło, zanim program odjedzie w obu osiach.
 
-1. `G00 Z4.873` i `G00 X19.54` ustawiają pierwsze przejście: najpierw Z przed czołem, potem X na głębokość 0,23 mm.
-2. `G32 Z-25. F1.5` toczy przejście ze skokiem 1,5 mm. `G00 X24.` wycofuje nóż ponad materiał, jeszcze bez ruchu w Z.
-3. `G00 Z4.767` wraca przed czoło na ⌀24, a `G00 X19.16` dosuwa nóż na głębokość 0,42 mm.
-4. Przejścia 3–5 powtarzają ten układ. Starty to Z4.673, Z4.595 i Z4.534, a głębokości 0,59; 0,73 i 0,84 mm.
-5. `G00 Z4.479` i `G00 X18.12` ustawiają ostatnie przejście na średnicę dna 18,12 mm. Do gwintu zostaje 4,479 mm rozbiegu, czyli prawie trzy skoki.
-6. `G00 Z5.` wycofuje nóż przed czoło, zanim program odjedzie w obu osiach.
+**Cykl G76.** Na tokarce FANUC 0i-F w pokazanym formacie dwublokowym `P010060` oznacza jedno przejście wykańczające, zerową długość fazowania wyjścia i kąt wierzchołkowy narzędzia 60°. Przy jednostce wejściowej 0,001 mm `Q50` ustala minimalny dosuw 0,05 mm, a `R0.05` zostawia 0,05 mm na wykończenie. W drugim bloku `P940` określa wysokość promieniową 0,94 mm, `Q400` pierwszy dosuw 0,40 mm, a `F1.5` przesuw na obrót. Pierwszy dosuw G76 ma więc 0,40 mm, a w programie G32 0,23 mm.
 
-Wymiar 18,12 mm wynika z przyjętej głębokości. O przyjęciu gwintu decyduje pomiar: średnica podziałowa i sprawdzian dla wymaganej tolerancji.
+Przy kącie 60 nóż wchodzi pod kątem 30°, czyli wzdłuż boku zarysu. Cykl sam zmniejsza kolejne wejścia. Zakres kąta, sposób dosuwu i wycofania sprawdza się w instrukcji sterowania. Na frezarce G76 oznacza inny cykl, [wytaczanie dokładne](/technologia/narzedzia/wytaczadlo).
+
+<Sim mode="lathe" caption="Tuleja, gwint M36 × 1,5 cyklem G76: średnica dna ⌀34,12, wysokość 0,94 mm (P940), pierwszy dosuw 0,4 mm (Q400), koniec przejść na Z−21,5." widok="3d">
+  ```
+  G18 G21 G40 G80 G99
+  G54
+  (SUROWKA: PRET FI40, WYSIEG 60)
+  T0101 (NOZ CNMG 120408)
+  G50 S3000
+  G96 S200 M03
+  M08
+  G00 X44. Z0.
+  G01 X-1.6 F0.15
+  G00 Z2.
+  G00 X42.
+  G71 U2. R0.5
+  G71 P10 Q20 U0.4 W0.1 F0.25
+  N10 G00 X30.
+  G01 X36. Z-1. F0.15
+  Z-23.
+  X38. Z-24.
+  Z-45.
+  N20 X42.
+  G00 X50. Z5.
+  G42 G00 X42. Z2.
+  G70 P10 Q20
+  G40 G00 X100. Z100.
+  M09
+  T0505 (WIERTLO FI20 140ST)
+  G97 S1200 M03
+  M08
+  G00 X0. Z2.
+  G01 Z-35. F0.1
+  G00 Z2.
+  G00 X100. Z100.
+  M09
+  T0202 (WYTACZAK DCMT 070204)
+  G50 S2500
+  G96 S180 M03
+  M08
+  G00 X23. Z2.
+  G01 Z-30. F0.15
+  G01 X22.
+  G00 Z2.
+  G00 X25.6
+  G01 Z-30. F0.15
+  G01 X24.6
+  G00 Z2.
+  G00 X26.
+  G01 Z-30. F0.08
+  G01 X25.
+  G00 Z2.
+  G00 X100. Z100.
+  M09
+  T0303 (PRZECINAK 3MM)
+  G50 S2500
+  G96 S120 M03
+  M08
+  G00 X44. Z2.
+  G00 Z-23.
+  G00 X40.
+  G01 X33. F0.05
+  G00 X40.
+  G00 X100. Z100.
+  M09
+  T0404 (NOZ DO GWINTOW 60ST)
+  G97 S800 M03
+  M08
+  G00 X40. Z5.
+  G76 P010060 Q50 R0.05
+  G76 X34.12 Z-21.5 P940 Q400 F1.5
+  G00 X100. Z100.
+  M09
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu z G76 \{#przebieg-programu}
+
+1. `T0404` wybiera nóż do gwintów 60°. `G97 S800 M03` włącza stałe obroty, `M08` chłodziwo.
+2. `G00 X40. Z5.` ustawia punkt startu cyklu 5 mm przed czołem.
+3. `G76 P010060 Q50 R0.05` podaje parametry przejść, a `G76 X34.12 Z-21.5 P940 Q400 F1.5` toczy gwint. Symulator wykonuje 6 przejść, każde kończy na Z−21,5. Liczba przejść i tor na maszynie zależą od sterowania i jego parametrów.
+4. `G00 X100. Z100.` odjeżdża, `M09` wyłącza chłodziwo. Program tulei kończy przecinak ([przecinak](/technologia/narzedzia/przecinak#przebieg-programu)).
+
+Wymiar 34,12 mm wynika z przyjętej głębokości i naddatku. O przyjęciu gwintu decyduje tolerancja, kontrola średnicy podziałowej i odpowiedni sprawdzian. Przed próbą na maszynie sprawdź pozycję początkową, szczęki, bazę G54 i kierunek obrotów.
 
 Kolejne lekcje: T7.1 (G76 — cykl gwintowania), T7.2 (G32 i G33).

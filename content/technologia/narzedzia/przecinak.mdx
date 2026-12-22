@@ -5,9 +5,9 @@ dzial: narzedzia
 typ: narzedzie
 order: 170
 short: >-
-  Nóż z wąską płytką do odcinania prętów i toczenia rowków. Na jakiej wysokości
-  go ustawić, jak dobrać szerokość płytki i dlaczego przy osi zmniejsza się
-  posuw.
+  Nóż z wąską płytką do odcinania prętów i toczenia rowków. Rowek wybiegowy i
+  przecięcie tulei: wysokość ostrza, punkt odniesienia płytki i posuw
+  zmniejszony przed osią.
 obrobka:
   - toczenie
 poziom: 2
@@ -18,18 +18,16 @@ dodano: 2026-11-28
 sources:
   - id: sandvik-przecinanie
     where: >-
-      przecinanie zwykle na końcu obróbki, pęknięcie narzędzia często oznacza
-      brak; wąska płytka daje mniejsze siły i oszczędza materiał; wysokość osi
-      ±0,1 mm, przy długim wysięgu do +0,1 mm powyżej osi; poniżej osi większy
-      czop i pęknięcie, na osi pęknięcie i szybkie zużycie przyłożenia; posuw
-      zmniejszyć do 75% ok. 2 mm przed osią; zatrzymać posuw ok. 0,5 mm przed
-      osią; z przechwytem wrzecionem przeciwnym zatrzymać ok. 1 mm przed osią;
-      wysięg powyżej 1,5 × wysokość ostrza — posuw z dolnej części zalecanego
-      zakresu
+      przecinanie zwykle na końcu obróbki, pęknięcie narzędzia może zniszczyć
+      gotową część; wąska płytka daje mniejsze siły i oszczędza materiał;
+      wysokość osi ±0,1 mm, przy długim wysięgu do +0,1 mm powyżej osi; poniżej
+      osi większy czop i pęknięcie, powyżej osi poza tolerancją pęknięcie i
+      szybkie zużycie przyłożenia; ok. 2 mm przed osią zmniejszyć posuw, nawet o
+      75%; zatrzymać posuw ok. 0,5 mm przed osią; krótszy wysięg albo wyższe
+      ostrze
+    loc: Turning Handbook (C-1020), s. 21
   - id: seco-przecinak-150-10
-    where: >-
-      system 150.10: ostrze nożowe ze stali szybkotnącej trzyma płytkę, oprawka
-      trzyma ostrze
+    where: "system 150.10: ostrze nożowe trzyma płytkę, oprawka trzyma ostrze"
   - id: seco-przecinak-karta
     where: >-
       tolerancja wysokości osi nie większa niż ±0,1 mm; zmniejszenie posuwu na
@@ -44,6 +42,9 @@ sources:
   - id: fanuc
     where: G96 z limitem G50 (system A), G75 — cykl rowkowania
     loc: rozdz. 3.2, tab. 3.2, s. 77
+  - id: haas-tokarka-tnc
+    where: G40 wyłącza korekcję promienia naroża
+    loc: s. 56
 powiazane:
   kody:
     - g75
@@ -64,77 +65,169 @@ tagi:
 ---
 Przecinak odcina gotowy detal od pręta. Ten sam rodzaj narzędzia, z płytką do rowków, toczy rowki zewnętrzne, czołowe i wewnętrzne. Płytka jest wąska i skrawa krawędzią czołową, prostopadłą do kierunku posuwu.
 
-Przecinanie jest zwykle ostatnią operacją na detalu. Sandvik Coromant zwraca uwagę, że pęknięcie narzędzia w tym miejscu zwykle oznacza brak i postój maszyny. Rowek szerszy niż płytka toczy się kilkoma wcięciami albo cyklem G75 (lekcja T6.1).
+Przecinanie jest zwykle ostatnią operacją. Sandvik Coromant zwraca uwagę, że pęknięcie narzędzia w tym miejscu może zniszczyć gotową część. W tej karcie przecinak T03 toczy rowek wybiegowy pod gwint tulei, a po nożu do gwintów odcina tuleję od pręta.
 
 ## Budowa \{#budowa}
 
 <Diagram id="tech-przecinak" />
 
 * **(1) Oprawka:** trzyma ostrze nożowe w głowicy.
-* **(2) Ostrze nożowe:** wąska, wysoka płyta z gniazdem na płytkę. W systemie Seco 150.10 jest ze stali szybkotnącej. Jej wysokość decyduje o sztywności przy dużym wysięgu.
+* **(2) Ostrze nożowe:** wąska, wysoka listwa z gniazdem na płytkę. Jej wysokość decyduje o sztywności przy dużym wysięgu.
 * **(3) Płytka:** szerokość w wyznacza szerokość rowka albo nacięcia przy przecinaniu.
-* **(4) Czop:** resztka materiału przy osi, która zostaje na odciętym detalu albo na pręcie.
 
-<Narzedzie3D id="przecinak" caption="Model poglądowy: płytka o szerokości w, ostrze nożowe i oprawka uproszczone. Numery części jak w liście wyżej." />
+<Narzedzie3D id="przecinak" caption="Model poglądowy: płytka o szerokości w, ostrze nożowe i oprawka uproszczone. Program poniżej używa stałej szerokości 3 mm. Numery części jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 
-* **Przecinak z ostrzem nożowym:** ostrze wymienne w oprawce. Wysięg ustawia się przesuwając ostrze, więc nadaje się do przecinania prętów o różnych średnicach.
+* **Przecinak z ostrzem nożowym:** ostrze wymienne w oprawce. Wysięg ustawia się, przesuwając listwę w oprawce, więc nadaje się do prętów o różnych średnicach.
 * **Nóż do rowków w oprawce zwartej:** płytka w głowicy oprawki, krótki wysięg. Toczy rowki o ograniczonej głębokości.
 * **Według płytki:** płytka do przecinania, do rowków (płaska krawędź, ostre naroża), do rowków i toczenia bocznego (z promieniami naroża), z pełnym promieniem.
 * **Płytka neutralna, lewa i prawa:** Seco podaje, że płytka neutralna jest zwykle trwalsza. Płytka z krawędzią pochyloną w lewo albo w prawo zmniejsza czop lub pierścień na odciętej części.
+
+Rowek czołowy albo wewnętrzny wymaga oprawki do takiego rowka. Posuw boczny, np. przy toczeniu szerszego rowka, wymaga płytki dopuszczonej do toczenia bocznego.
 
 ## Dobór \{#dobór}
 
 **Szerokość płytki.** Wąska płytka daje mniejsze siły skrawania i mniej materiału idzie w wiór (Sandvik Coromant).
 
-**Wysięg.** Ostrze wysuwa się tylko na tyle, ile wymaga średnica pręta. Sandvik Coromant zaleca krótszy wysięg albo wyższe ostrze. Przy wysięgu większym niż 1,5 wysokości ostrza ten sam producent zaleca posuw z dolnej części zalecanego zakresu.
+**Wysięg.** Ostrze wysuwa się tylko na tyle, ile wymaga średnica pręta. Sandvik Coromant zaleca krótszy wysięg albo wyższe ostrze.
 
-**Wysokość osi.** Krawędź płytki musi leżeć na wysokości osi wrzeciona. Sandvik Coromant i Seco podają tolerancję ±0,1 mm. Przy długim wysięgu Sandvik Coromant dopuszcza do +0,1 mm powyżej osi, bo ostrze ugina się w dół. ISCAR dla przecinaków TANG-GRIP zaleca krawędź nieco powyżej osi przy przecinaniu do osi.
+**Wysokość osi.** Krawędź płytki musi leżeć na wysokości osi wrzeciona. Sandvik Coromant i Seco podają tolerancję ±0,1 mm. Przy długim wysięgu Sandvik Coromant dopuszcza do +0,1 mm powyżej osi, bo ostrze ugina się w dół. ISCAR dla przecinaków TANG-GRIP zaleca krawędź nieco powyżej osi przy przecinaniu do osi. To zalecenie dotyczy tego systemu.
 
-* **Poniżej osi:** większy czop i pęknięcie płytki.
-* **Powyżej osi, poza tolerancją:** pęknięcie przy przechodzeniu przez oś i szybkie zużycie powierzchni przyłożenia.
+<Table caption="Ustawienie wysokości: objaw, możliwa przyczyna, kontrola">
+  | Objaw                                           | Możliwa przyczyna                    | Kontrola                                         |
+  | ----------------------------------------------- | ------------------------------------ | ------------------------------------------------ |
+  | duży czop na detalu, pęknięta płytka            | krawędź poniżej osi                  | wysokość ostrza względem osi, tolerancja ±0,1 mm |
+  | pęknięcie przy osi, szybkie zużycie przyłożenia | krawędź powyżej osi, poza tolerancją | wysokość ostrza i ugięcie przy danym wysięgu     |
+  | drgania, nierówna ścianka nacięcia              | za długi wysięg ostrza               | wysięg ustawiony do średnicy pręta               |
+</Table>
 
-**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw do 75% około 2 mm przed osią. Posuw zatrzymuje się około 0,5 mm przed osią — detal odpada pod własnym ciężarem. Przy przechwycie detalu wrzecionem przeciwnym posuw zatrzymuje się około 1 mm przed osią.
+**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania \[\[Vc|Vc]] i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw około 2 mm przed osią, nawet o 75%, i zatrzymać go około 0,5 mm przed osią. Redukcję dobiera się do płytki, materiału i sposobu odbioru części. Przechwyt części wrzecionem przeciwnym to osobny wariant, opisany w instrukcji konkretnej maszyny.
 
-## Parametry startowe \{#parametry-startowe}
+## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
 <Note kind="warn">
   Prędkość skrawania i posuw podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Posuw zmniejszony przy osi i prędkość skrawania przy małej średnicy:
+Dwa milimetry przed osią pręta pozostaje średnica 4 mm. W tym przykładzie zmniejszamy posuw o 75%, czyli zostawiamy jedną czwartą wartości początkowej. Z 0,100 mm/obr otrzymujemy 0,025 mm/obr.
 
-<Wzor f="f_o = f \cdot (1 - r) \\ V_c = \frac{\pi \cdot D \cdot n}{1000}" legend="f_o — posuw przy osi [mm/obr]; f — posuw na pełnej średnicy [mm/obr]; r — zmniejszenie posuwu jako ułamek (0,75 = 75%) [–]; V_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Posuw przy osi; Prędkość skrawania" />
+<Wzor f="f_o = f \cdot (1 - r) \\ V_c = \frac{\pi \cdot D \cdot n}{1000}" legend="f_o — posuw przy osi [mm/obr]; f — posuw na pełnej średnicy [mm/obr]; r — udział odejmowany od posuwu (0,75 = zmniejszenie o 75%) [–]; V_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Posuw przy osi; Prędkość skrawania" />
 
-Przykład rachunkowy (wartości przyjęte do rachunku, nie zalecenie): pręt ⌀40 mm, f = 0,1 mm/obr, zmniejszenie o 75%, G96 S120 i limit G50 S2500. Przy ⌀4 mm, czyli 2 mm przed osią, obroty z G96 wynosiłyby 9549 obr/min, więc sterowanie trzyma limit 2500 obr/min.
+<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ n = \frac{1000 \cdot 120}{\pi \cdot 4} = 9549,3\ \text{obr/min} \\ V_c = \frac{\pi \cdot 4 \cdot 2500}{1000} = 31,42\ \text{m/min}" caption="Posuw przy osi; Obroty z G96 bez limitu przy ⌀4; Prędkość skrawania przy ⌀4 i limicie G50" kind="obliczenie" />
 
-<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ V_c = \frac{\pi \cdot 4 \cdot 2500}{1000} \approx 31\ \text{m/min}" caption="Posuw przy osi; Prędkość skrawania przy ⌀4 i limicie obrotów" kind="obliczenie" />
+<Table caption="G96 S120, limit G50 S2500 (działa poniżej ⌀15,28) — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
+  | X \[mm] | Odległość od osi \[mm] | n \[obr/min] | Vc \[m/min] | f dalej \[mm/obr] |
+  | ------- | ---------------------- | ------------ | ----------- | ----------------- |
+  | 40      | 20                     | 955          | 120         | 0,100             |
+  | 4       | 2                      | 2500         | 31,42       | 0,025             |
+  | 1       | 0,5                    | 2500         | 7,85        | koniec            |
+</Table>
 
-Przy ⌀4 prędkość skrawania spada więc z 120 do około 31 m/min, mimo stałej prędkości skrawania w programie.
+Tuż przed zmianą F posuw minutowy wynosi 250 mm/min, po zmianie 62,5 mm/min. Ostatnie 1,5 mm promieniowo wymaga 60 obrotów, czyli idealnie 1,44 s bez dynamiki napędu.
 
 ## Na co uważać \{#na-co-uważać}
 
 * **Płytka poniżej osi:** zostaje duży czop, a płytka pęka.
-* **Przecinanie przez oś:** płytka pęka, a odcięty detal może w nią uderzyć. Posuw kończy się przed osią.
+* **Przecinanie przez oś:** płytka pęka, a odcięta część może w nią uderzyć. Posuw kończy się przed osią.
 * **Ten sam posuw do samej osi:** rosną siły przy osi, a trwałość płytki spada.
 * **Za długi wysięg ostrza:** ostrze się ugina i drga. Wysięg ustawia się do średnicy pręta.
 * **Za mało chłodziwa:** wiór zakleszcza się w wąskim nacięciu. Seco zaleca obfite chłodziwo.
+* **Inny punkt odniesienia płytki:** Z−43 dotyczy lewego naroża. Przy bazie na prawym narożu programowane Z byłoby inne.
+
+## Co zostaje na detalu? \{#co-zostaje}
+
+Przy osi zostaje czop: resztka materiału na odciętej części albo na pręcie. Jego wielkość zależy od wysokości ostrza i od kształtu płytki. Płytka lewa albo prawa zmniejsza czop po jednej stronie nacięcia.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na tokarce Fanuc przecinanie programuje się ruchem G01 w X przy posuwie na obrót G99. W programie poniżej punkt odniesienia przecinaka leży na jego lewym narożu, więc `Z-43.` odcina detal długości 40 mm płytką szerokości 3 mm. Posuw zmniejsza się 2 mm przed osią, a ruch kończy się 0,5 mm przed nią — wartości z przykładu rachunkowego.
+Założenia są jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#w-g-kodzie). FANUC, system A, X w średnicy, Z0 na gotowym czole, Z dodatnie w stronę wolnego końca. Płytka neutralna 3 mm ma punkt odniesienia na lewym narożu, od strony uchwytu. `T0303` wywołuje pozycję i korektor 03 w przyjętej konfiguracji.
 
-<Sim mode="lathe" caption="Przecinanie pręta ⌀40 płytką 3 mm: posuw zmniejszony przy ⌀4, koniec ruchu przy ⌀1.">
+**Rowek wybiegowy.** Przecinak zagłębia się raz na Z−23 do ⌀33, więc rowek ma 3 mm, od Z−20 do Z−23. Gwint kończy się na Z−20, a nóż do gwintów kończy przejścia na Z−21,5, w środku rowka. Szerszy rowek zewnętrzny wykonuje się serią zagłębień przesuniętych w Z. Lekcja T6.1 pokazuje, jak zautomatyzować je cyklem G75.
+
+<Diagram id="tech-rowek-wybiegowy" />
+
+**Przecięcie.** Lewe naroże na Z−43 i płytka 3 mm dają gotowe czoło na Z−43 + 3 = Z−40, czyli tuleję długości 40 mm.
+
+<Diagram id="tech-przecinanie-tulei" />
+
+<Sim mode="lathe" caption="Tuleja z pręta ⌀40, cały program: przecinak T03 toczy rowek wybiegowy, a na końcu odcina tuleję z posuwem zmniejszonym przy ⌀4." widok="3d">
   ```
   G18 G21 G40 G80 G99
   G54
   (SUROWKA: PRET FI40, WYSIEG 60)
+  T0101 (NOZ CNMG 120408)
+  G50 S3000
+  G96 S200 M03
+  M08
+  G00 X44. Z0.
+  G01 X-1.6 F0.15
+  G00 Z2.
+  G00 X42.
+  G71 U2. R0.5
+  G71 P10 Q20 U0.4 W0.1 F0.25
+  N10 G00 X30.
+  G01 X36. Z-1. F0.15
+  Z-23.
+  X38. Z-24.
+  Z-45.
+  N20 X42.
+  G00 X50. Z5.
+  G42 G00 X42. Z2.
+  G70 P10 Q20
+  G40 G00 X100. Z100.
+  M09
+  T0505 (WIERTLO FI20 140ST)
+  G97 S1200 M03
+  M08
+  G00 X0. Z2.
+  G01 Z-35. F0.1
+  G00 Z2.
+  G00 X100. Z100.
+  M09
+  T0202 (WYTACZAK DCMT 070204)
+  G50 S2500
+  G96 S180 M03
+  M08
+  G00 X23. Z2.
+  G01 Z-30. F0.15
+  G01 X22.
+  G00 Z2.
+  G00 X25.6
+  G01 Z-30. F0.15
+  G01 X24.6
+  G00 Z2.
+  G00 X26.
+  G01 Z-30. F0.08
+  G01 X25.
+  G00 Z2.
+  G00 X100. Z100.
+  M09
   T0303 (PRZECINAK 3MM)
   G50 S2500
   G96 S120 M03
   M08
-  G00 X44. Z-43.
+  G00 X44. Z2.
+  G00 Z-23.
+  G00 X40.
+  G01 X33. F0.05
+  G00 X40.
+  G00 X100. Z100.
+  M09
+  T0404 (NOZ DO GWINTOW 60ST)
+  G97 S800 M03
+  M08
+  G00 X40. Z5.
+  G76 P010060 Q50 R0.05
+  G76 X34.12 Z-21.5 P940 Q400 F1.5
+  G00 X100. Z100.
+  M09
+  T0303 (PRZECINAK 3MM)
+  G50 S2500
+  G96 S120 M03
+  M08
+  G00 X44. Z2.
+  G00 Z-43.
   G01 X4. F0.1
   G01 X1. F0.025
   G00 X44.
@@ -147,12 +240,15 @@ Na tokarce Fanuc przecinanie programuje się ruchem G01 w X przy posuwie na obr�
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `G18 G21 G40 G80 G99` ustawia płaszczyznę ZX, milimetry, wyłącza korekcję i cykle, włącza posuw na obrót.
-2. `T0303` wybiera przecinak z płytką 3 mm. `G50 S2500` ogranicza obroty, `G96 S120 M03` włącza stałą prędkość skrawania.
-3. `G00 X44. Z-43.` ustawia przecinak nad prętem w miejscu cięcia.
-4. `G01 X4. F0.1` przecina do średnicy 4 mm, czyli 2 mm przed osią.
-5. `G01 X1. F0.025` kończy przecinanie zmniejszonym posuwem, 0,5 mm przed osią.
-6. `G00 X44.` wycofuje przecinak z nacięcia, `G00 X100. Z100.` odjeżdża od detalu.
-7. `M09`, `M05` i `M30` wyłączają chłodziwo i wrzeciono, kończą program.
+1. Bloki przed pierwszym `T0303` toczą zewnętrzny kształt, wiercą i wytaczają otwór. Opisują je karty [noża zewnętrznego](/technologia/narzedzia/noz-tokarski-zewnetrzny#przebieg-programu) i [wytaczaka](/technologia/narzedzia/noz-tokarski-wewnetrzny#przebieg-programu).
+2. `T0303` wybiera przecinak. `G50 S2500` ogranicza obroty, `G96 S120 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
+3. `G00 X44. Z2.` i `G00 Z-23.` dojeżdżają nad pręt przed czołem, a potem wzdłuż osi. Blok `G00 X40.` ustawia płytkę 1 mm nad korpusem ⌀38.
+4. `G01 X33. F0.05` toczy rowek, `G00 X40.` wycofuje płytkę, `G00 X100. Z100.` odjeżdża, `M09` wyłącza chłodziwo.
+5. Nóż `T0404` toczy gwint cyklem G76 ([nóż do gwintów](/technologia/narzedzia/noz-do-gwintow#w-g-kodzie)).
+6. Drugie wywołanie `T0303` z tymi samymi danymi. Potem `G00 X44. Z2.` i `G00 Z-43.` ustawiają płytkę nad miejscem cięcia.
+7. `G01 X4. F0.1` przecina do ⌀4, czyli 2 mm przed osią. Blok `G01 X1. F0.025` kończy ruch zmniejszonym posuwem, 0,5 mm przed osią.
+8. `G00 X44.` wycofuje przecinak, `G00 X100. Z100.` odjeżdża, `M09`, `M05` i `M30` kończą program.
 
-Kolejne lekcje: T6.1 (G75 — rowki), T2.2 (G96 i limit obrotów).
+Ruch kończy się przy X1. Jeśli część nadal jest połączona z prętem, zostaje rdzeń ⌀1 mm. Symulacja toru nie przewiduje chwili zerwania rdzenia. Przed próbą na maszynie sprawdź obwiednię oprawki względem szczęk, kierunek M03, ograniczenia uchwytu, chłodzenie i odbiór części. Przed kolejną operacją rozważ jawne G97 z osobno dobranym S.
+
+Kolejne lekcje: T6.1 (G75 — rowki), T2.2 (G96 i limit obrotów), [nóż zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny).

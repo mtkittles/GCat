@@ -263,15 +263,11 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Ostrze nożowe",
-      "opis": "wąska, wysoka płyta z gniazdem na płytkę. W systemie Seco 150.10 jest ze stali szybkotnącej. Jej wysokość decyduje o sztywności przy dużym wysięgu."
+      "opis": "wąska, wysoka listwa z gniazdem na płytkę. Jej wysokość decyduje o sztywności przy dużym wysięgu."
     },
     {
       "nazwa": "Płytka",
       "opis": "szerokość w wyznacza szerokość rowka albo nacięcia przy przecinaniu."
-    },
-    {
-      "nazwa": "Czop",
-      "opis": "resztka materiału przy osi, która zostaje na odciętym detalu albo na pręcie."
     }
   ],
   "noz-do-gwintow": [
@@ -281,7 +277,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Płytka gwintowa",
-      "opis": "ma zarys gwintu, np. 60° dla gwintu metrycznego. Płytka z pełnym zarysem toczy też wierzchołki zarysu, płytka V — tylko bruzdę."
+      "opis": "ma zarys gwintu, w przykładzie metrycznym 60°."
     },
     {
       "nazwa": "Podkładka",
