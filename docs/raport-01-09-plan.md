@@ -30,8 +30,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
 | **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | scalone (#312) |
 | **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | scalone (#313) |
-| **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | w przeglądzie |
-| **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | po E4c1 |
+| **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | scalone (#314) |
+| **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | w przeglądzie |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
@@ -502,4 +502,25 @@ Decyzje Łukasza do E4c (22.12.2026): dwa PR (E4c1: 08.05 i 08.08; E4c2: 08.06);
 | Miniatury bez numerów | `tech-mini-zlacze`, `tech-mini-bicie` |
 
 Kontrole: tsc, eslint, vitest (135 plików, 1862 testy), build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (dwie lekcje i katalog; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
+## Paczka E4c2: odbiór
+
+Decyzje Łukasza do 08.06: 1A (pięć typów z osobnymi rysunkami, z Power Milling Chuck), 2A (osobna tabela zastosowań i osobne dane pomiarowe), 3A (interaktywny dobór do trzech operacji), 4A (ćwiczenie z punktami pomiaru bicia). 22.12.2026: rysunki jako SVG z przełącznikiem typu, dobór w lekcji, w tabeli danych „brak danych” zamiast pomijania wiersza.
+
+| Wymaganie | Dowód |
+|---|---|
+| Opis karty i otwarcie: dwa frezy ⌀10 z chwytem ⌀10 gładkim i ⌀12 Weldon; odpowiedź rozdziela część skrawającą i chwyt, dopisuje zgodność ze spłaszczeniem | `oprawki-narzedziowe.mdx`, `tech-oprawki-chwyty` (`DwaChwyty`), test |
+| Rysunki 1–5: ER (tulejka i gniazdo na wspólnej geometrii po zaciśnięciu, styk nakrętki, widok nacięć), Weldon (śruba w środku spłaszczenia, widok od czoła z reakcją), hydrauliczna (strefa hydrauliczna, ugięta ścianka), termokurczliwa („Po nagrzaniu”, „Po ostygnięciu”, luz), Power Milling Chuck (nakrętka, elementy igiełkowe, stożek zewnętrzny); legenda zależna od schematu; suwak zacisku z ruchem | `tech-oprawki-przekroj` (`PrzekrojeOprawek`), test pięciu stanów |
+| Telefon: jeden schemat z wyborem; komputer: porównanie dwóch | `.opr-b` w `technologia.css`, zrzuty 390 i 1366 |
+| ER: ⌀12,2 poza zakresem 12–11, odczyt oznaczenia tulejki, montaż w pierścieniu mimośrodowym i 2/3 tylko dla tulejek REGO-FIX | grafika ER, treść, `wZakresie` w `lib/oprawki.ts` |
+| Weldon bez „niewyważona”; HAIMER wyważane; prędkość przy klasie wyważenia ≠ dopuszczalne obroty; bicie ≠ niewyważenie | treść, źródło `haimer-weldon` |
+| Hydrauliczna: kontrola zdolności mocowania według instrukcji modelu (SCHUNK TENDO), bez kontroli ciśnienia oleju | treść, źródło `schunk-tendo` |
+| Termokurczliwa: h6 przypisane do produktu (HAIMER, ISCAR), 3 µm bez modelu usunięte | treść, źródło `haimer-termo` |
+| Tabela zastosowań bez sortowania, moment oddzielony od wysunięcia; tabela danych z wielkością mierzoną, odległością, D, długością, warunkami i „brak danych”; CoroChuck 930: 4, 7 i 10 µm przy 2,5 × DC, najwyżej 50 mm | treść, źródło `sandvik-corochuck-930-instrukcja` |
+| „Kiedy sprawdzić bicie zespołu?”: 0,02 mm = 20 µm jako zalecenie Sandvik, nie tolerancja odbioru | treść |
+| Ćwiczenie: trzpień ⌀12, 30 i 36 mm od czoła, przesuwany czujnik bez wskazania w µm, pytanie „Czy same liczby wystarczą…” | `tech-oprawki-punkty-bicia` (`PunktyBicia`), test |
+| Dobór: operacja, średnica i wykonanie chwytu, bicie, dostęp, nagrzewnica; najwyżej dwa warianty z uzasadnieniem i listą do sprawdzenia; pytania przy brakach; bez obrotów i momentów; trzy przypadki z raportu; obrys oprawki przy kieszeni | `tech-oprawki-dobor` (`DoborOprawki`), `dobierz()`, test |
+| G43 i H po ponownym zamocowaniu z odnośnikiem do 08.05 | `#po-zmianie` |
+| Miniatura katalogu | `tech-mini-oprawki` |
+| Przy okazji: przyciski „Odtwórz ruch” w 08.03, 08.04, 08.07 i 08.08 nie ruszały animacji (`useClock(false, …)`) | poprawione na `useClock(true, false)` |
 

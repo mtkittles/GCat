@@ -89,7 +89,7 @@ const WELDON: Rys = {
           <path d={P([[-5, -32], [5, -32], [5, -10 + dy - 8 * (1 - k)], [-5, -10 + dy - 8 * (1 - k)]])} className={kont ? "mz-on" : "cutter"} />
           {kont && <path d="M -9 17.4 A 18 18 0 0 0 9 17.4" className="p-acc thick" fill="none" />}
           {kont && <line x1={0} y1={34} x2={0} y2={20} className="p-acc" markerEnd={c.a("acc")} />}
-          <T x={36} y={34} cls="t-sm t-acc">{kont ? "reakcja" : ""}</T>
+          <T x={-8} y={42} anchor="end" cls="t-sm t-acc">{kont ? "reakcja" : ""}</T>
         </g>
       </g>
     );
@@ -113,8 +113,8 @@ const HYDRO: Rys = {
         {chwyt(52, RS)}
         {obie([[78, 20], [172, 20], [172, 28], [78, 28]], "p-fill-acc")}
         {obie(wall, k > 0.02 ? "mz-on" : "holder")}
-        {([1, -1] as const).map((s) => <path key={s} d={P([[34, AX - s * 66], [46, AX - s * 66], [46, AX - s * (36 + sr)], [34, AX - s * (36 + sr)]])} className="cutter" />)}
-        {linia(40, 36, 78, 24, "p-acc")}
+        <path d={P([[34, AX - 66], [46, AX - 66], [46, AX - (36 + sr)], [34, AX - (36 + sr)]])} className="cutter" />
+        <line x1={40} y1={AX - 36} x2={78} y2={AX - 24} className="p-acc" />
         {k > 0.98 && linia(112, RS, 138, RS, "p-acc thick")}
         {k > 0.05 && [100, 125, 150].map((x) => <g key={x}>{linia(x, 25, x, 25 - 4 * k, "p-acc")}</g>)}
         <T x={40} y={AX - 72} anchor="middle" cls="t-sm t-mut">śruba</T>
@@ -141,8 +141,8 @@ const TERMO: Rys = {
         {chwyt(54, RS)}
         {k > 0.98 && linia(60, RS, 156, RS, "p-acc thick")}
         {k < 0.6 && <>
-          <line x1={176} y1={AX - rb} x2={236} y2={AX - rb} className="p-ext" />
-          <T x={240} y={AX - rb - 12} cls="t-sm">luz po nagrzaniu</T>
+          <line x1={186} y1={AX - 40} x2={140} y2={AX - (RS + rb) / 2} className="p-ext" />
+          <T x={188} y={AX - 42} cls="t-sm">luz po nagrzaniu</T>
         </>}
         <T x={40} y={AX - 58} cls="t-sm t-mut">oprawka</T>
         <T x={300} y={AX + 34} anchor="middle" cls="t-sm t-mut">chwyt</T>
@@ -229,18 +229,18 @@ export function PrzekrojeOprawek() {
 
 /* ================= otwarcie: dwa frezy ⌀10 z różnymi chwytami ================= */
 export function DwaChwyty() {
-  const frez = (y: number, rc: number, weldon: boolean, c: Ctx) => {
-    const r = 9, x0 = 36, xc = 120, x1 = 316;
+  const frez = (y: number, rc: number, weldon: boolean) => {
+    const r = 9, x0 = 64, xc = 144, x1 = 296;
     return (
       <g>
         <path d={P([[x0, y - r], [xc, y - r], [xc, y + r], [x0, y + r]])} className="cutter" />
         {Array.from({ length: 5 }, (_, i) => <line key={i} x1={x0 + 6 + i * 16} y1={y - r} x2={x0 + 16 + i * 16} y2={y + r} className="p-con" />)}
-        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [240, y - rc + 3], [244, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="holder" />
-        {weldon && <line x1={200} y1={y - rc + 3} x2={240} y2={y - rc + 3} className="p-acc thick" />}
-        <Dim c={c} x1={x0 - 14} y1={y - r} x2={x0 - 14} y2={y + r} label="⌀10" lside={-1} />
-        <Dim c={c} x1={x1 + 14} y1={y - rc} x2={x1 + 14} y2={y + rc} label={weldon ? "⌀12" : "⌀10"} lside={1} />
-        <T x={78} y={y + r + 16} anchor="middle" cls="t-sm t-mut">część skrawająca</T>
-        <T x={weldon ? 220 : 218} y={y + rc + 16} anchor="middle" cls={weldon ? "t-sm t-acc" : "t-sm t-mut"}>{weldon ? "chwyt ze spłaszczeniem Weldon" : "chwyt gładki"}</T>
+        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [236, y - rc + 3], [240, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="holder" />
+        {weldon && <line x1={200} y1={y - rc + 3} x2={236} y2={y - rc + 3} className="p-acc thick" />}
+        <T x={x0 - 8} y={y + 4} anchor="end" cls="t-mono t-dim">⌀10</T>
+        <T x={x1 + 8} y={y + 4} cls="t-mono t-dim">{weldon ? "⌀12" : "⌀10"}</T>
+        <T x={104} y={y + r + 16} anchor="middle" cls="t-sm t-mut">część skrawająca</T>
+        <T x={220} y={y + rc + 16} anchor="middle" cls={weldon ? "t-sm t-acc" : "t-sm t-mut"}>{weldon ? "chwyt ze spłaszczeniem Weldon" : "chwyt gładki"}</T>
       </g>
     );
   };
@@ -252,7 +252,7 @@ export function DwaChwyty() {
         <Pytanie q="Którą średnicę sprawdzisz przed doborem tulejki?" odp={["Średnicę części skrawającej", "Średnicę i wykonanie chwytu"]} dobra={1}
           wyj={(i) => i === 1 ? <>Tulejka i gniazdo obejmują chwyt. Pierwszy frez ma chwyt ⌀10, drugi ⌀12. Przy drugim sprawdzasz jeszcze, czy wybrana oprawka dopuszcza chwyt ze spłaszczeniem. Sam wymiar nie przesądza o zgodności.</> : <>Obie części skrawające mają ⌀10, a chwyty się różnią: ⌀10 gładki i ⌀12 ze spłaszczeniem. Oprawka trzyma chwyt.</>} />
       </div>}>
-      {(c) => <g>{frez(44, 9, false, c)}{frez(118, 11, true, c)}</g>}
+      {() => <g>{frez(44, 9, false)}{frez(118, 11, true)}</g>}
     </Fig>
   );
 }
@@ -278,7 +278,7 @@ export function DoborOprawki() {
   const wyn = dobierz(w);
   const kie = w.dostep === "ograniczony";
   return (
-    <Fig id="tdo" title="Dobór oprawki do operacji" h={180}
+    <Fig id="tdo" title="Dobór oprawki do operacji" h={204}
       legend={[["acc", "obrys pierwszego wariantu"], ["stock", "przedmiot i narzędzie"]]}
       caption={<>Obrysy oprawek poglądowe. Rzeczywisty obrys, obroty i moment dokręcania odczytujesz z karty wybranej oprawki.</>}
       notes={<div className="wzor-suwaki fig-ws opr-dob">
@@ -306,24 +306,24 @@ export function DoborOprawki() {
       {(c) => {
         const v = wyn.warianty.map((x) => x.typ);
         const panel = (cx: number, typ: Typ | undefined, i: number) => {
-          const yb = 72, dol = 168;
+          const yb = 90, dol = 176;
           const o = typ ? OBRYS[typ] : [];
-          const pts: Pt[] = [...o.map(([dx, r]) => [cx + r, yb - dx] as Pt), [cx + 28, 22], [cx - 28, 22], ...o.slice().reverse().map(([dx, r]) => [cx - r, yb - dx] as Pt)];
+          const pts: Pt[] = [...o.map(([dx, r]) => [cx + r, yb - dx] as Pt), [cx + 28, 40], [cx - 28, 40], ...o.slice().reverse().map(([dx, r]) => [cx - r, yb - dx] as Pt)];
           return (
             <g key={cx}>
               {kie ? <>
-                <path d={P([[cx - 86, 76], [cx - 30, 76], [cx - 30, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />
-                <path d={P([[cx + 30, 76], [cx + 86, 76], [cx + 86, dol], [cx + 30, dol]])} fill={c.hatch} className="p-con" />
-                <path d={P([[cx - 30, 160], [cx + 30, 160], [cx + 30, dol], [cx - 30, dol]])} fill={c.hatch} className="p-con" />
-              </> : <path d={P([[cx - 86, 160], [cx + 86, 160], [cx + 86, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />}
-              <path d={P([[cx - 5, yb], [cx + 5, yb], [cx + 5, 156], [cx - 5, 156]])} className="cutter" />
+                <path d={P([[cx - 86, 94], [cx - 30, 94], [cx - 30, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />
+                <path d={P([[cx + 30, 94], [cx + 86, 94], [cx + 86, dol], [cx + 30, dol]])} fill={c.hatch} className="p-con" />
+                <path d={P([[cx - 30, 168], [cx + 30, 168], [cx + 30, dol], [cx - 30, dol]])} fill={c.hatch} className="p-con" />
+              </> : <path d={P([[cx - 86, 168], [cx + 86, 168], [cx + 86, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />}
+              <path d={P([[cx - 5, yb], [cx + 5, yb], [cx + 5, 164], [cx - 5, 164]])} className="cutter" />
               {typ && <path d={P(pts)} className={i === 0 ? "p-fill-acc" : "holder"} />}
               {typ && <path d={P(pts)} className={i === 0 ? "p-acc" : "p-con"} fill="none" />}
-              <T x={cx} y={12} anchor="middle" cls={i === 0 ? "t-sm t-acc" : "t-sm t-mut"}>{typ ? `${i + 1}. ${NAZWA[typ]}` : i === 0 ? "Uzupełnij dane" : ""}</T>
+              <T x={cx} y={196} anchor="middle" cls={i === 0 ? "t-sm t-acc" : "t-sm t-mut"}>{typ ? `${i + 1}. ${NAZWA[typ]}` : i === 0 ? "Uzupełnij dane" : ""}</T>
             </g>
           );
         };
-        return <g>{panel(90, v[0], 0)}{panel(270, v[1], 1)}<line x1={180} y1={4} x2={180} y2={176} className="p-cons" /></g>;
+        return <g>{panel(90, v[0], 0)}{panel(270, v[1], 1)}<line x1={180} y1={30} x2={180} y2={200} className="p-cons" /></g>;
       }}
     </Fig>
   );
@@ -363,7 +363,7 @@ export function PunktyBicia() {
           {[[xa, "A: 2,5 × D"], [xb, "B: 3 × D"]].map(([m, l]) => (
             <g key={l as string}>
               <line x1={X(m as number)} y1={ax - r - 30} x2={X(m as number)} y2={ax + r + 26} className="p-dim" strokeDasharray="4 3" />
-              <T x={X(m as number)} y={ax + r + 40} anchor="middle" cls="t-sm">{l}</T>
+              <T x={X(m as number) + (m === xa ? -4 : 4)} y={ax + r + 40} anchor={m === xa ? "end" : "start"} cls="t-sm">{l}</T>
             </g>
           ))}
           <line x1={cz} y1={ax + 36} x2={cz} y2={ax + r + 50} className="p-ext" />
