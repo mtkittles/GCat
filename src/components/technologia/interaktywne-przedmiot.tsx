@@ -389,7 +389,7 @@ export function PrzejazdImadlo() {
           <line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(0)} y2={VY(0)} className="axis-c" />
           {[0, 0.02, 0.04].map((q) => <g key={q}><line x1={x0 - 3} x2={x0} y1={VY(q)} y2={VY(q)} className="ax" /><T x={x0 - 5} y={VY(q) + 3} anchor="end" cls="t-tick">{q.toFixed(2).replace(".", ",")}</T></g>)}
           {[0, 50, 100].map((q) => <T key={q} x={X(q)} y={cy0 + 26} anchor="middle" cls="t-tick">{q === 100 ? "100 mm" : q}</T>)}
-          <T x={x0 - 5} y={VY(0.045)} anchor="end" cls="t-tick">mm</T>
+          <T x={x0 - 5} y={VY(0.052)} anchor="end" cls="t-tick">mm</T>
           <path d={pts.join(" ")} className="p-acc" fill="none" strokeWidth={2} />
           <circle cx={X(s)} cy={VY(v)} r={3.2} className="p-fill-acc" />
           {caly && <><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.max)} y2={VY(roz.max)} className="p-cons" strokeDasharray="3 3" /><line x1={x0} x2={X(DROGA_IMADLO)} y1={VY(roz.min)} y2={VY(roz.min)} className="p-cons" strokeDasharray="3 3" /></>}
