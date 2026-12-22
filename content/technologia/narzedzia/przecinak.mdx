@@ -102,7 +102,7 @@ Rowek czołowy albo wewnętrzny wymaga oprawki do takiego rowka. Posuw boczny, n
   | drgania, nierówna ścianka nacięcia              | za długi wysięg ostrza               | wysięg ustawiony do średnicy pręta               |
 </Table>
 
-**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw około 2 mm przed osią, nawet o 75%, i zatrzymać go około 0,5 mm przed osią. Redukcję dobiera się do płytki, materiału i sposobu odbioru części. Przechwyt części wrzecionem przeciwnym to osobny wariant, opisany w instrukcji konkretnej maszyny.
+**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania \[\[Vc|Vc]] i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw około 2 mm przed osią, nawet o 75%, i zatrzymać go około 0,5 mm przed osią. Redukcję dobiera się do płytki, materiału i sposobu odbioru części. Przechwyt części wrzecionem przeciwnym to osobny wariant, opisany w instrukcji konkretnej maszyny.
 
 ## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
@@ -141,7 +141,7 @@ Przy osi zostaje czop: resztka materiału na odciętej części albo na pręcie.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Założenia jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#w-g-kodzie): FANUC, system A, X w średnicy, Z0 na gotowym czole, Z dodatnie w stronę wolnego końca. Płytka neutralna 3 mm ma punkt odniesienia na lewym narożu, od strony uchwytu. `T0303` wywołuje pozycję i korektor 03 w przyjętej konfiguracji.
+Założenia są jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewnetrzny#w-g-kodzie). FANUC, system A, X w średnicy, Z0 na gotowym czole, Z dodatnie w stronę wolnego końca. Płytka neutralna 3 mm ma punkt odniesienia na lewym narożu, od strony uchwytu. `T0303` wywołuje pozycję i korektor 03 w przyjętej konfiguracji.
 
 **Rowek wybiegowy.** Przecinak zagłębia się raz na Z−23 do ⌀33, więc rowek ma 3 mm, od Z−20 do Z−23. Gwint kończy się na Z−20, a nóż do gwintów kończy przejścia na Z−21,5, w środku rowka. Szerszy rowek zewnętrzny wykonuje się serią zagłębień przesuniętych w Z. Lekcja T6.1 pokazuje, jak zautomatyzować je cyklem G75.
 
@@ -240,13 +240,13 @@ Założenia jak w [nożu zewnętrznym](/technologia/narzedzia/noz-tokarski-zewne
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. Bloki przed pierwszym `T0303` toczą zewnętrzny kształt, wiercą i wytaczają otwór (karty [noża zewnętrznego](/technologia/narzedzia/noz-tokarski-zewnetrzny#przebieg-programu) i [wytaczaka](/technologia/narzedzia/noz-tokarski-wewnetrzny#przebieg-programu)).
+1. Bloki przed pierwszym `T0303` toczą zewnętrzny kształt, wiercą i wytaczają otwór. Opisują je karty [noża zewnętrznego](/technologia/narzedzia/noz-tokarski-zewnetrzny#przebieg-programu) i [wytaczaka](/technologia/narzedzia/noz-tokarski-wewnetrzny#przebieg-programu).
 2. `T0303` wybiera przecinak. `G50 S2500` ogranicza obroty, `G96 S120 M03` włącza stałą prędkość skrawania, `M08` chłodziwo.
-3. `G00 X44. Z2.` i `G00 Z-23.` dojeżdżają nad pręt przed czołem, a potem wzdłuż osi. `G00 X40.` ustawia płytkę 1 mm nad korpusem ⌀38.
+3. `G00 X44. Z2.` i `G00 Z-23.` dojeżdżają nad pręt przed czołem, a potem wzdłuż osi. Blok `G00 X40.` ustawia płytkę 1 mm nad korpusem ⌀38.
 4. `G01 X33. F0.05` toczy rowek, `G00 X40.` wycofuje płytkę, `G00 X100. Z100.` odjeżdża, `M09` wyłącza chłodziwo.
 5. Nóż `T0404` toczy gwint cyklem G76 ([nóż do gwintów](/technologia/narzedzia/noz-do-gwintow#w-g-kodzie)).
-6. Drugie wywołanie `T0303` z tymi samymi danymi. `G00 X44. Z2.` i `G00 Z-43.` ustawiają płytkę nad miejscem cięcia.
-7. `G01 X4. F0.1` przecina do ⌀4, czyli 2 mm przed osią. `G01 X1. F0.025` kończy ruch zmniejszonym posuwem, 0,5 mm przed osią.
+6. Drugie wywołanie `T0303` z tymi samymi danymi. Potem `G00 X44. Z2.` i `G00 Z-43.` ustawiają płytkę nad miejscem cięcia.
+7. `G01 X4. F0.1` przecina do ⌀4, czyli 2 mm przed osią. Blok `G01 X1. F0.025` kończy ruch zmniejszonym posuwem, 0,5 mm przed osią.
 8. `G00 X44.` wycofuje przecinak, `G00 X100. Z100.` odjeżdża, `M09`, `M05` i `M30` kończą program.
 
 Ruch kończy się przy X1. Jeśli część nadal jest połączona z prętem, zostaje rdzeń ⌀1 mm. Symulacja toru nie przewiduje chwili zerwania rdzenia. Przed próbą na maszynie sprawdź obwiednię oprawki względem szczęk, kierunek M03, ograniczenia uchwytu, chłodzenie i odbiór części. Przed kolejną operacją rozważ jawne G97 z osobno dobranym S.
