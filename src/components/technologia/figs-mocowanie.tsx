@@ -320,13 +320,14 @@ export function ViseIndicate() {
           <circle cx={xL - 14} cy={(y0 + y1) / 2} r={7} className="cutter" />
           <circle cx={xR + 14} cy={(y0 + y1) / 2} r={7} className="holder" />
           <line x1={xL + 30} y1={jaw + 12} x2={xR - 30} y2={jaw + 12} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={180} y={jaw + 28} anchor="middle" cls="t-sm t-acc">X</T>
+          <T x={180} y={jaw + 28} anchor="middle" cls="t-sm t-acc">ruch końcówki względem szczęki</T>
           <circle cx={xL + 30} cy={jaw + 4} r={4} className="p-con" fill="none" />
           <circle cx={xR - 30} cy={jaw + 4} r={4} className="p-con" fill="none" strokeDasharray="2 2" />
           <circle cx={180} cy={jaw + 4} r={4} className="p-con" fill="none" strokeDasharray="2 2" />
-          <T x={180} y={y0 - 8} anchor="middle" cls="t-sm t-b">+0,03</T>
-          <T x={xL + 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
-          <T x={xR - 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00</T>
+          <T x={180} y={y0 - 8} anchor="middle" cls="t-sm t-b">+0,03 mm</T>
+          <T x={xL + 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00 mm</T>
+          <T x={xR - 30} y={y0 - 8} anchor="middle" cls="t-sm">0,00 mm</T>
+          <T x={180} y={y0 - 22} anchor="middle" cls="t-sm t-mut">przejazd 100 mm</T>
           <line x1={xL - 14} y1={(y0 + y1) / 2 + 9} x2={xL - 14} y2={y1 + 10} className="p-ext" /><Step x={xL - 14} y={y1 + 16} n={1} />
           <line x1={xR + 14} y1={(y0 + y1) / 2 + 9} x2={xR + 14} y2={y1 + 10} className="p-ext" /><Step x={xR + 14} y={y1 + 16} n={2} />
           <line x1={xL + 30} y1={jaw + 8} x2={xL + 60} y2={y1 - 36} className="p-ext" /><Step x={xL + 66} y={y1 - 40} n={3} />
