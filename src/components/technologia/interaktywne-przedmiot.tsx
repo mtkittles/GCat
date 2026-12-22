@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
+import { useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { DROGA_IMADLO, ELEMENTY, FUNKCJE, katZadzior, odczyt, PRZEBIEGI_IMADLO, rozstep, WARUNEK_IMADLO, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
 import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
@@ -353,8 +353,6 @@ export function PrzejazdImadlo() {
   const [ref, t, play, setPlay] = useClock(false, false);
   const pb = PRZEBIEGI_IMADLO.find((x) => x.k === k)!;
   const s = play ? Math.min(DROGA_IMADLO, (t - t0) * 25) : sPos;
-  const koniec = play && t - t0 > 4.4;
-  useEffect(() => { if (koniec) { setPlay(false); setS(DROGA_IMADLO); } }, [koniec, setPlay]);
   const v = odczyt(pb, s), roz = rozstep(pb), dotad = rozstep(pb, s);
   const x0 = 26, sc = 2.2, X = (q: number) => r1(x0 + q * sc);
   const jy = 54, cy0 = 196, VY = (q: number) => r1(cy0 - (q + 0.01) * 1700); // wykres: −0,01…+0,045 mm
@@ -374,7 +372,7 @@ export function PrzejazdImadlo() {
           <div><dt>Rozstęp</dt><dd>{caly ? <b>{zn3(roz.r).slice(1)} mm na 100 mm</b> : `${zn3(dotad.r).slice(1)} mm na ${Math.round(s)} mm (przejedź całą drogę)`}</dd></div>
         </dl>
         <p className="t83-dna">{caly ? `${ok ? "" : "Rozstęp przekracza warunek ćwiczenia. "}${pb.opis}` : "Końce nie wystarczą. Oceniaj dopiero po przejechaniu całej drogi."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (x) setT0(t); setPlay(x); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (x) setT0(t); else setS(Math.round(s)); setPlay(x); }} /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
