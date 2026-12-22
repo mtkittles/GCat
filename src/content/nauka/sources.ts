@@ -442,6 +442,42 @@ export const sources: Record<string, Source> = {
     url: "https://us.rego-fix.com/en/products/collets/standard?system=ER", accessed: "11/2026",
     note: "Dane tulejek standardowych tego producenta; tulejki precyzyjne mają mniejsze bicie.",
   },
+  "regofix-er-katalog": {
+    id: "regofix-er-katalog", short: "REGO-FIX — system ER", author: "REGO-FIX",
+    title: "ER System — ulotka systemu (PDF)",
+    url: "https://us.rego-fix.com/system/files/docs/2026-09/ER_Flyer_ENG.pdf", accessed: "12/2026",
+    internal: "Ulotka: chwyty od 0,2 do 36 mm, dokładność współosiowości od 2 do 10 µm. Katalog ER REGO-FIX w kopii dystrybutora (bez linku): bicie TIR ≤ 10 µm przy 3 × D dla tulejki standardowej, ≤ 5 µm przy 3 × D dla ER-UP, zakres zacisku 0,5–2,0 mm; dokładność zależy od całego zespołu: korpusu, tulejki i nakrętki. Montaż (opis producenta w serwisie DirectIndustry): rowek tulejki w mimośrodowy pierścień nakrętki, wcisnąć do zatrzaśnięcia, włożyć narzędzie, nakręcić nakrętkę (12/2026).",
+  },
+  "sandvik-corochuck-930-instrukcja": {
+    id: "sandvik-corochuck-930-instrukcja", short: "Sandvik Coromant — CoroChuck 930, dane techniczne", author: "Sandvik Coromant",
+    title: "CoroChuck® 930 — technical specifications (PDF)",
+    url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/c23c14bb-94e1-4792-81db-841964ee151c/corochuck-930-92927.pdf", accessed: "12/2026",
+    internal: "Bicie maksymalne przy 2,5 × DC, nie dalej niż 50 mm: 4 µm dla LF ≤ 125 mm; P i S: 7 µm przy LF < 190 mm, 10 µm przy LF > 190 mm. Minimalny moment przenoszony badany na chwycie h6 w dolnej granicy tolerancji; minimalna i maksymalna długość zacisku zależna od średnicy otworu. To samo na stronie „How to use CoroChuck 930” (12/2026).",
+  },
+  "schunk-tendo": {
+    id: "schunk-tendo", short: "SCHUNK — sprawdzian TENDO", author: "SCHUNK",
+    title: "TENDO clamping force test piece (strona produktu)",
+    url: "https://schunk.com/in/en/tool-clamping-technology/accessories/spare-parts/tendo-clamping-force-test-piece/c/PGR_5026", accessed: "12/2026",
+    note: "Sprawdzian do oprawek hydraulicznych TENDO tego producenta.",
+  },
+  "seco-power-milling": {
+    id: "seco-power-milling", short: "Seco Tools — Power Milling Chucks", author: "Seco Tools",
+    title: "Power Milling Chucks (artykuł producenta)",
+    url: "https://rc.secotools.com/article/67161", accessed: "12/2026",
+    internal: "Nakrętka z łożyskiem igiełkowym działa na mały zewnętrzny stożek korpusu; nakrętkę dokręca się do styku z korpusem; bicie do 5 µm przy 3 × d; tulejki redukcyjne 6–25 mm; obróbka zgrubna i wykańczająca. Informacja prasowa Seco (01/2019, secotools.com/article/88128): 5 µm przy 3 × D, gniazda 20 i 32 mm, chwyty walcowe i Weldon ⌀20 (12/2026).",
+  },
+  "haimer-weldon": {
+    id: "haimer-weldon", short: "HAIMER — oprawki Weldon", author: "HAIMER",
+    title: "Tool Holders — katalog, oprawka Weldon (PDF, s. 165)",
+    url: "https://www.haimer.com/shop/catalog/downloads/files/Tool-holders/Tool-holders_US.pdf#page=165", accessed: "12/2026",
+    internal: "Sklep HAIMER (karty oprawek Weldon, 12/2026): korpus wyważony G2,5 przy 25 000 obr/min albo U < 1 g·mm; dla SK50 G2,5 przy 22 000 obr/min; do chwytów ze spłaszczeniem podobnych do DIN 1835-B i DIN 6535-HB.",
+  },
+  "haimer-termo": {
+    id: "haimer-termo", short: "HAIMER — oprawki termokurczliwe", author: "HAIMER",
+    title: "Shrink Fit Chuck Standard Version, DIN ISO 7388-1, SK40 (karta produktu)",
+    url: "https://shop.haimer.com/en/Shrink-Fit-Chuck-Standard-Version-DIN-ISO-7388-1-SK40/1-WA-2-051000-3-051010-4-051000-5-051005", accessed: "12/2026",
+    internal: "Do narzędzi z HSS i węglika spiekanego, tolerancja chwytu h6, otwory gwintowane do wyważania śrubami. Katalog PSC HAIMER (s. 17) podaje to samo dla oprawek PSC.",
+  },
   "kennametal-tulejki-er": {
     id: "kennametal-tulejki-er", short: "Kennametal — tulejki ER", author: "Kennametal",
     title: "ER Standard Collets • Metric (karta produktu 11ER010M)",

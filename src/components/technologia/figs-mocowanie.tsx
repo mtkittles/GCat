@@ -3,6 +3,7 @@ import { Dim, Fig, Step, T } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
 import { PodparcieWalka, PrzelozenieBicie, WysiegWytaczaka, WysokoscOstrza } from "./interaktywne-tokarka-mocowanie";
 import { BicieOstrzy, UgiecieWarianty, Zbieznosc, Zlacza } from "./interaktywne-narzedzie-mocowanie";
+import { DoborOprawki, DwaChwyty, MiniOprawki, PrzekrojeOprawek, PunktyBicia } from "./interaktywne-oprawki";
 import Mocowanie3D from "@/components/mocowanie3d/Mocowanie3D";
 import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
 
@@ -14,85 +15,6 @@ import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Z
 
 type Pt = [number, number];
 const P = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + " Z";
-/** górna połowa przekroju (punkty względem osi) + odbicie w dół */
-const sym = (x0: number, ax: number, pts: Pt[]) => {
-  const top = pts.map(([x, y]) => [x0 + x, ax + y] as Pt), bot = pts.map(([x, y]) => [x0 + x, ax - y] as Pt);
-  return [P(top), P(bot)];
-};
-
-/* ================= cztery oprawki w przekroju ================= */
-export function ChuckTypes() {
-  const panel = (x0: number, y0: number, title: string, body: Pt[], extra: ReactNode, shank: string) => {
-    const ax = y0 + 82;
-    return (
-      <g>
-        <T x={x0 + 90} y={y0 + 18} anchor="middle" cls="t-b">{title}</T>
-        <line x1={x0 + 2} y1={ax} x2={x0 + 178} y2={ax} className="axis-c" />
-        {sym(x0, ax, body).map((d, i) => <path key={i} d={d} className="holder" />)}
-        <path d={shank} className="cutter" />
-        {extra}
-      </g>
-    );
-  };
-  const sh = (x0: number, ax: number) => P([[x0 + 42, ax - 10], [x0 + 174, ax - 10], [x0 + 174, ax + 10], [x0 + 42, ax + 10]]);
-  // ER
-  const e0 = 0, ey = 0, eax = ey + 82;
-  const collet = (s: 1 | -1) => P([[54, 10], [54, 13], [88, 22], [98, 16], [98, 10]].map(([x, y]) => [e0 + x, eax - s * y] as Pt));
-  const nut = (s: 1 | -1) => P([[82, 33], [108, 33], [108, 16], [100, 16], [100, 23], [82, 23]].map(([x, y]) => [e0 + x, eax - s * y] as Pt));
-  // Weldon
-  const w0 = 180, wy = 0, wax = wy + 82;
-  const wShank = P([[w0 + 42, wax - 10], [w0 + 72, wax - 10], [w0 + 75, wax - 6], [w0 + 95, wax - 6], [w0 + 98, wax - 10], [w0 + 174, wax - 10], [w0 + 174, wax + 10], [w0 + 42, wax + 10]]);
-  // hydrauliczna
-  const h0 = 0, hy = 150, hax = hy + 82;
-  // termokurczliwa
-  const t0 = 180, ty = 150, tax = ty + 82;
-  return (
-    <Fig id="tmo" title="Oprawki do narzędzi z chwytem walcowym" h={300}
-      legend={[["acc", "element zaciskający"]]}
-      marks={[<>Tulejka ER, ściskana nakrętką na stożku korpusu.</>, <>Śruba dociskająca płaszczyznę chwytu Weldon.</>, <>Komora z olejem: śruba podnosi ciśnienie, tuleja ściska chwyt.</>, <>Wcisk: otwór nagrzanej oprawki kurczy się na chwycie.</>]}
-      caption={<>Przekroje osiowe czterech oprawek z chwytem narzędzia; proporcje poglądowe.</>}>
-      {() => (
-        <g>
-          <line x1={180} y1={8} x2={180} y2={292} className="p-cons" />
-          <line x1={4} y1={150} x2={356} y2={150} className="p-cons" />
-          {panel(e0, ey, "Tulejkowa ER", [[8, 32], [84, 32], [84, 23], [54, 13], [40, 13], [40, 0], [8, 0]],
-            <g>
-              <path d={collet(1)} className="p-fill-acc" /><path d={collet(1)} className="p-acc" fill="none" />
-              <path d={collet(-1)} className="p-fill-acc" /><path d={collet(-1)} className="p-acc" fill="none" />
-              <path d={nut(1)} className="holder" /><path d={nut(-1)} className="holder" />
-              <T x={95} y={eax + 52} anchor="middle" cls="t-sm t-mut">nakrętka</T>
-              <line x1={72} y1={eax - 17} x2={64} y2={eax - 44} className="p-ext" /><Step x={60} y={eax - 52} n={1} />
-            </g>, sh(e0, eax))}
-          {panel(w0, wy, "Weldon", [[8, 32], [112, 32], [112, 10], [40, 10], [40, 0], [8, 0]],
-            <g>
-              <path d={P([[w0 + 78, wax - 40], [w0 + 92, wax - 40], [w0 + 92, wax - 6], [w0 + 78, wax - 6]])} className="p-fill-acc" />
-              <path d={P([[w0 + 78, wax - 40], [w0 + 92, wax - 40], [w0 + 92, wax - 6], [w0 + 78, wax - 6]])} className="p-acc" fill="none" />
-              <line x1={w0 + 92} y1={wax - 34} x2={w0 + 120} y2={wax - 50} className="p-ext" /><Step x={w0 + 126} y={wax - 54} n={2} />
-            </g>, wShank)}
-          {panel(h0, hy, "Hydrauliczna", [[8, 32], [104, 32], [112, 24], [112, 10], [40, 10], [40, 0], [8, 0]],
-            <g>
-              {[1, -1].map((s) => (
-                <g key={s}>
-                  <path d={P([[h0 + 52, hax - s * 13], [h0 + 102, hax - s * 13], [h0 + 102, hax - s * 18], [h0 + 52, hax - s * 18]])} className="p-fill-acc" />
-                  <path d={P([[h0 + 52, hax - s * 13], [h0 + 102, hax - s * 13], [h0 + 102, hax - s * 18], [h0 + 52, hax - s * 18]])} className="p-acc" fill="none" />
-                </g>
-              ))}
-              <path d={P([[h0 + 22, hax - 44], [h0 + 32, hax - 44], [h0 + 32, hax - 20], [h0 + 22, hax - 20]])} className="cutter" />
-              <path d={`M ${h0 + 32} ${hax - 22} L ${h0 + 52} ${hax - 16}`} className="p-acc" />
-              <T x={h0 + 27} y={hax - 50} anchor="middle" cls="t-sm t-mut">śruba</T>
-              <line x1={h0 + 86} y1={hax - 18} x2={h0 + 112} y2={hax - 46} className="p-ext" /><Step x={h0 + 118} y={hax - 52} n={3} />
-            </g>, sh(h0, hax))}
-          {panel(t0, ty, "Termokurczliwa", [[8, 32], [60, 32], [112, 15], [112, 10], [40, 10], [40, 0], [8, 0]],
-            <g>
-              <line x1={t0 + 62} y1={tax - 10} x2={t0 + 112} y2={tax - 10} className="p-acc thick" />
-              <line x1={t0 + 62} y1={tax + 10} x2={t0 + 112} y2={tax + 10} className="p-acc thick" />
-              <line x1={t0 + 96} y1={tax - 11} x2={t0 + 124} y2={tax - 44} className="p-ext" /><Step x={t0 + 130} y={tax - 50} n={4} />
-            </g>, sh(t0, tax))}
-        </g>
-      )}
-    </Fig>
-  );
-}
 
 /* ================= złącza wrzeciona: SK/BT, HSK, Capto ================= */
 /* ================= uchwyt szczękowy i kieł ================= */
@@ -412,7 +334,11 @@ export function MiniBicie() {
 }
 
 export const mocowanieFigs: Record<string, () => ReactNode> = {
-  "tech-oprawki-przekroj": () => <ChuckTypes />,
+  "tech-oprawki-przekroj": () => <PrzekrojeOprawek />,
+  "tech-oprawki-chwyty": () => <DwaChwyty />,
+  "tech-oprawki-dobor": () => <DoborOprawki />,
+  "tech-oprawki-punkty-bicia": () => <PunktyBicia />,
+  "tech-mini-oprawki": () => <MiniOprawki />,
   "tech-zlacza-wrzeciona": () => <Zlacza />,
   "tech-zbieznosc": () => <Zbieznosc />,
   "tech-mini-zlacze": () => <MiniZlacze />,
