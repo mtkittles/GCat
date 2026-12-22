@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { ELEMENTY, FUNKCJE, KOSTKA, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
-import { Przyciski } from "./interaktywne-obliczenia";
+import { ELEMENTY, FUNKCJE, katZadzior, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
+import { Przyciski, Suwak } from "./interaktywne-obliczenia";
 
 /*
   Dział Mocowanie, mocowanie przedmiotu (raport 01–09, paczka E4a, karty 08.01–08.03).
@@ -215,6 +215,126 @@ export function WalekOpor() {
           <Dim c={c} x1={xU} y1={ay + 62} x2={xL + WALEK.dl * s} y2={ay + 62} label={`${wystaje(ws)}`} />
           <T x={xU + 4} y={ay - 64} cls="t-sm t-mut">czoło szczęk</T>
           {v === "opor" && <T x={xL - 10} y={ay - 18} anchor="end" cls="t-sm t-acc">opór</T>}
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= 08.02: trzy grupy styków w dwóch rzutach, podświetlane razem ================= */
+type Etap = "0" | "A" | "B" | "C" | "D";
+const ETAPY: [Etap, string][] = [["0", "Bez styków"], ["A", "A · 3 podpory"], ["B", "B · 2 oparcia"], ["C", "C · 1 oparcie"], ["D", "Docisk"]];
+const POZOSTALE: Record<Etap, number> = { "0": 6, A: 3, B: 1, C: 0, D: 0 };
+const OPIS_ETAPU: Record<Etap, string> = {
+  "0": "Swobodna kostka może się przesuwać wzdłuż X, Y i Z oraz obracać wokół każdej z tych osi.",
+  A: "Trzy niewspółliniowe punkty na spodzie wyznaczają Z oraz obroty wokół X i Y. Zostają X, Y i obrót wokół Z.",
+  B: "Dwa punkty na boku, rozstawione wzdłuż X, wyznaczają Y i obrót wokół Z. Zostaje X.",
+  C: "Jeden punkt na czole wyznacza X. Położenie i orientacja są wyznaczone, dopóki kostka dotyka punktów.",
+  D: "Docisk utrzymuje kontakt ze stykami podczas obróbki. Zero nie potwierdza jeszcze, że siła mocowania wystarczy.",
+};
+export function Rzuty321() {
+  const [e, setE] = useState<Etap>("A");
+  const n = ETAPY.findIndex(([k]) => k === e);
+  const jest = (g: Etap) => ETAPY.findIndex(([k]) => k === g) <= n;
+  const cls = (g: Etap) => (g === e ? "p-fill-acc p-acc" : "cutter");
+  const s = 1.3, fx = 24, fz = 150, tx = 204, ty = 150; // 1 mm = 1,3 jedn.
+  const F = (x: number, z: number): Pt => [fx + x * s, fz - z * s];      // z przodu: X w prawo, Z w górę
+  const G = (x: number, y: number): Pt => [tx + x * s, ty - y * s];      // z góry: X w prawo, Y w górę (bok B na dole)
+  const triUp = ([x, y]: Pt) => P([[x, y], [x - 7, y + 11], [x + 7, y + 11]]);
+  const triR = ([x, y]: Pt) => P([[x, y], [x - 11, y - 7], [x - 11, y + 7]]);
+  const A = [[12, 10], [88, 10], [50, 50]] as const, Bx = [20, 80] as const;
+  return (
+    <Fig id="tbz" title="Ustalanie 3-2-1: trzy grupy styków w dwóch rzutach" h={212}
+      legend={[["acc", "wybrana grupa, podświetlona w obu rzutach"], "stock"]}
+      caption={<>Kostka 100 × 60 × 40 mm z lekcji „Ustalanie, mocowanie i podparcie”. Linia przerywana: styk w głębi albo pod spodem. Układ punktów to model; w imadle szczęki i podkładki stykają się całą powierzchnią.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Etap" radio v={e} set={(x) => setE(x as Etap)} items={ETAPY} />
+        <dl className="mht-dl" aria-live="polite">
+          <div><dt>Pozostałe</dt><dd><b>{POZOSTALE[e]}</b> stopni swobody przy zachowaniu kontaktu</dd></div>
+        </dl>
+        <p className="t83-dna">{OPIS_ETAPU[e]}</p>
+      </div>}>
+      {(c) => (
+        <g>
+          <line x1={180} y1={8} x2={180} y2={206} className="p-cons" />
+          <T x={90} y={20} anchor="middle" cls="t-b">Z przodu (XZ)</T>
+          <T x={270} y={20} anchor="middle" cls="t-b">Z góry (XY)</T>
+          {/* z przodu */}
+          <path d={P([F(0, 0), F(100, 0), F(100, 40), F(0, 40)])} fill={c.hatch} className="p-con" />
+          {jest("A") && <g>{[A[0], A[1]].map(([x]) => <path key={x} d={triUp(F(x, 0))} className={cls("A")} />)}<path d={triUp(F(A[2][0], 0))} className={cls("A")} strokeDasharray="2 2" opacity={0.7} /></g>}
+          {jest("B") && Bx.map((x) => <circle key={x} cx={F(x, 20)[0]} cy={F(x, 20)[1]} r={5} className={cls("B")} />)}
+          {jest("C") && <path d={triR(F(0, 20))} className={cls("C")} />}
+          {jest("D") && <g><line x1={F(50, 40)[0]} y1={F(50, 40)[1] - 30} x2={F(50, 40)[0]} y2={F(50, 40)[1] - 3} className="p-acc" markerEnd={c.a("acc")} /><line x1={F(100, 20)[0] + 30} y1={F(100, 20)[1]} x2={F(100, 20)[0] + 3} y2={F(100, 20)[1]} className="p-acc" markerEnd={c.a("acc")} /></g>}
+          <line x1={14} y1={194} x2={38} y2={194} className="p-dim" markerEnd={c.a("dim")} /><T x={42} y={198} cls="t-sm t-mono">X</T>
+          <line x1={14} y1={194} x2={14} y2={172} className="p-dim" markerEnd={c.a("dim")} /><T x={10} y={168} cls="t-sm t-mono">Z</T>
+          {/* z góry */}
+          <path d={P([G(0, 0), G(100, 0), G(100, 60), G(0, 60)])} fill={c.hatch} className="p-con" />
+          {jest("A") && A.map(([x, y]) => <circle key={`${x}-${y}`} cx={G(x, y)[0]} cy={G(x, y)[1]} r={5} className={cls("A")} strokeDasharray="2 2" />)}
+          {jest("B") && Bx.map((x) => <path key={x} d={triUp(G(x, 0))} className={cls("B")} />)}
+          {jest("C") && <path d={triR(G(0, 30))} className={cls("C")} />}
+          {jest("D") && <g><line x1={G(50, 60)[0]} y1={G(50, 60)[1] - 28} x2={G(50, 60)[0]} y2={G(50, 60)[1] - 3} className="p-acc" markerEnd={c.a("acc")} /><line x1={G(100, 30)[0] + 28} y1={G(100, 30)[1]} x2={G(100, 30)[0] + 3} y2={G(100, 30)[1]} className="p-acc" markerEnd={c.a("acc")} /></g>}
+          {jest("B") && <><T x={G(20, 0)[0]} y={G(20, 0)[1] + 26} anchor="middle" cls="t-sm">B1</T><T x={G(80, 0)[0]} y={G(80, 0)[1] + 26} anchor="middle" cls="t-sm">B2</T></>}
+          <line x1={194} y1={194} x2={218} y2={194} className="p-dim" markerEnd={c.a("dim")} /><T x={222} y={198} cls="t-sm t-mono">X</T>
+          <line x1={194} y1={194} x2={194} y2={172} className="p-dim" markerEnd={c.a("dim")} /><T x={190} y={168} cls="t-sm t-mono">Y</T>
+        </g>
+      )}
+    </Fig>
+  );
+}
+
+/* ================= 08.02: zadzior przy oparciu B2 i rozstaw oparć (przeciąganie B2) ================= */
+const B1 = 20, XK = 100, POW = 25; // B1 20 mm od lewego czoła; przekrój kontrolny na prawym czole; kąt na rysunku ×25
+export function Zadzior() {
+  const id = useId();
+  const [L, setL] = useState(60);
+  const [z, setZ] = useState<"0" | "1">("1");
+  const svg = useRef<SVGGElement>(null);
+  const drag = useRef(false);
+  const delta = z === "1" ? 0.05 : 0, x = XK - B1;
+  const d = przesuniecieZadzior(delta, x, L), a = katZadzior(delta, L);
+  const s = 2.7, ox = 30, oy = 148; // 1 mm = 2,7 jedn.; oy — linia boku B (oparcia od dołu)
+  const X = (v: number) => ox + v * s, Y = (v: number) => oy - v * s * 0.62;
+  const kat = (a * 180 / Math.PI) * POW;
+  const px = X(B1), py = oy;
+  const ustaw = (e: RPE<SVGElement>) => {
+    const g = svg.current, m = g?.getScreenCTM();
+    if (!g || !m) return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    setL(Math.round(Math.max(12, Math.min(80, (p.x - ox) / s - B1))));
+  };
+  const pl3 = (v: number) => v.toFixed(3).replace(".", ",");
+  return (
+    <Fig id="tzd" title="Zadzior przy oparciu B2 a rozstaw oparć" h={206}
+      legend={[["acc", "położenie z zadziorem"], ["con", "położenie nominalne"], "dim"]}
+      caption={<>Widok z góry. Kostka obraca się wokół oparcia B1, a zadzior δ odsuwa ją od B2. Kąt na rysunku powiększono {POW} ×. Przesuń oparcie B2 albo użyj suwaka.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Oparcie B2" radio v={z} set={(v) => setZ(v as "0" | "1")} items={[["0", "Czyste"], ["1", "Zadzior δ = 0,05 mm"]]} />
+        <div className="ws-rows"><Suwak id={`${id}-L`} sym="L" min={12} max={80} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+        <dl className="mht-dl" aria-live="polite">
+          <div><dt>Przekrój x</dt><dd>{x} mm od B1 (prawe czoło)</dd></div>
+          <div><dt>Δ ≈ x·δ/L</dt><dd><b>{pl3(d)} mm</b></dd></div>
+        </dl>
+        <p className="t83-dna">{delta === 0 ? "Bez zadzioru kostka leży w położeniu nominalnym przy każdym rozstawie." : `Przy L = 12 mm Δ wynosi 0,333 mm, a przy L = 60 mm 0,067 mm. Wąski rozstaw zwiększa wrażliwość na zadzior, ale sam nie przesądza o kołysaniu.`}</p>
+      </div>}>
+      {(c) => (
+        <g ref={svg}>
+          <path d={P([[X(0), Y(0)], [X(100), Y(0)], [X(100), Y(60)], [X(0), Y(60)]])} className="p-con" fill="none" strokeDasharray="5 3" />
+          <g className="mz-ruch" style={{ transform: `rotate(${-kat}deg)`, transformOrigin: `${px}px ${py}px` }}>
+            <path d={P([[X(0), Y(0)], [X(100), Y(0)], [X(100), Y(60)], [X(0), Y(60)]])} fill={c.hatch} className="p-acc" />
+          </g>
+          <path d={P([[px, py], [px - 7, py + 12], [px + 7, py + 12]])} className="cutter" />
+          <T x={px} y={py + 26} anchor="middle" cls="t-sm">B1</T>
+          <g className="mz-uchwyt" onPointerDown={(e) => { drag.current = true; (e.target as Element).setPointerCapture(e.pointerId); ustaw(e); }}
+            onPointerMove={(e) => drag.current && ustaw(e)} onPointerUp={() => { drag.current = false; }} onPointerCancel={() => { drag.current = false; }}>
+            <circle cx={X(B1 + L)} cy={py + 6} r={16} fill="transparent" />
+            <path d={P([[X(B1 + L), py], [X(B1 + L) - 7, py + 12], [X(B1 + L) + 7, py + 12]])} className={delta ? "p-fill-acc p-acc" : "cutter"} />
+          </g>
+          <T x={X(B1 + L)} y={py + 26} anchor="middle" cls="t-sm">B2</T>
+          <line x1={px} x2={px} y1={py + 30} y2={py + 40} className="p-ext" /><line x1={X(B1 + L)} x2={X(B1 + L)} y1={py + 30} y2={py + 40} className="p-ext" />
+          <Dim c={c} x1={px} y1={py + 38} x2={X(B1 + L)} y2={py + 38} label={`L ${L}`} />
+          <line x1={X(XK)} x2={X(XK)} y1={Y(60) - 12} y2={py + 8} className="p-cons" strokeDasharray="2 3" />
+          <T x={X(XK) - 4} y={Y(60) - 16} anchor="end" cls="t-sm">przekrój x = {x}</T>
+          {delta > 0 && <T x={X(XK) + 6} y={Y(30)} cls="t-sm t-acc t-b">Δ</T>}
         </g>
       )}
     </Fig>

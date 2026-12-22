@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Dim, Fig, Step, T } from "@/components/fig";
 import { ChuckForce } from "./interaktywne-mocowanie";
-import { KostkaPrzesuniecie, WalekOpor, Zamocowania } from "./interaktywne-przedmiot";
+import { KostkaPrzesuniecie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
 
 /*
   Rysunki V3.4b cz. 1 (dział Mocowanie: oprawki, złącza wrzeciona, bicie i wysięg) — styl jak figs-oprawki.tsx:
@@ -339,61 +339,6 @@ export function ViseIndicate() {
   );
 }
 
-/* ================= bazowanie 3-2-1 (rzut z przodu i z góry) ================= */
-export function Locate321() {
-  const triUp = (x: number, y: number) => tri(x, y, "up");
-  const tri = (x: number, y: number, dir: "up" | "right") => {
-    const s = 8;
-    const pts: Pt[] = dir === "up" ? [[x, y], [x - s, y + s * 1.4], [x + s, y + s * 1.4]]
-      : [[x, y], [x - s * 1.4, y - s], [x - s * 1.4, y + s]];
-    return <path d={P(pts)} className="cutter" />;
-  };
-  const os = (c: Ctx, x: number, y: number, pion: string) => (
-    <g>
-      <line x1={x} y1={y} x2={x + 24} y2={y} className="p-dim" markerEnd={c.a("dim")} /><T x={x + 30} y={y + 4} cls="t-sm t-mono">X</T>
-      <line x1={x} y1={y} x2={x} y2={y - 24} className="p-dim" markerEnd={c.a("dim")} /><T x={x - 3} y={y - 29} cls="t-sm t-mono">{pion}</T>
-    </g>
-  );
-  return (
-    <Fig id="tbz" title="Ustalanie 3-2-1: trzy grupy styków" h={236}
-      legend={[["acc", "docisk utrzymuje kontakt z oparciami"], "stock"]}
-      marksFrom={["A", "B", "C"]}
-      marks={[<><b>3 styki na spodzie.</b> Wyznaczają Z oraz obroty wokół X i Y.</>, <><b>2 styki z boku.</b> Wyznaczają Y i obrót wokół Z.</>, <><b>1 styk z czoła.</b> Wyznacza X.</>]}
-      caption={<>Klocek w widoku z przodu (XZ) i z góry (XY), linia przerywana to styk w głębi albo pod spodem. Układ punktów to model, proporcje poglądowe.</>}>
-      {(c) => (
-        <g>
-          <line x1={180} y1={8} x2={180} y2={228} className="p-cons" />
-          <T x={97} y={20} anchor="middle" cls="t-b">Z przodu</T>
-          <T x={277} y={20} anchor="middle" cls="t-b">Z góry</T>
-          {/* z przodu: podpory A, w głębi trzecia */}
-          <path d={P([[34, 80], [160, 80], [160, 140], [34, 140]])} fill={c.hatch} className="p-con" />
-          {tri(52, 140, "up")}{tri(142, 140, "up")}
-          <path d={P([[97, 140], [89, 151], [105, 151]])} className="cutter" strokeDasharray="2 2" />
-          {tri(34, 110, "right")}
-          <line x1={97} y1={46} x2={97} y2={76} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={178} y1={110} x2={164} y2={110} className="p-acc" markerEnd={c.a("acc")} />
-          <Step x={97} y={174} n="A" />
-          <line x1={52} y1={152} x2={90} y2={171} className="p-ext" /><line x1={142} y1={152} x2={104} y2={171} className="p-ext" /><line x1={97} y1={152} x2={97} y2={166} className="p-ext" />
-          <Step x={13} y={110} n="C" />
-          {os(c, 20, 220, "Z")}
-          {/* z góry: B z boku, C z czoła, A pod spodem */}
-          <path d={P([[214, 70], [340, 70], [340, 150], [214, 150]])} fill={c.hatch} className="p-con" />
-          {triUp(232, 150)}{triUp(322, 150)}
-          {tri(214, 110, "right")}
-          {[[232, 134], [322, 134], [277, 84]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5} className="p-con" fill="none" strokeDasharray="2 2" />)}
-          <line x1={277} y1={40} x2={277} y2={66} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={358} y1={110} x2={344} y2={110} className="p-acc" markerEnd={c.a("acc")} />
-          <Step x={277} y={180} n="B" />
-          <line x1={232} y1={162} x2={270} y2={178} className="p-ext" /><line x1={322} y1={162} x2={284} y2={178} className="p-ext" />
-          <Step x={194} y={110} n="C" />
-          {os(c, 200, 220, "Y")}
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-
 /* ================= miniatury kart działu (raport 08, decyzja 3A: osobne uproszczone miniatury bez numerów) ================= */
 const R4 = (x: number, y: number, w: number, h: number) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
 
@@ -465,7 +410,8 @@ export const mocowanieFigs: Record<string, () => ReactNode> = {
   "tech-uchwyt-obroty": () => <ChuckForce />,
   "tech-imadlo-budowa": () => <ViseParts />,
   "tech-imadlo-ustawienie": () => <ViseIndicate />,
-  "tech-bazowanie-321": () => <Locate321 />,
+  "tech-bazowanie-321": () => <Rzuty321 />,
+  "tech-bazowanie-zadzior": () => <Zadzior />,
   "tech-zamocowania": () => <Zamocowania />,
   "tech-kostka-przesuniecie": () => <KostkaPrzesuniecie />,
   "tech-walek-opor": () => <WalekOpor />,
