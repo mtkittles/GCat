@@ -34,8 +34,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
-| **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | w przeglądzie |
-| **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | po E8a |
+| **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | scalone (#310) |
+| **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | w przeglądzie |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -428,4 +428,25 @@ Decyzje Łukasza do E8 (22.12.2026): dwa PR (E8a: nóż zewnętrzny i wytaczak; 
 | 04.16: kanał chłodziwa błękitem ze strzałką wypływu; model z przyciskiem „Ustaw jak w programie” | `BoringBar`, `modele.ts`, `ModelNarzedzia.tsx` |
 
 Kontrole: tsc, eslint, vitest, build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (nóż zewnętrzny i wytaczak; 390 i 1366, oba motywy), zrzuty 390 i 1366.
+
+## Paczka E8b: odbiór
+
+Decyzje Łukasza do E8b (22.12.2026): rowek wybiegowy toczy przecinak T03 (kolejność T03 → T04 → T03); w programie tulei gwint cyklem G76, przejścia G32 jako osobny program do porównania; przejścia gwintu do Z−21,5, w środku rowka; przecięcie z redukcją posuwu od ⌀4 o 75%, koniec przy X1; przechwyt wrzecionem przeciwnym tylko uwagą.
+
+| Wymaganie | Dowód |
+|---|---|
+| Wspólna tuleja: rowek, gwint G76 i przecięcie dopisane, karta gwintu pokazuje też program G32; parser i walidator bez uwag | `src/content/tulejaM36.ts` (`programDo("przeciecie")`, `programG32()`), `tests/tuleja.test.ts` |
+| 04.17 P1: posuw zmniejszony „o 75%” wszędzie, udział odejmowany w legendzie, „Przykład obliczeniowy”, decyzja B (procent i końcowe F), źródło Sandvik przy przykładzie, bez obietnicy oddzielenia pod ciężarem, podpis o rdzeniu ⌀1, przechwyt jako osobny wariant | treść karty, `PrzecinanieTulei` |
+| 04.17 rachunki: tabela X 40/4/1, pełne π (9549,3), granica ⌀15,28, 250 → 62,5 mm/min, 60 obrotów i 1,44 s | tabela, wzory, test |
+| 04.17: oba naroża i linia gotowego czoła (Z−43 + 3 = Z−40), odczyt „X ⌀ · R” (decyzja B) | `tech-przecinanie-tulei`, test `zPrzecinania()` |
+| 04.17: rowek jako jeden przekrój i link do T6.1 (decyzja C), oprawka do rowka czołowego/wewnętrznego i płytka do posuwu bocznego | `tech-rowek-wybiegowy`, treść |
+| 04.17: rysunek — oś posuwu, R i h, „obszar redukcji”, czop przeniesiony z budowy do „Co zostaje na detalu?”; tabela „objaw / możliwa przyczyna / kontrola”; „powyżej osi” w metadanych; „może zniszczyć gotową część”; listwa w oprawce; „program używa stałej szerokości 3 mm”; bez niepotwierdzonych danych Seco 150.10, progu 1,5 i 1 mm przy przechwycie | `PartingTool`, `opisy.ts`, `modele.ts`, treść |
+| 04.18 P0: powroty G32 w trzech osobnych ruchach (X40 → Z → X) na tulei; rowek wybiegowy w przekroju | program G32, `tech-gwint-powrot` (M36 × 1,5), test |
+| 04.18 P1: koniec każdego przejścia G76 i G32 na zadanym Z−21,5, dno ⌀34,12; opis P010060/Q50/R0.05/P940/Q400/F1.5, różnica 0,40 a 0,23; G76 frezarki osobno | test, treść karty |
+| 04.18: kolejność nauki (decyzja B): profil, skok, płytka, dosuw, pojedynczy G32, powtórzenia, G76; wstęp o synchronizacji i L = z · P | `tech-g32-synchronizacja` (vf 1200/2400, 3,33 obrotu), treść |
+| 04.18: dosuw jako wspólny przekrój z wyborem przejścia i sposobu (decyzja C); na telefonie jeden przekrój z czterema przyciskami | `tech-dosuw-gwint` (`DosuwGwintu`) |
+| 04.18 rachunki: φ = arctan[L/(π d₂)], M36 × 1,5: d₂ 35,026, 0,78°; ISCAR 2,48° jako odrębny przykład; X = 36 − 2a, Z = 5 − a tg 29° z tabelą przejść | wzory, tabela, test |
+| 04.18: płytka pełnoprofilowa i częściowoprofilowa, kontrola zadziorów zamiast „bez gratowania”, naddatek „na średnicy”, podkładka z tabeli systemu i kierunku linii śrubowej, ryzyko zmiany obrotów; rysunek z L, „dla jednego zaczynu L = P”, „przykład metryczny 60°”, trójkąty jako uproszczenie; model liczy φ dla ⌀36 | `ThreadingTool`, `modele.ts`, treść |
+
+Kontrole: tsc, eslint, vitest, build, audyty `nauka`, `programy`, `technologia` (0 błędów), `jezyk`, `test:calc`, axe 0 (przecinak, nóż do gwintów, nóż zewnętrzny; 390 i 1366, oba motywy), zrzuty 390 i 1366.
 
