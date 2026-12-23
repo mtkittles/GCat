@@ -45,11 +45,11 @@ export function PrzekrojPlytki() {
           <path d={P([[34, 152], [34, 72], [58, 56], [306, 56]], false)} className={w === "powloka" ? "p-acc thick" : "p-con"} fill="none" />
           {/* metoda nanoszenia: strzałki strumienia na powierzchnię */}
           {[110, 160, 210, 260].map((x) => <line key={x} x1={x} y1={20} x2={x} y2={50} className={w === "metoda" ? "p-acc" : "p-ext"} markerEnd={c.a(w === "metoda" ? "acc" : "dim")} />)}
-          <T x={316} y={34} cls={w === "metoda" ? "t-sm t-acc" : "t-sm t-mut"}>PVD</T>
+          <T x={100} y={34} anchor="end" cls={w === "metoda" ? "t-sm t-acc" : "t-sm t-mut"}>PVD</T>
           {/* gatunek: etykieta katalogowa */}
           <rect x={180} y={164} width={126} height={20} rx={4} className={on("gatunek")} />
           <T x={243} y={178} anchor="middle" cls="t-sm t-b">symbol gatunku</T>
-          <T x={316} y={64} cls={w === "powloka" ? "t-sm t-acc" : "t-sm t-mut"}>TiN</T>
+          <T x={28} y={66} anchor="end" cls={w === "powloka" ? "t-sm t-acc" : "t-sm t-mut"}>TiN</T>
           <T x={170} y={112} anchor="middle" cls={w === "podloze" ? "t-sm t-acc t-b" : "t-sm t-mut"}>podłoże WC–Co</T>
         </g>
       )}

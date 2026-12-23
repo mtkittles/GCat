@@ -39,7 +39,7 @@ export const drillRate = (d: number, vf: number) => (Math.PI * d * d * vf) / 400
 export const turnRate = (vc: number, ap: number, f: number) => vc * ap * f;
 
 /** Gotowy fragment G-kodu z kolorami ruchu i przyciskiem kopiowania (toast). */
-function CodeOut({ text, stale }: { text: string; stale?: boolean }) {
+function CodeOut({ text, stale, brak }: { text: string; stale?: boolean; brak?: string }) {
   const copy = async () => {
     if (stale) return;
     try { await navigator.clipboard.writeText(text); toast.success("Skopiowano blok G-kodu"); }
@@ -51,7 +51,7 @@ function CodeOut({ text, stale }: { text: string; stale?: boolean }) {
         <button type="button" className="cd-copy" disabled={stale} aria-disabled={stale} onClick={copy}><Copy aria-hidden /> Kopiuj blok G-kodu</button>
       </div>
       {stale
-        ? <pre tabIndex={0} className="calc-code">Popraw zaznaczone pola — wynik nie jest aktualny.</pre>
+        ? <pre tabIndex={0} className="calc-code">{brak ?? "Popraw zaznaczone pola — wynik nie jest aktualny."}</pre>
         : <pre tabIndex={0} className="calc-code">{text.split("\n").map((l, i) => <code key={i}><GcodeLine raw={l} /></code>)}</pre>}
     </div>
   );
@@ -210,7 +210,7 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pMill)} unit="kW" stale={sM} />
             <Out label="Moment na wrzecionie" value={r2(mMill)} unit="Nm" stale={sM} />
           </div>
-          <CodeOut text={`S${r0(nMill)} M03\nG01 X_ Y_ F${r0(vfMill)}`} stale={sM} />
+          <CodeOut brak={!vcMill ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} text={`S${r0(nMill)} M03\nG01 X_ Y_ F${r0(vfMill)}`} stale={sM} />
           </div>
           {thin > 1.01 && (
             <div className="note note-tip max-w-prose">
@@ -218,7 +218,7 @@ export default function Calc() {
               Posuw skorygowano współczynnikiem {r2(thin)}, czyli fz efektywne {r3(fzCorr)} mm. Bez korekty wiór byłby cieńszy, niż zakłada fz — ostrze może wtedy trzeć zamiast skrawać.
             </div>
           )}
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcMill ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcMill)}}{\pi \cdot ${pl(d)}} = \mathbf{${pl(r0(nMill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot z \cdot f_z`} sub={String.raw`&= ${pl(r0(nMill))} \cdot ${pl(z)} \cdot ${pl(r3(fzCorr))} = \mathbf{${pl(r0(vfMill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{a_p \cdot a_e \cdot v_f}{1000}`} sub={String.raw`&= \frac{${pl(ap)} \cdot ${pl(ae)} \cdot ${pl(r0(vfMill))}}{1000} = \mathbf{${pl(r2(qMill))}}\ \text{cm}^3\text{/min}`} />
@@ -226,7 +226,7 @@ export default function Calc() {
             <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hMill))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcMill))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
             <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qMill))} \cdot ${pl(r0(kcMill))}}{60\,000} = \mathbf{${pl(r2(pMill))}}\ \text{kW}`} />
             <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pMill))} \cdot 30\,000}{\pi \cdot ${pl(r0(nMill))}} = \mathbf{${pl(r2(mMill))}}\ \text{Nm}`} />
-          </div>
+          </>}</div>
           
         </section>
       )}
@@ -250,9 +250,9 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pTurn)} unit="kW" stale={sT} />
             <Out label="Moment na wrzecionie" value={r2(mTurn)} unit="Nm" stale={sT} />
           </div>
-          <CodeOut stale={sT} text={`G50 S${Math.min(4000, r0(nTurn * 2))}   (LIMIT OBROTOW - DOBIERZ DO UCHWYTU)\nG96 S${vcTurn} M03\nG99   (MM/OBR: FANUC SYSTEM A; SINUMERIK I FANUC B/C: G95)\nG01 X_ Z_ F${fTurn}`} />
+          <CodeOut brak={!vcTurn ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} stale={sT} text={`G50 S${Math.min(4000, r0(nTurn * 2))}   (LIMIT OBROTOW - DOBIERZ DO UCHWYTU)\nG96 S${vcTurn} M03\nG99   (MM/OBR: FANUC SYSTEM A; SINUMERIK I FANUC B/C: G95)\nG01 X_ Z_ F${fTurn}`} />
           </div>
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcTurn ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcTurn)}}{\pi \cdot ${pl(dT)}} = \mathbf{${pl(r0(nTurn))}}\ \text{obr/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= V_c \cdot a_p \cdot f`} sub={String.raw`&= ${pl(vcTurn)} \cdot ${pl(apT)} \cdot ${pl(fTurn)} = \mathbf{${pl(r2(qTurn))}}\ \text{cm}^3\text{/min}`} />
             <Wz label="Średnia grubość wióra" f={String.raw`h_m &= f \cdot \sin \kappa_r`} sub={String.raw`&= ${pl(fTurn)} \cdot \sin 90^{\circ} = \mathbf{${pl(r3(hTurn))}}\ \text{mm}`} />
@@ -260,7 +260,7 @@ export default function Calc() {
             <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qTurn))} \cdot ${pl(r0(kcTurn))}}{60\,000} = \mathbf{${pl(r2(pTurn))}}\ \text{kW}`} />
             <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pTurn))} \cdot 30\,000}{\pi \cdot ${pl(r0(nTurn))}} = \mathbf{${pl(r2(mTurn))}}\ \text{Nm}`} />
             <Wz label="Wysokość nierówności (teoretyczna)" f={String.raw`R_t &\approx \frac{f^2}{8 \cdot r_{\varepsilon}} \cdot 1000`} sub={String.raw`&= \frac{(${pl(fTurn)})^2}{8 \cdot ${pl(re)}} \cdot 1000 = \mathbf{${pl(r2(rz))}}\ \mu\text{m}`} />
-          </div>
+          </>}</div>
           <p className="text-sm text-muted max-w-prose">W tym modelu teoretyczna wysokość nierówności Rt zależy tylko od posuwu i promienia naroża — obroty we wzorze nie występują. Rzeczywista chropowatość zależy też od drgań, zużycia ostrza i materiału; potwierdza ją pomiar. Ra wynosi orientacyjnie ok. Rt / 4 (lekcja T2.3).</p>
           
         </section>
@@ -283,9 +283,9 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pDrill)} unit="kW" stale={sD} />
             <Out label="Moment na wrzecionie" value={r2(mDrill)} unit="Nm" stale={sD} />
           </div>
-          <CodeOut stale={sD} text={`S${r0(nDrill)} M03\nG99 G83 X_ Y_ Z_ R2 Q${Math.max(1, Math.round(dD * 0.7))} F${r0(vfDrill)}\nG80`} />
+          <CodeOut brak={!vcDrill ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} stale={sD} text={`S${r0(nDrill)} M03\nG99 G83 X_ Y_ Z_ R2 Q${Math.max(1, Math.round(dD * 0.7))} F${r0(vfDrill)}\nG80`} />
           </div>
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcDrill ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
             <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcDrill)}}{\pi \cdot ${pl(dD)}} = \mathbf{${pl(r0(nDrill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot f`} sub={String.raw`&= ${pl(r0(nDrill))} \cdot ${pl(fDrill)} = \mathbf{${pl(r0(vfDrill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000}`} sub={String.raw`&= \frac{\pi \cdot (${pl(dD)})^2}{4} \cdot \frac{${pl(r0(vfDrill))}}{1000} = \mathbf{${pl(r2(qDrill))}}\ \text{cm}^3\text{/min}`} />
@@ -293,7 +293,7 @@ export default function Calc() {
             <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hDrill))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcDrill))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
             <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qDrill))} \cdot ${pl(r0(kcDrill))}}{60\,000} = \mathbf{${pl(r2(pDrill))}}\ \text{kW}`} />
             <Wz label="Moment na wrzecionie" f={String.raw`M &= \frac{P \cdot 30\,000}{\pi \cdot n}`} sub={String.raw`&= \frac{${pl(r2(pDrill))} \cdot 30\,000}{\pi \cdot ${pl(r0(nDrill))}} = \mathbf{${pl(r2(mDrill))}}\ \text{Nm}`} />
-          </div>
+          </>}</div>
           <p className="text-sm text-muted max-w-prose">Przy otworach głębszych niż ok. 3 × D stosuje się zwykle wiercenie z wycofaniem (G83, lekcja F5.2) — granicę podaje producent wiertła. Orientacyjny posuw na start: ok. 2% średnicy wiertła na obrót.</p>
           
         </section>

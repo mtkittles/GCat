@@ -310,7 +310,7 @@ export const STATUS_OPIS: Record<VcStatus, string> = {
 */
 export function vcDoKalkulatora(m: Material, o: Obrobka): { v: number | null; opis: string } {
   const r = vcOf(m, o), st = vcStatus(m, o), z = m.vc[o];
-  if (!r || st === "brak") return { v: null, opis: `Brak danych w tej tabeli (${z.narz}). Wpisz Vc z karty wybranego narzędzia.` };
+  if (!r || st === "brak") return { v: null, opis: `${z.narz.charAt(0).toUpperCase()}${z.narz.slice(1)}. Wpisz Vc z karty wybranego narzędzia.` };
   if (st === "niepewny") return { v: null, opis: `Odczyt niepewny: ${z.wyjasnij ?? ""} Zakres ${r[0]}–${r[1]} m/min nie jest wstawiany automatycznie. Wpisz Vc z karty narzędzia.` };
   const s = vcStart(m, o);
   if (s !== null) return { v: s, opis: `Środek zakresu ${r[0]}–${r[1]} m/min — wartość na start według producenta (${z.narz}).` };

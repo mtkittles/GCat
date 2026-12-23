@@ -108,16 +108,17 @@ export function CwTwardosc() {
             : <>Nie zgaduj wiersza. Gdy nie znasz stanu, zapisz, czego brakuje, i sprawdź świadectwo oraz karty operacji poprzedzających.</>} />
       </div>}>
       {(c) => {
-        const kroki: [string, string, boolean][] = [["dostawa", "stan ze świadectwa", true], ["toczenie zgrubne", "tu wybierasz wiersz", true], ["obróbka cieplna", "", false], ["gotowa część", "50 HRC z rysunku", false]];
+        const kroki: [string, string, string, boolean][] = [["dostawa", "", "świadectwo", true], ["toczenie", "zgrubne", "wybór wiersza", true], ["obróbka", "cieplna", "", false], ["gotowa", "część", "rysunek: 50 HRC", false]];
         return (
           <g>
-            {kroki.map(([a, b, on], i) => {
+            {kroki.map(([a, a2, b, on], i) => {
               const x = 8 + i * 88;
               return (
                 <g key={a}>
                   <rect x={x} y={50} width={80} height={44} rx={6} className={on ? "p-fill-acc" : "holder"} />
                   <rect x={x} y={50} width={80} height={44} rx={6} className={on ? "p-acc" : "p-con"} fill="none" />
-                  <T x={x + 40} y={76} anchor="middle" cls="t-sm t-b">{a}</T>
+                  <T x={x + 40} y={a2 ? 69 : 76} anchor="middle" cls="t-sm t-b">{a}</T>
+                  {a2 && <T x={x + 40} y={83} anchor="middle" cls="t-sm t-b">{a2}</T>}
                   {b && <T x={x + 40} y={112} anchor="middle" cls={i === 1 ? "t-sm t-acc" : "t-sm t-mut"}>{b}</T>}
                   {i < 3 && <line x1={x + 81} y1={72} x2={x + 87} y2={72} className="p-con" markerEnd={c.a("dim")} />}
                 </g>
