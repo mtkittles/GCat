@@ -457,3 +457,14 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .opr-wyn ul { padding-left: 1.1rem; color: var(--ink-2); }
 .opr-war { display: grid; gap: .25rem; }
 .opr-pyt { color: var(--red-ink); }
+
+/* 09.04 od rysunku do doboru ostrza (E5): zakładki, kroki, wynik */
+.od { display: grid; gap: .6rem; margin: 1.2rem 0; }
+.od-tabs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+.od .fig { margin: 0; }
+.od-kroki { display: grid; gap: .8rem; }
+.od-ster { display: grid; gap: .45rem; }
+.od-n { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; margin-right: .25rem; border-radius: 999px; background: var(--surface-2); font: 600 var(--fs-label)/1 var(--font-sans); }
+.od-wynik { display: grid; gap: .3rem; padding: .6rem .75rem; border-left: 2px solid var(--accent, var(--line-strong)); background: var(--surface-2); font-size: var(--fs-aux); line-height: 1.5; }
+.od-wynik p { margin: 0; }
+.od-sprawdz { display: grid; gap: .8rem; margin: 1rem 0; }

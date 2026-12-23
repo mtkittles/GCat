@@ -2263,6 +2263,24 @@ export const sources: Record<string, Source> = {
     url: "https://cdn.sandvik.coromant.com/files/en-gb/products/coromill-dura/documents/coromill-dura-cutting-data.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): nagłówki „ISO MC No. CMC Material HB fz vc”; wiersz P5.0.Z.AN (Ferritic/martensitic stainless steel) pod literą M; s. 1: kolumny ae = 1,0 / 0,5 / 0,1 × DC i ap = 0,5 / 1,0 / 1,5 × DC.",
   },
+  "sandvik-gc4425": {
+    id: "sandvik-gc4425", short: "Sandvik Coromant — gatunki do toczenia stali (GC4425)", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for steel",
+    url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): GC4425 — gatunek pierwszego wyboru do toczenia stali, odporność na zużycie, ciepło i wytrzymałość krawędzi w szerokim zakresie zastosowań; asortyment z powłokami CVD i PVD.",
+  },
+  "sandvik-naroza-wewnetrzne": {
+    id: "sandvik-naroza-wewnetrzne", short: "Sandvik Coromant — frezowanie naroży wewnętrznych", author: "Sandvik Coromant",
+    title: "Milling inside corners (wiedza o frezowaniu)",
+    url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/milling-inside-corners", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): przy wejściu w naroże rośnie łuk przyporu, proces bywa niestabilny; zalecenie: programowany promień (frezowanie po łuku) albo mniejszy frez; zgrubnie promień programowany 50% DC. Zdanie o średnicy freza przy wykańczaniu (raport: do 1,5 × R części) ucięte w odczycie — do sprawdzenia na stronie.",
+  },
+  "mmc-naroza-wewnetrzne": {
+    id: "mmc-naroza-wewnetrzne", short: "Mitsubishi Materials — promień naroża a średnica freza", author: "Mitsubishi Materials",
+    title: "Milling precautions — for steels (frezy czołowe, wskazówki)",
+    url: "https://www.mmc-carbide.com/in/technical_information/tec_rotating_tools/face_mills/guide/tec_milling_precautions/tec_milling_precautions_pmc", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): płaskie powierzchnie większym narzędziem, naroża mniejszym; najmniejszy promień naroża przedmiotu ok. 0,6–0,7 × DC; mniejsze (tylko > 0,5 × DC) przy zmniejszeniu szerokości skrawania, prędkości i posuwu.",
+  },
   "iscar-drilling-handbook": {
     id: "iscar-drilling-handbook", short: "ISCAR — podręcznik wiercenia, grupy materiałów", author: "ISCAR",
     title: "Drilling Handbook — Material groups according to DIN/ISO 513 and VDI 3323, kc1 i mc dla numerów 1–41 (s. 320)",

@@ -106,12 +106,12 @@ export function WalekRowek() {
         <Odtworz play={play} set={setPlay} />
         <Pytanie q="Toczenie: jakiego zapisu szukasz w katalogu dla wałka z rowkiem?" dobra={1}
           odp={["Samej twardości 50 HRC", "Zakresu twardości stali, dopuszczalnego stopnia przerwania skrawania i przygotowania krawędzi", "Najtwardszego materiału ostrza"]}
-          wyj={(i) => i === 1 ? <>Tak. Przy skrawaniu przerywanym sprawdź odporność krawędzi na wykruszenia i zalecany zakres zastosowań gatunku. Sandvik Coromant przewiduje do średnich i ciężkich przerw gatunki CB7125 i CB7135, Sumitomo opisuje BN350 do ciężkiego skrawania przerywanego. To przykłady katalogowe, nie zalecenie dla tego wałka.</>
-            : <>Nie. Twardość to tylko jeden warunek. Przy rowku ostrze dostaje uderzenie przy każdym wejściu, więc liczy się też zakres przerwania skrawania i przygotowanie krawędzi.</>} />
+          wyj={(i) => i === 1 ? <>Przy skrawaniu przerywanym sprawdź odporność krawędzi na wykruszenia i zalecany zakres zastosowań gatunku. Sandvik Coromant przewiduje do średnich i ciężkich przerw gatunki CB7125 i CB7135, Sumitomo opisuje BN350 do ciężkiego skrawania przerywanego. To przykłady katalogowe, nie zalecenie dla tego wałka.</>
+            : <>Twardość to tylko jeden warunek. Przy rowku ostrze dostaje uderzenie przy każdym wejściu, więc liczy się też zakres przerwania skrawania i przygotowanie krawędzi.</>} />
         <Pytanie q="Frezowanie: czy ograniczenie z tabeli płytek tokarskich przeniesiesz na frez monolityczny?" dobra={1}
           odp={["Tak, materiał ostrza jest ten sam", "Nie, sprawdź dane konkretnej serii frezów"]}
-          wyj={(i) => i === 1 ? <>Tak. Zakres dotyczy serii i operacji. OSG opisuje na przykład frezy węglikowe EXOCARB WXS do frezowania stali hartowanej do 65 HRC; to dane tej serii.</>
-            : <>Nie. Tabela płytek tokarskich opisuje inną operację i inne narzędzia. Sprawdź dane konkretnej serii frezów.</>} />
+          wyj={(i) => i === 1 ? <>Zakres dotyczy serii i operacji. OSG opisuje na przykład frezy węglikowe EXOCARB WXS do frezowania stali hartowanej do 65 HRC; to dane tej serii.</>
+            : <>Tabela płytek tokarskich opisuje inną operację i inne narzędzia. Sprawdź dane konkretnej serii frezów.</>} />
       </div>}>
       {(c) => (
         <g ref={ref}>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 import { CwInconel, CwTwardosc, MaterialWiersz } from "./interaktywne-materialy-katalog";
+import { OdRysunku, OdRysunkuSprawdz } from "./interaktywne-od-rysunku";
 
 /*
   Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania i skrawalność z publikacji ISCAR.
@@ -204,4 +205,6 @@ export const materialyFigs: Record<string, () => ReactNode> = {
   "tech-material-wiersz": () => <MaterialWiersz />,
   "tech-cw-inconel": () => <CwInconel />,
   "tech-cw-twardosc": () => <CwTwardosc />,
+  "tech-od-rysunku": () => <OdRysunku />,
+  "tech-od-sprawdz": () => <OdRysunkuSprawdz />,
 };

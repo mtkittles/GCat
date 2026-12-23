@@ -75,8 +75,8 @@ export function CwInconel() {
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <Pytanie q="Skąd weźmiesz prędkość do obliczenia obrotów wiertła?" dobra={1}
           odp={[`Z zakresu toczenia ${tz[0]}–${tz[1]} m/min`, "Z danych producenta dla konkretnego wiertła, materiału i warunków", "Ze środka zakresu innego materiału grupy S"]}
-          wyj={(i) => i === 1 ? <>Tak. Zakres toczenia dotyczy innej operacji i innego narzędzia. Twardość 350 HB opisuje wybrany przykład. Gdy nie masz karty wiertła, zapisz brak danych zamiast liczby.</>
-            : <>Nie. Zakres z tabeli dotyczy jednej operacji, jednego narzędzia i jednego materiału. Szukaj danych producenta dla konkretnego wiertła i warunków.</>} />
+          wyj={(i) => i === 1 ? <>Zakres toczenia dotyczy innej operacji i innego narzędzia. Twardość 350 HB opisuje wybrany przykład. Gdy nie masz karty wiertła, zapisz brak danych zamiast liczby.</>
+            : <>Zakres z tabeli dotyczy jednej operacji, jednego narzędzia i jednego materiału. Szukaj danych producenta dla konkretnego wiertła i warunków.</>} />
       </div>}>
       {() => (
         <g>
@@ -103,8 +103,8 @@ export function CwTwardosc() {
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <Pytanie q="Rysunek podaje 50 HRC po końcowej obróbce cieplnej. Z której wartości skorzystasz przy toczeniu zgrubnym?" dobra={1}
           odp={["50 HRC z rysunku", "Twardość materiału w chwili skrawania, ze świadectwa i kart operacji", "Brakuje danych, więc biorę najtwardszy wiersz"]}
-          wyj={(i) => i === 1 ? <>Tak. Toczysz przed obróbką cieplną, więc szukasz wiersza dla stanu dostawy, o ile nic go po drodze nie zmieniło. Jeśli go nie znasz, wskaż brakującą informację.</>
-            : i === 0 ? <>Nie. 50 HRC dotyczy części po późniejszej obróbce cieplnej, nie materiału pod nożem przy toczeniu zgrubnym.</>
+          wyj={(i) => i === 1 ? <>Toczysz przed obróbką cieplną, więc szukasz wiersza dla stanu dostawy, o ile nic go po drodze nie zmieniło. Jeśli go nie znasz, wskaż brakującą informację.</>
+            : i === 0 ? <>50 HRC dotyczy części po późniejszej obróbce cieplnej, nie materiału pod nożem przy toczeniu zgrubnym.</>
             : <>Nie zgaduj wiersza. Gdy nie znasz stanu, zapisz, czego brakuje, i sprawdź świadectwo oraz karty operacji poprzedzających.</>} />
       </div>}>
       {(c) => {
