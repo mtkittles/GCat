@@ -5,8 +5,8 @@ dzial: narzedzia
 typ: porownanie
 order: 20
 short: >-
-  Przegląd frezów — walcowe, kuliste, fazowe, głowice, tarczowe i teowe — czym
-  różni się ich kształt i do jakiej obróbki służy każdy z nich.
+  Siedem frezów w jednym przeglądzie. Wybierz kształt, który chcesz uzyskać na
+  części, i sprawdź, jak wprowadzić narzędzie w materiał.
 obrobka:
   - frezowanie
 poziom: 1
@@ -48,6 +48,8 @@ sources:
     where: fazy, rowki V, podcięcia, przygotowanie do spawania, gratowanie krawędzi
   - id: sandvik-corom316-faza
     where: głowica do faz z dwoma ostrzami nadaje się do nawiercania
+  - id: sandvik-wzory-frezowanie
+    where: średnica skrawania na głębokości roboczej
 powiazane:
   kody:
     - m06
@@ -63,26 +65,40 @@ tagi:
   - frez
   - wejscie
 ---
-Porównanie frezów według kształtu części roboczej, typowych zabiegów i sposobu wejścia w materiał. Każdy frez ma osobną kartę z budową, doborem i programem.
+Na rysunku kieszeni widzisz oznaczenie R2. Sprawdź, gdzie prowadzi linia odniesienia. Jeśli promień łączy dno ze ścianką, przy prostym przejściu wzdłuż ścianki taki profil uzyskasz frezem z promieniem naroża 2 mm. Jeśli R2 widzisz między dwiema ściankami w widoku z góry, o dostępie do naroża decyduje średnica frezu i tor jego osi.
+
+Porównaj siedem narzędzi. Wybierz kształt, który chcesz uzyskać, a następnie sprawdź, jak można wprowadzić frez w materiał. Szczegóły znajdziesz w pięciu kartach narzędzi.
 
 <Diagram id="tech-frezy" />
 
+<Diagram id="tech-dobor-frezu" />
+
 <Table caption="Rodzaje frezów — kliknij nagłówek, żeby posortować" sort="true">
-  | Frez                  | Część robocza                             | Typowe zabiegi                                                   | Wejście w materiał                                                |
-  | --------------------- | ----------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
-  | walcowy (trzpieniowy) | ostrza na obwodzie i na płaskim czole     | ściany, rowki, kieszenie, kontury                                | w osi tylko z ostrzem przez środek; bezpieczniej rampa lub helisa |
-  | kulisty               | czoło w kształcie półkuli                 | powierzchnie krzywoliniowe, wykańczanie przy frezowaniu kopiowym | w osi prędkość skrawania równa zero                               |
-  | z promieniem naroża   | płaskie czoło zakończone łukiem           | dna i naroża z promieniem, obróbka zgrubna form                  | jak frez walcowy                                                  |
-  | fazowy                | stożek, czoło płaskie albo zaostrzone     | fazy, rowki V, gratowanie, nawiercanie                           | zależy od wykonania czoła                                         |
-  | głowica frezowa       | korpus z płytkami wymiennymi              | planowanie powierzchni                                           | z boku, wtoczenie po łuku; głowice 10° także wgłębnie             |
-  | tarczowy              | tarcza z ostrzami na obwodzie i na bokach | długie i głębokie rowki, przecinanie, frezowanie zestawem        | z boku, nie w osi                                                 |
-  | teowy                 | tarcza na cienkiej szyjce                 | rowki teowe, podcięcia                                           | z boku, do wykonanego wcześniej rowka                             |
+  | Narzędzie                       | Jak je rozpoznać                                                   | Typowy zabieg                                      | Jak rozpocząć obróbkę                                                                                             |
+  | ------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+  | frez palcowy z płaskim czołem   | ostrza na obwodzie i czole, prosty zarys dna                       | kieszeń z płaskim dnem, rowek, obrys               | od otwartej krawędzi; w zamkniętej kieszeni sprawdź wejście po rampie, po linii śrubowej albo przez otwór wstępny |
+  | frez kulisty                    | półkuliste czoło                                                   | wykańczanie powierzchni krzywoliniowej             | jeśli masz dostęp, rozpocznij przejście spoza materiału; zagłębianie sprawdź w karcie narzędzia                   |
+  | frez z promieniem naroża        | płaskie czoło przechodzi łukiem w obwód                            | przejście dna w ściankę z promieniem               | wejdź z boku albo po rampie, jeśli producent dopuszcza ją dla danej geometrii                                     |
+  | frez do fazowania               | stożkowa część robocza                                             | faza, usuwanie zadziorów                           | przy otwartej krawędzi rozpocznij ruch poza częścią; nawiercanie wymaga odpowiedniej geometrii czoła              |
+  | głowica do frezowania czołowego | w pokazanej wersji płytki wymienne osadzone w korpusie             | planowanie płaszczyzn                              | rozpocznij z boku; jeśli jest miejsce, wejdź po łuku zgodnie z zaleceniami producenta                             |
+  | frez tarczowy                   | tarcza z ostrzami na obwodzie, zależnie od odmiany także na bokach | rowek otwarty albo przecinanie odpowiednią odmianą | zapewnij boczny dostęp i miejsce na korpus oraz oprawkę                                                           |
+  | frez do rowków teowych          | poszerzona część robocza na wąskiej szyjce                         | podcięcia po obu stronach rowka                    | najpierw wykonaj rowek prosty; wprowadź część roboczą od otwartego końca i sprawdź luz dla szyjki                 |
 </Table>
+
+Przy wejściu osiowym w pełny materiał sprawdź, czy frez skrawa do osi i czy producent dopuszcza takie zagłębianie. Pełną nazwę pierwszego narzędzia piszemy przy pierwszym użyciu: frez palcowy walcowo-czołowy z płaskim czołem. Dalej krócej, jak w tabeli.
 
 ## Wnioski \{#wnioski}
 
-* Kształt czoła przenosi się na dno i naroże kieszeni: płaskie z ostrym narożem, z promieniem albo kuliste. Szczegóły: [Frez trzpieniowy walcowy](/technologia/narzedzia/frez-trzpieniowy-walcowy) i [Frez kulisty i frez z promieniem naroża](/technologia/narzedzia/frez-kulisty-i-z-narozem).
-* Frez kulisty, frez z promieniem naroża i frez fazowy skrawają na średnicy mniejszej niż nominalna. Obroty liczy się wtedy ze średnicy w miejscu skrawania: [Frez fazowy](/technologia/narzedzia/frez-fazowy).
-* Głowica frezowa i frez tarczowy wchodzą w materiał z boku. Przy głowicy producent zaleca wejście po łuku (wtoczenie): [Głowica frezowa](/technologia/narzedzia/glowica-frezowa).
-* Frez teowy potrzebuje wcześniej wykonanego rowka, bo szyjka jest węższa od tarczy: [Frez tarczowy i frez teowy](/technologia/narzedzia/frez-tarczowy-i-teowy).
-* Kąty ostrza wszystkich frezów opisuje ta sama norma: [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
+**Na jakiej średnicy pracuje frez?** Średnica robocza zależy od tego, która część ostrza styka się z materiałem. Może być mniejsza od nominalnej albo jej równa. Frez kulisty ⌀10 mm pracuje prostopadle do płaszczyzny, bez pochylenia. Przy osiowej głębokości skrawania 1 mm największa średnica w strefie styku wynosi 6 mm. Przy 5 mm strefa sięga pełnej średnicy 10 mm. Na osi frezu kulistego prędkość skrawania jest równa zeru, a dalej od osi rośnie. Dla frezu fazowego w kontakcie jest przedział średnic; wzoru dla kuli nie przenoś na stożek.
+
+<Rozwin tytul="Pokaż obliczenia">
+  Dla tego układu i 0 ≤ aₚ ≤ D/2 średnica efektywna frezu kulistego wynosi Dₑ = 2√\[aₚ(D − aₚ)]. Dla aₚ = 1 mm: 2√\[1 · (10 − 1)] = 6 mm. Przy pochyleniu narzędzia albo powierzchni trzeba ponownie wyznaczyć strefę kontaktu. Kalkulator ma karta [Frez kulisty](/technologia/narzedzia/frez-kulisty-i-z-narozem).
+</Rozwin>
+
+**Rowek teowy w dwóch zabiegach.** Najpierw frezem palcowym wykonujesz prosty rowek na pełną głębokość. Potem wąska szyjka frezu do rowków teowych przechodzi przez górną część rowka, a szersza tarcza wchodzi od otwartego końca.
+
+**Sprawdź się.**
+
+<Diagram id="tech-pytanie-r2" />
+
+Zobacz, jak mierzy się kąty ostrza: [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).

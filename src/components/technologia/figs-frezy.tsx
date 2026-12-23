@@ -3,6 +3,7 @@ import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
 import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
+import { DoborFrezu, PytanieR2 } from "./interaktywne-frezy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -302,17 +303,17 @@ function Sil({ x, y, kind, label }: { x: number; y: number; kind: string; label:
 }
 export function MillTypes() {
   return (
-    <Fig id="tkm" code="frezy" title="Rodzaje frezów — sylwetki" h={228} legend={[["acc", "krawędzie skrawające"]]}
-      caption={<>Sylwetki frezów: górny rząd — frezy trzpieniowe, dolny — głowica, frez tarczowy i frez teowy (proporcje poglądowe).</>}>
+    <Fig id="tkm" code="frezy" title="Rodzaje frezów — sylwetki" h={228} legend={[["acc", "fragment profilu, który frez kształtuje na przekroju"]]}
+      caption={<>Górny rząd: frezy palcowe, dolny: głowica, frez tarczowy i frez do rowków teowych. Proporcje poglądowe.</>}>
       {() => (
         <g>
-          <Sil x={45} y={10} kind="walcowy" label="walcowy" />
+          <Sil x={45} y={10} kind="walcowy" label="płaskie czoło" />
           <Sil x={135} y={10} kind="kulisty" label="kulisty" />
           <Sil x={225} y={10} kind="naroze" label="z promieniem naroża" />
           <Sil x={315} y={10} kind="fazowy" label="fazowy" />
           <Sil x={90} y={118} kind="glowica" label="głowica frezowa" />
           <Sil x={180} y={118} kind="tarczowy" label="tarczowy" />
-          <Sil x={270} y={118} kind="teowy" label="teowy" />
+          <Sil x={270} y={118} kind="teowy" label="do rowków teowych" />
         </g>
       )}
     </Fig>
@@ -320,6 +321,8 @@ export function MillTypes() {
 }
 
 export const frezyFigs: Record<string, () => ReactNode> = {
+  "tech-dobor-frezu": () => <DoborFrezu />,
+  "tech-pytanie-r2": () => <PytanieR2 />,
   "tech-klin": () => <KlinPo />,
   "tech-katy-rzut": () => <NarozePr />,
   "tech-plaszczyzny-ps": () => <PlaszczyznyPs />,
