@@ -16,8 +16,14 @@ export const OBROBKI: { k: Obrobka; label: string; pole: "vcMill" | "vcTurn" | "
   { k: "wierc", label: "Wiercenie", pole: "vcDrill" },
 ];
 
-/** Źródło zakresu Vc: id w rejestrze i narzędzie, którego dotyczy tabela. `src: null` — zakres w kalkulatorze bez źródła. */
-export interface VcZrodlo { src: string | null; narz: string }
+/**
+  Źródło zakresu Vc: id w rejestrze i narzędzie, którego dotyczy tabela (rodzina, gatunek materiału ostrza, seria).
+  Status (raport 01–09, 09.01): „ok” — zakres potwierdzony w tabeli; „niepewny” — odczyt wymaga sprawdzenia z oryginałem,
+  bez automatycznego podstawienia; „brak” — tabela nie podaje Vc (`src: null`).
+  `start` — wartość początkowa wskazana przez producenta dla tych warunków (tylko wtedy panel pokazuje znacznik startu).
+*/
+export type VcStatus = "ok" | "niepewny" | "brak";
+export interface VcZrodlo { src: string | null; narz: string; status?: VcStatus; wyjasnij?: string; start?: "srodek"; warunki?: string }
 export interface Zdanie { t: string; src: string[] }
 
 export interface MaterialOpis {
@@ -53,8 +59,8 @@ export interface GrupaOpis {
 
 const F4557: VcZrodlo = { src: "iscar-vc-frezowanie", narz: "ISCAR, karta 4557" };
 const FVHM: VcZrodlo = { src: "iscar-vc-frezy-vhm", narz: "ISCAR, frezy pełnowęglikowe (katalog 2021, s. 86)" };
-const W908: VcZrodlo = { src: "iscar-ic908-wiertla", narz: "wiertło pełnowęglikowe IC908, ⌀3–20 mm" };
-const BRAK = (narz: string): VcZrodlo => ({ src: null, narz });
+const W908: VcZrodlo = { src: "iscar-ic908-wiertla", narz: "wiertła pełnowęglikowe ISCAR, gatunek IC908, ⌀3–20 mm", start: "srodek", warunki: "chłodziwo przez narzędzie; przy zewnętrznym ISCAR zaleca Vc mniejsze o 10%" };
+const BRAK = (narz: string): VcZrodlo => ({ src: null, narz, status: "brak" });
 const T = (src: string, narz: string): VcZrodlo => ({ src, narz });
 const IC8250 = T("iscar-ic8250", "płytka IC8250 (CVD), WNMG 080416-M3P");
 const IC6025 = T("iscar-ic6025", "płytka IC6025 (CVD)");
@@ -67,8 +73,7 @@ export const MATERIALY_OPIS: Record<string, MaterialOpis> = {
   c45: { id: "c45", stan: "stal niestopowa ≥ 0,25% C, wyżarzona", twardosc: "190 HB", vc: { frez: F4557, tocz: IC8250, wierc: W908 } },
   "42crmo4": { id: "42crmo4", stan: "stal niskostopowa, ulepszona", twardosc: "300 HB", vc: { frez: F4557, tocz: IC8250, wierc: W908 } },
   "16mncr5": {
-    id: "16mncr5", stan: "stal niskostopowa, wyżarzona", twardosc: "200 HB", vc: { frez: F4557, tocz: IC8250, wierc: { ...W908, narz: `${W908.narz}; zakres grupy 7` } },
-    uwaga: { t: "W tabeli wierteł IC908 wartość dla grupy 6 jest nieczytelna; przyjęto zakres sąsiedniej, twardszej grupy 7.", src: ["iscar-ic908-wiertla"] },
+    id: "16mncr5", stan: "stal niskostopowa, wyżarzona", twardosc: "200 HB", vc: { frez: F4557, tocz: IC8250, wierc: { ...W908, status: "niepewny", wyjasnij: "W tabeli wierteł IC908 wartość dla grupy 6 jest nieczytelna; zakres pochodzi z sąsiedniej, twardszej grupy 7. Odczyt niepotwierdzony z oryginałem tabeli." } },
   },
   "304": { id: "304", stan: "stal nierdzewna austenityczna", twardosc: "180 HB", vc: { frez: F4557, tocz: IC6025, wierc: W908 } },
   "316": { id: "316", stan: "stal nierdzewna austenityczna", twardosc: "180 HB", vc: { frez: F4557, tocz: IC6025, wierc: W908 } },
@@ -78,8 +83,7 @@ export const MATERIALY_OPIS: Record<string, MaterialOpis> = {
   },
   gg25: { id: "gg25", stan: "żeliwo szare perlityczne", twardosc: "260 HB", vc: { frez: F4557, tocz: IC5010, wierc: W908 } },
   ggg50: {
-    id: "ggg50", stan: "żeliwo sferoidalne perlityczne", twardosc: "250 HB", vc: { frez: F4557, tocz: IC5010, wierc: W908 },
-    uwaga: { t: "Wartość wiercenia stoi w tabeli IC908 między wierszami grup 18 i 19; przyjęto ją dla grupy 18.", src: ["iscar-ic908-wiertla"] },
+    id: "ggg50", stan: "żeliwo sferoidalne perlityczne", twardosc: "250 HB", vc: { frez: F4557, tocz: IC5010, wierc: { ...W908, status: "niepewny", wyjasnij: "Wartość wiercenia stoi w tabeli IC908 między wierszami grup 18 i 19. Przypisanie do grupy 18 niepotwierdzone z oryginałem tabeli." } },
   },
   alsi: { id: "alsi", stan: "stop odlewniczy ≤ 12% Si, nieutwardzalny", twardosc: "75 HB", vc: { frez: FVHM, tocz: IC20, wierc: W908 } },
   al6061: { id: "al6061", stan: "stop do obróbki plastycznej, utwardzalny", twardosc: "100 HB", vc: { frez: FVHM, tocz: IC20, wierc: W908 } },
@@ -109,7 +113,6 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
         { k: "Sandvik — geometria", v: "-PF wykańczanie, -PM obróbka średnia, -PR zgrubna", src: ["sandvik-tmax-p"] },
         { k: "ISCAR — gatunek", v: "IC8250 (CVD, P10–P35) do ogólnej obróbki stali", src: ["iscar-ic8250"] },
         { k: "Krawędź", v: "stal niestopowa: ostre krawędzie, lekka geometria i duża Vc przeciw narostowi", src: ["sandvik-toczenie-materialy"] },
-        { k: "Twardość ponad 450 HB", v: "sprawdź zakres twardości gatunku w tabeli; Sandvik Coromant wskazuje wtedy twardszy materiał ostrza", src: ["sandvik-toczenie-materialy"] },
       ],
       frez: [
         { k: "Sandvik — gatunek", v: "GC4330 do zgrubnego frezowania czołowego, GC4340 do zgrubnego frezowania bokiem i rowków, GC1130 od wykańczania do lekkiej obróbki zgrubnej", src: ["sandvik-frez-gatunki-stal"] },
@@ -123,7 +126,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
     problemy: [
       { objaw: "Narost na ostrzu, rozmazana powierzchnia (stal niestopowa)", rada: "Zwiększ Vc, użyj ostrej krawędzi i lekkiej geometrii.", src: ["sandvik-toczenie-materialy"] },
       { objaw: "Wiór się nie łamie", rada: "Dobierz geometrię do operacji: -PF, -PM albo -PR.", src: ["sandvik-tmax-p", "sandvik-toczenie-materialy"] },
-      { objaw: "Szybkie zużycie przy twardości powyżej 450 HB", rada: "Sprawdź, czy tabela gatunku obejmuje tę twardość i rodzaj obróbki. Potem rozważ twardszy materiał ostrza.", src: ["sandvik-toczenie-materialy"] },
+      { objaw: "Szybkie zużycie ostrza przy twardym materiale", rada: "Sprawdź, czy tabela gatunku obejmuje twardość materiału w chwili skrawania i rodzaj obróbki.", src: ["sandvik-tmax-p"] },
     ],
   },
   M: {
@@ -287,8 +290,32 @@ export const zakresGrupy = (g: Grupa, f: (m: Material) => number[]): [number, nu
 /** Materiały w kolejności kalkulatora (grupami P → H), z opisem. */
 export const MATERIALY: Material[] = MATERIALS.map((m) => ({ ...m, ...MATERIALY_OPIS[m.id] }));
 
-export const vcOf = (m: Material, o: Obrobka): [number, number] => m[OBROBKI.find((x) => x.k === o)!.pole];
-export const vcStart = (m: Material, o: Obrobka) => Math.round(mid(vcOf(m, o)));
+/** Zakres Vc z tabeli; null — tabela nie podaje wartości. */
+export const vcOf = (m: Material, o: Obrobka): [number, number] | null => m[OBROBKI.find((x) => x.k === o)!.pole];
+export const vcStatus = (m: Pick<Material, "vc">, o: Obrobka): VcStatus => m.vc[o].status ?? (m.vc[o].src ? "ok" : "brak");
+/** Wartość początkowa wskazana przez producenta (ISCAR dla IC908: środek zakresu); null — producent jej nie podaje albo odczyt niepewny. */
+export const vcStart = (m: Material, o: Obrobka): number | null => {
+  const r = vcOf(m, o);
+  return r && vcStatus(m, o) === "ok" && m.vc[o].start === "srodek" ? Math.round(mid(r)) : null;
+};
+export const STATUS_OPIS: Record<VcStatus, string> = {
+  ok: "Potwierdzono w tabeli",
+  niepewny: "Odczyt niepewny",
+  brak: "Brak danych w tej tabeli",
+};
+/**
+  Wartość, którą kalkulator wstawia do pola Vc (przed korektą materiału narzędzia) i jej opis.
+  „ok” ze startem producenta — ta wartość; „ok” bez startu — środek zakresu jako wybór do rachunku, podpisany wprost;
+  „niepewny” i „brak” — nic (pole puste, wynik obrotów wyczyszczony).
+*/
+export function vcDoKalkulatora(m: Material, o: Obrobka): { v: number | null; opis: string } {
+  const r = vcOf(m, o), st = vcStatus(m, o), z = m.vc[o];
+  if (!r || st === "brak") return { v: null, opis: `Brak danych w tej tabeli (${z.narz}). Wpisz Vc z karty wybranego narzędzia.` };
+  if (st === "niepewny") return { v: null, opis: `Odczyt niepewny: ${z.wyjasnij ?? ""} Zakres ${r[0]}–${r[1]} m/min nie jest wstawiany automatycznie. Wpisz Vc z karty narzędzia.` };
+  const s = vcStart(m, o);
+  if (s !== null) return { v: s, opis: `Środek zakresu ${r[0]}–${r[1]} m/min — wartość na start według producenta (${z.narz}).` };
+  return { v: Math.round(mid(r)), opis: `Zakres ${r[0]}–${r[1]} m/min (${z.narz}). Producent nie podaje wartości na start; w polu środek zakresu przyjęty do rachunku. Zmień go według warunków.` };
+}
 /** Źródła panelu grupy: opis, dobór narzędzia, problemy (bez powtórzeń, w kolejności pojawiania się). */
 export function zrodlaGrupy(g: Grupa): string[] {
   const o = GRUPY_OPIS[g];

@@ -26,20 +26,23 @@ export function check(raw: string, r: Rule): string | null {
  * oznaczany jako nieaktualny. Przecinek działa jak kropka. Podczas pisania
  * dozwolony jest wpis niekompletny („1,”), bez komunikatu.
  */
-export function Field({ id, label, unit, value, onChange, rule, preset, onValid, table }: {
+export function Field({ id, label, unit, value, onChange, rule, preset, onValid, table, pusty }: {
   id: string; label: string; unit?: string; value: number; onChange: (v: number) => void;
   rule: Rule; preset?: boolean; onValid: (id: string, ok: boolean) => void;
+  /** wartość 0 pokazuj jako puste pole (brak wartości z tabeli) */
+  pusty?: boolean;
   /** wartość z tabeli materiału; gdy pole ją nadpisuje, obok etykiety jest przycisk powrotu (onChange(0) = „weź z tabeli”) */
   table?: number;
 }) {
-  const [text, setText] = useState(String(value).replace(".", ","));
+  const show = (v: number) => (pusty && v === 0 ? "" : String(v).replace(".", ","));
+  const [text, setText] = useState(show(value));
   const [focused, setFocused] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   // wartość zmieniona z zewnątrz (preset, zmiana materiału) — pole przyjmuje ją, o ile nie ma w nim błędu w trakcie edycji
   const [prev, setPrev] = useState(value);
   if (prev !== value) {
     setPrev(value);
-    if (!focused && !err) setText(String(value).replace(".", ","));
+    if (!focused && !err) setText(show(value));
   }
   // pole znika (zmiana trybu, powrót do przykładu) razem z błędnym wpisem, więc zabiera też swoje ostrzeżenie
   const zwolnij = useEffectEvent(() => onValid(id, true));
