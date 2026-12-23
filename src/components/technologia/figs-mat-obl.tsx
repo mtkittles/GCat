@@ -54,7 +54,7 @@ export function WorkTemperature() {
   return (
     <Fig id="tpr" title="Do jakiej temperatury ostrze zachowuje twardość" h={244}
       legend={[["acc", "orientacyjna temperatura pracy"]]}
-      caption={<>Wartości orientacyjne według Zaleskiego i Matuszaka, dla CBN według Sandvik Coromant. Znak „&gt;” oznacza „powyżej”. Temperaturę krawędzi z jednego badania pokazuje osobny rysunek.</>}>
+      caption={<>Wartości orientacyjne według Zaleskiego i Matuszaka, dla CBN według Sandvik Coromant; znak „&gt;” oznacza „powyżej”. Temperaturę krawędzi z jednego badania pokazuje osobny rysunek.</>}>
       {() => (
         <g>
           {[0, 400, 800, 1200].map((t) => (
@@ -117,7 +117,7 @@ export function CarbideStructure() {
   return (
     <Fig id="tws" title="Węglik spiekany: ziarna WC w kobalcie" h={244}
       legend={[["wc", "ziarna węglika wolframu (WC)"], ["co", "spoiwo kobaltowe (Co)"]]}
-      caption={<>Oba przykłady zawierają 6% masowych Co. Wielkość ziaren pokazano schematycznie; powierzchnia koloru spoiwa na ilustracji nie określa udziału masowego. Twardości WC-6Co według Politechniki Śląskiej.</>}>
+      caption={<>Oba przykłady zawierają 6% masowych Co, twardości według Politechniki Śląskiej. Wielkość ziaren pokazano schematycznie; powierzchnia koloru spoiwa nie określa udziału masowego.</>}>
       {() => (
         <g>
           <T x={92} y={50} anchor="middle" cls="t-sm t-b">ziarno poniżej 1 µm</T>
