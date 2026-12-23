@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
-import { FrezPion, Plytka } from "@/components/fig-narzedzia";
+import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
+import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -18,101 +19,6 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
   return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
 };
 const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + " Z";
-
-/* ================= klin ostrza w płaszczyźnie ortogonalnej (γ, β, α) ================= */
-export function WedgeAngles() {
-  const px = 178, py = 150;                 // wierzchołek ostrza
-  const g = 10, a = 8;                       // kąty poglądowe: natarcia i przyłożenia
-  const rake = at(px, py, 112, 90 - g), flank = at(px, py, 150, a);
-  const chip0: [number, number] = [146, 128], chipC = at(px, py, 74, 90 - g);
-  const n: [number, number] = [-Math.cos(rad(g)), -Math.sin(rad(g))]; // normalna do powierzchni natarcia, w stronę wióra
-  const chipD: [number, number] = [chipC[0] + 30 * n[0], chipC[1] + 30 * n[1]];
-  return (
-    <Fig id="tkl" code="γ α β" title="Klin ostrza — kąty w płaszczyźnie ortogonalnej" h={236}
-      legend={[["acc", "kąt narzędzia"], ["cons", "płaszczyzny odniesienia"], "stock"]}
-      caption={<>Klin ostrza w płaszczyźnie ortogonalnej Po; kąty narysowano poglądowo.</>}>
-      {(c) => (
-        <g>
-          {/* przedmiot z warstwą skrawaną */}
-          <path d={P([[14, 128], chip0, [px, py], [346, py], [346, 214], [14, 214]])} fill={c.hatch} className="p-con" />
-          {/* wiór */}
-          <path d={P([chip0, [px, py], chipC, chipD])} className="holder" />
-          {/* nóż */}
-          <path d={P([[px, py], rake, [342, rake[1]], [342, flank[1]], flank])} className="cutter" />
-          <line x1={px} y1={py} x2={rake[0]} y2={rake[1]} className="p-acc thick" />
-          {/* płaszczyzny odniesienia */}
-          <line x1={px} y1={py + 10} x2={px} y2={28} className="p-cons" />
-          <line x1={px - 30} y1={py} x2={350} y2={py} className="p-cons" />
-          <T x={px - 6} y={36} anchor="end" cls="t-mut">Pr</T>
-          <T x={350} y={py - 6} anchor="end" cls="t-mut">Ps</T>
-          {/* kąty */}
-          <path d={arc(px, py, 64, 90 - g, 90)} className="p-acc" />
-          <path d={arc(px, py, 36, a, 90 - g)} className="p-acc" />
-          <path d={arc(px, py, 96, 0, a)} className="p-acc" />
-          {(() => { const [x, y] = at(px, py, 76, 85); return <T x={x} y={y} anchor="middle" cls="t-acc t-b">γ</T>; })()}
-          {(() => { const [x, y] = at(px, py, 48, 44); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">β</T>; })()}
-          {(() => { const [x, y] = at(px, py, 108, 4); return <T x={x} y={y + 4} anchor="start" cls="t-acc t-b">α</T>; })()}
-          {/* opisy */}
-          <T x={250} y={60} cls="t-sm">nóż</T>
-          <T x={108} y={70} anchor="end" cls="t-sm">wiór</T>
-          <line x1={112} y1={67} x2={156} y2={96} className="p-ext" />
-          <T x={56} y={196} cls="t-sm">przedmiot</T>
-          <T x={226} y={100} cls="t-sm t-mut">powierzchnia natarcia</T>
-          <line x1={224} y1={97} x2={196} y2={88} className="p-ext" />
-          <T x={262} y={180} anchor="middle" cls="t-sm t-mut">powierzchnia przyłożenia</T>
-          <line x1={262} y1={169} x2={262} y2={140} className="p-ext" />
-          <Pt x={px} y={py} />
-          {/* kierunek skrawania (ruch noża względem przedmiotu) */}
-          <line x1={120} y1={36} x2={60} y2={36} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={90} y={28} anchor="middle" cls="t-sm t-mut">kierunek skrawania</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= kąty w rzucie na płaszczyznę podstawową (κr, εr, κr′) — toczenie wzdłużne ================= */
-export function PlanAngles() {
-  const tx = 196, ty = 104, ap = 30, kr = 75, krp = 25, L = 70;
-  const d2: [number, number] = [Math.cos(rad(krp)), Math.sin(rad(krp))];  // krawędź pomocnicza: w dół i w prawo
-  const q: [number, number] = [tx - ap / Math.tan(rad(kr)), ty + ap];
-  const v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
-  // płytka C (romb 80°) z biblioteki rysunków: bok L
-  return (
-    <Fig id="tkr" code="κr εr" title="Kąty w rzucie na płaszczyznę podstawową — toczenie wzdłużne" h={250}
-      legend={[["acc", "krawędź główna i kąty"], ["cons", "kierunek posuwu"], "stock"]}
-      caption={<>Widok z góry na nóż i wałek przy toczeniu wzdłużnym, płytka rombowa o kącie naroża 80°.</>}>
-      {(c) => (
-        <g>
-          <line x1={10} y1={24} x2={350} y2={24} className="axis-c" />
-          <T x={14} y={18} cls="t-sm t-mut">oś przedmiotu</T>
-          <path d={P([[14, 30], [346, 30], [346, ty], [tx, ty], q, [14, q[1]]])} fill={c.hatch} className="p-con" />
-          {/* oprawka i płytka */}
-          <rect x={206} y={190} width={140} height={44} className="holder" />
-          <Plytka k="C" tip={[tx, ty]} kier={-(180 - kr + krp) / 2} s={L / (12.7 / Math.sin(rad(80)))} otwor={false} />
-          <line x1={tx} y1={ty} x2={q[0] + (q[0] - tx) * 0.9} y2={q[1] + (q[1] - ty) * 0.9} className="p-acc thick" />
-          {/* kierunek posuwu i kąty */}
-          <line x1={tx} y1={ty} x2={tx - 92} y2={ty} className="p-cons" />
-          <path d={arc(tx, ty, 28, 180, 180 + kr)} className="p-acc" />
-          <path d={arc(tx, ty, 46, 360 - krp, 360)} className="p-acc" />
-          <path d={arc(tx, ty, 17, 180 + kr, 360 - krp)} className="p-acc" />
-          {(() => { const [x, y] = at(tx, ty, 40, 180 + kr / 2); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">κr</T>; })()}
-          {(() => { const [x, y] = at(tx, ty, 60, 360 - krp / 2); return <T x={x} y={y + 4} anchor="start" cls="t-acc t-b">κr′</T>; })()}
-          {(() => { const [x, y] = at(tx, ty, 31, 180 + kr + (180 - kr - krp) / 2); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">εr</T>; })()}
-          <T x={q[0] - 18} y={q[1] + 34} anchor="end" cls="t-sm">S</T>
-          <T x={v2[0] + 6} y={v2[1] + 2} cls="t-sm">S′</T>
-          <Dim c={c} x1={150} y1={ty} x2={150} y2={q[1]} label="ap" lside={-1} />
-          <T x={346} y={ty - 8} anchor="end" cls="t-sm t-mut">powierzchnia obrobiona</T>
-          <T x={18} y={q[1] + 16} cls="t-sm t-mut">powierzchnia obrabiana</T>
-          <line x1={140} y1={226} x2={60} y2={226} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={100} y={218} anchor="middle" cls="t-sm t-mut">posuw f</T>
-          <T x={276} y={216} anchor="middle" cls="t-sm">oprawka</T>
-          <Pt x={tx} y={ty} />
-        </g>
-      )}
-    </Fig>
-  );
-}
 
 /* ================= frez kulisty i z promieniem naroża — średnica efektywna ================= */
 export function BallBullDe() {
@@ -414,8 +320,9 @@ export function MillTypes() {
 }
 
 export const frezyFigs: Record<string, () => ReactNode> = {
-  "tech-klin": () => <WedgeAngles />,
-  "tech-katy-rzut": () => <PlanAngles />,
+  "tech-klin": () => <KlinPo />,
+  "tech-katy-rzut": () => <NarozePr />,
+  "tech-plaszczyzny-ps": () => <PlaszczyznyPs />,
   "tech-frez-kulisty": () => <BallBullDe />,
   "tech-grzbiety": () => <Scallops />,
   "tech-glowica-budowa": () => <FaceMillParts />,
