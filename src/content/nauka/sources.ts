@@ -2257,6 +2257,12 @@ export const sources: Record<string, Source> = {
     title: "Inserts for machining aluminum — geometria AL, polerowana powierzchnia natarcia (strona producenta)",
     url: "https://www.widia.com/ca/en/products/turning/od-and-id-turning/high-performance-inserts/inserts-for-machining-aluminum.html", accessed: "12/2026",
   },
+  "sandvik-coromill-dura": {
+    id: "sandvik-coromill-dura", short: "Sandvik Coromant — CoroMill Dura, warunki skrawania", author: "Sandvik Coromant",
+    title: "CoroMill® Dura — cutting data (PDF)",
+    url: "https://cdn.sandvik.coromant.com/files/en-gb/products/coromill-dura/documents/coromill-dura-cutting-data.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): nagłówki „ISO MC No. CMC Material HB fz vc”; wiersz P5.0.Z.AN (Ferritic/martensitic stainless steel) pod literą M; s. 1: kolumny ae = 1,0 / 0,5 / 0,1 × DC i ap = 0,5 / 1,0 / 1,5 × DC.",
+  },
   "iscar-drilling-handbook": {
     id: "iscar-drilling-handbook", short: "ISCAR — podręcznik wiercenia, grupy materiałów", author: "ISCAR",
     title: "Drilling Handbook — Material groups according to DIN/ISO 513 and VDI 3323, kc1 i mc dla numerów 1–41 (s. 320)",

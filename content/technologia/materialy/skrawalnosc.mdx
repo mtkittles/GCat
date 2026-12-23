@@ -1,0 +1,148 @@
+---
+title: Skrawalność, twardość i struktura materiału
+slug: skrawalnosc
+dzial: materialy
+typ: temat
+order: 20
+short: >-
+  Czy materiał dobrze się skrawa? Kryteria oceny skrawalności, wskaźnik kv
+  względem stali C45, twardość w chwili skrawania, wpływ składu i struktury oraz
+  właściwa siła skrawania.
+obrobka:
+  - frezowanie
+  - toczenie
+  - wiercenie
+poziom: 1
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: zaleski-matuszak-ubytkowa
+    where: >-
+      skrawalność i jej wskaźniki bezwzględne (prędkość dla określonej
+      trwałości, siły, chropowatość, postać wiórów) i względne wobec stali C45;
+      tabela wskaźnika kv: stale automatowe 1,2–1,5, nierdzewne austenityczne
+      0,4–0,6, ferrytyczne i martenzytyczne 0,65, żeliwo szare 0,9–1,0, mosiądz
+      2,0–3,0, duraluminium 4,0–6,0, stopy tytanu 0,15–0,4; siarka i ołów
+      poprawiają skrawalność; postać grafitu i osnowa żeliwa, twardszy naskórek
+      odlewu; aluminium — mały moduł sprężystości i duża rozszerzalność; magnez
+      — ryzyko zapłonu wiórów; tytan przewodzi ciepło gorzej niż stal; miedź
+      umacnia się i daje długie wióry
+    loc: rozdz. 6.1–6.2, tab. 6.1, s. 99–111
+  - id: wat-skrawalnosc
+    where: >-
+      brak jednego wskaźnika skrawalności; stosowane wskaźniki: ekonomiczna
+      prędkość, temperatura, siły, jakość powierzchni, rodzaj wiórów — każdy
+      opisuje materiał z jednej strony
+  - id: patent-mns-wior
+    where: >-
+      wtrącenia siarczkowe MnS w stali zwiększają łamliwość wióra, zależnie od
+      ich liczby i wielkości
+  - id: sandvik-materialy-obrabiane
+    where: stal powyżej około 48 HRC w grupie H
+  - id: iscar-twarde-materialy
+    where: "materiał hartowany: węglik do 45 HRC, ceramika 45–60 HRC, PCBN 55–70 HRC"
+  - id: mmc-grupy-materialow
+    where: >-
+      wiór i zużycie w grupach P, M, K, N, S, H; umacnianie, ciepło w ostrzu;
+      wióry magnezu
+  - id: sandvik-toczenie-materialy
+    where: aluminium — płytki pozytywowe z ostrymi krawędziami
+  - id: sandvik-nierdzewne-amtil
+    where: stal austenityczna — ostre krawędzie, cięcie pod warstwą umocnioną
+  - id: sandvik-precyzyjne-chlodziwo
+    where: >-
+      chłodziwo kierowane w strefę skrawania przy materiałach trudnoobrabialnych
+  - id: iscar-grupy-materialow
+    where: >-
+      kc1 i mc dla grup 1–41 według VDI 3323; kc1 stali niestopowej 1350–1900,
+      aluminium 700–800 N/mm²
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - materialy
+  - kc
+  - wior
+---
+Podczas toczenia obciążenie wrzeciona jest niewielkie, ale długi wiór owija się wokół przedmiotu. Czy ten materiał dobrze się skrawa? Z punktu widzenia odprowadzania wiórów masz problem. Żeby ocenić cały proces, sprawdź też trwałość ostrza, siły skrawania i jakość powierzchni. Najpierw jednak [zatrzymaj maszynę](/technologia/plytki-iso/lamacze-wiora#bezpieczenstwo), zanim usuniesz wiór.
+
+Wskazanie obciążenia wrzeciona to obserwacja operatora. Nie zastępuje pomiaru siły skrawania. Dane konkretnego narzędzia znajdziesz w panelu [Materiały obrabiane](/technologia/materialy/materialy-obrabiane).
+
+## Kryteria skrawalności \{#teoria}
+
+Zaleski i Matuszak dzielą wskaźniki skrawalności na bezwzględne i względne. Bezwzględne to prędkość skrawania dla określonej trwałości ostrza, siły skrawania, chropowatość powierzchni i postać wiórów. Względne porównują materiał z wzorcem. Pluciński i Gąsienica-Samek (Wojskowa Akademia Techniczna) zwracają uwagę, że każdy wskaźnik opisuje materiał tylko z jednej strony.
+
+**Wskaźnik kv.** Porównuje prędkości skrawania przy tej samej trwałości ostrza i w porównywalnych warunkach próby. W zestawieniu niżej wzorcem jest stal C45. Wynik powyżej 1 oznacza większą prędkość tylko według tego kryterium. Wskaźniki siły i chropowatości mają własne definicje.
+
+<Diagram id="tech-skrawalnosc-wzgledna" />
+
+**Przykład obliczeniowy przy umownie przyjętej prędkości dla C45.** Przyjmij 150 m/min. Stal nierdzewna austenityczna ma w tabeli kv = 0,4–0,6:
+
+<Wzor f="V_c = k_v \cdot V_{c,C45} \\ 0,4 \cdot 150 = 60\ \text{m/min} \\ 0,6 \cdot 150 = 90\ \text{m/min}" legend="k_v — wskaźnik skrawalności względnej [–]; V_{c,C45} — prędkość skrawania dla stali C45 [m/min]" caption="Szacunek prędkości ze wskaźnika; Dolna granica; Górna granica" kind="obliczenie" />
+
+To przykład obliczeniowy, a nie zalecenie. Nie przenoś wyniku do kalkulatora jako nastawy. Prędkość bierzesz z tabeli producenta narzędzia.
+
+## Twardość i stan materiału \{#twardosc}
+
+Ten sam gatunek stali skrawa się inaczej po wyżarzaniu i po ulepszaniu cieplnym. Dlatego tabele ISCAR według VDI 3323 rozróżniają materiały także według stanu i twardości.
+
+Rozdziel dwie wartości: twardość półfabrykatu w chwili skrawania i twardość wymaganą dla gotowej części. Na rysunku wałka ze stali 42CrMo4 stoi zwykle ta druga, po końcowej obróbce cieplnej. Jeśli toczenie zgrubne zaplanowano wcześniej, w katalogu szukasz wiersza dla stanu przed obróbką cieplną.
+
+**Granice w HRC.** Tabele stawiają je w różnych miejscach, bo opisują różne rzeczy:
+
+* **ok. 48 HRC (Sandvik Coromant):** od tej twardości opis materiałów zalicza stal do grupy H, czyli materiałów twardych.
+* **45 HRC (ISCAR):** w przewodniku po obróbce materiałów twardych to górna granica zakresu węglika. Wyżej ISCAR wskazuje ceramikę i PCBN.
+
+Pierwsza liczba przypisuje materiał do grupy, druga opisuje zakres materiału ostrza w jednym przewodniku. Przy twardości blisko granicy rozstrzyga tabela konkretnego gatunku i operacji. Materiały ostrzy opisuje artykuł [Materiały narzędziowe](/technologia/materialy/materialy-narzedziowe).
+
+## Skład i struktura \{#sklad}
+
+Wpływ składu ocenia się razem ze strukturą i stanem materiału. Dobry przykład to stal automatowa. Dodatek siarki tworzy w niej wtrącenia siarczkowe, które ułatwiają łamanie wióra, zależnie od ich liczby i wielkości.
+
+W żeliwie liczy się postać grafitu, a obok niej osnowa i twardość. Grafit płatkowy łamie wiór. Przy żeliwie sferoidalnym wiór może być dłuższy. Siły skrawania zależą też od osnowy i twardości, więc porównuj je dla konkretnych gatunków. Naskórek odlewu jest twardszy od rdzenia, więc pierwsze przejście obciąża ostrze mocniej.
+
+<Diagram id="tech-zeliwo-grafit" />
+
+Wybierz materiał na rysunku niżej i porównaj postać wióra, narost i strefę cieplną. To przykład poglądowy, bo kształt wióra zależy też od warunków skrawania.
+
+<Diagram id="tech-material-wior" />
+
+Podczas frezowania cienka ścianka aluminiowa może uginać się pod działaniem sił skrawania. Jej wymiar zmienia się także wraz z temperaturą. To dwa osobne zjawiska: ugięcie i rozszerzalność cieplna. Wióry magnezu mogą się zapalić. Tytan przewodzi ciepło gorzej niż stal, co sprzyja wzrostowi temperatury w pobliżu krawędzi skrawającej.
+
+<Table caption="Co utrudnia skrawanie: cechy według Zaleskiego i Matuszaka oraz Mitsubishi Materials, środki według Sandvik Coromant">
+  | Materiał           | Cecha                                        | Skutek przy skrawaniu                              | Co sprawdzić                                       |
+  | ------------------ | -------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+  | stal austenityczna | umacnia się pod ostrzem                      | wiór ciągły, twarda warstwa po przejściu           | ostra krawędź, cięcie pod warstwą umocnioną        |
+  | aluminium          | mały moduł sprężystości, duża rozszerzalność | ugięcia cienkich ścianek, zmiana wymiaru od ciepła | płytki pozytywowe z ostrymi krawędziami            |
+  | tytan              | przewodzi ciepło gorzej niż stal             | wyższa temperatura przy krawędzi                   | czy strumień chłodziwa dociera do strefy skrawania |
+  | miedź              | umacnia się                                  | długie wióry                                       | łamanie i odprowadzanie wiórów                     |
+</Table>
+
+**Doprowadzenie chłodziwa.** Sprawdź, czy strumień chłodziwa dociera do strefy skrawania. Ciśnienie i przepływ dobierz według dokumentacji narzędzia i obrabiarki, z uwzględnieniem ograniczeń całego układu.
+
+<Rozwin tytul="Dla zaawansowanych: właściwa siła skrawania kc1">
+  Właściwa siła skrawania kc1 w N/mm² odnosi się do warstwy skrawanej o grubości 1 mm. Dla rzeczywistej grubości warstwy używa się kc. Siła skrawania Fc w niutonach zależy jeszcze od przekroju warstwy. Rachunek pokazuje artykuł [Moc i moment](/technologia/obliczenia/moc-i-moment).
+
+  <Diagram id="tech-grupy-kc" />
+
+  ISCAR podaje \[\[kc|kc1]] stali niestopowej 1350–1900 N/mm², a aluminium 700–800 N/mm². Z jednej takiej wielkości nie układa się rankingu skrawalności. Materiał o mniejszym kc1 może dawać gorszy wiór albo szybsze zużycie ostrza.
+</Rozwin>
+
+## Ćwiczenie: wałek 42CrMo4 \{#cwiczenie}
+
+Rysunek wałka 42CrMo4 określa twardość po końcowej obróbce cieplnej. Toczenie zgrubne zaplanowano wcześniej. Z której wartości skorzystasz w katalogu?
+
+<Diagram id="tech-cw-twardosc" />
+
+Sprawdź stan dostawy oraz dokumentację operacji poprzedzających toczenie. Dobierz wiersz odpowiadający stanowi materiału w chwili skrawania. Jeśli go nie znasz, wskaż brakującą informację.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Wskaźnik skrawalności to porównanie.** Dotyczy jednego kryterium i warunków próby. Nie zastępuje tabeli parametrów narzędzia.
+* **Obciążenie wrzeciona to nie siła skrawania.** To obserwacja, która pomaga zauważyć zmianę, ale jej nie mierzy.
+* **Twardość z rysunku.** Opisuje gotową część, nie zawsze materiał pod nożem.
+* **Naskórek odlewu.** Twardsza warstwa zewnętrzna żeliwa obciąża ostrze przy pierwszym przejściu.
