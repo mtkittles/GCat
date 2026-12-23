@@ -56,7 +56,8 @@ describe("09.04: zakładki i kroki (testy odbioru z raportu)", () => {
     act(() => [...b.querySelectorAll<HTMLElement>(".od-ster button")].find((x) => x.textContent === "⌀12")!.click());
     expect(opis()).toContain("0 mm (punkt)");
     act(() => [...b.querySelectorAll<HTMLElement>(".od-ster button")].find((x) => x.textContent === "⌀16")!.click());
-    expect(opis()).toContain("frez za duży");
+    expect(opis()).toContain("brak toru środka, frez za duży");
+    expect(b.textContent).not.toMatch(/-2 mm|−2 mm/);
     act(() => [...b.querySelectorAll<HTMLElement>(".od-ster button")].find((x) => x.textContent === "⌀8")!.click());
     act(() => [...b.querySelectorAll<HTMLElement>(".od-ster button")].find((x) => x.textContent === "R4")!.click());
     expect(opis()).toContain("0 mm (punkt)");

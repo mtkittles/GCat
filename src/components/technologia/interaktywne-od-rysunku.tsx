@@ -166,7 +166,8 @@ export function OdRysunku() {
   ];
 
   const opisWalek = `Wałek 42CrMo4 toczony z ⌀${WALEK.d0} na ⌀${WALEK.d1} na długości ${WALEK.l} mm, warstwa ${fmt(apToczenia(WALEK.d0, WALEK.d1))} mm po promieniu; ${rowek ? "przez odcinek biegnie rowek wpustowy" : "powierzchnia bez rowka"}.`;
-  const opisKieszen = `Kieszeń 50 × 30 mm, głębokość 12 mm, naroża R${R}, frez ⌀${D}: promień toru środka ${fmt(promienToru(R, D))} mm (${stan === "luk" ? "łuk" : stan === "punkt" ? "punkt" : "frez za duży"}).`;
+  const torTxt = stan === "brak" ? "brak toru środka, frez za duży" : `promień toru środka ${fmt(promienToru(R, D))} mm (${stan === "luk" ? "łuk" : "punkt"})`;
+  const opisKieszen = `Kieszeń 50 × 30 mm, głębokość 12 mm, naroża R${R}, frez ⌀${D}: ${torTxt}.`;
 
   return (
     <div className="od">
@@ -206,7 +207,7 @@ export function OdRysunku() {
               <Przyciski label="Promień naroża" radio v={String(R)} set={(v) => { setR(Number(v)); setFr(null); }} items={KIESZEN.promienie.map((r) => [String(r), `R${r}`])} />
               <Odtworz play={play} set={setPlay} />
             </div>
-            <p className="t83-dna" aria-live="polite">Promień toru środka: R{R} − ⌀{D}/2 = {fmt(promienToru(R, D))} mm. Granica geometryczna ⌀{dGranica(R)}, zalecenie do 1,5 × R = ⌀{fmt(dMaxZalecenie(R))}. Przy programowaniu konturu z korekcją promienia nie odejmuj promienia freza po raz drugi.</p>
+            <p className="t83-dna" aria-live="polite">{stan === "brak" ? <>R{R} − ⌀{D}/2 &lt; 0: brak toru środka w narożu.</> : <>Promień toru środka: R{R} − ⌀{D}/2 = {fmt(promienToru(R, D))} mm.</>} Granica geometryczna ⌀{dGranica(R)}, zalecenie do 1,5 × R = ⌀{fmt(dMaxZalecenie(R))}. Przy programowaniu konturu z korekcją promienia nie odejmuj promienia freza po raz drugi.</p>
             <Krok n={1} q={`Którym narzędziem zaczniesz sprawdzanie katalogu? Naroża R${R}, na ścianach 0,3 mm naddatku, dno gotowe.`} odp={odpFrez} v={fr} set={(i) => { setFr(i); if (i < KIESZEN.frezy.length) setD(KIESZEN.frezy[i]); }} />
             <Krok n={2} q={`Której kolumny tabeli potrzebujesz dla ⌀${D}? W tabeli CoroMill Dura kolumna aₚ = 1,5D dotyczy aₑ = 0,1D.`} odp={odpKol} v={kol} set={setKol} />
             <div className="od-wynik">
