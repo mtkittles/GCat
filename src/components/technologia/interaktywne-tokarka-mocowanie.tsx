@@ -27,7 +27,7 @@ export function PrzelozenieBicie() {
   const [deg, setDeg] = useState(0);
   const [zrobione, setZrobione] = useState(0); // największy kąt już obrócony
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(false, false);
+  const [ref, t, play, setPlay] = useClock(true, false);
   const biegnie = play ? (t - t0) * 90 : 0;
   const th = play ? biegnie % 360 : deg;
   const obrot = Math.max(zrobione, play ? biegnie : deg);
@@ -81,7 +81,7 @@ export function PodparcieWalka() {
   const [pod, setPod] = useState<PodparcieWalka>("brak");
   const [aPos, setA] = useState(60);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(false, false);
+  const [ref, t, play, setPlay] = useClock(true, false);
   const a = play ? 10 + ((t - t0) * 14) % (LW - 10) : aPos;
   const u = ugiecieWzgledne(pod, a, LW);
   const s = 3, x0 = 60, ay = 96, r = 20 * 0.95; // 1 mm = 3 jedn. wzdłuż osi
@@ -131,7 +131,7 @@ type Dh = "-" | "0" | "+";
 export function WysokoscOstrza() {
   const [dh, setDh] = useState<Dh>("+");
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(false, false);
+  const [ref, t, play, setPlay] = useClock(true, false);
   const h = dh === "0" ? 0 : dh === "+" ? 0.2 : -0.2; // [mm], przyjęte do rysunku
   const POW = 60, s = 3.2, cx = 150, cy = 104, Rp = 20 * s;
   const xr = play ? Math.max(-0.8, 22 - ((t - t0) * 7)) : -0.8; // promień w programie: od X44 do X−1.6 (połowa średnicy)

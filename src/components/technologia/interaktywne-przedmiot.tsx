@@ -350,7 +350,7 @@ export function PrzejazdImadlo() {
   const [k, setK] = useState("B");
   const [sPos, setS] = useState(50);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(false, false);
+  const [ref, t, play, setPlay] = useClock(true, false);
   const pb = PRZEBIEGI_IMADLO.find((x) => x.k === k)!;
   const s = play ? Math.min(DROGA_IMADLO, (t - t0) * 25) : sPos;
   const v = odczyt(pb, s), roz = rozstep(pb), dotad = rozstep(pb, s);
