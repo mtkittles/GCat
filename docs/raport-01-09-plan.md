@@ -43,9 +43,10 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | scalone (#320) |
 | **F2b2** Podstawy: rozpoznawanie zabiegów | cztery sekwencje na jednym korpusie, wiercenie na tokarce, trzy wskazówki | 03 (1.3) | T22 | scalone (#321) |
 | **F2c1** Podstawy: Toczenie | lekcja 1.3.1, osiem programów O3101–O3108 w lekcji i galerii | 03 (1.3.1) | T22 | scalone (#322) |
-| **F2c2** Podstawy: Frezowanie | lekcja 1.3.2, dwanaście programów O3201–O3212, gwint po frezie do gwintów w 3D | 03 (1.3.2) | T22 | draft PR |
+| **F2c2** Podstawy: Frezowanie | lekcja 1.3.2, dwanaście programów O3201–O3212, gwint po frezie do gwintów w 3D | 03 (1.3.2) | T22 | scalone (#323) |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
-| **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
+| **G1** Odbiór | próby T01–T22, wynik każdej karty (`docs/raport-01-09-odbior.md`), dawne kotwice, filtry w adresie, wąskie ekrany | wszystkie | T09, T10, T21, T22 | draft PR |
+| **G2** Katalogi | sekcje katalogu Narzędzia, ścieżki i przykład frezowania w Obliczeniach | 04, 06 | T21 | po G1 |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
 
 ## Paczka A: odbiór
