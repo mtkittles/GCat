@@ -6,12 +6,12 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 315 |
+| Strony publiczne w drzewku | 316 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 72 w 9 działach |
+| Artykuły Technologii | 73 w 9 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 83 z 83 |
+| Artykuły ze stanem „szkic” | 84 z 84 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
@@ -247,13 +247,14 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (72 artykułów)
+### Obszar 2: Technologia (73 artykułów)
 
 ```text
 └── Technologia  →  /technologia
-    ├── Podstawy obróbki skrawaniem (2)  →  /technologia/podstawy
+    ├── Podstawy obróbki skrawaniem (3)  →  /technologia/podstawy
     │   ├── Czym jest obróbka skrawaniem?  →  /technologia/podstawy/czym-jest-obrobka-skrawaniem
-    │   └── Jakie są metody obróbki ubytkowej?  →  /technologia/podstawy/metody-obrobki-ubytkowej
+    │   ├── Jakie są metody obróbki ubytkowej?  →  /technologia/podstawy/metody-obrobki-ubytkowej
+    │   └── Jak rozpoznać sposób obróbki?  →  /technologia/podstawy/rozpoznawanie-zabiegow
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
@@ -364,8 +365,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── mocowanie (11)  →  /technologia/tag/mocowanie
         ├── bazowanie (7)  →  /technologia/tag/bazowanie
         ├── gwint (3)  →  /technologia/tag/gwint
-        ├── otwory (9)  →  /technologia/tag/otwory
-        ├── frez (9)  →  /technologia/tag/frez
+        ├── otwory (10)  →  /technologia/tag/otwory
+        ├── frez (10)  →  /technologia/tag/frez
         ├── nóż (5)  →  /technologia/tag/noz
         ├── zgrubnie (5)  →  /technologia/tag/zgrubna
         ├── wykańczanie (10)  →  /technologia/tag/wykanczanie
@@ -432,7 +433,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Czym jest obróbka skrawaniem?](https://gcat.pl/technologia/podstawy/czym-jest-obrobka-skrawaniem) | 368 | 2 | 0 | 0 | 3 | podstawy | szkic |
-| [Jakie są metody obróbki ubytkowej?](https://gcat.pl/technologia/podstawy/metody-obrobki-ubytkowej) | 465 | 3 | 0 | 0 | 6 | podstawy | szkic |
+| [Jakie są metody obróbki ubytkowej?](https://gcat.pl/technologia/podstawy/metody-obrobki-ubytkowej) | 472 | 3 | 0 | 0 | 6 | podstawy | szkic |
+| [Jak rozpoznać sposób obróbki?](https://gcat.pl/technologia/podstawy/rozpoznawanie-zabiegow) | 414 | 3 | 0 | 0 | 4 | podstawy | szkic |
 
 **Narzędzia**
 

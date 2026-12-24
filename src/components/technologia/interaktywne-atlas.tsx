@@ -16,7 +16,7 @@ import { MECHANIZMY, SCHEMATY } from "./schematy-metod";
 const OKRES = 9, PRACA = 7.6, STOP = 0.55;
 
 /** Postęp 0…1 z zegara albo z suwaka; ręczna zmiana zatrzymuje ruch. */
-function usePrzebieg() {
+export function usePrzebieg() {
   const [ref, t, play, setPlay] = useClock(true);
   const [reczny, setReczny] = useState<number | null>(null);
   const [t0, setT0] = useState(0);

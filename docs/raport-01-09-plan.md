@@ -40,7 +40,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | scalone (#310) |
 | **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | scalone (#311) |
 | **F2a** Podstawy: dział i 1.1 | dwie drogi, ścieżka, lekcja 1.1 | 02, 03 (1.1) | T22 | scalone (#318) |
-| **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | draft PR |
+| **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | scalone (#320) |
+| **F2b2** Podstawy: rozpoznawanie zabiegów | cztery sekwencje na jednym korpusie, wiercenie na tokarce, trzy wskazówki | 03 (1.3) | T22 | draft PR |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -581,3 +582,20 @@ Decyzje Łukasza (24.12.2026): F2b w dwóch PR (F2b1: atlas 1.2, F2b2: rozpoznaw
 Rozbieżność źródeł: przy honowaniu ZUT podaje obrót przedmiotu, Zaleski i Matuszak (s. 134) obrót głowicy. Atlas pokazuje drugi układ i mówi o tym w rozwinięciu.
 
 Zostaje: przegląd schematów przez Łukasza (zwłaszcza dłutowanie, struganie, docieranie i dogładzanie).
+
+## Paczka F2b2: odbiór
+
+Zakres według decyzji z 24.12.2026 (sekcja F2b1). Wymiary korpusu 130 × 40 mm, ⌀58 → ⌀62 i ⌀9,8 → ⌀10 H7 to przykład GCat.
+
+| Wymaganie 1.3 | Dowód |
+|---|---|
+| Otwarcie, definicja trzech wskazówek, pytanie kontrolne | `rozpoznawanie-zabiegow.mdx` |
+| Cztery sekwencje bez nazwy metody, zatrzymanie, porównanie „Przed” i „Po” z wymiarem otworu | `tech-rozpoznaj-zabieg`, `src/lib/zabiegi.ts` |
+| Po odpowiedzi wyróżnione krawędzie i uzasadnienie | `tests/podstawy.test.ts` (przed odpowiedzią rysunek i opis nie nazywają zabiegu) |
+| Wytaczanie i rozwiercanie na różnych otworach, bez sugerowania kolejności | korpus z dwoma otworami, zdanie w lekcji |
+| Wiercenie na tokarce z animacją | `tech-wiercenie-tokarka` |
+| Grupowanie według zadania | tabela „Zadanie i przykładowe metody obróbki” |
+
+Dodane poza raportem: zawężanie siedmiu metod po trzech wskazówkach (`tech-trzy-wskazowki`) i rozwinięcie o otworze wykonanym frezem.
+
+Dalej: F2c (programy toczenia 1.3.1 i frezowania 1.3.2).
