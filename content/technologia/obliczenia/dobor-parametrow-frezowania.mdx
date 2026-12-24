@@ -1,0 +1,139 @@
+---
+title: Dobór parametrów frezowania
+slug: dobor-parametrow-frezowania
+dzial: obliczenia
+typ: temat
+order: 90
+short: >-
+  Przelicz dane frezu na S i F, a potem sprawdź, co się zmieni, gdy obrabiarka
+  nie osiągnie tych obrotów. Czas przejścia i wydajność na jednym przykładzie.
+obrobka:
+  - frezowanie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-24
+miniatura: tech-mini-dobor-frezowania
+sources:
+  - id: sandvik-wzory-frezowanie
+    where: >-
+      n = vc · 1000 / (π · D), vf = fz · n · zc, Q = ap · ae · vf / 1000; zc —
+      liczba ostrzy skrawających
+  - id: mmc-wzory-frezowanie
+    where: vf = fz × z × n i fz = vf ÷ (z × n)
+  - id: fanuc
+    where: "frezarka: G94 — posuw na minutę, G95 — posuw na obrót"
+    loc: rozdz. 3.1, tab. 3.1, s. 73
+powiazane:
+  kody:
+    - g94-g95
+    - m03-m05
+  lekcje:
+    - F2.3
+  hasla: []
+  artykuly: []
+  kalkulator: true
+tagi:
+  - vc
+  - fz
+  - posuw
+  - obroty
+---
+
+Frezujesz bok płytki frezem ⌀20 z czterema ostrzami. Katalog podaje \[\[Vc]] i \[\[fz]], a program potrzebuje S i F. Rachunek jest krótki. Kłopot zaczyna się, gdy obroty z rachunku są większe niż te, które wolno ustawić. Wtedy sama zmiana S nie wystarczy.
+
+## Od katalogu do nastaw \{#teoria}
+
+1. **Materiał i frez.** Ustal [grupę materiału](/technologia/plytki-iso/grupy-materialowe-iso-513) i wybierz [frez](/technologia/narzedzia/rodzaje-frezow) do powierzchni.
+2. **Vc i fz.** Odczytaj je z katalogu dla tego frezu, materiału i szerokości skrawania.
+3. **Głębokość \[\[ap|ap]] i szerokość \[\[ae|ae]].** Sprawdź, czy przy tej szerokości trzeba [skorygować posuw](/technologia/obliczenia/grubosc-wiora). Gdy ae jest równe połowie średnicy albo większe, największa grubość warstwy przy kącie przystawienia 90° równa się fz.
+4. **S.** [Oblicz obroty](/technologia/obliczenia/predkosc-skrawania) i porównaj je z limitem obrabiarki, oprawki i frezu.
+5. **F.** [Oblicz posuw](/technologia/obliczenia/posuw) dla obrotów, które naprawdę wpiszesz do programu.
+6. **Maszyna.** Porównaj [moc i moment](/technologia/obliczenia/moc-i-moment) z charakterystyką wrzeciona przy tych obrotach.
+
+<Note kind="warn">
+  Liczby w przykładzie służą tylko do nauki przeliczeń. Nie są zaleceniem dla żadnego frezu ani materiału.
+</Note>
+
+## Przykład bez limitu \{#przyklad}
+
+Dane: D = 20 mm, z = 4, Vc = 150 m/min, fz = 0,05 mm, ap = 2 mm, ae = 10 mm.
+
+<Wzor f="n = \frac{150 \cdot 1000}{\pi \cdot 20} \approx 2387\ \text{obr/min} \\ v_f = 0,05 \cdot 4 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
+
+Do programu trafiają S2387 i F477 w trybie G94, czyli w milimetrach na minutę.
+
+## Gdy obroty ogranicza limit \{#limit}
+
+Załóż, że wolno ustawić najwyżej 2000 obr/min. Prędkość skrawania spada razem z obrotami:
+
+<Wzor f="V_c = \frac{\pi \cdot 20 \cdot 2000}{1000} \approx 125,7\ \text{m/min} \\ v_f = 0,05 \cdot 4 \cdot 2000 = 400\ \text{mm/min}" caption="Prędkość skrawania przy limicie; Posuw przeliczony do nowych obrotów" kind="obliczenie" />
+
+Jeśli zmienisz tylko S, a F477 zostanie, posuw na ostrze wzrośnie:
+
+<Wzor f="f_z = \frac{477}{4 \cdot 2000} \approx 0,060\ \text{mm}" caption="Posuw na ostrze przy starym F" kind="obliczenie" />
+
+To o 19% więcej, niż zakładał rachunek. Przełącz limit i zobacz, które wielkości się zmieniają.
+
+<Diagram id="tech-dobor-frezowania" />
+
+Przed przyjęciem niższych obrotów sprawdź w katalogu, czy nowa Vc mieści się w zakresie dla tego frezu i materiału.
+
+## Czas i wydajność \{#czas-i-wydajnosc}
+
+Porównaj 100 mm drogi w materiale. Objętość jest za każdym razem ta sama, zmienia się czas.
+
+<Table caption="Te same 100 mm przy trzech parach S i F, bez rozpędzania osi" uklad="liczby">
+  | Nastawy    | Vc \[m/min] | fz \[mm] | Q \[cm³/min] | Czas \[s] |
+  | ---------- | ----------- | -------- | ------------ | --------- |
+  | S2387 F477 | 150         | 0,050    | 9,5          | 12,6      |
+  | S2000 F400 | 126         | 0,050    | 8,0          | 15,0      |
+  | S2000 F477 | 126         | 0,060    | 9,5          | 12,6      |
+</Table>
+
+<Wzor f="Q = \frac{2 \cdot 10 \cdot 400}{1000} = 8\ \text{cm³/min} \\ t = \frac{100}{400} \cdot 60 = 15\ \text{s} \\ V = 8 \cdot \frac{15}{60} = 2\ \text{cm³}" caption="Wydajność skrawania; Czas 100 mm drogi; Objętość z wydajności i czasu" kind="obliczenie" />
+
+Wynik zgadza się z objętością warstwy: 2 · 10 · 100 = 2000 mm³, czyli 2 cm³. Do czasu przejścia dolicz [dobieg i wybieg](/technologia/obliczenia/czas-maszynowy), a do czasu cyklu także ruchy szybkie i wymianę narzędzia. Więcej o Q: [Wydajność skrawania](/technologia/obliczenia/wydajnosc-skrawania).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Zmiana samego S.** W trybie G94 posuw minutowy nie zależy od obrotów. Po każdej zmianie S przelicz F.
+* **Pokrętło obrotów.** Korekcja obrotów na pulpicie działa tak samo: przy G94 zmienia fz, choć program zostaje bez zmian.
+* **Liczba ostrzy.** Do wzoru wchodzi z frezu, który masz w oprawce. Zamiana frezu czteroostrzowego na dwuostrzowy przy tym samym F podwaja fz.
+* **Czas przejścia.** Mniejsza Vc wydłuża przejście, jeśli zachowasz fz. Nie nadrabiaj czasu posuwem bez sprawdzenia zakresu fz w katalogu.
+
+## W G-kodzie \{#w-g-kodzie}
+
+Płytka 100 × 60 × 20, G54 w lewym dolnym narożu, Z0 na górze. Oś frezu idzie po krawędzi Y0, więc zbiera pas szerokości 10 mm. Pierwsza warstwa ma nastawy z rachunku, druga nastawy przy limicie. Przykład jest do symulatora, nie na obrabiarkę.
+
+<Sim mode="mill" caption="Ten sam odcinek G01 w dwóch warstwach po 2 mm: S2387 F477, potem S2000 F400.">
+  ```
+  (POLFABRYKAT 100X60X20)
+  G21 G90 G94 G17
+  G40 G49 G80
+  G54
+  T1 M06 (FREZ FI20)
+  G00 G43 H1 Z50.
+  S2387 M03
+  G00 X115. Y0.
+  G00 Z2.
+  G01 Z-2. F200
+  G01 X-15. F477
+  G00 Z2.
+  S2000 M03
+  G00 X115.
+  G01 Z-4. F200
+  G01 X-15. F400
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+### Przebieg programu \{#przebieg-programu}
+
+1. `G00 X115. Y0.` ustawia frez 15 mm za prawym czołem, więc zagłębienie w Z odbywa się poza materiałem.
+2. `G01 X-15. F477` przejeżdża 130 mm w 16,4 s. Frez obraca się zgodnie z M03 i jedzie w lewo, czyli pracuje współbieżnie.
+3. `S2000 M03` zmienia obroty przed drugą warstwą.
+4. `G01 X-15. F400` powtarza ten sam odcinek na Z−4. Trwa on 19,5 s.

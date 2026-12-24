@@ -7,7 +7,7 @@ import { componentNames, diagramIds as liveDiagramIds } from "./names";
 import { ContentError, MARKER_RE, type ContentIssue, type GcatMeta } from "./remark";
 import { parseDoc, storeDoc, type RysFigure } from "@/lib/rys/model";
 import { knownCodes, resolveKey, selfCodes, sourcesFrom, type TermSources } from "./resolve";
-import { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
+import { firstThumb, maModel3D, readingMinutes, type Thumb } from "./tech-meta";
 import {
   artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, tagiSchema, zadanieSchema,
   type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type Tag, type WpisLabs, type Zadanie,
@@ -37,7 +37,7 @@ export interface ZadanieEntry { file: string; data: Zadanie }
 /** rysunek z rysownika: `data` w kształcie, którego używa strona (slug = nazwa pliku) */
 export interface RysunekEntry { file: string; data: RysFigure }
 /** artykuł Technologii: frontmatter, skompilowana treść, spis, miniatura (pierwszy rysunek) i czas czytania */
-export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
+export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; model3d: boolean; minutes: number }
 export interface WpisLabsEntry { file: string; data: WpisLabs; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
 export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[]; tagi: Tag[] }; labs: WpisLabsEntry[] }
 
@@ -287,7 +287,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
         if (r.data.dzial !== dir) fail(file, [{ message: `dzial „${r.data.dzial}” ≠ katalog „${dir}”` }]);
         checkMarkers(file, r.data);
         const { code: body, meta } = await tryCompileMeta(file, r.body);
-        out.technologia.artykuly.push({ file: rel(file), data: r.data, body, meta, thumb: firstThumb(r.body), minutes: readingMinutes(meta.text) });
+        out.technologia.artykuly.push({ file: rel(file), data: r.data, body, meta, thumb: firstThumb(r.body), model3d: maModel3D(r.body), minutes: readingMinutes(meta.text) });
       }
     }
     out.technologia.artykuly.sort((x, y) => x.data.dzial.localeCompare(y.data.dzial) || x.data.order - y.data.order);
@@ -331,7 +331,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   dup(arts, (a) => `${a.data.dzial}/${a.data.slug}`, (a) => a.file, "artykuł");
   dup(arts, (a) => `${a.data.dzial}#${a.data.order}`, (a) => a.file, "order artykułu w dziale");
   const artKeys = new Set(arts.map((a) => `${a.data.dzial}/${a.data.slug}`));
-  for (const d of out.technologia.dzialy) for (const r of [...d.wejscia.flatMap((w) => [w.artykul, w.potem]), ...(d.dalej ? [d.dalej.artykul] : [])])
+  for (const d of out.technologia.dzialy) for (const r of [...d.wejscia.flatMap((w) => [w.artykul, w.potem]), ...d.sciezki.flatMap((s) => s.kroki.map((k) => k.artykul)), ...(d.skrot ? [d.skrot.artykul] : []), ...(d.dalej ? [d.dalej.artykul] : [])])
     if (!artKeys.has(r)) fail(path.join(techDir, "dzialy.yaml"), [{ message: `dział „${d.slug}”: nie ma artykułu „${r}”` }]);
   for (const d of out.technologia.dzialy) {
     const w = d.grupy.flatMap((g) => g.artykuly);

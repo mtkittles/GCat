@@ -8,7 +8,7 @@ Kolejność paczek i szczegółowe dowody: `docs/raport-01-09-plan.md`.
 ## Wynik
 
 - Prób: 22, z wynikiem 22. T09 i T21 czekają jeszcze na prawdziwy telefon i czytnik ekranu.
-- Pozycji w tabeli kart: 68. Otwarte: dwa katalogi, Narzędzia (04) i Obliczenia (06), które robi G2.
+- Pozycji w tabeli kart: 69 (nowa: 06.09). Otwartych: 0. Katalogi 04 i 06 zamknęła G2.
 
 ## Próby T01–T22
 
@@ -58,13 +58,13 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | Karta | Artykuł | PR | Wynik | Co zostaje |
 |---|---|---|---|---|
 | 01 | / | #304 | przyjęta, z uwagą | SG-13–18: propozycje na później, bez decyzji |
-| 02 | /technologia | #318 | przyjęta, z uwagą | znaczenie stanu „szkic” opisane tylko w dymku (G2) |
+| 02 | /technologia | #318, G2 | przyjęta | – |
 | 03 · 1.1 | `podstawy/czym-jest-obrobka-skrawaniem` | #318, #320 | przyjęta | – |
 | 03 · 1.2 | `podstawy/metody-obrobki-ubytkowej` | #320 | przyjęta, z uwagą | kinematyka dłutowania, strugania, docierania i dogładzania do przejrzenia przez Łukasza |
 | 03 · 1.3 | `podstawy/rozpoznawanie-zabiegow` | #321 | przyjęta, z uwagą | tabela metod według zadania i „Trzy wskazówki” do przejrzenia przez Łukasza |
 | 03 · 1.3.1 | `podstawy/toczenie` | #322 | przyjęta, z uwagą | programów nie sprawdzono na obrabiarce |
 | 03 · 1.3.2 | `podstawy/frezowanie` | #323 | przyjęta, z uwagą | programów nie sprawdzono na obrabiarce; źródła PRz i „Mechanik” znane z fragmentów wyszukiwarki |
-| 04 | /technologia/narzedzia | G2 | otwarta | **otwarta:** pięć sekcji katalogu, oznaczenie „Model 3D”, uwagi N01–N06 |
+| 04 | /technologia/narzedzia | G2 | przyjęta | – |
 | 04.01 | `narzedzia/geometria-ostrza` | #317 | przyjęta | – |
 | 04.02 | `narzedzia/rodzaje-frezow` | #317 | przyjęta | – |
 | 04.03 | `narzedzia/frez-trzpieniowy-walcowy` | #317 | przyjęta | – |
@@ -90,7 +90,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 05.04 | `plytki-iso/grupy-materialowe-iso-513` | #291 | przyjęta | – |
 | 05.05 | `plytki-iso/gatunki-i-powloki` | #291 | przyjęta | – |
 | 05.06 | `plytki-iso/oznaczenie-oprawek-iso-5608` | #290 | przyjęta | – |
-| 06 | /technologia/obliczenia | G2 | otwarta | **otwarta:** ścieżki „Toczę” i „Frezuję”, przykład frezowania, opisy i miniatury kart |
+| 06 | /technologia/obliczenia | G2 | przyjęta | – |
 | 06.01 | `obliczenia/predkosc-skrawania` | #286 | przyjęta | – |
 | 06.02 | `obliczenia/posuw` | #286 | przyjęta | – |
 | 06.03 | `obliczenia/grubosc-wiora` | #286 | przyjęta | – |
@@ -99,6 +99,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 06.06 | `obliczenia/moc-i-moment` | #287 | przyjęta | – |
 | 06.07 | `obliczenia/dobor-parametrow-wiercenia` | #285, #288 | przyjęta | – |
 | 06.08 | `obliczenia/dobor-parametrow-toczenia` | #288, #289 | przyjęta, z uwagą | próba na obrabiarce |
+| 06.09 | `obliczenia/dobor-parametrow-frezowania` | G2 | przyjęta, z uwagą | dane przyjęte do rachunku; programu nie sprawdzono na obrabiarce |
 | 07 | /technologia/proces | #306 | przyjęta | – |
 | 07.L01 | `proces/powstawanie-wiora` | #281, #292 | przyjęta | – |
 | 07.L02 | `proces/wior` | #292, #293 | przyjęta, z uwagą | zdjęcia próbek ze skalą i warunkami |
@@ -128,18 +129,16 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 
 ## Rozbieżności otwarte
 
-1. **Katalog Narzędzia (04):** pięć sekcji, oznaczenie „Model 3D”, uwagi N01–N06. Paczka G2.
-2. **Katalog Obliczenia (06):** ścieżki „Toczę” i „Frezuję”, przykład frezowania z limitem 2000 obr/min, opisy i miniatury. Paczka G2.
-3. **Do sprawdzenia przez Łukasza:** pozycje „przyjęta, z uwagą” z tabeli kart.
-4. **Prawdziwy telefon i czytnik ekranu:** lista niżej.
-5. **Zdjęcia** wiórów, narostu i zużycia ze skalą i warunkami obróbki.
-6. **Poza odbiorem:** E2d (koszty i karta kontroli cieczy), SG-13–18, paczka H.
+1. **Do sprawdzenia przez Łukasza:** pozycje „przyjęta, z uwagą” z tabeli kart.
+2. **Prawdziwy telefon i czytnik ekranu:** lista niżej.
+3. **Zdjęcia** wiórów, narostu i zużycia ze skalą i warunkami obróbki.
+4. **Poza odbiorem:** E2d (koszty i karta kontroli cieczy), SG-13–18, paczka H.
 
 ## Próba na telefonie (Łukasz)
 
 | Nr | Strona | Co zrobić |
 |---|---|---|
-| 1 | `/technologia/narzedzia` | wybierz Toczenie, otwórz artykuł, cofnij: filtr i miejsce na liście mają zostać |
+| 1 | `/technologia/narzedzia` | w polu Przykłady wybierz „na tokarce”, otwórz artykuł, cofnij: filtr i miejsce na liście mają zostać |
 | 2 | `/technologia/narzedzia/wytaczadlo` | obróć model palcem, potem przewiń stronę obok modelu |
 | 3 | `/technologia/podstawy/frezowanie` | przesuń oś freza suwakiem, przełącz współbieżne i przeciwbieżne |
 | 4 | `/symulator?program=frezowanie-gwintu` | włącz 3D, uruchom i cofnij suwakiem |

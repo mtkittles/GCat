@@ -3,6 +3,8 @@ import { Dim, Fig, Step, T } from "@/components/fig";
 import { RowkiSrubowe } from "@/components/fig-narzedzia";
 import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
+import { miniFigs } from "./figs-mini";
+import { DoborFrezowania } from "./interaktywne-dobor-frezowania";
 import { podstawyFigs } from "./figs-podstawy";
 import { mocowanieFigs } from "./figs-mocowanie";
 import { otworyFigs } from "./figs-otwory";
@@ -129,6 +131,8 @@ export const techFigs: Record<string, () => ReactNode> = {
   "tech-twardosc": () => <ToolHardness />,
   ...frezyFigs,
   ...podstawyFigs,
+  ...miniFigs,
+  "tech-dobor-frezowania": () => <DoborFrezowania />,
   ...mocowanieFigs,
   ...otworyFigs,
   ...strategieFigs,

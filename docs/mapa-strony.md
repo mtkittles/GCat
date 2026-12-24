@@ -6,12 +6,12 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 338 |
+| Strony publiczne w drzewku | 339 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 75 w 9 działach |
+| Artykuły Technologii | 76 w 9 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 86 z 86 |
+| Artykuły ze stanem „szkic” | 87 z 87 |
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
@@ -268,7 +268,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Interpolacja śrubowa  →  /programy/frezowanie-srubowe
 ```
 
-### Obszar 2: Technologia (75 artykułów)
+### Obszar 2: Technologia (76 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -281,7 +281,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
-    │   ├── Frez palcowy  →  /technologia/narzedzia/frez-trzpieniowy-walcowy
+    │   ├── Frez palcowy walcowo-czołowy  →  /technologia/narzedzia/frez-trzpieniowy-walcowy
     │   ├── Frez kulisty i frez z promieniem naroża  →  /technologia/narzedzia/frez-kulisty-i-z-narozem
     │   ├── Głowica frezowa  →  /technologia/narzedzia/glowica-frezowa
     │   ├── Frez tarczowy i frez do rowków teowych  →  /technologia/narzedzia/frez-tarczowy-i-teowy
@@ -304,7 +304,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Grupy materiałowe P, M, K, N, S, H  →  /technologia/plytki-iso/grupy-materialowe-iso-513
     │   ├── Gatunki i powłoki płytek  →  /technologia/plytki-iso/gatunki-i-powloki
     │   └── Oznaczenie oprawek tokarskich (ISO 5608)  →  /technologia/plytki-iso/oznaczenie-oprawek-iso-5608
-    ├── Obliczenia (8)  →  /technologia/obliczenia
+    ├── Obliczenia (9)  →  /technologia/obliczenia
     │   ├── Prędkość skrawania i obroty wrzeciona  →  /technologia/obliczenia/predkosc-skrawania
     │   ├── Posuw na ostrze, na obrót i minutowy  →  /technologia/obliczenia/posuw
     │   ├── Grubość wióra i pocienienie  →  /technologia/obliczenia/grubosc-wiora
@@ -312,7 +312,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Wydajność skrawania Q  →  /technologia/obliczenia/wydajnosc-skrawania
     │   ├── Moc i moment skrawania  →  /technologia/obliczenia/moc-i-moment
     │   ├── Dobór parametrów wiercenia  →  /technologia/obliczenia/dobor-parametrow-wiercenia
-    │   └── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
+    │   ├── Dobór parametrów toczenia i wytaczania  →  /technologia/obliczenia/dobor-parametrow-toczenia
+    │   └── Dobór parametrów frezowania  →  /technologia/obliczenia/dobor-parametrow-frezowania
     ├── Proces skrawania (11)  →  /technologia/proces
     │   ├── Jak powstaje wiór  →  /technologia/proces/powstawanie-wiora
     │   ├── Rodzaje i postacie wiórów  →  /technologia/proces/wior
@@ -357,10 +358,10 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Dokumentacja technologiczna  →  /technologia/proces-technologiczny/dokumentacja-technologiczna
     │   └── Projektowanie procesu krok po kroku  →  /technologia/proces-technologiczny/projektowanie-procesu
     └── Tematy, strony tagów (41)
-        ├── vc (6)  →  /technologia/tag/vc
-        ├── obroty (3)  →  /technologia/tag/obroty
-        ├── posuw (8)  →  /technologia/tag/posuw
-        ├── fz (3)  →  /technologia/tag/fz
+        ├── vc (7)  →  /technologia/tag/vc
+        ├── obroty (4)  →  /technologia/tag/obroty
+        ├── posuw (9)  →  /technologia/tag/posuw
+        ├── fz (4)  →  /technologia/tag/fz
         ├── ap (8)  →  /technologia/tag/ap
         ├── ae (7)  →  /technologia/tag/ae
         ├── kc (4)  →  /technologia/tag/kc
@@ -467,7 +468,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Geometria ostrza](https://gcat.pl/technologia/narzedzia/geometria-ostrza) | 827 | 3 | 0 | 0 | 4 | średni | szkic |
 | [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 11 | podstawy | szkic |
-| [Frez palcowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1033 | 4 | 1 | 0 | 5 | podstawy | szkic |
+| [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 5 | podstawy | szkic |
 | [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 5 | średni | szkic |
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
 | [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 881 | 3 | 0 | 0 | 3 | średni | szkic |
@@ -478,9 +479,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 873 | 4 | 1 | 0 | 6 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 12 | średni | szkic |
-| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1016 | 5 | 0 | 0 | 10 | zaawansowany | szkic |
+| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 10 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 11 | podstawy | szkic |
-| [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1131 | 3 | 1 | 0 | 10 | średni | szkic |
+| [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 6 | średni | szkic |
 | [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1605 | 6 | 2 | 0 | 13 | zaawansowany | szkic |
 
@@ -507,6 +508,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
 | [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
 | [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 933 | 2 | 1 | 1 | 13 | średni | szkic |
+| [Dobór parametrów frezowania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-frezowania) | 565 | 1 | 1 | 0 | 3 | średni | szkic |
 
 **Proces skrawania**
 

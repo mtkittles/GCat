@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import PageHead from "@/components/ui/PageHead";
 import { artykulMdx } from "@/lib/mdx/technologia";
 import { jsonLdArtykul, jsonLdTekst } from "@/lib/jsonld";
@@ -24,7 +25,7 @@ export const paramsArtykulow = (o: Obszar) => artykuly.filter((a) => obszarDzial
 
 export function metaDzialu(o: Obszar, slug: string): Metadata {
   const d = dzialBySlug(slug);
-  return d ? meta({ tytul: tytul(d.title, BAZA[o].title, "GCat"), opis: d.short, sciezka: dzialHref(d.slug) }) : { title: `${BAZA[o].title} — GCat` };
+  return d ? meta({ tytul: tytul(d.naglowek || d.title, BAZA[o].title, "GCat"), opis: d.short, sciezka: dzialHref(d.slug) }) : { title: `${BAZA[o].title} — GCat` };
 }
 
 /** Lista artykułów działu z miniaturą rysunku i filtrami (obróbka, poziom). */
@@ -38,7 +39,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
   return (
     <div className="grid gap-5 tech">
       <PageHead crumbs={[{ href: "/", label: "GCat" }, { href: BAZA[obszar].href, label: BAZA[obszar].title }, { label: d.title }]}
-        icon={<DzialIcon icon={d.icon} />} title={d.title} count={pub.length ? artykulow(pub.length) : "w przygotowaniu"} lead={d.lead || d.short} />
+        icon={<DzialIcon icon={d.icon} />} title={d.naglowek || d.title} count={pub.length ? artykulow(pub.length) : "w przygotowaniu"} lead={d.lead || d.short} />
       {d.wejscia.length > 0 && (
         <nav aria-label="Od czego zacząć">
           <ul className="tech-wej">
@@ -51,6 +52,21 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
           </ul>
         </nav>
       )}
+      {d.sciezki.length > 0 && (
+        <nav aria-label="Od czego zacząć" className="tech-sc">
+          {d.sciezki.map((s) => (
+            <section key={s.napis} aria-labelledby={`sc-${s.kroki[0].artykul.split("/")[1]}-${s.kroki.length}`}>
+              <h2 id={`sc-${s.kroki[0].artykul.split("/")[1]}-${s.kroki.length}`}>{s.napis}</h2>
+              <p className="tech-sc-q">{s.pytanie}</p>
+              <ol>
+                {s.kroki.map((k) => { const a = artByKey(k.artykul); return a && <li key={k.artykul}>{k.lacznik && <span>{k.lacznik}</span>}<Link href={artHref(a)}>{a.title}</Link></li>; })}
+              </ol>
+              {s.programy.length > 0 && <p className="tech-sc-p">W symulatorze: {s.programy.map((p, i) => <Fragment key={p.slug}>{i > 0 && ", "}<Link href={`/symulator?program=${p.slug}`}>{p.napis}</Link></Fragment>)}.</p>}
+            </section>
+          ))}
+        </nav>
+      )}
+      {d.skrot && (() => { const a = artByKey(d.skrot.artykul); return a && <p className="tech-dalej">{d.skrot.napis && `${d.skrot.napis} `}<Link href={artHref(a)}>{d.skrot.link}</Link></p>; })()}
       {pub.length === 0 && (
         <section className="tech-empty">
           <p className="tech-k">Zakres działu</p>
@@ -58,7 +74,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
           <p className="text-muted">Pierwsze artykuły są w przygotowaniu.</p>
         </section>
       )}
-      <TechDzialList arts={arts} thumbs={thumbs} grupy={d.grupy} />
+      <TechDzialList arts={arts} thumbs={thumbs} grupy={d.grupy} filtr={d.filtr} />
       {d.dalej && (() => { const a = artByKey(d.dalej.artykul); return a && <p className="tech-dalej">{d.dalej.napis} <Link href={artHref(a)}>{a.title}</Link>.</p>; })()}
       {inne.length > 0 && (
         <nav className="tech-other" aria-label={`Inne działy: ${BAZA[obszar].title}`}>

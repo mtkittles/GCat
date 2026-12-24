@@ -1,6 +1,6 @@
 # Przegląd szkiców Technologii
 
-Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **71**.
+Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **87**.
 
 Każdy artykuł ma plakietkę „do weryfikacji”, dopóki ma `stan: szkic`. Przegląd robi osoba znająca obróbkę (redakcja), dział po dziale.
 
@@ -18,12 +18,13 @@ Audyty sprawdzają automatycznie: źródła z rejestru, programy (parser i walid
 
 | Dział | Szkice | Artykuły |
 |---|---|---|
-| [Narzędzia](narzedzia.md) | 18 | Geometria ostrza, Rodzaje frezów, Frez trzpieniowy walcowy, Frez kulisty i frez z promieniem naroża, Głowica frezowa, Frez tarczowy i frez teowy, Frez fazowy, Wiertło kręte, Wiertło z płytkami, Nawiertak, Gwintownik, Frez do gwintów, Rozwiertak, Wytaczadło, Nóż tokarski zewnętrzny, Nóż tokarski wewnętrzny (wytaczak), Przecinak i nóż do rowków, Nóż do gwintów |
+| [Podstawy obróbki skrawaniem](podstawy.md) | 5 | Czym jest obróbka skrawaniem?, Jakie są metody obróbki ubytkowej?, Jak rozpoznać sposób obróbki?, Toczenie, Frezowanie |
+| [Narzędzia](narzedzia.md) | 18 | Geometria ostrza, Rodzaje frezów, Frez palcowy walcowo-czołowy, Frez kulisty i frez z promieniem naroża, Głowica frezowa, Frez tarczowy i frez do rowków teowych, Frez do fazowania, Wiertło kręte, Wiertło z płytkami, Nawiertak, Gwintownik, Frez do gwintów, Rozwiertak, Wytaczadło, Nóż tokarski zewnętrzny, Nóż tokarski wewnętrzny (wytaczak), Przecinak i nóż do rowków, Nóż do gwintów |
 | [Płytki ISO](plytki-iso.md) | 6 | Oznaczenie płytek tokarskich (ISO 1832), Kształt płytki i promień naroża, Łamacze wióra, Grupy materiałowe P, M, K, N, S, H, Gatunki i powłoki płytek, Oznaczenie oprawek tokarskich (ISO 5608) |
-| [Obliczenia](obliczenia.md) | 8 | Prędkość skrawania i obroty wrzeciona, Posuw na ostrze, na obrót i minutowy, Grubość wióra i pocienienie, Czas maszynowy, Wydajność skrawania Q, Moc i moment skrawania, Dobór parametrów wiercenia, Dobór parametrów toczenia i wytaczania |
-| [Proces skrawania](proces.md) | 5 | Wiór i jego rodzaje, Zużycie ostrza, Trwałość ostrza, Drgania przy skrawaniu, Chłodzenie i obróbka na sucho |
-| [Mocowanie](mocowanie.md) | 6 | Oprawki do narzędzi z chwytem walcowym, Złącza oprawki z wrzecionem, Bicie i wysięg narzędzia, Uchwyty tokarskie, tuleje zaciskowe i kieł, Imadło maszynowe, Bazowanie i mocowanie przedmiotu |
-| [Materiały](materialy.md) | 2 | Materiały narzędziowe — od HSS do PCD, Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start |
+| [Obliczenia](obliczenia.md) | 9 | Prędkość skrawania i obroty wrzeciona, Posuw na ostrze, na obrót i minutowy, Grubość wióra i pocienienie, Czas przejścia i czas cyklu, Wydajność skrawania Q, Moc i moment skrawania, Dobór parametrów wiercenia, Dobór parametrów toczenia i wytaczania, Dobór parametrów frezowania |
+| [Proces skrawania](proces.md) | 11 | Jak powstaje wiór, Rodzaje i postacie wiórów, Siły skrawania, Ciepło i temperatura przy skrawaniu, Tarcie i narost na ostrzu, Zużycie ostrza, Trwałość ostrza, Drgania przy skrawaniu, Chłodzenie i smarowanie podczas obróbki, Przygotowanie i kontrola cieczy obróbkowych, Diagnostyka problemów skrawania |
+| [Mocowanie](mocowanie.md) | 8 | Ustalanie, mocowanie i podparcie, Ustalanie i mocowanie przedmiotu według zasady 3-2-1, Imadło maszynowe, Uchwyty tokarskie, tuleje zaciskowe i kieł, Złącza oprawki z wrzecionem, Oprawki do narzędzi z chwytem walcowym, Mocowanie noża tokarskiego i wytaczaka, Bicie i wysięg narzędzia |
+| [Materiały](materialy.md) | 4 | Materiały obrabiane — od oznaczenia na rysunku do wiersza w katalogu, Skrawalność, twardość i struktura materiału, Materiały narzędziowe — od HSS do PCD, Od rysunku do doboru ostrza |
 | [Strategie obróbki](strategie.md) | 4 | Obróbka zgrubna i wykańczająca, Wejście w materiał — rampa i helisa, Frezowanie trochoidalne, Kolejność operacji i karta technologiczna |
 | [Proces technologiczny](proces-technologiczny.md) | 11 | Struktura procesu technologicznego, Bazy i ich dobór, Ustalanie przedmiotu i błąd ustalenia, Łańcuch wymiarowy i przeliczanie wymiarów, Dobór półfabrykatu, Naddatki na obróbkę, Tolerancje i pasowania ISO 286, Dokładność osiągalna w obróbce, Obróbka cieplna w procesie, Dokumentacja technologiczna, Projektowanie procesu krok po kroku |
 | [Czytanie rysunku](czytanie-rysunku.md) | 1 | Rzutowanie: pierwszy i trzeci kąt |

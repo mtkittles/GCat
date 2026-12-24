@@ -109,6 +109,8 @@ export const dzialSchema = z.strictObject({
   /** obszar serwisu (src/lib/obszary.ts): tech = Technologia, pomiar = Pomiar i jakość; pliki w tym samym katalogu treści */
   obszar: z.enum(["tech", "pomiar"]).default("tech"),
   title: text,
+  /** nagłówek strony działu, gdy ma być pełniejszy niż nazwa w menu; "" = `title` */
+  naglowek: z.string().default(""),
   /** jedno zdanie na kaflu i pod tytułem działu */
   short: text,
   /** zakres tematów (pokazywany, dopóki dział nie ma artykułów) */
@@ -117,6 +119,16 @@ export const dzialSchema = z.strictObject({
   lead: z.string().default(""),
   /** drogi wejścia na stronie działu: napis → artykuł i sugerowany następny krok */
   wejscia: z.array(z.strictObject({ napis: text, opis: text, artykul: artykulRef, potem: artykulRef })).default([]),
+  /** ścieżki „od czego zacząć”: pytanie otwierające, kolejne artykuły (z pytaniem łączącym) i programy do obejrzenia; pokazywane w całości */
+  sciezki: z.array(z.strictObject({
+    napis: text, pytanie: text,
+    kroki: z.array(z.strictObject({ artykul: artykulRef, lacznik: z.string().default("") })).min(2),
+    programy: z.array(z.strictObject({ napis: text, slug })).default([]),
+  })).default([]),
+  /** odnośnik pod ścieżkami */
+  skrot: z.strictObject({ napis: z.string().default(""), link: text, artykul: artykulRef }).optional(),
+  /** nazwy filtra obróbki: metoda albo obrabiarka z przykładów (dział, w którym narzędzie do otworów pracuje na frezarce) */
+  filtr: z.enum(["metoda", "obrabiarka"]).default("metoda"),
   /** odsyłacz pod listą do artykułu z innego działu */
   dalej: z.strictObject({ napis: text, artykul: artykulRef }).optional(),
   /** śródtytuły listy artykułów działu (np. przedmiot / narzędzie); puste grupy po filtrowaniu się chowają */

@@ -5,8 +5,9 @@ dzial: narzedzia
 typ: narzedzie
 order: 140
 short: >-
-  Głowica do powiększania istniejącego otworu. Kiedy wytaczanie poprawi
-  położenie osi, jak nastawić średnicę i jak czytać cykl G76 na frezarce.
+  Głowica, która obraca się we wrzecionie frezarki i powiększa istniejący otwór.
+  Kiedy wytaczanie poprawi położenie osi, jak nastawić średnicę i jak czytać
+  cykl wytaczania G76 (frezarka, FANUC 0i-D).
 obrobka:
   - frezowanie
   - wiercenie
@@ -15,6 +16,7 @@ normy: []
 stan: szkic
 plan: free
 dodano: 2026-11-28
+miniatura: tech-mini-wytaczadlo
 sources:
   - id: nptel-otwory
     where: >-
@@ -84,7 +86,7 @@ tagi:
 ---
 Na frezarce ustaw oś wrzeciona w miejscu wyznaczonym przez X i Y. W głowicy ustaw odległość ostrza od osi obrotu. Dwukrotność tej odległości daje nominalną średnicę otworu. Wytaczanie może skorygować położenie otworu, jeśli na całym obwodzie pozostał materiał do zebrania. Po przejściu sprawdź średnicę i położenie względem baz z rysunku.
 
-Tym różni się od [rozwiertaka](/technologia/narzedzia/rozwiertak), który idzie za otworem wstępnym. Na tokarce obraca się detal, a otwór wytacza [nóż wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+Tym różni się od [rozwiertaka](/technologia/narzedzia/rozwiertak), który idzie za otworem wstępnym. Na tokarce obraca się detal, a otwór wytacza [nóż wewnętrzny](/technologia/narzedzia/noz-tokarski-wewnetrzny). [Porównaj oba ustawienia](#porownanie).
 
 <Diagram id="tech-wytaczadlo-naddatek" />
 
@@ -151,6 +153,20 @@ Sam numer T10 nie ustawia średnicy. Ø30 nastawia się na głowicy przed pracą
 <Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 30} = 1591,55\ \text{obr/min} \\ v_f = 0,08 \cdot 1592 = 127,36\ \text{mm/min}" caption="Obroty dla Ø30; Posuw minutowy po zaokrągleniu n" kind="obliczenie" />
 
 Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+
+## Wytaczadło czy wytaczak \{#porownanie}
+
+<Diagram id="tech-wytaczadlo-a-wytaczak" />
+
+<Table caption="Ten sam otwór na frezarce i na tokarce">
+  | Pytanie                   | Wytaczadło, frezarka | Wytaczak, tokarka           |
+  | ------------------------- | -------------------- | --------------------------- |
+  | Co się obraca?            | narzędzie            | przedmiot                   |
+  | Skąd bierze się średnica? | z nastawy głowicy    | z X w programie i korektora |
+  | Co znaczy G76?            | wytaczanie dokładne  | cykl gwintowania            |
+</Table>
+
+Znaczenie G76 dotyczy sterowań FANUC z przykładów w tych kartach. Na innym sterowaniu sprawdź je w instrukcji.
 
 ## Na co uważać \{#na-co-uważać}
 

@@ -68,6 +68,24 @@
 .tech-wej a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
 .tech-wej li > a { font-weight: 700; min-height: 1.75rem; }
 .tech-wej span { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+/* ścieżki „od czego zacząć”: karta z pytaniem i ponumerowanymi krokami */
+.tech-sc { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.tech-sc > section { display: grid; gap: .5rem; align-content: start; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.tech-sc h2 { margin: 0; font: 600 var(--fs-h3)/1.3 var(--font-sans); letter-spacing: -.01em; }
+.tech-sc p { margin: 0; line-height: 1.5; }
+.tech-sc-q { color: var(--ink-2); }
+.tech-sc ol { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: krok; }
+.tech-sc li { position: relative; display: grid; padding-left: 2.4rem; counter-increment: krok; }
+.tech-sc li::before { content: counter(krok); position: absolute; left: 0; bottom: .6rem; display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border: 1px solid var(--line-strong); border-radius: 50%; font: 600 var(--fs-small)/1 var(--font-sans); color: var(--ink-2); }
+.tech-sc li > a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+.tech-sc li > a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
+.tech-sc li > span { padding-top: .45rem; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+.tech-sc-p { font-size: var(--fs-small); color: var(--ink-2); }
+.tech-sc-p a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
+.tech-filters + .tech-szkic { margin-top: -.9rem; }
+.tech-szkic { max-width: 70ch; font-size: var(--fs-small); color: var(--ink-2); }
+.tech-szkic > summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.tech-szkic p { margin: .1rem 0 .4rem; line-height: 1.55; scroll-margin-top: 6rem; }
 .tech-dalej { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
 .tech-dalej a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
 .tech-empty { display: grid; gap: .45rem; max-width: 70ch; padding: 1rem 1.1rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }

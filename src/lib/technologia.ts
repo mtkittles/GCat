@@ -21,6 +21,8 @@ export interface TechArt {
   headings: { id: string; label: string }[];
   /** miniatura: pierwszy rysunek artykułu */
   thumb: { kind: "diagram" | "rys"; id: string } | null;
+  /** artykuł zawiera model 3D narzędzia */
+  model3d: boolean;
   minutes: number;
 }
 

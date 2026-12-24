@@ -34,13 +34,13 @@ export function hasloToEntry(h: Haslo): GlossaryEntry {
 }
 
 /** Artykuł Technologii (z loadera) → wpis strony: frontmatter + spis, miniatura, czas czytania. */
-export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: string; label: string }[] }; thumb: Thumb | null; minutes: number }): TechArt {
+export function artykulToEntry(a: { data: Artykul; meta: { headings: { id: string; label: string }[] }; thumb: Thumb | null; model3d: boolean; minutes: number }): TechArt {
   const d = a.data;
   return {
     key: `${d.dzial}/${d.slug}`, title: d.title, slug: d.slug, dzial: d.dzial, typ: d.typ, order: d.order, short: d.short, ...(d.seoTitle ? { seoTitle: d.seoTitle } : {}),
     obrobka: d.obrobka, poziom: d.poziom, normy: d.normy, tagi: d.tagi, stan: d.stan, plan: d.plan, dodano: d.dodano,
     sources: d.sources.map((x) => ({ id: x.id, where: x.where, ...(x.loc ? { loc: x.loc } : {}), ...(x.url ? { url: x.url } : {}) })),
-    powiazane: d.powiazane, headings: a.meta.headings, thumb: d.miniatura ? { kind: "diagram", id: d.miniatura } : a.thumb, minutes: a.minutes,
+    powiazane: d.powiazane, headings: a.meta.headings, thumb: d.miniatura ? { kind: "diagram", id: d.miniatura } : a.thumb, model3d: a.model3d, minutes: a.minutes,
   };
 }
 

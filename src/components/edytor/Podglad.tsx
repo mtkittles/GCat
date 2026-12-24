@@ -15,7 +15,7 @@ import { artykulToEntry, hasloToEntry, kodToGcode } from "@/lib/mdx/gcode";
 import { liveSources } from "@/lib/mdx/live";
 import { componentNames, diagramIds } from "@/lib/mdx/names";
 import { artykulSchema, hasloSchema, kodSchema } from "@/lib/mdx/schema";
-import { firstThumb, readingMinutes } from "@/lib/mdx/tech-meta";
+import { firstThumb, maModel3D, readingMinutes } from "@/lib/mdx/tech-meta";
 import { dzialBySlug, type TechArt } from "@/lib/technologia";
 
 /*
@@ -37,7 +37,7 @@ async function build(path: string, text: string): Promise<State | { error: strin
     if (!r.success) return { error: `Pola artykułu: ${r.error.issues.map((i) => `${i.path.join(".")} — ${i.message}`).join("; ")}` };
     try {
       const { code, meta } = await compileContentMeta(f.body, { file: path, sources: liveSources, components: componentNames, diagramIds, programLinks: true });
-      const art = artykulToEntry({ data: r.data, meta, thumb: firstThumb(f.body), minutes: readingMinutes(meta.text) });
+      const art = artykulToEntry({ data: r.data, meta, thumb: firstThumb(f.body), model3d: maModel3D(f.body), minutes: readingMinutes(meta.text) });
       return { art, body: await renderContent(code, mdxComponents) };
     } catch (e) {
       return { error: e instanceof Error ? e.message : String(e) };
@@ -82,7 +82,7 @@ export default function Podglad() {
     <>
       {error && <div className="ed-preview-err" role="alert"><b>Treść ma błędy — podgląd pokazuje ostatnią poprawną wersję.</b><pre>{error}</pre></div>}
       {st ? ("haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} dane={daneHasel([st.haslo])} /></div></div>
-        : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { obszar: "tech", slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", lead: "", wejscia: [], grupy: [], icon: "frez", order: 999, big: false, pas: false }} body={st.body} />
+        : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { obszar: "tech", slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", lead: "", naglowek: "", wejscia: [], sciezki: [], filtr: "metoda" as const, grupy: [], icon: "frez", order: 999, big: false, pas: false }} body={st.body} />
         : <CardView g={st.g} article={st.article} />) : !error && <p className="text-muted">Wczytuję podgląd…</p>}
     </>
   );
