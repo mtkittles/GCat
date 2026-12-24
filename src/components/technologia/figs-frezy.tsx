@@ -3,7 +3,7 @@ import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
 import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
-import { DoborFrezu, PytanieR2 } from "./interaktywne-frezy";
+import { CzoloFreza, DoborFrezu, PytanieR2, WysiegFreza } from "./interaktywne-frezy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -323,6 +323,8 @@ export function MillTypes() {
 export const frezyFigs: Record<string, () => ReactNode> = {
   "tech-dobor-frezu": () => <DoborFrezu />,
   "tech-pytanie-r2": () => <PytanieR2 />,
+  "tech-wysieg-frezu": () => <WysiegFreza />,
+  "tech-czolo-frezu": () => <CzoloFreza />,
   "tech-klin": () => <KlinPo />,
   "tech-katy-rzut": () => <NarozePr />,
   "tech-plaszczyzny-ps": () => <PlaszczyznyPs />,

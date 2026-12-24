@@ -41,9 +41,10 @@ export function EndMillParts() {
   const tan = Math.tan((30 * Math.PI) / 180); // linia śrubowa 30° do osi — tylko ilustracja
   const run = (2 * rc) / tan;          // przesunięcie wzdłuż osi na wysokości średnicy
   const hx = 182;                      // linia z kątem (7) i ostrzem obwodowym (4)
+  const hf = 60;                       // czoło oprawki
   return (
-    <Fig id="tfb" code="frez" title="Frez trzpieniowy — budowa" h={248} legend={[["acc", "krawędź skrawająca"], "dim", "cons"]}
-      caption={<>Widok z boku, oś narzędzia pozioma. Rowki narysowano pod kątem 30° poglądowo.</>}>
+    <Fig id="tfb" code="frez" title="Frez palcowy — budowa" h={268} legend={[["acc", "krawędź skrawająca"], "dim", "cons"]}
+      caption={<>Widok z boku, oś narzędzia pozioma, rowki pod kątem 30° poglądowo. Długość ostrzy, zasięg i wysięg mierzy się od czoła frezu wzdłuż osi.</>}>
       {(c) => (
         <g>
           <defs><clipPath id="tfb-clip"><rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} /></clipPath></defs>
@@ -74,9 +75,14 @@ export function EndMillParts() {
           {/* wymiary */}
           <Dim c={c} x1={cx1 + 18} y1={top} x2={cx1 + 18} y2={bot} label="D" lside={-1} />
           <line x1={cx1} y1={top} x2={cx1 + 22} y2={top} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1 + 22} y2={bot} className="p-ext" />
-          <line x1={nx1} y1={bot} x2={nx1} y2={198} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1} y2={226} className="p-ext" /><line x1={sx0} y1={ax + rs} x2={sx0} y2={226} className="p-ext" />
-          <Dim c={c} x1={nx1} y1={194} x2={cx1} y2={194} label="długość robocza" lside={-1} />
-          <Dim c={c} x1={sx0} y1={222} x2={cx1} y2={222} label="długość całkowita" lside={-1} />
+          {/* czoło oprawki: wysięg liczony od niego */}
+          <rect x={4} y={ax - 30} width={hf - 4} height={60} className="holder" opacity={0.55} />
+          <T x={(4 + hf) / 2} y={ax - 36} anchor="middle" cls="t-sm t-mut">oprawka</T>
+          <line x1={nx1} y1={bot} x2={nx1} y2={198} className="p-ext" /><line x1={sx1} y1={ax + rs} x2={sx1} y2={222} className="p-ext" />
+          <line x1={hf} y1={ax + 30} x2={hf} y2={246} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1} y2={250} className="p-ext" />
+          <Dim c={c} x1={nx1} y1={194} x2={cx1} y2={194} label="długość ostrzy" lside={-1} />
+          <Dim c={c} x1={sx1} y1={218} x2={cx1} y2={218} label="zasięg" lside={-1} />
+          <Dim c={c} x1={hf} y1={242} x2={cx1} y2={242} label="wysięg od czoła oprawki" lside={-1} />
         </g>
       )}
     </Fig>
