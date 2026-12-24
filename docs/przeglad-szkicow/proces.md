@@ -471,7 +471,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 
 [Strona](https://gcat.pl/technologia/proces/kontrola-cieczy) · [Edytor](https://gcat.pl/edytor/technologia/proces/kontrola-cieczy) · dodano 2026-12-19 · poziom 1
 
-**Źródła (16)**
+**Źródła (18)**
 
 - Master Fluid Solutions: Technical Bulletin 110 — Coolant concentrate, working solutions, Brix factors — [otwórz](https://www.masterfluids.com/na/en-us/technical-information/tb.php?tbid=110)  
   potwierdza: stężenie = odczyt × współczynnik; współczynniki od 0,9 do 3,4; najpierw woda, potem koncentrat
@@ -505,18 +505,24 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   potwierdza: próbka w czystym naczyniu, nadmiar oleju obcego rozmywa granicę
 - Occupational Safety and Health Administration (USA): Metalworking Fluids: Safety and Health Best Practices Manual — [otwórz](https://www.osha.gov/metalworking-fluids/manual)  
   potwierdza: za wysokie stężenie — zapalenie skóry, pienienie i duże osady
+- T. J. Bierma, F. L. Waterstraat: Total Cost of Ownership for Metalworking Fluids (2004) — [otwórz](https://core.ac.uk/download/4812386.pdf)  
+  potwierdza: koszt cieczy to zakup oraz koszty ukryte: dolewki, czyszczenie zbiorników, utylizacja i praca; postój i zużycie narzędzi liczone osobno
+- Master Fluid Solutions: How to Calculate the Total Cost of Ownership of Advanced Cutting Fluids — [otwórz](https://www.masterfluids.com/blog/2022/08/25/how-to-calculate-the-total-cost-of-ownership-of-advanced-cutting-fluids/)  
+  potwierdza: zakup w skali roku, praca, czyszczenie zbiornika i odbiór zużytej cieczy jako składniki kosztu
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (5 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (7 miejsc):
   - Pusty zbiornik na 200 l, stężenie docelowe 6%.
   - Master Fluid Solutions podaje 2,5–3% przy stężeniu roboczym 5%, a FUCHS 1/3–1/2 stężenia początkowego.
   - Zostało 160 l o stężeniu 5%.
   - Cel to 200 l i 6%.
   - Gdyby dolać 40 l o stężeniu 2,5%, w zbiorniku byłoby tylko 4,5%:
+  - Zbiornik 200 l o stężeniu 6%, koncentrat po 25 zł za litr, woda po 15 zł za m³.
+  - Dolewka to 40 l na tydzień o stężeniu 3%, przez 48 tygodni.
 - [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (1 zdanie):
   - Wióry usuwaj przy zatrzymanej maszynie i nigdy gołymi rękami.
-- [ ] Wzory (5): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
+- [ ] Wzory (7): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.

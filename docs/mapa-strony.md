@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 339 |
+| Strony publiczne w drzewku | 340 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 529 |
+| Źródła w rejestrze | 531 |
 
 ## Drzewko
 
@@ -34,6 +34,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Kalkulator ugięcia  →  /kalkulator/ugiecie
 │   ├── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
 │   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
+│   ├── Karta kontroli cieczy  →  /kalkulator/ciecz/karta
 │   └── Kalkulator trwałości ostrza  →  /kalkulator/trwalosc
 ├── Słownik CNC (92 haseł, każde z własną kotwicą)  →  /slownik
 ├── Fiszki (227 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
@@ -508,7 +509,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
 | [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
 | [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 933 | 2 | 1 | 1 | 13 | średni | szkic |
-| [Dobór parametrów frezowania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-frezowania) | 565 | 1 | 1 | 0 | 3 | średni | szkic |
+| [Dobór parametrów frezowania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-frezowania) | 561 | 1 | 1 | 0 | 3 | średni | szkic |
 
 **Proces skrawania**
 
@@ -523,7 +524,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 716 | 5 | 0 | 1 | 14 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 868 | 6 | 0 | 0 | 11 | średni | szkic |
 | [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
-| [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 609 | 3 | 0 | 0 | 16 | podstawy | szkic |
+| [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 802 | 3 | 0 | 0 | 18 | podstawy | szkic |
 | [Diagnostyka problemów skrawania](https://gcat.pl/technologia/proces/diagnostyka) | 532 | 3 | 0 | 0 | 6 | średni | szkic |
 
 **Mocowanie**

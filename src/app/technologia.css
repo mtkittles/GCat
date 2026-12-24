@@ -395,6 +395,51 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .cob-l { display: grid; gap: .15rem; margin: 0; padding-left: 1rem; list-style: disc; }
 .fig .cdo-w { fill: color-mix(in srgb, var(--blue) 60%, var(--paper)); }
 
+.kck-h { margin: .35rem 0 -.2rem; font: 600 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink); }
+
+/* ───────────── karta kontroli cieczy (E2d) ───────────── */
+.fig .kkc-ok { fill: var(--ink); stroke: var(--paper); stroke-width: 1; } .fig .kkc-zle { fill: var(--red); stroke: var(--paper); stroke-width: 1; }
+.kkc-form { display: grid; gap: .8rem; } .kkc-form p { margin: 0; }
+.kkc-txt { display: grid; gap: .28rem; font-size: var(--fs-small); } .kkc-txt span { color: var(--muted); font-weight: 500; }
+.kkc-txt textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: 400 var(--fs-text)/1.45 var(--font-sans); resize: vertical; }
+.kkc-c { font-size: var(--fs-text); color: var(--ink-2); } .kkc-c b { color: var(--ink); }
+.kkc-kom { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); } .kkc-kom .is-zle { color: var(--red-ink, var(--red)); }
+.kkc-pusta p { margin: 0; max-width: 60ch; line-height: 1.6; color: var(--ink-2); }
+.kkc-zb dl { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0; } .kkc-zb dt { font-size: var(--fs-small); color: var(--muted); } .kkc-zb dd { margin: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.kkc .ia-akcje { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.kkc-btn { min-height: 2.75rem; padding: .3rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); font: 500 var(--fs-aux)/1.2 var(--font-sans); cursor: pointer; }
+.kkc-btn:hover { background: var(--surface-2); } .kkc-btn.is-zle { border-color: var(--red); }
+.kkc-usun { display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: var(--fs-aux); color: var(--ink); }
+.kkc-ost { display: grid; gap: .7rem; } .kkc-ost p { margin: 0; } .kkc-ost ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.kkc-ost li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .15rem .7rem; align-items: baseline; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.kkc-ost li span { font-size: var(--fs-aux); color: var(--ink-2); } .kkc-ost li b { font-family: var(--font-mono); font-weight: 600; color: var(--ink); } .kkc-ost li em { font-style: normal; font-size: var(--fs-small); color: var(--ink-2); }
+.kkc-ost li p { grid-column: 1 / -1; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); } .kkc-ost li a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
+.kkc-ost li.is-zle { border-color: var(--red); border-left-width: 3px; }
+.kkc-prz { overflow-x: auto; } .kkc-wsz { justify-self: start; } .kkc .kal-sz { grid-column: 1 / -1; }
+.kkc .calc-field, .kkc .calc-inp, .kkc .calc-inp input { min-width: 0; max-width: 100%; } .kkc input[type="date"] { appearance: none; padding-right: .3rem; }
+.kkc-tab { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); line-height: 1.4; } .kkc-tab th, .kkc-tab td { padding: .5rem .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink-2); }
+.kkc-tab thead th { font: 500 var(--fs-small)/1.3 var(--font-sans); color: var(--muted); } .kkc-tab tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.kkc-tab td.is-zle { font-weight: 600; color: var(--ink); } .kkc-tab td.is-zle span[aria-hidden] { color: var(--red); } .kkc-akc { white-space: nowrap; } .kkc-akc > * + * { margin-left: .4rem; }
+@media (max-width: 900px) { /* telefon: wpis jako karta z podpisami pól */
+  .kkc-prz .kkc-tab, .kkc-prz .kkc-tab tbody { display: grid; gap: .7rem; } .kkc-prz .kkc-tab thead { display: none; }
+  .kkc-prz .kkc-tab tr { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .9rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); }
+  .kkc-prz .kkc-tab th, .kkc-prz .kkc-tab td { border: 0; padding: .2rem 0; } .kkc-prz .kkc-tab tbody th, .kkc-prz .kkc-akc { grid-column: 1 / -1; }
+  .kkc-prz .kkc-tab td[data-l]::before { content: attr(data-l); display: block; font: 500 var(--fs-small)/1.3 var(--font-sans); color: var(--muted); } .kkc-prz .kkc-tab td:has(.kkc-brak) { display: none; }
+}
+.kkc-druk { display: none; }
+@page karta { size: A4 landscape; margin: 10mm; }
+@media print {
+  html:has(.kkc-druk) { background: #fff !important; }
+  body:has(.kkc-druk) { page: karta; } body:has(.kkc-druk) :is(main, .app-main, .app-inset, .calc-page, .kkc) { display: block !important; } /* siatka źle dzieli się między strony */
+  body:has(.kkc-druk) :is(.sb, .topbar, .site-header, .site-footer, .bottom-nav, .breadcrumbs, footer, .kkc > :not(.kkc-druk)) { display: none !important; }
+  body:has(.kkc-druk), body:has(.kkc-druk) :is(main, .app-main, .app-inset, .calc-page) { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; max-width: none !important; }
+  .kkc-druk, .kkc-druk .fig svg { --ink: #111; --ink-2: #333; --muted: #555; --paper: #fff; --card: #fff; --line: #999; --line-strong: #777; --red: #b91c1c; --green: #15803d; --accent: #c2410c; }
+  .kkc-druk { display: block; color: #111; font-size: 9pt; line-height: 1.35; } .kkc-druk > * + * { margin-top: 4mm !important; } .kkc-druk h1 { margin: 0; font-size: 15pt; color: #111; } .kkc-druk p { margin: 0; color: #111; }
+  .kkc-druk .fig { width: 110mm; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; break-inside: avoid; } .kkc-druk :is(.fig-head, .fz-btn, .fig-cap) { display: none; }
+  .kkc-druk .kkc-tab { font-size: 8pt; } .kkc-druk .kkc-tab :is(th, td) { padding: 1.2mm 1.5mm; border: .2mm solid #777; color: #111 !important; } .kkc-druk .kkc-tab td.is-zle { background: #eee; } .kkc-druk tr { break-inside: avoid; } .kkc-druk thead { display: table-header-group; }
+  .kkc-podpis { padding-top: 6mm; }
+}
+
 /* ───────────── zużycie ostrza (07.L07): obraz mikroskopu ma stałe kolory w obu motywach ───────────── */
 .fig .zpk { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
 .zmk-t { fill: #12161c; } .zmk-p { fill: #6d747f; } .zmk-w { fill: #dfe4ea; } .zmk-r { stroke: #8d96a2; stroke-width: .8; } .zmk-e { stroke: #7dd3fc; stroke-width: 1; stroke-dasharray: 5 4; }

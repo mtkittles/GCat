@@ -7,7 +7,8 @@ order: 51
 miniatura: tech-ciecz-odczyt
 short: >-
   Jak przygotować emulsję, zmierzyć stężenie i policzyć dolewkę z bilansu. Co
-  oznaczają piana, zapach i osad i kiedy działać od razu.
+  oznaczają piana, zapach i osad, co zapisywać co tydzień i ile kosztuje ciecz w
+  roku.
 obrobka:
   - toczenie
   - frezowanie
@@ -73,6 +74,15 @@ sources:
     where: próbka w czystym naczyniu, nadmiar oleju obcego rozmywa granicę
   - id: osha-ciecze
     where: za wysokie stężenie — zapalenie skóry, pienienie i duże osady
+  - id: rr105-koszt-cieczy
+    where: >-
+      koszt cieczy to zakup oraz koszty ukryte: dolewki, czyszczenie zbiorników,
+      utylizacja i praca; postój i zużycie narzędzi liczone osobno
+    loc: s. 12, tab. 2-1; s. 23, tab. 3-1
+  - id: masterfluids-tco
+    where: >-
+      zakup w skali roku, praca, czyszczenie zbiornika i odbiór zużytej cieczy
+      jako składniki kosztu
 powiazane:
   kody:
     - m08-m09
@@ -155,6 +165,24 @@ Brytyjski urząd HSE zaleca co tydzień mierzyć stężenie i pH, sprawdzać ole
 </Table>
 
 CFU/ml to liczba kolonii z mililitra cieczy. W Polsce obowiązują procedury zakładu i krajowe przepisy BHP. Tabela pokazuje przykład, jak urząd ocenia ryzyko.
+
+### Co zapisać \{#karta}
+
+Zapis służy do porównania z poprzednim tygodniem. Arkusz HSE wymienia stężenie, pH, wynik testu na bakterie, olej obcy, temperaturę, wygląd i zapach oraz podjęte działania. Do każdego odczytu dopisz współczynnik cieczy. Bez niego po zmianie produktu nie porównasz starych wyników z nowymi.
+
+Wpisy możesz prowadzić w [karcie kontroli cieczy](/kalkulator/ciecz/karta). Karta liczy stężenie, pokazuje wyniki na tle zakresu z karty produktu i zapisuje je do pliku CSV albo wydruku.
+
+## Ile kosztuje ciecz w roku \{#koszty}
+
+Cena koncentratu to tylko część rachunku. Osobno policz dolewki, wymiany z utylizacją i czas obsługi. Pierwsze napełnienie wchodzi tylko do pierwszego roku.
+
+**Przykład.** Zbiornik 200 l o stężeniu 6%, koncentrat po 25 zł za litr, woda po 15 zł za m³. Dolewka to 40 l na tydzień o stężeniu 3%, przez 48 tygodni. Ciecz wymienia się dwa razy w roku. Utylizacja kosztuje 1,50 zł za litr, wymiana trwa 4 h, obsługa 0,5 h na tydzień, a godzina pracy to 60 zł. Kwoty przyjęto do rachunku, nie są cennikiem.
+
+<Wzor f="K_n = 12 \cdot 25 + 0,188 \cdot 15 = 302,82\ \text{zł} \\ K_w = 302,82 + 200 \cdot 1,5 + 4 \cdot 60 = 842,82\ \text{zł} \\ K_d = 57,6 \cdot 25 + 1,8624 \cdot 15 \approx 1467,94\ \text{zł} \\ K_o = 0,5 \cdot 48 \cdot 60 = 1440\ \text{zł}" caption="Jedno napełnienie; Jedna wymiana; Dolewki w roku; Obsługa w roku" kind="obliczenie" />
+
+<Wzor f="K = 1467,94 + 2 \cdot 842,82 + 1440 = 4593,58\ \text{zł} \\ K_1 = 4593,58 + 302,82 = 4896,40\ \text{zł}" caption="Kolejny rok; Pierwszy rok" kind="obliczenie" />
+
+Jedna wymiana mniej to w tym przykładzie 842,82 zł, a nie samo 302,82 zł za napełnienie, bo odpada też utylizacja i praca. Rachunek nie obejmuje postoju maszyny, zużycia narzędzi ani braków. Własne ceny wpisz w [kalkulatorze, zakładka „koszt roczny”](/kalkulator/ciecz?tryb=koszty).
 
 ## Na czym opierają się wskazówki \{#podstawy}
 
