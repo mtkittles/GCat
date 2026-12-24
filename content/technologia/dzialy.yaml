@@ -10,6 +10,7 @@
     i jak nazwać to, co widzisz na obrabiarce.
   icon: podstawy
   order: 5
+  pas: true
 - slug: narzedzia
   title: Narzędzia
   short: Budowa, rodzaje i dobór frezów, wierteł, gwintowników i noży tokarskich.

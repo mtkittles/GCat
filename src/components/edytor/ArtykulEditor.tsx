@@ -36,7 +36,7 @@ function markOrigins(p: ReturnType<typeof mdxToDoc>, doc: JSONContent) {
 const toArt = (d: Artykul, headings: { id: string; label: string }[], body: string, text: string): TechArt =>
   artykulToEntry({ data: d, meta: { headings }, thumb: firstThumb(body), minutes: readingMinutes(text) });
 
-const stubDzial = (slug: string): Dzial => ({ obszar: "tech", slug, title: slug, short: "", zakres: "", lead: "", wejscia: [], grupy: [], icon: "frez", order: 999, big: false });
+const stubDzial = (slug: string): Dzial => ({ obszar: "tech", slug, title: slug, short: "", zakres: "", lead: "", wejscia: [], grupy: [], icon: "frez", order: 999, big: false, pas: false });
 
 export default function ArtykulEditor({ path, initial, isNew = false }: { path: string; initial: string; isNew?: boolean }) {
   const [src, setSrc] = useState(() => { const file = splitFile(initial); return { file, parsed: mdxToDoc(file.body) }; });

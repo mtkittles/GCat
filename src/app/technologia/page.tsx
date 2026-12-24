@@ -21,7 +21,7 @@ const publicArts = artsObszaru("tech");
 
 /* /technologia — szukajka, „żywe karty” działów (V3.0b, TechCards), ostatnio dodane. Dział darmowy (decyzja 2026-11-21). */
 export default function TechnologiaPage() {
-  const cards = dzialy.map((d) => ({ slug: d.slug, title: d.title, short: d.short, icon: d.icon, big: d.big, arts: artsOf(d.slug, publicArts).map((a) => a.title) }));
+  const cards = dzialy.map((d) => ({ slug: d.slug, title: d.title, short: d.short, icon: d.icon, big: d.big, pas: d.pas, arts: artsOf(d.slug, publicArts).map((a) => a.title) }));
   const latest = recent(publicArts, 4);
   return (
     <div className="grid gap-6 tech">

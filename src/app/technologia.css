@@ -501,3 +501,43 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .od-wynik { display: grid; gap: .3rem; padding: .6rem .75rem; border-left: 2px solid var(--accent, var(--line-strong)); background: var(--surface-2); font-size: var(--fs-aux); line-height: 1.5; }
 .od-wynik p { margin: 0; }
 .od-sprawdz { display: grid; gap: .8rem; margin: 1rem 0; }
+/* 03 · 1.2 atlas metod (F2b1): schematy ruchu, drzewo gałęzi, karta metody */
+.fig .met-ruch { stroke-width: 2; }
+.fig .met-rowek { stroke: var(--ink-2); stroke-width: 1.3; fill: none; }
+.fig .met-obrot { stroke: var(--ink-2); stroke-width: 1; fill: none; }
+.fig .met-plytka { fill: var(--accent); stroke: var(--accent-ink); stroke-width: .8; }
+.fig .met-wior { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.fig .met-wior-f { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); stroke: var(--accent-ink); stroke-width: 1.2; }
+.fig .met-scier { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: var(--ink-2); stroke-width: 1.2; }
+.fig .met-oselka { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+.fig .met-ziarno { fill: var(--accent); stroke: var(--paper); stroke-width: .6; }
+.fig .met-slad { fill: none; stroke: var(--ink-2); stroke-width: .8; opacity: .75; }
+.fig .met-iskra { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; } .fig .met-iskra.gruba { stroke-width: 3; }
+.fig .met-blysk { fill: color-mix(in srgb, var(--accent) 35%, transparent); }
+.fig .met-ciecz { fill: color-mix(in srgb, var(--blue) 13%, transparent); }
+.fig .met-elektroda { fill: color-mix(in srgb, var(--amber) 26%, var(--paper)); stroke: var(--amber-ink); stroke-width: 1.2; }
+.fig .met-babel { fill: var(--paper); stroke: var(--blue); stroke-width: 1; } .fig .met-jon { fill: var(--accent); }
+.fig .met-pole { fill: var(--paper); }
+.wzor-suwaki .met-suwak .ws-row { grid-template-columns: auto minmax(0, 1fr) 3rem; }
+.met-ster { display: grid; gap: .5rem; }
+.met-drzewo { display: grid; gap: .35rem; align-content: start; }
+/* komputer: schemat, sterowanie i dane w lewej kolumnie, drzewo gałęzi obok */
+@media (min-width: 64rem) {
+  .fig:has(.met-atlas) { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: .9rem; align-items: start; }
+  .fig:has(.met-atlas) > * { grid-column: 1; } .fig:has(.met-atlas) > .fig-notes, .fig .met-atlas { display: contents; }
+  .fig .met-atlas > * { grid-column: 1; } .fig .met-atlas > .met-drzewo { grid-column: 2; grid-row: 2 / span 5; padding-top: 2.6rem; }
+}
+.met-galaz { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.met-g { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 2.75rem; padding: .4rem .7rem; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.met-g > span:first-child { display: grid; gap: .1rem; flex: 1; } .met-g b { font: 600 var(--fs-aux)/1.3 var(--font-sans); } .met-g small { font: 500 var(--fs-label)/1.2 var(--font-sans); color: var(--muted); }
+.met-g svg { width: 16px; height: 16px; color: var(--muted); transition: transform .2s; } .met-g[aria-expanded="true"] svg { transform: rotate(180deg); }
+.met-g:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.met-ile { font: 600 var(--fs-label)/1 var(--font-mono); color: var(--muted); }
+.met-galaz > div:not([hidden]) { display: grid; gap: .5rem; padding: 0 .7rem .7rem; } .met-go { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
+.met-karta { display: grid; gap: .5rem; }
+.met-tyt { margin: 0; font-size: var(--fs-text); color: var(--ink); } .met-tyt span { font-size: var(--fs-small); color: var(--muted); }
+.met-dl { display: grid; margin: 0; font-size: var(--fs-aux); line-height: 1.4; } .met-dl > div { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: .5rem; padding: .3rem 0; border-top: 1px solid var(--line); }
+.met-dl dt { color: var(--muted); } .met-dl dd { margin: 0; color: var(--ink); }
+.met-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.25rem; justify-self: start; font: 600 var(--fs-aux)/1 var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .met-link svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .met-g svg { transition: none; } }
+.fig .met-atlas svg { background: none; border-radius: 0; } .fig-notes .met-atlas { gap: .7rem; }

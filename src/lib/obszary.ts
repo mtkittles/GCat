@@ -115,18 +115,19 @@ export const onTrail = (path: string, n: TreeNode): boolean => isOn(path, n) || 
 export type Span = "hero" | "c2" | "c3" | "c6";
 
 /**
- * Rozkład kafli na siatce 6 kolumn: pierwszy dział `big` idzie na początek jako kafel 4 × 2, dwa następne wypełniają
- * kolumnę obok, dalej rzędy po trzy; reszta 1 → pas na całą szerokość, reszta 2 → dwa po pół.
+ * Rozkład kafli na siatce 6 kolumn: dział `pas` idzie pierwszy na całą szerokość, pierwszy dział `big` jako kafel 4 × 2,
+ * dwa następne wypełniają kolumnę obok, dalej rzędy po trzy; reszta 1 → pas na całą szerokość, reszta 2 → dwa po pół.
  * Bez działu `big` — od razu rzędy po trzy. Kolejność pozostałych bez zmian.
  */
-export function bento<T extends { big?: boolean }>(items: T[]): { item: T; span: Span }[] {
-  const h = items.findIndex((d) => d.big);
-  const list = h >= 0 ? [items[h], ...items.filter((_, i) => i !== h)] : [...items];
+export function bento<T extends { big?: boolean; pas?: boolean }>(items: T[]): { item: T; span: Span }[] {
+  const pasy = items.filter((d) => d.pas), inne = items.filter((d) => !d.pas);
+  const h = inne.findIndex((d) => d.big);
+  const list = h >= 0 ? [inne[h], ...inne.filter((_, i) => i !== h)] : inne;
   const out = list.map((item) => ({ item, span: "c2" as Span }));
   let start = 0;
   if (h >= 0) { out[0].span = "hero"; start = Math.min(list.length, 3); }
   const tail = (list.length - start) % 3;
   if (tail === 1) out[list.length - 1].span = "c6";
   if (tail === 2) { out[list.length - 2].span = "c3"; out[list.length - 1].span = "c3"; }
-  return out;
+  return [...pasy.map((item) => ({ item, span: "c6" as Span })), ...out];
 }
