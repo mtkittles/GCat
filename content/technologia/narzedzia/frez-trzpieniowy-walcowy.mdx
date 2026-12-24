@@ -1,12 +1,12 @@
 ---
-title: Frez trzpieniowy walcowy
+title: Frez palcowy
 slug: frez-trzpieniowy-walcowy
 dzial: narzedzia
 typ: narzedzie
 order: 30
 short: >-
-  Frez z ostrzami na obwodzie i na czole, mocowany chwytem w oprawce. Jak jest
-  zbudowany, ile ostrzy i jaką długość wybrać oraz jak zapisać go w programie.
+  Frez palcowy walcowo-czołowy z płaskim czołem. Budowa, liczba ostrzy, wysięg i
+  obrys 60 × 40 mm z korekcją promienia w programie.
 obrobka:
   - frezowanie
 poziom: 1
@@ -33,6 +33,14 @@ sources:
     loc: s. 4, 8, 10, 20–21, 43
   - id: sandvik-wzory-frezowanie
     where: n = vc · 1000 / (π · Dcap), vf = fz · n · zc
+  - id: harvey-ugiecie
+    where: >-
+      dwukrotnie dłuższy wysięg z oprawki daje w teorii ośmiokrotnie większe
+      ugięcie, dwukrotnie większa średnica szesnastokrotnie mniejsze
+  - id: harvey-zasieg
+    where: >-
+      zasięg (długość poniżej chwytu) frezów z szyjką; długość ostrzy dobrana do
+      najdłuższego styku w operacji
 powiazane:
   kody:
     - m06
@@ -52,7 +60,9 @@ tagi:
   - fz
   - wejscie
 ---
-Część robocza skrawa bokiem albo czołem. Frez walcowy z płaskim czołem obrabia ściany (frezowanie boczne), rowki o szerokości równej średnicy freza, dna i ściany kieszeni oraz wykańcza boki konturu. W programie to narzędzie wybrane adresem T, z korekcją długości i promienia.
+Przy frezowaniu kieszeni ostrza na obwodzie kształtują ścianki, a ostrza na czole obrabiają dno. Zanim wybierzesz frez, sprawdź, jak głęboko ma sięgać i czy w kieszeni zmieści się oprawka.
+
+Pełna nazwa to frez palcowy walcowo-czołowy z płaskim czołem. Człon „walcowo-czołowy” mówi o pracy obwodem i czołem, a chwyt określa sposób mocowania. W katalogach spotkasz też nazwę „frez trzpieniowy”. Ten frez obrabia ściany, rowki o szerokości równej średnicy, dna i ściany kieszeni oraz boki konturu. W programie wybierasz go adresem T, z korekcją długości i promienia.
 
 Frez \[\[HSS|HSS]] jest tani i ciągliwy, ale nie nadaje się do materiałów hartowanych. Frez z \[\[węglik spiekany|węglika spiekanego]] pozwala na wyższe parametry i obróbkę materiałów hartowanych.
 
@@ -62,45 +72,51 @@ Frez \[\[HSS|HSS]] jest tani i ciągliwy, ale nie nadaje się do materiałów ha
 
 * **(1) Chwyt:** część mocowana w tulejce zaciskowej albo w oprawce.
 * **(2) Szyjka:** odcinek między ostrzami a chwytem. Frezy do głębokich kieszeni mają szyjkę dłuższą i cieńszą niż część robocza.
-* **(3) Część robocza:** odcinek z ostrzami. Jej długość (długość robocza) ogranicza głębokość, na jaką frez skrawa bokiem.
+* **(3) Część robocza:** odcinek z ostrzami. Długość ostrzy ogranicza głębokość, na jaką frez skrawa bokiem.
 * **(4) Ostrze obwodowe:** skrawa bokiem.
 * **(5) Ostrze czołowe:** skrawa czołem.
 * **(6) Rowki wiórowe:** odprowadzają wiór ze strefy skrawania.
 * **(7) Kąt pochylenia linii śrubowej:** kąt między krawędzią skrawającą a osią narzędzia. Zwykle wynosi 30°. Większy kąt daje ostrzejsze skrawanie, ale też większą siłę osiową, która wciąga frez w materiał.
 
+Pod rysunkiem są trzy wymiary mierzone od czoła frezu wzdłuż osi. Długość ostrzy kończy się tam, gdzie kończą się rowki. Zasięg sięga do miejsca, w którym szyjka się poszerza. Wysięg liczy się od czoła oprawki i zależy od zamocowania, nie od katalogu.
+
 Model poniżej pokazuje te części w trzech wymiarach. Można zmienić średnicę, liczbę ostrzy, kąt linii śrubowej i rodzaj czoła. Ta sama bryła frezu pracuje w symulatorze.
 
-<Narzedzie3D id="frez-trzpieniowy-walcowy" caption="Model poglądowy: długość robocza 2 · D, szyjka i chwyt uproszczone. Numery części jak w liście wyżej." />
+<Narzedzie3D id="frez-trzpieniowy-walcowy" caption="Model poglądowy: długość ostrzy przyjęto jako 2 · D, to nie jest wymiar katalogowy. Szyjka i chwyt są uproszczone." />
 
 ## Rodzaje \{#rodzaje}
 
 * **Kształt czoła:** czoło płaskie z ostrym narożem, czoło z promieniem naroża (frezowanie płaszczyzn i naroży z promieniem), czoło kuliste (powierzchnie krzywoliniowe, formy). Frezy z zaokrąglonym czołem opisuje [Frez kulisty i frez z promieniem naroża](/technologia/narzedzia/frez-kulisty-i-z-narozem). Pozostałe rodzaje: [Rodzaje frezów](/technologia/narzedzia/rodzaje-frezow).
 * **Wykonanie:** frez monolityczny ze stali szybkotnącej albo z węglika spiekanego. Frez lutowany ma ostrza z węglika, CBN lub PCD wlutowane w korpus. Frez z płytkami wymiennymi pracuje zwykle zgrubnie i półwykańczająco.
 * **Liczba ostrzy:** zwykle 2, 3, 4 albo 6.
-* **Ostrze czołowe przez środek:** frez z ostrzem sięgającym osi może skrawać w kierunku osi. Bez takiego ostrza frez nie wejdzie prosto w dół: potrzebny jest otwór, rampa albo helisa.
+* **Ostrze czołowe do osi:** przy zagłębianiu osiowym frez bez ostrza dochodzącego do osi może pozostawić rdzeń materiału. Grozi to przeciążeniem narzędzia. Możliwość wejścia osiowego sprawdź w katalogu; bez niej potrzebny jest otwór, rampa albo linia śrubowa.
+
+<Diagram id="tech-czolo-frezu" />
 
 ## Dobór \{#dobór}
 
 <Table caption="Liczba ostrzy (kurs frezowania Mitsubishi Materials)">
-  | Ostrza | Zalety                                                          | Wady                        | Typowe zabiegi                                          |
-  | ------ | --------------------------------------------------------------- | --------------------------- | ------------------------------------------------------- |
-  | 2      | dobre odprowadzanie wióra, możliwe frezowanie z posuwem bocznym | mała sztywność              | rowki, frezowanie boczne, wiercenie                     |
-  | 3      | dobre odprowadzanie wióra                                       | trudny pomiar średnicy      | rowki, frezowanie boczne, obróbka ciężka i wykańczająca |
-  | 4      | duża sztywność                                                  | słabsze odprowadzanie wióra | płytkie rowki, frezowanie boczne, wykańczanie           |
-  | 6      | duża sztywność, trwałe ostrza                                   | słabe odprowadzanie wióra   | stale hartowane, płytkie rowki, frezowanie boczne       |
+  | Ostrza | Zalety                                                          | Wady                                                                    | Typowe zabiegi                                          |
+  | ------ | --------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+  | 2      | dobre odprowadzanie wióra, możliwe frezowanie z posuwem bocznym | mała sztywność                                                          | rowki, frezowanie boczne, wiercenie                     |
+  | 3      | dobre odprowadzanie wióra                                       | brak przeciwległych ostrzy utrudnia pomiar średnicy zwykłym mikrometrem | rowki, frezowanie boczne, obróbka ciężka i wykańczająca |
+  | 4      | duża sztywność                                                  | słabsze odprowadzanie wióra                                             | płytkie rowki, frezowanie boczne, wykańczanie           |
+  | 6      | duża sztywność, trwałe ostrza                                   | słabe odprowadzanie wióra                                               | stale hartowane, płytkie rowki, frezowanie boczne       |
 </Table>
 
-Więcej ostrzy to węższe rowki i sztywniejszy frez. Mniej ostrzy sprawdza się w materiałach ciągliwych i przy dużej szerokości skrawania, więcej sprawdza się w materiałach twardszych i przy małej szerokości skrawania.
+Przy tej samej średnicy dodatkowe ostrza zwykle ograniczają miejsce na wióry. Na sztywność wpływają też średnica rdzenia i wysięg. Mniej ostrzy sprawdza się w materiałach ciągliwych i przy dużej szerokości skrawania, więcej w materiałach twardszych i przy małej szerokości skrawania.
 
-**Długość i wysięg.** Sztywność freza rośnie z czwartą potęgą średnicy i maleje z trzecią potęgą wysięgu, a ugięcie jest proporcjonalne do sześcianu wysięgu.
+**Długość i wysięg.** Sztywność frezu rośnie z czwartą potęgą średnicy i maleje z trzecią potęgą wysięgu, a ugięcie jest proporcjonalne do sześcianu wysięgu.
 
-<Wzor f="k \propto \frac{D^4}{L^3} \\ y \propto L^3" legend="k — sztywność freza; y — ugięcie freza; D — średnica freza [mm]; L — wysięg freza [mm]; \propto — jest proporcjonalne do" caption="Sztywność freza; Ugięcie freza" />
+<Wzor f="k \propto \frac{D^4}{L^3} \\ y \propto L^3" legend="k — sztywność frezu; y — ugięcie frezu; D — średnica frezu [mm]; L — wysięg frezu [mm]; \propto — jest proporcjonalne do" caption="Sztywność frezu; Ugięcie frezu" />
 
 Wysięg krótszy o połowę zmniejsza ugięcie 8 razy, a średnica większa dwukrotnie zwiększa sztywność 16 razy:
 
 <Wzor f="\left(\frac{1}{2}\right)^3 = \frac{1}{8} \\ 2^4 = 16" caption="Ugięcie przy wysięgu o połowę krótszym; Sztywność przy średnicy dwa razy większej" kind="obliczenie" />
 
-Dlatego frez i \[\[wysięg narzędzia|wysięg]] dobiera się tak krótkie, jak pozwala głębokość obróbki. Przy głębokości większej niż 3 × D producent zaleca frez z szyjką.
+Dobierz możliwie krótki \[\[wysięg narzędzia|wysięg]], zachowując dostęp do obrabianej powierzchni i odstęp oprawki od przedmiotu. Przy głębokości większej niż 3 × D producent zaleca frez z szyjką. Przy tej samej sile i przekroju wydłużenie wysięgu z 30 do 45 mm zwiększa ugięcie 3,375 razy.
+
+<Diagram id="tech-wysieg-frezu" />
 
 ## Parametry startowe \{#parametry-startowe}
 
@@ -119,18 +135,20 @@ Dlatego frez i \[\[wysięg narzędzia|wysięg]] dobiera się tak krótkie, jak p
   | \[\[posuw minutowy]] vf | 955 mm/min   | F955        |
 </Table>
 
-Jak z Vc i fz powstają obroty i posuw minutowy: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+Obroty i posuw z Vc i fz: [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania), [Posuw](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Za długi wysięg:** ugięcie, drgania i ryzyko złamania freza. Szczególnie gdy długi frez ma też długą część roboczą.
-* **Wejście prosto w dół** frezem bez ostrza przez środek: frez nie skrawa w osi i się łamie. Także frezem z ostrzem przez środek producent odradza wejście prosto w dół. Bezpieczniej nawiercić otwór albo zejść po \[\[wejście po rampie|rampie]] lub helisie.
-* **Skrawanie bokiem głębiej niż długość robocza:** w materiale pracuje szyjka albo chwyt bez ostrzy.
+* **Za długi wysięg:** ugięcie, drgania i ryzyko złamania frezu. Szczególnie gdy długi frez ma też długie ostrza.
+* **Wejście prosto w dół** frezem bez ostrza dochodzącego do osi: w środku zostaje rdzeń, który przeciąża narzędzie. Także frezem z ostrzem do osi producent odradza wejście prosto w dół. Bezpieczniej nawiercić otwór albo zejść po \[\[wejście po rampie|rampie]] lub linii śrubowej.
+* **Skrawanie bokiem głębiej niż długość ostrzy:** w materiale pracuje szyjka albo chwyt bez ostrzy.
 * **Kierunek frezowania:** na obrabiarkach CNC zalecane jest \[\[frezowanie współbieżne]]. Przeciwbieżne stosuje się na maszynach z luzem w napędzie posuwu oraz przy odlewach, odkuwkach i warstwie nawęglanej.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Frez wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H, a korekcję promienia G41 albo G42 z rejestrem D. Przy obrotach M03 obrys po lewej stronie konturu (G41) daje frezowanie współbieżne. Program poniżej obrabia obrys 60 × 40 mm frezem ⌀10 z obrotami i posuwem z tabeli w „Parametrach startowych”. Frez schodzi na głębokość poza materiałem i dopiero wtedy wchodzi w kontur.
+Frez wybiera się adresem T i zmianą narzędzia M06. Korekcję długości włącza G43 z rejestrem H, a korekcję promienia G41 albo G42 z rejestrem D. T1 identyfikuje narzędzie, a wartość korekcji wynika z danych w rejestrze D1. Przy obrotach M03 obieg zewnętrzny zgodny z ruchem wskazówek zegara z G41 daje frezowanie współbieżne. Program poniżej obrabia obrys 60 × 40 mm frezem ⌀10 z obrotami i posuwem z tabeli w „Parametrach startowych”. Frez schodzi na głębokość poza materiałem i dopiero wtedy wchodzi w kontur.
+
+W symulatorze linia przerywana to kontur z programu, a linia ciągła to tor osi frezu przy korekcji promienia 5 mm. Na boku X0 z posuwem w +Y oś frezu jedzie po X−5. Wejście i odwołanie korekcji przy narożu sprawdź w dokumentacji swojego sterowania.
 
 <Sim mode="mill" caption="Obrys 60 × 40 mm, głębokość 3 mm, frez ⌀10, G41 — frezowanie współbieżne.">
   ```

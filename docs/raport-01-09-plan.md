@@ -32,8 +32,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | scalone (#313) |
 | **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | scalone (#314) |
 | **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | scalone (#315) |
-| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | w przeglądzie |
-| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
+| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | scalone, #316 |
+| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | scalone, #317 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
@@ -118,7 +118,7 @@ Decyzje Łukasza (19.12.2026): pełne π w całej Technologii od razu; 06.01–0
 
 W blokach `WzorSuwaki` jest nowe pole `warunek` („Granice wzoru” w panelu edytora): `lewa < prawa : komunikat` chowa wynik, `lewa <= prawa ~ uwaga` zostawia wynik z uwagą.
 
-Zostaje: 04.04 (E6).
+04.04 dokończona w E6 (#317).
 
 ## Paczka C2a: odbiór
 
@@ -538,4 +538,27 @@ Jeden PR na cztery karty działu Materiały (praca nocna 23–24.12.2026, kroki 
 | 09.02: nowy artykuł z rozdziałów 09.01, kryteria i kᵥ z jednym przykładem, twardość w chwili skrawania, 48 i 45 HRC z zakresem stosowania, bez reguły 450 HB (też w panelu), stal automatowa, kc1 w rozwinięciu, ćwiczenie 42CrMo4 | `skrawalnosc.mdx`, `tech-cw-twardosc` |
 | 09.03: wstęp z dwoma wałkami, przekrój płytki (podłoże, powłoka, metoda, gatunek), mapa z poziomymi skrótami, temperatura HH jako osobny rysunek (671 → 715 °C, bez 7%), WC–Co z jednym udziałem Co, ćwiczenie z rowkiem (toczenie i frezowanie), +20 HRC tylko w przypisie, bez „twardy znaczy kruchy” | `materialy-narzedziowe.mdx`, `interaktywne-materialy-narzedziowe.tsx` |
 | 09.04: zakładki Wałek i Kieszeń, pytania przed wyjaśnieniem, „Brakuje danych” w każdym kroku, reset, A → B, 220 HBW → brak, R6 → R4, ⌀8 → ⌀12 → ⌀16 → ⌀8, tor środka bez ujemnego promienia | `od-rysunku-do-doboru-ostrza.mdx`, `src/lib/od-rysunku.ts`, `interaktywne-od-rysunku.tsx`, `tests/materialy-e5.test.ts` |
+
+## Paczka E6: odbiór
+
+Jeden PR na karty 04.01–04.04, 04.06 i 04.07 (praca nocna 23–24.12.2026, kroki rekomendowane). Karta 04.05 była zrobiona w C2b (#288). Grafiki `src/components/technologia/interaktywne-geometria.tsx` (04.01) i `interaktywne-frezy.tsx` (04.02–04.07), test `tests/geometria-e6.test.ts`.
+
+| Wymaganie | Dowód |
+|---|---|
+| 04.01: klin w Po (αo, γo, βo), naroże w Pr dla płytek C/D/V/T/S (κ′r, ψr, h ≈ f · sin κr), model płaszczyzn Pr/Ps/Po/Pf z przeciąganiem i widokiem w Ps (λs); przykład 0,1992 / 0,2000 / 0,1414 mm; pytanie +6° → −6° (β 77 → 89°) | `tech-klin`, `tech-katy-rzut`, `tech-plaszczyzny-ps`, `geometria-ostrza.mdx` |
+| 04.02: otwarcie z R2, „Co chcesz wykonać?” (7 cech, przekrój, wejście, link do karty, rowek teowy w dwóch etapach), tabela z raportu z `sort`, Dₑ kuli ⌀10 (6 / 10 mm) w `<Rozwin>`, pytanie R2 | `tech-dobor-frezu`, `tech-pytanie-r2`, `rodzaje-frezow.mdx` |
+| 04.03: pełna nazwa, długość ostrzy / zasięg / wysięg od czoła oprawki, czoło z ostrzem do osi i rdzeń, wysięg 30 → 45 mm = × 3,375 (względnie), G41: kontur przerywany i oś na X−5 | `tech-frez-budowa`, `tech-czolo-frezu`, `tech-wysieg-frezu`, `frez-trzpieniowy-walcowy.mdx` |
+| 04.04: otwarcie z grzbietami, s ≠ aₑ, wzór dokładny i tabela kontrolna (11,236; 0,2303; 0,6321), przekrój z pięcioma przejściami, osobne Dₑ na rysunku (64; 73,57), model „Dane z przykładu” (⌀12, rε 1,5) | `tech-grzbiety-przekroj`, `frez-kulisty-i-z-narozem.mdx`, `modele.ts` |
+| 04.06: otwarcie 10/20 mm, przekrój YZ T1 Z−7 / Z−14 / T2 z przejazdem w XZ, wymiary b i D, model „Dane z programu” ⌀20 × 6, bez obietnicy symulacji podcięcia, uwaga o szyjce i oprawce | `tech-rowek-teowy`, `frez-tarczowy-i-teowy.mdx` |
+| 04.07: otwarcie 1 × 45° vs 90°, oba kąty na przekroju, czoło ostre / ścięte, a = h + dₜ/2 − c, średnice dół/środek/góra (3/4/5 i 5/6/7), nawiercanie tylko odmianami dopuszczonymi, zakładka Y5, model z ostrym wierzchołkiem | `tech-faza-przekroj`, `frez-fazowy.mdx` |
+
+## Paczka F2a: odbiór
+
+Pierwszy PR paczki F (praca nocna 24.12.2026, kroki rekomendowane): dwie drogi w Technologii i nowy dział Podstawy z lekcją 1.1. Dalej F2b (atlas 15 metod 1.2, rozpoznawanie zabiegów 1.3) i F2c (programy 1.3.1 i 1.3.2).
+
+| Wymaganie | Dowód |
+|---|---|
+| /technologia: opis z raportu 02, wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu”, link przy wyszukiwarce, ścieżka ośmiu kroków po istniejących artykułach | `src/app/technologia/page.tsx`, `src/lib/sciezka.ts`, `tests/podstawy.test.ts` |
+| Dział „Podstawy obróbki skrawaniem” przed Narzędziami | `dzialy.yaml` (`order: 5`), `schema.ts`, ikona `IcoBasics` |
+| 1.1: pręt ⌀32 → wałek ⌀30, aₚ = 1 mm, komunikaty przy d = D i d > D, założenie jednego przejścia i współosiowości, szlifowanie jako skrawanie ziarnami, dwa pytania | `czym-jest-obrobka-skrawaniem.mdx`, `interaktywne-podstawy.tsx` |
 

@@ -26,7 +26,7 @@ export interface ModelCfg {
   /** przyciski widoku (domyślnie izometria, z boku, od czoła) */
   widoki?: WidokModelu[];
   /** parametry narzędzia z programu w artykule — przycisk „Ustaw jak w programie” */
-  program?: { p: Record<string, Wartosc>; opis: string };
+  program?: { p: Record<string, Wartosc>; opis: string; etykieta?: string };
 }
 
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
@@ -41,20 +41,25 @@ const phiGw = (p: Record<string, Wartosc>) => {
 const GWINTY = [{ v: "M6", label: "M6×1", d: 6, P: 1 }, { v: "M10", label: "M10×1,5", d: 10, P: 1.5 }, { v: "M16", label: "M16×2", d: 16, P: 2 }];
 const gw = (v: Wartosc) => GWINTY.find((g) => g.v === v) ?? GWINTY[1];
 
+const fmt3 = (v: number) => String(v).replace(".", ",");
+/** promień naroża z proporcji rε/D, zaokrąglony do 0,1 mm, nie mniej niż 0,5 mm */
+const reFrezu = (p: Record<string, Wartosc>) => Math.max(0.5, Math.round(num(p, "d") * Number(p.rd ?? 0.1) * 10) / 10);
 const frezCfg = (czolo: "plaskie" | "kuliste"): ModelCfg => ({
   nazwa: "Frez trzpieniowy",
   parametry: [
-    { k: "d", label: "D", opis: "Średnica freza", opcje: D([6, 10, 16, 20]) },
+    { k: "d", label: "D", opis: "Średnica frezu", opcje: D([6, 10, 12, 16, 20]) },
     { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [2, 3, 4].map((v) => ({ v, label: String(v), aria: `${v} ostrza` })) },
     { k: "beta", label: "β", opis: "Kąt linii śrubowej", opcje: [30, 45].map((v) => ({ v, label: `${v}°`, aria: `Kąt linii śrubowej ${v}°` })) },
     { k: "czolo", label: "Czoło", opis: "Rodzaj czoła", opcje: [{ v: "plaskie", label: "płaskie" }, { v: "kuliste", label: "kuliste" }, { v: "naroze", label: "z narożem" }] },
+    { k: "rd", label: "rε", opis: "Promień naroża względem średnicy", opcje: [0.1, 0.125].map((v) => ({ v, label: `${fmt3(v)} · D`, aria: `Promień naroża ${fmt3(v)} średnicy` })), gdy: (p) => p.czolo === "naroze" },
   ],
-  start: { d: 10, z: 3, beta: 30, czolo },
-  buduj: (p) => frez({ d: num(p, "d"), z: num(p, "z"), beta: num(p, "beta"), czolo: p.czolo as "plaskie" }),
+  start: { d: 10, z: 3, beta: 30, czolo, rd: 0.1 },
+  buduj: (p) => frez({ d: num(p, "d"), z: num(p, "z"), beta: num(p, "beta"), czolo: p.czolo as "plaskie", re: reFrezu(p) }),
   lista: czolo === "plaskie" ? "frez-trzpieniowy-walcowy" : undefined,
   info: (p) => [["D · z · β", `⌀${p.d} · ${p.z} · ${p.beta}°`], ["Skok linii śrubowej", `${fmt(skok(num(p, "d"), num(p, "beta")))} mm`],
-    ...(p.czolo === "naroze" ? [["rε", `${fmt(Math.max(0.5, Math.round(num(p, "d") * 0.1 * 2) / 2))} mm`] as [string, string]] : [])],
+    ...(p.czolo === "naroze" ? [["rε", `${fmt(reFrezu(p))} mm`] as [string, string]] : [])],
   pomoc: "Skok linii śrubowej: π · D / tg β.",
+  ...(czolo === "kuliste" ? { program: { p: { d: 12, czolo: "naroze", rd: 0.125 }, opis: "Frez ⌀12 z rε = 1,5 mm, jak w przykładzie średnicy skrawania", etykieta: "Dane z przykładu" } } : {}),
 });
 
 const KSZTALTY_PL: { v: KsztaltP; label: string; aria: string }[] = [
@@ -130,24 +135,30 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     info: (p) => [["D · P · z", `⌀${p.d} · ${fmt(num(p, "P"))} mm · ${p.z}`], ["Zwoje", "pierścieniowe — skok daje G02/G03"]],
   },
   "frez-fazowy": {
-    nazwa: "Frez fazowy",
+    nazwa: "Frez do fazowania",
     parametry: [
       { k: "kat", label: "α", opis: "Kąt freza", opcje: [60, 90, 120].map((v) => ({ v, label: `${v}°`, aria: `Kąt ${v}°` })) },
       { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [2, 4].map((v) => ({ v, label: String(v), aria: `${v} ostrza` })) },
       { k: "d", label: "D", opis: "Średnica", opcje: D([6, 10, 16]) },
+      { k: "czolo", label: "Czoło", opis: "Kształt czoła", opcje: [{ v: "sciete", label: "ścięte" }, { v: "ostry", label: "ostre" }] },
     ],
-    start: { kat: 90, z: 2, d: 10 },
-    buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z") }),
+    start: { kat: 90, z: 2, d: 10, czolo: "sciete" },
+    buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z"), ostry: p.czolo === "ostry" }),
     lista: "frez-fazowy",
-    info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Faza 45° przy α", "90°"]],
+    info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Tworząca do osi", `${num(p, "kat") / 2}°`]],
+    program: { p: { kat: 90, z: 2, d: 10, czolo: "ostry" }, opis: "T1 z programu: ⌀10, stożek 90°, ostry wierzchołek", etykieta: "Dane z programu" },
   },
   "frez-tarczowy-i-teowy": {
-    nazwa: "Frez tarczowy i teowy",
-    parametry: [{ k: "rodzaj", label: "Rodzaj", opis: "Rodzaj freza", opcje: [{ v: "teowy", label: "teowy" }, { v: "tarczowy", label: "tarczowy" }] }],
-    start: { rodzaj: "teowy" },
-    buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: 25, b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
+    nazwa: "Frez tarczowy i do rowków teowych",
+    parametry: [
+      { k: "rodzaj", label: "Rodzaj", opis: "Rodzaj frezu", opcje: [{ v: "teowy", label: "do rowków teowych" }, { v: "tarczowy", label: "tarczowy" }] },
+      { k: "dt", label: "D", opis: "Średnica części roboczej frezu do rowków teowych", opcje: D([20, 25]), gdy: (p) => p.rodzaj === "teowy" },
+    ],
+    start: { rodzaj: "teowy", dt: 25 },
+    buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: num(p, "dt"), b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
     lista: "frez-tarczowy-i-teowy",
-    info: (p) => (p.rodzaj === "teowy" ? [["D · b", "⌀25 · 6 mm"], ["Mocowanie", "chwyt walcowy"]] : [["D · b", "⌀80 · 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
+    info: (p) => (p.rodzaj === "teowy" ? [["D × wysokość", `⌀${p.dt} × 6 mm`], ["Mocowanie", "chwyt walcowy"]] : [["D × szerokość tarczy", "⌀80 × 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
+    program: { p: { rodzaj: "teowy", dt: 20 }, opis: "T2 z programu: ⌀20 × 6 mm", etykieta: "Dane z programu" },
   },
   "glowica-frezowa": {
     nazwa: "Głowica frezowa",

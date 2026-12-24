@@ -1439,6 +1439,16 @@ export const sources: Record<string, Source> = {
     title: "Material removal phases in single abrasive grain grinding (University of Huddersfield, 2010) — tarcie, bruzdowanie i skrawanie",
     url: "https://eprints.hud.ac.uk/9775/", accessed: "12/2026",
   },
+  "harvey-ugiecie": {
+    id: "harvey-ugiecie", short: "Harvey Performance — wysięg i ugięcie", author: "Harvey Performance Company",
+    title: "In The Loupe: How to Optimize Results While Machining With Miniature End Mills — wysięg dwa razy dłuższy, ugięcie ośmiokrotne",
+    url: "https://www.harveyperformance.com/in-the-loupe/tag/roughing/", accessed: "12/2026",
+  },
+  "harvey-zasieg": {
+    id: "harvey-zasieg", short: "Harvey Performance — zasięg i długość ostrzy", author: "Harvey Performance Company",
+    title: "In The Loupe: 10 Reasons to Use Flat Bottom Tools / Tool selection — zasięg (LBS) frezów z szyjką, długość ostrzy dobrana do najdłuższego styku",
+    url: "https://www.harveyperformance.com/in-the-loupe/category/tool-selection/page/5/", accessed: "12/2026",
+  },
   vergnano: {
     id: "vergnano", short: "Vergnano — geometria gwintowników", author: "Vergnano",
     title: "Technical information — oznaczenia geometrii gwintowników (formy nakroju)",

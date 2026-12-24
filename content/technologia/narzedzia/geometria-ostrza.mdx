@@ -22,21 +22,22 @@ sources:
     where: >-
       powierzchnia natarcia i przyłożenia, krawędź główna i pomocnicza, naroże;
       płaszczyzny Pr, Ps, Po; kąty γo, αo, βo, κr, κr′, εr, ψr, λs i miejsca ich
-      pomiaru; αo + βo + γo = 90°, κr + εr + κr′ = 180°, κr + ψr = 90°; κr jest
-      zawsze dodatni; ψr to w USA „lead angle”
+      pomiaru; płaszczyzna boczna Pf prostopadła do Pr i równoległa do
+      założonego kierunku posuwu; κr w Pr między śladami Pf i Ps; αo + βo + γo =
+      90°, κr + εr + κr′ = 180°, κr + ψr = 90°; ψr to w USA „lead angle”
     loc: pkt 3.3, 3.4, 4.1, 5.1.1–5.1.5, 5.3.1
   - id: mmc-geometria-toczenie
     where: >-
-      większy kąt natarcia: ostrzejsze skrawanie, opór mniejszy o ok. 1% na
-      każdy 1°, słabsza krawędź; większy do materiałów miękkich i przy słabej
-      sztywności, mniejszy do twardych i gdy potrzebna mocna krawędź; kąt
-      przyłożenia zapobiega tarciu o przedmiot; mniejszy kąt przystawienia
-      (większy „side cutting edge angle”): cieńszy i szerszy wiór, dłuższa
-      trwałość, większa siła odporowa, gorsze łamanie wióra; kąt przystawienia
-      krawędzi pomocniczej zwykle 5–15°, mniejszy daje mocniejsze ostrze, wyższą
-      temperaturę i większą siłę odporową; kąt pochylenia chroni krawędź przy
-      wejściu w ciężkie skrawanie, zalecany 3–5° przy toczeniu i 10–15° przy
-      frezowaniu
+      większy kąt natarcia: ostrzejsze skrawanie, moc skrawania mniejsza o ok.
+      1% na każdy 1° (przybliżenie producenta), słabsza krawędź; większy do
+      materiałów miękkich i przy słabej sztywności, mniejszy do twardych i gdy
+      potrzebna mocna krawędź; kąt przyłożenia zapobiega tarciu o przedmiot;
+      mniejszy kąt przystawienia (większy „side cutting edge angle”): cieńszy i
+      szerszy wiór, dłuższa trwałość, większa siła odporowa, gorsze łamanie
+      wióra; kąt przystawienia krawędzi pomocniczej zwykle 5–15°, mniejszy daje
+      mocniejsze ostrze, wyższą temperaturę i większą siłę odporową; kąt
+      pochylenia chroni krawędź przy wejściu w ciężkie skrawanie, zalecany 3–5°
+      przy toczeniu i 10–15° przy frezowaniu
     loc: Tool geometry
   - id: mmc-katy-frez-czolowy
     where: >-
@@ -64,72 +65,87 @@ tagi:
   - plytka
   - wior
 ---
-Ostrze noża, freza i wiertła to klin, który oddziela warstwę materiału. Kąty klina decydują o sile skrawania, o kierunku spływu wióra i o tym, ile krawędź wytrzyma. Norma ISO 3002-1 nazywa je jednakowo dla wszystkich narzędzi. Ten artykuł używa jej nazw i symboli.
+Dwa noże toczą ten sam wałek przy takim samym posuwie i tej samej głębokości skrawania. Jeden wymaga mniejszej siły, drugi lepiej znosi uderzenia przy wejściu w materiał. Jak geometria ostrza wpływa na tę różnicę?
+
+Zacznij od powierzchni, po której spływa wiór. To powierzchnia natarcia. Po drugiej stronie krawędzi znajduje się powierzchnia przyłożenia. W przekroju obie powierzchnie tworzą klin. Zmieniając jego kształt, wpływasz na warunki tworzenia się wióra i wytrzymałość ostrza. Norma ISO 3002-1 nazywa kąty jednakowo dla noży, frezów i wierteł; ten artykuł używa jej nazw i symboli.
 
 ## Teoria \{#teoria}
 
 ### Powierzchnie i krawędzie \{#powierzchnie-i-krawędzie}
 
 * **Powierzchnia natarcia (Aγ):** po niej spływa wiór.
-* **Powierzchnia przyłożenia (Aα):** mija ją powierzchnia, która powstaje na przedmiocie.
+* **Powierzchnia przyłożenia (Aα):** jest zwrócona ku powierzchni przedmiotu w strefie skrawania. Właściwy kąt przyłożenia ogranicza tarcie za krawędzią.
 * **Krawędź główna (S):** tworzy powierzchnię skrawania, czyli przejście od powierzchni obrabianej do obrobionej.
-* **Krawędź pomocnicza (S′):** pozostała część krawędzi. Nie tworzy powierzchni skrawania.
+* **Krawędź pomocnicza (S′):** może uczestniczyć w kształtowaniu powierzchni obrobionej.
 * **Naroże:** krótki odcinek na styku krawędzi głównej i pomocniczej. Bywa zaokrąglone, ścięte albo ostre.
 
 ### Płaszczyzny odniesienia \{#płaszczyzny-odniesienia}
 
-Kąty mierzy się w płaszczyznach przechodzących przez wybrany punkt krawędzi:
+Kąty mierzy się w płaszczyznach przechodzących przez wybrany punkt A krawędzi:
 
-* płaszczyzna podstawowa Pr, ustawiona zwykle prostopadle do kierunku ruchu głównego (prędkości skrawania),
-* płaszczyzna krawędzi Ps, styczna do krawędzi i prostopadła do Pr,
-* płaszczyzna ortogonalna Po, prostopadła do Pr i do Ps.
+* płaszczyzna podstawowa Pᵣ, przyjęta tu prostopadle do założonego kierunku ruchu głównego,
+* płaszczyzna krawędzi Pₛ, styczna do krawędzi i prostopadła do Pᵣ,
+* płaszczyzna ortogonalna Pₒ, prostopadła do Pᵣ i do Pₛ,
+* płaszczyzna boczna P_f, prostopadła do Pᵣ i równoległa do założonego kierunku posuwu.
+
+Na modelu niżej włączysz płaszczyzny osobno i obrócisz widok. Kąty odczytujesz w przekrojach 2D.
+
+<Diagram id="tech-plaszczyzny-ps" />
 
 ### Kąty w płaszczyźnie ortogonalnej \{#kąty-w-płaszczyźnie-ortogonalnej}
 
 <Diagram id="tech-klin" />
 
-* **Kąt natarcia \[\[kąt natarcia|γ]]:** między powierzchnią natarcia a płaszczyzną Pr. Dodatni kąt natarcia zmniejsza kąt ostrza, ujemny go zwiększa.
-* **Kąt przyłożenia α:** między powierzchnią przyłożenia a płaszczyzną Ps. Odsuwa powierzchnię przyłożenia od przedmiotu, żeby o niego nie tarła.
-* **Kąt ostrza β:** między powierzchnią natarcia a powierzchnią przyłożenia.
+* **Kąt natarcia \[\[kąt natarcia|γₒ]]:** między powierzchnią natarcia a śladem Pᵣ.
+* **Kąt przyłożenia αₒ:** między powierzchnią przyłożenia a śladem Pₛ.
+* **Kąt ostrza βₒ:** między powierzchnią natarcia a powierzchnią przyłożenia.
 
-Trzy kąty zmierzone w płaszczyźnie Po dają razem 90°:
+Trzy kąty zmierzone w płaszczyźnie Pₒ dają razem 90°. Kąt natarcia zachowuje znak:
 
-<Wzor f="\alpha + \beta + \gamma = 90^{\circ}" legend="\alpha — kąt przyłożenia; \beta — kąt ostrza; \gamma — kąt natarcia" caption="Kąty w płaszczyźnie ortogonalnej Po" />
+<Wzor f="\alpha_o + \beta_o + \gamma_o = 90^{\circ}" legend="\alpha_o — kąt przyłożenia; \beta_o — kąt ostrza; \gamma_o — kąt natarcia ze znakiem" caption="Kąty w płaszczyźnie ortogonalnej Po" />
+
+Przy stałym kącie przyłożenia zwiększenie dodatniego kąta natarcia zmniejsza kąt ostrza. Skrawanie zwykle wymaga wtedy mniejszej siły, ale cieńszy klin może łatwiej się wykruszyć.
 
 ### Kąty w płaszczyźnie podstawowej \{#kąty-w-płaszczyźnie-podstawowej}
 
 <Diagram id="tech-katy-rzut" />
 
-* **Kąt przystawienia \[\[kąt przystawienia|κr]]:** między krawędzią główną a kierunkiem posuwu. Według normy jest zawsze dodatni.
-* **Kąt przystawienia krawędzi pomocniczej κr′:** między krawędzią pomocniczą a kierunkiem posuwu, po drugiej stronie naroża.
-* **Kąt naroża εr:** między krawędzią główną a pomocniczą.
+* **Kąt przystawienia \[\[kąt przystawienia|κᵣ]]:** mierzony w Pᵣ między śladami P_f i Pₛ. Na rysunku widzisz rzut krawędzi. Uwzględnij zwrot posuwu, bo κᵣ może przekraczać 90°.
+* **Kąt przystawienia krawędzi pomocniczej κ′ᵣ:** po drugiej stronie naroża.
+* **Kąt naroża εᵣ:** między krawędzią główną a pomocniczą.
 
-W płaszczyźnie podstawowej kąty sumują się do 180°. Norma definiuje też kąt ψr, który katalogi amerykańskie nazywają „lead angle”:
+Kreski na rysunku wskazują teoretyczny wierzchołek, czyli przecięcie przedłużeń krawędzi. Rzeczywiste naroże jest zaokrąglone, a pomarańczowy odcinek to czynna część krawędzi przy danej głębokości.
 
-<Wzor f="\kappa_r + \varepsilon_r + \kappa_r' = 180^{\circ} \\ \psi_r = 90^{\circ} - \kappa_r" legend="\kappa_r — kąt przystawienia; \varepsilon_r — kąt naroża; \kappa_r' — kąt przystawienia krawędzi pomocniczej; \psi_r — kąt podawany w katalogach amerykańskich jako „lead angle”" caption="Kąty w płaszczyźnie podstawowej Pr; Kąt ψr" />
+<Wzor f="\kappa_r + \varepsilon_r + \kappa_r' = 180^{\circ} \\ \psi_r = 90^{\circ} - \kappa_r" legend="\kappa_r — kąt przystawienia; \varepsilon_r — kąt naroża; \kappa_r' — kąt przystawienia krawędzi pomocniczej; \psi_r — kąt według ISO 3002-1" caption="Kąty w płaszczyźnie podstawowej Pr; Kąt ψr" />
 
-### Kąt pochylenia λs \{#kąt-pochylenia-λs}
+Dla κᵣ = 95° wychodzi ψᵣ = −5° w konwencji normy. Katalogi amerykańskie podają „lead angle” według własnych definicji, więc przed porównaniem dwóch narzędzi sprawdź, co oznacza ten kąt w danym katalogu.
 
-Kąt pochylenia krawędzi λs to kąt między krawędzią skrawającą a płaszczyzną Pr, mierzony w płaszczyźnie Ps. Decyduje o kierunku, w którym odpływa wiór. Pochylona krawędź wchodzi w materiał stopniowo, więc lepiej znosi uderzenie na początku ciężkiego skrawania. Mitsubishi Materials zaleca 3–5° przy toczeniu i 10–15° przy frezowaniu.
+### Kąt pochylenia λₛ \{#kąt-pochylenia-λs}
+
+Kąt pochylenia krawędzi λₛ mierzy się w Pₛ między styczną do krawędzi a śladem Pᵣ. Na modelu wyżej dolny rzut pokazuje ten przekrój: patrzysz od naroża wzdłuż S, a ruch główny biegnie w dół. Pochylenie wpływa na kierunek spływu wióra; znaczenie ma też kształt powierzchni natarcia, w tym łamacz wióra. Pochylona krawędź wchodzi w materiał stopniowo. Mitsubishi Materials podaje jako wskazówkę 3–5° przy toczeniu i 10–15° przy frezowaniu, w kontekście udaru przy wejściu. To wskazówka producenta, nie uniwersalna nastawa.
 
 ### Wpływ kątów na skrawanie \{#wpływ-kątów-na-skrawanie}
 
-* **Kąt natarcia:** większy daje ostrzejsze skrawanie. Według Mitsubishi Materials każdy 1° w stronę dodatnią zmniejsza opór skrawania o około 1%, ale osłabia krawędź. Producent zaleca większy kąt do materiałów miękkich i przy słabej sztywności przedmiotu lub maszyny. Mniejszy kąt zaleca do materiałów twardych i tam, gdzie krawędź musi być mocna.
-* **Kąt przyłożenia:** zapobiega tarciu powierzchni przyłożenia o przedmiot.
-* **Kąt przystawienia:** przy tym samym posuwie mniejszy κr daje cieńszy i szerszy wiór. Siła rozkłada się na dłuższy odcinek krawędzi, co wydłuża trwałość. Rośnie za to siła odporowa, która ugina smukłe detale, a wiór łamie się trudniej. Przy frezowaniu mniejszy κr zwiększa siłę osiową.
-* **Kąt przystawienia krawędzi pomocniczej:** zwykle 5–15°. Mniejszy wzmacnia ostrze, ale podnosi temperaturę krawędzi i siłę odporową, co sprzyja drganiom.
+* **Kąt natarcia:** większy daje ostrzejsze skrawanie, ale osłabia krawędź. Mitsubishi Materials podaje w katalogu C009A, że każdy 1° w stronę dodatnią zmniejsza moc skrawania o około 1%. To przybliżenie producenta, nie stały przelicznik. Producent zaleca większy kąt do materiałów miękkich i przy słabej sztywności, mniejszy do twardych.
+* **Kąt przyłożenia:** ogranicza tarcie powierzchni przyłożenia o przedmiot.
+* **Kąt przystawienia:** weź prostą krawędź przy toczeniu wzdłużnym, ten sam posuw f i głębokość aₚ oraz pomiń wpływ naroża. Grubość warstwy przed odkształceniem wynosi wtedy w przybliżeniu h ≈ f · sin κᵣ. Poniżej 90° dalsze zmniejszanie κᵣ zmniejsza h. Przy zmianie z 95° na 90° h nie maleje. Dłuższy odcinek czynnej krawędzi może ograniczyć jej miejscowe obciążenie. Przy małej sztywności układu większa składowa promieniowa zwiększa ryzyko ugięcia i drgań.
+* **Kąt przystawienia przy frezowaniu:** grubość wióra zależy też od położenia ostrza w łuku styku i od szerokości skrawania aₑ. Wzoru toczenia nie stosuj jako ogólnego wzoru chwilowego grubości we frezowaniu.
+* **Kąt przystawienia krawędzi pomocniczej:** Mitsubishi podaje zwykle 5–15°. Mniejszy wzmacnia ostrze, ale podnosi temperaturę krawędzi i siłę odporową.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-Przykład (wartości przyjęte do rachunku): kąt natarcia γ = 6° i kąt przyłożenia α = 7°. Płytka o kącie naroża εr = 80° w oprawce z κr = 95°.
+Przykład (wartości przyjęte do rachunku): γₒ = 6° i αₒ = 7°. Płytka o kącie naroża εᵣ = 80° w oprawce z κᵣ = 95°. Przycisk „Z przykładu” na rysunkach ustawia te wartości.
 
-<Wzor f="\beta = 90^{\circ} - 6^{\circ} - 7^{\circ} = 77^{\circ} \\ \kappa_r' = 180^{\circ} - 95^{\circ} - 80^{\circ} = 5^{\circ}" caption="Kąt ostrza; Kąt przystawienia krawędzi pomocniczej" kind="obliczenie" />
+<Wzor f="\beta_o = 90^{\circ} - 7^{\circ} - 6^{\circ} = 77^{\circ} \\ \kappa_r' = 180^{\circ} - 95^{\circ} - 80^{\circ} = 5^{\circ}" caption="Kąt ostrza; Kąt przystawienia krawędzi pomocniczej" kind="obliczenie" />
 
-Kąt przystawienia wpływa też na grubość wióra przy frezowaniu: przy κr mniejszym niż 90° wiór jest cieńszy od posuwu na ostrze \[\[fz|fz]]. To zjawisko opisuje hasło \[\[pocienianie wióra]], a rachunek dla różnych kątów — [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+Przy f = 0,20 mm/obr w modelu h ≈ f · sin κᵣ wartości h wynoszą ok. 0,1992 mm dla 95°, 0,2000 mm dla 90° i 0,1414 mm dla 45°. Dla 95° i 85° są takie same. To przykład geometryczny, bez doboru nastaw obrabiarki. Rachunek dla frezowania: [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+
+**Sprawdź się.** Przy αₒ = 7° zmieniasz γₒ z +6° na −6°. Czy klin staje się mocniejszy geometrycznie? Kąt βₒ wzrasta z 77° do 89°, więc klin jest masywniejszy. Sam kąt nie przesądza jednak o trwałości narzędzia.
 
 ## Na co uważać \{#na-co-uważać}
 
 * Norma rozróżnia kąty narzędzia, mierzone w układzie narzędzia, i kąty robocze w czasie skrawania. Kąty robocze mogą się różnić od katalogowych.
-* Katalogi amerykańskie podają „lead angle” ψr zamiast κr. Kąt κr = 90° to ψr = 0°. Przed porównaniem dwóch narzędzi sprawdź, który kąt podano.
+* Znak kąta λₛ ma sens tylko z określoną orientacją widoku. Sprawdź, jak definiuje go dany katalog.
+* „Lead angle” w katalogach amerykańskich nie zawsze równa się ψᵣ z normy. Przed porównaniem sprawdź definicję.
 * Duży dodatni kąt natarcia osłabia krawędź. W twardym materiale albo przy uderzeniach krawędź może się wykruszyć.
-* Mały kąt przystawienia zwiększa siłę odporową. Smukły wałek albo cienka ścianka ugną się pod nią.
+* Mały kąt przystawienia zwiększa składową promieniową siły. Przy małej sztywności zwiększa to ryzyko ugięcia i drgań.

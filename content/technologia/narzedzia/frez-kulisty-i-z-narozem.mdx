@@ -6,8 +6,8 @@ typ: narzedzie
 order: 40
 short: >-
   Frezy z zaokrąglonym końcem do powierzchni krzywoliniowych i zaokrąglonych
-  naroży. Jak dobrać krok boczny i obroty, żeby grzbiety między przejściami były
-  niskie.
+  naroży. Jak dobrać odstęp torów i obroty, żeby grzbiety między przejściami
+  były niskie.
 obrobka:
   - frezowanie
 poziom: 2
@@ -34,6 +34,11 @@ sources:
   - id: mmc-frezowanie
     where: czoło z promieniem naroża do płaszczyzn i naroży z promieniem
     loc: End milling — Classification, Types
+  - id: helical-guidebook
+    where: >-
+      średnica efektywna frezu kulistego bez pochylenia zależy od głębokości
+      osiowej; obroty liczone z tej średnicy
+    loc: Ball Nose Strategy, s. 13
 powiazane:
   kody:
     - m06
@@ -52,7 +57,9 @@ tagi:
   - chropowatosc
   - wykanczanie
 ---
-Frez kulisty ma czoło w kształcie półkuli o promieniu równym połowie średnicy. Frez z promieniem naroża ma płaskie czoło zakończone łukiem o promieniu \[\[promień naroża płytki|rε]]. Oba skrawają na średnicy, która zależy od głębokości skrawania, więc obroty liczy się inaczej niż dla freza walcowego.
+Przesuń frez kulisty po płaskiej powierzchni, a potem wykonaj drugie przejście równolegle do pierwszego. Między śladami pozostanie grzbiet. Jego wysokość zależy od promienia frezu i odległości między torami. Frez z promieniem naroża ma dodatkowo płaski fragment czoła. Zobacz, jak zmienia to ślad narzędzia.
+
+Frez kulisty ma czoło w kształcie półkuli o promieniu równym połowie średnicy. Frez z promieniem naroża ma płaskie czoło zakończone łukiem o promieniu \[\[promień naroża płytki|rε]]. Oba skrawają na średnicy, która zależy od głębokości skrawania, więc obroty liczy się inaczej niż dla frezu palcowego z płaskim czołem.
 
 Przy frezowaniu kopiowym, czyli obróbce powierzchni wypukłych i wklęsłych, Sandvik Coromant dzieli narzędzia według etapu. Płytki okrągłe i frezy z promieniem służą do obróbki zgrubnej i półwykańczającej, a frezy kuliste do wykańczającej. Frez z promieniem naroża obrabia też płaskie dna kieszeni z promieniem w narożu.
 
@@ -60,14 +67,14 @@ Przy frezowaniu kopiowym, czyli obróbce powierzchni wypukłych i wklęsłych, S
 
 <Diagram id="tech-frez-kulisty" />
 
-* Chwyt, szyjka i część robocza z rowkami wiórowymi są takie jak we [frezie walcowym](/technologia/narzedzia/frez-trzpieniowy-walcowy).
+* Chwyt, szyjka i część robocza z rowkami wiórowymi są takie jak we [frezie palcowym](/technologia/narzedzia/frez-trzpieniowy-walcowy).
 * **Czoło kuliste:** promień R = D / 2, krawędź skrawająca dochodzi do osi narzędzia.
 * **Czoło z promieniem naroża:** płaski odcinek o średnicy D − 2 · rε i łuk o promieniu rε na obwodzie.
 * **Średnica skrawania \[\[De|De]]:** przy głębokości \[\[ap|ap]] mniejszej niż promień czoła frez styka się z materiałem na średnicy mniejszej niż nominalna D.
 
 Model poniżej pozwala porównać czoło kuliste, z promieniem naroża i płaskie na tym samym frezie.
 
-<Narzedzie3D id="frez-kulisty" caption="Model poglądowy: promień naroża 0,1 · D, długość robocza 2 · D." />
+<Narzedzie3D id="frez-kulisty" caption="Model poglądowy: promień naroża 0,1 · D albo 0,125 · D jak w przykładzie, długość ostrzy 2 · D." />
 
 ## Rodzaje \{#rodzaje}
 
@@ -76,23 +83,33 @@ Model poniżej pozwala porównać czoło kuliste, z promieniem naroża i płaski
 
 ## Dobór \{#dobór}
 
-**Promień czoła.** Promień naroża freza dobiera się do promienia między dnem a ścianą na rysunku detalu. Frez kulisty pozostawia na każdym przejściu łuk o promieniu R.
+**Promień czoła.** Promień naroża frezu dobiera się do promienia między dnem a ścianą na rysunku detalu. Frez kulisty pozostawia na każdym przejściu łuk o promieniu R.
 
-**Krok boczny.** Między przejściami zostają grzbiety.
+**Odstęp torów.** Między przejściami zostają grzbiety. Odległość między sąsiednimi torami oznaczamy s. Szerokość skrawania \[\[ae|aₑ]] w jednym przejściu to co innego: przy frezowaniu kulistym zależy od głębokości i od s.
 
 <Diagram id="tech-grzbiety" />
 
-Dla kroku bocznego \[\[ae|ae]] małego względem promienia czoła R wysokość grzbietów rośnie w przybliżeniu z kwadratem kroku. Wzór dotyczy freza kulistego na płaskiej powierzchni. Na pochyłej odległość między śladami różni się od kroku w XY:
+<Diagram id="tech-grzbiety-przekroj" />
 
-<Wzor f="h \approx \frac{a_e^2}{8 \cdot R} \\ a_e \approx \sqrt{8 \cdot R \cdot h}" legend="h — wysokość grzbietów [mm]; a_e — krok boczny [mm]; R — promień czoła freza [mm]" caption="Wysokość grzbietów; Krok boczny dla zadanej wysokości grzbietów" />
+Wzór dokładny dla frezu kulistego na płaskiej powierzchni, przy osi prostopadłej do niej:
 
-Przykład (wartości przyjęte do rachunku): frez kulisty ⌀10 (R = 5 mm) i krok ae = 3 mm. Dla grzbietów h = 0,01 mm krok trzeba zmniejszyć:
+<Wzor f="h = R - \sqrt{R^2 - \frac{s^2}{4}} \\ s = 2 \cdot \sqrt{2 \cdot R \cdot h - h^2}" legend="h — wysokość grzbietu [mm]; s — odstęp torów [mm]; R — promień czoła frezu [mm]" caption="Wysokość grzbietu; Odstęp torów dla zadanej wysokości grzbietu" />
 
-<Wzor f="h \approx \frac{3^2}{8 \cdot 5} \approx 0,23\ \text{mm} \\ a_e \approx \sqrt{8 \cdot 5 \cdot 0,01} \approx 0,63\ \text{mm}" caption="Grzbiety przy kroku 3 mm; Krok dla grzbietów 0,01 mm" kind="obliczenie" />
+Przy s małym względem R wysokość grzbietu rośnie w przybliżeniu z kwadratem odstępu: h ≈ s² / (8 · R). Na pochyłej powierzchni odległość między śladami różni się od kroku w XY.
 
-Ślady muszą na siebie zachodzić. Gdy krok jest większy od średnicy skrawania De (niżej), między przejściami zostaje pas nieobrobionego materiału. Wysokość grzbietu z geometrii nie jest wynikiem pomiaru Ra.
+<Table caption="Wartości kontrolne (przyjęte do rachunku)" uklad="liczby">
+  | Przypadek                     | Wynik                                 |
+  | ----------------------------- | ------------------------------------- |
+  | kula ⌀10, aₚ = 1 mm           | Dₑ = 6 mm                             |
+  | kula ⌀10, aₚ = 5 mm           | Dₑ = 10 mm                            |
+  | ⌀12, rε = 1,5 mm, aₚ = 0,5 mm | Dₑ ≈ 11,236 mm                        |
+  | kula R5, s = 3 mm             | h ≈ 0,2303 mm (przybliżenie 0,225 mm) |
+  | kula R5, h = 0,01 mm          | s ≈ 0,6321 mm                         |
+</Table>
 
-**Wysięg.** Długi wysięg sprzyja drganiom tak samo jak przy frezie walcowym. Sandvik Coromant zaleca przedłużki i oprawki o możliwie dużej średnicy w stosunku do średnicy freza.
+Ślady muszą na siebie zachodzić: przy płytkim zagłębieniu sprawdź, czy s ≤ Dₑ. W przeciwnym razie między przejściami zostaje pas nieobrobionego materiału. Wysokość grzbietu z geometrii nie wyznacza bezpośrednio Ra.
+
+**Wysięg.** Długi wysięg sprzyja drganiom tak samo jak przy frezie palcowym. Sandvik Coromant zaleca przedłużki i oprawki o możliwie dużej średnicy w stosunku do średnicy freza.
 
 ## Parametry startowe \{#parametry-startowe}
 
@@ -102,7 +119,7 @@ Przykład (wartości przyjęte do rachunku): frez kulisty ⌀10 (R = 5 mm) i kro
 
 Obroty liczy się ze średnicy skrawania De, nie z D:
 
-<Wzor f="D_e = 2 \cdot \sqrt{a_p \cdot (D - a_p)}" legend="D_e — średnica skrawania [mm]; D — średnica nominalna freza [mm]; a_p — głębokość skrawania [mm]" caption="Średnica skrawania freza kulistego" />
+<Wzor f="D_e = 2 \cdot \sqrt{a_p \cdot (D - a_p)}" legend="D_e — średnica skrawania [mm]; D — średnica nominalna frezu [mm]; a_p — głębokość skrawania, nie większa niż D/2 [mm]" caption="Średnica skrawania frezu kulistego" />
 
 Dane programu z sekcji „W G-kodzie” (wartości przyjęte do rachunku, nie zalecenie): frez kulisty ⌀10, ap = 1 mm.
 
@@ -126,28 +143,28 @@ Obroty policzone z D = 10 mm wyniosłyby 4775 obr/min. Na średnicy De prędkoś
 
 Dla freza z promieniem naroża przy ap nie większym niż rε średnicę skrawania liczy się ze wzoru poniżej. To ten sam wzór, który Sandvik Coromant podaje dla głowic z płytkami okrągłymi.
 
-<Wzor f="\begin{aligned} D_e = D &{}- 2 \cdot r_{\varepsilon} \\ &{}+ 2 \cdot \sqrt{a_p \cdot (2 \cdot r_{\varepsilon} - a_p)} \end{aligned}" legend="D_e — średnica skrawania [mm]; D — średnica nominalna freza [mm]; r_{\varepsilon} — promień naroża [mm]; a_p — głębokość skrawania, mniejsza od promienia naroża [mm]" caption="Średnica skrawania freza z promieniem naroża" />
+<Wzor f="\begin{aligned} D_e = D &{}- 2 \cdot r_{\varepsilon} \\ &{}+ 2 \cdot \sqrt{a_p \cdot (2 \cdot r_{\varepsilon} - a_p)} \end{aligned}" legend="D_e — średnica skrawania [mm]; D — średnica nominalna frezu [mm]; r_{\varepsilon} — promień naroża [mm]; a_p — głębokość skrawania, nie większa niż promień naroża [mm]" caption="Średnica skrawania frezu z promieniem naroża" />
 
 Przykład (wartości przyjęte do rachunku): frez ⌀12 z rε = 1,5 mm i ap = 0,5 mm.
 
 <Wzor f="\begin{aligned} D_e &= 12 - 2 \cdot 1,5 + 2 \cdot \sqrt{0,5 \cdot 2,5} \\ &= 9 + 2 \cdot \sqrt{1,25} \approx 11,24\ \text{mm} \end{aligned}" kind="obliczenie" />
 
-Frez kulisty to przypadek, w którym promień naroża jest równy połowie średnicy. Suwakami policzysz oba narzędzia. Rachunek zakłada oś prostopadłą do powierzchni, a przy pochyleniu strefa kontaktu jest inna:
+Frez kulisty to przypadek, w którym promień naroża jest równy połowie średnicy. Suwakami policzysz oba narzędzia. Powyżej aₚ = rε styka się już część walcowa i Dₑ = D. Rachunek zakłada oś prostopadłą do powierzchni, a przy pochyleniu strefa kontaktu jest inna:
 
-<WzorSuwaki f="D_e = D - 2 r_{\varepsilon} + 2 \sqrt{a_p (2 r_{\varepsilon} - a_p)}" wynik="D_e" jednostka="mm" oblicz="d - 2 * r + 2 * sqrt(a * (2 * r - a))" zmienne="d: D [mm] 4–25 co 1 = 12; r: r_{\varepsilon} [mm] 0,5–12,5 co 0,5 = 1,5; a: a_p [mm] 0–12,5 co 0,1 = 0,5" cyfry="2" warunek="r <= d / 2 : Promień naroża nie może być większy niż połowa średnicy freza.; a > 0 : Brak zagłębienia, ostrze nie skrawa.; a <= r : Skrawa już część walcowa, więc De = D." caption="Średnica skrawania freza kulistego i z promieniem naroża: przelicz sam" />
+<WzorSuwaki f="D_e = D - 2 r_{\varepsilon} + 2 \sqrt{a_p (2 r_{\varepsilon} - a_p)}" wynik="D_e" jednostka="mm" oblicz="d - 2 * r + 2 * sqrt(a * (2 * r - a))" zmienne="d: D [mm] 4–25 co 1 = 12; r: r_{\varepsilon} [mm] 0,5–12,5 co 0,5 = 1,5; a: a_p [mm] 0–12,5 co 0,1 = 0,5" cyfry="2" warunek="r <= d / 2 : Promień naroża nie może być większy niż połowa średnicy frezu.; a > 0 : Brak zagłębienia, ostrze nie skrawa.; a <= r : Skrawa już część walcowa, więc De = D." caption="Średnica skrawania frezu kulistego i z promieniem naroża: przelicz sam" />
 
 ## Na co uważać \{#na-co-uważać}
 
 * **Obroty z nominalnej średnicy.** Przy małej głębokości prędkość skrawania na średnicy De jest dużo mniejsza od zamierzonej. W przykładzie wyżej spada ze 150 do 90 m/min.
-* **Praca osią freza kulistego.** W osi prędkość skrawania jest równa zeru. Na płaskiej powierzchni pracuje część czoła blisko osi, gdzie prędkość skrawania jest mała.
-* **Za duży krok boczny.** Grzbiety rosną z kwadratem kroku: dwa razy większe ae to cztery razy wyższe grzbiety.
-* **Punkt odniesienia długości.** Program z CAM może zakładać długość freza kulistego do wierzchołka albo do środka kuli. Przed obróbką sprawdź, który punkt przyjęto przy pomiarze narzędzia.
+* **Praca osią frezu kulistego.** W osi prędkość skrawania jest równa zeru. Na płaskiej powierzchni pracuje część czoła blisko osi, gdzie prędkość skrawania jest mała.
+* **Za duży odstęp torów.** Przy s małym względem R grzbiety rosną w przybliżeniu z kwadratem odstępu: dwa razy większe s to około cztery razy wyższe grzbiety.
+* **Punkt odniesienia długości.** Program z CAM może zakładać długość frezu kulistego do wierzchołka albo do środka kuli. Przed obróbką sprawdź, który punkt przyjęto przy pomiarze narzędzia. Program poniżej odnosi długość do najniższego punktu kuli.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Frez kulisty wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Program poniżej frezuje pole 40 × 12 mm pięcioma przejściami co ae = 3 mm, z obrotami i posuwem z tabeli w „Parametrach startowych”. Komentarz w pierwszej linii podaje symulatorowi wymiary półfabrykatu. W widoku 3D między przejściami widać grzbiety.
+Frez kulisty wybiera się adresem T i zmianą narzędzia M06, korekcję długości włącza G43 z rejestrem H. Program poniżej frezuje pole 40 × 12 mm pięcioma przejściami Y0, 3, 6, 9 i 12, czyli z odstępem s = 3 mm. Między nimi zostają cztery grzbiety. Obroty i posuw pochodzą z tabeli w „Parametrach startowych”. Komentarz w pierwszej linii podaje symulatorowi wymiary półfabrykatu. W widoku 3D między przejściami widać grzbiety.
 
-<Sim mode="mill" caption="Frez kulisty ⌀10, ap = 1 mm, krok ae = 3 mm — grzbiety h ≈ 0,23 mm.">
+<Sim mode="mill" caption="Frez kulisty ⌀10, aₚ = 1 mm, odstęp torów s = 3 mm, grzbiety h ≈ 0,23 mm.">
   ```
   (POLFABRYKAT 40X12X10)
   G21 G90 G94 G17
@@ -181,6 +198,6 @@ Frez kulisty wybiera się adresem T i zmianą narzędzia M06, korekcję długoś
 3. `G00 X-8. Y0.` i `G00 Z5.` ustawiają frez ruchem szybkim przed polem, poza materiałem.
 4. `G01 Z-1. F300` opuszcza frez na głębokość 1 mm ruchem roboczym.
 5. `G01 X48. F796` frezuje pierwsze przejście z posuwem z tabeli.
-6. `G01 Y3.` przesuwa frez o krok boczny 3 mm. `G01 X-8.` frezuje kolejne przejście w przeciwnym kierunku.
+6. `G01 Y3.` przesuwa frez o odstęp torów 3 mm. `G01 X-8.` frezuje kolejne przejście w przeciwnym kierunku.
 7. Pary kroków i przejść powtarzają się do `G01 Y12.` i ostatniego przejścia `G01 X48.`.
 8. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono, `M30` kończy program.
