@@ -11,20 +11,20 @@ import { dziura, GWINT, PRZECIAGACZ, rGwintu, rPrzeciagniety, rZeba, suw, type P
 export interface Schemat { g: ReactNode; l: ReactNode; z: Pkt }
 type Rys = (u: number, c: Ctx, id: string) => Schemat;
 
-const n2 = (v: number) => Math.round(v * 100) / 100;
-const P = (pts: Pkt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${n2(x)} ${n2(y)}`).join("") + "Z";
-const TAU = Math.PI * 2, clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const mod1 = (v: number) => v - Math.floor(v);
+export const n2 = (v: number) => Math.round(v * 100) / 100;
+export const P = (pts: Pkt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${n2(x)} ${n2(y)}`).join("") + "Z";
+export const TAU = Math.PI * 2, clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+export const mod1 = (v: number) => v - Math.floor(v);
 /** powtarzalna liczba 0…1 z numeru */
 const los = (i: number) => mod1(Math.sin(i * 127.1 + 11.7) * 43758.5453);
 const CX = 180;
 
 /* ---------- wspólne elementy ---------- */
-const Glowny = ({ d, c }: { d: string; c: Ctx }) => <path d={d} className="p-acc met-ruch" markerEnd={c.a("acc")} />;
+export const Glowny = ({ d, c }: { d: string; c: Ctx }) => <path d={d} className="p-acc met-ruch" markerEnd={c.a("acc")} />;
 const Tam = ({ d, c }: { d: string; c: Ctx }) => <path d={d} className="p-acc met-ruch" markerStart={c.a("acc")} markerEnd={c.a("acc")} />;
-const Posuw = ({ d, c, oba = false }: { d: string; c: Ctx; oba?: boolean }) => <path d={d} className="p-con met-ruch" fill="none" markerStart={oba ? c.a("con") : undefined} markerEnd={c.a("con")} />;
+export const Posuw = ({ d, c, oba = false }: { d: string; c: Ctx; oba?: boolean }) => <path d={d} className="p-con met-ruch" fill="none" markerStart={oba ? c.a("con") : undefined} markerEnd={c.a("con")} />;
 /** obrót wokół osi pionowej: przednia część łuku idzie w lewo */
-const obrotV = (y: number, r: number, cx = CX) => `M${cx + r} ${y}A${r} ${n2(r * 0.32)} 0 0 1 ${cx - r} ${y}`;
+export const obrotV = (y: number, r: number, cx = CX) => `M${cx + r} ${y}A${r} ${n2(r * 0.32)} 0 0 1 ${cx - r} ${y}`;
 
 /** Przekrój płyty z otworem o zarysie h: [promień, y] od góry. */
 function Przekroj({ c, h, xL, xR, yT, yB, cx = CX }: { c: Ctx; h: Pkt[]; xL: number; xR: number; yT: number; yB: number; cx?: number }) {
@@ -41,7 +41,7 @@ function Przekroj({ c, h, xL, xR, yT, yB, cx = CX }: { c: Ctx; h: Pkt[]; xL: num
 }
 
 /** Rowki śrubowe na walcu: prawa linia śrubowa („/”), wzór idzie w lewo. */
-function Rowki({ id, x, y, w, h, ph, skok = 20 }: { id: string; x: number; y: number; w: number; h: number; ph: number; skok?: number }) {
+export function Rowki({ id, x, y, w, h, ph, skok = 20 }: { id: string; x: number; y: number; w: number; h: number; ph: number; skok?: number }) {
   if (h <= 0) return null;
   const b = h * 0.75, n = Math.ceil((w + b) / skok) + 2;
   return (
@@ -54,8 +54,8 @@ function Rowki({ id, x, y, w, h, ph, skok = 20 }: { id: string; x: number; y: nu
   );
 }
 /** Proste ostrza na walcu: widoczne krawędzie przesuwają się w lewo. */
-function Proste({ r, y0, y1, ph, z = 6 }: { r: number; y0: number; y1: number; ph: number; z?: number }) {
-  return <g>{Array.from({ length: z }, (_, i) => { const a = mod1((i + ph) / z) * TAU; return Math.sin(a) > 0.12 ? <path key={i} d={`M${n2(CX + r * Math.cos(a))} ${n2(y0)}V${n2(y1)}`} className="met-rowek" /> : null; })}</g>;
+export function Proste({ r, y0, y1, ph, z = 6, cx = CX }: { r: number; y0: number; y1: number; ph: number; z?: number; cx?: number }) {
+  return <g>{Array.from({ length: z }, (_, i) => { const a = mod1((i + ph) / z) * TAU; return Math.sin(a) > 0.12 ? <path key={i} d={`M${n2(cx + r * Math.cos(a))} ${n2(y0)}V${n2(y1)}`} className="met-rowek" /> : null; })}</g>;
 }
 const Oprawka = ({ w = 52, y = 6, h = 30 }: { w?: number; y?: number; h?: number }) => <rect x={CX - w / 2} y={n2(y)} width={w} height={h} className="holder" />;
 const Os = ({ y0 = 2, y1 = 216 }: { y0?: number; y1?: number }) => <line x1={CX} y1={y0} x2={CX} y2={y1} className="axis-c" />;

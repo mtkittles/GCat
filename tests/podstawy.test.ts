@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-/* Dział Podstawy i ścieżka „Uczę się od podstaw” (raport 01–09, F2a i F2b1). */
+/* Dział Podstawy i ścieżka „Uczę się od podstaw” (raport 01–09, F2a i F2b). */
 import { act, createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 import { glebokosc, SprawdzPodstawy, ToczenieWalka } from "@/components/technologia/interaktywne-podstawy";
 import { AtlasMetod, CoUsuwaMaterial } from "@/components/technologia/interaktywne-atlas";
+import { RozpoznajZabieg, TrzyWskazowki, WiercenieNaTokarce } from "@/components/technologia/interaktywne-rozpoznaj";
+import { CECHY, etapy, KORPUS, ODPOWIEDZI, R_LOZ, R_LOZ0, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez } from "@/lib/zabiegi";
 import { MECHANIZMY, SCHEMATY } from "@/components/technologia/schematy-metod";
 import { figCtx } from "@/components/fig";
 import { dziura, GALEZIE, GWINT, METODY, PRZECIAGACZ, rGwintu, rPrzeciagniety, rZeba, suw, wGalezi } from "@/lib/metody";
@@ -113,5 +115,58 @@ describe("1.2 Atlas metod obróbki ubytkowej", () => {
     suwak(b, 20);
     expect(b.querySelector("output")!.textContent).toBe("20%");
     expect(b.textContent).toContain("Odtwórz ruch");
+  });
+});
+
+describe("1.3 Jak rozpoznać sposób obróbki", () => {
+  it("otwory korpusu mieszczą się w detalu i zostawiają między sobą ściankę", () => {
+    const { dl, lozysko: l, kolek: k } = KORPUS;
+    expect(l.x - l.d / 2).toBeGreaterThan(5);
+    expect(k.x - k.d / 2 - (l.x + l.d / 2)).toBeGreaterThan(5);
+    expect(dl - k.x - k.d / 2).toBeGreaterThan(5);
+  });
+  it("stan przed i po: wiercenie zaczyna w pełnym materiale, wytaczanie i rozwiercanie w istniejącym otworze", () => {
+    expect(stan("wiercenie", 0).kolek).toBeNull();
+    expect(stan("wiercenie", 1).kolek).toEqual([[RYS.rK0, RYS.yT], [RYS.rK0, RYS.yB]]);
+    expect(stan("wytaczanie", 0).lozysko[0][0]).toBe(R_LOZ0);
+    expect(stan("wytaczanie", 1).lozysko).toEqual([[R_LOZ, RYS.yT], [R_LOZ, RYS.yB]]);
+    expect(stan("rozwiercanie", 0).kolek!.every(([r]) => r === RYS.rK0)).toBe(true);
+    expect(stan("rozwiercanie", 1).kolek).toEqual([[RYS.rK, RYS.yT], [RYS.rK, RYS.yB]]);
+    expect(stan("frezowanie", 0).xe).toBe(X(0));
+    expect(stan("frezowanie", 1).xe).toBe(X(KORPUS.dl));
+    expect(etapy(0.85)).toEqual({ praca: 1, odjazd: 0 });
+    expect(etapy(1)).toEqual({ praca: 1, odjazd: 1 });
+  });
+  it("trzy wskazówki prowadzą do jednej metody, sprzeczne nie dają żadnej", () => {
+    expect(zawez({})).toHaveLength(7);
+    for (const [m, c] of Object.entries(CECHY)) { expect(zawez({ przed: c.przed[0], ostrza: c.ostrza[0], ruch: c.ruch[0] }), m).toEqual([m]); }
+    for (const q of WSKAZOWKI) for (const [o] of q.opcje) expect(zawez({ [q.id]: o }).length, o).toBeGreaterThan(0);
+    expect(zawez({ przed: "pelny", ostrza: "gwint" })).toEqual([]);
+  });
+  it("ćwiczenie: przed odpowiedzią rysunek nie nazywa ruchów ani zabiegu, po niej pokazuje uzasadnienie", () => {
+    const b = render(createElement(RozpoznajZabieg)), svg = () => b.querySelector("svg[role=img]")!;
+    SEKWENCJE.forEach((s, i) => {
+      act(() => b.querySelectorAll<HTMLElement>("[role=radio]")[i].click());
+      suwak(b, 40);
+      expect(svg().textContent).not.toContain("ruch główny");
+      expect(`${svg().getAttribute("aria-label")} ${s.widac}`.toLowerCase()).not.toMatch(/frezowan|wierc|wytacz|rozwier/);
+      expect(b.querySelector(".rz-ostrze.is-on")).toBeNull();
+      klik(b, ODPOWIEDZI.find(([z]) => z === s.id)![1]);
+      expect(b.textContent).toContain(s.wniosek);
+      expect(b.querySelector(".rz-ostrze.is-on")).not.toBeNull();
+      expect(b.textContent).toContain(`Rozpoznane: ${i + 1} z 4`);
+      for (const u of [0, 5, 20, 55, 84, 85, 92, 100]) { suwak(b, u); expect(svg().innerHTML).not.toMatch(/NaN|undefined|Infinity/); }
+    });
+    klik(b, "Przed"); expect(svg().textContent).toContain("⌀9,8");
+    klik(b, "Po"); expect(svg().textContent).toContain("⌀10 H7");
+  });
+  it("wiercenie na tokarce i lista metod", () => {
+    const b = render(createElement(WiercenieNaTokarce));
+    for (const u of [0, 7, 50, 85, 100]) { suwak(b, u); expect(b.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); }
+    klik(b, "Wiercenie"); expect(b.textContent).toContain("To wiercenie na tokarce");
+    const w = render(createElement(TrzyWskazowki));
+    expect(w.querySelectorAll(".rz-lista li")).toHaveLength(7);
+    klik(w, "Płytka z boku"); expect(w.querySelector("[role=status]")!.textContent).toBe("Zostaje jedna metoda: wytaczanie.");
+    klik(w, "Pełny materiał"); expect(w.querySelector("[role=status]")!.textContent).toContain("Żadna");
   });
 });
