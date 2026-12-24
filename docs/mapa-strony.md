@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 312 |
+| Strony publiczne w drzewku | 314 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 70 w 8 działach |
+| Artykuły Technologii | 71 w 9 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 81 z 81 |
+| Artykuły ze stanem „szkic” | 82 z 82 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 516 |
+| Źródła w rejestrze | 519 |
 
 ## Drzewko
 
@@ -247,10 +247,12 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (70 artykułów)
+### Obszar 2: Technologia (71 artykułów)
 
 ```text
 └── Technologia  →  /technologia
+    ├── Podstawy obróbki skrawaniem (1)  →  /technologia/podstawy
+    │   └── Czym jest obróbka skrawaniem?  →  /technologia/podstawy/czym-jest-obrobka-skrawaniem
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
@@ -334,14 +336,14 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── obroty (3)  →  /technologia/tag/obroty
         ├── posuw (8)  →  /technologia/tag/posuw
         ├── fz (3)  →  /technologia/tag/fz
-        ├── ap (6)  →  /technologia/tag/ap
+        ├── ap (7)  →  /technologia/tag/ap
         ├── ae (6)  →  /technologia/tag/ae
         ├── kc (4)  →  /technologia/tag/kc
         ├── moc (3)  →  /technologia/tag/moc
         ├── wydajność (2)  →  /technologia/tag/wydajnosc
         ├── czas (2)  →  /technologia/tag/czas
         ├── grubość-wióra (6)  →  /technologia/tag/grubosc-wiora
-        ├── wiór (10)  →  /technologia/tag/wior
+        ├── wiór (11)  →  /technologia/tag/wior
         ├── κr (6)  →  /technologia/tag/kat-przystawienia
         ├── geometria (2)  →  /technologia/tag/geometria
         ├── naroże (4)  →  /technologia/tag/naroze
@@ -423,6 +425,12 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę od `audit:jezyk`. Grafiki to rysunki i modele 3D razem.
 
 ### Technologia
+
+**Podstawy obróbki skrawaniem**
+
+| Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
+|---|---|---|---|---|---|---|---|
+| [Czym jest obróbka skrawaniem?](https://gcat.pl/technologia/podstawy/czym-jest-obrobka-skrawaniem) | 265 | 2 | 0 | 0 | 3 | podstawy | szkic |
 
 **Narzędzia**
 

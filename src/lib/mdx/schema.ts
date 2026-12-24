@@ -100,7 +100,7 @@ export type Haslo = z.infer<typeof hasloSchema>;
 // ───────────── Technologia: content/technologia/dzialy.yaml i <dział>/<slug>.mdx ─────────────
 
 /** Ikony działów (src/components/technologia/icons.tsx). */
-export const DZIAL_IKONY = ["frez", "plytka", "wzory", "proces", "mocowanie", "materialy", "strategie", "technologia", "tolerancje", "rzuty", "chropowatosc"] as const;
+export const DZIAL_IKONY = ["podstawy", "frez", "plytka", "wzory", "proces", "mocowanie", "materialy", "strategie", "technologia", "tolerancje", "rzuty", "chropowatosc"] as const;
 /** odnośnik do artykułu: <dział>/<slug> */
 export const artykulRef = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/, "artykuł: <dział>/<slug>");
 export const dzialSchema = z.strictObject({

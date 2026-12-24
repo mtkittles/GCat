@@ -33,7 +33,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | scalone (#314) |
 | **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | scalone (#315) |
 | **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | scalone, #316 |
-| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | w przeglądzie, #317 |
+| **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | scalone, #317 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
@@ -551,4 +551,14 @@ Jeden PR na karty 04.01–04.04, 04.06 i 04.07 (praca nocna 23–24.12.2026, kro
 | 04.04: otwarcie z grzbietami, s ≠ aₑ, wzór dokładny i tabela kontrolna (11,236; 0,2303; 0,6321), przekrój z pięcioma przejściami, osobne Dₑ na rysunku (64; 73,57), model „Dane z przykładu” (⌀12, rε 1,5) | `tech-grzbiety-przekroj`, `frez-kulisty-i-z-narozem.mdx`, `modele.ts` |
 | 04.06: otwarcie 10/20 mm, przekrój YZ T1 Z−7 / Z−14 / T2 z przejazdem w XZ, wymiary b i D, model „Dane z programu” ⌀20 × 6, bez obietnicy symulacji podcięcia, uwaga o szyjce i oprawce | `tech-rowek-teowy`, `frez-tarczowy-i-teowy.mdx` |
 | 04.07: otwarcie 1 × 45° vs 90°, oba kąty na przekroju, czoło ostre / ścięte, a = h + dₜ/2 − c, średnice dół/środek/góra (3/4/5 i 5/6/7), nawiercanie tylko odmianami dopuszczonymi, zakładka Y5, model z ostrym wierzchołkiem | `tech-faza-przekroj`, `frez-fazowy.mdx` |
+
+## Paczka F2a: odbiór
+
+Pierwszy PR paczki F (praca nocna 24.12.2026, kroki rekomendowane): dwie drogi w Technologii i nowy dział Podstawy z lekcją 1.1. Dalej F2b (atlas 15 metod 1.2, rozpoznawanie zabiegów 1.3) i F2c (programy 1.3.1 i 1.3.2).
+
+| Wymaganie | Dowód |
+|---|---|
+| /technologia: opis z raportu 02, wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu”, link przy wyszukiwarce, ścieżka ośmiu kroków po istniejących artykułach | `src/app/technologia/page.tsx`, `src/lib/sciezka.ts`, `tests/podstawy.test.ts` |
+| Dział „Podstawy obróbki skrawaniem” przed Narzędziami | `dzialy.yaml` (`order: 5`), `schema.ts`, ikona `IcoBasics` |
+| 1.1: pręt ⌀32 → wałek ⌀30, aₚ = 1 mm, komunikaty przy d = D i d > D, założenie jednego przejścia i współosiowości, szlifowanie jako skrawanie ziarnami, dwa pytania | `czym-jest-obrobka-skrawaniem.mdx`, `interaktywne-podstawy.tsx` |
 

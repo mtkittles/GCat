@@ -6,7 +6,8 @@ import TechCards from "@/components/technologia/TechCards";
 import { levelName } from "@/lib/gcodes";
 import { artHref, artsObszaru, artsOf, artykulow, dzialyObszaru, recent, TYP_LABEL } from "@/lib/technologia";
 import PageHead from "@/components/ui/PageHead";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Footprints, Search } from "lucide-react";
+import { SCIEZKA } from "@/lib/sciezka";
 import { meta } from "@/lib/seo";
 
 export const metadata: Metadata = meta({
@@ -25,11 +26,41 @@ export default function TechnologiaPage() {
   return (
     <div className="grid gap-6 tech">
       <PageHead title="Technologia" count={artykulow(publicArts.length)}
-        lead="Obróbka skrawaniem w całości: budowa i dobór narzędzi, płytki, wzory, proces, mocowanie, materiały i strategie. Wartości liczbowe zawsze ze wskazanym źródłem." />
-      <TechSearch arts={publicArts} dzialy={dzialy} />
+        lead="Poznaj podstawy skrawania i zaplanuj obróbkę części. Wybierz narzędzie, sprawdź sposób mocowania i oblicz parametry skrawania." />
+      <nav aria-label="Dwie drogi" className="tech-drogi">
+        <a href="#od-podstaw" className="tech-droga spot">
+          <Footprints aria-hidden /><b>Uczę się od podstaw</b><span>Osiem kroków po kolei, od wióra do procesu całej części.</span>
+        </a>
+        <a href="#szukaj" className="tech-droga spot">
+          <Search aria-hidden /><b>Szukam konkretnego tematu</b><span>Wyszukiwarka i działy prowadzą od razu do zagadnienia.</span>
+        </a>
+      </nav>
+      <div id="szukaj" className="tech-szukaj">
+        <TechSearch arts={publicArts} dzialy={dzialy} />
+        <a href="#od-podstaw" className="tech-szukaj-pods">Uczę się od podstaw<ArrowRight aria-hidden /></a>
+      </div>
       <section aria-labelledby="tech-dzialy" className="grid gap-3">
         <h2 id="tech-dzialy" className="sr-only">Działy</h2>
         <TechCards dzialy={cards} />
+      </section>
+      <section id="od-podstaw" aria-labelledby="tech-sciezka" className="grid gap-3">
+        <h2 id="tech-sciezka" className="sec-h">Uczę się od podstaw</h2>
+        <p className="tech-sc-lead">Obie drogi prowadzą do tych samych artykułów. Tu masz kolejność, w której warto je czytać.</p>
+        <ol className="tech-sc">
+          {SCIEZKA.map((k, i) => (
+            <li key={k.t}>
+              <span className="tech-sc-nr" aria-hidden>{i + 1}</span>
+              <span className="tech-sc-txt">
+                <b>{k.t}</b>
+                <span>{k.opis}</span>
+                <span className="tech-sc-art">{k.art.map((key) => {
+                  const a = publicArts.find((x) => x.key === key);
+                  return a ? <Link key={key} href={artHref(a)}>{a.title}</Link> : null;
+                })}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
       {latest.length > 0 && (
         <section aria-labelledby="tech-nowe" className="grid gap-3">

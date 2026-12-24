@@ -191,9 +191,18 @@ export const IcoBook = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Podstawy: pręt ze stopniem po toczeniu i ostrze noża (a). */
+export const IcoBasics = ({ className, ...p }: P) => (
+  <Svg className={`di-basics ${className ?? ""}`} {...p}>
+    <path d="M2.5 8h9v8h-9z" />
+    <path d="M11.5 9.5h6v5h-6" />
+    <path className="a" d="M17.5 14.5 21 19.5h-4.5z" />
+  </Svg>
+);
+
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty, chropowatosc: IcoRough,
+  podstawy: IcoBasics, frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty, chropowatosc: IcoRough,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;
