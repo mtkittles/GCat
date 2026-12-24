@@ -159,7 +159,7 @@ jest pomijany. Nie poszerzaj doku ani nie dodawaj pełnej szerokości stałych p
 
 ## Treść: rysunki, wzory, programy (zatwierdzone 2026-11-22, PR #176)
 
-Obowiązuje we wszystkich działach (Technologia, karty kodów, lekcje) po zatwierdzeniu pilota (artykuł „Frez trzpieniowy walcowy”).
+Obowiązuje we wszystkich działach (Technologia, karty kodów, lekcje) po zatwierdzeniu pilota (artykuł „Frez palcowy walcowo-czołowy”).
 
 - **Podpis rysunku** — jedno, dwa zdania: co widać i na co patrzeć. Bez listy numerów („1 chwyt · 2 szyjka…”).
   Legenda kolorów linii zostaje.

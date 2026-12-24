@@ -45,8 +45,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F2c1** Podstawy: Toczenie | lekcja 1.3.1, osiem programów O3101–O3108 w lekcji i galerii | 03 (1.3.1) | T22 | scalone (#322) |
 | **F2c2** Podstawy: Frezowanie | lekcja 1.3.2, dwanaście programów O3201–O3212, gwint po frezie do gwintów w 3D | 03 (1.3.2) | T22 | scalone (#323) |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
-| **G1** Odbiór | próby T01–T22, wynik każdej karty (`docs/raport-01-09-odbior.md`), dawne kotwice, filtry w adresie, wąskie ekrany | wszystkie | T09, T10, T21, T22 | draft PR |
-| **G2** Katalogi | sekcje katalogu Narzędzia, ścieżki i przykład frezowania w Obliczeniach | 04, 06 | T21 | po G1 |
+| **G1** Odbiór | próby T01–T22, wynik każdej karty (`docs/raport-01-09-odbior.md`), dawne kotwice, filtry w adresie, wąskie ekrany | wszystkie | T09, T10, T21, T22 | scalona, #324 |
+| **G2** Katalogi | pięć grup, ścieżki „Toczę” i „Frezuję”, 27 miniatur, opisy kart, artykuł „Dobór parametrów frezowania” | 02, 04, 06 | T21 | draft PR |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
 
 ## Paczka A: odbiór

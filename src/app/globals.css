@@ -308,6 +308,9 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 /* ---------- artykuły ---------- */
 .article h2 { font-size: var(--fs-h2); font-weight: 700; margin-top: 1.5rem; scroll-margin-top: 4.5rem; line-height: 1.25; }
+/* odnośnik w tekście: kolor tekstu z podkreśleniem (docs/standard-ui.md) */
+.article :where(p, li, td) a:where(:not([class])) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: 1px; }
+.article :where(p, li, td) a:where(:not([class])):hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .article :where(p) { max-width: 68ch; line-height: 1.72; font-size: var(--fs-text); color: var(--ink-2); }
 .article :where(ul:not([class]), ol:not([class])) { max-width: 68ch; line-height: 1.72; padding-left: 1.3rem; display: grid; gap: .35rem; font-size: var(--fs-text); color: var(--ink-2); }
 .article ul { list-style: disc; } .article ol { list-style: decimal; }

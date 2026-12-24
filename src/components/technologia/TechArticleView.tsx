@@ -54,7 +54,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
       {edit("head", (
         <PageBanner plain title={a.title}
           meta={<p className="tech-meta">
-            {a.stan === "szkic" && <span className="tech-meta-szkic" title="Treść czeka na weryfikację merytoryczną">szkic</span>}
+            {a.stan === "szkic" && <span className="tech-meta-szkic"><Link href={`${dzialHref(dzial.slug)}#szkic`}>szkic</Link></span>}
             {a.plan === "pro" && <span className="tech-meta-pro">Pro</span>}
             <span>{levelName(a.poziom)}</span>
             {a.obrobka.length > 0 && <span>{a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")}</span>}
@@ -115,7 +115,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
               {a.obrobka.map((o) => <span key={o}>{OBROBKA_LABEL[o]}</span>)}
               <span>{a.minutes} min</span>
             </div>
-            {a.stan === "szkic" && <p className="tech-q-note">Szkic — treść czeka na weryfikację merytoryczną.</p>}
+            {a.stan === "szkic" && <p className="tech-q-note"><Link href={`${dzialHref(dzial.slug)}#szkic`}>Co znaczy „szkic”?</Link></p>}
           </div>
           <nav className="cq-card cq-toc" aria-label="W tym artykule">
             <p className="cq-l">W tym artykule</p>

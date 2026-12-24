@@ -106,13 +106,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Rowek musi być szerszy od freza co najmniej o 60%.
   - Helical Solutions podaje dla obróbki wysokowydajnej szerokość skrawania 7–30% średnicy freza, a dla rowków 10–15%.
   - Głębokość może sięgać 2 × D, czyli większej części długości ostrzy.
-  - Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z 4 ostrzami, rowek 16 mm, krok 1,5 mm (15% średnicy), h_max 0,05 mm, 4777 obr/min.
+  - Przykład z wartościami przyjętymi do rachunku: frez ⌀10 mm z 4 ostrzami, rowek 16 mm, krok 1,5 mm (15% średnicy), h_max 0,05 mm, 4775 obr/min.
   - Program niżej robi rowek 16 mm frezem ⌀10 na głębokości 10 mm.
   - Jedna pętla to podprogram O1000 w trybie przyrostowym G91: dwa łuki G03, z których drugi przesuwa środek pętli o 1,5 mm.
   - M98 wywołuje go 12 razy.
   - Podpis: Rowek 16 mm frezem ⌀10: 12 pętli po 1,5 mm na głębokości 10 mm.
   - 3. `M98 P1000 L12` wywołuje podprogram pętli 12 razy.
-  - F1340` to przednia połowa pętli: półokrąg o promieniu 3 mm od Y20 do Y26.
+  - F1337` to przednia połowa pętli: półokrąg o promieniu 3 mm od Y20 do Y26.
   - I0.75 J-3.` wraca tylną połową do dołu pętli i przesuwa środek o 1,5 mm w X.
   - Seco Tools wymaga rowka szerszego od freza co najmniej o 60%.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.

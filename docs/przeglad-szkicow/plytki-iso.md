@@ -6,7 +6,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 [Strona](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) · [Edytor](https://gcat.pl/edytor/technologia/plytki-iso/oznaczenie-plytek-tokarskich) · dodano 2026-11-28 · poziom 1
 
-**Źródła (6)**
+**Źródła (9)**
 
 - ISO: ISO 1832:2017 — Indexable inserts for cutting tools — Designation (2017 (wydanie 6), potwierdzona 2022) — [otwórz](https://www.iso.org/standard/69202.html)  
   potwierdza: zakres normy; symbole obowiązkowe 5.1–5.7 (kształt, kąt przyłożenia, klasa tolerancji, mocowanie i łamacz, wielkość, grubość, naroże), symbole opcjonalne 6.2 (stan krawędzi) i 6.3 (kierunek posuwu); stany krawędzi E, T,…
@@ -18,44 +18,37 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   potwierdza: kształty A 85°, C 80°, E 75°, H 120°, L, O 135°, R, S 90°, T 60°; kąty przyłożenia A 3°, B 5°, C 7°, D 15°, E 20°, F 25°, G 30°, N 0°, P 11°; otwór i łamacz (strona jedna albo obie, otwór walcowy, pogłębienie 40–60° i 7…
 - Kyocera: Turning Indexable Inserts Identification System — katalog płytek tokarskich, s. B2 — [otwórz](https://asia.kyocera.com/products/cuttingtools/wp-content/uploads/2016/11/B.pdf)  
   potwierdza: kształty B 82°, D 55°, F 50°, K 55° (równoległobok), M 86°, P pięciokąt, V 35°, W trygon 80°; naroże 00 — ostre; zapis calowy grubości w 1/16 cala i promienia w 1/64 cala
+- Mitsubishi Materials: Turning inserts — Identification, tabela symboli wielkości według kształtu i okręgu wpisanego — [otwórz](https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html)  
+  potwierdza: tabela symboli wielkości według kształtu i okręgu wpisanego: T 11/16/22/27/33, S i R 06/09/12/15/19, W 04/06/08
+- Walter: Designation key for Walter Turn cutting inserts (PDF) — symbol wielkości i długość krawędzi dla okręgu wpisanego — [otwórz](https://cdn.walter-tools.com/files/sitecollectiondocuments/technicalinformation/en-gb/turning-designation-key-walter-turn-cutting-inserts-en-gb.pdf)  
+  potwierdza: długości krawędzi i symbole dla okręgu 12,7 mm: C 12 (12,9), D 15 (15,5), S 12 (12,7), T 22 (22,1), W 08 (8,7); dla 15,875 mm: C 16, S 15, T 27, W 10
+- Sandvik Coromant: Katalog uzupełniający, T-Max P, CNMG 12 04 04/08/12 — efektywna długość krawędzi LE 12,5 / 12,1 / 11,7 mm — [otwórz](https://epublications.sandvik.coromant.com/frontend/catalogs/1151657/1/pdf/print/bk_19.pdf)  
+  potwierdza: CNMG 12 04 08 — efektywna długość krawędzi LE 12,1 mm, IC 12,70 mm
 - ISO: ISO 3002-1 — Basic quantities in cutting and grinding — Part 1: Geometry of the active part of cutting tools — General terms, reference systems, tool and working angles, chip breakers (1982 (wydanie 2), zmiana Amd 1:1992) — [otwórz](https://www.iso.org/standard/8052.html)  
   potwierdza: powierzchnia natarcia, powierzchnia przyłożenia, krawędź skrawająca, naroże, łamacz wióra (definicje części ostrza)
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (32 miejsca):
+- [ ] Wartości liczbowe zgodne ze źródłami (19 miejsc):
+  - C oznacza romb 80°, N kąt przyłożenia płytki 0°, M określa tolerancje, a G oznacza otwór walcowy i łamacz wióra po obu stronach.
   - Podpis: Model poglądowy: okrąg wpisany 12,7 mm (T i V — 9,525 mm), grubość 4,76 mm, otwór i łamacz wióra uproszczone.
   - Tabela: C · romb · 80°
   - Tabela: D · romb · 55°
   - Tabela: V · romb · 35°
-  - Tabela: E · romb · 75°
-  - Tabela: M · romb · 86°
-  - Tabela: F · romb · 50°
-  - Tabela: A · równoległobok · 85°
-  - Tabela: B · równoległobok · 82°
   - Tabela: K · równoległobok · 55°
   - Tabela: T · trójkąt · 60°
   - Tabela: S · kwadrat · 90°
   - Tabela: W · trygon · 80°
-  - Tabela: P · pięciokąt · 108°
-  - Tabela: H · sześciokąt · 120°
-  - Tabela: O · ośmiokąt · 135°
-  - Tabela: L · prostokąt · 90°
-  - Litera N oznacza kąt przyłożenia 0°, czyli płytkę negatywową.
-  - Tabela: Kąt przyłożenia · 0° · 3° · 5° · 7° · 11° · 15° · 20° · 25° · 30°
+  - N oznacza 0°, czyli płytkę negatywową.
+  - Tabela: Kąt przyłożenia · 0° · 5° · 7° · 11° · 15° · 20°
+  - Przy okręgu 12,7 mm klasa G dopuszcza ±0,025 mm na średnicy d, a klasa M kilka razy więcej.
   - Tabela: W · z pogłębieniem 40–60° · bez łamacza
   - Tabela: T · z pogłębieniem 40–60° · z jednej strony
-  - Tabela: B · z pogłębieniem 70–90° · bez łamacza
-  - Tabela: H · z pogłębieniem 70–90° · z jednej strony
-  - Płytka CNMG 12… ma okrąg wpisany 12,7 mm.
-  - Promień naroża rε w dziesiątych częściach milimetra: 04 to 0,4 mm, 08 to 0,8 mm, 12 to 1,2 mm.
-  - Przykład dla trzech płytek (średnice okręgu wpisanego 12,7 i 9,525 mm, czyli 4/8 i 3/8 cala):
-  - Podpis: Romb 80° (CNMG 12…); Romb 55° (DCMT 11…); Romb 35° (VBMT 16…)
-  - Przy trójkącie bok jest dłuższy niż średnica okręgu wpisanego √3 razy.
-  - Okrąg 12,7 mm daje bok około 22,0 mm, czyli symbol 22, np.
-  - Symbol wielkości to nie średnica okręgu wpisanego: CNMG 12… ma okrąg 12,7 mm, a DCMT 11… okrąg 9,525 mm.
-  - Zapis calowy i metryczny: CNMG 432 i CNMG 120408 to ta sama płytka; promień 1/32 cala (0,79 mm) zapisuje się metrycznie jako 08.
-  - Komentarz przy wymianie narzędzia z kodem płytki, np. `T0101 (NOZ CNMG 120408)`, ustawia w symulatorze tokarki kształt płytki i promień naroża 0,8 mm.
+  - Dla trójkąta o średnicy okręgu wpisanego 12,7 mm jest to 22.
+  - Promień rε w dziesiątych częściach milimetra: 04 to 0,4 mm, 08 to 0,8 mm, 12 to 1,2 mm.
+  - Podpis: Romb 80°, symbol 12; Romb 55°, symbol 11; Romb 35°, symbol 16; Trójkąt, symbol 22
+  - Zaokrąglone naroże go skraca: dla CNMG 120408 Sandvik Coromant podaje efektywną długość krawędzi 12,1 mm.
+  - Ten sam okrąg, różne symbole: CNMG 12, DNMG 15, TNMG 22 i WNMG 08 mają okrąg wpisany 12,7 mm.
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
@@ -75,26 +68,36 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   potwierdza: długi, niełamany wiór — m.in. za duży promień naroża, wybrać mniejszy; wiór uderzający — m.in. za mały promień naroża, wybrać większy; zła chropowatość — płytka wiper albo większy promień, mniejszy posuw
 - Mitsubishi Materials: Basic Turning — kurs e-learningowy producenta, rozdział Insert selection for external turning (kształt, wielkość, promień naroża) — [otwórz](https://www.mmc-carbide.com/permanent/courses/75/internal-selection-for-external-turning.html)  
   potwierdza: romb 80° do obróbki zgrubnej i wykańczającej czół i średnic; romb 55° i 35° do kopiowania; kwadrat negatywowy — obie strony, osiem krawędzi, najtańszy, ale nie do toczenia wzdłużnego i czoła jednym nożem; trójkąt — wiel…
-- ISO: ISO 5608:1995 — Turning and copying tool holders and cartridges for indexable inserts — Designation — [otwórz](https://www.iso.org/standard/21905.html)  
+- ISO: ISO 5608:2012 — Turning and copying tool holders and cartridges for indexable inserts — Designation (2012 (wydanie 4), potwierdzona 2023) — [otwórz](https://www.iso.org/standard/60180.html)  
   potwierdza: odmiana oprawki J — kąt przystawienia 93°, L — 95° (oprawki do kopiowania i toczenia wzdłużnego z płytką C, D, V)
 - Mitsubishi Materials: Formula for turning — prędkość skrawania, posuw, czas skrawania, teoretyczna chropowatość (informacja techniczna producenta) — [otwórz](https://www.mmc-carbide.com/en_jp/technical_information/formula/tec_turning_formula)  
   potwierdza: h = f² / (8 · RE) · 1000 [µm]; przykład f = 0,2 mm/obr, RE = 0,8 mm → 6,25 µm
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (11 miejsc):
-  - Romb 80° (C): toczenie zgrubne i wykańczające czół i średnic.
+- [ ] Wartości liczbowe zgodne ze źródłami (21 miejsc):
+  - W kodzie VBMT 160404 litera V oznacza romb 35°, a końcowe 04 promień naroża 0,4 mm.
+  - Romb 80° (C): toczenie zgrubne i wykańczające średnic i czół.
   - Romb 55° (D) i 35° (V): kopiowanie konturu.
-  - Trygon 80° (W): wiele naroży przy mocnej krawędzi, do mniejszych głębokości skrawania.
+  - Kwadrat (S): mocne naroże 90°.
+  - Trójkąt (T): trzy naroża na stronę, krawędź słabsza niż w rombie 80°.
+  - Trygon (W): też trzy naroża na stronę, ale po 80°.
+  - To płytki negatywowe z literą N, czyli o kącie przyłożenia 0°.
+  - Płytka VBMT z dekodera ma literę B i kąt 5°.
   - Podpis: Model poglądowy: płytka negatywowa z otworem i łamaczem z obu stron, okrąg wpisany 12,7 mm (T i V — 9,525 mm).
   - Typowe promienie w toczeniu to około 0,4–1,2 mm.
   - Trzy kąty przy narożu leżą na jednej prostej, więc sumują się do 180°:
-  - Płytka C w oprawce L zejdzie więc tylko po stoku łagodniejszym niż 5°, a płytka V po stoku do 52°.
+  - Dla płytki V w oprawce J wartość 52° oznacza więc brak luzu, a nie kąt do programu.
   - Przykład rachunkowy (wartości przyjęte do rachunku): posuw f = 0,2 mm/obr i trzy promienie naroża.
   - Podpis: Promień 0,4 mm; Promień 0,8 mm; Promień 1,2 mm
   - Przykład: h = 3,2 µm przy promieniu 0,8 mm.
   - Podpis: Wzór przekształcony; Posuw dla h = 3,2 µm
-- [ ] Wzory (5): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
+  - Podpis: Posuw 0,2 mm/obr: przybliżenie i model dwóch łuków
+  - Tabela: 0,4 mm · 12,50 µm · 12,70 µm
+  - Tabela: 0,8 mm · 6,25 µm · 6,27 µm
+  - Tabela: 1,2 mm · 4,17 µm · 4,17 µm
+  - Symulator pokazuje tor: promienie 0,4 i 0,8 mm możesz w nim porównać na łuku i fazie.
+- [ ] Wzory (6): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
@@ -103,12 +106,12 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 [Strona](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) · [Edytor](https://gcat.pl/edytor/technologia/plytki-iso/lamacze-wiora) · dodano 2026-11-28 · poziom 1
 
-**Źródła (6)**
+**Źródła (7)**
 
 - Sandvik Coromant: How to achieve good component quality in turning — wiór, kąt przystawienia, chropowatość, płytki wiper (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning)  
   potwierdza: trzy sposoby łamania wióra: samoczynnie (np. żeliwo szare), o narzędzie, o przedmiot; czynniki: geometria płytki (szerokość rowka), promień naroża (mniejszy lepiej kontroluje wiór), kąt przystawienia (kierunek spływu),…
 - Sandvik Coromant: How to choose correct turning insert — dobór płytki tokarskiej (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-choose-correct-turning-insert)  
-  potwierdza: trzy podstawowe geometrie płytek: wykańczająca, średnia, zgrubna; wykres obszaru pracy każdej geometrii w układzie posuw–głębokość skrawania na podstawie akceptowalnego łamania wióra; geometrie wiper: -WF — lepsza kontr…
+  potwierdza: trzy podstawowe geometrie płytek: wykańczająca, średnia, zgrubna; wykres obszaru pracy każdej geometrii w układzie posuw–głębokość skrawania na podstawie akceptowalnego łamania wióra; geometrie wiper: -WL i -WF — lepsza…
 - Sandvik Coromant: Troubleshooting in turning — kontrola wióra, chropowatość, zadziory (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-us/knowledge/general-turning/troubleshooting-turning)  
   potwierdza: długi wiór owijający się wokół narzędzia — za mały posuw lub głębokość dla geometrii, za duży promień naroża, nieodpowiedni kąt przystawienia; bardzo krótki, sklejony wiór — za twarde łamanie, za duży posuw, skrócona tr…
 - Mitsubishi Materials: Advanced Turning — kurs e-learningowy producenta, rozdziały Chip control, Factors affecting chip control, Functions of chip breakers, Basics of designing chip breakers — [otwórz](https://www.mmc-carbide.com/permanent/courses/75/chip-control.html)  
@@ -117,20 +120,23 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   potwierdza: typy wióra A–E przy toczeniu stali: A — splątany wiór ciągły, B — długi regularny wiór ciągły (zwój 50 mm i więcej), C — 1–5 zwojów do 50 mm (dobry), D — jeden zwój (dobry), E — mniej niż zwój, rozpryskiwanie, drgania,…
 - Sandvik Coromant: Metal cutting training handbook — część Turning: kąt przystawienia a grubość wióra (2017.11) — [otwórz](https://api.dgisupply.ca/uploads/literature/0F05F3n1r0r00cFjfpG1mVHh5bNAluN3Ddh1FdO0.pdf)  
   potwierdza: kąt przystawienia i promień naroża zmieniają przekrój wióra; przy kącie przystawienia 45° hex ≈ fn · 0,71; grubość wióra hex = fn · sin κr
+- Canadian Centre for Occupational Health and Safety: Metalworking Machines – Lathes — zasady bezpiecznej pracy — [otwórz](https://www.ccohs.ca/oshanswers/safety_haz/metalworking/lathes.pdf)  
+  potwierdza: wióry usuwa się dopiero po zatrzymaniu tokarki, odkurzaczem, szczotką albo zgarniaczem
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (8 miejsc):
-  - Tabela: B · ciągły, regularny, zwój 50 mm i dłuższy · zły: długi wiór
-  - Tabela: C · od 1 do 5 zwojów, krótszy niż 50 mm · dobry
-  - Przykład rachunkowy (wartości przyjęte do rachunku): ten sam łamacz i posuw 0,2 mm/obr w dwóch oprawkach.
-  - Oprawka L ma κr = 95°, oprawka D ma κr = 45°.
-  - Podpis: Oprawka L, κr = 95°; Oprawka D, κr = 45°; Posuw dla h = 0,2 mm przy 45°
-  - W oprawce D wiór jest o około 30% cieńszy, więc ten sam łamacz może przestać go łamać.
-  - Żeby wrócić do grubości 0,2 mm, trzeba zwiększyć posuw do około 0,28 mm/obr.
-  - Pomaga większy posuw, łamacz do mniejszych posuwów, mniejszy promień naroża albo kąt przystawienia bliższy 90°.
+- [ ] Wartości liczbowe zgodne ze źródłami (9 miejsc):
+  - Tabela: B · długi, regularnie zwinięty, ponad 50 mm · niekorzystny: trudno go odprowadzić
+  - Tabela: C · od 1 do 5 zwojów, krótszy niż 50 mm · korzystny
+  - Kąt przystawienia: w zakresie do 90° mniejszy kąt przystawienia przy tym samym posuwie daje cieńszą warstwę, a cienki wiór trudniej złamać.
+  - Przykład rachunkowy (wartości przyjęte do rachunku): posuw 0,2 mm/obr i dwa kąty przystawienia, κr = 95° i κr = 45°.
+  - Podpis: Styl L, κr = 95°; Styl D, κr = 45°; Posuw dla h = 0,2 mm przy 45°
+  - Przy 45° warstwa jest o około 29% cieńsza, więc ten sam łamacz może przestać łamać wiór.
+  - Z rachunku wychodzi posuw około 0,28 mm/obr.
+  - Przy stałym promieniu naroża przejście z 0,20 na 0,28 mm/obr zwiększa teoretyczną wysokość śladu prawie dwa razy (Kształt i promień naroża).
+  - Do rozważenia są łamacz do mniejszych posuwów, mniejszy promień naroża albo kąt przystawienia bliższy 90°.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
-- [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
+- [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
 
@@ -138,7 +144,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 [Strona](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) · [Edytor](https://gcat.pl/edytor/technologia/plytki-iso/grupy-materialowe-iso-513) · dodano 2026-11-28 · poziom 1
 
-**Źródła (7)**
+**Źródła (8)**
 
 - ISO: ISO 513 — Classification and application of hard cutting materials for metal removal with defined cutting edges — Designation of the main groups and groups of application (2012 (wydanie 4)) — [otwórz](https://www.iso.org/standard/59932.html)  
   potwierdza: zapis z symbolem materiału, np. HC-K20, HW-P10; grupy zastosowań P, M, K, N, S, H, ich kolory i zakres materiałów; numery grup zastosowań P01–P50, M01–M40, K01–K40, N01–N30, S01–S30, H01–H30 z numerami pośrednimi co 5 (…
@@ -149,30 +155,32 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - Sandvik Coromant: Workpiece materials — sześć grup ISO i klasyfikacja MC (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials)  
   potwierdza: sześć grup ISO o różnej skrawalności; H — stal 45–65 HRC i żeliwo zabielone 400–600 HB; stal powyżej około 48 HRC należy do H
 - Sandvik Coromant: How to do turning in different materials — toczenie stali, stali nierdzewnych i żeliwa (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-do-turning-in-different-materials)  
-  potwierdza: stal nierdzewna ferrytyczna i martenzytyczna sklasyfikowana jako P5; austenityczna to M1 i M2
+  potwierdza: stal nierdzewna ferrytyczna i martenzytyczna sklasyfikowana jako P5
 - ISCAR: Material groups according to DIN / ISO 513 and VDI 3323 — tabela grup 1–41 z kc1 i mc (wyciąg z katalogu) — [otwórz](https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf)  
   potwierdza: kc1 dla grup 1–41: stal niestopowa 1350–1900, niskostopowa 1675–1800, wysokostopowa i narzędziowa 2450–2500, nierdzewna 1875–2150, żeliwo 1150–1420, aluminium 700–800, miedź i mosiądz 700, stopy żaroodporne 2600–3300, t…
+- ISCAR: Drilling Handbook — Material groups according to DIN/ISO 513 and VDI 3323, kc1 i mc dla numerów 1–41 (s. 320) — [otwórz](https://www.iscar.com/Catalogs/Publication/english_1/Drilling_Handbook/Drilling_Handbook_flipview/files/basic-html/page322.html)  
+  potwierdza: w kolumnie ISO numery 12–13 (stal nierdzewna ferrytyczna i martenzytyczna) i 14 (austenityczna i duplex) stoją przy M; numery 29–30 to materiały niemetalowe z kc1 200 N/mm²; tytan (36–37) ma tu kc1 1160 i 1245 N/mm²
 - Mitsubishi Materials: Formulae for cutting power — wzór na moc przy toczeniu, tabela Kc w zależności od posuwu, przykład (informacja techniczna producenta) — [otwórz](https://www.mmc-carbide.com/us/technical_information/formula/tec_turning_cutting_power_formula)  
   potwierdza: Pc = ap · f · vc · Kc / (60 · 10³ · η); stal miękka (mild steel) 520 MPa — Kc 3610 przy f 0,1 i 3100 przy f 0,2 mm/obr; żeliwo szare 200 HB — Kc 2110 przy f 0,1 i 1800 przy f 0,2 mm/obr; przykład ap 3 mm, f 0,2 mm/obr,…
 
 **Do sprawdzenia**
 
 - [ ] Wartości liczbowe zgodne ze źródłami (15 miejsc):
-  - Sandvik Coromant zalicza do grupy H stal o twardości 45–65 HRC (twardość w skali Rockwella) i żeliwo zabielone o twardości 400–600 HB.
-  - Właściwa siła skrawania kc1 to siła potrzebna do zebrania wióra o przekroju 1 mm × 1 mm.
-  - Według tabeli ISCAR metale nieżelazne mają kc1 700–800 N/mm², a materiały hartowane 4500–4700 N/mm².
-  - W grupie S rozrzut jest duży: tytan ma 1700–2110 N/mm², a stopy na bazie niklu i kobaltu 3300 N/mm².
-  - W tabeli Mitsubishi Materials przy posuwie 0,2 mm/obr stal miękka ma Kc 3100 MPa, a żeliwo szare 1800 MPa.
-  - Moc rośnie wprost z kc, więc przy tych samych parametrach żeliwo szare wymaga około 40% mniej mocy niż stal.
-  - Numer 01: posuw 0,06 mm/obr przy korzystnych warunkach skrawania.
-  - Numer 50: posuw 1,2 mm/obr przy niekorzystnych warunkach, np. skrawaniu przerywanym.
-  - Przykład poglądowy (wartości przyjęte do rachunku): toczenie wykańczające wałka ze stali konstrukcyjnej z posuwem 0,1 mm/obr, przedmiot w kłach.
-  - Posuw leży przy dolnym końcu zakresu 0,06–1,2 mm/obr z raportu, a warunki są dobre.
-  - Toczenie zgrubne odkuwki ze zgorzeliną z posuwem 0,4 mm/obr przesuwa wybór w stronę wyższych numerów.
-  - Dane z tabeli Mitsubishi Materials: głębokość skrawania 3 mm, posuw 0,2 mm/obr, prędkość skrawania 120 m/min, sprawność 0,8.
-  - Sandvik Coromant podaje granicę około 48 HRC.
-  - W tabeli ISCAR według VDI 3323 stoi w grupach 12–13, razem ze stalą austenityczną.
-  - Kc i kc1 to nie to samo: Mitsubishi Materials podaje Kc dla konkretnego posuwu, a ISCAR kc1 dla wióra grubości 1 mm.
+  - P01: posuw 0,06 mm/obr w korzystnych warunkach.
+  - P50: posuw 1,2 mm/obr w niekorzystnych warunkach.
+  - Właściwa siła skrawania kc1 to wartość odniesienia dla warstwy o grubości 1 mm i przekroju 1 mm² w warunkach tabeli.
+  - Tabela: P · 1–11 · 1350 · 2500
+  - Tabela: M · 12–14 · 1875 · 2150
+  - Tabela: K · 15–20 · 1150 · 1420
+  - Tabela: N · 21–28 · 700 · 800
+  - Tabela: S · 31–37 · 1700 · 3300
+  - Tabela: H · 38–41 · 4500 · 4700
+  - Inne wydania podają inne liczby: w podręczniku wiercenia ISCAR tytan ma 1160 i 1245 N/mm².
+  - Dane z tabeli Mitsubishi Materials: głębokość skrawania 3 mm, posuw 0,2 mm/obr, prędkość skrawania 120 m/min.
+  - Stal miękka ma kc 3100 N/mm², a żeliwo szare 1800 N/mm².
+  - Przy tych samych nastawach żeliwo szare potrzebuje tu o około 42% mniej mocy.
+  - Sandvik Coromant opisuje grupę H jako stal 45–65 HRC, a w innym miejscu podaje około 48 HRC.
+  - Między 45 a 48 HRC decyduje katalog narzędzia.
 - [ ] Wzory (1): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
@@ -182,14 +190,20 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 [Strona](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) · [Edytor](https://gcat.pl/edytor/technologia/plytki-iso/gatunki-i-powloki) · dodano 2026-11-28 · poziom 2
 
-**Źródła (10)**
+**Źródła (13)**
 
 - Sandvik Coromant: Cutting tool materials — materiały narzędziowe (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-us/knowledge/materials/cutting-tool-materials)  
   potwierdza: węglik powlekany łączy węglik spiekany z powłoką, razem tworzą gatunek dopasowany do zastosowania, pierwszy wybór w wielu narzędziach; CVD — reakcje chemiczne w 700–1050 °C, duża odporność na ścieranie i dobra przyczepn…
 - Mitsubishi Materials: Tool grades — kurs e-learningowy producenta, rozdziały Coating, CVD Coating, PVD Coating — [otwórz](https://mmc-carbide.com/permanent/courses/91/coating.html)  
-  potwierdza: powlekanie od 1969 r., warstwy grubości kilku µm, twardość 2000–3000 HV, materiały TiC, TiN, TiCN, Al2O3; CVD 900–1100 °C, powłoki wielowarstwowe, Al2O3 twardy w wysokiej temperaturze i chroni podłoże przed ciepłem (kra…
+  potwierdza: materiały TiC, TiN, TiCN, Al2O3; CVD 900–1100 °C, powłoki wielowarstwowe, Al2O3 twardy w wysokiej temperaturze i chroni podłoże przed ciepłem (kraterowe zużycie, odkształcenie plastyczne), grubsza powłoka łatwiej się wy…
 - CERATIZIT: Cutting tools — which is the right coating? (poradnik producenta, toczenie) — [otwórz](https://cuttingtools.ceratizit.com/tr/en/machining-know-how/turning/advisor/cutting-tool-coating.html)  
-  potwierdza: CVD — powłoki 5–12 µm, czasem do 20 µm; TiC, TiCN, TiN, Al2O3
+  potwierdza: CVD — powłoki 5–12 µm, w niektórych przypadkach do 20 µm, TiC, TiCN, TiN, Al2O3, jedna albo wiele warstw; gruba powłoka zaokrągla krawędź; PVD — przykłady powłok o grubości 1–7 µm i 1–4 µm
+- Production Machining: Ceratizit Standard Insert Grades for Optimized Steel Turning — powłoka CVD Ti(C,N)/Al2O3/TiN ze złotą warstwą zewnętrzną — [otwórz](https://productionmachining.com/products/ceratizit-standard-insert-grades-for-optimized-steel-turning)  
+  potwierdza: złota zewnętrzna warstwa TiN w układzie Ti(C,N)/Al2O3/TiN ułatwia zauważenie zużycia
+- Sandvik Coromant: Turning inserts and grades for non-ferrous materials — gatunek H10 (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-non-ferrous-materia)  
+  potwierdza: H10 — niepowlekany węglik o ostrej krawędzi, pierwszy wybór do toczenia stopów aluminium
+- WIDIA: Inserts for machining aluminum — geometria AL, polerowana powierzchnia natarcia (strona producenta) — [otwórz](https://www.widia.com/ca/en/products/turning/od-and-id-turning/high-performance-inserts/inserts-for-machining-aluminum.html)  
+  potwierdza: geometria AL — polerowana powierzchnia natarcia i ostra krawędź ograniczają narost
 - Sandvik Coromant: How to choose correct turning insert — dobór płytki tokarskiej (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-choose-correct-turning-insert)  
   potwierdza: gatunek dobiera się według materiału (ISO P, M, K, N, S, H), rodzaju obróbki (wykańczająca, średnia, zgrubna) i warunków (dobre, średnie, trudne); geometria i gatunek uzupełniają się
 - Sandvik Coromant: Turning inserts and grades for steel — gatunki CVD i PVD, obszar zastosowania (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel)  
@@ -207,16 +221,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (9 miejsc):
-  - Powłoki mają grubość kilku mikrometrów i twardość 2000–3000 HV (twardość Vickersa).
-  - Powstaje w reakcjach chemicznych w wysokiej temperaturze, około 700–1100 °C (zakresy producentów są w tabeli niżej).
-  - Ma zwykle 5–12 µm, czasem do 20 µm.
-  - Powstaje w niższej temperaturze, około 400–700 °C.
-  - Tabela: Temperatura · 700–1050 °C (Sandvik), 900–1100 °C (Mitsubishi) · 400–600 °C (Sandvik), do 700 °C (Mitsubishi)
-  - Tabela: Grubość · 5–12 µm, czasem do 20 µm (CERATIZIT) · brak danej w źródłach
-  - Podpis: Symbole twardych materiałów skrawających według ISO 513 (tab. 1–4)
+- [ ] Wartości liczbowe zgodne ze źródłami (4 miejsca):
+  - Tabela: Temperatura nanoszenia · 700–1050 °C (Sandvik), 900–1100 °C (Mitsubishi) · 400–600 °C (Sandvik), do 700 °C (Mitsubishi)
+  - Tabela: Grubość (CERATIZIT) · zwykle 5–12 µm, w niektórych przypadkach do 20 µm · przykłady 1–4 µm i 1–7 µm
   - Tabela: HW · węglik niepowlekany, głównie WC, ziarno od 1 µm
   - Tabela: HF · węglik niepowlekany, głównie WC, ziarno poniżej 1 µm
+- [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (1 zdanie):
+  - Grubsza powłoka nie zawsze pracuje dłużej: może łatwiej się wykruszyć i bardziej zaokrągla krawędź.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
@@ -225,63 +236,64 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 [Strona](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) · [Edytor](https://gcat.pl/edytor/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) · dodano 2026-11-28 · poziom 1
 
-**Źródła (7)**
+**Źródła (10)**
 
-- ISO: ISO 5608:1995 — Turning and copying tool holders and cartridges for indexable inserts — Designation — [otwórz](https://www.iso.org/standard/21905.html)  
-  potwierdza: zakres: oprawki i kasety z trzonkiem prostokątnym do płytek wymiennych, wytaczaki w ISO 6261; dziesięć pozycji, 1–9 obowiązkowe, 10 opcjonalna; producent może dodać do trzech znaków po kresce; tabela 1 — C, M, P, S; tab…
+- ISO: ISO 5608:2012 — Turning and copying tool holders and cartridges for indexable inserts — Designation (2012 (wydanie 4), potwierdzona 2023) — [otwórz](https://www.iso.org/standard/60180.html)  
+  potwierdza: zakres: oprawki i kasety z trzonkiem prostokątnym do płytek wymiennych, chwyt walcowy w ISO 5609-1; pozycje 1–9 obowiązkowe, 10 opcjonalna; do trzech znaków producenta po kresce; tabela 1 — C, M, P, S; tabela 3 — odmian…
+- ISO: ISO 5609-1:2012 — Tool holders for internal turning with cylindrical shank for indexable inserts — Part 1: Designation, styles, dimensions and calculation for corrections (2012) — [otwórz](https://www.iso.org/standard/60124.html)  
+  potwierdza: oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym
 - Mitsubishi Materials: Identification — ISO codes key, turning tools for external machining (informacja producenta) — [otwórz](https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html)  
   potwierdza: klucz oznaczeń PCLNR 2525M16: D i M — podwójny docisk (Mitsubishi), P — dźwignia, S — śruba; długości D 60, E 70, F 80, H 100, K 125, M 150, N 160, P 170, R 200, S 250, T 300, U 350 mm; wielkość płytki C 12 — okrąg wpis…
 - Mitsubishi Materials: PCLNR2525M12 — karta produktu (KAPR 95°, LF 150 mm, H i B 25 mm, płytka CN..1204) — [otwórz](https://mitsubishicarbide.net/mht/enuk/small_tools/10000027/20054128)  
   potwierdza: PCLNR2525M12 — KAPR 95°, LF 150 mm, H 25 mm, B 25 mm, płytka CN..1204
 - Tungaloy: General Catalogue 2021–2022, rozdział C External turning — identification system (litery odmian z kątami) — [otwórz](https://tungaloy.com/wpdata/wp-content/uploads/GC_2021-2022_US_C_Ex.Turning.pdf)  
   potwierdza: kąty odmian w kluczu oznaczeń: K 75°, L 95°, N 63°, V 72,5°, J 93°
-- Mitsubishi Materials: Kurs e-learningowy producenta (85), rozdział Insert turning identification code — kąt przyłożenia, klasy tolerancji — [otwórz](https://www.mmc-carbide.com/permanent/courses/85/insert-turning-identification-code.html)  
-  potwierdza: wielkość płytki w oznaczeniu jako długość krawędzi skrawającej
+- Mitsubishi Materials: CNMG120408 — karta produktu (L 12,9 mm, IC 12,7 mm, S 4,76 mm, RE 0,8 mm) — [otwórz](https://mmusec.mmc-carbide.com/products/644578)  
+  potwierdza: L 12,9 mm, IC 12,7 mm, S 4,76 mm, RE 0,8 mm
+- Mitsubishi Materials: VBMT160404-LS — karta produktu (L 16,61 mm, IC 9,525 mm, S 4,76 mm, AN 5°, RE 0,4 mm) — [otwórz](https://mmusec.mmc-carbide.com/products/10610503)  
+  potwierdza: L 16,61 mm, IC 9,525 mm, S 4,76 mm, AN 5°, RE 0,4 mm
+- Sandvik Coromant: SVJBR 2020K 16 (CoroTurn 107) — karta produktu: KAPR 93°, płytka wzorcowa VBMT 16 04 08 — [otwórz](https://www.sandvik.coromant.com/en-us/product-details?c=SVJBR+2020K+16)  
+  potwierdza: oprawka SVJBR 2020K 16 — KAPR 93°, płytka wzorcowa VBMT 16 04 08
 - Kazimierz Zaleski, Jakub Matuszak: Podstawy obróbki ubytkowej (Politechnika Lubelska, Lublin 2016, ISBN 978-83-7947-224-6) — [otwórz](https://bc.pollub.pl//Content/12886/PDF/ubytkowa.pdf)  
   potwierdza: grubość warstwy skrawanej h = f · sin κr, szerokość b = ap / sin κr, pole przekroju AD = h · b = f · ap
 - Sandvik Coromant: Metal cutting training handbook — część Turning: kąt przystawienia a grubość wióra (2017.11) — [otwórz](https://api.dgisupply.ca/uploads/literature/0F05F3n1r0r00cFjfpG1mVHh5bNAluN3Ddh1FdO0.pdf)  
-  potwierdza: kąt przystawienia wynika z gniazda oprawki i kształtu płytki; zmienia przekrój wióra i kierunek spływu; przy 45° hex ≈ fn · 0,71; płytka DNMG w oprawkach o kącie 107,5°, 93° i 62,5°
+  potwierdza: kąt przystawienia wynika z gniazda oprawki i kształtu płytki; płytka DNMG w oprawkach o kącie 107,5° i 93°
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (36 miejsc):
-  - Tabela: 2 · C · kształt płytki · romb 80°
-  - Tabela: 3 · L · odmiana oprawki · kąt przystawienia 95°
-  - Tabela: 4 · N · kąt przyłożenia płytki · 0°, płytka negatywowa
-  - Tabela: 6 · 25 · wysokość trzonka h · 25 mm
-  - Tabela: 7 · 25 · szerokość trzonka b · 25 mm
-  - Tabela: 8 · M · długość oprawki l₁ · 150 mm
-  - Tabela: 9 · 12 · wielkość płytki · krawędź 12 mm (płytka CN..1204)
-  - Litery są te same co w oznaczeniu płytki według ISO 1832: C to romb 80°, D romb 55°, V romb 35°, N kąt przyłożenia 0°.
-  - Tabela: A · 90° · prosty · toczenie wzdłużne
-  - Tabela: B · 75° · prosty · toczenie wzdłużne
-  - Tabela: D · 45° · prosty · toczenie wzdłużne
-  - Tabela: E · 60° · prosty · toczenie wzdłużne
-  - Tabela: F · 90° · odsadzony · planowanie
-  - Tabela: G · 90° · odsadzony · toczenie wzdłużne
-  - Tabela: H · 107,5° · odsadzony · toczenie wzdłużne
-  - Tabela: J · 93° · odsadzony · toczenie wzdłużne
-  - Tabela: K · 75° · odsadzony · planowanie
-  - Tabela: L · 95° · odsadzony · toczenie wzdłużne i planowanie
-  - Tabela: N · 63° · prosty · toczenie wzdłużne
-  - Tabela: P · 117,5° · odsadzony · toczenie wzdłużne
-  - Tabela: V · 72,5° · odsadzony · toczenie wzdłużne
-  - Sandvik Coromant pokazuje płytkę DNMG w oprawkach o kącie 107,5°, 93° i 62,5°.
-  - Wysokość i szerokość trzonka podaje się w milimetrach, dwiema cyframi (8 mm to 08).
-  - Według Mitsubishi Materials: H to 100 mm, K 125 mm, M 150 mm, P 170 mm, R 200 mm.
-  - W PCLNR 2525M12 liczba 12 odpowiada płytce CN..1204, o okręgu wpisanym 12,7 mm.
-  - Przykład rachunkowy (wartości przyjęte do rachunku): posuw 0,3 mm/obr, głębokość skrawania 4 mm, oprawka A (κr = 90°) i oprawka D (κr = 45°).
-  - Odmiana N (κr = 63°) leży pomiędzy: h ≈ 0,27 mm i b ≈ 4,5 mm.
-  - Pole przekroju jest we wszystkich przypadkach to samo, 1,2 mm².
-  - Krawędź musi jednak mieć tę długość: przy płytce o krawędzi 12 mm pracuje prawie połowa krawędzi.
-  - Oprawka SVJBR 2020K16 według tych samych tabel: S to mocowanie śrubą przez otwór, V płytka rombowa 35°, J odmiana o kącie przystawienia 93°.
-  - B oznacza kąt przyłożenia płytki 5°, R oprawkę prawą.
-  - Trzonek ma 20 × 20 mm, K to długość 125 mm, a 16 to płytka o krawędzi 16 mm, np.
-  - Luz krawędzi pomocniczej tej pary wynosi 180° − 93° − 35° = 52°, więc nóż nadaje się do kopiowania.
-  - Luz krawędzi pomocniczej liczy się z sumy kątów przy narożu: κr′ = 180° − κr − ε.
-  - Płytka C (ε = 80°) w oprawce L (κr = 95°) daje 5°, płytka D (ε = 55°) w oprawce J (κr = 93°) daje 32°.
-  - Kąt przystawienia wynika z oprawki: ta sama płytka w oprawce L pracuje pod kątem 95°, a w oprawce N pod kątem 63°.
+- [ ] Wartości liczbowe zgodne ze źródłami (31 miejsc):
+  - Oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym opisuje ISO 5609-1.
+  - Tabela: 2. C · kształt płytki · romb 80°
+  - Tabela: 3. L · odmiana oprawki · kąt przystawienia 95°
+  - Tabela: 4. N · kąt przyłożenia płytki · 0°, płytka negatywowa
+  - Tabela: 6. 25 · wysokość trzonka · 25 mm
+  - Tabela: 7. 25 · szerokość trzonka · 25 mm
+  - Tabela: 8. M · długość oprawki · 150 mm
+  - Na pozycji 4 N oznacza kąt przyłożenia płytki 0°.
+  - Według Mitsubishi Materials H to 100 mm, K 125 mm, M 150 mm, P 170 mm, a R 200 mm.
+  - Przykładowa CNMG 120408 ma krawędź długości 12,9 mm i średnicę okręgu wpisanego 12,7 mm.
+  - Tabela: 45° · D, S · —
+  - Tabela: 50° · M · —
+  - Tabela: 60° · E, T · W
+  - Tabela: 63° · N · —
+  - Tabela: 72,5° · V · —
+  - Tabela: 75° · B, R · K
+  - Tabela: 85° · — · Y
+  - Tabela: 90° · A, G · C, F
+  - Tabela: 93° · J · U
+  - Tabela: 95° · L · L
+  - Tabela: 107,5° · H · —
+  - Tabela: 117,5° · P · —
+  - Ten sam kształt płytki występuje w kilku odmianach: Sandvik Coromant pokazuje DNMG w oprawkach o kącie 107,5° i 93°.
+  - W oprawce SVJBR 2020K16 litera S to śruba przez otwór, V romb 35°, J kąt przystawienia 93°, B kąt przyłożenia 5°, a R oprawka prawa.
+  - Trzonek ma 20 × 20 mm, K to długość 125 mm. 16 jest symbolem wielkości: płytka VBMT 160404 ma krawędź długości 16,61 mm.
+  - Jej kąt κr′ wynika z sumy kątów przy narożu: κr′ = 180° − κr − ε.
+  - Płytka D w oprawce J daje 32°, a płytka V w oprawce J daje 52°.
+  - Przykład dla posuwu 0,3 mm/obr i głębokości skrawania 4 mm (wartości przyjęte do rachunku), dla prostej części krawędzi:
+  - Pole przekroju f · ap jest w obu przypadkach takie samo, 1,2 mm².
+  - Na krawędzi długości 12,9 mm szerokość 5,7 mm zajęłaby około 44%.
+  - Symbol wielkości zmienia się z kształtem: dla okręgu 12,7 mm romb C ma symbol 12, a romb D symbol 15.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
-- [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
+- [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
 - [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.

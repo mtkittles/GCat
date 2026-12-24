@@ -17,6 +17,70 @@
   zakres: >-
     Budowa freza, rodzaje frezów, wiertła i nawiertaki, gwintowniki i frezy do
     gwintów, rozwiertaki, wytaczadła, noże tokarskie, geometria ostrza.
+  naglowek: Narzędzia skrawające
+  lead: >-
+    Dobierz narzędzie do powierzchni, którą chcesz wykonać. Zobacz, które
+    krawędzie skrawają materiał i jak kształt ostrza wpływa na obróbkę.
+  sciezki:
+    - napis: Toczę
+      pytanie: Czym wykonać czop i rowek na tym samym wałku?
+      kroki:
+        - artykul: narzedzia/noz-tokarski-zewnetrzny
+        - artykul: narzedzia/geometria-ostrza
+        - artykul: narzedzia/noz-tokarski-wewnetrzny
+        - artykul: narzedzia/przecinak
+        - artykul: narzedzia/noz-do-gwintow
+      programy:
+        - napis: czop
+          slug: toczenie-wzdluzne
+        - napis: rowek na wałku
+          slug: toczenie-rowka
+    - napis: Frezuję
+      pytanie: Czym splanować płytę, a czym wykonać w niej rowek?
+      kroki:
+        - artykul: narzedzia/rodzaje-frezow
+        - artykul: narzedzia/frez-trzpieniowy-walcowy
+        - artykul: narzedzia/geometria-ostrza
+        - artykul: narzedzia/glowica-frezowa
+        - artykul: narzedzia/frez-fazowy
+      programy:
+        - napis: planowanie płyty
+          slug: frezowanie-czolowe
+        - napis: rowek w płycie
+          slug: frezowanie-rowka
+  skrot:
+    link: Jak czytać oznaczenia kątów ostrza?
+    artykul: narzedzia/geometria-ostrza
+  filtr: obrabiarka
+  grupy:
+    - tytul: Podstawy budowy
+      artykuly:
+        - narzedzia/geometria-ostrza
+    - tytul: Narzędzia tokarskie
+      artykuly:
+        - narzedzia/noz-tokarski-zewnetrzny
+        - narzedzia/noz-tokarski-wewnetrzny
+        - narzedzia/przecinak
+    - tytul: Narzędzia frezarskie
+      artykuly:
+        - narzedzia/rodzaje-frezow
+        - narzedzia/frez-trzpieniowy-walcowy
+        - narzedzia/frez-kulisty-i-z-narozem
+        - narzedzia/glowica-frezowa
+        - narzedzia/frez-tarczowy-i-teowy
+        - narzedzia/frez-fazowy
+    - tytul: Narzędzia do otworów
+      artykuly:
+        - narzedzia/nawiertak
+        - narzedzia/wiertlo-krete
+        - narzedzia/wiertlo-z-plytkami
+        - narzedzia/rozwiertak
+        - narzedzia/wytaczadlo
+    - tytul: Narzędzia do gwintów
+      artykuly:
+        - narzedzia/gwintownik
+        - narzedzia/frez-do-gwintow
+        - narzedzia/noz-do-gwintow
   icon: frez
   order: 10
   big: true
@@ -51,6 +115,35 @@
     Prędkość skrawania i obroty, posuw na ostrze i minutowy, głębokość i
     szerokość skrawania, wydajność, moc i moment, chropowatość teoretyczna, czas
     maszynowy.
+  naglowek: Obliczenia parametrów skrawania
+  lead: >-
+    Masz zalecenia producenta narzędzia? Oblicz obroty i posuw. Sprawdź, ile
+    potrwa przejście i jakiej mocy wymaga skrawanie.
+  sciezki:
+    - napis: Toczę
+      pytanie: Jak z prędkości skrawania i posuwu z katalogu dojść do S i F na tokarce?
+      kroki:
+        - artykul: obliczenia/predkosc-skrawania
+        - artykul: obliczenia/posuw
+        - artykul: obliczenia/czas-maszynowy
+        - artykul: obliczenia/wydajnosc-skrawania
+        - artykul: obliczenia/moc-i-moment
+        - artykul: obliczenia/dobor-parametrow-toczenia
+    - napis: Frezuję
+      pytanie: Co się zmieni, gdy wrzeciono nie osiągnie obliczonych obrotów?
+      kroki:
+        - artykul: obliczenia/predkosc-skrawania
+        - artykul: obliczenia/posuw
+        - artykul: obliczenia/grubosc-wiora
+          lacznik: Czy posuw na ostrze zawsze odpowiada maksymalnej grubości warstwy skrawanej?
+        - artykul: obliczenia/czas-maszynowy
+        - artykul: obliczenia/wydajnosc-skrawania
+        - artykul: obliczenia/moc-i-moment
+        - artykul: obliczenia/dobor-parametrow-frezowania
+  skrot:
+    napis: Wiercisz? Po obrotach i posuwie przejdź do artykułu
+    link: Dobór parametrów wiercenia
+    artykul: obliczenia/dobor-parametrow-wiercenia
   icon: wzory
   order: 30
 - slug: proces

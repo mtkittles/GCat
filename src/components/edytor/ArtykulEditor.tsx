@@ -9,7 +9,7 @@ import { canon, docToMdx, mdxToDoc } from "@/lib/edytor/mdx";
 import { joinFile, splitFile, type Data } from "@/lib/edytor/plik";
 import { artykulToEntry } from "@/lib/mdx/gcode";
 import { artykulSchema, type Artykul } from "@/lib/mdx/schema";
-import { firstThumb, readingMinutes } from "@/lib/mdx/tech-meta";
+import { firstThumb, maModel3D, readingMinutes } from "@/lib/mdx/tech-meta";
 import { artHref, artsOf, dzialBySlug, type Dzial, type TechArt } from "@/lib/technologia";
 import ArtykulPanel from "./ArtykulPanel";
 import { articleMeta } from "./blocks";
@@ -34,9 +34,9 @@ function markOrigins(p: ReturnType<typeof mdxToDoc>, doc: JSONContent) {
 
 /** Frontmatter + spis z edytora → wpis jak z npm run tresci (do widoku strony). */
 const toArt = (d: Artykul, headings: { id: string; label: string }[], body: string, text: string): TechArt =>
-  artykulToEntry({ data: d, meta: { headings }, thumb: firstThumb(body), minutes: readingMinutes(text) });
+  artykulToEntry({ data: d, meta: { headings }, thumb: firstThumb(body), model3d: maModel3D(body), minutes: readingMinutes(text) });
 
-const stubDzial = (slug: string): Dzial => ({ obszar: "tech", slug, title: slug, short: "", zakres: "", lead: "", wejscia: [], grupy: [], icon: "frez", order: 999, big: false, pas: false });
+const stubDzial = (slug: string): Dzial => ({ obszar: "tech", slug, title: slug, short: "", zakres: "", lead: "", naglowek: "", wejscia: [], sciezki: [], filtr: "metoda" as const, grupy: [], icon: "frez", order: 999, big: false, pas: false });
 
 export default function ArtykulEditor({ path, initial, isNew = false }: { path: string; initial: string; isNew?: boolean }) {
   const [src, setSrc] = useState(() => { const file = splitFile(initial); return { file, parsed: mdxToDoc(file.body) }; });

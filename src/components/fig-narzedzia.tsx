@@ -165,7 +165,7 @@ export function FrezPion({ id, x, yTip, d, lc, ch = 0, dCh, k = "walcowy", re, k
       <defs><clipPath id={`${cid}-fp`}><path d={obrys} /></clipPath></defs>
       <path d={obrys} className="cutter" />
       <g clipPath={`url(#${cid}-fp)`}>
-        {pasy.map((y) => <path key={y} d={`M ${x - r} ${y} L ${x + r} ${y + run} L ${x + r} ${y + run + w} L ${x - r} ${y + w} Z`} className="holder" />)}
+        {pasy.map((y) => <path key={y} d={`M ${x - r} ${y + run} L ${x + r} ${y} L ${x + r} ${y + w} L ${x - r} ${y + run + w} Z`} className="holder" />)}
         {k === "fazowy" && <rect x={x - d * 0.12} y={yTop} width={d * 0.24} height={lc} className="holder" />}
       </g>
     </g>
