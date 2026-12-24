@@ -65,3 +65,22 @@ JS strony (nieskompresowany, build produkcyjny):
 | `/fiszki` | 1456 KiB | 1006 KiB — talia z serwera jako props, `rich` z `RichKlient` (bez KaTeX i słownika w JS) |
 
 Kontrola: `tests/seo-08c.test.ts`.
+
+## SEO-08 cz. 4 (`feat/seo-paczka-1`, 24 grudnia 2026)
+
+Od 14 grudnia waga wróciła do poziomu sprzed podziału: każda nowa grafika interaktywna wchodziła wprost do rejestru rysunków, wspólnego dla kart, lekcji i artykułów. Suma plików JS z `<script>` w HTML, przed kompresją (w nawiasie gzip):
+
+| Strona | Przed | Po |
+|---|---|---|
+| karta kodu (`/kody/g00`) | 2041 KiB (661) | 906 KiB (283) |
+| lekcja (`/nauka/frezowanie/f3-1-…`) | 2091 KiB (679) | 931 KiB (292) |
+| dział i artykuł Technologii | 2401 KiB (764) | 919 KiB (288) |
+| `/technologia` | 2292 KiB | 903 KiB (282) |
+
+1. 169 grafik interaktywnych rejestru ładuje się osobno: `src/components/figs-lazy.tsx`. HTML bez zmian (SSR zostaje).
+2. Symulator w treści, zadanie „dopisz do programu” i przykład przewijany: `mdx-lazy.tsx`.
+3. Listy działów i wyszukiwarka Technologii dostają z serwera tylko pola, które pokazują; podpisy bez danych w `src/lib/technologia-etykiety.ts`.
+
+Żeby nie wróciło: `tests/figs-lazy.test.ts` przechodzi importy sześciu tras i zgłasza drogę, którą ciężki moduł trafia do przeglądarki. Strona z modelem 3D dociąga swój fragment po wejściu, więc na niej łączny transfer jest większy niż w tabeli.
+
+Zostaje: `/symulator` i `/zadania/*` (1,2 MiB), `/kalkulator` (1060 KiB), HTML galerii programów (`/programy` 2,2 MB).

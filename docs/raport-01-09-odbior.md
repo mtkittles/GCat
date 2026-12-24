@@ -57,7 +57,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 
 | Karta | Artykuł | PR | Wynik | Co zostaje |
 |---|---|---|---|---|
-| 01 | / | #304, F3 | przyjęta | – |
+| 01 | / | #304, #327 | przyjęta | – |
 | 02 | /technologia | #318, #325 | przyjęta | – |
 | 03 · 1.1 | `podstawy/czym-jest-obrobka-skrawaniem` | #318, #320 | przyjęta | – |
 | 03 · 1.2 | `podstawy/metody-obrobki-ubytkowej` | #320 | przyjęta, z uwagą | kinematyka dłutowania, strugania, docierania i dogładzania do przejrzenia przez Łukasza |
