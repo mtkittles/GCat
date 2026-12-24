@@ -69,7 +69,7 @@
   "proces/cieplo-i-temperatura": ["mapa", "material", "na-co-uważać", "odplyw", "parametry", "pojecia", "teoria", "toczenie-i-frezowanie", "wymiar", "zrodla"],
   "proces/diagnostyka": ["cwiczenie-kieszen", "cwiczenie-walek", "jedna-zmiana", "kolejnosc", "na-co-uważać", "objawy", "rozpoznaj", "teoria"],
   "proces/drgania": ["co-zmienić", "cwiczenie", "kieszen", "kontrola", "mechanizmy", "na-co-uważać", "przypadki", "regeneracja", "teoria", "test-mlotkowy", "wykres-stabilnosci", "wytaczanie", "wzór-i-przykład"],
-  "proces/kontrola-cieczy": ["dolewka", "kontrola", "na-co-uważać", "nowa", "objawy", "podstawy", "refraktometr", "teoria"],
+  "proces/kontrola-cieczy": ["dolewka", "karta", "kontrola", "koszty", "na-co-uważać", "nowa", "objawy", "podstawy", "refraktometr", "teoria"],
   "proces/powstawanie-wiora": ["dlugosc", "grubosci", "kat-scinania", "na-co-uważać", "objetosc", "speczenie", "strefy", "teoria", "zobacz"],
   "proces/sily-skrawania": ["co-zmienia", "frezowanie", "kat", "modele", "na-co-uważać", "pomiar", "posuw", "teoria", "toczenie", "walek", "wiercenie", "wymiar", "wysieg", "zrodla"],
   "proces/tarcie-i-narost": ["adhezja", "atlas", "cykl", "na-co-uważać", "ograniczanie", "skutki", "styk", "teoria", "warunki"],

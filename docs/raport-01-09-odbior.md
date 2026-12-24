@@ -58,13 +58,13 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | Karta | Artykuł | PR | Wynik | Co zostaje |
 |---|---|---|---|---|
 | 01 | / | #304 | przyjęta, z uwagą | SG-13–18: propozycje na później, bez decyzji |
-| 02 | /technologia | #318, G2 | przyjęta | – |
+| 02 | /technologia | #318, #325 | przyjęta | – |
 | 03 · 1.1 | `podstawy/czym-jest-obrobka-skrawaniem` | #318, #320 | przyjęta | – |
 | 03 · 1.2 | `podstawy/metody-obrobki-ubytkowej` | #320 | przyjęta, z uwagą | kinematyka dłutowania, strugania, docierania i dogładzania do przejrzenia przez Łukasza |
 | 03 · 1.3 | `podstawy/rozpoznawanie-zabiegow` | #321 | przyjęta, z uwagą | tabela metod według zadania i „Trzy wskazówki” do przejrzenia przez Łukasza |
 | 03 · 1.3.1 | `podstawy/toczenie` | #322 | przyjęta, z uwagą | programów nie sprawdzono na obrabiarce |
 | 03 · 1.3.2 | `podstawy/frezowanie` | #323 | przyjęta, z uwagą | programów nie sprawdzono na obrabiarce; źródła PRz i „Mechanik” znane z fragmentów wyszukiwarki |
-| 04 | /technologia/narzedzia | G2 | przyjęta | – |
+| 04 | /technologia/narzedzia | #325 | przyjęta | – |
 | 04.01 | `narzedzia/geometria-ostrza` | #317 | przyjęta | – |
 | 04.02 | `narzedzia/rodzaje-frezow` | #317 | przyjęta | – |
 | 04.03 | `narzedzia/frez-trzpieniowy-walcowy` | #317 | przyjęta | – |
@@ -90,7 +90,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 05.04 | `plytki-iso/grupy-materialowe-iso-513` | #291 | przyjęta | – |
 | 05.05 | `plytki-iso/gatunki-i-powloki` | #291 | przyjęta | – |
 | 05.06 | `plytki-iso/oznaczenie-oprawek-iso-5608` | #290 | przyjęta | – |
-| 06 | /technologia/obliczenia | G2 | przyjęta | – |
+| 06 | /technologia/obliczenia | #325 | przyjęta | – |
 | 06.01 | `obliczenia/predkosc-skrawania` | #286 | przyjęta | – |
 | 06.02 | `obliczenia/posuw` | #286 | przyjęta | – |
 | 06.03 | `obliczenia/grubosc-wiora` | #286 | przyjęta | – |
@@ -99,7 +99,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 06.06 | `obliczenia/moc-i-moment` | #287 | przyjęta | – |
 | 06.07 | `obliczenia/dobor-parametrow-wiercenia` | #285, #288 | przyjęta | – |
 | 06.08 | `obliczenia/dobor-parametrow-toczenia` | #288, #289 | przyjęta, z uwagą | próba na obrabiarce |
-| 06.09 | `obliczenia/dobor-parametrow-frezowania` | G2 | przyjęta, z uwagą | dane przyjęte do rachunku; programu nie sprawdzono na obrabiarce |
+| 06.09 | `obliczenia/dobor-parametrow-frezowania` | #325 | przyjęta, z uwagą | dane przyjęte do rachunku; programu nie sprawdzono na obrabiarce |
 | 07 | /technologia/proces | #306 | przyjęta | – |
 | 07.L01 | `proces/powstawanie-wiora` | #281, #292 | przyjęta | – |
 | 07.L02 | `proces/wior` | #292, #293 | przyjęta, z uwagą | zdjęcia próbek ze skalą i warunkami |
@@ -107,7 +107,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 07.L04 | `proces/cieplo-i-temperatura` | #296 | przyjęta | – |
 | 07.L05 | `proces/tarcie-i-narost` | #296, #297 | przyjęta, z uwagą | zdjęcia do atlasu |
 | 07.L06A | `proces/chlodzenie` | #300 | przyjęta | – |
-| 07.L06B | `proces/kontrola-cieczy` | #300 | przyjęta, z uwagą | koszty i karta kontroli z eksportem (E2d) |
+| 07.L06B | `proces/kontrola-cieczy` | #300, E2d | przyjęta | – |
 | 07.L07 | `proces/zuzycie-ostrza` | #302 | przyjęta, z uwagą | zdjęcia do atlasu; strona 14 ISO 3685 znana tylko z raportu |
 | 07.L08 | `proces/trwalosc-ostrza` | #303 | przyjęta | – |
 | 07.L09 | `proces/drgania` | #305 | przyjęta | – |
@@ -132,7 +132,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 1. **Do sprawdzenia przez Łukasza:** pozycje „przyjęta, z uwagą” z tabeli kart.
 2. **Prawdziwy telefon i czytnik ekranu:** lista niżej.
 3. **Zdjęcia** wiórów, narostu i zużycia ze skalą i warunkami obróbki.
-4. **Poza odbiorem:** E2d (koszty i karta kontroli cieczy), SG-13–18, paczka H.
+4. **Poza odbiorem:** SG-13–18, paczka H.
 
 ## Próba na telefonie (Łukasz)
 
@@ -148,3 +148,4 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 8 | `/kalkulator` | wpisz wartość z przecinkiem, zmień operację na wiercenie |
 | 9 | `/technologia/narzedzia/gwintownik#parametry-startowe` | strona ma się otworzyć na „Dane przykładu” |
 | 10 | dowolny artykuł | powiększ tekst w ustawieniach telefonu i sprawdź, czy nic nie wychodzi poza ekran |
+| 11 | `/kalkulator/ciecz/karta` | dodaj zbiornik i wpis, pobierz CSV, wczytaj go z powrotem, zapisz PDF z okna drukowania |

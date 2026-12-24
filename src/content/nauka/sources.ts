@@ -3182,6 +3182,18 @@ export const sources: Record<string, Source> = {
     note: "Urząd brytyjski. W Polsce obowiązują przepisy krajowe i procedury zakładu.",
     internal: "Treść potwierdzona WebFetch (19.12.2026): dolewać tylko ciecz słabszą od zalecanej (parowanie); stężenie i pH co tydzień; olej obcy < 2%; zapisy co najmniej 5 lat; rękawice tylko przy wyłączonej maszynie; biocyd dopiero po innych działaniach.",
   },
+  "rr105-koszt-cieczy": {
+    id: "rr105-koszt-cieczy", short: "Illinois State University — całkowity koszt cieczy (RR-105)", author: "T. J. Bierma, F. L. Waterstraat",
+    title: "Total Cost of Ownership for Metalworking Fluids", number: "RR-105", edition: "2004",
+    url: "https://core.ac.uk/download/4812386.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (24.12.2026), strony 1–ok. 100 000 znaków: koszt zakupu osobno od kosztów ukrytych (dolewki i dodatki, czyszczenie zbiorników, utylizacja, praca; s. 12, tab. 2-1) i od skutków pracy cieczy (narzędzia, braki, postój; tab. 3-1).",
+  },
+  "masterfluids-tco": {
+    id: "masterfluids-tco", short: "Master Fluid Solutions — koszt całkowity cieczy", author: "Master Fluid Solutions",
+    title: "How to Calculate the Total Cost of Ownership of Advanced Cutting Fluids",
+    url: "https://www.masterfluids.com/blog/2022/08/25/how-to-calculate-the-total-cost-of-ownership-of-advanced-cutting-fluids/", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (24.12.2026): zakup w skali roku, praca, dodatki, czyszczenie zbiornika, odbiór odpadu, postój. Producent; przykłady oszczędności nie są przytaczane.",
+  },
   "blaser-refraktometr": {
     id: "blaser-refraktometr", short: "Blaser Swisslube — pomiar stężenia", author: "Blaser Swisslube",
     title: "Measuring the coolant concentration",

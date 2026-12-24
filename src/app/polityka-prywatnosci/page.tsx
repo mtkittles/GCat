@@ -93,6 +93,7 @@ export default function PrivacyPage() {
         <p>W pamięci przeglądarki (localStorage) zapisujemy tylko dane potrzebne do działania strony. Zostają na Twoim urządzeniu i nie trafiają do nas:</p>
         <ul>
           <li>postęp nauki, zaliczone zadania, zapisane programy i fiszki,</li>
+          <li>wpisy z karty kontroli cieczy, jeśli z niej korzystasz,</li>
           <li>ustawienia: motyw jasny/ciemny, układ symulatora, filtry listy kodów,</li>
           <li>Twoja decyzja w sprawie ciasteczek analitycznych i jej data,</li>
           <li>u uczestników pilotażu — kod uczestnika i losowy identyfikator (punkt 2); zapisują się tylko po wejściu z linku pilotażu, czyli za Twoją zgodą.</li>

@@ -63,7 +63,7 @@ async function main() {
     "/technologia", "/pomiar", ...dzialy.map((d) => `${baza(d.slug)}/${d.slug}`), ...artykuly.map((a) => `${baza(a.data.dzial)}/${a.data.dzial}/${a.data.slug}`),
     ...c.kody.map((k) => `/kody/${k.data.slug}`), ...lessons.map((l) => l.href),
     "/labs", ...c.labs.map((w) => `/labs/${w.data.slug}`), "/labs/r10",
-    "/kalkulator", "/kalkulator/ugiecie", "/kalkulator/rozszerzalnosc", "/kalkulator/ciecz", "/kalkulator/trwalosc", "/slownik", "/symulator", "/kody", "/nauka", "/nauka/frezowanie", "/nauka/toczenie", "/zadania", "/programy", "/fiszki",
+    "/kalkulator", "/kalkulator/ugiecie", "/kalkulator/rozszerzalnosc", "/kalkulator/ciecz", "/kalkulator/ciecz/karta", "/kalkulator/trwalosc", "/slownik", "/symulator", "/kody", "/nauka", "/nauka/frezowanie", "/nauka/toczenie", "/zadania", "/programy", "/fiszki",
   ]);
   const anchors = new Set(c.slownik.map((h) => h.data.anchor));
   const termSrc = sourcesFrom(c.kody.map((k) => k.data), c.slownik.map((h) => h.data));
@@ -99,9 +99,10 @@ async function main() {
       const [pq, hash] = m[1].replace(/\\(.)/g, "$1").split("#"); // zapis edytora: \& w adresie
       const [path, query] = pq.split("?");
       if (query !== undefined) {
-        // parametry adresu tylko w przewodniku po materiałach: ?g=p…h&t=opis|narzedzie|parametry|problemy
+        // parametry adresu: zakładka kalkulatora cieczy (?tryb=koszty) i przewodnik po materiałach: ?g=p…h&t=opis|narzedzie|parametry|problemy
         const q = new URLSearchParams(query), g = q.get("g"), t = q.get("t");
-        if (path !== PRZEWODNIK) err(`odnośnik ${m[1]} — parametry adresu (?…) obsługuje tylko ${PRZEWODNIK}`);
+        if (path === "/kalkulator/ciecz" && query === "tryb=koszty") { /* zakładka kosztu rocznego */ }
+        else if (path !== PRZEWODNIK) err(`odnośnik ${m[1]} — parametry adresu (?…) obsługuje tylko ${PRZEWODNIK}`);
         else if ([...q.keys()].some((k) => k !== "g" && k !== "t" && k !== "m") || (g !== null && !GRUPY.some((x) => x.toLowerCase() === g)) || (t !== null && !ZAKLADKI.some((x) => x.k === t))) err(`odnośnik ${m[1]} — zła grupa albo zakładka (g=p…h, t=${ZAKLADKI.map((x) => x.k).join("|")})`);
       }
       if (path === "/slownik" && hash) { if (!anchors.has(decodeURIComponent(hash))) err(`odnośnik ${m[1]} — nie ma takiego hasła`); }
