@@ -17,7 +17,7 @@ export const isG = (x: string | null | undefined): x is string => !!x && (GRUPY 
 export const isT = (x: string | null | undefined): x is Zakladka => ZAKLADKI.some((t) => t.k === x);
 export const zakres = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}–${b}`);
 export const kcGrupy = (x: Grupa) => zakresGrupy(x, (y) => [y.kc1]);
-export const vtGrupy = (x: Grupa) => zakresGrupy(x, (y) => vcOf(y, "tocz"));
+export const vtGrupy = (x: Grupa) => zakresGrupy(x, (y) => vcOf(y, "tocz") ?? []);
 export const domyslneMaterialy = () => Object.fromEntries(GRUPY.map((x) => [x, MATERIALY.find((m) => m.group === x)!.id])) as Record<Grupa, string>;
 
 export function Dot({ g }: { g: Grupa }) {
