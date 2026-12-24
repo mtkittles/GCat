@@ -7,7 +7,7 @@ import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Z
 import TechDzialList from "@/components/technologia/TechDzialList";
 import { bladRozstawu, BLOK, piny, X_KONTROLA } from "@/components/bazowanie3d/logika";
 import { ELEMENTY, KOSTKA, odczyt, PRZEBIEGI_IMADLO, przesuniecieZadzior, rozstep, WARUNEK_IMADLO, wymiarOtworu, wystaje, zgodne } from "@/lib/mocowanie";
-import { artsOf, dzialBySlug } from "@/lib/technologia";
+import { doListy, artsOf, dzialBySlug } from "@/lib/technologia";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const render = (el: ReactElement) => { const box = document.createElement("div"); document.body.append(box); const root = createRoot(box); act(() => root.render(el)); return box; };
@@ -116,7 +116,7 @@ describe("katalog działu Mocowanie", () => {
     expect(artsOf("mocowanie")[0].key).toBe("mocowanie/ustalanie-mocowanie-i-podparcie");
   });
   it("śródtytuły chowają puste grupy po filtrze", () => {
-    const b = render(createElement(TechDzialList, { arts: artsOf("mocowanie"), thumbs: {}, grupy: d.grupy }));
+    const b = render(createElement(TechDzialList, { arts: artsOf("mocowanie").map(doListy), thumbs: {}, grupy: d.grupy }));
     const h = () => [...b.querySelectorAll("h2")].map((x) => x.textContent);
     expect(h()).toEqual(["Mocowanie przedmiotu", "Mocowanie narzędzia"]);
     act(() => { const s = b.querySelectorAll("select")[0]; s.value = "toczenie"; s.dispatchEvent(new Event("change", { bubbles: true })); });

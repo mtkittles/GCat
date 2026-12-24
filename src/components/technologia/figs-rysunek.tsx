@@ -1,15 +1,8 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 import { RzutSvg, SymbolMetody } from "@/components/rzuty/Arkusz";
-import Rzuty3D from "@/components/rzuty/Rzuty3D";
-import Zagadka from "@/components/rzuty/Zagadka";
-import Bicie3D from "@/components/tolerancje3d/Bicie3D";
-import Profil3D from "@/components/tolerancje3d/Profil3D";
-import Relacja3D from "@/components/tolerancje3d/Relacja3D";
-import Tolerancja3D from "@/components/tolerancje3d/Tolerancja3D";
+import { Bicie3D, Profil3D, Relacja3D, RoundnessTrap, Rzuty3D, ShortDatum, Tolerancja3D, Zagadka } from "@/components/figs-lazy";
 import { KLOCEK, miejsce, type Metoda, type Strona } from "@/lib/rzuty";
-import { RoundnessTrap } from "./interaktywne-ksztalt";
-import { ShortDatum } from "./interaktywne-polozenie";
 
 /* Rysunki działu Czytanie rysunku i artykułu o tolerancjach kształtu (2026-12-16). Rzuty liczone z bryły w lib/rzuty.ts. */
 

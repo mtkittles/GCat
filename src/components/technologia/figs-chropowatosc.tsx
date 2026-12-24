@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
-import Docieranie3D from "@/components/chropowatosc/Docieranie3D";
-import Filtr from "@/components/chropowatosc/Filtr";
-import Igla3D from "@/components/chropowatosc/Igla3D";
-import Krzywa from "@/components/chropowatosc/Krzywa";
-import Parametry from "@/components/chropowatosc/Parametry";
-import Rdzen from "@/components/chropowatosc/Rdzen";
-import Umowa from "@/components/chropowatosc/Umowa";
+import { Docieranie3D, Filtr, Igla3D, Krzywa, Parametry, Rdzen, Umowa } from "@/components/figs-lazy";
 import { DX, NAZWY, parametry, profil, rozklad, type RodzajPow } from "@/lib/chropowatosc";
 
 /* Rysunki działu Chropowatość powierzchni (2026-12-16). Profile i liczby z lib/chropowatosc.ts. */

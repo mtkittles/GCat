@@ -1,11 +1,8 @@
 import type { ReactNode } from "react";
-import { AtlasMetod, CoUsuwaMaterial, SprawdzMetody } from "./interaktywne-atlas";
+import { AtlasMetod, CoUsuwaMaterial, KierunekFrezowania, KtoreKrawedzie, ProgramyDemo, RozpoznajZabieg, SprawdzFrezowanie, SprawdzMetody, SprawdzPodstawy, SprawdzToczenie, ToczenieWalka, TrzyRuchy, TrzyWskazowki, WiercenieNaTokarce } from "@/components/figs-lazy";
 import { PODSTAWY_FREZOWANIE, PODSTAWY_TOCZENIE } from "@/content/programy/podstawy";
 import type { LibProgram } from "@/lib/programLibrary";
-import { KierunekFrezowania, KtoreKrawedzie, SprawdzFrezowanie } from "./interaktywne-frezowanie";
-import { ProgramyDemo, SprawdzToczenie, TrzyRuchy, type DemoProgram } from "./interaktywne-programy";
-import { RozpoznajZabieg, TrzyWskazowki, WiercenieNaTokarce } from "./interaktywne-rozpoznaj";
-import { SprawdzPodstawy, ToczenieWalka } from "./interaktywne-podstawy";
+import type { DemoProgram } from "./interaktywne-programy";
 
 /* Rysunki działu Podstawy obróbki skrawaniem (raport 01–09, F2a–F2c). */
 /** krótsze nazwy na przyciskach listy: „Frezowanie czołowe” → „Czołowe” */

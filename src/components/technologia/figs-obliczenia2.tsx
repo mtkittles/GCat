@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
-import { ChipVolume, ChipWindow, PeckDrilling, SpindleLimits, TimeNorm, TurningTimer } from "./interaktywne-obliczenia2";
+import { ChipVolume, ChipWindow, PeckDrilling, SpindleLimits, TimeNorm, TurningTimer } from "@/components/figs-lazy";
 
 /*
   Rysunki paczki Obliczenia cz. 2 (2026-12-15): czas maszynowy, wydajność, moc i moment.

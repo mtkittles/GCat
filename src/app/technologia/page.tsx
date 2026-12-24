@@ -36,7 +36,7 @@ export default function TechnologiaPage() {
         </a>
       </nav>
       <div id="szukaj" className="tech-szukaj">
-        <TechSearch arts={publicArts} dzialy={dzialy} />
+        <TechSearch arts={publicArts.map(({ key, title, slug, dzial, typ, short, normy, headings }) => ({ key, title, slug, dzial, typ, short, normy, headings }))} dzialy={dzialy.map(({ slug, title, obszar }) => ({ slug, title, obszar }))} />
         <a href="#od-podstaw" className="tech-szukaj-pods">Uczę się od podstaw<ArrowRight aria-hidden /></a>
       </div>
       <section aria-labelledby="tech-dzialy" className="grid gap-3">

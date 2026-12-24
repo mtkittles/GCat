@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
-import { levelName } from "@/lib/gcodes";
-import { artHref, OBROBKA_LABEL, TYP_LABEL, type Obrobka, type TechArt } from "@/lib/technologia";
+import type { ArtListy } from "@/lib/technologia";
+import { levelName, OBROBKA_LABEL, TYP_LABEL, type Obrobka } from "@/lib/technologia-etykiety";
 import { useProAccess } from "./useProAccess";
 import { ArrowRight } from "lucide-react";
 
@@ -30,7 +30,7 @@ const norm = (n: number) => `${n} ${n === 1 ? "norma" : n % 10 >= 2 && n % 10 <=
 
 export interface Grupa { tytul: string; artykuly: string[] }
 
-export default function TechDzialList({ arts, thumbs, grupy = [], filtr = "metoda" }: { arts: TechArt[]; thumbs: Record<string, ReactNode>; grupy?: Grupa[]; filtr?: "metoda" | "obrabiarka" }) {
+export default function TechDzialList({ arts, thumbs, grupy = [], filtr = "metoda" }: { arts: ArtListy[]; thumbs: Record<string, ReactNode>; grupy?: Grupa[]; filtr?: "metoda" | "obrabiarka" }) {
   const naz = filtr === "obrabiarka" ? NA : OBROBKA_LABEL;
   const pro = useProAccess();
   const all = useMemo(() => arts.filter((a) => a.plan === "free" || pro), [arts, pro]);
@@ -49,11 +49,11 @@ export default function TechDzialList({ arts, thumbs, grupy = [], filtr = "metod
   const shown = all.filter((a) => (!obr || a.obrobka.includes(obr)) && (!lvl || a.poziom === lvl));
   const nObr = (o: Obrobka) => all.filter((a) => a.obrobka.includes(o) && (!lvl || a.poziom === lvl)).length;
   const nLvl = (l: 1 | 2 | 3) => all.filter((a) => a.poziom === l && (!obr || a.obrobka.includes(obr))).length;
-  const lista = (xs: TechArt[]) => (
+  const lista = (xs: ArtListy[]) => (
     <ul className="tech-list">
       {xs.map((a) => (
         <li key={a.key}>
-          <Link href={artHref(a)} className="tech-row" aria-labelledby={`t-${a.slug}`} aria-describedby={`o-${a.slug}`}>
+          <Link href={a.href} className="tech-row" aria-labelledby={`t-${a.slug}`} aria-describedby={`o-${a.slug}`}>
             {thumbs[a.key]}
             <span className="tech-row-txt">
               <span className="tech-k">{TYP_LABEL[a.typ]}{a.plan === "pro" ? " · Pro" : ""}{a.model3d ? " · model 3D" : ""}{a.stan === "szkic" ? " · szkic" : ""}</span>

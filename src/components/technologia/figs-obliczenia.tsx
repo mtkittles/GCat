@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { DrillExit } from "./interaktywne-glowica";
+import { DrillExit } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.3b (dział Obliczenia: grubość wióra, czas maszynowy) — styl jak figs-plytki.tsx: szerokość 360,

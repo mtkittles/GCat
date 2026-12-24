@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
 import { katyNaroza } from "@/lib/plytka2d";
-import { BreakerMap, CoatingLayers, GradeChooser, GroupNumbers } from "./interaktywne-gatunki";
-import { BreakerFlow, HolderBuilder, InsertBuilder, InsertDims, PocketCheck, ProfileAccess } from "./interaktywne-plytki";
+import { BreakerFlow, BreakerMap, CoatingLayers, GradeChooser, GroupNumbers, HolderBuilder, InsertBuilder, InsertDims, PocketCheck, ProfileAccess } from "@/components/figs-lazy";
 
 /* Płytki ISO — rysunki statyczne paczki 2026-12-15 i rejestr grafik interaktywnych działu. */
 

@@ -3,7 +3,7 @@ import { Fig, T } from "@/components/fig";
 import { GdtView } from "@/components/rys/symbols";
 import { GDT_LABEL, type GdtItem, type GdtSym } from "@/lib/rys/model";
 import { gdtGlyph } from "@/lib/rys/symbols";
-import { DatumOrder, FlatnessScan, FrameReader, PositionZone } from "./interaktywne-pomiar";
+import { DatumOrder, FlatnessScan, FrameReader, PositionZone } from "@/components/figs-lazy";
 
 /* Pomiar i jakość: rysunki statyczne i rejestr grafik interaktywnych działu Tolerancje geometryczne (2026-12-16). */
 

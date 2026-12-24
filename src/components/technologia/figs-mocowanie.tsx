@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
-import { ChuckForce } from "./interaktywne-mocowanie";
-import { PodparcieWalka, PrzelozenieBicie, WysiegWytaczaka, WysokoscOstrza } from "./interaktywne-tokarka-mocowanie";
-import { BicieOstrzy, UgiecieWarianty, Zbieznosc, Zlacza } from "./interaktywne-narzedzie-mocowanie";
-import { DoborOprawki, DwaChwyty, MiniOprawki, PrzekrojeOprawek, PunktyBicia } from "./interaktywne-oprawki";
-import Mocowanie3D from "@/components/mocowanie3d/Mocowanie3D";
-import { KostkaPrzesuniecie, PrzejazdImadlo, Przyleganie, Rzuty321, WalekOpor, Zadzior, Zamocowania } from "./interaktywne-przedmiot";
+import { BicieOstrzy, ChuckForce, DoborOprawki, DwaChwyty, KostkaPrzesuniecie, MiniOprawki, Mocowanie3D, PodparcieWalka, PrzejazdImadlo, PrzekrojeOprawek, PrzelozenieBicie, Przyleganie, PunktyBicia, Rzuty321, UgiecieWarianty, WalekOpor, WysiegWytaczaka, WysokoscOstrza, Zadzior, Zamocowania, Zbieznosc, Zlacza } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.4b cz. 1 (dział Mocowanie: oprawki, złącza wrzeciona, bicie i wysięg) — styl jak figs-oprawki.tsx:

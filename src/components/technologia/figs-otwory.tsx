@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { Wiertlo } from "@/components/fig-narzedzia";
-import { PosuwGwintowania, PrzekrojGwintu, RodzajeGwintownikow, TorFrezaGwint } from "./interaktywne-gwinty";
-import { CyklRozwiercania, DalejOtwor, EtapyG76, GlowiceWytaczarskie, NastawaSkali, PomiarH7, PrzejscieRozwiercania, WarstwaNaddatku } from "./interaktywne-rozwiercanie";
-import { CykleWiercenia, FazaPoWierceniu, GlebokoscWiertla, KatyNawiertaka, PredkoscPlytek, PrzesuniecieWiertla } from "./interaktywne-otwory";
+import { CyklRozwiercania, CykleWiercenia, DalejOtwor, EtapyG76, FazaPoWierceniu, GlebokoscWiertla, GlowiceWytaczarskie, KatyNawiertaka, NastawaSkali, PomiarH7, PosuwGwintowania, PredkoscPlytek, PrzejscieRozwiercania, PrzekrojGwintu, PrzesuniecieWiertla, RodzajeGwintownikow, TorFrezaGwint, WarstwaNaddatku } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.1b (dział Narzędzia: otwory) — styl jak figs-frezy.tsx: szerokość 360, materiał kreskowany,

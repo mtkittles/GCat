@@ -2,9 +2,8 @@
 import { useState, type ReactNode } from "react";
 import BentoCards from "@/components/ui/BentoCards";
 import { IcoChip, IcoInsert, IcoPath, IcoSim } from "@/components/obszary/icons";
-import { levelName } from "@/lib/gcodes";
 import { dataPl, DOSWIADCZENIA, KATEGORIA_LABEL, RODZAJ_LABEL, wpisHref, type LabsFiltr, type LabsKategoria, type WpisLabsDane } from "@/lib/labs";
-import { OBROBKA_LABEL } from "@/lib/technologia";
+import { levelName, OBROBKA_LABEL } from "@/lib/technologia-etykiety";
 
 /*
   /labs — wpisy laboratorium (od najnowszego) i doświadczenia interaktywne pod jednym adresem, filtr kategorii.

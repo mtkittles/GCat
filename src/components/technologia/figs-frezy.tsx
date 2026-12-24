@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
-import { FaceMillPosition } from "./interaktywne-glowica";
-import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
-import { CzoloFreza, DoborFrezu, FazaPrzekroj, GrzbietyPrzekroj, PytanieR2, RowekTeowy, WysiegFreza } from "./interaktywne-frezy";
+import { CzoloFreza, DoborFrezu, FaceMillPosition, FazaPrzekroj, GrzbietyPrzekroj, KlinPo, NarozePr, PlaszczyznyPs, PytanieR2, RowekTeowy, WysiegFreza } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,

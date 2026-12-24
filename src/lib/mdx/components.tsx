@@ -11,7 +11,7 @@ import JogDemo from "@/components/lesson/JogDemo";
 import { rich } from "@/components/Rich";
 import Rys from "@/components/rys/Rys";
 import { rysBySlug } from "@/components/rys/registry";
-import SimClient from "@/components/simulator/SimClient";
+import { SimClientLazy as SimClient } from "@/components/mdx-lazy";
 import SortTable from "@/components/ui/SortTable";
 import Term from "@/components/ui/Term";
 import { simHref, type SimLink } from "@/lib/simLink";

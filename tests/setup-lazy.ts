@@ -13,5 +13,17 @@ vi.mock("@/components/mdx-lazy", async () => ({
   FragmentMaterialuLazy: (await import("@/components/materialy/FragmentMaterialu")).default,
   WyborMaterialuLazy: (await import("@/components/materialy/WyborMaterialu")).default,
   DekoderIsoLazy: (await import("@/components/DekoderISO")).default,
+  SimClientLazy: (await import("@/components/simulator/SimClient")).default,
+  ProgramTaskLazy: (await import("@/components/lesson/ProgramTask")).default,
+  WorkedStoryLazy: (await import("@/components/lesson/WorkedStory")).default,
   CssWidgetLazy: (await import("@/components/lesson/CssWidget")).default,
 }));
+
+/* `src/components/figs-lazy.tsx`: 169 grafik rejestru rysunków; lista czytana z pliku, żeby nie powtarzać jej tutaj. */
+vi.mock("@/components/figs-lazy", async () => {
+  const { readFileSync } = await import("node:fs"), { resolve } = await import("node:path"), dir = resolve("src/components");
+  const o: Record<string, unknown> = {};
+  for (const [, n, p, k] of readFileSync(`${dir}/figs-lazy.tsx`, "utf8").matchAll(/^export const (\w+) = dynamic\(\(\) => import\("([^"]+)"\)(?:\.then\(\(m\) => m\.(\w+)\))?\);$/gm))
+    o[n] = ((await import(/* @vite-ignore */ `${dir}/${p.slice(2)}.tsx`)) as Record<string, unknown>)[k ?? "default"];
+  return o;
+});

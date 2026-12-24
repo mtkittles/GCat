@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import SimClient from "@/components/simulator/SimClient";
+import { SimClientLazy as SimClient } from "@/components/mdx-lazy";
 import type { BuildLine } from "@/content/nauka/buildup";
 import { rich } from "@/components/RichKlient";
 

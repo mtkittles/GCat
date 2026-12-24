@@ -4,7 +4,7 @@ import { RowkiSrubowe } from "@/components/fig-narzedzia";
 import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
 import { miniFigs } from "./figs-mini";
-import { DoborFrezowania } from "./interaktywne-dobor-frezowania";
+import { Bazowanie3D, DoborFrezowania } from "@/components/figs-lazy";
 import { podstawyFigs } from "./figs-podstawy";
 import { mocowanieFigs } from "./figs-mocowanie";
 import { otworyFigs } from "./figs-otwory";
@@ -26,7 +26,6 @@ import { plytki2Figs } from "./figs-plytki2";
 import { pomiarFigs } from "./figs-pomiar";
 import { chropFigs } from "./figs-chropowatosc";
 import { rysunekFigs } from "./figs-rysunek";
-import Bazowanie3D from "@/components/bazowanie3d/Bazowanie3D";
 import { procesFigs } from "./figs-proces";
 
 /*

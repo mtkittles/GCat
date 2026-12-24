@@ -10,7 +10,7 @@ import { DOBOR, nastawy } from "@/lib/dobor-frezowania";
 import { mdxPrograms } from "@/lib/mdx/programs";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
-import { artByKey, artsOf, dzialBySlug } from "@/lib/technologia";
+import { doListy, artByKey, artsOf, dzialBySlug } from "@/lib/technologia";
 
 /* Katalogi działów Narzędzia i Obliczenia oraz lekcja „Dobór parametrów frezowania” (raport 01–09, źródła 04 i 06; paczka G2). */
 const dom = (e: ReactElement) => { const x = document.createElement("div"); x.innerHTML = renderToStaticMarkup(e); return x; };
@@ -36,7 +36,7 @@ describe("katalogi Narzędzia i Obliczenia", () => {
     const d = dzialBySlug("narzedzia")!, arts = artsOf("narzedzia"), w = d.grupy.flatMap((g) => g.artykuly);
     expect([d.grupy.length, w.length]).toEqual([5, 18]);
     expect([...w].sort()).toEqual(arts.map((a) => a.key).sort());
-    const b = dom(createElement(TechDzialList, { arts, thumbs: {}, grupy: d.grupy, filtr: d.filtr }));
+    const b = dom(createElement(TechDzialList, { arts: arts.map(doListy), thumbs: {}, grupy: d.grupy, filtr: d.filtr }));
     expect([...b.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(d.grupy.map((g) => g.tytul));
     expect([...b.querySelectorAll("select")[0].options].map((o) => o.textContent)).toEqual(["wszystkie (18)", "na frezarce (14)", "na tokarce (7)", "wiercenie otworów (6)"]);
     expect([...b.querySelectorAll(".tech-k")].filter((x) => x.textContent!.includes("model 3D"))).toHaveLength(arts.filter((a) => a.model3d).length);

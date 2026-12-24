@@ -7,7 +7,7 @@ import { diagrams } from "@/components/diagrams";
 import LeftToc from "@/components/LeftToc";
 import ProgLinks from "@/components/ProgLinks";
 import SourceList from "@/components/lesson/SourceList";
-import SimClient from "@/components/simulator/SimClient";
+import { SimClientLazy as SimClient } from "@/components/mdx-lazy";
 import TocDrawer from "@/components/TocDrawer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Chip from "@/components/ui/Chip";

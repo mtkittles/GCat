@@ -6,7 +6,7 @@ import TechThumb from "@/components/technologia/TechThumb";
 import PageHead from "@/components/ui/PageHead";
 import { glossary } from "@/lib/content";
 import { meta, tytul } from "@/lib/seo";
-import { artsByTag, artykulow, dzialBySlug, tagBySlug, tagHref, tagi, type Tag } from "@/lib/technologia";
+import { doListy, artsByTag, artykulow, dzialBySlug, tagBySlug, tagHref, tagi, type Tag } from "@/lib/technologia";
 
 /* /technologia/tag/<tag> — definicja (hasło słownika albo opis tagu) i artykuły z tym tagiem. Tagi: content/technologia/tagi.yaml. */
 /** Nazwa strony tagu: termin hasła słownika („Vc — prędkość skrawania”), a bez hasła nazwa tagu wielką literą. Bez „#” w tytule i adresie. */
@@ -41,7 +41,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
       <PageHead crumbs={[{ href: "/", label: "GCat" }, { href: "/technologia", label: "Technologia" }, { label: nazwaStrony(t) }]}
         title={nazwaStrony(t)} count={arts.length ? artykulow(arts.length) : "brak artykułów"} lead={haslo ? haslo.def : t.opis} />
       {haslo && <p className="text-muted"><Link href={`/slownik#${haslo.anchor}`}>{haslo.term}</Link> w słowniku: wzory i źródła.</p>}
-      <TechDzialList arts={arts} thumbs={thumbs} />
+      <TechDzialList arts={arts.map(doListy)} thumbs={thumbs} />
       <nav className="tech-tags" aria-label="Inne tagi">
         {tagi.filter((x) => x.slug !== t.slug && artsByTag(x.slug).length > 0).map((x) => <Link key={x.slug} href={tagHref(x.slug)} className="tech-tag">{x.nazwa}</Link>)}
       </nav>
