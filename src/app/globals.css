@@ -944,7 +944,6 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 
 /* ================= v2: ruch i przejścia ================= */
-html { scroll-behavior: smooth; }
 
 /* wejście strony przy każdej nawigacji (template.tsx). Fill "backwards" — po animacji
    nie zostaje żaden transform, więc nie psuje position:fixed w środku strony. */

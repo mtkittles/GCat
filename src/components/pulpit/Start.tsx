@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-/* Strona główna: „Od czego zacząć”. Na komputerze trzy karty obok siebie; poniżej 900 px jedna naraz, wybierana zakładką (klasa is-off). */
+/* Strona główna: „Od czego zacząć”. Na komputerze cztery karty (od 1200 px w rzędzie, niżej dwa rzędy po dwie); poniżej 900 px jedna naraz, wybierana zakładką (klasa is-off). */
 export interface Droga { h: string; tab: string; p: string; k: { href: string; t: string }[] }
 export default function Start({ drogi }: { drogi: Droga[] }) {
   const [w, setW] = useState(0);

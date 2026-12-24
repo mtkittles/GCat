@@ -24,7 +24,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E2a** Proces 2: ciecz | chłodzenie i smarowanie, kontrola cieczy, kalkulator (mieszanina, odczyt, dolewka) | 07.L06A, 07.L06B | T12 | scalona, #300 |
 | **E2b** Proces 2: zużycie | formy zużycia, pomiar, wirtualny mikroskop na schemacie, wymiar | 07.L07 | T13 | scalona, #302 |
 | **E2c** Proces 2: trwałość | Taylor, koszt i wydajność | 07.L08 | T13 | scalone (#303) |
-| **E2d** Ciecz, reszta | koszt roczny w `/kalkulator/ciecz`, karta kontroli `/kalkulator/ciecz/karta` (trend, CSV w obie strony, wydruk A4), sekcje w lekcji | 07.L06B | – | draft PR |
+| **E2d** Ciecz, reszta | koszt roczny w `/kalkulator/ciecz`, karta kontroli `/kalkulator/ciecz/karta` (trend, CSV w obie strony, wydruk A4), sekcje w lekcji | 07.L06B | – | scalona, #326 |
 | **F1** Strona główna | podpis, zapis z kropką, dane przykładu, mocowanie, pomiar w 2D, gwint, rysunek bez WebGL, krótsza strona na telefonie | 01 (SG-01…12) | T01 | scalone (#304) |
 | **E3a** Proces 3: drgania | od objawu do mapy stabilności, harmoniczne, test młotkowy, ćwiczenie | 07.L09 | T14 | scalone (#305) |
 | **E3b** Proces 3: diagnostyka | osiem objawów, pytania pojedynczo, dwa ćwiczenia (średnica wałka, ścianka kieszeni) | 07.L10 | T14 | scalone (#306) |
@@ -47,6 +47,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G1** Odbiór | próby T01–T22, wynik każdej karty (`docs/raport-01-09-odbior.md`), dawne kotwice, filtry w adresie, wąskie ekrany | wszystkie | T09, T10, T21, T22 | scalona, #324 |
 | **G2** Katalogi | pięć grup, ścieżki „Toczę” i „Frezuję”, 27 miniatur, opisy kart, artykuł „Dobór parametrów frezowania” | 02, 04, 06 | T21 | scalona, #325 |
+| **F3** Strona główna, SG-13–18 | F, S i aktywna funkcja w oknie programu (SG-14), powrót do artykułu (SG-16), skróty do katalogu narzędzi i diagnostyki (SG-17, SG-18); SG-13 i SG-15 nie wybrane | 01 | T03, T21 | draft PR |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
 
 ## Paczka A: odbiór
@@ -323,7 +324,7 @@ Weryfikacja Łukasza (20.12.2026): limit wymiany z prób na kilku krawędziach z
 | SG-10–12: rysunek 2D bez WebGL, „Pokaż obliczenia”, wyjaśnienie przy polu | `Tolerancja3D.tsx`, `Rzuty3D.tsx`, `tests/policz.test.ts` |
 | Telefon 390 px: 7417 → 6492 px | pomiar wysokości dokumentu |
 
-Na koniec kolejki (reszta F): wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu”, SG-13–18.
+Reszta F: wejścia „Uczę się od podstaw” i „Szukam konkretnego tematu” (F2a, #318), SG-14 i SG-16–18 (F3). Decyzja Łukasza z 24.12.2026: bez modelu wióra (SG-13) i pytania dnia (SG-15).
 
 ## Paczka E3a: odbiór
 

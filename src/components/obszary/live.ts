@@ -6,10 +6,10 @@ import { useMedia } from "@/lib/ui/prefs";
   „Żywe” podglądy kart: ruch tylko gdy karta jest w widoku i strona widoczna, nigdy przy „ogranicz ruch”.
   CSS animuje elementy pod [data-live] (obszary.css), liczniki w JS dostają `live` z tego hooka.
 */
-export function useLive<T extends Element>(): [RefObject<T | null>, boolean] {
+/** Czy element jest w widoku, bez względu na „ogranicz ruch”: dla ruchu, który użytkownik włącza sam przyciskiem. */
+export function useWidok<T extends Element>(): [RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
-  const reduce = useMedia("(prefers-reduced-motion: reduce)");
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -17,6 +17,10 @@ export function useLive<T extends Element>(): [RefObject<T | null>, boolean] {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  return [ref, inView];
+}
+export function useLive<T extends Element>(): [RefObject<T | null>, boolean] {
+  const [ref, inView] = useWidok<T>(), reduce = useMedia("(prefers-reduced-motion: reduce)");
   return [ref, inView && !reduce];
 }
 
