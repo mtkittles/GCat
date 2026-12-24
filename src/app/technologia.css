@@ -317,7 +317,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .sf-c { --sf: var(--red-ink); } .sf-f { --sf: var(--green-ink); } .sf-p { --sf: var(--blue-ink); } .sf-r { --sf: var(--accent-ink); }
 .sf-l { stroke: var(--sf); stroke-linecap: butt; fill: none; } .sf-g { fill: var(--sf); stroke: none; }
 .fig svg .sf-t, .si svg .sf-t { font: 700 12px/1 var(--font-mono); fill: var(--sf); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
-.t3d-ety span.t3d-e-fc { color: var(--red-ink); } .t3d-ety span.t3d-e-ff { color: var(--green-ink); } .t3d-ety span.t3d-e-fp { color: var(--blue-ink); } .t3d-ety span.t3d-e-fr { color: var(--accent-ink); }
+.t3d-ety span.t3d-e-fc { color: var(--red-ink); } .t3d-ety span.t3d-e-ff { color: color-mix(in srgb, var(--green-ink) 86%, var(--ink)); } .t3d-ety span.t3d-e-fp { color: var(--blue-ink); } .t3d-ety span.t3d-e-fr { color: var(--accent-ink); }
 .si.n3d { max-width: none; }
 .si-uklad { display: grid; gap: .8rem; min-width: 0; }
 .si-mod, .si-panel { display: grid; align-content: start; gap: .5rem; min-width: 0; }
