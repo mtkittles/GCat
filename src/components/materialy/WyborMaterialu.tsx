@@ -45,6 +45,16 @@ export default function WyborMaterialu({ zrodla }: { zrodla: Zrodla }) {
   const pickT = (t: Zakladka) => { setTab(t); sync(g, t, mid[g]); };
   const pickM = (id: string) => { setMid((s) => ({ ...s, [g]: id })); sync(g, "parametry", id); };
 
+  // wyszukiwarka nad zakładkami: nazwa albo numer grupy ISCAR → grupa, materiał i zakładka Parametry
+  const [q, setQ] = useState("");
+  const qq = q.trim().toLowerCase();
+  const traf = qq ? MATERIALY.filter((x) => x.name.toLowerCase().includes(qq) || x.id.includes(qq) || x.stan.toLowerCase().includes(qq)).slice(0, 6) : [];
+  const wybierz = (id: string) => {
+    const x = MATERIALY.find((y) => y.id === id)!;
+    setG(x.group); setMid((s) => ({ ...s, [x.group]: x.id })); setTab("parametry"); sync(x.group, "parametry", x.id); setQ("");
+  };
+  const wyb = MATERIALY.find((x) => x.id === mid[g])!;
+
   return (
     <section className="mt-wyb" id="wybor" aria-label="Przewodnik po grupach materiałów obrabianych">
       <Macierz g={g} onPick={pickG} />
@@ -54,6 +64,19 @@ export default function WyborMaterialu({ zrodla }: { zrodla: Zrodla }) {
         {GRUPY.map((x) => (
           <button key={x} type="button" className="pill-f" aria-pressed={x === g} aria-label={`${x} — ${GRUPY_OPIS[x].nazwa}`} onClick={() => pickG(x)}><Dot g={x} />{x}</button>
         ))}
+      </div>
+
+      <div className="mt-szuk">
+        <label><span>Szukaj materiału</span>
+          <input type="search" value={q} placeholder="np. 42CrMo4, Inconel, mosiądz" onChange={(e) => setQ(e.target.value)} />
+        </label>
+        {qq && (
+          <ul className="mt-szuk-l" aria-live="polite">
+            {traf.length ? traf.map((x) => <li key={x.id}><button type="button" className="pill-f" onClick={() => wybierz(x.id)}><Dot g={x.group} />{x.group} · {x.name}</button></li>)
+              : <li className="mt-note">Brak takiego materiału na tej stronie. Szukaj w katalogu producenta.</li>}
+          </ul>
+        )}
+        <p className="mt-meta mt-wybrany"><b>{wyb.name}</b>: {wyb.stan}, {wyb.twardosc}, grupa ISCAR {wyb.iscar}. Stan i twardość to przykład z tabeli ISCAR; sprawdź je dla swojego półfabrykatu.</p>
       </div>
 
       <KartaGrupy g={g} tab={tab} onTab={pickT} mid={mid[g]} onPick={pickM} zrodla={zrodla} />

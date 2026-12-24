@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 310 |
+| Strony publiczne w drzewku | 312 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 68 w 8 działach |
+| Artykuły Technologii | 70 w 8 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 79 z 79 |
+| Artykuły ze stanem „szkic” | 81 z 81 |
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 507 |
+| Źródła w rejestrze | 514 |
 
 ## Drzewko
 
@@ -247,7 +247,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
 ```
 
-### Obszar 2: Technologia (68 artykułów)
+### Obszar 2: Technologia (70 artykułów)
 
 ```text
 └── Technologia  →  /technologia
@@ -307,9 +307,11 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Oprawki do narzędzi z chwytem walcowym  →  /technologia/mocowanie/oprawki-narzedziowe
     │   ├── Mocowanie noża tokarskiego i wytaczaka  →  /technologia/mocowanie/mocowanie-noza-i-wytaczaka
     │   └── Bicie i wysięg narzędzia  →  /technologia/mocowanie/bicie-i-wysieg
-    ├── Materiały (2)  →  /technologia/materialy
+    ├── Materiały (4)  →  /technologia/materialy
+    │   ├── Materiały obrabiane — od oznaczenia na rysunku do wiersza w katalogu  →  /technologia/materialy/materialy-obrabiane
+    │   ├── Skrawalność, twardość i struktura materiału  →  /technologia/materialy/skrawalnosc
     │   ├── Materiały narzędziowe — od HSS do PCD  →  /technologia/materialy/materialy-narzedziowe
-    │   └── Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start  →  /technologia/materialy/materialy-obrabiane
+    │   └── Od rysunku do doboru ostrza  →  /technologia/materialy/od-rysunku-do-doboru-ostrza
     ├── Strategie obróbki (4)  →  /technologia/strategie
     │   ├── Obróbka zgrubna i wykańczająca  →  /technologia/strategie/zgrubna-i-wykanczajaca
     │   ├── Wejście w materiał — rampa i helisa  →  /technologia/strategie/wejscie-w-material
@@ -343,13 +345,13 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── κr (6)  →  /technologia/tag/kat-przystawienia
         ├── geometria (2)  →  /technologia/tag/geometria
         ├── naroże (4)  →  /technologia/tag/naroze
-        ├── płytka (12)  →  /technologia/tag/plytka
+        ├── płytka (13)  →  /technologia/tag/plytka
         ├── oprawka (4)  →  /technologia/tag/oprawka
         ├── ISO (4)  →  /technologia/tag/iso
         ├── węglik (4)  →  /technologia/tag/weglik
         ├── HSS (4)  →  /technologia/tag/hss
         ├── powłoki (2)  →  /technologia/tag/powloki
-        ├── materiały (6)  →  /technologia/tag/materialy
+        ├── materiały (8)  →  /technologia/tag/materialy
         ├── zużycie (5)  →  /technologia/tag/zuzycie
         ├── drgania (5)  →  /technologia/tag/drgania
         ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
@@ -502,8 +504,10 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Materiały narzędziowe — od HSS do PCD](https://gcat.pl/technologia/materialy/materialy-narzedziowe) | 1072 | 4 | 0 | 0 | 14 | podstawy | szkic |
-| [Materiały obrabiane — grupy ISO, dobór narzędzia i Vc na start](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 1013 | 4 | 0 | 1 | 36 | podstawy | szkic |
+| [Materiały obrabiane — od oznaczenia na rysunku do wiersza w katalogu](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 655 | 2 | 0 | 1 | 35 | podstawy | szkic |
+| [Skrawalność, twardość i struktura materiału](https://gcat.pl/technologia/materialy/skrawalnosc) | 774 | 5 | 0 | 0 | 10 | podstawy | szkic |
+| [Materiały narzędziowe — od HSS do PCD](https://gcat.pl/technologia/materialy/materialy-narzedziowe) | 1256 | 7 | 0 | 0 | 16 | podstawy | szkic |
+| [Od rysunku do doboru ostrza](https://gcat.pl/technologia/materialy/od-rysunku-do-doboru-ostrza) | 420 | 2 | 0 | 0 | 5 | średni | szkic |
 
 **Strategie obróbki**
 

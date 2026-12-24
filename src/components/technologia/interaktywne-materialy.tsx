@@ -13,32 +13,32 @@ import { Odtworz, useClock } from "./interaktywne-obliczenia";
 */
 
 type Mat = {
-  k: string; n: string; hv: [number, number]; x: number;
+  k: string; n: string; s: string; hv: [number, number]; x: number;
   tw: string; temp: string; do: string; nie: string;
 };
 
 const MATS: Mat[] = [
-  { k: "pcd", n: "PCD", hv: [8000, 12000], x: 0.08,
+  { k: "pcd", s: "PCD", n: "diament polikrystaliczny (PCD)", hv: [8000, 12000], x: 0.08,
     tw: "8000–12 000 HV", temp: "diament: do ok. 700 °C",
     do: "aluminium i inne metale nieżelazne, tworzywa wzmacniane włóknem",
     nie: "stal, żeliwo, stopy niklu — węgiel diamentu reaguje z żelazem" },
-  { k: "cbn", n: "CBN", hv: [2000, 5000], x: 0.22,
+  { k: "cbn", s: "CBN", n: "polikrystaliczny regularny azotek boru (PCBN)", hv: [2000, 5000], x: 0.22,
     tw: "2000–5000 HV", temp: "twardość zachowuje powyżej 1000 °C",
     do: "stal hartowana (do ok. 68 HRC), żeliwo, spieki",
     nie: "zgrubnej obróbki miękkiej stali; CBN stosuje się zwykle wykańczająco" },
-  { k: "cer", n: "ceramika", hv: [1000, 4000], x: 0.36,
+  { k: "cer", s: "CER", n: "ceramika", hv: [1000, 4000], x: 0.36,
     tw: "1000–4000 HV (tlenkowa 1650–2400 HV)", temp: "pracuje do ok. 1200 °C",
     do: "żeliwo, stopy żaroodporne, materiały hartowane",
     nie: "uderzeń i niestabilnego mocowania — materiał kruchy" },
-  { k: "cmt", n: "cermetal", hv: [500, 3000], x: 0.52,
+  { k: "cmt", s: "CMT", n: "cermetal", hv: [500, 3000], x: 0.52,
     tw: "500–3000 HV", temp: "przewodzi ciepło ok. 4 razy słabiej niż węglik",
     do: "obróbka wykańczająca: duża prędkość, mały przekrój warstwy",
     nie: "obróbki zgrubnej z dużym przekrojem warstwy" },
-  { k: "wc", n: "węglik", hv: [500, 3000], x: 0.68,
+  { k: "wc", s: "WC", n: "węglik spiekany", hv: [500, 3000], x: 0.68,
     tw: "500–3000 HV (gatunki WC-Co 1290–1700 HV30)", temp: "pracuje do ok. 900 °C",
     do: "płytki (80–90% to węglik powlekany), frezy i wiertła monolityczne",
     nie: "uderzeń przy małej zawartości kobaltu — gatunek twardy jest kruchy" },
-  { k: "hss", n: "HSS", hv: [200, 1200], x: 0.88,
+  { k: "hss", s: "HSS", n: "stal szybkotnąca (HSS)", hv: [200, 1200], x: 0.88,
     tw: "200–1200 HV (62–66 HRC po hartowaniu)", temp: "pracuje do ok. 550–600 °C",
     do: "tanie narzędzia monolityczne, gdy liczy się ciągliwość",
     nie: "materiałów hartowanych" },
@@ -55,11 +55,12 @@ export function HardnessToughnessMap() {
   return (
     <Fig id="mht" title="Twardość i ciągliwość: dotknij materiału" h={246}
       legend={[["acc", "wybrany materiał"], ["allow", "zakres twardości grupy"]]}
-      caption={<>Twardość według tabeli Mitsubishi Materials w skali logarytmicznej; położenie w poziomie to kolejność ciągliwości, nie wartość liczbowa.</>}
+      caption={<>Twardość według tabeli Mitsubishi Materials w skali logarytmicznej. Skróty: WC węglik spiekany, CMT cermetal, CER ceramika. Pełna nazwa w karcie pod wykresem.</>}
       notes={<div className="mht-panel">
         <div className="mht-chips" role="group" aria-label="Materiał ostrza">
-          {MATS.map((q) => <button key={q.k} type="button" aria-pressed={q.k === sel} onClick={() => setSel(q.k)}>{q.n}</button>)}
+          {MATS.map((q) => <button key={q.k} type="button" aria-pressed={q.k === sel} aria-label={q.n} onClick={() => setSel(q.k)}>{q.s}</button>)}
         </div>
+        <p className="t83-dna"><b>{m.n}</b></p>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Twardość</dt><dd>{m.tw}</dd></div>
           <div><dt>Ciepło</dt><dd>{m.temp}</dd></div>
@@ -78,7 +79,7 @@ export function HardnessToughnessMap() {
             </g>
           ))}
           <T x={X0 + 6} y={Y1 - 6} cls="t-ax">HV</T>
-          <T x={X1} y={Y0 + 18} anchor="end" cls="t-ax">większa ciągliwość →</T>
+          <T x={X1} y={Y0 + 18} anchor="end" cls="t-ax">kolejność umowna: większa ciągliwość →</T>
           {MATS.map((q) => {
             const on = q.k === sel, x = X(q.x), ya = Y(q.hv[1]), yb = Y(q.hv[0]);
             const w = 40;
@@ -86,9 +87,7 @@ export function HardnessToughnessMap() {
               /* klik na wykresie to skrót dla myszy i dotyku; klawiatura i czytnik ekranu używają przycisków pod wykresem */
               <g key={q.k} className="mht-blob" onClick={() => setSel(q.k)}>
                 <rect x={x - w / 2} y={ya} width={w} height={yb - ya} rx={w / 2 - 2} className={on ? "mht-on" : "allow"} />
-                <g transform={yb - ya < 30 ? undefined : `rotate(-90 ${x} ${(ya + yb) / 2})`}>
-                  <T x={x} y={(ya + yb) / 2 + 4} anchor="middle" cls={on ? "t-sm t-b t-acc" : "t-sm t-b"}>{q.n}</T>
-                </g>
+                <T x={x} y={(ya + yb) / 2 + 4} anchor="middle" cls={on ? "t-sm t-b t-acc" : "t-sm t-b"}>{q.s}</T>
               </g>
             );
           })}

@@ -1,0 +1,73 @@
+---
+title: Od rysunku do doboru ostrza
+slug: od-rysunku-do-doboru-ostrza
+dzial: materialy
+typ: temat
+order: 40
+short: >-
+  Dwa przykłady od rysunku do wyboru narzędzia: toczenie wałka 42CrMo4 i
+  wykończenie ścian kieszeni. Wskażesz kandydata, uzasadnisz wybór i zapiszesz,
+  czego jeszcze trzeba szukać w katalogu.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 2
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: sandvik-gc4425
+    where: GC4425 — gatunek pierwszego wyboru do toczenia stali
+  - id: sandvik-naroza-wewnetrzne
+    where: >-
+      w narożu rośnie łuk przyporu; programowany promień albo mniejszy frez;
+      zalecenie średnicy przy wykańczaniu naroży
+  - id: mmc-naroza-wewnetrzne
+    where: najmniejszy promień naroża przedmiotu ok. 0,6–0,7 × DC
+  - id: sandvik-coromill-dura
+    where: kolumny ap = 0,5 / 1,0 / 1,5 × DC i ae = 1,0 / 0,5 / 0,1 × DC
+    loc: s. 1
+  - id: sandvik-cb7125-cb7135
+    where: gatunki do średnich i ciężkich przerw skrawania przy toczeniu
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - materialy
+  - plytka
+---
+Na rysunku znajdziesz materiał części i jej wymiary. Żeby wybrać ostrze, musisz jeszcze wiedzieć, w jakim stanie materiał trafi na obrabiarkę i co zostało do wykonania. Przejdź przez dwa przykłady. W każdym wskaż narzędzie, uzasadnij wybór i zapisz, które informacje trzeba jeszcze sprawdzić w katalogu. To przykłady dydaktyczne, z liczbami przyjętymi do ćwiczenia.
+
+## Dwa przykłady \{#teoria}
+
+**Wałek.** Masz przetoczyć odcinek wałka ze stali 42CrMo4 z ⌀42 do ⌀40 mm na długości 45 mm. Na rysunku widzisz wymaganie 50 HRC po końcowej obróbce cieplnej. W karcie operacji zapisano, że toczysz wcześniej. Świadectwo partii podaje 220 HBW. Przyjmij jedno przejście i brak dalszego naddatku na tym odcinku.
+
+**Kieszeń.** W płycie z tej samej partii stali wykonano już obróbkę zgrubną kieszeni. Masz wykończyć jej pionowe ściany. Wymiary końcowe w rzucie z góry to 50 × 30 mm, głębokość 12 mm, cztery wewnętrzne naroża R6. Na prostych ścianach pozostało po 0,3 mm materiału, a dno jest gotowe. Porównaj frezy walcowo-czołowe ⌀8, ⌀12 i ⌀16 mm.
+
+Wybierz zakładkę, odpowiedz na pytanie i dopiero potem przeczytaj wyjaśnienie. Każdy krok ma odpowiedź „Brakuje danych”. Odpowiedź możesz zmienić.
+
+<Diagram id="tech-od-rysunku" />
+
+## Tor środka freza w narożu \{#naroze}
+
+Dla idealnego obrysu wewnętrznego promień toru środka wynosi R części − D/2. Gdy wynik jest dodatni, środek freza przechodzi po łuku. Gdy wynosi zero, zatrzymuje się w punkcie, a przy zmianie kierunku rośnie zaangażowanie ostrzy. Gdy byłby ujemny, frez nie wykończy naroża i zostaje materiał. Na rysunku części pozostaje R6. Przy programowaniu konturu z korekcją promienia nie odejmuj promienia freza po raz drugi.
+
+Granica geometryczna dla R6 to średnica 12 mm. Raport wdrożeniowy GCat przytacza zalecenie Sandvik Coromant dla wykańczania naroży: średnica freza do 1,5 × R części, czyli 9 mm. Mitsubishi Materials podaje jako najmniejszy promień naroża przedmiotu ok. 0,6–0,7 × DC. Dla ⌀8 to ok. 4,8–5,6 mm, więc R6 mieści się w tej wskazówce. To wskazówki technologiczne dla opisanych strategii.
+
+## Sprawdź się \{#sprawdz}
+
+<Diagram id="tech-od-sprawdz" />
+
+Potrafisz wskazać kandydata, odrzucić niewłaściwą geometrię i nazwać brakujące dane. Otwórz [panel materiałów](/technologia/materialy/materialy-obrabiane), a po ustaleniu parametrów przejdź do [obrotów](/technologia/obliczenia/predkosc-skrawania) i [posuwu](/technologia/obliczenia/posuw).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Twardość z rysunku.** Opisuje gotową część. Wiersz tabeli wybierasz dla stanu materiału w chwili skrawania.
+* **Głębokość skrawania po promieniu.** Zmiana średnicy o 2 mm to aₚ = 1 mm przy jednym przejściu.
+* **Symbol gatunku to nie płytka.** Kształt, łamacz i promień naroża dobierasz osobno, zgodnie z oprawką i operacją.
+* **Największy frez nie zawsze najlepszy.** Sprawdź promień toru środka w narożu i zalecenie producenta dla wykańczania.
+* **Kolumna tabeli.** Porównuj oba warunki: aₚ/D i aₑ/D. Gdy zgadza się tylko jeden, szukaj właściwego zakresu w danych producenta.
+* **Animacja nie zastępuje sprawdzenia.** Tor na rysunku nie potwierdza braku kolizji z oprawką ani z przedmiotem.
