@@ -1900,6 +1900,6 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 @media (max-width: 520px) { .hs-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hs-nav > a:not([rel]) { grid-column: 1 / -1; grid-row: 2; justify-items: center; } }
 .gl-card h3 a { color: inherit; text-decoration: none; }
 .gl-card h3 a:hover { text-decoration: underline; }
-.hs .ph-title .gl-sym { font-size: .72em; }
+.hs .ph-title .gl-sym { font-size: var(--fs-h3); }
 .hs-wiecej a, .hs-nav > a:not([rel]) { text-decoration: underline; text-underline-offset: 3px; }
 .hs .rel-list { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
