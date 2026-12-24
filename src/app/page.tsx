@@ -37,7 +37,7 @@ export const metadata = meta({
 /*
   Strona startowa (przebudowa 2026-12-16, decyzja Łukasza: GCat to G-kod, technologia i jakość po równo). Kolejno: hasło
   i wybór działu, pas źródeł, droga detalu, modele do poruszania, widżety „Policz i sprawdź” (po jednym na dział), okno
-  programu z symulatora, nowe artykuły, trzy drogi na start i zwarta lista reszty. Liczby i listy z danych serwisu.
+  programu z symulatora, nowe artykuły, cztery drogi na start i zwarta lista reszty. Liczby i listy z danych serwisu.
 */
 const LESSONS: ResumeLesson[] = (["frezowanie", "toczenie"] as const).flatMap((t) =>
   readyLessons(t).map((l) => ({ track: t, id: l.id, title: l.title, href: lessonHref(t, l.slug!) })));
@@ -71,7 +71,8 @@ const NOWE = noweArtykuly(6).map((a) => ({ key: a.key, href: artHref(a), title: 
 
 const START = [
   { h: "Uczę się od zera", tab: "Od zera", p: "Nie musisz znać G-kodu ani maszyny.", k: [{ href: "/nauka/start", t: "Plan na 7 dni" }, { href: "/zadania/pierwszy-ruch", t: "Pierwsze ćwiczenie" }, { href: "/nauka/toczenie", t: "Ścieżka toczenia" }] },
-  { h: "Dobieram narzędzia i parametry", tab: "Dobór", p: "Wiesz, co robisz, potrzebujesz liczb i zasad.", k: [{ href: "/technologia/obliczenia/predkosc-skrawania", t: "Prędkość skrawania i obroty" }, { href: "/technologia/plytki-iso/oznaczenie-plytek-tokarskich", t: "Oznaczenie płytek" }, { href: "/technologia/proces/zuzycie-ostrza", t: "Zużycie ostrza" }] },
+  { h: "Dobieram narzędzia i parametry", tab: "Dobór", p: "Wiesz, co robisz, potrzebujesz liczb i zasad.", k: [{ href: "/technologia/narzedzia", t: "Katalog narzędzi" }, { href: "/technologia/obliczenia/predkosc-skrawania", t: "Prędkość skrawania i obroty" }, { href: "/technologia/plytki-iso/oznaczenie-plytek-tokarskich", t: "Oznaczenie płytek" }] },
+  { h: "Mam problem przy obróbce", tab: "Problem", p: "Zacznij od objawu, potem sprawdź przyczynę.", k: [{ href: "/technologia/proces/diagnostyka", t: "Rozpoznaj problem" }, { href: "/technologia/proces/zuzycie-ostrza", t: "Zużycie ostrza" }, { href: "/technologia/proces/drgania", t: "Drgania" }] },
   { h: "Mierzę i sprawdzam części", tab: "Pomiar", p: "Od zapisu na rysunku do wyniku w raporcie.", k: [{ href: "/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy", t: "Ramka tolerancji i bazy" }, { href: "/pomiar/tolerancje-geometryczne/tolerancje-polozenia", t: "Tolerancje położenia" }, { href: "/pomiar/chropowatosc/parametry-chropowatosci", t: "Parametry chropowatości" }] },
 ];
 const RESZTA = [

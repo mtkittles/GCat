@@ -57,7 +57,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 
 | Karta | Artykuł | PR | Wynik | Co zostaje |
 |---|---|---|---|---|
-| 01 | / | #304 | przyjęta, z uwagą | SG-13–18: propozycje na później, bez decyzji |
+| 01 | / | #304, F3 | przyjęta | – |
 | 02 | /technologia | #318, #325 | przyjęta | – |
 | 03 · 1.1 | `podstawy/czym-jest-obrobka-skrawaniem` | #318, #320 | przyjęta | – |
 | 03 · 1.2 | `podstawy/metody-obrobki-ubytkowej` | #320 | przyjęta, z uwagą | kinematyka dłutowania, strugania, docierania i dogładzania do przejrzenia przez Łukasza |
@@ -107,7 +107,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 | 07.L04 | `proces/cieplo-i-temperatura` | #296 | przyjęta | – |
 | 07.L05 | `proces/tarcie-i-narost` | #296, #297 | przyjęta, z uwagą | zdjęcia do atlasu |
 | 07.L06A | `proces/chlodzenie` | #300 | przyjęta | – |
-| 07.L06B | `proces/kontrola-cieczy` | #300, E2d | przyjęta | – |
+| 07.L06B | `proces/kontrola-cieczy` | #300, #326 | przyjęta | – |
 | 07.L07 | `proces/zuzycie-ostrza` | #302 | przyjęta, z uwagą | zdjęcia do atlasu; strona 14 ISO 3685 znana tylko z raportu |
 | 07.L08 | `proces/trwalosc-ostrza` | #303 | przyjęta | – |
 | 07.L09 | `proces/drgania` | #305 | przyjęta | – |
@@ -132,7 +132,7 @@ Nie sprawdzono: prawdziwego telefonu, Safari i Firefoksa, czytnika ekranu, druku
 1. **Do sprawdzenia przez Łukasza:** pozycje „przyjęta, z uwagą” z tabeli kart.
 2. **Prawdziwy telefon i czytnik ekranu:** lista niżej.
 3. **Zdjęcia** wiórów, narostu i zużycia ze skalą i warunkami obróbki.
-4. **Poza odbiorem:** SG-13–18, paczka H.
+4. **Poza odbiorem:** paczka H. Model wióra (SG-13) i pytanie dnia (SG-15) nie wybrane 24.12.2026.
 
 ## Próba na telefonie (Łukasz)
 

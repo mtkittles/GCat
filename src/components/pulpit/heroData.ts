@@ -1,4 +1,5 @@
 import { parseProgram, type Segment } from "@/lib/parser";
+import { stateOf } from "@/lib/parser/wrzeciono";
 import { simHref } from "@/lib/simLink";
 import { HOME_DEMO, HOME_DEMO_OPS } from "@/content/homeDemo";
 import { KORPUS, KORPUS_OPS, WALEK, WALEK_OPS } from "@/content/heroDetale";
@@ -25,6 +26,12 @@ export interface HSeg {
   dia: number;
   /** wiercenie / zagłębienie: otwór w punkcie */
   hole?: [number, number, number];
+  /** aktywna funkcja ruchu albo cykl, np. „G01”, „G81” (SG-14) */
+  g: string;
+  /** posuw z programu; null przy ruchu szybkim */
+  f: { v: number; obr: boolean } | null;
+  /** zadane S: obroty albo prędkość skrawania przy G96 z limitem G50 */
+  s: { n: number } | { vc: number; max: number | null } | null;
 }
 export interface HOp { name: string; tool: string; line: number }
 export interface HDetal {
@@ -114,13 +121,16 @@ function build(o: {
     const len = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], lathe ? 0 : p[2] - pts[i][2]), 0);
     if (len < 1e-6) continue;
     const kind = s.kind as Kind;
-    const t = toolFor(s.line);
+    const t = toolFor(s.line), st = stateOf(prog, s);
     const plunge = !lathe && kind === "linear" && s.from.x === s.to.x && s.from.y === s.to.y && s.to.z < 0;
     segs.push({
       kind, line: s.line, op: opOf(s.line), pts,
       w: (kind === "rapid" ? 0.3 : 1) * len + (plunge ? 6 : 0),
       cut: !lathe && kind !== "rapid" && s.from.z <= 0 && s.to.z <= 0 && !plunge,
       dia: t?.dia ?? 10,
+      g: st?.cycle ? `G${st.cycle.code}` : `G0${kind === "rapid" ? 0 : kind === "linear" ? 1 : s.kind === "arc" && s.cw ? 2 : 3}`,
+      f: kind === "rapid" || !st?.feed ? null : { v: st.feed, obr: st.feedMode === 95 },
+      s: !st || st.spindleOn === "off" ? null : st.css != null ? { vc: st.css, max: st.maxRpm ?? null } : st.spindle ? { n: st.spindle } : null,
       hole: plunge ? [r3(s.to.x), r3(s.to.y), (t?.dia ?? 10) / 2] : undefined,
     });
   }

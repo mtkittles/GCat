@@ -10,6 +10,7 @@ import { meta, tytul } from "@/lib/seo";
 import { artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 import ProGate from "./ProGate";
+import SledzArtykul from "./SledzArtykul";
 import { kotwiceGdzieIndziej } from "@/lib/dawne-kotwice";
 import DawnaKotwica from "./DawnaKotwica";
 import TechArticleView from "./TechArticleView";
@@ -108,6 +109,7 @@ export async function StronaArtykulu({ obszar, dzial, slug }: { obszar: Obszar; 
     <>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(ld) }} />}
       {Object.keys(przeniesione).length > 0 && <DawnaKotwica mapa={przeniesione} />}
+      {a.plan === "free" && <SledzArtykul href={artHref(a)} title={a.title} sekcje={a.headings.map(({ id, label }) => ({ id, label }))} />}
       <TechArticleView a={a} dzial={d} body={body} nav={{ prev: list[i - 1], next: list[i + 1] }} gate={a.plan === "pro" ? (c) => <ProGate>{c}</ProGate> : undefined} />
     </>
   );

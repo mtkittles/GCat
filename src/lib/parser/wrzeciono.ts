@@ -14,10 +14,10 @@ export const stateOf = (program: Program, sg: Segment | undefined): MachineState
   sg ? sg.st ?? program.lines[sg.line]?.state : undefined;
 
 /** Prędkość skrawania G96 w m/min (w trybie calowym S oznacza ft/min). */
-const vcMetr = (st: MachineState) => (st.css ?? 0) * (st.units === "inch" ? 0.3048 : 1);
+const vcMetr = (st: Pick<MachineState, "css" | "units">) => (st.css ?? 0) * (st.units === "inch" ? 0.3048 : 1);
 
 /** Obroty z G96 na promieniu x [obr/min], przycięte do G50; null — oś bez limitu. */
-export function obrotyG96(st: MachineState, x: number): number | null {
+export function obrotyG96(st: Pick<MachineState, "css" | "units" | "maxRpm">, x: number): number | null {
   const vc = vcMetr(st), d = 2 * Math.abs(x), max = st.maxRpm ?? Infinity;
   if (vc <= 0) return 0;
   const n = Math.min(max, d > 1e-6 ? (1000 * vc) / (Math.PI * d) : Infinity);

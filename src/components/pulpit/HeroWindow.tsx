@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { useLive } from "@/components/obszary/live";
+import { useWidok } from "@/components/obszary/live";
 import { useMedia } from "@/lib/ui/prefs";
+import { obrotyG96 } from "@/lib/parser/wrzeciono";
 import type { HDetal, HSeg } from "./heroData";
 
 /*
   Strona startowa (V3.1): okno programu pod nagłówkiem. Trzy detale na zmianę (płytka, wałek, korpus): program
   wykonuje się płynnie, narzędzie zbiera materiał (ślad o szerokości freza, przy toczeniu — zebrany obszar przekroju),
-  bieżąca linia kodu podświetla się, X/Y/Z na żywo. Po programie — przejście do następnego detalu.
+  bieżąca linia kodu podświetla się, na żywo X/Y/Z, numer linii z aktywną funkcją G, S i F (SG-14). Po programie — przejście do następnego detalu.
   Kod w zapisie Fanuc (ISO); najechanie na linię podświetla jej ruch. Zapis Sinumerik — w nauce, nie na stronie głównej.
   Ruch tylko w widoku; „ogranicz ruch” — gotowy detal bez odtwarzania, ▶ uruchamia ręcznie.
 */
@@ -41,7 +42,7 @@ function partial(pts: HSeg["pts"], f: number): HSeg["pts"] {
 }
 
 export default function HeroWindow({ detale }: { detale: HDetal[] }) {
-  const [ref, inView] = useLive<HTMLDivElement>();
+  const [ref, inView] = useWidok<HTMLDivElement>();
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [di, setDi] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -110,6 +111,11 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
 
   const fmt = (v: number) => v.toFixed(3);
   const dro = lathe ? [["X", fmt(pos[1] * 2)], ["Z", fmt(pos[0])]] : [["X", fmt(pos[0])], ["Y", fmt(pos[1])], ["Z", fmt(pos[2])]];
+  // S i F z tego samego stanu parsera co w symulatorze; w G00 obroty G96 liczą się dla końca ruchu
+  const s = curSeg.s, koniecRuchu = curSeg.pts.at(-1)!, n = s && "vc" in s ? obrotyG96({ css: s.vc, maxRpm: s.max, units: "mm" }, curSeg.kind === "rapid" ? koniecRuchu[1] : pos[1]) : null;
+  const tech = t === null ? [["Linia", `${line + 1}, koniec programu`]] : [["Linia", `${line + 1} ${curSeg.g}`],
+    ...(!s ? [] : "vc" in s ? [["Vc", `${s.vc}`, "m/min"], ...(n === null ? [] : [["n", `${Math.round(n)}`, "obr/min"]])] : [["S", `${s.n}`, "obr/min"]]),
+    ["F", curSeg.f ? `${curSeg.f.v}` : "szybki", curSeg.f ? (curSeg.f.obr ? "mm/obr" : "mm/min") : ""]];
   const code = d.code;
 
   const pick = (k: number) => { if (k === di) return; setFade(true); window.setTimeout(() => { setDi(k); setT(run ? 0 : null); setFade(false); }, 260); };
@@ -199,7 +205,7 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
                 </g>
               )}
             </svg>
-            <div className="hw-dro" aria-hidden>{dro.map(([a, v]) => <span key={a}><b>{a}</b>{v}</span>)}</div>
+            <div className="hw-dro" aria-hidden><p>{tech.map(([a, v, j]) => <span key={a} data-k={a}><b>{a}</b>{v}{j && <i> {j}</i>}</span>)}</p><p>{dro.map(([a, v]) => <span key={a}><b>{a}</b>{v}</span>)}</p></div>
             <p className="hw-name"><b>{d.name}</b><span>{d.sub}</span></p>
             {!lathe && d.part && (
               <ul className="hw-leg" aria-label="Legenda rysunku">
