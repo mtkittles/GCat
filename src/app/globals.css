@@ -689,8 +689,8 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .showcase-canvas { border: none; border-radius: var(--radius); height: clamp(240px, 62vw, 400px); }
 .showcase-canvas[hidden] { display: none; }
 /* pokaz w 3D (<Sim widok="3d">) i przełącznik 2D/3D pod podglądem */
-.showcase-3d .sim-canvas-3d { height: clamp(260px, 70vw, 400px) !important; border-radius: var(--radius); }
-@media (min-width: 900px) { .showcase-3d .sim-canvas-3d { height: clamp(320px, 28vw, 460px) !important; } }
+.showcase-3d .sim-canvas-3d, .showcase-3d .sim-canvas.skel { height: clamp(260px, 70vw, 400px) !important; border-radius: var(--radius); }
+@media (min-width: 900px) { .showcase-3d .sim-canvas-3d, .showcase-3d .sim-canvas.skel { height: clamp(320px, 28vw, 460px) !important; } }
 .showcase-viewsw { display: flex; justify-content: flex-end; }
 @media (min-width: 900px) { .showcase-canvas { height: clamp(320px, 28vw, 460px); } }
 .showcase-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: var(--fs-label); color: #94A3B8; font-family: var(--font-mono); }

@@ -1,3 +1,4 @@
+import WzorPrzewijany from "@/components/WzorPrzewijany";
 import katex from "katex";
 
 /*
@@ -156,7 +157,7 @@ export default function Wzor({ f, legend, caption, kind }: { f: string; legend?:
       {rows.map((r, i) => (
         <div key={i} className="wzor-row">
           {r.label && <div className="wzor-lab">{r.label}</div>}
-          <div className="wzor-f" dangerouslySetInnerHTML={{ __html: tex(r.tex, true) }} />
+          <WzorPrzewijany html={tex(r.tex, true)} />
         </div>
       ))}
     </div>

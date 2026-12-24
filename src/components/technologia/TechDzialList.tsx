@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { levelName } from "@/lib/gcodes";
 import { artHref, OBROBKA_LABEL, TYP_LABEL, type Obrobka, type TechArt } from "@/lib/technologia";
 import { useProAccess } from "./useProAccess";
@@ -8,9 +8,20 @@ import { ArrowRight } from "lucide-react";
 
 /*
   Lista artykułów działu z filtrami: obróbka i poziom — listy rozwijane (2026-12-14, zamiast rzędów przycisków). Artykuły Pro widzi tylko konto redakcji i plan Pro.
+  Wybór żyje w adresie (?obrobka=toczenie&poziom=1): działa odnośnik, odświeżenie i powrót z artykułu (raport 01–09, próba T21).
   Miniatury (rysunki) renderuje strona na serwerze i podaje gotowe (`thumbs`).
 */
 const OBR: Obrobka[] = ["frezowanie", "toczenie", "wiercenie"];
+
+const subs = new Set<() => void>();
+const sluchaj = (cb: () => void) => { subs.add(cb); window.addEventListener("popstate", cb); return () => { subs.delete(cb); window.removeEventListener("popstate", cb); }; };
+function zapisz(z: Record<string, string | number | null>) {
+  const p = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(z)) if (v === null) p.delete(k); else p.set(k, String(v));
+  const s = p.toString();
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${s ? `?${s}` : ""}${window.location.hash}`);
+  subs.forEach((cb) => cb());
+}
 
 const norm = (n: number) => `${n} ${n === 1 ? "norma" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "normy" : "norm"}`;
 
@@ -19,8 +30,11 @@ export interface Grupa { tytul: string; artykuly: string[] }
 export default function TechDzialList({ arts, thumbs, grupy = [] }: { arts: TechArt[]; thumbs: Record<string, ReactNode>; grupy?: Grupa[] }) {
   const pro = useProAccess();
   const all = useMemo(() => arts.filter((a) => a.plan === "free" || pro), [arts, pro]);
-  const [obr, setObr] = useState<Obrobka | null>(null);
-  const [lvl, setLvl] = useState<1 | 2 | 3 | null>(null);
+  const q = new URLSearchParams(useSyncExternalStore(sluchaj, () => window.location.search, () => ""));
+  const obr = OBR.find((o) => o === q.get("obrobka")) ?? null;
+  const lvl = ([1, 2, 3] as const).find((l) => String(l) === q.get("poziom")) ?? null;
+  const setObr = (o: Obrobka | null) => zapisz({ obrobka: o });
+  const setLvl = (l: 1 | 2 | 3 | null) => zapisz({ poziom: l });
   const shown = all.filter((a) => (!obr || a.obrobka.includes(obr)) && (!lvl || a.poziom === lvl));
   const nObr = (o: Obrobka) => all.filter((a) => a.obrobka.includes(o) && (!lvl || a.poziom === lvl)).length;
   const nLvl = (l: 1 | 2 | 3) => all.filter((a) => a.poziom === l && (!obr || a.obrobka.includes(obr))).length;
@@ -60,7 +74,7 @@ export default function TechDzialList({ arts, thumbs, grupy = [] }: { arts: Tech
               {([1, 2, 3] as const).map((l) => <option key={l} value={l} disabled={!nLvl(l) && lvl !== l}>{levelName(l)} ({nLvl(l)})</option>)}
             </select>
           </label>
-          {(obr || lvl) && <button type="button" className="tech-sel-clear" onClick={() => { setObr(null); setLvl(null); }}>Wyczyść</button>}
+          {(obr || lvl) && <button type="button" className="tech-sel-clear" onClick={() => zapisz({ obrobka: null, poziom: null })}>Wyczyść</button>}
           <p className="tech-ile" role="status">Wyświetlono {shown.length} z {all.length}</p>
         </div>
       )}

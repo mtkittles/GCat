@@ -9,6 +9,8 @@ import { meta, tytul } from "@/lib/seo";
 import { artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 import ProGate from "./ProGate";
+import { kotwiceGdzieIndziej } from "@/lib/dawne-kotwice";
+import DawnaKotwica from "./DawnaKotwica";
 import TechArticleView from "./TechArticleView";
 import TechDzialList from "./TechDzialList";
 import TechThumb from "./TechThumb";
@@ -85,9 +87,11 @@ export async function StronaArtykulu({ obszar, dzial, slug }: { obszar: Obszar; 
   const list = artsOf(dzial).filter((x) => x.plan === "free" || x.key === a.key);
   const i = list.findIndex((x) => x.key === a.key);
   const ld = a.plan === "free" ? jsonLdArtykul({ href: artHref(a), title: a.title, short: a.short, dodano: a.dodano, zmieniono: lastmod(`content/technologia/${a.dzial}/${a.slug}.mdx`) }) : null;
+  const przeniesione = kotwiceGdzieIndziej(a.key);
   return (
     <>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(ld) }} />}
+      {Object.keys(przeniesione).length > 0 && <DawnaKotwica mapa={przeniesione} />}
       <TechArticleView a={a} dzial={d} body={body} nav={{ prev: list[i - 1], next: list[i + 1] }} gate={a.plan === "pro" ? (c) => <ProGate>{c}</ProGate> : undefined} />
     </>
   );

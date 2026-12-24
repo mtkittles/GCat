@@ -550,3 +550,10 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .rz-lista li { display: grid; gap: .3rem; margin: 0; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius); font: 600 var(--fs-small)/1.3 var(--font-sans); color: var(--ink); } .rz-lista svg { display: block; width: 100%; height: auto; }
 /* 03 · 1.3.1 i 1.3.2 programy do lekcji (F2c) */
 .prd-patrz { margin: 0; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); min-height: 3em; }
+
+/* dawne kotwice sekcji (lib/dawne-kotwice.ts): niewidoczny cel odnośnika na początku nagłówka */
+.dawna-kotwica { display: inline-block; width: 0; height: 1em; vertical-align: top; }
+/* rysunek z osobnym układem na telefon: proporcje znane przed wczytaniem skryptu (Fig, pole tel) */
+@media (max-width: 639px) { .fig-tel .fz > svg { aspect-ratio: var(--tel); height: auto; } }
+/* najwęższe telefony: długi blok programu w tekście zawija się zamiast poszerzać stronę */
+@media (max-width: 359px) { .code-card :is(p, li, .note) .inline-code { white-space: normal; overflow-wrap: anywhere; } }

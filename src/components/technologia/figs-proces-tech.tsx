@@ -107,7 +107,7 @@ export function VBlockError() {
   const r1 = 62, r2 = 44;
   const c1 = ay - r1 / s, c2 = ay - r2 / s;
   return (
-    <Fig id="tbp" title="Wałek w pryzmie 90° — przesunięcie osi" h={236}
+    <Fig id="tbp" title="Wałek w pryzmie 90° — przesunięcie osi" h={252}
       legend={[["acc", "przesunięcie osi ΔY"], "stock"]}
       caption={<>Największy i najmniejszy wałek z tolerancji średnicy oparte na tej samej pryzmie; różnicę średnic powiększono.</>}>
       {(c) => (
