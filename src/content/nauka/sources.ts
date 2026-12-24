@@ -2273,6 +2273,30 @@ export const sources: Record<string, Source> = {
     title: "Inserts for machining aluminum — geometria AL, polerowana powierzchnia natarcia (strona producenta)",
     url: "https://www.widia.com/ca/en/products/turning/od-and-id-turning/high-performance-inserts/inserts-for-machining-aluminum.html", accessed: "12/2026",
   },
+  "sandvik-coromill-dura": {
+    id: "sandvik-coromill-dura", short: "Sandvik Coromant — CoroMill Dura, warunki skrawania", author: "Sandvik Coromant",
+    title: "CoroMill® Dura — cutting data (PDF)",
+    url: "https://cdn.sandvik.coromant.com/files/en-gb/products/coromill-dura/documents/coromill-dura-cutting-data.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026): nagłówki „ISO MC No. CMC Material HB fz vc”; wiersz P5.0.Z.AN (Ferritic/martensitic stainless steel) pod literą M; s. 1: kolumny ae = 1,0 / 0,5 / 0,1 × DC i ap = 0,5 / 1,0 / 1,5 × DC.",
+  },
+  "sandvik-gc4425": {
+    id: "sandvik-gc4425", short: "Sandvik Coromant — gatunki do toczenia stali (GC4425)", author: "Sandvik Coromant",
+    title: "Turning inserts and grades for steel",
+    url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): GC4425 — gatunek pierwszego wyboru do toczenia stali, odporność na zużycie, ciepło i wytrzymałość krawędzi w szerokim zakresie zastosowań; asortyment z powłokami CVD i PVD.",
+  },
+  "sandvik-naroza-wewnetrzne": {
+    id: "sandvik-naroza-wewnetrzne", short: "Sandvik Coromant — frezowanie naroży wewnętrznych", author: "Sandvik Coromant",
+    title: "Milling inside corners (wiedza o frezowaniu)",
+    url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/milling-inside-corners", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): przy wejściu w naroże rośnie łuk przyporu, proces bywa niestabilny; zalecenie: programowany promień (frezowanie po łuku) albo mniejszy frez; zgrubnie promień programowany 50% DC. Zdanie o średnicy freza przy wykańczaniu (raport: do 1,5 × R części) ucięte w odczycie — do sprawdzenia na stronie.",
+  },
+  "mmc-naroza-wewnetrzne": {
+    id: "mmc-naroza-wewnetrzne", short: "Mitsubishi Materials — promień naroża a średnica freza", author: "Mitsubishi Materials",
+    title: "Milling precautions — for steels (frezy czołowe, wskazówki)",
+    url: "https://www.mmc-carbide.com/in/technical_information/tec_rotating_tools/face_mills/guide/tec_milling_precautions/tec_milling_precautions_pmc", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): płaskie powierzchnie większym narzędziem, naroża mniejszym; najmniejszy promień naroża przedmiotu ok. 0,6–0,7 × DC; mniejsze (tylko > 0,5 × DC) przy zmniejszeniu szerokości skrawania, prędkości i posuwu.",
+  },
   "iscar-drilling-handbook": {
     id: "iscar-drilling-handbook", short: "ISCAR — podręcznik wiercenia, grupy materiałów", author: "ISCAR",
     title: "Drilling Handbook — Material groups according to DIN/ISO 513 and VDI 3323, kc1 i mc dla numerów 1–41 (s. 320)",
@@ -2296,6 +2320,24 @@ export const sources: Record<string, Source> = {
     edition: "Materials 2020, 13(20), 4571, DOI 10.3390/ma13204571",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7602276/", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): tab. 2 — HH (WC 0,3 µm, 5% Co) 1975 HV10, LH (WC 0,4 µm, 12% Co) 1460 HV10; wyraźny spadek twardości powyżej 500 °C; gatunki z dużą ilością spoiwa tracą więcej od 600 °C; temperatura krawędzi HH 671 °C przy 120 m/min i 715 °C przy 180 m/min (ok. 7%).",
+  },
+  "osg-exocarb-wxs": {
+    id: "osg-exocarb-wxs", short: "OSG — frezy EXOCARB WXL i WXS", author: "OSG",
+    title: "EXOCARB® WXL® and WXS® — carbide end mills for pre-hardened and hardened steels",
+    url: "https://osgtool.com/exocarb-wxl-and-wxs", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): WXS do stali hartowanych (D2, A2, S7, H13, CPM), frezowanie do 65 HRC; WXL do metali nieżelaznych i stali do 55 HRC. Raport 01–09 podaje serię WXS-LN-EBD (OSG Shape It, lato 2019, s. 20).",
+  },
+  "sandvik-cb7125-cb7135": {
+    id: "sandvik-cb7125-cb7135", short: "Sandvik Coromant — CB7125 i CB7135", author: "Sandvik Coromant",
+    title: "Hard part turning with CB7125 and CB7135 (film producenta)",
+    url: "https://videos.sandvik.coromant.com/hard-part-turning-with-cb7125-and", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026): gatunki CBN zoptymalizowane do średnich i ciężkich przerw skrawania przy toczeniu stali utwardzonej.",
+  },
+  "sumitomo-bn350": {
+    id: "sumitomo-bn350", short: "Sumitomo — SUMIBORON BN350", author: "Sumitomo Electric Hardmetal",
+    title: "General Catalog — gatunki CBN SUMIBORON do stali utwardzonej",
+    url: "https://www.sumitool.com/en/downloads/cutting-tools/general-catalog/assets/pdf/a.pdf#page=33", accessed: "12/2026",
+    internal: "Treść potwierdzona WebSearch (12/2026, katalog ogólny w wersji przeglądowej): BN350 — gatunek o największej wytrzymałości krawędzi, do ciężkiego skrawania przerywanego stali utwardzonej.",
   },
   "wiki-materialy-narzedziowe": {
     id: "wiki-materialy-narzedziowe", short: "Wikipedia — Cutting tool material", author: "Wikipedia (j. angielski)",

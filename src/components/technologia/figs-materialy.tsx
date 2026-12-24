@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
+import { CwInconel, CwTwardosc, MaterialWiersz } from "./interaktywne-materialy-katalog";
+import { OdRysunku, OdRysunkuSprawdz } from "./interaktywne-od-rysunku";
 
 /*
   Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania i skrawalność z publikacji ISCAR.
-  Pasek = zakres Vc z tabeli, kreska w środku = wartość na start (środek zakresu, zalecenie ISCAR).
+  Pasek = zakres Vc z tabeli. Bez kreski startu: producent nie podaje wartości początkowej dla tych tabel (raport 01–09, 09.01).
 */
 
 type Row = { g: string; n: string; bars: { k: "acc" | "dim"; a: number; b: number }[] };
@@ -28,12 +30,11 @@ function RangeBars({ rows, max, step, x0 = 118, y0 = 36, dy = 34 }: { rows: Row[
             <T x={12} y={y + 4} cls="t-b">{r.g}</T>
             <T x={12} y={y + 17} cls="t-sm t-mut">{r.n}</T>
             {r.bars.map((b, j) => {
-              const by = r.bars.length > 1 ? y - 10 + j * 13 : y - 6, m = sx((b.a + b.b) / 2);
+              const by = r.bars.length > 1 ? y - 10 + j * 13 : y - 6;
               return (
                 <g key={j}>
                   <rect x={sx(b.a)} y={by} width={sx(b.b) - sx(b.a)} height={h} className="holder" />
                   <line x1={sx(b.a) + 1} y1={by + h / 2} x2={sx(b.b) - 1} y2={by + h / 2} className={`p-${b.k} thick`} />
-                  <line x1={m} y1={by - 2} x2={m} y2={by + h + 2} className={`p-${b.k}`} />
                 </g>
               );
             })}
@@ -55,7 +56,7 @@ export function SteelVc() {
   return (
     <Fig id="tst" code="P" title="Prędkość skrawania stali według ISCAR" h={206}
       legend={[["acc", "toczenie, IC8250"], ["dim", "frezowanie, karta 4557"]]}
-      caption={<>Zakresy Vc z tabel ISCAR dla czterech grup VDI 3323; pionowa kreska to środek zakresu, przyjęty jako wartość na start.</>}>
+      caption={<>Zakresy Vc z tabel ISCAR dla czterech grup VDI 3323. Producent nie podaje tu wartości na start; dobierasz ją według warunków.</>}>
       {() => <RangeBars rows={rows} max={400} step={100} />}
     </Fig>
   );
@@ -201,4 +202,9 @@ export const materialyFigs: Record<string, () => ReactNode> = {
   "tech-vc-niezelazne": () => <NonFerrousVc />,
   "tech-vc-zaroodporne": () => <HeatResistantVc />,
   "tech-twardosc-ostrza": () => <HardnessScale />,
+  "tech-material-wiersz": () => <MaterialWiersz />,
+  "tech-cw-inconel": () => <CwInconel />,
+  "tech-cw-twardosc": () => <CwTwardosc />,
+  "tech-od-rysunku": () => <OdRysunku />,
+  "tech-od-sprawdz": () => <OdRysunkuSprawdz />,
 };

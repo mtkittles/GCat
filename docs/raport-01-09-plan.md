@@ -31,8 +31,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E4a** Mocowanie przedmiotu | lekcja 08.01, zasada 3-2-1 z zadziorem, imadło z przejazdem czujnika, wspólna kostka, grupy w katalogu | 08, 08.01–08.03 | T16, T17 | scalone (#312) |
 | **E4b** Mocowanie na tokarce | uchwyty i kieł, nowa lekcja 08.07 na wspólnej tulei | 08.04, 08.07 | T16, T17 | scalone (#313) |
 | **E4c1** Złącza i bicie | złącza wrzeciona, bicie i wysięg na wspólnym zespole | 08.05, 08.08 | T16, T17 | scalone (#314) |
-| **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | w przeglądzie |
-| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | po E4 |
+| **E4c2** Oprawki | pięć typów oprawek, dobór do trzech operacji, ćwiczenie z punktami pomiaru | 08.06 | T16, T17 | scalone (#315) |
+| **E5** Materiały | panel i źródła do operacji, materiały narzędziowe, ćwiczenie dwóch przypadków | 09.01–09.04 | T18–T20 | w przeglądzie |
 | **E6** Geometria i frezy | siedem sylwetek, pięć kart, demonstracje | 04.01–04.07 | T05, T10 | po E5 |
 | **E7a** Otwory: wiertła i nawiertak | wiertło kręte, wiertło z płytkami, nawiertak, wspólny program otworu pod M10 | 04.08–04.10 | T04, T10 | scalone (#307) |
 | **E7b** Gwinty | gwintownik, frez do gwintów | 04.11–04.12 | T04, T10 | scalone (#308) |
@@ -523,4 +523,19 @@ Decyzje Łukasza do 08.06: 1A (pięć typów z osobnymi rysunkami, z Power Milli
 | G43 i H po ponownym zamocowaniu z odnośnikiem do 08.05 | `#po-zmianie` |
 | Miniatura katalogu | `tech-mini-oprawki` |
 | Przy okazji: przyciski „Odtwórz ruch” w 08.03, 08.04, 08.07 i 08.08 nie ruszały animacji (`useClock(false, …)`) | poprawione na `useClock(true, false)` |
+
+## Paczka E5: odbiór
+
+Jeden PR na cztery karty działu Materiały (praca nocna 23–24.12.2026, kroki rekomendowane). Kolejność w dziale: 09.01 Materiały obrabiane (order 10), 09.02 Skrawalność (nowy artykuł, 20), 09.03 Materiały narzędziowe (30), 09.04 Od rysunku do doboru ostrza (nowa lekcja, 40).
+
+| Wymaganie | Dowód |
+|---|---|
+| 09.01: rekordy Vc ze statusem „Potwierdzono w tabeli”, „Odczyt niepewny”, „Brak danych w tej tabeli”; vcDrill bez źródła usunięte (CuZn39Pb3, Cu-ETP, Inconel 718); grupy 6/7 i 18/19 jako niepewne | `src/lib/machining.ts`, `src/lib/materialy.ts` (`vcStatus`, `vcStart`, `vcDoKalkulatora`), `tests/materialy.test.ts` |
+| Test odbioru: toczenie Inconelu → wiercenie czyści pole Vc i obroty; wejście z panelu (`?mat=&op=`); zmiana materiału; miedź i mosiądz | `tests/kalkulator-vc-status.test.ts` |
+| Znacznik startu tylko z zaleceniem producenta (IC908); przy toczeniu i frezowaniu środek zakresu podpisany jako wybór do rachunku | panel Parametry, `RangeBars` bez kreski środka, kalkulator |
+| Panel: wyszukiwarka nad zakładkami, opis materiału ze stanem i twardością, porównanie dwóch materiałów przy tej samej operacji z informacją o narzędziu, oba końce paska i jednostka, komunikat bez rozwijania | `WyborMaterialu.tsx`, `TabParametry.tsx` |
+| 09.01: wstęp 42CrMo4, „Jak znaleźć materiał w katalogu?”, gatunek / stan / ISO 513 / grupa ISCAR, przypis o literze M (CoroMill Dura, P5.0.Z.AN), bez rozszerzenia zalecenia środka zakresu, ćwiczenie Inconel 718 | `materialy-obrabiane.mdx`, `tech-material-wiersz`, `tech-cw-inconel` |
+| 09.02: nowy artykuł z rozdziałów 09.01, kryteria i kᵥ z jednym przykładem, twardość w chwili skrawania, 48 i 45 HRC z zakresem stosowania, bez reguły 450 HB (też w panelu), stal automatowa, kc1 w rozwinięciu, ćwiczenie 42CrMo4 | `skrawalnosc.mdx`, `tech-cw-twardosc` |
+| 09.03: wstęp z dwoma wałkami, przekrój płytki (podłoże, powłoka, metoda, gatunek), mapa z poziomymi skrótami, temperatura HH jako osobny rysunek (671 → 715 °C, bez 7%), WC–Co z jednym udziałem Co, ćwiczenie z rowkiem (toczenie i frezowanie), +20 HRC tylko w przypisie, bez „twardy znaczy kruchy” | `materialy-narzedziowe.mdx`, `interaktywne-materialy-narzedziowe.tsx` |
+| 09.04: zakładki Wałek i Kieszeń, pytania przed wyjaśnieniem, „Brakuje danych” w każdym kroku, reset, A → B, 220 HBW → brak, R6 → R4, ⌀8 → ⌀12 → ⌀16 → ⌀8, tor środka bez ujemnego promienia | `od-rysunku-do-doboru-ostrza.mdx`, `src/lib/od-rysunku.ts`, `interaktywne-od-rysunku.tsx`, `tests/materialy-e5.test.ts` |
 

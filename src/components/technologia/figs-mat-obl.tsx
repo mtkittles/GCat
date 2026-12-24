@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
 import { HardnessToughnessMap, MaterialChips } from "./interaktywne-materialy";
+import { PrzekrojPlytki, TemperaturaHH, WalekRowek } from "./interaktywne-materialy-narzedziowe";
 import { FaceTurning, MillTeethFeed, SideMillingChip } from "./interaktywne-obliczenia";
 
 /*
@@ -52,12 +53,10 @@ export function WorkTemperature() {
   const y0 = 66, dy = 24, yb = y0 + dy * rows.length - 6;
   return (
     <Fig id="tpr" title="Do jakiej temperatury ostrze zachowuje twardość" h={244}
-      legend={[["acc", "temperatura pracy"], ["bad", "krawędź węglika przy 120–180 m/min"]]}
-      caption={<>Wartości przybliżone według Zaleskiego i Matuszaka, dla CBN według Sandvik Coromant; pas to zmierzona temperatura krawędzi węglika (Vornberger i in.).</>}>
+      legend={[["acc", "orientacyjna temperatura pracy"]]}
+      caption={<>Wartości orientacyjne według Zaleskiego i Matuszaka, dla CBN według Sandvik Coromant; znak „&gt;” oznacza „powyżej”. Temperaturę krawędzi z jednego badania pokazuje osobny rysunek.</>}>
       {() => (
         <g>
-          <rect x={X(671)} y={y0 - 16} width={X(715) - X(671)} height={yb - y0 + 16} className="p-fill-bad" />
-          <T x={X(671) - 4} y={y0 - 20} anchor="end" cls="t-sm t-mono t-bad">671–715 °C</T>
           {[0, 400, 800, 1200].map((t) => (
             <g key={t}>
               <line x1={X(t)} y1={y0 - 12} x2={X(t)} y2={yb} className="gr-min" />
@@ -74,7 +73,7 @@ export function WorkTemperature() {
                 {b > a && <rect x={X(a)} y={y - 6} width={X(b) - X(a)} height={12} rx={2} className="allow" />}
                 <line x1={X(b)} y1={y - 8} x2={X(b)} y2={y + 8} className="p-acc thick" />
                 {open && <path d={`M ${X(b) + 4} ${y - 5} L ${X(b) + 12} ${y} L ${X(b) + 4} ${y + 5}`} className="p-acc" fill="none" />}
-                <T x={X(b) + 6 < X(715) + 4 && X(b) + 6 + 44 > X(671) ? X(715) + 6 : X(b) + (open ? 16 : 6)} y={y + 4} cls="t-sm t-mono">{open ? `> ${b}` : a === b ? `ok. ${a}` : `${a}–${b}`}</T>
+                <T x={X(b) + (open ? 16 : 6)} y={y + 4} cls="t-sm t-mono">{open ? `> ${b}` : a === b ? `ok. ${a}` : `${a}–${b}`}</T>
               </g>
             );
           })}
@@ -118,7 +117,7 @@ export function CarbideStructure() {
   return (
     <Fig id="tws" title="Węglik spiekany: ziarna WC w kobalcie" h={244}
       legend={[["wc", "ziarna węglika wolframu (WC)"], ["co", "spoiwo kobaltowe (Co)"]]}
-      caption={<>Schemat struktury przy 6% kobaltu; twardości WC-6Co według Politechniki Śląskiej, wielkość ziaren poglądowa.</>}>
+      caption={<>Oba przykłady zawierają 6% masowych Co, twardości według Politechniki Śląskiej. Wielkość ziaren pokazano schematycznie; powierzchnia koloru spoiwa nie określa udziału masowego.</>}>
       {() => (
         <g>
           <T x={92} y={50} anchor="middle" cls="t-sm t-b">ziarno poniżej 1 µm</T>
@@ -148,9 +147,9 @@ export function HardPhases() {
   ];
   const y0 = 52, dy = 23, yb = y0 + dy * rows.length - 8;
   return (
-    <Fig id="tsk" title="Twardość twardych składników ostrzy" h={242}
+    <Fig id="tsk" title="Twardość składników ostrza" h={242}
       legend={[["acc", "twardość HV"]]}
-      caption={<>Wartości z tabeli Mitsubishi Materials w skali logarytmicznej; strzałka oznacza „powyżej”.</>}>
+      caption={<>Twardość samego składnika, nie gotowego spieku. Wartości z tabeli Mitsubishi Materials w skali logarytmicznej; strzałka oznacza „powyżej”.</>}>
       {() => (
         <g>
           {[1000, 2000, 5000, 10000].map((t) => (
@@ -466,4 +465,7 @@ export const matOblFigs: Record<string, () => ReactNode> = {
   "tech-frez-posuw": () => <MillTeethFeed />,
   "tech-frezowanie-bokiem": () => <SideMillingChip />,
   "tech-material-wior": () => <MaterialChips />,
+  "tech-przekroj-plytki": () => <PrzekrojPlytki />,
+  "tech-temperatura-hh": () => <TemperaturaHH />,
+  "tech-walek-rowek": () => <WalekRowek />,
 };

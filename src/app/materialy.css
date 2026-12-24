@@ -88,3 +88,20 @@
 .mt-more a:hover, .mt-full a:hover { color: var(--ink); }
 .mt-full { margin: 0; font-size: var(--fs-aux); }
 .mt-frag { margin: 1rem 0; }
+
+/* E5 (raport 01–09, 09.01): status zakresu, końce paska, porównanie, wyszukiwarka */
+.mt-st { justify-self: end; font: 600 var(--fs-label)/1.3 var(--font-sans); padding: .1rem .45rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-2); }
+.mt-st.is-niepewny { border-style: dashed; }
+.mt-st.is-brak { color: var(--muted); }
+.mt-vc li[data-status="brak"] .mt-vc-none, .mt-vc li[data-status="niepewny"] .mt-vc-none { font-style: normal; color: var(--ink-2); }
+.mt-bar-r.is-niepewny { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 38%, transparent) 0 6px, transparent 6px 10px); }
+.mt-vc .mt-bar { margin-bottom: 1.1rem; }
+.mt-bar-a, .mt-bar-b { position: absolute; top: 13px; font: 500 var(--fs-label)/1 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-bar-a { transform: translateX(-100%); padding-right: 2px; }
+.mt-bar-b { padding-left: 2px; }
+.mt-por { display: grid; gap: .5rem; }
+.mt-por-f, .mt-szuk label { display: grid; gap: .2rem; font: 600 var(--fs-label)/1.3 var(--font-sans); color: var(--muted); }
+.mt-por-f select, .mt-szuk input { font: 400 var(--fs-aux)/1.4 var(--font-sans); padding: .4rem .55rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); max-width: 100%; }
+.mt-szuk { display: grid; gap: .45rem; margin: .4rem 0 .8rem; }
+.mt-szuk-l { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.mt-wybrany b { color: var(--ink); }
