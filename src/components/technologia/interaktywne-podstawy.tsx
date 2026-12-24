@@ -41,8 +41,8 @@ export function ToczenieWalka() {
       caption={<>U góry widok wzdłużny: pręt się obraca, nóż przesuwa się wzdłuż osi. Na dole widok od czoła z obiema średnicami; model zakłada współosiowość i jedno przejście.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <div className="ws-rows">
-          <Suwak id={`${id}-D`} sym="D" min={20} max={40} step={0.5} v={D} set={setD} txt={`pręt ${pl(D)} mm`} />
-          <Suwak id={`${id}-d`} sym="d" min={20} max={40} step={0.5} v={d} set={setd} txt={`po obróbce ${pl(d)} mm`} />
+          <Suwak id={`${id}-D`} sym="D" min={20} max={40} step={0.5} v={D} set={setD} txt={`${pl(D)} mm`} />
+          <Suwak id={`${id}-d`} sym="d" min={20} max={40} step={0.5} v={d} set={setd} txt={`${pl(d)} mm`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite"><span>aₚ = <b>{ap === null ? "—" : pl(ap)}</b> mm</span></div>
