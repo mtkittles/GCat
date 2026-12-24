@@ -156,3 +156,76 @@ export function CzoloFreza() {
     </Fig>
   );
 }
+
+/* ================= 04.04 grzbiety: przekrój poprzeczny zsynchronizowany z torem ================= */
+
+/** wysokość grzbietu między dwoma przejściami odległymi o s; r = D/2 dla kuli; 0, gdy płaskie fragmenty czoła się nakładają; null, gdy s > D */
+export function grzbiet(s: number, D: number, r: number): number | null {
+  const w = D - 2 * r;
+  if (s <= w) return 0;
+  const g = (s - w) / 2;
+  return g > r ? null : r - Math.sqrt(r * r - g * g);
+}
+/** największa średnica w kontakcie przy osi prostopadłej do płaszczyzny; null przy ap = 0 */
+export function srednicaRobocza(D: number, r: number, ap: number): number | null {
+  if (ap <= 0) return null;
+  if (ap >= r) return D;
+  return D - 2 * r + 2 * Math.sqrt(ap * (2 * r - ap));
+}
+/** wysokość profilu czoła nad wierzchołkiem w odległości u od osi */
+function profil(u: number, D: number, r: number) {
+  const a = Math.abs(u) - (D / 2 - r);
+  if (a <= 0) return 0;
+  return a > r ? Infinity : r - Math.sqrt(r * r - a * a);
+}
+
+const PRZEJSCIA = 5, D_G = 10, AP_G = 1;
+export function GrzbietyPrzekroj() {
+  const id = useId();
+  const [czolo, setCzolo] = useState<"kula" | "naroze">("kula");
+  const [s, setS] = useState(3);
+  const [ref, t, play, setPlay] = useClock(true);
+  const r = czolo === "kula" ? D_G / 2 : 1.5;
+  const h = grzbiet(s, D_G, r), De = srednicaRobocza(D_G, r, AP_G)!;
+  const pas = h === null || h > AP_G;
+  const k = Math.min(PRZEJSCIA - 1, Math.floor((t % 8.4) / 1.4));   // bieżące przejście, potem pauza
+  const ys = Array.from({ length: k + 1 }, (_, i) => i * s);
+  const szer = (PRZEJSCIA - 1) * s + D_G + 4, sx = 312 / szer, sy = sx * 5, x0 = 24 - (-D_G / 2 - 2) * sx, z0 = 92;
+  const X = (y: number) => x0 + y * sx, Z = (z: number) => z0 - z * sy;
+  const N = 260, pts: string[] = [];
+  for (let i = 0; i <= N; i++) {
+    const y = -D_G / 2 - 2 + (i / N) * szer;
+    const z = Math.min(0, ...ys.map((yi) => -AP_G + profil(y - yi, D_G, r)));
+    pts.push(`${X(y).toFixed(1)} ${Z(Math.max(z, -AP_G * 1.6)).toFixed(1)}`);
+  }
+  const yb = X(-D_G / 2 - 2), ye = X(-D_G / 2 - 2 + szer), dol = Z(-AP_G) + 28;
+  const yk = k * s, obrys: string[] = [];
+  for (let i = 0; i <= 60; i++) { const u = -D_G / 2 + (i / 60) * D_G, pz = profil(u, D_G, r); if (pz < Infinity) obrys.push(`${X(yk + u).toFixed(1)} ${Z(-AP_G + pz).toFixed(1)}`); }
+  return (
+    <Fig id="tgp" title="Grzbiety w przekroju poprzecznym" h={214}
+      legend={[["acc", "bieżące przejście"], "stock"]}
+      caption={<>Frez ⌀10, aₚ = 1 mm, przejścia Y0, Y{pl(s)}, … jak w programie, oś prostopadła do płaszczyzny. Wysokość przesadzona 5 razy, szerokość w skali.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "kula" | "naroze")} items={[["kula", "Kuliste R5"], ["naroze", "Z narożem rε 1,5"]]} />
+        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0.5} max={9} step={0.1} v={s} set={setS} txt={`odstęp torów ${pl(s)} mm`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>h = <b>{h === null ? "—" : pl(h, 4)}</b> mm</span><span>Dₑ = <b>{pl(De, 3)}</b> mm</span>
+        </div>
+        <p className="t83-dna">{pas ? `Odstęp ${pl(s)} mm jest większy niż Dₑ = ${pl(De, 2)} mm: między śladami zostaje pas nieobrobionego materiału.`
+          : h === 0 ? "Płaskie fragmenty czoła zachodzą na siebie, więc grzbietów nie ma."
+          : `${PRZEJSCIA} przejść zostawia ${PRZEJSCIA - 1} grzbiety.${czolo === "kula" ? ` Przybliżenie s²/(8R) daje ${pl((s * s) / (8 * r), 4)} mm.` : ""}`}</p>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <path d={`M ${pts.join(" L ")} L ${ye} ${dol} L ${yb} ${dol} Z`} fill={c.hatch} className="p-con" />
+          <line x1={yb} y1={Z(0)} x2={ye} y2={Z(0)} className="p-cons" />
+          <path d={`M ${obrys.join(" L ")}`} className="p-acc thick" fill="none" />
+          <line x1={X(yk)} y1={Z(-AP_G) - 2} x2={X(yk)} y2={18} className="axis-c" />
+          <T x={X(yk)} y={14} anchor="middle" cls="t-sm t-mono">Y{pl(yk)}</T>
+          <T x={ye} y={dol + 16} anchor="end" cls="t-sm t-mut">przekrój w poprzek przejść</T>
+        </g>
+      )}
+    </Fig>
+  );
+}

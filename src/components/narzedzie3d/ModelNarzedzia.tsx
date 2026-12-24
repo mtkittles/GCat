@@ -61,7 +61,7 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
           </div>
         ))}
         {cfg.program && <div className="n3d-grp" role="group" aria-label="Wymiary z programu">
-          <button type="button" className="pill-f" aria-pressed={Object.entries(cfg.program.p).every(([k, v]) => p[k] === v)} title={cfg.program.opis} onClick={() => setP({ ...p, ...cfg.program!.p })}>Ustaw jak w programie</button>
+          <button type="button" className="pill-f" aria-pressed={Object.entries(cfg.program.p).every(([k, v]) => p[k] === v)} title={cfg.program.opis} onClick={() => setP({ ...p, ...cfg.program!.p })}>{cfg.program.etykieta ?? "Ustaw jak w programie"}</button>
         </div>}
       </div>
       <div className="n3d-view" ref={box}>

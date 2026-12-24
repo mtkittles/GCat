@@ -3,7 +3,7 @@ import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
 import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
-import { CzoloFreza, DoborFrezu, PytanieR2, WysiegFreza } from "./interaktywne-frezy";
+import { CzoloFreza, DoborFrezu, GrzbietyPrzekroj, PytanieR2, WysiegFreza } from "./interaktywne-frezy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -32,7 +32,7 @@ export function BallBullDe() {
   return (
     <Fig id="tkb" code="De" title="Frez kulisty i z promieniem naroża — średnica skrawania" h={240}
       legend={[["acc", "część ostrza w materiale"], "dim", "stock"]}
-      caption={<>Lewo: frez kulisty o promieniu czoła D/2, prawo: frez z promieniem naroża rε — oba przy głębokości ap.</>}>
+      caption={<>Jednostki rysunku. Kula: R = 40, aₚ = 16, Dₑ = 64; frez z narożem: D = 80, rε = 24, aₚ = 12, Dₑ ≈ 73,6.</>}>
       {(c) => (
         <g>
           <path d={`M 14 ${y0} H ${bx - hb} A ${R} ${R} 0 0 0 ${bx + hb} ${y0} H ${ux - ht} A ${re} ${re} 0 0 0 ${ux - R + re} ${y0 + apT} H ${ux + R - re} A ${re} ${re} 0 0 0 ${ux + ht} ${y0} H 346 V 226 H 14 Z`} fill={c.hatch} className="p-con" />
@@ -324,6 +324,7 @@ export const frezyFigs: Record<string, () => ReactNode> = {
   "tech-dobor-frezu": () => <DoborFrezu />,
   "tech-pytanie-r2": () => <PytanieR2 />,
   "tech-wysieg-frezu": () => <WysiegFreza />,
+  "tech-grzbiety-przekroj": () => <GrzbietyPrzekroj />,
   "tech-czolo-frezu": () => <CzoloFreza />,
   "tech-klin": () => <KlinPo />,
   "tech-katy-rzut": () => <NarozePr />,
