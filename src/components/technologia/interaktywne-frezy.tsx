@@ -127,7 +127,7 @@ export function CzoloFreza() {
     return { i, d: `M ${cx + R * Math.cos(rad)} ${cy + R * Math.sin(rad)} L ${cx + r0 * Math.cos(rad)} ${cy + r0 * Math.sin(rad)}` };
   });
   // przekrój zagłębiania: frez schodzi i wraca, cykl 4 s
-  const f = (t % 4) / 4, z = 16 + 40 * Math.min(1, f < 0.7 ? f / 0.7 : 1 - (f - 0.7) / 0.3);
+  const f = !play && t === 0 ? 0.7 : (t % 4) / 4, z = 16 + 40 * Math.min(1, f < 0.7 ? f / 0.7 : 1 - (f - 0.7) / 0.3);
   const bx = 220, bw = 96, top = 70, sw = 22, rdz = do0 ? 0 : 8;
   return (
     <Fig id="tcf" title="Czoło frezu: ostrze do osi" h={210}
@@ -188,7 +188,8 @@ export function GrzbietyPrzekroj() {
   const r = czolo === "kula" ? D_G / 2 : 1.5;
   const h = grzbiet(s, D_G, r), De = srednicaRobocza(D_G, r, AP_G)!;
   const pas = h === null || h > AP_G;
-  const k = Math.min(PRZEJSCIA - 1, Math.floor((t % 8.4) / 1.4));   // bieżące przejście, potem pauza
+  // bieżące przejście, potem pauza; bez ruchu (wyłączona animacja) od razu stan po wszystkich przejściach
+  const k = !play && t === 0 ? PRZEJSCIA - 1 : Math.min(PRZEJSCIA - 1, Math.floor((t % 8.4) / 1.4));
   const ys = Array.from({ length: k + 1 }, (_, i) => i * s);
   const szer = (PRZEJSCIA - 1) * s + D_G + 4, sx = 312 / szer, sy = sx * 5, x0 = 24 - (-D_G / 2 - 2) * sx, z0 = 92;
   const X = (y: number) => x0 + y * sx, Z = (z: number) => z0 - z * sy;
@@ -200,14 +201,14 @@ export function GrzbietyPrzekroj() {
   }
   const yb = X(-D_G / 2 - 2), ye = X(-D_G / 2 - 2 + szer), dol = Z(-AP_G) + 28;
   const yk = k * s, obrys: string[] = [];
-  for (let i = 0; i <= 60; i++) { const u = -D_G / 2 + (i / 60) * D_G, pz = profil(u, D_G, r); if (pz < Infinity) obrys.push(`${X(yk + u).toFixed(1)} ${Z(-AP_G + pz).toFixed(1)}`); }
+  for (let i = 0; i <= 120; i++) { const u = -D_G / 2 + (i / 120) * D_G, pz = profil(u, D_G, r); if (pz < Infinity && Z(-AP_G + pz) >= 26) obrys.push(`${X(yk + u).toFixed(1)} ${Z(-AP_G + pz).toFixed(1)}`); }
   return (
     <Fig id="tgp" title="Grzbiety w przekroju poprzecznym" h={214}
       legend={[["acc", "bieżące przejście"], "stock"]}
       caption={<>Frez ⌀10, aₚ = 1 mm, przejścia Y0, Y{pl(s)}, … jak w programie, oś prostopadła do płaszczyzny. Wysokość przesadzona 5 razy, szerokość w skali.</>}
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "kula" | "naroze")} items={[["kula", "Kuliste R5"], ["naroze", "Z narożem rε 1,5"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0.5} max={9} step={0.1} v={s} set={setS} txt={`odstęp torów ${pl(s)} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0.5} max={9} step={0.1} v={s} set={setS} txt={`${pl(s)} mm`} /></div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>h = <b>{h === null ? "—" : pl(h, 4)}</b> mm</span><span>Dₑ = <b>{pl(De, 3)}</b> mm</span>
@@ -242,7 +243,7 @@ export function RowekTeowy() {
   const [e, setE] = useState<Etap>("3");
   const [ref, t, play, setPlay] = useClock(true);
   const R = e === "3" ? 10 : 5, xs = e === "3" ? -20 : -10, xk = e === "3" ? 120 : 110;
-  const f = Math.min(1, (t % 6) / 5), xt = xs + (xk - xs) * f;   // przejazd, potem chwila postoju
+  const f = !play && t === 0 ? 1 : Math.min(1, (t % 6) / 5), xt = xs + (xk - xs) * f;   // przejazd, potem chwila postoju; bez ruchu stan po przejeździe
   const przeszedl = xt >= 50 + R;                                 // narzędzie minęło przekrój X50
   // przekrój YZ (górna część): 5 px/mm
   const s = 5, cy = 180, top = 40, Y = (y: number) => cy + y * s, Zp = (z: number) => top - z * s;
@@ -254,7 +255,7 @@ export function RowekTeowy() {
   // narzędzie w przekroju (gdy przecina X50)
   const wPrzekroju = Math.abs(xt - 50) < R;
   // widok z boku XZ (dolna część): 2,1 px/mm
-  const k = 2.1, x0 = 34, zb = 226, X = (x: number) => x0 + (x + 10) * k, Zb = (z: number) => zb - 34 - z * k;
+  const k = 2.1, x0 = 50, zb = 226, X = (x: number) => x0 + (x + 10) * k, Zb = (z: number) => zb - 34 - z * k;
   return (
     <Fig id="trt" title="Rowek teowy: przekrój i przejazd" h={262}
       legend={[["acc", "narzędzie w przekroju X50"], "dim", "stock"]}
@@ -333,8 +334,8 @@ export function FazaPrzekroj() {
       notes={<div className="wzor-suwaki fig-ws fig-obok">
         <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "ostry" | "sciety")} items={[["ostry", "Ostry, dₜ = 0"], ["sciety", "Ścięty, dₜ = 2 mm"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-c`} sym="c" min={0.5} max={2} step={0.1} v={c} set={setC} txt={`faza ${pl(c)} mm`} />
-          <Suwak id={`${id}-h`} sym="h" min={1} max={4} step={0.1} v={h} set={setH} txt={`czoło ${pl(h)} mm pod powierzchnią`} />
+          <Suwak id={`${id}-c`} sym="c" min={0.5} max={2} step={0.1} v={c} set={setC} txt={`${pl(c)} mm`} />
+          <Suwak id={`${id}-h`} sym="h" min={1} max={4} step={0.1} v={h} set={setH} txt={`${pl(h)} mm`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <div className="ws-wynik" aria-live="polite">

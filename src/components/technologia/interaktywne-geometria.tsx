@@ -178,7 +178,7 @@ export function PlaszczyznyPs() {
         <div className="ws-rows">
           <Suwak id={`${id}-l`} sym="λₛ" min={-15} max={15} step={1} v={l} set={setL} txt={`${fmt(l)}°`} />
           <Suwak id={`${id}-u`} sym="obrót" min={-180} max={180} step={1} v={u} set={setU} txt={`${fmt(u)}°`} />
-          <Suwak id={`${id}-v`} sym="elewacja" min={-80} max={80} step={1} v={v} set={setV} txt={`${fmt(v)}°`} />
+          <Suwak id={`${id}-v`} sym="wznios" min={-80} max={80} step={1} v={v} set={setV} txt={`${fmt(v)}°`} />
         </div>
         <div className="go-pl" role="group" aria-label="Płaszczyzny">
           {([["pr", "Pr"], ["ps", "Ps"], ["po", "Po"], ["pf", "Pf"]] as const).map(([kk, t]) => (

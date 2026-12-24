@@ -75,7 +75,7 @@ export function Scallops() {
   return (
     <Fig id="tks" code="h" title="Grzbiety między przejściami freza kulistego" h={226}
       legend={[["cons", "poprzednie przejścia"], "dim", "stock"]}
-      caption={<>Przekrój w poprzek przejść: każde przejście zostawia łuk o promieniu R, a między łukami zostają grzbiety h.</>}>
+      caption={<>Przekrój w poprzek przejść: każde przejście zostawia łuk o promieniu R, a między łukami odległymi o s zostają grzbiety h.</>}>
       {(c) => (
         <g>
           <path d={d} fill={c.hatch} className="p-con" />
@@ -83,7 +83,7 @@ export function Scallops() {
           <FrezPion id="tks" x={t} yTip={cy + R} d={2 * R} lc={cy + R - 36} k="kulisty" z={4} />
           <line x1={t} y1={30} x2={t} y2={yb + 8} className="axis-c" />
           <line x1={a0} y1={56} x2={a0} y2={cy} className="p-ext" /><line x1={a1} y1={56} x2={a1} y2={cy} className="p-ext" />
-          <Dim c={c} x1={a0} y1={60} x2={a1} y2={60} label="ae" lside={-1} />
+          <Dim c={c} x1={a0} y1={60} x2={a1} y2={60} label="s" lside={-1} />
           <line x1={a1} y1={cy} x2={a1 + R * Math.cos(rad(60))} y2={cy + R * Math.sin(rad(60))} className="p-dim" markerEnd={c.a("dim")} />
           <T x={a1 + 20} y={cy + 10} anchor="middle" cls="t-mono t-dim">R</T>
           <line x1={a0} y1={yb} x2={a1} y2={yb} className="p-cons" />
@@ -210,7 +210,7 @@ export function FaceMillParts() {
 /* ================= frez tarczowy i frez teowy ================= */
 export function DiscTSlot() {
   return (
-    <Fig id="tkt" code="T" title="Frez tarczowy i frez do rowków teowych" h={240}
+    <Fig id="tkt" code="T" title="Frez tarczowy i frez do rowków teowych" h={256}
       legend={[["acc", "krawędzie skrawające"], "dim", "stock"]}
       caption={<>Oba przekroje oglądasz wzdłuż kierunku posuwu. Frez tarczowy ma oś poziomą i szerokość tarczy b, frez do rowków teowych ma oś pionową, średnicę D i wysokość części roboczej.</>}>
       {(c) => (
@@ -255,9 +255,9 @@ export function ChamferMill() {
   const coneTop = tip - (rMax - rt);
   const ym = top + cc / 2, rm = rt + (tip - ym);   // średnica skrawania w połowie fazy
   return (
-    <Fig id="tkf" code="45°" title="Frez fazowy na krawędzi — średnica skrawania" h={228}
+    <Fig id="tkf" code="45°" title="Frez do fazowania na krawędzi — średnica skrawania" h={228}
       legend={[["acc", "krawędź skrawająca"], "dim", "stock"]}
-      caption={<>Frez fazowy 90° na krawędzi: wierzchołek na głębokości h poza ścianą detalu, faza c.</>}>
+      caption={<>Stożek 90° z czołem ściętym na średnicy dₜ, czoło na głębokości h poza ścianą detalu, faza c. Program w karcie zakłada ostry wierzchołek, dₜ = 0.</>}>
       {(c) => (
         <g>
           <path d={P([[14, top], [wall - cc, top], [wall, top + cc], [wall, 214], [14, 214]])} fill={c.hatch} className="p-con" />
@@ -274,7 +274,7 @@ export function ChamferMill() {
           <Dim c={c} x1={ax - rt} y1={tip} x2={ax + rt} y2={tip} off={16} label="dt" lside={1} />
           <Dim c={c} x1={ax - rm} y1={ym} x2={ax + rm} y2={ym} label="De" lside={-1} />
           <T x={60} y={190} cls="t-sm">detal</T>
-          <T x={ax + rMax + 8} y={56} cls="t-sm">frez fazowy</T>
+          <T x={ax + rMax + 8} y={56} cls="t-sm">frez do fazowania</T>
           <line x1={ax - rMax} y1={40} x2={158} y2={34} className="p-ext" /><Step x={150} y={32} n={1} />
           <line x1={ax + (rMax + rt) / 2 + 2} y1={(coneTop + tip) / 2 - 6} x2={266} y2={84} className="p-ext" /><Step x={272} y={78} n={2} />
           <line x1={ax + rt - 2} y1={tip + 1} x2={244} y2={148} className="p-ext" /><Step x={251} y={153} n={3} />
