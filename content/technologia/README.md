@@ -3,7 +3,7 @@
 > Źródło prawdy dla `/technologia`. Strony, wyszukiwarka, mapa strony i edytor czytają te pliki przez `npm run tresci`
 > (→ `content/.generated/technologia.json`, `szukaj-technologia.json`). Kontrola: `npm run audit:technologia`.
 
-**Działy:** `dzialy.yaml` — lista (`slug`, `title`, `short`, `zakres`, `icon`, `order`, `big`). `slug` = katalog = adres `/technologia/<slug>`.
+**Działy:** `dzialy.yaml` — lista (`slug`, `title`, `short`, `zakres`, `icon`, `order`, `big`, `pas`: karta na całą szerokość nad kaflami). `slug` = katalog = adres `/technologia/<slug>`.
 Ikony: `frez`, `plytka`, `wzory`, `proces`, `mocowanie`, `materialy`, `strategie` (`src/components/technologia/icons.tsx`).
 
 **Obszar działu:** pole `obszar` w `dzialy.yaml`: brak albo `tech` = Technologia, `pomiar` = Pomiar i jakość. Pliki, edytor i audyty wspólne,

@@ -39,6 +39,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E7c** Rozwiercanie i wytaczanie | rozwiertak, wytaczadło | 04.13–04.14 | T04, T10 | scalone (#309) |
 | **E8a** Toczenie: nóż zewnętrzny i wytaczak | wspólna tuleja z pręta ⌀40, tor z G42 przed G70, przekrój otworu z Dmin | 04.15–04.16 | T02, T10 | scalone (#310) |
 | **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | scalone (#311) |
+| **F2a** Podstawy: dział i 1.1 | dwie drogi, ścieżka, lekcja 1.1 | 02, 03 (1.1) | T22 | scalone (#318) |
+| **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | draft PR |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -562,3 +564,20 @@ Pierwszy PR paczki F (praca nocna 24.12.2026, kroki rekomendowane): dwie drogi w
 | Dział „Podstawy obróbki skrawaniem” przed Narzędziami | `dzialy.yaml` (`order: 5`), `schema.ts`, ikona `IcoBasics` |
 | 1.1: pręt ⌀32 → wałek ⌀30, aₚ = 1 mm, komunikaty przy d = D i d > D, założenie jednego przejścia i współosiowości, szlifowanie jako skrawanie ziarnami, dwa pytania | `czym-jest-obrobka-skrawaniem.mdx`, `interaktywne-podstawy.tsx` |
 
+## Paczka F2b1: odbiór
+
+Decyzje Łukasza (24.12.2026): F2b w dwóch PR (F2b1: atlas 1.2, F2b2: rozpoznawanie 1.3); schemat z ruchem w każdej karcie atlasu, bez symulatora; 15 metod skrawania oraz EDM i ECM jako pełne karty; lekcje Podstaw to tekst raportu i zwinięte rozwinięcie; karta Podstaw jako pas nad Narzędziami; z atlasu tylko odnośniki do istniejących kart narzędzi, bez etykiet „W planie”. Do F2b2: jeden korpus z różnymi otworami (⌀62 wytaczany, ⌀10 H7 wiercony i rozwiercany), cztery sekwencje i wiercenie na tokarce.
+
+| Wymaganie | Dowód |
+|---|---|
+| 1.2: tekst otwierający, definicja, tabela technik wytwarzania, tabela czterech metod, pytanie o CNC | `metody-obrobki-ubytkowej.mdx` |
+| Atlas: gałęzie jako nawigacja, polska i angielska nazwa, ruchy, narzędzie, obrabiarka, przykład, zatrzymanie, suwak przebiegu, powiększenie strefy | `tech-atlas-metod`, `interaktywne-atlas.tsx`, `src/lib/metody.ts` |
+| 17 schematów z ruchem głównym i posuwowym | `schematy-metod.tsx`, `tests/podstawy.test.ts` (cały przebieg bez NaN, strefa pracy w polu rysunku) |
+| „Co usuwa materiał?”: wiercenie, honowanie, EDM, ECM w powiększeniu, bez sugerowania kolejności | `tech-co-usuwa-material` |
+| Sześć odnośników do kart narzędzi, żadnych martwych | test odnośników |
+| 1.1 z rozwinięciem: objętość wiórów (3896 mm³), trzy fazy pracy ziarna | `czym-jest-obrobka-skrawaniem.mdx`, `tests/rachunki.test.ts` |
+| Podstawy pierwsze na /technologia, z podglądem | pole `pas` w `dzialy.yaml`, `bento()`, `BasicsPreview`, `tests/obszary.test.ts` |
+
+Rozbieżność źródeł: przy honowaniu ZUT podaje obrót przedmiotu, Zaleski i Matuszak (s. 134) obrót głowicy. Atlas pokazuje drugi układ i mówi o tym w rozwinięciu.
+
+Zostaje: przegląd schematów przez Łukasza (zwłaszcza dłutowanie, struganie, docieranie i dogładzanie).

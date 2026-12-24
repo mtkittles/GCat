@@ -1429,6 +1429,36 @@ export const sources: Record<string, Source> = {
     edition: "Lublin 2016, ISBN 978-83-7947-224-6",
     url: "https://hdl.handle.net/20.500.14629/177", accessed: "12/2026",
   },
+  "prz-obrobka-otworow": {
+    id: "prz-obrobka-otworow", short: "Politechnika Rzeszowska — ćwiczenie „Wiercenie, rozwiercanie, pogłębianie, gwintowanie”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
+    title: "Obróbka skrawaniem i narzędzia, ćwiczenie 4: Wiercenie, rozwiercanie, pogłębianie, gwintowanie — ruchy narzędzia i podział operacji",
+    url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): poza tokarkami ruch główny i posuwowy wykonuje narzędzie; podział: wiercenie w pełnym materiale, powiercanie, rozwiercanie, pogłębianie, gwintowanie, nawiercanie.",
+  },
+  "prz-wytaczanie-struganie": {
+    id: "prz-wytaczanie-struganie", short: "PRz — metody obróbki: wytaczanie, struganie, dłutowanie", author: "Politechnika Rzeszowska (e-learning, przedmiot Technologia lotnicza)",
+    title: "Technologia lotnicza — metody obróbki: wytaczanie, struganie i dłutowanie, wiercenie (slajdy wykładu)",
+    url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=78409", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): na wytaczarce ruch główny to obrót narzędzia, posuw wykonuje narzędzie lub przedmiot; struganie poprzeczne: ruch główny narzędzia, posuw skokowy przedmiotu; wzdłużne odwrotnie.",
+  },
+  "zut-obrobka-scierna": {
+    id: "zut-obrobka-scierna", short: "ZUT — obróbka ścierna", author: "Zachodniopomorski Uniwersytet Technologiczny w Szczecinie",
+    title: "Obróbka ścierna (materiały do ćwiczeń) — narzędzia spojone, nasypowe i luźne ziarna",
+    url: "https://mkrawczyk.zut.edu.pl/fileadmin/Obrobka_scierna.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (12/2026), s. 1–2: szlifowanie, gładzenie i dogładzanie narzędziami spojonymi; docieranie luźnymi ziarnami w zawiesinie. Przy gładzeniu podaje obrót przedmiotu, inaczej niż Zaleski i Matuszak (s. 134: obraca się głowica).",
+  },
+  "lapping-mdpi-2020": {
+    id: "lapping-mdpi-2020", short: "Model docierania płaskich części ze stali (2020)", author: "artykuł w PubMed Central, PMC7142579",
+    title: "Developing an Analytical Model and Computing Tool for Optimizing Lapping Operations of Flat Objects Made of Alloyed Steels",
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7142579/", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): docieranie luźnymi ziarnami w zawiesinie; zastosowania m.in. uszczelnienia mechaniczne, przyrządy pomiarowe.",
+  },
+  "psu-material-removal": {
+    id: "psu-material-removal", short: "Penn State — Material Removal Processes", author: "Pennsylvania State University, Engineering Science and Mechanics",
+    title: "Material Removal Processes: Machining Processes — turning, drilling, milling, shaping, planing, broaching",
+    url: "https://sites.esm.psu.edu/courses/emch213d/links/manufacturing/metals/machining_operations.php", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): angielskie nazwy metod, planing — ruch stołu z przedmiotem, broaching — wieloostrzowe narzędzie przesuwane wzdłuż osi.",
+  },
   "prz-szlifowanie": {
     id: "prz-szlifowanie", short: "Politechnika Rzeszowska — ćwiczenie „Szlifowanie”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
     title: "Obróbka skrawaniem i narzędzia, ćwiczenie 4: Szlifowanie — szlifowanie jako mikroskrawanie ziarnami ściernymi",

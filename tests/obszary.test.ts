@@ -60,9 +60,10 @@ describe("obszary nauki (V3.0b)", () => {
     expect(obszarOf("/pomiar/tolerancje-geometryczne")).toBe("pomiar");
   });
 
-  it("bento: dział big jako kafel 4 × 2, dwa obok, rzędy po trzy, reszta pasem", () => {
+  it("bento: Podstawy pasem na górze, dział big jako kafel 4 × 2, dwa obok, rzędy po trzy, reszta pasem", () => {
     const spans = bento(dzialy).map((x) => `${x.item.slug}:${x.span}`);
-    expect(spans[0]).toBe("narzedzia:hero");
+    expect(spans.slice(0, 2)).toEqual(["podstawy:c6", "narzedzia:hero"]);
+    expect(bento(dzialyObszaru("tech")).map((x) => x.span)).toEqual(["c6", "hero", "c2", "c2", "c2", "c2", "c2", "c3", "c3"]);
     expect(bento(dzialy).filter((x) => x.span === "hero")).toHaveLength(1);
     const ids = (n: number, big = -1) => Array.from({ length: n }, (_, i) => ({ big: i === big }));
     expect(bento(ids(7, 0)).map((x) => x.span)).toEqual(["hero", "c2", "c2", "c2", "c2", "c2", "c6"]);

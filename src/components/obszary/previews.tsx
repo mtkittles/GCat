@@ -143,6 +143,28 @@ export function RpmDro({ live }: { live: boolean }) {
   );
 }
 
+/** Podstawy: trzy sposoby usuwania materiału obok siebie — nóż, wiertło, ściernica (pas nad kartami działów). */
+const ZIARNA_P = Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * 2 * Math.PI; return `M${(27 * Math.cos(a)).toFixed(1)} ${(27 * Math.sin(a)).toFixed(1)}h.1`; }).join("");
+export function BasicsPreview() {
+  const id = useId().replace(/:/g, "");
+  return (
+    <div className="well pv-strip pv-pas" aria-hidden>
+      <svg viewBox="0 0 620 100" preserveAspectRatio="xMidYMid meet">
+        <path d="M8 56h196" className="pv-axis" />
+        <path d="M10 22h22v68H10z" className="pv-shank" />
+        <path d="M32 32h82v8h72v32h-72v8H32z" className="pv-part" />
+        <clipPath id={`b${id}`}><path d="M32 32h82v8h72v32h-72v8H32z" /></clipPath>
+        <g clipPath={`url(#b${id})`}><g className="pv-turn-rot">{Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${32 + i * 18} 14l-9 84`} className="pv-ln-s" />)}</g></g>
+        <path d="m114 40 7-26h22v10z" className="pv-tool" /><path d="m114 40 7-26" className="pv-edge" />
+        <path d="M230 46h62v26l16 9 16-9V46h62v48H230z" className="pv-part" />
+        <rect x="292" y="4" width="32" height="68" className="pv-tool" /><clipPath id={`c${id}`}><path d="M292 4h32v68h-32z" /></clipPath><g clipPath={`url(#c${id})`}><g transform="matrix(-1 0 0 1 616 0)"><g className="pv-flutes">{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${220 + i * 24} 4l68 68`} className="pv-ink2" />)}</g></g></g><path d="m292 72 16 9 16-9" className="pv-edge" />
+        <path d="M430 70h78l22-6h60v30H430z" className="pv-part" />
+        <circle cx="508" cy="39" r="31" className="pv-tool" /><g transform="translate(508 39)"><path d={ZIARNA_P} className="pv-edge pv-kolo" /></g><circle cx="508" cy="39" r="6" className="pv-shank" />
+      </svg>
+    </div>
+  );
+}
+
 /** Proces: nóż, materiał i zwijający się wiór. */
 export function ChipPreview() {
   return (

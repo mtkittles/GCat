@@ -125,6 +125,8 @@ export const dzialSchema = z.strictObject({
   order: z.number().int().positive(),
   /** kafel podwójnej szerokości na /technologia */
   big: z.boolean().default(false),
+  /** pas na całą szerokość nad kaflami na /technologia (decyzja 2026-12-24: Podstawy nad Narzędziami) */
+  pas: z.boolean().default(false),
 });
 export const dzialySchema = z.array(dzialSchema).min(1);
 export type Dzial = z.infer<typeof dzialSchema>;

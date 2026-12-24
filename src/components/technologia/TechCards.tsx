@@ -4,7 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { DZIAL_ICO, IcoCube } from "@/components/obszary/icons";
 import { useLive } from "@/components/obszary/live";
-import { ChipPreview, HardnessBars, IsoDecoder, MillParts, RpmDro, RoutePreview, RunoutPreview, TrochoidPreview } from "@/components/obszary/previews";
+import { BasicsPreview, ChipPreview, HardnessBars, IsoDecoder, MillParts, RpmDro, RoutePreview, RunoutPreview, TrochoidPreview } from "@/components/obszary/previews";
 import { bento } from "@/lib/obszary";
 import { pl } from "@/lib/plural";
 import { HV } from "./tech-data";
@@ -12,16 +12,17 @@ import { HV } from "./tech-data";
 /*
   /technologia — „żywe karty” działów (V3.0b). Karta jak tabliczka stanowiska: plakietka T01…, dioda (zielona —
   dział ma artykuły), klawisz z ikoną dwubarwną, okno z podglądem treści działu, stopka z liczbą artykułów.
-  Siatka bento z hierarchią (src/lib/obszary.ts → bento): Narzędzia 4 × 2, dwa działy obok, rzędy po trzy, reszta pasem.
+  Siatka bento z hierarchią (src/lib/obszary.ts → bento): Podstawy pasem na górze, Narzędzia 4 × 2, dwa działy obok, rzędy po trzy, reszta pasem.
   Podglądy ruszają tylko w widoku i bez „ogranicz ruch” (useLive); światło za kursorem tylko przy myszce.
 */
-export interface TechCardData { slug: string; title: string; short: string; icon: string; big?: boolean; arts: string[] }
+export interface TechCardData { slug: string; title: string; short: string; icon: string; big?: boolean; pas?: boolean; arts: string[] }
 
 const HV_ROWS: [string, number, number][] = HV.filter(([n]) => ["HSS", "węglik spiekany", "CBN (spiekany)", "diament spiekany"].includes(n))
   .map(([n, a, b]) => [n.replace(" spiekany", "").replace(" (spiekany)", "").replace("diament", "PCD"), a, b]);
 
 function preview(icon: string, live: boolean, hero: boolean): ReactNode {
   switch (icon) {
+    case "podstawy": return <BasicsPreview />;
     case "frez": return hero ? <MillParts live={live} /> : null;
     case "plytka": return <IsoDecoder live={live} />;
     case "wzory": return <RpmDro live={live} />;

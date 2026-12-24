@@ -1,0 +1,121 @@
+---
+title: Jakie są metody obróbki ubytkowej?
+slug: metody-obrobki-ubytkowej
+dzial: podstawy
+typ: temat
+order: 20
+short: >-
+  Atlas siedemnastu metod z ruchem narzędzia i przedmiotu. Zobacz, co usuwa
+  materiał przy wierceniu, honowaniu, drążeniu elektroerozyjnym i obróbce
+  elektrochemicznej.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+miniatura: tech-co-usuwa-material
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: zaleski-matuszak-2016
+    where: >-
+      podział obróbki ubytkowej na skrawanie (wiórowe i ścierne) oraz obróbkę
+      erozyjną; ruchy i narzędzia toczenia, frezowania, wiercenia, pogłębiania,
+      rozwiercania, dłutowania, strugania, przeciągania, szlifowania, gładzenia,
+      dogładzania i docierania; mechanizm obróbki elektroerozyjnej i
+      elektrochemicznej
+    loc: s. 12–14, 62–98, 122–146, 153–156
+  - id: prz-obrobka-otworow
+    where: >-
+      poza tokarkami ruch główny i posuwowy przy obróbce otworów wykonuje
+      narzędzie; wiercenie w pełnym materiale, powiercanie, rozwiercanie,
+      pogłębianie i gwintowanie jako osobne operacje
+    loc: ćwiczenie 4, wprowadzenie
+  - id: prz-wytaczanie-struganie
+    where: >-
+      wytaczanie obracającym się narzędziem; struganie poprzeczne i wzdłużne,
+      kto wykonuje ruch główny
+  - id: zut-obrobka-scierna
+    where: >-
+      narzędzia spojone, nasypowe i luźne ziarna; docieranie luźnymi ziarnami;
+      inny opis ruchów przy gładzeniu
+    loc: s. 1–2
+  - id: lapping-mdpi-2020
+    where: luźne ziarna w zawiesinie, uszczelnienia mechaniczne jako zastosowanie
+  - id: psu-material-removal
+    where: angielskie nazwy metod
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - wior
+  - otwory
+---
+*Przykład GCat.* W stalowej tulei trzeba wykonać otwór, a później dokładnie wykończyć jego powierzchnię. Wiertło pozostawia wyraźne wióry. Po honowaniu trudno je dostrzec. Co w obu przypadkach usuwa materiał?
+
+<Note kind="info">
+  **Obróbka ubytkowa** polega na usuwaniu części materiału z przedmiotu, aby uzyskać wymagany kształt, wymiary lub stan powierzchni.
+</Note>
+
+## Atlas metod \{#atlas}
+
+Rozwiń gałąź i wybierz metodę. **Ruch główny** nadaje prędkość skrawania. **Ruch posuwowy** doprowadza do ostrza kolejną porcję materiału. Zatrzymaj schemat albo przesuń suwak, żeby obejrzeć wybrany moment, i powiększ strefę pracy.
+
+<Diagram id="tech-atlas-metod" />
+
+## Co usuwa materiał? \{#teoria}
+
+Wybierz jedną z czterech metod i porównaj powiększenia. Przy wierceniu zobaczysz krawędź i wiór, przy honowaniu ziarna osełki. W obróbce elektroerozyjnej i elektrochemicznej elektroda nie dotyka przedmiotu.
+
+<Diagram id="tech-co-usuwa-material" />
+
+<Table caption="Cztery przykłady, jedna zasada podziału: co usuwa materiał">
+  | Metoda                         | Co usuwa materiał?                                                  | Klasyfikacja               |
+  | ------------------------------ | ------------------------------------------------------------------- | -------------------------- |
+  | Wiercenie wiertłem krętym      | krawędzie wiertła oddzielają wióry                                  | skrawanie, obróbka wiórowa |
+  | Honowanie otworu               | ziarna ścierne osełek skrawają drobne fragmenty powierzchni         | skrawanie, obróbka ścierna |
+  | Drążenie elektroerozyjne (EDM) | wyładowania elektryczne w szczelinie między elektrodą a przedmiotem | obróbka elektroerozyjna    |
+  | Obróbka elektrochemiczna (ECM) | metal przedmiotu rozpuszcza się anodowo w elektrolicie              | obróbka elektrochemiczna   |
+</Table>
+
+Wiercenie i honowanie należą do obróbki skrawaniem. Różnią się geometrią ostrzy i zadaniem. Wiertło może wykonać otwór w pełnym materiale, a osełki wykańczają otwór, który już istnieje. EDM i ECM też usuwają materiał, lecz bez ostrza.
+
+## Gdzie w wytwarzaniu pojawia się skrawanie? \{#wytwarzanie}
+
+Korpus pompy można odlać, a następnie sfrezować powierzchnię pod pokrywę i wytoczyć otwór pod łożysko. Jedna część może więc powstawać kilkoma metodami.
+
+<Table caption="Wybrane techniki wytwarzania i sposób powstawania kształtu">
+  | Przykład                           | Jak powstaje kształt?                                              |
+  | ---------------------------------- | ------------------------------------------------------------------ |
+  | Odlewanie korpusu                  | ciekły metal wypełnia formę i krzepnie                             |
+  | Kucie odkuwki wału                 | siła nacisku lub uderzenia wywołuje trwałe odkształcenie materiału |
+  | Przyrostowe wytwarzanie prototypu  | kolejne warstwy materiału tworzą część zgodnie z modelem           |
+  | Frezowanie powierzchni pod pokrywę | ostrza freza usuwają naddatek                                      |
+</Table>
+
+## Na co uważać \{#na-co-uważać}
+
+* **CNC to nie metoda obróbki.** Skrót mówi o sterowaniu obrabiarką. Metodę rozpoznasz po tym, co usuwa materiał.
+* **Atlas nie jest planem procesu.** Jeden otwór rzadko przechodzi przez wszystkie pokazane metody. Wybór zależy od wymagań rysunku, materiału i stanu otworu.
+* **Schematy nie są w skali.** Naddatki, ziarna i szczeliny są powiększone, żeby było je widać.
+
+## Sprawdź się \{#sprawdz-sie}
+
+<Diagram id="tech-sprawdz-metody" />
+
+<Rozwin tytul="Dla zaawansowanych: gdzie przebiega granica między metodami">
+  **Przeciąganie nie ma ruchu posuwowego.** Każdy następny ząb przeciągacza jest wyższy od poprzedniego. Różnica wysokości zastępuje posuw, dlatego otwór powstaje w jednym przejściu narzędzia.
+
+  **Honowanie i gładzenie to ta sama metoda.** Podręcznik Zaleskiego i Matuszaka używa nazwy gładzenie i opisuje obracającą się głowicę, która wykonuje też ruch posuwisto-zwrotny. Materiały ZUT podają przy gładzeniu obrót przedmiotu. Atlas pokazuje pierwszy układ, typowy dla otworów.
+
+  **Gwint nie zawsze powstaje przez skrawanie.** Gwintownik skrawający oddziela wióry. Wygniatak odkształca materiał bez wióra, więc nie należy do obróbki ubytkowej. Różnice opisuje karta [Gwintownik](/technologia/narzedzia/gwintownik).
+
+  **Obróbka erozyjna jest szersza niż EDM i ECM.** Podręcznik zalicza do niej także obróbkę laserową i jonową. W atlasie są dwa przykłady, które najłatwiej porównać na tym samym otworze.
+</Rozwin>
+
+**Rozszerzenie:** [Dokładność osiągalna w obróbce](/technologia/proces-technologiczny/dokladnosc-obrobki) oraz [Rodzaje frezów](/technologia/narzedzia/rodzaje-frezow).
