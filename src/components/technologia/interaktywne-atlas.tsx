@@ -76,6 +76,7 @@ export function AtlasMetod() {
             <div><dt>Obrabiarka</dt><dd>{m.obrabiarka}</dd></div>
             <div><dt>Przykład</dt><dd>{m.przyklad}</dd></div>
           </dl>
+          {m.lekcja && <Link href={`/technologia/${m.lekcja}`} className="met-link">Lekcja i programy<ArrowRight aria-hidden /></Link>}
           {m.karta && <Link href={`/technologia/${m.karta}`} className="met-link">Zobacz narzędzie<ArrowRight aria-hidden /></Link>}
         </div>
       </div>}>

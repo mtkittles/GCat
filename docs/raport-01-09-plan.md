@@ -41,7 +41,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **E8b** Toczenie: przecinak i nóż do gwintów | rowek i przecięcie tulei, gwint M36 × 1,5, reszta karty 04.18 | 04.17–04.18 | T02, T10 | scalone (#311) |
 | **F2a** Podstawy: dział i 1.1 | dwie drogi, ścieżka, lekcja 1.1 | 02, 03 (1.1) | T22 | scalone (#318) |
 | **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | scalone (#320) |
-| **F2b2** Podstawy: rozpoznawanie zabiegów | cztery sekwencje na jednym korpusie, wiercenie na tokarce, trzy wskazówki | 03 (1.3) | T22 | draft PR |
+| **F2b2** Podstawy: rozpoznawanie zabiegów | cztery sekwencje na jednym korpusie, wiercenie na tokarce, trzy wskazówki | 03 (1.3) | T22 | scalone (#321) |
+| **F2c1** Podstawy: Toczenie | lekcja 1.3.1, osiem programów O3101–O3108 w lekcji i galerii | 03 (1.3.1) | T22 | draft PR |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -599,3 +600,25 @@ Zakres według decyzji z 24.12.2026 (sekcja F2b1). Wymiary korpusu 130 × 40 mm,
 Dodane poza raportem: zawężanie siedmiu metod po trzech wskazówkach (`tech-trzy-wskazowki`) i rozwinięcie o otworze wykonanym frezem.
 
 Dalej: F2c (programy toczenia 1.3.1 i frezowania 1.3.2).
+
+## Paczka F2c1: odbiór
+
+Decyzje Łukasza (24.12.2026): F2c w dwóch PR (toczenie, frezowanie); programy w lekcji i w galerii jako grupa „Podstawy obróbki”; w O3107 najpierw wiertło ⌀18; w F2c2 poprawić rysowanie gwintu po frezie do gwintów w 3D.
+
+Przegląd 20 programów w 2D i 3D (raport sprawdził tylko parser):
+
+| Program | Co było | Co jest |
+|---|---|---|
+| O3101–O3108 | bez surówki symulator brał średnicę z toru (⌀31,6–36) | komentarz `(SUROWKA: PRET FI32, WYSIEG …)` |
+| O3107 | `NOZ WEWN. CCMT` rozpoznany jako nóż zewnętrzny, pełny pręt | `WYTACZAK CCMT 060204`, przedtem wiertło ⌀18 |
+| O3201–O3212 | tor i ubytek zgodne z opisem | do F2c2 |
+| O3210 | w 3D dwa małe gwinty w środku otworu | do poprawy w F2c2 |
+
+| Wymaganie 1.3.1 | Dowód |
+|---|---|
+| Model „ten sam wałek, trzy ruchy noża”, wymiary 40 mm i ⌀30, profil jako osobny wariant | `tech-trzy-ruchy`, `src/lib/toczenie-ruchy.ts` |
+| Osiem demonstracji, ten sam przykład w lekcji, galerii i symulatorze | `src/content/programy/podstawy.ts`, `tests/podstawy.test.ts` (wymiary materiału po obróbce) |
+| Trzy pary do porównania i pytanie o rowek | `tech-sprawdz-toczenie` |
+| Odnośniki zamiast powtórek (nóż, parametry, ścieżka Toczenie) | koniec lekcji |
+
+Źródło raportu (m6.pk.edu.pl) zastąpione dwoma innymi: ćwiczenie „Toczenie cz. I” Politechniki Rzeszowskiej i materiał Politechniki Krakowskiej o doborze narzędzi do toczenia.

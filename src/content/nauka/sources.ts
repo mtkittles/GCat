@@ -1429,6 +1429,18 @@ export const sources: Record<string, Source> = {
     edition: "Lublin 2016, ISBN 978-83-7947-224-6",
     url: "https://hdl.handle.net/20.500.14629/177", accessed: "12/2026",
   },
+  "prz-cwiczenie-toczenie": {
+    id: "prz-cwiczenie-toczenie", short: "Politechnika Rzeszowska — ćwiczenie „Toczenie cz. I”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
+    title: "Obróbka skrawaniem i narzędzia, ćwiczenie 2: Toczenie cz. I — ruch główny, odmiany toczenia według kierunku posuwu",
+    url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): ruch główny obrotowy przedmiotu; odmiany według kierunku ruchu posuwowego i kształtu powierzchni; toczenie wzdłużne i poprzeczne, zewnętrzne i wewnętrzne; tor po linii śrubowej, na czole po spirali.",
+  },
+  "pk-dobor-toczenie": {
+    id: "pk-dobor-toczenie", short: "Politechnika Krakowska — dobór narzędzi i parametrów do toczenia", author: "Instytut Technologii Maszyn i Automatyzacji Produkcji, Politechnika Krakowska",
+    title: "Dobór parametrów skrawania i narzędzi do toczenia (na podstawie katalogu CoroKey 2008)",
+    url: "https://zppw.pk.edu.pl/zppw/A_DO%20PUBLIKACJI/Materialy%20dydaktyczne/BAZA/1_Podstawy%20projektowania%20procesow%20technologicznych/1.5_Dobor%20narzedzi%20i%20parametrow%20skrawania/COROMANT-Dobor_Narz_i_Param.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026), rozdz. 1.2: toczenie wzdłużne, poprzeczne (planowanie) z posuwem prostopadłym do osi i profilowe.",
+  },
   "prz-obrobka-otworow": {
     id: "prz-obrobka-otworow", short: "Politechnika Rzeszowska — ćwiczenie „Wiercenie, rozwiercanie, pogłębianie, gwintowanie”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
     title: "Obróbka skrawaniem i narzędzia, ćwiczenie 4: Wiercenie, rozwiercanie, pogłębianie, gwintowanie — ruchy narzędzia i podział operacji",

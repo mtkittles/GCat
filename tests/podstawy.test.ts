@@ -7,6 +7,15 @@ import { glebokosc, SprawdzPodstawy, ToczenieWalka } from "@/components/technolo
 import { AtlasMetod, CoUsuwaMaterial } from "@/components/technologia/interaktywne-atlas";
 import { RozpoznajZabieg, TrzyWskazowki, WiercenieNaTokarce } from "@/components/technologia/interaktywne-rozpoznaj";
 import { CECHY, etapy, KORPUS, ODPOWIEDZI, R_LOZ, R_LOZ0, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez } from "@/lib/zabiegi";
+import { ProgramyDemo, SprawdzToczenie, TrzyRuchy } from "@/components/technologia/interaktywne-programy";
+import { latheProfile } from "@/components/simulator/latheStock";
+import { defaultSetup, inferTool } from "@/components/simulator/setup";
+import { PROGRAMS } from "@/content/programy";
+import { PODSTAWY_TOCZENIE } from "@/content/programy/podstawy";
+import { parseProgram, playLength } from "@/lib/parser";
+import { validate } from "@/lib/parser/validate";
+import { simTools } from "@/lib/programLibrary";
+import { droga, naDrodze, PRET, stozek, zarys } from "@/lib/toczenie-ruchy";
 import { MECHANIZMY, SCHEMATY } from "@/components/technologia/schematy-metod";
 import { figCtx } from "@/components/fig";
 import { dziura, GALEZIE, GWINT, METODY, PRZECIAGACZ, rGwintu, rPrzeciagniety, rZeba, suw, wGalezi } from "@/lib/metody";
@@ -65,6 +74,7 @@ describe("1.2 Atlas metod obróbki ubytkowej", () => {
     const keys = new Set(artsObszaru("tech").map((a) => a.key)), z = METODY.filter((m) => m.karta);
     expect(z.map((m) => m.id)).toEqual(["toczenie", "frezowanie", "wiercenie", "rozwiercanie", "wytaczanie", "gwintowanie"]);
     for (const m of z) expect(keys.has(m.karta!), m.karta).toBe(true);
+    for (const m of METODY) if (m.lekcja) expect(keys.has(m.lekcja), m.lekcja).toBe(true);
   });
   it("każdy schemat i powiększenie rysuje się bez NaN w całym przebiegu, strefa pracy w polu rysunku", () => {
     const c = figCtx("t");
@@ -99,7 +109,7 @@ describe("1.2 Atlas metod obróbki ubytkowej", () => {
   });
   it("atlas: wybór metody z innej gałęzi, odnośnik i powiększenie bez napisów", () => {
     const b = render(createElement(AtlasMetod));
-    expect(b.querySelector("a.met-link")?.getAttribute("href")).toBe("/technologia/narzedzia/noz-tokarski-zewnetrzny");
+    expect([...b.querySelectorAll("a.met-link")].map((x) => x.getAttribute("href"))).toEqual(["/technologia/podstawy/toczenie", "/technologia/narzedzia/noz-tokarski-zewnetrzny"]);
     klik(b, "SkrawanieObróbka ścierna");
     klik(b, "Honowanie");
     expect(b.textContent).toContain("ruch głowicy tam i z powrotem");
@@ -168,5 +178,52 @@ describe("1.3 Jak rozpoznać sposób obróbki", () => {
     expect(w.querySelectorAll(".rz-lista li")).toHaveLength(7);
     klik(w, "Płytka z boku"); expect(w.querySelector("[role=status]")!.textContent).toBe("Zostaje jedna metoda: wytaczanie.");
     klik(w, "Pełny materiał"); expect(w.querySelector("[role=status]")!.textContent).toContain("Żadna");
+  });
+});
+
+describe("1.3.1 Toczenie: osiem programów", () => {
+  const po = (slug: string) => { // profil pręta po obróbce: promień zewnętrzny i otwór w kolumnie Z
+    const p = PODSTAWY_TOCZENIE.find((x) => x.slug === slug)!, prog = parseProgram(p.src, { diameterX: true });
+    const setup = { ...defaultSetup("lathe"), tools: simTools(p), stock: { ...defaultSetup("lathe").stock, ...p.stock, auto: false } };
+    const L = prog.segments.map(playLength), pr = latheProfile(prog, prog.segments, L, L.reduce((a, b) => a + b, 0), setup)!;
+    return (z: number) => { const k = Math.round((z - pr.z0) / pr.dz); return { rout: pr.rout[k], rin: pr.rin[k] }; };
+  };
+  it("bez błędów i ostrzeżeń, numery O3101–O3108, każdy w galerii i z lekcją", () => {
+    PODSTAWY_TOCZENIE.forEach((p, i) => {
+      const prog = parseProgram(p.src, { diameterX: true });
+      expect([...prog.lines.flatMap((l) => l.errors), ...validate(prog, "fanuc").map((x) => x.msg)], p.slug).toEqual([]);
+      expect(p.src.startsWith(`O${3101 + i} (`)).toBe(true);
+      expect(PROGRAMS).toContain(p);
+      expect(p.lesson?.href).toBe("/technologia/podstawy/toczenie");
+      // lekcja przekazuje symulatorowi sam kod: narzędzie z komentarza ma być tym samym rodzajem co w galerii
+      for (const m of p.src.matchAll(/T(\d{4}) \(([^)]*)\)/g)) expect(inferTool(m[2], "lathe")?.kind, m[0]).toBe(p.tools[Number(m[1])].kind);
+    });
+  });
+  it("materiał po obróbce ma wymiary z opisu", () => {
+    expect(po("toczenie-wzdluzne")(-20).rout).toBeCloseTo(15, 1);
+    expect(po("toczenie-wzdluzne")(-45).rout).toBeCloseTo(16, 1);
+    expect(po("toczenie-stozka")(-10).rout).toBeCloseTo(15, 1);
+    expect(po("toczenie-profilowe")(-10).rout).toBeCloseTo(14, 1);
+    expect(po("toczenie-rowka")(-10.5).rout).toBeCloseTo(14, 1);
+    expect(po("toczenie-rowka")(-5).rout).toBeCloseTo(16, 1);
+    expect(po("toczenie-wytaczanie")(-8).rin).toBeCloseTo(10, 1);
+    expect(po("toczenie-wytaczanie")(-20).rin).toBeCloseTo(9, 1);
+    expect(po("toczenie-wytaczanie")(-8).rout).toBeCloseTo(16, 1);
+  });
+  it("schemat trzech ruchów ma wymiary programów", () => {
+    const src = (s: string) => PODSTAWY_TOCZENIE.find((x) => x.slug === s)!.src;
+    expect(src("toczenie-wzdluzne")).toContain(`G00 X${PRET.czop.d}.\nG01 Z-${PRET.czop.l}.`);
+    expect(src("toczenie-profilowe")).toContain(`G00 X${PRET.profil.d}.\nG01 Z-${PRET.profil.l}. F0.12\nG02 X32. Z-${PRET.profil.l + PRET.profil.R}. R${PRET.profil.R}.`);
+    const k = droga("profil").at(-2)!; expect(k[0]).toBeCloseTo(-20, 9); expect(k[1]).toBeCloseTo(16, 9);
+    expect(naDrodze(droga("czolo"), 1).p).toEqual([0, 0]);
+    expect(zarys("wzdluz", 1, -58)).toEqual([[-58, 16], [-40, 16], [-40, 15], [expect.closeTo(-40, 6), 15], [0, 15], [0, 0]].filter((_, i) => i !== 3));
+    expect(stozek(32, 28, 20).C).toBeCloseTo(0.2, 9);
+    expect(stozek(32, 28, 20).kat).toBeCloseTo(5.71, 2);
+  });
+  it("schemat w całym przebiegu bez NaN; lista programów i pytania", () => {
+    const b = render(createElement(TrzyRuchy));
+    for (let i = 0; i < 3; i++) { act(() => b.querySelectorAll<HTMLElement>("[role=radio]")[i].click()); for (const u of [0, 1, 30, 60, 90, 99, 100]) { suwak(b, u); expect(b.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); } }
+    const q = render(createElement(SprawdzToczenie)); klik(q, "Przecinanie pręta"); expect(q.textContent).toContain("kończy ruch na X0");
+    expect(ProgramyDemo).toBeTypeOf("function");
   });
 });
