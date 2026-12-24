@@ -1,5 +1,6 @@
 "use client";
 
+import WzorPrzewijany from "@/components/WzorPrzewijany";
 import { useId, useMemo, useState, type CSSProperties } from "react";
 import { tex } from "@/components/Wzor";
 import { bladSuwakow, formatuj, formatujWynik, licz, parsuj, parsujWarunki, parsujZmienne, poza } from "@/lib/wyrazenie";
@@ -31,7 +32,7 @@ export default function WzorSuwaki({ f, wynik, jednostka, oblicz, zmienne, cyfry
   return (
     <figure className="wzor wzor-suwaki">
       {caption && <figcaption className="wzor-cap">{caption}</figcaption>}
-      <div className="wzor-f" dangerouslySetInnerHTML={{ __html: tex(f, true) }} />
+      <WzorPrzewijany html={tex(f, true)} />
       <div className="ws-rows">
         {dane.s.map((x) => {
           const i = poz(x.nazwa, x.start, x.wartosci), val = x.wartosci[i], txt = `${formatuj(val, 4)}${x.jedn && x.jedn !== "–" ? ` ${x.jedn}` : ""}`;

@@ -281,7 +281,7 @@ export function RowekTeowy() {
             : <g><rect x={Y(-5)} y={Zp(14)} width={10 * s} height={(14 - zT1) * s} className="cutter" />
                 <line x1={Y(-5)} y1={Zp(zT1)} x2={Y(5)} y2={Zp(zT1)} className="p-acc thick" /></g>)}
           <line x1={Y(0)} y1={Zp(16)} x2={Y(0)} y2={Zp(-21)} className="axis-c" />
-          <T x={Y(0) + 4} y={Zp(16) + 4} cls="t-sm t-mono">Y0</T>
+          <T x={Y(0) + 4} y={Math.max(12, Zp(16) + 4)} cls="t-sm t-mono">Y0</T>
           <Dim c={c} x1={Y(-5)} y1={Zp(0) - 8} x2={Y(5)} y2={Zp(0) - 8} label="10" lside={-1} />
           {pod && <Dim c={c} x1={Y(-10)} y1={Zp(-20) + 10} x2={Y(10)} y2={Zp(-20) + 10} label="20" lside={1} />}
           <line x1={Y(20)} y1={Zp(0)} x2={Y(26)} y2={Zp(0)} className="p-ext" />

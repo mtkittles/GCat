@@ -85,6 +85,8 @@ export interface GcatRemarkOptions {
   rysIds?: Set<string>;
   /** Wymagaj jawnej kotwicy {#id} w każdym nagłówku (domyślnie tak). */
   requireHeadingIds?: boolean;
+  /** Dawne kotwice: obecna → lista poprzednich (lib/dawne-kotwice.ts); puste <span id> w nagłówku. */
+  dawneKotwice?: Record<string, string[]>;
   /** Czy plik public/<src> istnieje (dla <Obraz>); brak = bez kontroli — kompilacja w przeglądarce (edytor) nie ma dysku. */
   publicFile?: (src: string) => boolean;
   /** Fragmenty kodu w tekście = linie programu z tej strony: kolor ruchu i przeskok symulatora (standard treści). */
@@ -203,6 +205,7 @@ export function remarkGcat(opts: GcatRemarkOptions) {
       ids.add(id);
       h.data = { ...h.data, hProperties: { ...(h.data?.hProperties ?? {}), id } };
       meta.headings.push({ id, label: plain(h).trim() });
+      for (const stara of opts.dawneKotwice?.[id] ?? []) h.children.unshift({ type: "emphasis", children: [], data: { hName: "span", hProperties: { id: stara, className: ["dawna-kotwica"] } } });
     });
 
     // 2. Komponenty i wyrażenia.

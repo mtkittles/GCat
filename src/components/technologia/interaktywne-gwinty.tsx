@@ -20,7 +20,7 @@ export function RodzajeGwintownikow() {
   const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, hw = 18;
   const poz = (i: number): [number, number] => (waski ? [i % 2 ? 268 : 92, Math.floor(i / 2) * 250] : [50 + i * 90, 0]);
   return (
-    <Fig id="tgw" code="gwintownik" title="Gwintowniki: rowki i kierunek odprowadzania wióra" h={waski ? 500 : 232} legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
+    <Fig id="tgw" code="gwintownik" title="Gwintowniki: rowki i kierunek odprowadzania wióra" h={waski ? 500 : 232} tel="360 / 500" legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
       caption={<>Widok z boku dla pokazanych geometrii. Strzałka pokazuje, dokąd uchodzi wiór.</>}>
       {(c) => (
         <g>

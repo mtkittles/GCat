@@ -309,7 +309,7 @@ export function GlowiceWytaczarskie() {
   };
   const tylko = waski ? g : null;
   return (
-    <Fig id="g76hz" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" w={tylko ? 200 : 360} h={260}
+    <Fig id="g76hz" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" w={tylko ? 200 : 360} h={260} tel="200 / 260"
       legend={[["acc", "krawędź skrawająca i skala"], ["cut", "ruch suwaka"], "stock", "dim"]}
       caption={<>Nad ostrzami otwór wytoczony, pod nimi wstępny, mniejszy o ap. Głowica zgrubna z dwoma ostrzami, dokładna z jednym, suwakiem i skalą nastawy. Proporcje poglądowe.</>}
       notes={waski ? <Przyciski label="Głowica" radio v={g} set={setG} items={[["z", "Zgrubna"], ["d", "Dokładna"]]} /> : undefined}>

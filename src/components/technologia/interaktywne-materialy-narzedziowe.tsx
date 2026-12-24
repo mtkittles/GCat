@@ -76,7 +76,7 @@ export function TemperaturaHH() {
           <T x={x1} y={y0 + 32} anchor="end" cls="t-ax">vc [m/min]</T>
           <T x={x0 + 6} y={y1 - 16} cls="t-ax">°C</T>
           <line x1={X(120)} y1={Y(671)} x2={X(180)} y2={Y(715)} className="p-acc" strokeDasharray="4 3" />
-          {pk.map(([v, t]) => <g key={v}><circle cx={X(v)} cy={Y(t)} r={5} className="mz-on" /><T x={X(v) + 8} y={Y(t) - 8} cls="t-sm t-mono t-b">{v} m/min · {t} °C</T></g>)}
+          {pk.map(([v, t]) => <g key={v}><circle cx={X(v)} cy={Y(t)} r={5} className="mz-on" /><T x={X(v) + (v === 180 ? 14 : 8)} y={Y(t) + (v === 180 ? -10 : 20)} anchor={v === 180 ? "end" : undefined} cls="t-sm t-mono t-b">{v} m/min · {t} °C</T></g>)}
           <T x={X(150)} y={Y(693) + 26} anchor="middle" cls="t-sm t-mut">+44 °C</T>
         </g>
       )}

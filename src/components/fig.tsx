@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import FigZoom from "@/components/FigZoom";
 
 /*
@@ -32,8 +32,10 @@ export function FigMarks({ marks, from = 1 }: { marks: ReactNode[]; from?: numbe
   );
 }
 
-export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, children }: {
+export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, tel, children }: {
   id: string; code?: string; title: string; caption?: ReactNode; legend?: LegendItem[];
+  /** proporcje rysunku na telefonie, np. "360 / 500", gdy układ telefoniczny jest inny: miejsce czeka od razu, strona nie skacze */
+  tel?: string;
   notes?: ReactNode; w?: number; h?: number; children: (c: Ctx) => ReactNode;
   /** opisy numerów 1, 2, 3… z rysunku — lista pod podpisem; podpis zostaje jednym zdaniem */
   marks?: ReactNode[];
@@ -41,7 +43,7 @@ export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom 
   marksFrom?: number | string[];
 }) {
   return (
-    <figure className="fig">
+    <figure className={tel ? "fig fig-tel" : "fig"} style={tel ? { "--tel": tel } as CSSProperties : undefined}>
       <div className="fig-head">{code && <span className="fig-code">{code}</span>}<span>{title}</span></div>
       <FigZoom title={title} caption={caption} marks={marks?.map((m, i) => <Fragment key={i}>{m}</Fragment>)} marksFrom={marksFrom}>
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title}>
