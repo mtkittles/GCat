@@ -1435,6 +1435,24 @@ export const sources: Record<string, Source> = {
     url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): ruch główny obrotowy przedmiotu; odmiany według kierunku ruchu posuwowego i kształtu powierzchni; toczenie wzdłużne i poprzeczne, zewnętrzne i wewnętrzne; tor po linii śrubowej, na czole po spirali.",
   },
+  "prz-cwiczenie-frezowanie": {
+    id: "prz-cwiczenie-frezowanie", short: "Politechnika Rzeszowska — ćwiczenie „Frezowanie”", author: "Politechnika Rzeszowska (materiały do ćwiczeń, J. Lisowicz)",
+    title: "Ćwiczenie 3 — Frezowanie (instrukcja)",
+    url: "https://jlisowicz.v.prz.edu.pl/download/GzOHgoGC1bQDxZUjkJCm87AWo4JxYLNT42MSdvUz04IgoxfSYYMGFcegxr,rHP2QsFC0sBX8AYCsBJiokazh5ZgIaeDExPxp0OmticVhoIg/cwiczenie_3_frezowanie.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): podział według położenia osi (walcowe, czołowe, skośne), konstrukcyjny (pełne — trzy powierzchnie, niepełne — dwie, swobodne — jedna) i kinematyczny; współbieżne, gdy ruch przedmiotu jest zgodny z obrotem freza. Pliku nie udało się odczytać w całości.",
+  },
+  "mechanik-frezowanie-alsi10mg": {
+    id: "mechanik-frezowanie-alsi10mg", short: "Mechanik 10/2018 — siły przy frezowaniu współbieżnym i przeciwbieżnym", author: "Politechnika Lubelska, Wydział Mechaniczny (czasopismo „Mechanik”)",
+    title: "Analiza sił skrawania przy frezowaniu współbieżnym i przeciwbieżnym stopu AlSi10Mg (Mechanik 10/2018)",
+    url: "https://www.mechanik.media.pl/pliki/do_pobrania/artykuly/22/2018_10_s0871.pdf", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): współbieżne — zgodne kierunki prędkości stycznej freza i posuwu przedmiotu; przeciwbieżne — warstwa rośnie od zera i na końcu osiąga maksimum.",
+  },
+  "harvey-kierunek-frezowania": {
+    id: "harvey-kierunek-frezowania", short: "Harvey Performance — frezowanie współbieżne i przeciwbieżne", author: "Harvey Performance Company",
+    title: "In the Loupe — conventional and climb milling (artykuł producenta)",
+    url: "https://www.harveyperformance.com/in-the-loupe/tag/chip-evacuation/page/4/", accessed: "12/2026",
+    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): conventional — grubość od zera w górę, climb — od największej w dół.",
+  },
   "pk-dobor-toczenie": {
     id: "pk-dobor-toczenie", short: "Politechnika Krakowska — dobór narzędzi i parametrów do toczenia", author: "Instytut Technologii Maszyn i Automatyzacji Produkcji, Politechnika Krakowska",
     title: "Dobór parametrów skrawania i narzędzi do toczenia (na podstawie katalogu CoroKey 2008)",

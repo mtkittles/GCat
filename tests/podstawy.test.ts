@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/* Dział Podstawy i ścieżka „Uczę się od podstaw” (raport 01–09, F2a i F2b). */
+/* Dział Podstawy i ścieżka „Uczę się od podstaw” (raport 01–09, F2a–F2c). */
 import { act, createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
@@ -8,10 +8,13 @@ import { AtlasMetod, CoUsuwaMaterial } from "@/components/technologia/interaktyw
 import { RozpoznajZabieg, TrzyWskazowki, WiercenieNaTokarce } from "@/components/technologia/interaktywne-rozpoznaj";
 import { CECHY, etapy, KORPUS, ODPOWIEDZI, R_LOZ, R_LOZ0, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez } from "@/lib/zabiegi";
 import { ProgramyDemo, SprawdzToczenie, TrzyRuchy } from "@/components/technologia/interaktywne-programy";
+import { KierunekFrezowania, KtoreKrawedzie, SprawdzFrezowanie } from "@/components/technologia/interaktywne-frezowanie";
+import { carve, millMeta } from "@/components/simulator/heightmap";
+import { FREZ, grubosc, katOstrza, katStyku, krawedz, praca, srodekX, szerokosc } from "@/lib/frezowanie-ruchy";
 import { latheProfile } from "@/components/simulator/latheStock";
 import { defaultSetup, inferTool } from "@/components/simulator/setup";
 import { PROGRAMS } from "@/content/programy";
-import { PODSTAWY_TOCZENIE } from "@/content/programy/podstawy";
+import { PODSTAWY_FREZOWANIE, PODSTAWY_TOCZENIE } from "@/content/programy/podstawy";
 import { parseProgram, playLength } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 import { simTools } from "@/lib/programLibrary";
@@ -225,5 +228,62 @@ describe("1.3.1 Toczenie: osiem programów", () => {
     for (let i = 0; i < 3; i++) { act(() => b.querySelectorAll<HTMLElement>("[role=radio]")[i].click()); for (const u of [0, 1, 30, 60, 90, 99, 100]) { suwak(b, u); expect(b.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); } }
     const q = render(createElement(SprawdzToczenie)); klik(q, "Przecinanie pręta"); expect(q.textContent).toContain("kończy ruch na X0");
     expect(ProgramyDemo).toBeTypeOf("function");
+  });
+});
+
+describe("1.3.2 Frezowanie: dwanaście programów", () => {
+  const plyta = (slug: string) => { // wysokość materiału po obróbce w punkcie (x, y)
+    const p = PODSTAWY_FREZOWANIE.find((q) => q.slug === slug)!, prog = parseProgram(p.src), L = prog.segments.map(playLength);
+    const m = millMeta({ x0: 0, x1: 80, y0: 0, y1: 50, top: 0, bottom: -12 } as Parameters<typeof millMeta>[0], 1, 400);
+    const h = new Float32Array((m.nx + 1) * (m.ny + 1)), setup = { ...defaultSetup("mill"), tools: simTools(p) }, S = L.reduce((a, b) => a + b, 0);
+    carve(h, m, prog, L, setup, "mill", 0, S);
+    return (x: number, y: number) => h[Math.round((y - m.minY) / m.cy) * (m.nx + 1) + Math.round((x - m.minX) / m.cx)];
+  };
+  it("bez błędów i ostrzeżeń, numery O3201–O3212, każdy w galerii i z lekcją", () => {
+    expect(PODSTAWY_FREZOWANIE).toHaveLength(12);
+    PODSTAWY_FREZOWANIE.forEach((p, i) => {
+      const prog = parseProgram(p.src);
+      expect([...prog.lines.flatMap((l) => l.errors), ...validate(prog, "fanuc").map((x) => x.msg)], p.slug).toEqual([]);
+      expect(p.src.startsWith(`O${3201 + i} (`)).toBe(true);
+      expect(PROGRAMS).toContain(p);
+      expect(p.lesson?.href).toBe("/technologia/podstawy/frezowanie");
+      for (const m of p.src.matchAll(/T0(\d) M06 \(([^)]*)\)/g)) { const t = inferTool(m[2], "mill")!, w = p.tools[Number(m[1])]; expect([t.kind, t.d], m[0]).toEqual([w.kind, w.d]); }
+    });
+  });
+  it("materiał po obróbce ma wymiary z opisu", () => {
+    const bok = plyta("frezowanie-walcowe"); expect(bok(40, 1)).toBe(-12); expect(bok(40, 3)).toBe(0);
+    const st = plyta("frezowanie-walcowo-czolowe"); expect(st(40, 3.5)).toBeCloseTo(-3, 5); expect(st(40, 4.5)).toBe(0);
+    for (const s of ["frezowanie-wspolbiezne", "frezowanie-przeciwbiezne"]) { const h = plyta(s); expect(h(40, 1.5)).toBeCloseTo(-3, 5); expect(h(40, 2.5)).toBe(0); }
+    const r = plyta("frezowanie-rowka"); expect(r(40, 25)).toBeCloseTo(-3, 5); expect(r(40, 20.5)).toBeCloseTo(-3, 5); expect(r(40, 19.5)).toBe(0);
+    const g = plyta("frezowanie-czolowe"); for (const y of [1, 25, 49]) expect(g(40, y)).toBeCloseTo(-0.5, 5);
+    const k = plyta("frezowanie-kieszeni-kolowej"); expect(k(54.5, 25)).toBeCloseTo(-2, 5); expect(k(55.6, 25)).toBe(0);
+    const o = plyta("frezowanie-konturu"); expect(o(40, 4.5)).toBeCloseTo(-2, 5); expect(o(40, 5.6)).toBe(0); expect(o(6, 6)).toBeCloseTo(-2, 5); expect(o(8, 8)).toBe(0);
+    const s = plyta("frezowanie-srubowe"); expect(s(40, 25)).toBeCloseTo(-4, 5); expect(s(48.5, 25)).toBeCloseTo(-4, 5); expect(s(49.5, 25)).toBe(0);
+    const t = plyta("frezowanie-trochoidalne-petle"); expect(t(5, 16.6)).toBeCloseTo(-2, 5); expect(t(5, 15.4)).toBe(0);
+  });
+  it("schemat kierunku ma dane programów O3204 i O3205; łuk styku 53°, warstwa od zera albo do zera", () => {
+    const src = (s: string) => PODSTAWY_FREZOWANIE.find((x) => x.slug === s)!.src;
+    expect(src("frezowanie-wspolbiezne")).toContain(`X90. Y${FREZ.Y}.\nG00 Z2.\nG01 Z-${FREZ.ap}. F100.\nG01 X-10.`);
+    expect(src("frezowanie-przeciwbiezne")).toContain(`X-10. Y${FREZ.Y}.\nG00 Z2.\nG01 Z-${FREZ.ap}. F100.\nG01 X90.`);
+    expect([srodekX("wsp", 0), srodekX("wsp", 1), srodekX("prz", 0), srodekX("prz", 1)]).toEqual([90, -10, -10, 90]);
+    const A = katStyku(szerokosc(FREZ.Y)); expect((A * 180) / Math.PI).toBeCloseTo(53.13, 2); expect(grubosc(A, 0.05)).toBeCloseTo(0.04, 9);
+    expect(katOstrza("wsp", 0)).toBeGreaterThan(A); expect(katOstrza("wsp", 1)).toBeLessThan(0);
+    expect(katOstrza("prz", 0)).toBeLessThan(0); expect(katOstrza("prz", 1)).toBeGreaterThan(A);
+    expect([krawedz("wsp", 60, 40), krawedz("wsp", 20, 40), krawedz("prz", 60, 40), krawedz("prz", 20, 40)]).toEqual([2, 0, 0, 2]);
+  });
+  it("pracujące krawędzie: bok 1, stopień 2, rowek 3 powierzchnie", () => {
+    expect(praca(-3, -12.5)).toEqual({ ae: 2, sciany: 1, dno: false, ile: 1 });
+    expect(praca(-1, -3)).toEqual({ ae: 4, sciany: 1, dno: true, ile: 2 });
+    expect(praca(25, -3)).toEqual({ ae: 10, sciany: 2, dno: true, ile: 3 });
+    expect(praca(-6, -3).ile).toBe(0);
+  });
+  it("grafiki w całym zakresie bez NaN; pytania", () => {
+    const b = render(createElement(KierunekFrezowania));
+    for (let i = 0; i < 2; i++) { act(() => b.querySelectorAll<HTMLElement>("[role=radio]")[i].click()); for (const u of [0, 1, 15, 50, 85, 99, 100]) { suwak(b, u); expect(b.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); } }
+    expect(b.textContent).toContain("więc to frezowanie przeciwbieżne");
+    const w = render(createElement(KtoreKrawedzie));
+    for (let i = 0; i < 3; i++) { act(() => w.querySelectorAll<HTMLElement>("[role=radio]")[i].click()); for (const y of [-7, -5, -1, 5, 6, 25]) { suwak(w, y); expect(w.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); } }
+    expect(w.textContent).toContain("pełne: trzy powierzchnie");
+    const q = render(createElement(SprawdzFrezowanie)); klik(q, "R10"); expect(q.textContent).toContain("5 + 5 = 10 mm");
   });
 });
