@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 22 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 514 |
+| Źródła w rejestrze | 516 |
 
 ## Drzewko
 
@@ -254,11 +254,11 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
-    │   ├── Frez trzpieniowy walcowy  →  /technologia/narzedzia/frez-trzpieniowy-walcowy
+    │   ├── Frez palcowy  →  /technologia/narzedzia/frez-trzpieniowy-walcowy
     │   ├── Frez kulisty i frez z promieniem naroża  →  /technologia/narzedzia/frez-kulisty-i-z-narozem
     │   ├── Głowica frezowa  →  /technologia/narzedzia/glowica-frezowa
-    │   ├── Frez tarczowy i frez teowy  →  /technologia/narzedzia/frez-tarczowy-i-teowy
-    │   ├── Frez fazowy  →  /technologia/narzedzia/frez-fazowy
+    │   ├── Frez tarczowy i frez do rowków teowych  →  /technologia/narzedzia/frez-tarczowy-i-teowy
+    │   ├── Frez do fazowania  →  /technologia/narzedzia/frez-fazowy
     │   ├── Wiertło kręte  →  /technologia/narzedzia/wiertlo-krete
     │   ├── Wiertło z płytkami  →  /technologia/narzedzia/wiertlo-z-plytkami
     │   ├── Nawiertak  →  /technologia/narzedzia/nawiertak
@@ -428,13 +428,13 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Geometria ostrza](https://gcat.pl/technologia/narzedzia/geometria-ostrza) | 592 | 2 | 0 | 0 | 4 | średni | szkic |
-| [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 278 | 1 | 0 | 0 | 10 | podstawy | szkic |
-| [Frez trzpieniowy walcowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 865 | 2 | 1 | 0 | 3 | podstawy | szkic |
-| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 860 | 3 | 1 | 1 | 4 | średni | szkic |
+| [Geometria ostrza](https://gcat.pl/technologia/narzedzia/geometria-ostrza) | 827 | 3 | 0 | 0 | 4 | średni | szkic |
+| [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 11 | podstawy | szkic |
+| [Frez palcowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1033 | 4 | 1 | 0 | 5 | podstawy | szkic |
+| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 5 | średni | szkic |
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
-| [Frez tarczowy i frez teowy](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 755 | 2 | 0 | 0 | 3 | średni | szkic |
-| [Frez fazowy](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 715 | 2 | 1 | 0 | 3 | podstawy | szkic |
+| [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 881 | 3 | 0 | 0 | 3 | średni | szkic |
+| [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 899 | 3 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |
