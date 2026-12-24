@@ -42,7 +42,8 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F2a** Podstawy: dział i 1.1 | dwie drogi, ścieżka, lekcja 1.1 | 02, 03 (1.1) | T22 | scalone (#318) |
 | **F2b1** Podstawy: atlas | 17 metod z ruchem, „Co usuwa materiał?”, karta Podstaw nad Narzędziami | 03 (1.2) | T22 | scalone (#320) |
 | **F2b2** Podstawy: rozpoznawanie zabiegów | cztery sekwencje na jednym korpusie, wiercenie na tokarce, trzy wskazówki | 03 (1.3) | T22 | scalone (#321) |
-| **F2c1** Podstawy: Toczenie | lekcja 1.3.1, osiem programów O3101–O3108 w lekcji i galerii | 03 (1.3.1) | T22 | draft PR |
+| **F2c1** Podstawy: Toczenie | lekcja 1.3.1, osiem programów O3101–O3108 w lekcji i galerii | 03 (1.3.1) | T22 | scalone (#322) |
+| **F2c2** Podstawy: Frezowanie | lekcja 1.3.2, dwanaście programów O3201–O3212, gwint po frezie do gwintów w 3D | 03 (1.3.2) | T22 | draft PR |
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G** Odbiór | próby na telefonie i komputerze dla każdej karty | wszystkie | T09, T10, T21, T22 | po F |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
@@ -622,3 +623,15 @@ Przegląd 20 programów w 2D i 3D (raport sprawdził tylko parser):
 | Odnośniki zamiast powtórek (nóż, parametry, ścieżka Toczenie) | koniec lekcji |
 
 Źródło raportu (m6.pk.edu.pl) zastąpione dwoma innymi: ćwiczenie „Toczenie cz. I” Politechniki Rzeszowskiej i materiał Politechniki Krakowskiej o doborze narzędzi do toczenia.
+
+## Paczka F2c2: odbiór
+
+| Wymaganie 1.3.2 | Dowód |
+|---|---|
+| Które krawędzie pracują przy stopniu i rowku | `tech-krawedzie-freza`: oś freza przesuwana w głąb płyty, `praca()` w `src/lib/frezowanie-ruchy.ts` |
+| Trzy różne pytania (część freza, kierunek, kształt) | tabela w lekcji |
+| O3204 i O3205: przełącznik z tą samą orientacją i skalą, łuk styku, grubość warstwy przy jednym ostrzu | `tech-kierunek-frezowania`, test zgodności z programami |
+| Dwanaście demonstracji, ten sam przykład w lekcji, galerii i symulatorze | `src/content/programy/podstawy.ts`, `tests/podstawy.test.ts` (wysokość materiału po obróbce) |
+| O3210 w 3D: jeden gwint ⌀20 zamiast dwóch małych w środku otworu | `src/components/simulator/gwint3d.ts`, `tests/gwint3d.test.ts` (też karta „Frez do gwintów” i program M24 × 2) |
+
+Kod programów zgodny z raportem, doszedł tylko komentarz `(POLFABRYKAT 80X50X12)`. Parser i tor bez zmian. Źródło m6.pk.edu.pl zastąpione materiałem Politechniki Rzeszowskiej i artykułem z „Mechanika” 10/2018.

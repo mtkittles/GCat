@@ -1,0 +1,123 @@
+---
+title: Frezowanie
+slug: frezowanie
+dzial: podstawy
+typ: temat
+order: 50
+short: >-
+  Która część freza pracuje, co znaczy współbieżnie i jak powstają stopień,
+  rowek i kieszeń. Do tego dwanaście krótkich programów w symulatorze.
+obrobka:
+  - frezowanie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: prz-cwiczenie-frezowanie
+    where: >-
+      podział na frezowanie walcowe, czołowe i skośne, pełne, niepełne i
+      swobodne, współbieżne i przeciwbieżne
+    loc: rozdz. 2, rys. 1
+  - id: mechanik-frezowanie-alsi10mg
+    where: >-
+      zgodne zwroty prędkości freza i posuwu przedmiotu; przy frezowaniu
+      przeciwbieżnym warstwa rośnie od zera do maksimum
+    loc: s. 871
+  - id: harvey-kierunek-frezowania
+    where: przy frezowaniu współbieżnym warstwa maleje od największej grubości
+  - id: zaleski-matuszak-2016
+    where: ruch główny obrotowy freza i ruch posuwowy przy frezowaniu
+    loc: s. 86–98
+  - id: sandvik-frezowanie-gwintow
+    where: frezowanie gwintu z ruchem w trzech osiach, skok na jeden obieg
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - frez
+  - ae
+---
+*Przykład GCat.* Masz płytę 80 × 50 × 12 mm i frez palcowy ⌀10 mm. Gdy przesuniesz frez wzdłuż brzegu, powstanie stopień. Przejazd przez środek płyty na tej samej głębokości zostawi rowek. Które krawędzie freza pracują w obu przypadkach?
+
+<Note kind="info">
+  **Frezowanie** to sposób obróbki wiórowej, w którym główny ruch obrotowy wykonuje frez. Ruch posuwowy zmienia położenie freza względem przedmiotu. W typowym frezowaniu kolejne ostrza wchodzą w materiał i z niego wychodzą.
+</Note>
+
+## Która część freza pracuje? \{#teoria}
+
+Wybierz zabieg, a potem przesuń oś freza w głąb płyty. Zobacz, kiedy ze stopnia robi się rowek.
+
+<Diagram id="tech-krawedzie-freza" />
+
+Przy boku płyty skrawa tylko obwód. Przy stopniu obwód tworzy ściankę, a czoło dno. W rowku frez pracuje całą szerokością i zostawia dwie ścianki oraz dno.
+
+## Trzy różne pytania \{#nazwy}
+
+Jeden zabieg może mieć kilka nazw naraz, bo każda odpowiada na inne pytanie.
+
+<Table caption="Co mówi nazwa odmiany frezowania">
+  | Pytanie                              | Przykładowe nazwy                 |
+  | ------------------------------------ | --------------------------------- |
+  | Która część freza pracuje?           | walcowe, czołowe, walcowo-czołowe |
+  | Jak ostrze porusza się wobec posuwu? | współbieżne, przeciwbieżne        |
+  | Jaki kształt powstaje?               | stopień, rowek, kieszeń, kontur   |
+</Table>
+
+## Współbieżnie czy przeciwbieżnie? \{#kierunek}
+
+W obu wariantach frez obraca się tak samo i zostawia ten sam stopień o szerokości 2 mm. Zmienia się tylko kierunek przejazdu.
+
+<Diagram id="tech-kierunek-frezowania" />
+
+Porównujemy ruch ostrza z posuwem **przedmiotu względem freza**. Na obrabiarce i w symulatorze często widzisz ruch freza, a on ma zwrot przeciwny. Gdy zwroty ostrza i przedmiotu są zgodne, frezujesz współbieżnie i ostrze zaczyna od najgrubszej warstwy. Gdy są przeciwne, zaczyna od zera.
+
+## Dwanaście zabiegów w symulatorze \{#programy}
+
+Każdy program zaczyna się od nowej płyty. Punkt zerowy leży w lewym dolnym narożu górnej powierzchni. Widok 3D pokazuje usunięty materiał.
+
+<Diagram id="tech-programy-frezowanie" />
+
+<Note kind="warn">
+  Te programy pokazują uproszczone tory w symulatorze. Nie sprawdzono ich na obrabiarce, a parametry i mocowanie nie są dobrane do maszyny.
+</Note>
+
+## Co ze sobą porównać? \{#porownaj}
+
+* **Czołowe, walcowe, walcowo-czołowe.** Znajdź powierzchnię, którą tworzy czoło, i tę, którą tworzy obwód.
+* **Współbieżne i przeciwbieżne.** Zatrzymaj oba programy w połowie płyty. Kształt jest ten sam, więc sprawdź zwrot X w kodzie.
+* **Rowek otwarty.** Przy pełnej szerokości jedna ścianka powstaje współbieżnie, a druga przeciwbieżnie.
+* **Kieszeń i kontur.** Porównaj tor środka freza z gotowym obrysem. Różni je promień freza, czyli 5 mm.
+* **Gwint i interpolacja śrubowa.** Frez krąży po okręgu i jednocześnie zmienia Z. W gwincie na jeden obieg przypada skok 1,5 mm.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Druga strona płyty odwraca kierunek.** Ten sam zwrot X przy górnej krawędzi daje drugą odmianę. Sprawdź kierunek po każdej zmianie strony.
+* **Czoło nie zawsze może wejść w materiał.** Do zagłębiania w osi, jak w programie kieszeni, potrzebny jest frez z ostrzami do środka.
+* **Nazwa kształtu nie mówi o torze.** Rowek można wykonać jednym przejazdem albo pętlami trochoidalnymi.
+
+## Sprawdź się \{#sprawdz-sie}
+
+<Diagram id="tech-sprawdz-frezowanie" />
+
+<Rozwin tytul="Dla zaawansowanych: łuk styku i grubość warstwy">
+  Frez ⌀10 zbiera z boku 2 mm, więc ostrze dotyka materiału tylko na części obwodu. Kąt tego łuku zależy od szerokości skrawania i średnicy:
+
+  <Wzor f="\cos\varphi = 1 - \frac{2 \cdot a_e}{D}" legend="\varphi — kąt łuku styku [°]; a_e — szerokość skrawania [mm]; D — średnica freza [mm]" caption="Kąt łuku styku przy frezowaniu boku" />
+
+  <Wzor f="\cos\varphi = 1 - \frac{2 \cdot 2}{10} = 0,6" caption="Stopień z programów (wartości przyjęte do rachunku)" kind="obliczenie" />
+
+  Kąt wynosi około 53°. Największa grubość warstwy to posuw na ostrze razy sinus tego kąta, czyli 0,8 posuwu na ostrze. Przy posuwie 0,05 mm na ostrze warstwa ma najwyżej 0,04 mm:
+
+  <Wzor f="h_{max} = f_z \cdot \sin\varphi" legend="h_{max} — największa grubość warstwy [mm]; f_z — posuw na ostrze [mm]; \varphi — kąt łuku styku [°]" caption="Największa grubość warstwy" />
+
+  <Wzor f="h_{max} = 0,05 \cdot 0,8 = 0,04" caption="Grubość warstwy w mm (wartości przyjęte do rachunku)" kind="obliczenie" />
+
+  Oba kierunki mają tę samą największą grubość. Różni je to, czy ostrze od niej zaczyna, czy na niej kończy. Więcej w artykule [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+</Rozwin>
+
+**Rozszerzenie:** [Rodzaje frezów](/technologia/narzedzia/rodzaje-frezow), [Wejście w materiał](/technologia/strategie/wejscie-w-material), [Frezowanie trochoidalne](/technologia/strategie/frezowanie-trochoidalne) oraz [ścieżka Frezowanie](/nauka/frezowanie).

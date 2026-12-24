@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 325 |
+| Strony publiczne w drzewku | 338 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 74 w 9 działach |
+| Artykuły Technologii | 75 w 9 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 85 z 85 |
-| Zadania, gotowe programy | 17, 30 |
+| Artykuły ze stanem „szkic” | 86 z 86 |
+| Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 526 |
+| Źródła w rejestrze | 529 |
 
 ## Drzewko
 
@@ -218,7 +218,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Planowanie czoła i faza  →  /zadania/toczenie-czolo
 │   ├── Zgrubne przejścia wałka  →  /zadania/toczenie-zgrubne
 │   └── Kompletny program wielonarzędziowy  →  /zadania/program-pelny
-└── Gotowe programy (30)  →  /programy
+└── Gotowe programy (42)  →  /programy
     ├── Płyty i korpusy
     │   ├── Płytka przewodnia GCat  →  /programy/plytka-gcat
     │   ├── Płyta przyłączeniowa — 9 narzędzi  →  /programy/plyta-przylaczeniowa
@@ -253,18 +253,31 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── Toczenie rowka  →  /programy/toczenie-rowka
         ├── Przecinanie pręta  →  /programy/toczenie-przecinanie
         ├── Wytaczanie na tokarce  →  /programy/toczenie-wytaczanie
-        └── Nacinanie gwintu, jedno przejście  →  /programy/toczenie-gwintu
+        ├── Nacinanie gwintu, jedno przejście  →  /programy/toczenie-gwintu
+        ├── Frezowanie czołowe  →  /programy/frezowanie-czolowe
+        ├── Frezowanie walcowe  →  /programy/frezowanie-walcowe
+        ├── Frezowanie walcowo-czołowe  →  /programy/frezowanie-walcowo-czolowe
+        ├── Frezowanie współbieżne  →  /programy/frezowanie-wspolbiezne
+        ├── Frezowanie przeciwbieżne  →  /programy/frezowanie-przeciwbiezne
+        ├── Rowek otwarty  →  /programy/frezowanie-rowka
+        ├── Kieszeń kołowa  →  /programy/frezowanie-kieszeni-kolowej
+        ├── Kontur zewnętrzny  →  /programy/frezowanie-konturu
+        ├── Powierzchnia przestrzenna  →  /programy/frezowanie-powierzchni-przestrzennej
+        ├── Frezowanie gwintu  →  /programy/frezowanie-gwintu
+        ├── Frezowanie trochoidalne  →  /programy/frezowanie-trochoidalne-petle
+        └── Interpolacja śrubowa  →  /programy/frezowanie-srubowe
 ```
 
-### Obszar 2: Technologia (74 artykułów)
+### Obszar 2: Technologia (75 artykułów)
 
 ```text
 └── Technologia  →  /technologia
-    ├── Podstawy obróbki skrawaniem (4)  →  /technologia/podstawy
+    ├── Podstawy obróbki skrawaniem (5)  →  /technologia/podstawy
     │   ├── Czym jest obróbka skrawaniem?  →  /technologia/podstawy/czym-jest-obrobka-skrawaniem
     │   ├── Jakie są metody obróbki ubytkowej?  →  /technologia/podstawy/metody-obrobki-ubytkowej
     │   ├── Jak rozpoznać sposób obróbki?  →  /technologia/podstawy/rozpoznawanie-zabiegow
-    │   └── Toczenie  →  /technologia/podstawy/toczenie
+    │   ├── Toczenie  →  /technologia/podstawy/toczenie
+    │   └── Frezowanie  →  /technologia/podstawy/frezowanie
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
@@ -349,7 +362,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── posuw (8)  →  /technologia/tag/posuw
         ├── fz (3)  →  /technologia/tag/fz
         ├── ap (8)  →  /technologia/tag/ap
-        ├── ae (6)  →  /technologia/tag/ae
+        ├── ae (7)  →  /technologia/tag/ae
         ├── kc (4)  →  /technologia/tag/kc
         ├── moc (3)  →  /technologia/tag/moc
         ├── wydajność (2)  →  /technologia/tag/wydajnosc
@@ -376,7 +389,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── bazowanie (7)  →  /technologia/tag/bazowanie
         ├── gwint (3)  →  /technologia/tag/gwint
         ├── otwory (10)  →  /technologia/tag/otwory
-        ├── frez (10)  →  /technologia/tag/frez
+        ├── frez (11)  →  /technologia/tag/frez
         ├── nóż (6)  →  /technologia/tag/noz
         ├── zgrubnie (5)  →  /technologia/tag/zgrubna
         ├── wykańczanie (10)  →  /technologia/tag/wykanczanie
@@ -445,7 +458,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Czym jest obróbka skrawaniem?](https://gcat.pl/technologia/podstawy/czym-jest-obrobka-skrawaniem) | 368 | 2 | 0 | 0 | 3 | podstawy | szkic |
 | [Jakie są metody obróbki ubytkowej?](https://gcat.pl/technologia/podstawy/metody-obrobki-ubytkowej) | 472 | 3 | 0 | 0 | 6 | podstawy | szkic |
 | [Jak rozpoznać sposób obróbki?](https://gcat.pl/technologia/podstawy/rozpoznawanie-zabiegow) | 417 | 3 | 0 | 0 | 4 | podstawy | szkic |
-| [Toczenie](https://gcat.pl/technologia/podstawy/toczenie) | 394 | 3 | 0 | 0 | 3 | podstawy | szkic |
+| [Toczenie](https://gcat.pl/technologia/podstawy/toczenie) | 397 | 3 | 0 | 0 | 3 | podstawy | szkic |
+| [Frezowanie](https://gcat.pl/technologia/podstawy/frezowanie) | 517 | 4 | 0 | 0 | 5 | podstawy | szkic |
 
 **Narzędzia**
 

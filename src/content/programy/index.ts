@@ -1,7 +1,7 @@
 import { flat, lessonHref, type Track } from "@/lib/course";
 import type { LibProgram } from "@/lib/programLibrary";
 import { camForma, camKopula } from "./cam";
-import { PODSTAWY_TOCZENIE } from "./podstawy";
+import { PODSTAWY_FREZOWANIE, PODSTAWY_TOCZENIE } from "./podstawy";
 import { PROGRAM_REDIRECTS } from "./redirects";
 import { korpus5OsiFanuc, korpus5OsiSinumerik, plytaPrzylaczeniowa, tabliczkaGrawer, walek4Os, walekRowkiGwint } from "./detale";
 
@@ -1210,6 +1210,7 @@ G28 W0.
 M30`,
   },
   ...PODSTAWY_TOCZENIE,
+  ...PODSTAWY_FREZOWANIE,
 ];
 
 /** Program po adresie; stare adresy usuniętych krótkich programów prowadzą do detalu z tą samą techniką. */

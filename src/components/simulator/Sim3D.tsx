@@ -17,6 +17,7 @@ import { carve, millMeta, type MillMeta } from "./heightmap";
 import { angleAt, carveCyl, cylInit, cylMesh, cylMeta, cylUpdate, fixtureOf, isCyl, type CylMeta } from "./cylinder";
 import type { SimMode } from "./Simulator";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
+import { threadHoles, type ThreadHole } from "./gwint3d";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { krawedzie } from "./obrysy";
@@ -619,7 +620,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     // zarys gwintu w otworach — przebudowa tylko, gdy zmienił się zestaw lub głębokość otworów
     if (mode === "mill" && !multi) {
       const holes = threadHoles(program, lengths, progress, setup, mode);
-      const hk = JSON.stringify(holes.map((h) => [h.x.toFixed(2), h.y.toFixed(2), h.bottom.toFixed(1)]));
+      const hk = JSON.stringify(holes.map((h) => [h.x.toFixed(2), h.y.toFixed(2), h.bottom.toFixed(1), h.r.toFixed(2)]));
       if (hk !== threadKey.current || !st.threads !== !holes.length) {
         threadKey.current = hk;
         if (st.threads) { st.part.remove(st.threads); disposeTree(st.threads); st.threads = null; }
@@ -1178,28 +1179,8 @@ function disposeTree(o: THREE.Object3D) {
  * Gwint jest powierzchnią z podcięciem, więc mapa wysokości go nie odwzoruje.
  * Dokładamy więc osobną geometrię: spiralę o zarysie gwintu w miejscu każdego
  * otworu obrobionego gwintownikiem albo frezem do gwintów.
+ * Miejsca, średnice i głębokości liczy `threadHoles` (gwint3d.ts).
  */
-type ThreadHole = { x: number; y: number; top: number; bottom: number; pitch: number; r: number };
-function threadHoles(program: ReturnType<typeof parseProgram>, lengths: number[], progress: number, setup: Setup, mode: SimMode): ThreadHole[] {
-  const holes: ThreadHole[] = [];
-  let acc = 0;
-  program.segments.forEach((sg, i) => {
-    const len = lengths[i];
-    const done = Math.min(1, Math.max(0, (progress - acc) / (len || 1)));
-    acc += len;
-    if (done <= 0 || sg.kind === "rapid") return;
-    const t = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
-    if (t.kind !== "tap" && t.kind !== "threadmill") return;
-    const p = pointAt(sg, done);
-    if (p.z >= 0) return;
-    const key = holes.find((h) => Math.abs(h.x - p.x) < 0.6 && Math.abs(h.y - p.y) < 0.6);
-    const pitch = Math.max(0.3, safe(t.flutes, 1.5, 0.2, 12));
-    if (key) key.bottom = Math.min(key.bottom, p.z);
-    else holes.push({ x: p.x, y: p.y, top: 0, bottom: p.z, pitch, r: Math.max(0.4, t.d / 2) });
-  });
-  return holes;
-}
-
 function threadGroup(holes: ThreadHole[]) {
   const group = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({ ...WYGLAD.stal, side: THREE.DoubleSide });
