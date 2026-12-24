@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OPISY } from "@/content/seo-opisy";
 
 /*
   Metadane strony (plan 90 dni, dni 31–60: canonical i opisy). Jeden zapis dla wszystkich stron publicznych:
@@ -50,7 +51,7 @@ const ogTytul = (t: string) => t.replace(/ — GCat$/, "");
 /** Metadane strony publicznej: title, description, canonical, Open Graph i karta X/Twitter. */
 export function meta({ tytul: t, opis: o, sciezka, noindex, wlasnyObraz }: Strona): Metadata {
   const obraz = wlasnyObraz ? { ...OBRAZ, url: `${sciezka}/opengraph-image`, alt: ogTytul(t) } : OBRAZ;
-  const description = opis(o);
+  const description = opis(OPISY[sciezka] ?? o);
   const og = ogTytul(t);
   return {
     title: t,
