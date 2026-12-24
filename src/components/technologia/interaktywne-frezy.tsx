@@ -301,3 +301,74 @@ export function RowekTeowy() {
     </Fig>
   );
 }
+
+/* ================= 04.07 frez do fazowania: przekrój z oboma kątami ================= */
+
+/** stożek 90°, faza c × 45°, wierzchołek (czoło) h pod górną powierzchnią: odsunięcie osi od ściany i średnice w kontakcie */
+export function fazowanie(c: number, h: number, dt: number) {
+  return { a: h + dt / 2 - c, dol: dt + 2 * (h - c), srodek: dt + 2 * h - c, gora: dt + 2 * h };
+}
+
+const D_F = 10;
+export function FazaPrzekroj() {
+  const id = useId();
+  const [czolo, setCzolo] = useState<"ostry" | "sciety">("ostry");
+  const [c, setC] = useState(1);
+  const [h, setH] = useState(2.5);
+  const [ref, t, play, setPlay] = useClock(true);
+  const dt = czolo === "ostry" ? 0 : 2;
+  const f = fazowanie(c, h, dt);
+  const zaPlytko = h <= c, zaMaly = f.gora > D_F;
+  const s = 22, top = 92, wall = 150;
+  const X = (x: number) => wall + x * s, Y = (z: number) => top - z * s;        // x od ściany na zewnątrz, z w górę od powierzchni
+  const ax = f.a, zt = -h, zKor = zt + (D_F - dt) / 2;                           // oś, czoło, górna krawędź stożka
+  const obrot = (t * 1.6) % 1;                                                    // ostrza przesuwają się po obrysie
+  const tworz = (k: number) => [X(ax - k * (dt / 2 + (zKor - zt) * obrot)), Y(zt + (zKor - zt) * obrot)];
+  const [px, py] = tworz(1);
+  const zA = zt - dt / 2;                                                         // wierzchołek pozorny stożka
+  return (
+    <Fig id="tfp" title="Faza 1 × 45° i stożek 90°" h={240} w={380}
+      legend={[["acc", "część ostrza w kontakcie z fazą"], "dim", "stock"]}
+      caption={<>Przekrój prostopadły do krawędzi, oś frezu na zewnątrz części. Kąt fazy mierzy się od powierzchni, kąt stożka 90° to pełny kąt między tworzącymi, a każda tworząca leży 45° od osi.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "ostry" | "sciety")} items={[["ostry", "Ostry, dₜ = 0"], ["sciety", "Ścięty, dₜ = 2 mm"]]} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-c`} sym="c" min={0.5} max={2} step={0.1} v={c} set={setC} txt={`faza ${pl(c)} mm`} />
+          <Suwak id={`${id}-h`} sym="h" min={1} max={4} step={0.1} v={h} set={setH} txt={`czoło ${pl(h)} mm pod powierzchnią`} />
+        </div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-wynik" aria-live="polite">
+          <span>a = <b>{pl(f.a, 2)}</b> mm</span><span>D dół / środek / góra: <b>{pl(f.dol, 2)} / {pl(f.srodek, 2)} / {pl(f.gora, 2)}</b> mm</span>
+        </div>
+        <p className="t83-dna">{zaPlytko ? "h nie jest większe od c: czoło dotyka ściany na dolnej krawędzi fazy." : zaMaly ? `Średnica na górnej krawędzi przekracza ⌀${D_F}: stożek nie obejmie fazy.` : `Przy dₜ = ${pl(dt)} mm oś jedzie ${pl(f.a, 2)} mm od ściany. Toru ostrego frezu nie przenoś na ścięte czoło bez przeliczenia.`}</p>
+      </div>}>
+      {(g) => (
+        <g ref={ref}>
+          <path d={`M 12 ${Y(0)} H ${X(-c)} L ${X(0)} ${Y(-c)} V ${Y(-6)} H 12 Z`} fill={g.hatch} className="p-con" />
+          {/* frez: stożek, korpus nad nim */}
+          <path d={`M ${X(ax - dt / 2)} ${Y(zt)} H ${X(ax + dt / 2)} L ${X(ax + D_F / 2)} ${Y(zKor)} V ${Y(zKor + 1.2)} H ${X(ax - D_F / 2)} V ${Y(zKor)} Z`} className="cutter" />
+          <line x1={X(ax)} y1={Y(zKor + 1.6)} x2={X(ax)} y2={Y(zA - 0.8)} className="axis-c" />
+          {/* część w kontakcie */}
+          <line x1={X(0)} y1={Y(-c)} x2={X(-c)} y2={Y(0)} className={zaPlytko || zaMaly ? "p-bad" : "p-acc thick"} />
+          <circle cx={px} cy={py} r={2.6} className="p-acc" />
+          {/* kąt stożka przy wierzchołku pozornym i kąt tworzącej z osią */}
+          {dt > 0 && <path d={`M ${X(ax - dt / 2)} ${Y(zt)} L ${X(ax)} ${Y(zA)} L ${X(ax + dt / 2)} ${Y(zt)}`} className="p-cons" />}
+          <path d={`M ${X(ax) - 18 * Math.SQRT1_2} ${Y(zA) - 18 * Math.SQRT1_2} A 18 18 0 0 1 ${X(ax) + 18 * Math.SQRT1_2} ${Y(zA) - 18 * Math.SQRT1_2}`} className="p-dim" />
+          <T x={X(ax) + 20} y={Y(zA) - 4} cls="t-sm t-mono">90°</T>
+          <path d={`M ${X(ax)} ${Y(zA) - 30} A 30 30 0 0 0 ${X(ax) - 30 * Math.SQRT1_2} ${Y(zA) - 30 * Math.SQRT1_2}`} className="p-dim" />
+          <T x={X(ax) - 16} y={Y(zA) - 34} anchor="end" cls="t-sm t-mono">45°</T>
+          {/* kąt fazy od powierzchni */}
+          <line x1={X(-c)} y1={Y(0)} x2={X(0) + 30} y2={Y(0)} className="p-cons" />
+          <path d={`M ${X(-c) + 24} ${Y(0)} A 24 24 0 0 1 ${X(-c) + 24 * Math.SQRT1_2} ${Y(0) + 24 * Math.SQRT1_2}`} className="p-dim" />
+          <T x={X(-c) - 6} y={Y(0) - 8} anchor="end" cls="t-sm t-mono">faza {pl(c)} × 45°</T>
+          {/* wymiary */}
+          <line x1={X(0)} y1={Y(-c)} x2={X(0)} y2={Y(-6) + 4} className="p-ext" />
+          <line x1={X(ax)} y1={Y(zA - 0.8)} x2={X(ax)} y2={Y(-6) + 4} className="p-ext" />
+          <Dim c={g} x1={X(0)} y1={Y(-6) + 2} x2={X(ax)} y2={Y(-6) + 2} label={`a = ${pl(f.a, 2)}`} lside={-1} />
+          <line x1={X(ax - dt / 2)} y1={Y(zt)} x2={wall - 70} y2={Y(zt)} className="p-ext" />
+          <Dim c={g} x1={wall - 64} y1={Y(0)} x2={wall - 64} y2={Y(zt)} label={`h = ${pl(h)}`} lside={1} />
+        </g>
+      )}
+    </Fig>
+  );
+}

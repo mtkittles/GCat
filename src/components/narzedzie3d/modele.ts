@@ -135,16 +135,18 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     info: (p) => [["D · P · z", `⌀${p.d} · ${fmt(num(p, "P"))} mm · ${p.z}`], ["Zwoje", "pierścieniowe — skok daje G02/G03"]],
   },
   "frez-fazowy": {
-    nazwa: "Frez fazowy",
+    nazwa: "Frez do fazowania",
     parametry: [
       { k: "kat", label: "α", opis: "Kąt freza", opcje: [60, 90, 120].map((v) => ({ v, label: `${v}°`, aria: `Kąt ${v}°` })) },
       { k: "z", label: "z", opis: "Liczba ostrzy", opcje: [2, 4].map((v) => ({ v, label: String(v), aria: `${v} ostrza` })) },
       { k: "d", label: "D", opis: "Średnica", opcje: D([6, 10, 16]) },
+      { k: "czolo", label: "Czoło", opis: "Kształt czoła", opcje: [{ v: "sciete", label: "ścięte" }, { v: "ostry", label: "ostre" }] },
     ],
-    start: { kat: 90, z: 2, d: 10 },
-    buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z") }),
+    start: { kat: 90, z: 2, d: 10, czolo: "sciete" },
+    buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z"), ostry: p.czolo === "ostry" }),
     lista: "frez-fazowy",
-    info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Faza 45° przy α", "90°"]],
+    info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Tworząca do osi", `${num(p, "kat") / 2}°`]],
+    program: { p: { kat: 90, z: 2, d: 10, czolo: "ostry" }, opis: "T1 z programu: ⌀10, stożek 90°, ostry wierzchołek", etykieta: "Dane z programu" },
   },
   "frez-tarczowy-i-teowy": {
     nazwa: "Frez tarczowy i do rowków teowych",
