@@ -1,0 +1,104 @@
+---
+title: Toczenie
+slug: toczenie
+dzial: podstawy
+typ: temat
+order: 40
+short: >-
+  Ten sam pręt i trzy ruchy noża: planowanie czoła, toczenie wzdłużne i
+  profilowe. Do tego osiem krótkich programów, które obejrzysz w symulatorze.
+obrobka:
+  - toczenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: prz-cwiczenie-toczenie
+    where: >-
+      ruch główny obrotowy przedmiotu; podział toczenia według kierunku posuwu i
+      kształtu powierzchni
+    loc: ćwiczenie 2, rozdz. 1–2
+  - id: pk-dobor-toczenie
+    where: >-
+      toczenie wzdłużne, poprzeczne (planowanie) z posuwem prostopadłym do osi i
+      profilowe
+    loc: rozdz. 1.2
+  - id: zaleski-matuszak-2016
+    where: >-
+      toczenie zewnętrzne i wewnętrzne; toczenie gwintu z posuwem równym skokowi
+      na obrót
+    loc: s. 62–69, 151
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - noz
+  - ap
+---
+*Przykład GCat.* Z pręta o średnicy 32 mm wykonujemy wałek z czopem ⌀30 mm o długości 40 mm. Po odcięciu pręta na jego czole zostały ślady piły. Najpierw planujemy czoło, od którego odmierzymy długość czopa. Następnie toczymy powierzchnię walcową. Co zmienia się w ruchu noża?
+
+<Note kind="info">
+  **Toczenie** to sposób obróbki wiórowej, w którym główny ruch obrotowy wykonuje przedmiot. W typowej tokarce nóż wykonuje ruch posuwowy. Kierunek posuwu względem osi obrotu pomaga rozpoznać odmianę toczenia.
+</Note>
+
+## Trzy ruchy noża \{#teoria}
+
+Pręt obraca się tak samo w każdym przypadku. Zmienia się tylko droga noża. Na końcu przebiegu rysunek pokazuje wymiary.
+
+<Diagram id="tech-trzy-ruchy" />
+
+Przy planowaniu zmieniamy długość przedmiotu. Przy toczeniu wzdłużnym najpierw ustawiamy ostrze na średnicy, a potem przesuwamy je wzdłuż osi. Dzięki temu zmniejszamy średnicę na całej długości czopa.
+
+## Osiem zabiegów w symulatorze \{#programy}
+
+Wybierz program i porównaj, które współrzędne się zmieniają. X podajemy w średnicy, a Z0 leży na czole pręta. Ujemne Z prowadzi w głąb przedmiotu.
+
+<Diagram id="tech-programy-toczenie" />
+
+<Note kind="warn">
+  Te programy pokazują uproszczone tory w symulatorze. Nie sprawdzono ich na obrabiarce, a parametry, mocowanie i korekcja promienia ostrza nie są dobrane do maszyny.
+</Note>
+
+## Co się zmienia w programie? \{#wspolrzedne}
+
+<Table caption="Zabiegi tokarskie i ruch ostrza w programach z lekcji">
+  | Zabieg             | Zmienia się              | Co powstaje        |
+  | ------------------ | ------------------------ | ------------------ |
+  | Planowanie czoła   | X, do osi                | płaskie czoło      |
+  | Toczenie wzdłużne  | Z                        | walec              |
+  | Toczenie stożka    | X i Z jednocześnie       | stożek             |
+  | Toczenie profilowe | X i Z, po prostej i łuku | zarys z promieniem |
+  | Toczenie rowka     | X, do dna rowka          | rowek              |
+  | Przecinanie        | X, do osi                | dwie części        |
+  | Wytaczanie         | Z, wewnątrz otworu       | większy otwór      |
+  | Nacinanie gwintu   | Z, posuw równy skokowi   | linia śrubowa      |
+</Table>
+
+## Na co uważać \{#na-co-uważać}
+
+* **X to średnica.** Zmiana X z 32 na 30 oznacza głębokość skrawania 1 mm.
+* **Ten sam kierunek, inny zabieg.** Planowanie, rowek i przecinanie mają posuw w osi X. Różni je miejsce pracy ostrza i głębokość.
+* **Wytaczanie potrzebuje otworu.** W programie najpierw pracuje wiertło ⌀18, bo wytaczak musi zmieścić się w otworze.
+
+## Sprawdź się \{#sprawdz-sie}
+
+<Diagram id="tech-sprawdz-toczenie" />
+
+<Rozwin tytul="Dla zaawansowanych: jak opisać stożek i gwint">
+  Stożek z programu ma ⌀28 mm na czole i ⌀32 mm po 20 mm. Jego zbieżność to różnica średnic podzielona przez długość:
+
+  <Wzor f="C = \frac{D - d}{l}" legend="C — zbieżność; D — większa średnica [mm]; d — mniejsza średnica [mm]; l — długość stożka [mm]" caption="Zbieżność stożka" />
+
+  <Wzor f="C = \frac{32 - 28}{20} = 0,2" caption="Stożek z programu (wartości przyjęte do rachunku)" kind="obliczenie" />
+
+  Na rysunku zapiszesz to jako 1:5. Tworząca jest nachylona do osi o około 5,7°, bo na 20 mm długości promień rośnie o 2 mm.
+
+  Przy gwincie posuw na obrót równa się skokowi. Program z G32 i F2 przesuwa nóż o 2 mm na każdy obrót pręta. Pełny gwint wymaga kilku przejść o rosnącej głębokości. Opisuje je karta [Nóż do gwintów](/technologia/narzedzia/noz-do-gwintow).
+</Rozwin>
+
+**Rozszerzenie:** [Nóż tokarski zewnętrzny](/technologia/narzedzia/noz-tokarski-zewnetrzny), [Dobór parametrów toczenia i wytaczania](/technologia/obliczenia/dobor-parametrow-toczenia) oraz [ścieżka Toczenie](/nauka/toczenie).

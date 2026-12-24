@@ -237,6 +237,6 @@ describe("schematy pasują do danych jeszcze w TS (lekcje, programy, zadania —
     }
     for (const e of exercises) check(`zadanie ${e.slug}`, zadanieSchema, e);
     expect(bad).toEqual([]);
-    expect([lessons, PROGRAMS.length, exercises.length]).toEqual([59, 22, 17]);
+    expect([lessons, PROGRAMS.length, exercises.length]).toEqual([59, 30, 17]);
   });
 });

@@ -39,8 +39,8 @@ export default function ProgramsPage() {
   const previews = Object.fromEntries(PROGRAMS.map((p) => [p.slug, <ProgramPreview key={p.slug} p={p} id={`pv-${p.slug}`} />]));
   return (
     <div className="grid gap-6">
-      <PageHead title="Gotowe programy" count={pl(PROGRAMS.length, "detal", "detale", "detali")}
-        lead="Kompletne detale z kilkoma narzędziami, kartą technologiczną i opisem zabiegów. Podejrzyj kod albo otwórz program w symulatorze i zobacz, jak powstaje detal." />
+      <PageHead title="Gotowe programy" count={pl(PROGRAMS.length, "program", "programy", "programów")}
+        lead="Kompletne detale z kilkoma narzędziami i kartą technologiczną oraz krótkie programy, które pokazują jeden zabieg. Podejrzyj kod albo otwórz program w symulatorze i zobacz, jak powstaje detal." />
       <nav className="pg-jump-x" aria-label="Działy">
         {groups.flatMap((g) => g.cats.map((c) => <a key={c.id} href={`#${c.id}`} className="pill-f">{g.title}: {c.c} <small>{c.items.length}</small></a>))}
       </nav>

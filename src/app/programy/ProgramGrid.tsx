@@ -1,4 +1,5 @@
 "use client";
+import { pl } from "@/lib/plural";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Drawer } from "vaul";
@@ -52,7 +53,7 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
                         <p className="pgx-sum">{p.summary}</p>
                         <span className="pgx-tools" aria-label="Narzędzia">
                           {p.tools.map((t) => <code key={t.t} title={t.name}>{t.t}</code>)}
-                          <span className="pgx-stat">{p.ops ? `${p.ops} zabiegów · ` : ""}{p.blocks} bloków</span>
+                          <span className="pgx-stat">{p.ops ? `${pl(p.ops, "zabieg", "zabiegi", "zabiegów")} · ` : ""}{pl(p.blocks, "blok", "bloki", "bloków")}</span>
                         </span>
                         <div className="pgx-acts">
                           <button type="button" className="cd-copy" onClick={() => { setSel(p); setOpen(true); }} aria-haspopup="dialog"><Code2 aria-hidden /> Kod i narzędzia</button>
@@ -94,7 +95,7 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
                   </section>
                   <section className="cd-sec" aria-label="Program">
                     <div className="cd-ex-head">
-                      <h3 className="cp-k">Program · {sel.blocks} bloków</h3>
+                      <h3 className="cp-k">Program · {pl(sel.blocks, "blok", "bloki", "bloków")}</h3>
                       <button type="button" className="cd-copy" onClick={() => copy(sel.src)}><Copy aria-hidden /> Kopiuj</button>
                     </div>
                     <ol className="cp-lines cd-ex pgx-code" tabIndex={0} aria-label={`Program: ${sel.title}`}>

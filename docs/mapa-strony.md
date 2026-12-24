@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 316 |
+| Strony publiczne w drzewku | 325 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
-| Artykuły Technologii | 73 w 9 działach |
+| Artykuły Technologii | 74 w 9 działach |
 | Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 84 z 84 |
-| Zadania, gotowe programy | 17, 22 |
+| Artykuły ze stanem „szkic” | 85 z 85 |
+| Zadania, gotowe programy | 17, 30 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 524 |
+| Źródła w rejestrze | 526 |
 
 ## Drzewko
 
@@ -218,7 +218,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Planowanie czoła i faza  →  /zadania/toczenie-czolo
 │   ├── Zgrubne przejścia wałka  →  /zadania/toczenie-zgrubne
 │   └── Kompletny program wielonarzędziowy  →  /zadania/program-pelny
-└── Gotowe programy (22)  →  /programy
+└── Gotowe programy (30)  →  /programy
     ├── Płyty i korpusy
     │   ├── Płytka przewodnia GCat  →  /programy/plytka-gcat
     │   ├── Płyta przyłączeniowa — 9 narzędzi  →  /programy/plyta-przylaczeniowa
@@ -237,24 +237,34 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     ├── Programy z CAM
     │   ├── Forma z powierzchnią swobodną (program z CAM)  →  /programy/cam-forma
     │   └── Kopuła 5-osiowa z TCP (program z CAM)  →  /programy/cam-kopula-5osi
-    └── Wałki i tuleje
-        ├── Wałek stopniowany GCat  →  /programy/walek-gcat
-        ├── Wałek stopniowany — gwint M24, trzy rowki, odcięcie  →  /programy/walek-rowki-gwint
-        ├── Sworzeń M16×2 z odcięciem  →  /programy/sworzen-m16
-        ├── Tuleja z gwintem wewnętrznym M30×1,5  →  /programy/tuleja-gwint-wewn
-        ├── Wałek ze stożkiem 1:10, otworem osiowym i rowkiem  →  /programy/walek-stozek
-        ├── Końcówka kulista R10 z rowkiem i odcięciem  →  /programy/koncowka-kulista
-        └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
+    ├── Wałki i tuleje
+    │   ├── Wałek stopniowany GCat  →  /programy/walek-gcat
+    │   ├── Wałek stopniowany — gwint M24, trzy rowki, odcięcie  →  /programy/walek-rowki-gwint
+    │   ├── Sworzeń M16×2 z odcięciem  →  /programy/sworzen-m16
+    │   ├── Tuleja z gwintem wewnętrznym M30×1,5  →  /programy/tuleja-gwint-wewn
+    │   ├── Wałek ze stożkiem 1:10, otworem osiowym i rowkiem  →  /programy/walek-stozek
+    │   ├── Końcówka kulista R10 z rowkiem i odcięciem  →  /programy/koncowka-kulista
+    │   └── Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie  →  /programy/kolnierz-g72
+    └── Podstawy obróbki
+        ├── Planowanie czoła  →  /programy/toczenie-planowanie-czola
+        ├── Toczenie wzdłużne  →  /programy/toczenie-wzdluzne
+        ├── Toczenie stożka  →  /programy/toczenie-stozka
+        ├── Toczenie profilowe  →  /programy/toczenie-profilowe
+        ├── Toczenie rowka  →  /programy/toczenie-rowka
+        ├── Przecinanie pręta  →  /programy/toczenie-przecinanie
+        ├── Wytaczanie na tokarce  →  /programy/toczenie-wytaczanie
+        └── Nacinanie gwintu, jedno przejście  →  /programy/toczenie-gwintu
 ```
 
-### Obszar 2: Technologia (73 artykułów)
+### Obszar 2: Technologia (74 artykułów)
 
 ```text
 └── Technologia  →  /technologia
-    ├── Podstawy obróbki skrawaniem (3)  →  /technologia/podstawy
+    ├── Podstawy obróbki skrawaniem (4)  →  /technologia/podstawy
     │   ├── Czym jest obróbka skrawaniem?  →  /technologia/podstawy/czym-jest-obrobka-skrawaniem
     │   ├── Jakie są metody obróbki ubytkowej?  →  /technologia/podstawy/metody-obrobki-ubytkowej
-    │   └── Jak rozpoznać sposób obróbki?  →  /technologia/podstawy/rozpoznawanie-zabiegow
+    │   ├── Jak rozpoznać sposób obróbki?  →  /technologia/podstawy/rozpoznawanie-zabiegow
+    │   └── Toczenie  →  /technologia/podstawy/toczenie
     ├── Narzędzia (18)  →  /technologia/narzedzia
     │   ├── Geometria ostrza  →  /technologia/narzedzia/geometria-ostrza
     │   ├── Rodzaje frezów  →  /technologia/narzedzia/rodzaje-frezow
@@ -338,7 +348,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── obroty (3)  →  /technologia/tag/obroty
         ├── posuw (8)  →  /technologia/tag/posuw
         ├── fz (3)  →  /technologia/tag/fz
-        ├── ap (7)  →  /technologia/tag/ap
+        ├── ap (8)  →  /technologia/tag/ap
         ├── ae (6)  →  /technologia/tag/ae
         ├── kc (4)  →  /technologia/tag/kc
         ├── moc (3)  →  /technologia/tag/moc
@@ -367,7 +377,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── gwint (3)  →  /technologia/tag/gwint
         ├── otwory (10)  →  /technologia/tag/otwory
         ├── frez (10)  →  /technologia/tag/frez
-        ├── nóż (5)  →  /technologia/tag/noz
+        ├── nóż (6)  →  /technologia/tag/noz
         ├── zgrubnie (5)  →  /technologia/tag/zgrubna
         ├── wykańczanie (10)  →  /technologia/tag/wykanczanie
         ├── wejście (3)  →  /technologia/tag/wejscie
@@ -434,7 +444,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Czym jest obróbka skrawaniem?](https://gcat.pl/technologia/podstawy/czym-jest-obrobka-skrawaniem) | 368 | 2 | 0 | 0 | 3 | podstawy | szkic |
 | [Jakie są metody obróbki ubytkowej?](https://gcat.pl/technologia/podstawy/metody-obrobki-ubytkowej) | 472 | 3 | 0 | 0 | 6 | podstawy | szkic |
-| [Jak rozpoznać sposób obróbki?](https://gcat.pl/technologia/podstawy/rozpoznawanie-zabiegow) | 414 | 3 | 0 | 0 | 4 | podstawy | szkic |
+| [Jak rozpoznać sposób obróbki?](https://gcat.pl/technologia/podstawy/rozpoznawanie-zabiegow) | 417 | 3 | 0 | 0 | 4 | podstawy | szkic |
+| [Toczenie](https://gcat.pl/technologia/podstawy/toczenie) | 394 | 3 | 0 | 0 | 3 | podstawy | szkic |
 
 **Narzędzia**
 
