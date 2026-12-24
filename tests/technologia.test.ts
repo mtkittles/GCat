@@ -53,7 +53,7 @@ const html = async (mdx: string) => renderToStaticMarkup(await renderContent(awa
 describe("Technologia: treść", () => {
   it("dzialy.yaml: działy Technologii i Pomiaru w kolejności planu, Narzędzia i Płytki ISO szersze", async () => {
     const c = await loadContent("content", { lessonIds: new Set(lekcje.map((l) => l.id)) });
-    expect(c.technologia.dzialy.map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso", "obliczenia", "proces", "mocowanie", "materialy", "strategie", "proces-technologiczny", "czytanie-rysunku", "tolerancje-geometryczne", "chropowatosc"]);
+    expect(c.technologia.dzialy.map((d) => d.slug)).toEqual(["podstawy", "narzedzia", "plytki-iso", "obliczenia", "proces", "mocowanie", "materialy", "strategie", "proces-technologiczny", "czytanie-rysunku", "tolerancje-geometryczne", "chropowatosc"]);
     expect(c.technologia.dzialy.filter((d) => d.obszar === "pomiar").map((d) => d.slug)).toEqual(["czytanie-rysunku", "tolerancje-geometryczne", "chropowatosc"]);
     expect(c.technologia.dzialy.filter((d) => d.big).map((d) => d.slug)).toEqual(["narzedzia", "plytki-iso"]);
     expect(c.technologia.artykuly.length).toBe(PLIKI.length);

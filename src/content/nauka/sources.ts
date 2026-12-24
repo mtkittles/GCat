@@ -1423,6 +1423,22 @@ export const sources: Record<string, Source> = {
     title: "In The Loupe: Choosing the Right Spot Drill — dobór kąta nawiertaka do kąta wiertła",
     url: "https://www.harveyperformance.com", accessed: "10/2026",
   },
+  "zaleski-matuszak-2016": {
+    id: "zaleski-matuszak-2016", short: "Zaleski, Matuszak — Podstawy obróbki ubytkowej", author: "Kazimierz Zaleski, Jakub Matuszak",
+    title: "Podstawy obróbki ubytkowej (podręcznik, Politechnika Lubelska, licencja CC BY-SA 4.0)",
+    edition: "Lublin 2016, ISBN 978-83-7947-224-6",
+    url: "https://hdl.handle.net/20.500.14629/177", accessed: "12/2026",
+  },
+  "prz-szlifowanie": {
+    id: "prz-szlifowanie", short: "Politechnika Rzeszowska — ćwiczenie „Szlifowanie”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
+    title: "Obróbka skrawaniem i narzędzia, ćwiczenie 4: Szlifowanie — szlifowanie jako mikroskrawanie ziarnami ściernymi",
+    url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
+  },
+  "opoz-chen-2010": {
+    id: "opoz-chen-2010", short: "Öpöz, Chen — fazy usuwania materiału przez ziarno", author: "Tahsin Tecelli Öpöz, Xun Chen",
+    title: "Material removal phases in single abrasive grain grinding (University of Huddersfield, 2010) — tarcie, bruzdowanie i skrawanie",
+    url: "https://eprints.hud.ac.uk/9775/", accessed: "12/2026",
+  },
   vergnano: {
     id: "vergnano", short: "Vergnano — geometria gwintowników", author: "Vergnano",
     title: "Technical information — oznaczenia geometrii gwintowników (formy nakroju)",

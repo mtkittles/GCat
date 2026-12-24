@@ -1,3 +1,15 @@
+- slug: podstawy
+  title: Podstawy obróbki skrawaniem
+  short: Czym jest skrawanie, jakie są metody obróbki i jak je rozpoznać.
+  zakres: >-
+    Obróbka skrawaniem i ubytkowa, metody obróbki, ruch główny i posuwowy,
+    powierzchnie przedmiotu, parametry skrawania, warstwa skrawana, etapy
+    obróbki.
+  lead: >-
+    Zacznij od jednego wałka: co usuwa ostrze, ile materiału zostaje w wiórach
+    i jak nazwać to, co widzisz na obrabiarce.
+  icon: podstawy
+  order: 5
 - slug: narzedzia
   title: Narzędzia
   short: Budowa, rodzaje i dobór frezów, wierteł, gwintowników i noży tokarskich.

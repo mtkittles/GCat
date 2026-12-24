@@ -457,3 +457,25 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .opr-wyn ul { padding-left: 1.1rem; color: var(--ink-2); }
 .opr-war { display: grid; gap: .25rem; }
 .opr-pyt { color: var(--red-ink); }
+
+/* Dwie drogi i ścieżka „Uczę się od podstaw” (raport 01–09, F2a) */
+.tech-drogi { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.tech-droga { display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; row-gap: .2rem; align-items: center; padding: .9rem 1rem;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.tech-droga:hover, .tech-droga:focus-visible { border-color: var(--line-strong); }
+.tech-droga svg { width: 20px; height: 20px; color: var(--accent); }
+.tech-droga b { font: 500 var(--fs-h3)/1.3 var(--font-sans); }
+.tech-droga span { grid-column: 2; font-size: var(--fs-aux); line-height: 1.5; color: var(--muted); }
+.tech-szukaj { display: grid; gap: .5rem; scroll-margin-top: 5rem; }
+.tech-szukaj-pods { justify-self: start; display: inline-flex; align-items: center; gap: .35rem; font: 500 var(--fs-aux)/1 var(--font-sans); color: var(--ink); }
+.tech-szukaj-pods svg { width: 14px; height: 14px; }
+#od-podstaw { scroll-margin-top: 5rem; }
+.tech-sc-lead { margin: 0; font-size: var(--fs-aux); color: var(--muted); }
+.tech-sc { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.tech-sc > li { display: grid; grid-template-columns: auto 1fr; gap: .7rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.tech-sc-nr { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font: 600 var(--fs-aux)/1 var(--font-mono); }
+.tech-sc-txt { display: grid; gap: .3rem; min-width: 0; }
+.tech-sc-txt b { font: 500 var(--fs-text)/1.3 var(--font-sans); }
+.tech-sc-txt > span { font-size: var(--fs-aux); line-height: 1.5; color: var(--muted); }
+.tech-sc-art { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.tech-sc-art a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,80 @@
+---
+title: Czym jest obróbka skrawaniem?
+slug: czym-jest-obrobka-skrawaniem
+dzial: podstawy
+typ: temat
+order: 10
+short: >-
+  Ostrze, materiał i wiór na jednym wałku. Policz, ile materiału usuwa nóż, i
+  sprawdź, dlaczego szlifowanie też jest skrawaniem.
+obrobka:
+  - toczenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-24
+sources:
+  - id: zaleski-matuszak-2016
+    where: >-
+      obróbka ubytkowa usuwa naddatek i dzieli się na skrawanie i obróbkę
+      erozyjną; skrawanie usuwa warstwy naddatku ruchem ostrzy i zamienia je na
+      wióry, może być wiórowe albo ścierne; głębokość skrawania przy toczeniu
+      wzdłużnym jako odległość powierzchni obrobionej od obrabianej
+    loc: s. 12–13, s. 27 (wzór 2.8)
+  - id: prz-szlifowanie
+    where: >-
+      szlifowanie to obróbka ostrzem o nieokreślonej geometrii, mikroskrawanie
+      ziarnami ściernymi związanymi spoiwem
+    loc: ćwiczenie 4, wprowadzenie
+  - id: opoz-chen-2010
+    where: >-
+      ziarno ścierne usuwa materiał w trzech fazach: tarcie, bruzdowanie i
+      skrawanie z powstaniem wióra
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - ap
+  - wior
+---
+*Przykład GCat.* Na rysunku wałek ma średnicę 30 mm. Pręt, z którego go wykonamy, ma średnicę 32 mm. Ile materiału trzeba usunąć z każdej strony?
+
+<Note kind="info">
+  **Obróbka skrawaniem** polega na usuwaniu materiału za pomocą ostrzy, aby nadać części wymagany kształt, wymiary i właściwości powierzchni.
+</Note>
+
+Zmień średnicę końcową i odczytaj głębokość skrawania na przekroju.
+
+<Diagram id="tech-walek-z-preta" />
+
+## Teoria \{#teoria}
+
+Podczas toczenia pręt obraca się, a nóż przesuwa się wzdłuż jego osi. Ostrze oddziela warstwę materiału, która odkształca się i tworzy wiór. Za ostrzem powstaje nowa powierzchnia wałka.
+
+Średnicę zmniejszamy o 2 mm. Promień zmniejsza się o połowę tej wartości, czyli o 1 mm. Jeśli cały naddatek usuniemy w jednym przejściu, \[\[ap|głębokość skrawania]] wyniesie 1 mm. To przykład geometryczny. Liczbę przejść w rzeczywistym procesie dobiera się do warunków obróbki.
+
+<Wzor f="a_p = \frac{D - d}{2}" legend="a_p — głębokość skrawania [mm]; D — średnica przed obróbką [mm]; d — średnica po obróbce [mm]" caption="Głębokość skrawania przy toczeniu zewnętrznym w jednym przejściu" />
+
+<Wzor f="a_p = \frac{32 - 30}{2} = 1\ \text{mm}" caption="Wałek z przykładu (wartości przyjęte do rachunku)" kind="obliczenie" />
+
+Obróbka skrawaniem należy do obróbki ubytkowej. Obok niej są metody, w których ostrza nie ma, na przykład obróbka elektroerozyjna. Skrawanie dzieli się na obróbkę wiórową i ścierną.
+
+### Czy ściernica też skrawa? \{#czy-sciernica-skrawa}
+
+Tak. W nożu tokarskim łatwo wskazać krawędź skrawającą. W ściernicy rolę drobnych ostrzy pełnią ziarna ścierne. Część ziaren oddziela bardzo małe wióry, inne tylko odkształcają materiał lub trą o powierzchnię. Dlatego szlifowanie zaliczamy do obróbki skrawaniem, choć wiór trudno dostrzec gołym okiem.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Średnica a promień.** Głębokość skrawania mierzy się na promieniu. Zmiana średnicy o 2 mm to 1 mm głębokości.
+* **Średnica po obróbce większa niż pręt.** Toczeniem zewnętrznym jej nie uzyskasz. Model pokazuje wtedy komunikat zamiast wyniku.
+* **Jedno przejście to założenie.** Rachunek pokazuje geometrię. Podział naddatku na przejścia zależy od narzędzia, maszyny i materiału.
+
+## Sprawdź się \{#sprawdz-sie}
+
+<Diagram id="tech-sprawdz-podstawy" />
+
+**Rozszerzenie:** [Geometria ostrza](/technologia/narzedzia/geometria-ostrza) oraz [Powstawanie wióra](/technologia/proces/powstawanie-wiora).
