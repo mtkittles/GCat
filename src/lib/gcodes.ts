@@ -33,7 +33,7 @@ export interface GCode {
 
 export const gcodes = data as GCode[];
 export const bySlug = (slug: string) => gcodes.find((g) => g.slug === slug);
-export const levelName = (l: number) => (l === 1 ? "podstawy" : l === 2 ? "średni" : "zaawansowany");
+export { levelName } from "./technologia-etykiety";
 
 /** Baner pasujący do rodzaju obróbki opisywanego przez kod. */
 export function bannerFor(g: { slug: string; turning: boolean; milling: boolean; group: string }): string {

@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import TechDzialList from "@/components/technologia/TechDzialList";
 import { DAWNE_KOTWICE, kotwiceGdzieIndziej, kotwiceTutaj } from "@/lib/dawne-kotwice";
 import { artykulMdx } from "@/lib/mdx/technologia";
-import { artsOf } from "@/lib/technologia";
+import { doListy, artsOf } from "@/lib/technologia";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const historia: Record<string, string[]> = JSON.parse(readFileSync("tests/fixtures/kotwice-technologia.json", "utf8"));
@@ -38,7 +38,7 @@ describe("T22: dawne kotwice", () => {
 describe("T21: filtry działu w adresie", () => {
   const render = (el: ReactElement) => { const box = document.createElement("div"); document.body.append(box); const root = createRoot(box); act(() => root.render(el)); return { box, koniec: () => act(() => root.unmount()) }; };
   const wybierz = (b: HTMLElement, i: number, v: string) => act(() => { const s = b.querySelectorAll("select")[i]; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(s, v); s.dispatchEvent(new Event("change", { bubbles: true })); });
-  const lista = () => render(createElement(TechDzialList, { arts: artsOf("narzedzia"), thumbs: {} }));
+  const lista = () => render(createElement(TechDzialList, { arts: artsOf("narzedzia").map(doListy), thumbs: {} }));
   afterEach(() => window.history.replaceState(null, "", "/"));
   it("wybór trafia do adresu, przeżywa ponowne otwarcie listy, „Wyczyść” zdejmuje oba", () => {
     const a = lista(), wszystkie = a.box.querySelectorAll("li").length;

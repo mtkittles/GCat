@@ -3,10 +3,11 @@ import data from "../../content/.generated/technologia.json";
 import lekcjeData from "../../content/.generated/lekcje.json";
 import type { Dzial, Tag } from "@/lib/mdx/schema";
 import { pl } from "@/lib/plural";
+import { BAZA, OBROBKA_LABEL, TYP_LABEL, type ArtTyp, type Obrobka } from "./technologia-etykiety";
 
 export type { Dzial, Tag };
-export type ArtTyp = "narzedzie" | "temat" | "porownanie";
-export type Obrobka = "frezowanie" | "toczenie" | "wiercenie";
+export { BAZA, OBROBKA_LABEL, TYP_LABEL };
+export type { ArtTyp, Obrobka };
 
 export interface TechArt {
   /** <dział>/<slug> */
@@ -32,10 +33,6 @@ const d = data as unknown as { dzialy: Dzial[]; tagi: Tag[]; artykuly: TechArt[]
 export const dzialy = d.dzialy;
 /** Obszar działu (pole `obszar` w dzialy.yaml): Technologia albo Pomiar i jakość. Pliki treści i edytor wspólne, adresy osobne. */
 export type Obszar = Dzial["obszar"];
-export const BAZA: Record<Obszar, { href: string; title: string }> = {
-  tech: { href: "/technologia", title: "Technologia" },
-  pomiar: { href: "/pomiar", title: "Pomiar i jakość" },
-};
 export const obszarDzialu = (slug: string): Obszar => dzialy.find((x) => x.slug === slug)?.obszar ?? "tech";
 export const dzialyObszaru = (o: Obszar) => dzialy.filter((x) => x.obszar === o);
 export const dzialHref = (slug: string) => `${BAZA[obszarDzialu(slug)].href}/${slug}`;
@@ -50,12 +47,12 @@ export const tagHref = (s: string) => `/technologia/tag/${s}`;
 export const artykuly = d.artykuly;
 export const lekcje = lekcjeData as LekcjaRef[];
 
-export const TYP_LABEL: Record<ArtTyp, string> = { narzedzie: "Karta narzędzia", temat: "Temat", porownanie: "Porównanie" };
-export const OBROBKA_LABEL: Record<Obrobka, string> = { frezowanie: "frezowanie", toczenie: "toczenie", wiercenie: "wiercenie" };
-
 export const dzialBySlug = (s: string) => dzialy.find((x) => x.slug === s);
 export const artByKey = (k: string) => artykuly.find((a) => a.key === k);
 export const artHref = (a: { dzial: string; slug: string }) => `${dzialHref(a.dzial)}/${a.slug}`;
+/** Dane jednej pozycji listy działu i tagu: do przeglądarki nie idą źródła, nagłówki ani powiązania (SEO-08). */
+export type ArtListy = Pick<TechArt, "key" | "slug" | "title" | "short" | "typ" | "order" | "obrobka" | "poziom" | "normy" | "stan" | "plan" | "model3d" | "minutes"> & { href: string };
+export const doListy = (a: TechArt): ArtListy => { const { key, slug, title, short, typ, order, obrobka, poziom, normy, stan, plan, model3d, minutes } = a; return { key, slug, title, short, typ, order, obrobka, poziom, normy, stan, plan, model3d, minutes, href: artHref(a) }; };
 export const lekcjaById = (id: string) => lekcje.find((l) => l.id === id);
 
 /** Artykuły widoczne dla gościa (bez Pro). Lista dla redakcji/Pro: `artykuly`. */

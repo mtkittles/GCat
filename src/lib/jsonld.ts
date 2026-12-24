@@ -112,6 +112,22 @@ export function jsonLdArtykul(a: { href: string; title: string; short: string; d
   };
 }
 
+/** Hasło słownika jako DefinedTerm w zbiorze /slownik (schema.org/DefinedTerm). */
+export function jsonLdHaslo(h: { href: string; term: string; def: string; aliases: string[] }, base: string = SITE_URL) {
+  const url = `${base}${h.href}`, zbior = `${base}/slownik`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "@id": `${url}#haslo`,
+    url,
+    name: h.term,
+    ...(h.aliases.length ? { alternateName: h.aliases } : {}),
+    description: h.def,
+    inLanguage: "pl-PL",
+    inDefinedTermSet: { "@type": "DefinedTermSet", "@id": `${zbior}#zbior`, name: "Słownik CNC — GCat", url: zbior },
+  };
+}
+
 /** Lekcja gotowa w planie ścieżki — do `jsonLdKurs`. */
 export type KursLekcja = { id: string; title: string; href: string; modul: string };
 

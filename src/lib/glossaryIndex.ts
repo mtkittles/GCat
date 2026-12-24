@@ -8,6 +8,11 @@ export const groupOf = (term: string) => {
   return /[0-9]/.test(c) ? DIGITS : c;
 };
 
+/** Kotwica hasła → część adresu bez polskich znaków: „bicie-narzędzia” → „bicie-narzedzia”. */
+export const hasloSlug = (anchor: string) => anchor.replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/** Strona hasła. Dawny adres `/slownik#<kotwica>` działa dalej (karta w słowniku, `Glossary.tsx`). */
+export const hasloHref = (anchor: string) => `/slownik/${hasloSlug(anchor)}`;
+
 /** „1 hasło”, „3 hasła”, „12 haseł”, „22 hasła”. */
 export const hasla = (n: number) => {
   const d = n % 10, h = n % 100;

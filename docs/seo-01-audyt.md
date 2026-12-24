@@ -110,11 +110,27 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-05 | 6 stron w pkt 6 | PR #247 |
 | SEO-06 | pola `seoTitle`, `seoDescription` w kartach; 16 kart z krótkim opisem uzupełnione; U2 — `seoTitle` też w Labs, Technologii, programach | — |
 | SEO-07 | linki bez błędów, brak sierot | — |
-| SEO-08 | pomiar startowy strony głównej | `feat/seo-08`: JS kart i artykułów −25…−40 %; dalej: słownik (`/slownik`, 1,9 MiB), lekcje (KaTeX przez quiz), symulator |
-| SEO-09 | — | po SEO-01, osobna paczka produktu |
+| SEO-08 | cz. 4 (`feat/seo-paczka-1`): karta, lekcja i artykuł ok. 0,9 MiB zamiast 2,0–2,4, z testem importów | `feat/seo-08`: JS kart i artykułów −25…−40 %; dalej: słownik (`/slownik`, 1,9 MiB), lekcje (KaTeX przez quiz), symulator |
+| SEO-09 | następna paczka (decyzja Łukasza 24.12.2026) | osobne kalkulatory, najpierw średnica wiertła pod gwint i czas obróbki |
 | SEO-10 | brak IndexNow | po SEO-04 |
 | SEO-11 | `alt` kompletne | — |
 | SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |
 | SEO-13 | WebSite, Organization, Article (Labs i Technologia), BreadcrumbList — `feat/seo-13` | walidacja w Rich Results Test po wdrożeniu; Course (ścieżki) — `feat/seo-course`: `/nauka/frezowanie` i `/nauka/toczenie`, lekcje jako `hasPart`; Google nie pokazuje wyniku „Course Info” od 2025 (blog Search Central 12.06.2025), znaczniki dla innych wyszukiwarek i modeli |
 | SEO-14 | `lastmod` z historii git (karty, Technologia, Labs) — `feat/seo-03` | lekcje i programy (pliki TS z wieloma pozycjami) |
 | SEO-15, 16 | — | po zebraniu 28 dni danych |
+
+## 10. Ponowne przejście (24 grudnia 2026, `feat/seo-paczka-1`)
+
+Wszystkie adresy z mapy witryny i z odnośników, build produkcyjny lokalnie.
+
+| Sprawdzane | Przed | Po |
+|---|---|---|
+| Adresy, wszystkie HTTP 200 | 339 | 431 (92 strony haseł słownika) |
+| Opis ucięty wielokropkiem | 40 | 0 |
+| Opis krótszy niż 70 znaków | 5 | 0 |
+| Powtórzony tytuł albo opis, tytuł > 60 znaków, zły canonical, brak `alt`, strona bez odnośnika, zła kotwica | 0 | 0 |
+
+- **Słownik:** każde hasło ma stronę `/slownik/<hasło>` z definicją, wzorami, rysunkiem i źródłami w HTML, `DefinedTerm` i okruszkami w JSON-LD oraz odnośnikami do artykułów, lekcji i kart. Wcześniej definicje pojawiały się dopiero po uruchomieniu JS. Dawne `/slownik#<kotwica>` dalej otwiera kartę w słowniku.
+- **Opisy:** własne opisy w `src/content/seo-opisy.ts`; `tests/seo-opisy.test.ts` nie przepuści opisu uciętego, za krótkiego ani powtórzonego. Opis tagu składa się z tytułów artykułów, bo definicję ma strona hasła.
+- **Do obserwacji w Search Console:** 28 dni po wdrożeniu sprawdzić, które strony haseł zostały zaindeksowane. Najkrótsze (np. Blok, Adres, Kolizja) mają poniżej 100 słów; jeśli Google je pominie, trzeba je rozbudować albo wyłączyć z indeksu.
+- **Nie wybrane:** lżejszy HTML galerii programów (`/programy` 2,2 MB).

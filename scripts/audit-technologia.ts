@@ -11,6 +11,7 @@
   źródła z rejestru bez wydania lub adresu, liczba wartości liczbowych do sprawdzenia ze źródłem,
   symbole (Vc, fz, kc, hm…) w tekście bez dymka [[hasło|symbol]] w artykule, mniej niż 2 tagi.
 */
+import { hasloHref } from "@/lib/glossaryIndex";
 import { readFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
 import { ContentErrors, loadContent, splitFrontmatter, type ArtykulEntry, type WpisLabsEntry } from "@/lib/mdx/loader";
@@ -66,6 +67,7 @@ async function main() {
     "/kalkulator", "/kalkulator/ugiecie", "/kalkulator/rozszerzalnosc", "/kalkulator/ciecz", "/kalkulator/ciecz/karta", "/kalkulator/trwalosc", "/slownik", "/symulator", "/kody", "/nauka", "/nauka/frezowanie", "/nauka/toczenie", "/zadania", "/programy", "/fiszki",
   ]);
   const anchors = new Set(c.slownik.map((h) => h.data.anchor));
+  for (const h of c.slownik) known.add(hasloHref(h.data.anchor));
   const termSrc = sourcesFrom(c.kody.map((k) => k.data), c.slownik.map((h) => h.data));
   // resolveKey zwraca kotwicę liczoną z terminu — mapa na kotwicę zapisaną w pliku hasła
   const byAnchor = new Map(c.slownik.map((h) => [glossaryAnchor(h.data.term), h.data.anchor]));

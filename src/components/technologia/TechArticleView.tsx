@@ -7,6 +7,7 @@ import TocDrawer from "@/components/TocDrawer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import type { EditSlot } from "@/components/karta/CardView";
+import { hasloHref } from "@/lib/glossaryIndex";
 import { glossary } from "@/lib/content";
 import { bySlug, levelName } from "@/lib/gcodes";
 import { artByKey, artHref, BAZA, dzialHref, lekcjaById, OBROBKA_LABEL, tagBySlug, tagHref, TYP_LABEL, type Dzial, type Tag, type TechArt } from "@/lib/technologia";
@@ -28,7 +29,7 @@ export function relatedOf(a: Pick<TechArt, "powiazane">) {
   return {
     kody: p.kody.map(bySlug).filter((g): g is NonNullable<typeof g> => !!g).map((g) => ({ href: `/kody/${g.slug}`, tag: g.code, label: g.name })),
     lekcje: p.lekcje.map(lekcjaById).filter((l): l is NonNullable<typeof l> => !!l).map((l) => ({ href: l.href, tag: l.id, label: l.title })),
-    hasla: p.hasla.map((h) => glossary.find((g) => g.anchor === h)).filter((g): g is NonNullable<typeof g> => !!g).map((g) => ({ href: `/slownik#${g.anchor}`, tag: "hasło", label: g.term })),
+    hasla: p.hasla.map((h) => glossary.find((g) => g.anchor === h)).filter((g): g is NonNullable<typeof g> => !!g).map((g) => ({ href: hasloHref(g.anchor), tag: "hasło", label: g.term })),
     artykuly: p.artykuly.map(artByKey).filter((x): x is TechArt => !!x).map((x) => ({ href: artHref(x), tag: TYP_LABEL[x.typ], label: x.title })),
     kalkulator: p.kalkulator,
   };

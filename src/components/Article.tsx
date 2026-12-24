@@ -1,5 +1,5 @@
 import type { Block } from "@/lib/article";
-import SimClient from "@/components/simulator/SimClient";
+import { SimClientLazy as SimClient } from "@/components/mdx-lazy";
 import { diagrams } from "@/components/diagrams";
 import { ArcCalcLazy as ArcCalc, RijCalcLazy as RijCalc } from "@/components/mdx-lazy";
 import JogDemo from "@/components/lesson/JogDemo";

@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
-import { HardnessToughnessMap, MaterialChips } from "./interaktywne-materialy";
-import { PrzekrojPlytki, TemperaturaHH, WalekRowek } from "./interaktywne-materialy-narzedziowe";
-import { FaceTurning, MillTeethFeed, SideMillingChip } from "./interaktywne-obliczenia";
+import { FaceTurning, HardnessToughnessMap, MaterialChips, MillTeethFeed, PrzekrojPlytki, SideMillingChip, TemperaturaHH, WalekRowek } from "@/components/figs-lazy";
 
 /*
   Rysunki paczki „Materiały + Obliczenia” (standard kompendium, 2026-12-15): materiały narzędziowe,

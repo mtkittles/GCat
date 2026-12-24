@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
-import { CwInconel, CwTwardosc, MaterialWiersz } from "./interaktywne-materialy-katalog";
-import { OdRysunku, OdRysunkuSprawdz } from "./interaktywne-od-rysunku";
+import { CwInconel, CwTwardosc, MaterialWiersz, OdRysunku, OdRysunkuSprawdz } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania i skrawalność z publikacji ISCAR.

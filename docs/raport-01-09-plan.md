@@ -47,7 +47,7 @@ Każda pozycja to osobna gałąź z aktualnego `main` i osobny draft PR. Decyzje
 | **F** Nawigacja | dział Podstawy, dwie ścieżki, atlas, katalogi, strona główna | 01–09 (katalogi) | T09, T22 | po E |
 | **G1** Odbiór | próby T01–T22, wynik każdej karty (`docs/raport-01-09-odbior.md`), dawne kotwice, filtry w adresie, wąskie ekrany | wszystkie | T09, T10, T21, T22 | scalona, #324 |
 | **G2** Katalogi | pięć grup, ścieżki „Toczę” i „Frezuję”, 27 miniatur, opisy kart, artykuł „Dobór parametrów frezowania” | 02, 04, 06 | T21 | scalona, #325 |
-| **F3** Strona główna, SG-13–18 | F, S i aktywna funkcja w oknie programu (SG-14), powrót do artykułu (SG-16), skróty do katalogu narzędzi i diagnostyki (SG-17, SG-18); SG-13 i SG-15 nie wybrane | 01 | T03, T21 | draft PR |
+| **F3** Strona główna, SG-13–18 | F, S i aktywna funkcja w oknie programu (SG-14), powrót do artykułu (SG-16), skróty do katalogu narzędzi i diagnostyki (SG-17, SG-18); SG-13 i SG-15 nie wybrane | 01 | T03, T21 | scalona, #327 |
 | **H** Rozwój | prototypy i brakujące tematy, po jednej funkcji | sekcja 6 raportu | – | po G |
 
 ## Paczka A: odbiór

@@ -7,7 +7,7 @@ import { artykulMdx } from "@/lib/mdx/technologia";
 import { jsonLdArtykul, jsonLdTekst } from "@/lib/jsonld";
 import { lastmod } from "@/lib/lastmod";
 import { meta, tytul } from "@/lib/seo";
-import { artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
+import { doListy, artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 import ProGate from "./ProGate";
 import SledzArtykul from "./SledzArtykul";
@@ -75,7 +75,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
           <p className="text-muted">Pierwsze artykuły są w przygotowaniu.</p>
         </section>
       )}
-      <TechDzialList arts={arts} thumbs={thumbs} grupy={d.grupy} filtr={d.filtr} />
+      <TechDzialList arts={arts.map(doListy)} thumbs={thumbs} grupy={d.grupy} filtr={d.filtr} />
       {d.dalej && (() => { const a = artByKey(d.dalej.artykul); return a && <p className="tech-dalej">{d.dalej.napis} <Link href={artHref(a)}>{a.title}</Link>.</p>; })()}
       {inne.length > 0 && (
         <nav className="tech-other" aria-label={`Inne działy: ${BAZA[obszar].title}`}>

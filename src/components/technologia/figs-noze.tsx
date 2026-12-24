@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { Plytka } from "@/components/fig-narzedzia";
-import { DosuwGwintu, PrzecinanieTulei, PrzekrojOtworu, RowekWybiegowy, RysunekTulei, SynchronizacjaG32, TorZewnetrzny } from "./interaktywne-tuleja";
+import { DosuwGwintu, PrzecinanieTulei, PrzekrojOtworu, RowekWybiegowy, RysunekTulei, SynchronizacjaG32, TorZewnetrzny } from "@/components/figs-lazy";
 
 /*
   Rysunki V3.1c (dział Narzędzia: noże tokarskie) — styl jak figs-otwory.tsx: szerokość 360, materiał kreskowany,

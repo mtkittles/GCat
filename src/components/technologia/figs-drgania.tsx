@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
-import { RegenerativeLab } from "./interaktywne-drgania";
+import { RegenerativeLab } from "@/components/figs-lazy";
 import { Chip, chipGeo, dp, Noz, nozGeo, type Pt } from "./fig-skrawanie";
 
 /*

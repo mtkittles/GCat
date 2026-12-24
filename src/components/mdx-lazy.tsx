@@ -19,3 +19,8 @@ export const WyborMaterialuLazy = dynamic(() => import("./materialy/WyborMateria
 export const DekoderIsoLazy = dynamic(() => import("./DekoderISO"));
 /** Widżet stałej prędkości skrawania (G96) w lekcji — KaTeX tylko w lekcji, która go ma (SEO-08 cz. 2). */
 export const CssWidgetLazy = dynamic(() => import("./lesson/CssWidget"));
+/** Symulator w treści: silnik, narzędzia i pasek przełączników (ok. 330 KiB) tylko na stronie, która ma program do odtworzenia. */
+export const SimClientLazy = dynamic(() => import("./simulator/SimClient"));
+/** Lekcja: zadanie „dopisz do programu” (edytor i symulator) oraz przykład sterowany przewijaniem (parser i walidator). */
+export const ProgramTaskLazy = dynamic(() => import("./lesson/ProgramTask"));
+export const WorkedStoryLazy = dynamic(() => import("./lesson/WorkedStory"));

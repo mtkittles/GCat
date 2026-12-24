@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 import { BreakerMap, CoatingLayers, GradeChooser, GroupNumbers, KIERUNEK, polozenieWObszarze, strefaGatunku, warstwaNaDnie } from "@/components/technologia/interaktywne-gatunki";
 import TechDzialList from "@/components/technologia/TechDzialList";
-import { artsOf, dzialBySlug } from "@/lib/technologia";
+import { doListy, artsOf, dzialBySlug } from "@/lib/technologia";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -69,7 +69,7 @@ describe("strona katalogu Płytki ISO", () => {
     expect(d.wejscia.map((w) => [w.napis, w.artykul.split("/")[1], w.potem.split("/")[1]])).toEqual([
       ["Mam kod płytki", "oznaczenie-plytek-tokarskich", "oznaczenie-oprawek-iso-5608"], ["Znam materiał części", "grupy-materialowe-iso-513", "gatunki-i-powloki"],
     ]);
-    const b = render(createElement(TechDzialList, { arts: artsOf("plytki-iso"), thumbs: {} })), ile = () => b.querySelector("[role=status]")!.textContent;
+    const b = render(createElement(TechDzialList, { arts: artsOf("plytki-iso").map(doListy), thumbs: {} })), ile = () => b.querySelector("[role=status]")!.textContent;
     const ustaw = (i: number, v: string) => act(() => { const s = b.querySelectorAll("select")[i]; s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); });
     expect(ile()).toBe("Wyświetlono 6 z 6");
     ustaw(0, "frezowanie"); expect(ile()).toBe("Wyświetlono 2 z 6");

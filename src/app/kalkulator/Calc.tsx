@@ -178,7 +178,7 @@ export default function Calc() {
           </select></label>
       </div>
       <p className="calc-range">
-        <span className={`calc-vcst is-${vcStatus(matO, o)}`}><b>{STATUS_OPIS[vcStatus(matO, o)]}.</b> {vcDoKalkulatora(matO, o).opis}</span>{" "}<Link href="/slownik#kc-właściwy-opór-skrawania">właściwa siła skrawania</Link> kc1 <b>{mat.kc1} N/mm²</b>{mat.mc ? <>, mc <b>{pl(mat.mc)}</b></> : null} (ISCAR, grupa {mat.iscar}). Moc liczona z kc dla grubości wióra, przy kącie natarcia 0°
+        <span className={`calc-vcst is-${vcStatus(matO, o)}`}><b>{STATUS_OPIS[vcStatus(matO, o)]}.</b> {vcDoKalkulatora(matO, o).opis}</span>{" "}<Link href="/slownik/kc-wlasciwy-opor-skrawania">właściwa siła skrawania</Link> kc1 <b>{mat.kc1} N/mm²</b>{mat.mc ? <>, mc <b>{pl(mat.mc)}</b></> : null} (ISCAR, grupa {mat.iscar}). Moc liczona z kc dla grubości wióra, przy kącie natarcia 0°
         {mat.note && <span className="calc-matnote">{mat.note}</span>}
       </p>
     </>

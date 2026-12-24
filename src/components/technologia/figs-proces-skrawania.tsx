@@ -1,22 +1,8 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
-import { DrillForces, FeedVsDepth, ForceSignal, ForceSources, KrSplit, MerchantCircle, Overhang, ShaftBarrel } from "./interaktywne-sily";
-import Toczenie3D from "@/components/sily/Toczenie3D";
-import Frezowanie3D from "@/components/sily/Frezowanie3D";
-import { ChipGrid } from "./interaktywne-wior";
-import Atlas from "@/components/wiory/Atlas";
-import Quiz from "@/components/wiory/Quiz";
-import Mapa from "@/components/cieplo/Mapa";
-import { ShaftCooling, TempMeasure, ThermalProps, TurnVsMill } from "./interaktywne-cieplo";
-import ChlodzenieToczenie from "@/components/ciecz/Toczenie3D";
+import { AdhesionAtlas, Atlas, BueCycle, BueSpeed, ChipGrid, ChlodzenieToczenie, CostPanels, Diagnoza, DrillCooling, DrillForces, EdgeScatter, FeedVsDepth, FluidSymptoms, ForceSignal, ForceSources, Frezowanie3D, HarmonicsLab, KieszenCwiczenie, KrSplit, Mapa, MerchantCircle, MillCooling, Overhang, PartsPerEdge, Quiz, RefractometerRead, ShaftBarrel, ShaftCooling, SpectrumQuiz, StabilityMap, TankBalance, TapTest, TaylorLab, TempMeasure, ThermalProps, Toczenie3D, TurnVsMill, WalekCwiczenie, WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest, ZorevModel } from "@/components/figs-lazy";
 import { CoolantJets } from "./figs-drgania";
-import { HarmonicsLab, SpectrumQuiz, StabilityMap, TapTest } from "./interaktywne-drgania";
-import { Diagnoza, KieszenCwiczenie, WalekCwiczenie } from "./interaktywne-diagnostyka";
-import { DrillCooling, FluidSymptoms, MillCooling, RefractometerRead, TankBalance } from "./interaktywne-ciecz";
-import { WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest } from "./interaktywne-zuzycie";
-import { CostPanels, EdgeScatter, PartsPerEdge, TaylorLab } from "./interaktywne-trwalosc";
-import { AdhesionAtlas, BueCycle, BueSpeed, ZorevModel } from "./interaktywne-narost";
 
 /*
   Rysunki działu Proces skrawania, standard kompendium (T-1): wiór, zużycie, trwałość, drgania, chłodzenie.
