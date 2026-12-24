@@ -37,7 +37,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Część robocza",
-      "opis": "odcinek z ostrzami. Jej długość (długość robocza) ogranicza głębokość, na jaką frez skrawa bokiem."
+      "opis": "odcinek z ostrzami. Długość ostrzy ogranicza głębokość, na jaką frez skrawa bokiem."
     },
     {
       "nazwa": "Ostrze obwodowe",
@@ -157,7 +157,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Stożek z ostrzami",
-      "opis": "krawędzie skrawające leżą na tworzącej stożka. Frez 90° ma kąt przystawienia 45° i robi fazę 45°."
+      "opis": "krawędzie skrawające leżą na tworzącej stożka. Przy stożku 90° tworząca leży 45° od osi, więc przy osi prostopadłej do powierzchni powstaje faza 45°."
     },
     {
       "nazwa": "Czoło",
@@ -183,15 +183,15 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Szyjka",
-      "opis": "łączy tarczę freza teowego z chwytem. Jest węższa od tarczy, żeby zmieściła się w rowku nad podcięciem."
+      "opis": "łączy część roboczą frezu do rowków teowych z chwytem. Jest węższa od niej, żeby zmieściła się w rowku nad podcięciem."
     },
     {
       "nazwa": "Rowek",
-      "opis": "pierwszy zabieg rowka teowego, wykonany frezem walcowym."
+      "opis": "najpierw frezem palcowym wykonaj prosty rowek na pełną głębokość."
     },
     {
       "nazwa": "Podcięcie",
-      "opis": "drugi zabieg, wykonany frezem teowym na dnie rowka."
+      "opis": "drugi zabieg, wykonany frezem do rowków teowych na dnie rowka."
     }
   ],
   "glowica-frezowa": [

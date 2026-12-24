@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
-import { FrezPion, Plytka } from "@/components/fig-narzedzia";
+import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
+import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
+import { CzoloFreza, DoborFrezu, FazaPrzekroj, GrzbietyPrzekroj, PytanieR2, RowekTeowy, WysiegFreza } from "./interaktywne-frezy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -19,101 +21,6 @@ const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
 };
 const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + " Z";
 
-/* ================= klin ostrza w płaszczyźnie ortogonalnej (γ, β, α) ================= */
-export function WedgeAngles() {
-  const px = 178, py = 150;                 // wierzchołek ostrza
-  const g = 10, a = 8;                       // kąty poglądowe: natarcia i przyłożenia
-  const rake = at(px, py, 112, 90 - g), flank = at(px, py, 150, a);
-  const chip0: [number, number] = [146, 128], chipC = at(px, py, 74, 90 - g);
-  const n: [number, number] = [-Math.cos(rad(g)), -Math.sin(rad(g))]; // normalna do powierzchni natarcia, w stronę wióra
-  const chipD: [number, number] = [chipC[0] + 30 * n[0], chipC[1] + 30 * n[1]];
-  return (
-    <Fig id="tkl" code="γ α β" title="Klin ostrza — kąty w płaszczyźnie ortogonalnej" h={236}
-      legend={[["acc", "kąt narzędzia"], ["cons", "płaszczyzny odniesienia"], "stock"]}
-      caption={<>Klin ostrza w płaszczyźnie ortogonalnej Po; kąty narysowano poglądowo.</>}>
-      {(c) => (
-        <g>
-          {/* przedmiot z warstwą skrawaną */}
-          <path d={P([[14, 128], chip0, [px, py], [346, py], [346, 214], [14, 214]])} fill={c.hatch} className="p-con" />
-          {/* wiór */}
-          <path d={P([chip0, [px, py], chipC, chipD])} className="holder" />
-          {/* nóż */}
-          <path d={P([[px, py], rake, [342, rake[1]], [342, flank[1]], flank])} className="cutter" />
-          <line x1={px} y1={py} x2={rake[0]} y2={rake[1]} className="p-acc thick" />
-          {/* płaszczyzny odniesienia */}
-          <line x1={px} y1={py + 10} x2={px} y2={28} className="p-cons" />
-          <line x1={px - 30} y1={py} x2={350} y2={py} className="p-cons" />
-          <T x={px - 6} y={36} anchor="end" cls="t-mut">Pr</T>
-          <T x={350} y={py - 6} anchor="end" cls="t-mut">Ps</T>
-          {/* kąty */}
-          <path d={arc(px, py, 64, 90 - g, 90)} className="p-acc" />
-          <path d={arc(px, py, 36, a, 90 - g)} className="p-acc" />
-          <path d={arc(px, py, 96, 0, a)} className="p-acc" />
-          {(() => { const [x, y] = at(px, py, 76, 85); return <T x={x} y={y} anchor="middle" cls="t-acc t-b">γ</T>; })()}
-          {(() => { const [x, y] = at(px, py, 48, 44); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">β</T>; })()}
-          {(() => { const [x, y] = at(px, py, 108, 4); return <T x={x} y={y + 4} anchor="start" cls="t-acc t-b">α</T>; })()}
-          {/* opisy */}
-          <T x={250} y={60} cls="t-sm">nóż</T>
-          <T x={108} y={70} anchor="end" cls="t-sm">wiór</T>
-          <line x1={112} y1={67} x2={156} y2={96} className="p-ext" />
-          <T x={56} y={196} cls="t-sm">przedmiot</T>
-          <T x={226} y={100} cls="t-sm t-mut">powierzchnia natarcia</T>
-          <line x1={224} y1={97} x2={196} y2={88} className="p-ext" />
-          <T x={262} y={180} anchor="middle" cls="t-sm t-mut">powierzchnia przyłożenia</T>
-          <line x1={262} y1={169} x2={262} y2={140} className="p-ext" />
-          <Pt x={px} y={py} />
-          {/* kierunek skrawania (ruch noża względem przedmiotu) */}
-          <line x1={120} y1={36} x2={60} y2={36} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={90} y={28} anchor="middle" cls="t-sm t-mut">kierunek skrawania</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= kąty w rzucie na płaszczyznę podstawową (κr, εr, κr′) — toczenie wzdłużne ================= */
-export function PlanAngles() {
-  const tx = 196, ty = 104, ap = 30, kr = 75, krp = 25, L = 70;
-  const d2: [number, number] = [Math.cos(rad(krp)), Math.sin(rad(krp))];  // krawędź pomocnicza: w dół i w prawo
-  const q: [number, number] = [tx - ap / Math.tan(rad(kr)), ty + ap];
-  const v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
-  // płytka C (romb 80°) z biblioteki rysunków: bok L
-  return (
-    <Fig id="tkr" code="κr εr" title="Kąty w rzucie na płaszczyznę podstawową — toczenie wzdłużne" h={250}
-      legend={[["acc", "krawędź główna i kąty"], ["cons", "kierunek posuwu"], "stock"]}
-      caption={<>Widok z góry na nóż i wałek przy toczeniu wzdłużnym, płytka rombowa o kącie naroża 80°.</>}>
-      {(c) => (
-        <g>
-          <line x1={10} y1={24} x2={350} y2={24} className="axis-c" />
-          <T x={14} y={18} cls="t-sm t-mut">oś przedmiotu</T>
-          <path d={P([[14, 30], [346, 30], [346, ty], [tx, ty], q, [14, q[1]]])} fill={c.hatch} className="p-con" />
-          {/* oprawka i płytka */}
-          <rect x={206} y={190} width={140} height={44} className="holder" />
-          <Plytka k="C" tip={[tx, ty]} kier={-(180 - kr + krp) / 2} s={L / (12.7 / Math.sin(rad(80)))} otwor={false} />
-          <line x1={tx} y1={ty} x2={q[0] + (q[0] - tx) * 0.9} y2={q[1] + (q[1] - ty) * 0.9} className="p-acc thick" />
-          {/* kierunek posuwu i kąty */}
-          <line x1={tx} y1={ty} x2={tx - 92} y2={ty} className="p-cons" />
-          <path d={arc(tx, ty, 28, 180, 180 + kr)} className="p-acc" />
-          <path d={arc(tx, ty, 46, 360 - krp, 360)} className="p-acc" />
-          <path d={arc(tx, ty, 17, 180 + kr, 360 - krp)} className="p-acc" />
-          {(() => { const [x, y] = at(tx, ty, 40, 180 + kr / 2); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">κr</T>; })()}
-          {(() => { const [x, y] = at(tx, ty, 60, 360 - krp / 2); return <T x={x} y={y + 4} anchor="start" cls="t-acc t-b">κr′</T>; })()}
-          {(() => { const [x, y] = at(tx, ty, 31, 180 + kr + (180 - kr - krp) / 2); return <T x={x} y={y + 4} anchor="middle" cls="t-acc t-b">εr</T>; })()}
-          <T x={q[0] - 18} y={q[1] + 34} anchor="end" cls="t-sm">S</T>
-          <T x={v2[0] + 6} y={v2[1] + 2} cls="t-sm">S′</T>
-          <Dim c={c} x1={150} y1={ty} x2={150} y2={q[1]} label="ap" lside={-1} />
-          <T x={346} y={ty - 8} anchor="end" cls="t-sm t-mut">powierzchnia obrobiona</T>
-          <T x={18} y={q[1] + 16} cls="t-sm t-mut">powierzchnia obrabiana</T>
-          <line x1={140} y1={226} x2={60} y2={226} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={100} y={218} anchor="middle" cls="t-sm t-mut">posuw f</T>
-          <T x={276} y={216} anchor="middle" cls="t-sm">oprawka</T>
-          <Pt x={tx} y={ty} />
-        </g>
-      )}
-    </Fig>
-  );
-}
-
 /* ================= frez kulisty i z promieniem naroża — średnica efektywna ================= */
 export function BallBullDe() {
   const y0 = 150;
@@ -125,7 +32,7 @@ export function BallBullDe() {
   return (
     <Fig id="tkb" code="De" title="Frez kulisty i z promieniem naroża — średnica skrawania" h={240}
       legend={[["acc", "część ostrza w materiale"], "dim", "stock"]}
-      caption={<>Lewo: frez kulisty o promieniu czoła D/2, prawo: frez z promieniem naroża rε — oba przy głębokości ap.</>}>
+      caption={<>Jednostki rysunku. Kula: R = 40, aₚ = 16, Dₑ = 64; frez z narożem: D = 80, rε = 24, aₚ = 12, Dₑ ≈ 73,6.</>}>
       {(c) => (
         <g>
           <path d={`M 14 ${y0} H ${bx - hb} A ${R} ${R} 0 0 0 ${bx + hb} ${y0} H ${ux - ht} A ${re} ${re} 0 0 0 ${ux - R + re} ${y0 + apT} H ${ux + R - re} A ${re} ${re} 0 0 0 ${ux + ht} ${y0} H 346 V 226 H 14 Z`} fill={c.hatch} className="p-con" />
@@ -168,7 +75,7 @@ export function Scallops() {
   return (
     <Fig id="tks" code="h" title="Grzbiety między przejściami freza kulistego" h={226}
       legend={[["cons", "poprzednie przejścia"], "dim", "stock"]}
-      caption={<>Przekrój w poprzek przejść: każde przejście zostawia łuk o promieniu R, a między łukami zostają grzbiety h.</>}>
+      caption={<>Przekrój w poprzek przejść: każde przejście zostawia łuk o promieniu R, a między łukami odległymi o s zostają grzbiety h.</>}>
       {(c) => (
         <g>
           <path d={d} fill={c.hatch} className="p-con" />
@@ -176,7 +83,7 @@ export function Scallops() {
           <FrezPion id="tks" x={t} yTip={cy + R} d={2 * R} lc={cy + R - 36} k="kulisty" z={4} />
           <line x1={t} y1={30} x2={t} y2={yb + 8} className="axis-c" />
           <line x1={a0} y1={56} x2={a0} y2={cy} className="p-ext" /><line x1={a1} y1={56} x2={a1} y2={cy} className="p-ext" />
-          <Dim c={c} x1={a0} y1={60} x2={a1} y2={60} label="ae" lside={-1} />
+          <Dim c={c} x1={a0} y1={60} x2={a1} y2={60} label="s" lside={-1} />
           <line x1={a1} y1={cy} x2={a1 + R * Math.cos(rad(60))} y2={cy + R * Math.sin(rad(60))} className="p-dim" markerEnd={c.a("dim")} />
           <T x={a1 + 20} y={cy + 10} anchor="middle" cls="t-mono t-dim">R</T>
           <line x1={a0} y1={yb} x2={a1} y2={yb} className="p-cons" />
@@ -303,9 +210,9 @@ export function FaceMillParts() {
 /* ================= frez tarczowy i frez teowy ================= */
 export function DiscTSlot() {
   return (
-    <Fig id="tkt" code="T" title="Frez tarczowy i frez teowy" h={240}
-      legend={[["acc", "krawędzie skrawające"], "stock"]}
-      caption={<>Lewo: frez tarczowy na trzpieniu frezarskim w rowku (widok wzdłuż posuwu), prawo: frez teowy w rowku teowym.</>}>
+    <Fig id="tkt" code="T" title="Frez tarczowy i frez do rowków teowych" h={256}
+      legend={[["acc", "krawędzie skrawające"], "dim", "stock"]}
+      caption={<>Oba przekroje oglądasz wzdłuż kierunku posuwu. Frez tarczowy ma oś poziomą i szerokość tarczy b, frez do rowków teowych ma oś pionową, średnicę D i wysokość części roboczej.</>}>
       {(c) => (
         <g>
           {/* frez tarczowy */}
@@ -319,6 +226,8 @@ export function DiscTSlot() {
           <line x1={128} y1={172} x2={100} y2={160} className="p-ext" /><Step x={136} y={176} n={2} />
           <line x1={50} y1={148} x2={78} y2={150} className="p-ext" /><Step x={42} y={146} n={3} />
           <line x1={30} y1={86} x2={30} y2={94} className="p-ext" /><Step x={30} y={78} n={4} />
+          <Dim c={c} x1={78} y1={232} x2={102} y2={232} label="b" lside={1} />
+          <line x1={78} y1={160} x2={78} y2={236} className="p-ext" /><line x1={102} y1={160} x2={102} y2={236} className="p-ext" />
           {/* frez teowy */}
           <path d={P([[190, 90], [258, 90], [258, 160], [238, 160], [238, 188], [302, 188], [302, 160], [282, 160], [282, 90], [350, 90], [350, 220], [190, 220]])} fill={c.hatch} className="p-con" />
           <rect x={255} y={14} width={30} height={52} className="holder" />
@@ -331,6 +240,8 @@ export function DiscTSlot() {
           <line x1={300} y1={60} x2={277} y2={78} className="p-ext" /><Step x={308} y={54} n={5} />
           <line x1={226} y1={112} x2={258} y2={120} className="p-ext" /><Step x={218} y={110} n={6} />
           <line x1={326} y1={200} x2={302} y2={182} className="p-ext" /><Step x={334} y={206} n={7} />
+          <line x1={240} y1={185} x2={240} y2={236} className="p-ext" /><line x1={300} y1={185} x2={300} y2={236} className="p-ext" />
+          <Dim c={c} x1={240} y1={232} x2={300} y2={232} label="D" lside={1} />
         </g>
       )}
     </Fig>
@@ -344,9 +255,9 @@ export function ChamferMill() {
   const coneTop = tip - (rMax - rt);
   const ym = top + cc / 2, rm = rt + (tip - ym);   // średnica skrawania w połowie fazy
   return (
-    <Fig id="tkf" code="45°" title="Frez fazowy na krawędzi — średnica skrawania" h={228}
+    <Fig id="tkf" code="45°" title="Frez do fazowania na krawędzi — średnica skrawania" h={228}
       legend={[["acc", "krawędź skrawająca"], "dim", "stock"]}
-      caption={<>Frez fazowy 90° na krawędzi: wierzchołek na głębokości h poza ścianą detalu, faza c.</>}>
+      caption={<>Stożek 90° z czołem ściętym na średnicy dₜ, czoło na głębokości h poza ścianą detalu, faza c. Program w karcie zakłada ostry wierzchołek, dₜ = 0.</>}>
       {(c) => (
         <g>
           <path d={P([[14, top], [wall - cc, top], [wall, top + cc], [wall, 214], [14, 214]])} fill={c.hatch} className="p-con" />
@@ -363,7 +274,7 @@ export function ChamferMill() {
           <Dim c={c} x1={ax - rt} y1={tip} x2={ax + rt} y2={tip} off={16} label="dt" lside={1} />
           <Dim c={c} x1={ax - rm} y1={ym} x2={ax + rm} y2={ym} label="De" lside={-1} />
           <T x={60} y={190} cls="t-sm">detal</T>
-          <T x={ax + rMax + 8} y={56} cls="t-sm">frez fazowy</T>
+          <T x={ax + rMax + 8} y={56} cls="t-sm">frez do fazowania</T>
           <line x1={ax - rMax} y1={40} x2={158} y2={34} className="p-ext" /><Step x={150} y={32} n={1} />
           <line x1={ax + (rMax + rt) / 2 + 2} y1={(coneTop + tip) / 2 - 6} x2={266} y2={84} className="p-ext" /><Step x={272} y={78} n={2} />
           <line x1={ax + rt - 2} y1={tip + 1} x2={244} y2={148} className="p-ext" /><Step x={251} y={153} n={3} />
@@ -396,17 +307,17 @@ function Sil({ x, y, kind, label }: { x: number; y: number; kind: string; label:
 }
 export function MillTypes() {
   return (
-    <Fig id="tkm" code="frezy" title="Rodzaje frezów — sylwetki" h={228} legend={[["acc", "krawędzie skrawające"]]}
-      caption={<>Sylwetki frezów: górny rząd — frezy trzpieniowe, dolny — głowica, frez tarczowy i frez teowy (proporcje poglądowe).</>}>
+    <Fig id="tkm" code="frezy" title="Rodzaje frezów — sylwetki" h={228} legend={[["acc", "fragment profilu, który frez kształtuje na przekroju"]]}
+      caption={<>Górny rząd: frezy palcowe, dolny: głowica, frez tarczowy i frez do rowków teowych. Proporcje poglądowe.</>}>
       {() => (
         <g>
-          <Sil x={45} y={10} kind="walcowy" label="walcowy" />
+          <Sil x={45} y={10} kind="walcowy" label="płaskie czoło" />
           <Sil x={135} y={10} kind="kulisty" label="kulisty" />
           <Sil x={225} y={10} kind="naroze" label="z promieniem naroża" />
           <Sil x={315} y={10} kind="fazowy" label="fazowy" />
           <Sil x={90} y={118} kind="glowica" label="głowica frezowa" />
           <Sil x={180} y={118} kind="tarczowy" label="tarczowy" />
-          <Sil x={270} y={118} kind="teowy" label="teowy" />
+          <Sil x={270} y={118} kind="teowy" label="do rowków teowych" />
         </g>
       )}
     </Fig>
@@ -414,8 +325,16 @@ export function MillTypes() {
 }
 
 export const frezyFigs: Record<string, () => ReactNode> = {
-  "tech-klin": () => <WedgeAngles />,
-  "tech-katy-rzut": () => <PlanAngles />,
+  "tech-dobor-frezu": () => <DoborFrezu />,
+  "tech-pytanie-r2": () => <PytanieR2 />,
+  "tech-wysieg-frezu": () => <WysiegFreza />,
+  "tech-grzbiety-przekroj": () => <GrzbietyPrzekroj />,
+  "tech-rowek-teowy": () => <RowekTeowy />,
+  "tech-faza-przekroj": () => <FazaPrzekroj />,
+  "tech-czolo-frezu": () => <CzoloFreza />,
+  "tech-klin": () => <KlinPo />,
+  "tech-katy-rzut": () => <NarozePr />,
+  "tech-plaszczyzny-ps": () => <PlaszczyznyPs />,
   "tech-frez-kulisty": () => <BallBullDe />,
   "tech-grzbiety": () => <Scallops />,
   "tech-glowica-budowa": () => <FaceMillParts />,

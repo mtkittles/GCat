@@ -458,6 +458,18 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .opr-war { display: grid; gap: .25rem; }
 .opr-pyt { color: var(--red-ink); }
 
+/* 04.01 geometria ostrza (E6): płaszczyzny odniesienia */
+.fig .go-pr { stroke: var(--blue); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.fig .go-ps { stroke: var(--green); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.fig .go-pf { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.fig .go-pr-l { stroke: var(--blue); stroke-width: 1.4; }
+.fig .go-ps-l { stroke: var(--green); stroke-width: 1.4; }
+.fig .go-t-pr { fill: var(--blue-ink); } .fig .go-t-ps { fill: var(--green-ink); } .fig .go-t-pf { fill: var(--muted); }
+.fig .go-f-pr { fill: color-mix(in srgb, var(--blue) 14%, transparent); stroke: var(--blue); stroke-width: 1; }
+.fig .go-f-ps { fill: color-mix(in srgb, var(--green) 14%, transparent); stroke: var(--green); stroke-width: 1; }
+.fig .go-f-po { fill: color-mix(in srgb, var(--amber) 14%, transparent); stroke: var(--amber); stroke-width: 1; }
+.fig .go-f-pf { fill: color-mix(in srgb, var(--muted) 12%, transparent); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.go-pl { display: flex; flex-wrap: wrap; gap: .35rem; }
 /* 09.04 od rysunku do doboru ostrza (E5): zakładki, kroki, wynik */
 .od { display: grid; gap: .6rem; margin: 1.2rem 0; }
 .od-tabs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }

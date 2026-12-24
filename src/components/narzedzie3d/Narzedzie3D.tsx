@@ -15,9 +15,9 @@ import type { EtykietaN, Kotwica, Pomiar, Scena, Widok } from "./scena";
 export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "wiertlo-z-plytkami", "wytaczadlo", "plytka-iso", "plytka-ksztalt", "noz-tokarski-wewnetrzny", "przecinak", "noz-do-gwintow"] as const;
 export type ModelId = (typeof MODELE)[number];
 export const MODEL_LABEL: Record<ModelId, string> = {
-  "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez trzpieniowy walcowy", "frez-kulisty": "Frez kulisty i z narożem",
+  "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez palcowy", "frez-kulisty": "Frez kulisty i z narożem",
   "wiertlo-krete": "Wiertło kręte", nawiertak: "Nawiertak", rozwiertak: "Rozwiertak", gwintownik: "Gwintownik", "frez-do-gwintow": "Frez do gwintów",
-  "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i teowy", "glowica-frezowa": "Głowica frezowa", "wiertlo-z-plytkami": "Wiertło z płytkami", wytaczadlo: "Wytaczadło",
+  "frez-fazowy": "Frez do fazowania", "frez-tarczowy-i-teowy": "Frez tarczowy i do rowków teowych", "glowica-frezowa": "Głowica frezowa", "wiertlo-z-plytkami": "Wiertło z płytkami", wytaczadlo: "Wytaczadło",
   "plytka-iso": "Płytka wymienna (ISO 1832)", "plytka-ksztalt": "Płytka — kształt i naroże",
   "noz-tokarski-wewnetrzny": "Nóż tokarski wewnętrzny (wytaczak)", przecinak: "Przecinak", "noz-do-gwintow": "Nóż do gwintów",
 };
