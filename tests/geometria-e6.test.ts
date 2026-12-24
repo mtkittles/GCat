@@ -4,7 +4,7 @@ import { act, createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 import { betaO, hToczenia, kappaPom, KlinPo, NarozePr, PlaszczyznyPs, psiR } from "@/components/technologia/interaktywne-geometria";
-import { CzoloFreza, DoborFrezu, FazaPrzekroj, fazowanie, grzbiet, GrzbietyPrzekroj, OPCJE, podciecie, PytanieR2, ROWEK_T, RowekTeowy, srednicaRobocza, ugiecieWzgl, WysiegFreza } from "@/components/technologia/interaktywne-frezy";
+import { CzoloFreza, DoborFrezu, FazaPrzekroj, fazowanie, grzbiet, GrzbietyPrzekroj, OPCJE, podciecie, przejazdRowka, PytanieR2, ROWEK_T, RowekTeowy, srednicaRobocza, ugiecieWzgl, WysiegFreza } from "@/components/technologia/interaktywne-frezy";
 import { MODELE_CFG } from "@/components/narzedzie3d/modele";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -119,6 +119,11 @@ describe("04.06 rowek teowy", () => {
     expect(ROWEK_T.t2Gora - ROWEK_T.t2Dol).toBe(6);
     expect(0 - (ROWEK_T.xStart[1] + 10)).toBe(10);
     expect(ROWEK_T.xKoniec[1] - 10 - ROWEK_T.dlugosc).toBe(10);
+  });
+  it("kierunki przejazdów jak w programie: drugie przejście T1 wraca do X−10", () => {
+    expect(przejazdRowka("1")).toEqual([-10, 110]);
+    expect(przejazdRowka("2")).toEqual([110, -10]);
+    expect(przejazdRowka("3")).toEqual([-20, 120]);
   });
   it("przekrój przełącza etapy", () => {
     const b = render(createElement(RowekTeowy));

@@ -238,13 +238,16 @@ export const ROWEK_T = { gora: 10, dol: 20, z1: -7, z2: -14, t2Dol: -14, t2Gora:
 export const podciecie = () => (ROWEK_T.dol - ROWEK_T.gora) / 2;
 
 type Etap = "1" | "2" | "3";
+/** początek i koniec przejazdu w X dla etapu, jak w programie karty */
+export const przejazdRowka = (e: Etap): [number, number] => (e === "1" ? [-10, 110] : e === "2" ? [110, -10] : [-20, 120]);
 const ETAPY: [Etap, string][] = [["1", "T1 · Z−7"], ["2", "T1 · Z−14"], ["3", "T2 · podcięcie"]];
 export function RowekTeowy() {
   const [e, setE] = useState<Etap>("3");
   const [ref, t, play, setPlay] = useClock(true);
-  const R = e === "3" ? 10 : 5, xs = e === "3" ? -20 : -10, xk = e === "3" ? 120 : 110;
+  // przejazdy jak w programie: T1 Z−7 X−10 → X110, T1 Z−14 z powrotem X110 → X−10, T2 X−20 → X120
+  const R = e === "3" ? 10 : 5, [xs, xk] = przejazdRowka(e);
   const f = !play && t === 0 ? 1 : Math.min(1, (t % 6) / 5), xt = xs + (xk - xs) * f;   // przejazd, potem chwila postoju; bez ruchu stan po przejeździe
-  const przeszedl = xt >= 50 + R;                                 // narzędzie minęło przekrój X50
+  const przeszedl = xk > xs ? xt >= 50 + R : xt <= 50 - R;       // narzędzie minęło przekrój X50 w kierunku ruchu
   // przekrój YZ (górna część): 5 px/mm
   const s = 5, cy = 180, top = 40, Y = (y: number) => cy + y * s, Zp = (z: number) => top - z * s;
   const zT1 = e === "1" ? ROWEK_T.z1 : ROWEK_T.z2;
@@ -289,7 +292,7 @@ export function RowekTeowy() {
             <Dim c={c} x1={Y(-25)} y1={Zp(ROWEK_T.t2Gora)} x2={Y(-25)} y2={Zp(ROWEK_T.t2Dol)} label="6" lside={-1} /></g>}
           {/* widok z boku */}
           <rect x={X(0)} y={Zb(0)} width={100 * k} height={20 * k} fill={c.hatch} className="p-con" />
-          {xt > 0 && <line x1={X(0)} y1={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} x2={X(Math.min(100, xt))} y2={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} className="p-cons" />}
+          {(xk > xs ? xt > 0 : xt < 100) && <line x1={X(xk > xs ? 0 : 100)} y1={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} x2={X(Math.min(100, Math.max(0, xt)))} y2={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} className="p-cons" />}
           {e === "3"
             ? <g><rect x={X(xt - 3)} y={Zb(12)} width={6 * k} height={20 * k} className="holder" opacity={0.7} />
                 <rect x={X(xt - R)} y={Zb(ROWEK_T.t2Gora)} width={2 * R * k} height={6 * k} className="cutter" /></g>
