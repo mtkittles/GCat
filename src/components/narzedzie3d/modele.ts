@@ -147,12 +147,16 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Faza 45° przy α", "90°"]],
   },
   "frez-tarczowy-i-teowy": {
-    nazwa: "Frez tarczowy i teowy",
-    parametry: [{ k: "rodzaj", label: "Rodzaj", opis: "Rodzaj freza", opcje: [{ v: "teowy", label: "teowy" }, { v: "tarczowy", label: "tarczowy" }] }],
-    start: { rodzaj: "teowy" },
-    buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: 25, b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
+    nazwa: "Frez tarczowy i do rowków teowych",
+    parametry: [
+      { k: "rodzaj", label: "Rodzaj", opis: "Rodzaj frezu", opcje: [{ v: "teowy", label: "do rowków teowych" }, { v: "tarczowy", label: "tarczowy" }] },
+      { k: "dt", label: "D", opis: "Średnica części roboczej frezu do rowków teowych", opcje: D([20, 25]), gdy: (p) => p.rodzaj === "teowy" },
+    ],
+    start: { rodzaj: "teowy", dt: 25 },
+    buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: num(p, "dt"), b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
     lista: "frez-tarczowy-i-teowy",
-    info: (p) => (p.rodzaj === "teowy" ? [["D · b", "⌀25 · 6 mm"], ["Mocowanie", "chwyt walcowy"]] : [["D · b", "⌀80 · 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
+    info: (p) => (p.rodzaj === "teowy" ? [["D × wysokość", `⌀${p.dt} × 6 mm`], ["Mocowanie", "chwyt walcowy"]] : [["D × szerokość tarczy", "⌀80 × 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
+    program: { p: { rodzaj: "teowy", dt: 20 }, opis: "T2 z programu: ⌀20 × 6 mm", etykieta: "Dane z programu" },
   },
   "glowica-frezowa": {
     nazwa: "Głowica frezowa",

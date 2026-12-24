@@ -229,3 +229,75 @@ export function GrzbietyPrzekroj() {
     </Fig>
   );
 }
+
+/* ================= 04.06 rowek teowy: przekrój YZ przełączany i przejazd w XZ ================= */
+
+/** stan rowka z programu karty: etapy T1 (Z−7, Z−14) i T2 (tarcza Z−14…−8) */
+export const ROWEK_T = { gora: 10, dol: 20, z1: -7, z2: -14, t2Dol: -14, t2Gora: -8, dlugosc: 100, xStart: [-10, -20], xKoniec: [110, 120] } as const;
+export const podciecie = () => (ROWEK_T.dol - ROWEK_T.gora) / 2;
+
+type Etap = "1" | "2" | "3";
+const ETAPY: [Etap, string][] = [["1", "T1 · Z−7"], ["2", "T1 · Z−14"], ["3", "T2 · podcięcie"]];
+export function RowekTeowy() {
+  const [e, setE] = useState<Etap>("3");
+  const [ref, t, play, setPlay] = useClock(true);
+  const R = e === "3" ? 10 : 5, xs = e === "3" ? -20 : -10, xk = e === "3" ? 120 : 110;
+  const f = Math.min(1, (t % 6) / 5), xt = xs + (xk - xs) * f;   // przejazd, potem chwila postoju
+  const przeszedl = xt >= 50 + R;                                 // narzędzie minęło przekrój X50
+  // przekrój YZ (górna część): 5 px/mm
+  const s = 5, cy = 180, top = 40, Y = (y: number) => cy + y * s, Zp = (z: number) => top - z * s;
+  const zT1 = e === "1" ? ROWEK_T.z1 : ROWEK_T.z2;
+  const zT1przed = e === "2" ? ROWEK_T.z1 : e === "1" ? 0 : ROWEK_T.z2;
+  const zGl = przeszedl ? zT1 : zT1przed;                         // głębokość rowka 10 w przekroju
+  const pod = e === "3" && przeszedl;
+  const rowek = `M ${Y(-20)} ${Zp(0)} H ${Y(-5)} V ${Zp(pod ? ROWEK_T.t2Gora : zGl)}${pod ? ` H ${Y(-10)} V ${Zp(ROWEK_T.t2Dol)} H ${Y(10)} V ${Zp(ROWEK_T.t2Gora)} H ${Y(5)}` : ` H ${Y(5)}`} V ${Zp(0)} H ${Y(20)} V ${Zp(-20)} H ${Y(-20)} Z`;
+  // narzędzie w przekroju (gdy przecina X50)
+  const wPrzekroju = Math.abs(xt - 50) < R;
+  // widok z boku XZ (dolna część): 2,1 px/mm
+  const k = 2.1, x0 = 34, zb = 226, X = (x: number) => x0 + (x + 10) * k, Zb = (z: number) => zb - 34 - z * k;
+  return (
+    <Fig id="trt" title="Rowek teowy: przekrój i przejazd" h={262}
+      legend={[["acc", "narzędzie w przekroju X50"], "dim", "stock"]}
+      caption={<>U góry przekrój YZ w połowie płyty (X50), na dole widok z boku z przejazdem narzędzia. Szyjka i oprawka są poglądowe, bo program nie podaje ich wymiarów.</>}
+      notes={<div className="wzor-suwaki fig-ws fig-obok">
+        <Przyciski label="Etap" radio v={e} set={(v) => setE(v as Etap)} items={ETAPY} />
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <p className="t83-dna" aria-live="polite">{e === "3"
+          ? `T2 ⌀20 schodzi poza płytą na Z−14 i jedzie do X120. Dolna część rowka ma 20 mm szerokości i 6 mm wysokości, podcięcie po ${podciecie()} mm z każdej strony.`
+          : e === "1" ? "T1 ⌀10 frezuje rowek prosty na połowę głębokości, do Z−7." : "T1 schodzi na pełną głębokość Z−14 i wraca do X−10."}</p>
+        <p className="t83-dna">Przy X−20 i X120 tarcza o promieniu 10 mm ma po 10 mm odstępu od płyty.</p>
+      </div>}>
+      {(c) => (
+        <g ref={ref}>
+          <path d={rowek} fill={c.hatch} className="p-con" />
+          {wPrzekroju && (e === "3"
+            ? <g><rect x={Y(-3)} y={Zp(14)} width={6 * s} height={(14 - ROWEK_T.t2Gora + 0) * s + 2} className="holder" opacity={0.7} />
+                <rect x={Y(-10)} y={Zp(ROWEK_T.t2Gora)} width={20 * s} height={6 * s} className="cutter" />
+                <rect x={Y(-10)} y={Zp(ROWEK_T.t2Gora)} width={20 * s} height={6 * s} className="p-acc" fill="none" /></g>
+            : <g><rect x={Y(-5)} y={Zp(14)} width={10 * s} height={(14 - zT1) * s} className="cutter" />
+                <line x1={Y(-5)} y1={Zp(zT1)} x2={Y(5)} y2={Zp(zT1)} className="p-acc thick" /></g>)}
+          <line x1={Y(0)} y1={Zp(16)} x2={Y(0)} y2={Zp(-21)} className="axis-c" />
+          <T x={Y(0) + 4} y={Zp(16) + 4} cls="t-sm t-mono">Y0</T>
+          <Dim c={c} x1={Y(-5)} y1={Zp(0) - 8} x2={Y(5)} y2={Zp(0) - 8} label="10" lside={-1} />
+          {pod && <Dim c={c} x1={Y(-10)} y1={Zp(-20) + 10} x2={Y(10)} y2={Zp(-20) + 10} label="20" lside={1} />}
+          <line x1={Y(20)} y1={Zp(0)} x2={Y(26)} y2={Zp(0)} className="p-ext" />
+          <line x1={Y(5)} y1={Zp(zGl)} x2={Y(26)} y2={Zp(zGl)} className="p-ext" />
+          <Dim c={c} x1={Y(25)} y1={Zp(0)} x2={Y(25)} y2={Zp(zGl === 0 ? -0.01 : zGl)} label={zGl === 0 ? "" : `Z${pl(zGl)}`} lside={1} />
+          {pod && <g><line x1={Y(-10)} y1={Zp(ROWEK_T.t2Gora)} x2={Y(-26)} y2={Zp(ROWEK_T.t2Gora)} className="p-ext" />
+            <line x1={Y(-10)} y1={Zp(ROWEK_T.t2Dol)} x2={Y(-26)} y2={Zp(ROWEK_T.t2Dol)} className="p-ext" />
+            <Dim c={c} x1={Y(-25)} y1={Zp(ROWEK_T.t2Gora)} x2={Y(-25)} y2={Zp(ROWEK_T.t2Dol)} label="6" lside={-1} /></g>}
+          {/* widok z boku */}
+          <rect x={X(0)} y={Zb(0)} width={100 * k} height={20 * k} fill={c.hatch} className="p-con" />
+          {xt > 0 && <line x1={X(0)} y1={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} x2={X(Math.min(100, xt))} y2={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} className="p-cons" />}
+          {e === "3"
+            ? <g><rect x={X(xt - 3)} y={Zb(12)} width={6 * k} height={20 * k} className="holder" opacity={0.7} />
+                <rect x={X(xt - R)} y={Zb(ROWEK_T.t2Gora)} width={2 * R * k} height={6 * k} className="cutter" /></g>
+            : <rect x={X(xt - R)} y={Zb(12)} width={2 * R * k} height={(12 - zT1) * k} className="cutter" />}
+          <line x1={X(50)} y1={Zb(2)} x2={X(50)} y2={Zb(-22)} className="p-cons" />
+          <T x={X(50)} y={Zb(-22) + 12} anchor="middle" cls="t-sm t-mut">X50</T>
+          <T x={X(xt)} y={Zb(0) - 8} anchor="middle" cls="t-sm t-mono">X{Math.round(xt)}</T>
+        </g>
+      )}
+    </Fig>
+  );
+}

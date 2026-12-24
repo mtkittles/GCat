@@ -1,5 +1,5 @@
 ---
-title: Frez tarczowy i frez teowy
+title: Frez tarczowy i frez do rowków teowych
 slug: frez-tarczowy-i-teowy
 dzial: narzedzia
 typ: narzedzie
@@ -50,9 +50,11 @@ tagi:
   - ae
   - ap
 ---
-Frez tarczowy to tarcza z ostrzami na obwodzie i zwykle także na bokach. Frezuje rowki, przecina i obrabia dwa boki detalu naraz. Frez teowy to mała tarcza na cienkiej szyjce: wchodzi w wykonany wcześniej rowek i frezuje podcięcie pod jego krawędziami.
+W górnej części rowek ma 10 mm szerokości. Przy dnie rozszerza się do 20 mm. Jak wprowadzić do niego frez o średnicy 20 mm? W tym przykładzie rowek jest otwarty na końcach, więc tarcza wjeżdża z boku. Przez węższą część przechodzi szyjka.
 
-Frez tarczowy jest najwydajniejszy przy długich i głębokich rowkach, szczególnie na frezarkach poziomych. Na pionowych centrach obróbkowych rowki frezuje się też frezami trzpieniowymi. Wybór zależy od maszyny i od tego, jak często wykonuje się zabieg. Frezy tarczowe służą też do przecinania, frezowania zestawem kilku frezów na wspólnym trzpieniu i, w wersji z chwytem, do interpolacji kołowej. Frez teowy wykonuje rowki teowe i podcięcia.
+Frez tarczowy to tarcza z ostrzami na obwodzie i zwykle także na bokach. Frezuje rowki, przecina i obrabia dwa boki detalu naraz. Frez do rowków teowych to mała tarcza na cienkiej szyjce: wchodzi w wykonany wcześniej rowek i frezuje podcięcie pod jego krawędziami.
+
+Frez tarczowy jest często stosowany przy długich, głębokich rowkach, szczególnie na frezarkach poziomych. Na pionowych centrach obróbkowych rowki frezuje się też frezami palcowymi. Wybór zależy od maszyny i od tego, jak często wykonuje się zabieg. Frezy tarczowe służą też do przecinania, frezowania zestawem kilku frezów na wspólnym trzpieniu i, w wersji z chwytem, do interpolacji kołowej. Frez do rowków teowych wykonuje rowki teowe i podcięcia.
 
 ## Budowa \{#budowa}
 
@@ -62,26 +64,28 @@ Frez tarczowy jest najwydajniejszy przy długich i głębokich rowkach, szczegó
 * **(2) Ostrza na obwodzie:** frezują dno rowka.
 * **(3) Ostrza boczne:** frezują ściany rowka.
 * **(4) Trzpień frezarski:** frez tarczowy z otworem osadza się na trzpieniu i ustala wpustem. Mniejsze frezy mają chwyt walcowy albo chwyt Weldon.
-* **(5) Szyjka:** łączy tarczę freza teowego z chwytem. Jest węższa od tarczy, żeby zmieściła się w rowku nad podcięciem.
-* **(6) Rowek:** pierwszy zabieg rowka teowego, wykonany frezem walcowym.
-* **(7) Podcięcie:** drugi zabieg, wykonany frezem teowym na dnie rowka.
+* **(5) Szyjka:** łączy część roboczą frezu do rowków teowych z chwytem. Jest węższa od niej, żeby zmieściła się w rowku nad podcięciem.
+* **(6) Rowek:** najpierw frezem palcowym wykonaj prosty rowek na pełną głębokość.
+* **(7) Podcięcie:** drugi zabieg, wykonany frezem do rowków teowych na dnie rowka.
 
-Model poniżej pokazuje frez teowy i frez tarczowy w trzech wymiarach. W symulatorze pracuje bryła freza teowego.
+Model poniżej pokazuje oba narzędzia w trzech wymiarach. Przycisk „Dane z programu” ustawia ⌀20 × 6 mm jak T2 w programie.
 
-<Narzedzie3D id="frez-tarczowy-i-teowy" caption="Model poglądowy: frez teowy ⌀25 × 6 mm na chwycie walcowym i frez tarczowy ⌀80 × 10 mm na trzpieniu frezarskim, ostrza uproszczone. Numery 1–5 jak w liście wyżej." />
+<Narzedzie3D id="frez-tarczowy-i-teowy" caption="Model poglądowy: frez do rowków teowych ⌀25 albo ⌀20 × 6 mm na chwycie walcowym i frez tarczowy ⌀80 × 10 mm na trzpieniu frezarskim. Ostrza uproszczone, numery 1–5 jak w liście wyżej." />
 
 ## Rodzaje \{#rodzaje}
 
 * **Frez trzystronny:** ostrza na obwodzie i na obu bokach. Frezuje rowki o szerokości równej szerokości freza.
 * **Frez dwustronny:** ostrza na obwodzie i na jednym boku. Para takich frezów obrabia dwa boki detalu naraz.
 * **Frez do czoła tylnego:** obrabia powierzchnię od strony przeciwnej do wrzeciona.
-* **Frez teowy:** tarcza na szyjce i chwyt. Wymiary tarczy odpowiadają szerokości i wysokości podcięcia.
+* **Frez do rowków teowych:** część robocza na szyjce i chwyt. Jej średnica i wysokość odpowiadają szerokości i wysokości dolnej części rowka.
 
 ## Dobór \{#dobór}
 
-**Szerokość** freza trzystronnego równa się szerokości rowka. **Średnica:** dla wymaganej głębokości rowka producent zaleca najmniejszą średnicę, bo frez jest wtedy sztywniejszy. Przy tej samej średnicy więcej ostrzy daje większą wydajność.
+**Szerokość tarczy** frezu trzystronnego równa się szerokości rowka. **Średnica:** dla wymaganej głębokości rowka producent zaleca najmniejszą średnicę, bo frez jest wtedy sztywniejszy. Przy tej samej średnicy więcej ostrzy daje większą wydajność.
 
-**Frez teowy:** średnica tarczy i jej wysokość wynikają z wymiarów podcięcia. Szyjka musi być węższa od rowka, a jej długość większa od głębokości rowka.
+**Frez do rowków teowych:** tu rozmiar określa średnica części roboczej, nie szerokość tarczy. Średnica i wysokość wynikają z wymiarów dolnej części rowka. Wartości nominalne dotyczą pojedynczego przejścia bez dodatkowego poszerzania. Szyjka musi mieć luz w górnej części rowka na całej potrzebnej długości.
+
+<Diagram id="tech-rowek-teowy" />
 
 ## Parametry startowe \{#parametry-startowe}
 
@@ -100,20 +104,23 @@ Model poniżej pokazuje frez teowy i frez tarczowy w trzech wymiarach. W symulat
   | posuw        | 120 mm/min   | F120        |
 </Table>
 
-Obroty i posuw liczy się jak dla innych frezów, ze średnicy tarczy i liczby ostrzy: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
+Obroty i posuw liczysz ze średnicy tarczy i liczby ostrzy: [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania), [Posuw](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Wcinanie frezem teowym w pełny materiał.** Frez teowy nie jest przeznaczony do wcinania. Najpierw wykonuje się rowek frezem walcowym, potem podcięcie.
+* **Wcinanie frezem do rowków teowych w pełny materiał.** Ten frez nie jest przeznaczony do wcinania. Najpierw wykonuje się rowek frezem palcowym, potem podcięcie.
+* **Brak danych szyjki i oprawki.** Program nie podaje średnicy i długości szyjki ani wymiarów oprawki, więc nie wyklucza kolizji. Sprawdź je oraz dopuszczalny kontakt czoła z dnem rowka.
 * **Rowek nieprzelotowy bez miejsca na wyjazd.** Tarcza nie wyjdzie z podcięcia do góry, bo nad nią jest węższy rowek. Frez wyjeżdża bokiem: przez koniec rowka albo przez kieszeń wykonaną wcześniej.
 * **Za duża średnica.** Tarcza większa, niż wymaga głębokość rowka, pracuje mniej stabilnie.
 * **Ostrza zestawu w jednej linii.** Producent zaleca montować co drugi frez z przesunięciem, tak żeby ostrza sąsiednich frezów nie leżały w jednej linii.
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Program frezuje przelotowy rowek teowy w płycie długiej na 100 mm. T1, frez walcowy ⌀10, wykonuje rowek 10 × 14 mm, a T2, frez teowy ⌀20 o szerokości tarczy 6 mm, podcięcie. Obroty i posuwy przyjęto do przykładu, nie są zaleceniem.
+Program frezuje przelotowy rowek teowy w płycie długiej na 100 mm. T1, frez palcowy ⌀10, wykonuje rowek 10 × 14 mm. T2, frez do rowków teowych ⌀20 o wysokości części roboczej 6 mm, wykonuje podcięcie. Obroty i posuwy przyjęto do przykładu, nie są zaleceniem.
 
-<Code caption="Rowek teowy: T1 rowek 10 × 14 mm, T2 podcięcie ⌀20 × 6 mm na dnie rowka. Symulator liczy ubytek materiału z góry, więc podcięcia pod krawędzią rowka nie pokaże — program jest do odczytu.">
+Program jest do odczytu, a jego etapy pokazuje przekrój wyżej. Symulator liczy ubytek materiału z góry, więc podcięcia pod krawędzią rowka nie pokaże.
+
+<Code caption="Rowek teowy: T1 rowek 10 × 14 mm, T2 dolna część rowka o szerokości 20 mm i wysokości 6 mm.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -129,7 +136,7 @@ Program frezuje przelotowy rowek teowy w płycie długiej na 100 mm. T1, frez wa
   G01 X-10. F300
   G00 Z50.
   M05
-  T2 M06 (FREZ TEOWY FI20 SZER6)
+  T2 M06 (FREZ DO ROWKOW TEOWYCH FI20 H6)
   G00 G43 H2 Z50.
   S1500 M03
   G00 X-20. Y0.
@@ -144,12 +151,12 @@ Program frezuje przelotowy rowek teowy w płycie długiej na 100 mm. T1, frez wa
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T1 M06` wymienia narzędzie na frez walcowy T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1, a `S3000 M03` obroty w prawo.
+1. `T1 M06` wymienia narzędzie na frez palcowy T1. `G00 G43 H1 Z50.` włącza korekcję długości z rejestru H1, a `S3000 M03` obroty w prawo.
 2. `G00 X-10. Y0.` i `G00 Z5.` ustawiają frez ruchem szybkim przed płytą, w osi rowka.
 3. `G01 Z-7. F200` opuszcza frez poza płytą na połowę głębokości. `G01 X110. F300` frezuje rowek na całej długości.
 4. `G01 Z-14. F200` opuszcza frez na pełną głębokość 14 mm. `G01 X-10. F300` frezuje drugie przejście z powrotem.
 5. `G00 Z50.` wycofuje frez, `M05` zatrzymuje wrzeciono.
-6. `T2 M06` wymienia narzędzie na frez teowy T2. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2, a `S1500 M03` obroty w prawo.
-7. `G00 X-20. Y0.` i `G00 Z5.` ustawiają frez teowy przed płytą. `G01 Z-14. F300` opuszcza go poza płytą na dno rowka.
+6. `T2 M06` wymienia narzędzie na frez do rowków teowych T2. `G00 G43 H2 Z50.` włącza korekcję długości z rejestru H2, a `S1500 M03` obroty w prawo.
+7. `G00 X-20. Y0.` i `G00 Z5.` ustawiają T2 przed płytą, 10 mm od jej krawędzi. `G01 Z-14. F300` opuszcza go poza płytą na dno rowka.
 8. `G01 X120. F120` frezuje podcięcie jednym przejściem i wyprowadza frez za koniec płyty.
 9. `G00 Z50.` podnosi frez dopiero za płytą, `M05` zatrzymuje wrzeciono, `M30` kończy program.

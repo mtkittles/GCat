@@ -17,7 +17,7 @@ export type ModelId = (typeof MODELE)[number];
 export const MODEL_LABEL: Record<ModelId, string> = {
   "noz-tokarski-zewnetrzny": "Nóż tokarski zewnętrzny", "frez-trzpieniowy-walcowy": "Frez palcowy", "frez-kulisty": "Frez kulisty i z narożem",
   "wiertlo-krete": "Wiertło kręte", nawiertak: "Nawiertak", rozwiertak: "Rozwiertak", gwintownik: "Gwintownik", "frez-do-gwintow": "Frez do gwintów",
-  "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i teowy", "glowica-frezowa": "Głowica frezowa", "wiertlo-z-plytkami": "Wiertło z płytkami", wytaczadlo: "Wytaczadło",
+  "frez-fazowy": "Frez fazowy", "frez-tarczowy-i-teowy": "Frez tarczowy i do rowków teowych", "glowica-frezowa": "Głowica frezowa", "wiertlo-z-plytkami": "Wiertło z płytkami", wytaczadlo: "Wytaczadło",
   "plytka-iso": "Płytka wymienna (ISO 1832)", "plytka-ksztalt": "Płytka — kształt i naroże",
   "noz-tokarski-wewnetrzny": "Nóż tokarski wewnętrzny (wytaczak)", przecinak: "Przecinak", "noz-do-gwintow": "Nóż do gwintów",
 };

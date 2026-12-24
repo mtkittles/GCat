@@ -3,7 +3,7 @@ import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
 import { FrezPion } from "@/components/fig-narzedzia";
 import { FaceMillPosition } from "./interaktywne-glowica";
 import { KlinPo, NarozePr, PlaszczyznyPs } from "./interaktywne-geometria";
-import { CzoloFreza, DoborFrezu, GrzbietyPrzekroj, PytanieR2, WysiegFreza } from "./interaktywne-frezy";
+import { CzoloFreza, DoborFrezu, GrzbietyPrzekroj, PytanieR2, RowekTeowy, WysiegFreza } from "./interaktywne-frezy";
 
 /*
   Rysunki V3.1a (dział Narzędzia: geometria ostrza i frezy) — styl jak figs-tech.tsx (fig.tsx): szerokość 360,
@@ -210,9 +210,9 @@ export function FaceMillParts() {
 /* ================= frez tarczowy i frez teowy ================= */
 export function DiscTSlot() {
   return (
-    <Fig id="tkt" code="T" title="Frez tarczowy i frez teowy" h={240}
-      legend={[["acc", "krawędzie skrawające"], "stock"]}
-      caption={<>Lewo: frez tarczowy na trzpieniu frezarskim w rowku (widok wzdłuż posuwu), prawo: frez teowy w rowku teowym.</>}>
+    <Fig id="tkt" code="T" title="Frez tarczowy i frez do rowków teowych" h={240}
+      legend={[["acc", "krawędzie skrawające"], "dim", "stock"]}
+      caption={<>Oba przekroje oglądasz wzdłuż kierunku posuwu. Frez tarczowy ma oś poziomą i szerokość tarczy b, frez do rowków teowych ma oś pionową, średnicę D i wysokość części roboczej.</>}>
       {(c) => (
         <g>
           {/* frez tarczowy */}
@@ -226,6 +226,8 @@ export function DiscTSlot() {
           <line x1={128} y1={172} x2={100} y2={160} className="p-ext" /><Step x={136} y={176} n={2} />
           <line x1={50} y1={148} x2={78} y2={150} className="p-ext" /><Step x={42} y={146} n={3} />
           <line x1={30} y1={86} x2={30} y2={94} className="p-ext" /><Step x={30} y={78} n={4} />
+          <Dim c={c} x1={78} y1={232} x2={102} y2={232} label="b" lside={1} />
+          <line x1={78} y1={160} x2={78} y2={236} className="p-ext" /><line x1={102} y1={160} x2={102} y2={236} className="p-ext" />
           {/* frez teowy */}
           <path d={P([[190, 90], [258, 90], [258, 160], [238, 160], [238, 188], [302, 188], [302, 160], [282, 160], [282, 90], [350, 90], [350, 220], [190, 220]])} fill={c.hatch} className="p-con" />
           <rect x={255} y={14} width={30} height={52} className="holder" />
@@ -238,6 +240,8 @@ export function DiscTSlot() {
           <line x1={300} y1={60} x2={277} y2={78} className="p-ext" /><Step x={308} y={54} n={5} />
           <line x1={226} y1={112} x2={258} y2={120} className="p-ext" /><Step x={218} y={110} n={6} />
           <line x1={326} y1={200} x2={302} y2={182} className="p-ext" /><Step x={334} y={206} n={7} />
+          <line x1={240} y1={185} x2={240} y2={236} className="p-ext" /><line x1={300} y1={185} x2={300} y2={236} className="p-ext" />
+          <Dim c={c} x1={240} y1={232} x2={300} y2={232} label="D" lside={1} />
         </g>
       )}
     </Fig>
@@ -325,6 +329,7 @@ export const frezyFigs: Record<string, () => ReactNode> = {
   "tech-pytanie-r2": () => <PytanieR2 />,
   "tech-wysieg-frezu": () => <WysiegFreza />,
   "tech-grzbiety-przekroj": () => <GrzbietyPrzekroj />,
+  "tech-rowek-teowy": () => <RowekTeowy />,
   "tech-czolo-frezu": () => <CzoloFreza />,
   "tech-klin": () => <KlinPo />,
   "tech-katy-rzut": () => <NarozePr />,
