@@ -2,6 +2,7 @@
   mapa — drzewko wszystkich działów i podstron GCat do docs/mapa-strony.md. Uruchom: npm run mapa
   Wszystko z danych serwisu (lekcje, karty, artykuły, zadania, programy, Labs), więc po zmianie treści wystarczy uruchomić ponownie.
 */
+import { hasloHref } from "@/lib/glossaryIndex";
 import { readFileSync, writeFileSync } from "node:fs";
 import { lessonHref, trackList, trackStats } from "@/lib/course";
 import { exercises, glossary } from "@/lib/content";
@@ -33,7 +34,7 @@ const tagiPubl = tagi.filter((t) => artsByTag(t.slug).length > 0);
 const CZESCI: [string, Wezel[]][] = [
   ["Strona główna i strony wspólne", [
     w("Pulpit, strona główna", "/", [w("Wybór działu: trzy karty"), w("Jeden detal, od rysunku do pomiaru"), w("Zobacz, zanim przeczytasz: pole tolerancji, rzutowanie"), w("Policz i sprawdź od razu: kod, obroty, odchyłka pozycji"), w("Program, zanim trafi na maszynę"), w("Nowe artykuły"), w("Od czego zacząć i reszta serwisu")]),
-    w("Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie", "/kalkulator", [w("Kalkulator ugięcia", "/kalkulator/ugiecie"), w("Kalkulator rozszerzalności cieplnej", "/kalkulator/rozszerzalnosc"), w("Kalkulator cieczy obróbkowej", "/kalkulator/ciecz"), w("Karta kontroli cieczy", "/kalkulator/ciecz/karta"), w("Kalkulator trwałości ostrza", "/kalkulator/trwalosc")]), w(`Słownik CNC (${glossary.length} haseł, każde z własną kotwicą)`, "/slownik"), w(`Fiszki (${FLASHCARDS.length} kart: Słownik, Wzory, Kody G i M)`, "/fiszki"), w("Wyszukiwarka", "/szukaj"),
+    w("Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie", "/kalkulator", [w("Kalkulator ugięcia", "/kalkulator/ugiecie"), w("Kalkulator rozszerzalności cieplnej", "/kalkulator/rozszerzalnosc"), w("Kalkulator cieczy obróbkowej", "/kalkulator/ciecz"), w("Karta kontroli cieczy", "/kalkulator/ciecz/karta"), w("Kalkulator trwałości ostrza", "/kalkulator/trwalosc")]), w(`Słownik CNC (${glossary.length} haseł)`, "/slownik", glossary.map((g) => w(g.term, hasloHref(g.anchor)))), w(`Fiszki (${FLASHCARDS.length} kart: Słownik, Wzory, Kody G i M)`, "/fiszki"), w("Wyszukiwarka", "/szukaj"),
     w("GCat Labs", "/labs", [...wpisy.map((x) => w(x.title, wpisHref(x))), w("Doświadczenie R10", "/labs/r10")]),
     w("Twój postęp", "/konto"), w("Regulamin", "/regulamin"), w("Polityka prywatności", "/polityka-prywatnosci"),
   ]],

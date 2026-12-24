@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 340 |
+| Strony publiczne w drzewku | 432 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
@@ -36,7 +36,99 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
 │   ├── Karta kontroli cieczy  →  /kalkulator/ciecz/karta
 │   └── Kalkulator trwałości ostrza  →  /kalkulator/trwalosc
-├── Słownik CNC (92 haseł, każde z własną kotwicą)  →  /slownik
+├── Słownik CNC (92 haseł)  →  /slownik
+│   ├── 3+2 (obróbka pozycjonowana)  →  /slownik/3-2-obrobka-pozycjonowana
+│   ├── 4. oś  →  /slownik/4-os
+│   ├── Adres  →  /slownik/adres
+│   ├── ae — szerokość skrawania  →  /slownik/ae-szerokosc-skrawania
+│   ├── ap — głębokość skrawania  →  /slownik/ap-glebokosc-skrawania
+│   ├── Blok  →  /slownik/blok
+│   ├── Blok bezpiecznego startu  →  /slownik/blok-bezpiecznego-startu
+│   ├── CAM (program z modelu 3D)  →  /slownik/cam-program-z-modelu-3d
+│   ├── Cykl stały  →  /slownik/cykl-staly
+│   ├── Docisk  →  /slownik/docisk
+│   ├── Bicie narzędzia  →  /slownik/bicie-narzedzia
+│   ├── Faza  →  /slownik/faza
+│   ├── Frezowanie przeciwbieżne  →  /slownik/frezowanie-przeciwbiezne
+│   ├── Frezowanie współbieżne  →  /slownik/frezowanie-wspolbiezne
+│   ├── Funkcja modalna  →  /slownik/funkcja-modalna
+│   ├── fz — posuw na ostrze  →  /slownik/fz-posuw-na-ostrze
+│   ├── Głowica rewolwerowa  →  /slownik/glowica-rewolwerowa
+│   ├── Grupa modalna  →  /slownik/grupa-modalna
+│   ├── Gwintowanie sztywne  →  /slownik/gwintowanie-sztywne
+│   ├── Interpolacja  →  /slownik/interpolacja
+│   ├── Interpolacja śrubowa  →  /slownik/interpolacja-srubowa
+│   ├── Kąt przystawienia  →  /slownik/kat-przystawienia
+│   ├── kc — właściwy opór skrawania  →  /slownik/kc-wlasciwy-opor-skrawania
+│   ├── Kierunek ostrza  →  /slownik/kierunek-ostrza
+│   ├── Kieszeń  →  /slownik/kieszen
+│   ├── Kinematyka stół–stół  →  /slownik/kinematyka-stol-stol
+│   ├── Kolizja  →  /slownik/kolizja
+│   ├── Komentarz w programie  →  /slownik/komentarz-w-programie
+│   ├── Korekcja promienia  →  /slownik/kompensacja-promienia
+│   ├── Konik  →  /slownik/konik
+│   ├── Kontur  →  /slownik/kontur
+│   ├── Korekcja długości  →  /slownik/korekcja-dlugosci
+│   ├── Kropka dziesiętna  →  /slownik/kropka-dziesietna
+│   ├── Limit obrotów  →  /slownik/limit-obrotow
+│   ├── Makro  →  /slownik/makro
+│   ├── Naddatek  →  /slownik/naddatek
+│   ├── Nakrój gwintownika  →  /slownik/nakroj-gwintownika
+│   ├── Nawiertak  →  /slownik/nawiertak
+│   ├── Numer bloku  →  /slownik/numer-bloku
+│   ├── Obróbka wykańczająca  →  /slownik/obrobka-wykanczajaca
+│   ├── Obróbka zgrubna  →  /slownik/obrobka-zgrubna
+│   ├── Oprawka kompensacyjna  →  /slownik/oprawka-kompensacyjna
+│   ├── Optional Stop  →  /slownik/optional-stop
+│   ├── Płaszczyzna obróbki  →  /slownik/plaszczyzna-obrobki
+│   ├── Płaszczyzna R  →  /slownik/plaszczyzna-r
+│   ├── Płytka skrawająca  →  /slownik/plytka-skrawajaca
+│   ├── Pocienianie wióra  →  /slownik/pocienianie-wiora
+│   ├── Podprogram  →  /slownik/podprogram
+│   ├── Pomijanie bloku  →  /slownik/pomijanie-bloku
+│   ├── Postój  →  /slownik/postoj
+│   ├── Posuw minutowy  →  /slownik/posuw-minutowy
+│   ├── Posuw na obrót  →  /slownik/posuw-na-obrot
+│   ├── Potencjometr korekty  →  /slownik/potencjometr-korekty
+│   ├── Pozycja maszynowa  →  /slownik/pozycja-maszynowa
+│   ├── Półfabrykat  →  /slownik/polfabrykat
+│   ├── Programowanie średnicowe  →  /slownik/programowanie-srednicowe
+│   ├── Promień naroża płytki  →  /slownik/promien-naroza-plytki
+│   ├── Przejście  →  /slownik/przejscie
+│   ├── Punkt pośredni  →  /slownik/punkt-posredni
+│   ├── Reguła prawej dłoni  →  /slownik/regula-prawej-dloni
+│   ├── Rejestr korekcji  →  /slownik/rejestr-korekcji
+│   ├── Chropowatość — Rt, Ra, Rz  →  /slownik/rz-chropowatosc
+│   ├── Skok gwintu  →  /slownik/skok-gwintu
+│   ├── Sonda pomiarowa  →  /slownik/sonda-pomiarowa
+│   ├── Stała prędkość skrawania  →  /slownik/stala-predkosc-skrawania
+│   ├── TCP (sterowanie wierzchołkiem narzędzia)  →  /slownik/tcp-sterowanie-wierzcholkiem-narzedzia
+│   ├── Układ lokalny  →  /slownik/uklad-lokalny
+│   ├── Układ współrzędnych  →  /slownik/uklad-wspolrzednych
+│   ├── Vc — prędkość skrawania  →  /slownik/vc-predkosc-skrawania
+│   ├── Wejście po rampie  →  /slownik/wejscie-po-rampie
+│   ├── Wejście w materiał  →  /slownik/wejscie-w-material
+│   ├── Wiercenie z wycofaniem  →  /slownik/wiercenie-z-wycofaniem
+│   ├── Wiór  →  /slownik/wior
+│   ├── Wybieg gwintu  →  /slownik/wybieg-gwintu
+│   ├── Wysokość bezpieczna  →  /slownik/wysokosc-bezpieczna
+│   ├── Zaokrąglenie naroża  →  /slownik/zaokraglenie-naroza
+│   ├── Zero detalu  →  /slownik/zero-detalu
+│   ├── Zero maszyny  →  /slownik/zero-maszyny
+│   ├── System kodów G  →  /slownik/system-kodow-g
+│   ├── n — obroty wrzeciona  →  /slownik/n-obroty-wrzeciona
+│   ├── Tc — czas skrawania  →  /slownik/tc-czas-skrawania
+│   ├── Q — wydajność skrawania  →  /slownik/q-wydajnosc-skrawania
+│   ├── Pc — moc skrawania  →  /slownik/pc-moc-skrawania
+│   ├── Wysięg narzędzia  →  /slownik/wysieg-narzedzia
+│   ├── HSS — stal szybkotnąca  →  /slownik/hss-stal-szybkotnaca
+│   ├── Węglik spiekany  →  /slownik/weglik-spiekany
+│   ├── Powłoka CVD i PVD  →  /slownik/powloka-cvd-i-pvd
+│   ├── VB — zużycie przyłożenia  →  /slownik/vb-zuzycie-przylozenia
+│   ├── Kąt natarcia  →  /slownik/kat-natarcia
+│   ├── Kąt przyłożenia  →  /slownik/kat-przylozenia
+│   ├── Mc — moment skrawania  →  /slownik/mc-moment-skrawania
+│   └── De — średnica efektywna  →  /slownik/de-srednica-efektywna
 ├── Fiszki (227 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
 ├── Wyszukiwarka  →  /szukaj
 ├── GCat Labs  →  /labs

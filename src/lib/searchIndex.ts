@@ -1,4 +1,5 @@
 import { gcodes } from "./gcodes";
+import { hasloHref } from "@/lib/glossaryIndex";
 import { exercises, glossary } from "./content";
 // tekst artykułów kart (content/kody/*.mdx), wygenerowany przez npm run tresci
 import articleText from "../../content/.generated/szukaj.json";
@@ -48,7 +49,7 @@ export const searchDocs: SearchDoc[] = [
   })),
   ...glossary.map((g) => ({
     kind: "pojęcie" as const, title: g.term, subtitle: "słownik",
-    href: `/slownik#${g.anchor}`, body: [g.term, ...g.aliases, g.def].join(" "),
+    href: hasloHref(g.anchor), body: [g.term, ...g.aliases, g.def].join(" "),
   })),
   ...publicArts.map((a) => ({
     kind: "artykuł" as const, title: a.title, subtitle: `${BAZA[obszarDzialu(a.dzial)].title} · ${dzialBySlug(a.dzial)?.title ?? a.dzial} · ${TYP_LABEL[a.typ]}`,
@@ -100,8 +101,8 @@ export function peek(href: string): Peek | null {
     kind: "kod", title: code.name, sub: `${code.group} · ${code.modal ? "modalny" : "niemodalny"}`, text: clean(code.short), href,
     code: code.code, modal: code.modal, syntax: code.syntax ? { fanuc: firstLines(code.syntax.fanuc), sinumerik: firstLines(code.syntax.sinumerik) } : undefined,
   };
-  if (path === "/slownik") {
-    const g = glossary.find((x) => `/slownik#${x.anchor}` === href);
+  if (path.startsWith("/slownik/")) {
+    const g = glossary.find((x) => hasloHref(x.anchor) === path);
     if (g) return { kind: "pojęcie", title: g.term, sub: g.aliases.length ? `także: ${g.aliases.slice(0, 3).join(", ")}` : "słownik", text: clean(g.def), href };
   }
   const art = publicArts.find((a) => artHref(a) === path);

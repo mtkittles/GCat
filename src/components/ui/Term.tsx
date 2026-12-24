@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { glossary } from "@/lib/content";
 import { gcodes } from "@/lib/gcodes";
+import { hasloHref } from "@/lib/glossaryIndex";
 import TermPop from "./TermPop";
 
 /*
@@ -28,7 +29,7 @@ export function lookup(key: string): Found | null {
     g.term.toLowerCase() === k ||
     g.term.toLowerCase().startsWith(k + " ") ||
     g.aliases.some((a) => a.toLowerCase() === k));
-  if (term) return { title: term.term, text: term.def, href: `/slownik#${term.anchor}`, kind: "pojęcie" };
+  if (term) return { title: term.term, text: term.def, href: hasloHref(term.anchor), kind: "pojęcie" };
   return null;
 }
 

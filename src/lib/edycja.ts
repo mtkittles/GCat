@@ -27,6 +27,7 @@ export function editTarget(pathname: string): { href: string; label: string } | 
   const dz = p.match(/^\/(?:technologia|pomiar)\/([^/]+)$/);
   if (dz) return { href: `/edytor/technologia/nowy?dzial=${dz[1]}`, label: "Nowy artykuł w dziale" };
   if (p === "/technologia" || p === "/pomiar") return { href: "/edytor#technologia", label: "Artykuły w edytorze" };
+  if (p.startsWith("/slownik/")) return { href: "/edytor#slownik", label: "Hasła w edytorze" };
   if (p === "/slownik") return { href: "/edytor#slownik", label: "Hasła w edytorze" };
   return null;
 }

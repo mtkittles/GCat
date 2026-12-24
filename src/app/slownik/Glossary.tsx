@@ -4,9 +4,10 @@ import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, t
 import type { GlossaryEntry } from "@/lib/content";
 import { EditLink } from "@/components/edycja/EditMode";
 import type { RysFigure } from "@/lib/rys/model";
-import { DIGITS, groupOf, hasla } from "@/lib/glossaryIndex";
+import { DIGITS, groupOf, hasla, hasloHref } from "@/lib/glossaryIndex";
 import TermPop from "@/components/ui/TermPop";
 import type { DaneHasel } from "./dane";
+import { Title, Wzory, zamienne } from "./Haslo";
 import { DiagramLazy, RysLazy, RysSlugLazy } from "./lazy";
 import NumberFlow from "@number-flow/react";
 import { Search, X } from "lucide-react";
@@ -19,7 +20,7 @@ export type LessonLink = { id: string; title: string; href: string };
 /*
   Wybrana litera żyje w adresie (#litera-K), żeby dało się ją podesłać i żeby „wstecz” działało.
   Bez litery i bez wyszukiwania strona pokazuje spis haseł (V4: zamiast 84 kart naraz — ok. 28 tys. px na komputerze).
-  Kotwica hasła (#posuw) pokazuje karty litery tego hasła i przewija do niego (wejścia z dymków, kalkulatora, wyszukiwarki).
+  Hasło ma własną stronę (/slownik/<hasło>, [haslo]/page.tsx); dawna kotwica (#posuw) dalej pokazuje karty litery tego hasła i przewija do niego.
 */
 const subs = new Set<() => void>();
 const subscribe = (cb: () => void) => {
@@ -32,12 +33,6 @@ const writeHash = (h: string) => {
   subs.forEach((cb) => cb());
 };
 const LETTER = "litera-";
-
-/** „ae — szerokość skrawania” → symbol i nazwa osobno; pozostałe hasła bez zmian. */
-function Title({ term }: { term: string }) {
-  const m = term.match(/^(\S{1,3}) — (.+)$/);
-  return m ? <><span className="gl-sym">{m[1]}</span> {m[2]}</> : <>{term}</>;
-}
 
 /**
  * Karta hasła — ta sama na stronie /slownik i w edytorze treści. `edit` (edytor) owija pola w „kliknij i edytuj”,
@@ -52,31 +47,14 @@ export function Card({ e, lessons, edit, figure, dane }: { e: GlossaryEntry; les
     : e.rysunek && !figure ? () => <RysSlugLazy slug={e.rysunek!} fallback={e.diagram} />
     : e.diagram ? () => <DiagramLazy id={e.diagram!} /> : undefined;
   const codes = dane?.kody[e.anchor] ?? [];
-  // nazwy zamienne bez powtórzeń tytułu („n — obroty wrzeciona” nie pokazuje „n” ani „obroty wrzeciona”)
-  // i bez części tytułu przed nawiasem („3+2 (obróbka pozycjonowana)” nie pokazuje „3+2”)
-  const own = new Set(e.term.split(/ — | \(|\)/).concat(e.term).map((t) => t.trim().toLocaleLowerCase("pl")).filter(Boolean));
-  const also = e.aliases.filter((a) => !own.has(a.trim().toLocaleLowerCase("pl")));
+  const also = zamienne(e);
   return (
     <article id={e.anchor} className={`gl-card${fig ? " is-wide" : ""}`}>
       <div className="gl-text">
-        {ed("term", <h3><Title term={e.term} /> {!edit && <EditLink kolekcja="slownik" slug={e.anchor} />}</h3>)}
+        {ed("term", <h3>{edit ? <Title term={e.term} /> : <Link href={hasloHref(e.anchor)}><Title term={e.term} /></Link>} {!edit && <EditLink kolekcja="slownik" slug={e.anchor} />}</h3>)}
         {ed("aliases", also.length > 0 ? <p className="gl-alias">Także: {also.join(", ")}</p> : edit ? <p className="gl-alias">Nazwy zamienne: brak</p> : null)}
         {ed("def", <p className="gl-def">{e.def}</p>)}
-        {ed("formulas", <>{e.formulas?.map((f) => (
-          <div key={f.expr} className="gl-formula">
-            <p className="gl-expr">{f.expr}</p>
-            {f.where.length > 0 && (
-              <ul className="gl-where">
-                {f.where.map((w) => {
-                  // „symbol — znaczenie, jednostka” (symbol do 6 znaków, np. D_otw, albo para „D_m, D_c”); wiersz bez myślnika to uwaga do wzoru
-                  const m = w.match(/^(\S{1,6}(?:, \S{1,4})?) — (.+)$/);
-                  return m ? <li key={w}><b>{m[1]}</b><span>{m[2]}</span></li> : <li key={w} className="is-note"><span>{w}</span></li>;
-                })}
-              </ul>
-            )}
-            {f.example && <p className="gl-ex"><b>Przykład.</b> {f.example}</p>}
-          </div>
-        ))}{edit && !e.formulas?.length && <p className="gl-alias">Wzory: brak</p>}</>)}
+        {ed("formulas", <><Wzory e={e} />{edit && !e.formulas?.length && <p className="gl-alias">Wzory: brak</p>}</>)}
         {(lessons.length > 0 || codes.length > 0 || !!e.sources?.length) && ed("meta", (
           <dl className="gl-meta">
             {lessons.length > 0 && (
@@ -191,22 +169,20 @@ export default function Glossary({ entries, lessons = {}, dane }: { entries: Glo
         <p className={`gl-count${(letter && !q.trim()) || index ? " sr-only" : ""}`} role="status">{summary}</p>
         {index && (
           <div className="gl-index">
-            <p className="gl-ix-legend"><span aria-hidden>ƒ</span> hasło ze wzorem · <span aria-hidden>◧</span> z rysunkiem. Kliknij hasło, żeby otworzyć jego kartę, albo literę — żeby zobaczyć wszystkie karty na tę literę.</p>
+            <p className="gl-ix-legend"><span aria-hidden>ƒ</span> hasło ze wzorem · <span aria-hidden>◧</span> z rysunkiem. Kliknij hasło, żeby otworzyć jego stronę, albo literę — żeby zobaczyć wszystkie karty na tę literę.</p>
             {GROUPS.map((L) => (
               <section key={L} className="gl-ix-g" aria-labelledby={`ix-${L}`}>
                 <h2 id={`ix-${L}`} className="gl-ix-h"><button type="button" onClick={() => pick(L)} title={`Karty na ${L === DIGITS ? "cyfrę" : `literę ${L}`}`}>{L}</button></h2>
                 <ul>
                   {SORTED.filter((e) => groupOf(e.term) === L).map((e) => (
                     <li key={e.anchor}>
-                      {/* Lenis (anchors, nasłuch na window) przewijałby płynnie do celu, którego w spisie jeszcze nie ma —
-                          stopPropagation zatrzymuje go; przewinięcie do karty robi efekt kotwicy niżej */}
-                      <a href={`/slownik#${encodeURIComponent(e.anchor)}`} onClick={(ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return; ev.preventDefault(); ev.stopPropagation(); writeHash(e.anchor); }}>
+                      <Link href={hasloHref(e.anchor)} prefetch={false}>
                         <Title term={e.term} />
                         {(e.formulas?.length || e.diagram || e.rysunek) ? <>
                           <span className="gl-ix-m" aria-hidden>{e.formulas?.length ? "ƒ" : ""}{e.diagram || e.rysunek ? "◧" : ""}</span>
                           <span className="sr-only">{[e.formulas?.length ? "ze wzorem" : "", e.diagram || e.rysunek ? "z rysunkiem" : ""].filter(Boolean).join(", ")}</span>
                         </> : null}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

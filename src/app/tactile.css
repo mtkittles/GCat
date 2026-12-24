@@ -1878,3 +1878,28 @@ mark.hl { background: color-mix(in srgb, var(--ink) 16%, transparent); color: in
 .lab-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
 .lab-p { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); max-width: 70ch; }
 .lab-code .btn svg { width: 16px; height: 16px; }
+
+/* Strona hasła słownika (/slownik/<hasło>) */
+.hs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 64rem; }
+.hs .ph-lead { max-width: 70ch; color: var(--ink); }
+.hs .gl-alias { margin-top: .5rem; }
+.hs-h { margin: 0; font: 700 var(--fs-h3)/1.3 var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+.hs-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.hs-main .gl-fig { max-width: 40rem; }
+@media (min-width: 900px) { .hs-main.is-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.25rem; } }
+.hs .rel { min-height: 44px; align-content: center; }
+.hs .rel span { font-size: var(--fs-text); line-height: 1.35; color: var(--ink); }
+.hs-wiecej { margin: 0; font-size: var(--fs-text); }
+.hs-inne { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.hs-inne .gl-chip { min-height: 44px; padding-inline: .9rem; font-size: var(--fs-text); }
+.hs-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .75rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--line); }
+.hs-nav a { display: grid; align-content: center; gap: .15rem; min-height: 44px; font-size: var(--fs-text); line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.hs-nav a:hover { text-decoration: underline; }
+.hs-nav small { font-size: var(--fs-small); color: var(--muted-text, var(--muted)); }
+.hs-nav [rel="next"] { text-align: right; justify-items: end; }
+@media (max-width: 520px) { .hs-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hs-nav > a:not([rel]) { grid-column: 1 / -1; grid-row: 2; justify-items: center; } }
+.gl-card h3 a { color: inherit; text-decoration: none; }
+.gl-card h3 a:hover { text-decoration: underline; }
+.hs .ph-title .gl-sym { font-size: .72em; }
+.hs-wiecej a, .hs-nav > a:not([rel]) { text-decoration: underline; text-underline-offset: 3px; }
+.hs .rel-list { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }

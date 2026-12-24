@@ -1,4 +1,5 @@
 "use client";
+import { hasloHref } from "@/lib/glossaryIndex";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { daneHasel } from "@/app/slownik/dane";
 import { Card, type LessonLink } from "@/app/slownik/Glossary";
@@ -94,7 +95,7 @@ export default function HasloEditor({ path, initial, lessons }: { path: string; 
         <>
           <Group title="Hasło" id="f-term">
             <Field label="Nazwa"><input value={s("term")} onChange={(e) => set("term", e.target.value)} /></Field>
-            <Field label="Kotwica (adres /slownik#…)" hint="Stała — zmiana zepsułaby odnośniki."><input className="is-mono" value={s("anchor")} disabled /></Field>
+            <Field label="Kotwica (z niej powstaje adres /slownik/…)" hint="Stała — zmiana zepsułaby odnośniki."><input className="is-mono" value={s("anchor")} disabled /></Field>
             <Field label="Nazwy zamienne (jedna w linii)" hint="Po nich działają też odnośniki [[…]]."><textarea rows={3} value={arr<string>("aliases").join("\n")} onChange={(e) => set("aliases", lines(e.target.value))} /></Field>
             <Field label="Definicja"><textarea rows={5} value={s("def")} onChange={(e) => set("def", e.target.value)} /></Field>
             <Field label="Kolejność"><input className="is-mono" value={s("order")} onChange={(e) => set("order", Number(e.target.value) || 0)} /></Field>
@@ -163,7 +164,7 @@ export default function HasloEditor({ path, initial, lessons }: { path: string; 
   return (
     <pend.Provider value={pend.ctx}>
       <EditorShell d={d} path={path} current={current} loadText={loadText} view={view} setView={setView}
-        crumbs={<>Słownik › <b>{entry.term}</b></>} liveHref={`/slownik#${encodeURIComponent(entry.anchor)}`} defaultMessage={`Słownik: ${entry.term}`}
+        crumbs={<>Słownik › <b>{entry.term}</b></>} liveHref={hasloHref(entry.anchor)} defaultMessage={`Słownik: ${entry.term}`}
         toolbar={toolbar}
         page={<div className="gl-page ed-gl"><div className="gl-list"><Card e={entry} lessons={lessons} edit={edit} figure={pend.figure} dane={daneHasel([entry])} /></div></div>}
         panel={panel}

@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 let cache: Map<string, string> | null = null;
 
 function git(args: string[]): string {
-  return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+  return execFileSync("git", ["-c", "core.quotepath=off", ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 }
 
 /** Ścieżka pliku względem korzenia repo → data RRRR-MM-DD ostatniego commita, który go zmienił. */
