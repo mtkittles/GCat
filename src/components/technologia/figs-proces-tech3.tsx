@@ -23,17 +23,17 @@ export function BarVsForging() {
   const forge: [number, number, number][] = [[34, 110, 20], [110, 200, 32], [200, 326, 24]];
   return (
     <Fig id="pwo" title="Ten sam wałek z pręta i z odkuwki" h={262}
-      legend={[["cut", "materiał zamieniony w wióry"], ["cons", "obrys półfabrykatu"], "stock"]}
+      legend={[["s2", "materiał zamieniony w wióry"], ["cons", "obrys półfabrykatu"], "stock"]}
       caption={<>Gotowy wałek jest taki sam; z pręta trzeba zdjąć dużo więcej materiału niż z odkuwki o kształcie zbliżonym do gotowego.</>}>
       {(c) => (
         <g>
           <T x={34} y={48} cls="t-sm t-b">z pręta</T>
-          <rect x={34} y={58} width={292} height={64} className="p-fill-cut" />
+          <rect x={34} y={58} width={292} height={64} className="p-fill-s2" />
           <path d={walek(90, seg)} fill={c.hatch} className="p-con" />
           <rect x={34} y={58} width={292} height={64} className="p-con" fill="none" strokeDasharray="5 3" />
           <line x1={20} y1={90} x2={340} y2={90} className="axis-c" />
           <T x={34} y={166} cls="t-sm t-b">z odkuwki matrycowej</T>
-          <path d={walek(212, forge)} className="p-fill-cut" />
+          <path d={walek(212, forge)} className="p-fill-s2" />
           <path d={walek(212, seg)} fill={c.hatch} className="p-con" />
           <path d={walek(212, forge)} className="p-con" fill="none" strokeDasharray="5 3" />
           <line x1={20} y1={212} x2={340} y2={212} className="axis-c" />
@@ -81,12 +81,12 @@ export function BuyToFly() {
   const x0 = 40, k = 26; // px na kg
   return (
     <Fig id="pbf" title="Stosunek buy-to-fly 10:1" h={186}
-      legend={[["cut", "wióry"], ["acc", "gotowa część"]]}
+      legend={[["s2", "wióry"], ["acc", "gotowa część"]]}
       caption={<>Przykład z ASM: z płyty 10 kg powstaje część 1 kg; 9 kg, czyli 90% kupionego metalu, trafia do wiórów.</>}>
       {() => (
         <g>
           <T x={x0} y={48} cls="t-sm t-b">kupiony materiał: 10 kg</T>
-          <rect x={x0} y={58} width={10 * k} height={26} className="p-fill-cut" />
+          <rect x={x0} y={58} width={10 * k} height={26} className="p-fill-s2" />
           <rect x={x0} y={58} width={10 * k} height={26} className="p-con" fill="none" />
           {Array.from({ length: 9 }, (_, i) => <line key={i} x1={x0 + (i + 1) * k} y1={58} x2={x0 + (i + 1) * k} y2={84} className="p-cons" />)}
           <T x={x0} y={118} cls="t-sm t-b">gotowa część: 1 kg</T>
@@ -107,11 +107,11 @@ export function CastingAllowance() {
   const cast: Pt[] = [[60, 186], [300, 186], [300, 160], [220, 160], [220, 76], [140, 76], [140, 160], [60, 160]];
   return (
     <Fig id="pod" title="Odlew: naddatki i otwory" h={248}
-      legend={[["cut", "naddatek RMA na powierzchniach obrabianych"], ["acc", "otwór wiercony po odlaniu"], "stock"]}
+      legend={[["allow", "naddatek RMA na powierzchniach obrabianych"], ["acc", "otwór wiercony po odlaniu"], "stock"]}
       caption={<>Przekrój korpusu: naddatek tylko tam, gdzie powierzchnia będzie obrabiana; górna powierzchnia dostaje go więcej, mały otwór wierci się później.</>}>
       {(c) => (
         <g>
-          <path d={P(cast)} className="p-fill-cut" />
+          <path d={P(cast)} className="allow" />
           <path d={P(fin)} fill={c.hatch} className="p-con" />
           <path d={P(cast)} className="p-con" fill="none" strokeDasharray="5 3" />
           {/* duży otwór odlany rdzeniem */}
@@ -137,13 +137,13 @@ export function AllowanceLayers() {
   const yy = (v: number) => ax - v;
   return (
     <Fig id="pnc" title="Naddatek całkowity jako suma operacyjnych" h={232}
-      legend={[["cut", "naddatki operacyjne"], ["acc", "wymiar gotowy"], "stock"]}
+      legend={[["allow", "naddatki operacyjne"], ["acc", "wymiar gotowy"], "stock"]}
       caption={<>Połowa przekroju wałka: warstwy zdejmowane w kolejnych stopniach obróbki składają się na naddatek całkowity.</>}>
       {(c) => (
         <g>
           <rect x={x0} y={yy(r[3])} width={x1 - x0} height={r[3]} fill={c.hatch} className="p-con" />
-          <rect x={x0} y={yy(r[0])} width={x1 - x0} height={r[0] - r[1]} className="p-fill-cut" />
-          <rect x={x0} y={yy(r[1])} width={x1 - x0} height={r[1] - r[2]} className="p-fill-cut" opacity={0.7} />
+          <rect x={x0} y={yy(r[0])} width={x1 - x0} height={r[0] - r[1]} className="allow" />
+          <rect x={x0} y={yy(r[1])} width={x1 - x0} height={r[1] - r[2]} className="allow" opacity={0.7} />
           <rect x={x0} y={yy(r[2])} width={x1 - x0} height={r[2] - r[3]} className="p-fill-acc" />
           {r.slice(1, 3).map((v, i) => <line key={i} x1={x0} y1={yy(v)} x2={x1} y2={yy(v)} className="p-cons" />)}
           <line x1={x0} y1={yy(r[3])} x2={x1} y2={yy(r[3])} className="p-acc thick" />
@@ -169,15 +169,15 @@ export function AllowanceParts() {
   const zig = Array.from({ length: 24 }, (_, i) => [x0 + i * ((x1 - x0) / 23), yTop + (i % 2 ? 14 : 0)] as Pt);
   return (
     <Fig id="psk" title="Z czego składa się naddatek operacyjny" h={250}
-      legend={[["cut", "warstwy, które musi usunąć naddatek"], ["acc", "powierzchnia po operacji"], "stock"]}
+      legend={[["allow", "warstwy, które musi usunąć naddatek"], ["acc", "powierzchnia po operacji"], "stock"]}
       caption={<>Naddatek pokrywa nierówności, warstwę wadliwą i odchyłki kształtu z poprzedniej operacji oraz błąd ustawienia w bieżącej; skala bardzo powiększona.</>}>
       {(c) => (
         <g>
           <path d={P([[x0, 200], ...zig, [x1, 200]])} fill={c.hatch} className="p-con" />
-          <rect x={x0} y={yTop} width={x1 - x0} height={14} className="p-fill-cut" />
-          <rect x={x0} y={yTop + 14} width={x1 - x0} height={18} className="p-fill-cut" opacity={0.7} />
-          <path d={P([[x0, yTop + 32], [x1, yTop + 44], [x1, yTop + 56], [x0, yTop + 44]])} className="p-fill-cut" opacity={0.45} />
-          <rect x={x0} y={yTop + 56} width={x1 - x0} height={12} className="p-fill-cut" opacity={0.3} />
+          <rect x={x0} y={yTop} width={x1 - x0} height={14} className="allow" />
+          <rect x={x0} y={yTop + 14} width={x1 - x0} height={18} className="allow" opacity={0.7} />
+          <path d={P([[x0, yTop + 32], [x1, yTop + 44], [x1, yTop + 56], [x0, yTop + 44]])} className="allow" opacity={0.45} />
+          <rect x={x0} y={yTop + 56} width={x1 - x0} height={12} className="allow" opacity={0.3} />
           <line x1={x0} y1={yTop + 68} x2={x1} y2={yTop + 68} className="p-acc thick" />
           {[
             [yTop, yTop + 14, "Rz", "nierówności"],
@@ -206,11 +206,11 @@ export function AllowanceMinMax() {
   const yNp = 70, Tp = 40, yNb = 160, Tb = 20;
   return (
     <Fig id="pmm" title="Naddatek minimalny i maksymalny" h={250}
-      legend={[["cut", "pole tolerancji operacji poprzedniej"], ["acc", "pole tolerancji operacji bieżącej"], "dim"]}
+      legend={[["s2", "pole tolerancji operacji poprzedniej"], ["acc", "pole tolerancji operacji bieżącej"], "dim"]}
       caption={<>Wymiary zewnętrzne wałka: odchyłki w głąb materiału; naddatek zmienia się w granicach wyznaczonych przez obie tolerancje.</>}>
       {(c) => (
         <g>
-          <rect x={60} y={yNp} width={90} height={Tp} className="p-fill-cut" />
+          <rect x={60} y={yNp} width={90} height={Tp} className="p-fill-s2" />
           <rect x={60} y={yNb} width={90} height={Tb} className="p-fill-acc" />
           <line x1={40} y1={yNp} x2={330} y2={yNp} className="p-con" />
           <line x1={40} y1={yNb} x2={330} y2={yNb} className="p-con" />
@@ -245,7 +245,7 @@ export function KoScale() {
           <rect x={lg(10)} y={70} width={lg(50) - lg(10)} height={34} className="panel-bg" />
           <line x1={lg(10)} y1={70} x2={lg(10)} y2={104} className="p-con" />
           <line x1={lg(50)} y1={70} x2={lg(50)} y2={104} className="p-con" />
-          <rect x={lg(50)} y={70} width={lg(200) - lg(50)} height={34} className="p-fill-cut" />
+          <rect x={lg(50)} y={70} width={lg(200) - lg(50)} height={34} className="p-fill-s2" />
           <T x={(lg(1) + lg(10)) / 2} y={92} anchor="middle" cls="t-sm t-b">1 stopień</T>
           <T x={(lg(10) + lg(50)) / 2} y={92} anchor="middle" cls="t-sm t-b">2 stopnie</T>
           <T x={(lg(50) + lg(200)) / 2} y={92} anchor="middle" cls="t-sm t-b">3 stopnie</T>
@@ -274,7 +274,7 @@ export function ToleranceZones() {
   const k = 2.6; // px na µm
   return (
     <Fig id="ppl" title="Pole tolerancji otworu i wałka" h={236}
-      legend={[["acc", "otwór H7"], ["cut", "wałek g6"], "dim"]}
+      legend={[["acc", "otwór H7"], ["s2", "wałek g6"], "dim"]}
       caption={<>Linia zerowa to wymiar nominalny; odchyłki odkłada się od niej w mikrometrach, tu dla ⌀40 H7 i ⌀40 g6.</>}>
       {(c) => (
         <g>
@@ -283,7 +283,7 @@ export function ToleranceZones() {
           <rect x={90} y={y0 - 25 * k} width={70} height={25 * k} className="p-fill-acc" />
           <rect x={90} y={y0 - 25 * k} width={70} height={25 * k} className="p-con" fill="none" />
           <T x={125} y={y0 - 25 * k / 2 + 4} anchor="middle" cls="t-sm t-b">H7</T>
-          <rect x={200} y={y0 + 9 * k} width={70} height={16 * k} className="p-fill-cut" />
+          <rect x={200} y={y0 + 9 * k} width={70} height={16 * k} className="p-fill-s2" />
           <rect x={200} y={y0 + 9 * k} width={70} height={16 * k} className="p-con" fill="none" />
           <T x={235} y={y0 + 17 * k + 4} anchor="middle" cls="t-sm t-b">g6</T>
           <T x={84} y={y0 - 25 * k + 4} anchor="end" cls="t-sm t-mono">ES +25</T>
@@ -330,14 +330,14 @@ export function FitTypes() {
     <g key={t}>
       <rect x={x} y={y0 - H} width={34} height={H} className="p-fill-acc" />
       <rect x={x} y={y0 - H} width={34} height={H} className="p-con" fill="none" />
-      <rect x={x + 40} y={sy} width={34} height={sh} className="p-fill-cut" />
+      <rect x={x + 40} y={sy} width={34} height={sh} className="p-fill-s2" />
       <rect x={x + 40} y={sy} width={34} height={sh} className="p-con" fill="none" />
       <T x={x + 37} y={204} anchor="middle" cls="t-sm t-b">{t}</T>
     </g>
   );
   return (
     <Fig id="ppa" title="Rodzaje pasowań (stały otwór)" h={232}
-      legend={[["acc", "otwór H"], ["cut", "wałek"]]}
+      legend={[["acc", "otwór H"], ["s2", "wałek"]]}
       caption={<>Otwór H ma dolną odchyłkę równą zero; rodzaj pasowania wybiera się położeniem pola wałka.</>}>
       {() => (
         <g>
@@ -361,7 +361,7 @@ export function FitClearance() {
   const X = (v: number) => x0 + (v + 25) * k;
   return (
     <Fig id="pgr" title="Luz w pasowaniu ⌀40 H7/g6" h={210}
-      legend={[["acc", "otwór 40,000–40,025"], ["cut", "wałek 39,975–39,991"], "dim"]}
+      legend={[["acc", "otwór 40,000–40,025"], ["s2", "wałek 39,975–39,991"], "dim"]}
       caption={<>Luz minimalny przy otworze dolnym i wałku górnym, maksymalny odwrotnie; wartości w mikrometrach.</>}>
       {(c) => (
         <g>
@@ -372,7 +372,7 @@ export function FitClearance() {
           <rect x={X(0)} y={64} width={25 * k} height={22} className="p-fill-acc" />
           <rect x={X(0)} y={64} width={25 * k} height={22} className="p-con" fill="none" />
           <T x={X(12.5)} y={80} anchor="middle" cls="t-sm t-b">H7</T>
-          <rect x={X(-25)} y={100} width={16 * k} height={22} className="p-fill-cut" />
+          <rect x={X(-25)} y={100} width={16 * k} height={22} className="p-fill-s2" />
           <rect x={X(-25)} y={100} width={16 * k} height={22} className="p-con" fill="none" />
           <T x={X(-17)} y={116} anchor="middle" cls="t-sm t-b">g6</T>
           <Dim c={c} x1={X(-9)} y1={140} x2={X(0)} y2={140} label="9" cls="t-mono t-b" />

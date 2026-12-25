@@ -4,7 +4,7 @@ import { useId, useState, type PointerEvent as RPointerEvent } from "react";
 import { Dim, Fig, Pt, T } from "@/components/fig";
 import { Wiertlo } from "@/components/fig-narzedzia";
 import { polozenieGlowicy, wyjscieWiertla } from "@/lib/obrobka-geometria";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Paczka C2b: położenie głowicy względem płyty (04.05) i wyjście wiertła z płyty (06.07). */
 
@@ -13,11 +13,11 @@ const r1 = (x: number) => Math.round(x * 10) / 10;
 
 /* ================= głowica: oś Y, pokrycie płyty i grubość wióra na wejściu i wyjściu ================= */
 const DC = 80, B = 60;
-export function FaceMillPosition() {
+export const FaceMillPosition = zPrzykladem(function FaceMillPosition() {
   const id = useId();
   const [y, setY] = useState(35);
   const [drag, setDrag] = useState(false);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const k = 1.5, yb = 186, Y = (mm: number) => yb - mm * k;       // Y programu rośnie w górę
   const xL = 46, xR = 306, R = (DC / 2) * k;
   const cx = 168 + ((t * 10) % 70), cy = Y(y);
@@ -43,14 +43,14 @@ export function FaceMillPosition() {
     : "Oś przesunięta w stronę wyjścia: ostrze wychodzi z grubszym wiórem.";
   return (
     <Fig id="tkp" code="Dc ae" title="Położenie głowicy: przesuń oś" h={258}
-      legend={[["acc", "warstwa skrawana"], ["cut", "wejście i wyjście ostrza"], ["bad", "niepokryty pas"], ["cons", "oś płyty Y30"]]}
+      legend={[["acc", "warstwa skrawana"], ["s2", "wejście i wyjście ostrza"], ["bad", "niepokryty pas"], ["cons", "oś płyty Y30"]]}
       caption={<>Widok z góry, posuw w plus X i obroty M03, jak w programie: płyta 60 mm, głowica ⌀80 mm. Grubość wióra podana względem największej, powiększona na rysunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Położenie osi" v={String(y)} set={(x) => setY(Number(x))} items={[["35", "Y35 z programu"], ["30", "Y30 w osi"], ["20", "Y20"], ["45", "Y45"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-y`} sym="Y" min={10} max={50} step={1} v={y} set={setY} txt={`${y} mm`} />
+          <Suwak id={`${id}-y`} n="Położenie osi głowicy" sym="Y" min={10} max={50} step={1} v={y} set={setY} txt={`${y} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>wiór na wejściu <b>{Math.round(w.hWej * 100)}</b>%</span><span>na wyjściu <b>{Math.round(w.hWyj * 100)}</b>%</span>
         </div>
@@ -68,8 +68,8 @@ export function FaceMillPosition() {
           <path d={`M ${zew.join(" L ")} L ${wew.reverse().join(" L ")} Z`} className="mht-on" />
           {[0, 1, 2, 3, 4, 5].map((i) => { const fi = (i * Math.PI) / 3 - t * 1.6, p = at(fi, R - 5); return <rect key={i} x={p[0] - 4} y={p[1] - 4} width={8} height={8} rx={1} className="holder" transform={`rotate(${r1((-fi * 180) / Math.PI)} ${p[0]} ${p[1]})`} />; })}
           <path d={`M ${at(2.5, R - 18).join(" ")} A ${R - 18} ${R - 18} 0 0 1 ${at(1.5, R - 18).join(" ")}`} className="rot" markerEnd={c.a("dim")} />
-          <Pt x={pWej[0]} y={pWej[1]} dot="pt-cut" />
-          <Pt x={pWyj[0]} y={pWyj[1]} dot="pt-cut" />
+          <Pt x={pWej[0]} y={pWej[1]} dot="pt-s2" />
+          <Pt x={pWyj[0]} y={pWyj[1]} dot="pt-s2" />
           <T x={pWej[0] + 8} y={pWej[1] - 6} cls="t-sm">wejście</T>
           <T x={pWyj[0] + 8} y={pWyj[1] + 14} cls="t-sm">wyjście</T>
           <circle cx={r1(cx)} cy={r1(cy)} r={3} className="pt" />
@@ -86,10 +86,10 @@ export function FaceMillPosition() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= wiercenie przelotowe: czy pełna średnica wyszła z płyty ================= */
-export function DrillExit() {
+export const DrillExit = zPrzykladem(function DrillExit() {
   const id = useId();
   const [z, setZ] = useState(-34);
   const [phi, setPhi] = useState(140);
@@ -104,8 +104,9 @@ export function DrillExit() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Kąt wierzchołkowy" v={String(phi)} set={(x) => setPhi(Number(x))} items={[["140", "140°"], ["118", "118°"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-z`} sym="Z" min={-41} max={-29} step={0.5} v={z} set={setZ} txt={`Z${z2(z)}`} />
+          <Suwak id={`${id}-z`} n="Położenie wierzchołka wiertła" sym="Z" min={-41} max={-29} step={0.5} v={z} set={setZ} txt={`Z${z2(z)}`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>stożek <b>{pl(w.stozek, 2)}</b> mm</span><span>pełna średnica pod płytą <b>{pl(w.pelna, 2).replace("-", "−")}</b> mm</span>
         </div>
@@ -127,4 +128,4 @@ export function DrillExit() {
       )}
     </Fig>
   );
-}
+});

@@ -52,11 +52,11 @@ export function GrooveCount() {
               <T x={m.X(z + 1.5)} y={m.Y(12.3) + 10} anchor="middle" cls="t-mono t-sm">{`Z${z}`.replace("-", "−")}</T>
             </g>
           ))}
-          <Pt x={m.X(-10) + 0} y={m.Y(17)} dot="pt-rap" />
+          <Pt x={m.X(-10) + 0} y={m.Y(17)} />
           <Step x={m.X(-6)} y={m.Y(17.2)} n={1} />
           <Step x={m.X(-12.5)} y={m.Y(14.6)} n={2} />
           <Step x={m.X(-15)} y={m.Y(19.4)} n={3} />
-          <Pt x={m.X(-40)} y={m.Y(17.6)} label="po L3: Z−40" pos="n" cls="t-mono t-acc t-b t-sm" dot="pt-rap" />
+          <Pt x={m.X(-40)} y={m.Y(17.6)} label="po L3: Z−40" pos="n" cls="t-mono t-acc t-b t-sm" />
           <Step x={m.X(-44)} y={m.Y(17.6)} n={4} />
           <T x={m.X(-40)} y={m.Y(11)} anchor="middle" cls="t-mut t-sm">wałek Ø30</T>
         </g>

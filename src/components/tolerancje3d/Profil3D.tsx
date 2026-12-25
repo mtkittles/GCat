@@ -6,7 +6,8 @@
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { GdtView } from "@/components/rys/symbols";
 import { gdtLayout } from "@/lib/rys/symbols";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { useModel3D, usePrzejazd } from "./hak-sceny";
 import { zgodna } from "./logika";
@@ -37,40 +38,44 @@ export default function Profil3D({ rodzaj: r }: { rodzaj: RodzajP }) {
   const { s, mierzy, przelacz } = usePrzejazd(lin ? 6000 : 12000);
   useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ b, t, bazy, v, s }); }, [stan, scena, b, t, bazy, v, s]);
   const o = useMemo(() => ocenaP(r, b, bazy, v), [r, b, bazy, v]), ok = zgodna(Math.round(o.profil), t);
-  const suw = (k: keyof BladP, n: string, min: number, max: number) => <Suwak id={`${id}${k}`} sym={n} min={min} max={max} step={5} v={b[k]} set={(x) => setB({ ...b, [k]: x })} txt={um(b[k])} />;
+  const suw = (k: keyof BladP, n: string, min: number, max: number) => <Suwak id={`${id}${k}`} n={n} min={min} max={max} step={5} v={b[k]} set={(x) => setB({ ...b, [k]: x })} txt={um(b[k])} />;
   // wykres odchylenia wzdłuż zarysu w przekroju v (dla powierzchni: pięć przekrojów jeden po drugim)
   const N = 240, wy = useMemo(() => { const P = Array.from({ length: N + 1 }, (_, i): [number, number, boolean] => { const q = i / N; if (lin) return [2 * q - 1, v, i === 0]; const k = Math.min(4, Math.floor(q * 5)), f = q * 5 - k; return [k % 2 ? 1 - 2 * f : 2 * f - 1, -1 + k / 2, i === 0 || (i % (N / 5) === 0 && k < 5)]; }); return P.map(([u, q, m]): [number, boolean] => [odchP(b, u, q) - o.ruch(u, q), m]); }, [b, o, lin, v]);
   const Y = (y: number) => Math.round(Math.min(90, Math.max(2, 46 - y * 0.5)) * 10) / 10, X = (i: number) => (10 + (340 * i) / N).toFixed(1), k = Math.max(1, Math.round((s ?? 1) * N)), zle = wy.slice(0, k + 1).some(([y]) => Math.abs(y) > t / 2 + 0.5);
   return (
     <figure className="n3d t3d" aria-label={`Model 3D: profil ${lin ? "linii" : "powierzchni"}`}>
+      <PasekRysunku title={`Profil ${lin ? "linii" : "powierzchni"}: pole tolerancji w 3D`} skala={false} />
       <Zapis r={r} t={(t / 1000).toFixed(2).replace(".", ",")} bazy={bazy} />
-      <Przyciski label="Bazy" v={bazy ? "z" : "bez"} set={(x) => setBazy(x === "z")} items={[["z", "Z bazami A i B"], ["bez", "Bez bazy"]]} />
       <div className="n3d-view" ref={box}>
         <div className="t3d-ety" ref={et} aria-hidden />
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Suwaki i wykres działają bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
-      <div className="ws-rows ws-slowa">
+      <div className="ster">
+        <Przyciski label="Bazy" v={bazy ? "z" : "bez"} set={(x) => setBazy(x === "z")} items={[["z", "Z bazami A i B"], ["bez", "Bez bazy"]]} />
+      </div>
+      <div className="ws-rows">
         {suw("n", "Naddatek", -40, 40)}
         {suw("p", "Przesunięcie", -40, 40)}
         {suw("w", "Falistość", 0, 60)}
         {suw("s", "Skręcenie", 0, 60)}
-        {lin && <Suwak id={`${id}v`} sym="Przekrój" min={-100} max={100} step={10} v={Math.round(v * 100)} set={(x) => setV(x / 100)} txt={`${Math.round((v + 1) * 50)}%`} />}
-        <Suwak id={`${id}t`} sym="Tolerancja" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
+        {lin && <Suwak id={`${id}v`} n="Położenie przekroju" min={-100} max={100} step={10} v={Math.round(v * 100)} set={(x) => setV(x / 100)} txt={`${Math.round((v + 1) * 50)}%`} />}
+        <Suwak id={`${id}t`} n="Tolerancja" sym="t" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
       </div>
       <svg viewBox="0 0 360 92" className="t3d-wyk" role="img" aria-label={`Odchylenia od środka pola: rozstęp ${um(o.rozstep)}, profil ${um(o.profil)}.`}>
         <rect x="10" y={Y(t / 2)} width="340" height={Y(-t / 2) - Y(t / 2)} className="t3d-pas" /><path d={`M10 ${Y(t / 2)}H350M10 ${Y(-t / 2)}H350`} className="t3d-gr" /><path d="M10 46H350" className="t3d-zero" />
         <path d={wy.slice(0, k + 1).map(([y, m], i) => `${m ? "M" : "L"}${X(i)} ${Y(y)}`).join("")} className={zle ? "t3d-lin is-zle" : "t3d-lin"} /><circle cx={X(k)} cy={Y(wy[k][0])} r="4" className="t3d-pkt" />
       </svg>
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
-        <button type="button" className="pill-f" onClick={() => { setB(START[r]); setT(50); scena.current?.reset(); }}>Od nowa</button>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={przelacz} />
+        <Przywroc zmienione={b !== START[r] || t !== 50 || v !== 0.6} onClick={() => { setB(START[r]); setT(50); setV(0.6); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <p className="b3d-opis" aria-live="polite">{ok ? <b>Zgodna.</b> : <b className="t-bad">Niezgodna.</b>} Profil {um(o.profil)} przy tolerancji {um(t)}. {bazy ? <>Pole stoi na zarysie z modelu, ustawionym od baz A i B.</> : lin ? <>Bez bazy pole w tym przekroju wolno przesunąć i obrócić.</> : <>Bez bazy całe pole wolno przesunąć i obrócić jak sztywną bryłę.</>}</p>
       <dl className="t3d-trzy">
         <div><dt>Rozstęp odchyleń</dt><dd>{um(o.rozstep)}</dd></div>
         <div className="is-on"><dt>Profil: 2 × największe</dt><dd>{um(o.profil)}</dd></div>
       </dl>
-      <p className="n3d-help">{lin ? "Niebieska kula ma średnicę równą tolerancji, pole to ślad jej przejazdu w tym przekroju." : "Niebieska kula ma średnicę równą tolerancji, pole to przestrzeń, którą obejmuje jej przejazd."} Błąd i pole są powiększone 200 razy względem części, wartości przyjęte do rachunku.</p>
+      <p className="n3d-help">{lin ? "Fioletowa kula ma średnicę równą tolerancji, pole to ślad jej przejazdu w tym przekroju." : "Fioletowa kula ma średnicę równą tolerancji, pole to przestrzeń, którą obejmuje jej przejazd."} Błąd i pole są powiększone 200 razy względem części, wartości przyjęte do rachunku.</p>
     </figure>
   );
 }

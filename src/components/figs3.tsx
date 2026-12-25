@@ -136,8 +136,8 @@ export function RotationG68() {
           <T x={at(19, 92)[0] - 4} y={at(19, 92)[1] - 6} anchor="end" cls="t-mono t-acc t-b">R120.</T>
           {[60, 120].map((a) => { const [x, y] = at(41, a); return <T key={a} x={x + (a === 60 ? 4 : -4)} y={y + 4} anchor={a === 60 ? "start" : "end"} cls="t-mut t-b">X′</T>; })}
           <T x={at(25, 0)[0]} y={at(25, 0)[1] - 8} anchor="middle" cls="t-mono t-mut">R0.</T>
-          <Pt x={m.X(15)} y={m.Y(0)} label="X15." pos="s" cls="t-mono t-mut" dot="pt-cut" />
-          <Pt x={m.X(35)} y={m.Y(0)} label="X35." pos="s" cls="t-mono t-mut" dot="pt-cut" />
+          <Pt x={m.X(15)} y={m.Y(0)} label="X15." pos="s" cls="t-mono t-mut" />
+          <Pt x={m.X(35)} y={m.Y(0)} label="X35." pos="s" cls="t-mono t-mut" />
           <Pt x={m.X(0)} y={m.Y(0)} label="X0. Y0." pos="sw" cls="t-mono t-b" />
         </g>
       )}
@@ -344,7 +344,7 @@ export function TiltPlane() {
           <line x1={ox} y1={oy} x2={ox} y2={oy - 16 * m.u} className="p-cons" />
           <path d={`M ${ox} ${oy - arcR} A ${arcR} ${arcR} 0 0 1 ${ox + arcR * Math.sin(a)} ${oy - arcR * Math.cos(a)}`} className="p-acc" />
           <T x={ox + 3} y={oy - arcR - 5} cls="t-acc t-b">30°</T>
-          {[4, 13].map((xp) => { const [x, y] = M(pl(xp, 0)); return <circle key={xp} cx={x} cy={y} r={3} className="pt-cut" />; })}
+          {[4, 13].map((xp) => { const [x, y] = M(pl(xp, 0)); return <circle key={xp} cx={x} cy={y} r={3} className="pt" />; })}
           <T x={M(pl(4, 0))[0] - 4} y={M(pl(4, 0))[1] + 15} anchor="end" cls="t-mono t-mut">X′4.</T>
           <T x={M(pl(13, 0))[0] - 4} y={M(pl(13, 0))[1] + 15} anchor="end" cls="t-mono t-mut">X′13.</T>
           <Pt x={ox} y={oy} label="X15. Z0." pos="nw" cls="t-mono t-b" />
@@ -386,7 +386,7 @@ export function TcpC90() {
           <path d={`M ${m.X(0) + 9 * m.u * Math.cos(rad(45))} ${m.Y(0) - 9 * m.u * Math.sin(rad(45))} A ${9 * m.u} ${9 * m.u} 0 0 0 ${m.X(0) - 9 * m.u * Math.cos(rad(45))} ${m.Y(0) - 9 * m.u * Math.sin(rad(45))}`} className="p-cons" />
           <T x={m.X(0)} y={m.Y(10) - 4} anchor="middle" cls="t-mut">90°</T>
           <circle cx={P[0]} cy={P[1]} r={5 * m.u} className="tool" />
-          <Pt x={P[0]} y={P[1]} dot="pt-cut" />
+          <Pt x={P[0]} y={P[1]} />
           <T x={P[0] + 7} y={P[1] - 7} cls="t-b">P</T>
           <T x={m.X(30) + 6} y={P[1] + 26} cls="t-cut t-b">TCP:</T>
           <T x={m.X(30) + 6} y={P[1] + 40} cls="t-mut">wierzchołek</T>

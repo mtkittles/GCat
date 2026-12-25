@@ -35,13 +35,13 @@ export function HeatRanges() {
     { t: "odpuszczanie niskie", a: 150, b: 250, cls: "p-fill-acc" },
     { t: "odpuszczanie średnie", a: 250, b: 500, cls: "p-fill-acc" },
     { t: "odpuszczanie wysokie", a: 500, b: 650, cls: "p-fill-acc" },
-    { t: "wyżarzanie odprężające", a: 400, b: 650, cls: "p-fill-cut", open: "l", note: "poniżej Ac1, zwykle < 650" },
-    { t: "azotowanie gazowe", a: 500, b: 600, cls: "p-fill-cut", open: "r", note: "zwykle > 500" },
+    { t: "wyżarzanie odprężające", a: 400, b: 650, cls: "p-fill-s2", open: "l", note: "poniżej Ac1, zwykle < 650" },
+    { t: "azotowanie gazowe", a: 500, b: 600, cls: "p-fill-s2", open: "r", note: "zwykle > 500" },
     { t: "hartowanie", a: 830, b: 850, cls: "p-fill-bad", note: "A3 + 30…50 °C" },
   ];
   return (
     <Fig id="phc" title="Temperatury obróbki cieplnej stali" h={300}
-      legend={[["acc", "odpuszczanie"], ["cut", "wyżarzanie i azotowanie"], ["bad", "hartowanie"]]}
+      legend={[["acc", "odpuszczanie"], ["s2", "wyżarzanie i azotowanie"], ["bad", "hartowanie"]]}
       caption={<>Zakresy według Pancielejki i broszury voestalpine; położenie A3 jest schematyczne, bo zależy od składu stali.</>}>
       {() => (
         <g>
@@ -83,7 +83,7 @@ export function HeatInRoute() {
   ];
   return (
     <Fig id="pmr" title="Gdzie w procesie wypada obróbka cieplna" h={290}
-      legend={[["cut", "obróbka skrawaniem"], ["acc", "obróbka cieplna"]]}
+      legend={[["s2", "obróbka skrawaniem"], ["acc", "obróbka cieplna"]]}
       caption={<>Typowa kolejność według JLC CNC i Świcia: skrawanie zgrubne w stanie miękkim, hartowanie, a po nim tylko obróbka wykańczająca.</>}>
       {(c) => (
         <g>
@@ -91,7 +91,7 @@ export function HeatInRoute() {
             const y = 50 + i * 46;
             return (
               <g key={s.t}>
-                <Box x={14} y={y} w={210} h={34} t={s.t} t2={s.t2 || undefined} cls={s.heat ? "p-fill-acc" : "p-fill-cut"} dash={s.opt} />
+                <Box x={14} y={y} w={210} h={34} t={s.t} t2={s.t2 || undefined} cls={s.heat ? "p-fill-acc" : "p-fill-s2"} dash={s.opt} />
                 <T x={236} y={y + 21} cls="t-sm t-mono">{s.n}</T>
                 {i < steps.length - 1 && <line x1={119} y1={y + 34} x2={119} y2={y + 44} className="p-con" markerEnd={c.a("dim")} />}
               </g>
@@ -114,7 +114,7 @@ export function HardnessLadder() {
   ];
   return (
     <Fig id="pth" title="Twardość stali po obróbce cieplnej" h={262}
-      legend={[["cut", "skrawanie narzędziami z węglików"], ["acc", "szlifowanie albo toczenie CBN"]]}
+      legend={[["s2", "skrawanie narzędziami z węglików"], ["acc", "szlifowanie albo toczenie CBN"]]}
       caption={<>Twardość orientacyjna według JLC CNC; od ok. 55 HRC Sandvik i The Engineer wskazują toczenie na twardo ostrzami CBN albo szlifowanie.</>}>
       {() => (
         <g>
@@ -122,7 +122,7 @@ export function HardnessLadder() {
             const y = 52 + i * 36;
             return (
               <g key={n}>
-                <rect x={14} y={y} width={332} height={28} rx={4} className={hard ? "p-fill-acc" : "p-fill-cut"} />
+                <rect x={14} y={y} width={332} height={28} rx={4} className={hard ? "p-fill-acc" : "p-fill-s2"} />
                 <T x={24} y={y + 18} cls="t-sm t-b">{n}</T>
                 <T x={336} y={y + 18} anchor="end" cls="t-sm t-mono">{v}</T>
               </g>
@@ -143,16 +143,16 @@ export function QuenchDistortion() {
   const bent = (cy: number, h: number) => `M 40 ${cy - h} Q 180 ${cy - h + 2 * sag} 320 ${cy - h} L 320 ${cy + h} Q 180 ${cy + h + 2 * sag} 40 ${cy + h} Z`;
   return (
     <Fig id="phd" title="Odkształcenie po hartowaniu i naddatek" h={256}
-      legend={[["cut", "naddatek na obróbkę po hartowaniu"], ["acc", "wymiar gotowy"], "stock"]}
+      legend={[["allow", "naddatek na obróbkę po hartowaniu"], ["acc", "wymiar gotowy"], "stock"]}
       caption={<>Długi wałek wygina się przy hartowaniu (tu przesadnie); naddatek musi pokryć ugięcie, żeby szlifowanie wyprowadziło prostą oś.</>}>
       {(c) => (
         <g>
           <T x={40} y={46} cls="t-sm t-b">przed hartowaniem</T>
-          <rect x={40} y={55} width={280} height={60} className="p-fill-cut" />
+          <rect x={40} y={55} width={280} height={60} className="allow" />
           <path d={walek(85, seg)} fill={c.hatch} className="p-con" />
           <line x1={24} y1={85} x2={336} y2={85} className="axis-c" />
           <T x={40} y={150} cls="t-sm t-b">po hartowaniu (ugięcie przesadzone)</T>
-          <path d={bent(190, 30)} className="p-fill-cut" />
+          <path d={bent(190, 30)} className="allow" />
           <path d={bent(190, 30)} className="p-con" fill="none" />
           <path d={walek(190, seg)} fill="none" className="p-acc thick" />
           <line x1={24} y1={190} x2={336} y2={190} className="axis-c" />
@@ -168,13 +168,13 @@ export function CaseDepth() {
   const yS = 70, g = 16, cs = 50;
   return (
     <Fig id="pwh" title="Warstwa utwardzona i naddatek na szlifowanie" h={236}
-      legend={[["cut", "naddatek zdejmowany szlifowaniem"], ["acc", "warstwa utwardzona"], "stock"]}
+      legend={[["allow", "naddatek zdejmowany szlifowaniem"], ["acc", "warstwa utwardzona"], "stock"]}
       caption={<>Szlifowanie zdejmuje część warstwy utwardzonej; dlatego rysunek podaje głębokość warstwy przed albo po szlifowaniu (NPTEL).</>}>
       {(c) => (
         <g>
-          <rect x={40} y={yS} width={200} height={g} className="p-fill-cut" />
+          <rect x={40} y={yS} width={200} height={g} className="allow" />
           <rect x={40} y={yS} width={200} height={g + cs} className="p-fill-acc" opacity={0.85} />
-          <rect x={40} y={yS} width={200} height={g} className="p-fill-cut" />
+          <rect x={40} y={yS} width={200} height={g} className="allow" />
           <rect x={40} y={yS + g + cs} width={200} height={90} fill={c.hatch} className="p-con" />
           <line x1={40} y1={yS} x2={240} y2={yS} className="p-con" strokeDasharray="5 3" />
           <line x1={40} y1={yS + g} x2={240} y2={yS + g} className="p-acc thick" />
@@ -321,7 +321,7 @@ export function DocLevels() {
   ));
   return (
     <Fig id="pdp" title="Dokumentacja uproszczona i pełna" h={290}
-      legend={[["cut", "uproszczona"], ["acc", "pełna"]]}
+      legend={[["s2", "uproszczona"], ["acc", "pełna"]]}
       caption={<>Według e-materiału ZPE: uproszczona dla produkcji jednostkowej i małoseryjnej, pełna dla seryjnej; podobny podział mają wzory kart w BN-67/1063-01.</>}>
       {() => (
         <g>
@@ -329,7 +329,7 @@ export function DocLevels() {
           <T x={14} y={70} cls="t-sm t-mut">jednostkowa, małoseryjna</T>
           <T x={186} y={52} cls="t-sm t-b">pełna</T>
           <T x={186} y={70} cls="t-sm t-mut">seryjna, wielkoseryjna</T>
-          {col(14, L, "p-fill-cut")}
+          {col(14, L, "p-fill-s2")}
           {col(186, R, "p-fill-acc")}
         </g>
       )}
@@ -422,7 +422,7 @@ export function RouteShapes() {
   ];
   return (
     <Fig id="pfz" title="Kształt wałka po kolejnych operacjach" h={360}
-      legend={[["cut", "naddatek do zdjęcia"], ["acc", "czopy hartowane"], "stock"]}
+      legend={[["allow", "naddatek do zdjęcia"], ["acc", "czopy hartowane"], "stock"]}
       caption={<>Marszruta przykładu: naddatek maleje z operacji na operację, a obróbka cieplna wypada między stopniami skrawania; naddatki przesadzone.</>}>
       {(c) => (
         <g>
@@ -434,12 +434,12 @@ export function RouteShapes() {
                 <T x={36} y={cy + 4} cls="t-sm">{o.t}</T>
                 {o.shape === "bar"
                   ? <>
-                      <path d={`M 192 ${cy - 20} L 344 ${cy - 20} L 344 ${cy + 20} L 192 ${cy + 20} Z ${walek(cy, fin)}`} fillRule="evenodd" className="p-fill-cut" />
+                      <path d={`M 192 ${cy - 20} L 344 ${cy - 20} L 344 ${cy + 20} L 192 ${cy + 20} Z ${walek(cy, fin)}`} fillRule="evenodd" className="allow" />
                       <path d={walek(cy, fin)} fill={c.hatch} className="p-con" />
                       <rect x={192} y={cy - 20} width={152} height={40} className="p-con" fill="none" />
                     </>
                   : <>
-                      {i < ops.length - 1 && <path d={`${walek(cy, o.shape)} ${walek(cy, fin)}`} fillRule="evenodd" className="p-fill-cut" />}
+                      {i < ops.length - 1 && <path d={`${walek(cy, o.shape)} ${walek(cy, fin)}`} fillRule="evenodd" className="allow" />}
                       <path d={walek(cy, fin)} fill={c.hatch} className="p-con" />
                       {o.hard && <path d={`M 196 ${cy - 11} L 230 ${cy - 11} M 196 ${cy + 11} L 230 ${cy + 11} M 306 ${cy - 11} L 340 ${cy - 11} M 306 ${cy + 11} L 340 ${cy + 11}`} className="p-acc thick" fill="none" />}
                       {o.key && <rect x={254} y={cy - 14} width={28} height={4} className="hole" />}

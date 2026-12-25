@@ -1,0 +1,89 @@
+/* Jeden zestaw sterowania grafik i modeli (audyt, paczka 2): components/sterowanie.tsx, PasekRysunku.tsx, okno-rysunku.tsx.
+   Opis i zasady: docs/standard-ui.md, sekcja „Grafiki ze sterowaniem”. */
+
+/* ── pasek: tytuł i przyciski w jednym rzędzie ── */
+.fig-head { min-height: 2.25rem; }
+.fig-tyt { flex: 1 1 auto; min-width: 0; }
+.fig-narz { display: flex; align-items: center; gap: .35rem; flex: none; margin-left: auto; }
+.fig-nb { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); font: 600 var(--fs-text)/1 var(--font-sans); cursor: pointer; }
+.fig-nb:hover { color: var(--ink); border-color: var(--line-strong); }
+.fig-nb[aria-disabled="true"] { opacity: .45; cursor: default; }
+.fig-nb.is-zamknij { width: auto; padding: 0 .8rem; font-size: var(--fs-small); color: var(--ink); }
+.fig-head .fig-narz svg { width: 16px; height: 16px; border-radius: 0; background: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.fig-skala { min-width: 2.4rem; text-align: center; font: 600 var(--fs-small)/1 var(--font-mono); color: var(--ink-2); }
+.n3d > .fig-head { margin: -.1rem 0 0; }
+
+/* ── suwak: nazwa i symbol, wartość, −, suwak, + ── */
+.ws-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem 1.6rem; align-items: end; }
+.ws-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .3rem .7rem; }
+.ws-sym { font: 500 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink); }
+.ws-val { font: 600 var(--fs-aux)/1.3 var(--font-mono); color: var(--ink); text-align: right; white-space: nowrap; }
+.ws-tor { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: .7rem; }
+.kn-krok { height: 2.5rem; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 600 var(--fs-h3)/1 var(--font-sans); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.kn-krok:active:not([aria-disabled="true"]) { background: var(--surface-2); border-color: var(--accent); }
+.kn-krok[aria-disabled="true"] { opacity: .4; cursor: default; }
+.sym { font: italic 400 var(--fs-text)/1 KaTeX_Math, KaTeX_Main, "Times New Roman", serif; white-space: nowrap; }
+.sym sub { font-size: var(--fs-label); vertical-align: -.12em; line-height: 0; }
+
+/* ── wybór i przełączniki: nazwa nad przyciskami, grupy obok siebie, gdy się mieszczą ── */
+.ster { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: flex-end; }
+.ster-gr { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+.ster-n { font: 500 var(--fs-small)/1.3 var(--font-sans); color: var(--ink-2); }
+
+/* sterowanie pod rysunkiem: grupy wyboru stoją obok siebie, reszta zajmuje całą szerokość */
+.fig-notes .fig-ws { flex: 1 1 100%; }
+.fig-ws { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: flex-end; min-width: 0; }
+.fig-ws > * { flex: 1 1 100%; min-width: 0; }
+.fig-ws > .ster-gr { flex: 0 1 auto; }
+/* ta sama kolejność wszędzie: wybór i suwaki, przyciski ruchu i powrotu, wynik, objaśnienie i pytania */
+.fig-ws > .ia-akcje:has(.is-ruch, [data-przywroc]) { order: 1; }
+.fig-ws > :is(.ws-wynik, .mht-dl, .si-dl, .cm-wyn, .ncy-st, .met-dl, .chr-par) { order: 2; }
+.fig-ws > :is(.t83-dna, .ws-uwaga, .si-stan, .chr-opis, .mz-pyt, .tz-pyt, .nat-op, .rz-etapy, .rz-lista, .wa-pod, .rz-grupa, :not([class])) { order: 3; }
+.fig-ws .ws-wynik { gap: .35rem 1.1rem; }
+.fig-notes p + .ster-gr { margin-top: .5rem; }
+.ia-akcje { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.ia-play { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .85rem; min-height: 2.5rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.ia-play:hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--ink-2); }
+.ia-play[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ia-play:disabled, .ia-play[aria-disabled="true"] { opacity: .5; cursor: default; }
+.ia-play .ia-ik { width: 12px; height: 12px; fill: currentColor; stroke: none; background: none; border-radius: 0; }
+.mht-chips button:disabled { opacity: .5; cursor: default; }
+
+/* telefon: model 3D na pełną szerokość ekranu, tak jak rysunki w karcie */
+@media (max-width: 640px) {
+  .code-card .n3d:not([data-pelny]) { margin-inline: calc(-1 * max(clamp(.9rem, 3vw, 2.75rem), env(safe-area-inset-left, 0px))); padding-inline: 0; border-radius: 0; border-inline: 0; max-width: none; }
+  .code-card .n3d:not([data-pelny]) > :not(.n3d-view, .fig, svg) { margin-inline: .9rem; }
+  .code-card .n3d:not([data-pelny]) > :is(.n3d-view, svg) { border-radius: 0; }
+}
+
+/* rysunek nad sterowaniem ma pełną szerokość, ale zostawia miejsce na suwaki na tym samym ekranie */
+@media (min-width: 48rem) { .fig:has(.fig-ws) .fz > svg { max-height: min(62vh, 36rem); } }
+
+/* ── powiększenie: ten sam element nad całą stroną ── */
+.okno-rys { display: contents; }
+html[data-rys-pelny] { overflow: hidden; }
+[data-pelny] { position: fixed; inset: 0; z-index: 90; display: block; width: 100vw !important; max-width: none !important; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--card); color: var(--ink); }
+[data-pelny].fig, [data-pelny].n3d, [data-pelny] > :is(.fig, .n3d, .wzor) { display: grid; align-content: start; grid-auto-rows: max-content; gap: .8rem; max-width: none !important; width: auto; min-height: 100%; margin: 0 !important; padding: 0 .9rem max(1.2rem, env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: var(--card); }
+[data-pelny] :is(.fig, .n3d) > .fig-head, [data-pelny]:is(.fig, .n3d) > .fig-head { position: sticky; top: 0; z-index: 4; margin: 0 -.9rem; padding: max(.5rem, env(safe-area-inset-top)) .9rem .5rem; background: var(--card); border-bottom: 1px solid var(--line); }
+[data-pelny] .fig-head .fig-nb { width: 2.6rem; height: 2.6rem; } [data-pelny] .fig-head .fig-nb.is-zamknij { width: auto; }
+[data-pelny] .fig-nb.is-uwaga { display: none; }
+[data-pelny] .fig-tyt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+[data-pelny] .fz { overflow: auto; overscroll-behavior: contain; border-radius: var(--radius); background: var(--paper); }
+[data-pelny] .fz > svg { width: calc(100% * var(--z, 1)); max-width: none; max-height: none; height: auto; }
+/* telefon: rysunek zostaje u góry, a sterowanie przewija się pod nim */
+@media (max-width: 63.99rem) {
+  [data-pelny]:has(.fig-ws) .fz { position: sticky; top: 3.7rem; z-index: 3; max-height: 52dvh; }
+}
+/* komputer: rysunek po lewej na całą wysokość, sterowanie i opis w kolumnie po prawej */
+@media (min-width: 64rem) {
+  [data-pelny].fig, [data-pelny] > .fig, [data-pelny].n3d:has(> .n3d-view) { display: flex; flex-direction: column; gap: .9rem; padding-left: calc(100vw - 28rem); }
+  [data-pelny].fig > .fig-head, [data-pelny] > .fig > .fig-head, [data-pelny].n3d:has(> .n3d-view) > .fig-head { margin-left: calc(-100vw + 28rem); padding-left: 1.4rem; }
+  [data-pelny] .fz, [data-pelny].n3d > .n3d-view { position: fixed; left: 1.4rem; top: 4.4rem; width: calc(100vw - 30.8rem); height: calc(100dvh - 5.6rem); aspect-ratio: auto; }
+  [data-pelny] .fz > svg { min-height: 100%; }
+  [data-pelny].n3d:has(> .n3d-view) { container-type: normal; }
+  /* siły, ciecz, mapa ciepła: model albo mapa po lewej, panel po prawej */
+  [data-pelny] :is(.si-uklad:not(.is-dwa), .cm-uklad) { grid-template-columns: minmax(0, 1fr) 26rem; gap: 1.4rem; }
+  [data-pelny] .si-uklad:not(.is-dwa) .n3d-view { aspect-ratio: auto; height: calc(100dvh - 14rem); }
+  [data-pelny] .cm-pole { justify-self: center; width: min(100%, 100dvh); }
+  [data-pelny] .si-dl { grid-template-columns: 1fr; } [data-pelny] .cm-skala { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -4,7 +4,8 @@
   zostaje na olej. Wykres pod modelem to krzywa materiałowa powierzchni. Rachunki: lib/chropowatosc.ts (mapa, starcie).
 */
 import { useEffect, useId, useMemo, useState } from "react";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przelaczniki, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { useModel3D, usePrzejazd } from "@/components/tolerancje3d/hak-sceny";
 import { krzywa, mapa, NAZWY, starcie, type RodzajPow } from "@/lib/chropowatosc";
 
@@ -18,16 +19,20 @@ export default function Docieranie3D() {
   useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ r, poziom: poz, olej }); }, [stan, scena, r, poz, olej]);
   return (
     <figure className="n3d t3d" aria-label="Model 3D: docieranie powierzchni, pole styku i miejsce na olej">
-      <Przyciski label="Powierzchnia" v={r} set={(x) => setR(x as RodzajPow)} items={RODZ.map((k) => [k, NAZWY[k]])} />
+      <PasekRysunku title="Docieranie: styk i miejsce na olej" skala={false} />
       <div className="n3d-view" ref={box}>
         <div className="t3d-ety" ref={et} aria-hidden />
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Wykres pod spodem działa bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
-      <div className="ws-rows ws-slowa"><Suwak id={`${id}g`} sym="Starto" min={0} max={MAX} step={0.1} v={g} set={setG} txt={`${pl(gl)} µm`} /></div>
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj" : "Docieraj"}</button>
-        <button type="button" className="pill-f" aria-pressed={olej} onClick={() => setOlej(!olej)}>Olej</button>
-        <button type="button" className="pill-f" disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()}>Ustaw widok</button>
+      <div className="ster">
+        <Przyciski label="Powierzchnia" v={r} set={(x) => setR(x as RodzajPow)} items={RODZ.map((k) => [k, NAZWY[k]])} />
+        <Przelaczniki label="Pokaż" items={[{ n: "Olej", on: olej, set: setOlej }]} />
+      </div>
+      <div className="ws-rows"><Suwak id={`${id}g`} n="Starta warstwa" min={0} max={MAX} step={0.1} v={g} set={setG} txt={`${pl(gl)} µm`} /></div>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={przelacz} />
+        <Przywroc zmienione={g !== 2 || r !== "gladzona"} onClick={() => { setG(2); setR("gladzona"); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <dl className="t3d-trzy" aria-live={mierzy ? "off" : "polite"}>
         <div className="is-on"><dt>Pole styku</dt><dd>{Math.round(w.styk * 100)}%</dd></div>

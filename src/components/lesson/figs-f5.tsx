@@ -34,7 +34,7 @@ export function CycleSteps() {
           <Num x={m.X(hx) - 16} y={m.Y(26)} n={2} />
           <Num x={m.X(hx) - 14} y={m.Y(-5)} n={3} />
           <Num x={m.X(hx) + 18} y={m.Y(26)} n={4} />
-          <Pt x={m.X(0)} y={m.Y(50)} dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(50)} />
         </g>
       )}
     </Fig>

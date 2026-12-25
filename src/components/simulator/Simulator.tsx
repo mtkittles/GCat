@@ -4,7 +4,7 @@ import { jakoscDla, materialZProgramu, urzadzenie, useJakosc3d } from "./wyglad3
 import { mono } from "./canvasFont";
 import { useLightTheme } from "./simTheme";
 import { SIM_DARK, SIM_LIGHT } from "./simPalette";
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -1376,7 +1376,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <OverrideKnob value={feed} onChange={setFeed} label="Override posuwu (FEED)" size={showcase ? 40 : 46} />
         <span className="sp-feed-cap" aria-hidden><b>FEED</b><span>%</span></span>
       </div>
-      <input type="range" className="sim-scrub" min={0} max={total || 1} step={KROK_SUWAKA} value={progress}
+      <input type="range" className="sim-scrub" min={0} max={total || 1} step={KROK_SUWAKA} value={progress} style={{ "--p": `${total ? (100 * progress) / total : 0}%` } as CSSProperties}
         onChange={(e) => { userPlay(false); setProgress(zSuwaka(Number(e.target.value), total)); }} aria-label="Postęp programu" />
     </div>
   );

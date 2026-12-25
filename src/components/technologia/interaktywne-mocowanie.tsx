@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { SCHUNK, silaOdsrodkowa, silaSkuteczna, UDZIAL_MAX, type Zacisk } from "@/lib/uchwyt";
-import { Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Dział Mocowanie — rysunki z suwakami. Siła zacisku uchwytu a obroty (raport 08.04): zacisk z zewnątrz i rozprężny,
@@ -16,7 +16,7 @@ const pl = (x: number, d: number) => x.toFixed(d).replace(/\.?0+$/, "").replace(
 
 const NMAX = 3000, X0 = 186, X1 = 342, Y0 = 186, YT = 46;
 
-export function ChuckForce() {
+export const ChuckForce = zPrzykladem(function ChuckForce() {
   const id = useId();
   const [z, setZ] = useState<Zacisk>("zew");
   const [f0, setF0] = useState(SCHUNK.f0 / 1000);
@@ -45,11 +45,11 @@ export function ChuckForce() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Sposób zacisku" v={z} set={(x) => setZ(x as Zacisk)} items={[["zew", "z zewnątrz"], ["wew", "rozprężnie w otworze"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-f`} sym={<>Fsp0 <span className="sr-only">siła początkowa na postoju</span></>} min={10} max={100} step={1} v={f0} set={setF0} txt={`${pl(f0, 1)} kN`} />
-          <Suwak id={`${id}-m`} sym={<>ΣMc <span className="sr-only">suma masa razy promień szczęk</span></>} min={0.1} max={5} step={0.1} v={m} set={setM} txt={`${pl(m, 3)} kg·m`} />
-          <Suwak id={`${id}-n`} sym={<>n <span className="sr-only">obroty</span></>} min={0} max={NMAX} step={50} v={n} set={setN} txt={`${n} obr/min`} />
+          <Suwak id={`${id}-f`} n="Siła zacisku na postoju" sym="F_sp0" min={10} max={100} step={1} v={f0} set={setF0} txt={`${pl(f0, 1)} kN`} />
+          <Suwak id={`${id}-m`} n="Suma masa · promień szczęk" sym="ΣM_c" min={0.1} max={5} step={0.1} v={m} set={setM} txt={`${pl(m, 3)} kg·m`} />
+          <Suwak id={`${id}-n`} n="Obroty" sym="n" min={0} max={NMAX} step={50} v={n} set={setN} txt={`${n} obr/min`} />
         </div>
-        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setZ("zew"); setF0(SCHUNK.f0 / 1000); setM(SCHUNK.sumaM); setN(SCHUNK.n); }}>Wczytaj przykład SCHUNK</button></div>
+        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setZ("zew"); setF0(SCHUNK.f0 / 1000); setM(SCHUNK.sumaM); setN(SCHUNK.n); }}>Wczytaj przykład SCHUNK</button><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Odśrodkowa</dt><dd>{tys(fc)} N, czyli {Math.round(udzial * 100)}% siły początkowej</dd></div>
           <div><dt>Zacisk</dt><dd>{zero ? "0 N" : `${tys(f)} N`} z początkowych {tys(N0)} N</dd></div>
@@ -99,4 +99,4 @@ export function ChuckForce() {
       )}
     </Fig>
   );
-}
+});

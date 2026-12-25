@@ -265,7 +265,7 @@ export function VcVsDiameter() {
   const dRowne = (1000 * 200) / (Math.PI * 1000); // tu oba tryby dają tę samą Vc
   return (
     <Fig id="tvd" title="Vc w funkcji średnicy na tokarce" h={248}
-      legend={[["cut", "G97 S1000 — stałe obroty"], ["acc", "G96 S200, limit 3000 obr/min"]]}
+      legend={[["s2", "G97 S1000 — stałe obroty"], ["acc", "G96 S200, limit 3000 obr/min"]]}
       caption={<>Przy stałych obrotach Vc maleje liniowo ze średnicą; przy G96 jest stała, dopóki obroty nie dojdą do limitu na ⌀21 mm. Na ⌀64 mm obie nastawy dają tę samą Vc.</>}>
       {(c) => (
         <g>
@@ -282,7 +282,7 @@ export function VcVsDiameter() {
               <T x={x0 - 5} y={Y(v) + 4} anchor="end" cls="t-tick">{v}</T>
             </g>
           ))}
-          <line x1={X(0)} y1={Y(0)} x2={X(100)} y2={Y(314)} className="p-cut thick" />
+          <line x1={X(0)} y1={Y(0)} x2={X(100)} y2={Y(314)} className="p-s2 thick" />
           <path d={`M ${X(0)} ${Y(0)} L ${X(dLim)} ${Y(200)} L ${X(100)} ${Y(200)}`} className="p-acc thick" fill="none" />
           <line x1={X(dLim)} y1={Y(200)} x2={X(dLim)} y2={y0} className="p-ext" />
           <circle cx={X(dLim)} cy={Y(200)} r={3.5} className="pt" />
@@ -416,7 +416,7 @@ export function KcVsThickness() {
   const marks: [number, string][] = [[0.4, "κr 90°"], [0.4 * Math.SQRT1_2, "κr 45°"]];
   return (
     <Fig id="tkc" title="Cieńszy wiór, większa właściwa siła skrawania" h={248}
-      legend={[["acc", "kc = kc1 · h^−mc"], ["cut", "przykład z artykułu"]]}
+      legend={[["acc", "kc = kc1 · h^−mc"], ["s2", "przykład z artykułu"]]}
       caption={<>Krzywa dla kc1 = 1500 N/mm² i mc = 0,29, wartości przyjęte do rachunku; kształt zależności według modelu Kienzlego.</>}>
       {(c) => (
         <g>
@@ -437,7 +437,7 @@ export function KcVsThickness() {
           {marks.map(([h, l]) => (
             <g key={l}>
               <line x1={X(h)} y1={Y(kc(h))} x2={X(h)} y2={y0} className="p-ext" />
-              <circle cx={X(h)} cy={Y(kc(h))} r={4} className="p-fill-cut" />
+              <circle cx={X(h)} cy={Y(kc(h))} r={4} className="p-fill-s2" />
               <T x={X(h) + 6} y={Y(kc(h)) - 8} cls="t-sm t-mono">{Math.round(kc(h))} ({l})</T>
             </g>
           ))}

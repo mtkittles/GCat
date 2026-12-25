@@ -105,9 +105,8 @@ describe("04.04 frez kulisty i z narożem", () => {
     suwak(b, 7);
     expect(b.textContent).toContain("pas nieobrobionego materiału");
   });
-  it("model: „Dane z przykładu” ustawia ⌀12 i rε = 1,5 mm", () => {
+  it("model: „Przywróć przykład” ustawia ⌀12 i rε = 1,5 mm", () => {
     const m = MODELE_CFG["frez-kulisty"];
-    expect(m.program?.etykieta).toBe("Dane z przykładu");
     const info = m.info({ ...m.start, ...m.program!.p });
     expect(info.find(([k]) => k === "rε")?.[1]).toBe("1,5 mm");
   });

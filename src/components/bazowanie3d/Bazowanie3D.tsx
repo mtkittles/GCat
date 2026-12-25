@@ -4,7 +4,9 @@
   zasada 3-2-1 krok po kroku z licznikiem stopni swobody, ruchy swobodne (animacja), błędy ustalenia
   (przestalenie, oparcia za blisko). three.js ładuje się dynamicznie po wejściu modelu w widok.
 */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przyciski, Przelaczniki, Suwak } from "@/components/sterowanie";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DOF, DOF_OPIS, opis, przestalone, zablokowane, type Dof, type Tryb } from "./logika";
 import type { EtykietaB, ScenaB, WidokB } from "./scena-bazowanie";
 
@@ -18,6 +20,7 @@ const WIDOKI: { k: WidokB; label: string }[] = [
 ];
 
 export default function Bazowanie3D({ children }: { children?: ReactNode }) {
+  const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const scena = useRef<ScenaB | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
@@ -57,12 +60,7 @@ export default function Bazowanie3D({ children }: { children?: ReactNode }) {
 
   return (
     <figure className="n3d b3d" aria-label="Model 3D: ustalanie kostki z rowkiem w przyrządzie, zasada 3-2-1">
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Tryb">
-          {TRYBY.map((t) => <button key={t.k} type="button" className="pill-f" aria-pressed={tryb === t.k} onClick={() => zmienTryb(t.k)}>{t.label}</button>)}
-        </div>
-      </div>
-
+      <PasekRysunku title="Ustalanie kostki: zasada 3-2-1" skala={false} />
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && (
           <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Zasadę 3-2-1 pokazuje rysunek w artykule." : "Model 3D ładuje się po przewinięciu do niego."}</p>
@@ -74,16 +72,12 @@ export default function Bazowanie3D({ children }: { children?: ReactNode }) {
         )}
       </div>
 
-      {tryb === "321" && (
-        <div className="n3d-bar">
-          <div className="n3d-grp" role="group" aria-label="Podpory">
-            <span className="n3d-l" aria-hidden>Podpory {krok}/6</span>
-            <button type="button" className="pill-f" disabled={krok <= 0} onClick={() => setKrok(krok - 1)}>Wstecz</button>
-            <button type="button" className="pill-f" disabled={krok >= max} onClick={() => setKrok(krok + 1)}>Dalej</button>
-            <button type="button" className="pill-f" disabled={krok === 0} onClick={() => setKrok(0)}>Od nowa</button>
-          </div>
-        </div>
-      )}
+      <div className="ster">
+        <Przyciski label="Ustalenie" v={tryb} set={(k) => zmienTryb(k as Tryb)} items={TRYBY.map((t) => [t.k, t.label])} />
+        <Przyciski label="Widok" v={widok} disabled={stan !== "gotowa"} set={(k) => pokaz(k as WidokB)} items={WIDOKI.map((w) => [w.k, w.label])} />
+        <Przelaczniki label="Pokaż" items={[{ n: "Ruchy", on: ruch, set: setRuch, disabled: stan !== "gotowa" }]} />
+      </div>
+      {tryb === "321" && <div className="ws-rows"><Suwak id={`${id}k`} n="Podpory" min={0} max={max} step={1} v={krok} set={setKrok} txt={`${krok} z 6`} /></div>}
 
       <p className="b3d-licznik">Pozostałe stopnie swobody przy zachowaniu kontaktu: <b>{DOF.length - z.size}</b></p>
       <ul className="b3d-dof" aria-label="Stopnie swobody">
@@ -98,14 +92,6 @@ export default function Bazowanie3D({ children }: { children?: ReactNode }) {
       </ul>
       <p className="b3d-opis" aria-live="polite">{opis(tryb, krok)}</p>
 
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Widok">
-          {WIDOKI.map((w) => <button key={w.k} type="button" className="pill-f" aria-pressed={widok === w.k} disabled={stan !== "gotowa"} onClick={() => pokaz(w.k)}>{w.label}</button>)}
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Pokaż">
-          <button type="button" className="pill-f" aria-pressed={ruch} disabled={stan !== "gotowa"} onClick={() => setRuch(!ruch)}>Ruchy</button>
-        </div>
-      </div>
       <p className="n3d-help">Przeciągnij, żeby obrócić; kółko albo dwa palce przybliżają. Strzałki w kolorach osi (X czerwona, Y zielona, Z niebieska) to ruchy, które kostka jeszcze może wykonać; przycisk „Ruchy” pokazuje je po kolei.</p>
       {children ? <figcaption className="cap">{children}</figcaption> : null}
     </figure>

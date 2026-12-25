@@ -111,7 +111,7 @@ Z rachunku wychodzi posuw większy o dwie trzecie, a po zaokrągleniu do 0,17 mm
 
 **Oba wpływy naraz.** Współczynniki się mnożą. Suwaki liczą fz z docelowego hex, nie z posuwu już skorygowanego. Rachunek dotyczy prostej krawędzi. Płytki okrągłe i frezy kuliste mają inną geometrię.
 
-<WzorSuwaki f="f_z = \frac{h_{ex}}{\sin \kappa_r \cdot C}" wynik="f_z" jednostka="mm" oblicz="h / (sin(k) * 2 * sqrt(a * (1 - a)))" zmienne="h: h_{ex} [mm] 0,02–0,3 co 0,01 = 0,1; k: \kappa_r [°] 10–90 co 5 = 90; a: a_e/D_c 0,02–0,5 co 0,01 = 0,1" cyfry="3" warunek="h / (sin(k) * 2 * sqrt(a * (1 - a))) <= 3 * h ~ Posuw ponad trzy razy większy od hex. Sprawdź największe fz freza i obciążenie w narożach." caption="Posuw na ostrze z docelowej grubości warstwy: przelicz sam" />
+<WzorSuwaki f="f_z = \frac{h_{ex}}{\sin \kappa_r \cdot C}" wynik="f_z" jednostka="mm" oblicz="h / (sin(k) * 2 * sqrt(a * (1 - a)))" zmienne="h: h_{ex} (największa grubość wióra) [mm] 0,02–0,3 co 0,01 = 0,1; k: \kappa_r (kąt przystawienia) [°] 10–90 co 5 = 90; a: a_e/D_c (szerokość skrawania do średnicy) 0,02–0,5 co 0,01 = 0,1" cyfry="3" warunek="h / (sin(k) * 2 * sqrt(a * (1 - a))) <= 3 * h ~ Posuw ponad trzy razy większy od hex. Sprawdź największe fz freza i obciążenie w narożach." caption="Posuw na ostrze z docelowej grubości warstwy: przelicz sam" />
 
 ## Na co uważać \{#na-co-uważać}
 

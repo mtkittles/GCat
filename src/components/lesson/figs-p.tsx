@@ -32,7 +32,7 @@ export function MillMachine() {
           <rect x={56} y={170} width={70} height={22} fill={c.hatch} className="p-con" />
           <line x1={24} y1={182} x2={52} y2={182} className="p-acc thick" markerStart={c.a("acc")} markerEnd={c.a("acc")} />
           <T x={30} y={176} cls="t-acc t-b t-sm">X</T>
-          <circle cx={36} cy={154} r={6} className="p-acc" fill="none" /><circle cx={36} cy={154} r={1.8} className="pt-rap" />
+          <circle cx={36} cy={154} r={6} className="p-acc" fill="none" /><circle cx={36} cy={154} r={1.8} className="pt-acc" />
           <T x={46} y={158} cls="t-acc t-b t-sm">Y</T>
           <line x1={143} y1={88} x2={143} y2={56} className="p-acc thick" markerStart={c.a("acc")} markerEnd={c.a("acc")} />
           <T x={148} y={70} cls="t-acc t-b t-sm">Z</T>
@@ -53,7 +53,7 @@ export function MillMachine() {
           <Spindle x={258} y={86} c={c} />
           <line x1={294} y1={206} x2={338} y2={206} className="p-acc thick" markerStart={c.a("acc")} markerEnd={c.a("acc")} />
           <T x={340} y={200} anchor="end" cls="t-acc t-b t-sm">X</T>
-          <circle cx={322} cy={180} r={6} className="p-acc" fill="none" /><circle cx={322} cy={180} r={1.8} className="pt-rap" />
+          <circle cx={322} cy={180} r={6} className="p-acc" fill="none" /><circle cx={322} cy={180} r={1.8} className="pt-acc" />
           <T x={332} y={184} cls="t-acc t-b t-sm">Y</T>
           <line x1={315} y1={88} x2={315} y2={56} className="p-acc thick" markerStart={c.a("acc")} markerEnd={c.a("acc")} />
           <T x={320} y={70} cls="t-acc t-b t-sm">Z</T>
@@ -81,7 +81,7 @@ export function ToolAssembly() {
           <rect x={156} y={96} width={28} height={16} className="holder" />
           <rect x={160} y={112} width={20} height={44} className="holder" />
           <FrezPion id="pfp2" x={160 + (20) / 2} yTip={156 + (58)} d={20} lc={58} />
-          <circle cx={170} cy={214} r={3.4} className="pt-rap" />
+          <circle cx={170} cy={214} r={3.4} className="pt-acc" />
           <T x={186} y={232} cls="t-acc t-b t-sm">punkt programowany</T>
           {/* linie pomocnicze wymiarów */}
           <line x1={88} y1={214} x2={160} y2={214} className="p-cons" />
@@ -131,7 +131,7 @@ export function SetupSide() {
           <rect x={X(80)} y={Y(-6)} width={12 * k} height={2 * k} style={{ fill: "color-mix(in srgb, var(--red) 55%, transparent)", stroke: "var(--red)" }} />
           <T x={X(94)} y={Y(-8) + 4} cls="t-mono t-sm t-bad">Z−8</T>
 
-          <circle cx={X(0)} cy={Y(0)} r={3.4} className="pt-rap" />
+          <circle cx={X(0)} cy={Y(0)} r={3.4} className="pt-acc" />
           <T x={X(2)} y={Y(0) - 6} cls="t-acc t-b">W</T>
           <Dim c={c} x1={X(40)} y1={Y(0)} x2={X(40)} y2={Y(-20)} label="20" lside={1} />
           <Dim c={c} x1={X(102)} y1={Y(-6)} x2={X(102)} y2={Y(-20)} label="14" lside={1} />

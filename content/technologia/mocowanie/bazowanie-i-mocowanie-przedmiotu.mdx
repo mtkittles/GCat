@@ -99,7 +99,7 @@ Wybierz etap, żeby zobaczyć tę samą grupę styków w obu rzutach naraz:
 
 Zestawienie opisuje niezależne ograniczenia przy zachowanym kontakcie, prostopadłych bazach i właściwym rozmieszczeniu punktów. Styk jednostronny sam nie zapobiega odsunięciu, dlatego potrzebny jest docisk. Zero pozostałych stopni swobody nie mówi też, czy siła mocowania wystarczy.
 
-Model 3D pokazuje to krok po kroku. Przycisk „Dalej” dokłada kolejne styki, a strzałki znikają razem z odebranymi ruchami. Licznik schodzi z 6 przez 3 i 1 do 0.
+Model 3D pokazuje to krok po kroku. Suwak „Podpory” dokłada kolejne styki, a strzałki znikają razem z odebranymi ruchami. Licznik schodzi z 6 przez 3 i 1 do 0.
 
 <Diagram id="tech-bazowanie-3d" />
 
@@ -159,7 +159,7 @@ Imadło to nie jedyny przyrząd. Porównanie łap, płyty magnetycznej i podciś
 
   **Skąd wziąć μ.** Schmalz podaje dla przyssawek μ = 0,2–0,3 przy powierzchni mokrej i 0,1–0,3 przy naoliwionej. To dane z przenoszenia przedmiotów. W instrukcji klocka do obróbki ten sam producent przyjmuje w przykładzie μ = 0,21 i każe sprawdzić siły własną próbą.
 
-  <WzorSuwaki f="F_{gr} = \frac{\mu \cdot \Delta p \cdot A_{eff}}{S}" wynik="F_{gr}" jednostka="N" oblicz="mu * p * A / s" zmienne="A: A_{eff} [mm²] 1000–100000 co 1000 = 30000; p: \Delta p [MPa] 0,02–0,09 co 0,01 = 0,08; mu: \mu [–] 0,1–0,6 co 0,05 = 0,2; s: S [–] 1,5–3 co 0,5 = 2" cyfry="0" caption="Obliczona granica przesuwu ze współczynnikiem S, nie wartość dopuszczalna" />
+  <WzorSuwaki f="F_{gr} = \frac{\mu \cdot \Delta p \cdot A_{eff}}{S}" wynik="F_{gr}" jednostka="N" oblicz="mu * p * A / s" zmienne="A: A_{eff} (pole objęte podciśnieniem) [mm²] 1000–100000 co 1000 = 30000; p: \Delta p (różnica ciśnień) [MPa] 0,02–0,09 co 0,01 = 0,08; mu: \mu (współczynnik tarcia) [–] 0,1–0,6 co 0,05 = 0,2; s: S (współczynnik bezpieczeństwa) [–] 1,5–3 co 0,5 = 2" cyfry="0" caption="Obliczona granica przesuwu ze współczynnikiem S, nie wartość dopuszczalna" />
 </Rozwin>
 
 ## W G-kodzie \{#w-g-kodzie}

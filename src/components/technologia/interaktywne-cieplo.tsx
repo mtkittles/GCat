@@ -5,7 +5,7 @@ import { Fig, T } from "@/components/fig";
 import { czasObrotu, temperaturaToczenia, temperaturaZeba, wymiar20, wymiarW } from "@/lib/cieplo";
 import { dyfuzyjnosc, MAT_CIEPLNE, type MatCieplny } from "@/lib/materialy-cieplne";
 import { Chip, chipGeo, dp, Noz, nozGeo, type Pt } from "./fig-skrawanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Ciepło i temperatura (raport 01–09, 07.L04): grafiki poza mapą nagrzania (components/cieplo/Mapa). Rachunki: lib/cieplo.ts, dane: lib/materialy-cieplne.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -13,9 +13,9 @@ const pl = (x: number, d = 0) => x.toFixed(d).replace(".", ",").replace("-", "�
 
 /* ================= toczenie ciągłe a frezowanie ================= */
 const ZWOLN = 60, KONIEC = 130, ZAKRES = 160;
-export function TurnVsMill() {
+export const TurnVsMill = zPrzykladem(function TurnVsMill() {
   const id = useId(), [n, setN] = useState(1200), [z, setZ] = useState("1"), [kat, setKat] = useState(90), [ms, setMs] = useState(30), [t0, setT0] = useState(0);
-  const [ref, czas, play, setPlay] = useClock(true);
+  const [ref, czas, play, setPlay] = useClock();
   const To = czasObrotu(n), t = play ? (ms + ((czas - t0) * 1000) / ZWOLN) % ZAKRES : ms, tk = (To * kat) / 360, wKon = t % To < tk, Z = Number(z);
   const X = (x: number) => r1(40 + (x / ZAKRES) * 304), YT = (v: number) => r1(96 - v * 62), YF = (v: number) => r1(212 - v * 62);
   const linie = useMemo(() => { const N = 320, a: string[] = [], b: string[] = []; for (let i = 0; i <= N; i++) { const s = (i / N) * ZAKRES, x = r1(40 + (s / ZAKRES) * 304), k = i ? "L" : "M"; a.push(`${k}${x} ${r1(96 - temperaturaToczenia(s, KONIEC) * 62)}`); b.push(`${k}${x} ${r1(212 - temperaturaZeba(s, n, kat) * 62)}`); } return [a.join(""), b.join("")]; }, [n, kat]);
@@ -23,18 +23,18 @@ export function TurnVsMill() {
   const tT = temperaturaToczenia(t, KONIEC), tF = temperaturaZeba(t, n, kat), faza = t < 60 ? "nagrzewa się" : t < KONIEC ? "blisko stanu ustalonego" : "po wyjściu z materiału stygnie";
   return (
     <Fig id="ctf" title="To samo miejsce ostrza: toczenie i frezowanie" h={244}
-      legend={[["acc", "temperatura względna"], ["cut", "kontakt z materiałem"], ["cons", "wejścia pozostałych zębów"]]}
+      legend={[["acc", "temperatura względna"], ["s2", "kontakt z materiałem"], ["cons", "wejścia pozostałych zębów"]]}
       caption={<>Model poglądowy: ten sam strumień ciepła i to samo miejsce na ostrzu, 100% to stan ustalony w toczeniu. Nagrzewanie środka pola styku o promieniu 0,5 mm, węglik, bez cieczy. Animacja jest {ZWOLN} razy wolniejsza od procesu.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-t`} sym="czas" min={0} max={ZAKRES - 1} step={1} v={Math.round(t)} set={(v) => { setPlay(false); setMs(v); }} txt={`${Math.round(t)} ms`} />
-          <Suwak id={`${id}-n`} sym="n" min={600} max={3000} step={100} v={n} set={setN} txt={`${n} obr/min`} />
-          <Suwak id={`${id}-k`} sym="kontakt" min={30} max={180} step={10} v={kat} set={setKat} txt={`${kat}°`} />
+          <Suwak id={`${id}-t`} n="Czas" sym="t" min={0} max={ZAKRES - 1} step={1} v={Math.round(t)} set={(v) => { setPlay(false); setMs(v); }} txt={`${Math.round(t)} ms`} />
+          <Suwak id={`${id}-n`} n="Obroty" sym="n" min={600} max={3000} step={100} v={n} set={setN} txt={`${n} obr/min`} />
+          <Suwak id={`${id}-k`} n="Kąt kontaktu zęba" min={30} max={180} step={10} v={kat} set={setKat} txt={`${kat}°`} />
         </div>
         <Przyciski radio label="Liczba zębów freza" v={z} set={setZ} items={[["1", "1 ząb"], ["2", "2 zęby"], ["4", "4 zęby"]]} />
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}><span>toczenie: <b>{pl(100 * tT)}%</b>, {faza}</span><span>wybrany ząb: <b>{pl(100 * tF)}%</b>, {wKon ? "w materiale" : "poza materiałem"}</span></div>
         <p className="t83-dna">Obrót trwa <b>{pl(To, 1)} ms</b>, kontakt tego zęba {pl(tk, 1)} ms. {Z > 1 ? `Kolejne zęby wchodzą co ${pl(To / Z, 1)} ms, ale wybrany ząb wraca dopiero po całym obrocie.` : "Ten czas nie zależy od liczby zębów."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(czas); else setMs(Math.round(t)); setPlay(v); }} /><button type="button" className="ia-play" disabled={n === 1200 && kat === 90 && z === "1"} onClick={() => { setN(1200); setKat(90); setZ("1"); }}>Wróć do przykładu</button></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(czas); else setMs(Math.round(t)); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -50,26 +50,26 @@ export function TurnVsMill() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= rozszerzalność ================= */
 const GG = 100.015, GD = 99.985;
-export function ShaftCooling() {
+export const ShaftCooling = zPrzykladem(function ShaftCooling() {
   const id = useId(), [d, setD] = useState(100), [T1, setT1] = useState(45), [mat, setMat] = useState("stal");
   const al = mat === "stal" ? 11.5 : MAT_CIEPLNE.find((m) => m.id === mat)!.alfa, d20 = wymiar20(d, T1, al), dm = (d - d20) * 1000, X = (v: number) => r1(Math.min(350, Math.max(10, 180 + (v - 100) * 2400)));
   const ok = (v: number) => v <= GG && v >= GD, sl = (v: number) => (ok(v) ? "w polu tolerancji" : v > GG ? "powyżej górnej granicy" : "poniżej dolnej granicy"), w = wymiarW(d20, T1, al);
   return (
     <Fig id="cwr" title="Wałek ⌀100 ±0,015 stygnie do 20 °C" h={190}
-      legend={[["cut", "pole tolerancji"]]}
+      legend={[["s2", "pole tolerancji"]]}
       caption={<>Tolerancja przyjęta do przykładu. Model zakłada jednakową temperaturę całego wałka i swobodne kurczenie. Nie uwzględnia temperatury przyrządu ani niepewności pomiaru.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-d`} sym="odczyt" min={99.98} max={100.06} step={0.005} v={d} set={setD} txt={`${pl(d, 3)} mm`} />
-          <Suwak id={`${id}-t`} sym="temp." min={20} max={60} step={1} v={T1} set={setT1} txt={`${T1} °C`} />
+          <Suwak id={`${id}-d`} n="Zmierzona średnica" sym="d" min={99.98} max={100.06} step={0.005} v={d} set={setD} txt={`${pl(d, 3)} mm`} />
+          <Suwak id={`${id}-t`} n="Temperatura wałka" sym="T" min={20} max={60} step={1} v={T1} set={setT1} txt={`${T1} °C`} />
         </div>
         <Przyciski radio label="Materiał" v={mat} set={setMat} items={[["stal", "stal, α 11,5"], ["1.4301", "1.4301, α 16"], ["6082", "6082 T6, α 23,1"]]} />
         <div className="ws-wynik" aria-live="polite"><span>w {T1} °C: <b>{pl(w, 4)} mm</b>, {sl(d)}</span><span>w 20 °C: <b>{pl(d20, 4)} mm</b>, {sl(d20)}</span><span>różnica: <b>{pl(dm, 2)} µm</b></span></div>
-        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => setT1(20)}>Ostudź do 20 °C</button><button type="button" className="ia-play" disabled={d === 100 && T1 === 45 && mat === "stal"} onClick={() => { setD(100); setT1(45); setMat("stal"); }}>Wróć do przykładu</button></div>
+        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => setT1(20)}>Ostudź do 20 °C</button><Przywroc /></div>
       </div>}>
       {(c) => (
         <g>
@@ -84,7 +84,7 @@ export function ShaftCooling() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= właściwości sześciu materiałów ================= */
 const WL: { k: string; n: string; j: string; w: (m: MatCieplny) => number; d: number; opis: string }[] = [

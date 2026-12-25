@@ -31,7 +31,7 @@ export function F81Part() {
           <Dim x1={m.X(30)} y1={m.Y(-20)} x2={m.X(30)} y2={m.Y(20)} off={16} label="40" c={c} lside={1} />
           <line x1={m.X(24)} y1={m.Y(14)} x2={m.X(28.24)} y2={m.Y(18.24)} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(20)} y={m.Y(12)} cls="t-mono t-dim">R6</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
           <Pt x={m.X(-30)} y={m.Y(14)} label="X−30 Y14" pos="w" />
           <Pt x={m.X(-24)} y={m.Y(20)} label="X−24 Y20" pos="n" />
         </g>
@@ -54,8 +54,8 @@ export function F81Path() {
           <path d={`M ${m.X(-30)} ${m.Y(0)} L ${m.X(-30)} ${m.Y(14)} ${arc(m, -24, 20, 6, false)} L ${m.X(-4)} ${m.Y(20)}`} className="p-cut thick" markerEnd={c.a("cut")} />
           <path d={`M ${m.X(-30)} ${m.Y(0)} ${arc(m, -38, 8, 8, true)}`} className="p-arc" markerEnd={c.a("arc")} />
           <line x1={m.X(-38)} y1={m.Y(8)} x2={m.X(-46)} y2={m.Y(8)} className="p-cut" markerEnd={c.a("cut")} />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="se" cls="t-acc t-b" dot="pt-rap" />
-          <Pt x={m.X(-46)} y={m.Y(-8)} dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="se" cls="t-acc t-b" dot="pt-acc" />
+          <Pt x={m.X(-46)} y={m.Y(-8)} />
           <Step x={m.X(-46) - 4} y={m.Y(-8) + 15} n={1} />
           <Step x={m.X(-38)} y={m.Y(-8) + 15} n={2} />
           <Step x={m.X(-30) + 13} y={m.Y(0) + 3} n={3} />

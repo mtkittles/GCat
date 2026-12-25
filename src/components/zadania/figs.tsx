@@ -118,7 +118,7 @@ export function ProstokatR10Fig() {
           <Dim x1={m.X(80)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(0)} off={-14} label="50" c={c} lside={-1} />
           <line x1={m.X(70)} y1={m.Y(40)} x2={m.X(77.1)} y2={m.Y(47.1)} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(66)} y={m.Y(36)} anchor="end" cls="t-mono t-dim">4 × R10</T>
-          <Pt x={m.X(10)} y={m.Y(0)} label="S  X10 Y0" pos="s" cls="t-mono t-sm t-b" dot="pt-cut" />
+          <Pt x={m.X(10)} y={m.Y(0)} label="S  X10 Y0" pos="s" cls="t-mono t-sm t-b" dot="pt-acc" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="w" cls="t-b" />
           <Section c={c} z={20} cuts={[{ z: -3, label: "3" }]} />
         </g>
@@ -324,7 +324,7 @@ export function KompensacjaFig() {
           <Dim x1={m.X(0)} y1={m.Y(45)} x2={m.X(70)} y2={m.Y(45)} off={-14} label="70" c={c} lside={1} />
           <Dim x1={m.X(70)} y1={m.Y(45)} x2={m.X(70)} y2={m.Y(0)} off={-14} label="45" c={c} lside={-1} />
           <line x1={m.X(-20)} y1={m.Y(-20)} x2={m.X(-1.5)} y2={m.Y(-1.5)} className="p-cons" />
-          <Pt x={m.X(-20)} y={m.Y(-20)} label="S  X−20 Y−20" pos="s" cls="t-mono t-sm t-b" dot="pt-rap" />
+          <Pt x={m.X(-20)} y={m.Y(-20)} label="S  X−20 Y−20" pos="s" cls="t-mono t-sm t-b" dot="pt-acc" />
           <W m={m} pos="nw" />
           <Section c={c} z={20} cuts={[{ z: -4, label: "4" }]} />
         </g>
@@ -374,7 +374,7 @@ export function HelisaFig() {
           <line x1={m.X(40)} y1={m.Y(40)} x2={m.X(29.4)} y2={m.Y(50.6)} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(31)} y={m.Y(47)} anchor="end" cls="t-mono t-dim">R15</T>
           <Pt x={m.X(40)} y={m.Y(40)} label="C" pos="se" cls="t-b" />
-          <Pt x={m.X(25)} y={m.Y(40)} label="S" pos="w" cls="t-b" dot="pt-arc" />
+          <Pt x={m.X(25)} y={m.Y(40)} label="S" pos="w" cls="t-b" dot="pt-acc" />
           <Dim x1={m.X(0)} y1={m.Y(80)} x2={m.X(40)} y2={m.Y(80)} off={-12} label="40" c={c} lside={1} />
           <Dim x1={m.X(80)} y1={m.Y(40)} x2={m.X(80)} y2={m.Y(0)} off={-12} label="40" c={c} lside={-1} />
           <W m={m} pos="nw" />
@@ -493,7 +493,7 @@ export function ProgramPelnyFig() {
           <Dim x1={m.X(25)} y1={m.Y(0)} x2={m.X(65)} y2={m.Y(0)} off={20} label="40" c={c} lside={-1} />
           <Dim x1={m.X(90)} y1={m.Y(27)} x2={m.X(90)} y2={m.Y(0)} off={-30} label="27" c={c} lside={-1} />
           <line x1={m.X(-10)} y1={m.Y(-10)} x2={m.X(-1.5)} y2={m.Y(-1.5)} className="p-cons" />
-          <Pt x={m.X(-10)} y={m.Y(-10)} label="S" pos="sw" cls="t-mono t-sm t-b" dot="pt-rap" />
+          <Pt x={m.X(-10)} y={m.Y(-10)} label="S" pos="sw" cls="t-mono t-sm t-b" dot="pt-acc" />
           <W m={m} pos="nw" />
           <Section c={c} z={25} cuts={[{ z: -5, label: "5" }, { z: -22, label: "22", x: [0.38, 0.62] }]} marks={[{ z: 2, label: "R2" }]} />
         </g>

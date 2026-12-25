@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
 import { apToczenia, dGranica, dMaxZalecenie, fmt, KIESZEN, naroze, promienToru, WALEK, zaangazowanie } from "@/lib/od-rysunku";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -144,7 +144,7 @@ export function OdRysunku() {
   const [R, setR] = useState(6);
   const [fr, setFr] = useState<number | null>(null);
   const [kol, setKol] = useState<number | null>(null);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const reset = () => { setRowek(false); setTw(null); setAp(null); setD(8); setR(6); setFr(null); setKol(null); setPlay(false); };
   const z = zaangazowanie(D);
   const stan = naroze(R, D);
@@ -179,7 +179,7 @@ export function OdRysunku() {
         <Fig id="odw" title="Toczenie wałka 42CrMo4: ⌀42 → ⌀40" h={252}
           legend={[["acc", "warstwa do zdjęcia (powiększona)"], ["stock", "materiał"]]}
           caption={<>{opisWalek} Proporcje poglądowe.</>}
-          notes={<div className="wzor-suwaki fig-ws fig-obok od-kroki">
+          notes={<div className="wzor-suwaki fig-ws od-kroki">
             <Krok n={1} q="Której twardości szukasz w tabeli? Rysunek: 50 HRC po końcowej obróbce cieplnej. Świadectwo partii: 220 HBW. Toczysz wcześniej." odp={ODP_TWARDOSC} v={tw} set={setTw} />
             <Krok n={2} q="Jaką głębokość skrawania wpiszesz do karty doboru?" odp={ODP_AP} v={ap} set={setAp} />
             <div className="mz-pyt od-krok">
@@ -201,7 +201,7 @@ export function OdRysunku() {
         <Fig id="odk" title="Wykończenie ścian kieszeni 50 × 30 × 12" h={262}
           legend={[["acc", "tor środka freza"], ["bad", "materiał, którego frez nie zdejmie"], ["stock", "przedmiot i frez"]]}
           caption={<>{opisKieszen} Proporcje w skali. Animacja pokazuje tor, nie potwierdza braku kolizji.</>}
-          notes={<div className="wzor-suwaki fig-ws fig-obok od-kroki">
+          notes={<div className="wzor-suwaki fig-ws od-kroki">
             <div className="od-ster">
               <Przyciski label="Frez" radio v={String(D)} set={(v) => setD(Number(v))} items={KIESZEN.frezy.map((d) => [String(d), `⌀${d}`])} />
               <Przyciski label="Promień naroża" radio v={String(R)} set={(v) => { setR(Number(v)); setFr(null); }} items={KIESZEN.promienie.map((r) => [String(r), `R${r}`])} />

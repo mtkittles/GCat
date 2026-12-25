@@ -5,7 +5,7 @@ import { Fig, T } from "@/components/fig";
 import { CYKLI, CZASTKI, drogaCyklu, ETAPY, etap, miSrednie, narostOdPredkosci, profil, przyleganie, sigma, tau, type Tryb, wielkosc } from "@/lib/narost";
 import { add, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, type Pt } from "./fig-skrawanie";
 import { WearPanel } from "./figs-proces";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Tarcie i narost (raport 01–09, 07.L05): cykl z profilem, atlas pięciu zjawisk, prędkość, model Zoreva. Rachunki: lib/narost.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -21,9 +21,9 @@ function Przekroj({ w, pow, hatch, y = 126 }: { w: number; pow?: (x: number) => 
 
 /* ================= cykl narostu i profil ================= */
 const OKRES = 6, PX = 150;                       // s animacji na cykl; px powierzchni na cykl
-export function BueCycle() {
-  const id = useId(), [tryb, setTryb] = useState<Tryb>("niestabilny"), [vc, setVc] = useState(20), [f, setF] = useState("20"), [wolno, setWolno] = useState(false), [duze, setDuze] = useState(false), [c0, setC0] = useState(0), [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true), c = (c0 + (play ? (t - t0) / (OKRES * (wolno ? 3 : 1)) : 0)) % CYKLI;
+export const BueCycle = zPrzykladem(function BueCycle() {
+  const id = useId(), [tryb, setTryb] = useState<Tryb>("niestabilny"), [vc, setVc] = useState(20), [f, setF] = useState("20"), [wolno, setWolno] = useState(false), [duze, setDuze] = useState(false), [c0, setC0] = useState(0.5), [t0, setT0] = useState(0);
+  const [ref, t, play, setPlay] = useClock(), c = (c0 + (play ? (t - t0) / (OKRES * (wolno ? 3 : 1)) : 0)) % CYKLI;
   const zatrzymaj = (v = c) => { setC0(v); setPlay(false); }, ustaw = (v: number) => { setC0(v); setT0(t); };
   const e = etap(tryb, c), w = wielkosc(tryb, c), L = drogaCyklu(vc, Number(f)), X = (v: number) => r1(16 + (v / CYKLI) * 328);
   const krok = () => { const u = c % 1, n = ETAPY.find((x) => x.od > u + 1e-6), s = [0.06, 0.2, 0.45, 0.75, 0.905]; const i = n ? ETAPY.indexOf(n) : 0; zatrzymaj((Math.floor(c) + (n ? 0 : 1) + s[i]) % CYKLI); };
@@ -33,17 +33,17 @@ export function BueCycle() {
     <Fig id="ncy" title="Cykl narostu i ślad na powierzchni" h={352}
       legend={[["bad", "narost"], ["acc", "wiór"], ["cons", "pierwotny zarys powierzchni"], "stock"]}
       caption={<>Schemat, nie pomiar. Wysokość profilu jest powiększona, a cykl ma przyjętą częstotliwość. Z takiego rysunku nie odczytuje się Ra ani Rz.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <p className="ncy-st" aria-live={play ? "off" : "polite"}><b>{tryb === "brak" ? "Bez narostu" : `${e + 1} z 5: ${ETAPY[e].n}`}.</b> {tryb === "stabilny" && e === 3 ? "Narost się utrzymuje. Wymiar zmienia się na początku, a potem prawie wcale." : ETAPY[e].opis}</p>
         <div className="ia-akcje">
           <Odtworz play={play} set={(v) => { if (v) { setT0(t); setPlay(true); } else zatrzymaj(); }} />
           <button type="button" className="ia-play" disabled={tryb === "brak"} onClick={krok}>Krok</button>
           <button type="button" className="ia-play" aria-pressed={wolno} onClick={() => { ustaw(c); setWolno(!wolno); }}>3× wolniej</button>
           <button type="button" className="ia-play" aria-pressed={duze} onClick={() => setDuze(!duze)}>Powiększ krawędź</button>
-          <button type="button" className="ia-play" onClick={() => ustaw(0)}>Od początku</button>
+          <Przywroc />
         </div>
         <Przyciski radio label="Przypadek" v={tryb} set={(v) => setTryb(v as Tryb)} items={[["brak", "bez narostu"], ["stabilny", "stabilny"], ["niestabilny", "niestabilny"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-c`} sym="droga" min={0} max={CYKLI - 0.02} step={0.02} v={c} set={(v) => zatrzymaj(v)} txt={`${pl(c * L, 1)} mm`} /><Suwak id={`${id}-v`} sym="vc" min={10} max={40} step={5} v={vc} set={setVc} txt={`${vc} m/min`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-c`} n="Droga skrawania" min={0} max={CYKLI - 0.02} step={0.02} v={c} set={(v) => zatrzymaj(v)} txt={`${pl(c * L, 1)} mm`} /><Suwak id={`${id}-v`} n="Prędkość skrawania" sym="v_c" min={10} max={40} step={5} v={vc} set={setVc} txt={`${vc} m/min`} /></div>
         <Przyciski radio label="Oderwań na sekundę (przyjęte)" v={f} set={setF} items={[["10", "10 na sekundę"], ["20", "20 na sekundę"], ["40", "40 na sekundę"]]} />
         <p className="t83-dna">Przyjęto {f} oderwań na sekundę, więc jeden cykl zajmuje {pl(L, 1)} mm drogi i {pl(1000 / Number(f))} ms. Animacja jest około {pl(OKRES * (wolno ? 3 : 1) * Number(f))} razy wolniejsza.</p>
       </div>}>
@@ -70,7 +70,7 @@ export function BueCycle() {
       }}
     </Fig>
   );
-}
+});
 
 /* ================= atlas pięciu zjawisk ================= */
 /* Cztery osobne opisy: cecha rozpoznawcza (co się stało z materiałem), wygląd (wskazówka, nie warunek), możliwe przyczyny, działania (Łukasz, 19.12.2026). */
@@ -88,8 +88,8 @@ export function AdhesionAtlas() {
       legend={[["bad", "materiał przywarty"], ["acc", "ubytek albo odkształcenie"]]}
       caption={<>Schematy bez skali, widok naroża od strony natarcia (góra) i przyłożenia (boki). Wygląd jest wskazówką i nie rozstrzyga, co było przyczyną.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="cm-par"><span>lewa strona</span><Przyciski radio label="Lewa strona" v={a} set={setA} items={ZJ.map((x) => [x.k, x.n])} /></div>
-        <div className="cm-par"><span>prawa strona</span><Przyciski radio label="Prawa strona" v={b} set={setB} items={ZJ.map((x) => [x.k, x.n])} /></div>
+        <Przyciski radio label="Lewa strona" v={a} set={setA} items={ZJ.map((x) => [x.k, x.n])} />
+        <Przyciski radio label="Prawa strona" v={b} set={setB} items={ZJ.map((x) => [x.k, x.n])} />
         <div className="nat-op" aria-live="polite">{z.map((x, i) => <dl key={i} className="mht-dl"><div><dt>{i ? "Prawa" : "Lewa"}</dt><dd><b>{x.n}</b></dd></div><div><dt>Gdzie</dt><dd>{x.gdzie}</dd></div><div><dt>Cecha</dt><dd><b>{x.cecha}</b></dd></div><div><dt>Wygląd</dt><dd>{x.jak}</dd></div><div><dt>Możliwe przyczyny</dt><dd>{x.przy}</dd></div><div><dt>Co zrobić</dt><dd>{x.co}</dd></div></dl>)}</div>
       </div>}>
       {() => <g>{z.map((x, i) => <g key={i}><g transform={`translate(${i ? 269 : 91} 104) scale(1.42) translate(-87 -60)`}><WearPanel px={0} py={0} label="" kind={x.kind} /></g><T x={i ? 269 : 91} y={176} anchor="middle" cls="t-sm t-b">{x.n}</T></g>)}</g>}
@@ -98,14 +98,15 @@ export function AdhesionAtlas() {
 }
 
 /* ================= prędkość ================= */
-export function BueSpeed() {
+export const BueSpeed = zPrzykladem(function BueSpeed() {
   const id = useId(), [v, setV] = useState(26), w = narostOdPredkosci(v / 100), X = (u: number) => r1(30 + u * 3.1), Y = (s: number) => r1(318 - s * 84);
   return (
     <Fig id="npr" title="Narost a prędkość skrawania" h={346}
       legend={[["bad", "narost"], ["acc", "wiór"], "stock"]}
       caption={<>Wykres jakościowy: ten sam materiał, posuw, głębokość, ostrze i sposób chłodzenia, zmienia się tylko prędkość. Osie celowo nie mają liczb, bo położenie szczytu zależy od warunków.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}-v`} sym="prędkość" min={2} max={100} step={1} v={v} set={setV} txt={v < 14 ? "bardzo mała" : v < 45 ? "mała" : v < 70 ? "średnia" : "duża"} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-v`} n="Prędkość skrawania" sym="v_c" min={2} max={100} step={1} v={v} set={setV} txt={v < 14 ? "bardzo mała" : v < 45 ? "mała" : v < 70 ? "średnia" : "duża"} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <p className="t83-dna" aria-live="polite">{v < 14 ? "Bardzo mała prędkość: narost jest mały albo go nie ma." : w > 0.6 ? "Zakres sprzyjający narostowi. Materiał przywiera i zdąży się nawarstwić." : v < 45 ? "Narost maleje." : "Przy większej prędkości strefa styku jest cieplejsza, a narost zanika. Rośnie za to zużycie związane z temperaturą."}</p>
       </div>}>
       {(k) => { const P = Przekroj({ w, hatch: k.hatch }); return <g>
@@ -116,18 +117,19 @@ export function BueSpeed() {
       </g>; }}
     </Fig>
   );
-}
+});
 
 /* ================= model Zoreva ================= */
-export function ZorevModel() {
+export const ZorevModel = zPrzykladem(function ZorevModel() {
   const id = useId(), [mi, setMi] = useState(0.6), [s0, setS0] = useState(4), x = przyleganie(s0, mi), X = (u: number) => r1(40 + u * 296), Y = (s: number) => r1(186 - s * 23);
   const kr = (fn: (u: number) => number) => Array.from({ length: 121 }, (_, i) => `${i ? "L" : "M"}${X(i / 120)} ${Y(fn(i / 120))}`).join("");
   return (
     <Fig id="nzo" title="Naprężenia na natarciu: model Zoreva" h={224}
-      legend={[["cut", "naprężenie normalne σ"], ["acc", "naprężenie styczne τ"], ["cons", "μ · σ bez ograniczenia"]]}
+      legend={[["s2", "naprężenie normalne σ"], ["acc", "naprężenie styczne τ"], ["cons", "μ · σ bez ograniczenia"]]}
       caption={<>Wartości względne: 1 to wytrzymałość na ścinanie materiału w strefie styku. Przyjęto spadek naprężenia normalnego z kwadratem odległości.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows"><Suwak id={`${id}-m`} sym="μ" min={0.2} max={1} step={0.05} v={mi} set={setMi} txt={pl(mi, 2)} /><Suwak id={`${id}-s`} sym="nacisk" min={1} max={6} step={0.5} v={s0} set={setS0} txt={pl(s0, 1)} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-m`} n="Współczynnik tarcia" sym="μ" min={0.2} max={1} step={0.05} v={mi} set={setMi} txt={pl(mi, 2)} /><Suwak id={`${id}-s`} n="Nacisk przy ostrzu" sym="σ_0" min={1} max={6} step={0.5} v={s0} set={setS0} txt={pl(s0, 1)} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>przyleganie: <b>{pl(100 * x)}%</b> styku</span><span>średni współczynnik: <b>{pl(miSrednie(s0, mi), 2)}</b></span></div>
         <p className="t83-dna">{x > 0 ? `W strefie przylegania tarcie nie rośnie już z naciskiem. Średni współczynnik wychodzi mniejszy niż μ = ${pl(mi, 2)}.` : "Nacisk jest za mały, żeby powstała strefa przylegania. Wystarcza model Coulomba."}</p>
       </div>}>
@@ -136,8 +138,8 @@ export function ZorevModel() {
         {x > 0.16 && <T x={r1((40 + X(x)) / 2)} y={204} anchor="middle" cls="t-sm">przyleganie</T>}<T x={r1((X(x) + 336) / 2)} y={204} anchor="middle" cls="t-sm">poślizg</T>
         <line x1={40} x2={350} y1={186} y2={186} className="ax" markerEnd={c.a("dim")} /><line x1={40} x2={40} y1={186} y2={40} className="ax" markerEnd={c.a("dim")} />
         <T x={34} y={Y(1) + 4} anchor="end" cls="t-tick">1</T><T x={34} y={190} anchor="end" cls="t-tick">0</T><T x={350} y={219} anchor="end" cls="t-ax">odległość od krawędzi</T>
-        <path d={kr((u) => sigma(u, s0))} className="p-cut thick" fill="none" /><path d={kr((u) => mi * sigma(u, s0))} className="p-cons" fill="none" /><path d={kr((u) => tau(u, s0, mi))} className="p-acc thick" fill="none" />
+        <path d={kr((u) => sigma(u, s0))} className="p-s2 thick" fill="none" /><path d={kr((u) => mi * sigma(u, s0))} className="p-cons" fill="none" /><path d={kr((u) => tau(u, s0, mi))} className="p-acc thick" fill="none" />
       </g>}
     </Fig>
   );
-}
+});

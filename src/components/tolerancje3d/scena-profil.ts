@@ -17,7 +17,7 @@ export function utworz(el: HTMLElement, r: RodzajP, po: () => void): ScenaP | nu
   const S = podstawa(el); if (!S) return null;
   const { K, mCz, mBok, mSzk, mPole, mKr, mProf, mCien, pow, linie, kol, wstega } = S, kula = S.kulka();
   const gora = pow(110, 40, mCz), boki = [0, 1, 2, 3].map(() => pow(80, 1, mBok)), pole = [0, 1, 2, 3].map(() => pow(80, r === "linia" ? 1 : 12, mPole, 4)), kr = linie(mKr), prof = pow(160, 8, mProf, 6), nom = linie(mCien, 6), bazaA = pow(1, 1, mSzk, 1), bazaB = pow(1, 1, mSzk, 1), ramki = linie(mCien, 2);
-  const gK = S.D(new THREE.SphereGeometry(1, 32, 20)), mK = S.D(new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, roughness: 0.4, depthTest: false })), kt = new THREE.Mesh(gK, mK); S.grupa.add(kt); kt.renderOrder = 7;
+  const gK = S.D(new THREE.SphereGeometry(1, 32, 20)), mK = S.D(new THREE.MeshStandardMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.45, roughness: 0.4, depthTest: false })), kt = new THREE.Mesh(gK, mK); S.grupa.add(kt); kt.renderOrder = 7;
   let et: { t: string; k: EtykietaR["k"]; p: V }[] = [];
   const zero = (p: typeof gora) => p.licz(() => ({ p: [0, 0, 0] }));
   /** Punkt na zarysie: u, v ∈ [−1, 1], odsunięty o d µm wzdłuż normalnej. */

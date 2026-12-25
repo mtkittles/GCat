@@ -27,7 +27,7 @@ describe("cykl narostu", () => {
   it("krok przechodzi przez etapy i zatrzymuje animację", () => {
     const el = pokaz(BueCycle), st = () => el.querySelector(".ncy-st")!.textContent!, w: string[] = [];
     for (let i = 0; i < 5; i++) { klik(el, "Krok"); w.push(st().slice(0, 1)); }
-    expect(w).toEqual(["2", "3", "4", "5", "1"]); expect(el.textContent).toContain("16,7 mm drogi i 50 ms");
+    expect(w).toEqual(["4", "5", "1", "2", "3"]); expect(el.textContent).toContain("16,7 mm drogi i 50 ms");
   });
 });
 

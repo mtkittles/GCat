@@ -24,7 +24,7 @@ const zdrowy = (el: HTMLElement, v: string) => { expect(pola(el)[0].value).toBe(
 
 describe("błędny wpis w polu kalkulatora", () => {
   for (const [n, K] of [["ciecz", Ciecz], ["rozszerzalność", Rozszerzalnosc], ["ugięcie", Ugiecie]] as const)
-    it(`${n}: powrót do przykładu przywraca też tekst w polu`, () => { const el = pokaz(createElement(K)), v = pola(el)[0].value; zepsuj(el); klik(el, "Wróć do przykładu"); zdrowy(el, v); });
+    it(`${n}: powrót do przykładu przywraca też tekst w polu`, () => { const el = pokaz(createElement(K)), v = pola(el)[0].value; zepsuj(el); klik(el, "Przywróć przykład"); zdrowy(el, v); });
   it("ciecz: zmiana trybu tam i z powrotem usuwa ostrzeżenie razem z błędnym wpisem", () => { const el = pokaz(createElement(Ciecz)), v = pola(el)[0].value; zepsuj(el); klik(el, "dolewka"); expect(el.querySelector(".calc-stale")).toBeNull(); klik(el, "nowa mieszanina"); zdrowy(el, v); });
   it("ugięcie: zmiana mocowania tam i z powrotem usuwa ostrzeżenie", () => {
     const el = pokaz(createElement(Ugiecie)), v = pola(el)[0].value, g = [...el.querySelectorAll<HTMLButtonElement>('[role="radiogroup"]')][0].querySelectorAll<HTMLButtonElement>("button");

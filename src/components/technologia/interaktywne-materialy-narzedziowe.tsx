@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -31,7 +31,7 @@ export function PrzekrojPlytki() {
     <Fig id="tpp" title="Przekrój płytki: co oznacza który zapis?" h={190}
       legend={[["acc", "wybrany element"], ["stock", "pozostałe"]]}
       caption={<>Schemat, grubość powłoki powiększona. Rodzaje i mechanizmy powłok opisuje artykuł Gatunki i powłoki.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Element" radio v={w} set={(v) => setW(v as Warstwa)} items={WARSTWY} />
         <p className="t83-dna" aria-live="polite">{OPIS[w]}</p>
       </div>}>
@@ -88,7 +88,7 @@ export function TemperaturaHH() {
 type Walek = "gladki" | "rowek";
 export function WalekRowek() {
   const [k, setK] = useState<Walek>("rowek");
-  const [ref, t, play, setPlay] = useClock(true, true);
+  const [ref, t, play, setPlay] = useClock();
   const cx = 110, cy = 104, R = 62, kat = (t * 1.4) % (2 * Math.PI);
   // rowek wpustowy: szerokość 22, głębokość 14 (poglądowo)
   const b = 11, g = 14;
@@ -101,9 +101,9 @@ export function WalekRowek() {
     <Fig id="twr" title="Wałek 50 HRC gładki i z rowkiem wpustowym" h={210}
       legend={[["acc", "ostrze w materiale"], ["stock", "przekrój wałka"]]}
       caption={<>Przekrój poprzeczny, proporcje poglądowe. Przy wałku z rowkiem ostrze przy każdym obrocie wychodzi z materiału i ponownie w niego wchodzi.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wałek" radio v={k} set={(v) => setK(v as Walek)} items={[["gladki", "Gładki"], ["rowek", "Z rowkiem wpustowym"]]} />
-        <Odtworz play={play} set={setPlay} />
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <Pytanie q="Toczenie: jakiego zapisu szukasz w katalogu dla wałka z rowkiem?" dobra={1}
           odp={["Samej twardości 50 HRC", "Zakresu twardości stali, dopuszczalnego stopnia przerwania skrawania i przygotowania krawędzi", "Najtwardszego materiału ostrza"]}
           wyj={(i) => i === 1 ? <>Przy skrawaniu przerywanym sprawdź odporność krawędzi na wykruszenia i zalecany zakres zastosowań gatunku. Sandvik Coromant przewiduje do średnich i ciężkich przerw gatunki CB7125 i CB7135, Sumitomo opisuje BN350 do ciężkiego skrawania przerywanego. To przykłady katalogowe, nie zalecenie dla tego wałka.</>

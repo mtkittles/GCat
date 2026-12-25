@@ -91,7 +91,7 @@ export function LatheAxes() {
           <T x={m.X(-22)} y={m.Y(-26) + 16} anchor="middle" cls="t-mut">−Z w stronę uchwytu</T>
           <polygon points={`${m.X(12)},${m.Y(24)} ${m.X(16)},${m.Y(30)} ${m.X(22)},${m.Y(27)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
           <T x={m.X(24)} y={m.Y(30)} cls="t-mut">nóż</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <T x={m.X(-44)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt Ø40</T>
           <T x={m.X(-60)} y={m.Y(0) + 14} cls="t-mut t-sm">oś obrotu</T>
         </g>
@@ -123,7 +123,7 @@ export function LathePart() {
           {vd(-10, 10, "Ø20")}{vd(-30, 15, "Ø30")}{vd(-48, 18, "Ø36")}
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-20)} y2={m.Y(-20)} off={10} label="20" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-40)} y2={m.Y(-20)} off={30} label="40" c={c} lside={1} />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>
@@ -146,7 +146,7 @@ export function ContourPoints() {
           <T x={m.X(-44)} y={m.Y(20) - 5} cls="t-mut t-sm">pręt Ø40</T>
           <polygon points={poly(m, [...pts, [-44, 15], [-44, 0]])} fill={c.hatch} className="p-con" />
           <line x1={m.X(-46)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Z0" pos="se" cls="t-mono t-b t-sm" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Z0" pos="se" cls="t-mono t-b t-sm" dot="pt-acc" />
           <Step x={m.X(4)} y={m.Y(3)} n={1} />
           <Pt x={m.X(0)} y={m.Y(9)} label="X18 Z0" pos="e" cls="t-mono t-sm" />
           <Pt x={m.X(-1)} y={m.Y(10)} label="X20 Z−1" pos="n" cls="t-mono t-b t-sm" />
@@ -174,7 +174,7 @@ export function DiaRadius() {
         <g>
           <rect x={m.X(-44)} y={m.Y(20)} width={44 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
           <rect x={m.X(-44)} y={m.Y(0)} width={44 * m.u} height={20 * m.u} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
-          <rect x={m.X(-30)} y={m.Y(20)} width={30 * m.u} height={5 * m.u} className="p-fill-cut" />
+          <rect x={m.X(-30)} y={m.Y(20)} width={30 * m.u} height={5 * m.u} className="allow" />
           <line x1={m.X(-46)} y1={m.Y(0)} x2={m.X(26)} y2={m.Y(0)} className="p-cons" />
           <polygon points={`${m.X(0)},${m.Y(15)} ${m.X(3)},${m.Y(21)} ${m.X(8)},${m.Y(18)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
           <Dim x1={m.X(12)} y1={m.Y(0)} x2={m.X(12)} y2={m.Y(15)} label="r 15" c={c} lside={1} cls="t-mono t-acc t-b" />
@@ -200,8 +200,8 @@ export function TwoPasses() {
       {(c) => (
         <g>
           <rect x={m.X(-25)} y={m.Y(15)} width={25 * m.u} height={6 * m.u} fill={c.hatch} className="p-con" />
-          <rect x={m.X(-20)} y={m.Y(20)} width={20 * m.u} height={2.5 * m.u} className="p-fill-cut" opacity={0.9} />
-          <rect x={m.X(-20)} y={m.Y(17.5)} width={20 * m.u} height={2.5 * m.u} className="p-fill-cut" opacity={0.45} />
+          <rect x={m.X(-20)} y={m.Y(20)} width={20 * m.u} height={2.5 * m.u} className="allow" opacity={0.9} />
+          <rect x={m.X(-20)} y={m.Y(17.5)} width={20 * m.u} height={2.5 * m.u} className="allow" opacity={0.45} />
           <rect x={m.X(-25)} y={m.Y(20)} width={5 * m.u} height={5 * m.u} fill={c.hatch} className="p-con" />
           <line x1={m.X(6)} y1={m.Y(17.5)} x2={m.X(-20) + 3} y2={m.Y(17.5)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={m.X(6)} y1={m.Y(15)} x2={m.X(-20) + 3} y2={m.Y(15)} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -235,8 +235,8 @@ export function DiaChamfer() {
         <g>
           <polygon points={`${m.X(0)},${m.Y(6.5)} ${m.X(0)},${m.Y(9)} ${m.X(-1)},${m.Y(10)} ${m.X(-5)},${m.Y(10)} ${m.X(-5)},${m.Y(6.5)}`} fill={c.hatch} className="p-con" />
           <line x1={m.X(0)} y1={m.Y(9)} x2={m.X(-1)} y2={m.Y(10)} className="p-cut thick" />
-          <Pt x={m.X(0)} y={m.Y(9)} label="X18 Z0" pos="e" cls="t-mono t-b" dot="pt-cut" />
-          <Pt x={m.X(-1)} y={m.Y(10)} label="X20 Z−1" pos="n" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(9)} label="X18 Z0" pos="e" cls="t-mono t-b" />
+          <Pt x={m.X(-1)} y={m.Y(10)} label="X20 Z−1" pos="n" cls="t-mono t-b" />
           <Dim x1={m.X(0)} y1={m.Y(10)} x2={m.X(-1)} y2={m.Y(10)} off={-m.u * 0.6} label="1" c={c} cls="t-mono" />
           <Dim x1={m.X(1.2)} y1={m.Y(9)} x2={m.X(1.2)} y2={m.Y(10)} label="1" c={c} lside={1} cls="t-mono" />
         </g>
@@ -257,8 +257,8 @@ export function LatheZero() {
           <Chuck m={m} z0={-88} r={20} />
           <rect x={m.X(-88)} y={m.Y(20)} width={88 * m.u} height={40 * m.u} fill={c.hatch} className="p-con" />
           <line x1={m.X(-100)} y1={m.Y(0)} x2={m.X(40)} y2={m.Y(0)} className="p-cons" />
-          <Pt x={m.X(-98)} y={m.Y(0)} label="M" pos="n" cls="t-acc t-b" dot="pt-rap" />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-cut t-b" dot="pt-cut" />
+          <Pt x={m.X(-98)} y={m.Y(0)} label="M" pos="n" cls="t-acc t-b" dot="pt-acc" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
           <Dim x1={m.X(-98)} y1={m.Y(-20)} x2={m.X(0)} y2={m.Y(-20)} off={16} label="przesunięcie Z (G54)" c={c} lside={1} cls="t-acc t-b" />
           <polygon points={`${m.X(0)},${m.Y(12)} ${m.X(4)},${m.Y(18)} ${m.X(10)},${m.Y(15)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
           <T x={m.X(12)} y={m.Y(24)} cls="t-mut">dotyk czoła</T>
@@ -283,7 +283,7 @@ export function FaceTouch() {
         <g>
           <rect x={m.X(-30)} y={m.Y(20)} width={30 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
           <polyline points={raw} className="p-con" fill="none" />
-          <rect x={m.X(0)} y={m.Y(20)} width={0.6 * m.u} height={20 * m.u} className="p-fill-cut" />
+          <rect x={m.X(0)} y={m.Y(20)} width={0.6 * m.u} height={20 * m.u} className="allow" />
           <line x1={m.X(-30)} y1={m.Y(0)} x2={m.X(26)} y2={m.Y(0)} className="p-cons" />
           <line x1={m.X(0)} y1={m.Y(23)} x2={m.X(0)} y2={m.Y(1) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(3.5)} y={m.Y(15)} n={1} />
@@ -293,7 +293,7 @@ export function FaceTouch() {
           <T x={m.X(12.5)} y={m.Y(5) + 4} cls="t-mono t-sm">Z masz. −312,4</T>
           <Step x={m.X(10)} y={m.Y(11)} n={3} />
           <T x={m.X(12.5)} y={m.Y(11) + 4} cls="t-mono t-acc t-b t-sm">G54 Z −312,4</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <Step x={m.X(-6)} y={m.Y(-4)} n={4} />
           <T x={m.X(-8.5)} y={m.Y(-4) + 4} anchor="end" cls="t-mono t-sm">Z0 = czoło</T>
           <T x={m.X(-15)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt Ø40</T>

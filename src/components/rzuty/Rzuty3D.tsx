@@ -4,6 +4,8 @@
   dostaje rzut, który właśnie widać z góry, po tej samej stronie. Przeciąganie klocka albo przyciski; zmiana metody odwraca
   półkulę i przestawia rzuty. three.js po wejściu w widok, zwalniane po wyjściu artykułu.
 */
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przyciski, Przelaczniki } from "@/components/sterowanie";
 import { useEffect, useRef, useState } from "react";
 import { KLOCEK, miejsce, RZUT_NAZWA, widziane, type Kier, type Metoda, type Strona } from "@/lib/rzuty";
 import { Arkusz, SymbolMetody } from "./Arkusz";
@@ -49,6 +51,12 @@ export default function Rzuty3D() {
   const gl = metoda === "trzeci" ? "misce" : "kopule";
   return (
     <figure className="n3d rz" aria-label="Model 3D: klocek na misce i na kopule, pod nim arkusz z rzutami">
+      <PasekRysunku title="Metody rzutowania: miska i kopuła" skala={false} />
+      <div className="n3d-view" ref={box}>
+        {stan === "brak" && <div className="n3d-msg n3d-brak"><svg viewBox="0 0 300 120" role="img" aria-label={metoda === "pierwszy" ? "Kopuła w przekroju: klocek zsuwa się w dół i na zewnątrz" : "Miska w przekroju: klocek wjeżdża w górę i na zewnątrz"}>
+            {metoda === "pierwszy" ? <><path d="M40 108A110 88 0 0 1 260 108" className="p-con thick" fill="none" /><path d="M138 8h24v14h-24z" className="p-acc" fill="none" /><path d="M236 62l20 13-8 12-20-13z" className="p-acc" fill="none" /><path d="M168 20Q206 28 226 54" className="p-cons" fill="none" /></> : <><path d="M40 12A110 88 0 0 0 260 12" className="p-con thick" fill="none" /><path d="M138 84h24v14h-24z" className="p-acc" fill="none" /><path d="M228 46l20-13 8 12-20 13z" className="p-acc" fill="none" /><path d="M168 88Q204 82 224 62" className="p-cons" fill="none" /></>}</svg><span>Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Arkusz pod spodem działa z przyciskami.</span></div>}
+        {stan !== "gotowa" && stan !== "brak" && <p className="n3d-msg">Model 3D ładuje się po przewinięciu do niego.</p>}
+      </div>
       <div className="rz-mety" role="group" aria-label="Metoda rzutowania">
         {METODY.map(([m, pl, en, kto]) => (
           <button key={m} type="button" className="rz-met" aria-pressed={metoda === m} onClick={() => zmien(m)}>
@@ -57,20 +65,10 @@ export default function Rzuty3D() {
           </button>
         ))}
       </div>
-      <div className="n3d-view" ref={box}>
-        {stan === "brak" && <div className="n3d-msg n3d-brak"><svg viewBox="0 0 300 120" role="img" aria-label={metoda === "pierwszy" ? "Kopuła w przekroju: klocek zsuwa się w dół i na zewnątrz" : "Miska w przekroju: klocek wjeżdża w górę i na zewnątrz"}>
-            {metoda === "pierwszy" ? <><path d="M40 108A110 88 0 0 1 260 108" className="p-con thick" fill="none" /><path d="M138 8h24v14h-24z" className="p-acc" fill="none" /><path d="M236 62l20 13-8 12-20-13z" className="p-acc" fill="none" /><path d="M168 20Q206 28 226 54" className="p-cons" fill="none" /></> : <><path d="M40 12A110 88 0 0 0 260 12" className="p-con thick" fill="none" /><path d="M138 84h24v14h-24z" className="p-acc" fill="none" /><path d="M228 46l20-13 8 12-20 13z" className="p-acc" fill="none" /><path d="M168 88Q204 82 224 62" className="p-cons" fill="none" /></>}</svg><span>Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Arkusz pod spodem działa z przyciskami.</span></div>}
-        {stan !== "gotowa" && stan !== "brak" && <p className="n3d-msg">Model 3D ładuje się po przewinięciu do niego.</p>}
-      </div>
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Przesuń klocek">
-          {KIERUNKI.map(([k, n]) => <button key={k} type="button" className="pill-f" aria-pressed={kier === k} onClick={() => przesun(k)}>{n}</button>)}
-          <button type="button" className="pill-f" disabled={!kier} onClick={() => przesun(null)}>Na środek</button>
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Kamera">
-          <button type="button" className="pill-f" aria-pressed={widok === "gora"} disabled={stan !== "gotowa"} onClick={() => { const w = widok === "gora" ? "skos" : "gora"; setWidok(w); scena.current?.widok(w); }}>Patrz prosto z góry</button>
-          <button type="button" className="pill-f" aria-pressed={odkryte.length === 6} onClick={() => setOdkryte(odkryte.length === 6 ? ["przod"] : ["przod", "gora", "dol", "lewo", "prawo", "tyl"])}>Wszystkie rzuty</button>
-        </div>
+      <div className="ster">
+        <Przyciski label="Przesuń klocek" v={kier ?? "srodek"} set={(k) => przesun(k === "srodek" ? null : (k as Kier))} items={[["srodek", "Na środek"], ...KIERUNKI]} />
+        <Przyciski label="Widok" v={widok} disabled={stan !== "gotowa"} set={(k) => { setWidok(k as WidokR); scena.current?.widok(k as WidokR); }} items={[["skos", "Skośnie"], ["gora", "Z góry"]]} />
+        <Przelaczniki label="Pokaż" items={[{ n: "Wszystkie rzuty", on: odkryte.length === 6, set: (v) => setOdkryte(v ? ["przod", "gora", "dol", "lewo", "prawo", "tyl"] : ["przod"]) }]} />
       </div>
       <p className="b3d-opis" aria-live="polite">{kier
         ? <>Klocek zsunął się po {gl}, a z góry widać jego inną ścianę. To <b>{RZUT_NAZWA[s]}</b>, rysowany {gdzie(metoda, s)}.</>

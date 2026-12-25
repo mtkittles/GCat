@@ -564,8 +564,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 5 | podstawy | szkic |
 | [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 5 | średni | szkic |
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
-| [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 881 | 3 | 0 | 0 | 3 | średni | szkic |
-| [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 899 | 3 | 1 | 0 | 3 | podstawy | szkic |
+| [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 880 | 3 | 0 | 0 | 3 | średni | szkic |
+| [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 898 | 3 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |

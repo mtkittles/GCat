@@ -5,12 +5,16 @@
   Paczka A: najechanie albo fokus na numerze podświetla część i pokazuje dymek (nazwa i opis z listy oznaczeń
   artykułu, opisy.ts); dotknięcie przypina dymek. Przycisk „Wymiary” włącza wymiary PMI.
 */
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przyciski, Przelaczniki, Przywroc } from "@/components/sterowanie";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import NumeryCzesci from "./NumeryCzesci";
 import { MODELE_CFG, type Wartosc } from "./modele";
 import { OPISY } from "./opisy";
 import type { EtykietaM, KotwicaM, ScenaModelu, WidokModelu } from "./scena-model";
 
+/** symbole wielkości przy nazwach parametrów */
+const SYMBOL: Record<string, string> = { D: "D", z: "z", P: "P", w: "w", "L/D": "L/D", "rε": "r_ε", "κr": "κ_r", "φ": "φ", "φn": "φ_n", "α": "α", "β": "β" };
 const WIDOKI: { k: WidokModelu; label: string }[] = [{ k: "izo", label: "Izometria" }, { k: "gora", label: "Z góry" }, { k: "bok", label: "Z boku" }, { k: "czolo", label: "Od czoła" }];
 
 export default function ModelNarzedzia({ id, children }: { id: string; children?: ReactNode }) {
@@ -19,7 +23,9 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
   const box = useRef<HTMLDivElement>(null);
   const scena = useRef<ScenaModelu | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
-  const [p, setP] = useState<Record<string, Wartosc>>(cfg.start);
+  /** start modelu = dane z przykładu albo programu w artykule; „Przywróć przykład” do nich wraca */
+  const start = useMemo<Record<string, Wartosc>>(() => ({ ...cfg.start, ...cfg.program?.p }), [cfg]);
+  const [p, setP] = useState(start);
   const [widok, setWidok] = useState<WidokModelu>("izo");
   const [numery, setNumery] = useState(!!czesci);
   const [kotwice, setKotwice] = useState<KotwicaM[]>([]);
@@ -53,17 +59,7 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
   const opisParametrow = cfg.parametry.filter((x) => !x.gdy || x.gdy(p)).map((x) => `${x.opis.toLowerCase()} ${x.opcje.find((o) => o.v === p[x.k])?.label ?? p[x.k]}`).join(", ");
   return (
     <figure className="n3d" aria-label={`Model 3D: ${cfg.nazwa.toLowerCase()}, ${opisParametrow}`}>
-      <div className="n3d-bar">
-        {cfg.parametry.filter((x) => !x.gdy || x.gdy(p)).map((x) => (
-          <div key={x.k} className="n3d-grp" role="group" aria-label={x.opis}>
-            <span className="n3d-l" aria-hidden>{x.label}</span>
-            {x.opcje.map((o) => <button key={String(o.v)} type="button" className="pill-f" aria-pressed={o.v === p[x.k]} aria-label={o.aria} onClick={() => setP({ ...p, [x.k]: o.v })}>{o.label}</button>)}
-          </div>
-        ))}
-        {cfg.program && <div className="n3d-grp" role="group" aria-label="Wymiary z programu">
-          <button type="button" className="pill-f" aria-pressed={Object.entries(cfg.program.p).every(([k, v]) => p[k] === v)} title={cfg.program.opis} onClick={() => setP({ ...p, ...cfg.program!.p })}>{cfg.program.etykieta ?? "Ustaw jak w programie"}</button>
-        </div>}
-      </div>
+      <PasekRysunku title={`${cfg.nazwa}: model 3D`} skala={false} />
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Budowę narzędzia pokazuje rysunek wyżej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
         {stan === "gotowa" && pmi && (
@@ -73,15 +69,14 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
         )}
         {stan === "gotowa" && numery && czesci && <NumeryCzesci kotwice={kotwice} czesci={czesci} szer={szer} onWybor={wybor} />}
       </div>
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Widok">
-          {WIDOKI.filter((w) => (cfg.widoki ?? ["izo", "bok", "czolo"]).includes(w.k)).map((w) => <button key={w.k} type="button" className="pill-f" aria-pressed={widok === w.k} disabled={stan !== "gotowa"} onClick={() => { setWidok(w.k); scena.current?.widok(w.k); }}>{w.label}</button>)}
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Pokaż">
-          {czesci && <button type="button" className="pill-f" aria-pressed={numery} disabled={stan !== "gotowa"} onClick={() => setNumery(!numery)}>Numery</button>}
-          <button type="button" className="pill-f" aria-pressed={pmi} disabled={stan !== "gotowa"} onClick={() => setPmi(!pmi)}>Wymiary</button>
-        </div>
+      <div className="ster">
+        {cfg.parametry.filter((x) => !x.gdy || x.gdy(p)).map((x) => (
+          <Przyciski key={x.k} label={x.opis} sym={SYMBOL[x.label]} v={String(p[x.k])} set={(k) => setP({ ...p, [x.k]: x.opcje.find((o) => String(o.v) === k)!.v })} items={x.opcje.map((o) => [String(o.v), o.label, o.aria])} />
+        ))}
+        <Przyciski label="Widok" v={widok} disabled={stan !== "gotowa"} set={(k) => { setWidok(k as WidokModelu); scena.current?.widok(k as WidokModelu); }} items={WIDOKI.filter((w) => (cfg.widoki ?? ["izo", "bok", "czolo"]).includes(w.k)).map((w) => [w.k, w.label])} />
+        <Przelaczniki label="Pokaż" items={[...(czesci ? [{ n: "Numery", on: numery, set: setNumery, disabled: stan !== "gotowa" }] : []), { n: "Wymiary", on: pmi, set: setPmi, disabled: stan !== "gotowa" }]} />
       </div>
+      <div className="ia-akcje"><Przywroc zmienione={Object.keys(start).some((k) => p[k] !== start[k])} onClick={() => setP(start)} />{cfg.program && <small className="ster-n">{cfg.program.opis}</small>}</div>
       <dl className="n3d-info">
         {cfg.info(p).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>

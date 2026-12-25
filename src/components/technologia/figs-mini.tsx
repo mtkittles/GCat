@@ -224,7 +224,7 @@ const Wydajnosc = () => (
 );
 const Moc = () => (
   <Mini id="omc" title="Potrzeba i możliwości wrzeciona przy tych samych obrotach">{(c) => <g>
-    <path d="M48 150H300" className="p-dim" markerEnd={c.a("dim")} /><path d="M48 150V20" className="p-dim" markerEnd={c.a("dim")} /><path d="M48 150L150 62H286" className="p-con" fill="none" /><path d={P([[48, 150], [150, 62], [286, 62], [286, 150]])} className="p-fill-cut" />
+    <path d="M48 150H300" className="p-dim" markerEnd={c.a("dim")} /><path d="M48 150V20" className="p-dim" markerEnd={c.a("dim")} /><path d="M48 150L150 62H286" className="p-con" fill="none" /><path d={P([[48, 150], [150, 62], [286, 62], [286, 150]])} className="p-fill-s2" />
     <path d="M92 150V46" className="p-cons" /><circle cx={92} cy={112} r={4} className="pt" /><circle cx={92} cy={46} r={6} className="mz-on" /><Napis x={106} y={42} acc a="start">potrzeba</Napis><Napis x={224} y={52}>wrzeciono</Napis><Napis x={292} y={170}>n</Napis><Napis x={34} y={32}>P</Napis>
   </g>}</Mini>
 );

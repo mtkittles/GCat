@@ -3,6 +3,8 @@
   Model 3D lekcji 08.07 (raport 01–09, E4b, decyzja Łukasza 2026-12-22: 3D z modeli 04.15 i 04.16):
   nóż zewnętrzny albo wytaczak w bloku i wycinku głowicy, przedmiot z tulei E8. three.js ładuje się po wejściu w widok.
 */
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przyciski, Przelaczniki } from "@/components/sterowanie";
 import { useEffect, useRef, useState } from "react";
 import { wariantWyt } from "@/lib/mocowanie";
 import type { EtykietaM, NarzedzieM, ScenaM, WidokM } from "./scena-mocowanie";
@@ -43,25 +45,16 @@ export default function Mocowanie3D() {
   const v = wariantWyt(p);
   return (
     <figure className="n3d" aria-label={`Model 3D: ${n === "zew" ? "nóż zewnętrzny w bloku głowicy przy planowaniu pręta ⌀40" : `wytaczak ⌀16 w tulei rozciętej, wysięg ${v.L} mm, długość zamocowania ${v.Lz} mm`}`}>
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Narzędzie">
-          {([["zew", "Nóż zewnętrzny"], ["wyt", "Wytaczak"]] as const).map(([k, l]) => <button key={k} type="button" className="pill-f" aria-pressed={n === k} onClick={() => setN(k)}>{l}</button>)}
-        </div>
-        {n === "wyt" && <div className="n3d-grp" role="group" aria-label="Wariant zamocowania">
-          {([[0, "Wariant A"], [12, "Wariant B"]] as const).map(([k, l]) => <button key={l} type="button" className="pill-f" aria-pressed={p === k} onClick={() => setP(k)}>{l}</button>)}
-        </div>}
-      </div>
+      <PasekRysunku title="Mocowanie noża i wytaczaka w głowicy" skala={false} />
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Zamocowanie pokazują rysunki niżej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
         {stan === "gotowa" && podpisy && <div className="n3d-pmi" aria-hidden>{et.filter((e) => e.widoczna).map((e, i) => <span key={i} style={{ left: e.x, top: e.y }}>{e.tekst}</span>)}</div>}
       </div>
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Widok">
-          {WIDOKI.map((w) => <button key={w.k} type="button" className="pill-f" aria-pressed={widok === w.k} disabled={stan !== "gotowa"} onClick={() => { setWidok(w.k); scena.current?.widok(w.k); }}>{w.label}</button>)}
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Pokaż">
-          <button type="button" className="pill-f" aria-pressed={podpisy} disabled={stan !== "gotowa"} onClick={() => setPodpisy(!podpisy)}>Podpisy</button>
-        </div>
+      <div className="ster">
+        <Przyciski label="Narzędzie" v={n} set={(k) => setN(k as NarzedzieM)} items={[["zew", "Nóż zewnętrzny"], ["wyt", "Wytaczak"]]} />
+        {n === "wyt" && <Przyciski label="Wariant zamocowania" v={String(p)} set={(k) => setP(Number(k))} items={[["0", "Wariant A"], ["12", "Wariant B"]]} />}
+        <Przyciski label="Widok" v={widok} disabled={stan !== "gotowa"} set={(k) => { setWidok(k as WidokM); scena.current?.widok(k as WidokM); }} items={WIDOKI.map((w) => [w.k, w.label])} />
+        <Przelaczniki label="Pokaż" items={[{ n: "Podpisy", on: podpisy, set: setPodpisy, disabled: stan !== "gotowa" }]} />
       </div>
       <dl className="n3d-info">
         {n === "zew"

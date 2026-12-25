@@ -76,6 +76,9 @@ Dok i arkusz dolny na telefonie mają własny, współśrodkowy promień.
 - Tło strony czarne (`--bg #000`), karty `--card`; nic barwnego jako tło karty.
 - **Pomarańcz** (`--accent`) tylko: główne CTA, stan aktywny, znacznik bieżącego miejsca, cel lekcji (ramka).
 - **Kolory ruchu** tylko dla toru i kodu: G00 `#F59E0B`, G01 `#22C55E`, G02/G03 `#38BDF8`.
+  Wyjątki (Łukasz, 2026-12-25): siły (Fc czerwona, Ff zielona, Fp niebieska), osie X, Y, Z, ciecz i wynik zgodne/niezgodne.
+  Druga i trzecia seria wykresu, strefa, pole tolerancji i inne wielkości: `--s2` (fiolet) i `--s3` (malina), na rysunku
+  rodzaje `s2` i `s3`; naddatek: `allow`. Punkt nazwany literą (W, M, R, P…) `pt-acc`, pozostałe punkty `pt`.
 - **Znaczenie** (zielony/czerwony/niebieski) tylko w etykiecie i ramce notatki („Wskazówka”, „Uwaga”,
   „Warto wiedzieć”) oraz w wyniku sprawdzenia — nie jako wypełnienie.
 - Chipy tematów (poziom, frezowanie/toczenie) neutralne; barwny tylko chip stanu (`szkic — do weryfikacji`,
@@ -203,6 +206,29 @@ Obowiązuje we wszystkich działach (Technologia, karty kodów, lekcje) po zatwi
   narastającego) — wzór w zdaniu `\(…\)` w `rich()`: skład KaTeX w trybie `\displaystyle`, więc ułamek jest licznikiem nad
   mianownikiem także w zdaniu. W źródle TS ukośniki podwójne: `"\\(n = \\frac{1000 \\cdot 80}{\\pi \\cdot 10}\\)"`.
   `audit:nauka` sprawdza zapis każdego wzoru (blok, legenda, wzór w zdaniu).
+
+## Grafiki ze sterowaniem (zatwierdzone 2026-12-25, paczka 2 audytu)
+
+Jeden zestaw dla grafik 2D, modeli 3D, wzorów z suwakami i kalkulatorów. Elementy: `components/sterowanie.tsx`,
+pasek `components/PasekRysunku.tsx`, powiększenie `components/okno-rysunku.tsx`, styl `app/sterowanie.css`.
+Pilnuje `tests/sterowanie.test.ts`.
+
+- **Pasek** — tytuł, „Powiększ” i „Zgłoś uwagę” w jednym rzędzie nad rysunkiem. `Fig` ma go sam, model 3D dostaje
+  `<PasekRysunku title="…" skala={false} />` jako pierwszy element figury.
+- **Powiększ** — na cały ekran idzie ten sam element razem ze sterowaniem, nie kopia. Telefon: rysunek stoi u góry,
+  sterowanie przewija się pod nim. Komputer: rysunek po lewej, sterowanie po prawej. Rysunek płaski ma skalę 1×–3×.
+- **Suwak** — `<Suwak n="Prędkość skrawania" sym="v_c" … />`: nazwa i symbol nad suwakiem, wartość po prawej, po bokach
+  − i + (jeden krok, przytrzymanie powtarza). Symbol zapisuje się z podkreśleniem przed indeksem. We wzorze
+  `<WzorSuwaki>` nazwa stoi w nawiasie po symbolu: `vc: V_c (prędkość skrawania) [m/min] 20–600 co 10 = 150`.
+- **Wybór** — `<Przyciski label="…">`, nazwa nad przyciskami, wybrany pomarańczowy. Włącz/wyłącz: `<Przelaczniki label="Pokaż">`.
+- **Ruch** — `<Odtworz>`: „Odtwórz” i „Zatrzymaj”. Żadna grafika w artykule nie rusza sama. Obraz przed ruchem ma już coś
+  pokazywać, dlatego `useClock(true, start)` przyjmuje chwilę początkową. (Pokazy na stronie głównej: paczka 7.)
+- **Powrót** — `<Przywroc>`: „Przywróć przykład”, nieaktywny, dopóki nic się nie zmieniło. Grafika 2D z suwakami jest
+  opakowana w `zPrzykladem(…)` i przycisk działa bez dopisywania czegokolwiek; model 3D podaje `onClick` i `zmienione`.
+  Ćwiczenie zaczyna się od początku przyciskiem „Zacznij od nowa”.
+- **Model 3D** — `<WidokPoczatkowy>`: „Widok początkowy”.
+- **Miejsce** — sterowanie pod rysunkiem, w tej kolejności: wybór i suwaki, przyciski, wynik, objaśnienie i pytania.
+- **Pulpit symulatora** (CYCLE START, FEED HOLD) naśladuje maszynę i zostaje; wspólny z grafikami jest tylko wygląd paska postępu.
 
 ## Tabela liczb i pokaz 3D (wzory 2026-12-07, pilot: `/labs/wiertlo-pod-gwint`)
 

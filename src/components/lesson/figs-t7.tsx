@@ -41,8 +41,8 @@ export function ThreadPasses() {
   const x = (i: number) => L + 8 + i * (W / d.length);
   const y = (v: number) => B - (v / 1) * H;
   return (
-    <Fig id="t71ps" code="G76" title="Głębokość po kolejnych przejściach G76" h={210} legend={[["acc", "przejścia zgrubne"], ["cut", "naddatek R i przejście wykańczające"]]}
-      notes={<><Code k="acc">głębokość n = Q · √n</Code><Code k="cut">ostatnie: naddatek R, potem pełna głębokość</Code></>}
+    <Fig id="t71ps" code="G76" title="Głębokość po kolejnych przejściach G76" h={210} legend={[["acc", "przejścia zgrubne"], ["s2", "naddatek R i przejście wykańczające"]]}
+      notes={<><Code k="acc">głębokość n = Q · √n</Code><Code k="s2">ostatnie: naddatek R, potem pełna głębokość</Code></>}
       caption={<>Każde przejście zdejmuje wiór o podobnym przekroju — dlatego kolejne wejścia są coraz płytsze. Pierwsze 0,3 mm, potem 0,12, 0,10… aż do 0,87, na końcu przejście wykańczające na pełną wysokość 0,92.</>}>
       {() => (
         <g>
@@ -51,12 +51,12 @@ export function ThreadPasses() {
           <T x={L} y={B - H - 16} cls="t-mut t-sm">głębokość [mm]</T>
           {d.map((v, i) => (
             <g key={i}>
-              <rect x={x(i)} y={y(v)} width={W / d.length - 8} height={B - y(v)} className={i >= d.length - 2 ? "p-fill-cut" : "p-fill-acc"} />
+              <rect x={x(i)} y={y(v)} width={W / d.length - 8} height={B - y(v)} className={i >= d.length - 2 ? "p-fill-s2" : "p-fill-acc"} />
               <T x={x(i) + (W / d.length - 8) / 2} y={B + 13} anchor="middle" cls="t-tick">{i + 1}</T>
             </g>
           ))}
-          <line x1={L} y1={y(0.92)} x2={L + W + 10} y2={y(0.92)} className="p-cut dashed" />
-          <T x={L + W + 8} y={y(0.92) - 5} anchor="end" cls="t-cut t-sm t-b">0,92</T>
+          <line x1={L} y1={y(0.92)} x2={L + W + 10} y2={y(0.92)} className="p-s2 dashed" />
+          <T x={L + W + 8} y={y(0.92) - 5} anchor="end" cls="t-s2 t-sm t-b">0,92</T>
         </g>
       )}
     </Fig>
@@ -104,7 +104,7 @@ export function ThreadJob() {
           <line x1={zx(5)} y1={ry(11)} x2={zx(5)} y2={ry(9.7) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <line x1={zx(5)} y1={ry(9.7)} x2={zx(-17) + 3} y2={ry(9.7)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={zx(-17)} y1={ry(9.08)} x2={zx(5)} y2={ry(9.08)} className="p-acc" strokeDasharray="4 3" />
-          <Pt x={zx(5)} y={ry(11)} label="X22 Z5" pos="n" cls="t-mono t-sm" dot="pt-rap" />
+          <Pt x={zx(5)} y={ry(11)} label="X22 Z5" pos="n" cls="t-mono t-sm" />
           <T x={zx(6)} y={ry(9.7) + 4} cls="t-mono t-cut t-sm">X19.4</T>
           <T x={zx(6)} y={ry(9.08) + 4} cls="t-mono t-acc t-b t-sm">X18.16</T>
           <Pt x={zx(-17)} y={ry(9.7)} label="Z−17" pos="nw" cls="t-mono t-b t-sm" />

@@ -46,7 +46,7 @@ export const f0_2: LessonDoc = {
     fig: "f02-chain",
     steps: [
       { x: "Dla każdej osi: pozycja maszynowa = przesunięcie + współrzędna z programu. Szukasz współrzędnej z programu, więc odejmujesz przesunięcie od pozycji maszynowej." },
-      { x: "X na rysunku: od M do W jest −320 (pomarańczowa strzałka), od M do narzędzia T −260 (biała). Od W do T zostaje −260 − (−320) = 60 (zielona).", code: "X60" },
+      { x: "X na rysunku: od M do W jest −320 (pomarańczowa strzałka), od M do narzędzia T −260 (biała). Od W do T zostaje −260 − (−320) = 60 (fioletowa).", code: "X60" },
       { x: "Y tak samo: −240 − (−260) = 20.", code: "Y20" },
       { x: "Porównaj z rysunkiem detalu: to punkt H z lekcji F0.1." },
     ],

@@ -2,10 +2,11 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import PasekRysunku from "@/components/PasekRysunku";
 import { Fig, T } from "@/components/fig";
 import { temperaturaZeba } from "@/lib/cieplo";
 import { dolewka, GLEB_ZEWN, OBJAWY, poDolaniu, poStratach, zOdczytu } from "@/lib/ciecz";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Chłodzenie i kontrola cieczy (raport 01–09, 07.L06A, 07.L06B). Rachunki: lib/ciecz.ts; model 3D toczenia: components/ciecz. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -21,14 +22,14 @@ const FR: Record<string, { n: string; cel: string; kiedy: string; uw: string }> 
 /** Temperatura względna ostrza: na sucho i w MQL stygnie w powietrzu, w cieczy szybciej (przyjęte do schematu, nie pomiar). */
 const tempF = (t: number, m: string) => { const To = 50, u = (((t % To) + To) % To) / To, s = temperaturaZeba(t + 1200, 1200, 90); return u < 0.25 ? 0.3 + 0.7 * s : m === "sucho" || m === "mql" ? 0.3 + 0.7 * s : (0.3 + 0.7 * s) * Math.max(0.18, Math.exp(-(u - 0.25) * 9)); };
 export function MillCooling() {
-  const [m, setM] = useState("sucho"), [ref, t, play, setPlay] = useClock(true), k = FR[m], ms = (t * 1000) / 60, kat = (ms / 50) * 360, cx = 112, cy = 108, R = 46;
+  const [m, setM] = useState("sucho"), [ref, t, play, setPlay] = useClock(), k = FR[m], ms = (t * 1000) / 60, kat = (ms / 50) * 360, cx = 112, cy = 108, R = 46;
   const zeby = [0, 1, 2, 3].map((i) => ((kat + i * 90) % 360) * (Math.PI / 180)), X = (x: number) => r1(40 + x * 2), Y = (v: number) => r1(290 - v * 62), faza = ms % 150;
   const kr = (n: number, f: (i: number, u: number) => [number, number], r: number, cls: string) => Array.from({ length: n }, (_, i) => { const u = (t * 0.8 + i / n) % 1, [x, y] = f(i, u); return <circle key={i} cx={r1(x)} cy={r1(y)} r={r} className={cls} />; });
   return (
     <Fig id="cmf" title="Frezowanie: cztery sposoby" h={322}
       legend={[["arc", "ciecz"], ["acc", "temperatura jednego ostrza"], "stock"]}
       caption={<>Schemat według Sandvik Coromant: ostrze nagrzewa się w materiale i stygnie poza nim, a ciecz pogłębia te skoki. Wykres nie podaje stopni.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Sposób chłodzenia" v={m} set={setM} items={Object.entries(FR).map(([a, b]) => [a, b.n])} />
         <dl className="mht-dl" aria-live="polite"><div><dt>Po co</dt><dd>{k.cel}</dd></div><div><dt>Przykład użycia</dt><dd>{k.kiedy}</dd></div><div><dt>Ograniczenie</dt><dd>{k.uw}</dd></div></dl>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
@@ -54,18 +55,18 @@ export function MillCooling() {
 }
 
 /* ================= wiercenie ================= */
-export function DrillCooling() {
-  const id = useId(), [g, setG] = useState(2), [zr, setZr] = useState("wewn"), [ref, t, play, setPlay] = useClock(true);
+export const DrillCooling = zPrzykladem(function DrillCooling() {
+  const id = useId(), [g, setG] = useState(2), [zr, setZr] = useState("wewn"), [ref, t, play, setPlay] = useClock();
   const D = 34, X0 = 130, gl = 10 + g * 22, cx = X0 + D / 2, dno = 74 + gl, wew = zr === "wewn", zle = !wew && g > GLEB_ZEWN, zas = wew ? gl : Math.min(gl, 10 + GLEB_ZEWN * 22 * 0.9), faz = (n: number, v: number) => Array.from({ length: n }, (_, i) => ((zle ? 0 : t * v) + i / n) % 1);
   return (
     <Fig id="cwi" title="Wiercenie: dopływ i odpływ" h={300}
       legend={[["arc", "ciecz płynie do ostrza"], ["acc", "wióry"], "stock"]}
       caption={<>Przekrój poglądowy. Granica {GLEB_ZEWN} × D pochodzi z zaleceń Sandvik Coromant, dokładną podaje katalog wiertła.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Doprowadzenie cieczy" v={zr} set={setZr} items={[["wewn", "przez wiertło"], ["zewn", "z zewnątrz"]]} />
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}-g`} sym="głębokość" min={0.5} max={8} step={0.5} v={g} set={setG} txt={`${pl(g, g % 1 ? 1 : 0)} × D`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-g`} n="Głębokość otworu" min={0.5} max={8} step={0.5} v={g} set={setG} txt={`${pl(g, g % 1 ? 1 : 0)} × D`} /></div>
         <p className="t83-dna" aria-live="polite">{wew ? "Ciecz wypływa przy ostrzach i wypycha wióry rowkami do góry. Dopływ i odpływ mają osobne drogi." : zle ? <><b>Wióry zalegają.</b> Ciecz z góry i wióry z dołu mijają się w tych samych rowkach, więc ciecz nie dociera do dna. Sandvik Coromant zaleca tu doprowadzenie przez wiertło.</> : "Otwór jest płytki. Ciecz z zewnątrz wystarcza, jeśli wióry są krótkie i dobrze wychodzą."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -82,10 +83,10 @@ export function DrillCooling() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= refraktometr ================= */
-export function RefractometerRead() {
+export const RefractometerRead = zPrzykladem(function RefractometerRead() {
   const id = useId(), [b, setB] = useState(4), [w, setW] = useState("1.5"), [roz, setRoz] = useState(false), [cw, setCw] = useState<{ b: number; pokaz: boolean } | null>(null), [nr, setNr] = useState(0);
   const v = cw ? cw.b : b, Y = (x: number) => r1(196 - x * 11.5), g = Y(v), cel = [6.5, 3, 8, 5.5, 2.5, 7];
   return (
@@ -93,7 +94,7 @@ export function RefractometerRead() {
       legend={[["acc", "granica jasne i ciemne"]]}
       caption={<>Współczynnik podaje karta produktu. Przykład z wartościami przyjętymi do rachunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        {!cw && <div className="ws-rows"><Suwak id={`${id}-b`} sym="odczyt" min={0} max={12} step={0.5} v={b} set={setB} txt={`${pl(b)} °Bx`} /></div>}
+        {!cw && <div className="ws-rows"><Suwak id={`${id}-b`} n="Odczyt refraktometru" min={0} max={12} step={0.5} v={b} set={setB} txt={`${pl(b)} °Bx`} /></div>}
         <Przyciski radio label="Współczynnik z karty produktu" v={w} set={setW} items={[["1", "współczynnik 1,0"], ["1.5", "współczynnik 1,5"], ["2.1", "współczynnik 2,1"]]} />
         <div className="ws-wynik" aria-live="polite">{cw && !cw.pokaz ? <span>Odczytaj granicę na skali i pomnóż przez współczynnik.</span> : roz ? <span>Granica jest rozmyta. Nie licz stężenia z takiego odczytu.</span> : <span>{pl(v)} °Bx × {w === "1" ? "1,0" : w.replace(".", ",")} = <b>{pl(zOdczytu(v, Number(w)), 2)}%</b></span>}</div>
         {roz && <p className="t83-dna">Możliwe przyczyny to olej obcy, niestabilna emulsja albo brudny pryzmat. Oczyść i wyzeruj przyrząd, pobierz próbkę bez oleju i osadu, a gdy to nie pomoże, pytaj dostawcę cieczy.</p>}
@@ -101,6 +102,7 @@ export function RefractometerRead() {
           <button type="button" className="ia-play" aria-pressed={roz} onClick={() => { setRoz(!roz); setCw(null); }}>Rozmyta granica</button>
           {cw && !cw.pokaz ? <button type="button" className="ia-play" onClick={() => setCw({ ...cw, pokaz: true })}>Pokaż wynik</button> : <button type="button" className="ia-play" onClick={() => { setRoz(false); setCw({ b: cel[nr % cel.length], pokaz: false }); setNr(nr + 1); }}>{cw ? "Następny odczyt" : "Ćwicz odczyt"}</button>}
           {cw && <button type="button" className="ia-play" onClick={() => setCw(null)}>Zakończ ćwiczenie</button>}
+          <Przywroc />
         </div>
       </div>}>
       {() => (
@@ -115,23 +117,23 @@ export function RefractometerRead() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= dwa rodzaje strat ================= */
-export function TankBalance() {
+export const TankBalance = zPrzykladem(function TankBalance() {
   const id = useId(), [para, setPara] = useState(40), [wior, setWior] = useState(0), V = 200, c = 6, z = poStratach(V, c, para, wior), d = dolewka(z.V, z.c, V, c), typ = poDolaniu(z.V, z.c, V - z.V, 2.5), h = (x: number) => (x / V) * 120, stale = para + wior === 0;
   return (
     <Fig id="cdo" title="Ten sam ubytek, różna dolewka" h={244}
       legend={[["arc", "ciecz w zbiorniku"], ["acc", "koncentrat w cieczy"], ["cons", "poziom docelowy 200 l"]]}
       caption={<>Bilans objętościowy dla celu 200 l i 6%, przyjęty do rachunku. Zakłada pełne wymieszanie i sumowanie się objętości.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows ws-slowa">
-          <Suwak id={`${id}-p`} sym="odparowało" min={0} max={60} step={5} v={para} set={setPara} txt={`${para} l`} />
-          <Suwak id={`${id}-w`} sym="z wiórami" min={0} max={60} step={5} v={wior} set={setWior} txt={`${wior} l`} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-p`} n="Odparowało" min={0} max={60} step={5} v={para} set={setPara} txt={`${para} l`} />
+          <Suwak id={`${id}-w`} n="Ubyło z wiórami" min={0} max={60} step={5} v={wior} set={setWior} txt={`${wior} l`} />
         </div>
         <div className="ws-wynik" aria-live="polite"><span>zostało <b>{z.V} l</b> o stężeniu <b>{pl(z.c, 2)}%</b></span><span>{stale ? "nic nie ubyło" : d.ok ? <>dolewka: <b>{d.V} l</b> o stężeniu <b>{pl(d.c, 2)}%</b></> : "dolewka nie wystarczy"}</span></div>
         <p className="t83-dna">{stale ? "Zmień jeden z suwaków." : d.ok && d.c < 0.05 ? "Odparowała sama woda, więc bilans wskazuje wodę. FUCHS mimo to odradza dolewanie samej wody: w praktyce część cieczy ubywa też z wiórami." : `Dolewka 2,5%, często stosowana „z przyzwyczajenia”, dałaby w zbiorniku ${pl(typ, 2)}% zamiast 6%.`}</p>
-        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setPara(40); setWior(0); }}>Tylko parowanie</button><button type="button" className="ia-play" onClick={() => { setPara(0); setWior(40); }}>Tylko z wiórami</button><button type="button" className="ia-play" onClick={() => { setPara(20); setWior(20); }}>Po połowie</button></div>
+        <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setPara(40); setWior(0); }}>Tylko parowanie</button><button type="button" className="ia-play" onClick={() => { setPara(0); setWior(40); }}>Tylko z wiórami</button><button type="button" className="ia-play" onClick={() => { setPara(20); setWior(20); }}>Po połowie</button><Przywroc /></div>
       </div>}>
       {() => (
         <g>
@@ -145,14 +147,14 @@ export function TankBalance() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= objawy ================= */
 export function FluidSymptoms() {
   const [k, setK] = useState("zapach"), o = OBJAWY.find((x) => x.k === k)!;
   return (
     <figure className="fig" aria-label="Objawy złego stanu cieczy">
-      <div className="fig-head"><span>Co się dzieje z cieczą?</span></div>
+      <PasekRysunku title="Co się dzieje z cieczą?" skala={false} />
       <div className="fig-notes"><div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Objaw" v={k} set={setK} items={OBJAWY.map((x) => [x.k, x.n])} />
         <dl className="mht-dl" aria-live="polite">

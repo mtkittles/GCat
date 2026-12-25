@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { katScinania, siatka, speczenie, type Pt } from "@/lib/wior-model";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /*
   „Jak powstaje wiór” (raport 01–09, 07.L01; prototyp GCat-Powstawanie-wiora.html): siatka na materiale przechodzi przez
@@ -17,13 +17,13 @@ const STREFY: [string, string, string][] = [
   ["2", "II: natarcie", "Wiór płynie po powierzchni natarcia. Przy styku z narzędziem odkształca się jeszcze raz."],
   ["3", "III: przyłożenie", "Za krawędzią powierzchnia przyłożenia może dotykać nowej powierzchni i odkształcać jej wierzchnią warstwę."],
 ];
-export function ChipGrid() {
+export const ChipGrid = zPrzykladem(function ChipGrid() {
   const id = useId();
   const [h, setH] = useState(0.2), [t, setT] = useState(0.5), [g, setG] = useState(10), [s, setS] = useState("1"), [blisko, setBlisko] = useState(false), [krok, setKrok] = useState(0);
-  const [ref, czas, play, setPlay] = useClock(true);
+  const [ref, czas, play, setPlay] = useClock();
   const SK = 124, A: Pt = [206, 170], H = h * SK, Tp = t * SK, W = 13;
   const m = siatka(A, H, Tp, g), { wzdluz, naPl, punkt, B, S, C, K } = m, faza = (czas * 22 + krok * 5) % W;
-  const phi = katScinania(h, t, g), lam = speczenie(h, t), dom = h === 0.2 && t === 0.5 && g === 10;
+  const phi = katScinania(h, t, g), lam = speczenie(h, t);
   const dalej = 190, U = wzdluz(A, dalej), V = wzdluz(B, dalej), NR = 5;
   const rzedy = Array.from({ length: NR + 1 }, (_, i) => (H * i) / NR);
   // pionowe linie siatki: przed ostrzem proste, po przejściu płaszczyzny pochylone
@@ -49,12 +49,12 @@ export function ChipGrid() {
           <Odtworz play={play} set={setPlay} />
           <button type="button" className="ia-play" disabled={play} onClick={() => setKrok((x) => x + 1)}>Krok</button>
           <button type="button" className="ia-play" aria-pressed={blisko} onClick={() => setBlisko(!blisko)}>{blisko ? "Cały widok" : "Zbliż ostrze"}</button>
-          <button type="button" className="ia-play" disabled={dom} onClick={() => { setH(0.2); setT(0.5); setG(10); }}>Wróć do przykładu</button>
+          <Przywroc />
         </div>
         <div className="ws-rows">
-          <Suwak id={`${id}-h`} sym={<>h <span className="sr-only">grubość warstwy</span></>} min={0.12} max={0.3} step={0.01} v={h} set={setH} txt={`${pl(h)} mm`} />
-          <Suwak id={`${id}-t`} sym={<>hch <span className="sr-only">grubość wióra</span></>} min={0.32} max={0.65} step={0.01} v={t} set={setT} txt={`${pl(t)} mm`} />
-          <Suwak id={`${id}-g`} sym={<>γ <span className="sr-only">kąt natarcia</span></>} min={-8} max={18} step={1} v={g} set={setG} txt={`${String(g).replace("-", "−")}°`} />
+          <Suwak id={`${id}-h`} n="Grubość warstwy skrawanej" sym="h" min={0.12} max={0.3} step={0.01} v={h} set={setH} txt={`${pl(h)} mm`} />
+          <Suwak id={`${id}-t`} n="Grubość wióra" sym="h_ch" min={0.32} max={0.65} step={0.01} v={t} set={setT} txt={`${pl(t)} mm`} />
+          <Suwak id={`${id}-g`} n="Kąt natarcia" sym="γ" min={-8} max={18} step={1} v={g} set={setG} txt={`${String(g).replace("-", "−")}°`} />
         </div>
         <div className="ws-wynik" aria-live="polite">
           <span>Λh = hch / h = <b>{pl(lam)}</b></span><span>kąt ścinania φ ≈ <b>{pl(phi, 0)}°</b></span>
@@ -88,4 +88,4 @@ export function ChipGrid() {
       )}
     </Fig>
   );
-}
+});

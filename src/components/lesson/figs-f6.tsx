@@ -23,7 +23,7 @@ export function FacePass() {
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
           {[-40, 40].map((x, i) => <circle key={x} cx={m.X(x)} cy={m.Y(25)} r={r * m.u} className={i === 1 ? "tool" : "p-cons"} />)}
           <line x1={m.X(-40)} y1={m.Y(25)} x2={m.X(120) - 3} y2={m.Y(25)} className="p-cut thick" markerEnd={c.a("cut")} />
-          <Pt x={m.X(-40)} y={m.Y(25)} label="X−40" pos="n" cls="t-mono" dot="pt-rap" />
+          <Pt x={m.X(-40)} y={m.Y(25)} label="X−40" pos="n" cls="t-mono" />
           <Pt x={m.X(120)} y={m.Y(25)} label="X120" pos="n" cls="t-mono" />
           <Dim x1={m.X(88)} y1={m.Y(0)} x2={m.X(88)} y2={m.Y(50)} label="ae 50" c={c} lpos={0.78} lside={1} cls="t-acc t-b t-mono" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" />
@@ -154,8 +154,8 @@ export function CirclePocket() {
           <path d={`M ${m.X(63)} ${m.Y(18)} A ${7 * m.u} ${7 * m.u} 0 0 0 ${m.X(70)} ${m.Y(25)}`} className="p-arc" markerEnd={c.a("arc")} />
           <path d={`M ${m.X(70)} ${m.Y(25)} A ${7 * m.u} ${7 * m.u} 0 0 0 ${m.X(63)} ${m.Y(32)}`} className="p-arc dashed" markerEnd={c.a("arc")} />
           <Pt x={m.X(C.x)} y={m.Y(C.y)} label="X60 Y25" pos="w" cls="t-mono" />
-          <Pt x={m.X(63)} y={m.Y(25)} label="start" pos="e" cls="t-mono t-acc" dot="pt-rap" />
-          <Pt x={m.X(70)} y={m.Y(25)} label="X70" pos="e" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(63)} y={m.Y(25)} label="start" pos="e" cls="t-mono t-acc" />
+          <Pt x={m.X(70)} y={m.Y(25)} label="X70" pos="e" cls="t-mono t-b" />
           <T x={m.X(60)} y={m.Y(36.5)} anchor="middle" cls="t-arc t-b">Ø20</T>
         </g>
       )}

@@ -53,8 +53,8 @@ export function ToolOffsets() {
           <rect x={m.X(18)} y={m.Y(56)} width={38 * m.u} height={22 * m.u} className="spindle" />
           <rect x={m.X(10)} y={m.Y(38)} width={16 * m.u} height={20 * m.u} className="holder" />
           <polygon points={`${m.X(4)},${m.Y(12)} ${m.X(13)},${m.Y(15)} ${m.X(16)},${m.Y(24)} ${m.X(7)},${m.Y(21)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <Pt x={m.X(46)} y={m.Y(40)} label="punkt bazowy" pos="n" cls="t-mut" dot="pt-rap" />
-          <Pt x={m.X(4)} y={m.Y(12)} label="ostrze" pos="w" cls="t-acc t-b" dot="pt-cut" />
+          <Pt x={m.X(46)} y={m.Y(40)} label="punkt bazowy" pos="n" cls="t-mut" />
+          <Pt x={m.X(4)} y={m.Y(12)} label="ostrze" pos="w" cls="t-acc t-b" />
           <Dim x1={m.X(4)} y1={m.Y(4)} x2={m.X(46)} y2={m.Y(4)} off={0} label="korekcja Z" c={c} cls="t-acc t-b" lside={1} />
           <Dim x1={m.X(52)} y1={m.Y(12)} x2={m.X(52)} y2={m.Y(40)} label="korekcja X" c={c} cls="t-acc t-b" lside={1} />
           <line x1={m.X(4)} y1={m.Y(12)} x2={m.X(56)} y2={m.Y(12)} className="p-cons" />
@@ -204,7 +204,7 @@ export function FacePass() {
       {(c) => (
         <g>
           <rect x={m.X(-16)} y={m.Y(20)} width={16 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
-          <rect x={m.X(0)} y={m.Y(20)} width={0.5 * m.u} height={20 * m.u} className="p-fill-cut" />
+          <rect x={m.X(0)} y={m.Y(20)} width={0.5 * m.u} height={20 * m.u} className="allow" />
           <line x1={m.X(-16)} y1={m.Y(0)} x2={m.X(10)} y2={m.Y(0)} className="p-cons" />
           <T x={m.X(9.5)} y={m.Y(0) - 5} anchor="end" cls="t-mut t-sm">oś</T>
           <line x1={m.X(7)} y1={m.Y(24)} x2={m.X(0) + 3} y2={m.Y(22)} className="p-rap thick" markerEnd={c.a("rap")} />
@@ -213,7 +213,7 @@ export function FacePass() {
           <Step x={m.X(2.5)} y={m.Y(10)} n={2} />
           <line x1={m.X(0)} y1={m.Y(-0.8)} x2={m.X(2) - 3} y2={m.Y(-0.8)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(4.5)} y={m.Y(-0.8)} n={3} />
-          <Pt x={m.X(0)} y={m.Y(22)} label="X44 Z0" pos="nw" cls="t-mono t-sm" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(22)} label="X44 Z0" pos="nw" cls="t-mono t-sm" />
           <Pt x={m.X(0)} y={m.Y(-0.8)} label="X−1,6" pos="sw" cls="t-mono t-cut t-b t-sm" />
           <T x={m.X(-8)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
           <T x={m.X(1.2)} y={m.Y(16) + 4} cls="t-mut t-sm">zbiera ok. 0,5</T>

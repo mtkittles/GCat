@@ -26,7 +26,7 @@ export function PassLoop() {
           <T x={X(-26)} y={Y(21) - 6} anchor="middle" cls="t-rap t-b">4. G00 Z2.</T>
           <T x={X(2) + 6} y={Y(20.2)} cls="t-rap t-b">1.</T>
           <T x={X(-54.8) - 6} y={Y(19.8)} anchor="end" cls="t-cut t-b">3.</T>
-          <Pt x={X(2)} y={Y(22)} label="X44 Z2" pos="w" cls="t-mono" dot="pt-rap" />
+          <Pt x={X(2)} y={Y(22)} label="X44 Z2" pos="w" cls="t-mono" />
           <T x={X(-58)} y={Y(14)} cls="t-mut">pręt Ø40 — toczona warstwa</T>
         </g>
       )}
@@ -47,7 +47,7 @@ export function PassClear() {
           <rect x={zx(-84)} y={ry(28)} width={zx(-70) - zx(-84)} height={ry(20) - ry(28)} rx={3} className="clamp" />
           <T x={zx(-77)} y={ry(28) - 5} anchor="middle" cls="t-mut t-sm">szczęki</T>
           <rect x={zx(-84)} y={ry(20)} width={zx(0) - zx(-84)} height={ry(12) - ry(20)} fill={c.hatch} className="p-con" />
-          <rect x={zx(-54.8)} y={ry(20)} width={zx(0) - zx(-54.8)} height={ry(18.2) - ry(20)} className="p-fill-cut" />
+          <rect x={zx(-54.8)} y={ry(20)} width={zx(0) - zx(-54.8)} height={ry(18.2) - ry(20)} className="allow" />
           <line x1={zx(2)} y1={ry(22)} x2={zx(2)} y2={ry(18.2) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={zx(6.5)} y={ry(20)} n={1} />
           <line x1={zx(2)} y1={ry(18.2)} x2={zx(-54.8) + 3} y2={ry(18.2)} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -56,7 +56,7 @@ export function PassClear() {
           <Step x={zx(-59)} y={ry(22.4)} n={3} />
           <line x1={zx(-54.8)} y1={ry(21)} x2={zx(2) - 3} y2={ry(21)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={zx(-27)} y={ry(22.4)} n={4} />
-          <Pt x={zx(2)} y={ry(22)} label="X44 Z2" pos="ne" cls="t-mono t-sm" dot="pt-rap" />
+          <Pt x={zx(2)} y={ry(22)} label="X44 Z2" pos="ne" cls="t-mono t-sm" />
           <line x1={zx(-40)} y1={ry(20)} x2={zx(-40)} y2={ry(21)} className="p-dim" />
           <T x={zx(-41)} y={ry(23.6)} anchor="middle" cls="t-mono t-sm">1 mm</T>
           <Dim x1={zx(-70)} y1={ry(14)} x2={zx(-54.8)} y2={ry(14)} off={0} label="15,2" c={c} cls="t-mono t-b t-sm" lside={-1} />
@@ -84,8 +84,8 @@ export function FinishContour() {
           <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
           <polyline points={pts.map(([z, r]) => P(m, z, r)).join(" ")} className="p-cut thick" style={{ fill: "none" }} />
           <line x1={m.X(2)} y1={m.Y(7)} x2={m.X(0)} y2={m.Y(9)} className="p-rap" />
-          {labels.map(([z, r, l, pos]) => <Pt key={l} x={m.X(z)} y={m.Y(r)} label={l} pos={pos} cls="t-mono" dot="pt-cut" />)}
-          <Pt x={m.X(2)} y={m.Y(7)} label="X14 Z2" pos="s" cls="t-mono t-b" dot="pt-rap" />
+          {labels.map(([z, r, l, pos]) => <Pt key={l} x={m.X(z)} y={m.Y(r)} label={l} pos={pos} cls="t-mono" />)}
+          <Pt x={m.X(2)} y={m.Y(7)} label="X14 Z2" pos="s" cls="t-mono t-b" />
           <Step x={m.X(4)} y={m.Y(11)} n={1} />
           <Step x={m.X(-11)} y={m.Y(12.5)} n={2} />
           <Step x={m.X(-30)} y={m.Y(12.6)} n={3} />
@@ -110,7 +110,7 @@ export function RoughLayers() {
           <rect x={m.X(-58)} y={m.Y(20)} width={58 * m.u} height={20 * m.u} className="panel-bg" />
           {layers.map(([r, z, top], i) => (
             <g key={i}>
-              <rect x={m.X(z)} y={m.Y(top)} width={-z * m.u} height={(top - r) * m.u} className={i % 2 ? "p-fill-cut" : "p-fill-acc"} />
+              <rect x={m.X(z)} y={m.Y(top)} width={-z * m.u} height={(top - r) * m.u} className={i % 2 ? "p-fill-s2" : "p-fill-acc"} />
               <line x1={m.X(0)} y1={m.Y(r)} x2={m.X(0) + (i === 1 ? 46 : 5)} y2={m.Y(r)} className="p-ext" />
               <T x={m.X(0) + (i === 1 ? 49 : 8)} y={m.Y(r) + 3.5} cls="t-mono t-sm">{`Ø${(r * 2).toFixed(1).replace(".0", "").replace(".", ",")}`}</T>
             </g>
@@ -142,9 +142,9 @@ export function StepArcs() {
           <line x1={m.X(-40.5)} y1={m.Y(18)} x2={m.X(-43)} y2={m.Y(18)} className="p-cut thick" />
           <T x={m.X(-39.2)} y={m.Y(15.3)} cls="t-arc t-b">G02 R1</T>
           <T x={m.X(-40.2)} y={m.Y(18.6)} anchor="middle" cls="t-arc t-b">G03 R0,5</T>
-          <Pt x={m.X(-39)} y={m.Y(15)} label="X30 Z−39" pos="se" cls="t-mono" dot="pt-cut" />
-          <Pt x={m.X(-40)} y={m.Y(16)} label="X32 Z−40" pos="w" cls="t-mono" dot="pt-cut" />
-          <Pt x={m.X(-40.5)} y={m.Y(18)} label="X36 Z−40,5" pos="nw" cls="t-mono" dot="pt-cut" />
+          <Pt x={m.X(-39)} y={m.Y(15)} label="X30 Z−39" pos="se" cls="t-mono" />
+          <Pt x={m.X(-40)} y={m.Y(16)} label="X32 Z−40" pos="w" cls="t-mono" />
+          <Pt x={m.X(-40.5)} y={m.Y(18)} label="X36 Z−40,5" pos="nw" cls="t-mono" />
           <Step x={m.X(-37.4)} y={m.Y(15.45)} n={1} />
           <Step x={m.X(-39.15)} y={m.Y(15.85)} n={2} />
           <Step x={m.X(-39.6)} y={m.Y(17.1)} n={3} />

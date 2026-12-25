@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -39,7 +39,7 @@ export function DoborFrezu() {
     <Fig id="tdf" title="Co chcesz wykonać?" h={245}
       legend={[["acc", "fragment profilu pokazany na przekroju"], "stock"]}
       caption={<>Przekrój poglądowy; narzędzie pokazano nad przekrojem. Schemat nie odwzorowuje ruchu ani wymiarów oprawki; dopuszczalne wejście sprawdź w dokumentacji narzędzia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Cecha części" radio v={OPCJE[i].k} set={(v) => setI(OPCJE.findIndex((x) => x.k === v))} items={OPCJE.map((x) => [x.k, x.cecha])} />
         {OPCJE[i].k === "teowy" && <Przyciski label="Etap" radio v={etap} set={(v) => setEtap(v as "1" | "2")} items={[["1", "1 · Rowek prosty"], ["2", "2 · Po podcięciu"]]} />}
         <p className="t83-dna" aria-live="polite"><b>{o.nazwa}.</b> {o.wejscie}{OPCJE[i].k === "teowy" && !pierwszy ? " T2: ⌀20 × 6 mm, podcięcie po 5 mm z każdej strony." : ""}</p>
@@ -76,10 +76,10 @@ export function PytanieR2() {
 export const ugiecieWzgl = (L: number, L0 = 30) => (L / L0) ** 3;
 const pl = (x: number, d = 1) => x.toLocaleString("pl-PL", { maximumFractionDigits: d });
 
-export function WysiegFreza() {
+export const WysiegFreza = zPrzykladem(function WysiegFreza() {
   const id = useId();
   const [L, setL] = useState(45);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const k = ugiecieWzgl(L);
   const s = 3, x0 = 70, ax = 100, r = 15;
   const pul = 0.75 + 0.25 * Math.abs(Math.sin(t * 6)); // siła zmienna, gdy ostrza wchodzą kolejno w materiał
@@ -92,10 +92,10 @@ export function WysiegFreza() {
     <Fig id="twf" title="Wysięg frezu i ugięcie" h={220}
       legend={[["acc", "frez ugięty pod siłą (przesadzone)"], "cons", "dim"]}
       caption={<>Model wspornika: ta sama siła na końcu i ten sam przekrój, więc ugięcie rośnie z trzecią potęgą wysięgu. Wynik jest względny, bez milimetrów.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows"><Suwak id={`${id}-l`} sym="L" min={25} max={60} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-l`} n="Wysięg" sym="L" min={25} max={60} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
         <Przyciski label="Wysięg" v={String(L)} set={(v) => setL(Number(v))} items={[["30", "30 mm"], ["45", "45 mm"]]} />
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>ugięcie względem 30 mm: <b>× {pl(k, 3)}</b></span></div>
         <p className="t83-dna">({L} / 30)³ = {pl(k, 3)}. Dobierz możliwie krótki wysięg, zachowując dostęp do powierzchni i odstęp oprawki od przedmiotu.</p>
       </div>}>
@@ -115,11 +115,11 @@ export function WysiegFreza() {
       )}
     </Fig>
   );
-}
+});
 
 export function CzoloFreza() {
   const [os, setOs] = useState<"tak" | "nie">("tak");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const cx = 86, cy = 112, R = 58, ri = 0.28 * R;
   const do0 = os === "tak";
   const krawedzie = [0, 90, 180, 270].map((a, i) => {
@@ -133,7 +133,7 @@ export function CzoloFreza() {
     <Fig id="tcf" title="Czoło frezu: ostrze do osi" h={210}
       legend={[["acc", "ostrza czołowe"], ["bad", "materiał w osi, którego czoło nie skrawa"], "stock"]}
       caption={<>Po lewej widok od czoła, po prawej przekrój zagłębiania osiowego. Bez ostrza dochodzącego do osi w środku może zostać rdzeń materiału; możliwość wejścia sprawdź w katalogu.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Ostrze czołowe" radio v={os} set={(v) => setOs(v as "tak" | "nie")} items={[["tak", "Dochodzi do osi"], ["nie", "Nie dochodzi do osi"]]} />
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <p className="t83-dna" aria-live="polite">{do0 ? "Jedno ostrze sięga osi, więc czoło obejmuje cały otwór." : "W środku zostaje rdzeń. Przy dalszym zagłębianiu grozi to przeciążeniem narzędzia."}</p>
@@ -180,11 +180,11 @@ function profil(u: number, D: number, r: number) {
 }
 
 const PRZEJSCIA = 5, D_G = 10, AP_G = 1;
-export function GrzbietyPrzekroj() {
+export const GrzbietyPrzekroj = zPrzykladem(function GrzbietyPrzekroj() {
   const id = useId();
   const [czolo, setCzolo] = useState<"kula" | "naroze">("kula");
   const [s, setS] = useState(3);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const r = czolo === "kula" ? D_G / 2 : 1.5;
   const h = grzbiet(s, D_G, r), De = srednicaRobocza(D_G, r, AP_G)!;
   const pas = h === null || h > AP_G;
@@ -206,10 +206,10 @@ export function GrzbietyPrzekroj() {
     <Fig id="tgp" title="Grzbiety w przekroju poprzecznym" h={214}
       legend={[["acc", "bieżące przejście"], "stock"]}
       caption={<>Frez ⌀10, aₚ = 1 mm, przejścia Y0, Y{pl(s)}, … jak w programie, oś prostopadła do płaszczyzny. Wysokość przesadzona 5 razy, szerokość w skali.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "kula" | "naroze")} items={[["kula", "Kuliste R5"], ["naroze", "Z narożem rε 1,5"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0.5} max={9} step={0.1} v={s} set={setS} txt={`${pl(s)} mm`} /></div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-s`} n="Odstęp przejść" sym="s" min={0.5} max={9} step={0.1} v={s} set={setS} txt={`${pl(s)} mm`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>h = <b>{h === null ? "—" : pl(h, 4)}</b> mm</span><span>Dₑ = <b>{pl(De, 3)}</b> mm</span>
         </div>
@@ -229,7 +229,7 @@ export function GrzbietyPrzekroj() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 04.06 rowek teowy: przekrój YZ przełączany i przejazd w XZ ================= */
 
@@ -243,7 +243,7 @@ export const przejazdRowka = (e: Etap): [number, number] => (e === "1" ? [-10, 1
 const ETAPY: [Etap, string][] = [["1", "T1 · Z−7"], ["2", "T1 · Z−14"], ["3", "T2 · podcięcie"]];
 export function RowekTeowy() {
   const [e, setE] = useState<Etap>("3");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   // przejazdy jak w programie: T1 Z−7 X−10 → X110, T1 Z−14 z powrotem X110 → X−10, T2 X−20 → X120
   const R = e === "3" ? 10 : 5, [xs, xk] = przejazdRowka(e);
   const f = !play && t === 0 ? 1 : Math.min(1, (t % 6) / 5), xt = xs + (xk - xs) * f;   // przejazd, potem chwila postoju; bez ruchu stan po przejeździe
@@ -263,7 +263,7 @@ export function RowekTeowy() {
     <Fig id="trt" title="Rowek teowy: przekrój i przejazd" h={262}
       legend={[["acc", "narzędzie w przekroju X50"], "dim", "stock"]}
       caption={<>U góry przekrój YZ w połowie płyty (X50), na dole widok z boku z przejazdem narzędzia. Szyjka i oprawka są poglądowe, bo program nie podaje ich wymiarów.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Etap" radio v={e} set={(v) => setE(v as Etap)} items={ETAPY} />
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <p className="t83-dna" aria-live="polite">{e === "3"
@@ -314,12 +314,12 @@ export function fazowanie(c: number, h: number, dt: number) {
 }
 
 const D_F = 10;
-export function FazaPrzekroj() {
+export const FazaPrzekroj = zPrzykladem(function FazaPrzekroj() {
   const id = useId();
   const [czolo, setCzolo] = useState<"ostry" | "sciety">("ostry");
   const [c, setC] = useState(1);
   const [h, setH] = useState(2.5);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const dt = czolo === "ostry" ? 0 : 2;
   const f = fazowanie(c, h, dt);
   const zaPlytko = h <= c, zaMaly = f.gora > D_F;
@@ -334,13 +334,13 @@ export function FazaPrzekroj() {
     <Fig id="tfp" title="Faza 1 × 45° i stożek 90°" h={240} w={380}
       legend={[["acc", "część ostrza w kontakcie z fazą"], "dim", "stock"]}
       caption={<>Przekrój prostopadły do krawędzi, oś frezu na zewnątrz części. Kąt fazy mierzy się od powierzchni, kąt stożka 90° to pełny kąt między tworzącymi, a każda tworząca leży 45° od osi.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Czoło" radio v={czolo} set={(v) => setCzolo(v as "ostry" | "sciety")} items={[["ostry", "Ostry, dₜ = 0"], ["sciety", "Ścięty, dₜ = 2 mm"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-c`} sym="c" min={0.5} max={2} step={0.1} v={c} set={setC} txt={`${pl(c)} mm`} />
-          <Suwak id={`${id}-h`} sym="h" min={1} max={4} step={0.1} v={h} set={setH} txt={`${pl(h)} mm`} />
+          <Suwak id={`${id}-c`} n="Wymiar fazy" sym="c" min={0.5} max={2} step={0.1} v={c} set={setC} txt={`${pl(c)} mm`} />
+          <Suwak id={`${id}-h`} n="Zagłębienie czoła" sym="h" min={1} max={4} step={0.1} v={h} set={setH} txt={`${pl(h)} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>a = <b>{pl(f.a, 2)}</b> mm</span><span>D dół / środek / góra: <b>{pl(f.dol, 2)} / {pl(f.srodek, 2)} / {pl(f.gora, 2)}</b> mm</span>
         </div>
@@ -375,4 +375,4 @@ export function FazaPrzekroj() {
       )}
     </Fig>
   );
-}
+});

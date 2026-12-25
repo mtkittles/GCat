@@ -6,7 +6,7 @@ import { Gwintownik } from "@/components/fig-narzedzia";
 import { useMedia } from "@/lib/ui/prefs";
 import { czasPosuwu, obrotyNaObieg, OTWOR, pierwszyKontakt, pierwszyPelny, posuwG84, PRZEKROJ, punkt, wciecie, zKonca } from "@/lib/gwinty";
 import { stozek } from "@/lib/otwory";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Gwinty (raport 01–09, karty 04.11–04.12): rodzaje gwintowników, przekrój pod G84, posuw G94/G95, tor osi freza i pierwszy kontakt. Rachunki: lib/gwinty.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -49,7 +49,7 @@ export function RodzajeGwintownikow() {
 /* ================= 04.11: przekrój — którą głębokość programuję? ================= */
 const SZ = 5, Z0Y = 46, YZ = (z: number) => r1(Z0Y - z * SZ), CX = 140, RO = 4.25, RG = 5;
 export function PrzekrojGwintu() {
-  const [rodz, setRodz] = useState("p"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [rodz, setRodz] = useState("p"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const pr = rodz === "p" ? PRZEKROJ.przelotowy : PRZEKROJ.nieprzelotowy, Zk = zKonca(pr.Lg, pr.nz, pr.P), zp = pierwszyPelny(Zk, pr.nz, pr.P);
   const u = play ? ((t - t0) / 6) % 1 : 1, zc = pr.R + (Zk - pr.R) * Math.min(1, u / 0.8), zpc = pierwszyPelny(zc, pr.nz, pr.P), g = pr.grubosc;
   const dDno = rodz === "p" ? null : -(PRZEKROJ.nieprzelotowy.Lg + PRZEKROJ.nieprzelotowy.nz * 1.5 + PRZEKROJ.nieprzelotowy.luz), stz = stozek(8.5, 140);
@@ -60,7 +60,7 @@ export function PrzekrojGwintu() {
     <Fig id="dgp" title="Którą głębokość programuję w G84?" h={246}
       legend={[["acc", "pełny zarys gwintu"], ["cons", "pierwszy pełny ząb"], "stock"]}
       caption={<>Przekrój, Z0 na górnej powierzchni. Szerokość narysowano 2 razy większą niż głębokość. Rzeczywistą odległość do pełnego zarysu podaje rysunek narzędzia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Otwór" radio v={rodz} set={setRodz} items={[["p", "Przelotowy, jak w programie"], ["n", "Otwór nieprzelotowy"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Nakrój</dt><dd>{rodz === "p" ? "B" : "C"}, {pr.nz} zwojów · {pl(pr.nz * pr.P, 1)} mm</dd></div>
@@ -89,19 +89,19 @@ export function PrzekrojGwintu() {
 }
 
 /* ================= 04.11: posuw G84 przy G94 i G95 ================= */
-export function PosuwGwintowania() {
-  const id = useId(), [tryb, setTryb] = useState<"G94" | "G95">("G94"), [n, setN] = useState(400), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+export const PosuwGwintowania = zPrzykladem(function PosuwGwintowania() {
+  const id = useId(), [tryb, setTryb] = useState<"G94" | "G95">("G94"), [n, setN] = useState(400), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const F = posuwG84(tryb, n, 1.5), obr = play ? (t - t0) % 8 : 3, z = -obr * 1.5, a = obr * 2 * Math.PI, cx = 70, cy = 110;
   return (
     <Fig id="dgf" title="Posuw w G84 wynika ze skoku" h={210}
       legend={[["acc", "położenie gwintownika"], ["cons", "kolejne obroty"]]}
       caption={<>Gwint jednochodowy M10 × 1,5. Dla gwintu wielochodowego przesunięcie na obrót to liczba zaczepów razy podziałka.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tryb posuwu" radio v={tryb} set={(v) => setTryb(v as "G94" | "G95")} items={[["G94", "G94, mm/min"], ["G95", "G95, mm/obr"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-n`} sym="n" min={200} max={800} step={50} v={n} set={setN} txt={`${n} obr/min`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-n`} n="Obroty" sym="n" min={200} max={800} step={50} v={n} set={setN} txt={`${n} obr/min`} /></div>
         <div className="ws-wynik" aria-live="polite">F = <b>{tryb === "G94" ? `${F} mm/min` : `${pl(F, 1)} mm/obr`}</b></div>
         <p className="t83-dna"><code>{tryb} G99 G84 Z-27.5 R5. F{tryb === "G94" ? F : "1.5"}</code>. Na obrót zawsze 1,5 mm. Droga od R5 do Z−27,5 to 32,5 mm, czyli {pl(czasPosuwu(32.5, n, 1.5), 2)} s w dół bez nawrotu i rozpędzania. Czy cykl przyjmuje G95, sprawdź w dokumentacji sterowania.</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
         <circle cx={cx} cy={cy} r={42} className="cutter" /><circle cx={r1(cx + 34 * Math.sin(a))} cy={r1(cy - 34 * Math.cos(a))} r={6} className="p-fill-acc" />
@@ -113,28 +113,28 @@ export function PosuwGwintowania() {
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= 04.12: tor osi freza i pierwszy kontakt ================= */
 const S12 = 11, TX = (x: number) => r1(150 + (x - OTWOR.x) * S12), TY = (y: number) => r1(124 - (y - OTWOR.y) * S12);
 const RX = (r: number) => r1(60 + r * 22), RZ = (z: number) => r1(196 - (z + 16) * 32);
-export function TorFrezaGwint() {
-  const id = useId(), [w, setW] = useState<"program" | "wariant">("program"), [widok, setWidok] = useState("gora"), [s0, setS] = useState(0.054), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+export const TorFrezaGwint = zPrzykladem(function TorFrezaGwint() {
+  const id = useId(), [w, setW] = useState<"program" | "wariant">("program"), [widok, setWidok] = useState("gora"), [s0, setS] = useState(0.054), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const s = play ? ((t - t0) / 14) % 1 : s0, q = punkt(w, s), wc = wciecie(q), k = pierwszyKontakt(w)!, d = Math.hypot(q.x - OTWOR.x, q.y - OTWOR.y);
   const probki = Array.from({ length: 401 }, (_, i) => punkt(w, i / 400));
   const sciezka = (pts: { x: number; y: number }[]) => pts.map((p, i) => `${i ? "L" : "M"}${TX(p.x)} ${TY(p.y)}`).join("");
   const obieg = obrotyNaObieg(2, 133, OTWOR.n);
   return (
     <Fig id="dtg" title="Gdzie zaczyna się skrawanie?" h={240}
-      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["cut", "pierwszy kontakt"], "stock"]}
+      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["s2", "pierwszy kontakt"], "stock"]}
       caption={<>M16 × 2 w otworze ⌀14, frez ⌀12, środek otworu X30 Y30. Kontrola obwiedni, a nie pomiar uszkodzenia zwoju.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tor" radio v={w} set={(v) => setW(v as "program" | "wariant")} items={[["program", "Tor z karty"], ["wariant", "Wejście półokręgiem"]]} />
         <Przyciski label="Widok" radio v={widok} set={setWidok} items={[["gora", "Z góry"], ["przekroj", "Przekrój"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0} max={1} step={0.002} v={s} set={(x) => { setPlay(false); setS(x); }} txt={`${Math.round(s * 100)}% toru`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-s`} n="Przebieg toru" min={0} max={1} step={0.002} v={s} set={(x) => { setPlay(false); setS(x); }} txt={`${Math.round(s * 100)}% toru`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}><div><dt>X Y</dt><dd>{pl(q.x, 3)} {pl(q.y, 3)}</dd></div><div><dt>Z</dt><dd>{pl(q.z, 3)}</dd></div><div><dt>Wcięcie w ⌀14</dt><dd><b>{wc > 0 ? `${pl(wc, 3)} mm, kontakt` : "brak kontaktu"}</b></dd></div></dl>
         <p className="t83-dna">{w === "program" ? `Pierwszy kontakt wypada na prostej, w X${pl(k.q.x, 3)} Y${pl(k.q.y, 3)}, przed łukiem wejścia. Po łuku wyjścia frez kończy skrawanie na prostej powrotu.` : "Pierwszy kontakt wypada na półokręgu wejścia, a wyjście też jest łukiem. To wariant geometryczny do próby: profil wejścia, głębokość i warunki sprawdź u producenta freza."} W jednym obiegu wrzeciono wykonuje ok. {Math.round(obieg)} obrotów.</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t - s * 14); else setS(s); setPlay(v); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t - s * 14); else setS(s); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
         {widok === "gora" ? <>
@@ -143,7 +143,7 @@ export function TorFrezaGwint() {
           <path d={sciezka(probki)} className="p-cons" strokeWidth={1.2} fill="none" />
           <circle cx={TX(q.x)} cy={TY(q.y)} r={6 * S12} className="p-acc" fill="none" strokeWidth={1.6} />
           <circle cx={TX(q.x)} cy={TY(q.y)} r={3} className="p-fill-acc" />
-          <circle cx={TX(k.q.x)} cy={TY(k.q.y)} r={4} className="p-fill-cut" />
+          <circle cx={TX(k.q.x)} cy={TY(k.q.y)} r={4} className="p-fill-s2" />
           {wc > 0 && <T x={TX(q.x) + (q.x - 30) / Math.max(d, 1e-6) * 6.6 * S12} y={TY(q.y) - (q.y - 30) / Math.max(d, 1e-6) * 6.6 * S12 + 4} anchor="middle" cls="t-sm t-b">kontakt</T>}
           <line x1={TX(30) - 5} x2={TX(30) + 5} y1={TY(30)} y2={TY(30)} className="p-sym" /><line x1={TX(30)} x2={TX(30)} y1={TY(30) - 5} y2={TY(30) + 5} className="p-sym" />
         </> : <>
@@ -161,5 +161,5 @@ export function TorFrezaGwint() {
       </g>}
     </Fig>
   );
-}
+});
 

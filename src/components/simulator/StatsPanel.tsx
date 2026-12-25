@@ -26,7 +26,7 @@ export default function StatsPanel({ program, setup, mode }: { program: Program;
           <div><span>Cykle stałe</span><b>{s.cycles}</b></div>
         </div>
 
-        <div className="overflow-x-auto"><table className="code-table">
+        <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Zakres ruchu, tabela przewijana w bok"><table className="code-table">
           <thead><tr><th>Zakres</th><th>min</th><th>max</th><th>rozpiętość</th></tr></thead>
           <tbody>
             {(["x", "y", "z"] as const).filter((ax) => mode === "mill" || ax !== "y").map((ax) => {
@@ -43,7 +43,7 @@ export default function StatsPanel({ program, setup, mode }: { program: Program;
           </tbody>
         </table></div>
 
-        <div className="overflow-x-auto"><table className="code-table">
+        <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Czas narzędzi, tabela przewijana w bok"><table className="code-table">
           <thead><tr><th>Narzędzie</th><th>Czas</th><th>Udział</th><th>Droga robocza</th><th>Najgłębiej Z</th></tr></thead>
           <tbody>
             {s.tools.map((t) => {

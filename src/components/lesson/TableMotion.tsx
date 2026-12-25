@@ -1,10 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przywroc, Suwak } from "@/components/sterowanie";
+import { useEffect, useId, useRef, useState } from "react";
 
 /*
   F0.1 — ten sam program X0 → X40 na dwa sposoby (#31, V08):
   u góry maszyna, na której jeździ stół (wrzeciono stoi), u dołu ten sam ruch względem detalu.
-  Zero W zawsze na detalu, odczyt X ten sam. Start tylko po kliknięciu; przy „ogranicz ruch” bez animacji.
+  Zero W zawsze na detalu, odczyt X ten sam. Ruch tylko po „Odtwórz”; przy „ogranicz ruch” bez animacji.
 */
 
 const END = 40;
@@ -47,6 +49,7 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
 }
 
 export default function TableMotion() {
+  const id = useId();
   const [x, setX] = useState(0);
   const [playing, setPlaying] = useState(false);
   const raf = useRef<number | null>(null);
@@ -68,9 +71,9 @@ export default function TableMotion() {
 
   const xr = Math.round(x);
   return (
-    <figure className="tm">
-      <div className="fig-head"><span className="fig-code">X</span><span>Ten sam blok G01 X60. — dwa sposoby patrzenia</span></div>
-      <div className="tm-panels">
+    <figure className="fig tm">
+      <PasekRysunku code="X" title="Ten sam blok G01 X60. — dwa sposoby patrzenia" skala={false} />
+      <div className="fz tm-panels">
         <div>
           <p className="tm-k">Na maszynie: jedzie stół, wrzeciono stoi</p>
           <Panel x={x} mode="table" />
@@ -80,17 +83,13 @@ export default function TableMotion() {
           <Panel x={x} mode="tool" />
         </div>
       </div>
-      <div className="tm-bar">
-        <button type="button" className="btn" onClick={() => {
-          if (!playing && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setX(END); return; }
-          setPlaying((p) => !p);
-        }}>{playing ? "Pauza" : x >= END ? "Jeszcze raz" : "Start"}</button>
-        <button type="button" className="btn ghost" onClick={() => { setPlaying(false); setX(0); }}>Reset</button>
-        <label className="tm-range"><span className="sr-only">Położenie</span>
-          <input type="range" min={0} max={END} step={1} value={xr} onChange={(e) => { setPlaying(false); setX(Number(e.target.value)); }} />
-        </label>
-        <span className="tm-read" aria-live="polite"><i>X</i>{(20 + xr).toFixed(3)}</span>
-      </div>
+      <div className="fig-notes"><div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}x`} n="Odczyt położenia" sym="X" min={0} max={END} step={1} v={xr} set={(v) => { setPlaying(false); setX(v); }} txt={(20 + xr).toFixed(3)} /></div>
+        <div className="ia-akcje">
+          <Odtworz play={playing} set={(v) => { if (v && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setX(END); return; } setPlaying(v); }} />
+          <Przywroc zmienione={x !== 0} onClick={() => { setPlaying(false); setX(0); }} />
+        </div>
+      </div></div>
       <figcaption className="fig-cap">Program: narzędzie z X20 do X60 względem zera <b>W</b> na detalu. Na frezarce z ruchomym stołem silnik osi X przesuwa stół o 40 mm w lewo, a narzędzie stoi. Względem detalu to ruch narzędzia o 40 mm w prawo, czyli <b>X+</b>. Odczyt X jest w obu widokach ten sam, bo sterowanie pokazuje położenie narzędzia względem detalu.</figcaption>
     </figure>
   );

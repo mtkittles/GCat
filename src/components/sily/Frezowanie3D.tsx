@@ -2,7 +2,8 @@
 /* „Siły przy frezowaniu” (raport 01–09, 07.L03): obrót, siły jednego zęba i suma, wykres Fx, Fy, Fz zsynchronizowany z kątem. */
 import { useEffect, useId, useMemo, useState, type RefObject } from "react";
 import { useModel3D } from "@/components/tolerancje3d/hak-sceny";
-import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, WidokPoczatkowy } from "@/components/sterowanie";
 import { katyPracy, przebieg, silyFrezu, type UstFrez } from "@/lib/sily";
 import WidokFrezu from "./WidokFrezu";
 
@@ -13,7 +14,7 @@ const KAN = [["x", "Fx"], ["y", "Fy"], ["z", "Fz"]] as const;
 export default function Frezowanie3D() {
   const id = useId(), [z, setZ] = useState("2"), [ae, setAe] = useState(4), [ap, setAp] = useState(2), [wsp, setWsp] = useState("wsp"), [co, setCo] = useState("zab"), [na, setNa] = useState("noz");
   const [ust, setUst] = useState(140), [t0, setT0] = useState(0);
-  const [ref, czas, play, setPlay] = useClock(true);
+  const [ref, czas, play, setPlay] = useClock();
   const { box, et, scena, stan } = useModel3D(laduj, "");
   const u = useMemo<UstFrez>(() => ({ z: Number(z), ae, ap, fz: 0.1, wsp: wsp === "wsp" }), [z, ae, ap, wsp]);
   const kat = r1((((ust + (czas - t0) * 40) % 360) + 360) % 360), suma = co === "suma", przedmiot = na === "przedmiot", q = przedmiot ? -1 : 1;
@@ -23,7 +24,8 @@ export default function Frezowanie3D() {
   const naKat = (k: number) => { setPlay(false); setUst(k); setT0(czas); };
   return (
     <figure className="n3d t3d si" aria-label="Model 3D: siły przy frezowaniu" ref={ref as unknown as RefObject<HTMLElement | null>}>
-      <div className="si-uklad">
+      <PasekRysunku title="Siły przy frezowaniu" skala={false} />
+      <div className="si-uklad is-dwa">
         <div className="si-mod">
           <p className="si-konw" aria-live="polite">{przedmiot ? "Siły działające na przedmiot" : "Siły działające na frez"}<small>{przedmiot ? "siły na frez mają przeciwne zwroty" : "siły na przedmiot mają przeciwne zwroty"}</small></p>
           <div className="n3d-view" ref={box}><div className="t3d-ety" ref={et} aria-hidden />{stan === "brak" && <div className="si-zast"><WidokFrezu u={u} kat={kat} suma={suma} przedmiot={przedmiot} /></div>}</div>
@@ -42,22 +44,21 @@ export default function Frezowanie3D() {
         </div>
       </div>
       <div className="fig-ws si-ster">
-        <div className="si-rz">
-          <Przyciski radio label="Strzałki" v={co} set={setCo} items={[["zab", "siły zębów"], ["suma", "suma"]]} />
-          <Przyciski radio label="Na co działają siły" v={na} set={setNa} items={[["noz", "na frez"], ["przedmiot", "na przedmiot"]]} />
-          <Przyciski radio label="Kierunek frezowania" v={wsp} set={setWsp} items={[["wsp", "współbieżne"], ["prz", "przeciwbieżne"]]} />
-          <Przyciski radio label="Liczba ostrzy" v={z} set={setZ} items={[["2", "2 ostrza"], ["4", "4 ostrza"]]} />
-        </div>
+        <Przyciski radio label="Strzałki" v={co} set={setCo} items={[["zab", "siły zębów"], ["suma", "suma"]]} />
+        <Przyciski radio label="Na co działają siły" v={na} set={setNa} items={[["noz", "na frez"], ["przedmiot", "na przedmiot"]]} />
+        <Przyciski radio label="Kierunek frezowania" v={wsp} set={setWsp} items={[["wsp", "współbieżne"], ["prz", "przeciwbieżne"]]} />
+        <Przyciski radio label="Liczba ostrzy" v={z} set={setZ} items={[["2", "2 ostrza"], ["4", "4 ostrza"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-k`} sym="obrót" min={0} max={359} step={1} v={Math.round(kat)} set={naKat} txt={`${Math.round(kat)}°`} />
-          <Suwak id={`${id}-e`} sym="ae" min={1} max={6} step={0.5} v={ae} set={setAe} txt={`${String(ae).replace(".", ",")} mm`} />
-          <Suwak id={`${id}-p`} sym="ap" min={1} max={4} step={0.5} v={ap} set={setAp} txt={`${String(ap).replace(".", ",")} mm`} />
+          <Suwak id={`${id}-k`} n="Kąt obrotu freza" sym="φ" min={0} max={359} step={1} v={Math.round(kat)} set={naKat} txt={`${Math.round(kat)}°`} />
+          <Suwak id={`${id}-e`} n="Szerokość skrawania" sym="a_e" min={1} max={6} step={0.5} v={ae} set={setAe} txt={`${String(ae).replace(".", ",")} mm`} />
+          <Suwak id={`${id}-p`} n="Głębokość skrawania" sym="a_p" min={1} max={4} step={0.5} v={ap} set={setAp} txt={`${String(ap).replace(".", ",")} mm`} />
         </div>
         <div className="ia-akcje">
           <Odtworz play={play} set={(v) => { if (v) { setUst(kat); setT0(czas); } setPlay(v); }} />
           <button type="button" className="ia-play" onClick={() => naKat(Math.round(a + 10))}>Wejście zęba</button>
           <button type="button" className="ia-play" onClick={() => naKat(Math.round(b - 10))}>Wyjście zęba</button>
-          {stan === "gotowa" && <button type="button" className="ia-play" onClick={() => scena.current?.reset()}>Widok początkowy</button>}
+          <Przywroc zmienione={ust !== 140 || ae !== 4 || ap !== 2 || z !== "2" || wsp !== "wsp"} onClick={() => { setAe(4); setAp(2); setZ("2"); setWsp("wsp"); naKat(140); }} />
+          <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
         </div>
         <p className="si-stan" aria-live={play ? "off" : "polite"}>Ostrza w materiale: {pracuje} z {z}.</p>
       </div>

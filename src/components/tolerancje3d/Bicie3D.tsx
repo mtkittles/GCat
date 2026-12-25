@@ -6,7 +6,8 @@
 import { useCallback, useEffect, useId, useState } from "react";
 import { GdtView } from "@/components/rys/symbols";
 import { gdtLayout } from "@/lib/rys/symbols";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { useModel3D, usePrzejazd } from "./hak-sceny";
 import { zgodna } from "./logika";
@@ -53,28 +54,32 @@ export default function Bicie3D({ rodzaj: r }: { rodzaj: RodzajBicia }) {
   const { s, mierzy, przelacz } = usePrzejazd(calk ? 12000 : 6000);
   useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ b, t, calk, w, s }); }, [stan, scena, b, t, calk, w, s]);
   const jedno = bicie(r, b, w).w, cale = bicieCalkowite(r, b).w, d = calk ? cale : jedno, ok = zgodna(Math.round(d), t);
-  const suw = (k: keyof BladB, n: string, max: number) => <Suwak id={`${id}${k}`} sym={n} min={0} max={max} step={5} v={b[k]} set={(x) => setB({ ...b, [k]: x })} txt={um(b[k])} />;
+  const suw = (k: keyof BladB, n: string, max: number) => <Suwak id={`${id}${k}`} n={n} min={0} max={max} step={5} v={b[k]} set={(x) => setB({ ...b, [k]: x })} txt={um(b[k])} />;
   return (
     <figure className="n3d t3d" aria-label={`Model 3D: bicie ${pr ? "promieniowe" : "osiowe"}`}>
+      <PasekRysunku title={`Bicie ${pr ? "promieniowe" : "osiowe"}: pole tolerancji w 3D`} skala={false} />
       <Zapis r={r} calk={calk} t={(t / 1000).toFixed(2).replace(".", ",")} />
-      <Przyciski label="Tolerancja" v={calk ? "c" : "b"} set={(x) => setCalk(x === "c")} items={[["b", pr ? "Bicie promieniowe" : "Bicie osiowe"], ["c", "Bicie całkowite"]]} />
       <div className="n3d-view" ref={box}>
         <div className="t3d-ety" ref={et} aria-hidden />
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Suwaki i wykres działają bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
-      <div className="ws-rows ws-slowa">
+      <div className="ster">
+        <Przyciski label="Tolerancja" v={calk ? "c" : "b"} set={(x) => setCalk(x === "c")} items={[["b", pr ? "Bicie promieniowe" : "Bicie osiowe"], ["c", "Bicie całkowite"]]} />
+      </div>
+      <div className="ws-rows">
         {suw("m", pr ? "Mimośród" : "Pochylenie", 50)}
         {suw("o", pr ? "Owal" : "Fala", 50)}
         {suw("z", pr ? "Zbieżność" : "Wklęsłość", 60)}
-        {!calk && (pr ? <Suwak id={`${id}w`} sym="Przekrój" min={-90} max={90} step={10} v={Math.round(w * 100)} set={(x) => setW(x / 100)} txt={`${Math.round((w + 1) * 50)}%`} />
-          : <Suwak id={`${id}w`} sym="Promień" min={30} max={95} step={5} v={Math.round(w * 100)} set={(x) => setW(x / 100)} txt={`${Math.round(w * 32)} mm`} />)}
-        <Suwak id={`${id}t`} sym="Tolerancja" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
+        {!calk && (pr ? <Suwak id={`${id}w`} n="Położenie przekroju" min={-90} max={90} step={10} v={Math.round(w * 100)} set={(x) => setW(x / 100)} txt={`${Math.round((w + 1) * 50)}%`} />
+          : <Suwak id={`${id}w`} n="Promień pomiaru" min={30} max={95} step={5} v={Math.round(w * 100)} set={(x) => setW(x / 100)} txt={`${Math.round(w * 32)} mm`} />)}
+        <Suwak id={`${id}t`} n="Tolerancja" sym="t" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
       </div>
       <Wykres r={r} b={b} t={t} calk={calk} w={w} s={s} />
       {!calk && <p className="t3d-leg"><span className="is-1">{pr ? "z mimośrodu" : "z pochylenia"}</span><span className="is-2">{pr ? "z owalu" : "z fali"}</span><span className="is-3">wskazanie czujnika</span></p>}
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj" : "Obróć i mierz"}</button>
-        <button type="button" className="pill-f" onClick={() => { setB(START[r]); setT(50); scena.current?.reset(); }}>Od nowa</button>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={przelacz} />
+        <Przywroc zmienione={b !== START[r] || t !== 50 || w !== (pr ? 0 : 0.9)} onClick={() => { setB(START[r]); setT(50); setW(pr ? 0 : 0.9); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <p className="b3d-opis" aria-live="polite">{ok ? <b>Zgodna.</b> : <b className="t-bad">Niezgodna.</b>} {calk ? "Bicie całkowite" : "Bicie"} {um(d)} przy tolerancji {um(t)}. {calk
         ? (pr ? <>Pole to dwa walce współosiowe z osią A. Czujnik przejeżdża całą długość bez zerowania.</> : <>Pole to dwie płaszczyzny prostopadłe do osi A. Czujnik przejeżdża całe czoło bez zerowania.</>)

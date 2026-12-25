@@ -84,7 +84,7 @@ export function podstawa(el: HTMLElement) {
   function motyw() {
     const l = isLight(); renderer.setClearColor(css("--paper", l ? 0xf4efe4 : 0x0a0a0b));
     K.czesc.setHex(l ? 0xaab1bb : 0xb4bac3); K.zle.setHex(l ? 0xd11f2d : 0xff4b4b); K.acc.setHex(css("--accent", 0xf97316));
-    mPole.color.setHex(l ? 0x0369a1 : 0x38bdf8); mKr.color.setHex(l ? 0x0369a1 : 0x7dd3fc); mKrU.color.copy(mKr.color); mCien.color.setHex(l ? 0x374151 : 0xcbd5e1); render();
+    mPole.color.setHex(l ? 0x6d4bc3 : 0xa78bfa); mKr.color.setHex(l ? 0x6d4bc3 : 0xc4b5fd); mKrU.color.copy(mKr.color); mCien.color.setHex(l ? 0x374151 : 0xcbd5e1); render();
   }
   motyw();
   return {

@@ -6,13 +6,13 @@
 import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
 import { krzywa, NAZWY, profil, rmr, type RodzajPow } from "@/lib/chropowatosc";
-import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { rysujProfil } from "./rysuj";
 
 const r1 = (v: number) => Math.round(v * 10) / 10, pl = (v: number, d = 1) => v.toFixed(d).replace(".", ",");
 const X0 = 14, W = 200, KX = 236, KW = 108, YG = 46, YD = 190;
-export default function Krzywa() {
-  const id = useId(), [pow, setPow] = useState<RodzajPow>("gladzona"), [reka, setReka] = useState<number | null>(null), [ref, t, play, setPlay] = useClock(true), ciagnie = useRef(false);
+export default zPrzykladem(function Krzywa() {
+  const id = useId(), [pow, setPow] = useState<RodzajPow>("gladzona"), [reka, setReka] = useState<number | null>(null), [ref, t, play, setPlay] = useClock(true, 2.9), ciagnie = useRef(false);
   const o = useMemo(() => {
     const z = profil(pow), K = krzywa(z), hi = K[0], lo = K[K.length - 1], KY = (YD - YG) / (hi - lo), Y = (v: number) => r1(YG + (hi - v) * KY);
     return { z, K, hi, lo, KY, Y, H: hi - lo, d: rysujProfil(z, X0, W, Y) };
@@ -30,8 +30,8 @@ export default function Krzywa() {
       caption={<>Przeciągnij linię cięcia w górę lub w dół. Profile przykładowe o Ra 0,80 µm, wysokości powiększone.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Powierzchnia" v={pow} set={(x) => setPow(x as RodzajPow)} items={(Object.keys(NAZWY) as RodzajPow[]).map((k) => [k, NAZWY[k]])} />
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}c`} sym="Głębokość" min={0} max={r1(H)} step={0.1} v={r1(lim)} set={(v) => { setReka(v); setPlay(false); }} txt={`${pl(lim)} µm`} /></div>
-        <div className="ia-akcje"><Odtworz play={play && reka === null} set={(v) => { setReka(v ? null : lim); setPlay(v); }} /></div>
+        <div className="ws-rows"><Suwak id={`${id}c`} n="Głębokość cięcia" sym="c" min={0} max={r1(H)} step={0.1} v={r1(lim)} set={(v) => { setReka(v); setPlay(false); }} txt={`${pl(lim)} µm`} /></div>
+        <div className="ia-akcje"><Odtworz play={play && reka === null} set={(v) => { setReka(v ? null : lim); setPlay(v); }} /><Przywroc /></div>
         <dl className="chr-par" aria-live={play && reka === null ? "off" : "polite"}><div><dt>od szczytu</dt><dd>{pl(lim)} µm</dd></div><div className="is-on"><dt>materiał</dt><dd>{Math.round(p * 100)}%</dd></div><div><dt>pustka</dt><dd>{100 - Math.round(p * 100)}%</dd></div></dl>
       </div>}>
       {(u) => (
@@ -50,4 +50,4 @@ export default function Krzywa() {
       )}
     </Fig>
   );
-}
+});

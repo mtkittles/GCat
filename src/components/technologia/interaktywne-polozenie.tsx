@@ -3,17 +3,17 @@
 import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { bladOsi } from "@/components/tolerancje3d/logika-relacje";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Krótka baza (2026-12-16): oś A wyznaczona z dwóch przekrojów odległych o l. Błąd δ jednego z nich rośnie z odległością jak
   na dźwigni. Baza wspólna A–B bierze przekroje z obu końców wałka. Rachunek: bladOsi (test tests/relacje3d.test.ts).
 */
 const pl = (v: number, d: number) => v.toFixed(d).replace(".", ","), r1 = (v: number) => Math.round(v * 10) / 10;
-export function ShortDatum() {
+export const ShortDatum = zPrzykladem(function ShortDatum() {
   const id = useId();
   const [l, setL] = useState(20), [d, setD] = useState(150), [de, setDe] = useState(2), [baza, setBaza] = useState("A");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const kon = 170, dl = baza === "A" ? l : kon, f = Math.cos(t * 1.8); // chwilowy błąd przekroju: od −δ do +δ
   const osiA = bladOsi(de, dl, d), wsp = 2 * osiA;
   const K = 1.72, X0 = 34, X = (x: number) => r1(X0 + x * K), CY = 122, KB = 1.5, Y = (x: number, w = f) => r1(CY - bladOsi(de, dl, x) * w * KB);
@@ -25,11 +25,11 @@ export function ShortDatum() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Baza" v={baza} set={setBaza} items={[["A", "Baza A"], ["AB", "Baza wspólna A–B"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}l`} sym="l" min={10} max={60} step={5} v={l} set={setL} txt={`${l} mm`} />
-          <Suwak id={`${id}d`} sym="d" min={80} max={160} step={10} v={d} set={setD} txt={`${d} mm`} />
-          <Suwak id={`${id}e`} sym="δ" min={1} max={4} step={1} v={de} set={setDe} txt={`${pl(de / 1000, 3)} mm`} />
+          <Suwak id={`${id}l`} n="Długość bazy A" sym="l" min={10} max={60} step={5} v={l} set={setL} txt={`${l} mm`} />
+          <Suwak id={`${id}d`} n="Odległość drugiego czopa" sym="d" min={80} max={160} step={10} v={d} set={setD} txt={`${d} mm`} />
+          <Suwak id={`${id}e`} n="Błąd jednego przekroju" sym="δ" min={1} max={4} step={1} v={de} set={setDe} txt={`${pl(de / 1000, 3)} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>oś ucieka o <b>{pl(osiA / 1000, 3)}</b> mm</span><span>pozorna współosiowość ⌀<b>{pl(wsp / 1000, 3)}</b> mm</span></div>
       </div>}>
       {(c) => {
@@ -51,4 +51,4 @@ export function ShortDatum() {
       }}
     </Fig>
   );
-}
+});

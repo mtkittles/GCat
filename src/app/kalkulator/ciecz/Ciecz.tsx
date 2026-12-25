@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 import { Fig, T } from "@/components/fig";
-import { Przyciski } from "@/components/technologia/interaktywne-obliczenia";
+import { Przyciski, Przywroc } from "@/components/sterowanie";
 import { dolewka, mieszanina, poDolaniu, zOdczytu } from "@/lib/ciecz";
 import { koszty, PRZYKLAD_KOSZTOW } from "@/lib/ciecz-koszty";
 import { Field, Out, StaleNote, Wz } from "../pola";
@@ -74,7 +74,7 @@ export default function Ciecz({ children }: { children?: ReactNode }) {
           {t === "dolewka" && !stale && (!d.ok ? <p className="note note-warn">{POWOD[d.powod]}</p> : sama ? <p className="note note-warn">Bilans wskazuje samą wodę. FUCHS odradza dolewanie samej wody. Sprawdź kartę produktu i zmierz stężenie po wymieszaniu.</p> : <p className="calc-range">Gdybyś dolał te same {r2(d.V)} l o stężeniu 2,5%, w zbiorniku byłoby {r2(poDolaniu(p.V0, c0, d.V, 2.5))}%.</p>)}
           {t === "koszty" && !stale && kd.n >= 1 && <p className="calc-range">Jedna wymiana w roku mniej to {zl(kk.wymiana)} zł oszczędności, jeśli dolewki i obsługa się nie zmienią.</p>}
           {!stale && t !== "odczyt" && t !== "koszty" && (t === "nowa" || d.ok) && <p className="calc-range">Najpierw woda, potem koncentrat. Wymieszaj i zmierz stężenie jeszcze raz.</p>}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setKd(KP); setNr((n) => n + 1); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><Przywroc onClick={() => { setP(START); setKd(KP); setNr((n) => n + 1); }} /></div></div>
         </section>
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
           {t === "koszty" && <><Wz label="Jedno napełnienie" f={String.raw`K_n &= V \cdot \frac{c}{100} \cdot p_k + V \cdot \left(1 - \frac{c}{100}\right) \cdot \frac{p_w}{1000}`} sub={String.raw`&= \mathbf{${tx(Math.round(kk.napelnienie * 100) / 100)}}\ \text{zł}`} />

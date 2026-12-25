@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { MAX_ODN, ODNIESIENIE, odczyt, poleCiepla, PUNKTY, SIATKA, strefa, type Przypadek } from "@/lib/cieplo";
 import { MAT_CIEPLNE, matCieplny } from "@/lib/materialy-cieplne";
-import { Przyciski } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przelaczniki, Przyciski, Przywroc } from "@/components/sterowanie";
 import { PASMA, pasmo } from "./skala";
 
 const { nx, ny, dx, x0, y0 } = SIATKA, K = 180, W = nx * dx * K, H = ny * dx * K;
@@ -49,7 +50,7 @@ export default function Mapa() {
   const reset = vc === "200" && h === "0.2" && mat === "c45" && ciecz === "sucho";
   return (
     <figure className="n3d t3d si cm" aria-label="Mapa nagrzania w strefie skrawania">
-      <p className="si-konw">Względne nagrzanie w przekroju<small>100% to najgorętsze miejsce w przypadku: C45, 200 m/min, 0,2 mm, na sucho</small></p>
+      <PasekRysunku title="Względne nagrzanie w przekroju" skala={false} />
       <div className="cm-uklad">
         <div className="cm-pole">
           <canvas ref={cv} width={nx * GE} height={ny * GE} aria-hidden />
@@ -66,22 +67,22 @@ export default function Mapa() {
         <div className="si-panel fig-ws">
           <ol className="cm-skala" aria-label="Legenda: nagrzanie względne">{PASMA.map((p, i) => <li key={i}><i style={{ background: `rgb(${p.rgb.join(",")})` }} />{p.opis}</li>)}</ol>
           <Przyciski radio label="Punkt odczytu" v={pkt} set={(v) => setPkt(v as Pkt)} items={Object.entries(PUNKT)} />
+          <Przelaczniki label="Pokaż" items={[{ n: "Strzałki", on: strz, set: setStrz }]} />
           <p className="cm-wyn" aria-live="polite">{PUNKT[pkt]}: <b>{wyn ? `${wyn.t[pkt]}%` : "…"}</b>{zap && <span>zapamiętane: {zap.t[pkt]}%</span>}</p>
           {zap && <p className="wa-pod">Porównujesz z: {zap.opis}</p>}
           <div className="ia-akcje">
             <button type="button" className="ia-play" disabled={!wyn?.gotowe} onClick={() => wyn && setZap({ opis, t: wyn.t })}>Zapamiętaj do porównania</button>
-            <button type="button" className="ia-play" aria-pressed={strz} onClick={() => setStrz(!strz)}>Strzałki</button>
-            <button type="button" className="ia-play" disabled={reset} onClick={() => { setVc("200"); setH("0.2"); setMat("c45"); setCiecz("sucho"); }}>Wróć do przykładu</button>
+            <Przywroc zmienione={!reset} onClick={() => { setVc("200"); setH("0.2"); setMat("c45"); setCiecz("sucho"); }} />
           </div>
         </div>
       </div>
       <div className="fig-ws si-ster">
-        <div className="cm-par"><span>prędkość, m/min</span><Przyciski radio label="Prędkość skrawania" v={vc} set={setVc} items={[["100", "100"], ["200", "200"], ["300", "300"]]} /></div>
-        <div className="cm-par"><span>grubość warstwy h, mm</span><Przyciski radio label="Grubość warstwy" v={h} set={setH} items={[["0.1", "0,1"], ["0.2", "0,2"], ["0.3", "0,3"]]} /></div>
-        <div className="cm-par"><span>chłodzenie</span><Przyciski radio label="Chłodzenie" v={ciecz} set={setCiecz} items={[["sucho", "na sucho"], ["ciecz", "ciecz"]]} /></div>
-        <div className="cm-par"><span>właściwości cieplne</span><Przyciski radio label="Właściwości cieplne materiału" v={mat} set={setMat} items={MAT_CIEPLNE.map((x) => [x.id, x.nazwa])} /></div>
+        <Przyciski radio label="Prędkość skrawania, m/min" v={vc} set={setVc} items={[["100", "100"], ["200", "200"], ["300", "300"]]} />
+        <Przyciski radio label="Grubość warstwy h, mm" v={h} set={setH} items={[["0.1", "0,1"], ["0.2", "0,2"], ["0.3", "0,3"]]} />
+        <Przyciski radio label="Chłodzenie" v={ciecz} set={setCiecz} items={[["sucho", "na sucho"], ["ciecz", "ciecz"]]} />
+        <Przyciski radio label="Właściwości cieplne materiału" v={mat} set={setMat} items={MAT_CIEPLNE.map((x) => [x.id, x.nazwa])} />
       </div>
-      <p className="n3d-cap">Model poglądowy, nie pomiar i nie stopnie Celsjusza. Właściwa siła skrawania jest we wszystkich przypadkach taka sama, więc zmiana materiału pokazuje tylko wpływ przewodzenia ciepła. Grubość strzałek: ile ciepła odpływa daną drogą.</p>
+      <p className="n3d-cap">100% to najgorętsze miejsce w przypadku C45, 200 m/min, 0,2 mm, na sucho. Model poglądowy, nie pomiar i nie stopnie Celsjusza. Właściwa siła skrawania jest we wszystkich przypadkach taka sama, więc zmiana materiału pokazuje tylko wpływ przewodzenia ciepła. Grubość strzałek: ile ciepła odpływa daną drogą.</p>
     </figure>
   );
 }

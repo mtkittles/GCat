@@ -41,7 +41,7 @@ export function PointGrid({ id, title, picked, onPick, target, reveal, guides, s
             <line x1={m.X(target[0])} y1={m.Y(RANGE[2])} x2={m.X(target[0])} y2={m.Y(RANGE[3])} className="p-cons" />
             <line x1={m.X(RANGE[0])} y1={m.Y(target[1])} x2={m.X(RANGE[1])} y2={m.Y(target[1])} className="p-cons" />
           </>}
-          {target && reveal && !ok && <Pt x={m.X(target[0])} y={m.Y(target[1])} dot="pt-cut" label={`X${target[0]} Y${target[1]}`} pos={target[0] > 60 ? "nw" : "ne"} cls="t-cut t-b t-mono" />}
+          {target && reveal && !ok && <Pt x={m.X(target[0])} y={m.Y(target[1])} dot="pt-ok" label={`X${target[0]} Y${target[1]}`} pos={target[0] > 60 ? "nw" : "ne"} cls="t-cut t-b t-mono" />}
           {picked && (
             <g>
               <circle cx={m.X(picked[0])} cy={m.Y(picked[1])} r={8} className={reveal ? (ok ? "pick-ring is-ok" : "pick-ring is-bad") : "pick-ring"} />

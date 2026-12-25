@@ -111,7 +111,7 @@ export function TopView() {
           <Pt x={m.X(80)} y={m.Y(0)} label="P2" pos="nw" />
           <Pt x={m.X(80)} y={m.Y(50)} label="P3" pos="sw" />
           <Pt x={m.X(0)} y={m.Y(50)} label="P4" pos="se" />
-          <Pt x={m.X(H.x)} y={m.Y(H.y)} label="H" pos="nw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(H.x)} y={m.Y(H.y)} label="H" pos="nw" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>
@@ -188,7 +188,7 @@ function Plate({ top, title, center }: { top: number; title: string; center: boo
       <line x1={W.x} y1={W.y} x2={W.x} y2={W.y - 34} className="p-acc thick" markerEnd="url(#f01zero-a-acc)" />
       <T x={W.x + 38} y={W.y + 4} cls="t-acc t-b">X</T>
       <T x={W.x + 5} y={W.y - 36} cls="t-acc t-b">Y</T>
-      <Pt x={W.x} y={W.y} dot="pt-rap" />
+      <Pt x={W.x} y={W.y} />
       {center ? <T x={W.x - 6} y={W.y + 15} anchor="end" cls="t-acc t-b">W</T> : <T x={W.x - 8} y={W.y + 4} anchor="end" cls="t-acc t-b">W</T>}
       <T x={x0 - 6} y={y1 + 16} anchor="end" cls="t-mono">{lab.sw}</T>
       <T x={x1 + 6} y={y1 + 16} cls="t-mono">{lab.se}</T>
@@ -253,7 +253,7 @@ export function TableMotion() {
           <T x={30} y={54} cls="t-mut">stół</T>
           <rect x={118} y={58} width={124} height={52} className="p-con" style={{ fill: "color-mix(in srgb, var(--ink) 6%, transparent)" }} />
           <circle cx={150} cy={84} r={11} className="tool" />
-          <circle cx={150} cy={84} r={2} className="pt-cut" />
+          <circle cx={150} cy={84} r={2} className="pt-acc" />
           <line x1={165} y1={84} x2={226} y2={84} className="p-acc thick" markerEnd={c.a("acc")} />
           <T x={170} y={76} cls="t-acc t-b">+X</T>
           <line x1={300} y1={146} x2={200} y2={146} className="p-dim" markerEnd={c.a("dim")} />
@@ -270,7 +270,7 @@ export function TableMotion() {
 export function MachinePoints() {
   return (
     <Fig id="f02pts" code="M" title="Punkty charakterystyczne frezarki — widok z przodu" h={258} legend={["acc", "cons", "stock"]}
-      notes={<><Code k="acc">M — zero maszyny</Code><Code k="acc">R — punkt referencyjny</Code><Code k="cut">W — zero detalu</Code><Code k="con">N — odniesienie długości narzędzia</Code></>}
+      notes={<><Code k="acc">M — zero maszyny</Code><Code k="acc">R — punkt referencyjny</Code><Code k="acc">W — zero detalu</Code><Code k="con">N — odniesienie długości narzędzia</Code></>}
       caption={<>Jeden przykład położenia M i R — na konkretnej maszynie podaje je jej dokumentacja. Wektor od M do W to wartość zapisywana w rejestrze przesunięcia.</>}>
       {(c) => (
         <g>
@@ -286,9 +286,9 @@ export function MachinePoints() {
           <FrezPion id="f0fp1" x={266 + (8) / 2} yTip={88 + (40)} d={8} lc={40} />
           <line x1={322} y1={30} x2={121} y2={158} className="p-acc dashed" markerEnd={c.a("acc")} />
           <T x={205} y={100} cls="t-acc t-b">G54</T>
-          <Pt x={322} y={30} label="M" pos="ne" cls="t-acc t-b" dot="pt-rap" />
-          <Pt x={302} y={30} label="R" pos="n" cls="t-acc t-b" dot="pt-rap" />
-          <Pt x={118} y={160} label="W" pos="nw" cls="t-cut t-b" dot="pt-cut" />
+          <Pt x={322} y={30} label="M" pos="ne" cls="t-acc t-b" dot="pt-acc" />
+          <Pt x={302} y={30} label="R" pos="n" cls="t-acc t-b" dot="pt-acc" />
+          <Pt x={118} y={160} label="W" pos="nw" cls="t-acc t-b" dot="pt-acc" />
           <Pt x={270} y={70} label="N" pos="w" />
           <line x1={10} y1={248} x2={34} y2={248} className="p-dim" markerEnd={c.a("dim")} />
           <line x1={10} y1={248} x2={10} y2={224} className="p-dim" markerEnd={c.a("dim")} />
@@ -315,14 +315,14 @@ export function CoordChain() {
           ))}
           <line x1={x(0)} y1={40} x2={x(-320) + 3} y2={40} className="p-acc thick" markerEnd={c.a("acc")} />
           <T x={x(-160)} y={33} anchor="middle" cls="t-acc t-b t-mono">G54 X−320</T>
-          <line x1={x(-320)} y1={78} x2={x(-260) - 3} y2={78} className="p-cut thick" markerEnd={c.a("cut")} />
-          <T x={x(-290)} y={71} anchor="middle" cls="t-cut t-b t-mono">X60</T>
+          <line x1={x(-320)} y1={78} x2={x(-260) - 3} y2={78} className="p-s2 thick" markerEnd={c.a("s2")} />
+          <T x={x(-290)} y={71} anchor="middle" cls="t-s2 t-b t-mono">X60</T>
           <line x1={x(0)} y1={112} x2={x(-260) + 3} y2={112} className="p-dim" markerEnd={c.a("dim")} />
           <T x={x(-130)} y={105} anchor="middle" cls="t-b t-mono">MASZYNA X−260</T>
           {[[-320, "W"], [-260, "T"], [0, "M"]].map(([v, l]) => (
             <g key={l as string}><line x1={x(v as number)} y1={30} x2={x(v as number)} y2={150} className="p-cons" />
-              <Pt x={x(v as number)} y={150} dot={l === "W" ? "pt-cut" : l === "M" ? "pt-rap" : "pt"} />
-              <T x={x(v as number)} y={190} anchor="middle" cls={l === "W" ? "t-cut t-b" : l === "M" ? "t-acc t-b" : "t-b"}>{l as string}</T></g>
+              <Pt x={x(v as number)} y={150} dot={l === "W" || l === "M" ? "pt-acc" : "pt"} />
+              <T x={x(v as number)} y={190} anchor="middle" cls={l === "W" ? "t-s2 t-b" : l === "M" ? "t-acc t-b" : "t-b"}>{l as string}</T></g>
           ))}
         </g>
       )}
@@ -359,7 +359,7 @@ export function DatumZero() {
           {flag(m.X(0), m.Y(38), "B", "left")}
           <Dim x1={m.X(0)} y1={m.Y(50)} x2={m.X(60)} y2={m.Y(50)} off={-14} label="60" c={c} />
           <Dim x1={m.X(80)} y1={m.Y(0)} x2={m.X(80)} y2={m.Y(20)} off={-14} label="20" c={c} lside={1} />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-cut t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
           <circle cx={m.X(40)} cy={m.Y(25)} r={4} className="p-fill-bad" />
           <T x={m.X(40) + 7} y={m.Y(25) - 6} cls="t-bad">W na środku</T>
         </g>
@@ -394,7 +394,7 @@ export function EdgeFind() {
           <T x={m.X(-5) + 4} y={m.Y(-15) + 4} cls="t-sm t-mono">+X</T>
           <line x1={m.X(-12)} y1={m.Y(-15)} x2={m.X(-12)} y2={m.Y(-8)} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(-12) + 6} y={m.Y(-8) + 4} cls="t-sm t-mono">+Y</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-cut t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>
@@ -418,10 +418,10 @@ export function TwoOffsets() {
               <rect x={m.X(w.x)} y={m.Y(w.y + 50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
               <T x={m.X(w.x + 40)} y={m.Y(w.y + 25) + 4} anchor="middle" cls="t-b">detal {i + 1}</T>
               <line x1={m.X(0)} y1={m.Y(0)} x2={m.X(w.x) + 3} y2={m.Y(w.y) - 3} className="p-acc" markerEnd={c.a("acc")} />
-              <Pt x={m.X(w.x)} y={m.Y(w.y)} label={`${w.g}  X${w.x} Y${w.y}`.replace(/-/g, "−")} pos="s" cls="t-acc t-b t-mono" dot="pt-rap" />
+              <Pt x={m.X(w.x)} y={m.Y(w.y)} label={`${w.g}  X${w.x} Y${w.y}`.replace(/-/g, "−")} pos="s" cls="t-acc t-b t-mono" />
             </g>
           ))}
-          <Pt x={m.X(0)} y={m.Y(0)} label="M" pos="sw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="M" pos="sw" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>

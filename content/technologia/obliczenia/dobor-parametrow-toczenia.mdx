@@ -132,7 +132,7 @@ W programie X oznacza średnicę. Gdy nóż pracuje na X56, jego punkt odniesien
 
 Trzy bloki wzdłużne trwają 37,6 s. Z wyjazdami po czole stopnia do X62 wszystkie ruchy robocze zajmują 41,4 s, a cały program w symulatorze 42,8 s. To nie jest czas cyklu na maszynie, bo brakuje wymiany noża i rozpędzania. Opisuje to [Czas przejścia i czas cyklu](/technologia/obliczenia/czas-maszynowy).
 
-<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c [m/min] 30–500 co 5 = 200; d: D_m [mm] 5–300 co 1 = 56" cyfry="0" warunek="vc * 1000 / (pi * d) <= 2500 ~ Limit G50 S2500 z programu zatrzyma obroty na 2500, więc rzeczywista Vc będzie mniejsza." caption="Obroty dla obrabianej średnicy: przelicz sam" />
+<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c (prędkość skrawania) [m/min] 30–500 co 5 = 200; d: D_m (średnica toczenia) [mm] 5–300 co 1 = 56" cyfry="0" warunek="vc * 1000 / (pi * d) <= 2500 ~ Limit G50 S2500 z programu zatrzyma obroty na 2500, więc rzeczywista Vc będzie mniejsza." caption="Obroty dla obrabianej średnicy: przelicz sam" />
 
 ## Moc i powierzchnia \{#moc-i-powierzchnia}
 

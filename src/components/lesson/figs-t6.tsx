@@ -19,7 +19,7 @@ export function ReliefGroove() {
           <polygon points={`${P(m, -11, 6.5)} ${P(m, -11, 10)} ${P(m, -16, 10)} ${P(m, -16, 8.5)} ${P(m, -20, 8.5)} ${P(m, -20, 14)} ${P(m, -21, 15)} ${P(m, -25, 15)} ${P(m, -25, 6.5)}`} fill={c.hatch} className="p-con" />
           <rect x={m.X(-19)} y={m.Y(17.5)} width={3 * m.u} height={9 * m.u} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
           <rect x={m.X(-20)} y={m.Y(17.5)} width={3 * m.u} height={9 * m.u} className="p-cons" style={{ fill: "none" }} />
-          <Pt x={m.X(-19)} y={m.Y(8.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(-19)} y={m.Y(8.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <Dim x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-16)} y2={m.Y(10)} off={-m.u * 0.6} label="4" c={c} cls="t-mono" />
           <Dim x1={m.X(-14)} y1={m.Y(8.5)} x2={m.X(-14)} y2={m.Y(10)} label="1,5" c={c} lside={1} cls="t-mono" />
           <line x1={m.X(-16)} y1={m.Y(8.5)} x2={m.X(-13)} y2={m.Y(8.5)} className="p-cons" />

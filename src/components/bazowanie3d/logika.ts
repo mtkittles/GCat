@@ -78,7 +78,7 @@ export function bladRozstawu(delta: number, L: number, l = X_KONTROLA) {
 const pl = (x: number, d: number) => x.toFixed(d).replace(".", ",");
 
 export const KROKI_321: string[] = [
-  "Swobodna kostka ma sześć stopni swobody: trzy przesunięcia wzdłuż X, Y, Z i trzy obroty wokół tych osi (PRz). Dodawaj podpory przyciskiem „Dalej”.",
+  "Swobodna kostka ma sześć stopni swobody: trzy przesunięcia wzdłuż X, Y, Z i trzy obroty wokół tych osi (PRz). Dodawaj podpory suwakiem „Podpory”.",
   "Podpora 1 pod spodem blokuje ruch w dół, czyli przesuw wzdłuż Z.",
   "Podpora 2 stoi w jednej linii z podporą 1 wzdłuż X. Kostka nie przechyli się już wokół osi Y.",
   "Podpora 3 leży poza linią 1–2, więc blokuje obrót wokół osi X. Trzy podpory wyznaczają płaszczyznę główną A.",

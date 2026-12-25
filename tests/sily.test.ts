@@ -31,7 +31,7 @@ describe("toczenie", () => {
   });
   it("widok: przełącznik strony zmienia opis, rachunek kontrolny pokazuje 500 N", () => {
     const b = render(createElement(Toczenie3D));
-    expect(b.querySelector(".si-konw")!.textContent).toContain("na narzędzie"); klik(b, "siły na przedmiot"); expect(b.querySelector(".si-konw")!.textContent).toContain("Siły działające na przedmiot"); expect(b.textContent).toContain("do osi wałka"); expect(b.textContent).toContain("Fc′");
+    expect(b.querySelector(".si-konw")!.textContent).toContain("na narzędzie"); klik(b, "na przedmiot"); expect(b.querySelector(".si-konw")!.textContent).toContain("Siły działające na przedmiot"); expect(b.textContent).toContain("do osi wałka"); expect(b.textContent).toContain("Fc′");
     klik(b, "rachunek"); expect(b.textContent).toContain("500 N");
   });
 });

@@ -47,9 +47,13 @@
 }
 [data-theme="light"] .tech-thumb { background: var(--paper); } /* UI-9: papier techniczny */
 .tech-thumb .fig { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; width: 100%; }
-.tech-thumb .fig-head, .tech-thumb .fig-legend, .tech-thumb .fig-cap, .tech-thumb .fig-notes, .tech-thumb .fz-btn { display: none; }
+.tech-thumb .fig-head, .tech-thumb .fig-legend, .tech-thumb .fig-cap, .tech-thumb .fig-notes, .tech-thumb .ster { display: none; }
 .tech-thumb svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; } /* cały rysunek, także wyższy niż okno */
 .tech-thumb .step-l { display: none; } /* numery z odnośnikami w grupie .step-l: bez legendy nic nie mówią */
+/* model 3D jako miniatura: sam podgląd, bez paska, suwaków i opisu */
+.tech-thumb .n3d { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: none; }
+.tech-thumb .n3d > :not(.n3d-view) { display: none; }
+.tech-thumb .n3d-view { aspect-ratio: 16 / 9; border-radius: 0; }
 .tech-thumb.is-icon { color: var(--ink-2); }
 .tech-thumb.is-icon svg { width: 34%; height: auto; stroke-width: 1.5; }
 
@@ -207,9 +211,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
   .tech-art .tbl-stack td:not(:first-child)[data-label=""] { padding-left: 0; }
 }
 /* suwaki pod rysunkiem interaktywnym (interaktywne-proces.tsx) */
-.fig-notes .fig-ws { flex: 1 1 100%; display: grid; gap: .2rem; }
-.fig-ws .ws-wynik { gap: 1.1rem; font-size: var(--fs-text); flex-wrap: wrap; }
-.fig-ws .ws-sym { font: 600 var(--fs-small)/1 var(--font-mono); color: var(--ink); }
+.fig-ws .ws-wynik { font-size: var(--fs-text); flex-wrap: wrap; }
 .fig-ws .ws-uwaga { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
 .fig-ws .ws-uwaga.zle { color: var(--red-ink); font-weight: 600; }
 .fig-ws a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -238,11 +240,6 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .lg-cieplo { height: 9px !important; border: 1px solid var(--amber) !important; background: color-mix(in srgb, var(--amber) 30%, var(--surface)); border-radius: 999px; }
 .lg-grafit { height: 9px !important; border: 0 !important; background: var(--ink-2); }
 /* grafiki interaktywne (interaktywne-obliczenia.tsx) */
-.fig-ws .ia-akcje { display: flex; flex-wrap: wrap; gap: .4rem; }
-.fig-ws .ia-play { font: 600 var(--fs-small)/1 var(--font-sans); padding: .55rem .8rem; min-height: 2.25rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
-.fig-ws .ia-play[aria-pressed="true"] { background: var(--surface-2); }
-.fig-ws .ia-play:disabled { opacity: .55; cursor: default; }
-.fig-ws .mht-chips { margin-bottom: .2rem; }
 .fig .p-fill-rap { fill: color-mix(in srgb, var(--amber) 30%, transparent); stroke: var(--amber); stroke-width: 1; }
 .fig .p-fill-arc { fill: color-mix(in srgb, var(--blue) 22%, transparent); stroke: var(--blue); stroke-width: 1; }
 
@@ -254,8 +251,6 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 
 /* ramka tolerancji i pole bazy na papierze rysunku (renderer rysownika wypełnia je kolorem panelu) */
 .fig svg rect.p-sym { fill: var(--paper) !important; }
-/* suwaki z nazwą zamiast symbolu */
-.fig-ws .ws-slowa .ws-row { grid-template-columns: 5.6rem minmax(0, 1fr) 4.6rem; }
 /* Pomiar i jakość: płytka w figurze „Kolejność baz” przestawia się na drugą bazę */
 .fig .gdt-obrot { transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
 @media (prefers-reduced-motion: reduce) { .fig .gdt-obrot { transition: none; } }
@@ -340,9 +335,10 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .si-p { stroke: var(--paper); stroke-width: 1; } .si-p.si-kx { fill: var(--ink); stroke: var(--paper); } .si-p.si-ky { fill: var(--accent-ink); stroke: var(--paper); } .si-p.si-kz { fill: var(--muted); stroke: var(--paper); }
 .si-leg { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin: 0; font-size: var(--fs-aux); color: var(--ink-2); } .si-leg b { display: inline-block; min-width: 3.6rem; font: 600 var(--fs-aux)/1.4 var(--font-mono); color: var(--ink); }
 .si-leg i { display: inline-block; width: 1.3rem; margin-right: .35rem; vertical-align: middle; border-top: 2px solid var(--ink); } .si-leg i.si-ly { border-top: 2px dashed var(--accent-ink); } .si-leg i.si-lz { border-top: 2px dotted var(--muted); }
-.si-ster { display: grid; gap: .6rem; } .si-rz { display: flex; flex-wrap: wrap; gap: .4rem .9rem; } .si-stan { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
+.si-stan { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
 .si-wal { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1.3; } .si-uch { fill: color-mix(in srgb, var(--ink) 40%, var(--paper)); } .si-ply { fill: #d8b04a; stroke: var(--ink); }
-@container (min-width: 34rem) { .si-uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .si .n3d-view { aspect-ratio: 1; } }
+/* obok siebie tylko dwa rysunki (frezowanie); sterowanie zawsze pod rysunkiem */
+@container (min-width: 34rem) { .si-uklad.is-dwa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .si-uklad.is-dwa .n3d-view { aspect-ratio: 1; } .si-dl { grid-template-columns: 1fr 1fr; } }
 .fig .sz-nr { cursor: pointer; } .fig .sz-nr circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; } .fig .sz-nr circle.is-on { stroke: var(--accent); stroke-width: 2.4; }
 .fig .sfp-w { fill: color-mix(in srgb, var(--accent) 40%, transparent); stroke: var(--accent-ink); stroke-width: 1.4; } .fig .sfp-s { fill: var(--red-ink); } .fig .sfp-s.is-0 { opacity: .45; }
 .fig .ssy-m { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 2.5; } .fig .ssy-p { fill: none; stroke: var(--accent-ink); stroke-width: 1.5; }
@@ -350,7 +346,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 
 /* ───────────── ciepło i narost (07.L04, 07.L05) ───────────── */
 .cm-uklad { display: grid; gap: .8rem; min-width: 0; }
-.cm-pole { position: relative; align-self: start; overflow: hidden; border-radius: var(--radius-sm); background: var(--paper); }
+.cm-pole { position: relative; align-self: start; justify-self: center; width: min(100%, 36rem); overflow: hidden; border-radius: var(--radius-sm); background: var(--paper); }
 .cm-pole canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .cm-pole svg { position: relative; display: block; width: 100%; height: auto; }
 .cm-pow { fill: var(--paper); } .cm-lin { fill: none; stroke: var(--ink); stroke-width: 1.6; } .cm-sc { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 5 4; }
 .cm svg .cm-t { font: 600 13px/1 var(--font-sans); fill: #fff; paint-order: stroke; stroke: #14182a; stroke-width: 3px; stroke-linejoin: round; }
@@ -360,12 +356,9 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .cm-skala { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem .5rem; margin: 0; padding: 0; list-style: none; font: 400 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink-2); }
 .cm-skala li { display: grid; gap: .15rem; margin: 0; } .cm-skala i { height: .7rem; border: 1px solid var(--line-strong); border-radius: 2px; }
 .cm-wyn { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin: 0; font-size: var(--fs-text); color: var(--ink); } .cm-wyn span { font-size: var(--fs-small); color: var(--ink-2); }
-.cm-par { display: grid; gap: .25rem; } .cm-par > span { font: 600 var(--fs-aux)/1.3 var(--font-sans); color: var(--ink-2); }
-@container (min-width: 34rem) { .cm-uklad { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .cm .si-ster { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 1.6rem; } .cm .cm-par:last-child { grid-column: 1 / -1; } }
-.fig .ctf-k { fill: color-mix(in srgb, var(--green) 16%, transparent); }
-/* wysoki rysunek ze sterowaniem obok, żeby na komputerze mieściły się na jednym ekranie */
-@media (min-width: 64rem) { .fig:has(.fig-obok) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: .9rem; align-items: start; } .fig:has(.fig-obok) > :is(.fig-head, .fig-legend, .fig-cap) { grid-column: 1 / -1; } .fig:has(.fig-obok) > .fig-notes { padding-top: 2rem; } }
-.fig .cwr-p { fill: color-mix(in srgb, var(--green) 20%, transparent); } .fig .cwr-c { fill: var(--red); } .fig .cwr-z { fill: var(--accent); }
+@container (min-width: 34rem) { .cm-skala { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.fig .ctf-k { fill: color-mix(in srgb, var(--s2) 16%, transparent); }
+.fig .cwr-p { fill: color-mix(in srgb, var(--s2) 20%, transparent); } .fig .cwr-c { fill: var(--red); } .fig .cwr-z { fill: var(--accent); }
 .fig .cmt-b { fill: color-mix(in srgb, var(--accent) 40%, var(--paper)); } .fig .cmt-b.is-on { fill: var(--accent); }
 .fig .cpo-v { fill: var(--paper); stroke: var(--accent); stroke-width: 1.6; }
 .ncy-st { margin: 0; min-height: 2.8em; font-size: var(--fs-text); line-height: 1.4; color: var(--ink); }
@@ -435,7 +428,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
   body:has(.kkc-druk), body:has(.kkc-druk) :is(main, .app-main, .app-inset, .calc-page) { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; max-width: none !important; }
   .kkc-druk, .kkc-druk .fig svg { --ink: #111; --ink-2: #333; --muted: #555; --paper: #fff; --card: #fff; --line: #999; --line-strong: #777; --red: #b91c1c; --green: #15803d; --accent: #c2410c; }
   .kkc-druk { display: block; color: #111; font-size: 9pt; line-height: 1.35; } .kkc-druk > * + * { margin-top: 4mm !important; } .kkc-druk h1 { margin: 0; font-size: 15pt; color: #111; } .kkc-druk p { margin: 0; color: #111; }
-  .kkc-druk .fig { width: 110mm; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; break-inside: avoid; } .kkc-druk :is(.fig-head, .fz-btn, .fig-cap) { display: none; }
+  .kkc-druk .fig { width: 110mm; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; break-inside: avoid; } .kkc-druk :is(.fig-head, .fig-cap) { display: none; }
   .kkc-druk .kkc-tab { font-size: 8pt; } .kkc-druk .kkc-tab :is(th, td) { padding: 1.2mm 1.5mm; border: .2mm solid #777; color: #111 !important; } .kkc-druk .kkc-tab td.is-zle { background: #eee; } .kkc-druk tr { break-inside: avoid; } .kkc-druk thead { display: table-header-group; }
   .kkc-podpis { padding-top: 6mm; }
 }
@@ -448,7 +441,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 
 /* ───────────── trwałość ostrza (07.L08) ───────────── */
 .fig .rtp { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); stroke: var(--ink); stroke-width: .8; } .fig .rtc { fill: var(--paper); stroke: var(--ink-2); stroke-width: .8; } .fig .rtn { fill: color-mix(in srgb, var(--red) 34%, var(--paper)); stroke: var(--red); stroke-width: .8; stroke-dasharray: 3 2; }
-.fig .rtm { fill: var(--green); stroke: var(--paper); stroke-width: 1; } .fig .rtz { fill: color-mix(in srgb, var(--green) 13%, transparent); } .fig .zpt { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
+.fig .rtm { fill: var(--s2); stroke: var(--paper); stroke-width: 1; } .fig .rtz { fill: color-mix(in srgb, var(--s2) 13%, transparent); } .fig .zpt { fill: var(--accent); stroke: var(--paper); stroke-width: 1; }
 .kal-tab { overflow-x: auto; } .kal-tab table { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); } .kal-tab :is(th, td) { padding: .4rem .35rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .kal-tab th { font-weight: 600; color: var(--ink-2); } .kal-tab :is(th:first-child) { text-align: left; }
 /* drgania (07.L09): piki widma */
 .fig .dr-pik { fill: color-mix(in srgb, var(--accent) 55%, var(--paper)); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; } .fig .dr-pik.is-zly { fill: var(--red); stroke: var(--red); }
@@ -490,7 +483,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .mz-pyt { display: grid; gap: .45rem; margin-top: .3rem; }
 .mz-q { margin: 0; font: 600 var(--fs-aux)/1.45 var(--font-sans); color: var(--ink); }
 .mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
-.mz-pyt .wq-odp { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+.mz-pyt .wq-odp { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
 .fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
 .fig .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
 .fig .cz-kreska { stroke: var(--ink-2); stroke-width: 1; }
@@ -501,9 +494,6 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 /* 08.06 oprawki (E4c2): wybór i porównanie dwóch przekrojów, dobór do operacji */
 .opr { display: grid; gap: .6rem; margin: 1.2rem 0; }
 .opr-ster { display: grid; gap: .45rem; }
-.opr-ster .ws-row { grid-template-columns: 8.6rem minmax(0, 1fr) 3.4rem; }
-.opr-ster .ws-sym { font: 600 var(--fs-small)/1.3 var(--font-sans); }
-.opr-lab { margin: .2rem 0 .15rem; font: 600 var(--fs-label)/1.4 var(--font-sans); color: var(--muted); }
 .opr-grid { display: grid; gap: .8rem; }
 .opr-grid .fig { margin: 0; }
 .opr-b { display: none; }
@@ -513,7 +503,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 }
 .opr-er { display: grid; gap: .35rem; margin-top: .3rem; }
 .opr-dob { display: grid; gap: .5rem; }
-.opr-pola { display: grid; gap: .25rem .9rem; }
+.opr-pola { display: grid; gap: .8rem 1.4rem; }
 @media (min-width: 48rem) { .opr-pola { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .opr-wyn { display: grid; gap: .5rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: var(--fs-aux); line-height: 1.5; }
 .opr-wyn p, .opr-wyn ul { margin: 0; }
@@ -543,17 +533,16 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .tech-sc-art { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 .tech-sc-art a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* 04.01 geometria ostrza (E6): płaszczyzny odniesienia */
-.fig .go-pr { stroke: var(--blue); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
-.fig .go-ps { stroke: var(--green); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.fig .go-pr { stroke: var(--s2); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.fig .go-ps { stroke: var(--s3); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
 .fig .go-pf { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
-.fig .go-pr-l { stroke: var(--blue); stroke-width: 1.4; }
-.fig .go-ps-l { stroke: var(--green); stroke-width: 1.4; }
-.fig .go-t-pr { fill: var(--blue-ink); } .fig .go-t-ps { fill: var(--green-ink); } .fig .go-t-pf { fill: var(--muted); }
-.fig .go-f-pr { fill: color-mix(in srgb, var(--blue) 14%, transparent); stroke: var(--blue); stroke-width: 1; }
-.fig .go-f-ps { fill: color-mix(in srgb, var(--green) 14%, transparent); stroke: var(--green); stroke-width: 1; }
-.fig .go-f-po { fill: color-mix(in srgb, var(--amber) 14%, transparent); stroke: var(--amber); stroke-width: 1; }
+.fig .go-pr-l { stroke: var(--s2); stroke-width: 1.4; }
+.fig .go-ps-l { stroke: var(--s3); stroke-width: 1.4; }
+.fig .go-t-pr { fill: var(--s2); } .fig .go-t-ps { fill: var(--s3); } .fig .go-t-pf { fill: var(--muted); }
+.fig .go-f-pr { fill: color-mix(in srgb, var(--s2) 14%, transparent); stroke: var(--s2); stroke-width: 1; }
+.fig .go-f-ps { fill: color-mix(in srgb, var(--s3) 14%, transparent); stroke: var(--s3); stroke-width: 1; }
+.fig .go-f-po { fill: color-mix(in srgb, var(--ink) 14%, transparent); stroke: var(--ink); stroke-width: 1; }
 .fig .go-f-pf { fill: color-mix(in srgb, var(--muted) 12%, transparent); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
-.go-pl { display: flex; flex-wrap: wrap; gap: .35rem; }
 /* 09.04 od rysunku do doboru ostrza (E5): zakładki, kroki, wynik */
 .od { display: grid; gap: .6rem; margin: 1.2rem 0; }
 .od-tabs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
@@ -581,7 +570,6 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .met-elektroda { fill: color-mix(in srgb, var(--amber) 26%, var(--paper)); stroke: var(--amber-ink); stroke-width: 1.2; }
 .fig .met-babel { fill: var(--paper); stroke: var(--blue); stroke-width: 1; } .fig .met-jon { fill: var(--accent); }
 .fig .met-pole { fill: var(--paper); }
-.wzor-suwaki .met-suwak .ws-row { grid-template-columns: auto minmax(0, 1fr) 3rem; }
 .met-ster { display: grid; gap: .5rem; }
 .met-drzewo { display: grid; gap: .35rem; align-content: start; }
 /* komputer: schemat, sterowanie i dane w lewej kolumnie, drzewo gałęzi obok */

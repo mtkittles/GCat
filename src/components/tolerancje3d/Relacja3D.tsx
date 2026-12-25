@@ -1,14 +1,15 @@
 "use client";
 /*
   Tolerancje kierunku i położenia w 3D (2026-12-16): równoległość, prostopadłość, nachylenie, pozycja, współosiowość, symetria.
-  Układ jak w Tolerancja3D (kształt): zapis na rysunku, model do obracania, suwaki, „Mierz” z wykresem. Dochodzi baza
+  Układ jak w Tolerancja3D (kształt): zapis na rysunku, model do obracania, suwaki, „Odtwórz” z wykresem. Dochodzi baza
   i porównanie trzech odchyłek tego samego elementu: kształt ≤ kierunek ≤ położenie. Rachunki: logika-relacje.ts.
 */
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { GdtView } from "@/components/rys/symbols";
 import type { GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { zgodna } from "./logika";
 import { GRUPA, ocena, odch, odchylka, srodekPola, type Blad, type ElementR, type RodzajR } from "./logika-relacje";
@@ -83,26 +84,30 @@ export default function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
   useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ b, t, el, s }); }, [stan, scena, b, t, el, s]);
 
   const w = ocena(b), d = odchylka(r, b), ok = zgodna(Math.round(d), t), pol = GRUPA[r] === "polozenie", zm = (k: keyof Blad) => (v: number) => setB({ ...b, [k]: v });
-  const suwak = (k: keyof Blad, n: string, min: number, max: number) => <Suwak id={`${id}${k}`} sym={n} min={min} max={max} step={5} v={b[k]} set={zm(k)} txt={um(b[k])} />;
+  const suwak = (k: keyof Blad, n: string, min: number, max: number) => <Suwak id={`${id}${k}`} n={n} min={min} max={max} step={5} v={b[k]} set={zm(k)} txt={um(b[k])} />;
   return (
     <figure className="n3d t3d" aria-label={`Model 3D pola tolerancji: ${O.n.toLowerCase()}`}>
+      <PasekRysunku title={`${O.n}: pole tolerancji w 3D`} skala={false} />
       <Zapis r={r} t={(t / 1000).toFixed(2).replace(".", ",")} el={el} />
-      {O.el.length > 1 && <Przyciski label="Element tolerowany" v={el} set={(x) => setEl(x as ElementR)} items={O.el} />}
       <div className="n3d-view" ref={box}>
         <div className="t3d-ety" ref={et} aria-hidden />
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Suwaki i wykres działają bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
-      <div className="ws-rows ws-slowa">
-        {suwak("q", "Przesunięcie", -60, 60)}
-        {r === "pozycja" && suwak("qy", "Przesun. Y", -60, 60)}
+      <div className="ster">
+        {O.el.length > 1 && <Przyciski label="Element tolerowany" v={el} set={(x) => setEl(x as ElementR)} items={O.el} />}
+      </div>
+      <div className="ws-rows">
+        {suwak("q", "Przesunięcie w X", -60, 60)}
+        {r === "pozycja" && suwak("qy", "Przesunięcie w Y", -60, 60)}
         {suwak("p", "Pochylenie", -80, 80)}
         {suwak("e", "Falistość", 0, 60)}
-        <Suwak id={`${id}t`} sym="Tolerancja" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
+        <Suwak id={`${id}t`} n="Tolerancja" sym="t" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
       </div>
       <Wykres r={r} b={b} t={t} s={s} />
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
-        <button type="button" className="pill-f" onClick={() => { setB(O.b); setT(50); scena.current?.reset(); }}>Od nowa</button>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={przelacz} />
+        <Przywroc zmienione={b !== O.b || t !== 50} onClick={() => { setB(O.b); setT(50); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <p className="b3d-opis" aria-live="polite">{ok ? <b>Zgodna.</b> : <b className="t-bad">Niezgodna.</b>} {O.n} {el === "os" ? "⌀" : ""}{um(d)} przy tolerancji {el === "os" ? "⌀" : ""}{um(t)}. {O.pole(um(t), el)}</p>
       <dl className="t3d-trzy">

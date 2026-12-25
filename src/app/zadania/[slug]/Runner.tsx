@@ -59,7 +59,7 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
           <button className="btn" onClick={run}>Sprawdź program</button>
           {hintsShown < ex.hints.length && <button onClick={() => { setHintsShown((n) => n + 1); zapisz({ typ: "podpowiedz", zadanie: ex.slug }); }}>Podpowiedź {hintsShown + 1}/{ex.hints.length}</button>}
           <button onClick={() => { if (!showRef) zapisz({ typ: "rozwiazanie", zadanie: ex.slug }); setShowRef((v) => !v); }}>{showRef ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
-          <button onClick={() => { setSrc(ex.starter); setRes(null); }}>Od nowa</button>
+          <button onClick={() => { setSrc(ex.starter); setRes(null); }}>Zacznij od nowa</button>
         </div>
 
         <div ref={tail} className="task-tail">

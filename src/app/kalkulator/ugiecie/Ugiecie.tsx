@@ -5,7 +5,7 @@ import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 import { Fig, T } from "@/components/fig";
 import Strz from "@/components/sily/Strz";
-import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock } from "@/components/sterowanie";
 import { belka, iKolo, iProst, liczba, ostrzezenia, podSila, powiekszenie, zmianaOtworu, type Podparcie, type Przypadek } from "@/lib/ugiecie";
 import { Field, Out, StaleNote, Wz } from "../pola";
 
@@ -31,7 +31,7 @@ const wynikTex = (mm: number) => { const v = mm * 1000; if (v === 0) return "0";
 
 export default function Ugiecie({ children }: { children?: ReactNode }) {
   const id = useId(), [k, setK] = useState<Przypadek>("uchwyt"), [dane, setDane] = useState(START), [u, setU] = useState(1), [odp, setOdp] = useState("od"), [bad, setBad] = useState<Record<string, boolean>>({}), [wz, setWz] = useState<{ opis: string; d: number } | null>(null), [t0, setT0] = useState({ t: 0, u: 1 });
-  const [ref, czas, play, setPlay] = useClock(true, false), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
+  const [ref, czas, play, setPlay] = useClock(), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
   const p = dane[k], ust = (x: keyof Dane) => (v: number) => setDane((s) => ({ ...s, [k]: { ...s[k], [x]: v } })), onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok }));
   const walek = k === "uchwyt" || k === "kiel" || k === "kly", narz = k === "wytaczak" || k === "frez", stale = Object.entries(bad).some(([i, v]) => v && i.startsWith(`${k}-`));
   const uMax = k === "kiel" || k === "kly" ? 0.98 : 1, fala = (x: number) => { const m = ((x % 2) + 2) % 2; return m > 1 ? 2 - m : m; };
@@ -75,7 +75,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
             legend={[["cons", "kształt bez obciążenia"], ["acc", walek ? "błąd średnicy" : "wpływ na wymiar"]]}
             caption={<>Ugięcie na rysunku powiększone {liczba(m).replace(/,0+$/, "")} razy względem długości. Grubość jest umowna.</>}
             notes={walek ? <div className="wzor-suwaki fig-ws">
-              <div className="ws-rows"><Suwak id={`${id}-a`} sym="nóż" min={2} max={Math.round(uMax * 100)} step={1} v={Math.round(un * 100)} set={(v) => { setPlay(false); setU(v / 100); }} txt={`${liczba(a)} mm`} /></div>
+              <div className="ws-rows"><Suwak id={`${id}-a`} n="Położenie noża" sym="a" min={2} max={Math.round(uMax * 100)} step={1} v={Math.round(un * 100)} set={(v) => { setPlay(false); setU(v / 100); }} txt={`${liczba(a)} mm`} /></div>
               <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0({ t: czas, u: un }); else setU(un); setPlay(v); }} />{k === "kiel" || k === "kly" ? <button type="button" className="ia-play" onClick={() => { setPlay(false); setU(max!.x); }}>Największy błąd</button> : null}</div>
             </div> : undefined}>
             {(c) => (
@@ -113,7 +113,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
             <Out label={pion ? "Wysokość do grubości" : narz ? "Wysięg do średnicy" : "Długość do średnicy"} value={liczba(p.L / p.d)} unit=": 1" stale={stale} />
           </div>
           {!stale && uwagi.map((x) => <p key={x} className="note note-warn">{x}</p>)}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" disabled={stale} onClick={() => setWz({ opis: `${naz.n}, ${pion ? "t" : "d"} ${liczba(p.d)}, L ${liczba(p.L)} mm`, d: del })}>Zapamiętaj jako wariant 1</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setDane((s) => ({ ...s, [k]: START[k] })); setU(k === "uchwyt" ? 1 : 0.6); setNr((n) => n + 1); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" disabled={stale} onClick={() => setWz({ opis: `${naz.n}, ${pion ? "t" : "d"} ${liczba(p.d)}, L ${liczba(p.L)} mm`, d: del })}>Zapamiętaj jako wariant 1</button><Przywroc onClick={() => { setPlay(false); setDane((s) => ({ ...s, [k]: START[k] })); setU(k === "uchwyt" ? 1 : 0.6); setNr((n) => n + 1); }} /></div></div>
           {wz && !stale && <p className="calc-range" aria-live="polite">Ugięcie względem wariantu 1 ({wz.opis}): <b>{liczba(del / wz.d)}×</b>, zmiana o <b>{liczba((del / wz.d - 1) * 100)}%</b>.</p>}
         </section>
 

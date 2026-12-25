@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { DOBOR, nastawy } from "@/lib/dobor-frezowania";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
 /*
   Lekcja „Dobór parametrów frezowania”: jeden przełącznik limitu obrotów, przejazd frezu ⌀20 wzdłuż boku i cztery słupki
@@ -18,7 +18,7 @@ export function DoborFrezowania() {
   const [limit, setLimit] = useState(false);
   const [stareF, setStareF] = useState(false);
   const w = limit ? nastawy({ limit: DOBOR.limit, f: stareF ? BAZA.f : undefined }) : BAZA;
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   // droga i obrót całkowane w czasie, więc przełączenie nie przestawia frezu
   const [ruch, setRuch] = useState({ s: 55, o: 0 });
   const last = useRef(0);

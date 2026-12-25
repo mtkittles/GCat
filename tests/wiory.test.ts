@@ -37,7 +37,7 @@ describe("model powstawania wióra", () => {
   it("rysunek: suwak i powrót do przykładu", () => {
     const b = render(createElement(ChipGrid));
     expect(b.textContent).toContain("2,50"); expect(b.textContent).toContain("23°");
-    expect(guzik(b, "Wróć").disabled).toBe(true);
+    expect(guzik(b, "Przywróć").getAttribute("aria-disabled")).toBe("true");
     klik(b, "II:"); expect(b.textContent).toContain("płynie po powierzchni natarcia");
   });
 });

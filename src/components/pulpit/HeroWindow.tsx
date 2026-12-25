@@ -136,7 +136,7 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
               <button key={x.key} type="button" aria-pressed={k === di} onClick={() => pick(k)}>{x.name.split(" ")[0]}</button>
             ))}
           </div>
-          <button type="button" className="hw-play" onClick={toggle} aria-label={run ? "Wstrzymaj" : "Odtwórz"}>
+          <button type="button" className="hw-play" onClick={toggle} aria-label={run ? "Zatrzymaj" : "Odtwórz"}>
             {run ? <Pause aria-hidden /> : <Play aria-hidden />}
           </button>
         </header>

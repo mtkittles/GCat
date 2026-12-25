@@ -360,23 +360,23 @@ html[data-sb="c"] .sb .key { flex: none; width: 40px; }
 }
 .bw { display: grid; align-content: start; gap: .85rem; padding: 1rem 1.1rem 1.1rem; }
 
-/* pokrętła kalkulatora */
+/* suwak: jeden wygląd w grafikach (components/sterowanie.tsx) i na pasku postępu symulatora */
 .kn { display: grid; gap: .45rem; }
-.kn input[type="range"] {
+:is(.kn input[type="range"], input.sim-scrub) {
   -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; background: transparent; cursor: pointer;
 }
-.kn input[type="range"]::-webkit-slider-runnable-track {
+:is(.kn input[type="range"], input.sim-scrub)::-webkit-slider-runnable-track {
   height: 6px; border-radius: 3px; border: 1px solid var(--line);
   background: linear-gradient(90deg, var(--accent) var(--p), var(--surface-2) var(--p));
 }
-.kn input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface-2); }
-.kn input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
-.kn input[type="range"]::-webkit-slider-thumb {
+:is(.kn input[type="range"], input.sim-scrub)::-moz-range-track { height: 6px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface-2); }
+:is(.kn input[type="range"], input.sim-scrub)::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+:is(.kn input[type="range"], input.sim-scrub)::-webkit-slider-thumb {
   -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%;
   background: var(--ink); border: 3px solid var(--accent);
 }
-.kn input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 3px solid var(--accent); }
-[data-theme="light"] .kn input[type="range"]::-webkit-slider-thumb { background: var(--surface); }
+:is(.kn input[type="range"], input.sim-scrub)::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 3px solid var(--accent); }
+[data-theme="light"] :is(.kn input[type="range"], input.sim-scrub)::-webkit-slider-thumb { background: var(--surface); }
 
 /* wyświetlacz DRO */
 .dro {
