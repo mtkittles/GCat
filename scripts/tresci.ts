@@ -12,6 +12,7 @@
    • labs.json, szukaj-labs.json — wpisy Labs (content/labs/*.mdx) i ich tekst do wyszukiwarki.
    Uruchamiane automatycznie: postinstall, predev, pretest, prebuild; ręcznie: npm run tresci.
    Błąd treści = lista „plik:linia — opis” i kod wyjścia 1. Argument: katalog treści (domyślnie content). */
+import "./tresci-start";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { flat, lessonHref, type Track } from "../src/lib/course";
