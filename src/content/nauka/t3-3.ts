@@ -12,8 +12,8 @@ G01 X20. Z-1. F0.1
 Z-20.
 X28.
 X30. Z-21.
-(DOPISZ STOPIEN Z PROMIENIAMI: FI30 DO POCZATKU R1,
- LUK R1 DO X32 Z-40, CZOLO DO X35, LUK R0.5 DO X36 Z-40.5)
+(DOPISZ STOPIEN Z PROMIENIAMI: FI30 DO POCZATKU R1)
+(LUK R1 DO X32 Z-40, CZOLO DO X35, LUK R0.5 DO X36 Z-40.5)
 
 G01 Z-55.
 X42.
@@ -24,7 +24,7 @@ G28 U0.
 G28 W0.
 M30`;
 
-const solution = starter.replace("(DOPISZ STOPIEN Z PROMIENIAMI: FI30 DO POCZATKU R1,\n LUK R1 DO X32 Z-40, CZOLO DO X35, LUK R0.5 DO X36 Z-40.5)\n", `${arcs}\n`);
+const solution = starter.replace("(DOPISZ STOPIEN Z PROMIENIAMI: FI30 DO POCZATKU R1)\n(LUK R1 DO X32 Z-40, CZOLO DO X35, LUK R0.5 DO X36 Z-40.5)\n", `${arcs}\n`);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

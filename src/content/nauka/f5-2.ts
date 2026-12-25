@@ -8,7 +8,7 @@ T3 M06 (WIERTLO FI5 VHM 140ST)
 G00 G43 H3 Z50.
 S3800 M03
 M08
-(DOPISZ: G83 DLA CZTERECH OTWOROW,)
+(DOPISZ: G83 DLA CZTERECH OTWOROW)
 (Z-18. R2. Q4. F380, NA KONIEC G80)
 
 M09
@@ -21,7 +21,7 @@ Y40.
 X10.
 G80`;
 
-const solution = starter.replace("(DOPISZ: G83 DLA CZTERECH OTWOROW,)\n(Z-18. R2. Q4. F380, NA KONIEC G80)\n", cycle);
+const solution = starter.replace("(DOPISZ: G83 DLA CZTERECH OTWOROW)\n(Z-18. R2. Q4. F380, NA KONIEC G80)\n", cycle);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

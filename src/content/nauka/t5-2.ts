@@ -29,8 +29,8 @@ M30`;
 const program = `${head}\nG72 W2. R0.5\nG72 P10 Q20 U0.4 W0.1 F0.25\n${profile}\n${tail}`;
 
 const starter = `${head}
-(DOPISZ DWA BLOKI G72: GLEBOKOSC 2 W Z, WYCOFANIE 0.5,
- KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.25)
+(DOPISZ DWA BLOKI G72: GLEBOKOSC 2 W Z, WYCOFANIE 0.5)
+(KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.25)
 
 ${profile}
 ${tail}`;

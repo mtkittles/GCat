@@ -63,9 +63,11 @@ const Kulisty = () => (
 );
 const Glowica = () => (
   <Mini id="glo" title="Głowica frezowa planuje płytę">{(c) => <g>
-    <Mat c={c} d={P([[20, 128], [262, 128], [262, 112], [300, 112], [300, 168], [20, 168]])} />
-    <rect x={134} y={14} width={52} height={36} className="holder" /><path d={P([[84, 50], [236, 50], [250, 110], [70, 110]])} className="cutter" />
-    {[[66, 1], [254, -1]].map(([x, s]) => <path key={x} d={P([[x, 128], [x + s * 22, 124], [x + s * 20, 98], [x - s * 4, 102]])} className="met-plytka" />)}
+    <Mat c={c} d={P([[20, 128], [246, 128], [262, 112], [300, 112], [300, 168], [20, 168]])} />
+    {/* z lewej płytkę zasłania korpus, z prawej widać powierzchnię natarcia (obrót w prawo) */}
+    <Plytka k="S" tip={[74, 128]} kier={90} s={2.6} cls="met-plytka" otwor={false} />
+    <rect x={134} y={14} width={52} height={36} className="holder" /><path d={P([[84, 50], [236, 50], [256, 100], [234, 122], [86, 122], [64, 100]])} style={{ fill: "var(--paper)" }} /><path d={P([[84, 50], [236, 50], [256, 100], [234, 122], [86, 122], [64, 100]])} className="cutter" />
+    <Plytka k="S" tip={[246, 128]} kier={90} s={2.6} cls="met-plytka" /><Kr d="M246 128L262 112" />
     <Obrot c={c} x={160} y={34} r={50} />
   </g>}</Mini>
 );

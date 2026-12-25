@@ -32,13 +32,12 @@
 .pill-btn.is-primary { background: var(--accent); color: var(--on-accent, #111214); }
 .pill-btn.is-primary:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent); }
 .h3-link { display: inline-flex; align-items: center; gap: .4rem; font: 500 var(--fs-text)/1 var(--font-sans); color: var(--ink); text-decoration: none; }
-.h3-link svg { width: 17px; height: 17px; transition: transform .15s; }
+.h3-link svg, .pill-btn svg { width: 17px; height: 17px; transition: transform .15s; }
 .h3-link:hover svg { transform: translateX(3px); }
 
 /* akcje pierwszego ekranu */
 .h3-cta { display: grid; gap: .75rem; margin-top: .6rem; }
 .h3-cta .h3-actions { margin-top: 0; }
-.pill-btn .h3-cta-t { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; opacity: .85; }
 .h3-paths { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .9rem; font-size: var(--fs-aux); color: var(--muted); }
 .h3-paths a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .h3-paths a:hover { color: var(--ink); text-decoration-color: currentColor; }
@@ -213,7 +212,6 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .tc.is-soon { opacity: 1; border-style: dashed; }
 .tc.is-soon .tc-k { color: var(--muted); }
 
-.pill-btn code { font: 600 var(--fs-small)/1 var(--font-mono); }
 
 /* sekcje poza widokiem przyciemnione (Reveal.tsx) */
 .pv3.rv-on [data-rv] { opacity: .3; transition: opacity .6s ease; }

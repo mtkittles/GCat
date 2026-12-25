@@ -111,7 +111,7 @@ export function Grid({ m, range, minor = 5, major = 10, xl = "X", yl = "Y", tick
       <line x1={m.X(x0)} y1={m.Y(zy)} x2={m.X(x1) + 6} y2={m.Y(zy)} className="ax" markerEnd={c.a("dim")} />
       <line x1={m.X(zx)} y1={m.Y(y0)} x2={m.X(zx)} y2={m.Y(y1) - 6} className="ax" markerEnd={c.a("dim")} />
       <T x={m.X(x1) + 4} y={m.Y(zy) + 15} anchor="end" cls="t-ax">{xl}</T>
-      <T x={m.X(zx) + 8} y={m.Y(y1) + 2} cls="t-ax">{yl}</T>
+      <T x={m.X(zx) + 8} y={Math.max(12, m.Y(y1) + 2)} cls="t-ax">{yl}</T>
       {ticks && vs(x0, x1, major).filter((v) => v !== zx && v < x1 - (x1 - x0) * 0.05).map((v) => <T key={`tx${v}`} x={m.X(v)} y={m.Y(zy) + 12} anchor="middle" cls="t-tick">{v}</T>)}
       {ticks && vs(y0, y1, major).filter((v) => v !== zy && v < y1 - (y1 - y0) * 0.06).map((v) => <T key={`ty${v}`} x={m.X(zx) - 4} y={m.Y(v) + 3.5} anchor="end" cls="t-tick">{v}</T>)}
     </g>
@@ -147,14 +147,16 @@ export function Dim({ x1, y1, x2, y2, off = 0, label, c, cls = "t-mono t-dim", l
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
   const nx = -dy / L, ny = dx / L;
   const ax = x1 + nx * off, ay = y1 + ny * off, bx = x2 + nx * off, by = y2 + ny * off;
-  const mx = ax + (bx - ax) * lpos + nx * 9 * lside, my = ay + (by - ay) * lpos + ny * 9 * lside + 4;
+  // wymiar pionowy: opis stoi obok linii, a nie na niej (napis wyrównany do strony, po której leży)
+  const pion = Math.abs(nx) > 0.94, bok = nx * lside > 0 ? "start" : "end";
+  const mx = ax + (bx - ax) * lpos + nx * (pion ? 6 : 9) * lside, my = ay + (by - ay) * lpos + ny * 9 * lside + 4;
   // data-dim: geometria wymiaru dla importu do rysownika (src/components/rys/importSvg.ts)
   return (
     <g data-dim={`${x1},${y1},${x2},${y2},${off},${lside}`}>
       {off !== 0 && <><line x1={x1} y1={y1} x2={ax + nx * 3 * Math.sign(off)} y2={ay + ny * 3 * Math.sign(off)} className="p-ext" />
         <line x1={x2} y1={y2} x2={bx + nx * 3 * Math.sign(off)} y2={by + ny * 3 * Math.sign(off)} className="p-ext" /></>}
       <line x1={ax} y1={ay} x2={bx} y2={by} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
-      <T x={mx} y={my} anchor="middle" cls={cls}>{label}</T>
+      <T x={mx} y={my} anchor={pion ? bok : "middle"} cls={cls}>{label}</T>
     </g>
   );
 }

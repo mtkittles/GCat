@@ -20,7 +20,6 @@ function reached(track: Track, lessonId: string) {
 }
 
 function Notes({ done, lessonId }: { done: { label: string; since: string }[]; lessonId: string }) {
-  if (done.length === 0) return <Code k="dim">surówka — program jeszcze nie skrawa</Code>;
   return <>{done.map((f) => <Code key={f.label} k={f.since === lessonId ? "acc" : "con"}>{f.label}</Code>)}</>;
 }
 
@@ -35,7 +34,7 @@ function MillState({ lessonId }: { lessonId: string }) {
   const m = mapper(R, [12, 8, 336, 204]);
   const holes: [number, number][] = [[10, 10], [70, 10], [70, 40], [10, 40]];
   const cls = (id: string, base = "p-con") => (isNew(id) ? "p-acc thick" : base);
-  const hole = { fill: "var(--panel)" };
+  const hole = { fill: "var(--paper)" };
   const arc = (x: number, y: number, r: number) => {
     const p = (a: number) => `${m.X(x + r * Math.cos(a))} ${m.Y(y + r * Math.sin(a))}`;
     return `M ${p(0)} A ${r * m.u} ${r * m.u} 0 1 0 ${p(-Math.PI / 2)}`;
@@ -48,7 +47,8 @@ function MillState({ lessonId }: { lessonId: string }) {
         <g>
           {has("contour")
             ? <rect {...rrect(m, 0, 0, 80, 50, has("corners") ? 10 : 0)} style={{ fill: c.hatch }} className={isNew("contour") || isNew("corners") ? "p-acc thick" : "p-con"} />
-            : <><rect {...rrect(m, 0, 0, 80, 50, 0)} className="stock-out" /><T x={m.X(40)} y={m.Y(25) + 4} anchor="middle" cls="t-mut">kontur 80 × 50 jeszcze nieobrobiony</T></>}
+            : <rect {...rrect(m, 0, 0, 80, 50, 0)} className="stock-out" />}
+          {isNew("face") && <rect {...rrect(m, 0, 0, 80, 50, 10)} className="p-fill-acc" />}
           {has("pocket") && <rect {...rrect(m, 17, 15, 43, 35, 6)} className={`${cls("pocket")}`} style={hole} />}
           {has("circle") && <circle cx={m.X(60)} cy={m.Y(25)} r={10 * m.u} className={`${cls("circle")}`} style={hole} />}
           {holes.map(([x, y]) => (
@@ -109,6 +109,10 @@ function LatheState({ lessonId }: { lessonId: string }) {
   );
 }
 
-export default function PartState({ track, lessonId }: { track: Track; lessonId: string }) {
+/** Rysunek pokazuje tylko lekcja, która dodaje coś do detalu (decyzja Łukasza 2026-12-25); `zawsze` — gotowy detal w lekcji końcowej. */
+export const zmieniaDetal = (track: Track, lessonId: string) => partFeatures[track].some((f) => f.since === lessonId);
+
+export default function PartState({ track, lessonId, zawsze = false }: { track: Track; lessonId: string; zawsze?: boolean }) {
+  if (!zawsze && !zmieniaDetal(track, lessonId)) return null;
   return track === "frezowanie" ? <MillState lessonId={lessonId} /> : <LatheState lessonId={lessonId} />;
 }

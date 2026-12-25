@@ -394,10 +394,10 @@ export function UncutSection() {
       caption={<>Pole przekroju f · ap jest w obu przypadkach takie samo; mniejszy kąt κr daje cieńszą i szerszą warstwę. Wymiary w mm.</>}>
       {(c) => (
         <g>
-          <T x={40} y={48} cls="t-sm t-b">κr = 90°</T>
-          <T x={180} y={48} cls="t-sm t-b">κr = 45°</T>
-          <Section c={c} ox={82} oy={84} k={k} f={0.4} ap={2} kr={90} fl="f = h = 0,4" bl="b = 2" />
-          <Section c={c} ox={214} oy={84} k={k} f={0.4} ap={2} kr={45} fl="f = 0,4" hl="h ≈ 0,28" bl="b ≈ 2,83" />
+          <T x={32} y={48} cls="t-sm t-b">κr = 90°</T>
+          <T x={186} y={48} cls="t-sm t-b">κr = 45°</T>
+          <Section c={c} ox={74} oy={84} k={k} f={0.4} ap={2} kr={90} fl="f = h = 0,4" bl="b = 2" />
+          <Section c={c} ox={220} oy={84} k={k} f={0.4} ap={2} kr={45} fl="f = 0,4" hl="h ≈ 0,28" bl="b ≈ 2,83" />
           <T x={180} y={214} anchor="middle" cls="t-sm t-mono">AD = h · b = f · ap = 0,8 mm²</T>
         </g>
       )}

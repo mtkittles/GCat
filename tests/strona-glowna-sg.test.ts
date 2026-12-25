@@ -45,10 +45,10 @@ describe("powrót do artykułu", () => {
   });
 
   const LEKCJE = [{ track: "frezowanie" as const, id: "F1.1", title: "Budowa programu", href: "/nauka/frezowanie/x" }];
-  it("przycisk: gość bez historii ma ćwiczenie, po czytaniu artykuł z sekcją", () => {
-    const el = pokaz(createElement(HeroCta, { lessons: LEKCJE })); expect(el.querySelector(".is-primary")!.textContent).toBe("Uruchom pierwsze ćwiczenie");
+  it("przycisk: zawsze symulator; po czytaniu jeden wiersz z artykułem i sekcją", () => {
+    const el = pokaz(createElement(HeroCta, { lessons: LEKCJE })); expect(el.querySelector(".is-primary")!.getAttribute("href")).toBe("/symulator"); expect(el.querySelectorAll("a")).toHaveLength(1);
     act(() => zapiszOstatni({ ...O, t: Date.now() }));
-    expect(el.querySelector(".is-primary")!.textContent).toContain("Wróć do artykułuDrgania"); expect(el.textContent).toContain("Sekcja: Na co uważać"); expect(el.querySelectorAll('a[href="/zadania/pierwszy-ruch"]')).toHaveLength(1);
+    expect(el.querySelector(".is-primary")!.getAttribute("href")).toBe("/symulator"); expect(el.querySelectorAll("a")).toHaveLength(2); expect(el.textContent).toContain("Ostatnio:Drgania, Na co uważać");
   });
 
   const strona = (zr: number) => { const y: Record<string, number> = { a: 0, b: 300, zrodla: zr }; for (const id of Object.keys(y)) { const h = document.createElement("h2"); h.id = id; h.getBoundingClientRect = () => ({ top: y[id] }) as DOMRect; document.body.append(h); } return y; };

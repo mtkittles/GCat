@@ -178,7 +178,7 @@ describe("1.3 Jak rozpoznać sposób obróbki", () => {
     for (const u of [0, 7, 50, 85, 100]) { suwak(b, u); expect(b.querySelector("svg[role=img]")!.innerHTML).not.toMatch(/NaN|undefined/); }
     klik(b, "Wiercenie"); expect(b.textContent).toContain("To wiercenie na tokarce");
     const w = render(createElement(TrzyWskazowki));
-    expect(w.querySelectorAll(".rz-lista li")).toHaveLength(7);
+    expect(w.querySelectorAll(".rz-siatka li")).toHaveLength(7);
     klik(w, "Płytka z boku"); expect(w.querySelector("[role=status]")!.textContent).toBe("Zostaje jedna metoda: wytaczanie.");
     klik(w, "Pełny materiał"); expect(w.querySelector("[role=status]")!.textContent).toContain("Żadna");
   });

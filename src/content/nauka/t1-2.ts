@@ -7,9 +7,9 @@ G97 S1000 M03
 G00 X44. Z2.`;
 
 const starter = `${head}
-(DOPISZ PRZEJSCIE TYLKO ADRESAMI U I W:
- NA FI36, WZDLUZ DO Z-55, WYJSCIE NA FI40,
- POWROT RUCHEM SZYBKIM NAD CZOLO)
+(DOPISZ PRZEJSCIE TYLKO ADRESAMI U I W)
+(NA FI36, WZDLUZ DO Z-55, WYJSCIE NA FI40)
+(POWROT RUCHEM SZYBKIM NAD CZOLO)
 
 M05
 M30`;
@@ -19,7 +19,7 @@ W-57.
 U4.
 G00 W57.`;
 
-const solution = starter.replace("(DOPISZ PRZEJSCIE TYLKO ADRESAMI U I W:\n NA FI36, WZDLUZ DO Z-55, WYJSCIE NA FI40,\n POWROT RUCHEM SZYBKIM NAD CZOLO)\n", pass);
+const solution = starter.replace("(DOPISZ PRZEJSCIE TYLKO ADRESAMI U I W)\n(NA FI36, WZDLUZ DO Z-55, WYJSCIE NA FI40)\n(POWROT RUCHEM SZYBKIM NAD CZOLO)\n", pass);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

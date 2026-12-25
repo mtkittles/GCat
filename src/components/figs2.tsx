@@ -326,7 +326,7 @@ export function HelixTop() {
           <T x={m.X(cx - r / 2)} y={m.Y(cy) - 7} anchor="middle" cls="t-mono t-acc t-b">I20</T>
           <Pt x={m.X(cx - r)} y={m.Y(cy)} label="start X25 Y25" pos="w" cls="t-mono t-b" />
           <Pt x={m.X(cx)} y={m.Y(cy)} label="środek" pos="se" cls="t-arc" dot="pt-arc" />
-          <T x={m.X(cx + r) + 8} y={m.Y(cy) + 4} cls="t-mono t-arc">Z0 → −2 → −4 → −6</T>
+          <T x={m.X(cx)} y={m.Y(cy - 10)} anchor="middle" cls="t-mono t-arc">Z0 → −2 → −4 → −6</T>
         </g>
       )}
     </Fig>

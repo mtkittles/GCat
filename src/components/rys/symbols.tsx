@@ -29,7 +29,7 @@ export function GdtView({ it }: { it: GdtItem }) {
   return (
     <g>
       {leadNode}
-      <rect x={L.x} y={L.y0} width={L.w} height={L.h} className="p-sym" style={{ fill: "var(--panel)" }} />
+      <rect x={L.x} y={L.y0} width={L.w} height={L.h} className="p-sym" style={{ fill: "var(--paper)" }} />
       {L.cells.slice(1).map((c) => <line key={`d${c.x0}`} x1={c.x0} y1={L.y0} x2={c.x0} y2={L.y1} className="p-sym" />)}
       <g>
         {g.lines.map(([x1, y1, x2, y2], i) => <line key={`l${i}`} x1={x1} y1={y1} x2={x2} y2={y2} className="p-sym" />)}
@@ -61,7 +61,7 @@ export function DatumView({ it }: { it: DatumItem }) {
     <g>
       {L.lead && <line x1={L.lead[0][0]} y1={L.lead[0][1]} x2={L.lead[1][0]} y2={L.lead[1][1]} className="p-sym" />}
       <path d={`M ${L.tri[0][0]} ${L.tri[0][1]} L ${L.tri[1][0]} ${L.tri[1][1]} L ${L.tri[2][0]} ${L.tri[2][1]} Z`} className={it.solid ? "p-sym f-sym" : "p-sym"} />
-      <rect x={x0} y={y0} width={r6(x1 - x0)} height={r6(y1 - y0)} className="p-sym" style={{ fill: "var(--panel)" }} />
+      <rect x={x0} y={y0} width={r6(x1 - x0)} height={r6(y1 - y0)} className="p-sym" style={{ fill: "var(--paper)" }} />
       <text x={r6((x0 + x1) / 2)} y={r6((y0 + y1) / 2 + it.size * 0.36)} textAnchor="middle" className="t-sym" style={font(it.size, it.font)}>{it.s}</text>
     </g>
   );

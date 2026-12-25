@@ -472,12 +472,12 @@ export function DesignVsOperation() {
           <Dim c={c} x1={22} y1={176} x2={22} y2={62} label="60" lside={-1} />
           <line x1={94} y1={62} x2={168} y2={62} className="p-ext" />
           <line x1={146} y1={100} x2={168} y2={100} className="p-ext" />
-          <Dim c={c} x1={160} y1={62} x2={160} y2={100} label="20" lside={-1} />
+          <Dim c={c} x1={160} y1={62} x2={160} y2={100} label="20" lside={1} />
           {blk(180, c.hatch, true)}
           {[180 + 52, 180 + 128].map((x, i) => podpora(x, 176, i))}
           <line x1={326} y1={100} x2={350} y2={100} className="p-ext" />
           <line x1={326} y1={176} x2={350} y2={176} className="p-ext" />
-          <Dim c={c} x1={342} y1={176} x2={342} y2={100} label="40" cls="t-mono t-acc t-b" lside={-1} />
+          <Dim c={c} x1={338} y1={176} x2={338} y2={100} label="40" cls="t-mono t-acc t-b" lside={1} />
           <T x={90} y={214} anchor="middle" cls="t-sm t-mono">60 ±0,05 · 20 ±0,1</T>
           <T x={270} y={214} anchor="middle" cls="t-sm t-mono t-acc">40 ±0,05</T>
         </g>

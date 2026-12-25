@@ -173,7 +173,7 @@ export function PlateFeeds() {
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--panel)" }} />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--paper)" }} />
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
           <T x={m.X(44)} y={m.Y(30) + 4} anchor="middle" cls="t-mut">kontur gotowy 80 × 50</T>
           {/* zero W i kierunki osi */}

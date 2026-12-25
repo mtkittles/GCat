@@ -98,11 +98,11 @@ export function FinishContour() {
 
 /* ================= T3.2: przejścia zgrubne ================= */
 export function RoughLayers() {
-  const R: [number, number, number, number] = [-60, 8, -2, 24];
-  const m = mapper(R, [10, 6, 340, 196]);
+  const R: [number, number, number, number] = [-59, 18, -2, 22];
+  const m = mapper(R, [10, 8, 340, 108]);
   const layers: [number, number, number][] = [[18.2, -54.8, 20], [16, -39.8, 18.2], [15.2, -39.8, 16], [12.75, -19.8, 15.2], [10.2, -19.8, 12.75]];
   return (
-    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta Ø40" h={222} legend={["cut", "acc", "stock"]}
+    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta Ø40" h={124} legend={["cut", "acc", "stock"]}
       notes={<><Code k="cut">Ø36,4 → Ø32 → Ø30,4 → Ø25,5 → Ø20,4</Code></>}
       caption={<>Każdy pas to jedno przejście; ostatnie na każdym stopniu zostawiają 0,2 mm na stronę (Ø +0,4) i 0,2 mm w Z na nóż wykańczający.</>}>
       {(c) => (
@@ -111,11 +111,12 @@ export function RoughLayers() {
           {layers.map(([r, z, top], i) => (
             <g key={i}>
               <rect x={m.X(z)} y={m.Y(top)} width={-z * m.u} height={(top - r) * m.u} className={i % 2 ? "p-fill-cut" : "p-fill-acc"} />
-              <T x={m.X(z) + 4} y={m.Y((r + top) / 2) + 4} cls="t-mono t-sm">{`Ø${(r * 2).toFixed(1).replace(".0", "")}`}</T>
+              <line x1={m.X(0)} y1={m.Y(r)} x2={m.X(0) + (i === 1 ? 46 : 5)} y2={m.Y(r)} className="p-ext" />
+              <T x={m.X(0) + (i === 1 ? 49 : 8)} y={m.Y(r) + 3.5} cls="t-mono t-sm">{`Ø${(r * 2).toFixed(1).replace(".0", "").replace(".", ",")}`}</T>
             </g>
           ))}
           <polygon points={`${P(m, 0, 0)} ${P(m, 0, 9)} ${P(m, -1, 10)} ${P(m, -20, 10)} ${P(m, -20, 14)} ${P(m, -21, 15)} ${P(m, -40, 15)} ${P(m, -40, 18)} ${P(m, -58, 18)} ${P(m, -58, 0)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
+          <line x1={m.X(-59)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
         </g>
       )}
     </Fig>

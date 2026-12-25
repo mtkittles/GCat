@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
-import { FrezPion } from "@/components/fig-narzedzia";
+import { FrezPion, Plytka, srodekPlytki } from "@/components/fig-narzedzia";
 import { CzoloFreza, DoborFrezu, FaceMillPosition, FazaPrzekroj, GrzbietyPrzekroj, KlinPo, NarozePr, PlaszczyznyPs, PytanieR2, RowekTeowy, WysiegFreza } from "@/components/figs-lazy";
 
 /*
@@ -10,6 +10,7 @@ import { CzoloFreza, DoborFrezu, FaceMillPosition, FazaPrzekroj, GrzbietyPrzekro
 */
 
 const rad = (d: number) => (d * Math.PI) / 180;
+const px = (v: number) => Math.round(v * 100) / 100;
 /** punkt na okręgu: kąt matematyczny (0° = w prawo, rośnie przeciwnie do zegara; oś y SVG w dół) */
 const at = (cx: number, cy: number, r: number, deg: number): [number, number] => [cx + r * Math.cos(rad(deg)), cy - r * Math.sin(rad(deg))];
 /** łuk od kąta a0 do a1 (a1 > a0, przeciwnie do zegara) */
@@ -140,65 +141,60 @@ export function EnteringAngles() {
 
 /* ================= głowica frezowa: budowa (widok od czoła) ================= */
 export function FaceMillParts() {
-  // widok od strony przedmiotu: korpus z kieszeniami wiórowymi, płytki kwadratowe w gniazdach, śruby, otwór na trzpień
-  const cx = 168, cy = 118, R = 84, n = 6, s = 10, rp = R - 9;
+  /* Z lewej widok od strony przedmiotu: powierzchnia natarcia patrzy w stronę obrotu, więc płytkę widać z boku (grubość).
+     Z prawej widok wprost na powierzchnię natarcia jednej płytki kwadratowej przy κr 45°. */
+  const cx = 104, cy = 112, R = 74, n = 6, gr = 7;
   const ins = Array.from({ length: n }, (_, i) => 90 + (360 / n) * i);
-  const geom = (th: number) => {
-    const u: [number, number] = [Math.cos(rad(th)), -Math.sin(rad(th))], v: [number, number] = [-u[1], u[0]];
-    const [ox, oy] = at(cx, cy, rp, th);
-    const q = (a: number, b: number): [number, number] => [ox + a * u[0] + b * v[0], oy + a * u[1] + b * v[1]];
-    return { o: [ox, oy] as [number, number], q };
+  /** punkt względem naroża na obwodzie: a — promieniowo na zewnątrz, b — w stronę obrotu (przeciwnie do wskazówek) */
+  const q = (th: number, a: number, b: number): [number, number] => {
+    const c = Math.cos(rad(th)), s = Math.sin(rad(th)), r = R + a;
+    return [cx + r * c - b * s, cy - r * s - b * c];
   };
+  const tip: [number, number] = [286, 178], sk = 3.9, [ox, oy] = srodekPlytki("S", tip, 90, sk), prawe: [number, number] = [2 * ox - (ox - (tip[1] - oy)), oy];
   return (
-    <Fig id="tgb" code="głowica" title="Głowica frezowa — budowa" h={248} legend={[["acc", "krawędź skrawająca"], ["cons", "gniazdo płytki"]]}
-      caption={<>Widok od czoła, od strony przedmiotu: sześć płytek kwadratowych w gniazdach korpusu, przed każdą kieszeń na wiór. Kształt płytek i gniazd poglądowy.</>}>
+    <Fig id="tgb" code="głowica" title="Głowica frezowa — budowa" h={250} legend={[["acc", "krawędź skrawająca"], ["cons", "gniazdo płytki"], "dim"]}
+      caption={<>Z lewej widok od czoła: płytki stoją bokiem, a przed każdą jest kieszeń na wiór. Z prawej widok na powierzchnię natarcia jednej płytki przy κr 45°, proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <defs>
             <mask id="tgb-m">
-              <rect x={0} y={0} width={360} height={248} fill="white" />
-              {ins.map((th) => { const [x, y] = at(cx, cy, R - 2, th + 17); return <circle key={th} cx={x} cy={y} r={15} fill="black" />; })}
-              <circle cx={cx} cy={cy} r={20} fill="black" />
+              <rect x={0} y={0} width={360} height={250} fill="white" />
+              {ins.map((th) => { const p = [q(th, 12, 0), q(th, -20, 0), q(th, -21, 9), q(th, -10, 24), q(th, 12, 32)]; return <path key={th} d={`M ${p[0].map(px).join(" ")} L ${p[1].map(px).join(" ")} Q ${p[2].map(px).join(" ")} ${p[3].map(px).join(" ")} L ${p[4].map(px).join(" ")} Z`} fill="black" />; })}
+              <circle cx={cx} cy={cy} r={18} fill="black" />
             </mask>
           </defs>
           <circle cx={cx} cy={cy} r={R} className="holder" mask="url(#tgb-m)" />
-          <circle cx={cx} cy={cy} r={20} className="p-con" fill="none" />
-          <rect x={cx - 4} y={cy - 26} width={8} height={8} className="p-con" fill="none" />
-          {[45, 135, 225, 315].map((a) => { const [x, y] = at(cx, cy, 34, a); return <circle key={a} cx={x} cy={y} r={4} className="p-sym" fill="none" />; })}
-          <line x1={cx - R - 14} y1={cy} x2={cx + R + 14} y2={cy} className="axis-c" />
-          <line x1={cx} y1={cy - R - 14} x2={cx} y2={cy + R + 14} className="axis-c" />
-          {ins.map((th) => {
-            const { o, q } = geom(th);
-            const seat = [q(-s - 3, -s - 3), q(s + 1, -s - 3), q(s + 1, s + 3), q(-s - 3, s + 3)];
-            const sq = [q(-s, -s), q(s + 4, -s), q(s + 4, s), q(-s, s)];
-            return (
-              <g key={th}>
-                <path d={P(seat)} className="p-cons" fill="none" />
-                <path d={P(sq)} className="cutter" />
-                <line x1={sq[1][0]} y1={sq[1][1]} x2={sq[2][0]} y2={sq[2][1]} className="p-acc thick" />
-                <circle cx={o[0] + 2 * Math.cos(rad(th))} cy={o[1] - 2 * Math.sin(rad(th))} r={4} className="holder" />
-                <circle cx={o[0] + 2 * Math.cos(rad(th))} cy={o[1] - 2 * Math.sin(rad(th))} r={1.6} className="p-sym" fill="none" />
-              </g>
-            );
-          })}
-          <path d={arc(cx, cy, R + 14, 200, 250)} className="rot" markerEnd={c.a("dim")} />
-          <T x={at(cx, cy, R + 26, 228)[0]} y={at(cx, cy, R + 26, 228)[1]} anchor="middle" cls="t-sm t-mut">n</T>
-          {/* odnośniki: korpus, gniazdo, płytka, śruba */}
-          {(() => {
-            const g0 = geom(30), g1 = geom(330);
-            const body = at(cx, cy, 50, 250);
-            const seatPt = g0.q(-s - 3, s + 3), insPt = g1.q(s + 4, 0), scr = g0.o;
-            return (
-              <g>
-                <line x1={body[0]} y1={body[1]} x2={38} y2={196} className="p-ext" /><Step x={30} y={200} n={1} />
-                <line x1={seatPt[0]} y1={seatPt[1]} x2={300} y2={44} className="p-ext" /><Step x={306} y={38} n={2} />
-                <line x1={insPt[0]} y1={insPt[1]} x2={300} y2={196} className="p-ext" /><Step x={306} y={202} n={3} />
-                <line x1={scr[0] + 2} y1={scr[1] - 1} x2={320} y2={112} className="p-ext" /><Step x={326} y={112} n={4} />
-              </g>
-            );
-          })()}
-          <line x1={cx - R} y1={cy} x2={cx - R} y2={232} className="p-ext" /><line x1={cx + R} y1={cy} x2={cx + R} y2={232} className="p-ext" />
-          <Dim c={c} x1={cx - R} y1={228} x2={cx + R} y2={228} label="Dc" lside={-1} />
+          <circle cx={cx} cy={cy} r={18} className="p-con" fill="none" />
+          <path d={`M ${cx - 5} ${cy - 17.3} V ${cy - 24} H ${cx + 5} V ${cy - 17.3}`} className="p-con" fill="none" />
+          <line x1={cx - R - 12} y1={cy} x2={cx + R + 12} y2={cy} className="axis-c" />
+          <line x1={cx} y1={cy - R - 12} x2={cx} y2={cy + R + 12} className="axis-c" />
+          {ins.map((th) => (
+            <g key={th}>
+              <path d={P([q(th, 5, 0), q(th, 3, -gr), q(th, -20, -gr), q(th, -20, 0)])} className="cutter" />
+              <path d={P([q(th, 5, 0), q(th, -20, 0)])} className="p-acc thick" fill="none" />
+            </g>
+          ))}
+          <path d={arc(cx, cy, R + 15, 198, 226)} className="rot" markerEnd={c.a("dim")} />
+          <T x={at(cx, cy, R + 25, 212)[0]} y={at(cx, cy, R + 25, 212)[1] + 3} anchor="middle" cls="t-sm t-mut">n</T>
+          <line x1={cx - R - 5} y1={cy} x2={cx - R - 5} y2={222} className="p-ext" /><line x1={cx + R + 5} y1={cy} x2={cx + R + 5} y2={222} className="p-ext" />
+          <Dim c={c} x1={cx - R - 5} y1={218} x2={cx + R + 5} y2={218} label="Dc" lside={-1} />
+          <T x={cx} y={240} anchor="middle" cls="t-b">od czoła</T>
+          <line x1={at(cx, cy, 46, 131)[0]} y1={at(cx, cy, 46, 131)[1]} x2={28} y2={25} className="p-ext" /><Step x={22} y={19} n={1} />
+
+          {/* widok na powierzchnię natarcia */}
+          <path d={P([[222, 56], [326, 56], [326, prawe[1] + 2], [tip[0] + 6, tip[1] - 10], [222, tip[1] - 10]])} className="holder" />
+          <path d={P([[ox, oy - (tip[1] - oy) - 5], [prawe[0] + 5, oy], [ox, tip[1] + 5], [2 * ox - prawe[0] - 5, oy]])} className="p-cons" fill="none" />
+          <Plytka k="S" tip={tip} kier={90} s={sk} re={1} />
+          <circle cx={ox} cy={oy} r={9} className="holder" />
+          <path d={P(Array.from({ length: 6 }, (_, i) => [px(ox + 4.5 * Math.cos((i * Math.PI) / 3)), px(oy + 4.5 * Math.sin((i * Math.PI) / 3))] as [number, number]))} className="p-sym" fill="none" />
+          <line x1={tip[0]} y1={tip[1]} x2={prawe[0]} y2={prawe[1]} className="p-acc thick" />
+          <line x1={222} y1={tip[1]} x2={350} y2={tip[1]} className="p-cons" />
+          <path d={arc(tip[0], tip[1], 30, 0, 45)} className="p-dim" fill="none" />
+          <T x={tip[0] + 34} y={tip[1] - 8} cls="t-sm t-b">κr</T>
+          <line x1={ox - 24} y1={oy - 18} x2={213} y2={83} className="p-ext" /><Step x={207} y={78} n={2} />
+          <line x1={ox + 4} y1={oy - 22} x2={302} y2={84} className="p-ext" /><Step x={306} y={77} n={3} />
+          <line x1={ox - 6} y1={oy + 6} x2={248} y2={196} className="p-ext" /><Step x={243} y={201} n={4} />
+          <T x={286} y={240} anchor="middle" cls="t-b">na płytkę</T>
         </g>
       )}
     </Fig>

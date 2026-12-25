@@ -20,12 +20,12 @@ G28 W0.
 M30`;
 
 const starter = `${head}
-(DOPISZ CYKL G75: WYCOFANIE 0.5, DNO FI17, DRUGIE WCIECIE W Z-20,
- WCIECIA PO 1.5 MM NA STRONE, PRZESUNIECIE 1 MM, POSUW 0.05)
+(DOPISZ CYKL G75: WYCOFANIE 0.5, DNO FI17, DRUGIE WCIECIE W Z-20)
+(WCIECIA PO 1.5 MM NA STRONE, PRZESUNIECIE 1 MM, POSUW 0.05)
 
 ${tail}`;
 
-const solution = starter.replace("(DOPISZ CYKL G75: WYCOFANIE 0.5, DNO FI17, DRUGIE WCIECIE W Z-20,\n WCIECIA PO 1.5 MM NA STRONE, PRZESUNIECIE 1 MM, POSUW 0.05)\n", `${cyc}\n`);
+const solution = starter.replace("(DOPISZ CYKL G75: WYCOFANIE 0.5, DNO FI17, DRUGIE WCIECIE W Z-20)\n(WCIECIA PO 1.5 MM NA STRONE, PRZESUNIECIE 1 MM, POSUW 0.05)\n", `${cyc}\n`);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

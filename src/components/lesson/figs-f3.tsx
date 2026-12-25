@@ -76,7 +76,7 @@ export function CornerArc() {
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={38 * m.u} height={32 * m.u} className="allow" />
-          <path d={part} style={{ fill: "var(--panel)" }} />
+          <path d={part} style={{ fill: "var(--paper)" }} />
           <path d={part} fill={c.hatch} className="p-con" />
           <line x1={m.X(-5)} y1={m.Y(20)} x2={m.X(-5)} y2={m.Y(40)} className="p-cut thick" />
           <path d={`M ${m.X(-5)} ${m.Y(40)} A ${15 * m.u} ${15 * m.u} 0 0 1 ${m.X(10)} ${m.Y(55)}`} className="p-arc thick" markerEnd={c.a("arc")} />
@@ -134,7 +134,7 @@ export function PlatePath() {
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--panel)" }} />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--paper)" }} />
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
           <circle cx={m.X(-5)} cy={m.Y(25)} r={5 * m.u} className="tool" />
           <T x={m.X(-5) - 5 * m.u - 4} y={m.Y(25) + 4} anchor="end" cls="t-mono t-sm">Ø10</T>

@@ -198,7 +198,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
             <details className="ls-archive">
               <summary>Program detalu przewodniego: {T.part.toLowerCase()} — pokaż</summary>
               <p className="ls-p">To detal, który budowałeś w poprzednich lekcjach. To zadanie ma własny rysunek i program — ten zostaje do porównania.</p>
-              <PartState track={track} lessonId={doc.id} />
+              <PartState track={track} lessonId={doc.id} zawsze />
               <Buildup title={bu.title} lines={lines} lessonId={doc.id} mode={T.mode} />
             </details>
           </Sec>

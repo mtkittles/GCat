@@ -32,7 +32,7 @@ export function G71Passes() {
             );
           })}
           <polyline points={PROF.map(([z, r]) => P(m, z + 0.1, r + 0.2)).join(" ")} className="p-acc" style={{ fill: "none" }} />
-          <Pt x={m.X(2)} y={m.Y(21)} label="A" pos="ne" cls="t-mono t-b" dot="pt-rap" />
+          <Pt x={m.X(2)} y={m.Y(21)} label="A" pos="nw" cls="t-mono t-b" dot="pt-rap" />
           <T x={m.X(-57)} y={m.Y(21.4)} cls="t-mut t-sm">pręt Ø40</T>
           <Step x={m.X(5)} y={m.Y(23)} n={1} />
           <Step x={m.X(5)} y={m.Y(18.6)} n={2} />

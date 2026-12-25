@@ -9,6 +9,7 @@ import { useDone } from "@/lib/exercisesDone";
 import { exercises } from "@/lib/content";
 import { flat, lessonHref, trackList } from "@/lib/course";
 import { isFinished, isPassed, isRead, progressKey, useProgress, type ProgressStore } from "@/lib/progress";
+import { powrotDoLekcji } from "@/lib/powrot";
 import { loadPrograms } from "@/app/symulator/programs";
 import { SYNC_OFF, getSyncStatus, subscribeSync } from "@/lib/sync";
 import { longDate, shortDate } from "@/lib/shortDate";
@@ -24,7 +25,7 @@ function trackStats(prog: ProgressStore, key: "frezowanie" | "toczenie") {
   const visited = all.filter((l) => P(l.id)?.visited);
   const scores = all.map((l) => P(l.id)?.quiz).filter((q): q is { score: number; total: number; at: number } => !!q && q.total > 0);
   const avg = scores.length ? Math.round((scores.reduce((a, q) => a + q.score / q.total, 0) / scores.length) * 100) : null;
-  const next = all.find((l) => !isFinished(P(l.id)));
+  const next = powrotDoLekcji(all.map((l) => ({ ...l, track: key })), prog)?.lekcja ?? all.find((l) => !isFinished(P(l.id)));
   const last = all.filter((l) => P(l.id)?.visited).sort((a, b) => (P(b.id)!.visited! - P(a.id)!.visited!))[0];
   return { total: all.length, passed: passed.length, read: read.length, visited: visited.length, avg, next, last, lastAt: last ? P(last.id)!.visited! : null };
 }

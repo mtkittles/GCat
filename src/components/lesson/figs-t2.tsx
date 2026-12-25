@@ -53,7 +53,7 @@ export function ToolOffsets() {
           <rect x={m.X(18)} y={m.Y(56)} width={38 * m.u} height={22 * m.u} className="spindle" />
           <rect x={m.X(10)} y={m.Y(38)} width={16 * m.u} height={20 * m.u} className="holder" />
           <polygon points={`${m.X(4)},${m.Y(12)} ${m.X(13)},${m.Y(15)} ${m.X(16)},${m.Y(24)} ${m.X(7)},${m.Y(21)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <Pt x={m.X(46)} y={m.Y(40)} label="punkt bazowy" pos="e" cls="t-mut" dot="pt-rap" />
+          <Pt x={m.X(46)} y={m.Y(40)} label="punkt bazowy" pos="n" cls="t-mut" dot="pt-rap" />
           <Pt x={m.X(4)} y={m.Y(12)} label="ostrze" pos="w" cls="t-acc t-b" dot="pt-cut" />
           <Dim x1={m.X(4)} y1={m.Y(4)} x2={m.X(46)} y2={m.Y(4)} off={0} label="korekcja Z" c={c} cls="t-acc t-b" lside={1} />
           <Dim x1={m.X(52)} y1={m.Y(12)} x2={m.X(52)} y2={m.Y(40)} label="korekcja X" c={c} cls="t-acc t-b" lside={1} />

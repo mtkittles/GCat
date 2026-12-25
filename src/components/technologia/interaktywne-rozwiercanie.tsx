@@ -322,7 +322,7 @@ export function GlowiceWytaczarskie() {
           {(!tylko || tylko === "z") && <>
             <line x1={cz - 32} y1={24} x2={cz - 16} y2={24} className="p-ext" /><Step x={cz - 40} y={24} n={1} />
             <line x1={cz - 70} y1={yc + 22} x2={cz - Rb + 4} y2={yc - 2} className="p-ext" /><Step x={cz - 74} y={yc + 28} n={2} />
-            <Dim c={c} x1={cz - Rb} y1={yb + 22} x2={cz + Rb} y2={yb + 22} label="Ø" lside={1} />
+            <Dim c={c} x1={cz - Rb} y1={yb + 22} x2={cz + Rb} y2={yb + 22} label="Ø" lside={-1} />
           </>}
           {(!tylko || tylko === "d") && <>
             <line x1={cd + Rb - ap} y1={yc + 2} x2={cd + Rb - ap} y2={yc - 42} className="p-ext" />
@@ -330,7 +330,7 @@ export function GlowiceWytaczarskie() {
             <line x1={cd + 74} y1={yc + 22} x2={cd + Rb - 2} y2={yc - 2} className="p-ext" /><Step x={cd + 76} y={yc + 28} n={3} />
             <line x1={cd - 44} y1={44} x2={cd - 18} y2={58} className="p-ext" /><Step x={cd - 50} y={40} n={4} />
             <T x={cd - 8} y={92} anchor="middle" cls="t-sm">odczyt</T>
-            <Dim c={c} x1={cd - Rb} y1={yb + 22} x2={cd + Rb} y2={yb + 22} label="Ø" lside={1} />
+            <Dim c={c} x1={cd - Rb} y1={yb + 22} x2={cd + Rb} y2={yb + 22} label="Ø" lside={-1} />
           </>}
           {!tylko && <><T x={90} y={254} anchor="middle" cls="t-sm">zgrubna</T><T x={270} y={254} anchor="middle" cls="t-sm">dokładna</T></>}
         </g>;
