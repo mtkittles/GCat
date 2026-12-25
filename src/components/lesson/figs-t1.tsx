@@ -15,7 +15,7 @@ function Bar({ m, hatch, zl = -66, rb = 14 }: { m: A; hatch: string; zl?: number
   return (
     <g>
       <polygon points={[[0, rb], [0, 18], [-55, 18], [-55, 20], [zl, 20], [zl, rb]].map(([z, r]) => `${m.X(z)},${m.Y(r)}`).join(" ")} fill={hatch} className="p-con" />
-      <rect x={m.X(-55)} y={m.Y(20)} width={m.X(0) - m.X(-55)} height={m.Y(18) - m.Y(20)} className="p-fill-cut" />
+      <rect x={m.X(-55)} y={m.Y(20)} width={m.X(0) - m.X(-55)} height={m.Y(18) - m.Y(20)} className="allow" />
     </g>
   );
 }
@@ -71,7 +71,7 @@ export function LatheModalRun() {
           <Step x={m.X(-59.5)} y={m.Y(19.5)} n={4} />
           <line x1={m.X(-55)} y1={m.Y(21)} x2={m.X(2) - 3} y2={m.Y(21)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(-26)} y={m.Y(22.4)} n={5} />
-          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" dot="pt-rap" />
+          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" />
           <Pt x={m.X(-55)} y={m.Y(18)} label="X36 Z−55" pos="sw" cls="t-mono t-sm" />
           <Pt x={m.X(2)} y={m.Y(21)} label="X42 Z2" pos="e" cls="t-mono t-sm" />
           <T x={m.X(-30)} y={m.Y(15) + 4} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
@@ -107,7 +107,7 @@ export function LatheAbsInc() {
               </g>
             );
           })}
-          <Pt x={m.X(2)} y={m.Y(20)} label="X40 Z2" pos="ne" cls="t-mono t-b" dot="pt-rap" />
+          <Pt x={m.X(2)} y={m.Y(20)} label="X40 Z2" pos="ne" cls="t-mono t-b" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="se" cls="t-acc t-b" />
         </g>
       )}
@@ -138,7 +138,7 @@ export function LatheIncRun() {
           <line x1={m.X(-55)} y1={m.Y(20)} x2={m.X(2) - 3} y2={m.Y(20)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(-30)} y={m.Y(21.4)} n={4} />
           <T x={m.X(-27.5)} y={m.Y(21.4) + 4} cls="t-mono t-acc t-b t-sm">G00 W57.</T>
-          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" dot="pt-rap" />
+          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" />
           <Pt x={m.X(2)} y={m.Y(18)} label="X36 Z2" pos="e" cls="t-mono t-sm" />
           <Pt x={m.X(-55)} y={m.Y(18)} label="X36 Z−55" pos="sw" cls="t-mono t-sm" />
           <Pt x={m.X(-55)} y={m.Y(20)} label="X40 Z−55" pos="n" cls="t-mono t-sm" />
@@ -199,7 +199,7 @@ export function LatheExit() {
           <T x={m.X(17)} y={m.Y(30) + 15} anchor="middle" cls="t-mono t-rap t-b t-sm">W0.</T>
           <Step x={m.X(-3)} y={m.Y(30)} n={3} />
           <Pt x={m.X(2)} y={m.Y(21)} label="X42 Z2" pos="e" cls="t-mono t-sm" />
-          <Pt x={m.X(32)} y={m.Y(30)} label="punkt referencyjny" pos="nw" cls="t-mut t-sm" dot="pt-rap" />
+          <Pt x={m.X(32)} y={m.Y(30)} label="punkt referencyjny" pos="nw" cls="t-mut t-sm" />
           <Step x={m.X(32)} y={m.Y(25.5)} n={4} />
           <T x={m.X(29.5)} y={m.Y(25.5) + 4} anchor="end" cls="t-mono t-sm">M30</T>
           <T x={m.X(-30)} y={m.Y(15.5) + 4} anchor="middle" cls="t-mut t-sm">wałek po przejściu Ø36</T>

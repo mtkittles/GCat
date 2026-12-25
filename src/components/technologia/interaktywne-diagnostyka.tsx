@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
 import { Fig, T } from "@/components/fig";
 import { kieszen, objaw, OBJAWY, odpowiedz, PUSTY, sciezka, SCIANKI, tekst, walek, WALEK, wybierz, wynik, type Obrobka, type Stan, type Wynik } from "@/lib/diagnostyka";
-import { Przyciski } from "./interaktywne-obliczenia";
+import { Przyciski } from "@/components/sterowanie";
 
 /* Diagnostyka (raport 01–09, 07.L10): pytania pojedynczo, „Nie wiem” w każdym, kontrola z wynikiem; dwa ćwiczenia. Logika: lib/diagnostyka.ts. */
 const KEY = "gcat:diagnostyka:v1";
@@ -90,7 +91,7 @@ export function Diagnoza() {
   }
   return (
     <figure className="fig dg" aria-label="Rozpoznaj problem">
-      <div className="fig-head"><span>Rozpoznaj problem</span></div>
+      <PasekRysunku title="Rozpoznaj problem" skala={false} />
       <div className="dg-body">{tresc}{!stop && k === 0 && <p className="dg-ryzyko">Grozi niebezpieczeństwo, coś się poluzowało albo pękło narzędzie? <button type="button" onClick={() => setStop(true)}>Przerwij i zobacz, co zrobić</button></p>}</div>
       <figcaption>Narzędzie podpowiada kolejność kontroli. Nie zastępuje procedury stanowiska ani decyzji technologa. Odpowiedzi zostają do zamknięcia karty przeglądarki.</figcaption>
     </figure>
@@ -103,10 +104,10 @@ export function WalekCwiczenie() {
   const [tab, setTab] = useState(false), [q1, setQ1] = useState(""), [q2, setQ2] = useState(""), [q3, setQ3] = useState(""), r = walek();
   return (
     <Fig id="dgw" title="Ćwiczenie: średnica rośnie w serii" h={232}
-      legend={[["cut", "wynik pomiaru"], ["bad", "granice tolerancji"]]}
+      legend={[["s2", "wynik pomiaru"], ["bad", "granice tolerancji"]]}
       caption={<>Przypadek szkoleniowy. Średnica ⌀30,000 ± 0,020 mm, dane dydaktyczne. Rysunek nie przedłuża trendu poza ostatni pomiar.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <p className="t83-dna"><b>Średnica rośnie. Ostatni pomiar jest o {pl(r.doGranicy)} mm poniżej górnej granicy. Sprawdź wynik według planu kontroli przed decyzją o kontynuacji serii.</b></p>
+      notes={<div className="wzor-suwaki fig-ws">
+        <p className="mz-q">Średnica rośnie. Ostatni pomiar jest o {pl(r.doGranicy)} mm poniżej górnej granicy. Sprawdź wynik według planu kontroli przed decyzją o kontynuacji serii.</p>
         <div className="ia-akcje"><button type="button" className="ia-play" aria-pressed={tab} onClick={() => setTab(!tab)}>{tab ? "Ukryj tabelę" : "Pokaż jako tabelę"}</button></div>
         {tab && <table className="dg-tab"><caption>Wyniki pomiaru średnicy</caption><thead><tr><th scope="col">Część</th><th scope="col">Średnica, mm</th><th scope="col">Do górnej granicy, mm</th></tr></thead><tbody>{WALEK.wyniki.map((x, i) => <tr key={i}><td>{i + 1}</td><td>{pl(x)}</td><td>{pl(r.gorna - x)}</td></tr>)}</tbody></table>}
         <p className="dg-k">1. Czy pomiary wykonano tą samą metodą, w tym samym przekroju i w porównywalnych warunkach cieplnych?</p>
@@ -127,8 +128,8 @@ export function WalekCwiczenie() {
       {(c) => <g>
         {[r.gorna, r.dolna].map((g) => <g key={g}><line x1={60} x2={340} y1={YW(g)} y2={YW(g)} className="p-bad" strokeDasharray="6 4" /><T x={66} y={YW(g) - 6} cls="t-sm t-mono">{pl(g)}</T></g>)}
         <line x1={60} x2={340} y1={YW(30)} y2={YW(30)} className="p-ext" strokeDasharray="2 4" /><T x={340} y={YW(30) - 6} anchor="end" cls="t-sm t-mut">30,000</T>
-        <path d={WALEK.wyniki.map((x, i) => `${i ? "L" : "M"}${XW(i)} ${YW(x)}`).join("")} className="p-cut" fill="none" />
-        {WALEK.wyniki.map((x, i) => <g key={i}><circle cx={XW(i)} cy={YW(x)} r={5} className="p-fill-cut" /><T x={XW(i)} y={YW(x) + 20} anchor="middle" cls="t-sm t-mono">{pl(x)}</T></g>)}
+        <path d={WALEK.wyniki.map((x, i) => `${i ? "L" : "M"}${XW(i)} ${YW(x)}`).join("")} className="p-s2" fill="none" />
+        {WALEK.wyniki.map((x, i) => <g key={i}><circle cx={XW(i)} cy={YW(x)} r={5} className="p-fill-s2" /><T x={XW(i)} y={YW(x) + 20} anchor="middle" cls="t-sm t-mono">{pl(x)}</T></g>)}
         <line x1={XW(3) + 14} x2={XW(3) + 14} y1={YW(r.gorna)} y2={YW(r.ostatni)} className="p-con" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
         <line x1={60} x2={60} y1={206} y2={34} className="ax" /><line x1={60} x2={346} y1={206} y2={206} className="ax" />
         {WALEK.wyniki.map((_, i) => <T key={i} x={XW(i)} y={222} anchor="middle" cls="t-tick">{i + 1}</T>)}<T x={346} y={222} anchor="end" cls="t-ax">część</T><T x={64} y={30} cls="t-ax">⌀, mm</T>
@@ -150,7 +151,7 @@ export function KieszenCwiczenie() {
     <Fig id="dgk" title="Ćwiczenie: ślady w kieszeni po zmianie oprawki" h={236}
       legend={[["acc", "ścianka ze śladami"], "stock"]}
       caption={<>Przypadek szkoleniowy. Widok z góry na kieszeń, grubość ścianek w milimetrach.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <p className="dg-k">Czy ślady występują na wszystkich ściankach?</p>
         <Przyciski label="Ślady na ściankach" radio v={q} set={(v) => { setQ(v); setZ([]); }} items={[["wszystkie", "Na wszystkich"], ["cienka", "Tylko na cienkiej"], ["nw", "Nie wiem"]]} />
         {q === "nw" && <fieldset className="dg-pola"><legend>Zaznacz ścianki ze śladami na gotowym przedmiocie</legend>{SCIANKI.map((s) => <label key={s.id}><input type="checkbox" checked={z.includes(s.id)} onChange={() => zmien(s.id)} />{s.t}, {s.g} mm</label>)}</fieldset>}

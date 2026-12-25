@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
-import { Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Grafiki działu Płytki ISO, część „materiał i gatunek” (raport 01–09, paczka D2): mapa obszarów łamaczy, numer grupy
@@ -49,7 +49,7 @@ const OPIS_W: Record<PolozenieW, string> = {
 };
 const slownie = (v: number) => (v < 34 ? "mały" : v < 67 ? "średni" : "duży");
 const slownieA = (v: number) => (v < 34 ? "mała" : v < 67 ? "średnia" : "duża");
-export function BreakerMap() {
+export const BreakerMap = zPrzykladem(function BreakerMap() {
   const id = useId();
   const [g, setG] = useState("sr");
   const [[f, a], setP] = useState<Pt>([30, 25]);
@@ -59,14 +59,15 @@ export function BreakerMap() {
   const inne = Object.keys(OBSZARY).filter((k) => k !== g && polozenieWObszarze(k, f, a) === "w").map((k) => OBSZARY[k].n);
   return (
     <Fig id="tlo" code="f–ap" title="Obszar pracy łamacza: przeciągnij punkt" h={220}
-      legend={[["acc", "obszar wybranej geometrii"], ["cut", "punkt pracy"]]}
+      legend={[["acc", "obszar wybranej geometrii"], ["s2", "punkt pracy"]]}
       caption={<>Schemat bez skali, zakresy mogą się pokrywać. Parametry odczytaj z karty płytki dla danego materiału.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Geometria łamacza" v={g} set={setG} items={Object.entries(OBSZARY).map(([k, o]) => [k, o.n])} />
         <div className="ws-rows">
-          <Suwak id={`${id}-f`} sym="f" min={2} max={98} step={1} v={f} set={(v) => setP([v, a])} txt={slownie(f)} />
-          <Suwak id={`${id}-a`} sym="ap" min={2} max={98} step={1} v={a} set={(v) => setP([f, v])} txt={slownieA(a)} />
+          <Suwak id={`${id}-f`} n="Posuw" sym="f" min={2} max={98} step={1} v={f} set={(v) => setP([v, a])} txt={slownie(f)} />
+          <Suwak id={`${id}-a`} n="Głębokość skrawania" sym="a_p" min={2} max={98} step={1} v={a} set={(v) => setP([f, v])} txt={slownieA(a)} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>{OBSZARY[g].n}</dt><dd>{OPIS_W[stan]}</dd></div>
           <div><dt>Inne</dt><dd>{inne.length ? `W tym punkcie pracuje też łamacz ${inne.join(" i ")}.` : "W tym punkcie nie pracuje żaden inny łamacz z rysunku."}</dd></div>
@@ -87,13 +88,13 @@ export function BreakerMap() {
           ))}
           <line x1={r1(X(f))} y1={r1(Y(a))} x2={r1(X(f))} y2={y0} className="p-ext" />
           <line x1={x0} y1={r1(Y(a))} x2={r1(X(f))} y2={r1(Y(a))} className="p-ext" />
-          <circle cx={r1(X(f))} cy={r1(Y(a))} r={drag ? 9 : 8} fill="var(--green)" stroke="var(--ink)" strokeWidth={1.5} />
+          <circle cx={r1(X(f))} cy={r1(Y(a))} r={drag ? 9 : 8} fill="var(--s2)" stroke="var(--ink)" strokeWidth={1.5} />
           <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" style={{ cursor: "move", touchAction: "pan-y" }} {...zdarzenia} />
         </g>
       )}
     </Fig>
   );
-}
+});
 
 /* ================= dobór gatunku: obróbka i warunki → kierunek na skali, bez numeru ================= */
 const OBR = ["wykańczająca", "średnia", "zgrubna"], WAR = ["dobre", "średnie", "trudne"];
@@ -133,7 +134,7 @@ export function GradeChooser() {
           <line x1={166} y1={74} x2={x0} y2={74} className="p-acc" markerEnd={c.a("acc")} />
           <T x={x0} y={48} cls="t-sm t-b">odporność na ścieranie</T>
           <T x={x0} y={64} cls="t-sm t-mut">większa prędkość</T>
-          <line x1={194} y1={74} x2={x1} y2={74} className="p-cut" markerEnd={c.a("cut")} />
+          <line x1={194} y1={74} x2={x1} y2={74} className="p-s2" markerEnd={c.a("s2")} />
           <T x={x1} y={48} anchor="end" cls="t-sm t-b">odporność na wykruszenia</T>
           <T x={x1} y={64} anchor="end" cls="t-sm t-mut">większy posuw</T>
           <rect x={x0} y={y - 11} width={x1 - x0} height={22} rx={11} className="matryca" />
@@ -197,7 +198,7 @@ export function GroupNumbers() {
           </g>)}
           <line x1={166} y1={118} x2={x0 - 10} y2={118} className="p-acc" markerEnd={c.a("acc")} />
           <T x={x0 - 10} y={108} cls="t-sm">odporność na ścieranie</T>
-          <line x1={194} y1={118} x2={x1 + 10} y2={118} className="p-cut" markerEnd={c.a("cut")} />
+          <line x1={194} y1={118} x2={x1 + 10} y2={118} className="p-s2" markerEnd={c.a("s2")} />
           <T x={x1 + 10} y={108} anchor="end" cls="t-sm">odporność na wykruszenia</T>
           <circle cx={r1(X(n))} cy={y} r={drag ? 12 : 11} fill={g.col} stroke="var(--ink)" strokeWidth={1.5} />
           <T x={r1(X(n))} y={y + 52} anchor="middle" cls="t-mono t-b">{lab}</T>
@@ -227,7 +228,7 @@ export function warstwaNaDnie(p: "CVD" | "PVD", gl: number): Warstwa | null {
   for (const x of POWLOKI[p].w) { s += x.gr; if (gl < s) return x; }
   return null;
 }
-export function CoatingLayers() {
+export const CoatingLayers = zPrzykladem(function CoatingLayers() {
   const id = useId();
   const [p, setP] = useState<"CVD" | "PVD">("CVD");
   const [gl, setGl] = useState(28);
@@ -238,11 +239,12 @@ export function CoatingLayers() {
   const ySub = y0 + w.reduce((s, q) => s + q.gr, 0);
   return (
     <Fig id="tpwl" title="Warstwy powłoki: przeciągnij głębokość zużycia" h={236}
-      legend={[["cut", "ślad zużycia"]]}
+      legend={[["s2", "ślad zużycia"]]}
       caption={<>Przykładowe powłoki, schemat bez skali. Układ i liczba warstw zależą od gatunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Powłoka" v={p} set={(x) => setP(x as "CVD" | "PVD")} items={[["CVD", "CVD"], ["PVD", "PVD"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-g`} sym="ślad" min={0} max={max} step={1} v={gl} set={setGl} txt={gl === 0 ? "brak" : dno ? dno.n : "podłoże"} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-g`} n="Głębokość zużycia" min={0} max={max} step={1} v={gl} set={setGl} txt={gl === 0 ? "brak" : dno ? dno.n : "podłoże"} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Na dnie</dt><dd>{dno ? <><b>{dno.n}</b>. {dno.rola}</> : <><b>Podłoże z węglika.</b> Powłoka jest w tym miejscu przetarta i już go nie osłania.</>}</dd></div>
           <div><dt>{p}</dt><dd>{opis}</dd></div>
@@ -258,9 +260,9 @@ export function CoatingLayers() {
             <T x={x1 + 10} y={tops[i] + q.gr / 2 + 4} cls={dno?.n === q.n ? "t-sm t-b t-acc" : "t-sm"}>{q.n}</T>
           </g>)}
           {gl > 0 && <path d={`M ${xc - pol} ${y0 - 1} Q ${xc} ${y0 + 2 * gl} ${xc + pol} ${y0 - 1} Z`} fill="var(--paper)" />}
-          {gl > 0 && <path d={`M ${xc - pol} ${y0} Q ${xc} ${y0 + 2 * gl} ${xc + pol} ${y0}`} className="p-cut" fill="none" />}
+          {gl > 0 && <path d={`M ${xc - pol} ${y0} Q ${xc} ${y0 + 2 * gl} ${xc + pol} ${y0}`} className="p-s2" fill="none" />}
           <line x1={xc} y1={y0 - 14} x2={xc} y2={r1(y0 + gl)} className="p-dim" markerEnd={c.a("dim")} />
-          <circle cx={xc} cy={r1(y0 + gl)} r={6} fill="var(--green)" stroke="var(--ink)" strokeWidth={1.5} />
+          <circle cx={xc} cy={r1(y0 + gl)} r={6} fill="var(--s2)" stroke="var(--ink)" strokeWidth={1.5} />
           <line x1={x1 + 82} y1={ySub} x2={x1 + 82} y2={y0} className="p-acc" markerEnd={c.a("acc")} />
           <T x={x1 + 92} y={46} anchor="end" cls="t-sm t-acc">kolejność</T>
           <rect x={x0} y={y0 - 16} width={x1 - x0} height={max + 34} fill="transparent" style={{ cursor: "ns-resize", touchAction: "pan-x" }} {...zdarzenia} />
@@ -268,4 +270,4 @@ export function CoatingLayers() {
       )}
     </Fig>
   );
-}
+});

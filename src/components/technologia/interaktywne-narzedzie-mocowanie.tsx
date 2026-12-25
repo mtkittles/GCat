@@ -5,7 +5,7 @@ import { Dim, Fig, T } from "@/components/fig";
 import { Tarcza } from "@/components/czujnik/Tarcza";
 import { liczba } from "@/lib/ugiecie";
 import { BICIE_TRZPIEN, liniaUgiecia, tir, promienieOstrzy, stosunekUgiec, zmianaSrednicy, ZBIEZNOSCI, ZESPOL } from "@/lib/mocowanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -68,7 +68,7 @@ export function Zlacza() {
     <Fig id="tzl" title="Złącze oprawki z wrzecionem: co centruje, co zaciska, co przenosi moment" h={232}
       legend={[["acc", "wybrana funkcja"], ["stock", "wrzeciono"]]}
       caption={<>Przekrój osiowy i przekrój chwytu. Zbieżności stożków narysowano w skali, pozostałe proporcje i szczelinę przy kołnierzu powiększono. Wymiary z norm i katalogów producenta.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Złącze" radio v={z} set={(v) => setZ(v as Zl)} items={ZLACZA} />
         <Przyciski label="Funkcja" radio v={f} set={(v) => setF(v as Fn)} items={FUNKCJE_Z} />
         <p className="t83-dna" aria-live="polite">{OPIS[z][f]}</p>
@@ -128,7 +128,7 @@ function Przekroj({ z, f, cx, cy }: { z: Zl; f: Fn; cx: number; cy: number }) {
 }
 
 /* ================= 08.05: odczyt zbieżności 7:24 ================= */
-export function Zbieznosc() {
+export const Zbieznosc = zPrzykladem(function Zbieznosc() {
   const id = useId();
   const [L, setL] = useState(24);
   const s = 2.6, x0 = 40, y0 = 104, D0 = 44.45; // stożek 7:24 wielkości 40: średnica na czole 44,45 mm (przyjęte)
@@ -138,8 +138,9 @@ export function Zbieznosc() {
     <Fig id="tzb" title="Co znaczy 7:24?" h={196}
       legend={[["acc", "zmiana średnicy na długości L"], "dim"]}
       caption={<>Stożek kołowy: C = (D − d)/L. Zbieżność 7:24 to zmiana średnicy o 7 mm na 24 mm długości. Średnica 44,45 mm na czole przyjęta do rysunku.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows"><Suwak id={`${id}-L`} sym="L" min={4} max={60} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-L`} n="Długość stożka" sym="L" min={4} max={60} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           {ZBIEZNOSCI.map(([n, a, b]) => <div key={n}><dt>{n}</dt><dd>{n === "7:24" ? <b>D − d = {pl(zmianaSrednicy(L, a, b), 2)} mm</b> : `D − d = ${pl(zmianaSrednicy(L, a, b), 2)} mm`}</dd></div>)}
         </dl>
@@ -161,11 +162,11 @@ export function Zbieznosc() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.08: trzpień kontrolny i frez czteroostrzowy w obrocie ================= */
 type TrybB = "trzpien" | "frez";
-export function BicieOstrzy() {
+export const BicieOstrzy = zPrzykladem(function BicieOstrzy() {
   const id = useId();
   const [tryb, setTryb] = useState<TrybB>("trzpien");
   const [zero, setZero] = useState(false);
@@ -173,7 +174,7 @@ export function BicieOstrzy() {
   const [phi0, setPhi0] = useState(0);
   const [zrobione, setZrobione] = useState(0);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const e = zero ? 0 : BICIE_TRZPIEN.e;
   const bieg = play ? (t - t0) * 90 : 0;
   const th = play ? bieg % 360 : deg;
@@ -193,11 +194,11 @@ export function BicieOstrzy() {
     <Fig id="tbo" title="Bicie: trzpień kontrolny i ostrza freza" h={232}
       legend={[["acc", "oś freza i tor wyróżnionego ostrza"], ["cons", "oś wrzeciona"], "stock"]}
       caption={<>Widok od czoła. Mimośród e to odległość między osiami w przekroju; na rysunku powiększony {POW} ×. Model: przekrój idealnie kołowy, osie równoległe, jedynym źródłem zmian jest mimośród.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Widok" radio v={tryb} set={(v) => setTryb(v as TrybB)} items={[["trzpien", `Trzpień kontrolny ⌀${ZESPOL.trzpien}`], ["frez", `Frez ⌀${ZESPOL.frez.D}, ${ZESPOL.frez.z} ostrza`]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-th`} sym="θ" min={0} max={360} step={5} v={Math.round(th)} set={(v) => { setPlay(false); setDeg(v); setZrobione(Math.max(zrobione, v)); }} txt={`${Math.round(th)}°`} />
-          {tryb === "frez" && <Suwak id={`${id}-p`} sym="φ₀" min={0} max={45} step={5} v={phi0} set={setPhi0} txt={`${phi0}°`} />}
+          <Suwak id={`${id}-th`} n="Kąt obrotu wrzeciona" sym="θ" min={0} max={360} step={5} v={Math.round(th)} set={(v) => { setPlay(false); setDeg(v); setZrobione(Math.max(zrobione, v)); }} txt={`${Math.round(th)}°`} />
+          {tryb === "frez" && <Suwak id={`${id}-p`} n="Ustawienie ostrzy względem mimośrodu" sym="φ_0" min={0} max={45} step={5} v={phi0} set={setPhi0} txt={`${phi0}°`} />}
         </div>
         {tryb === "trzpien" ? (
           <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
@@ -211,7 +212,7 @@ export function BicieOstrzy() {
           </dl>
         )}
         <p className="t83-dna">{tryb === "trzpien" ? "Zero czujnika jest umowne, więc sam największy odczyt nie wystarcza. Liczy się różnica wskazań w pełnym obrocie." : "Ostrza dalej od osi usuwają więcej materiału. O podziale obciążenia decydują też posuw na ostrze i warunki zazębienia. Przy innym położeniu ostrzy skrajne promienie nie osiągają ±e."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={zatrzymaj} /><button type="button" className="ia-play" aria-pressed={zero} onClick={() => setZero(!zero)}>{zero ? "Przywróć e" : "Ustaw e = 0"}</button></div>
+        <div className="ia-akcje"><Odtworz play={play} set={zatrzymaj} /><button type="button" className="ia-play" aria-pressed={zero} onClick={() => setZero(!zero)}>{zero ? "Przywróć e" : "Ustaw e = 0"}</button><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -235,13 +236,13 @@ export function BicieOstrzy() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.08: linia ugięcia i porównanie dwóch wariantów ================= */
 const PRZYKLADY: [string, [number, number, number, number]][] = [
   ["⌀10, L 30 → 40", [30, 10, 40, 10]], ["⌀10 L 30 → ⌀12 L 40", [30, 10, 40, 12]], ["⌀10 → ⌀12 przy L 40", [40, 10, 40, 12]],
 ];
-export function UgiecieWarianty() {
+export const UgiecieWarianty = zPrzykladem(function UgiecieWarianty() {
   const id = useId();
   const [v, setV] = useState<[number, number, number, number]>([30, 10, 40, 12]);
   const [L1, D1, L2, D2] = v;
@@ -261,14 +262,15 @@ export function UgiecieWarianty() {
     <Fig id="tug" title="Ugięcie freza: dwa warianty zamocowania" h={196}
       legend={[["acc", "wariant 2 pod siłą F⊥"], ["cons", "wariant 1 (odniesienie)"], "dim"]}
       caption={<>Pręt utwierdzony w oprawce, siła poprzeczna F⊥ na końcu: y(x) = F⊥·x²(3L − x)/(6EI). Ta sama siła i ten sam materiał w obu wariantach; ugięcie powiększone i ograniczone na rysunku.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Przykład" v={PRZYKLADY.find(([, p]) => p.every((x, i) => x === v[i]))?.[0] ?? ""} set={(n) => setV(PRZYKLADY.find(([m]) => m === n)![1])} items={PRZYKLADY.map(([n]) => [n, n])} />
         <div className="ws-rows">
-          <Suwak id={`${id}-l1`} sym="L₁" min={10} max={150} step={5} v={L1} set={set(0)} txt={`${L1} mm`} />
-          <Suwak id={`${id}-d1`} sym="D₁" min={2} max={32} step={1} v={D1} set={set(1)} txt={`${D1} mm`} />
-          <Suwak id={`${id}-l2`} sym="L₂" min={10} max={150} step={5} v={L2} set={set(2)} txt={`${L2} mm`} />
-          <Suwak id={`${id}-d2`} sym="D₂" min={2} max={32} step={1} v={D2} set={set(3)} txt={`${D2} mm`} />
+          <Suwak id={`${id}-l1`} n="Wysięg, wariant 1" sym="L_1" min={10} max={150} step={5} v={L1} set={set(0)} txt={`${L1} mm`} />
+          <Suwak id={`${id}-d1`} n="Średnica, wariant 1" sym="D_1" min={2} max={32} step={1} v={D1} set={set(1)} txt={`${D1} mm`} />
+          <Suwak id={`${id}-l2`} n="Wysięg, wariant 2" sym="L_2" min={10} max={150} step={5} v={L2} set={set(2)} txt={`${L2} mm`} />
+          <Suwak id={`${id}-d2`} n="Średnica, wariant 2" sym="D_2" min={2} max={32} step={1} v={D2} set={set(3)} txt={`${D2} mm`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>y₂ / y₁</dt><dd><b>{liczba(k)}×</b></dd></div>
           <div><dt>Zmiana</dt><dd>{Math.abs(proc) < 0.05 ? "0%" : `${proc > 0 ? "wzrost o " : "spadek o "}${liczba(Math.abs(proc))}%`} względem wariantu 1</dd></div>
@@ -290,4 +292,4 @@ export function UgiecieWarianty() {
       )}
     </Fig>
   );
-}
+});

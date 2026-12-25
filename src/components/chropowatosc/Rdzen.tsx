@@ -6,14 +6,14 @@
 import { useId, useMemo, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { krzywa, NAZWY, profil, rdzen, type RodzajPow } from "@/lib/chropowatosc";
-import { Odtworz, Przyciski, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { rysujProfil } from "./rysuj";
 
 const r1 = (v: number) => Math.round(v * 10) / 10, pl = (v: number, d = 2) => v.toFixed(d).replace(".", ","), kl = (v: number) => Math.min(1, Math.max(0, v));
 const X0 = 12, W = 118, KX = 148, KW = 178, YG = 46, YD = 206, CYKL = 15;
 const KROKI = ["Odcinek o szerokości 40% szuka miejsca, w którym krzywa opada najwolniej.", "Przez to miejsce przechodzi prosta, przedłużona do 0% i 100%.", "Różnica wysokości na końcach prostej to Rk, czyli rdzeń.", "Wystające szczyty i rowki zamienia się na trójkąty o tym samym polu. Ich wysokości to Rpk i Rvk."];
 export default function Rdzen() {
-  const id = useId().replace(/:/g, ""), [pow, setPow] = useState<RodzajPow>("gladzona"), [krok, setKrok] = useState<number | null>(null), [ref, t, play, setPlay] = useClock(true);
+  const id = useId().replace(/:/g, ""), [pow, setPow] = useState<RodzajPow>("gladzona"), [krok, setKrok] = useState<number | null>(null), [ref, t, play, setPlay] = useClock(true, CYKL - 0.4);
   const o = useMemo(() => { const z = profil(pow), K = krzywa(z), R = rdzen(K), hi = Math.max(K[0], R.gora + R.Rpk), lo = Math.min(K[K.length - 1], R.dol - R.Rvk), Y = (v: number) => r1(YG + ((hi - v) * (YD - YG)) / (hi - lo)); return { K, R, Y, d: rysujProfil(z, X0, W, Y, 6), kr: Array.from({ length: 201 }, (_, i) => `${i ? "L" : "M"}${r1(KX + (KW * i) / 200)} ${Y(K[Math.round((i / 200) * (K.length - 1))])}`).join("") }; }, [pow]);
   const { K, R, Y } = o, n = K.length - 1, X = (p: number) => r1(KX + KW * p), f = krok === null ? t % CYKL : [4.4, 6, 7.6, CYKL][krok];
   const faza = f < 4.5 ? 0 : f < 6.1 ? 1 : f < 7.7 ? 2 : 3, szuka = krok === null ? kl(f / 3.4) : 1, b = krok === 0 || f >= 3.6 ? R.okno : szuka * 0.6, dl = kl((f - 4.6) / 1.2), hA = K[Math.round(b * n)], hB = K[Math.round(Math.min(1, b + 0.4) * n)];

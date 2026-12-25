@@ -36,7 +36,7 @@ export default function ImportDialog({ onImport, onClose }: Props) {
       for (const fig of Array.from(html.querySelectorAll("figure.fig"))) {
         const svg = fig.querySelector('svg[role="img"]');
         if (!svg || !host.current) continue;
-        const title = (fig.querySelector(".fig-head")?.textContent ?? "Rysunek").trim();
+        const title = (fig.querySelector(".fig-tyt")?.textContent ?? "Rysunek").trim();
         const node = document.importNode(svg, true) as SVGSVGElement;
         sanitizeSvg(node);
         host.current.replaceChildren(node);

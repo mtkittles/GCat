@@ -6,7 +6,8 @@
   Zmienne suwaków (atrybut `zmienne`), wpisy rozdzielone średnikiem:
     nazwa: symbol [jednostka] od–do co krok = start      np. f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2
     nazwa: symbol [jednostka] w1 | w2 | w3 = start        np. r: r_\varepsilon [mm] 0,4 | 0,8 | 1,2 = 0,8
-  Symbol w zapisie LaTeX (jak we wzorze), jednostka opcjonalna (puste [] albo brak).
+  Symbol w zapisie LaTeX (jak we wzorze), po nim w nawiasie nazwa wielkości, np. V_c (prędkość skrawania) [m/min].
+  Nazwa stoi nad suwakiem. Jednostka opcjonalna (puste [] albo brak).
 */
 
 export type Wezel =
@@ -118,7 +119,7 @@ export function licz(w: Wezel, env: Record<string, number>): number {
   }
 }
 
-export interface Suwak { nazwa: string; sym: string; jedn?: string; wartosci: number[]; start: number }
+export interface Suwak { nazwa: string; sym: string; /** pełna nazwa wielkości, np. „prędkość skrawania” */ opis?: string; jedn?: string; wartosci: number[]; start: number }
 
 const NAZWA = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const ZAKRES = /^(-?\d+(?:[.,]\d+)?)\s*[–-]\s*(-?\d+(?:[.,]\d+)?)\s+co\s+(\d+(?:[.,]\d+)?)$/;
@@ -131,12 +132,13 @@ export function parsujZmienne(src: string): Suwak[] {
   if (!wpisy.length) throw new Error("brak zmiennych — wpis „nazwa: symbol [jednostka] od–do co krok = start”");
   const out: Suwak[] = [];
   for (const e of wpisy) {
-    const m = /^([^:]+):\s*(.+?)\s*(?:\[([^\]]*)\])?\s+([^=\[\]]+?)\s*=\s*(\S+)$/.exec(e);
+    const m = /^([^:]+):\s*(.+?)\s*(?:\[([^\]]*)\])?\s+([^=\[\]()]+?)\s*=\s*(\S+)$/.exec(e);
     if (!m) throw new Error(`„${e}” — oczekiwany zapis „nazwa: symbol [jednostka] od–do co krok = start” albo „… w1 | w2 | w3 = start”`);
     const nazwa = m[1].trim();
     if (!NAZWA.test(nazwa)) throw new Error(`„${nazwa}” — nazwa zmiennej to litery, cyfry i _ (bez polskich znaków), np. f, r, Vc`);
     if (out.some((s) => s.nazwa === nazwa)) throw new Error(`zmienna „${nazwa}” jest zdefiniowana dwa razy`);
-    const sym = m[2].trim(), jedn = m[3]?.trim() || undefined, opis = m[4].trim(), start = liczba(m[5]);
+    const sn = /^(.*\S)\s+\(([^()]*\p{L}[^()]*)\)$/u.exec(m[2].trim()), sym = sn ? sn[1] : m[2].trim(), pelna = sn?.[2].trim();
+    const jedn = m[3]?.trim() || undefined, opis = m[4].trim(), start = liczba(m[5]);
     let wartosci: number[];
     const z = ZAKRES.exec(opis);
     if (z) {
@@ -154,7 +156,7 @@ export function parsujZmienne(src: string): Suwak[] {
     }
     if (Number.isNaN(start)) throw new Error(`„${nazwa}”: wartość startowa „${m[5]}” nie jest liczbą`);
     if (!wartosci.some((v) => Math.abs(v - start) < 1e-9)) throw new Error(`„${nazwa}”: wartość startowa ${m[5]} nie leży na suwaku (zakres albo lista)`);
-    out.push({ nazwa, sym, jedn, wartosci, start });
+    out.push({ nazwa, sym, ...(pelna ? { opis: pelna } : {}), jedn, wartosci, start });
   }
   return out;
 }

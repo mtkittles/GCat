@@ -1,16 +1,17 @@
-import { Fragment, type CSSProperties, type ReactNode } from "react";
-import FigZoom from "@/components/FigZoom";
+import type { CSSProperties, ReactNode } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
 
 /*
   Jeden styl dla wszystkich rysunków technicznych GCat.
   – format pod telefon: szerokość 360 jednostek, tekst 11 px (na desktopie skaluje się w górę),
   – każdy napis ma „halo” w kolorze tła karty, więc nie ginie na liniach,
-  – kolory mają stałe znaczenie: G00 bursztyn przerywany, G01 zielony, G02/G03 niebieski,
-    kontur detalu biały, wymiary szare, parametr cyklu pomarańczowy, błąd czerwony.
+  – kolory mają stałe znaczenie: G00 bursztyn przerywany, G01 zielony, G02/G03 niebieski (tylko ruch),
+    druga i trzecia seria fioletowa i malinowa (s2, s3), kontur detalu biały, wymiary szare, parametr cyklu pomarańczowy, błąd czerwony.
   Style linii i tekstu siedzą w CSS (.fig …), tutaj tylko geometria.
 */
 
-export type Kind = "rap" | "cut" | "arc" | "con" | "bad" | "dim" | "acc" | "cons";
+/** `s2`, `s3`: druga i trzecia seria wykresu, wielkość albo strefa; kolory rap, cut i arc są tylko dla ruchu */
+export type Kind = "rap" | "cut" | "arc" | "con" | "bad" | "dim" | "acc" | "cons" | "s2" | "s3";
 
 const LEGEND: Record<string, string> = {
   rap: "G00 — ruch szybki", cut: "G01 — ruch roboczy", arc: "G02/G03 — łuk", con: "kontur detalu",
@@ -44,13 +45,13 @@ export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom 
 }) {
   return (
     <figure className={tel ? "fig fig-tel" : "fig"} style={tel ? { "--tel": tel } as CSSProperties : undefined}>
-      <div className="fig-head">{code && <span className="fig-code">{code}</span>}<span>{title}</span></div>
-      <FigZoom title={title} caption={caption} marks={marks?.map((m, i) => <Fragment key={i}>{m}</Fragment>)} marksFrom={marksFrom}>
+      <PasekRysunku code={code} title={title} />
+      <div className="fz">
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title}>
         <FigDefs id={id} />
         {children(figCtx(id))}
       </svg>
-      </FigZoom>
+      </div>
       {notes && <div className="fig-notes">{notes}</div>}
       {legend && legend.length > 0 && (
         <div className="fig-legend">
@@ -66,7 +67,7 @@ export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom 
 /** Kontekst rysunku o danym id: znaczniki grotów i kreskowanie (definicje wstawia FigDefs). */
 export const figCtx = (id: string): Ctx => ({ a: (k) => `url(#${id}-a-${k})`, hatch: `url(#${id}-h)` });
 
-const MARKER_KINDS: Kind[] = ["rap", "cut", "arc", "con", "bad", "dim", "acc"];
+const MARKER_KINDS: Kind[] = ["rap", "cut", "arc", "con", "bad", "dim", "acc", "s2", "s3"];
 /** <defs> rysunku: wzór kreskowania i groty w kolorach rodzajów linii. Używa go Fig i edytor rysownika. */
 export function FigDefs({ id }: { id: string }) {
   return (

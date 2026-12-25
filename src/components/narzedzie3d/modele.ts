@@ -25,8 +25,8 @@ export interface ModelCfg {
   pomoc?: string;
   /** przyciski widoku (domyślnie izometria, z boku, od czoła) */
   widoki?: WidokModelu[];
-  /** parametry narzędzia z programu w artykule — przycisk „Ustaw jak w programie” */
-  program?: { p: Record<string, Wartosc>; opis: string; etykieta?: string };
+  /** parametry narzędzia z programu w artykule — przycisk „Przywróć przykład” */
+  program?: { p: Record<string, Wartosc>; opis: string };
 }
 
 const fmt = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
@@ -59,7 +59,7 @@ const frezCfg = (czolo: "plaskie" | "kuliste"): ModelCfg => ({
   info: (p) => [["D · z · β", `⌀${p.d} · ${p.z} · ${p.beta}°`], ["Skok linii śrubowej", `${fmt(skok(num(p, "d"), num(p, "beta")))} mm`],
     ...(p.czolo === "naroze" ? [["rε", `${fmt(reFrezu(p))} mm`] as [string, string]] : [])],
   pomoc: "Skok linii śrubowej: π · D / tg β.",
-  ...(czolo === "kuliste" ? { program: { p: { d: 12, czolo: "naroze", rd: 0.125 }, opis: "Frez ⌀12 z rε = 1,5 mm, jak w przykładzie średnicy skrawania", etykieta: "Dane z przykładu" } } : {}),
+  ...(czolo === "kuliste" ? { program: { p: { d: 12, czolo: "naroze", rd: 0.125 }, opis: "Frez ⌀12 z rε = 1,5 mm, jak w przykładzie średnicy skrawania" } } : {}),
 });
 
 const KSZTALTY_PL: { v: KsztaltP; label: string; aria: string }[] = [
@@ -146,7 +146,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     buduj: (p) => fazowy({ d: num(p, "d"), kat: num(p, "kat"), z: num(p, "z"), ostry: p.czolo === "ostry" }),
     lista: "frez-fazowy",
     info: (p) => [["α · z · D", `${p.kat}° · ${p.z} · ⌀${p.d}`], ["Tworząca do osi", `${num(p, "kat") / 2}°`]],
-    program: { p: { kat: 90, z: 2, d: 10, czolo: "ostry" }, opis: "T1 z programu: ⌀10, stożek 90°, ostry wierzchołek", etykieta: "Dane z programu" },
+    program: { p: { kat: 90, z: 2, d: 10, czolo: "ostry" }, opis: "T1 z programu: ⌀10, stożek 90°, ostry wierzchołek" },
   },
   "frez-tarczowy-i-teowy": {
     nazwa: "Frez tarczowy i do rowków teowych",
@@ -158,7 +158,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     buduj: (p) => (p.rodzaj === "teowy" ? tarczowy({ rodzaj: "teowy", d: num(p, "dt"), b: 6 }) : tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })),
     lista: "frez-tarczowy-i-teowy",
     info: (p) => (p.rodzaj === "teowy" ? [["D × wysokość", `⌀${p.dt} × 6 mm`], ["Mocowanie", "chwyt walcowy"]] : [["D × szerokość tarczy", "⌀80 × 10 mm"], ["Mocowanie", "trzpień frezarski"]]),
-    program: { p: { rodzaj: "teowy", dt: 20 }, opis: "T2 z programu: ⌀20 × 6 mm", etykieta: "Dane z programu" },
+    program: { p: { rodzaj: "teowy", dt: 20 }, opis: "T2 z programu: ⌀20 × 6 mm" },
   },
   "glowica-frezowa": {
     nazwa: "Głowica frezowa",

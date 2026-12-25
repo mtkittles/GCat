@@ -1,11 +1,12 @@
 "use client";
 
+import PasekRysunku from "@/components/PasekRysunku";
 import { useId, useState } from "react";
 import { Dim, Fig, FigDefs, figCtx, T, type Ctx } from "@/components/fig";
 import { metoda, type Pkt } from "@/lib/metody";
 import { etapy, KORPUS, ODPOWIEDZI, R_GLOW, R_LOZ, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez, type Wsk, type Zabieg } from "@/lib/zabiegi";
 import { usePrzebieg } from "./interaktywne-atlas";
-import { Odtworz, Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Suwak } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 import { Glowny, mod1, n2, obrotV, P, Posuw, Proste, Rowki, SCHEMATY, TAU } from "./schematy-metod";
 
@@ -112,21 +113,23 @@ export function RozpoznajZabieg() {
   return (
     <Fig id="trz" title={`Rozpoznaj zabieg: sekwencja ${nr + 1} z 4`} h={238}
       caption="Jeden korpus w przekroju, cztery zabiegi. Schemat bez skali: naddatek płaszczyzny i otworu pod kołek jest pogrubiony. Wymiary to przykład GCat."
-      notes={<div className="wzor-suwaki fig-ws fig-obok rz-notes">
+      notes={<div className="wzor-suwaki fig-ws rz-notes">
         <Przyciski label="Sekwencja" radio v={String(nr)} set={(v) => { setNr(Number(v)); p.odNowa(); }} items={SEKWENCJE.map((_, i) => [String(i), `${i + 1}`])} />
         <p className="t83-dna">{s.widac}</p>
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
         <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /><button type="button" className="ia-play" onClick={() => p.ustaw(0)}>Przed</button><button type="button" className="ia-play" onClick={() => p.ustaw(1)}>Po</button></div>
-        <p className="mz-q">Jaki to zabieg?</p>
-        <div className="wq-odp rz-odp" role="group" aria-label="Odpowiedzi">
-          {ODPOWIEDZI.map(([z, n]) => <button key={z} type="button" aria-pressed={o === z} className={o === z ? (z === s.id ? "is-ok" : "is-zle") : undefined} onClick={() => setOdp({ ...odp, [s.id]: z })}>{n}</button>)}
-        </div>
-        <div aria-live="polite">
-          {o && <div className="met-karta">
-            <p className="mz-wyj"><b>{o === s.id ? "Tak. " : "Nie. "}</b>To {nazwa(s.id).toLowerCase()}. {s.wniosek}</p>
-            <dl className="met-dl"><div><dt>Przed zabiegiem</dt><dd>{s.przed}</dd></div><div><dt>Krawędzie</dt><dd>{s.krawedzie}</dd></div><div><dt>Posuw</dt><dd>{s.ruch}</dd></div></dl>
-          </div>}
-          <p className="met-go">Rozpoznane: {trafione} z 4</p>
+        <div className="rz-grupa">
+          <p className="mz-q">Jaki to zabieg?</p>
+          <div className="wq-odp rz-odp" role="group" aria-label="Odpowiedzi">
+            {ODPOWIEDZI.map(([z, n]) => <button key={z} type="button" aria-pressed={o === z} className={o === z ? (z === s.id ? "is-ok" : "is-zle") : undefined} onClick={() => setOdp({ ...odp, [s.id]: z })}>{n}</button>)}
+          </div>
+          <div aria-live="polite">
+            {o && <div className="met-karta">
+              <p className="mz-wyj"><b>{o === s.id ? "Tak. " : "Nie. "}</b>To {nazwa(s.id).toLowerCase()}. {s.wniosek}</p>
+              <dl className="met-dl"><div><dt>Przed zabiegiem</dt><dd>{s.przed}</dd></div><div><dt>Krawędzie</dt><dd>{s.krawedzie}</dd></div><div><dt>Posuw</dt><dd>{s.ruch}</dd></div></dl>
+            </div>}
+            <p className="met-go">Rozpoznane: {trafione} z 4</p>
+          </div>
         </div>
       </div>}>
       {(c) => (
@@ -151,8 +154,8 @@ export function WiercenieNaTokarce() {
   return (
     <Fig id="twt" title="Co się tu obraca?" h={196}
       caption="Pręt w uchwycie tokarki w przekroju. Narzędzie po prawej się nie obraca."
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
         <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /></div>
         <Pytanie q="Obraca się przedmiot. Wzdłuż jego osi przesuwa się narzędzie, które się nie obraca, i w pełnym materiale powstaje otwór. Jaki to zabieg?" dobra={1}
           odp={["Toczenie", "Wiercenie", "Wytaczanie"]}
@@ -182,7 +185,7 @@ export function TrzyWskazowki() {
   const lista = zawez(w), ile = Object.values(w).filter(Boolean).length;
   return (
     <figure className="fig rz-zaw" aria-label="Zawężanie metod po trzech wskazówkach">
-      <div className="fig-head"><span>Trzy wskazówki: co zostaje?</span></div>
+      <PasekRysunku title="Trzy wskazówki: co zostaje?" skala={false} />
       <div className="wzor-suwaki fig-ws">
         {WSKAZOWKI.map((q) => (
           <div key={q.id} className="rz-grupa">

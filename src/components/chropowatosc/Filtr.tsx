@@ -6,7 +6,7 @@
 import { useMemo, useState, useId } from "react";
 import { Fig, T } from "@/components/fig";
 import { FDX, FL, liniaSrednia, parametry, profilFiltr, waga } from "@/lib/chropowatosc";
-import { Odtworz, Przyciski, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
 const LC = [0.25, 0.8, 2.5], KROK = 3, r1 = (v: number) => Math.round(v * 10) / 10, pl = (v: number) => v.toFixed(2).replace(".", ",");
 const X = (i: number) => r1(16 + (328 * i * FDX) / FL);
@@ -16,7 +16,7 @@ const OPIS: Record<string, string> = {
   "2.5": "Ślady co 1 mm zostają w chropowatości, a fala co 6 mm odchodzi. To właściwy filtr dla tej powierzchni.",
 };
 export default function Filtr() {
-  const id = useId(), [lc, setLc] = useState("2.5"), [ref, t, play, setPlay] = useClock(true), L = Number(lc);
+  const id = useId(), [lc, setLc] = useState("2.5"), [ref, t, play, setPlay] = useClock(true, 8.6), L = Number(lc);
   const wy = useMemo(() => Object.fromEntries(LC.map((c) => { const m = liniaSrednia(profilFiltr, FDX, c), z = profilFiltr.map((v, i) => v - m[i]), p = parametry(z, FDX), d = (w: number[], y0: number, k: number) => w.filter((_, i) => i % KROK === 0).map((v, i) => `${i ? "L" : "M"}${X(i * KROK)} ${r1(y0 - v * k)}`); return [String(c), { m, p, dm: d(m, 92, 5.2), dz: d(z, 202, 5.2) }]; })), []);
   const pr = useMemo(() => profilFiltr.filter((_, i) => i % KROK === 0).map((v, i) => `${i ? "L" : "M"}${X(i * KROK)} ${r1(92 - v * 5.2)}`).join(""), []);
   const w = wy[lc], n = profilFiltr.length - 1, u = Math.min(1, (t % 9) / 7.5), i0 = Math.round(u * n), k = Math.max(1, Math.round(i0 / KROK)), x0 = X(i0), szer = (L / FL) * 328, y0 = 92 - w.m[i0] * 5.2;

@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przywroc, Suwak } from "@/components/sterowanie";
 import { tex } from "@/components/Wzor";
 
 /*
@@ -13,6 +15,7 @@ const X = (d: number) => L + (d / DMAX) * (R - L);
 const Y = (n: number) => B - (n / NMAX) * (B - T);
 
 export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number }) {
+  const id = useId(), pl = (x: number) => String(x).replace(".", ",");
   const [d, setD] = useState(40);
   const [vc, setVc] = useState(vc0);
   const [limit, setLimit] = useState(limit0);
@@ -23,8 +26,9 @@ export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; 
   const pts = Array.from({ length: 80 }, (_, i) => { const dd = 1 + (i / 79) * (DMAX - 1); return `${X(dd)},${Y(Math.min(NMAX, (1000 * vc) / (Math.PI * dd)))}`; }).join(" ");
   const ptsL = Array.from({ length: 80 }, (_, i) => { const dd = 1 + (i / 79) * (DMAX - 1); return `${X(dd)},${Y(Math.min(limit, (1000 * vc) / (Math.PI * dd)))}`; }).join(" ");
   return (
-    <div className="jog css">
-      <div className="jog-view">
+    <figure className="fig css">
+      <PasekRysunku code="G96" title="Obroty przy stałej prędkości skrawania" />
+      <div className="fz">
         <svg viewBox={`0 0 ${W + 20} ${H + 12}`} role="img" aria-label={`Obroty ${Math.round(n)} przy średnicy ${d}`}>
           <line x1={L} y1={B} x2={R} y2={B} className="css-ax" />
           <line x1={L} y1={B} x2={L} y2={T} className="css-ax" />
@@ -40,22 +44,20 @@ export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; 
           <circle cx={X(d)} cy={Y(n)} r={5} className={clamped ? "css-dot is-lim" : "css-dot"} />
         </svg>
       </div>
-      <div className="jog-read lj-read">
-        <span><i>Ø</i>{d.toFixed(1)}</span>
-        <span><i>n</i>{Math.round(n)}</span>
-      </div>
-      <label className="css-row">Średnica toczenia
-        <input type="range" min={1} max={80} step={0.5} value={d} onChange={(e) => setD(Number(e.target.value))} />
-      </label>
-      <div className="css-inputs">
-        <label>vc (G96 S) <input type="number" inputMode="numeric" value={vc} min={20} max={500} onChange={(e) => setVc(Math.max(20, Math.min(500, Number(e.target.value) || 20)))} /></label>
-        <label>limit (G50 S) <input type="number" inputMode="numeric" value={limit} min={500} max={4500} step={100} onChange={(e) => setLimit(Math.max(500, Math.min(4500, Number(e.target.value) || 500)))} /></label>
-      </div>
-      <p className={`jog-status${clamped ? " is-bad" : ""}`}>
+      <div className="fig-notes"><div className="wzor-suwaki fig-ws">
+        <div className="ws-rows">
+          <Suwak id={`${id}d`} n="Średnica toczenia" sym="D" min={1} max={DMAX} step={0.5} v={d} set={setD} txt={`${pl(d)} mm`} />
+          <Suwak id={`${id}v`} n="Prędkość G96 S" sym="V_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}l`} n="Limit G50 S" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
+        </div>
+        <div className="ia-akcje"><Przywroc zmienione={d !== 40 || vc !== vc0 || limit !== limit0} onClick={() => { setD(40); setVc(vc0); setLimit(limit0); }} /></div>
+        <div className="ws-wynik" aria-live="polite"><span>n = <b>{Math.round(n)}</b> obr/min</span></div>
+        <p className={`t83-dna${clamped ? " t-bad" : ""}`}>
         {clamped
-          ? `Limit G50: sterowanie trzyma ${limit} obr/min. Prędkość skrawania spada poniżej ${vc} m/min — poniżej Ø${dLimit.toFixed(1)}.`
+          ? `Limit G50: sterowanie trzyma ${limit} obr/min. Prędkość skrawania spada poniżej ${vc} m/min — poniżej Ø${pl(Number(dLimit.toFixed(1)))}.`
           : <><span dangerouslySetInnerHTML={{ __html: tex(String.raw`n = \frac{1000 \cdot ${vc}}{\pi \cdot ${String(d).replace(".", ",")}} \approx ${Math.round(raw)}\ \text{obr/min}`, false) }} />. Prędkość skrawania stała: {vc} m/min.</>}
-      </p>
-    </div>
+        </p>
+      </div></div>
+    </figure>
   );
 }

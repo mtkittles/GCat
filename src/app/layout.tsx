@@ -27,6 +27,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./tactile.css";
 import "./technologia.css";
+import "./sterowanie.css";
 import "./materialy.css";
 import { ROZWINIECIE } from "@/lib/jsonld";
 import "./narzedzie3d.css";

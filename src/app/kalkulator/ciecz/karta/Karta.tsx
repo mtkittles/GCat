@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import { Przyciski, Suwak } from "@/components/sterowanie";
 import { CFU, CO_ILE_DNI, dataOk, dniOd, doCsv, GRANICE, ocena, OLEJ_MAX, przyklad, stezenie, TEKST, wpisyZb, zCsv, type Cfu, type Stan, type Wpis, type Zbiornik } from "@/lib/karta-cieczy";
 import { nowyId, useDzis, useKarta, zapiszKarte } from "@/lib/karta-cieczy-store";
 import { pl as odmiana } from "@/lib/plural";
@@ -141,7 +141,7 @@ export default function KartaCieczy({ children }: { children?: ReactNode }) {
         <div className="kal-uklad">
           <section className="calc-card kal-in" id="wpis"><h2 className="calc-h">{w ? `Zmiana wpisu z ${dataPl(w.data)}` : "Nowy wpis"}</h2><FormWpis key={z.id + (w?.id ?? "")} z={z} w={w} dzis={dzis} zapisz={zapiszW} anuluj={w ? () => setEdyt("") : undefined} /></section>
           <section className="calc-card kal-out"><h2 className="calc-h">Ostatni wpis</h2>{wpisy.length ? <Ostatni z={z} w={wpisy[wpisy.length - 1]} dzis={dzis} /> : <p>Dodaj pierwszy wpis. Po dwóch zobaczysz przebieg w czasie.</p>}</section>
-          <div className="kal-fig">{naWykres.length > 0 ? <Trend id="kkc" z={z} wpisy={naWykres} wyb={i} notes={naWykres.length > 1 && <div className="wzor-suwaki fig-ws"><div className="ws-rows"><Suwak id={`${idS}s`} sym="wpis" min={0} max={naWykres.length - 1} step={1} v={i} set={setWyb} txt={dataPl(naWykres[i].data)} /></div>
+          <div className="kal-fig">{naWykres.length > 0 ? <Trend id="kkc" z={z} wpisy={naWykres} wyb={i} notes={naWykres.length > 1 && <div className="wzor-suwaki fig-ws"><div className="ws-rows"><Suwak id={`${idS}s`} n="Data wpisu" min={0} max={naWykres.length - 1} step={1} v={i} set={setWyb} txt={dataPl(naWykres[i].data)} /></div>
             <p className="t83-dna" aria-live="polite">{[naWykres[i].uwagi && `Obserwacje: ${naWykres[i].uwagi}.`, naWykres[i].dzialania && `Działania: ${naWykres[i].dzialania}.`].filter(Boolean).join(" ") || "Bez obserwacji i działań."}</p></div>} /> : <p className="note note-tip">Wykres pojawi się po pierwszym wpisie.</p>}</div>
         </div>
         {wpisy.length > 0 && <section className="calc-card"><h2 className="calc-h">Wpisy</h2><div className="kkc-prz" tabIndex={0} role="region" aria-label="Tabela wpisów"><Tabela z={z} wpisy={[...wpisy].reverse().slice(0, wsz ? undefined : NA_LISCIE)} akcje={(x) => <><button type="button" className="kkc-btn" aria-label={`Zmień wpis z ${dataPl(x.data)}`} onClick={() => { setEdyt(x.id); document.getElementById("wpis")?.scrollIntoView({ block: "start" }); }}>Zmień</button><Usun napis={`Usuń wpis z ${dataPl(x.data)}`} pytanie="Usunąć wpis?" usun={() => { zapiszKarte((k) => ({ ...k, wpisy: k.wpisy.filter((y) => y.id !== x.id) })); if (edyt === x.id) setEdyt(""); setWyb(null); setKom({ t: `Usunięto wpis z ${dataPl(x.data)}.` }); }} /></>} /></div>{wpisy.length > NA_LISCIE && <button type="button" className="kkc-btn kkc-wsz" aria-expanded={wsz} onClick={() => setWsz(!wsz)}>{wsz ? "Pokaż ostatnie" : `Pokaż wszystkie (${wpisy.length})`}</button>}</section>}

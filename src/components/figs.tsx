@@ -32,7 +32,7 @@ export function ArcIJ({ dir }: { dir: 2 | 3 }) {
             : <T x={m.X(20) - 8} y={m.Y(35) + 4} anchor="end" cls="t-mono t-acc t-b">J = 30</T>}
           <Pt x={m.X(A.x)} y={m.Y(A.y)} label="A (20, 20)" pos={dir === 2 ? "sw" : "se"} />
           <Pt x={m.X(B.x)} y={m.Y(B.y)} label="B (50, 50)" pos="ne" />
-          <Pt x={m.X(S.x)} y={m.Y(S.y)} label={`S (${S.x}, ${S.y})`} pos={dir === 2 ? "se" : "nw"} cls="t-arc t-b" dot="pt-arc" />
+          <Pt x={m.X(S.x)} y={m.Y(S.y)} label={`S (${S.x}, ${S.y})`} pos={dir === 2 ? "se" : "nw"} cls="t-arc t-b" />
           <T x={dir === 2 ? m.X(-12) : m.X(84)} y={dir === 2 ? m.Y(80) : m.Y(62)} anchor={dir === 2 ? "start" : "end"} cls="t-arc">łuk dla R−30</T>
         </g>
       )}
@@ -56,13 +56,13 @@ export function Comp() {
           {/* G41 — górna krawędź, ruch w +X, frez nad konturem */}
           <line x1={m.X(-6)} y1={m.Y(40 + r)} x2={m.X(66)} y2={m.Y(40 + r)} className="p-cut thick" markerEnd={c.a("cut")} />
           <circle cx={m.X(18)} cy={m.Y(40 + r)} r={r * m.u} className="tool" />
-          <circle cx={m.X(18)} cy={m.Y(40 + r)} r={1.8} className="pt-cut" />
+          <circle cx={m.X(18)} cy={m.Y(40 + r)} r={1.8} className="pt" />
           <T x={m.X(-10)} y={m.Y(58)} cls="t-cut t-b">G41 — frez po lewej</T>
           <Dim x1={m.X(44)} y1={m.Y(40)} x2={m.X(44)} y2={m.Y(40 + r)} label="r" c={c} lside={1} cls="t-mono t-acc t-b" />
           {/* G42 — dolna krawędź, ruch w +X, frez pod konturem */}
           <line x1={m.X(-6)} y1={m.Y(-r)} x2={m.X(66)} y2={m.Y(-r)} className="p-cut thick" markerEnd={c.a("cut")} />
           <circle cx={m.X(18)} cy={m.Y(-r)} r={r * m.u} className="tool" />
-          <circle cx={m.X(18)} cy={m.Y(-r)} r={1.8} className="pt-cut" />
+          <circle cx={m.X(18)} cy={m.Y(-r)} r={1.8} className="pt" />
           <T x={m.X(-10)} y={m.Y(-21)} cls="t-cut t-b">G42 — frez po prawej</T>
           <T x={m.X(70)} y={m.Y(40 + r) + 4} cls="t-mut">ruch</T>
           <T x={m.X(70)} y={m.Y(-r) + 4} cls="t-mut">ruch</T>
@@ -125,8 +125,8 @@ export function AbsInc() {
           <Dim x1={m.X(20)} y1={m.Y(10)} x2={m.X(50)} y2={m.Y(10)} off={-14} label="ΔX = 30" c={c} lside={1} />
           <Dim x1={m.X(50)} y1={m.Y(10)} x2={m.X(50)} y2={m.Y(30)} off={14} label="ΔY = 20" c={c} lside={1} />
           <Pt x={m.X(20)} y={m.Y(10)} label="P (20, 10)" pos="w" />
-          <Pt x={m.X(30)} y={m.Y(20)} label="G90 → (30, 20)" pos="nw" cls="t-cut t-b" dot="pt-cut" />
-          <Pt x={m.X(50)} y={m.Y(30)} label="G91 → (50, 30)" pos="nw" cls="t-cut t-b" dot="pt-cut" />
+          <Pt x={m.X(30)} y={m.Y(20)} label="G90 → (30, 20)" pos="nw" cls="t-cut t-b" />
+          <Pt x={m.X(50)} y={m.Y(30)} label="G91 → (50, 30)" pos="nw" cls="t-cut t-b" />
         </g>
       )}
     </Fig>

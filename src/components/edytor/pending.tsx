@@ -22,12 +22,11 @@ export type RysReq =
   | { kind: "new"; title?: string; onDone: (slug: string) => void }
   | { kind: "diagram"; id: string; svg: SVGSVGElement | null; title: string; code?: string; caption: string; onDone: (slug: string) => void };
 
-/** Tytuł, kod i podpis rysunku ze strony (nagłówek .fig-head z chipem .fig-code, podpis .fig-cap). */
+/** Tytuł, kod i podpis rysunku ze strony (pasek .fig-head: .fig-tyt i chip .fig-code, podpis .fig-cap). */
 export function figText(root: Element | null | undefined): { title: string; code: string; caption: string } {
   const head = root?.querySelector(".fig-head");
   const code = head?.querySelector(".fig-code")?.textContent?.trim() ?? "";
-  const all = head?.textContent?.trim() ?? "";
-  return { code, title: (code && all.startsWith(code) ? all.slice(code.length) : all).trim(), caption: root?.querySelector(".fig-cap")?.textContent?.trim() ?? "" };
+  return { code, title: head?.querySelector(".fig-tyt")?.textContent?.trim() ?? "", caption: root?.querySelector(".fig-cap")?.textContent?.trim() ?? "" };
 }
 
 interface Ctx { pending: Pending; openRys: (r: RysReq) => void; addImage: (f: File) => Promise<{ src: string } | { error: string }>; figure: (slug: string) => RysFigure | undefined }

@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 import { Fig, T } from "@/components/fig";
-import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock } from "@/components/sterowanie";
 import { ocenaISO, polozenie, wymiar20, wymiarW } from "@/lib/cieplo";
 import { MAT_CIEPLNE } from "@/lib/materialy-cieplne";
 import { liczba } from "@/lib/ugiecie";
@@ -19,7 +19,7 @@ const CO = { walek: ["wałek", "Średnica"], otwor: ["otwór", "Średnica otworu
 const START = { d: 100.01, T: 45, al: 11.5, gd: 99.985, gg: 100.015, U: 0 };
 export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
   const id = useId(), [co, setCo] = useState<keyof typeof CO>("walek"), [kier, setKier] = useState("do20"), [juz, setJuz] = useState("nie"), [p, setP] = useState(START), [mat, setMat] = useState("stal"), [bad, setBad] = useState<Record<string, boolean>>({}), [Tz, setTz] = useState<number | null>(null), [t0, setT0] = useState({ t: 0, T: 45 });
-  const [ref, czas, play, setPlay] = useClock(true, false), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
+  const [ref, czas, play, setPlay] = useClock(), [nr, setNr] = useState(0); // nr: powrót do przykładu tworzy pola od nowa
   const ust = (x: keyof typeof START) => (v: number) => { setP((s) => ({ ...s, [x]: v })); if (x === "T") { setPlay(false); setTz(null); } }, onValid = (i: string, ok: boolean) => setBad((b) => (b[i] === !ok ? b : { ...b, [i]: !ok }));
   const odczyt = kier === "do20", bez = odczyt && juz === "tak", d20 = !odczyt || bez ? p.d : wymiar20(p.d, p.T, p.al), dT = wymiarW(d20, p.T, p.al), dm = (dT - d20) * 1000, stopien = d20 * p.al * 1e-3;
   const bladGr = p.gd >= p.gg, stale = Object.values(bad).some(Boolean), pz = polozenie(d20, p.gd, p.gg), pT = polozenie(dT, p.gd, p.gg), oc = p.U > 0 && !bladGr ? ocenaISO(d20, p.gd, p.gg, p.U / 1000) : null;
@@ -46,10 +46,10 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
         </section>
 
         <div className="kal-fig">
-          <Fig id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["cut", "pole tolerancji"], ...(oc ? [["con", "strefa zgodności"], ["acc", "wynik ± U"]] as [string, string][] : [])]}
+          <Fig id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["s2", "pole tolerancji"], ...(oc ? [["con", "strefa zgodności"], ["acc", "wynik ± U"]] as [string, string][] : [])]}
             caption={<>Koło: wymiar w wybranej temperaturze. Kwadrat: wymiar w 20 °C. Granice z rysunku dotyczą 20 °C.</>}
             notes={<div className="wzor-suwaki fig-ws">
-              {Tmax - Tmin >= 1 && <div className="ws-rows"><Suwak id={`${id}-t`} sym="temp." min={Math.round(Tmin)} max={Math.round(Tmax)} step={1} v={Math.round(Tp)} set={(v) => { setPlay(false); setTz(v); }} txt={`${Math.round(Tp)} °C`} /></div>}
+              {Tmax - Tmin >= 1 && <div className="ws-rows"><Suwak id={`${id}-t`} n="Temperatura części" sym="T_p" min={Math.round(Tmin)} max={Math.round(Tmax)} step={1} v={Math.round(Tp)} set={(v) => { setPlay(false); setTz(v); }} txt={`${Math.round(Tp)} °C`} /></div>}
               <div className="ws-wynik" aria-live={play ? "off" : "polite"}><span>w {Math.round(Tp)} °C: <b>{stale ? "—" : mm(dP)} mm</b></span></div>
               <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0({ t: czas, T: p.T }); else setTz(Math.round(Tp)); setPlay(v); }} /><button type="button" className="ia-play" onClick={() => { setPlay(false); setTz(null); }}>Temperatura z danych</button></div>
             </div>}>
@@ -57,7 +57,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
               {!bladGr && <rect x={X(p.gd)} y={46} width={r1(Math.max(1, X(p.gg) - X(p.gd)))} height={100} className="cwr-p" />}
               {oc?.strefa && <rect x={X(oc.strefa[0])} y={52} width={r1(Math.max(1, X(oc.strefa[1]) - X(oc.strefa[0])))} height={94} className="kal-strefa" />}
               <line x1={14} x2={350} y1={146} y2={146} className="ax" markerEnd={c.a("dim")} />
-              {!bladGr && [p.gd, p.gg].map((v, i) => <g key={i}><line x1={X(v)} x2={X(v)} y1={40} y2={150} className="p-cut" /><T x={X(v)} y={164} anchor={podp(X(v))} cls="t-tick">{mm(v)}</T></g>)}
+              {!bladGr && [p.gd, p.gg].map((v, i) => <g key={i}><line x1={X(v)} x2={X(v)} y1={40} y2={150} className="p-s2" /><T x={X(v)} y={164} anchor={podp(X(v))} cls="t-tick">{mm(v)}</T></g>)}
               <path d={`M${X(dP)} 78L${X(d20)} 118`} className="p-cons" />
               <circle cx={X(dP)} cy={78} r={7} className="cwr-c" /><T x={X(dP)} y={64} anchor={podp(X(dP))} cls="t-sm t-b">{Math.round(Tp)} °C</T>
               {p.U > 0 && <path d={`M${X(d20 - p.U / 1000)} 118H${X(d20 + p.U / 1000)}M${X(d20 - p.U / 1000)} 112v12M${X(d20 + p.U / 1000)} 112v12`} className="p-acc thick" />}
@@ -80,7 +80,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
               <p className="calc-range">{oc.strefa ? `Zgodność wykazuje wynik od ${mm(oc.strefa[0])} do ${mm(oc.strefa[1])} mm.` : "Niepewność jest za duża dla tej tolerancji. Zgodności nie wykaże żaden wynik."} Umowa z klientem może określać inną regułę i wtedy ona obowiązuje.</p>
             </> : <p className="calc-range">To tylko położenie liczby względem granic, a nie decyzja o zgodności. Podaj niepewność pomiaru, żeby zastosować regułę ISO 14253-1.</p>}
           </div>)}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setMat("stal"); setKier("do20"); setJuz("nie"); setCo("walek"); setNr((n) => n + 1); setTz(null); setPlay(false); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><Przywroc onClick={() => { setP(START); setMat("stal"); setKier("do20"); setJuz("nie"); setCo("walek"); setNr((n) => n + 1); setTz(null); setPlay(false); }} /></div></div>
         </section>
 
         <section className="calc-card kal-sz"><h2 className="calc-h">Ten sam wymiar, inne materiały</h2>

@@ -5,7 +5,7 @@ import { Dim, Fig, T } from "@/components/fig";
 import { FREZ, grubosc, katOstrza, katStyku, krawedz, PLYTA, praca, srodekX, szerokosc, type Kierunek } from "@/lib/frezowanie-ruchy";
 import type { Pkt } from "@/lib/metody";
 import { usePrzebieg } from "./interaktywne-atlas";
-import { Odtworz, Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Suwak } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
@@ -38,9 +38,9 @@ export function KtoreKrawedzie() {
   return (
     <Fig id="tkk" title="Które krawędzie freza pracują?" h={196} legend={[["acc", "pracujące krawędzie"], "stock", "tool"]}
       caption="Przekrój płyty 50 × 12 mm w poprzek posuwu, frez ⌀10. Wymiary w skali."
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Zabieg" radio v={k} set={(v) => { setK(v); setY(USTAW[v].y); }} items={Object.entries(USTAW).map(([a, b]) => [a, b.nazwa])} />
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-y`} sym="Oś freza Y" min={-7} max={25} step={1} v={y} set={setY} txt={`${pl1(y)} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-y`} n="Położenie osi freza" sym="Y" min={-7} max={25} step={1} v={y} set={setY} txt={`${pl1(y)} mm`} /></div>
         <dl className="met-dl" aria-live="polite">
           <div><dt>Szerokość ae</dt><dd>{pl1(w.ae)} mm</dd></div>
           <div><dt>Pracuje</dt><dd>{co}</dd></div>
@@ -97,9 +97,9 @@ export function KierunekFrezowania() {
   return (
     <Fig id="tkf" title={`Kierunek frezowania: ${o.nazwa.toLowerCase()}`} h={322} legend={[["acc", "ruch ostrza, łuk styku, warstwa"], ["con", "posuw"], "stock"]}
       caption="Widok od +Z, obroty M03. Górny rysunek jest w skali, a w powiększeniu grubość warstwy jest przesadzona."
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Kierunek" radio v={kier} set={(v) => { setKier(v as Kierunek); p.odNowa(); }} items={[["wsp", "Współbieżne"], ["prz", "Przeciwbieżne"]]} />
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
         <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /></div>
         <div aria-live="polite"><dl className="met-dl">
           <div><dt>Środek freza</dt><dd>{o.srodek}</dd></div>

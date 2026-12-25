@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
 import { Fig } from "@/components/fig";
-import { Przyciski } from "@/components/technologia/interaktywne-obliczenia";
+import { Przyciski, Przywroc } from "@/components/sterowanie";
 import { LEG_KOSZT, Panele } from "@/components/technologia/interaktywne-trwalosc";
 import { type Blad, naCzesc, optimum, pelne, type Proba, staleZProb, wZakresie } from "@/lib/trwalosc";
 import { Field, Out, StaleNote, Wz } from "../pola";
@@ -48,7 +48,7 @@ export default function Trwalosc({ children }: { children?: ReactNode }) {
             {ok && poza.length > 0 && <p className="note note-warn"><b>Ekstrapolacja.</b> Poza zakresem prób {st(Math.min(p.v1, p.v2))}–{st(Math.max(p.v1, p.v2))} m/min: {poza.map(([n, v]) => `${n} (${f(v, 0)})`).join(", ")}. Sprawdź to osobną próbą.</p>}
             {ok && <p className="calc-range">Wynik nie określa dopuszczalnej nastawy. Sprawdź zakres płytki, moc i obroty maszyny oraz jakość części.</p>}
           </>}
-          <div className="fig-ws"><div className="ia-akcje"><button type="button" className="ia-play" onClick={() => { setP(START); setNr((n) => n + 1); }}>Wróć do przykładu</button></div></div>
+          <div className="fig-ws"><div className="ia-akcje"><Przywroc onClick={() => { setP(START); setNr((n) => n + 1); }} /></div></div>
         </section>
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
           {s.ok && o && !zaDuzo ? <>

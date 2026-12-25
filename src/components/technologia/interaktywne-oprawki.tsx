@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
 import { dobierz, NAZWA, odleglosc, PRZYPADKI, PUNKTY, TULEJKA, TYPY, wZakresie, type Chwyt, type Operacja, type Typ, type Wejscie } from "@/lib/oprawki";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -202,7 +202,7 @@ export function PrzekrojeOprawek() {
   const [kr, setK] = useState(1);
   const [d, setD] = useState("12.2");
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const k = play ? Math.min(1, (t - t0) / 2.4) : kr;
   const graj = (v: boolean) => { if (v) setT0(t); else setK(Math.round(k * 20) / 20); setPlay(v); };
   const dn = Number(d), ok = wZakresie(dn);
@@ -215,9 +215,9 @@ export function PrzekrojeOprawek() {
     <div className="opr">
       <div className="wzor-suwaki fig-ws opr-ster">
         <Przyciski label="Oprawka" radio v={a} set={(v) => setA(v as Typ)} items={TYPY} />
-        <div className="opr-b"><p className="opr-lab">Porównaj z</p><Przyciski label="Porównaj z" radio v={b} set={(v) => setB(v as Typ)} items={TYPY} /></div>
-        <div className="ws-rows"><Suwak id={`${id}-k`} sym={POD[a]} min={0} max={1} step={0.05} v={Math.round(k * 20) / 20} set={(v) => { setPlay(false); setK(v); }} txt={`${Math.round(k * 100)}%`} /></div>
-        <Odtworz play={play && k < 1} set={(v) => graj(v)} />
+        <div className="opr-b"><Przyciski label="Porównaj z" radio v={b} set={(v) => setB(v as Typ)} items={TYPY} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-k`} n={POD[a]} min={0} max={1} step={0.05} v={Math.round(k * 20) / 20} set={(v) => { setPlay(false); setK(v); }} txt={`${Math.round(k * 100)}%`} /></div>
+        <div className="ia-akcje"><Odtworz play={play && k < 1} set={(v) => graj(v)} /></div>
       </div>
       <div className="opr-grid">
         <Schemat typ={a} k={k} slot="a" gref={ref} notes={a === "er" ? er : undefined} />
@@ -248,7 +248,7 @@ export function DwaChwyty() {
     <Fig id="tdc" title="Dwa frezy ⌀10: którą średnicę sprawdzasz?" h={170}
       legend={[["acc", "spłaszczenie Weldon"], ["stock", "chwyt"]]}
       caption={<>Widok z boku, proporcje poglądowe. Oprawkę i tulejkę dobierasz do chwytu, nie do części skrawającej.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Pytanie q="Którą średnicę sprawdzisz przed doborem tulejki?" odp={["Średnicę części skrawającej", "Średnicę i wykonanie chwytu"]} dobra={1}
           wyj={(i) => i === 1 ? <>Tulejka i gniazdo obejmują chwyt. Pierwszy frez ma chwyt ⌀10, drugi ⌀12. Przy drugim sprawdzasz jeszcze, czy wybrana oprawka dopuszcza chwyt ze spłaszczeniem. Sam wymiar nie przesądza o zgodności.</> : <>Obie części skrawające mają ⌀10, a chwyty się różnią: ⌀10 gładki i ⌀12 ze spłaszczeniem. Oprawka trzyma chwyt.</>} />
       </div>}>
@@ -284,12 +284,12 @@ export function DoborOprawki() {
       notes={<div className="wzor-suwaki fig-ws opr-dob">
         <Przyciski label="Przypadek" v={przyp} set={(k) => { const p = PRZYPADKI.find(([n]) => n === k); if (p) { setPrzyp(k); setW({ ...p[2] }); } }} items={PRZYPADKI.map(([n, l]) => [n, l])} />
         <div className="opr-pola">
-          <div><p className="opr-lab">Operacja</p><Przyciski label="Operacja" radio v={w.op ?? ""} set={(v) => zmien({ op: v as Operacja })} items={OPER} /></div>
-          <div><p className="opr-lab">Średnica chwytu</p><Przyciski label="Średnica chwytu" radio v={w.d === undefined ? "" : String(w.d)} set={(v) => zmien({ d: v === "" ? undefined : Number(v) })} items={SRED} /></div>
-          <div><p className="opr-lab">Wykonanie chwytu</p><Przyciski label="Wykonanie chwytu" radio v={w.chwyt ?? ""} set={(v) => zmien({ chwyt: v as Chwyt })} items={CHW} /></div>
-          <div><p className="opr-lab">Wymagane bicie</p><Przyciski label="Wymagane bicie" radio v={w.bicie} set={(v) => zmien({ bicie: v as Wejscie["bicie"] })} items={[["zwykle", "Bez szczególnych wymagań"], ["male", "Małe, z karty narzędzia"]]} /></div>
-          <div><p className="opr-lab">Dostęp do powierzchni</p><Przyciski label="Dostęp do powierzchni" radio v={w.dostep} set={(v) => zmien({ dostep: v as Wejscie["dostep"] })} items={[["swobodny", "Swobodny"], ["ograniczony", "Ograniczony, głęboka kieszeń"]]} /></div>
-          <div><p className="opr-lab">Nagrzewnica</p><Przyciski label="Nagrzewnica" radio v={w.nagrzewnica ? "t" : "n"} set={(v) => zmien({ nagrzewnica: v === "t" })} items={[["t", "Jest"], ["n", "Nie ma"]]} /></div>
+          <Przyciski label="Operacja" radio v={w.op ?? ""} set={(v) => zmien({ op: v as Operacja })} items={OPER} />
+          <Przyciski label="Średnica chwytu" radio v={w.d === undefined ? "" : String(w.d)} set={(v) => zmien({ d: v === "" ? undefined : Number(v) })} items={SRED} />
+          <Przyciski label="Wykonanie chwytu" radio v={w.chwyt ?? ""} set={(v) => zmien({ chwyt: v as Chwyt })} items={CHW} />
+          <Przyciski label="Wymagane bicie" radio v={w.bicie} set={(v) => zmien({ bicie: v as Wejscie["bicie"] })} items={[["zwykle", "Bez szczególnych wymagań"], ["male", "Małe, z karty narzędzia"]]} />
+          <Przyciski label="Dostęp do powierzchni" radio v={w.dostep} set={(v) => zmien({ dostep: v as Wejscie["dostep"] })} items={[["swobodny", "Swobodny"], ["ograniczony", "Ograniczony, głęboka kieszeń"]]} />
+          <Przyciski label="Nagrzewnica" radio v={w.nagrzewnica ? "t" : "n"} set={(v) => zmien({ nagrzewnica: v === "t" })} items={[["t", "Jest"], ["n", "Nie ma"]]} />
         </div>
         <div className="opr-wyn" aria-live="polite">
           {wyn.pytania.length > 0 && <ul className="opr-pyt">{wyn.pytania.map((p) => <li key={p}>{p}</li>)}</ul>}
@@ -330,11 +330,11 @@ export function DoborOprawki() {
 }
 
 /* ================= ćwiczenie: punkty pomiaru bicia 2,5 × D i 3 × D ================= */
-export function PunktyBicia() {
+export const PunktyBicia = zPrzykladem(function PunktyBicia() {
   const id = useId();
   const [xr, setX] = useState(30);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const xa = odleglosc(PUNKTY.a), xb = odleglosc(PUNKTY.b);
   const x = play ? xa + (xb - xa) * (0.5 - 0.5 * Math.cos((t - t0) * 1.6)) : xr;
   const s = 5.2, cz = 64, X = (mm: number) => cz + mm * s, ax = 112, r = 6 * 2.6; // ⌀12 → promień 15,6
@@ -343,9 +343,9 @@ export function PunktyBicia() {
     <Fig id="tpb" title="Bicie z dwóch kart: gdzie mierzono?" h={196}
       legend={[["acc", "położenie czujnika"], ["dim", "przekroje z kart"], ["stock", "oprawka"]]}
       caption={<>Trzpień kontrolny ⌀12 w oprawce. Obie karty definiują D jako średnicę tego trzpienia: 2,5 × D to 30 mm od czoła, a 3 × D to 36 mm. Wartości z kart przyjęte do ćwiczenia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows"><Suwak id={`${id}-x`} sym="x" min={xa} max={xb} step={0.5} v={Math.round(x * 2) / 2} set={(v) => { setPlay(false); setX(v); }} txt={`${String(Math.round(x * 2) / 2).replace(".", ",")} mm od czoła`} /></div>
-        <Odtworz play={play} set={graj} />
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-x`} n="Miejsce pomiaru" sym="x" min={xa} max={xb} step={0.5} v={Math.round(x * 2) / 2} set={(v) => { setPlay(false); setX(v); }} txt={`${String(Math.round(x * 2) / 2).replace(".", ",")} mm od czoła`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={graj} /><Przywroc /></div>
         <dl className="mht-dl">
           <div><dt>Karta A</dt><dd>bicie 4 µm przy 2,5 × D</dd></div>
           <div><dt>Karta B</dt><dd>bicie 5 µm przy 3 × D</dd></div>
@@ -381,7 +381,7 @@ export function PunktyBicia() {
       )}
     </Fig>
   );
-}
+});
 
 /** Miniatura katalogu: oprawka z chwytem, styk na długości zacisku. */
 export function MiniOprawki() {

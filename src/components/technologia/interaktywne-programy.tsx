@@ -7,7 +7,7 @@ import SimClient from "@/components/simulator/SimClient";
 import type { Pkt } from "@/lib/metody";
 import { droga, naDrodze, zarys, type Ruch } from "@/lib/toczenie-ruchy";
 import { usePrzebieg } from "./interaktywne-atlas";
-import { Odtworz, Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Suwak } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 import { Glowny, mod1, n2, P, Posuw } from "./schematy-metod";
 
@@ -53,9 +53,9 @@ export function TrzyRuchy() {
   return (
     <Fig id="ttr" title={`Trzy ruchy noża: ${o.nazwa.toLowerCase()}`} h={236} legend={[["acc", "ruch główny, krawędź"], ["con", "ruch posuwowy"], "stock"]}
       caption="Pręt ⌀32 w przekroju, wymiary w jednej skali. Naddatek na czole jest pogrubiony."
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Ruch noża" radio v={r} set={(v) => { setR(v as Ruch); p.odNowa(); }} items={(Object.keys(OPIS) as Ruch[]).map((k) => [k, OPIS[k].nazwa])} />
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
         <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /></div>
         <div aria-live="polite"><dl className="met-dl"><div><dt>Ruch główny</dt><dd>obrót przedmiotu</dd></div><div><dt>Posuw noża</dt><dd>{o.posuw}</dd></div></dl><p className="t83-dna">{o.widac}</p></div>
       </div>}>

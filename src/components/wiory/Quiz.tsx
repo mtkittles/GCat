@@ -1,8 +1,9 @@
 "use client";
 /* „Rozpoznaj wiór” (raport 01–09, 07.L02): losowane przypadki z wyjaśnieniem; „za mało danych” bywa dobrą odpowiedzią. */
+import PasekRysunku from "@/components/PasekRysunku";
 import { useRef, useState } from "react";
 import { QUIZ, type Oper } from "@/lib/wiory";
-import { Przyciski } from "@/components/technologia/interaktywne-obliczenia";
+import { Przyciski } from "@/components/sterowanie";
 import RysWiora from "./RysWiora";
 
 type Zakres = Oper | "wszystkie";
@@ -24,6 +25,7 @@ export default function Quiz() {
   const wybierz = (i: number) => { if (odp !== null) return; setOdp(i); setWynik(([a, b]) => [a + (i === q.ok ? 1 : 0), b + 1]); };
   return (
     <figure className="n3d wq" aria-label="Ćwiczenie: rozpoznaj wiór">
+      <PasekRysunku title="Rozpoznaj wiór" skala={false} />
       <Przyciski radio label="Obróbka" v={z} set={zmien} items={[["wszystkie", "wszystkie"], ["toczenie", "toczenie"], ["frezowanie", "frezowanie"], ["wiercenie", "wiercenie"]]} />
       <div className="wq-pyt">
         <RysWiora k={q.ksztalt} w={170} h={110} />
@@ -36,7 +38,7 @@ export default function Quiz() {
         {odp !== null && <><p><b>{odp === q.ok ? "Dobrze." : "Nie tym razem."}</b> {q.dlaczego}</p>{q.brak && <p><b>Czego brakuje:</b> {q.brak}</p>}</>}
       </div>
       <div className="ia-akcje wq-dol">
-        <button type="button" className="pill-f" onClick={nastepne}>{odp === null ? "Losuj inne" : "Następne pytanie"}</button>
+        <button type="button" className="ia-play" onClick={nastepne}>{odp === null ? "Losuj inne" : "Następne pytanie"}</button>
         <span>Wynik: {wynik[0]} z {wynik[1]}</span>
       </div>
     </figure>

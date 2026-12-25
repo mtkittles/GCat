@@ -127,7 +127,7 @@ describe("1.2 Atlas metod obróbki ubytkowej", () => {
     expect(b.textContent).toContain("Obróbka elektrochemiczna");
     suwak(b, 20);
     expect(b.querySelector("output")!.textContent).toBe("20%");
-    expect(b.textContent).toContain("Odtwórz ruch");
+    expect(b.textContent).toContain("Odtwórz");
   });
 });
 

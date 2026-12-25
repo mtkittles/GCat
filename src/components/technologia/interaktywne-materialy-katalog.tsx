@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { MATERIALY, STATUS_OPIS, vcOf, vcStatus } from "@/lib/materialy";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -22,7 +22,7 @@ const WIERSZ: Record<Stan, { stan: string; grupa: string; ok: boolean }> = {
 /** 09.01: rysunek → stan i twardość → litera ISO 513 → wiersz tabeli ISCAR; podświetlenie przechodzi po łańcuchu. */
 export function MaterialWiersz() {
   const [s, setS] = useState<Stan>("ulep");
-  const [ref, t, play, setPlay] = useClock(true, true);
+  const [ref, t, play, setPlay] = useClock();
   const w = WIERSZ[s];
   const krok = play ? Math.floor(t / 1.1) % 5 : 4;
   const box = (i: number, x: number, h1: string, h2: string, zly = false) => {
@@ -41,9 +41,9 @@ export function MaterialWiersz() {
     <Fig id="tmw" title="Od oznaczenia do wiersza w tabeli" h={176}
       legend={[["acc", "krok, który już masz"], ["stock", "krok przed Tobą"]]}
       caption={<>Przykład 42CrMo4. Grupy ISCAR według VDI 3323 dla stali niskostopowej: wyżarzonej ok. 200 HB i ulepszonej ok. 300 HB, jak w panelu niżej.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Stan półfabrykatu" radio v={s} set={(v) => setS(v as Stan)} items={STANY} />
-        <Odtworz play={play} set={setPlay} />
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <p className="t83-dna" aria-live="polite">{w.ok ? <>Stan {w.stan} prowadzi do wiersza: {w.grupa} w tabeli ISCAR. Teraz wybierz operację i narzędzie.</> : <>Bez stanu i twardości nie wybierzesz wiersza. Sprawdź świadectwo partii albo kartę operacji poprzedzającej.</>}</p>
       </div>}>
       {(c) => (
@@ -72,7 +72,7 @@ export function CwInconel() {
     <Fig id="tci" title="Inconel 718: toczenie i wiercenie" h={150}
       legend={[["acc", "zakres z tabeli"]]}
       caption={<>Dane z panelu: toczenie według tabeli {m.vc.tocz.narz}, wiercenie według tabeli IC908. Skala logarytmiczna, <i>v</i><sub>c</sub> [m/min].</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Pytanie q="Skąd weźmiesz prędkość do obliczenia obrotów wiertła?" dobra={1}
           odp={[`Z zakresu toczenia ${tz[0]}–${tz[1]} m/min`, "Z danych producenta dla konkretnego wiertła, materiału i warunków", "Ze środka zakresu innego materiału grupy S"]}
           wyj={(i) => i === 1 ? <>Zakres toczenia dotyczy innej operacji i innego narzędzia. Twardość 350 HB opisuje wybrany przykład. Gdy nie masz karty wiertła, zapisz brak danych zamiast liczby.</>
@@ -100,7 +100,7 @@ export function CwTwardosc() {
     <Fig id="tct" title="Wałek 42CrMo4: której twardości szukasz?" h={160}
       legend={[["acc", "stan w chwili toczenia"], ["stock", "stan po obróbce cieplnej"]]}
       caption={<>Kolejność operacji w przykładzie: dostawa, toczenie zgrubne, obróbka cieplna, operacje wykańczające. Twardości przyjęte do ćwiczenia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Pytanie q="Rysunek podaje 50 HRC po końcowej obróbce cieplnej. Z której wartości skorzystasz przy toczeniu zgrubnym?" dobra={1}
           odp={["50 HRC z rysunku", "Twardość materiału w chwili skrawania, ze świadectwa i kart operacji", "Brakuje danych, więc biorę najtwardszy wiersz"]}
           wyj={(i) => i === 1 ? <>Toczysz przed obróbką cieplną, więc szukasz wiersza dla stanu dostawy, o ile nic go po drodze nie zmieniło. Jeśli go nie znasz, wskaż brakującą informację.</>

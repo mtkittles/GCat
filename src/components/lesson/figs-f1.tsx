@@ -118,7 +118,7 @@ export function AbsIncPlate() {
           <T x={m.X(80) + 8} y={m.Y(25) + 4} cls="t-acc t-b t-mono">{inc[1]}</T>
           <T x={m.X(40)} y={m.Y(50) - 8} anchor="middle" cls="t-acc t-b t-mono">{inc[2]}</T>
           <T x={m.X(0) - 8} y={m.Y(25) + 4} anchor="end" cls="t-acc t-b t-mono">{inc[3]}</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Y0" pos="sw" cls="t-b t-mono" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Y0" pos="sw" cls="t-b t-mono" dot="pt-acc" />
           <Pt x={m.X(80)} y={m.Y(0)} label="X80 Y0" pos="se" cls="t-b t-mono" />
           <Pt x={m.X(80)} y={m.Y(50)} label="X80 Y50" pos="ne" cls="t-b t-mono" />
           <Pt x={m.X(0)} y={m.Y(50)} label="X0 Y50" pos="nw" cls="t-b t-mono" />
@@ -221,7 +221,7 @@ export function IncContour() {
           })}
           {inc.map((t, i) => <T key={t} x={m.X(lab[i][0])} y={m.Y(lab[i][1]) + 4} anchor={lab[i][2]} cls="t-acc t-b t-mono">{t}</T>)}
           {[[10, 6], [27, 15], [35, 23], [43, 15]].map(([x, y], i) => <Step key={i} x={m.X(x)} y={m.Y(y)} n={i + 1} />)}
-          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Y0" pos="sw" cls="t-b t-mono" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Y0" pos="sw" cls="t-b t-mono" dot="pt-acc" />
           <Pt x={m.X(20)} y={m.Y(0)} label="X20 Y0" pos="se" cls="t-b t-mono t-sm" />
           <Pt x={m.X(20)} y={m.Y(30)} label="X20 Y30" pos="nw" cls="t-b t-mono t-sm" />
           <Pt x={m.X(50)} y={m.Y(30)} label="X50 Y30" pos="ne" cls="t-b t-mono t-sm" />
@@ -246,7 +246,7 @@ export function InchHole() {
           <circle cx={m.X(38.1)} cy={m.Y(19.05)} r={3 * m.u} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
           <line x1={m.X(0) - 76} y1={m.Y(19.05)} x2={m.X(38.1) + 3 * m.u + 8} y2={m.Y(19.05)} className="axis-c" />
           <line x1={m.X(38.1)} y1={m.Y(19.05) - 3 * m.u - 8} x2={m.X(38.1)} y2={m.Y(0) + 26} className="axis-c" />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" dot="pt-acc" />
           <Dim c={c} x1={m.X(0)} y1={m.Y(0)} x2={m.X(38.1)} y2={m.Y(0)} off={22} label="1,5″ = 38,1" lside={1} />
           <Dim c={c} x1={m.X(0)} y1={m.Y(0)} x2={m.X(0)} y2={m.Y(19.05)} off={-66} label="" lside={-1} />
           <T x={m.X(0) - 33} y={m.Y(9.5) - 4} anchor="middle" cls="t-mono t-dim">0,75″</T>
@@ -272,7 +272,7 @@ export function UnitsCompare() {
           <T x={m.X(4)} y={m.Y(22) + 4} cls="t-cut t-b t-mono">G21: 2 mm</T>
           <line x1={m.X(0)} y1={m.Y(9)} x2={m.X(50.8) - 2} y2={m.Y(9)} className="p-acc thick" markerEnd={c.a("acc")} />
           <T x={m.X(52)} y={m.Y(9) + 4} cls="t-acc t-b t-mono">G20: 50,8 mm</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" dot="pt-acc" />
           <Dim x1={m.X(0)} y1={m.Y(0)} x2={m.X(80)} y2={m.Y(0)} off={18} label="80 mm" c={c} lside={1} />
         </g>
       )}

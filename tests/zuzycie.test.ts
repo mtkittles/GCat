@@ -43,11 +43,11 @@ describe("grafiki", () => {
   });
   it("próba: ukryty ostatni pomiar daje komunikat, prognoza jest podpisana jako ekstrapolacja", () => {
     const el = pokaz(WearTest), w = () => el.querySelector(".ws-wynik")!.textContent; expect(w()).toContain("20 min 45 s"); expect(el.textContent).not.toContain("24 min"); klik(el, "Pokaż prognozę z dwóch pomiarów"); expect(el.textContent).toContain("Ekstrapolacja, nie wynik."); expect(el.textContent).toContain("3 min 15 s wcześniej");
-    klik(el, "22"); expect(w()).toBe("Nie zarejestrowano osiągnięcia progu."); klik(el, "Od początku"); ustaw(el, 0, "0.24"); expect(w()).toContain("17 min");
+    klik(el, "22"); expect(w()).toBe("Nie zarejestrowano osiągnięcia progu."); klik(el, "Przywróć przykład"); ustaw(el, 0, "0.24"); expect(w()).toContain("17 min");
   });
   it("wymiar: wałek ponad, otwór poniżej granicy", () => { const el = pokaz(WearDimension); expect(el.textContent).toContain("⌀40,063 mm, 0,038 mm ponad"); expect(el.textContent).toContain("⌀39,937 mm, 0,038 mm poniżej"); ustaw(el, 0, "0.1"); expect(el.textContent).toContain("w polu tolerancji"); });
   it("seria: reakcja za wcześnie, w porę i za późno", () => {
     const el = pokaz(WearSeries), dalej = (n: number) => { for (let i = 0; i < n; i++) klik(el, "Następna sztuka"); }, stop = () => { klik(el, "Zatrzymaj i sprawdź krawędź"); return el.querySelector(".t83-dna")!.textContent; };
-    expect(stop()).toContain("Wcześnie."); klik(el, "Od początku"); dalej(8); expect(stop()).toContain("Dobry moment."); klik(el, "Od początku"); dalej(10); expect(stop()).toContain("Za późno. Sztuka 11");
+    expect(stop()).toContain("Wcześnie."); klik(el, "Zacznij od nowa"); dalej(8); expect(stop()).toContain("Dobry moment."); klik(el, "Zacznij od nowa"); dalej(10); expect(stop()).toContain("Za późno. Sztuka 11");
   });
 });

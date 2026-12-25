@@ -6,7 +6,7 @@ import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { stozek } from "@/lib/otwory";
 import { czasPosuwu, etapyG76, granicaH7, naddatek, naddatekHartner, nastawa, ruchyWytaczania, sprawdzian, warstwa, warstwaZakres, wzgledemGranic } from "@/lib/rozwiercanie";
 import { useMedia } from "@/lib/ui/prefs";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Rozwiertak i wytaczadło (raport 01–09, E7c: karty 04.13–04.14). Rachunki: lib/rozwiercanie.ts. Proporcje poglądowe, warstwy przesadzone. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -15,13 +15,13 @@ const P = (p: [number, number][], z = true) => p.map(([x, y], i) => `${i ? "L" :
 const kolo = (cx: number, cy: number, r: number) => `M${r1(cx - r)} ${r1(cy)}a${r1(r)} ${r1(r)} 0 1 0 ${r1(2 * r)} 0a${r1(r)} ${r1(r)} 0 1 0 ${r1(-2 * r)} 0Z`;
 
 /* ================= naddatek i przesunięta oś: rozwiertak (04.13) i wytaczadło (04.14) ================= */
-export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczadlo" }) {
+export const WarstwaNaddatku = zPrzykladem(function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczadlo" }) {
   const roz = wariant === "rozwiertak", D = roz ? 10 : 30, id = useId().replace(/:/g, "");
   const [dTxt, setDTxt] = useState("9.80"), [eR, setER] = useState(0), [eW, setEW] = useState("0");
   const dRoz = Number(dTxt.replace(",", ".")), dOk = Number.isFinite(dRoz) && dRoz >= 9.6 && dRoz < 10;
   const d = roz ? (dOk ? dRoz : 9.8) : 29.6, e = roz ? eR : Number(eW);
   const { a, a2 } = naddatek(D, d), w = warstwaZakres(D, d, e), k = roz ? 200 : 150;
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const cx = 128, cy = 116, R = 88, r = R - a2 * k, ex = e * k, fi = (t * 0.9) % (2 * Math.PI);
   const pod = warstwa(D, d, e, fi), tip: [number, number] = [cx + R * Math.cos(fi), cy - R * Math.sin(fi)];
   const hart = roz ? naddatekHartner(D) : null;
@@ -31,12 +31,12 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
       caption={roz
         ? <>Okrąg D leży na osi z programu. Warstwa przesadzona {k} razy. Rozwiertak prowadzi się w otworze wstępnym, więc nie zakładaj, że przesunie oś.</>
         : <>Okrąg Ø30 leży na osi z programu, okrąg Ø29,6 — na osi otworu wstępnego. Warstwa przesadzona {k} razy, przekrój dwóch idealnych równoległych walców.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         {roz ? <>
           <div className="ws-row rz-pole"><label htmlFor={`${id}d`}>Zmierzona średnica przed obróbką [mm]</label>
             <input id={`${id}d`} inputMode="decimal" value={dTxt} onChange={(ev) => setDTxt(ev.target.value)} aria-invalid={!dOk} aria-describedby={`${id}dp`} />
             <span id={`${id}dp`} className="rz-pomoc">{dOk ? "Od 9,6 do 9,99 mm." : "Wpisz liczbę od 9,6 do 9,99 mm; rachunek używa 9,8."}</span></div>
-          <Suwak id={`${id}e`} sym="e" min={0} max={0.15} step={0.01} v={eR} set={setER} txt={`${pl(eR)} mm`} />
+          <Suwak id={`${id}e`} n="Przesunięcie osi otworu" sym="e" min={0} max={0.15} step={0.01} v={eR} set={setER} txt={`${pl(eR)} mm`} />
         </> : <Przyciski label="Oś otworu wstępnego" radio v={eW} set={setEW} items={[["0", "Oś zgodna"], ["0.15", "Przesunięta o 0,15"], ["0.25", "Przesunięta o 0,25"]]} />}
         <dl className="mht-dl" aria-live="polite">
           <div><dt>a (na Ø)</dt><dd>{pl(a, 3)} mm</dd></div>
@@ -49,7 +49,7 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
           ? `Po jednej stronie brakuje ${pl(-w.min, 3)} mm materiału: ${roz ? "rozwiertak nie zbierze tam warstwy, a otwór zostaje przesunięty" : "ostrze nie dotknie tam ścianki i położenia nie poprawi"}.`
           : e > 0 ? `Warstwa jest dodatnia na całym obwodzie, ale nierówna. ${roz ? "Sprawdź położenie otworu przed rozwiercaniem." : "Sprawdź jeszcze minimalną głębokość skrawania płytki w katalogu."}`
           : `Przy wspólnej osi zostaje ${pl(a2, 3)} mm na stronę.`}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
         <defs>
@@ -64,14 +64,14 @@ export function WarstwaNaddatku({ wariant }: { wariant: "rozwiertak" | "wytaczad
         <line x1={cx - R - 30} x2={cx + R + 30} y1={cy} y2={cy} className="axis-c" /><line x1={cx} x2={cx} y1={cy - R - 26} y2={cy + R + 26} className="axis-c" />
         {e > 0 && <><line x1={cx + ex} x2={cx + ex} y1={cy - 16} y2={cy + 16} className="p-cons" /><Dim c={c} x1={cx} y1={cy + 34} x2={cx + ex} y2={cy + 34} label="e" lside={1} /></>}
         <path d={P([tip, [tip[0] - 14 * Math.cos(fi - 0.35), tip[1] + 14 * Math.sin(fi - 0.35)], [tip[0] - 14 * Math.cos(fi + 0.35), tip[1] + 14 * Math.sin(fi + 0.35)]])} className="cutter" />
-        <circle cx={tip[0]} cy={tip[1]} r={2.6} className={pod > 0 ? "pt-acc" : "pt-rap"} />
+        <circle cx={tip[0]} cy={tip[1]} r={2.6} className={pod > 0 ? "pt-acc" : "pt"} />
         <T x={244} y={30} cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "Ø30: oś z programu"}</T>
         <T x={244} y={46} cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "Ø29,6: otwór wstępny"}</T>
         <T x={244} y={210} cls="t-sm t-dim">warstwa ×{k}</T>
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= 04.13: dwa warunki przejścia przez płytę ================= */
 export function PrzejscieRozwiercania() {
@@ -106,7 +106,7 @@ export function PrzejscieRozwiercania() {
 
 /* ================= 04.13: G85 a G86, powrót G98 i G99 ================= */
 export function CyklRozwiercania() {
-  const [kod, setKod] = useState("85"), [pow, setPow] = useState("99"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [kod, setKod] = useState("85"), [pow, setPow] = useState("99"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const START = 10, R = 2, Z = -22, F = 100, g98 = pow === "98", ruchy = ruchyWytaczania(kod === "85" ? 85 : 86, START, R, Z, g98);
   const czas = czasPosuwu(ruchy, F), Y = (z: number) => r1(22 + (12 - z) * 6), X0 = 186;
   const dl = ruchy.map((m) => (m.typ === "stop" ? 0.8 : m.typ === "szybko" ? Math.abs(m.z1 - m.z0) / 40 : (Math.abs(m.z1 - m.z0) / F) * 15)), suma = dl.reduce((s, x) => s + x, 0);
@@ -117,7 +117,7 @@ export function CyklRozwiercania() {
     <Fig id="rzc" code="G85 G86" title="Wyjście z otworu: G85 i G86, powrót G99 i G98" h={262}
       legend={[["cut", "posuw"], ["rap", "szybko"], ["bad", "ryzyko zarysowania"], "stock"]}
       caption={<>Płyta 20 mm, otwór przelotowy, stała skala w Z. Strzałki rozsunięto dla czytelności, X i Y są stałe. Czas tylko ruchów na posuwie, bez przyspieszeń.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Cykl" radio v={kod} set={setKod} items={[["85", "G85"], ["86", "G86"]]} />
         <Przyciski label="Powrót" radio v={pow} set={setPow} items={[["99", "G99 do R2"], ["98", "G98 do Z10"]]} />
         <dl className="mht-dl" aria-live="polite">
@@ -150,7 +150,7 @@ export function CyklRozwiercania() {
 /* ================= 04.13: kontrola Ø10 H7 — średnicówka i sprawdzian ================= */
 const ODCZYTY = [10.006, 10.012, 10.018];
 export function PomiarH7() {
-  const [tryb, setTryb] = useState("s"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false), g = granicaH7(10);
+  const [tryb, setTryb] = useState("s"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(), g = granicaH7(10);
   const X = (d: number) => r1(40 + (d - 9.995) * 9333), u = play ? ((t - t0) / 5) % 1 : 1;
   return (
     <Fig id="rzh" title="Ø10 H7: odczyty średnicówki i sprawdzian graniczny" h={tryb === "s" ? 150 : 200}
@@ -158,7 +158,7 @@ export function PomiarH7() {
       caption={tryb === "s"
         ? <>Największy odczyt z kilku przekrojów i dwóch kierunków dla trzech otworów. To odczyt granic, nie pełna ocena zgodności: potrzebna jeszcze niepewność i reguła decyzyjna.</>
         : <>Idealne sprawdziany: przechodni 10,000, nieprzechodni 10,015. Prawdziwe mają własne tolerancje i naddatek na zużycie strony przechodniej. Sprawdzian nie podaje wartości.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Metoda" radio v={tryb} set={setTryb} items={[["s", "Średnicówka"], ["g", "Sprawdzian"]]} />
         <ul className="rz-lista" aria-live="polite">
           {ODCZYTY.map((d, i) => {
@@ -201,7 +201,7 @@ export function PomiarH7() {
 
 /* ================= 04.14: G76 — orientacja, odsunięcie Q, powrót G98 ================= */
 export function EtapyG76() {
-  const [kier, setKier] = useState("od"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [kier, setKier] = useState("od"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const etapy = etapyG76(20, 2, -25, 0.2, true), dl = [0.9, 2.6, 0.9, 0.9, 1.2, 0.9], suma = dl.reduce((s, x) => s + x, 0);
   let u = play ? (t - t0) % (suma + 1) : dl[0] + dl[1] + dl[2] + dl[3], i = 0;
   while (i < etapy.length - 1 && u > dl[i]) { u -= dl[i]; i++; }
@@ -213,7 +213,7 @@ export function EtapyG76() {
     <Fig id="g76e" code="G76" title="G76 na frezarce: orientacja, odsunięcie Q, powrót G98" h={240}
       legend={[["cut", "posuw"], ["rap", "szybko"], ["acc", "odsunięcie Q (przesadzone)"], ["bad", "kolizja"], "stock"]}
       caption={<>Przykład do odczytu: G98 G76 Z−25 R2 Q0,2 F127 od Z20. Kierunek odsunięcia ustala parametr maszyny, ostrze ustawia się przy orientacji wrzeciona. Q przesadzone.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Ostrze po orientacji" radio v={kier} set={setKier} items={[["od", "Q od ścianki"], ["do", "Q w ściankę"]]} />
         <ol className="rz-etapy">{etapy.map((x) => <li key={x.n} aria-current={play && x.n === e.n ? "step" : undefined}>{x.opis}</li>)}</ol>
         <p className="t83-dna" aria-live="polite">{kier === "od" ? "Płytka odchodzi od ścianki o 0,2 mm. Po przeciwnej stronie korpus też potrzebuje luzu, a powrót na oś odbywa się nad detalem." : "Odsunięcie w stronę płytki wbija ostrze w ściankę o 0,2 mm, a wyjazd szybki ciągnie je po gotowej powierzchni."}</p>
@@ -226,7 +226,7 @@ export function EtapyG76() {
         <line x1={cx} x2={cx} y1={4} y2={Y(-27)} className="axis-c" />
         <rect x={cx - 26 + qx} y={4} width={52} height={Y(z) - 12} className="holder" />
         <path d={P([[cx + 18 + qx, Y(z) - 12], [tipX, Y(z) - 3], [tipX - 4, Y(z) + 2], [cx + 14 + qx, Y(z) - 4]])} className={kol ? "p-fill-bad" : "cutter"} />
-        <circle cx={tipX} cy={Y(z) - 1} r={2.4} className={kol ? "pt-rap" : "pt-acc"} />
+        <circle cx={tipX} cy={Y(z) - 1} r={2.4} className={kol ? "pt" : "pt-acc"} />
         {wb && <line x1={cx + Rw - 1} x2={cx + Rw - 1} y1={Y(z) + 2} y2={Y(-20)} className="p-bad thick" />}
         {i === 2 && play && <T x={cx} y={Y(-25) + 20} anchor="middle" cls="t-sm t-acc t-b">orientacja w cyklu</T>}
         {/* widok z góry: płytka, ścianka, luz */}
@@ -246,15 +246,15 @@ export function NastawaSkali() {
   const kat = (ev: React.PointerEvent<SVGElement>) => { const b = (ev.currentTarget.ownerSVGElement ?? (ev.currentTarget as unknown as SVGSVGElement)).getBoundingClientRect(); return Math.atan2(ev.clientY - (b.top + b.height * 0.5), ev.clientX - (b.left + b.width * (120 / 360))); };
   return (
     <Fig id="g76n" title="Nastawa średnicy: skala z 50 działkami" h={210}
-      legend={[["acc", "kreska odniesienia"], ["cut", "ruch suwaka z płytką"]]}
+      legend={[["acc", "kreska odniesienia"], ["s2", "ruch suwaka z płytką"]]}
       caption={<>Skala głowicy CoroBore 825: pełny obrót przesuwa płytkę o 0,25 mm promieniowo, więc średnica rośnie o 0,50 mm. Inna głowica — instrukcja jej producenta.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <p className="t83-dna">Zadanie: po próbie otwór ma Ø29,980, cel Ø30,000. Ile działek?</p>
+      notes={<div className="wzor-suwaki fig-ws">
+        <p className="mz-q">Zadanie: po próbie otwór ma Ø29,980, cel Ø30,000. Ile działek?</p>
         <div className="ia-akcje" role="group" aria-label="Obrót skali">
-          <button type="button" className="pill-f" onClick={() => setDz(dz - 1)}>−1 działka</button>
-          <button type="button" className="pill-f" onClick={() => setDz(dz + 1)}>+1 działka</button>
-          <button type="button" className="pill-f" onClick={() => setDz(dz + 50)}>+1 obrót</button>
-          <button type="button" className="pill-f" onClick={() => setDz(0)}>Zeruj</button>
+          <button type="button" className="ia-play" onClick={() => setDz(dz - 1)}>−1 działka</button>
+          <button type="button" className="ia-play" onClick={() => setDz(dz + 1)}>+1 działka</button>
+          <button type="button" className="ia-play" onClick={() => setDz(dz + 50)}>+1 obrót</button>
+          <button type="button" className="ia-play" onClick={() => setDz(0)}>Zeruj</button>
         </div>
         <dl className="mht-dl" aria-live="polite" id={`${id}w`}>
           <div><dt>Działki</dt><dd>{dz}</dd></div>
@@ -275,7 +275,7 @@ export function NastawaSkali() {
         <path d="M120 22l-6-12h12z" className="pt-acc" />
         <rect x={232} y={94} width={92} height={16} className="holder" />
         <path d={P([[324 + Math.max(-14, Math.min(14, n.dr * 300)), 96], [338 + Math.max(-14, Math.min(14, n.dr * 300)), 102], [324 + Math.max(-14, Math.min(14, n.dr * 300)), 108]])} className="cutter" />
-        {dz !== 0 && <line x1={280} x2={280 + Math.sign(dz) * Math.max(10, Math.min(60, Math.abs(n.dr) * 300))} y1={128} y2={128} className="p-cut thick" markerEnd={c.a("cut")} />}
+        {dz !== 0 && <line x1={280} x2={280 + Math.sign(dz) * Math.max(10, Math.min(60, Math.abs(n.dr) * 300))} y1={128} y2={128} className="p-s2 thick" markerEnd={c.a("s2")} />}
         <T x={280} y={148} anchor="middle" cls="t-sm">suwak: {dz >= 0 ? "+" : ""}{pl(n.dr, 3)} mm</T>
         <T x={280} y={162} anchor="middle" cls="t-sm t-dim">promieniowo</T>
         <T x={120} y={198} anchor="middle" cls="t-sm t-dim">przeciągnij skalę albo użyj przycisków</T>
@@ -302,7 +302,7 @@ export function GlowiceWytaczarskie() {
       {kind === "d" && <g>
         <circle cx={cx - 8} cy={64} r={13} className="panel-bg" />
         {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={cx - 8 + 13 * Math.cos(a)} y1={64 - 13 * Math.sin(a)} x2={cx - 8 + (k % 3 ? 10 : 8) * Math.cos(a)} y2={64 - (k % 3 ? 10 : 8) * Math.sin(a)} className="p-acc" />; })}
-        <line x1={cx + 14} x2={cx + Rb - 14} y1={yc - 30} y2={yc - 30} className="p-cut" markerEnd={c.a("cut")} />
+        <line x1={cx + 14} x2={cx + Rb - 14} y1={yc - 30} y2={yc - 30} className="p-s2" markerEnd={c.a("s2")} />
       </g>}
       <line x1={cx} y1={4} x2={cx} y2={yb + 4} className="axis-c" />
     </g>;
@@ -310,7 +310,7 @@ export function GlowiceWytaczarskie() {
   const tylko = waski ? g : null;
   return (
     <Fig id="g76hz" code="wytaczadło" title="Głowica wytaczarska zgrubna i dokładna w otworze" w={tylko ? 200 : 360} h={260} tel="200 / 260"
-      legend={[["acc", "krawędź skrawająca i skala"], ["cut", "ruch suwaka"], "stock", "dim"]}
+      legend={[["acc", "krawędź skrawająca i skala"], ["s2", "ruch suwaka"], "stock", "dim"]}
       caption={<>Nad ostrzami otwór wytoczony, pod nimi wstępny, mniejszy o ap. Głowica zgrubna z dwoma ostrzami, dokładna z jednym, suwakiem i skalą nastawy. Proporcje poglądowe.</>}
       notes={waski ? <Przyciski label="Głowica" radio v={g} set={setG} items={[["z", "Zgrubna"], ["d", "Dokładna"]]} /> : undefined}>
       {(c) => {

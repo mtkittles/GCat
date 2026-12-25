@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { Fig, T } from "@/components/fig";
-import { Przyciski, Suwak } from "./interaktywne-obliczenia";
+import { Przelaczniki, Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Karta 04.01 „Geometria ostrza” (raport 01–09, E6; prototyp GCat-Geometria-ostrza.html): trzy widoki jednego ostrza
@@ -38,7 +38,7 @@ function Presety({ set }: { set: (p: typeof ILUSTRACJA) => void }) {
 }
 
 /* ================= 1. klin w przekroju Po ================= */
-export function KlinPo() {
+export const KlinPo = zPrzykladem(function KlinPo() {
   const id = useId();
   const [s, setS] = useState({ a: ILUSTRACJA.a, g: ILUSTRACJA.g });
   const { a, g } = s, b = betaO(a, g);
@@ -50,14 +50,15 @@ export function KlinPo() {
   const aLab: Pt = [161 + 150 * cos(a / 2), 232 - 150 * sin(a / 2) - (a < 6 ? 10 : 0)];
   return (
     <Fig id="go1" w={440} h={300} title="Klin ostrza w płaszczyźnie ortogonalnej Po"
-      legend={[["acc", "powierzchnie ostrza i kąt ostrza βo"], ["arc", "ślad Pr i kąt natarcia γo"], ["cut", "ślad Ps i kąt przyłożenia αo"]]}
+      legend={[["acc", "powierzchnie ostrza i kąt ostrza βo"], ["s2", "ślad Pr i kąt natarcia γo"], ["s3", "ślad Ps i kąt przyłożenia αo"]]}
       caption={<>Ślady płaszczyzn Pr i Ps przecinają się w punkcie A. Kąty narzędzia w układzie narzędzia; zakres suwaków ograniczony do geometrii, którą da się poprawnie narysować.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Presety set={(x) => setS({ a: x.a, g: x.g })} />
         <div className="ws-rows">
-          <Suwak id={`${id}-a`} sym="αₒ" min={3} max={16} step={1} v={a} set={(v) => setS((x) => ({ ...x, a: v }))} txt={`${fmt(a)}°`} />
-          <Suwak id={`${id}-g`} sym="γₒ" min={-15} max={24} step={1} v={g} set={(v) => setS((x) => ({ ...x, g: v }))} txt={`${fmt(g)}°`} />
+          <Suwak id={`${id}-a`} n="Kąt przyłożenia" sym="α_o" min={3} max={16} step={1} v={a} set={(v) => setS((x) => ({ ...x, a: v }))} txt={`${fmt(a)}°`} />
+          <Suwak id={`${id}-g`} n="Kąt natarcia" sym="γ_o" min={-15} max={24} step={1} v={g} set={(v) => setS((x) => ({ ...x, g: v }))} txt={`${fmt(g)}°`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <p className="t83-dna" aria-live="polite">βₒ = 90° − αₒ − γₒ = 90° − {fmt(a)}° − ({fmt(g)}°) = <b>{fmt(b)}°</b>. {g < 0 ? "Ujemny kąt natarcia zwiększa kąt ostrza przy stałym kącie przyłożenia." : "Zmień znak kąta natarcia i porównaj kształt klina."}</p>
       </div>}>
       {() => (
@@ -84,11 +85,11 @@ export function KlinPo() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 2. naroże płytki w rzucie na Pr ================= */
 const PLYTKI: [string, number][] = [["C · 80°", 80], ["D · 55°", 55], ["V · 35°", 35], ["T · 60°", 60], ["S · 90°", 90]];
-export function NarozePr() {
+export const NarozePr = zPrzykladem(function NarozePr() {
   const id = useId();
   const [e, setE] = useState(ILUSTRACJA.e);
   const [k0, setK] = useState(ILUSTRACJA.k);
@@ -110,17 +111,18 @@ export function NarozePr() {
   const dl = r * theta * R + prosta;
   return (
     <Fig id="go2" w={440} h={300} title="Naroże płytki w rzucie na płaszczyznę podstawową Pr"
-      legend={[["acc", "czynny odcinek krawędzi i εr"], ["arc", "kąt przystawienia κr"], ["cut", "κ′r"], ["cons", "teoretyczny wierzchołek i ślad Pf"], "stock"]}
+      legend={[["acc", "czynny odcinek krawędzi i εr"], ["s2", "kąt przystawienia κr"], ["s3", "κ′r"], ["cons", "teoretyczny wierzchołek i ślad Pf"], "stock"]}
       caption={<>Powiększenie naroża przy toczeniu wzdłużnym, posuw w lewo. Długość czynnego odcinka dla jednego zarysu, bez śladu poprzedniego obrotu.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Presety set={(p) => { setE(p.e); setK(p.k); }} />
         <Przyciski label="Płytka" radio v={String(e)} set={(v) => setE(Number(v))} items={PLYTKI.map(([t, n]) => [String(n), t])} />
         <div className="ws-rows">
-          <Suwak id={`${id}-k`} sym="κᵣ" min={45} max={kMax} step={1} v={k} set={setK} txt={`${fmt(k)}°`} />
-          <Suwak id={`${id}-r`} sym="rε" min={0} max={1.6} step={0.1} v={r} set={setR} txt={`${fmt(r, 1)} mm`} />
-          <Suwak id={`${id}-f`} sym="f" min={0.05} max={0.5} step={0.01} v={f} set={setF} txt={`${fmt(f, 2)} mm/obr`} />
-          <Suwak id={`${id}-d`} sym="aₚ" min={0.2} max={4} step={0.1} v={d} set={setD} txt={`${fmt(d, 1)} mm`} />
+          <Suwak id={`${id}-k`} n="Kąt przystawienia" sym="κ_r" min={45} max={kMax} step={1} v={k} set={setK} txt={`${fmt(k)}°`} />
+          <Suwak id={`${id}-r`} n="Promień naroża" sym="r_ε" min={0} max={1.6} step={0.1} v={r} set={setR} txt={`${fmt(r, 1)} mm`} />
+          <Suwak id={`${id}-f`} n="Posuw" sym="f" min={0.05} max={0.5} step={0.01} v={f} set={setF} txt={`${fmt(f, 2)} mm/obr`} />
+          <Suwak id={`${id}-d`} n="Głębokość skrawania" sym="a_p" min={0.2} max={4} step={0.1} v={d} set={setD} txt={`${fmt(d, 1)} mm`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <p className="t83-dna" aria-live="polite">κ′ᵣ = 180° − {fmt(k)}° − {fmt(e)}° = <b>{fmt(b)}°</b>, ψᵣ = 90° − κᵣ = <b>{fmt(psiR(k))}°</b> (konwencja ISO 3002-1). Łuk i odcinek ≈ {fmt(dl, 2)} mm. {prosta ? <>Na prostej h ≈ f · sin κᵣ = {fmt(hToczenia(f, k), 4)} mm.</> : "Pracuje tylko naroże."}</p>
       </div>}>
       {(c) => (
@@ -148,10 +150,10 @@ export function NarozePr() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 3. model płaszczyzn i widok w Ps (pochylenie λs) ================= */
-export function PlaszczyznyPs() {
+export const PlaszczyznyPs = zPrzykladem(function PlaszczyznyPs() {
   const id = useId();
   const [l, setL] = useState(0);
   const [u, setU] = useState(32);
@@ -172,19 +174,16 @@ export function PlaszczyznyPs() {
   const znak = l > 0 ? "dodatni" : l < 0 ? "ujemny" : "zero";
   return (
     <Fig id="go3" w={440} h={300} title="Płaszczyzny odniesienia i kąt pochylenia λs"
-      legend={[["arc", "Pr"], ["cut", "Ps"], ["rap", "Po"], ["cons", "Pf"], ["acc", "krawędź S"]]}
+      legend={[["s2", "Pr"], ["s3", "Ps"], ["con", "Po"], ["cons", "Pf"], ["acc", "krawędź S"]]}
       caption={<>Lokalny fragment ostrza; przeciągnij model albo użyj suwaków obrotu. Kąt λs odczytujesz w przekroju 2D na dole: patrzysz od naroża wzdłuż S, ruch główny w dół.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-l`} sym="λₛ" min={-15} max={15} step={1} v={l} set={setL} txt={`${fmt(l)}°`} />
-          <Suwak id={`${id}-u`} sym="obrót" min={-180} max={180} step={1} v={u} set={setU} txt={`${fmt(u)}°`} />
-          <Suwak id={`${id}-v`} sym="wznios" min={-80} max={80} step={1} v={v} set={setV} txt={`${fmt(v)}°`} />
+          <Suwak id={`${id}-l`} n="Kąt pochylenia krawędzi" sym="λ_s" min={-15} max={15} step={1} v={l} set={setL} txt={`${fmt(l)}°`} />
+          <Suwak id={`${id}-u`} n="Obrót widoku" min={-180} max={180} step={1} v={u} set={setU} txt={`${fmt(u)}°`} />
+          <Suwak id={`${id}-v`} n="Wznios widoku" min={-80} max={80} step={1} v={v} set={setV} txt={`${fmt(v)}°`} />
         </div>
-        <div className="go-pl" role="group" aria-label="Płaszczyzny">
-          {([["pr", "Pr"], ["ps", "Ps"], ["po", "Po"], ["pf", "Pf"]] as const).map(([kk, t]) => (
-            <button key={kk} type="button" className="pill-f" aria-pressed={on[kk]} onClick={() => setOn((x) => ({ ...x, [kk]: !x[kk] }))}>{t}</button>
-          ))}
-        </div>
+        <div className="ia-akcje"><Przywroc /></div>
+        <Przelaczniki label="Pokaż płaszczyzny" items={([["pr", "Pr"], ["ps", "Ps"], ["po", "Po"], ["pf", "Pf"]] as const).map(([k, n]) => ({ n, on: on[k], set: (v: boolean) => setOn((x) => ({ ...x, [k]: v })) }))} />
         <p className="t83-dna" aria-live="polite">λₛ = {fmt(l)}°: {znak === "zero" ? "krawędź leży w Pr." : `kąt ${znak} w przyjętej orientacji widoku (krawędź wznosi się ${l > 0 ? "przeciwnie do" : "zgodnie z"} założonym ruchem głównym).`} Przy κᵣ = 90° płaszczyzny Po i Pf pokrywają się.</p>
       </div>}>
       {(c) => (
@@ -215,4 +214,4 @@ export function PlaszczyznyPs() {
       )}
     </Fig>
   );
-}
+});

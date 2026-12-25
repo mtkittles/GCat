@@ -30,7 +30,7 @@ export function T91Part() {
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-22)} y2={m.Y(-23)} off={-14} label="22" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-38)} y2={m.Y(-23)} off={-30} label="38" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-50)} y2={m.Y(-23)} off={-46} label="50" c={c} lside={1} />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>
@@ -53,7 +53,7 @@ export function T91Contour() {
           <polyline points={pts.slice(0, 7).map(([z, r]) => `${m.X(z)},${m.Y(r)}`).join(" ")} className="p-cut thick" />
           <path d={`M ${m.X(-38)} ${m.Y(22)} A ${m.u} ${m.u} 0 0 0 ${m.X(-39)} ${m.Y(23)}`} className="p-arc thick" />
           <polyline points={pts.slice(7).map(([z, r]) => `${m.X(z)},${m.Y(r)}`).join(" ")} className="p-cut thick" markerEnd={c.a("cut")} />
-          <Pt x={m.X(2)} y={m.Y(26)} label="X52 Z2" pos="nw" dot="pt-rap" />
+          <Pt x={m.X(2)} y={m.Y(26)} label="X52 Z2" pos="nw" />
           <Step x={m.X(2) + 12} y={m.Y(9.5) + 4} n={1} />
           <Step x={m.X(-1.5) + 4} y={m.Y(13) - 12} n={2} />
           <Step x={m.X(-22) + 12} y={m.Y(15)} n={3} />
@@ -62,7 +62,7 @@ export function T91Contour() {
           <T x={m.X(-11)} y={m.Y(13) + 16} anchor="middle" cls="t-mono t-sm">Ø26</T>
           <T x={m.X(-30)} y={m.Y(18) + 16} anchor="middle" cls="t-mono t-sm">Ø36</T>
           <T x={m.X(-45)} y={m.Y(23) + 16} anchor="middle" cls="t-mono t-sm">Ø46</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>

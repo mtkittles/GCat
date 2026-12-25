@@ -6,7 +6,7 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { Fig, T } from "@/components/fig";
 import { DX, elementy, NAZWY, odcinki, parametry, profil, rozklad, zRysa, type Param, type RodzajPow } from "@/lib/chropowatosc";
-import { Odtworz, Przyciski, Suwak, useClock } from "@/components/technologia/interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 type Kl = "Ra" | "Rq" | "Rz" | "Rt" | "Rp" | "RSm" | "Rsk";
 const r1 = (v: number) => Math.round(v * 10) / 10, pl = (v: number, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(d).replace("-", "−").replace(".", ",");
@@ -20,8 +20,8 @@ const OPIS: Record<Kl, ReactNode> = {
   Rsk: <>Skośność rozkładu wysokości. Ujemna: gładki wierzch i głębokie rowki. Dodatnia: ostre szczyty. Rku mówi, jak bardzo rozkład jest skupiony w skrajnych punktach.</>,
 };
 const X0 = 16, W = 270, Y0 = 108, X = (i: number, n: number) => r1(X0 + (W * i) / n);
-export default function Parametry() {
-  const id = useId(), [pow, setPow] = useState<RodzajPow>("szlifowana"), [kl, setKl] = useState<Kl>("Ra"), [rysa, setRysa] = useState(0), [ref, t, play, setPlay] = useClock(true);
+export default zPrzykladem(function Parametry() {
+  const id = useId(), [pow, setPow] = useState<RodzajPow>("szlifowana"), [kl, setKl] = useState<Kl>("Ra"), [rysa, setRysa] = useState(0), [ref, t, play, setPlay] = useClock(true, 10.4);
   const o = useMemo(() => {
     const z0 = zRysa(profil(pow), rysa), m = z0.reduce((s, v) => s + v, 0) / z0.length, z = z0.map((v) => v - m), n = z.length - 1;
     // do rysowania: skrajne wartości w grupach po 4 punkty, żeby nie zgubić szczytów
@@ -43,8 +43,8 @@ export default function Parametry() {
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Parametr" v={kl} set={(x) => setKl(x as Kl)} items={[["Ra", "Ra"], ["Rq", "Rq"], ["Rz", "Rz"], ["Rt", "Rt"], ["Rp", "Rp i Rv"], ["RSm", "RSm"], ["Rsk", "Rsk i Rku"]]} />
         <Przyciski label="Powierzchnia" v={pow} set={(x) => setPow(x as RodzajPow)} items={(Object.keys(NAZWY) as RodzajPow[]).map((k) => [k, NAZWY[k]])} />
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}r`} sym="Rysa" min={0} max={8} step={1} v={rysa} set={setRysa} txt={`${rysa} µm`} /></div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-rows"><Suwak id={`${id}r`} n="Głębokość rysy" min={0} max={8} step={1} v={rysa} set={setRysa} txt={`${rysa} µm`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <p className="chr-opis">{OPIS[kl]}</p>
         <dl className="chr-par" aria-live={play ? "off" : "polite"}>{Lp.map(([k, d]) => <div key={k} className={zazn(k) ? "is-on" : undefined}><dt>{k}</dt><dd>{pl(p[k], d)}{k === "RSm" ? " mm" : k === "Rsk" || k === "Rku" ? "" : " µm"}</dd></div>)}</dl>
       </div>}>
@@ -71,4 +71,4 @@ export default function Parametry() {
       )}
     </Fig>
   );
-}
+});

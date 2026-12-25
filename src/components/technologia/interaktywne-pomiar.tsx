@@ -6,7 +6,7 @@ import { GdtView } from "@/components/rys/symbols";
 import type { GdtItem, GdtMod, GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
 import { kolejnoscBaz, odchylkaPozycji, pasMinimalny, premiaMmr } from "@/lib/gdt";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Grafiki interaktywne działu Pomiar i jakość: tolerancje geometryczne (2026-12-16). Rachunki w src/lib/gdt.ts (test tests/gdt.test.ts),
@@ -36,7 +36,7 @@ const PRZYKLADY: Przyklad[] = [
 ];
 export function FrameReader() {
   const [k, setK] = useState<GdtSym>("pos");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const [pick, setPick] = useState<number | null>(null);
   const p = PRZYKLADY.find((x) => x.k === k)!;
   const it = ramka(0, 84, p.k, p.tol, p.dat, { dia: p.dia, size: 22 });
@@ -72,7 +72,7 @@ export function FrameReader() {
 
 /* ================= pozycja otworu: przeciągnij zmierzoną oś ================= */
 const SK = 600, CX = 128, CY = 150, T0 = 0.2, DMIN = 6, XN = 12, YN = 10;
-export function PositionZone() {
+export const PositionZone = zPrzykladem(function PositionZone() {
   const id = useId();
   const [p, setP] = useState<Pt>([0.03, -0.04]);
   const [m, setM] = useState<"" | "M">("");
@@ -97,10 +97,11 @@ export function PositionZone() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wymaganie maksimum materiału" v={m} set={(x) => setM(x as "" | "M")} items={[["", "Bez Ⓜ"], ["M", "Z Ⓜ"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-x`} sym="Δx" min={-0.16} max={0.16} step={0.01} v={p[0]} set={(x) => setP([x, p[1]])} txt={`${pl(p[0])} mm`} />
-          <Suwak id={`${id}-y`} sym="Δy" min={-0.16} max={0.16} step={0.01} v={p[1]} set={(y) => setP([p[0], y])} txt={`${pl(p[1])} mm`} />
-          <Suwak id={`${id}-d`} sym="D" min={6} max={6.1} step={0.01} v={d} set={setD} txt={`${pl(d)} mm`} />
+          <Suwak id={`${id}-x`} n="Odchylenie osi w X" sym="Δx" min={-0.16} max={0.16} step={0.01} v={p[0]} set={(x) => setP([x, p[1]])} txt={`${pl(p[0])} mm`} />
+          <Suwak id={`${id}-y`} n="Odchylenie osi w Y" sym="Δy" min={-0.16} max={0.16} step={0.01} v={p[1]} set={(y) => setP([p[0], y])} txt={`${pl(p[1])} mm`} />
+          <Suwak id={`${id}-d`} n="Średnica otworu" sym="D" min={6} max={6.1} step={0.01} v={d} set={setD} txt={`${pl(d)} mm`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>odchyłka ⌀<b>{pl(dev, 3)}</b></span><span>wolno ⌀<b>{pl(tol)}</b></span>
           <span>{ok ? <b>zgodny</b> : <b className="t-bad">niezgodny</b>}</span>
@@ -113,7 +114,7 @@ export function PositionZone() {
           <circle cx={CX} cy={CY} r={r1((tol / 2) * SK)} className="allow" />
           {m && tol > T0 && <circle cx={CX} cy={CY} r={(T0 / 2) * SK} className="p-acc" fill="none" />}
           <rect x={r1(CX - a * SK)} y={r1(CY - a * SK)} width={r1(2 * a * SK)} height={r1(2 * a * SK)} className="p-cons" fill="none" />
-          <line x1={CX} y1={CY} x2={px} y2={CY} className="p-cut" /><line x1={px} y1={CY} x2={px} y2={py} className="p-arc" />
+          <line x1={CX} y1={CY} x2={px} y2={CY} className="p-s2" /><line x1={px} y1={CY} x2={px} y2={py} className="p-s3" />
           <line x1={CX} y1={CY} x2={px} y2={py} className={ok ? "p-con" : "p-bad"} />
           <circle cx={px} cy={py} r={drag ? 8 : 7} className={ok ? "mht-on" : "p-fill-bad"} /><circle cx={px} cy={py} r={2.2} className="pt" />
           <rect x={CX - 104} y={CY - 98} width={208} height={204} fill="transparent" style={{ cursor: "grab", touchAction: "none" }}
@@ -129,16 +130,16 @@ export function PositionZone() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= płaskość a równoległość: czujnik jedzie po powierzchni ================= */
 const N = 60, X0 = 40, X1 = 320, Y0 = 128, KZ = 700, TOL = 0.05;
-export function FlatnessScan() {
+export const FlatnessScan = zPrzykladem(function FlatnessScan() {
   const id = useId();
   const [tryb, setTryb] = useState<"flat" | "par">("flat");
   const [poch, setPoch] = useState(0.06);
   const [fala, setFala] = useState(0.02);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const z = (u: number) => poch * u + (fala / 2) * Math.sin(u * Math.PI * 3);
   const pts: Pt[] = Array.from({ length: N + 1 }, (_, i) => [i / N, z(i / N)]);
   const pas = tryb === "flat" ? pasMinimalny(pts) : { a: 0, lo: Math.min(...pts.map((q) => q[1])), hi: Math.max(...pts.map((q) => q[1])), w: Math.max(...pts.map((q) => q[1])) - Math.min(...pts.map((q) => q[1])) };
@@ -154,11 +155,11 @@ export function FlatnessScan() {
       caption={<>Kształt powierzchni powiększony 700 razy w pionie; tolerancja 0,05 mm w obu przypadkach, wartości przykładowe.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tolerancja" v={tryb} set={(x) => setTryb(x as "flat" | "par")} items={[["flat", "Płaskość 0,05"], ["par", "Równoległość 0,05 do A"]]} />
-        <div className="ws-rows ws-slowa">
-          <Suwak id={`${id}-p`} sym="pochylenie" min={0} max={0.08} step={0.01} v={poch} set={setPoch} txt={`${pl(poch)} mm`} />
-          <Suwak id={`${id}-f`} sym="falistość" min={0} max={0.06} step={0.01} v={fala} set={setFala} txt={`${pl(fala)} mm`} />
+        <div className="ws-rows">
+          <Suwak id={`${id}-p`} n="Pochylenie" min={0} max={0.08} step={0.01} v={poch} set={setPoch} txt={`${pl(poch)} mm`} />
+          <Suwak id={`${id}-f`} n="Falistość" min={0} max={0.06} step={0.01} v={fala} set={setFala} txt={`${pl(fala)} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>szerokość pasa <b>{pl(pas.w, 3)}</b> mm</span><span>{ok ? <b>zgodna</b> : <b className="t-bad">niezgodna</b>}</span></div>
       </div>}>
       {(c) => (
@@ -181,7 +182,7 @@ export function FlatnessScan() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= kolejność baz: płytka z niekątowym narożem ================= */
 export function DatumOrder() {

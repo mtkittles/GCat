@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { DROGA_IMADLO, ELEMENTY, FUNKCJE, katZadzior, odczyt, PRZEBIEGI_IMADLO, rozstep, WARUNEK_IMADLO, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Tarcza } from "@/components/czujnik/Tarcza";
 
 /*
@@ -50,7 +50,7 @@ export function Zamocowania() {
     <Fig id="tzm" title="Co ustala, co dociska, co podpiera" h={u === "kostka" ? 196 : 178}
       legend={[["acc", "wybrany element"], "stock"]}
       caption={<>{u === "kostka" ? "Kostka w imadle: z lewej widok z góry, z prawej przekrój poprzeczny przez szczęki. Linia przerywana to podkładki pod kostką." : "Wałek w uchwycie: z lewej widok wzdłużny, z prawej widok od czoła uchwytu. Szczęki uproszczone do strefy chwytu."} Schemat nie dobiera siły mocowania.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Układ" radio v={u} set={(x) => { setU(x as Uklad); wybierz(0); }} items={[["kostka", "Kostka w imadle"], ["walek", "Wałek w uchwycie"]]} />
         <Przyciski label="Element" v={el.k} set={(k) => wybierz(els.findIndex((x) => x.k === k))} items={els.map((x, i) => [x.k, `${i + 1} · ${x.nazwa}`])} />
         <p className="mz-q">Jaką funkcję pełni element „{el.nazwa}”? Może mieć kilka.</p>
@@ -148,7 +148,7 @@ export function KostkaPrzesuniecie() {
     <Fig id="tkp" title="Ten sam program, kostka przesunięta przed zaciśnięciem" h={214}
       legend={[["acc", "oś otworu: to samo miejsce względem stołu"], "stock", "dim"]}
       caption={<>Widok z góry. Program i zero przedmiotu się nie zmieniają, więc wiertło trafia w to samo miejsce stołu. Przesunięcie kostki pokazano w powiększeniu.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Położenie kostki przed zaciśnięciem" radio v={p} set={(x) => setP(x as Poz)} items={[["-1", "1 mm w lewo"], ["0", "Jak pierwsza"], ["1", "1 mm w prawo"], ["opor", "Dosunięta do oporu"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Przesunięcie</dt><dd>{p === "opor" ? "0, wyznacza je opór" : `${pl(mm)} mm`}</dd></div>
@@ -192,7 +192,7 @@ export function WalekOpor() {
     <Fig id="two" title="Dwa wałki tej samej długości w tym samym uchwycie" h={190}
       legend={["stock", "dim"]}
       caption={<>Wałek {WALEK.dl} mm, zaciśnięty na tej samej średnicy. Bez oporu głębokość wsunięcia zależy od tego, jak go włożono. Wartości przyjęte do rachunku.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wałek" radio v={v} set={(x) => setV(x as Wal)} items={[["a", "Bez oporu, sztuka 1"], ["b", "Bez oporu, sztuka 2"], ["opor", "Z oporem osiowym"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Wsunięcie</dt><dd>{ws} mm</dd></div>
@@ -248,7 +248,7 @@ export function Rzuty321() {
     <Fig id="tbz" title="Ustalanie 3-2-1: trzy grupy styków w dwóch rzutach" h={212}
       legend={[["acc", "wybrana grupa, podświetlona w obu rzutach"], "stock"]}
       caption={<>Kostka 100 × 60 × 40 mm z lekcji „Ustalanie, mocowanie i podparcie”. Linia przerywana: styk w głębi albo pod spodem. Układ punktów to model; w imadle szczęki i podkładki stykają się całą powierzchnią.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Etap" radio v={e} set={(x) => setE(x as Etap)} items={ETAPY} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Pozostałe</dt><dd><b>{POZOSTALE[e]}</b> stopni swobody przy zachowaniu kontaktu</dd></div>
@@ -285,7 +285,7 @@ export function Rzuty321() {
 
 /* ================= 08.02: zadzior przy oparciu B2 i rozstaw oparć (przeciąganie B2) ================= */
 const B1 = 20, XK = 100, POW = 25; // B1 20 mm od lewego czoła; przekrój kontrolny na prawym czole; kąt na rysunku ×25
-export function Zadzior() {
+export const Zadzior = zPrzykladem(function Zadzior() {
   const id = useId();
   const [L, setL] = useState(60);
   const [z, setZ] = useState<"0" | "1">("1");
@@ -308,9 +308,10 @@ export function Zadzior() {
     <Fig id="tzd" title="Zadzior przy oparciu B2 a rozstaw oparć" h={206}
       legend={[["acc", "położenie z zadziorem"], ["con", "położenie nominalne"], "dim"]}
       caption={<>Widok z góry. Kostka obraca się wokół oparcia B1, a zadzior δ odsuwa ją od B2. Kąt na rysunku powiększono {POW} ×. Przesuń oparcie B2 albo użyj suwaka.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Oparcie B2" radio v={z} set={(v) => setZ(v as "0" | "1")} items={[["0", "Czyste"], ["1", "Zadzior δ = 0,05 mm"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-L`} sym="L" min={12} max={80} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-L`} n="Rozstaw oparć" sym="L" min={12} max={80} step={1} v={L} set={setL} txt={`${L} mm`} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Przekrój x</dt><dd>{x} mm od B1 (prawe czoło)</dd></div>
           <div><dt>Δ ≈ x·δ/L</dt><dd><b>{pl3(d)} mm</b></dd></div>
@@ -340,17 +341,17 @@ export function Zadzior() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.03: przejazd czujnikiem wzdłuż szczęki stałej, trzy przebiegi ================= */
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const zn3 = (v: number) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(3).replace(".", ",");
-export function PrzejazdImadlo() {
+export const PrzejazdImadlo = zPrzykladem(function PrzejazdImadlo() {
   const id = useId();
   const [k, setK] = useState("B");
   const [sPos, setS] = useState(50);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const pb = PRZEBIEGI_IMADLO.find((x) => x.k === k)!;
   const s = play ? Math.min(DROGA_IMADLO, (t - t0) * 25) : sPos;
   const v = odczyt(pb, s), roz = rozstep(pb), dotad = rozstep(pb, s);
@@ -364,15 +365,15 @@ export function PrzejazdImadlo() {
     <Fig id="tpi" title="Przejazd czujnikiem wzdłuż szczęki stałej" h={226}
       legend={[["acc", "wskazania z dotychczasowej drogi"], ["dim", "ruch końcówki względem szczęki"]]}
       caption={<>Widok z góry i wykres wskazań nad tą samą drogą 100 mm. Na maszynie zwykle stół przesuwa imadło, a czujnik stoi; strzałka pokazuje ruch względny. Przebiegi symulowane, warunek ćwiczenia: rozstęp do 0,020 mm.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Przebieg" radio v={k} set={(x) => { setPlay(false); setK(x); }} items={PRZEBIEGI_IMADLO.map((x) => [x.k, `Przebieg ${x.nazwa}`])} />
-        <div className="ws-rows"><Suwak id={`${id}-s`} sym="s" min={0} max={DROGA_IMADLO} step={1} v={Math.round(s)} set={(x) => { setPlay(false); setS(x); }} txt={`${Math.round(s)} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-s`} n="Droga czujnika" sym="s" min={0} max={DROGA_IMADLO} step={1} v={Math.round(s)} set={(x) => { setPlay(false); setS(x); }} txt={`${Math.round(s)} mm`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
           <div><dt>Wskazanie</dt><dd>{zn3(v)} mm</dd></div>
           <div><dt>Rozstęp</dt><dd>{caly ? <b>{zn3(roz.r).slice(1)} mm na 100 mm</b> : `${zn3(dotad.r).slice(1)} mm na ${Math.round(s)} mm (przejedź całą drogę)`}</dd></div>
         </dl>
         <p className="t83-dna">{caly ? `${ok ? "" : "Rozstęp przekracza warunek ćwiczenia. "}${pb.opis}` : "Końce nie wystarczą. Oceniaj dopiero po przejechaniu całej drogi."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (x) setT0(t); else setS(Math.round(s)); setPlay(x); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (x) setT0(t); else setS(Math.round(s)); setPlay(x); }} /><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -398,7 +399,7 @@ export function PrzejazdImadlo() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.03: przyleganie do podkładek i odniesienia G54 ================= */
 export function Przyleganie() {
@@ -410,7 +411,7 @@ export function Przyleganie() {
     <Fig id="tpr" title="Kostka w imadle: przylega czy uniesiona?" h={212}
       legend={[["acc", "odniesienia układu przedmiotu"], "stock"]}
       caption={<>Przekrój poprzeczny przez szczęki, uniesienie powiększone. Szczęka stała daje odniesienie w Y, podkładki w Z, a opór przy końcu szczęki w X (poza przekrojem).</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Stan" radio v={st} set={(x) => setSt(x as "ok" | "uniesiona")} items={[["ok", "Przylega"], ["uniesiona", "Uniesiona przy szczęce ruchomej"]]} />
         <p className="t83-dna" aria-live="polite">{u ? "Przy zaciskaniu szczęka ruchoma uniosła kostkę po swojej stronie. Wymiar w Z od podkładek przestaje się zgadzać, a górna płaszczyzna wyjdzie skośna. Po zaciśnięciu sprawdź przyleganie według procedury stanowiska." : "Kostka leży na obu podkładkach i przylega do szczęki stałej. Wiele instrukcji warsztatowych każe po zaciśnięciu dobić ją do podkładek młotkiem z miękkim bijakiem."}</p>
       </div>}>

@@ -283,7 +283,7 @@ export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; cod
             {e === 3 && <Program t={u} tor={tor} />}
             {e === 4 && <Pomiar t={u} />}
           </svg>
-          {!reduce && <button type="button" className="hw-play dd-play" onClick={() => setGra(!gra)} aria-label={gra ? "Wstrzymaj pokaz" : "Odtwórz pokaz"}>{gra ? <Pause aria-hidden /> : <Play aria-hidden />}</button>}
+          {!reduce && <button type="button" className="hw-play dd-play" onClick={() => setGra(!gra)} aria-label={gra ? "Zatrzymaj pokaz" : "Odtwórz pokaz"}>{gra ? <Pause aria-hidden /> : <Play aria-hidden />}</button>}
         </div>
         <div className="dd-panel">
           {ETAPY.map((x, i) => (

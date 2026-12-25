@@ -5,7 +5,7 @@ import { Fig, T } from "@/components/fig";
 import { Plytka, Wiertlo } from "@/components/fig-narzedzia";
 import { dnaWejsc, ruchyCyklu } from "@/lib/cykl-g83";
 import { KC_STAL_MIEKKA, N_BAZOWE, WRZECIONO, mocZMomentu, momentDostepny, normaCzasu, punktToczenia } from "@/lib/naped";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Grafiki interaktywne paczki Obliczenia cz. 2 (czas maszynowy, wydajność, moc i moment, dobór toczenia
@@ -45,13 +45,13 @@ function Paski({ x, y, w, cut, rap }: { x: number; y: number; w: number; cut: nu
 }
 
 /* ================= czas maszynowy: toczenie wzdłużne w kilku przejściach ================= */
-export function TurningTimer() {
+export const TurningTimer = zPrzykladem(function TurningTimer() {
   const id = useId();
   const [l, setL] = useState(60);
   const [f, setF] = useState(0.25);
   const [n, setN] = useState(1200);
   const [iP, setIP] = useState(2);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const ld = 2;                                       // dobieg [mm]
   const xF = 300, sx = 220 / 150, xE = xF - l * sx, xS = xF + ld * sx;
   const y0 = 76, step = 12, yAx = 156;
@@ -91,11 +91,11 @@ export function TurningTimer() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Liczba przejść" v={String(iP)} set={(k) => setIP(Number(k))} items={[["1", "1 przejście"], ["2", "2 przejścia"], ["3", "3 przejścia"], ["4", "4 przejścia"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-l`} sym="l" min={20} max={150} step={5} v={l} set={setL} txt={`${l} mm`} />
-          <Suwak id={`${id}-f`} sym="fn" min={0.1} max={0.5} step={0.01} v={f} set={setF} txt={`${pl(f, 2)} mm/obr`} />
-          <Suwak id={`${id}-n`} sym="n" min={300} max={3000} step={50} v={n} set={setN} txt={`${n} obr/min`} />
+          <Suwak id={`${id}-l`} n="Długość toczenia" sym="l" min={20} max={150} step={5} v={l} set={setL} txt={`${l} mm`} />
+          <Suwak id={`${id}-f`} n="Posuw na obrót" sym="f_n" min={0.1} max={0.5} step={0.01} v={f} set={setF} txt={`${pl(f, 2)} mm/obr`} />
+          <Suwak id={`${id}-n`} n="Obroty" sym="n" min={300} max={3000} step={50} v={n} set={setN} txt={`${n} obr/min`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>posuw roboczy <b>{fmtS(cut)}</b></span><span>powroty <b>{fmtS(rap)}</b></span>
         </div>
@@ -118,17 +118,17 @@ export function TurningTimer() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= wydajność: frezowanie, objętość materiału w menzurce ================= */
 /** Gotowe zestawy: dwa przekroje 200 mm² przy tym samym vf oraz warianty A i B z artykułu. */
 const ZESTAWY: Record<string, [ap: number, ae: number, vf: number]> = { "5 × 40": [5, 40, 600], "20 × 10": [20, 10, 600], "wariant A": [3, 30, 800], "wariant B": [12, 6, 2000] };
-export function ChipVolume() {
+export const ChipVolume = zPrzykladem(function ChipVolume() {
   const id = useId();
   const [ap, setAp] = useState(5);
   const [ae, setAe] = useState(40);
   const [vf, setVf] = useState(600);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock(true, 5);
   const Q = (ap * ae * vf) / 1000;                    // cm³/min
   const Pc = (Q * 2000) / 60000;                      // kW przy kc = 2000 N/mm² (przyjęte)
   const tReal = (t * 6) % 66;                          // 1 s animacji = 6 s; pełna minuta i chwila przerwy
@@ -145,16 +145,16 @@ export function ChipVolume() {
   const zestaw = Object.keys(ZESTAWY).find((k) => ZESTAWY[k][0] === ap && ZESTAWY[k][1] === ae && ZESTAWY[k][2] === vf) ?? "";
   return (
     <Fig id="tow" title="Wydajność: ile materiału w minutę" h={250}
-      legend={[["cut", "pas zebranego materiału"], ["acc", "objętość litego materiału"], "stock"]}
+      legend={[["s2", "pas zebranego materiału"], ["acc", "objętość litego materiału"], "stock"]}
       caption={<>Objętość rośnie z Q = ap · ae · vf / 1000. Przedmiot ma 200 × 100 mm, animacja jest przyspieszona sześć razy, a moc liczona dla stałego kc = 2000 N/mm² przyjętego do rachunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Gotowe zestawy ap × ae" v={zestaw} set={(k) => { const [a, e, f] = ZESTAWY[k]; setAp(a); setAe(e); setVf(f); }} items={Object.keys(ZESTAWY).map((k) => [k, k])} />
         <div className="ws-rows">
-          <Suwak id={`${id}-ap`} sym="ap" min={0.5} max={20} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
-          <Suwak id={`${id}-ae`} sym="ae" min={5} max={100} step={1} v={ae} set={setAe} txt={`${ae} mm`} />
-          <Suwak id={`${id}-vf`} sym="vf" min={100} max={3000} step={10} v={vf} set={setVf} txt={`${vf} mm/min`} />
+          <Suwak id={`${id}-ap`} n="Głębokość skrawania" sym="a_p" min={0.5} max={20} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
+          <Suwak id={`${id}-ae`} n="Szerokość skrawania" sym="a_e" min={5} max={100} step={1} v={ae} set={setAe} txt={`${ae} mm`} />
+          <Suwak id={`${id}-vf`} n="Posuw minutowy" sym="v_f" min={100} max={3000} step={10} v={vf} set={setVf} txt={`${vf} mm/min`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>Q = <b>{pl(Q, 1)}</b> cm³/min</span><span>Pc ≈ <b>{pl(Pc, 2)}</b> kW</span>
         </div>
@@ -165,7 +165,7 @@ export function ChipVolume() {
           <T x={x0} y={48} cls="t-sm t-b">widok z góry</T>
           <rect x={x0} y={y0} width={L} height={B} className="p-con" fill={c.hatch} />
           <rect x={x0} y={y0 + B - ae} width={Math.max(0, xC - x0)} height={ae} className="matryca" />
-          <line x1={x0} y1={y0 + B - ae} x2={xC} y2={y0 + B - ae} className="p-cut thick" />
+          <line x1={x0} y1={y0 + B - ae} x2={xC} y2={y0 + B - ae} className="p-s2 thick" />
           <circle cx={r1(xC)} cy={r1(yC)} r={r1(r)} className="cutter" opacity={0.85} />
           <circle cx={r1(xC)} cy={r1(yC)} r={2.5} className="pt" />
           <T x={x0} y={y0 + B + 24} cls="t-sm t-mono">ap = {pl(ap, 1)} mm, ae = {ae} mm</T>
@@ -184,10 +184,10 @@ export function ChipVolume() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= moc i moment: punkt pracy na wykresie wrzeciona ================= */
-export function SpindleLimits() {
+export const SpindleLimits = zPrzykladem(function SpindleLimits() {
   const id = useId();
   const [D, setD] = useState(200);
   const [vc, setVc] = useState(120);
@@ -216,28 +216,29 @@ export function SpindleLimits() {
     const nn = Math.max(100, Math.min(WRZECIONO.nMax, ((p.x - x0) / (x1 - x0)) * NX));
     setD(Math.max(10, Math.min(300, Math.ceil((1000 * vc) / (Math.PI * nn)))));
   };
-  const cls = zle ? "p-fill-bad" : "p-fill-cut";
+  const cls = zle ? "p-fill-bad" : "p-fill-s2";
   const lewo = X(w.n) > 220, tx = r1(X(w.n) + (lewo ? -10 : 10)), kotw = lewo ? "end" as const : "start" as const;
   const punkt = (y: number, ya: number, poza: boolean, txt: string, yt: number) => (
     <g>
-      <line x1={r1(X(w.n))} y1={r1(y)} x2={r1(X(w.n))} y2={r1(ya)} className={zle ? "p-bad" : "p-cut"} />
+      <line x1={r1(X(w.n))} y1={r1(y)} x2={r1(X(w.n))} y2={r1(ya)} className={zle ? "p-bad" : "p-s2"} />
       <circle cx={r1(X(w.n))} cy={r1(ya)} r={4} className="p-acc" fill="none" />
       {poza ? <path d={`M ${r1(X(w.n) - 6)} ${r1(y + 5)} L ${r1(X(w.n))} ${r1(y - 5)} L ${r1(X(w.n) + 6)} ${r1(y + 5)} Z`} className={cls} /> : <circle cx={r1(X(w.n))} cy={r1(y)} r={drag ? 6 : 5} className={cls} />}
-      <T x={tx} y={r1(yt)} anchor={kotw} cls={`t-sm t-mono t-b ${zle ? "t-bad" : "t-cut"}`}>{txt}</T>
+      <T x={tx} y={r1(yt)} anchor={kotw} cls={`t-sm t-mono t-b ${zle ? "t-bad" : "t-s2"}`}>{txt}</T>
     </g>
   );
   return (
     <Fig id="twm" title="Moc i moment: przeciągnij punkt pracy" h={256}
-      legend={[["acc", "możliwości wrzeciona"], ["cut", "potrzeba skrawania"], ["bad", "przekroczenie"]]}
+      legend={[["acc", "możliwości wrzeciona"], ["s2", "potrzeba skrawania"], ["bad", "przekroczenie"]]}
       caption={<>Toczenie stali miękkiej, kc z tabeli Mitsubishi Materials dla wybranego posuwu. Charakterystyka na wyjściu wrzeciona przyjęta do rachunku: 70 Nm, a od ok. 1500 obr/min 11 kW.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Średnica wałka" v={String(D)} set={(k) => setD(Number(k))} items={[["200", "⌀200"], ["60", "⌀60"]]} />
         <Przyciski label="Posuw na obrót" v={String(f)} set={(k) => setF(Number(k))} items={KC_STAL_MIEKKA.map(([x]) => [String(x), `fn ${pl(x, 1)}`])} />
         <div className="ws-rows">
-          <Suwak id={`${id}-d`} sym="D" min={10} max={300} step={1} v={D} set={setD} txt={`${D} mm`} />
-          <Suwak id={`${id}-v`} sym="Vc" min={50} max={300} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
-          <Suwak id={`${id}-a`} sym="ap" min={0.5} max={6} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
+          <Suwak id={`${id}-d`} n="Średnica" sym="D" min={10} max={300} step={1} v={D} set={setD} txt={`${D} mm`} />
+          <Suwak id={`${id}-v`} n="Prędkość skrawania" sym="V_c" min={50} max={300} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}-a`} n="Głębokość skrawania" sym="a_p" min={0.5} max={6} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>n ≈ <b>{Math.round(w.n)}</b></span>
           <span>moment <b>{pl(w.moment, 1)}</b>{zakres && <> z {pl(w.mDost!, w.mDost === WRZECIONO.mMax ? 0 : 1)}</>} Nm</span>
@@ -270,27 +271,28 @@ export function SpindleLimits() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= norma czasu: ile z czasu na sztukę to skrawanie ================= */
-export function TimeNorm() {
+export const TimeNorm = zPrzykladem(function TimeNorm() {
   const id = useId();
   const [N, setN] = useState(50);
   const [tg, setTg] = useState(0.5);
   const tp = 0.3, ku = 0.12, tpz = 30;
   const w = normaCzasu({ tg, tp, ku, tpz, N });
   const x0 = 20, W = 320, sk = W / Math.max(1.6, w.tk);
-  const czesci: [string, number, string, string][] = [["tg", tg, "mht-on", "główny"], ["tp", tp, "p-fill-cut", "pomocniczy"], ["tu", w.tu, "p-fill-arc", "uzupełniający"], ["tpz/N", w.ust, "p-fill-rap", "ustawienie na sztukę"]];
+  const czesci: [string, number, string, string][] = [["tg", tg, "mht-on", "główny"], ["tp", tp, "p-fill-s2", "pomocniczy"], ["tu", w.tu, "p-fill-s3", "uzupełniający"], ["tpz/N", w.ust, "p-fill-con", "ustawienie na sztukę"]];
   return (
     <Fig id="tst" title="Z czego składa się czas na sztukę" h={212}
-      legend={[["acc", "tg: skrawanie"], ["cut", "tp: mocowanie, zdejmowanie"], ["arc", "tu: obsługa, potrzeby fizjologiczne"], ["rap", "tpz/N: ustawienie"]]}
+      legend={[["acc", "tg: skrawanie"], ["s2", "tp: mocowanie, zdejmowanie"], ["s3", "tu: obsługa, potrzeby fizjologiczne"], ["con", "tpz/N: ustawienie"]]}
       caption={<>Składniki według Politechniki Rzeszowskiej. Przyjęto tp 0,3 min, tu 12% czasu wykonania, ustawienie tpz 30 min i brak przerw technologicznych.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wielkość partii N" v={String(N)} set={(k) => setN(Number(k))} items={[["10", "10 szt."], ["50", "50 szt."], ["100", "100 szt."], ["500", "500 szt."]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-n`} sym="N" min={10} max={500} step={10} v={N} set={setN} txt={`${N} szt.`} />
-          <Suwak id={`${id}-g`} sym="tg" min={0.1} max={1.5} step={0.05} v={tg} set={(x) => setTg(Math.round(x * 100) / 100)} txt={`${pl(tg, 2)} min`} />
+          <Suwak id={`${id}-n`} n="Wielkość partii" sym="N" min={10} max={500} step={10} v={N} set={setN} txt={`${N} szt.`} />
+          <Suwak id={`${id}-g`} n="Czas główny" sym="t_g" min={0.1} max={1.5} step={0.05} v={tg} set={(x) => setTg(Math.round(x * 100) / 100)} txt={`${pl(tg, 2)} min`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>tj ≈ <b>{pl(w.tj, 3)}</b> min</span><span>tk ≈ <b>{pl(w.tk, 3)}</b> min</span><span>skrawanie <b>{pl((100 * tg) / w.tk)}</b>%</span>
         </div>
@@ -320,7 +322,7 @@ export function TimeNorm() {
       }}
     </Fig>
   );
-}
+});
 
 /* ================= dobór toczenia: okno pracy łamacza i postać wióra ================= */
 type Stan = "dlugi" | "dobry" | "krotki" | "ap";
@@ -358,7 +360,7 @@ export function ChipWindow() {
   };
   return (
     <Fig id="tok" title="Obszar pracy łamacza: przeciągnij punkt" h={246}
-      legend={[["acc", "obszar dobrego łamania wióra (geometria średnia)"], ["cut", "punkt pracy"]]}
+      legend={[["acc", "obszar dobrego łamania wióra (geometria średnia)"], ["s2", "punkt pracy"]]}
       caption={<>Schemat bez skali: granice dla konkretnej płytki i materiału podaje katalog. Postacie wióra A–E według Mitsubishi Materials, skutki według Sandvik Coromant.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Przykładowy punkt" v={stan} set={(k) => setP(k === "dlugi" ? [0.1, 0.1] : k === "krotki" ? [0.85, 0.4] : k === "ap" ? [0.45, 0.85] : [0.45, 0.4])}
@@ -376,7 +378,7 @@ export function ChipWindow() {
           <T x={x0 + 6} y={y0 - h - 12} cls="t-ax">głębokość ap</T>
           <rect x={X(area.fx)} y={Y(area.fy + area.fh)} width={area.fw * w} height={area.fh * h} rx={10} className="allow" />
           <T x={X(area.fx) + 6} y={Y(area.fy + area.fh) + 14} cls="t-sm t-acc">obszar łamacza</T>
-          <circle cx={r1(X(p[0]))} cy={r1(Y(p[1]))} r={drag ? 8 : 7} className={stan === "dobry" ? "p-fill-cut" : "p-fill-bad"} />
+          <circle cx={r1(X(p[0]))} cy={r1(Y(p[1]))} r={drag ? 8 : 7} className={stan === "dobry" ? "p-fill-s2" : "p-fill-bad"} />
           <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" style={{ cursor: "move", touchAction: "none" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
             onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
@@ -391,11 +393,11 @@ export function ChipWindow() {
 
 /* ================= dobór wiercenia: cykl G83 z wycofaniem, stoper ================= */
 const VF83 = 477, START83 = 10, R_PL = 2, DNO83 = -34, D_LUZ = 1;   // posuw z przykładu, Z startu, płaszczyzna R, dno, luz d (parametr 5115) — przyjęte
-export function PeckDrilling() {
+export const PeckDrilling = zPrzykladem(function PeckDrilling() {
   const id = useId();
   const [cyc, setCyc] = useState<"g83" | "g81">("g83");
   const [Q, setQ] = useState(10);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const k = 3.6, yTop = 86, xH = 150;                 // px na mm
   const Y = (z: number) => yTop - z * k;             // z: 0 = górna powierzchnia, w dół ujemne
   const ruchy = ruchyCyklu({ kod: cyc === "g81" ? 81 : 83, start: START83, R: R_PL, Z: DNO83, Q, d: D_LUZ });
@@ -418,9 +420,9 @@ export function PeckDrilling() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Cykl" v={cyc} set={(x) => setCyc(x as "g83" | "g81")} items={[["g83", "G83 z wycofaniem"], ["g81", "G81 bez wycofania"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-q`} sym="Q" min={3} max={36} step={1} v={Q} set={setQ} txt={`${Q} mm`} />
+          <Suwak id={`${id}-q`} n="Krok wiercenia" sym="Q" min={3} max={36} step={1} v={Q} set={setQ} txt={`${Q} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>wejścia <b>{dna.length}</b></span><span>ruch z posuwem F <b>{fmtS(cut)}</b></span><span>razem <b>{fmtS(tot)}</b></span>
         </div>
@@ -449,4 +451,4 @@ export function PeckDrilling() {
       )}
     </Fig>
   );
-}
+});

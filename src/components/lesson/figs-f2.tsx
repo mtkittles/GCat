@@ -59,8 +59,8 @@ function Rot({ cx, dir }: { cx: number; dir: 3 | 4 }) {
     <g>
       <circle cx={cx} cy={cy} r={24} className="cutter" />
       {flutes}
-      <path d={d} className={cw ? "p-cut thick" : "p-arc thick"} markerEnd={`url(#f22sp-a-${cw ? "cut" : "arc"})`} />
-      <T x={cx} y={30} anchor="middle" cls={cw ? "t-cut t-b t-big t-mono" : "t-arc t-b t-big t-mono"}>{cw ? "M03" : "M04"}</T>
+      <path d={d} className={cw ? "p-s2 thick" : "p-s3 thick"} markerEnd={`url(#f22sp-a-${cw ? "s2" : "s3"})`} />
+      <T x={cx} y={30} anchor="middle" cls={cw ? "t-s2 t-b t-big t-mono" : "t-s3 t-b t-big t-mono"}>{cw ? "M03" : "M04"}</T>
       <T x={cx} y={196} anchor="middle" cls="t-b">{cw ? "w prawo (zgodnie z zegarem)" : "w lewo (przeciwnie)"}</T>
     </g>
   );
@@ -68,7 +68,7 @@ function Rot({ cx, dir }: { cx: number; dir: 3 | 4 }) {
 
 export function SpindleDir() {
   return (
-    <Fig id="f22sp" code="M03 M04" title="Kierunek obrotów — widok od strony wrzeciona" h={212} legend={[["cut", "M03 — w prawo"], ["arc", "M04 — w lewo"]]}
+    <Fig id="f22sp" code="M03 M04" title="Kierunek obrotów — widok od strony wrzeciona" h={212} legend={[["s2", "M03 — w prawo"], ["s3", "M04 — w lewo"]]}
       caption={<>Kierunek ocenia się, patrząc od strony wrzeciona w stronę detalu — na frezarce pionowej z góry. Zwykłe frezy i wiertła prawoskrętne pracują na <b>M03</b>.</>}>
       {() => (
         <g>
@@ -242,7 +242,7 @@ export function ToolTimeline() {
         <Timeline rows={["wrzeciono", "magazyn"]}
           bars={[
             { row: 0, x0: 0, x1: 12, t: "M06", cls: "p-fill-acc" },
-            { row: 0, x0: 13, x1: 72, t: "T1 frezuje płytkę", cls: "p-fill-cut" },
+            { row: 0, x0: 13, x1: 72, t: "T1 frezuje płytkę", cls: "p-fill-s2" },
             { row: 0, x0: 73, x1: 84, t: "M05", cls: "panel-bg" },
             { row: 0, x0: 85, x1: 100, t: "M06", cls: "p-fill-acc" },
             { row: 1, x0: 13, x1: 40, t: "obrót do T2", cls: "panel-bg" },
@@ -265,8 +265,8 @@ export function CoolantTimeline() {
         <Timeline rows={["wrzeciono", "ruch", "chłodziwo"]}
           bars={[
             { row: 0, x0: 0, x1: 90, t: "obroty M03", cls: "p-fill-acc" },
-            { row: 1, x0: 28, x1: 62, t: "najazd i kontur", cls: "p-fill-cut" },
-            { row: 2, x0: 13, x1: 76, t: "M08 — ciecz płynie", cls: "p-fill-cut" },
+            { row: 1, x0: 28, x1: 62, t: "najazd i kontur", cls: "p-fill-s2" },
+            { row: 2, x0: 13, x1: 76, t: "M08 — ciecz płynie", cls: "p-fill-arc" },
           ]}
           ticks={[[0, "M03"], [13, "M08"], [28, "najazd"], [62, "Z5."], [76, "M09"], [90, "M05"]]}
           steps={[[3, 0, 1], [13, 2, 2], [62, 1, 3], [76, 2, 4]]} />

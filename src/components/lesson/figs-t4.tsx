@@ -18,7 +18,7 @@ export function NosePoint() {
           <line x1={m.X(0)} y1={m.Y(-1.2)} x2={m.X(0)} y2={m.Y(3)} className="p-cons" />
           <circle cx={m.X(C.z)} cy={m.Y(C.x)} r={re * m.u} className="p-cons" style={{ fill: "none" }} />
           <Pt x={m.X(C.z)} y={m.Y(C.x)} label="środek naroża" pos="ne" cls="t-mut t-sm" />
-          <Pt x={m.X(0)} y={m.Y(0)} label="P" pos="sw" cls="t-acc t-b t-big" dot="pt-rap" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="P" pos="sw" cls="t-acc t-b t-big" dot="pt-acc" />
           <line x1={m.X(C.z)} y1={m.Y(C.x)} x2={m.X(C.z + re * 0.7071)} y2={m.Y(C.x - re * 0.7071) + 0} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(C.z + 0.5)} y={m.Y(C.x - 0.2)} cls="t-mono t-b">rε</T>
         </g>
@@ -43,7 +43,7 @@ export function ChamferError() {
           <line x1={m.X(P0.z)} y1={m.Y(P0.x)} x2={m.X(P1.z)} y2={m.Y(P1.x)} className="p-cut thick" />
           <line x1={m.X(0)} y1={m.Y(9 + k * 2)} x2={m.X(-1 + k * 2)} y2={m.Y(10)} className="p-bad thick" />
           <circle cx={m.X(-0.5 + re)} cy={m.Y(9.5 + re)} r={re * m.u} className="tool" />
-          <Pt x={m.X(-0.5)} y={m.Y(9.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(-0.5)} y={m.Y(9.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <T x={m.X(1.0)} y={m.Y(7.8)} cls="t-cut t-b">program</T>
           <T x={m.X(-2.6)} y={m.Y(10.5)} cls="t-bad t-b">skrawa naroże</T>
         </g>
@@ -170,7 +170,7 @@ function Nose({ ox, up, n, label, steps }: { ox: number; up: boolean; n: string;
       <T x={cz + 5} y={cX + sx * k * 0.55 + 4} cls="t-mono t-sm">rε</T>
       <line x1={cz} y1={cX} x2={pz + 5} y2={pX - sx * 5} className="p-acc" markerEnd="url(#t42ns-a-acc)" />
       <Pt x={cz} y={cX} label="środek" pos={up ? "se" : "ne"} cls="t-mut t-sm" />
-      <Pt x={pz} y={pX} label="P" pos={up ? "nw" : "sw"} cls="t-acc t-b" dot="pt-rap" />
+      <Pt x={pz} y={pX} label="P" pos={up ? "nw" : "sw"} cls="t-acc t-b" dot="pt-acc" />
       <T x={cz} y={up ? 20 : 20} anchor="middle" cls="t-b">{label}</T>
       <T x={cz} y={34} anchor="middle" cls="t-acc t-b t-mono">{n}</T>
       {steps && <><Step x={cz + 30} y={cX + k * 0.55} n={1} /><Step x={pz - 4} y={cX + k * 0.45} n={2} /></>}

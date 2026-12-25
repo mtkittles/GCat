@@ -33,7 +33,7 @@ export default function ProgramTask({ brief = [], view, starter, checks, hints =
         stock={mode === "mill" ? MILL_STOCK : undefined} />
       <div className="ptask-actions">
         <button type="button" className="btn" onClick={() => setRes(runTaskChecks(src, checks, mode))}>Sprawdź program</button>
-        <button type="button" className="btn ghost" onClick={() => { setSrc(starter); setRes(null); }}>Od nowa</button>
+        <button type="button" className="btn ghost" onClick={() => { setSrc(starter); setRes(null); }}>Zacznij od nowa</button>
         {hint < hints.length && <button type="button" className="btn ghost" onClick={() => setHint(hint + 1)}>Podpowiedź {hint + 1}/{hints.length}</button>}
         <button type="button" className="btn ghost" onClick={() => setShowSol(!showSol)}>{showSol ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
       </div>

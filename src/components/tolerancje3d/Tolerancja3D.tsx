@@ -1,14 +1,15 @@
 "use client";
 /*
   Pole tolerancji w 3D (2026-12-16): jeden komponent na wszystkie tolerancje działu. Zapis na rysunku (ramka), model do
-  obracania z przezroczystym polem, suwaki odchyłki i tolerancji, „Mierz”: kulka idzie po elemencie, a wykres pod modelem
+  obracania z przezroczystym polem, suwaki odchyłki i tolerancji, „Odtwórz”: kulka idzie po elemencie, a wykres pod modelem
   pokazuje odchylenie w każdym punkcie. Błąd i pole rysowane w tym samym powiększeniu. three.js po wejściu w widok.
 */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GdtView } from "@/components/rys/symbols";
 import type { GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { droga, granicePrzejazdow, ksztalt, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
 import type { ScenaT } from "./scena-tolerancje";
@@ -75,7 +76,7 @@ export default function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
     return () => { zywy = false; io.disconnect(); mo.disconnect(); scena.current?.zwolnij(); scena.current = null; };
   }, [r]);
   useEffect(() => { if (stan === "gotowa") scena.current?.ustaw({ ksz, e, t, el, przekroj: prz, pochyl, s }); }, [stan, ksz, e, t, el, prz, pochyl, s]);
-  // „Mierz”: jeden przejazd kulki; przy ograniczonym ruchu od razu cały wykres
+  // „Odtwórz”: jeden przejazd kulki; przy ograniczonym ruchu od razu cały wykres
   useEffect(() => {
     if (!mierzy) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const k = requestAnimationFrame(() => { setS(null); setMierzy(false); }); return () => cancelAnimationFrame(k); }
@@ -88,25 +89,29 @@ export default function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
   const ok = zgodna(e, t), tt = um(t);
   return (
     <figure className="n3d t3d" aria-label={`Model 3D pola tolerancji: ${O.n.toLowerCase()}`}>
+      <PasekRysunku title={`${O.n}: pole tolerancji w 3D`} skala={false} />
       <Zapis r={r} t={(t / 1000).toFixed(2).replace(".", ",")} el={el} />
-      {r === "prostoliniowosc" && <Przyciski label="Element" v={el} set={(x) => setEl(x as Element)} items={[["tworzaca", "Tworząca"], ["os", "Oś wałka"]]} />}
       <div className="n3d-view" ref={box}>
         {stan === "gotowa" ? <span className="t3d-et" ref={et}>{r === "prostoliniowosc" && el === "os" ? "⌀" : ""}{(t / 1000).toFixed(2).replace(".", ",")}</span>
           : stan === "brak" ? <div className="n3d-msg n3d-brak">{r === "plaskosc" && <svg viewBox="0 0 300 110" role="img" aria-label="Przekrój: powierzchnia mieści się między dwiema równoległymi płaszczyznami">
               <path d="M20 62C70 34 110 60 150 46S240 30 280 56V100H20Z" className="p-fill" /><path d="M20 62C70 34 110 60 150 46S240 30 280 56" className="p-acc thick" fill="none" /><path d="M10 32H290M10 68H290" className="p-cons" /><text x={150} y={22} textAnchor="middle">pole tolerancji t</text></svg>}<span>Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Wykres pod spodem działa bez niej.</span></div>
           : <p className="n3d-msg">Model 3D ładuje się po przewinięciu do niego.</p>}
       </div>
-      <Przyciski label="Kształt błędu" v={ksz} set={setKsz} items={KSZTALTY[r].map((k) => [k.id, k.n])} />
-      <div className="ws-rows ws-slowa">
-        <Suwak id={`${id}e`} sym="Odchyłka" min={0} max={100} step={5} v={e} set={setE} txt={um(e)} />
-        <Suwak id={`${id}t`} sym="Tolerancja" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
-        {r === "okraglosc" && <Suwak id={`${id}p`} sym="Przekrój" min={-60} max={90} step={5} v={Math.round(prz * 100)} set={(x) => setPrz(x / 100)} txt={`${Math.round((prz + 1) * 50)}%`} />}
-        {r === "plaskosc" && <Suwak id={`${id}n`} sym="Pochylenie" min={-12} max={12} step={1} v={pochyl} set={setPochyl} txt={`${String(pochyl).replace("-", "−")}°`} />}
+      <div className="ster">
+        {r === "prostoliniowosc" && <Przyciski label="Element" v={el} set={(x) => setEl(x as Element)} items={[["tworzaca", "Tworząca"], ["os", "Oś wałka"]]} />}
+        <Przyciski label="Kształt błędu" v={ksz} set={setKsz} items={KSZTALTY[r].map((k) => [k.id, k.n])} />
+      </div>
+      <div className="ws-rows">
+        <Suwak id={`${id}e`} n="Odchyłka" min={0} max={100} step={5} v={e} set={setE} txt={um(e)} />
+        <Suwak id={`${id}t`} n="Tolerancja" sym="t" min={20} max={100} step={10} v={t} set={setT} txt={um(t)} />
+        {r === "okraglosc" && <Suwak id={`${id}p`} n="Położenie przekroju" min={-60} max={90} step={5} v={Math.round(prz * 100)} set={(x) => setPrz(x / 100)} txt={`${Math.round((prz + 1) * 50)}%`} />}
+        {r === "plaskosc" && <Suwak id={`${id}n`} n="Pochylenie części" min={-12} max={12} step={1} v={pochyl} set={setPochyl} txt={`${String(pochyl).replace("-", "−")}°`} />}
       </div>
       <Wykres r={r} ksz={ksz} e={e} t={t} prz={prz} s={s} />
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={() => { setMierzy(!mierzy); if (mierzy) setS(null); }}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
-        <button type="button" className="pill-f" disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()}>Ustaw widok</button>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={(v) => { setMierzy(v); if (!v) setS(null); }} />
+        <Przywroc zmienione={ksz !== O.ksz || e !== 40 || t !== 50 || prz !== 0.3 || pochyl !== 0} onClick={() => { setKsz(O.ksz); setE(40); setT(50); setPrz(0.3); setPochyl(0); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <p className="b3d-opis" aria-live="polite">{ok ? <b>Zgodna.</b> : <b className="t-bad">Niezgodna.</b>} Odchyłka {um(e)} przy tolerancji {tt}. {O.pole(tt, el)}</p>
       <p className="n3d-help">Przeciągnij model w bok, żeby go obrócić. Błąd i pole są powiększone 200 razy względem części, wartości przyjęte do rachunku.</p>

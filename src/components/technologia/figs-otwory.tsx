@@ -209,7 +209,7 @@ export function ThreadMill() {
 export function Reamer() {
   const ax = 70, r = 20, x0 = 18, x1 = 110, x2 = 272, ch = 7, ex = 326, er = 20;
   return (
-    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={220} legend={[["acc", "krawędź skrawająca nakroju"], ["cut", "łysinka"], ["allow", "warstwa naddatku"], "stock"]}
+    <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={220} legend={[["acc", "krawędź skrawająca nakroju"], ["s2", "łysinka"], ["allow", "warstwa naddatku"], "stock"]}
       caption={<>U góry rozwiertak z rowkami prostymi z boku i od czoła, u dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
       {(c) => (
         <g>
@@ -222,7 +222,7 @@ export function Reamer() {
           {/* widok od czoła: sześć ostrzy, łysinki na obwodzie */}
           <circle cx={ex} cy={ax} r={er} className="holder" />
           {Array.from({ length: 6 }, (_, i) => { const [fx, fy] = at(ex, ax, er, i * 60 + 30), [gx, gy] = at(ex, ax, er * 0.55, i * 60 + 18); return <path key={i} d={`M ${fx.toFixed(1)} ${fy.toFixed(1)} L ${gx.toFixed(1)} ${gy.toFixed(1)} L ${at(ex, ax, er, i * 60 + 6)[0].toFixed(1)} ${at(ex, ax, er, i * 60 + 6)[1].toFixed(1)}`} className="panel-bg p-con" />; })}
-          {Array.from({ length: 6 }, (_, i) => <path key={i} d={arc(ex, ax, er, i * 60 + 32, i * 60 + 44)} className="p-cut thick" fill="none" />)}
+          {Array.from({ length: 6 }, (_, i) => <path key={i} d={arc(ex, ax, er, i * 60 + 32, i * 60 + 44)} className="p-s2 thick" fill="none" />)}
           <line x1={64} y1={30} x2={64} y2={ax - 14} className="p-ext" /><Step x={64} y={22} n={1} />
           <line x1={190} y1={30} x2={190} y2={ax - r} className="p-ext" /><Step x={190} y={22} n={2} />
           <line x1={x2 + 6} y1={30} x2={x2 - 3} y2={ax - r + 3} className="p-ext" /><Step x={x2 + 10} y={24} n={3} />

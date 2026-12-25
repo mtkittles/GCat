@@ -72,14 +72,14 @@ export function PassesFig() {
   const yy = (r: number) => ax - r;
   return (
     <Fig id="ptz" title="Dwa zabiegi: zgrubny w dwóch przejściach i wykańczający" h={232}
-      legend={[["cut", "warstwy zabiegu zgrubnego"], ["acc", "warstwa zabiegu wykańczającego"], "stock"]}
+      legend={[["s2", "warstwy zabiegu zgrubnego"], ["acc", "warstwa zabiegu wykańczającego"], "stock"]}
       caption={<>Połowa przekroju wałka nad osią; każda warstwa zgrubna to jedno przejście, warstwa wykańczająca to osobny zabieg.</>}>
       {(c) => (
         <g>
           <rect x={28} y={yy(r0) - 6} width={42} height={r0 + 6} className="clamp" />
           <rect x={x0} y={yy(rf)} width={x1 - x0} height={rf} fill={c.hatch} className="p-con" />
-          <rect x={x0} y={yy(r0)} width={x1 - x0} height={r0 - r1} className="p-fill-cut" />
-          <rect x={x0} y={yy(r1)} width={x1 - x0} height={r1 - r2} className="p-fill-cut" />
+          <rect x={x0} y={yy(r0)} width={x1 - x0} height={r0 - r1} className="p-fill-s2" />
+          <rect x={x0} y={yy(r1)} width={x1 - x0} height={r1 - r2} className="p-fill-s2" />
           <rect x={x0} y={yy(r2)} width={x1 - x0} height={r2 - rf} className="p-fill-acc" />
           <line x1={x0} y1={yy(r1)} x2={x1} y2={yy(r1)} className="p-cons" />
           <line x1={x0} y1={yy(r2)} x2={x1} y2={yy(r2)} className="p-cons" />
@@ -106,7 +106,7 @@ export function IndexPositions() {
   const holes = [0, 1, 2, 3].map((k) => { const a = (-90 + k * 90) * Math.PI / 180; return [cx + rh * Math.cos(a), cy + rh * Math.sin(a)] as Pt; });
   return (
     <Fig id="ppo" title="Cztery pozycje na stole obrotowym" h={240}
-      legend={[["acc", "otwór wiercony w pozycji 1"], ["arc", "obrót stołu o 90°"], "tool"]}
+      legend={[["acc", "otwór wiercony w pozycji 1"], ["s2", "obrót stołu o 90°"], "tool"]}
       caption={<>Widok z góry: wrzeciono stoi nad pozycją 1, a stół obraca przedmiot co 90°; cztery otwory w jednym ustawieniu.</>}>
       {(c) => (
         <g>
@@ -115,7 +115,7 @@ export function IndexPositions() {
           {holes.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={7} className={k === 0 ? "p-acc thick" : "hole"} fill={k === 0 ? "none" : undefined} />)}
           {holes.map(([x, y], k) => <T key={`t${k}`} x={x + (k === 3 ? -13 : 11)} y={y + (k === 2 ? 16 : -8)} cls="t-sm t-b">{k + 1}</T>)}
           <circle cx={holes[0][0]} cy={holes[0][1]} r={11} className="tool" fill="none" />
-          <path d={`M ${cx + R * Math.cos(-0.35)} ${cy + R * Math.sin(-0.35)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos(0.9)} ${cy + R * Math.sin(0.9)}`} className="p-arc" markerEnd={c.a("arc")} fill="none" />
+          <path d={`M ${cx + R * Math.cos(-0.35)} ${cy + R * Math.sin(-0.35)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos(0.9)} ${cy + R * Math.sin(0.9)}`} className="p-s2" markerEnd={c.a("s2")} fill="none" />
           <T x={236} y={70} cls="t-sm t-b">wrzeciono nad pozycją 1</T>
           <T x={236} y={92} cls="t-sm t-mut">stół: oś obrotowa</T>
           <T x={236} y={110} cls="t-sm t-mut">podział co 90°</T>
@@ -221,7 +221,7 @@ export function DegreesOfFreedom() {
   const faceR = [V(-h, h, h), V(h, h, h), V(h, h, -h), V(-h, h, -h)];
   return (
     <Fig id="pss" title="Sześć stopni swobody przedmiotu" h={256}
-      legend={[["cut", "przesunięcie wzdłuż osi"], ["arc", "obrót wokół osi"], "stock"]}
+      legend={[["s2", "przesunięcie wzdłuż osi"], ["s3", "obrót wokół osi"], "stock"]}
       caption={<>Swobodny przedmiot może przesunąć się wzdłuż trzech osi i obrócić wokół każdej z nich; ustalenie odbiera te ruchy.</>}>
       {(c) => (
         <g>
@@ -237,8 +237,8 @@ export function DegreesOfFreedom() {
             const c2: Pt = [b[0] - n[0] * 13 - v[0] * 10, b[1] - n[1] * 13 - v[1] * 10];
             return (
               <g key={k}>
-                <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className="p-cut" markerEnd={c.a("cut")} markerStart={c.a("cut")} />
-                <path d={`M ${c1[0].toFixed(1)} ${c1[1].toFixed(1)} A 14 7 0 1 1 ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}`} className="p-arc" markerEnd={c.a("arc")} fill="none"
+                <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className="p-s2" markerEnd={c.a("s2")} markerStart={c.a("s2")} />
+                <path d={`M ${c1[0].toFixed(1)} ${c1[1].toFixed(1)} A 14 7 0 1 1 ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}`} className="p-s3" markerEnd={c.a("s3")} fill="none"
                   transform={`rotate(${(Math.atan2(v[1], v[0]) * 180 / Math.PI + 90).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)})`} />
                 <T x={t[0]} y={t[1] + 4} anchor="middle" cls="t-b">{k}</T>
               </g>
@@ -414,11 +414,11 @@ export function PinClearance() {
 /* ================= pasma tolerancji ogniw ================= */
 export function ToleranceBands() {
   const x0 = 210, k = 600; // środek osi i px na mm
-  const rows: [string, number, number, string][] = [["A₁ = 60 ±0,05", -0.05, 0.05, "p-fill-cut"], ["A₂ = 40 ±0,05", -0.05, 0.05, "p-fill-acc"]];
+  const rows: [string, number, number, string][] = [["A₁ = 60 ±0,05", -0.05, 0.05, "p-fill-s2"], ["A₂ = 40 ±0,05", -0.05, 0.05, "p-fill-acc"]];
   const y = (i: number) => 48 + i * 40;
   return (
     <Fig id="ppt" title="Tolerancja ogniwa zamykającego jako suma" h={210}
-      legend={[["cut", "udział A₁"], ["acc", "udział A₂"], "dim"]}
+      legend={[["s2", "udział A₁"], ["acc", "udział A₂"], "dim"]}
       caption={<>Każdy pasek to pole tolerancji; pole wymiaru X składa się z pól obu ogniw składowych, więc jest od nich szersze.</>}>
       {() => (
         <g>
@@ -436,7 +436,7 @@ export function ToleranceBands() {
             </g>
           ))}
           <T x={8} y={y(2) + 22} cls="t-sm t-mono t-b">X = 20 ±0,10</T>
-          <rect x={x0 - 0.1 * k} y={y(2) + 9} width={0.1 * k} height={18} className="p-fill-cut" />
+          <rect x={x0 - 0.1 * k} y={y(2) + 9} width={0.1 * k} height={18} className="p-fill-s2" />
           <rect x={x0} y={y(2) + 9} width={0.1 * k} height={18} className="p-fill-acc" />
           <rect x={x0 - 0.1 * k} y={y(2) + 9} width={0.2 * k} height={18} className="p-con thick" fill="none" />
           <T x={x0} y={y(2) + 68} anchor="middle" cls="t-sm t-mut">odchyłka od wymiaru nominalnego [mm]</T>

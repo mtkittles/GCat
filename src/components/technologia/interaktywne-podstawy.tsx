@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
-import { Odtworz, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -17,11 +17,11 @@ export function glebokosc(D: number, d: number): number | null {
   return d < D ? (D - d) / 2 : null;
 }
 
-export function ToczenieWalka() {
+export const ToczenieWalka = zPrzykladem(function ToczenieWalka() {
   const id = useId();
   const [D, setD] = useState(32);
   const [d, setd] = useState(30);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const ap = glebokosc(D, d);
   // widok wzdłużny: 3 px/mm, uchwyt po lewej, nóż jedzie od wolnego końca w stronę uchwytu
   const s = 3, ax = 82, x0 = 40, xk = 340, dl = 40;
@@ -39,12 +39,12 @@ export function ToczenieWalka() {
     <Fig id="tpw" title="Wałek z pręta: ile materiału usuwa nóż?" h={340}
       legend={[["acc", "ostrze i warstwa skrawana"], "dim", "stock"]}
       caption={<>U góry widok wzdłużny: pręt się obraca, nóż przesuwa się wzdłuż osi. Na dole widok od czoła z obiema średnicami; model zakłada współosiowość i jedno przejście.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-D`} sym="D" min={20} max={40} step={0.5} v={D} set={setD} txt={`${pl(D)} mm`} />
-          <Suwak id={`${id}-d`} sym="d" min={20} max={40} step={0.5} v={d} set={setd} txt={`${pl(d)} mm`} />
+          <Suwak id={`${id}-D`} n="Średnica pręta" sym="D" min={20} max={40} step={0.5} v={D} set={setD} txt={`${pl(D)} mm`} />
+          <Suwak id={`${id}-d`} n="Średnica po toczeniu" sym="d" min={20} max={40} step={0.5} v={d} set={setd} txt={`${pl(d)} mm`} />
         </div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>aₚ = <b>{ap === null ? "—" : pl(ap)}</b> mm</span></div>
         <p className="t83-dna">{komunikat} Liczbę przejść w rzeczywistym procesie dobiera się do warunków obróbki.</p>
       </div>}>
@@ -83,7 +83,7 @@ export function ToczenieWalka() {
       )}
     </Fig>
   );
-}
+});
 
 export function SprawdzPodstawy() {
   return (

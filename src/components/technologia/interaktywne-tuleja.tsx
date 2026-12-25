@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { KONTUR, PRZEJSCIA, czasOdcinka, glebokosci, obrotyRozbiegu, poziomyG71, przecinanie, przeswit, tabelaWytaczania, vfGwint, wiertlo, zPrzecinania } from "@/lib/tuleja";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
 /* Tuleja z pręta ⌀40 (raport 01–09, E8): tor noża zewnętrznego i przekrój otworu z wytaczakiem. Rachunki: lib/tuleja.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -33,7 +33,7 @@ const dlug = (m: Ruch) => Math.hypot((m.b[0] - m.a[0]) / 2, m.b[1] - m.a[1]);
 /* ================= 04.15: tor noża zewnętrznego — planowanie z pytaniem, G71, najazd z G42, G70 ================= */
 const PYTANIE: [string, string][] = [["0", "na osi"], ["0.8", "0,8 mm za osią"], ["1.6", "1,6 mm za osią"]];
 export function TorZewnetrzny() {
-  const [etap, setEtap] = useState("1"), [odp, setOdp] = useState<string | null>(null), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [etap, setEtap] = useState("1"), [odp, setOdp] = useState<string | null>(null), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const ruchy = ruchyEtapu(etap), czasy = ruchy.map((m) => (m.typ === "rap" ? 0.25 + dlug(m) / 40 : 0.4 + dlug(m) / 12)), suma = czasy.reduce((a, x) => a + x, 0);
   const jednoraz = etap === "1";
   let u = play ? (jednoraz ? Math.min(t - t0, suma) : (t - t0) % (suma + 0.8)) : suma, i = 0;
@@ -50,7 +50,7 @@ export function TorZewnetrzny() {
     <Fig id="tzt" code="G71 G70 G42" title="Tor noża zewnętrznego: planowanie, G71, najazd z G42, G70" h={232}
       legend={[["cut", "posuw"], ["rap", "szybko"], ["con", "kontur N10–N20"], ["acc", "naroże rε 0,8"], "allow", "stock"]}
       caption={<>Punkt P noża, X w średnicy, połowa przekroju nad osią. Poziomy G71 poglądowe; skala osiowa i promieniowa różne.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Etap" radio v={etap} set={zmien} items={[["1", "1. Planowanie"], ["2", "2. G71"], ["3", "3. Najazd G42"], ["4", "4. G70"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>X</dt><dd>⌀{pl(x)} · R {pl(x / 2)}</dd></div>
@@ -59,7 +59,7 @@ export function TorZewnetrzny() {
         </dl>
         {etap === "1" && <div className="tz-pyt" role="group" aria-label="Pytanie o koniec planowania">
           <p className="t83-dna">{koniec ? "Nóż stoi na Z0, X−1,6. Gdzie jest teoretyczny wierzchołek P?" : "Nóż planuje czoło…"}</p>
-          {koniec && <div className="ia-akcje">{PYTANIE.map(([k, s]) => <button key={k} type="button" className="pill-f" aria-pressed={odp === k} onClick={() => setOdp(k)}>{s}</button>)}</div>}
+          {koniec && <div className="ia-akcje">{PYTANIE.map(([k, s]) => <button key={k} type="button" className="ia-play" aria-pressed={odp === k} onClick={() => setOdp(k)}>{s}</button>)}</div>}
           {odp && <p className="t83-dna" aria-live="polite">{odp === "0.8" ? "Tak. X podaje średnicę, więc X−1,6 to 0,8 mm za osią, czyli o promień naroża. Czy nóż może przejechać za oś, zależy od narzędzia." : "Nie. X w programie tokarskim to średnica: X−1,6 oznacza 0,8 mm za osią, o promień naroża."}</p>}
         </div>}
         {etap === "2" && <p className="t83-dna">Poziomy co 2 mm na stronę od X42. Drugi poziom przechodzi w powietrzu przed czołem: cykl zna kontur, nie zna półfabrykatu. Zostaje 0,2 mm na stronę i 0,1 mm w Z.</p>}
@@ -89,7 +89,7 @@ export function TorZewnetrzny() {
 
 /* ================= 04.16: otwór ⌀20 → ⌀26 i wytaczak A16R-SDUCR 07 w przekroju ================= */
 export function PrzekrojOtworu() {
-  const [kat, setKat] = useState("140"), [pr, setPr] = useState("0"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [kat, setKat] = useState("140"), [pr, setPr] = useState("0"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const w = wiertlo(20, Number(kat), -35), p = PRZEJSCIA[Number(pr)], tab = tabelaWytaczania()[Number(pr)], dPrev = pr === "0" ? 20 : PRZEJSCIA[Number(pr) - 1].x;
   const Z = (zz: number) => r1(304 + zz * 6.6), Y = (r: number) => r1(122 - r * 5.6);
   const etapy = [{ z0: 4, z1: 2, x0: p.x, x1: p.x, d: 0.4 }, { z0: 2, z1: -30, x0: p.x, x1: p.x, d: 2.6 }, { z0: -30, z1: -30, x0: p.x, x1: p.xo, d: 0.8 }], suma = etapy.reduce((a, e) => a + e.d, 0);
@@ -110,9 +110,9 @@ export function PrzekrojOtworu() {
   };
   return (
     <Fig id="tpo" code="wytaczak" title="Otwór ⌀20 → ⌀26: dno, Dmin i prześwit trzonka" h={250}
-      legend={[["cut", "posuw"], ["acc", "ostrze"], ["arc", "prześwit"], "allow", "stock"]}
+      legend={[["cut", "posuw"], ["acc", "ostrze"], ["s2", "prześwit"], "allow", "stock"]}
       caption={<>Przekrój przez oś. Wytaczak A16R-SDUCR 07: trzonek ⌀16, ostrze 11 mm od osi trzonka (WF), Dmin 20. Idealny stożek wiertła; skala osiowa i promieniowa różne.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wiertło ⌀20" radio v={kat} set={(v) => { setKat(v); setT0(t); }} items={[["140", "140°"], ["118", "118°"]]} />
         <Przyciski label="Przejście" radio v={pr} set={(v) => { setPr(v); setT0(t); }} items={PRZEJSCIA.map((q, k) => [String(k), `⌀${pl(q.x, q.x % 1 ? 1 : 0)}`])} />
         <dl className="mht-dl" aria-live="polite">
@@ -132,7 +132,7 @@ export function PrzekrojOtworu() {
         <rect x={Z(5)} y={Y(os + 14)} width={22} height={r1(Y(os - 14) - Y(os + 14))} className="holder" />
         <path d={`M${Z(z)} ${Y(x / 2)}l12 0l0 ${r1(5.6 * 3.2)}l-10 2z`} className="cutter" />
         <circle cx={Z(z)} cy={Y(x / 2)} r={2.4} className="pt-acc" />
-        <line x1={Z(z) + 30} x2={Z(z) + 30} y1={Y(os - 8)} y2={Y(-dPrev / 2)} className="p-arc thick" />
+        <line x1={Z(z) + 30} x2={Z(z) + 30} y1={Y(os - 8)} y2={Y(-dPrev / 2)} className="p-s2 thick" />
         <T x={Z(z) + 34} y={r1((Y(os - 8) + Y(-dPrev / 2)) / 2) + 4} cls="t-sm">{pl(ps.przeciwna, 1)}</T>
         {[[0, "Z0"], [-30, "Z−30"], [-35, "Z−35"]].map(([zz, s]) => <T key={s} x={Z(Number(zz))} y={244} anchor="middle" cls="t-sm t-mono">{s}</T>)}
         <T x={Z(5) + 11} y={Y(os + 14) - 4} anchor="middle" cls="t-sm">tuleja</T>
@@ -169,7 +169,7 @@ export function RysunekTulei() {
 
 /* ================= 04.17: przecinanie tulei — redukcja posuwu, odczyt X ⌀ · R, punkt odniesienia płytki ================= */
 export function PrzecinanieTulei() {
-  const [nar, setNar] = useState<"lewe" | "prawe">("lewe"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [nar, setNar] = useState<"lewe" | "prawe">("lewe"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const zProg = zPrzecinania(-40, 3, nar), d1 = 40 / 0.1 / 954.9 * 0.6, d2 = 1.4, d3 = 0.6, suma = d1 + d2 + d3 + 0.4;
   const u = play ? Math.min(t - t0, suma) : suma;
   const X = u < 0.4 ? 44 : u < 0.4 + d1 ? 44 - (40 * (u - 0.4)) / d1 : u < 0.4 + d1 + d2 ? 4 - (3 * (u - 0.4 - d1)) / d2 : 1;
@@ -179,7 +179,7 @@ export function PrzecinanieTulei() {
     <Fig id="tpt" code="G01 G96" title="Przecinanie tulei: posuw przy osi i punkt odniesienia płytki" h={222}
       legend={[["cut", "posuw 0,100"], ["acc", "posuw 0,025"], ["cons", "gotowe czoło Z−40"], "stock"]}
       caption={<>Płytka neutralna 3 mm, przekrój przez oś, skala osiowa i promieniowa różne. Ruch kończy się przy X1: jeśli część nadal jest połączona z prętem, zostaje rdzeń ⌀1 mm. Symulacja toru nie przewiduje chwili zerwania rdzenia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Punkt odniesienia" radio v={nar} set={(v) => setNar(v as "lewe" | "prawe")} items={[["lewe", "Lewe naroże"], ["prawe", "Prawe naroże"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Programowane Z</dt><dd>Z{pl(zProg, 0)}</dd></div>
@@ -239,7 +239,7 @@ export function RowekWybiegowy() {
 
 /* ================= 04.18: G32 — jeden ruch zsynchronizowany z obrotem ================= */
 export function SynchronizacjaG32() {
-  const [zac, setZac] = useState("1"), [ref, t, play, setPlay] = useClock(true, false);
+  const [zac, setZac] = useState("1"), [ref, t, play, setPlay] = useClock();
   const z = Number(zac), P = 1.5, L = z * P, n = 800, okr = 3.6;                 // pokaz: jeden obrót trwa 3,6 s
   const obr = play ? (t % (okr * 6)) / okr : obrotyRozbiegu(5, P, z), zPos = 5 - obr * L, kat = obr * 360;
   const Z = (zz: number) => r1(206 + zz * 6.8), Yc = 112;
@@ -247,7 +247,7 @@ export function SynchronizacjaG32() {
     <Fig id="tsg" code="G32" title="G32: posuw zsynchronizowany z obrotem wrzeciona" h={206}
       legend={[["acc", "znacznik na wrzecionie"], ["cut", "przejście G32"], ["cons", "rozbieg 5 mm"], "stock"]}
       caption={<>Pokaz zwolniony: jeden obrót wrzeciona to przesunięcie noża o L = z · P. Program tulei ma gwint jednokrotny, więc L = P = 1,5 mm.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Liczba zaczynów z" radio v={zac} set={setZac} items={[["1", "1 (L = 1,5)"], ["2", "2 (L = 3)"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Obroty od startu</dt><dd>{pl(obr)}</dd></div>
@@ -277,7 +277,7 @@ export function SynchronizacjaG32() {
 /* ================= 04.18: dosuw — wspólny przekrój z wyborem przejścia i sposobu ================= */
 const SPOSOBY: [string, string][] = [["prom", "Promieniowy"], ["bok", "Wzdłuż boku"], ["mod", "Zmodyfikowany"], ["nap", "Naprzemienny"]];
 export function DosuwGwintu() {
-  const [sp, setSp] = useState("mod"), [nr, setNr] = useState("6"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false);
+  const [sp, setSp] = useState("mod"), [nr, setNr] = useState("6"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const a = glebokosci(0.94, 6), i = Number(nr) - 1, ap = a[i], przyrost = ap - (i ? a[i - 1] : 0);
   const u = play ? Math.min(1, (t - t0) / 1.2) : 1, H = 0.94, t30 = Math.tan(Math.PI / 6);
   const kat = sp === "bok" ? 30 : 29, tk = Math.tan((kat * Math.PI) / 180);
@@ -291,7 +291,7 @@ export function DosuwGwintu() {
     <Fig id="tdg2" code="dosuw" title="Dosuw: głębokość po przejściu i przyrost w tym przejściu" h={224}
       legend={[["acc", "płytka w wybranym przejściu"], ["cons", "wcześniejsze przejścia"], ["cut", "posuw do uchwytu"], "stock"]}
       caption={<>Bruzda 60° gwintu M36 × 1,5 w powiększeniu, głębokości Sandvik Coromant dla sześciu przejść. Uchwyt po lewej; przy dosuwie zmodyfikowanym kąt 29°, o 1° mniej niż bok zarysu.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Sposób dosuwu" radio v={sp} set={(x) => { setSp(x); setT0(t); }} items={SPOSOBY} />
         <Przyciski label="Przejście" radio v={nr} set={(x) => { setNr(x); setT0(t); }} items={["1", "2", "3", "4", "5", "6"].map((x) => [x, x])} />
         <dl className="mht-dl" aria-live="polite">

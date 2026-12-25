@@ -159,12 +159,12 @@ export function WearMechanisms() {
   const x0 = 40, y0 = 210, x1 = 340, yT = 50;
   return (
     <Fig id="zmc" title="Mechanizmy zużycia a prędkość skrawania" h={250}
-      legend={[["cut", "ścieranie"], ["bad", "adhezja, narost"], ["acc", "dyfuzja, reakcje chemiczne"]]}
+      legend={[["s2", "ścieranie"], ["bad", "adhezja, narost"], ["acc", "dyfuzja, reakcje chemiczne"]]}
       caption={<>Schemat jakościowy według Sandvik Coromant i Zaleskiego, bez wartości. Razem z prędkością rośnie temperatura, a z nią udział dyfuzji i reakcji chemicznych.</>}>
       {(c) => (
         <g>
           <Axes c={c} x0={x0} y0={y0} x1={x1} y1={yT} xl="prędkość skrawania" yl="udział" />
-          <path d={`M ${x0} ${y0 - 40} C 140 ${y0 - 60} 240 ${y0 - 74} ${x1 - 10} ${y0 - 90}`} className="p-cut thick" fill="none" />
+          <path d={`M ${x0} ${y0 - 40} C 140 ${y0 - 60} 240 ${y0 - 74} ${x1 - 10} ${y0 - 90}`} className="p-s2 thick" fill="none" />
           <path d={`M ${x0} ${y0 - 30} C 80 ${y0 - 120} 120 ${y0 - 120} 160 ${y0 - 30} C 180 ${y0 - 8} 220 ${y0 - 4} ${x1 - 10} ${y0 - 4}`} className="p-bad thick" fill="none" />
           <path d={`M ${x0} ${y0 - 4} C 160 ${y0 - 6} 240 ${y0 - 30} ${x1 - 10} ${yT + 20}`} className="p-acc thick" fill="none" />
           <T x={100} y={y0 - 124} anchor="middle" cls="t-sm">narost</T>
@@ -181,12 +181,12 @@ export function VibrationTypes() {
   const box = (x: number, y: number, w: number, t: string, cls = "panel-bg") => <g key={t}><rect x={x} y={y} width={w} height={30} rx={4} className={cls} /><rect x={x} y={y} width={w} height={30} rx={4} className="p-con" fill="none" /><T x={x + w / 2} y={y + 19} anchor="middle" cls="t-sm">{t}</T></g>;
   return (
     <Fig id="dwy" title="Skąd drgania biorą energię" h={282}
-      legend={[["cut", "wymuszone"], ["acc", "samowzbudne, regeneracyjne"]]}
+      legend={[["s2", "wymuszone"], ["acc", "samowzbudne, regeneracyjne"]]}
       caption={<>Przy drganiach wymuszonych źródło działa z zewnątrz albo wynika z wejść ostrzy. Przy regeneracyjnych układ sam zamyka pętlę.</>}>
       {(c) => (
         <g>
           <T x={14} y={52} cls="t-sm t-b">Wymuszone: źródło pobudza układ</T>
-          {box(14, 62, 92, "siła okresowa", "p-fill-cut")}{box(134, 62, 92, "układ")}{box(254, 62, 92, "drgania")}
+          {box(14, 62, 92, "siła okresowa", "p-fill-s2")}{box(134, 62, 92, "układ")}{box(254, 62, 92, "drgania")}
           {["M106 77h22", "M226 77h22"].map((d) => <path key={d} d={d} className="p-con" markerEnd={c.a("dim")} />)}
           <T x={14} y={110} cls="t-sm t-mut">wejścia ostrzy, niewyważenie, łożyska, podłoże</T>
           <T x={14} y={146} cls="t-sm t-b">Regeneracyjne: pętla zwrotna</T>

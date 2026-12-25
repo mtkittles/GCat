@@ -7,7 +7,7 @@ import { dlugoscKrawedzi, GRUBOSCI, KSZTALTY, PRZYLOZENIA, symbolWielkosci, TYPY
 import { ODMIANY, porownajPlytke } from "@/lib/iso5608";
 import { katyNaroza, obrysPlytki, okragWpisany, sciezka, srodekPlytki, type KsztaltP } from "@/lib/plytka2d";
 import { Chip, chipGeo, dp, Noz, nozGeo } from "./fig-skrawanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /*
   Grafiki interaktywne działu Płytki ISO (paczka 2026-12-15): budowa kodu płytki i oprawki, dostęp do konturu,
@@ -164,7 +164,7 @@ const DO_GNIAZDA: Record<string, [k: KsztaltP, d: number, al: number, uwaga: str
 };
 export function PocketCheck() {
   const [kod, setKod] = useState("CNMG 120408");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const [k, d, al, uwaga] = DO_GNIAZDA[kod], w = porownajPlytke("PCLNR 2525M12", kod), ok = w.every((x) => x.ok);
   const s = 6, kier = 0, tip: Pt = [34, 140];
   // cykl: wsuwanie, postój, odsunięcie; przy zatrzymanym ruchu płytka leży w gnieździe
@@ -270,11 +270,11 @@ export function HolderBuilder() {
 
 /* ================= kopiowanie konturu: kąt krawędzi pomocniczej a pochylenie konturu ================= */
 const KOP: Record<"C" | "D" | "V", string> = { C: "L", D: "J", V: "J" };
-export function ProfileAccess() {
+export const ProfileAccess = zPrzykladem(function ProfileAccess() {
   const id = useId();
   const [k, setK] = useState<"C" | "D" | "V">("D");
   const [beta, setBeta] = useState(30);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const kr = ODMIANY[KOP[k]][0], eps = katyNaroza(k)[0], krP = 180 - kr - eps;
   const ok = beta <= krP, styk = beta === krP;
   // kontur: od prawej poziomo, potem w dół pod kątem β, potem poziomo w lewo
@@ -295,8 +295,8 @@ export function ProfileAccess() {
       caption={<>Kąt krawędzi pomocniczej κr′ = 180° − κr − ε wynika z sumy kątów; oprawki L (95°) i J (93°) według ISO 5608, kontur poglądowy.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Płytka i oprawka" v={k} set={(x) => setK(x as "C" | "D" | "V")} items={[["C", "C 80° w oprawce L"], ["D", "D 55° w oprawce J"], ["V", "V 35° w oprawce J"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-b`} sym="β" min={0} max={60} step={1} v={beta} set={setBeta} txt={`${beta}°`} /></div>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-b`} n="Kąt stoku konturu" sym="β" min={0} max={60} step={1} v={beta} set={setBeta} txt={`${beta}°`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">
           <span>κr′ = <b>{pl(krP)}°</b></span><span>{styk ? <b>brak luzu</b> : ok ? <>zapas Δ = κr′ − β = <b>{pl(krP - beta)}°</b></> : <b className="t-bad">krawędź wcina się o {pl(beta - krP)}°</b>}</span>
         </div>
@@ -316,7 +316,7 @@ export function ProfileAccess() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= łamacz wióra w przekroju: rowek, posuw i postać wióra ================= */
 const LAMACZE: Record<"wyk" | "sr" | "zgr", { n: string; r0: number; lo: number; hi: number; groove: number }> = {
@@ -324,11 +324,11 @@ const LAMACZE: Record<"wyk" | "sr" | "zgr", { n: string; r0: number; lo: number;
   sr: { n: "średni", r0: 28, lo: 3, hi: 7, groove: 1 },
   zgr: { n: "zgrubny: szeroki rowek, pas o ujemnym pochyleniu", r0: 40, lo: 6, hi: 10, groove: 1.4 },
 };
-export function BreakerFlow() {
+export const BreakerFlow = zPrzykladem(function BreakerFlow() {
   const id = useId();
   const [typ, setTyp] = useState<"wyk" | "sr" | "zgr">("sr");
   const [f, setF] = useState(5);
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const L = LAMACZE[typ];
   const stan = f < L.lo ? "dlugi" : f > L.hi ? "krotki" : "dobry";
   const h = 5 + f * 1.3;
@@ -349,9 +349,9 @@ export function BreakerFlow() {
       caption={<>Mechanizm łamania według Mitsubishi Materials, typy wióra A–E według tego samego źródła; scenariusz dydaktyczny, nie przewiduje wióra z konkretnej płytki.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Łamacz" v={typ} set={(x) => setTyp(x as "wyk" | "sr" | "zgr")} items={[["wyk", "wykańczający"], ["sr", "średni"], ["zgr", "zgrubny"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-f`} sym="f" min={1} max={10} step={1} v={f} set={setF} txt={f <= 3 ? "mały" : f <= 7 ? "średni" : "duży"} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-f`} n="Posuw" sym="f" min={1} max={10} step={1} v={f} set={setF} txt={f <= 3 ? "mały" : f <= 7 ? "średni" : "duży"} /></div>
         <p className="ws-uwaga">Skala posuwu poglądowa: mały, średni, duży.</p>
-        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite"><div><dt>Łamacz</dt><dd>{L.n}</dd></div><div><dt>Wiór</dt><dd>{OPIS[stan]}{stan === "dlugi" && <> Na maszynie: <a href="#bezpieczenstwo">najpierw ją zatrzymaj</a>.</>}</dd></div></dl>
       </div>}>
       {(c) => (
@@ -365,4 +365,4 @@ export function BreakerFlow() {
       )}
     </Fig>
   );
-}
+});

@@ -19,7 +19,7 @@ export function RapidPath() {
           <T x={m.X(27)} y={m.Y(33)} anchor="end" cls="t-rap t-b">X i Y razem</T>
           <T x={m.X(65)} y={m.Y(50) - 9} anchor="middle" cls="t-rap t-b">tylko X</T>
           <Pt x={m.X(10)} y={m.Y(10)} label="X10 Y10" pos="se" cls="t-mono t-b" />
-          <Pt x={m.X(50)} y={m.Y(50)} dot="pt-rap" />
+          <Pt x={m.X(50)} y={m.Y(50)} />
           <Pt x={m.X(80)} y={m.Y(50)} label="X80 Y50" pos="s" cls="t-mono t-b" />
         </g>
       )}
@@ -92,7 +92,7 @@ export function DiaX() {
           <T x={zx(-56)} y={xx(0) + 15} cls="t-mut">oś obrotu (X0)</T>
           <T x={zx(12)} y={xx(0) + 14} anchor="end" cls="t-ax">Z</T>
           <path d={`M ${zx(-8)} ${xx(20)} l 10 -16 l 20 0 l -6 16 z`} className="cutter" />
-          <Pt x={zx(-8)} y={xx(20)} dot="pt-cut" />
+          <Pt x={zx(-8)} y={xx(20)} />
           <Dim x1={zx(0)} y1={xx(0)} x2={zx(0)} y2={xx(20)} off={16} label="r = 20" c={c} lside={1} />
           <Dim x1={zx(-60)} y1={xx(-20)} x2={zx(-60)} y2={xx(20)} off={-22} label="Ø40" c={c} lside={1} cls="t-mono t-acc t-b" />
           <T x={zx(-30)} y={xx(-8)} anchor="middle" cls="t-b">detal</T>
@@ -112,8 +112,8 @@ export function ConstVc() {
   const pts = (from: number, to: number) => { const r: string[] = []; for (let d = from; d <= to + 1e-6; d += 0.5) r.push(`${sx(d)},${sy(Math.min(n(d), N1))}`); return r.join(" "); };
   const dClamp = (200 * 1000) / (Math.PI * 3000); // ≈ 21,2 mm
   return (
-    <Fig id="vc96" code="G96 G50" title="Stała prędkość skrawania: obroty zależą od średnicy" h={250} legend={[["cut", "obroty przy G96 S200"], ["bad", "obroty bez limitu"], ["acc", "limit G50"], ["rap", "G97 — stałe obroty"]]}
-      notes={<><Code k="acc">G50 S3000</Code><Code>G96 S200</Code><Code k="rap">G97 S1500</Code></>}
+    <Fig id="vc96" code="G96 G50" title="Stała prędkość skrawania: obroty zależą od średnicy" h={250} legend={[["s2", "obroty przy G96 S200"], ["bad", "obroty bez limitu"], ["acc", "limit G50"], ["s3", "G97 — stałe obroty"]]}
+      notes={<><Code k="acc">G50 S3000</Code><Code>G96 S200</Code><Code k="s3">G97 S1500</Code></>}
       caption={<>Przy <b>G96 S200</b> obroty rosną ku osi, a <b>G50 S3000</b> obcina je na 3000 obr/min — poniżej ⌀21 prędkość skrawania już spada.</>}>
       {(c) => (
         <g>
@@ -124,13 +124,13 @@ export function ConstVc() {
           <T x={x1} y={y0 + 26} anchor="end" cls="t-ax">średnica D [mm]</T>
           <T x={x0 + 6} y={y1 + 2} cls="t-ax">obr/min</T>
           <polyline points={pts(8, dClamp)} className="p-bad" />
-          <polyline points={pts(dClamp, 100)} className="p-cut thick draw" pathLength={1} />
+          <polyline points={pts(dClamp, 100)} className="p-s2 thick draw" pathLength={1} />
           <line x1={sx(0)} y1={sy(3000)} x2={sx(dClamp)} y2={sy(3000)} className="p-acc thick" />
-          <line x1={x0} y1={sy(1500)} x2={x1} y2={sy(1500)} className="p-rap" />
+          <line x1={x0} y1={sy(1500)} x2={x1} y2={sy(1500)} className="p-s3" />
           <T x={sx(dClamp) + 6} y={sy(3000) - 6} cls="t-acc t-b t-mono">limit G50 S3000</T>
-          <T x={sx(2)} y={sy(1500) + 14} cls="t-rap t-mono">G97 S1500 — stałe obroty</T>
+          <T x={sx(2)} y={sy(1500) + 14} cls="t-s3 t-mono">G97 S1500 — stałe obroty</T>
           <T x={sx(12)} y={sy(7400)} cls="t-bad">bez limitu</T>
-          <T x={sx(46)} y={sy(1900)} cls="t-cut t-b">G96 S200</T>
+          <T x={sx(46)} y={sy(1900)} cls="t-s2 t-b">G96 S200</T>
         </g>
       )}
     </Fig>
@@ -268,8 +268,8 @@ export function Zone() {
           <Grid m={m} range={R} c={c} ticks={false} />
           <rect x={m.X(20)} y={m.Y(65)} width={35 * m.u} height={25 * m.u} className="p-fill-bad" />
           <T x={m.X(37.5)} y={m.Y(52) + 4} anchor="middle" cls="t-bad t-b">uchwyt</T>
-          <Pt x={m.X(20)} y={m.Y(40)} label="X Y Z" pos="sw" cls="t-mono t-acc t-b" dot="pt-rap" />
-          <Pt x={m.X(55)} y={m.Y(65)} label="I J K" pos="ne" cls="t-mono t-acc t-b" dot="pt-rap" />
+          <Pt x={m.X(20)} y={m.Y(40)} label="X Y Z" pos="sw" cls="t-mono t-acc t-b" dot="pt-acc" />
+          <Pt x={m.X(55)} y={m.Y(65)} label="I J K" pos="ne" cls="t-mono t-acc t-b" dot="pt-acc" />
           <line x1={m.X(90)} y1={m.Y(10)} x2={m.X(55)} y2={m.Y(45)} className="p-rap thick" />
           <line x1={m.X(55)} y1={m.Y(45)} x2={m.X(40)} y2={m.Y(60)} className="p-bad" />
           <path d={`M ${m.X(55) - 6} ${m.Y(45) - 6} l 12 12 M ${m.X(55) + 6} ${m.Y(45) - 6} l -12 12`} className="p-bad thick" />
@@ -299,7 +299,7 @@ export function Probe() {
           <line x1={246} y1={z(10)} x2={246} y2={z(0) - 2} className="p-cut thick draw" pathLength={1} markerEnd={c.a("cut")} />
           <line x1={214} y1={z(0)} x2={214} y2={z(-5)} className="p-cons" />
           <Pt x={214} y={z(-5)} label="cel Z−5" pos="e" cls="t-mono t-mut" />
-          <Pt x={214} y={z(0)} dot="pt-rap" />
+          <Pt x={214} y={z(0)} />
           <T x={254} y={z(0) - 8} cls="t-acc t-b t-mono">styk → #5063</T>
           <T x={254} y={z(10) + 4} cls="t-mono t-mut">ruch G31</T>
         </g>
@@ -325,7 +325,7 @@ export function HelixTop() {
           <line x1={m.X(cx - r)} y1={m.Y(cy)} x2={m.X(cx) - 4} y2={m.Y(cy)} className="p-acc" markerEnd={c.a("acc")} />
           <T x={m.X(cx - r / 2)} y={m.Y(cy) - 7} anchor="middle" cls="t-mono t-acc t-b">I20</T>
           <Pt x={m.X(cx - r)} y={m.Y(cy)} label="start X25 Y25" pos="w" cls="t-mono t-b" />
-          <Pt x={m.X(cx)} y={m.Y(cy)} label="środek" pos="se" cls="t-arc" dot="pt-arc" />
+          <Pt x={m.X(cx)} y={m.Y(cy)} label="środek" pos="se" cls="t-b" />
           <T x={m.X(cx)} y={m.Y(cy - 10)} anchor="middle" cls="t-mono t-arc">Z0 → −2 → −4 → −6</T>
         </g>
       )}
@@ -347,7 +347,7 @@ export function HelixViews() {
         <g>
           <T x={cxT} y={22} anchor="middle" cls="t-b">z góry (XY)</T>
           <circle cx={cxT} cy={cyT} r={rT} className="p-arc thick draw" pathLength={1} />
-          <Pt x={cxT} y={cyT} label="środek" pos="s" cls="t-arc" dot="pt-arc" />
+          <Pt x={cxT} y={cyT} label="środek" pos="s" cls="t-b" />
           <Pt x={cxT - rT} y={cyT} label="start" pos="s" />
           <line x1={176} y1={30} x2={176} y2={216} className="p-cons" />
           <T x={262} y={22} anchor="middle" cls="t-b">z boku (XZ)</T>
@@ -428,17 +428,17 @@ export function Thinning() {
     const hy = Math.sqrt(Math.max(R * R - (edge - cx) ** 2, 0));
     return (
       <g>
-        <T x={x0 + 80} y={22} anchor="middle" cls={`t-b ${ok ? "t-cut" : "t-bad"}`}>{title}</T>
+        <T x={x0 + 80} y={22} anchor="middle" cls={`t-b ${ok ? "t-s2" : "t-bad"}`}>{title}</T>
         <rect x={x0 + 8} y={40} width={edge - x0 - 8} height={170} fill={"url(#thin-h)"} className="p-con" />
         <circle cx={cx} cy={cy} r={R} className="tool" />
-        <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy} Z`} className={ok ? "p-fill-cut" : "p-fill-bad"} />
-        <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy}`} className={ok ? "p-cut thick" : "p-bad thick"} />
+        <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy} Z`} className={ok ? "p-fill-s2" : "p-fill-bad"} />
+        <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy}`} className={ok ? "p-s2 thick" : "p-bad thick"} />
         <T x={x0 + 80} y={200} anchor="middle" cls="t-mono">{ok ? "ae = D/2 → hex = fz" : "ae < D/2 → hex < fz"}</T>
       </g>
     );
   };
   return (
-    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", ["cut", "warstwa: maksimum równe fz"], ["bad", "warstwa: maksimum mniejsze od fz"]]}
+    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", ["s2", "warstwa: maksimum równe fz"], ["bad", "warstwa: maksimum mniejsze od fz"]]}
       notes={<Code k="acc">hex = fz · 2·√(ae/D − (ae/D)²)</Code>}
       caption={<>Frez o κr = 90° pracuje bokiem. Gdy <b>ae</b> jest mniejsze od połowy średnicy, największa grubość warstwy <b>hex</b> jest mniejsza niż <b>fz</b>.</>}>
       {() => (
@@ -456,7 +456,7 @@ export function Thinning() {
 export function VcDiag() {
   const cx = 130, cy = 120, R = 86, r = 40;
   return (
-    <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={[["cut", "Vc na obwodzie"], ["arc", "Vc bliżej osi"], "dim"]}
+    <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={[["s2", "Vc na obwodzie"], ["s3", "Vc bliżej osi"], "dim"]}
       notes={<Code k="acc">Vc = π · D · n / 1000</Code>}
       caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
       {(c) => (
@@ -465,16 +465,16 @@ export function VcDiag() {
           <circle cx={cx} cy={cy} r={r} className="p-cons" />
           <path d={`M ${cx - 30} ${cy - R - 12} A ${R + 12} ${R + 12} 0 0 1 ${cx + 30} ${cy - R - 12}`} className="rot" markerEnd={c.a("dim")} />
           <T x={cx} y={cy - R - 18} anchor="middle" cls="t-mono">n</T>
-          <line x1={cx} y1={cy - R} x2={cx + 62} y2={cy - R} className="p-cut thick" markerEnd={c.a("cut")} />
-          <T x={cx + 68} y={cy - R + 4} cls="t-cut t-b">Vc</T>
-          <line x1={cx} y1={cy - r} x2={cx + 29} y2={cy - r} className="p-arc thick" markerEnd={c.a("arc")} />
-          <T x={cx + 34} y={cy - r + 4} cls="t-arc">mniejsza Vc</T>
+          <line x1={cx} y1={cy - R} x2={cx + 62} y2={cy - R} className="p-s2 thick" markerEnd={c.a("s2")} />
+          <T x={cx + 68} y={cy - R + 4} cls="t-s2 t-b">Vc</T>
+          <line x1={cx} y1={cy - r} x2={cx + 29} y2={cy - r} className="p-s3 thick" markerEnd={c.a("s3")} />
+          <T x={cx + 34} y={cy - r + 4} cls="t-s3">mniejsza Vc</T>
           <Dim x1={cx - R} y1={cy + 6} x2={cx + R} y2={cy + 6} label="D" c={c} lside={1} cls="t-mono t-b" />
           <Pt x={cx} y={cy} dot="pt" />
           <T x={242} y={80} cls="t-mut">na zewnątrz:</T>
-          <T x={242} y={96} cls="t-cut t-b">duża droga / obrót</T>
+          <T x={242} y={96} cls="t-s2 t-b">duża droga / obrót</T>
           <T x={242} y={140} cls="t-mut">bliżej osi:</T>
-          <T x={242} y={156} cls="t-arc t-b">mała droga / obrót</T>
+          <T x={242} y={156} cls="t-s3 t-b">mała droga / obrót</T>
         </g>
       )}
     </Fig>

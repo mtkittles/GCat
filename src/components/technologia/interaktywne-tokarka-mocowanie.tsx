@@ -5,8 +5,8 @@ import { Dim, Fig, T } from "@/components/fig";
 import { Tarcza } from "@/components/czujnik/Tarcza";
 import { belka } from "@/lib/ugiecie";
 import { przeswit } from "@/lib/tuleja";
-import { BICIE, odlegloscOdOsi, ugiecieWzgledne, WALEK, wariantWyt, wskazanieBicia, wysiegMin, ZAD_WYT, type PodparcieWalka } from "@/lib/mocowanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { BICIE, odlegloscOdOsi, ugiecieWzgledne, WALEK, wariantWyt, wskazanieBicia, wysiegMin, ZAD_WYT, type PodparcieWalka as TypPodparcia } from "@/lib/mocowanie";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
 /*
@@ -22,12 +22,12 @@ const zn3 = (v: number) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(3).repla
 const pl = (x: number, d = 0) => x.toFixed(d).replace(".", ",");
 
 /* ================= 08.04: tuleja po przełożeniu — bicie otworu ⌀26 w jednym przekroju ================= */
-export function PrzelozenieBicie() {
+export const PrzelozenieBicie = zPrzykladem(function PrzelozenieBicie() {
   const id = useId();
   const [deg, setDeg] = useState(0);
   const [zrobione, setZrobione] = useState(0); // największy kąt już obrócony
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const biegnie = play ? (t - t0) * 90 : 0;
   const th = play ? biegnie % 360 : deg;
   const obrot = Math.max(zrobione, play ? biegnie : deg);
@@ -43,14 +43,14 @@ export function PrzelozenieBicie() {
     <Fig id="tpb" title="Druga strona tulei: bicie otworu po przełożeniu" h={214}
       legend={[["acc", "oś otworu (przesunięcie powiększone)"], "stock"]}
       caption={<>Tuleja z kart noży tokarskich, zaciśnięta szczękami miękkimi na ⌀38, widok od czoła. Czujnik na otworze ⌀26, 5 mm od czoła. W modelu przekrój jest okrągły, a oś otworu przesunięta o 0,010 mm.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows"><Suwak id={`${id}-th`} sym="θ" min={0} max={360} step={5} v={Math.round(th)} set={(v) => { setPlay(false); setDeg(v); setZrobione(Math.max(zrobione, v)); }} txt={`${Math.round(th)}°`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-th`} n="Kąt obrotu wrzeciona" sym="θ" min={0} max={360} step={5} v={Math.round(th)} set={(v) => { setPlay(false); setDeg(v); setZrobione(Math.max(zrobione, v)); }} txt={`${Math.round(th)}°`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
           <div><dt>Wskazanie</dt><dd>{zn3(w)} mm</dd></div>
           <div><dt>Skrajne</dt><dd>{pelny ? `${zn3(lo)} i ${zn3(hi)} mm` : `po ${Math.round(Math.min(360, obrot))}°: ${zn3(lo)} i ${zn3(hi)} mm`}</dd></div>
           <div><dt>Rozstęp</dt><dd>{pelny ? <b>{pl(hi - lo, 3)} mm = {Math.round((hi - lo) * 1000)} µm</b> : "obróć przedmiot o pełny obrót"}</dd></div>
         </dl>
-        <div className="ia-akcje"><Odtworz play={play} set={zatrzymaj} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={zatrzymaj} /><Przywroc /></div>
         <Pytanie q="Czy jeden taki pomiar wystarcza do oceny powtarzalności uchwytu?" odp={["Tak", "Nie"]} dobra={1}
           wyj={() => <>To wynik jednego zamocowania w jednym przekroju. Powtarzalność pokazuje seria ponownych zamocowań w tych samych warunkach. Z jednego przekroju nie wynika też współosiowość całej tulei.</>} />
       </div>}>
@@ -72,16 +72,16 @@ export function PrzelozenieBicie() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.04: wałek ⌀40 × 120 z 08.01 — bez podparcia, z kłem, z podtrzymką ================= */
 const LW = 80; // wysunięcie z uchwytu [mm] (WALEK.dl − WALEK.wsuniecie)
-export function PodparcieWalka() {
+export const PodparcieWalka = zPrzykladem(function PodparcieWalka() {
   const id = useId();
-  const [pod, setPod] = useState<PodparcieWalka>("brak");
+  const [pod, setPod] = useState<TypPodparcia>("brak");
   const [aPos, setA] = useState(60);
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const a = play ? 10 + ((t - t0) * 14) % (LW - 10) : aPos;
   const u = ugiecieWzgledne(pod, a, LW);
   const s = 3, x0 = 60, ay = 96, r = 20 * 0.95; // 1 mm = 3 jedn. wzdłuż osi
@@ -97,14 +97,14 @@ export function PodparcieWalka() {
     <Fig id="tpw" title="Wałek ⌀40 wysunięty 80 mm: gdzie podeprzeć?" h={186}
       legend={[["acc", "oś po ugięciu (powiększone)"], ["con", "oś bez obciążenia"], "stock"]}
       caption={<>Wałek z lekcji „Ustalanie, mocowanie i podparcie”. Model belki: uchwyt to utwierdzenie, kieł i podtrzymka przy końcu to podpora przegubowa. Ugięcie podano względem końca wałka bez podparcia.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <Przyciski label="Podparcie" radio v={pod} set={(v) => setPod(v as PodparcieWalka)} items={[["brak", "Bez podparcia"], ["kiel", "Kieł konika"], ["podtrzymka", "Podtrzymka"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-a`} sym="a" min={10} max={LW} step={1} v={Math.round(a)} set={(v) => { setPlay(false); setA(v); }} txt={`${Math.round(a)} mm od szczęk`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Podparcie" radio v={pod} set={(v) => setPod(v as TypPodparcia)} items={[["brak", "Bez podparcia"], ["kiel", "Kieł konika"], ["podtrzymka", "Podtrzymka"]]} />
+        <div className="ws-rows"><Suwak id={`${id}-a`} n="Położenie noża" sym="a" min={10} max={LW} step={1} v={Math.round(a)} set={(v) => { setPlay(false); setA(v); }} txt={`${Math.round(a)} mm od szczęk`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
           <div><dt>Pod nożem</dt><dd><b>{pl(u * 100, u < 0.1 ? 1 : 0)}%</b> ugięcia końca bez podparcia</dd></div>
         </dl>
         <p className="t83-dna">{pod === "brak" ? "Ugięcie rośnie z trzecią potęgą odległości od szczęk. Ten sam wałek ugina się też przy krótszym wysięgu, tylko mniej." : pod === "kiel" ? "Kieł zajmuje czoło: planowania i wiercenia w osi nie zrobisz. Najbardziej ugina się teraz środek, nie koniec." : "Podtrzymka zostawia czoło wolne, ale styka się z wałkiem na obwodzie i przeszkadza w toczeniu na długości. W tym modelu działa jak podpora przy końcu."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t - (aPos - 10) / 14); else setA(Math.round(a)); setPlay(v); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t - (aPos - 10) / 14); else setA(Math.round(a)); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -124,14 +124,14 @@ export function PodparcieWalka() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 08.07: wysokość ostrza przy planowaniu (widok od czoła) ================= */
 type Dh = "-" | "0" | "+";
 export function WysokoscOstrza() {
   const [dh, setDh] = useState<Dh>("+");
   const [t0, setT0] = useState(0);
-  const [ref, t, play, setPlay] = useClock(true, false);
+  const [ref, t, play, setPlay] = useClock();
   const h = dh === "0" ? 0 : dh === "+" ? 0.2 : -0.2; // [mm], przyjęte do rysunku
   const POW = 60, s = 3.2, cx = 150, cy = 104, Rp = 20 * s;
   const xr = play ? Math.max(-0.8, 22 - ((t - t0) * 7)) : -0.8; // promień w programie: od X44 do X−1.6 (połowa średnicy)
@@ -141,7 +141,7 @@ export function WysokoscOstrza() {
     <Fig id="two7" title="Planowanie: wysokość ostrza względem osi" h={210}
       legend={[["acc", "tor punktu ostrza"], ["bad", "obszar, którego tor nie przecina"], "stock"]}
       caption={<>Pręt ⌀40 od czoła, planowanie do X−1.6 jak w programie tulei. Odchyłkę wysokości Δh powiększono {POW} ×. Rzeczywisty kształt i wielkość występu zależą też od geometrii i stanu ostrza.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wysokość ostrza" radio v={dh} set={(v) => setDh(v as Dh)} items={[["+", "Powyżej osi"], ["0", "Na osi"], ["-", "Poniżej osi"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Δh</dt><dd>{dh === "0" ? "0 (ostrze na wysokości osi)" : `${dh === "+" ? "+" : "−"}0,2 mm (przyjęte do rysunku)`}</dd></div>
@@ -168,7 +168,7 @@ export function WysokoscOstrza() {
 
 /* ================= 08.07: wysięg L i długość zamocowania Lz wytaczaka (tuleja z E8, otwór ⌀26 do Z−30) ================= */
 type War = "A" | "B";
-export function WysiegWytaczaka() {
+export const WysiegWytaczaka = zPrzykladem(function WysiegWytaczaka() {
   const id = useId();
   const [p, setP] = useState(0);
   const v = wariantWyt(p);
@@ -182,9 +182,10 @@ export function WysiegWytaczaka() {
     <Fig id="twl" title="Wytaczak: wysięg L i długość zamocowania Lz" h={208}
       legend={[["acc", "długość zamocowania Lz"], ["dim", "wymiary"], "stock"]}
       caption={<>Otwór ⌀26 do Z−30 w tulei z kart noży tokarskich, trzonek ⌀16. Odstęp czoła tulei od czoła części 5 mm i warunek Lz ≥ 64 mm z przykładowej karty ustawienia są przyjęte. W modelu cały wsunięty odcinek pracuje w tulei.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wariant" radio v={war ?? ""} set={(k) => setP(k === "A" ? 0 : 12)} items={[["A", "Wariant A"], ["B", "Wariant B (wysunięty o 12 mm)"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-p`} sym="Δ" min={-4} max={16} step={1} v={p} set={setP} txt={`${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-p`} n="Zmiana wysięgu" sym="Δ" min={-4} max={16} step={1} v={p} set={setP} txt={`${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)} mm`} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>L · L/D</dt><dd>{v.L} mm · {pl(v.ld, 2)}</dd></div>
           <div><dt>Lz</dt><dd>{v.Lz} mm</dd></div>
@@ -215,4 +216,4 @@ export function WysiegWytaczaka() {
       )}
     </Fig>
   );
-}
+});

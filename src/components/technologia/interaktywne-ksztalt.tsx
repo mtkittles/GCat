@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { mikrometr, naStole, wPryzmie, zarys } from "@/components/tolerancje3d/logika";
-import { Odtworz, Przyciski, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
 /*
   Okrągłość trzema metodami (2026-12-16): ta sama część obraca się w mikrometrze, w pryzmie 60° i na stole obrotowym.
@@ -18,7 +18,7 @@ const wsk = (m: Met, n: number, f: number) => (m === "mikro" ? mikrometr(RM, AM,
 
 export function RoundnessTrap() {
   const [m, setM] = useState<Met>("mikro"), [n, setN] = useState("3");
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock(true, 8.9);
   const k = Number(n), obr = (t / 9) % 1, fi = obr * T2;
   const w = Array.from({ length: 181 }, (_, i) => wsk(m, k, (i / 180) * T2)), roz = Math.max(...w) - Math.min(...w);
   const teraz = wsk(m, k, fi);

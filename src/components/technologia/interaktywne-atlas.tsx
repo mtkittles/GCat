@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Fig } from "@/components/fig";
 import { GALEZIE, metoda, wGalezi, type Galaz } from "@/lib/metody";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Suwak, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 import { MECHANIZMY, SCHEMATY } from "./schematy-metod";
 
@@ -17,7 +17,7 @@ const OKRES = 9, PRACA = 7.6, STOP = 0.55;
 
 /** Postęp 0…1 z zegara albo z suwaka; ręczna zmiana zatrzymuje ruch. */
 export function usePrzebieg() {
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock();
   const [reczny, setReczny] = useState<number | null>(null);
   const [t0, setT0] = useState(0);
   const auto = t === 0 ? STOP : Math.min(1, ((t - t0) % OKRES) / PRACA);
@@ -45,7 +45,7 @@ export function AtlasMetod() {
       caption="Schemat ruchu, bez skali."
       notes={<div className="wzor-suwaki fig-ws met-atlas">
         <div className="met-ster">
-          <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+          <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
           <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /><button type="button" className="ia-play" aria-pressed={zoom} onClick={() => setZoom(!zoom)}>{zoom ? "Cały schemat" : "Powiększ strefę"}</button></div>
         </div>
         <div className="met-drzewo" role="group" aria-label="Metody obróbki ubytkowej">
@@ -109,9 +109,9 @@ export function CoUsuwaMaterial() {
   return (
     <Fig id="tcu" title="Co usuwa materiał?" h={206}
       caption={<>Z lewej otwór w przekroju, z prawej powiększona strefa zaznaczona kółkiem. To porównanie czterech metod, a nie kolejność obróbki jednej tulei.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Metoda" radio v={v} set={(x) => { setV(x); p.odNowa(); }} items={Object.entries(CZTERY).map(([a, b]) => [a, b.nazwa])} />
-        <div className="ws-rows met-suwak"><Suwak id={`${id}-u`} sym="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(x) => p.ustaw(x / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(x) => p.ustaw(x / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
         <div className="ia-akcje"><Odtworz play={p.play} set={p.przelacz} /></div>
         <div aria-live="polite"><p className="met-tyt"><b>{q.nazwa}</b> <span>{q.grupa}</span></p><p className="t83-dna">{q.opis}</p></div>
       </div>}>

@@ -3,6 +3,7 @@
   „Atlas wiórów” (raport 01–09, 07.L02): filtry operacji, materiału i postaci, karty z rysunkiem, jedna otwarta karta z modelem 3D.
   Zdjęcia próbek dojdą później (decyzja 2026-12-19): pole `zdjecie` wymaga skali, materiału i warunków obróbki.
 */
+import PasekRysunku from "@/components/PasekRysunku";
 import { useEffect, useId, useState } from "react";
 import { useModel3D } from "@/components/tolerancje3d/hak-sceny";
 import { ATLAS, filtruj, OCENA, POSTAC, type FiltrW, type GrupaW, type Oper, type Postac } from "@/lib/wiory";
@@ -20,6 +21,7 @@ export default function Atlas() {
   const bezPrzykladu = !!f.grupa && !lista.some((x) => x.grupy.includes(f.grupa!));
   return (
     <figure className="n3d t3d wa" aria-label="Atlas wiórów: filtry, karty i model 3D">
+      <PasekRysunku title="Atlas wiórów" skala={false} />
       <div className="tech-filters" role="group" aria-label="Filtry atlasu">
         <label className="tech-sel"><span>Obróbka</span>
           <select value={f.oper ?? ""} onChange={(e) => setF({ ...f, oper: (e.target.value || null) as Oper | null })}><option value="">każda</option>{OPER.map((o) => <option key={o}>{o}</option>)}</select></label>

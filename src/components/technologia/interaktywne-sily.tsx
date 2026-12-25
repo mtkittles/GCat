@@ -5,7 +5,7 @@ import { Fig, T, Dim } from "@/components/fig";
 import Strz from "@/components/sily/Strz";
 import { kienzle, kolo, rozklad, silyFrezu, ugiecieWalka, ugiecieWspornika, type UstFrez } from "@/lib/sily";
 import { Chip, chipGeo, dp, Noz, nozGeo, type Pt } from "./fig-skrawanie";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Siły skrawania (raport 01–09, 07.L03): grafiki lekcji poza modelami 3D (components/sily). Rachunki: lib/sily.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10, RAD = Math.PI / 180;
@@ -74,23 +74,23 @@ export function DrillForces() {
 
 /* ================= 6. posuw i głębokość ================= */
 const KC1 = 1500, MC = 0.29;
-export function FeedVsDepth() {
+export const FeedVsDepth = zPrzykladem(function FeedVsDepth() {
   const id = useId(), [f, setF] = useState(0.2), [ap, setAp] = useState(2);
-  const F0 = kienzle(KC1, MC, 2, 0.2), F = kienzle(KC1, MC, ap, f), sk = 190 / kienzle(KC1, MC, 4, 0.4), baza = f === 0.2 && ap === 2;
+  const F0 = kienzle(KC1, MC, 2, 0.2), F = kienzle(KC1, MC, ap, f), sk = 190 / kienzle(KC1, MC, 4, 0.4);
   return (
     <Fig id="sfp" title="Posuw i głębokość: co bardziej zwiększa siłę" h={206}
       legend={[["acc", "przekrój warstwy"], ["bad", "siła Fc"]]}
       caption={<>Model Kienzlego, κr = 90°, więc b = ap i h = f. Przyjęto kc1 = 1500 N/mm² i mc = 0,29, jak w artykule Grubość wióra.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-f`} sym={<>f <span className="sr-only">posuw</span></>} min={0.1} max={0.4} step={0.05} v={f} set={setF} txt={`${pl(f, 2)} mm`} />
-          <Suwak id={`${id}-a`} sym={<>ap <span className="sr-only">głębokość</span></>} min={1} max={4} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
+          <Suwak id={`${id}-f`} n="Posuw" sym="f" min={0.1} max={0.4} step={0.05} v={f} set={setF} txt={`${pl(f, 2)} mm`} />
+          <Suwak id={`${id}-a`} n="Głębokość skrawania" sym="a_p" min={1} max={4} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
         </div>
         <div className="ws-wynik" aria-live="polite"><span>Fc ≈ <b>{Math.round(F / 10) * 10} N</b></span><span>względem przykładu: <b>× {pl(F / F0, 2)}</b></span></div>
         <div className="ia-akcje">
           <button type="button" className="ia-play" onClick={() => { setF(0.4); setAp(2); }}>Posuw × 2</button>
           <button type="button" className="ia-play" onClick={() => { setF(0.2); setAp(4); }}>Głębokość × 2</button>
-          <button type="button" className="ia-play" disabled={baza} onClick={() => { setF(0.2); setAp(2); }}>Wróć do przykładu</button>
+          <Przywroc />
         </div>
       </div>}>
       {(c) => {
@@ -107,10 +107,10 @@ export function FeedVsDepth() {
       }}
     </Fig>
   );
-}
+});
 
 /* ================= 7. kąt przystawienia ================= */
-export function KrSplit() {
+export const KrSplit = zPrzykladem(function KrSplit() {
   const id = useId(), [kr, setKr] = useState(90), [op, setOp] = useState("t");
   const { posuw, odpor } = rozklad(100, kr), t = op === "t", A: Pt = [186, t ? 150 : 148], L = 84, K = 0.72;
   // toczenie: oś wałka pozioma, posuw w lewo, nóż od dołu; frezowanie czołowe: posuw w lewo, oś frezu pionowa
@@ -123,7 +123,8 @@ export function KrSplit() {
       caption={<>Siły działające na narzędzie. Model prostej krawędzi: siła prostopadła do krawędzi ma stałą wartość 100%. Naroże płytki dodaje siłę w drugim kierunku, więc przy 90° nie spada ona naprawdę do zera.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Obróbka" v={op} set={(v) => { setOp(v); setKr(90); }} items={[["t", "toczenie"], ["f", "frezowanie czołowe"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-k`} sym={<>κr <span className="sr-only">kąt przystawienia</span></>} min={t ? 45 : 10} max={90} step={5} v={kr} set={setKr} txt={`${kr}°`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-k`} n="Kąt przystawienia" sym="κ_r" min={t ? 45 : 10} max={90} step={5} v={kr} set={setKr} txt={`${kr}°`} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>{t ? "wzdłuż posuwu" : "promieniowo"}: <b>{pl(posuw)}%</b></span><span>{t ? "promieniowo" : "wzdłuż osi"}: <b>{pl(odpor)}%</b></span></div>
       </div>}>
       {(c) => (
@@ -142,11 +143,11 @@ export function KrSplit() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 8. wałek między kłami ================= */
-export function ShaftBarrel() {
-  const id = useId(), [x, setX] = useState(50), [ref, czas, play, setPlay] = useClock(true), [t0, setT0] = useState(0);
+export const ShaftBarrel = zPrzykladem(function ShaftBarrel() {
+  const id = useId(), [x, setX] = useState(50), [ref, czas, play, setPlay] = useClock(), [t0, setT0] = useState(0);
   const p = play ? Math.round(98 - (((czas - t0) * 14 + (98 - x)) % 97)) : x;             // posuw od konika do uchwytu
   const X = (u: number) => r1(50 + u * 2.6), Y0 = 108, R = 30, UG = 15, NAD = 10;
   const lin = (od: number, do_: number, f: (u: number) => number) => Array.from({ length: 41 }, (_, i) => { const u = od + ((do_ - od) * i) / 40; return `${i ? "L" : "M"}${X(u)} ${r1(f(u))}`; }).join("");
@@ -158,9 +159,9 @@ export function ShaftBarrel() {
       legend={[["con", "wałek"], ["acc", "zarys po toczeniu"], ["cons", "wymiar zadany"]]}
       caption={<>Fp′ to siła działająca na wałek. Wałek podparty na obu końcach, sztywny nóż i podpory, stała siła. Ugięcie powiększone umownie, a przy rzeczywistej obróbce dochodzi podatność konika i wrzeciennika.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows"><Suwak id={`${id}-x`} sym="nóż" min={2} max={98} step={1} v={p} set={(v) => { setPlay(false); setX(v); }} txt={`${p}%`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-x`} n="Położenie noża" min={2} max={98} step={1} v={p} set={(v) => { setPlay(false); setX(v); }} txt={`${p}%`} /></div>
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}><span>ugięcie w tym miejscu: <b>{pl(100 * ugiecieWalka(a, 1))}%</b> największego</span></div>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(czas); else setX(p); setPlay(v); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(czas); else setX(p); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => (
         <g ref={ref}>
@@ -176,10 +177,10 @@ export function ShaftBarrel() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 8. wspornik ================= */
-export function Overhang() {
+export const Overhang = zPrzykladem(function Overhang() {
   const id = useId(), [L, setL] = useState(40), [D, setD] = useState(10), F = 100, E = 210000;
   const y = ugiecieWspornika(F, L, D, E) * 1000, y0 = ugiecieWspornika(F, 40, 10, E) * 1000, m = 0.13, k = (L ** 3 / 40 ** 3) * (10 / D) ** 4, sk = Math.min(70, y * m);
   const X0 = 74, l = L * 2.5, g = D * 1.3, Y = 78, os = (u: number) => Y + sk * ((3 * u * u - u ** 3) / 2);
@@ -190,14 +191,14 @@ export function Overhang() {
       caption={<>Stalowy pręt, E przyjęte 210 000 N/mm², siła 100 N na końcu. Ugięcie na rysunku powiększone około {Math.round((m * 1000) / 2.5)} razy{y * m > 70 ? ", tu obcięte do pola rysunku" : ""}.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
-          <Suwak id={`${id}-l`} sym={<>L <span className="sr-only">wysięg</span></>} min={20} max={100} step={5} v={L} set={setL} txt={`${L} mm`} />
-          <Suwak id={`${id}-d`} sym={<>d <span className="sr-only">średnica</span></>} min={6} max={20} step={1} v={D} set={setD} txt={`${D} mm`} />
+          <Suwak id={`${id}-l`} n="Wysięg" sym="L" min={20} max={100} step={5} v={L} set={setL} txt={`${L} mm`} />
+          <Suwak id={`${id}-d`} n="Średnica" sym="d" min={6} max={20} step={1} v={D} set={setD} txt={`${D} mm`} />
         </div>
         <div className="ws-wynik" aria-live="polite"><span>δ ≈ <b>{pl(y, y < 10 ? 2 : 1)} µm</b></span><span>względem przykładu ({pl(y0, 1)} µm): <b>× {pl(k, k < 10 ? 2 : 1)}</b></span></div>
         <div className="ia-akcje">
           <button type="button" className="ia-play" onClick={() => { setL(80); setD(10); }}>Wysięg × 2</button>
           <button type="button" className="ia-play" onClick={() => { setL(40); setD(20); }}>Średnica × 2</button>
-          <button type="button" className="ia-play" disabled={L === 40 && D === 10} onClick={() => { setL(40); setD(10); }}>Wróć do przykładu</button>
+          <Przywroc />
         </div>
       </div>}>
       {(c) => (
@@ -211,11 +212,11 @@ export function Overhang() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 9. przebieg z siłomierza ================= */
 const SYG: UstFrez = { z: 2, ae: 4, ap: 2, fz: 0.1, wsp: true };
-export function ForceSignal() {
+export const ForceSignal = zPrzykladem(function ForceSignal() {
   const id = useId(), [kan, setKan] = useState("y"), [fs, setFs] = useState("10000"), [ms, setMs] = useState(6);
   const n = 4000, T0 = 60000 / n, kon = 2 * T0, I = { x: 0, y: 1, z: 2 }[kan as "x" | "y" | "z"], naz = `F${kan}`;
   const { gesty, max } = useMemo(() => { const g = Array.from({ length: 401 }, (_, i) => silyFrezu(SYG, ((i / 400) * 720) % 360).suma); return { gesty: g, max: Math.ceil(Math.max(...g.flat().map(Math.abs)) / 50) * 50 }; }, []);
@@ -228,7 +229,8 @@ export function ForceSignal() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Kanał" v={kan} set={setKan} items={[["x", "Fx: posuw"], ["y", "Fy: normalna"], ["z", "Fz: oś frezu"]]} />
         <Przyciski radio label="Częstotliwość próbkowania" v={fs} set={setFs} items={[["10000", "10 000 Hz"], ["2000", "2000 Hz"], ["500", "500 Hz"]]} />
-        <div className="ws-rows"><Suwak id={`${id}-t`} sym="czas" min={0} max={30} step={0.1} v={ms} set={setMs} txt={`${pl(ms, 1)} ms`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-t`} n="Czas" sym="t" min={0} max={30} step={0.1} v={ms} set={setMs} txt={`${pl(ms, 1)} ms`} /></div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite"><span>{naz} w próbce {pl(naj, 1)} ms: <b>{pl(w(naj))} N</b></span><span>najniżej odczytany szczyt zęba: <b>{pl(szcz)} N</b>, w modelu {pl(szP)} N</span></div>
       </div>}>
       {(c) => (
@@ -244,10 +246,10 @@ export function ForceSignal() {
       )}
     </Fig>
   );
-}
+});
 
 /* ================= 10. koło sił Merchanta ================= */
-export function MerchantCircle() {
+export const MerchantCircle = zPrzykladem(function MerchantCircle() {
   const id = useId(), [g, setG] = useState(10), [f, setF] = useState(23), [co, setCo] = useState("d"), fc = 400, fd = 200;
   const K = kolo(fc, fd, g, f), s = 0.34, A: Pt = [118, 176], R: Pt = [fc * s, -fd * s], rr = (K.r * s) / 2;
   const sg = Math.sin(g * RAD), cg = Math.cos(g * RAD), sp = Math.sin(f * RAD), cp = Math.cos(f * RAD);
@@ -261,9 +263,10 @@ export function MerchantCircle() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Para składowych" v={co} set={setCo} items={[["d", "Fc i Fd: siłomierz"], ["n", "F i N: natarcie"], ["s", "Fs i Fn: ścinanie"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-g`} sym={<>γ <span className="sr-only">kąt natarcia</span></>} min={-5} max={20} step={1} v={g} set={setG} txt={`${pl(g)}°`} />
-          <Suwak id={`${id}-f`} sym={<>φ <span className="sr-only">kąt ścinania</span></>} min={15} max={40} step={1} v={f} set={setF} txt={`${f}°`} />
+          <Suwak id={`${id}-g`} n="Kąt natarcia" sym="γ" min={-5} max={20} step={1} v={g} set={setG} txt={`${pl(g)}°`} />
+          <Suwak id={`${id}-f`} n="Kąt ścinania" sym="φ" min={15} max={40} step={1} v={f} set={setF} txt={`${f}°`} />
         </div>
+        <div className="ia-akcje"><Przywroc /></div>
         <div className="ws-wynik" aria-live="polite">{co === "d" ? <><span>Fc = <b>400 N</b></span><span>Fd = <b>200 N</b></span></> : co === "n" ? <><span>F ≈ <b>{pl(K.f)} N</b></span><span>N ≈ <b>{pl(K.n)} N</b></span><span>β ≈ <b>{pl(K.beta)}°</b></span></> : <><span>Fs ≈ <b>{pl(K.fs)} N</b></span><span>Fn ≈ <b>{pl(K.fn)} N</b></span></>}<span>R ≈ <b>{pl(K.r)} N</b></span></div>
       </div>}>
       {() => (
@@ -281,4 +284,4 @@ export function MerchantCircle() {
       )}
     </Fig>
   );
-}
+});

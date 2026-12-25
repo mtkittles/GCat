@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { bueGeo, Chip, chipGeo, dp, Noz, nozGeo } from "./fig-skrawanie";
-import { Odtworz, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
 /*
   Mapa twardość–ciągliwość materiałów narzędziowych (paczka Materiały, 2026-12-15).
@@ -111,7 +111,7 @@ const OBR: Record<MatK, { n: string; wior: string; cieplo?: string; uwaga: strin
 export function MaterialChips() {
   const [k, setK] = useState<MatK>("p");
   const m = OBR[k];
-  const [ref, t, play, setPlay] = useClock(true);
+  const [ref, t, play, setPlay] = useClock(true, 1.35);
   const per = m.frag ? 0.9 : 2.6, ph = (t % per) / per;          // faza jednego cyklu wióra
   const g = nozGeo(206, 142, 0.95, -6, 0);
   const h = m.frag ? 10 : 12;
@@ -128,9 +128,7 @@ export function MaterialChips() {
       legend={[["acc", "wiór"], ["bue", "narost"], ["cieplo", "strefa cieplna"], ["cons", "warstwa umocniona"], "stock"]}
       caption={<>Postać wióra według Mitsubishi Materials, Sandvik Coromant oraz Zaleskiego i Matuszaka; przykład poglądowy, kształt wióra zależy też od warunków skrawania.</>}
       notes={<div className="mht-panel fig-ws">
-        <div className="mht-chips" role="group" aria-label="Materiał obrabiany">
-          {(Object.keys(OBR) as MatK[]).map((q) => <button key={q} type="button" aria-pressed={q === k} onClick={() => setK(q)}>{OBR[q].n}</button>)}
-        </div>
+        <Przyciski label="Materiał obrabiany" v={k} set={(q) => setK(q as MatK)} items={(Object.keys(OBR) as MatK[]).map((q) => [q, OBR[q].n])} />
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Wiór</dt><dd>{m.wior}</dd></div>

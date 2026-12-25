@@ -1,7 +1,8 @@
 "use client";
 
 import WzorPrzewijany from "@/components/WzorPrzewijany";
-import { useId, useMemo, useState, type CSSProperties } from "react";
+import { useId, useMemo, useState } from "react";
+import { Przywroc, SuwakPole } from "@/components/sterowanie";
 import { tex } from "@/components/Wzor";
 import { bladSuwakow, formatuj, formatujWynik, licz, parsuj, parsujWarunki, parsujZmienne, poza } from "@/lib/wyrazenie";
 
@@ -35,17 +36,11 @@ export default function WzorSuwaki({ f, wynik, jednostka, oblicz, zmienne, cyfry
       <WzorPrzewijany html={tex(f, true)} />
       <div className="ws-rows">
         {dane.s.map((x) => {
-          const i = poz(x.nazwa, x.start, x.wartosci), val = x.wartosci[i], txt = `${formatuj(val, 4)}${x.jedn && x.jedn !== "–" ? ` ${x.jedn}` : ""}`;
+          const i = poz(x.nazwa, x.start, x.wartosci), txt = `${formatuj(x.wartosci[i], 4)}${x.jedn && x.jedn !== "–" ? ` ${x.jedn}` : ""}`;
+          const nazwa = x.opis ? x.opis[0].toUpperCase() + x.opis.slice(1) : x.nazwa;
           return (
-            <div key={x.nazwa} className="ws-row">
-              <label htmlFor={`${id}-${x.nazwa}`} className="ws-sym" dangerouslySetInnerHTML={{ __html: tex(x.sym, false) }} />
-              <div className="kn" style={{ "--p": `${(100 * i) / (x.wartosci.length - 1)}%` } as CSSProperties}>
-                <input id={`${id}-${x.nazwa}`} type="range" min={0} max={x.wartosci.length - 1} step={1} value={i}
-                  aria-label={x.jedn ? `${x.nazwa} [${x.jedn}]` : x.nazwa}
-                  aria-valuetext={txt} onChange={(e) => setIdx((o) => ({ ...o, [x.nazwa]: Number(e.target.value) }))} />
-              </div>
-              <output htmlFor={`${id}-${x.nazwa}`} className="ws-val">{txt}</output>
-            </div>
+            <SuwakPole key={x.nazwa} id={`${id}-${x.nazwa}`} nazwa={nazwa} etykieta={<>{x.opis && `${nazwa} `}<span dangerouslySetInnerHTML={{ __html: tex(x.sym, false) }} /></>}
+              min={0} max={x.wartosci.length - 1} step={1} v={i} set={(n) => setIdx((o) => ({ ...o, [x.nazwa]: n }))} txt={txt} />
           );
         })}
       </div>
@@ -55,7 +50,7 @@ export default function WzorSuwaki({ f, wynik, jednostka, oblicz, zmienne, cyfry
         <b>{bezWyniku ? "—" : `${formatujWynik(v, d)}${jedn}`}</b>
         {granica && <span className={`ws-granica${bezWyniku ? " is-brak" : ""}`}>{granica.tekst}</span>}
       </div>
-      {zmienione && <div className="ws-reset"><button type="button" onClick={() => setIdx({})}>Wróć do wartości z przykładu</button></div>}
+      <div className="ia-akcje ws-reset"><Przywroc zmienione={zmienione} onClick={() => setIdx({})} /></div>
     </figure>
   );
 }

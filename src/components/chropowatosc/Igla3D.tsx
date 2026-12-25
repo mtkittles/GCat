@@ -4,7 +4,8 @@
   rysuje się profil. Pokazuje, dlaczego mierzy się w poprzek śladów. Rachunki i powierzchnie: lib/chropowatosc.ts.
 */
 import { useEffect, useId, useMemo, useState } from "react";
-import { Przyciski, Suwak } from "@/components/technologia/interaktywne-obliczenia";
+import PasekRysunku from "@/components/PasekRysunku";
+import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { useModel3D, usePrzejazd } from "@/components/tolerancje3d/hak-sceny";
 import { raSladu, slad, type Tekstura } from "@/lib/chropowatosc";
 
@@ -21,19 +22,23 @@ export default function Igla3D() {
   const X = (i: number) => (10 + (340 * i) / n).toFixed(1), Y = (z: number) => Math.round(Math.min(88, Math.max(4, 44 - (z - m) * 6)) * 10) / 10;
   return (
     <figure className="n3d t3d" aria-label="Model 3D: igła profilometru na powierzchni po obróbce">
-      <Przyciski label="Powierzchnia" v={t} set={(x) => setT(x as Tekstura)} items={RODZAJE} />
+      <PasekRysunku title="Igła profilometru na powierzchni" skala={false} />
       <div className="n3d-view" ref={box}>
         <div className="t3d-ety" ref={et} aria-hidden />
         {stan !== "gotowa" && <p className="n3d-msg">{stan === "brak" ? "Ta przeglądarka nie wyświetla grafiki 3D (WebGL). Profil pod spodem działa bez niej." : "Model 3D ładuje się po przewinięciu do niego."}</p>}
       </div>
-      <div className="ws-rows ws-slowa"><Suwak id={`${id}k`} sym="Kąt" min={0} max={90} step={5} v={kat} set={setKat} txt={`${kat}°`} /></div>
+      <div className="ster">
+        <Przyciski label="Powierzchnia" v={t} set={(x) => setT(x as Tekstura)} items={RODZAJE} />
+      </div>
+      <div className="ws-rows"><Suwak id={`${id}k`} n="Kąt pomiaru względem śladów" min={0} max={90} step={5} v={kat} set={setKat} txt={`${kat}°`} /></div>
       <svg viewBox="0 0 360 92" className="t3d-wyk" role="img" aria-label={`Profil pod kątem ${kat}° do śladów, Ra ${pl(ra)} µm.`}>
         <path d="M10 44H350" className="t3d-zero" />
         <path d={d.slice(0, k + 1).map((q, i) => `${i ? "L" : "M"}${X(i)} ${Y(q.z)}`).join("")} className="t3d-lin" /><circle cx={X(k)} cy={Y(d[k].z)} r="4" className="t3d-pkt" />
       </svg>
-      <div className="n3d-grp">
-        <button type="button" className="pill-f" aria-pressed={mierzy} onClick={przelacz}>{mierzy ? "Zatrzymaj pomiar" : "Mierz"}</button>
-        <button type="button" className="pill-f" disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()}>Ustaw widok</button>
+      <div className="ia-akcje">
+        <Odtworz play={mierzy} set={przelacz} />
+        <Przywroc zmienione={kat !== 90 || t !== "toczona"} onClick={() => { setKat(90); setT("toczona"); }} />
+        <WidokPoczatkowy disabled={stan !== "gotowa"} onClick={() => scena.current?.reset()} />
       </div>
       <dl className="t3d-trzy">
         <div className="is-on"><dt>Ra w tym kierunku</dt><dd>{pl(ra)} µm</dd></div>

@@ -26,7 +26,7 @@ export function ToolLength() {
                 <rect x={t.x - 12} y={nY} width={24} height={16} className="holder" />
                 <FrezPion id="f4fp1" x={t.x - 5 + (10) / 2} yTip={nY + 16 + (t.L - 16)} d={10} lc={t.L - 16} />
                 <line x1={t.x - 40} y1={nY} x2={t.x + 40} y2={nY} className="p-acc" />
-                <Pt x={t.x} y={nY} label="N" pos="w" cls="t-acc t-b" dot="pt-rap" />
+                <Pt x={t.x} y={nY} label="N" pos="w" cls="t-acc t-b" dot="pt-acc" />
                 <Dim x1={t.x + 30} y1={nY} x2={t.x + 30} y2={tip} label={t.h.replace(/0+$/, "").replace(".", ",")} c={c} lside={1} cls="t-acc t-b t-mono" />
                 <T x={t.x} y={top + 16} anchor="middle" cls="t-b t-mono">{`T${t.n} · rejestr H${t.n}`}</T>
                 <T x={t.x} y={top + 32} anchor="middle" cls="t-b t-mono">{`ekran: ${t.h}`}</T>
@@ -63,7 +63,7 @@ export function CompPath() {
           <line x1={m.X(-20)} y1={m.Y(12)} x2={m.X(-5)} y2={m.Y(12)} className="p-acc dashed" />
           <line x1={m.X(-2)} y1={m.Y(27)} x2={m.X(-2)} y2={m.Y(33)} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={m.X(-23)} y={m.Y(10) + 16} cls="t-cut t-mono t-b t-sm">G41 D1</T>
-          <Pt x={m.X(-20)} y={m.Y(10)} dot="pt-rap" />
+          <Pt x={m.X(-20)} y={m.Y(10)} />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" />
           <Step x={m.X(-14)} y={m.Y(10) - 12} n={1} />
           <Step x={m.X(6)} y={m.Y(25)} n={2} />
@@ -96,8 +96,8 @@ export function LeadInOut() {
           <line x1={m.X(-10)} y1={m.Y(20)} x2={m.X(-20) + 3} y2={m.Y(10) + 3} className="p-cut" markerEnd={c.a("cut")} />
           <T x={m.X(-17)} y={m.Y(1)} cls="t-cut t-b">najazd</T>
           <T x={m.X(-19)} y={m.Y(22)} cls="t-arc t-b">odjazd</T>
-          <Pt x={m.X(-20)} y={m.Y(10)} label="X−20 Y10" pos="w" cls="t-mono" dot="pt-rap" />
-          <Pt x={m.X(0)} y={m.Y(10)} label="X0 Y10" pos="e" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(-20)} y={m.Y(10)} label="X−20 Y10" pos="w" cls="t-mono" />
+          <Pt x={m.X(0)} y={m.Y(10)} label="X0 Y10" pos="e" cls="t-mono t-b" />
           <Pt x={m.X(-10)} y={m.Y(10)} label="środek łuków" pos="s" cls="t-mut t-sm" />
         </g>
       )}

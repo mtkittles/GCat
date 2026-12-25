@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { EtykietaR } from "./scena-relacje";
 
-/* Życie modelu 3D w artykule: three.js po wejściu w widok, motyw, etykiety w DOM po każdej klatce, sprzątanie; przejazd „Mierz”. */
+/* Życie modelu 3D w artykule: three.js po wejściu w widok, motyw, etykiety w DOM po każdej klatce, sprzątanie; przejazd po „Odtwórz”. */
 export interface ScenaM { reset(): void; motyw(): void; etykiety(): EtykietaR[]; zwolnij(): void }
 export type StanM = "czeka" | "laduje" | "gotowa" | "brak";
 

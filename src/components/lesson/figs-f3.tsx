@@ -29,7 +29,7 @@ export function SafeApproach() {
           <Pt x={m.X(S.x)} y={m.Y(S.z)} label="Z50." pos="ne" cls="t-mono t-b" />
           {/* frez Ø10 w pozycji końcowej: krawędzie X−25 i X−15 */}
           <FrezPion id="f3fp1" x={m.X(-25) + (10 * m.u) / 2} yTip={m.Y(E.z + 14) + (14 * m.u)} d={10 * m.u} lc={14 * m.u} opacity={0.55} />
-          <Pt x={m.X(E.x)} y={m.Y(E.z)} label="X−20 Z5" pos="sw" cls="t-mono t-b" dot="pt-rap" />
+          <Pt x={m.X(E.x)} y={m.Y(E.z)} label="X−20 Z5" pos="sw" cls="t-mono t-b" />
           <line x1={m.X(-25)} y1={m.Y(E.z)} x2={m.X(-25)} y2={m.Y(-12)} className="p-ext" />
           <line x1={m.X(-15)} y1={m.Y(E.z)} x2={m.X(-15)} y2={m.Y(-12)} className="p-ext" />
           <Dim c={c} x1={m.X(-15)} y1={m.Y(-10)} x2={m.X(0)} y2={m.Y(-10)} label="15" lside={1} />
@@ -88,8 +88,8 @@ export function CornerArc() {
           <T x={m.X(C.x) - 5 * m.u * Math.cos(Math.PI / 2.4) + 6} y={m.Y(C.y) - 5 * m.u * Math.sin(Math.PI / 2.4)} cls="t-b t-mono">R10</T>
           <T x={m.X(-5)} y={m.Y(40) + 5 * m.u + 14} anchor="middle" cls="t-mono t-sm">Ø10</T>
           <Pt x={m.X(C.x)} y={m.Y(C.y)} label="środek X10 Y40" pos="se" cls="t-mono" />
-          <Pt x={m.X(-5)} y={m.Y(40)} label="X−5 Y40" pos="w" cls="t-mono t-b" dot="pt-cut" />
-          <Pt x={m.X(10)} y={m.Y(55)} label="X10 Y55" pos="n" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(-5)} y={m.Y(40)} label="X−5 Y40" pos="w" cls="t-mono t-b" />
+          <Pt x={m.X(10)} y={m.Y(55)} label="X10 Y55" pos="n" cls="t-mono t-b" />
         </g>
       )}
     </Fig>
@@ -114,7 +114,7 @@ export function FullCircle() {
           <line x1={m.X(50)} y1={m.Y(25) - 14} x2={m.X(40) + 2} y2={m.Y(25) - 14} className="p-acc" markerEnd={c.a("acc")} />
           <T x={m.X(45)} y={m.Y(25) - 20} anchor="middle" cls="t-acc t-b t-mono">I−10</T>
           <Pt x={m.X(C.x)} y={m.Y(C.y)} label="środek X40 Y25" pos="sw" cls="t-mono" />
-          <Pt x={m.X(50)} y={m.Y(25)} label="start = koniec" pos="e" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(50)} y={m.Y(25)} label="start = koniec" pos="e" cls="t-mono t-b" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" />
         </g>
       )}
@@ -139,7 +139,7 @@ export function PlatePath() {
           <circle cx={m.X(-5)} cy={m.Y(25)} r={5 * m.u} className="tool" />
           <T x={m.X(-5) - 5 * m.u - 4} y={m.Y(25) + 4} anchor="end" cls="t-mono t-sm">Ø10</T>
           <line x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-5) - 3} y2={m.Y(10)} className="p-cut" markerEnd={c.a("cut")} />
-          <Pt x={m.X(-20)} y={m.Y(10)} label="X−20 Y10" pos="n" cls="t-mono t-sm" dot="pt-cut" />
+          <Pt x={m.X(-20)} y={m.Y(10)} label="X−20 Y10" pos="n" cls="t-mono t-sm" />
           {P.slice(0, -1).map((p, i) => {
             const q = P[i + 1];
             return <line key={i} x1={m.X(p[0])} y1={m.Y(p[1])} x2={m.X(q[0])} y2={m.Y(q[1])} className="p-cut thick" markerEnd={c.a("cut")} />;
@@ -152,7 +152,7 @@ export function PlatePath() {
           <Step x={m.X(20)} y={m.Y(55) + 13} n={2} />
           <Step x={m.X(85) - 14} y={m.Y(25)} n={3} />
           <Step x={m.X(20)} y={m.Y(-5) - 13} n={4} />
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-b" dot="pt-cut" />
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>
@@ -180,8 +180,8 @@ export function CornerIJ() {
           <Step x={m.X(10) + 34} y={m.Y(40) - 12} n={2} />
           <Step x={m.X(-3)} y={m.Y(52)} n={3} />
           <Pt x={m.X(10)} y={m.Y(40)} label="środek X10 Y40" pos="s" cls="t-mono t-sm" />
-          <Pt x={m.X(-5)} y={m.Y(40)} label="start X−5 Y40" pos="w" cls="t-mono t-b t-sm" dot="pt-cut" />
-          <Pt x={m.X(10)} y={m.Y(55)} label="X10 Y55" pos="n" cls="t-mono t-b" dot="pt-cut" />
+          <Pt x={m.X(-5)} y={m.Y(40)} label="start X−5 Y40" pos="w" cls="t-mono t-b t-sm" />
+          <Pt x={m.X(10)} y={m.Y(55)} label="X10 Y55" pos="n" cls="t-mono t-b" />
           <Step x={m.X(10) + 52} y={m.Y(55) - 14} n={4} />
         </g>
       )}

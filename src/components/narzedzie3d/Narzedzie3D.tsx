@@ -5,6 +5,8 @@
   jak w liście oznaczeń artykułu. three.js ładuje się dynamicznie, gdy model wchodzi w widok (scena.ts).
   Bez WebGL zostaje opis i odnośnik do rysunku. Geometria i jej źródła: src/lib/narzedzie3d/noz.ts.
 */
+import PasekRysunku from "@/components/PasekRysunku";
+import { Przelaczniki, Przyciski, Przywroc } from "@/components/sterowanie";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { NAROZA, PLYTKI, katNaroza, katPomocniczy, kodOprawki, kodPlytki } from "@/lib/narzedzie3d/noz";
 import ModelNarzedzia from "./ModelNarzedzia";
@@ -86,21 +88,7 @@ function NozModel({ children }: { children?: ReactNode }) {
 
   return (
     <figure className="n3d" aria-label={`Model 3D: nóż tokarski zewnętrzny, płytka ${kodPlytki(opcja, r)} w oprawce ${kodOprawki(opcja)}`}>
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Kształt płytki">
-          <span className="n3d-l" aria-hidden>Płytka</span>
-          {PLYTKI.map((p, i) => (
-            <button key={p.k} type="button" className="pill-f" aria-pressed={i === ki} aria-label={`Płytka ${p.k}, kąt naroża ${katNaroza(p.k)}°`} onClick={() => setKi(i)}>{p.k}</button>
-          ))}
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Promień naroża rε">
-          <span className="n3d-l" aria-hidden>rε</span>
-          {NAROZA.map((x) => (
-            <button key={x} type="button" className="pill-f" aria-pressed={x === r} aria-label={`Promień naroża ${fmt(x)} mm`} onClick={() => setR(x)}>{fmt(x)}</button>
-          ))}
-        </div>
-      </div>
-
+      <PasekRysunku title="Nóż tokarski zewnętrzny: model 3D" skala={false} />
       <div className="n3d-view" ref={box}>
         {stan !== "gotowa" && (
           <p className="n3d-msg">
@@ -115,19 +103,17 @@ function NozModel({ children }: { children?: ReactNode }) {
         {stan === "gotowa" && numery && <NumeryCzesci kotwice={kotwice} czesci={OPISY["noz-tokarski-zewnetrzny"]} szer={szer} onWybor={wybor} />}
       </div>
 
-      <div className="n3d-bar">
-        <div className="n3d-grp" role="group" aria-label="Widok">
-          {WIDOKI.map((w) => (
-            <button key={w.k} type="button" className="pill-f" aria-pressed={!przekroj && widok === w.k} title={w.opis} disabled={stan !== "gotowa" || przekroj} onClick={() => pokaz(w.k)}>{w.label}</button>
-          ))}
-        </div>
-        <div className="n3d-grp" role="group" aria-label="Pokaż">
-          <button type="button" className="pill-f" aria-pressed={przekroj} disabled={stan !== "gotowa"} onClick={() => { setPrzekroj(!przekroj); setWidok("izo"); }}>Przekrój</button>
-          <button type="button" className="pill-f" aria-pressed={numery} disabled={stan !== "gotowa"} onClick={() => setNumery(!numery)}>Numery</button>
-          <button type="button" className="pill-f" aria-pressed={pmi} disabled={stan !== "gotowa"} onClick={() => setPmi(!pmi)}>Wymiary</button>
-        </div>
+      <div className="ster">
+        <Przyciski label="Kształt płytki" v={PLYTKI[ki].k} set={(k) => setKi(PLYTKI.findIndex((p) => p.k === k))} items={PLYTKI.map((p) => [p.k, p.k, `Płytka ${p.k}, kąt naroża ${katNaroza(p.k)}°`])} />
+        <Przyciski label="Promień naroża" sym="r_ε" v={String(r)} set={(k) => setR(NAROZA.find((x) => String(x) === k)!)} items={NAROZA.map((x) => [String(x), fmt(x), `Promień naroża ${fmt(x)} mm`])} />
+        <Przyciski label="Widok" v={przekroj ? null : widok} disabled={stan !== "gotowa" || przekroj} set={(k) => pokaz(k as Widok)} items={WIDOKI.map((w) => [w.k, w.label])} />
+        <Przelaczniki label="Pokaż" items={[
+          { n: "Przekrój", on: przekroj, set: (v) => { setPrzekroj(v); setWidok("izo"); }, disabled: stan !== "gotowa" },
+          { n: "Numery", on: numery, set: setNumery, disabled: stan !== "gotowa" },
+          { n: "Wymiary", on: pmi, set: setPmi, disabled: stan !== "gotowa" },
+        ]} />
       </div>
-
+      <div className="ia-akcje"><Przywroc zmienione={ki !== 0 || r !== 0.8 || przekroj} onClick={() => { setKi(0); setR(0.8); setPrzekroj(false); }} /></div>
       <dl className="n3d-info">
         <div><dt>Płytka</dt><dd>{kodPlytki(opcja, r)}</dd></div>
         <div><dt>Oprawka</dt><dd>{kodOprawki(opcja)}</dd></div>

@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { cofniecie, czasDoProgu, GRANICE, maksimum, minSek, PASMA, type Pasmo, PROBA, PROG, przyrost, SERIA, srednia, srednica, STREFY, szerokosc, tempo } from "@/lib/zuzycie";
 import { WearPanel } from "./figs-proces";
-import { Odtworz, Przyciski, Suwak, useClock } from "./interaktywne-obliczenia";
+import { Odtworz, Przelaczniki, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
 /* Zużycie ostrza (raport 01–09, 07.L07): atlas ośmiu postaci, wskaźniki, mikroskop poglądowy, próba z pięcioma pomiarami, wymiar wałka i otworu, seria części. Rachunki: lib/zuzycie.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -23,18 +23,18 @@ const FORMY: { k: string; n: string; kind: number; gdzie: string; cecha: string;
   { k: "lus", n: "łuszczenie", kind: 8, gdzie: "Płaskie odpryski na natarciu.", cecha: "Odpadły cienkie płatki powierzchni.", przy: "Naprężenia ściskające, np. przy materiałach hartowanych.", spr: "Obciążenie krawędzi i zalecenia do danego gatunku." },
 ];
 const KOLEJNOSC = [3, 6, 0, 7, 2, 5, 1, 4];
-export function WearAtlas() {
+export const WearAtlas = zPrzykladem(function WearAtlas() {
   const id = useId(), [tryb, setTryb] = useState("atlas"), [k, setK] = useState("prz"), [w, setW] = useState(72), [nr, setNr] = useState(0), [odp, setOdp] = useState("");
-  const [ref, t, play, setPlay] = useClock(true), quiz = tryb === "quiz", z = quiz ? FORMY[KOLEJNOSC[nr]] : FORMY.find((x) => x.k === k)!;
+  const [ref, t, play, setPlay] = useClock(), quiz = tryb === "quiz", z = quiz ? FORMY[KOLEJNOSC[nr]] : FORMY.find((x) => x.k === k)!;
   const g = play ? 50 - 46 * Math.cos((t * 2 * Math.PI) / 7) : w, gx = r1(20 + g * 3.2), dobrze = odp === z.k;
   return (
     <Fig id="zat" title="Osiem postaci zużycia" h={214}
       legend={[["acc", "ubytek, odkształcenie"], ["bad", "narost, pęknięcia"]]}
       caption={<>Schematy bez skali: góra to natarcie, boki to przyłożenie. Wygląd jest wskazówką, a przyczynę trzeba sprawdzić.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Tryb" v={tryb} set={(v) => { setTryb(v); setOdp(""); }} items={[["atlas", "atlas"], ["quiz", "rozpoznaj postać"]]} />
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}-w`} sym="odsłoń" min={4} max={96} step={1} v={Math.round(g)} set={(v) => { setPlay(false); setW(v); }} txt={`${Math.round(g)}%`} /></div>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (!v) setW(Math.round(g)); setPlay(v); }} />{quiz && <button type="button" className="ia-play" onClick={() => { setNr((nr + 1) % FORMY.length); setOdp(""); }}>Następna</button>}</div>
+        <div className="ws-rows"><Suwak id={`${id}-w`} n="Odsłonięcie zużycia" min={4} max={96} step={1} v={Math.round(g)} set={(v) => { setPlay(false); setW(v); }} txt={`${Math.round(g)}%`} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (!v) setW(Math.round(g)); setPlay(v); }} />{quiz && <button type="button" className="ia-play" onClick={() => { setNr((nr + 1) % FORMY.length); setOdp(""); }}>Następna</button>}<Przywroc /></div>
         <Przyciski radio={!quiz} label={quiz ? "Co to za postać?" : "Postać zużycia"} v={quiz ? odp : k} set={quiz ? setOdp : setK} items={FORMY.map((x) => [x.k, x.n])} />
         <div aria-live="polite">{quiz && !dobrze ? <p className="t83-dna">{odp ? `To nie ${FORMY.find((x) => x.k === odp)!.n}. Sprawdź, gdzie leży ślad i czy materiału przybyło, czy ubyło.` : "Co widać na ostrzu? Wybierz nazwę."}</p>
           : <dl className="mht-dl">{quiz && <div><dt>Dobrze</dt><dd><b>{z.n}</b></dd></div>}<div><dt>Gdzie</dt><dd>{z.gdzie}</dd></div><div><dt>Cecha</dt><dd><b>{z.cecha}</b></dd></div><div><dt>Możliwe przyczyny</dt><dd>{z.przy}</dd></div><div><dt>Sprawdź</dt><dd>{z.spr}</dd></div></dl>}</div>
@@ -47,7 +47,7 @@ export function WearAtlas() {
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= wskaźniki ================= */
 const WSK: Record<string, { d: string; jak: string }> = {
@@ -66,9 +66,9 @@ export function WearMeasure() {
     <Fig id="zmb" title="Co i gdzie się mierzy" h={352}
       legend={[["acc", "zużycie i wybrany wymiar"], ["cons", "pierwotna krawędź i strefy"]]}
       caption={<>Wskaźniki według PN-ISO 3685, za Zaleskim i Matuszakiem. Wszystkie odległości mierzy się od pierwotnego położenia krawędzi.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="cm-par"><span>na przyłożeniu</span><Przyciski label="Wskaźniki na przyłożeniu" v={k} set={setK} items={["VBB", "VBBmax", "VBC", "VBN"].map((x) => [x, x])} /></div>
-        <div className="cm-par"><span>na natarciu</span><Przyciski label="Wskaźniki na natarciu" v={k} set={setK} items={["KT", "KM", "KB", "KF"].map((x) => [x, x])} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski label="Wskaźniki na przyłożeniu" v={k} set={setK} items={["VBB", "VBBmax", "VBC", "VBN"].map((x) => [x, x])} />
+        <Przyciski label="Wskaźniki na natarciu" v={k} set={setK} items={["KT", "KM", "KB", "KF"].map((x) => [x, x])} />
         <dl className="mht-dl" aria-live="polite"><div><dt>{k}</dt><dd><b>{WSK[k].d}</b></dd></div><div><dt>Użycie</dt><dd>{WSK[k].jak}</dd></div><div><dt>Jednostka</dt><dd>mm</dd></div></dl>
       </div>}>
       {(c) => <g>
@@ -105,7 +105,7 @@ const ZAD: Record<string, { n: string; w: string; cel: (k: Pasmo) => number; z: 
   kb: { n: "największa w N", w: "VBN", cel: (k) => maksimum(k, STREFY.N), z: STREFY.N },
 };
 const YK = 76;
-export function WearMicroscope() {
+export const WearMicroscope = zPrzykladem(function WearMicroscope() {
   const id = useId(), [k, setK] = useState<Pasmo>("rowne"), [zad, setZad] = useState("sr"), [m, setM] = useState(0.4), [zoom, setZoom] = useState("1"), [skala, setSkala] = useState(true), [spr, setSpr] = useState(false);
   const ref = useRef<SVGGElement>(null), ciagnie = useRef(false), s = 100 * Number(zoom), od = zoom === "1" ? -0.08 : zad === "kb" ? 1.56 : 0.76, X = (v: number) => r1(12 + (v - od) * s), Y = (v: number) => r1(YK + v * s), Z = ZAD[zad], cel = Z.cel(k), blad = m - cel, ok = Math.abs(blad) <= 0.0201;
   const ust = (v: number) => { setM(Math.round(Math.min(0.8, Math.max(0, v)) * 100) / 100); setSpr(false); };
@@ -116,15 +116,16 @@ export function WearMicroscope() {
     <Fig id="zmk" title="Zmierz pasmo pod mikroskopem" h={268}
       legend={[["acc", "linia pomiarowa"], ["cons", "granice stref"]]}
       caption={<>Rysunek poglądowy ze skalą, nie zdjęcie. Krawędź u góry, pasmo zużycia jest jasne.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="cm-par"><span>pasmo</span><Przyciski radio label="Pasmo" v={k} set={(v) => { setK(v as Pasmo); setSpr(false); }} items={Object.entries(PASMA).map(([a, b]) => [a, b.n])} /></div>
-        <div className="cm-par"><span>co mierzysz</span><Przyciski radio label="Co mierzysz" v={zad} set={(v) => { setZad(v); setSpr(false); }} items={Object.entries(ZAD).map(([a, b]) => [a, b.n])} /></div>
-        <div className="ws-rows"><Suwak id={`${id}-m`} sym="linia" min={0} max={0.8} step={0.01} v={m} set={ust} txt={skala ? `${pl(m)} mm` : "bez skali"} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przyciski radio label="Pasmo" v={k} set={(v) => { setK(v as Pasmo); setSpr(false); }} items={Object.entries(PASMA).map(([a, b]) => [a, b.n])} />
+        <Przyciski radio label="Co mierzysz" v={zad} set={(v) => { setZad(v); setSpr(false); }} items={Object.entries(ZAD).map(([a, b]) => [a, b.n])} />
+        <div className="ws-rows"><Suwak id={`${id}-m`} n="Położenie linii pomiarowej" min={0} max={0.8} step={0.01} v={m} set={ust} txt={skala ? `${pl(m)} mm` : "bez skali"} /></div>
         <p className="cm-wyn" aria-live="polite">{skala ? <><b>{Math.round(m * s)} px ÷ {s} px/mm = {pl(m)} mm</b></> : <span>Bez skali nie podasz milimetrów. Z takiego obrazu rozpoznasz tylko postać zużycia.</span>}</p>
         <div className="ia-akcje">
           <button type="button" className="ia-play" disabled={!skala} onClick={() => setSpr(true)}>Sprawdź pomiar</button>
           <button type="button" className="ia-play" aria-pressed={zoom === "2"} onClick={() => setZoom(zoom === "1" ? "2" : "1")}>Powiększ 2×</button>
           <button type="button" className="ia-play" aria-pressed={!skala} onClick={() => { setSkala(!skala); setSpr(false); }}>Ukryj skalę</button>
+          <Przywroc />
         </div>
         <div aria-live="polite">{spr && skala && <p className="t83-dna"><b>{ok ? "Dobrze." : blad > 0 ? "Linia jest za nisko." : "Linia jest za wysoko."}</b> {ok ? `${Z.w} ≈ ${pl(cel)} mm. ` : zad === "sr" ? "Pola nad linią i pod linią mają się wyrównać w strefie B." : "Linia ma dotknąć najniższego miejsca pasma w tej strefie."}
           {ok && (kr ? `Kryterium tej próby to ${pl(kr)} mm, więc granica ${cel >= kr ? "jest przekroczona" : "nie jest osiągnięta"}.` : zad === "kb" ? "Karb ocenia się osobno, bez porównania z granicą dla strefy B." : reg ? "Pasmo jest równe, więc o kryterium decyduje średnia." : "Pasmo jest nierówne, więc średnia zaniża stan krawędzi. Zmierz maksimum.")}</p>}</div>
@@ -152,11 +153,11 @@ export function WearMicroscope() {
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= próba: pięć pomiarów ================= */
-export function WearTest() {
-  const id = useId(), [widac, setWidac] = useState([true, true, true, true, true]), [prog, setProg] = useState(PROG), [eks, setEks] = useState(false), [t0, setT0] = useState(0), [stoj, setStoj] = useState(24), [ref, t, play, setPlay] = useClock(true, false);
+export const WearTest = zPrzykladem(function WearTest() {
+  const id = useId(), [widac, setWidac] = useState([true, true, true, true, true]), [prog, setProg] = useState(PROG), [eks, setEks] = useState(false), [t0, setT0] = useState(0), [stoj, setStoj] = useState(24), [ref, t, play, setPlay] = useClock();
   const czas = play ? Math.min(24, ((t - t0) * 5) % 34) : stoj, p = PROBA.filter((x, i) => widac[i] && x.t <= czas), w = czasDoProgu(p, prog), X = (v: number) => r1(44 + v * 11), Y = (v: number) => r1(232 - v * 440);
   const pauza = () => { setStoj(czas); setPlay(false); };          // pauza zostaje w swojej minucie, bez przyszłych pomiarów
   const te = PROBA[0].t + (prog - PROBA[0].vb) / tempo(PROBA[0], PROBA[2]), tw = "t" in w ? w.t : null;
@@ -164,12 +165,12 @@ export function WearTest() {
     <Fig id="zpr" title="Próba: kiedy pasmo osiągnęło granicę" h={284}
       legend={[["acc", "pomiary VBB"], ["cons", "przyjęta granica"], ...(eks ? [["bad", "ekstrapolacja"] as ["bad", string]] : [])]}
       caption={<>Dane przykładowe dla jednej krawędzi. Czas oznacza wyłącznie czas skrawania, a wynik nie jest czasem bezpiecznej pracy.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="cm-par"><span>pomiary po minutach (kliknij, żeby ukryć)</span><div className="mht-chips" role="group" aria-label="Pomiary na wykresie">{PROBA.map((x, i) => <button key={x.t} type="button" aria-pressed={widac[i]} aria-label={`pomiar po ${x.t} min`} onClick={() => { pauza(); setWidac(widac.map((v, j) => (j === i ? !v : v))); }}>{x.t}</button>)}</div></div>
-        <div className="ws-rows ws-slowa"><Suwak id={`${id}-p`} sym="granica" min={0.2} max={0.4} step={0.01} v={prog} set={setProg} txt={`${pl(prog)} mm`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <Przelaczniki label="Pomiary po minutach (dotknij, żeby ukryć)" items={PROBA.map((x, i) => ({ n: String(x.t), opis: `pomiar po ${x.t} min`, on: widac[i], set: (v: boolean) => { pauza(); setWidac(widac.map((q, j) => (j === i ? v : q))); } }))} />
+        <div className="ws-rows"><Suwak id={`${id}-p`} n="Granica zużycia" sym="VB_B" min={0.2} max={0.4} step={0.01} v={prog} set={setProg} txt={`${pl(prog)} mm`} /></div>
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}>{w.typ === "miedzy" ? <span>między {w.a.t}. a {w.b.t}. minutą, ok. <b>{minSek(w.t)}</b></span> : w.typ === "dokladnie" ? <span>zmierzono po <b>{minSek(w.t)}</b></span> : w.typ === "wczesniej" ? <span>granica przekroczona już w pierwszym pomiarze</span> : <span>Nie zarejestrowano osiągnięcia progu.</span>}</div>
         <p className="t83-dna">{w.typ === "miedzy" ? `Przybliżenie liniowe między sąsiednimi pomiarami ${pl(w.a.vb)} i ${pl(w.b.vb)} mm.` : w.typ === "brak" ? "Nie przedłużaj krzywej poza ostatni pomiar. Potrzebny jest kolejny pomiar tej samej krawędzi." : w.typ === "dokladnie" ? "Pomiar trafił w granicę, więc nic nie trzeba przybliżać." : "Nie wiadomo, kiedy to się stało. Pierwszy pomiar był za późno."}</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(czas < 24 ? t - czas / 5 : t); setPlay(true); } else pauza(); }} /><button type="button" className="ia-play" aria-pressed={eks} onClick={() => setEks(!eks)}>Pokaż prognozę z dwóch pomiarów</button><button type="button" className="ia-play" onClick={() => { setPlay(false); setStoj(24); setWidac([true, true, true, true, true]); setProg(PROG); setEks(false); }}>Od początku</button></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(czas < 24 ? t - czas / 5 : t); setPlay(true); } else pauza(); }} /><button type="button" className="ia-play" aria-pressed={eks} onClick={() => setEks(!eks)}>Pokaż prognozę z dwóch pomiarów</button><Przywroc /></div>
         {eks && <p className="t83-dna" aria-live="polite"><b>Ekstrapolacja, nie wynik.</b> Prosta przez pomiary po 2 i 12 min wskazuje {minSek(te)}. {tw !== null && w.typ !== "wczesniej" && te - tw > 0.1 ? `W tej próbie granica minęła ${minSek(te - tw)} wcześniej, bo zużycie przyspieszyło.` : "Bez dalszych pomiarów nie ma jej czym sprawdzić."}</p>}
       </div>}>
       {(c) => <g ref={ref}>
@@ -185,21 +186,21 @@ export function WearTest() {
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= wałek i otwór w polu tolerancji ================= */
-export function WearDimension() {
-  const id = useId(), [vb, setVb] = useState(0.3), [al, setAl] = useState(6), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(true, false), v = play ? Math.round(((((t - t0) / 6) % 1.15) > 1 ? 1 : ((t - t0) / 6) % 1.15) * 40) / 100 : vb;
+export const WearDimension = zPrzykladem(function WearDimension() {
+  const id = useId(), [vb, setVb] = useState(0.3), [al, setAl] = useState(6), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(), v = play ? Math.round(((((t - t0) / 6) % 1.15) > 1 ? 1 : ((t - t0) / 6) % 1.15) * 40) / 100 : vb;
   const dr = cofniecie(v, al), dw = srednica(40, v, al, "walek"), dO = srednica(40, v, al, "otwor"), gr = 0.0125 / Math.tan((al * Math.PI) / 180), S = 300, ex = 150, ey = 66, lx = r1(ex - dr * S), Y = (d: number) => r1(150 - (d - 40) * 600), poza = dw > 40.025;
   return (
     <Fig id="zwy" title="Zużycie a średnica: wałek i otwór" h={272}
       legend={[["acc", "pasmo zużycia i wymiar"], ["cons", "nowe ostrze"], "stock"]}
       caption={<>Uproszczony model: krawędź cofa się promieniowo o VBB · tg α i nic innego się nie zmienia. Nie służy do wyznaczania korekcji.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
-        <div className="ws-rows"><Suwak id={`${id}-v`} sym="VBB" min={0} max={0.4} step={0.01} v={v} set={(x) => { setPlay(false); setVb(x); }} txt={`${pl(v)} mm`} /><Suwak id={`${id}-a`} sym="α" min={5} max={11} step={1} v={al} set={setAl} txt={`${al}°`} /></div>
+      notes={<div className="wzor-suwaki fig-ws">
+        <div className="ws-rows"><Suwak id={`${id}-v`} n="Pasmo zużycia" sym="VB_B" min={0} max={0.4} step={0.01} v={v} set={(x) => { setPlay(false); setVb(x); }} txt={`${pl(v)} mm`} /><Suwak id={`${id}-a`} n="Kąt przyłożenia" sym="α" min={5} max={11} step={1} v={al} set={setAl} txt={`${al}°`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}><div><dt>Wałek</dt><dd><b>⌀{pl(dw, 3)} mm</b>, {poza ? `${pl(dw - 40.025, 3)} mm ponad górną granicę` : "w polu tolerancji"}</dd></div><div><dt>Otwór</dt><dd><b>⌀{pl(dO, 3)} mm</b>, {poza ? `${pl(39.975 - dO, 3)} mm poniżej dolnej granicy` : "w polu tolerancji"}</dd></div></dl>
         <p className="t83-dna">Przy α = {al}° oba wymiary wychodzą z pola już przy VBB ok. {pl(gr)} mm.</p>
-        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (!x) setVb(v); setT0(t); setPlay(x); }} /></div>
+        <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (!x) setVb(v); setT0(t); setPlay(x); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
         <T x={14} y={44} cls="t-sm t-b">przekrój ostrza</T>
@@ -218,24 +219,24 @@ export function WearDimension() {
       </g>}
     </Fig>
   );
-}
+});
 
 /* ================= seria części ================= */
 export function WearSeries() {
-  const [n0, setN0] = useState(5), [stop, setStop] = useState(false), [t0, setT0] = useState({ t: 0, n: 1 }), [ref, t, play, setPlay] = useClock(true, false), N = SERIA.length, n = play ? Math.min(N, t0.n + Math.floor((t - t0.t) / 0.8)) : n0;
+  const [n0, setN0] = useState(5), [stop, setStop] = useState(false), [t0, setT0] = useState({ t: 0, n: 1 }), [ref, t, play, setPlay] = useClock(), N = SERIA.length, n = play ? Math.min(N, t0.n + Math.floor((t - t0.t) / 0.8)) : n0;
   const s = SERIA.slice(0, n), ost = s[n - 1], pr = przyrost(s), nast = ost + pr, X = (i: number) => r1(44 + i * 23), Y = (d: number) => r1(150 - (d - 40) * 2600), poza = s.findIndex((d) => d > GRANICE.gorna), zostalo = GRANICE.gorna - ost;
   const ust = (v: number) => { setPlay(false); setStop(false); setN0(v); };
   return (
     <Fig id="zse" title="Seria wałków: kiedy zareagować" h={252}
       legend={[["acc", "zmierzone części"], ["cons", "granice tolerancji"], ["ext", "prognoza kolejnej"]]}
       caption={<>Przykładowe odczyty średnicy ⌀40,000 ±0,025 mm. Pełny punkt to pomiar, pusty to przedłużenie trendu z trzech ostatnich różnic.</>}
-      notes={<div className="wzor-suwaki fig-ws fig-obok">
+      notes={<div className="wzor-suwaki fig-ws">
         <p className="cm-wyn" aria-live={play ? "off" : "polite"}><b>sztuka {n}: {pl(ost, 3)} mm</b><span>{zostalo >= 0 ? `do górnej granicy ${pl(zostalo, 3)} mm` : `${pl(-zostalo, 3)} mm ponad granicą`}</span><span>trend {pr >= 0 ? "+" : ""}{pl(pr * 1000, 1)} µm na sztukę</span></p>
         <div className="ia-akcje">
           <button type="button" className="ia-play" disabled={n >= N || stop} onClick={() => ust(Math.min(N, n + 1))}>Następna sztuka</button>
           <button type="button" className="ia-play" disabled={stop} onClick={() => { setPlay(false); setN0(n); setStop(true); }}>Zatrzymaj i sprawdź krawędź</button>
           <Odtworz play={play && n < N} set={(v) => { if (v) { setStop(false); setT0({ t, n: n >= N ? 1 : n }); setPlay(true); } else ust(n); }} />
-          <button type="button" className="ia-play" onClick={() => ust(1)}>Od początku</button>
+          <button type="button" className="ia-play" onClick={() => ust(1)}>Zacznij od nowa</button>
         </div>
         <div aria-live="polite">{stop ? <p className="t83-dna"><b>{poza >= 0 ? "Za późno." : n >= 8 ? "Dobry moment." : "Wcześnie."}</b> {poza >= 0 ? `Sztuka ${poza + 1} przekroczyła granicę. Oddziel części od ostatniej dobrej kontroli i zgłoś to zgodnie z procedurą.` : n >= 8 ? "Trend przyspieszył, a wszystkie części są jeszcze w tolerancji. Obejrzyj krawędź i powtórz pomiar, zanim wprowadzisz korekcję." : "Wymiar zmienia się powoli. Kontrola niczemu nie szkodzi, ale te odczyty jeszcze jej nie wymuszają."}</p> : <p className="t83-dna">{poza >= 0 ? "Część wyszła poza tolerancję." : "Wybierz chwilę, w której zatrzymasz serię."}</p>}</div>
       </div>}>
