@@ -8,6 +8,7 @@ import Strz from "@/components/sily/Strz";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock } from "@/components/sterowanie";
 import { belka, iKolo, iProst, liczba, ostrzezenia, podSila, powiekszenie, zmianaOtworu, type Podparcie, type Przypadek } from "@/lib/ugiecie";
 import { Field, Out, StaleNote, Wz } from "../pola";
+import { doTex } from "../wz";
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const CASE: { k: Przypadek; n: string; lead: string }[] = [
@@ -26,8 +27,12 @@ const START: Record<Przypadek, Dane> = {
 const MOD_CZ: [number, string][] = [[210000, "stal, 210 000 (przyjęte)"], [70000, "aluminium 6082, 70 000"]];
 const MOD_NARZ: [number, string][] = [[206843, "stal, 206 843"], [330948, "metal ciężki, 330 948"], [551581, "węglik, 551 581"]];
 const um = (mm: number) => liczba(mm * 1000);
-const tx = (v: number) => String(Math.round(v * 1e6) / 1e6).replace(".", "{,}");
-const wynikTex = (mm: number) => { const v = mm * 1000; if (v === 0) return "0"; const a = Math.abs(v), e = Math.floor(Math.log10(a)); return a < 0.001 || a >= 1e6 ? String.raw`${(v / 10 ** e).toFixed(2).replace(".", "{,}")} \cdot 10^{${e}}` : liczba(v).replace(",", "{,}").replace("−", "-"); };
+const tx = (v: number) => doTex(v);
+/** podstawa potęgi: zapis z potęgą dziesięciu albo z odstępem w nawiasie */
+const pot = (v: number, cyfr = 6) => { const t = doTex(v, cyfr); return t.includes("\\") ? `(${t})` : t; };
+/** wiersz wyniku: w mm i w µm; mikrometry tak samo zaokrąglone jak w panelu „Wynik” */
+const wynikTex = (mm: number) => { const v = mm * 1000, a = Math.abs(v); return a > 0 && (a < 0.001 || a >= 1e6) ? doTex(v, 3) : liczba(v).replace(",", "{,}").replace("−", "-"); };
+const wynik = (mm: number) => String.raw`&= ${doTex(mm, 4)}\ \text{mm} = \mathbf{${wynikTex(mm)}}\ \mu\text{m}`;
 
 export default function Ugiecie({ children }: { children?: ReactNode }) {
   const id = useId(), [k, setK] = useState<Przypadek>("uchwyt"), [dane, setDane] = useState(START), [u, setU] = useState(1), [odp, setOdp] = useState("od"), [bad, setBad] = useState<Record<string, boolean>>({}), [wz, setWz] = useState<{ opis: string; d: number } | null>(null), [t0, setT0] = useState({ t: 0, u: 1 });
@@ -118,13 +123,14 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
         </section>
 
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
-          {pion ? <Wz label="Moment bezwładności" f={String.raw`I &= \frac{b \cdot t^3}{12}`} sub={String.raw`&= \frac{${tx(p.b)} \cdot ${tx(p.d)}^3}{12} = \mathbf{${tx(Math.round(I * 10) / 10)}}\ \text{mm}^4`} />
-            : <Wz label="Moment bezwładności" f={String.raw`I &= \frac{\pi \cdot d^4}{64}`} sub={String.raw`&= \frac{\pi \cdot ${tx(p.d)}^4}{64} = \mathbf{${tx(Math.round(I * 10) / 10)}}\ \text{mm}^4`} />}
-          {k === "kiel" ? <Wz label="Ugięcie pod nożem, uchwyt i kieł (b = L − a)" f={String.raw`\delta &= \frac{F \cdot a^3 \cdot b^2 \cdot (3L + b)}{12 \cdot E \cdot I \cdot L^3}`} sub={String.raw`&= \mathbf{${wynikTex(del)}}\ \mu\text{m}`} />
-            : k === "kly" ? <Wz label="Ugięcie pod nożem, dwie podpory (b = L − a)" f={String.raw`\delta &= \frac{F \cdot a^2 \cdot b^2}{3 \cdot E \cdot I \cdot L}`} sub={String.raw`&= \mathbf{${wynikTex(del)}}\ \mu\text{m}`} />
-              : <Wz label={pion ? "Ugięcie górnej krawędzi" : walek ? "Ugięcie pod nożem" : "Ugięcie ostrza"} f={String.raw`\delta &= \frac{F \cdot ${pion ? "H" : walek ? "a" : "L"}^3}{3 \cdot E \cdot I}`} sub={String.raw`&= \mathbf{${wynikTex(del)}}\ \mu\text{m}`} />}
-          {walek && <Wz label="Błąd średnicy" f={String.raw`\Delta D &= 2 \cdot \delta`} sub={String.raw`&= \mathbf{${wynikTex(2 * del)}}\ \mu\text{m}`} />}
-          {k === "wytaczak" && <Wz label="Zmiana średnicy otworu (R = D / 2)" f={String.raw`\Delta D &= 2 \cdot \left(\sqrt{(R - \delta_p)^2 + \delta_c^2} - R\right)`} sub={String.raw`&= \mathbf{${wynikTex(dOtw)}}\ \mu\text{m}`} />}
+          {pion ? <Wz label="Moment bezwładności" f={String.raw`I &= \frac{b \cdot t^3}{12}`} sub={String.raw`&= \frac{${tx(p.b)} \cdot ${pot(p.d)}^3}{12} = \mathbf{${doTex(I, 4)}}\ \text{mm}^4`} />
+            : <Wz label="Moment bezwładności" f={String.raw`I &= \frac{\pi \cdot d^4}{64}`} sub={String.raw`&= \frac{\pi \cdot ${pot(p.d)}^4}{64} = \mathbf{${doTex(I, 4)}}\ \text{mm}^4`} />}
+          {k === "kiel" ? <Wz label="Ugięcie pod nożem, uchwyt i kieł (b = L − a)" f={String.raw`\delta &= \frac{F \cdot a^3 \cdot b^2 \cdot (3L + b)}{12 \cdot E \cdot I \cdot L^3}`} sub={String.raw`&= \frac{${tx(p.F)} \cdot ${pot(a)}^3 \cdot ${pot(p.L - a)}^2 \cdot (3 \cdot ${tx(p.L)} + ${tx(p.L - a)})}{12 \cdot ${tx(p.E)} \cdot ${doTex(I, 4)} \cdot ${pot(p.L)}^3} \\ ${wynik(del)}`} />
+            : k === "kly" ? <Wz label="Ugięcie pod nożem, dwie podpory (b = L − a)" f={String.raw`\delta &= \frac{F \cdot a^2 \cdot b^2}{3 \cdot E \cdot I \cdot L}`} sub={String.raw`&= \frac{${tx(p.F)} \cdot ${pot(a)}^2 \cdot ${pot(p.L - a)}^2}{3 \cdot ${tx(p.E)} \cdot ${doTex(I, 4)} \cdot ${tx(p.L)}} \\ ${wynik(del)}`} />
+              : <Wz label={pion ? "Ugięcie górnej krawędzi" : walek ? "Ugięcie pod nożem" : k === "wytaczak" ? "Odsunięcie ostrza od siły Fp" : "Ugięcie ostrza"} f={String.raw`\delta${k === "wytaczak" ? "_p" : ""} &= \frac{F${k === "wytaczak" ? "_p" : ""} \cdot ${pion ? "H" : walek ? "a" : "L"}^3}{3 \cdot E \cdot I}`} sub={String.raw`&= \frac{${tx(p.F)} \cdot ${pot(walek ? a : p.L)}^3}{3 \cdot ${tx(p.E)} \cdot ${doTex(I, 4)}} \\ ${wynik(del)}`} />}
+          {walek && <Wz label="Błąd średnicy" f={String.raw`\Delta D &= 2 \cdot \delta`} sub={String.raw`&= 2 \cdot ${doTex(del, 4)}\ \text{mm} = \mathbf{${wynikTex(2 * del)}}\ \mu\text{m}`} />}
+          {k === "wytaczak" && <><Wz label="Ugięcie od siły głównej Fc" f={String.raw`\delta_c &= \frac{F_c \cdot L^3}{3 \cdot E \cdot I}`} sub={String.raw`&= \frac{${tx(p.Fc)} \cdot ${pot(p.L)}^3}{3 \cdot ${tx(p.E)} \cdot ${doTex(I, 4)}} \\ ${wynik(delC)}`} />
+            <Wz label="Zmiana średnicy otworu (R = D / 2)" f={String.raw`\Delta D &= 2 \cdot \left(\sqrt{(R - \delta_p)^2 + \delta_c^2} - R\right)`} sub={String.raw`&= 2 \cdot \left(\sqrt{${pot(p.D / 2 - del)}^2 + ${pot(delC, 3)}^2} - ${tx(p.D / 2)}\right) \\ ${wynik(dOtw)}`} /></>}
         </section>
 
         <section className="calc-card kal-sz"><h2 className="calc-h">Co oznacza wynik</h2>

@@ -91,7 +91,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
 
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
           {odczyt && !bez ? <Wz label="Wymiar odniesiony do 20 °C" f={String.raw`D_{20} &= \frac{D_T}{1 + \alpha \cdot 10^{-6} \cdot (T - 20)}`} sub={String.raw`&= \frac{${tx(p.d)}}{1 + ${tx(p.al)} \cdot 10^{-6} \cdot (${tx(p.T)} - 20)} \\[0.4em] &= \mathbf{${tx(d20)}}\ \text{mm}`} />
-            : <Wz label="Wymiar w temperaturze T" f={String.raw`D_T &= D_{20} \cdot [1 + \alpha \cdot 10^{-6} \cdot (T - 20)]`} sub={String.raw`&= ${tx(d20)} \cdot [1 + ${tx(p.al)} \cdot 10^{-6} \cdot (${tx(p.T)} - 20)] \\[0.4em] &= \mathbf{${tx(dT)}}\ \text{mm}`} />}
+            : <Wz label="Wymiar w temperaturze T" f={String.raw`D_T &= D_{20} \cdot [1 + \alpha \cdot 10^{-6} \cdot (T - 20)]`} sub={String.raw`&= ${tx(d20)} \cdot [1 + ${tx(p.al)} \cdot 10^{-6} \cdot ${p.T < 20 ? `(${tx(p.T - 20)})` : tx(p.T - 20)}] \\ &= \mathbf{${tx(dT)}}\ \text{mm}`} />}
           <ul className="kal-lista">
             <li>Model zakłada jedną temperaturę całej części, swobodne rozszerzanie i stałe α.</li>
             {co === "otwor" && <li>Otwór w ogrzanej części rośnie tak samo jak wałek z tego materiału. Nie zmniejsza się.</li>}

@@ -200,14 +200,15 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .work { fill: color-mix(in srgb, var(--ink) 9%, var(--paper)); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
 
 /* ── tabele opisowe na telefonie (decyzja Łukasza 2026-12-15): pierwsza kolumna = tytuł karty,
-   pozostałe kolumny jako wiersze „etykieta | treść” z wiszącym wcięciem, bez wersalików ── */
+   pozostałe kolumny jako wiersze „etykieta | treść” z wiszącym wcięciem, bez wersalików.
+   Etykieta pływa (float), nie jest pozycjonowana: długa etykieta musi podnieść wiersz, inaczej zachodzi na następną. ── */
 @media (max-width: 640px) {
   .tech-art .tbl-stack tr { gap: .4rem; padding: .7rem .85rem .75rem; }
   .tech-art .tbl-stack td:first-child { font: 700 var(--fs-text)/1.35 var(--font-sans); color: var(--ink); padding: 0 0 .45rem; margin-bottom: .1rem; border-bottom: 1px solid var(--line); }
   .tech-art .tbl-stack td:first-child::before { display: none; }
   .tech-art .tbl-stack td:first-child::first-letter { text-transform: uppercase; }
-  .tech-art .tbl-stack td:not(:first-child)[data-label] { position: relative; padding: 0 0 0 6.6rem; font-size: var(--fs-aux); line-height: 1.45; min-height: 1.2em; }
-  .tech-art .tbl-stack td:not(:first-child)[data-label]::before { position: absolute; left: 0; top: .08rem; width: 6.1rem; margin: 0; font: 600 var(--fs-label)/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .tech-art .tbl-stack td:not(:first-child)[data-label] { display: flow-root; padding: 0 0 0 6.6rem; font-size: var(--fs-aux); line-height: 1.45; min-height: 1.2em; }
+  .tech-art .tbl-stack td:not(:first-child)[data-label]::before { float: left; width: 6.1rem; margin: .08rem 0 0 -6.6rem; overflow-wrap: break-word; font: 600 var(--fs-label)/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
   .tech-art .tbl-stack td:not(:first-child)[data-label=""] { padding-left: 0; }
 }
 /* suwaki pod rysunkiem interaktywnym (interaktywne-proces.tsx) */

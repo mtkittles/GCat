@@ -55,7 +55,7 @@ export default function Trwalosc({ children }: { children?: ReactNode }) {
             <Wz label="Koszt wykorzystanej krawędzi" f={String.raw`K_n &= \frac{\text{cena płytki}}{\text{krawędzie wykorzystane}}`} sub={String.raw`&= \frac{${tx(p.cena)}}{${tx(p.kw)}} = \mathbf{${tx(Kn, 2)}}\ \text{zł}`} />
             {t === "proby" && <Wz label="Wykładnik" f={String.raw`m &= \frac{\ln(v_1 / v_2)}{\ln(T_2 / T_1)}`} sub={String.raw`&= \frac{\ln(${tx(p.v1)} / ${tx(p.v2)})}{\ln(${tx(p.T2)} / ${tx(p.T1)})} = \mathbf{${tx(s.m, 4)}}`} />}
             <Wz label="Trwałość dla najniższego kosztu" f={String.raw`T_e &= \left(\tfrac{1}{m} - 1\right)\left(t_z + \tfrac{K_n}{K_o}\right)`} sub={String.raw`&= ${tx(o.wsp)} \cdot \left(${tx(p.tz)} + \tfrac{${tx(Kn)}}{${tx(p.st / 60)}}\right) \\[0.4em] &= \mathbf{${tx(o.Te, 2)}}\ \text{min}`} />
-            <Wz label="Prędkość dla najniższego kosztu" f={String.raw`v_e &= \frac{C}{T_e^{\,m}}`} sub={String.raw`&= \mathbf{${tx(o.ve, 1)}}\ \text{m/min}`} />
+            <Wz label="Prędkość dla najniższego kosztu" f={String.raw`v_e &= \frac{C}{T_e^{\,m}}`} sub={String.raw`&= \frac{${tx(s.C, 1)}}{${tx(o.Te, 2)}^{${tx(s.m, 4)}}} = \mathbf{${tx(o.ve, 1)}}\ \text{m/min}`} />
             <Wz label="Trwałość dla największej wydajności" f={String.raw`T_w &= \left(\tfrac{1}{m} - 1\right) t_z`} sub={String.raw`&= ${tx(o.wsp)} \cdot ${tx(p.tz)} = \mathbf{${tx(o.Tw, 2)}}\ \text{min}`} />
           </> : <p className="calc-range">Dla tych danych model nie ma rozwiązania.</p>}
         </section>
