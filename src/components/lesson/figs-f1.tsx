@@ -143,7 +143,7 @@ export function BlockRead() {
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(30)} width={32 * m.u} height={32 * m.u} className="allow" />
-          <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} style={{ fill: "var(--panel)" }} />
+          <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} style={{ fill: "var(--paper)" }} />
           <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
           <T x={m.X(15)} y={m.Y(22)} anchor="middle" cls="t-mut">płytka</T>
           <circle cx={m.X(-20)} cy={m.Y(10)} r={r * m.u} className="tool" opacity={0.45} />

@@ -1,31 +1,33 @@
-import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Code, Dim, Fig, Pt, Step, T } from "@/components/fig";
+import { bruzda, sciezkaZarysu } from "@/lib/zarys-gwintu";
 
 /* Rysunki modułu T7 — gwintowanie. Z w prawo, X (promień) w górę. */
 
 /* ================= T7.1: profil M20×1,5 ================= */
 export function ThreadProfile() {
-  const R: [number, number, number, number] = [-5.2, 0.4, 8.6, 10.6];
-  const m = mapper(R, [16, 8, 328, 196]);
-  const p = 1.5, crest = 10, root = 9.08;
-  const pts: string[] = [];
-  for (let k = 0; k < 4; k++) {
-    const z0 = -k * p;
-    pts.push(`${m.X(z0)},${m.Y(crest)}`, `${m.X(z0 - p * 0.125)},${m.Y(crest)}`, `${m.X(z0 - p * 0.5 + p * 0.0625)},${m.Y(root)}`, `${m.X(z0 - p * 0.5 - p * 0.0625)},${m.Y(root)}`, `${m.X(z0 - p * 0.875)},${m.Y(crest)}`);
-  }
+  const p = 78, x0 = 54, xk = 292, yg = 74;               // skok w pikselach, środek pierwszego wierzchołka, koniec przekroju, średnica zewnętrzna
+  const g = bruzda(p), yd = yg + g.h3, W = x0 + 1.5 * p, yo = yg + g.ostrze;
+  const naBoku = (r: number) => ({ dx: r / 2, dy: r * Math.cos(Math.PI / 6) }), k = naBoku(g.ostrze / Math.cos(Math.PI / 6)), l = naBoku(44);
   return (
-    <Fig id="t71pr" code="M20×1,5" title="Gwint M20×1,5 — przekrój zwoju" h={220} legend={["acc", "dim", "stock"]}
+    <Fig id="t71pr" code="M20×1,5" title="Gwint M20×1,5 — przekrój zwoju" h={196} legend={["acc", "dim", "stock"]}
       notes={<><Code k="acc">h3 = 0,6134 · P = 0,92</Code><Code k="acc">rdzeń: 20 − 2 · 0,92 = Ø18,16</Code></>}
-      caption={<>Kąt zarysu 60°, skok P = 1,5 mm, wysokość zwoju gwintu zewnętrznego h3 ≈ 0,6134 · P. W programie: średnica rdzenia X18.16 i wysokość zwoju P920 (w mikrometrach).</>}>
+      caption={<>Kąt zarysu 60°, skok P = 1,5 mm, wysokość zwoju gwintu zewnętrznego h3 ≈ 0,6134 · P, dno zaokrąglone. W programie: średnica rdzenia X18.16 i wysokość zwoju P920 (w mikrometrach).</>}>
       {(c) => (
         <g>
-          <polygon points={`${m.X(0.4)},${m.Y(crest)} ${pts.join(" ")} ${m.X(-5.2)},${m.Y(crest)} ${m.X(-5.2)},${m.Y(8.6)} ${m.X(0.4)},${m.Y(8.6)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-5.2)} y1={m.Y(crest)} x2={m.X(0.4)} y2={m.Y(crest)} className="p-cons" />
-          <line x1={m.X(-5.2)} y1={m.Y(root)} x2={m.X(0.4)} y2={m.Y(root)} className="p-cons" />
-          <Dim x1={m.X(-1.5)} y1={m.Y(10.35)} x2={m.X(-3)} y2={m.Y(10.35)} off={0} label="P 1,5" c={c} cls="t-mono t-acc t-b" />
-          <Dim x1={m.X(0.25)} y1={m.Y(root)} x2={m.X(0.25)} y2={m.Y(crest)} label="0,92" c={c} lside={1} cls="t-mono t-acc t-b" />
-          <T x={m.X(-5)} y={m.Y(crest) - 6} cls="t-mono">Ø20</T>
-          <T x={m.X(-5)} y={m.Y(root) + 14} cls="t-mono">Ø18,16</T>
-          <T x={m.X(-2.25)} y={m.Y(9.2)} anchor="middle" cls="t-mut t-sm">60°</T>
+          <defs><clipPath id="t71pr-c"><rect x={16} y={0} width={xk - 16} height={196} /></clipPath></defs>
+          <path clipPath="url(#t71pr-c)" d={`M ${x0 - p} 172 V ${yg} ${sciezkaZarysu({ P: p, n: 5, x0: x0 - p, y0: yg })} V 172 Z`} fill={c.hatch} className="p-con" />
+          <line x1={xk} y1={yg} x2={xk} y2={172} className="p-con" />
+          <line x1={16} y1={yg} x2={330} y2={yg} className="p-cons" />
+          <line x1={16} y1={yd} x2={330} y2={yd} className="p-cons" />
+          <path d={`M ${W - k.dx} ${yo - k.dy} L ${W} ${yo} L ${W + k.dx} ${yo - k.dy}`} className="p-dim" />
+          <path d={`M ${W - l.dx} ${yo - l.dy} A 44 44 0 0 1 ${W + l.dx} ${yo - l.dy}`} className="p-dim" />
+          <T x={W} y={yo - 49} anchor="middle" cls="t-mono t-b">60°</T>
+          {[2, 3].map((n) => <line key={n} x1={x0 + n * p} y1={yg - 3} x2={x0 + n * p} y2={yg - 24} className="p-ext" />)}
+          <Dim x1={x0 + 2 * p} y1={yg - 20} x2={x0 + 3 * p} y2={yg - 20} label="P 1,5" c={c} cls="t-mono t-acc t-b" />
+          <Dim x1={318} y1={yg} x2={318} y2={yd} label="" c={c} />
+          <T x={324} y={(yg + yd) / 2 + 4} cls="t-mono t-acc t-b">0,92</T>
+          <T x={20} y={yg - 8} cls="t-mono">Ø20</T>
+          <T x={20} y={yd + 16} cls="t-mono">Ø18,16</T>
         </g>
       )}
     </Fig>

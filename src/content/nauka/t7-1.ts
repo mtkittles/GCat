@@ -19,8 +19,8 @@ G28 W0.
 M30`;
 
 const starter = `${head}
-(DOPISZ CYKL G76: 1 PRZEJSCIE WYKANCZAJACE, KAT 60, MIN. WEJSCIE 0.05, NADDATEK 0.05;
- RDZEN FI18.16, KONIEC Z-17, WYSOKOSC ZWOJU 0.92, PIERWSZE WEJSCIE 0.3, SKOK 1.5)
+(DOPISZ CYKL G76: 1 PRZEJSCIE WYKANCZAJACE, KAT 60, MIN. WEJSCIE 0.05, NADDATEK 0.05)
+(RDZEN FI18.16, KONIEC Z-17, WYSOKOSC ZWOJU 0.92, PIERWSZE WEJSCIE 0.3, SKOK 1.5)
 
 ${tail}`;
 
@@ -88,7 +88,7 @@ export const t7_1: LessonDoc = {
         { t: "state", inLine: "G76", css: false, label: "Gwint G76 przy stałych obrotach (G97)" },
       ],
       hints: ["Pierwszy blok: G76 P010060 Q50 R0.05.", "Drugi: G76 X18.16 Z-17. P920 Q300 F1.5."],
-      solution: starter.replace("(DOPISZ CYKL G76: 1 PRZEJSCIE WYKANCZAJACE, KAT 60, MIN. WEJSCIE 0.05, NADDATEK 0.05;\n RDZEN FI18.16, KONIEC Z-17, WYSOKOSC ZWOJU 0.92, PIERWSZE WEJSCIE 0.3, SKOK 1.5)\n", `${cyc}\n`),
+      solution: starter.replace("(DOPISZ CYKL G76: 1 PRZEJSCIE WYKANCZAJACE, KAT 60, MIN. WEJSCIE 0.05, NADDATEK 0.05)\n(RDZEN FI18.16, KONIEC Z-17, WYSOKOSC ZWOJU 0.92, PIERWSZE WEJSCIE 0.3, SKOK 1.5)\n", `${cyc}\n`),
     },
     {
       kind: "drill",

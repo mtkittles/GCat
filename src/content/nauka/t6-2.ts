@@ -19,12 +19,12 @@ G28 W0.
 M30`;
 
 const starter = `${head}
-(DOPISZ CYKL G74: WYCOFANIE 0.5, WIERCENIE DO Z-15,
- WEJSCIA PO 3 MM, POSUW 0.08)
+(DOPISZ CYKL G74: WYCOFANIE 0.5, WIERCENIE DO Z-15)
+(WEJSCIA PO 3 MM, POSUW 0.08)
 
 ${tail}`;
 
-const solution = starter.replace("(DOPISZ CYKL G74: WYCOFANIE 0.5, WIERCENIE DO Z-15,\n WEJSCIA PO 3 MM, POSUW 0.08)\n", `${cyc}\n`);
+const solution = starter.replace("(DOPISZ CYKL G74: WYCOFANIE 0.5, WIERCENIE DO Z-15)\n(WEJSCIA PO 3 MM, POSUW 0.08)\n", `${cyc}\n`);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

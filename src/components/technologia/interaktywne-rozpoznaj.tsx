@@ -192,7 +192,7 @@ export function TrzyWskazowki() {
         ))}
       </div>
       <p className="mz-wyj" role="status">{lista.length === 0 ? "Żadna z siedmiu metod nie ma takiego zestawu cech. Zmień jedną ze wskazówek." : lista.length === 1 ? <>Zostaje jedna metoda: <b>{metoda(lista[0]).nazwa.toLowerCase()}</b>.</> : `Pasuje ${lista.length} z 7 metod.${ile ? "" : " Zaznacz to, co widzisz."}`}</p>
-      <ul className="rz-lista">
+      <ul className="rz-siatka">
         {lista.map((m) => { const kid = `${k}${m}`, c = figCtx(kid); return (
           <li key={m}><svg viewBox="40 0 280 210" aria-hidden><FigDefs id={kid} />{SCHEMATY[m](0.55, c, kid).g}</svg><span>{metoda(m).nazwa}</span></li>
         ); })}

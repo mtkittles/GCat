@@ -16,7 +16,7 @@ const pts = (a: P2[]) => a.map(([x, y]) => `${x},${y}`).join(" ");
    Promień zaokrąglenia na rysunku przesadzony (5 mm), wykres posuwu bez skali. */
 export function CornerStop() {
   const R: [number, number, number, number] = [-34, 74, -5, 33];
-  const m = mapper(R, [10, 4, 340, 146]);
+  const m = mapper(R, [10, 18, 340, 134]);
   const r = 5;
   const path = `M ${m.X(0)} ${m.Y(0)} L ${m.X(40)} ${m.Y(0)} L ${m.X(40)} ${m.Y(30)} L ${m.X(r)} ${m.Y(30)}
     A ${r * m.u} ${r * m.u} 0 0 0 ${m.X(0)} ${m.Y(30 - r)} L ${m.X(0)} ${m.Y(0)}`;
@@ -54,7 +54,7 @@ export function CornerStop() {
           <line x1={gx(0)} y1={base} x2={gx(140) + 12} y2={base} className="ax" markerEnd={c.a("dim")} />
           <line x1={gx(0)} y1={base} x2={gx(0)} y2={top - 14} className="ax" markerEnd={c.a("dim")} />
           <T x={gx(0) - 5} y={top - 4} anchor="end" cls="t-ax">F</T>
-          <T x={gx(140) + 14} y={base - 6} anchor="end" cls="t-mut">droga</T>
+          <T x={354} y={base + 15} anchor="end" cls="t-mut">droga</T>
           {[40, 70, 110].map((s) => <line key={s} x1={gx(s)} y1={base} x2={gx(s)} y2={top - 6} className="p-cons" />)}
           {[["X40.", 20], ["Y30.", 55], ["X0.", 90], ["Y0.", 125]].map(([l, s]) => (
             <T key={l} x={gx(+s)} y={base + 15} anchor="middle" cls="t-mono t-mut">{l}</T>
@@ -163,7 +163,7 @@ export function BoreExit() {
           <rect x={m.X(12)} y={m.Y(0)} width={76 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
           {holes.map((h) => (
             <g key={h.x}>
-              <rect x={m.X(h.x - hr)} y={m.Y(0) - 2} width={2 * hr * m.u} height={-zb * m.u + 2} style={{ fill: "var(--panel)" }} />
+              <rect x={m.X(h.x - hr)} y={m.Y(0) - 2} width={2 * hr * m.u} height={-zb * m.u + 2} style={{ fill: "var(--paper)" }} />
               <polyline points={pts([[m.X(h.x - hr), m.Y(0)], [m.X(h.x - hr), m.Y(zb)], [m.X(h.x + hr), m.Y(zb)], [m.X(h.x + hr), m.Y(0)]])} className="p-con" fill="none" />
             </g>
           ))}

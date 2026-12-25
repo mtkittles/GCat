@@ -13,8 +13,8 @@ G01 X-1.6 F0.15
 G00 Z2.`;
 
 const starter = `${head}
-(DOPISZ PLANOWANIE CZOLA: DOJAZD NA Z0 POZA PRETEM,
- PRZEJSCIE PRZEZ OS Z F0.15, ODJAZD OD CZOLA)
+(DOPISZ PLANOWANIE CZOLA: DOJAZD NA Z0 POZA PRETEM)
+(PRZEJSCIE PRZEZ OS Z F0.15, ODJAZD OD CZOLA)
 
 M09
 M05
@@ -22,7 +22,7 @@ G28 U0.
 G28 W0.
 M30`;
 
-const solution = starter.replace("(DOPISZ PLANOWANIE CZOLA: DOJAZD NA Z0 POZA PRETEM,\n PRZEJSCIE PRZEZ OS Z F0.15, ODJAZD OD CZOLA)\n", `${face}\n`);
+const solution = starter.replace("(DOPISZ PLANOWANIE CZOLA: DOJAZD NA Z0 POZA PRETEM)\n(PRZEJSCIE PRZEZ OS Z F0.15, ODJAZD OD CZOLA)\n", `${face}\n`);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

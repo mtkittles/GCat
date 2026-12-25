@@ -142,7 +142,7 @@ export function PeckCompare() {
               <g key={d}>
                 {/* materiał i otwór wywiercony do bieżącego dna */}
                 <rect x={xc - 23} y={Y(0)} width={46} height={Y(zBot) - Y(0)} fill={c.hatch} className="p-con" />
-                <polygon points={`${xc - hw},${Y(0)} ${xc + hw},${Y(0)} ${xc + hw},${Y(d) - 2} ${xc},${Y(d) + 2} ${xc - hw},${Y(d) - 2}`} style={{ fill: "var(--bg)", stroke: "var(--ink-2)" }} />
+                <polygon points={`${xc - hw},${Y(0)} ${xc + hw},${Y(0)} ${xc + hw},${Y(d) - 2} ${xc},${Y(d) + 2} ${xc - hw},${Y(d) - 2}`} style={{ fill: "var(--paper)", stroke: "var(--ink-2)" }} />
                 {/* dojazd szybki nad poprzednie dno */}
                 {prev !== null && <line x1={xd} y1={Y(PK.zR)} x2={xd} y2={Y(start) - 3} className="p-rap" markerEnd={c.a("rap")} />}
                 {/* posuw do nowego dna */}

@@ -181,7 +181,7 @@ export function Planes() {
               <T x={94} y={156} anchor="end" cls="t-ax">{p.h}</T>
               <T x={30} y={58} cls="t-ax">{p.v}</T>
               <path d="M 44 116 A 26 26 0 0 1 84 92" className="p-arc thick" markerEnd={c.a("arc")} />
-              <T x={62} y={100} anchor="middle" cls="t-mono t-arc">G02</T>
+              <T x={72} y={117} anchor="middle" cls="t-mono t-arc">G02</T>
               <T x={54} y={170} anchor="middle" cls="t-mut t-sm">{p.n}</T>
             </g>
           ))}

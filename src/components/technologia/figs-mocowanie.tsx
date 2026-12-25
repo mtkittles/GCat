@@ -151,8 +151,8 @@ export function ViseIndicate() {
           <T x={180} y={y0 - 22} anchor="middle" cls="t-sm t-mut">przejazd 100 mm</T>
           <line x1={xL - 14} y1={(y0 + y1) / 2 + 9} x2={xL - 14} y2={y1 + 10} className="p-ext" /><Step x={xL - 14} y={y1 + 16} n={1} />
           <line x1={xR + 14} y1={(y0 + y1) / 2 + 9} x2={xR + 14} y2={y1 + 10} className="p-ext" /><Step x={xR + 14} y={y1 + 16} n={2} />
-          <line x1={xL + 30} y1={jaw + 8} x2={xL + 60} y2={y1 - 36} className="p-ext" /><Step x={xL + 66} y={y1 - 40} n={3} />
-          <line x1={xR - 30} y1={y0 - 4} x2={xR - 30} y2={y0 - 2} className="p-ext" /><Step x={xR - 6} y={y0 - 12} n={4} />
+          <line x1={xL + 26} y1={jaw + 7} x2={xL + 20} y2={jaw + 12} className="p-ext" /><Step x={xL + 14} y={jaw + 17} n={3} />
+          <line x1={xR - 30} y1={y0 - 4} x2={xR - 30} y2={y0 - 2} className="p-ext" /><Step x={xR + 8} y={y0 - 12} n={4} />
           <T x={180} y={y1 - 14} anchor="middle" cls="t-sm t-mut">szczęka ruchoma</T>
           <T x={180} y={y0 + 20} anchor="middle" cls="t-sm t-mut">szczęka stała</T>
         </g>

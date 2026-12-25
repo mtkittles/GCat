@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /*
   Rysunki działu Proces technologiczny (paczka PT-1): struktura procesu, baza zastępcza i sprzężona, błąd ustalenia
@@ -83,15 +84,15 @@ export function SubstituteBase() {
           <Dim c={c} x1={14} y1={182} x2={14} y2={62} label="60" lside={1} />
           <line x1={150} y1={102} x2={170} y2={102} className="p-ext" />
           <line x1={150} y1={182} x2={170} y2={182} className="p-ext" />
-          <Dim c={c} x1={160} y1={182} x2={160} y2={102} label="40" cls="t-mono t-acc t-b" lside={1} />
+          <Dim c={c} x1={157} y1={182} x2={157} y2={102} label="40" cls="t-mono t-acc t-b" lside={1} />
           <line x1={96} y1={62} x2={140} y2={62} className="p-ext" />
           <Dim c={c} x1={124} y1={62} x2={124} y2={102} label="20" cls="t-mono t-mut" lside={1} />
           <T x={90} y={216} anchor="middle" cls="t-sm t-mut">20 = 60 − 40</T>
           {/* baza sprzężona: A i stopień w jednym ustawieniu */}
           <Klocek x0={180} c={c} />
-          <rect x={262} y={36} width={16} height={22} className="cutter" />
-          <line x1={270} y1={36} x2={270} y2={26} className="holder" />
-          <line x1={316} y1={62} x2={346} y2={62} className="p-ext" />
+          <FrezPion id="tbwf" x={300} yTip={102} d={18} lc={34} ch={16} />
+          <line x1={276} y1={102} x2={309} y2={102} className="p-acc thick" />
+          <line x1={312} y1={62} x2={346} y2={62} className="p-ext" />
           <line x1={330} y1={102} x2={346} y2={102} className="p-ext" />
           <Dim c={c} x1={340} y1={62} x2={340} y2={102} label="20" cls="t-mono t-acc t-b" lside={-1} />
           <T x={270} y={216} anchor="middle" cls="t-sm t-mut">A i stopień w jednym ustawieniu</T>

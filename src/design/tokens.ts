@@ -197,7 +197,7 @@ export const figure: Group[] = [
     { name: "--fig-arrow-path", value: "M0 1.2 L9 5 L0 8.8 z", use: "grot: długość 9, szerokość 7.6", src: { kind: "file", file: FIG, re: String.raw`<path d="(M0 [^"]+)"` } },
     { name: "--fig-point-r", value: "3.6", use: "promień punktu (Pt)", src: { kind: "file", file: FIG, re: String.raw`r=\{([\d.]+)\} className=\{dot\}` } },
     { name: "--fig-step-r", value: "7.5", use: "promień kółka z numerem kroku (Step)", src: { kind: "file", file: FIG, re: String.raw`r=\{([\d.]+)\} className="step"` } },
-    { name: "--fig-dim-label-gap", value: "9", use: "odsunięcie opisu od linii wymiarowej (Dim)", src: { kind: "file", file: FIG, re: String.raw`nx \* (\d+) \* lside` } },
+    { name: "--fig-dim-label-gap", value: "9", use: "odsunięcie opisu od linii wymiarowej (Dim)", src: { kind: "file", file: FIG, re: String.raw`ny \* (\d+) \* lside` } },
     { name: "--fig-dim-ext-over", value: "3", use: "wysunięcie linii pomocniczej poza wymiarową", src: { kind: "file", file: FIG, re: String.raw`ax \+ nx \* (\d+) \* Math\.sign` } },
     { name: "--fig-legend-line", value: "16px", use: "długość kreski w legendzie", src: rule(".fig-legend .lg", "width") },
   ] },

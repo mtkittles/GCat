@@ -60,7 +60,7 @@ describe("motyw symulatora — papier techniczny (UI-9)", () => {
     expect(g).toContain(`--paper: ${PAPER};`);
     expect(g).toMatch(/\.fig svg \{[^}]*background: var\(--paper\)/);
     expect(g).toMatch(/\.sim-canvas \{[^}]*background: var\(--paper\)/);
-    expect(g).toMatch(/\[data-theme="light"\] :is\(\.fig svg, \.fig-legend, \.pp, \.calc-fig, \.lj, \.tech-thumb\)/);
+    expect(g).toMatch(/\[data-theme="light"\] :is\(\.fig svg, \.fig-legend, \.pp, \.calc-fig, \.jog-view svg, \.tm-panels svg, \.g43s svg, \.tech-thumb\)/);
   });
   it("sterowanie symulatora na telefonie i pełny ekran jasne w jasnym motywie (UI-9b)", () => {
     const g = readFileSync("src/app/globals.css", "utf8");

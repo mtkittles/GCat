@@ -23,7 +23,7 @@ const PT_CLASS: Record<PtColor, string> = { ink: "pt", cut: "pt-cut", rap: "pt-r
 function fillStyle(f: Fill, c: Ctx): CSSProperties {
   switch (f) {
     case "hatch": return { fill: c.hatch };
-    case "hole": return { fill: "var(--panel)" };
+    case "hole": return { fill: "var(--paper)" };
     case "acc": return { fill: "color-mix(in srgb, var(--accent) 22%, transparent)" };
     case "cut": return { fill: "color-mix(in srgb, var(--green) 16%, transparent)" };
     case "bad": return { fill: "color-mix(in srgb, var(--red) 16%, transparent)" };

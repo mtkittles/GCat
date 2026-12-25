@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Wiertlo } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu T6 — rowki i wiercenie osiowe. Z w prawo, X (promień) w górę. */
 
@@ -60,21 +61,26 @@ export function GroovePeck() {
 
 /* ================= T6.2: wiercenie osiowe ================= */
 export function AxialDrill() {
-  const R: [number, number, number, number] = [-20, 8, -9, 12];
-  const m = mapper(R, [14, 6, 332, 210]);
+  const R: [number, number, number, number] = [-20, 23, -10.5, 12];
+  const m = mapper(R, [12, 6, 336, 196]);
+  const st = 4 / Math.tan((59 * Math.PI) / 180);          // stożek wiertła ⌀8 o kącie 118°
   return (
-    <Fig id="t62dr" code="G74" title="Wiercenie w osi: G74 z wejściami po 3 mm" h={236} legend={["cut", "rap", "stock"]}
+    <Fig id="t62dr" code="G74" title="Wiercenie w osi: G74 z wejściami po 3 mm" h={212} legend={["dim", "stock"]}
       notes={<><Code k="cut">G74 Z-15. Q3000 F0.08</Code><Code k="con">G97 S1200</Code></>}
       caption={<>Wiertło stoi w osi (X0), a G74 wchodzi po Q = 3 mm, cofa się o R i wchodzi dalej, aż czubek dojdzie do Z−15. Obroty stałe (G97), bo w osi średnica jest zerowa.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-20)} y={m.Y(10)} width={20 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
-          <polygon points={`${P(m, 0, 4)} ${P(m, -13.8, 4)} ${P(m, -15, 0)} ${P(m, -13.8, -4)} ${P(m, 0, -4)}`} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
-          <line x1={m.X(-20)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
-          <polygon points={`${P(m, 2, 4)} ${P(m, 2, -4)} ${P(m, 7, -4)} ${P(m, 7, 4)}`} className="cutter" />
-          <Dim x1={m.X(0)} y1={m.Y(8)} x2={m.X(-15)} y2={m.Y(8)} off={-10} label="Z−15" c={c} cls="t-mono t-b" />
-          <T x={m.X(-7)} y={m.Y(1.6)} anchor="middle" cls="t-mono t-b">Ø8</T>
-          <T x={m.X(4.5)} y={m.Y(-6)} anchor="middle" cls="t-mut t-sm">wiertło</T>
+          <polygon points={`${P(m, 0, 4)} ${P(m, -15 + st, 4)} ${P(m, -15, 0)} ${P(m, -15 + st, -4)} ${P(m, 0, -4)}`} className="hole" />
+          <line x1={m.X(-15 + st)} y1={m.Y(4)} x2={m.X(-15 + st)} y2={m.Y(-4)} className="p-ext" />
+          <g transform={`rotate(180 ${m.X(12.5)} ${m.Y(0)})`}>
+            <Wiertlo id="t62w" x0={m.X(2)} xTip={m.X(23)} y={m.Y(0)} d={8 * m.u} lc={15 * m.u} dCh={8 * m.u} />
+          </g>
+          <line x1={m.X(-20) - 6} y1={m.Y(0)} x2={m.X(23) + 4} y2={m.Y(0)} className="axis-c" />
+          <Dim x1={m.X(0)} y1={m.Y(7)} x2={m.X(-15)} y2={m.Y(7)} label="Z−15" c={c} lside={1} cls="t-mono t-b" />
+          <line x1={m.X(-15)} y1={m.Y(0) - 3} x2={m.X(-15)} y2={m.Y(7) - 4} className="p-ext" />
+          <T x={m.X(-6)} y={m.Y(1.4)} anchor="middle" cls="t-mono t-b">Ø8</T>
+          <T x={m.X(12.5)} y={m.Y(-6.2)} anchor="middle" cls="t-mut t-sm">wiertło</T>
         </g>
       )}
     </Fig>

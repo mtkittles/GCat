@@ -8,7 +8,7 @@ T2 M06 (NAWIERTAK FI10 90ST)
 G00 G43 H2 Z50.
 S1900 M03
 M08
-(DOPISZ: G82 DLA CZTERECH OTWOROW Z RYSUNKU,)
+(DOPISZ: G82 DLA CZTERECH OTWOROW Z RYSUNKU)
 (Z-3. R2. P200 F150, NA KONIEC G80)
 
 M09
@@ -21,7 +21,7 @@ Y40.
 X10.
 G80`;
 
-const solution = starter.replace("(DOPISZ: G82 DLA CZTERECH OTWOROW Z RYSUNKU,)\n(Z-3. R2. P200 F150, NA KONIEC G80)\n", cycle);
+const solution = starter.replace("(DOPISZ: G82 DLA CZTERECH OTWOROW Z RYSUNKU)\n(Z-3. R2. P200 F150, NA KONIEC G80)\n", cycle);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

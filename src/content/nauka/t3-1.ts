@@ -7,12 +7,12 @@ X42.
 G00 Z2.`;
 
 const starter = `${T3_HEAD}
-(DOPISZ PIERWSZE PRZEJSCIE ZGRUBNE NA FI36.4 DO Z-54.8,
- WYJSCIE NA FI42 I POWROT NAD CZOLO)
+(DOPISZ PIERWSZE PRZEJSCIE ZGRUBNE NA FI36.4 DO Z-54.8)
+(WYJSCIE NA FI42 I POWROT NAD CZOLO)
 
 ${T3_TAIL}`;
 
-const solution = starter.replace("(DOPISZ PIERWSZE PRZEJSCIE ZGRUBNE NA FI36.4 DO Z-54.8,\n WYJSCIE NA FI42 I POWROT NAD CZOLO)\n", `${pass}\n`);
+const solution = starter.replace("(DOPISZ PIERWSZE PRZEJSCIE ZGRUBNE NA FI36.4 DO Z-54.8)\n(WYJSCIE NA FI42 I POWROT NAD CZOLO)\n", `${pass}\n`);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;

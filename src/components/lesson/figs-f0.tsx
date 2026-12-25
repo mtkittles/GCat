@@ -189,7 +189,7 @@ function Plate({ top, title, center }: { top: number; title: string; center: boo
       <T x={W.x + 38} y={W.y + 4} cls="t-acc t-b">X</T>
       <T x={W.x + 5} y={W.y - 36} cls="t-acc t-b">Y</T>
       <Pt x={W.x} y={W.y} dot="pt-rap" />
-      <T x={W.x - 6} y={W.y + 15} anchor="end" cls="t-acc t-b">W</T>
+      {center ? <T x={W.x - 6} y={W.y + 15} anchor="end" cls="t-acc t-b">W</T> : <T x={W.x - 8} y={W.y + 4} anchor="end" cls="t-acc t-b">W</T>}
       <T x={x0 - 6} y={y1 + 16} anchor="end" cls="t-mono">{lab.sw}</T>
       <T x={x1 + 6} y={y1 + 16} cls="t-mono">{lab.se}</T>
       <T x={x1 + 6} y={y0 - 5} cls="t-mono">{lab.ne}</T>
@@ -370,8 +370,8 @@ export function DatumZero() {
 
 /* ================= F0.3: pomiar krawędzi czujnikiem ================= */
 export function EdgeFind() {
-  const R: [number, number, number, number] = [-16, 42, -18, 26];
-  const m = mapper(R, [16, 8, 328, 226]);
+  const R: [number, number, number, number] = [-16, 42, -18, 29];
+  const m = mapper(R, [16, 8, 328, 234]);
   const r = 5;
   return (
     <Fig id="f03edge" code="G54" title="Czujnik krawędzi Ø10 — dotyk od lewej i od przodu (widok z góry)" h={250} legend={["acc", "dim", "stock"]}
@@ -383,16 +383,17 @@ export function EdgeFind() {
           <T x={m.X(26)} y={m.Y(16)} anchor="middle" cls="t-b">detal</T>
           <circle cx={m.X(-r)} cy={m.Y(18)} r={r * m.u} className="probe" />
           <circle cx={m.X(-r)} cy={m.Y(18)} r={2} className="pt" />
-          <Dim x1={m.X(-r)} y1={m.Y(18)} x2={m.X(0)} y2={m.Y(18)} off={-r * m.u - 10} label="r = 5" c={c} cls="t-mono t-acc t-b" />
-          <T x={m.X(-r)} y={m.Y(18) + r * m.u + 16} anchor="middle" cls="t-mono">MASZ. X−325</T>
+          <Dim x1={m.X(-r)} y1={m.Y(18)} x2={m.X(0)} y2={m.Y(18)} off={-r * m.u - 10} label="" c={c} />
+          <T x={m.X(-r) - 5} y={m.Y(18) - r * m.u - 6} anchor="end" cls="t-mono t-acc t-b">r = 5</T>
+          <T x={m.X(-1)} y={m.Y(18) + r * m.u + 16} anchor="end" cls="t-mono">MASZ. X−325</T>
           <circle cx={m.X(22)} cy={m.Y(-r)} r={r * m.u} className="probe" />
           <circle cx={m.X(22)} cy={m.Y(-r)} r={2} className="pt" />
           <T x={m.X(22) + r * m.u + 6} y={m.Y(-r) + 4} cls="t-mono">MASZ. Y−265</T>
           <Dim x1={m.X(22)} y1={m.Y(-r)} x2={m.X(22)} y2={m.Y(0)} off={-r * m.u - 10} label="r = 5" c={c} cls="t-mono t-acc t-b" />
-          <line x1={m.X(34)} y1={m.Y(-14)} x2={m.X(40)} y2={m.Y(-14)} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={m.X(40) + 4} y={m.Y(-14) + 4} cls="t-sm t-mono">+X</T>
-          <line x1={m.X(34)} y1={m.Y(-14)} x2={m.X(34)} y2={m.Y(-8)} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={m.X(34) - 4} y={m.Y(-8) - 2} anchor="end" cls="t-sm t-mono">+Y</T>
+          <line x1={m.X(-12)} y1={m.Y(-15)} x2={m.X(-5)} y2={m.Y(-15)} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={m.X(-5) + 4} y={m.Y(-15) + 4} cls="t-sm t-mono">+X</T>
+          <line x1={m.X(-12)} y1={m.Y(-15)} x2={m.X(-12)} y2={m.Y(-8)} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={m.X(-12) + 6} y={m.Y(-8) + 4} cls="t-sm t-mono">+Y</T>
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-cut t-b" dot="pt-cut" />
         </g>
       )}

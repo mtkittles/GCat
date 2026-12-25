@@ -81,12 +81,12 @@ export function ExternalTool() {
 
 /* ================= nóż wewnętrzny (wytaczak): wysięg L i średnica trzonka D ================= */
 export function BoringBar() {
-  const yt = 64, yb = 140, ax = (yt + yb) / 2, rb = 22;     // otwór i trzonek
+  const yt = 64, yb = 140, ax = (yt + yb) / 2, rb = 22, ay = yt + 30;     // otwór; trzonek ⌀16 z osią 11 mm od ostrza (2,75 px/mm)
   const xt = 92, xc = 270;                                    // ostrze, czoło tulei mocującej
   return (
     <Fig id="tbb" code="nóż wewnętrzny" title="Nóż wewnętrzny (wytaczak) — wysięg i średnica trzonka" h={236}
       legend={[["acc", "krawędź skrawająca"], ["arc", "kanał i wypływ chłodziwa"], "allow", "stock", "dim"]}
-      caption={<>Przekrój przez otwór; wytaczak skrawa od czoła w głąb, a sztywność zależy od stosunku wysięgu L do średnicy D trzonka.</>}>
+      caption={<>Przekrój przez otwór: płytka rombowa 55° przy κr 93°, oś trzonka trochę wyżej niż oś otworu. Wytaczak skrawa od czoła w głąb, a sztywność zależy od stosunku wysięgu L do średnicy D trzonka.</>}>
       {(c) => (
         <g>
           {/* ścianki otworu (przedmiot w uchwycie z lewej) */}
@@ -95,25 +95,25 @@ export function BoringBar() {
           <rect x={20} y={yt} width={xt - 20} height={6} className="allow" />
           <line x1={10} y1={ax} x2={350} y2={ax} className="axis-c" />
           {/* trzonek z kanałem chłodziwa i tuleja */}
-          <rect x={xt + 6} y={ax - rb} width={330 - xt} height={2 * rb} className="holder" />
-          <line x1={340} y1={ax - 8} x2={xt + 14} y2={ax - 8} className="p-arc thick" />
-          <path d={`M ${xt + 14} ${ax - 8} L ${xt + 2} ${yt + 22}`} className="p-arc thick" markerEnd={c.a("arc")} />
-          <rect x={xc} y={ax - rb - 12} width={80} height={2 * rb + 24} className="holder" />
-          {/* płytka u góry, przy ściance */}
-          <path d={P([[xt, yt], [xt + 22, yt], [xt + 22, yt + 14], [xt + 8, yt + 18]])} className="cutter" />
-          <line x1={xt} y1={yt} x2={xt + 8} y2={yt + 18} className="p-acc thick" />
+          <path d={P([[xt + 5, ay - rb], [340, ay - rb], [340, ay + rb], [xt + 9, ay + rb]])} className="holder" />
+          <line x1={340} y1={ay + 8} x2={xt + 34} y2={ay + 8} className="p-arc thick" />
+          <path d={`M ${xt + 34} ${ay + 8} L ${xt + 2} ${yt + 26}`} className="p-arc thick" markerEnd={c.a("arc")} />
+          <rect x={xc} y={ay - rb - 12} width={80} height={2 * rb + 24} className="holder" />
+          {/* płytka D przy ściance: krawędź główna κr 93° (3° za prostopadłą), pomocnicza 32° do ścianki */}
+          <Plytka k="D" tip={[xt, yt]} kier={-59.5} s={2.75} d={6.35} re={0.4} />
+          <line x1={xt} y1={yt} x2={xt + 0.8} y2={yt + 15} className="p-acc thick" />
           <line x1={xt - 30} y1={yt + 30} x2={xt - 60} y2={yt + 30} className="p-dim" markerEnd={c.a("dim")} />
           <T x={xt - 45} y={yt + 46} anchor="middle" cls="t-sm t-mut">posuw f</T>
           {/* wymiary */}
           <Dim c={c} x1={xt} y1={206} x2={xc} y2={206} label="L" lside={1} />
-          <line x1={xt} y1={yt + 20} x2={xt} y2={210} className="p-ext" />
-          <line x1={xc} y1={ax + rb + 12} x2={xc} y2={210} className="p-ext" />
-          <Dim c={c} x1={236} y1={ax - rb} x2={236} y2={ax + rb} label="D" lside={-1} />
+          <line x1={xt} y1={yt + 36} x2={xt} y2={210} className="p-ext" />
+          <line x1={xc} y1={ay + rb + 12} x2={xc} y2={210} className="p-ext" />
+          <Dim c={c} x1={240} y1={ay - rb} x2={240} y2={ay + rb} label="D" lside={-1} />
           {/* odnośniki */}
-          <line x1={180} y1={ax + 40} x2={172} y2={ax + rb - 2} className="p-ext" /><Step x={184} y={ax + 50} n={1} />
-          <line x1={128} y1={40} x2={xt + 14} y2={yt + 4} className="p-ext" /><Step x={132} y={14} n={2} />
-          <line x1={204} y1={40} x2={200} y2={ax - 10} className="p-ext" /><Step x={226} y={14} n={3} />
-          <line x1={330} y1={40} x2={318} y2={ax - rb - 12} className="p-ext" /><Step x={334} y={30} n={4} />
+          <line x1={181} y1={yb + 12} x2={172} y2={ay + rb - 4} className="p-ext" /><Step x={184} y={yb + 19} n={1} />
+          <line x1={129} y1={21} x2={xt + 14} y2={yt + 13} className="p-ext" /><Step x={132} y={14} n={2} />
+          <line x1={225} y1={21.5} x2={214} y2={ay + 7} className="p-ext" /><Step x={226} y={14} n={3} />
+          <line x1={331} y1={37} x2={320} y2={ay - rb - 6} className="p-ext" /><Step x={334} y={30} n={4} />
         </g>
       )}
     </Fig>

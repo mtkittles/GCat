@@ -272,11 +272,11 @@ export function LatheZero() {
 
 /* ================= T0.3: przykład — ustawienie Z0 ================= */
 export function FaceTouch() {
-  const R: [number, number, number, number] = [-30, 22, -4, 26];
-  const m = mapper(R, [10, 8, 340, 252]);
+  const R: [number, number, number, number] = [-29, 28, -6, 25];
+  const m = mapper(R, [10, 8, 340, 196]);
   const raw = [0, 4, 8, 12, 16, 20].map((r, i) => `${m.X(i % 2 ? 0.9 : 0.4)},${m.Y(r)}`).join(" ");
   return (
-    <Fig id="t03ft" code="Z0" title="Planowanie czoła i zapis Z0" h={270} legend={["cut", "acc", "stock"]}
+    <Fig id="t03ft" code="Z0" title="Planowanie czoła i zapis Z0" h={212} legend={["cut", "acc", "stock"]}
       notes={<><Code k="acc">G54 Z = −312,4 (pozycja maszynowa ostrza)</Code></>}
       caption={<>Nóż zbiera ok. 0,5 mm z nierównego czoła i ta pozycja maszynowa staje się Z0. Liczba −312,4 jest przykładowa, numery to kroki przykładu.</>}>
       {(c) => (
@@ -284,7 +284,7 @@ export function FaceTouch() {
           <rect x={m.X(-30)} y={m.Y(20)} width={30 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
           <polyline points={raw} className="p-con" fill="none" />
           <rect x={m.X(0)} y={m.Y(20)} width={0.6 * m.u} height={20 * m.u} className="p-fill-cut" />
-          <line x1={m.X(-30)} y1={m.Y(0)} x2={m.X(22)} y2={m.Y(0)} className="p-cons" />
+          <line x1={m.X(-30)} y1={m.Y(0)} x2={m.X(26)} y2={m.Y(0)} className="p-cons" />
           <line x1={m.X(0)} y1={m.Y(23)} x2={m.X(0)} y2={m.Y(1) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(3.5)} y={m.Y(15)} n={1} />
           <T x={m.X(2.2)} y={m.Y(21.5)} cls="t-mut t-sm">ok. 0,5</T>

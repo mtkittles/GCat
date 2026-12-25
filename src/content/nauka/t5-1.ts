@@ -38,8 +38,8 @@ G28 W0.
 M30`;
 
 const starter = `${head}
-(DOPISZ DWA BLOKI G71: GLEBOKOSC 2, WYCOFANIE 0.5,
- KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.3)
+(DOPISZ DWA BLOKI G71: GLEBOKOSC 2, WYCOFANIE 0.5)
+(KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.3)
 
 ${profile}
 ${finish}
@@ -48,7 +48,7 @@ ${finish}
 ${tail}`;
 
 const solution = starter
-        .replace("(DOPISZ DWA BLOKI G71: GLEBOKOSC 2, WYCOFANIE 0.5,\n KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.3)\n", "G71 U2. R0.5\nG71 P10 Q20 U0.4 W0.1 F0.3\n")
+        .replace("(DOPISZ DWA BLOKI G71: GLEBOKOSC 2, WYCOFANIE 0.5)\n(KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.3)\n", "G71 U2. R0.5\nG71 P10 Q20 U0.4 W0.1 F0.3\n")
         .replace("(DOPISZ G70 DLA KONTURU N10-N20)\n", "G70 P10 Q20\n");
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */

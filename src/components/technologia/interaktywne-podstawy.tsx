@@ -62,7 +62,7 @@ export function ToczenieWalka() {
             <path d={`M ${xt} ${ax - r1} L ${xt + 8} ${ax - r1}`} className="p-acc thick" />
             {xt < xk && <path d={`M ${xt + 2} ${ax - r1 - 3} q -8 -10 -2 -18 q 6 -6 10 2`} className="p-acc" fill="none" />}
             <line x1={xt + 40} y1={ax - r1 - 18} x2={xt + 22} y2={ax - r1 - 18} className="p-acc" markerEnd={c.a("acc")} />
-            <T x={xt + 44} y={ax - r1 - 14} cls="t-sm">posuw</T>
+            <T x={Math.min(xt + 44, 330)} y={ax - r1 - 14} cls="t-sm">posuw</T>
           </g>}
           <T x={x0 + 4} y={ax + r0 + 14} cls="t-sm t-mut">obraca się pręt</T>
           {xc < xk - 30 && <T x={(xc + xk) / 2} y={ax + r1 + 14} anchor="middle" cls="t-sm t-mut">po obróbce</T>}

@@ -49,7 +49,7 @@ const style = HighlightStyle.define([
   { tag: t.propertyName, color: "var(--cm-ijk)" },
   { tag: t.string, color: "var(--cm-fs)" },
   { tag: t.variableName, color: "var(--cm-t)" },
-  { tag: t.invalid, color: "var(--red)", textDecoration: "underline wavy" },
+  { tag: t.invalid, color: "var(--red-ink)", textDecoration: "underline wavy" },
 ]);
 
 // --- podpowiedzi

@@ -609,8 +609,8 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .rz-ostrze.is-on { stroke: var(--accent); stroke-width: 2.6; } .fig path.rz-ostrze.is-on:not([fill="none"]) { fill: var(--accent); stroke: var(--accent-ink); stroke-width: 1; }
 .fig-notes .rz-notes { gap: .6rem; } .rz-odp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rz-zaw .fig-ws { display: grid; gap: .8rem; } .rz-grupa { display: grid; gap: .4rem; }
-.rz-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.rz-lista li { display: grid; gap: .3rem; margin: 0; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius); font: 600 var(--fs-small)/1.3 var(--font-sans); color: var(--ink); } .rz-lista svg { display: block; width: 100%; height: auto; }
+.rz-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.rz-siatka li { display: grid; gap: .3rem; margin: 0; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius); font: 600 var(--fs-small)/1.3 var(--font-sans); color: var(--ink); } .rz-siatka svg { display: block; width: 100%; height: auto; }
 /* 03 · 1.3.1 i 1.3.2 programy do lekcji (F2c) */
 .prd-patrz { margin: 0; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); min-height: 3em; }
 

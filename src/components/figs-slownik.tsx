@@ -1,4 +1,6 @@
 import { Code, Dim, Fig, T } from "./fig";
+import { Gwintownik } from "./fig-narzedzia";
+import { sciezkaZarysu } from "@/lib/zarys-gwintu";
 
 /* Rysunki haseł słownika (paczka UE): posuwy, kąt przystawienia, przekrój warstwy skrawanej. */
 
@@ -97,11 +99,9 @@ export function ChipAreaDiag() {
 
 /* ================= skok gwintu P ================= */
 export function PitchDiag() {
-  const P = 26, y0 = 92, dep = 18, x0 = 24, n = 5;
-  // zarys gwintu zewnętrznego w przekroju: grzbiety co P, dno między nimi
-  let d = `M ${x0} ${y0 + 70} V ${y0 + dep}`;
-  for (let i = 0; i < n; i++) d += ` L ${x0 + i * P + P / 2} ${y0} L ${x0 + (i + 1) * P} ${y0 + dep}`;
-  d += ` V ${y0 + 70} Z`;
+  const P = 32, y0 = 88, x0 = 18, n = 4;
+  // zarys metryczny 60° w przekroju, od środka wierzchołka do środka wierzchołka
+  const d = `M ${x0} ${y0 + 70} V ${y0} ${sciezkaZarysu({ P, n, x0, y0 })} V ${y0 + 70} Z`;
   return (
     <Fig id="pitch" code="P" title="Skok gwintu P a posuw" h={210} legend={["con", ["acc", "jeden obrót"], "dim"]}
       notes={<><Code k="acc">G94: F = n · P</Code><Code k="acc">G95: F = P</Code><Code k="dim">otwór pod gwintownik ≈ D − P</Code></>}
@@ -111,15 +111,16 @@ export function PitchDiag() {
           <path d={d} fill={c.hatch} className="p-con" />
           <line x1={10} y1={y0 + 70} x2={x0 + n * P + 14} y2={y0 + 70} className="axis-c" />
           <T x={x0 + n * P / 2} y={y0 + 84} anchor="middle" cls="t-mut t-sm">oś gwintu</T>
-          <Dim x1={x0 + P / 2} y1={y0 - 12} x2={x0 + P * 1.5} y2={y0 - 12} label="P" c={c} lside={-1} cls="t-mono t-acc t-b" />
-          <Dim x1={x0 + 2.5 * P} y1={y0 - 12} x2={x0 + 3.5 * P} y2={y0 - 12} label="P" c={c} lside={-1} />
-          <Dim x1={x0 + n * P + 10} y1={y0} x2={x0 + n * P + 10} y2={y0 + 70} label="D/2" c={c} lside={-1} cls="t-mono" />
-          <T x={x0 + n * P / 2} y={y0 + 40} anchor="middle" cls="t-mut t-sm">zarys gwintu zewnętrznego</T>
+          {[1, 2].map((k) => <line key={k} x1={x0 + k * P} y1={y0 - 2} x2={x0 + k * P} y2={y0 - 18} className="p-ext" />)}
+          <Dim x1={x0 + P} y1={y0 - 14} x2={x0 + 2 * P} y2={y0 - 14} label="P" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <line x1={x0 + n * P} y1={y0} x2={x0 + n * P + 18} y2={y0} className="p-ext" />
+          <Dim x1={x0 + n * P + 14} y1={y0} x2={x0 + n * P + 14} y2={y0 + 70} label="D/2" c={c} lside={-1} cls="t-mono" />
+          <T x={x0 + n * P / 2} y={y0 + 48} anchor="middle" cls="t-mut t-sm">gwint zewnętrzny</T>
 
-          <line x1={196} y1={28} x2={196} y2={176} className="p-cons" />
+          <line x1={192} y1={28} x2={192} y2={176} className="p-cons" />
           <T x={278} y={28} anchor="middle" cls="t-b">jeden obrót → droga P</T>
-          <circle cx={240} cy={96} r={26} className="p-con" />
-          <path d="M 240 70 A 26 26 0 1 1 214 96" className="p-acc thick" markerEnd={c.a("acc")} />
+          <circle cx={240} cy={96} r={26} className="holder" />
+          <path d="M 240 64 A 32 32 0 1 1 212.3 80" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
           <T x={240} y={100} anchor="middle" cls="t-mono t-sm">n</T>
           <line x1={282} y1={96} x2={340} y2={96} className="p-acc thick" markerEnd={c.a("acc")} />
           <Dim x1={282} y1={80} x2={340} y2={80} label="P" c={c} lside={-1} cls="t-mono t-acc t-b" />
@@ -133,33 +134,27 @@ export function PitchDiag() {
 
 /* ================= nakrój gwintownika a głębokość otworu ================= */
 export function TapChamferDiag() {
-  const top = 48, gw = 92, nak = 34, zap = 20, hw = 26, cx = 120, ux = 1;
-  const bottom = top + gw + nak + zap;
+  // gwintownik ⌀52 px, skok 13 px, nakrój 2,5 zwoju; ścianki według zapisu gwintu wewnętrznego: linia gruba na średnicy otworu, cienka na średnicy gwintu
+  const top = 54, P = 13, gw = 8 * P, nak = 2.5 * P, zap = 20, r = 26, rk = r - 0.54 * P, cx = 112, kon = rk / Math.tan((59 * Math.PI) / 180);
+  const yG = top + gw, yN = yG + nak, bottom = yN + zap, dol = bottom + kon + 14, xP = 196;
   return (
-    <Fig id="tap-chamfer" code="nakrój" title="Nakrój gwintownika a głębokość otworu" h={248} legend={["con", ["acc", "pełny zarys gwintu"], ["cons", "nakrój — zarys niepełny"], "dim"]}
+    <Fig id="tap-chamfer" code="nakrój" title="Nakrój gwintownika a głębokość otworu" h={262} legend={["con", ["acc", "koniec pełnego gwintu"], "stock", "dim"]}
       notes={<Code k="dim">L_otw ≥ L_gw + z · P + zapas</Code>}
       caption={<>Pełny zarys gwintu kończy się tam, gdzie zaczyna się stożkowy nakrój — kilka zwojów wyżej, niż stoi czubek gwintownika. Otwór nieprzelotowy musi więc być głębszy niż gwint o długość nakroju (forma C: 2–3 zwoje, forma E: 1,5–2) i o zapas na wiór nad stożkiem wiertła.</>}>
       {(c) => (
         <g>
-          <rect x={22} y={top} width={cx - hw - 22} height={bottom - top + 30} fill={c.hatch} className="p-con" />
-          <rect x={cx + hw} y={top} width={212 - hw - cx + 20} height={bottom - top + 30} fill={c.hatch} className="p-con" />
-          <path d={`M ${cx - hw} ${bottom} L ${cx} ${bottom + 16} L ${cx + hw} ${bottom}`} className="p-con" />
-          <line x1={22} y1={top} x2={cx - hw} y2={top} className="p-con" />
-          <line x1={cx + hw} y1={top} x2={212} y2={top} className="p-con" />
-          {/* gwintownik: część pełna + nakrój */}
-          <rect x={cx - hw + 4} y={top - 20} width={2 * hw - 8} height={gw + 20} className="p-fill-acc" />
-          <rect x={cx - hw + 4} y={top - 20} width={2 * hw - 8} height={gw + 20} className="p-acc" />
-          <path d={`M ${cx - hw + 4} ${top + gw} L ${cx - 8} ${top + gw + nak} H ${cx + 8} L ${cx + hw - 4} ${top + gw} Z`} className="p-cons" />
-          {Array.from({ length: 5 }, (_, i) => <line key={i} x1={cx - hw + 4} y1={top + 14 + i * 18} x2={cx + hw - 4} y2={top + 14 + i * 18} className="p-acc" />)}
-          <T x={cx} y={top - 26} anchor="middle" cls="t-acc t-b">gwintownik</T>
-          <Dim x1={cx + hw + 18 * ux} y1={top} x2={cx + hw + 18} y2={top + gw} label="L_gw" c={c} lside={-1} cls="t-mono t-acc t-b" />
-          <Dim x1={cx + hw + 18} y1={top + gw} x2={cx + hw + 18} y2={top + gw + nak} label="z · P" c={c} lside={-1} />
-          <Dim x1={cx + hw + 18} y1={top + gw + nak} x2={cx + hw + 18} y2={bottom} label="zapas" c={c} lside={-1} />
-          <Dim x1={cx - hw - 18} y1={top} x2={cx - hw - 18} y2={bottom} label="L_otw" c={c} lside={1} cls="t-mono t-b" />
-          <line x1={cx - hw - 24} y1={top + gw} x2={cx + hw + 24} y2={top + gw} className="p-cons" />
-          <T x={300} y={top + gw + 4} anchor="middle" cls="t-mut t-sm">koniec pełnego gwintu</T>
-          <T x={300} y={bottom + 4} anchor="middle" cls="t-mut t-sm">dno otworu</T>
-          <T x={300} y={bottom + 30} anchor="middle" cls="t-mut t-sm">stożek wiertła</T>
+          <path d={`M 26 ${top} H ${cx - rk} V ${bottom} L ${cx} ${bottom + kon} L ${cx + rk} ${bottom} V ${top} H ${xP} V ${dol} H 26 Z`} fill={c.hatch} className="p-con" />
+          {[-1, 1].map((s) => <line key={s} x1={cx + s * r} y1={top} x2={cx + s * r} y2={yG} className="p-dim" />)}
+          <line x1={cx - rk} y1={bottom} x2={cx + rk} y2={bottom} className="p-cons" />
+          <Gwintownik id="slw-gw" x={cx} yTip={yN} d={2 * r} p={P} gw={11 * P} nakroj={nak} l={yN - 14} rowki="proste" />
+          <line x1={cx - r - 6} y1={yG} x2={334} y2={yG} className="p-acc" />
+          {[top, yN, bottom].map((y) => <line key={y} x1={y === top ? xP : cx + 8} y1={y} x2={y === yN ? 292 : 334} y2={y} className="p-ext" />)}
+          <Dim x1={228} y1={top} x2={228} y2={yG} label="" c={c} /><T x={234} y={(top + yG) / 2 + 4} cls="t-mono t-acc t-b">L_gw</T>
+          <Dim x1={228} y1={yG} x2={228} y2={yN} label="" c={c} /><T x={234} y={(yG + yN) / 2 + 4} cls="t-mono">z · P</T>
+          <Dim x1={228} y1={yN} x2={228} y2={bottom} label="" c={c} /><T x={234} y={(yN + bottom) / 2 + 4} cls="t-mono">zapas</T>
+          <Dim x1={314} y1={top} x2={314} y2={bottom} label="" c={c} /><T x={320} y={(top + yG) / 2 + 4} cls="t-mono t-b">L_otw</T>
+          <T x={cx + r + 8} y={28} cls="t-b">gwintownik</T>
+          <T x={cx - 14} y={bottom + kon + 2} anchor="end" cls="t-mut t-sm">stożek wiertła</T>
         </g>
       )}
     </Fig>

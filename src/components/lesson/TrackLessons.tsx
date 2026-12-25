@@ -7,6 +7,7 @@ import { ArrowRight, Box, ListChecks } from "lucide-react";
 import StatusLed from "@/components/tactile/StatusLed";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import { isFinished, isPassed, isRead, progressKey, resetTrack, restoreProgress, useProgress } from "@/lib/progress";
+import { powrotDoLekcji } from "@/lib/powrot";
 import { toast } from "sonner";
 import Shared, { vtName } from "@/components/ui/Shared";
 
@@ -32,7 +33,7 @@ export default function TrackLessons({ tracks, initial, nav = false, aside }: {
   const all = T.modules.flatMap((m) => m.lessons).filter((l) => l.href);
   const finished = all.filter((l) => isFinished(P(l.id)));
   const passed = all.filter((l) => isPassed(P(l.id))).length;
-  const next = all.find((l) => !isFinished(P(l.id)));
+  const next = powrotDoLekcji(all.map((l) => ({ ...l, track })), prog)?.lekcja ?? all.find((l) => !isFinished(P(l.id)));
   const started = finished.length > 0 || all.some((l) => P(l.id)?.visited);
 
   const choose = (t: Track) => { if (nav) router.push(`/nauka/${t}`); else setTrack(t); };
