@@ -139,11 +139,11 @@ Wygenerowane z `src/design/tokens.ts` (`npm run tokeny`) — nie edytuj ręcznie
 | Token | Wartość | Gdzie używany |
 |---|---|---|
 | `--fig-text` | `11px` | napisy w rysunkach · `.fig svg text { font-size }` |
-| `--fig-text-mono` | `10.5px` | liczby i kod w rysunkach (.t-mono) · `.fig svg .t-mono { font-size }` |
+| `--fig-text-mono` | `11px` | liczby i kod w rysunkach (.t-mono) · `.fig svg .t-mono { font-size }` |
 | `--fig-text-big` | `14px` | .t-big · `.fig svg .t-big { font-size }` |
-| `--fig-text-sm` | `9.5px` | .t-sm · `.fig svg .t-sm { font-size }` |
+| `--fig-text-sm` | `11px` | .t-sm · `.fig svg .t-sm { font-size }` |
 | `--fig-text-axis` | `11.5px` | opisy osi (.t-ax) · `.fig svg .t-ax { font-size }` |
-| `--fig-text-tick` | `9.5px` | podziałka (.t-tick) · `.fig svg .t-tick { font-size }` |
+| `--fig-text-tick` | `11px` | podziałka (.t-tick) · `.fig svg .t-tick { font-size }` |
 | `--fig-text-halo` | `3.2px` | obwódka napisu w kolorze panelu (czytelność na liniach) · `.fig svg text { stroke-width }` |
 | `--fig-text-halo-tick` | `2.4px` | obwódka napisów podziałki · `.fig svg .t-tick { stroke-width }` |
 
@@ -255,5 +255,5 @@ Symulator jest **nietykalny**. Poniższe wartości są wpisane w jego kod obok t
 | tor G01 w 3D | ![#22C55E](tokeny/22C55E.svg) `#22C55E` | `src/components/simulator/Sim3D.tsx` | --path-g01 |
 | tor G02/G03 w 3D | ![#38BDF8](tokeny/38BDF8.svg) `#38BDF8` | `src/components/simulator/Sim3D.tsx` | --path-g02 |
 | wymiary (pomiar 2D i 3D) | ![#FACC15](tokeny/FACC15.svg) `#FACC15` | `src/components/simulator/measure2d.ts, Sim3D.tsx` | — (brak tokenu) |
-| materiał półfabrykatu w 3D | ![#8A94A3](tokeny/8A94A3.svg) `#8A94A3` | `src/components/simulator/Sim3D.tsx` | — (brak tokenu) |
+| materiał półfabrykatu w 3D (stal; pozostałe materiały obok) | ![#9AA1AA](tokeny/9AA1AA.svg) `#9AA1AA` | `src/components/simulator/wyglad3d.ts` | — (brak tokenu) |
 | tło sceny 3D | ![#12161C](tokeny/12161C.svg) `#12161C` | `src/components/simulator/Sim3D.tsx` | — (brak tokenu) |

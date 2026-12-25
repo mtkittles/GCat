@@ -77,8 +77,8 @@ export const KlinPo = zPrzykladem(function KlinPo() {
           {(() => { const m = luk(A, 60, -90 + g, -a)[20]; return <T x={m[0]} y={m[1] + 4} anchor="middle" cls="t-sm t-acc t-b">βₒ</T>; })()}
           {g !== 0 && <T x={gLab[0]} y={gLab[1]} anchor={g >= 0 ? "start" : "end"} cls="t-sm go-t-pr">γₒ = {fmt(g)}°</T>}
           <T x={aLab[0] + 6} y={aLab[1]} cls="t-sm go-t-ps">αₒ = {fmt(a)}°</T>
-          <T x={300} y={50} cls="t-sm t-acc">powierzchnia natarcia Aγ</T>
-          <Linia a={[298, 54]} b={p(0.89)} cls="p-ext" />
+          <T x={280} y={50} cls="t-sm t-acc">powierzchnia natarcia Aγ</T>
+          <Linia a={[278, 54]} b={p(0.89)} cls="p-ext" />
           <T x={300} y={180} cls="t-sm t-acc">przyłożenia Aα</T>
           <Linia a={[300, 184]} b={q(0.62)} cls="p-ext" />
         </g>
@@ -134,8 +134,8 @@ export const NarozePr = zPrzykladem(function NarozePr() {
           <polygon points={pts([B, ...krawedz, C])} className="cutter" />
           <Linia a={left} b={vtx} cls="p-cons" />
           <Linia a={right} b={vtx} cls="p-cons" />
-          <line x1={103} y1={49} x2={19} y2={49} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={64} y={40} anchor="middle" cls="t-sm">posuw</T>
+          <line x1={103} y1={26} x2={19} y2={26} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={64} y={18} anchor="middle" cls="t-sm">posuw</T>
           <T x={420} y={y - 6} anchor="end" cls="t-sm go-t-pf">ślad Pf</T>
           <polyline points={pts(czynny)} className="p-acc thick" fill="none" />
           <T x={B[0]} y={Math.min(292, B[1] + 16)} anchor="middle" cls="t-sm t-acc">S</T>

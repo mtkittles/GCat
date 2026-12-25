@@ -12,6 +12,7 @@ import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { useModel3D, usePrzejazd } from "./hak-sceny";
 import { zgodna } from "./logika";
 import { bicie, bicieCalkowite, odchB, skladowe, WMIN, type BladB, type RodzajBicia } from "./logika-bicie";
+import { zOpisami } from "@/lib/opisy";
 
 const OBR = 5;
 const um = (v: number) => { const r = Math.round(v); return `${(r / 1000 || 0).toFixed(r % 10 ? 3 : 2).replace("-", "−").replace(".", ",")} mm`; };
@@ -46,7 +47,7 @@ function Wykres({ r, b, t, calk, w, s }: { r: RodzajBicia; b: BladB; t: number; 
   );
 }
 
-export default function Bicie3D({ rodzaj: r }: { rodzaj: RodzajBicia }) {
+function Bicie3D({ rodzaj: r }: { rodzaj: RodzajBicia }) {
   const id = useId(), pr = r === "promieniowe";
   const [b, setB] = useState<BladB>(START[r]), [t, setT] = useState(50), [calk, setCalk] = useState(false), [w, setW] = useState(pr ? 0 : 0.9);
   const laduj = useCallback((x: HTMLElement, po: () => void) => import("./scena-bicie").then(({ utworz }) => utworz(x, r, po)), [r]);
@@ -92,3 +93,5 @@ export default function Bicie3D({ rodzaj: r }: { rodzaj: RodzajBicia }) {
     </figure>
   );
 }
+
+export default zOpisami((p) => `bicie-3d-${p.rodzaj}`, Bicie3D);

@@ -98,7 +98,7 @@ export function WalekRowek() {
   const katRowka = ((kat + Math.PI / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
   const wRowku = k === "rowek" && Math.abs(katRowka - Math.PI) < Math.atan(b / R);
   return (
-    <Fig id="twr" title="Wałek 50 HRC gładki i z rowkiem wpustowym" h={210}
+    <Fig id="twr-rowek" title="Wałek 50 HRC gładki i z rowkiem wpustowym" h={210}
       legend={[["acc", "ostrze w materiale"], ["stock", "przekrój wałka"]]}
       caption={<>Przekrój poprzeczny, proporcje poglądowe. Przy wałku z rowkiem ostrze przy każdym obrocie wychodzi z materiału i ponownie w niego wchodzi.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -122,8 +122,8 @@ export function WalekRowek() {
           <path d={`M ${cx + 30} ${cy - 30} A 42 42 0 0 1 ${cx + 30} ${cy + 30}`} className="p-ext" fill="none" markerEnd={c.a("dim")} />
           {/* ostrze */}
           <path d={P([[cx + R - 1, cy], [cx + R + 40, cy - 16], [cx + R + 60, cy - 16], [cx + R + 60, cy + 10], [cx + R + 20, cy + 10]])} className={wRowku ? "cutter" : "mz-on"} />
-          <T x={250} y={cy - 30} cls="t-sm t-b">{wRowku ? "ostrze poza materiałem" : "ostrze w materiale"}</T>
-          <T x={250} y={cy + 40} cls="t-sm t-mut">{k === "rowek" ? "skrawanie przerywane" : "skrawanie ciągłe"}</T>
+          <T x={236} y={cy - 30} cls="t-sm t-b">{wRowku ? "ostrze poza materiałem" : "ostrze w materiale"}</T>
+          <T x={236} y={cy + 40} cls="t-sm t-mut">{k === "rowek" ? "skrawanie przerywane" : "skrawanie ciągłe"}</T>
         </g>
       )}
     </Fig>

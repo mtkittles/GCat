@@ -7,7 +7,12 @@ import TechArticleView from "@/components/technologia/TechArticleView";
 import { provideRys } from "@/components/rys/registry";
 import type { GlossaryEntry } from "@/lib/content";
 import type { RysFigure } from "@/lib/rys/model";
+import { czytajOpisy } from "@/lib/edytor/opisyPlik";
 import { splitFile } from "@/lib/edytor/plik";
+import type { OpisyPlik } from "@/lib/mdx/schema";
+import { ustawRobocze } from "@/lib/opisy";
+import { rejestr } from "@/lib/opisy-reguly";
+import { grafiki } from "./grafiki";
 import type { GCode } from "@/lib/gcodes";
 import { compileContentMeta, renderContent } from "@/lib/mdx/compile";
 import { mdxComponents } from "@/lib/mdx/components";
@@ -24,9 +29,13 @@ import { dzialBySlug, type TechArt } from "@/lib/technologia";
 */
 
 const KEY = "gcat:edytor:podglad";
-type State = { g: GCode; article: CardArticle | null } | { haslo: GlossaryEntry } | { art: TechArt; body: ReactElement };
+type State = { opisy: OpisyPlik } | { g: GCode; article: CardArticle | null } | { haslo: GlossaryEntry } | { art: TechArt; body: ReactElement };
 
 async function build(path: string, text: string): Promise<State | { error: string }> {
+  if (path.startsWith("content/opisy/")) {
+    const o = czytajOpisy(text);
+    return o && o.id in rejestr ? { opisy: o } : { error: "Nie ma takiego rysunku." };
+  }
   if (path.startsWith("content/slownik/")) {
     const r = hasloSchema.safeParse(splitFile(text, "yaml").data);
     return r.success ? { haslo: hasloToEntry(r.data) } : { error: `Pola hasła: ${r.error.issues.map((i) => `${i.path.join(".")} — ${i.message}`).join("; ")}` };
@@ -59,6 +68,12 @@ async function build(path: string, text: string): Promise<State | { error: strin
   }
 }
 
+function OpisyPodglad({ o }: { o: OpisyPlik }) {
+  ustawRobocze(o.id, o.teksty, false);
+  useEffect(() => { ustawRobocze(o.id, o.teksty, false); return () => ustawRobocze(null); }, [o]);
+  return <article className="grid gap-6 min-w-0 code-card">{grafiki[rejestr[o.id].k]?.()}</article>;
+}
+
 export default function Podglad() {
   const [st, setSt] = useState<State | null>(null);
   const [error, setError] = useState("");
@@ -81,7 +96,7 @@ export default function Podglad() {
   return (
     <>
       {error && <div className="ed-preview-err" role="alert"><b>Treść ma błędy — podgląd pokazuje ostatnią poprawną wersję.</b><pre>{error}</pre></div>}
-      {st ? ("haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} dane={daneHasel([st.haslo])} /></div></div>
+      {st ? ("opisy" in st ? <OpisyPodglad key={JSON.stringify(st.opisy)} o={st.opisy} /> : "haslo" in st ? <div className="gl-page"><div className="gl-list"><Card e={st.haslo} lessons={[]} dane={daneHasel([st.haslo])} /></div></div>
         : "art" in st ? <TechArticleView a={st.art} dzial={dzialBySlug(st.art.dzial) ?? { obszar: "tech", slug: st.art.dzial, title: st.art.dzial, short: "", zakres: "", lead: "", naglowek: "", wejscia: [], sciezki: [], filtr: "metoda" as const, grupy: [], icon: "frez", order: 999, big: false, pas: false }} body={st.body} />
         : <CardView g={st.g} article={st.article} />) : !error && <p className="text-muted">Wczytuję podgląd…</p>}
     </>

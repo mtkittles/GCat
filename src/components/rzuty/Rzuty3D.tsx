@@ -10,13 +10,14 @@ import { useEffect, useRef, useState } from "react";
 import { KLOCEK, miejsce, RZUT_NAZWA, widziane, type Kier, type Metoda, type Strona } from "@/lib/rzuty";
 import { Arkusz, SymbolMetody } from "./Arkusz";
 import type { ScenaR, WidokR } from "./scena-rzuty";
+import { zOpisami } from "@/lib/opisy";
 
 const KIERUNKI: [Kier, string][] = [["gora", "W górę"], ["lewo", "W lewo"], ["prawo", "W prawo"], ["dol", "W dół"]];
 /** Legenda metod: zwyczaj według źródeł artykułu (ISO i Europa — pierwszy kąt, ASME, USA i Kanada — trzeci). */
 const METODY: [Metoda, string, string, string][] = [["pierwszy", "Pierwszy kąt", "1st angle", "Europa, ISO"], ["trzeci", "Trzeci kąt", "3rd angle", "USA i Kanada, ASME"]];
 const gdzie = (m: Metoda, s: Strona) => { const [c, w] = miejsce(m, s); return w === 1 ? "nad rzutem głównym" : w === -1 ? "pod rzutem głównym" : c === -1 ? "po lewej od rzutu głównego" : "po prawej od rzutu głównego"; };
 
-export default function Rzuty3D() {
+function Rzuty3D() {
   const box = useRef<HTMLDivElement>(null), scena = useRef<ScenaR | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
   const [metoda, setMetoda] = useState<Metoda>("pierwszy");
@@ -78,3 +79,5 @@ export default function Rzuty3D() {
     </figure>
   );
 }
+
+export default zOpisami("rzuty-3d", Rzuty3D);

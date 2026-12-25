@@ -6,12 +6,13 @@ import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, WidokPoczatkowy } from "@/components/sterowanie";
 import { katyPracy, przebieg, silyFrezu, type UstFrez } from "@/lib/sily";
 import WidokFrezu from "./WidokFrezu";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-frezowanie").then(({ utworz }) => utworz(w, po));
 const r1 = (x: number) => Math.round(x * 10) / 10, N = (x: number) => `${Math.round(x)}`.replace("-", "−");
 const KAN = [["x", "Fx"], ["y", "Fy"], ["z", "Fz"]] as const;
 
-export default function Frezowanie3D() {
+function Frezowanie3D() {
   const id = useId(), [z, setZ] = useState("2"), [ae, setAe] = useState(4), [ap, setAp] = useState(2), [wsp, setWsp] = useState("wsp"), [co, setCo] = useState("zab"), [na, setNa] = useState("noz");
   const [ust, setUst] = useState(140), [t0, setT0] = useState(0);
   const [ref, czas, play, setPlay] = useClock();
@@ -66,3 +67,5 @@ export default function Frezowanie3D() {
     </figure>
   );
 }
+
+export default zOpisami("sily-frezowanie-3d", Frezowanie3D);

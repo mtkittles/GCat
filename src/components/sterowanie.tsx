@@ -161,3 +161,6 @@ export function Przywroc({ onClick, zmienione }: { onClick?: () => void; zmienio
 export function WidokPoczatkowy({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return <button type="button" className="ia-play" disabled={disabled} onClick={onClick}>Widok początkowy</button>;
 }
+
+/* nazwy tych przycisków są wspólne dla całej strony, więc edytor opisów rysunku ich nie zmienia (src/lib/opisy.ts) */
+Odtworz.opis = "pomin" as const; Przywroc.opis = "pomin" as const; WidokPoczatkowy.opis = "pomin" as const;

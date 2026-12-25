@@ -7,6 +7,7 @@ import { Fig, T } from "@/components/fig";
 import { temperaturaZeba } from "@/lib/cieplo";
 import { dolewka, GLEB_ZEWN, OBJAWY, poDolaniu, poStratach, zOdczytu } from "@/lib/ciecz";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { zOpisami } from "@/lib/opisy";
 
 /* Chłodzenie i kontrola cieczy (raport 01–09, 07.L06A, 07.L06B). Rachunki: lib/ciecz.ts; model 3D toczenia: components/ciecz. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -150,7 +151,7 @@ export const TankBalance = zPrzykladem(function TankBalance() {
 });
 
 /* ================= objawy ================= */
-export function FluidSymptoms() {
+export const FluidSymptoms = zOpisami("ciecz-objawy", function FluidSymptoms() {
   const [k, setK] = useState("zapach"), o = OBJAWY.find((x) => x.k === k)!;
   return (
     <figure className="fig" aria-label="Objawy złego stanu cieczy">
@@ -167,4 +168,4 @@ export function FluidSymptoms() {
       <figcaption className="fig-cap">Sam objaw nie wskazuje jednej przyczyny ani środka chemicznego. Policz stężenie w <Link href="/kalkulator/ciecz">kalkulatorze cieczy</Link>, a decyzję podejmij z kartą produktu i dostawcą.</figcaption>
     </figure>
   );
-}
+});

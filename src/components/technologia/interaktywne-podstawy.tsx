@@ -36,7 +36,7 @@ export const ToczenieWalka = zPrzykladem(function ToczenieWalka() {
     ? d === D ? "Brak naddatku: średnica się nie zmienia, więc ostrze nie skrawa." : "Toczeniem zewnętrznym nie zwiększysz średnicy. Średnica po obróbce musi być mniejsza od średnicy pręta."
     : `aₚ = (${pl(D)} − ${pl(d)}) / 2 = ${pl(ap)} mm w jednym przejściu.`;
   return (
-    <Fig id="tpw" title="Wałek z pręta: ile materiału usuwa nóż?" h={340}
+    <Fig id="tpw" title="Wałek z pręta: ile materiału usuwa nóż?" h={358}
       legend={[["acc", "ostrze i warstwa skrawana"], "dim", "stock"]}
       caption={<>U góry widok wzdłużny: pręt się obraca, nóż przesuwa się wzdłuż osi. Na dole widok od czoła z obiema średnicami; model zakłada współosiowość i jedno przejście.</>}
       notes={<div className="wzor-suwaki fig-ws">

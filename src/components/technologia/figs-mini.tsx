@@ -9,7 +9,7 @@ import { Glowny, n2, P, Posuw } from "./schematy-metod";
   roboczą albo jeden związek między wielkościami. Pole 320 × 180, bez numerów i wymiarów; pełne oznaczenia są w artykule.
   Artykuł wskazuje miniaturę polem `miniatura`. Kolory jak w rysunkach: akcent = krawędź albo wielkość, o której mówi karta.
 */
-const Mini = ({ id, title, children }: { id: string; title: string; children: (c: Ctx) => ReactNode }) => <Fig id={`mn-${id}`} title={title} w={320} h={180}>{children}</Fig>;
+const Mini = ({ id, title, children }: { id: string; title: string; children: (c: Ctx) => ReactNode }) => <Fig bezOpisow id={`mn-${id}`} title={title} w={320} h={180}>{children}</Fig>;
 const L = (pts: Pkt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${n2(x)} ${n2(y)}`).join("");
 /** materiał kreskowany z obrysem */
 const Mat = ({ c, d }: { c: Ctx; d: string }) => <path d={d} fill={c.hatch} className="p-con" />;

@@ -41,7 +41,7 @@ export function GlebokoscWiertla() {
         <rect x={40} y={Y(0)} width={280} height={100} fill={c.hatch} className="p-con" mask={`url(#${id}m)`} />
         <path d={P(wiertlo)} className="cutter" /><path d={`M${cx - r} ${Y(zc + L)}L${cx} ${Y(zc)}L${cx + r} ${Y(zc + L)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={Y(-26)} className="axis-c" />
-        {([[0, "Z0"], [2, "R2"], [-20, "Z−20"]] as const).map(([z, s]) => <g key={s}><line x1={30} x2={44} y1={Y(z)} y2={Y(z)} className="ax" /><T x={26} y={Y(z) + 4} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
+        {([[0, "Z0"], [2, "R2"], [-20, "Z−20"]] as const).map(([z, s]) => <g key={s}><line x1={30} x2={44} y1={Y(z)} y2={Y(z)} className="ax" /><T x={26} y={Y(z) + (z === 2 ? 0 : z === 0 ? 9 : 4)} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
         <line x1={cx - r - 20} x2={cx + r + 70} y1={Y(pelna)} y2={Y(pelna)} className="p-cons" /><T x={cx + r + 72} y={Y(pelna) + 4} cls="t-sm">pełna ⌀</T>
         <Dim c={c} x1={cx + r + 34} y1={Y(pelna)} x2={cx + r + 34} y2={Y(Z)} label="L" lside={1} />
         {rodz === "n" && <Dim c={c} x1={cx - r - 26} y1={Y(0)} x2={cx - r - 26} y2={Y(pelna)} label="15" lside={-1} />}
@@ -72,7 +72,7 @@ export const CykleWiercenia = zPrzykladem(function CykleWiercenia() {
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
-        {([[0, "Z0"], [2, "R2"], [-20, "spód"], [-23, "Z−23"]] as const).map(([z, s]) => <g key={s}><line x1={50} x2={340} y1={Y(z)} y2={Y(z)} className="p-cons" /><T x={46} y={Y(z) + 4} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
+        {([[0, "Z0"], [2, "R2"], [-20, "spód"], [-23, "Z−23"]] as const).map(([z, s]) => <g key={s}><line x1={50} x2={340} y1={Y(z)} y2={Y(z)} className="p-cons" /><T x={46} y={Y(z) + (z === 2 ? 0 : z === 0 ? 9 : 4)} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
         <rect x={50} y={Y(0)} width={290} height={100} fill={c.hatch} opacity={0.45} />
         {pkt.slice(1).map((p, i) => <path key={i} d={`M${r1(pkt[i].x)} ${Y(pkt[i].z)}L${r1(p.x)} ${Y(p.z)}`} className={p.k === "cut" ? "p-cut" : p.k === "post" ? "p-acc thick" : "p-rap"} />)}
         {k === "83" && pkt.filter((p) => p.k === "cut").map((p) => <circle key={p.x} cx={r1(p.x)} cy={Y(p.z)} r={3.2} className="p-fill-cut" />)}

@@ -46,7 +46,7 @@ export default function Rozszerzalnosc({ children }: { children?: ReactNode }) {
         </section>
 
         <div className="kal-fig">
-          <Fig id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["s2", "pole tolerancji"], ...(oc ? [["con", "strefa zgodności"], ["acc", "wynik ± U"]] as [string, string][] : [])]}
+          <Fig bezOpisow id="kro" title={`${CO[co][0][0].toUpperCase()}${CO[co][0].slice(1)} na tle tolerancji`} h={206} legend={[["s2", "pole tolerancji"], ...(oc ? [["con", "strefa zgodności"], ["acc", "wynik ± U"]] as [string, string][] : [])]}
             caption={<>Koło: wymiar w wybranej temperaturze. Kwadrat: wymiar w 20 °C. Granice z rysunku dotyczą 20 °C.</>}
             notes={<div className="wzor-suwaki fig-ws">
               {Tmax - Tmin >= 1 && <div className="ws-rows"><Suwak id={`${id}-t`} n="Temperatura części" sym="T_p" min={Math.round(Tmin)} max={Math.round(Tmax)} step={1} v={Math.round(Tp)} set={(v) => { setPlay(false); setTz(v); }} txt={`${Math.round(Tp)} °C`} /></div>}

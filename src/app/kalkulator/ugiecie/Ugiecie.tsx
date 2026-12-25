@@ -71,7 +71,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
         </section>
 
         <div className="kal-fig">
-          <Fig id="kug" title={naz.n[0].toUpperCase() + naz.n.slice(1)} h={304}
+          <Fig bezOpisow id="kug" title={naz.n[0].toUpperCase() + naz.n.slice(1)} h={304}
             legend={[["cons", "kształt bez obciążenia"], ["acc", walek ? "błąd średnicy" : "wpływ na wymiar"]]}
             caption={<>Ugięcie na rysunku powiększone {liczba(m).replace(/,0+$/, "")} razy względem długości. Grubość jest umowna.</>}
             notes={walek ? <div className="wzor-suwaki fig-ws">

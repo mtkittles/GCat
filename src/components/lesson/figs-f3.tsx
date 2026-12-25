@@ -161,9 +161,9 @@ export function PlatePath() {
 
 /* ================= F3.4: przykład — to samo naroże przez I, J ================= */
 export function CornerIJ() {
-  const R: [number, number, number, number] = [-14, 36, 20, 62];
+  const R: [number, number, number, number] = [-16.5, 33.5, 20, 62];
   const m = mapper(R, [12, 6, 336, 226]);
-  const part = `M ${m.X(0)} ${m.Y(20)} L ${m.X(0)} ${m.Y(40)} A ${10 * m.u} ${10 * m.u} 0 0 1 ${m.X(10)} ${m.Y(50)} L ${m.X(36)} ${m.Y(50)} L ${m.X(36)} ${m.Y(20)} Z`;
+  const part = `M ${m.X(0)} ${m.Y(20)} L ${m.X(0)} ${m.Y(40)} A ${10 * m.u} ${10 * m.u} 0 0 1 ${m.X(10)} ${m.Y(50)} L ${m.X(33.5)} ${m.Y(50)} L ${m.X(33.5)} ${m.Y(20)} Z`;
   return (
     <Fig id="f34ij" code="I J" title="Naroże przez I, J: wektor od startu do środka" h={248} legend={["arc", "acc", "stock"]}
       notes={<><Code k="arc">G02 X10. Y55. I15. J0.</Code></>}

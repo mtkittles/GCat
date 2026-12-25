@@ -8,12 +8,13 @@ import { useEffect, useId, useState } from "react";
 import { useModel3D } from "@/components/tolerancje3d/hak-sceny";
 import { ATLAS, filtruj, OCENA, POSTAC, type FiltrW, type GrupaW, type Oper, type Postac } from "@/lib/wiory";
 import RysWiora from "./RysWiora";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-wiory").then(({ utworz }) => utworz(w, po));
 const OPER: Oper[] = ["toczenie", "frezowanie", "wiercenie"], GRUPY: [GrupaW, string][] = [["P", "stale"], ["M", "nierdzewne"], ["K", "żeliwa"], ["N", "nieżelazne"], ["S", "nadstopy, tytan"], ["H", "hartowane"]];
 const PUSTY: FiltrW = { oper: null, grupa: null, postac: null };
 
-export default function Atlas() {
+function Atlas() {
   const id = useId(), [f, setF] = useState<FiltrW>(PUSTY), [wyb, setWyb] = useState("a");
   const lista = filtruj(f), w = lista.find((x) => x.id === wyb) ?? lista[0] ?? null, ksztalt = w?.ksztalt;
   const { box, et, scena, stan } = useModel3D(laduj, "");
@@ -62,3 +63,5 @@ export default function Atlas() {
     </figure>
   );
 }
+
+export default zOpisami("wiory-atlas", Atlas);

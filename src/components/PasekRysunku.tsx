@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { SKALE, useLepkiRysunek, useOknoRysunku } from "@/components/okno-rysunku";
+import { EdytujOpisy } from "@/components/edycja/EditMode";
 import { zglosUwage } from "@/lib/uwagi";
 
 /*
@@ -24,6 +25,7 @@ export default function PasekRysunku({ code, title, skala = true }: { code?: str
         <button type="button" data-pow="" className={o.pelny ? "fig-nb is-zamknij" : "fig-nb"} aria-label={o.pelny ? undefined : `Powiększ rysunek: ${title}`} title={o.pelny ? undefined : "Powiększ rysunek"} onClick={o.przelacz}>
           {o.pelny ? "Zamknij" : <svg viewBox="0 0 16 16" aria-hidden><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" /></svg>}
         </button>
+        <EdytujOpisy pasek={ref} />
         <button type="button" className="fig-nb is-uwaga" aria-label={`Zgłoś uwagę do rysunku: ${title}`} title="Zgłoś uwagę do tego rysunku" onClick={() => zglosUwage({ element: `rysunek: ${title}`, typ: "rysunek" })}>
           <svg viewBox="0 0 16 16" aria-hidden><path d="M8 4.5v4M8 11v.5" /><path d="M2.5 13.5V3.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5z" /></svg>
         </button>

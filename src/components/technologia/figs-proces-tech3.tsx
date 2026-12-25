@@ -164,7 +164,7 @@ export function AllowanceLayers() {
 
 /* ================= składniki naddatku operacyjnego ================= */
 export function AllowanceParts() {
-  const x0 = 40, x1 = 270;
+  const x0 = 30, x1 = 258;
   const yTop = 70; // powierzchnia po poprzedniej operacji (wierzchołki)
   const zig = Array.from({ length: 24 }, (_, i) => [x0 + i * ((x1 - x0) / 23), yTop + (i % 2 ? 14 : 0)] as Pt);
   return (
@@ -360,7 +360,7 @@ export function FitClearance() {
   const x0 = 60, k = 4; // px na µm, oś pozioma od −25 do +25
   const X = (v: number) => x0 + (v + 25) * k;
   return (
-    <Fig id="pgr" title="Luz w pasowaniu ⌀40 H7/g6" h={210}
+    <Fig id="pgr-luz" title="Luz w pasowaniu ⌀40 H7/g6" h={210}
       legend={[["acc", "otwór 40,000–40,025"], ["s2", "wałek 39,975–39,991"], "dim"]}
       caption={<>Luz minimalny przy otworze dolnym i wałku górnym, maksymalny odwrotnie; wartości w mikrometrach.</>}>
       {(c) => (
@@ -433,8 +433,8 @@ export function StagesItRa() {
                 <rect x={x} y={y} width={84} height={214 - y} rx={4} className="panel-bg" />
                 <rect x={x} y={y} width={84} height={214 - y} rx={4} className="p-con" fill="none" />
                 <T x={x + 42} y={y + 18} anchor="middle" cls="t-sm t-b">{n}</T>
-                <T x={x + 42} y={y + 36} anchor="middle" cls="t-sm t-mono">{it}</T>
-                <T x={x + 42} y={y + 54} anchor="middle" cls="t-sm t-mono t-mut">{ra}</T>
+                <T x={x + 42} y={y + 36} anchor="middle" cls="t-sm">{it}</T>
+                <T x={x + 42} y={y + 54} anchor="middle" cls="t-sm t-mut">{ra}</T>
               </g>
             );
           })}

@@ -3,13 +3,14 @@ import { liveSources } from "@/lib/mdx/live";
 import { componentNames, diagramIds } from "@/lib/mdx/names";
 import { ContentError, MARKER_RE, type GcatMeta } from "@/lib/mdx/remark";
 import { knownCodes, resolveKey, selfCodes } from "@/lib/mdx/resolve";
-import { artykulSchema, hasloSchema, kodSchema, rysunekSchema, type Artykul, type Kod } from "@/lib/mdx/schema";
+import { artykulSchema, hasloSchema, kodSchema, opisySchema, rysunekSchema, type Artykul, type Kod } from "@/lib/mdx/schema";
 import { glossary } from "@/lib/content";
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { artykuly, dzialy, lekcje } from "@/lib/technologia";
 import { parseDoc, storeDoc } from "@/lib/rys/model";
 import { splitFile } from "./plik";
 import { checkImage, IMG_RE } from "./rysunek";
+import { bledyOpisow } from "@/lib/opisy-reguly";
 
 /*
   Sprawdzenie pliku treści przed zapisem — te same reguły co `npm run tresci` przy buildzie (schemat pól,
@@ -18,7 +19,7 @@ import { checkImage, IMG_RE } from "./rysunek";
 */
 
 export interface Problem { where: string; message: string; line?: number }
-export type Rodzaj = "kod" | "haslo" | "rysunek" | "obraz" | "artykul";
+export type Rodzaj = "kod" | "haslo" | "rysunek" | "obraz" | "artykul" | "opisy";
 export const SCIEZKI: { re: RegExp; kind: Rodzaj }[] = [
   { re: /^content\/kody\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/, kind: "kod" },
   { re: /^content\/slownik\/([\p{Ll}\p{N}-]+)\.yaml$/u, kind: "haslo" },
@@ -26,6 +27,8 @@ export const SCIEZKI: { re: RegExp; kind: Rodzaj }[] = [
   { re: IMG_RE, kind: "obraz" },
   /** artykuł Technologii: content/technologia/<dział>/<slug>.mdx */
   { re: /^content\/technologia\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/, kind: "artykul" },
+  /** opisy rysunku z kodu: content/opisy/<id rysunku>.yaml */
+  { re: /^content\/opisy\/([a-z0-9]+(?:-[a-z0-9]+)*)\.yaml$/, kind: "opisy" },
 ];
 export const ARTYKUL_RE = SCIEZKI[4].re;
 export const rodzaj = (path: string) => SCIEZKI.find((s) => s.re.test(path));
@@ -126,6 +129,13 @@ export function sprawdzRysunek(path: string, text: string): Problem[] {
   if (JSON.stringify(storeDoc(parseDoc(r.data.rys))) !== JSON.stringify(r.data.rys)) problems.push({ where: "rys", message: "zapis rysunku inny niż z rysownika" });
   markers({ podpis: r.data.caption }, problems);
   return problems;
+}
+
+/** Opisy rysunku z kodu: content/opisy/<id>.yaml (te same reguły co loader). */
+export function sprawdzOpisy(path: string, text: string): Problem[] {
+  const r = opisySchema.safeParse(splitFile(text, "yaml").data);
+  if (!r.success) return zodProblems(r.error.issues);
+  return bledyOpisow(r.data, path.split("/").pop()!.replace(/\.yaml$/, "")).map((message) => ({ where: "opisy", message }));
 }
 
 /** Obraz w public/rysunki/: rozszerzenie, sygnatura pliku, rozmiar, SVG bez skryptów. */

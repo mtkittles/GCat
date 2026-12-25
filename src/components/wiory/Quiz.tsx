@@ -5,11 +5,12 @@ import { useRef, useState } from "react";
 import { QUIZ, type Oper } from "@/lib/wiory";
 import { Przyciski } from "@/components/sterowanie";
 import RysWiora from "./RysWiora";
+import { zOpisami } from "@/lib/opisy";
 
 type Zakres = Oper | "wszystkie";
 const pula = (z: Zakres) => QUIZ.filter((q) => z === "wszystkie" || q.oper === z);
 
-export default function Quiz() {
+function Quiz() {
   const [z, setZ] = useState<Zakres>("wszystkie"), [idQ, setIdQ] = useState(QUIZ[0].id), [odp, setOdp] = useState<number | null>(null);
   const [byly, setByly] = useState<string[]>([QUIZ[0].id]), [wynik, setWynik] = useState<[number, number]>([0, 0]);
   const tyt = useRef<HTMLParagraphElement>(null);
@@ -44,3 +45,5 @@ export default function Quiz() {
     </figure>
   );
 }
+
+export default zOpisami("wiory-quiz", Quiz);

@@ -254,6 +254,18 @@ export const rysunekSchema = z.strictObject({
 });
 export type Rysunek = z.infer<typeof rysunekSchema>;
 
+// ───────────── opisy rysunków: content/opisy/<id rysunku>.yaml ─────────────
+
+/** Zmienione teksty jednego rysunku z kodu strony; reguły tekstu w src/lib/opisy-reguly.ts. */
+export const opisySchema = z.strictObject({
+  /** = nazwa pliku = id rysunku (src/lib/opisy-rejestr.json) */
+  id: slug,
+  /** tytuł rysunku z kodu, dla czytelności pliku */
+  tytul: text,
+  teksty: z.array(z.strictObject({ bylo: text, jest: text })).default([]),
+});
+export type OpisyPlik = z.infer<typeof opisySchema>;
+
 // ───────────── lekcja: content/nauka/<tor>/<slug>/index.mdx + cwiczenia.yaml ─────────────
 
 export const lekcjaSchema = z.strictObject({

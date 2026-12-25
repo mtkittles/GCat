@@ -312,7 +312,7 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 }
 @media (max-width: 639px) {
   .dd-krok { flex-direction: column; justify-content: center; gap: .35rem; min-height: 54px; padding: 0 .2rem; font-size: var(--fs-label); letter-spacing: -.02em; }
-  .dd-scena text { font-size: 14px; }
+  .dd-scena text { font-size: 15px; }
   .dd-txt { min-height: 10rem; }
 }
 
@@ -437,7 +437,7 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 @media (max-width: 899px) { .zc-k.is-off { display: none; } }
 @media (max-width: 639px) {
   .ob3-sk { flex-wrap: nowrap; margin-inline: -.95rem; padding-inline: .95rem; overflow-x: auto; scrollbar-width: none; } .ob3-sk::-webkit-scrollbar { display: none; } .ob3-sk li { flex: none; }
-  .ob3-pv { padding: .35rem .6rem; } .ob3-pv svg { max-height: 84px; }
+  .ob3-pv { padding: .35rem .6rem; } .ob3-pv svg { max-height: 98px; }
   .mz-txt li:nth-child(n + 2) { display: none; }
   .mz-txt li::before { display: none; }
   .dd-dl > div { padding: .34rem 0; } .dd-txt { min-height: 9.6rem; } .dd-dane { min-height: 9.8rem; }

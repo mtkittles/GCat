@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type RefObject } from "react";
 import { editStore, editTarget, panelUrl, type Kolekcja } from "@/lib/edycja";
 import { useAdmin } from "@/lib/edytor/admin";
 
@@ -29,6 +29,17 @@ export function FigEdit({ kind, id }: { kind: "diagram" | "rys"; id: string }) {
   if (!on || admin !== "yes" || !m) return null;
   return <a className="edit-link fig-edit" href={`/edytor/kody/${m[1]}?rysunek=${kind}:${encodeURIComponent(id)}`}><Pencil />Edytuj rysunek</a>;
 }
+
+/** „Edytuj opisy” w pasku rysunku (tryb edycji): teksty rysunku z kodu, src/lib/opisy.ts. Rysunki z rysownika i składane z danych go nie mają. */
+export function EdytujOpisy({ pasek }: { pasek: RefObject<HTMLElement | null> }) {
+  const on = useEditMode();
+  const admin = useAdmin();
+  const path = usePathname() ?? "";
+  const id = useSyncExternalStore(nic, () => pasek.current?.closest("[data-opisy]")?.getAttribute("data-opisy") ?? "", () => "");
+  if (!on || admin !== "yes" || !id || path.startsWith("/edytor")) return null;
+  return <a className="fig-nb is-opisy" href={`/edytor/rysunki/${id}`} target="_blank" rel="noreferrer" aria-label="Edytuj opisy rysunku" title="Edytuj opisy rysunku"><Pencil /></a>;
+}
+const nic = () => () => {};
 
 /** Pasek trybu edycji: przy dolnej krawędzi każdej strony serwisu, tylko gdy tryb jest włączony i przeglądarka należy do właściciela. */
 export function EditBar() {

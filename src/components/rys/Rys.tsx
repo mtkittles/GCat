@@ -15,7 +15,7 @@ export default function Rys({ fig }: { fig: RysFigure }) {
   const doc = parseDoc(fig);
   const legend = fig.legend.length ? fig.legend : autoLegend(doc).map((k) => ({ k, label: "" }));
   return (
-    <Fig id={`rys-${fig.slug}`} code={fig.code || undefined} title={fig.title} h={doc.h} legend={legendItems(legend)} caption={fig.caption ? rich(fig.caption) : undefined}>
+    <Fig bezOpisow id={`rys-${fig.slug}`} code={fig.code || undefined} title={fig.title} h={doc.h} legend={legendItems(legend)} caption={fig.caption ? rich(fig.caption) : undefined}>
       {(c) => <g data-rk={doc.k}>{visibleItems(doc).map((it, i) => { const o = opacityOf(doc, it); return <g key={i} data-ri={JSON.stringify(storeItem(it))} opacity={o < 1 ? o : undefined}>{renderItem(it, c, doc.k)}</g>; })}</g>}
     </Fig>
   );

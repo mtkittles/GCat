@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import PasekRysunku from "@/components/PasekRysunku";
+import { opisane } from "@/lib/opisy";
 
 /*
   Jeden styl dla wszystkich rysunków technicznych GCat.
@@ -33,7 +34,8 @@ export function FigMarks({ marks, from = 1 }: { marks: ReactNode[]; from?: numbe
   );
 }
 
-export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, tel, children }: {
+interface FigPola {
+  /** jedno w całym serwisie: po nim znajduje się plik opisów content/opisy/<id>.yaml (pilnuje tests/opisy.test.ts) */
   id: string; code?: string; title: string; caption?: ReactNode; legend?: LegendItem[];
   /** proporcje rysunku na telefonie, np. "360 / 500", gdy układ telefoniczny jest inny: miejsce czeka od razu, strona nie skacze */
   tel?: string;
@@ -42,9 +44,16 @@ export function Fig({ id, code, title, caption, legend, notes, marks, marksFrom 
   marks?: ReactNode[];
   /** numer pierwszego opisu, gdy rysunek zaczyna numerację dalej (np. od kroku 2 przykładu), albo własne oznaczenia, np. ["A", "B", "C"] */
   marksFrom?: number | string[];
-}) {
+  /** rysunek z rysownika albo składany z danych lekcji: opisów nie zmienia się w edytorze opisów */
+  bezOpisow?: boolean;
+}
+
+/** Rysunek w ramce serwisu. Teksty zmienione w edytorze opisów (content/opisy) wchodzą tu na miejsce tekstów z kodu. */
+export function Fig(p: FigPola) { return p.bezOpisow ? <FigRys {...p} /> : opisane(p.id, FigRys(p)); }
+
+function FigRys({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, tel, bezOpisow, children }: FigPola) {
   return (
-    <figure className={tel ? "fig fig-tel" : "fig"} style={tel ? { "--tel": tel } as CSSProperties : undefined}>
+    <figure className={`fig${tel ? " fig-tel" : ""}${w > 400 ? " fig-szer" : ""}`} data-opisy={bezOpisow ? undefined : id} style={tel ? { "--tel": tel } as CSSProperties : undefined}>
       <PasekRysunku code={code} title={title} />
       <div className="fz">
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title}>
@@ -173,6 +182,7 @@ export function Step({ x, y, n }: { x: number; y: number; n: number | string }) 
 }
 
 /** Kod w podpisie rysunku, w kolorze rodzaju ruchu. */
+Code.opis = "kod" as const;
 export function Code({ k = "cut", children }: { k?: Kind | "alt"; children: ReactNode }) {
   return <code className={`fig-code-line cl-${k}`}>{children}</code>;
 }

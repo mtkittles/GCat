@@ -14,6 +14,7 @@ import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { zgodna } from "./logika";
 import { GRUPA, ocena, odch, odchylka, srodekPola, type Blad, type ElementR, type RodzajR } from "./logika-relacje";
 import { useModel3D, usePrzejazd } from "./hak-sceny";
+import { zOpisami } from "@/lib/opisy";
 
 const mm = (v: number, d = 3) => (Math.round(v) / 1000 || 0).toFixed(d).replace("-", "−").replace(".", ",");
 const um = (v: number) => `${mm(v, Math.round(v) % 10 ? 3 : 2)} mm`;
@@ -75,7 +76,7 @@ function Wykres({ r, b, t, s }: { r: RodzajR; b: Blad; t: number; s: number | nu
   );
 }
 
-export default function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
+function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
   const O = OPIS[r], id = useId();
   const [b, setB] = useState<Blad>(O.b), [t, setT] = useState(50), [el, setEl] = useState<ElementR>(O.el[0][0]);
   const laduj = useCallback((w: HTMLElement, po: () => void) => import("./scena-relacje").then(({ utworz }) => utworz(w, r, po)), [r]);
@@ -119,3 +120,5 @@ export default function Relacja3D({ rodzaj: r }: { rodzaj: RodzajR }) {
     </figure>
   );
 }
+
+export default zOpisami((p) => `tolerancja-3d-${p.rodzaj}`, Relacja3D);

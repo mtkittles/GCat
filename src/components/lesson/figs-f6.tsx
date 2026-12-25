@@ -25,7 +25,7 @@ export function FacePass() {
           <line x1={m.X(-40)} y1={m.Y(25)} x2={m.X(120) - 3} y2={m.Y(25)} className="p-cut thick" markerEnd={c.a("cut")} />
           <Pt x={m.X(-40)} y={m.Y(25)} label="X−40" pos="n" cls="t-mono" />
           <Pt x={m.X(120)} y={m.Y(25)} label="X120" pos="n" cls="t-mono" />
-          <Dim x1={m.X(88)} y1={m.Y(0)} x2={m.X(88)} y2={m.Y(50)} label="ae 50" c={c} lpos={0.78} lside={1} cls="t-acc t-b t-mono" />
+          <Dim x1={m.X(88)} y1={m.Y(0)} x2={m.X(88)} y2={m.Y(50)} label="ae 50" c={c} lpos={0.88} lside={1} cls="t-acc t-b t-mono" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" />
         </g>
       )}

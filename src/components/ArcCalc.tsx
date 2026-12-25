@@ -190,14 +190,14 @@ export default function ArcCalc() {
               {/* wektor I/J */}
               <line x1={view.X(x1)} y1={view.Y(y1)} x2={view.X(geo.cx)} y2={view.Y(geo.cy)} stroke="var(--accent)" strokeWidth="1.8" />
               <text x={(view.X(x1) + view.X(geo.cx)) / 2} y={(view.Y(y1) + view.Y(geo.cy)) / 2 - 6}
-                fill="var(--accent)" fontSize="11" fontFamily="var(--font-mono)" textAnchor="middle">I{n2(geo.I)} J{n2(geo.J)}</text>
+                fill="var(--accent)" fontSize="15.5" fontFamily="var(--font-mono)" textAnchor="middle">I{n2(geo.I)} J{n2(geo.J)}</text>
               {/* punkty */}
               <circle cx={view.X(x1)} cy={view.Y(y1)} r="4.5" fill="var(--ink)" />
-              <text x={view.X(x1)} y={view.Y(y1) + 17} fill="var(--ink)" fontSize="11" textAnchor="middle" fontFamily="var(--font-mono)">start</text>
+              <text x={view.X(x1)} y={view.Y(y1) + 17} fill="var(--ink)" fontSize="15.5" textAnchor="middle" fontFamily="var(--font-mono)">start</text>
               <circle cx={view.X(x2)} cy={view.Y(y2)} r="4.5" fill="var(--ink)" />
-              <text x={view.X(x2) + 8} y={view.Y(y2) - 6} fill="var(--ink)" fontSize="11" fontFamily="var(--font-mono)">koniec</text>
+              <text x={view.X(x2) + 8} y={view.Y(y2) - 6} fill="var(--ink)" fontSize="15.5" fontFamily="var(--font-mono)">koniec</text>
               <circle cx={view.X(geo.cx)} cy={view.Y(geo.cy)} r="3.5" fill="var(--accent)" />
-              <text x={view.X(geo.cx) + 7} y={view.Y(geo.cy) + 14} fill="var(--accent)" fontSize="11" fontFamily="var(--font-mono)">środek</text>
+              <text x={view.X(geo.cx) + 7} y={view.Y(geo.cy) + 14} fill="var(--accent)" fontSize="15.5" fontFamily="var(--font-mono)">środek</text>
             </svg>
           ) : (
             <p className="setup-hint">Popraw dane, żeby zobaczyć podgląd.</p>

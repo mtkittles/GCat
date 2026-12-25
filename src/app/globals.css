@@ -1218,11 +1218,11 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .fig svg { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--paper); }
 .fig svg text { font-family: var(--font-sans, Inter, system-ui, sans-serif); font-size: 11px; fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 3.2px; stroke-linejoin: round; }
 .fig svg .t-b { font-weight: 700; fill: var(--ink); }
-.fig svg .t-mono { font-family: var(--font-mono); font-size: 10.5px; }
+.fig svg .t-mono { font-family: var(--font-mono); font-size: 11px; }
 .fig svg .t-big { font-size: 14px; }
-.fig svg .t-sm { font-size: 9.5px; }
+.fig svg .t-sm { font-size: 11px; }
 .fig svg .t-ax { font-weight: 700; fill: var(--ink-2); font-size: 11.5px; }
-.fig svg .t-tick { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); stroke-width: 2.4px; }
+.fig svg .t-tick { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); stroke-width: 2.4px; }
 .fig svg .t-mut { fill: var(--muted); }
 .fig svg .t-dim { fill: var(--ink-2); }
 .fig svg .t-acc { fill: var(--accent); }
@@ -1731,7 +1731,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 /* ===== Gotowe programy ===== */
 /* miniatura detalu (ProgramPreview) — rysunek jak w kursie: ciemne pole, kontur obróbki w akcencie, wymiary, W */
 .pp { width: 100%; height: auto; display: block; }
-.pp text { font: 500 14.5px/1 var(--font-mono); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 3.2px; stroke-linejoin: round; }
+.pp text { font: 500 15.6px/1 var(--font-mono); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 3.2px; stroke-linejoin: round; }
 .pp-axis { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 10 4 2 4; opacity: .7; }
 .pp-part { stroke: none; }
 .pp-edge { fill: none; stroke: #5A6170; stroke-width: 1; }
@@ -1744,7 +1744,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .pp .mk-dim { fill: var(--muted); }
 .pp-wpt circle { fill: var(--pp-w); stroke: var(--paper); stroke-width: 1.5; }
 .pp-wpt text { font-weight: 700; fill: var(--pp-w); }
-.pp .pp-note { font: 500 var(--fs-aux)/1 var(--font-sans); fill: var(--muted); }
+.pp .pp-note { font: 500 15.6px/1 var(--font-sans); fill: var(--muted); }
 .pg-hero-prev .pp text { font-size: 11px; } .pg-hero-prev .pp .pp-note { font-size: var(--fs-label); }
 .pg-h { font-size: var(--fs-h3); font-weight: 700; }
 .pg-count { margin-left: .35rem; font-size: var(--fs-aux); color: var(--muted); font-weight: 600; }
@@ -2465,7 +2465,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 .tm-slot { stroke: var(--line-strong); }
 .tm-part { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); }
 .tm-w { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
-.tm-wl { font: 700 var(--fs-label)/1 var(--font-sans); fill: var(--accent-ink); }
+.fig.tm svg text { font-size: 11.5px; } .tm-wl { font: 700 var(--fs-label)/1 var(--font-sans); fill: var(--accent-ink); }
 .tm-arrow line { stroke: var(--accent); stroke-width: 2; }
 .tm-arrow path { fill: var(--accent); }
 .tm-arrow text { font: 700 12px/1 var(--font-sans); fill: var(--accent-ink); }
@@ -2479,16 +2479,22 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 /* Karta z artykułem: pola karty pod artykułem (W skrócie) */
 .code-card .cc-h3 { font-size: var(--fs-text); font-weight: 700; color: var(--ink-2); }
 
-/* Rysunki (paczka Y): na telefonie rysunek karty na pełną szerokość ekranu — etykiety SVG rosną o ok. 16 % (audyt cz. 2, §6.1). */
+/* Rysunki na telefonie: pełna szerokość ekranu wszędzie (karty, Technologia, lekcje, słownik, kalkulatory, zadania), a w ramce od krawędzi do krawędzi.
+   Pole rysunku ma 360 jednostek, więc napis 11 px z arkusza ma na ekranie 360–430 px co najmniej 11 px (audyt 2026-12-25, paczka 3a). */
 .fig { position: relative; }
 @media (max-width: 640px) {
-  .code-card .fig {
+  :is(.code-card, .ls-sec, .glossary-fig, .kal-fig, .pom-proba, .tl-card) .fig {
     margin-inline: calc(-1 * max(clamp(.9rem, 3vw, 2.75rem), env(safe-area-inset-left, 0px)));
-    padding-inline: 0; border-radius: 0; border-inline: 0;
+    padding-inline: 0; border-radius: 0; border-inline: 0; max-width: none;
   }
-  .code-card .fig svg { border-radius: 0; }
-  .code-card .fig > :not(.fz) { padding-inline: .9rem; }
+  :is(.ls-pit, .tl-card) .fig { margin-inline: -1rem; }
+  .fig.fig-szer svg text { font-size: 12.5px; }
+  :is(.code-card, .ls-sec, .glossary-fig, .kal-fig, .pom-proba, .tl-card) .fig svg { border-radius: 0; }
+  :is(.code-card, .ls-sec, .glossary-fig, .kal-fig, .pom-proba, .tl-card) .fig > :not(.fz) { padding-inline: .9rem; }
 }
+/* rysunek w wąskiej ramce: detal obok planu lekcji, a na telefonach do 380 px także rozwijane części i karty */
+@media (min-width: 641px) { .tl-card .fig svg text { font-size: 13px; } }
+@media (max-width: 380px) { :is(.more, .ls-pit, .ls-archive, .tl-card, .rozwin, .mt-card, .od, .opr-grid) .fig svg text { font-size: 12px; } }
 /* drugi łuk przy R ujemnym (G02/G03): ten sam kolor co łuk, linia przerywana — to poprawny wariant, nie błąd */
 .fig .p-alt { stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; opacity: .85; }
 .lg-alt { border-color: var(--blue) !important; border-top-style: dashed !important; }
@@ -2745,7 +2751,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
 .cf-rt { stroke: var(--accent); stroke-width: 1.2; fill: none; }
 .cf-nose { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
 
-@media (max-width: 759px) { .calc-fig text { font-size: 13px; } .calc-fig .cf-sub { font-size: var(--fs-small); } }
+@media (max-width: 899px) { .calc-fig text { font-size: 14px; } .calc-fig .cf-sub { font-size: var(--fs-aux); } }
 
 /* pole: powrót do tabeli */
 button.calc-preset.is-back { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); text-transform: none; letter-spacing: 0; font-weight: 600; cursor: pointer; }

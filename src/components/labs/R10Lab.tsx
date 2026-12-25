@@ -54,7 +54,7 @@ export default function R10Lab() {
       </div>
 
       <figure className="lab-fig">
-        <svg viewBox="-22 -22 124 94" fontSize={3.4} role="img" aria-label={`Płytka 80 × 50 z narożami R10 i tor środka freza Ø${d}: łuki R${R}`}>
+        <svg viewBox="-22 -22 124 94" fontSize={4.4} role="img" aria-label={`Płytka 80 × 50 z narożami R10 i tor środka freza Ø${d}: łuki R${R}`}>
           <g transform="translate(0 50) scale(1 -1)">
             {showPart && <path d={part.full} className="lab-part" />}
             {showPath && <>

@@ -56,7 +56,7 @@ export function RapidClamp() {
 
 /* ================= G01: posuw dzielony na osie ================= */
 export function Linear() {
-  const R: [number, number, number, number] = [-5, 85, -5, 52];
+  const R: [number, number, number, number] = [-5, 88, -5, 52];
   const m = mapper(R, [28, 10, 322, 216]);
   const A = { x: 10, y: 10 }, B = { x: 70, y: 40 };
   return (
@@ -494,7 +494,7 @@ function ClimbPanel({ x0, climb, a }: { x0: number; climb: boolean; a: (k: "dim"
       <T x={cx} y={cy - R - 14} anchor="middle" cls="t-mono t-sm">M03</T>
       <line x1={x0 + 16} y1={cy} x2={x0 + 44} y2={cy} className="p-cut" markerEnd={a("cut")} />
       <T x={x0 + 16} y={cy - 6} cls="t-mut t-sm">posuw</T>
-      <T x={x0 + 84} y={climb ? 60 : 198} anchor="middle" cls="t-mono">{climb ? "wiór: gruby → cienki" : "wiór: cienki → gruby"}</T>
+      <T x={x0 + 84} y={climb ? 52 : 198} anchor="middle" cls="t-mono">{climb ? "wiór: gruby → cienki" : "wiór: cienki → gruby"}</T>
     </g>
   );
 }

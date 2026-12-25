@@ -19,7 +19,7 @@ export function TurretT() {
             return (
               <g key={i}>
                 <circle cx={x} cy={y} r={10} className={on ? "p-fill-acc" : "panel-bg"} style={{ stroke: on ? "var(--accent)" : "var(--ink-2)" }} />
-                <text x={x} y={y + 3.5} textAnchor="middle" style={{ font: "700 10px var(--font-mono)", fill: on ? "var(--accent)" : "var(--ink-2)" }}>{i + 1}</text>
+                <text x={x} y={y + 3.5} textAnchor="middle" style={{ font: "700 11px var(--font-mono)", fill: on ? "var(--accent)" : "var(--ink-2)" }}>{i + 1}</text>
               </g>
             );
           })}

@@ -5,12 +5,13 @@ import type { z } from "zod";
 import { compileContentMeta } from "./compile";
 import { componentNames, diagramIds as liveDiagramIds } from "./names";
 import { ContentError, MARKER_RE, type ContentIssue, type GcatMeta } from "./remark";
+import { bledyOpisow } from "@/lib/opisy-reguly";
 import { parseDoc, storeDoc, type RysFigure } from "@/lib/rys/model";
 import { knownCodes, resolveKey, selfCodes, sourcesFrom, type TermSources } from "./resolve";
 import { firstThumb, maModel3D, readingMinutes, type Thumb } from "./tech-meta";
 import {
-  artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, programSchema, rysunekSchema, tagiSchema, zadanieSchema,
-  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type Program, type Tag, type WpisLabs, type Zadanie,
+  artykulSchema, cwiczeniaSchema, LABS_ZAJETE, wpisLabsSchema, dzialySchema, hasloSchema, kodSchema, lekcjaSchema, opisySchema, programSchema, rysunekSchema, tagiSchema, zadanieSchema,
+  type Artykul, type Cwiczenia, type Dzial, type Haslo, type Kod, type Lekcja, type OpisyPlik, type Program, type Tag, type WpisLabs, type Zadanie,
 } from "./schema";
 
 /*
@@ -38,8 +39,10 @@ export interface ZadanieEntry { file: string; data: Zadanie }
 export interface RysunekEntry { file: string; data: RysFigure }
 /** artykuł Technologii: frontmatter, skompilowana treść, spis, miniatura (pierwszy rysunek) i czas czytania */
 export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; model3d: boolean; minutes: number }
+/** zmienione opisy rysunku z kodu */
+export interface OpisyEntry { file: string; data: OpisyPlik }
 export interface WpisLabsEntry { file: string; data: WpisLabs; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
-export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[]; tagi: Tag[] }; labs: WpisLabsEntry[] }
+export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; opisy: OpisyEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[]; tagi: Tag[] }; labs: WpisLabsEntry[] }
 
 export { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
 
@@ -132,7 +135,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
   };
   const unexpected = (dir: string, f: string, want: string) => fail(path.join(dir, f), [{ message: `nieoczekiwany plik — w tym katalogu tylko ${want} (i README.md)` }]);
 
-  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], technologia: { dzialy: [], artykuly: [], tagi: [] }, labs: [] };
+  const out: Content = { kody: [], slownik: [], lekcje: [], programy: [], zadania: [], rysunki: [], opisy: [], technologia: { dzialy: [], artykuly: [], tagi: [] }, labs: [] };
 
   // ── faza 0: rysunki z rysownika (karty i hasła odwołują się do nich po nazwie pliku)
   const rysDir = path.join(root, "rysunki");
@@ -147,6 +150,17 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
     if (JSON.stringify(canon) !== JSON.stringify(data.rys)) fail(file, [{ message: "pole „rys”: zapis inny niż z rysownika (nieznany element, wartość spoza zakresu albo inna kolejność pól) — otwórz rysunek w panelu i zapisz" }]);
     rysIds.add(s);
     rysRaw.push({ file, data: { slug: s, title: data.title, code: data.code, caption: data.caption, legend: data.legend, h: canon.h, k: canon.k, items: canon.items, ...(canon.layers ? { layers: canon.layers } : {}) } });
+  }
+
+  // ── opisy rysunków z kodu zmienione w edytorze
+  const opisyDir = path.join(root, "opisy");
+  for (const f of list(opisyDir)) {
+    if (!f.endsWith(".yaml")) { unexpected(opisyDir, f, "<id rysunku>.yaml"); continue; }
+    const file = path.join(opisyDir, f), data = readYaml(file, opisySchema);
+    if (!data) continue;
+    const bledy = bledyOpisow(data, f.slice(0, -5));
+    if (bledy.length) fail(file, bledy.map((message) => ({ message })));
+    out.opisy.push({ file: rel(file), data });
   }
 
   // ── faza 1: frontmatter kart i hasła słownika (z nich powstają źródła markerów [[…]])

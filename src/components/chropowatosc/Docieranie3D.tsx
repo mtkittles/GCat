@@ -8,10 +8,11 @@ import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przelaczniki, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { useModel3D, usePrzejazd } from "@/components/tolerancje3d/hak-sceny";
 import { krzywa, mapa, NAZWY, starcie, type RodzajPow } from "@/lib/chropowatosc";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-docieranie").then(({ utworz }) => utworz(w, po));
 const pl = (v: number, d = 1) => v.toFixed(d).replace(".", ","), RODZ = Object.keys(NAZWY) as RodzajPow[], MAX = 5, r1 = (v: number) => Math.round(v * 10) / 10;
-export default function Docieranie3D() {
+function Docieranie3D() {
   const id = useId(), [r, setR] = useState<RodzajPow>("gladzona"), [g, setG] = useState(2), [olej, setOlej] = useState(true);
   const { box, et, scena, stan } = useModel3D(laduj, ""), { s, mierzy, przelacz } = usePrzejazd(5000), gl = g * (s ?? 1);
   const kr = useMemo(() => RODZ.map((k) => { const K = krzywa(mapa(k)), n = K.length - 1; return { k, top: K[0], d: Array.from({ length: 101 }, (_, i) => [30 + 3.2 * i, (K[0] - K[Math.round((i / 100) * n)]) as number] as const).filter(([, h]) => h <= MAX).map(([x, h], i) => `${i ? "L" : "M"}${r1(x)} ${r1(10 + h * 18)}`).join("") }; }), []);
@@ -50,3 +51,5 @@ export default function Docieranie3D() {
     </figure>
   );
 }
+
+export default zOpisami("docieranie-3d", Docieranie3D);

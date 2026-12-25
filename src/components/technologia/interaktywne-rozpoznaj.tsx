@@ -9,6 +9,7 @@ import { usePrzebieg } from "./interaktywne-atlas";
 import { Odtworz, Przyciski, Suwak } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 import { Glowny, mod1, n2, obrotV, P, Posuw, Proste, Rowki, SCHEMATY, TAU } from "./schematy-metod";
+import { zOpisami } from "@/lib/opisy";
 
 /*
   Lekcja 1.3 (raport 01–09, F2b2): cztery sekwencje na jednym korpusie, wiercenie na tokarce i zawężanie po wskazówkach.
@@ -152,7 +153,7 @@ export function WiercenieNaTokarce() {
   const xw = xR + 10 - 118 * praca, xs = xw + 118 * odjazd, xk = xw + tip; // wierzchołek na końcu pracy i po odjeździe
   const otwor: Pkt[] = xw >= xR ? [] : xk >= xR ? [[xR, y - (R * (xR - xw)) / tip], [xw, y], [xR, y + (R * (xR - xw)) / tip]] : [[xR, y - R], [xk, y - R], [xw, y], [xk, y + R], [xR, y + R]];
   return (
-    <Fig id="twt" title="Co się tu obraca?" h={196}
+    <Fig id="twt-obrot" title="Co się tu obraca?" h={196}
       caption="Pręt w uchwycie tokarki w przekroju. Narzędzie po prawej się nie obraca."
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
@@ -179,7 +180,7 @@ export function WiercenieNaTokarce() {
 }
 
 /* ================= zawężanie po trzech wskazówkach ================= */
-export function TrzyWskazowki() {
+export const TrzyWskazowki = zOpisami("trzy-wskazowki", function TrzyWskazowki() {
   const id = useId(), k = id.replace(/[^a-zA-Z0-9]/g, "");
   const [w, setW] = useState<Partial<Record<Wsk, string>>>({});
   const lista = zawez(w), ile = Object.values(w).filter(Boolean).length;
@@ -202,4 +203,4 @@ export function TrzyWskazowki() {
       </ul>
     </figure>
   );
-}
+});

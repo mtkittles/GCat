@@ -47,7 +47,7 @@
 
 /* ───────── rzutowanie: miska i kopuła, arkusz, zagadka (components/rzuty) ───────── */
 .rz-ark { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); background: var(--paper); }
-.rz-ark text { font: 600 10px/1 var(--font-sans); fill: var(--ink-2); }
+.rz-ark text { font: 600 11px/1 var(--font-sans); fill: var(--ink-2); }
 .rz-ramka { fill: none; stroke: var(--line-strong); stroke-width: 1; }
 .rz-tlo { fill: transparent; }
 .rz-wid { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
@@ -94,7 +94,7 @@
 .t3d-trzy dt { font-size: var(--fs-label); color: var(--muted); }
 .t3d-trzy dd { margin: 0; font: 600 var(--fs-small)/1.3 var(--font-mono); color: var(--ink); }
 .t3d-trzy .is-on { border-color: var(--accent); }
-.t3d-wyk text { font: 600 9.5px/1 var(--font-sans); fill: var(--ink-2); }
+.t3d-wyk text { font: 600 11px/1 var(--font-sans); fill: var(--ink-2); }
 .t3d-sk1, .t3d-sk2 { fill: none; stroke-width: 1.1; stroke-dasharray: 4 3; stroke: var(--ink-2); } .t3d-sk2 { stroke-dasharray: 1.5 2.5; }
 .t3d-podz { fill: none; stroke: var(--ink-2); stroke-width: .6; stroke-dasharray: 2 3; opacity: .7; }
 .t3d-zero { fill: none; stroke: var(--ink-2); stroke-width: .7; stroke-dasharray: 8 3 2 3; }

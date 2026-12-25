@@ -473,7 +473,7 @@
       },
       "fig-text-mono": {
         "$type": "dimension",
-        "$value": "10.5px",
+        "$value": "11px",
         "$description": "liczby i kod w rysunkach (.t-mono)"
       },
       "fig-text-big": {
@@ -483,7 +483,7 @@
       },
       "fig-text-sm": {
         "$type": "dimension",
-        "$value": "9.5px",
+        "$value": "11px",
         "$description": ".t-sm"
       },
       "fig-text-axis": {
@@ -493,7 +493,7 @@
       },
       "fig-text-tick": {
         "$type": "dimension",
-        "$value": "9.5px",
+        "$value": "11px",
         "$description": "podziałka (.t-tick)"
       },
       "fig-text-halo": {

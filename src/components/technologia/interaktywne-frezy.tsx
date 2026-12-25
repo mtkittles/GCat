@@ -36,7 +36,7 @@ export function DoborFrezu() {
   const pierwszy = o.k === "teowy" && etap === "1";
   if (pierwszy) o = { ...o, nazwa: "Frez palcowy ⌀10", profil: "M150 140V212H210V140", narz: "M150 55V115H210V55", wejscie: "Najpierw frezem palcowym wykonaj prosty rowek na pełną głębokość." };
   return (
-    <Fig id="tdf" title="Co chcesz wykonać?" h={245}
+    <Fig id="tdf-frez" title="Co chcesz wykonać?" h={245}
       legend={[["acc", "fragment profilu pokazany na przekroju"], "stock"]}
       caption={<>Przekrój poglądowy; narzędzie pokazano nad przekrojem. Schemat nie odwzorowuje ruchu ani wymiarów oprawki; dopuszczalne wejście sprawdź w dokumentacji narzędzia.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -203,7 +203,7 @@ export const GrzbietyPrzekroj = zPrzykladem(function GrzbietyPrzekroj() {
   const yk = k * s, obrys: string[] = [];
   for (let i = 0; i <= 120; i++) { const u = -D_G / 2 + (i / 120) * D_G, pz = profil(u, D_G, r); if (pz < Infinity && Z(-AP_G + pz) >= 26) obrys.push(`${X(yk + u).toFixed(1)} ${Z(-AP_G + pz).toFixed(1)}`); }
   return (
-    <Fig id="tgp" title="Grzbiety w przekroju poprzecznym" h={214}
+    <Fig id="tgp-grzbiety" title="Grzbiety w przekroju poprzecznym" h={214}
       legend={[["acc", "bieżące przejście"], "stock"]}
       caption={<>Frez ⌀10, aₚ = 1 mm, przejścia Y0, Y{pl(s)}, … jak w programie, oś prostopadła do płaszczyzny. Wysokość przesadzona 5 razy, szerokość w skali.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -224,7 +224,7 @@ export const GrzbietyPrzekroj = zPrzykladem(function GrzbietyPrzekroj() {
           <path d={`M ${obrys.join(" L ")}`} className="p-acc thick" fill="none" />
           <line x1={X(yk)} y1={Z(-AP_G) - 2} x2={X(yk)} y2={18} className="axis-c" />
           <T x={X(yk)} y={14} anchor="middle" cls="t-sm t-mono">Y{pl(yk)}</T>
-          <T x={ye} y={dol + 16} anchor="end" cls="t-sm t-mut">przekrój w poprzek przejść</T>
+          <T x={ye} y={Math.min(208, dol + 16)} anchor="end" cls="t-sm t-mut">przekrój w poprzek przejść</T>
         </g>
       )}
     </Fig>
@@ -331,7 +331,7 @@ export const FazaPrzekroj = zPrzykladem(function FazaPrzekroj() {
   const [px, py] = tworz(1);
   const zA = zt - dt / 2;                                                         // wierzchołek pozorny stożka
   return (
-    <Fig id="tfp" title="Faza 1 × 45° i stożek 90°" h={240} w={380}
+    <Fig id="tfp-faza" title="Faza 1 × 45° i stożek 90°" h={240} w={380}
       legend={[["acc", "część ostrza w kontakcie z fazą"], "dim", "stock"]}
       caption={<>Przekrój prostopadły do krawędzi, oś frezu na zewnątrz części. Kąt fazy mierzy się od powierzchni, kąt stożka 90° to pełny kąt między tworzącymi, a każda tworząca leży 45° od osi.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -360,7 +360,7 @@ export const FazaPrzekroj = zPrzykladem(function FazaPrzekroj() {
           <path d={`M ${X(ax) - 18 * Math.SQRT1_2} ${Y(zA) - 18 * Math.SQRT1_2} A 18 18 0 0 1 ${X(ax) + 18 * Math.SQRT1_2} ${Y(zA) - 18 * Math.SQRT1_2}`} className="p-dim" />
           <T x={X(ax) + 20} y={Y(zA) - 4} cls="t-sm t-mono">90°</T>
           <path d={`M ${X(ax)} ${Y(zA) - 30} A 30 30 0 0 0 ${X(ax) - 30 * Math.SQRT1_2} ${Y(zA) - 30 * Math.SQRT1_2}`} className="p-dim" />
-          <T x={X(ax) - 16} y={Y(zA) - 34} anchor="end" cls="t-sm t-mono">45°</T>
+          <T x={X(ax) + 4} y={Y(zA) - 32} cls="t-sm t-mono">45°</T>
           {/* kąt fazy od powierzchni */}
           <line x1={X(-c)} y1={Y(0)} x2={X(0) + 30} y2={Y(0)} className="p-cons" />
           <path d={`M ${X(-c) + 24} ${Y(0)} A 24 24 0 0 1 ${X(-c) + 24 * Math.SQRT1_2} ${Y(0) + 24 * Math.SQRT1_2}`} className="p-dim" />

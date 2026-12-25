@@ -40,8 +40,8 @@ export function Arkusz({ b, m, widac, on }: { b: Bryla; m: Metoda; widac: (s: St
           </g>
         );
       })}
-      <path d="M226 178H359M226 178V231" className="rz-ramka" /><text x="234" y="193">metoda {m === "pierwszy" ? "pierwszego" : "trzeciego"} kąta</text>
-      <SymbolMetody m={m} x={262} y={212} k={1.05} />
+      <path d="M216 178H359M216 178V231" className="rz-ramka" /><text x="224" y="193">metoda {m === "pierwszy" ? "pierwszego" : "trzeciego"} kąta</text>
+      <SymbolMetody m={m} x={257} y={212} k={1.05} />
     </svg>
   );
 }

@@ -69,11 +69,11 @@
   --lh-aux: 1.5;
   --lh-code: 1.55;
   --fig-text: 11px;
-  --fig-text-mono: 10.5px;
+  --fig-text-mono: 11px;
   --fig-text-big: 14px;
-  --fig-text-sm: 9.5px;
+  --fig-text-sm: 11px;
   --fig-text-axis: 11.5px;
-  --fig-text-tick: 9.5px;
+  --fig-text-tick: 11px;
   --fig-text-halo: 3.2px;
   --fig-text-halo-tick: 2.4px;
   --stroke-grid-minor: .5;

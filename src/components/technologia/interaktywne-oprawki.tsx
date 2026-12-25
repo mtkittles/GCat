@@ -240,7 +240,7 @@ export function DwaChwyty() {
         <T x={x0 - 8} y={y + 4} anchor="end" cls="t-mono t-dim">⌀10</T>
         <T x={x1 + 8} y={y + 4} cls="t-mono t-dim">{weldon ? "⌀12" : "⌀10"}</T>
         <T x={104} y={y + r + 16} anchor="middle" cls="t-sm t-mut">część skrawająca</T>
-        <T x={220} y={y + rc + 16} anchor="middle" cls={weldon ? "t-sm t-acc" : "t-sm t-mut"}>{weldon ? "chwyt ze spłaszczeniem Weldon" : "chwyt gładki"}</T>
+        <T x={weldon ? 238 : 220} y={y + rc + 16} anchor="middle" cls={weldon ? "t-sm t-acc" : "t-sm t-mut"}>{weldon ? "chwyt ze spłaszczeniem Weldon" : "chwyt gładki"}</T>
       </g>
     );
   };
@@ -340,7 +340,7 @@ export const PunktyBicia = zPrzykladem(function PunktyBicia() {
   const s = 5.2, cz = 64, X = (mm: number) => cz + mm * s, ax = 112, r = 6 * 2.6; // ⌀12 → promień 15,6
   const graj = (v: boolean) => { if (v) setT0(t); else setX(Math.round(x * 2) / 2); setPlay(v); };
   return (
-    <Fig id="tpb" title="Bicie z dwóch kart: gdzie mierzono?" h={196}
+    <Fig id="tpb-karty" title="Bicie z dwóch kart: gdzie mierzono?" h={196}
       legend={[["acc", "położenie czujnika"], ["dim", "przekroje z kart"], ["stock", "oprawka"]]}
       caption={<>Trzpień kontrolny ⌀12 w oprawce. Obie karty definiują D jako średnicę tego trzpienia: 2,5 × D to 30 mm od czoła, a 3 × D to 36 mm. Wartości z kart przyjęte do ćwiczenia.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -386,7 +386,7 @@ export const PunktyBicia = zPrzykladem(function PunktyBicia() {
 /** Miniatura katalogu: oprawka z chwytem, styk na długości zacisku. */
 export function MiniOprawki() {
   return (
-    <Fig id="mu8" title="Oprawki do narzędzi z chwytem walcowym" w={320} h={180}>
+    <Fig bezOpisow id="mu8" title="Oprawki do narzędzi z chwytem walcowym" w={320} h={180}>
       {() => (
         <g>
           <line x1={10} y1={90} x2={310} y2={90} className="axis-c" />

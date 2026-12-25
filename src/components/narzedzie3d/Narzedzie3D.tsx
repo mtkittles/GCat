@@ -13,6 +13,7 @@ import ModelNarzedzia from "./ModelNarzedzia";
 import NumeryCzesci from "./NumeryCzesci";
 import { OPISY } from "./opisy";
 import type { EtykietaN, Kotwica, Pomiar, Scena, Widok } from "./scena";
+import { zOpisami } from "@/lib/opisy";
 
 export const MODELE = ["noz-tokarski-zewnetrzny", "frez-trzpieniowy-walcowy", "frez-kulisty", "wiertlo-krete", "nawiertak", "rozwiertak", "gwintownik", "frez-do-gwintow", "frez-fazowy", "frez-tarczowy-i-teowy", "glowica-frezowa", "wiertlo-z-plytkami", "wytaczadlo", "plytka-iso", "plytka-ksztalt", "noz-tokarski-wewnetrzny", "przecinak", "noz-do-gwintow"] as const;
 export type ModelId = (typeof MODELE)[number];
@@ -36,7 +37,7 @@ const fmt = (v: number) => String(v).replace(".", ",");
 export default function Narzedzie3D({ id = "noz-tokarski-zewnetrzny", children }: { id?: ModelId; children?: ReactNode }) {
   // narzędzia frezarki (S2, S3a): wspólny interfejs z rejestru modele.ts, ta sama ramka i style
   if (id !== "noz-tokarski-zewnetrzny") return <ModelNarzedzia id={id}>{children}</ModelNarzedzia>;
-  return <NozModel>{children}</NozModel>;
+  return <NozOpisany>{children}</NozOpisany>;
 }
 
 function NozModel({ children }: { children?: ReactNode }) {
@@ -125,3 +126,4 @@ function NozModel({ children }: { children?: ReactNode }) {
     </figure>
   );
 }
+const NozOpisany = zOpisami("model-noz-tokarski-zewnetrzny", NozModel);

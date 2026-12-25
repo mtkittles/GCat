@@ -72,7 +72,7 @@ export function Scallops() {
   d += ` V 214 H ${xs[0] - ae / 2} Z`;
   const t = xs[3], a0 = xs[0], a1 = xs[1], xc = (a0 + a1) / 2;
   return (
-    <Fig id="tks" code="h" title="Grzbiety między przejściami freza kulistego" h={226}
+    <Fig id="tks-kulisty" code="h" title="Grzbiety między przejściami freza kulistego" h={226}
       legend={[["cons", "poprzednie przejścia"], "dim", "stock"]}
       caption={<>Przekrój w poprzek przejść: każde przejście zostawia łuk o promieniu R, a między łukami odległymi o s zostają grzbiety h.</>}>
       {(c) => (
@@ -249,7 +249,7 @@ export function ChamferMill() {
   const coneTop = tip - (rMax - rt);
   const ym = top + cc / 2, rm = rt + (tip - ym);   // średnica skrawania w połowie fazy
   return (
-    <Fig id="tkf" code="45°" title="Frez do fazowania na krawędzi — średnica skrawania" h={228}
+    <Fig id="tkf-faza" code="45°" title="Frez do fazowania na krawędzi — średnica skrawania" h={228}
       legend={[["acc", "krawędź skrawająca"], "dim", "stock"]}
       caption={<>Stożek 90° z czołem ściętym na średnicy dₜ, czoło na głębokości h poza ścianą detalu, faza c. Program w karcie zakłada ostry wierzchołek, dₜ = 0.</>}>
       {(c) => (

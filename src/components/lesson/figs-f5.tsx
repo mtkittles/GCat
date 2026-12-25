@@ -192,7 +192,7 @@ export function DrillPlan() {
   const m = mapper(R, [8, 8, 344, 232]);
   const P = (x: number, z: number) => `${m.X(x)},${m.Y(z)}`;
   const xs = -10, rH = 2.5;
-  const lv: [number, string, string, number][] = [[-15, "Z−15 gwintownik", "t-acc t-b", 4], [-17, "Z−17 min. pełna Ø5", "t-mut", -2], [-18, "Z−18 czubek", "t-cut t-b", 12]];
+  const lv: [number, string, string, number][] = [[-15, "Z−15 gwintownik", "t-acc t-b", 0], [-17, "Z−17 min. pełna Ø5", "t-mut", -2], [-18, "Z−18 czubek", "t-cut t-b", 12]];
   const pecks = [-2, -6, -10, -14, -18];
   return (
     <Fig id="f52pl" code="G83" title="Głębokość otworu i zagłębienia Q4" h={250} legend={["cut", "dim", "stock"]}

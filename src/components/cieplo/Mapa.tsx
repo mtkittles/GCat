@@ -6,6 +6,7 @@ import { MAT_CIEPLNE, matCieplny } from "@/lib/materialy-cieplne";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Przelaczniki, Przyciski, Przywroc } from "@/components/sterowanie";
 import { PASMA, pasmo } from "./skala";
+import { zOpisami } from "@/lib/opisy";
 
 const { nx, ny, dx, x0, y0 } = SIATKA, K = 180, W = nx * dx * K, H = ny * dx * K;
 const X = (x: number) => Math.round((x - x0) * K * 10) / 10, Y = (y: number) => Math.round(H * 10 - (y - y0) * K * 10) / 10;
@@ -13,7 +14,7 @@ const GE = 4, KROKOW = 30, PUNKT = { natarcie: "natarcie", krawedz: "krawędź",
 type Pkt = keyof typeof PUNKTY;
 const proc = (v: number) => Math.round((100 * v) / MAX_ODN);
 
-export default function Mapa() {
+function Mapa() {
   const cv = useRef<HTMLCanvasElement>(null), pole = useRef<Float64Array | undefined>(undefined);
   const [vc, setVc] = useState("200"), [h, setH] = useState("0.2"), [mat, setMat] = useState("c45"), [ciecz, setCiecz] = useState("sucho"), [strz, setStrz] = useState(true), [pkt, setPkt] = useState<Pkt>("natarcie");
   const [wyn, setWyn] = useState<{ t: Record<Pkt, number>; u: [number, number, number]; gotowe: boolean } | null>(null), [zap, setZap] = useState<{ opis: string; t: Record<Pkt, number> } | null>(null);
@@ -86,3 +87,5 @@ export default function Mapa() {
     </figure>
   );
 }
+
+export default zOpisami("mapa-ciepla", Mapa);

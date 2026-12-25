@@ -13,6 +13,7 @@ import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/componen
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { droga, granicePrzejazdow, ksztalt, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
 import type { ScenaT } from "./scena-tolerancje";
+import { zOpisami } from "@/lib/opisy";
 
 const um = (v: number) => `${(v / 1000).toFixed(v % 10 ? 3 : 2).replace(".", ",")} mm`;
 interface Opis { sym: GdtSym; n: string; ksz: string; pole: (t: string, el: Element) => ReactNode }
@@ -51,7 +52,7 @@ function Wykres({ r, ksz, e, t, prz, s }: { r: Rodzaj; ksz: string; e: number; t
   );
 }
 
-export default function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
+function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
   const O = OPIS[r], id = useId(), box = useRef<HTMLDivElement>(null), et = useRef<HTMLSpanElement>(null), scena = useRef<ScenaT | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
   const [ksz, setKsz] = useState(O.ksz), [e, setE] = useState(40), [t, setT] = useState(50), [el, setEl] = useState<Element>("tworzaca");
@@ -118,3 +119,5 @@ export default function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
     </figure>
   );
 }
+
+export default zOpisami((p) => `tolerancja-3d-${p.rodzaj}`, Tolerancja3D);

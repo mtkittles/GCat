@@ -65,7 +65,7 @@ export function InsertBuilder() {
   const otworJest = !otwor.startsWith("bez");
   const lamaczJest = !lamacz.startsWith("bez");
   return (
-    <Fig id="tpb" title="Złóż kod płytki" h={250}
+    <Fig id="tpb-kod" title="Złóż kod płytki" h={250}
       legend={[["tool", "płytka"], ["cons", "okrąg wpisany, łamacz"], "dim"]}
       caption={<>Symbol wielkości pochodzi z tabeli dla danego kształtu i okręgu wpisanego, jak w katalogach. Kod jest złożony według ISO 1832, a dostępność wykonania sprawdzasz u producenta.</>}
       notes={<div className="mht-panel fig-ws">
@@ -115,7 +115,7 @@ export function InsertDims() {
   const zp = (sg: 1 | -1): Pt => [zc[0] - re * Math.sin(rad(40)), zc[1] - sg * re * Math.cos(rad(40))];
   const far = (sg: 1 | -1): Pt => [zt[0] + 62, zt[1] - sg * 62 * Math.tan(rad(40))];
   return (
-    <Fig id="tpw" code="ISO 1832" title="Wymiary płytki w oznaczeniu" h={264}
+    <Fig id="tpw-iso" code="ISO 1832" title="Wymiary płytki w oznaczeniu" h={264}
       legend={[["acc", "wymiar i jego miejsce w kodzie"], ["cons", "okrąg wpisany"]]}
       caption={<>Płytka 80° z okręgiem wpisanym 12,7 mm, wymiary w skali. Naroże po prawej jest powiększone.</>}
       notes={<div className="mht-panel fig-ws">
@@ -174,7 +174,7 @@ export function PocketCheck() {
   const pts = obrysPlytki(k, { tip: [gx - u0, gy + dy], kier, s, d, re: 0.8 });
   const px0 = 226, pw = 12.7 * 8, py = 150, h = (kod.includes("1506") || kod.includes("1606") ? 6.35 : 4.76) * 8, iw = d * 8, off = Math.tan(rad(al)) * h, ix = px0 + pw / 2 - iw / 2;
   return (
-    <Fig id="tgn" title="Płytka do gniazda oprawki PCLNR 2525M12" h={250}
+    <Fig id="tgn-gniazdo" title="Płytka do gniazda oprawki PCLNR 2525M12" h={250}
       legend={[["cons", "gniazdo dla CN·· 12"], ["bad", "płytka niezgodna"]]}
       caption={<>Widok z góry i przekrój w skali płytki, gniazdo poglądowe. Zgodność trzech pól zawęża wybór, ale nie zastępuje listy płytek z katalogu oprawki.</>}
       notes={<div className="mht-panel fig-ws">
@@ -308,7 +308,7 @@ export const ProfileAccess = zPrzykladem(function ProfileAccess() {
           <line x1={r1(xB)} y1={yB} x2={332} y2={yB} className="p-cons" />
           <T x={332} y={yB + 16} anchor="end" cls="t-sm t-mut">kierunek osi wałka</T>
           <path d={`M 340 ${yA} H ${r1(xA)} L ${r1(xB)} ${yB} H 20 V 236 H 340 Z`} className="p-con" fill={c.hatch} />
-          <T x={r1(xB - 8)} y={yB - 10} anchor="end" cls="t-sm t-mono t-acc">β = {beta}°</T>
+          <T x={r1(Math.max(58, xB - 8))} y={yB - 10} anchor="end" cls="t-sm t-mono t-acc">β = {beta}°</T>
           <path d={`M ${r1(xB + 30)} ${yB} A 30 30 0 0 0 ${r1(xB + 30 * Math.cos(rad(beta)))} ${r1(yB - 30 * Math.sin(rad(beta)))}`} className="p-acc thick" fill="none" />
           <Plytka k={k} tip={[r1(tip[0]), r1(tip[1])]} kier={kier} s={3.4} cls={bad ? "p-fill-bad" : "ins"} />
           <line x1={r1(tip[0])} y1={r1(tip[1])} x2={r1(te[0])} y2={r1(te[1])} className={bad ? "p-bad thick" : "p-cons"} />

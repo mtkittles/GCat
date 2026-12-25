@@ -145,7 +145,7 @@ export function KostkaPrzesuniecie() {
   const dx = mm * pw, ox = x0 + KOSTKA.otworX * s; // oś otworu względem stołu: stała
   const wym = wymiarOtworu(mm);
   return (
-    <Fig id="tkp" title="Ten sam program, kostka przesunięta przed zaciśnięciem" h={214}
+    <Fig id="tkp-kostka" title="Ten sam program, kostka przesunięta przed zaciśnięciem" h={214}
       legend={[["acc", "oś otworu: to samo miejsce względem stołu"], "stock", "dim"]}
       caption={<>Widok z góry. Program i zero przedmiotu się nie zmieniają, więc wiertło trafia w to samo miejsce stołu. Przesunięcie kostki pokazano w powiększeniu.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -189,7 +189,7 @@ export function WalekOpor() {
   const s = 1.9, ay = 96, r = 17, xU = 104; // czoło uchwytu
   const xL = xU - ws * s;
   return (
-    <Fig id="two" title="Dwa wałki tej samej długości w tym samym uchwycie" h={190}
+    <Fig id="two-walki" title="Dwa wałki tej samej długości w tym samym uchwycie" h={190}
       legend={["stock", "dim"]}
       caption={<>Wałek {WALEK.dl} mm, zaciśnięty na tej samej średnicy. Bez oporu głębokość wsunięcia zależy od tego, jak go włożono. Wartości przyjęte do rachunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -215,7 +215,7 @@ export function WalekOpor() {
           <line x1={xL + WALEK.dl * s} x2={xL + WALEK.dl * s} y1={ay + r + 4} y2={ay + 70} className="p-ext" />
           <Dim c={c} x1={xU} y1={ay + 62} x2={xL + WALEK.dl * s} y2={ay + 62} label={`${wystaje(ws)}`} />
           <T x={xU + 4} y={ay - 64} cls="t-sm t-mut">czoło szczęk</T>
-          {v === "opor" && <T x={xL - 10} y={ay - 18} anchor="end" cls="t-sm t-acc">opór</T>}
+          {v === "opor" && <T x={Math.max(4, r1(xL - 38))} y={ay - 18} cls="t-sm t-acc">opór</T>}
         </g>
       )}
     </Fig>
@@ -305,7 +305,7 @@ export const Zadzior = zPrzykladem(function Zadzior() {
   };
   const pl3 = (v: number) => v.toFixed(3).replace(".", ",");
   return (
-    <Fig id="tzd" title="Zadzior przy oparciu B2 a rozstaw oparć" h={206}
+    <Fig id="tzd" title="Zadzior przy oparciu B2 a rozstaw oparć" h={216}
       legend={[["acc", "położenie z zadziorem"], ["con", "położenie nominalne"], "dim"]}
       caption={<>Widok z góry. Kostka obraca się wokół oparcia B1, a zadzior δ odsuwa ją od B2. Kąt na rysunku powiększono {POW} ×. Przesuń oparcie B2 albo użyj suwaka.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -333,7 +333,7 @@ export const Zadzior = zPrzykladem(function Zadzior() {
           </g>
           <T x={X(B1 + L)} y={py + 26} anchor="middle" cls="t-sm">B2</T>
           <line x1={px} x2={px} y1={py + 30} y2={py + 40} className="p-ext" /><line x1={X(B1 + L)} x2={X(B1 + L)} y1={py + 30} y2={py + 40} className="p-ext" />
-          <Dim c={c} x1={px} y1={py + 38} x2={X(B1 + L)} y2={py + 38} label={`L ${L}`} />
+          <Dim c={c} x1={px} y1={py + 38} x2={X(B1 + L)} y2={py + 38} lside={1} label={`L ${L}`} />
           <line x1={X(XK)} x2={X(XK)} y1={Y(60) - 12} y2={py + 8} className="p-cons" strokeDasharray="2 3" />
           <T x={X(XK) - 4} y={Y(60) - 16} anchor="end" cls="t-sm">przekrój x = {x}</T>
           {delta > 0 && <T x={X(XK) + 6} y={Y(30)} cls="t-sm t-acc t-b">Δ</T>}
@@ -408,7 +408,7 @@ export function Przyleganie() {
   const q = 1.7, bx = 116, bz = 160, hp = 30, kw = KOSTKA.szer * q, kh = KOSTKA.wys * q;
   const kat = u ? -3.2 : 0;
   return (
-    <Fig id="tpr" title="Kostka w imadle: przylega czy uniesiona?" h={212}
+    <Fig id="tpr-kostka" title="Kostka w imadle: przylega czy uniesiona?" h={212}
       legend={[["acc", "odniesienia układu przedmiotu"], "stock"]}
       caption={<>Przekrój poprzeczny przez szczęki, uniesienie powiększone. Szczęka stała daje odniesienie w Y, podkładki w Z, a opór przy końcu szczęki w X (poza przekrojem).</>}
       notes={<div className="wzor-suwaki fig-ws">

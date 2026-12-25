@@ -283,7 +283,7 @@ export const TimeNorm = zPrzykladem(function TimeNorm() {
   const x0 = 20, W = 320, sk = W / Math.max(1.6, w.tk);
   const czesci: [string, number, string, string][] = [["tg", tg, "mht-on", "główny"], ["tp", tp, "p-fill-s2", "pomocniczy"], ["tu", w.tu, "p-fill-s3", "uzupełniający"], ["tpz/N", w.ust, "p-fill-con", "ustawienie na sztukę"]];
   return (
-    <Fig id="tst" title="Z czego składa się czas na sztukę" h={212}
+    <Fig id="tst-sztuka" title="Z czego składa się czas na sztukę" h={212}
       legend={[["acc", "tg: skrawanie"], ["s2", "tp: mocowanie, zdejmowanie"], ["s3", "tu: obsługa, potrzeby fizjologiczne"], ["con", "tpz/N: ustawienie"]]}
       caption={<>Składniki według Politechniki Rzeszowskiej. Przyjęto tp 0,3 min, tu 12% czasu wykonania, ustawienie tpz 30 min i brak przerw technologicznych.</>}
       notes={<div className="wzor-suwaki fig-ws">

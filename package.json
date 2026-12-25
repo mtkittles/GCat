@@ -21,6 +21,7 @@
     "audit:technologia": "tsx scripts/audit-technologia.ts",
     "audit:wzory": "tsx scripts/wzory-tresci.ts",
     "tokeny": "npx --yes tsx scripts/tokeny.ts",
+    "opisy": "ZAPISZ_OPISY=1 vitest run tests/opisy.test.ts",
     "kotwice": "tsx scripts/kotwice.ts",
     "mapa": "tsx scripts/mapa-strony.ts",
     "tresci": "tsx scripts/tresci.ts",

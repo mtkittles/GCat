@@ -20,7 +20,7 @@ function Zbiornik({ czesci, cel }: { czesci: { l: number; n: string; cls: string
   const V = Math.max(cel ?? 0, czesci.reduce((a, x) => a + x.l, 0), 1e-9), wys = czesci.map((x) => (x.l / V) * 150), gora = wys.map((_, i) => 206 - wys.slice(0, i + 1).reduce((a, x) => a + x, 0));
   // podpisy co najmniej 16 jednostek od siebie, też przy cienkiej warstwie koncentratu
   const napis = gora.map((y, i) => y + wys[i] / 2 + 4).reduce<number[]>((a, y) => [...a, a.length ? Math.min(y, a[a.length - 1] - 16) : y], []);
-  return <Fig id="kci" title="Zbiornik" h={240} caption={<>Podział objętości, proporcje zachowane. W rzeczywistości ciecz jest wymieszana.</>}>
+  return <Fig bezOpisow id="kci" title="Zbiornik" h={240} caption={<>Podział objętości, proporcje zachowane. W rzeczywistości ciecz jest wymieszana.</>}>
     {() => <g>{czesci.map((x, i) => <g key={x.n}><rect x={50} y={gora[i]} width={120} height={wys[i]} className={x.cls} /><path d={`M170 ${gora[i] + wys[i] / 2}L186 ${napis[i] - 4}`} className="p-ext" /><T x={190} y={napis[i]} cls="t-sm t-b">{x.n}: {r2(x.l)} l</T></g>)}<path d="M50 44V206H170V44" className="p-con" fill="none" strokeWidth={2.4} /></g>}
   </Fig>;
 }
@@ -28,7 +28,7 @@ function Zbiornik({ czesci, cel }: { czesci: { l: number; n: string; cls: string
 /** Składniki kosztu kolejnego roku, wspólna skala; pierwsze napełnienie osobno, bo wchodzi tylko do pierwszego roku. */
 function Slupki({ k, n }: { k: ReturnType<typeof koszty>; n: number }) {
   const w: [string, number, string][] = [["dolewki", k.dolewki, "cdo-c"], ["napełnienia po wymianie", n * k.napelnienie, "cdo-c"], ["utylizacja", n * k.utylizacja, "cdo-k"], ["praca przy wymianie", n * k.praca, "cdo-w"], ["kontrola i dolewanie", k.obsluga, "cdo-w"], ["pierwsze napełnienie", k.napelnienie, "cdo-c"]], m = Math.max(...w.map((x) => x[1]), 1);
-  return <Fig id="kck" title="Z czego składa się koszt" h={284} caption={<>Pięć górnych słupków to kolejny rok. Pierwsze napełnienie wchodzi tylko do pierwszego roku.</>}>
+  return <Fig bezOpisow id="kck" title="Z czego składa się koszt" h={284} caption={<>Pięć górnych słupków to kolejny rok. Pierwsze napełnienie wchodzi tylko do pierwszego roku.</>}>
     {() => <g>{w.map(([t, v, cls], i) => { const y = 44 + i * 38 + (i === 5 ? 14 : 0); return <g key={t}><T x={16} y={y} cls="t-sm t-b">{t}</T><T x={344} y={y} anchor="end" cls="t-sm t-mono">{`${zl(v)} zł`}</T><rect x={16} y={y + 6} width={Math.max(1, Math.round((v / m) * 3280) / 10)} height={12} className={cls} /></g>; })}<path d="M16 226H344" className="p-ext" /></g>}
   </Fig>;
 }

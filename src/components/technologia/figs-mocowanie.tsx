@@ -167,7 +167,7 @@ const R4 = (x: number, y: number, w: number, h: number) => P([[x, y], [x + w, y]
 /** 08.01: kostka w imadle z góry — co ustala, co dociska */
 export function MiniUstalanie() {
   return (
-    <Fig id="mu1" title="Ustalanie, mocowanie i podparcie" w={320} h={180}>
+    <Fig bezOpisow id="mu1" title="Ustalanie, mocowanie i podparcie" w={320} h={180}>
       {(c) => (
         <g>
           <path d={R4(50, 34, 220, 16)} className="p-fill-acc" /><path d={R4(50, 34, 220, 16)} className="p-acc" fill="none" />
@@ -189,7 +189,7 @@ export function Mini321() {
   const tri = (x: number, y: number) => P([[x, y], [x - 8, y + 12], [x + 8, y + 12]]);
   const triR = (x: number, y: number) => P([[x, y], [x - 12, y - 8], [x - 12, y + 8]]);
   return (
-    <Fig id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
+    <Fig bezOpisow id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
       {(c) => (
         <g>
           <path d={R4(90, 40, 170, 100)} fill={c.hatch} className="p-con" />
@@ -207,7 +207,7 @@ export function Mini321() {
 /** 08.03: imadło — szczęka stała i podkładki */
 export function MiniImadlo() {
   return (
-    <Fig id="mu3" title="Imadło maszynowe" w={320} h={180}>
+    <Fig bezOpisow id="mu3" title="Imadło maszynowe" w={320} h={180}>
       {(c) => (
         <g>
           <path d={R4(40, 146, 240, 18)} className="holder" />
@@ -227,7 +227,7 @@ export function MiniImadlo() {
 /** 08.04: uchwyt trzyszczękowy i kieł, bez numerów */
 export function MiniUchwyt() {
   return (
-    <Fig id="mu4" title="Uchwyty tokarskie i podparcie kłem" w={320} h={180}>
+    <Fig bezOpisow id="mu4" title="Uchwyty tokarskie i podparcie kłem" w={320} h={180}>
       {(c) => (
         <g>
           <line x1={10} x2={310} y1={90} y2={90} className="axis-c" />
@@ -247,7 +247,7 @@ export function MiniUchwyt() {
 /** 08.07: nóż w bloku głowicy, oś wrzeciona */
 export function MiniNoz() {
   return (
-    <Fig id="mu5" title="Mocowanie noża tokarskiego i wytaczaka" w={320} h={180}>
+    <Fig bezOpisow id="mu5" title="Mocowanie noża tokarskiego i wytaczaka" w={320} h={180}>
       {(c) => (
         <g>
           <circle cx={110} cy={92} r={56} fill={c.hatch} className="p-con" />
@@ -293,7 +293,7 @@ export function ProbaBicia() {
 /** 08.05: stożek w gnieździe wrzeciona, styk podświetlony */
 export function MiniZlacze() {
   return (
-    <Fig id="mu6" title="Złącza oprawki z wrzecionem" w={320} h={180}>
+    <Fig bezOpisow id="mu6" title="Złącza oprawki z wrzecionem" w={320} h={180}>
       {(c) => (
         <g>
           <path d={P([[60, 14], [60, 110], [130, 110], [146, 40], [174, 40], [190, 110], [260, 110], [260, 14]])} fill={c.hatch} className="p-con" />
@@ -311,7 +311,7 @@ export function MiniZlacze() {
 /** 08.08: frez od czoła z przesuniętą osią */
 export function MiniBicie() {
   return (
-    <Fig id="mu7" title="Bicie i wysięg narzędzia" w={320} h={180}>
+    <Fig bezOpisow id="mu7" title="Bicie i wysięg narzędzia" w={320} h={180}>
       {() => (
         <g>
           <circle cx={110} cy={90} r={56} className="p-cons" fill="none" />
