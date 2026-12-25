@@ -135,7 +135,7 @@ export function PrzekrojOtworu() {
         <line x1={Z(z) + 30} x2={Z(z) + 30} y1={Y(os - 8)} y2={Y(-dPrev / 2)} className="p-s2 thick" />
         <T x={Z(z) + 34} y={r1((Y(os - 8) + Y(-dPrev / 2)) / 2) + 4} cls="t-sm">{pl(ps.przeciwna, 1)}</T>
         {[[0, "Z0"], [-30, "Z−30"], [-35, "Z−35"]].map(([zz, s]) => <T key={s} x={Z(Number(zz))} y={244} anchor="middle" cls="t-sm t-mono">{s}</T>)}
-        <T x={Z(5) + 11} y={Y(os + 14) - 4} anchor="middle" cls="t-sm">tuleja</T>
+        <T x={354} y={Y(os + 14) - 4} anchor="end" cls="t-sm">tuleja</T>
       </g>}
     </Fig>
   );

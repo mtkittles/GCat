@@ -88,7 +88,7 @@ export function WorkDims({ dims, u, onEdit }: { dims: WDim[]; u: number; onEdit?
               onClick={(e) => { e.stopPropagation(); if (edit) onEdit!(d, [e.clientX, e.clientY]); }}>
               {edit && <title>Kliknij i wpisz wartość w mm</title>}
               <rect x={m[0] - w / 2} y={m[1] - h / 2} width={w} height={h} rx={3 * u} />
-              <text x={m[0]} y={m[1]} style={{ fontSize: 10.5 * u }} dominantBaseline="central" textAnchor="middle">{txt}</text>
+              <text x={m[0]} y={m[1]} style={{ fontSize: 11 * u }} dominantBaseline="central" textAnchor="middle">{txt}</text>
             </g>
           </g>
         );

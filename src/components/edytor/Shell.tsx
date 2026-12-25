@@ -106,11 +106,13 @@ type Device = "desktop" | "tablet" | "phone";
 const DEVICE_W: Record<Device, string> = { desktop: "100%", tablet: "820px", phone: "390px" };
 
 /** Powłoka edytora: górny pasek, baner szkicu, warsztat (dzieci), okna historii i publikacji. */
-export function EditorShell({ d, path, current, crumbs, liveHref, defaultMessage, loadText, view, setView, toolbar, page, panel, status, overlay, previewRys = NONE }: {
+export function EditorShell({ d, path, current, crumbs, liveHref, defaultMessage, loadText, view, setView, toolbar, page, panel, status, overlay, previewRys = NONE, telefon = false }: {
   d: Dokument; path: string; current: string; crumbs: ReactNode; liveHref: string; defaultMessage: string; loadText: (t: string) => void;
   view: View; setView: (v: View) => void; toolbar: ReactNode; page: ReactNode; panel: ReactNode; status: ReactNode; overlay?: ReactNode;
   /** rysunki jeszcze nieopublikowane — podgląd pokazuje je zamiast wersji ze strony */
   previewRys?: unknown[];
+  /** edytor działa też na telefonie: strona u góry, panel pod nią (opisy rysunków) */
+  telefon?: boolean;
 }) {
   const [histOpen, setHistOpen] = useState(false);
   const [pubOpen, setPubOpen] = useState(false);
@@ -126,7 +128,7 @@ export function EditorShell({ d, path, current, crumbs, liveHref, defaultMessage
   const diff = diffLines(d.base.text, current);
 
   return (
-    <div className="ed-shell">
+    <div className={telefon ? "ed-shell is-telefon" : "ed-shell"}>
       <header className="rys-top ed-top">
         <Link href="/edytor" className="ed-back" title="Wszystkie treści">{ei.back}</Link>
         <h1>Edytor treści</h1>
@@ -134,11 +136,11 @@ export function EditorShell({ d, path, current, crumbs, liveHref, defaultMessage
         <span className="rys-saved" role="status">{d.dirty ? "Niezapisane zmiany · szkic w przeglądarce" : "Bez zmian"}{d.note ? ` · ${d.note}` : ""}</span>
         <div className="rys-top-actions">
           <div className="rys-seg ed-viewseg" role="radiogroup" aria-label="Widok">
-            <button type="button" role="radio" aria-checked={view === "edit"} onClick={() => { setPreviewOf(null); setView("edit"); }}>{ei.pen}Edycja</button>
-            <button type="button" role="radio" aria-checked={view === "preview"} onClick={() => openPreview()}>{ei.eye}Podgląd</button>
+            <button type="button" role="radio" aria-checked={view === "edit"} onClick={() => { setPreviewOf(null); setView("edit"); }}>{ei.pen}<span>Edycja</span></button>
+            <button type="button" role="radio" aria-checked={view === "preview"} onClick={() => openPreview()}>{ei.eye}<span>Podgląd</span></button>
           </div>
-          <button type="button" className="btn ghost" onClick={() => setHistOpen(true)}>{ei.history}Historia</button>
-          <a className="btn ghost" href={liveHref} target="_blank" rel="noreferrer">Na stronie ↗</a>
+          <button type="button" className="btn ghost ed-hist" onClick={() => setHistOpen(true)}>{ei.history}Historia</button>
+          <a className="btn ghost ed-live" href={liveHref} target="_blank" rel="noreferrer">Na stronie ↗</a>
           <button type="button" className="btn" onClick={() => { d.setPub({ s: "idle" }); setPubOpen(true); }}>{ei.publish}{d.ja?.mode === "local" ? "Zapisz" : "Opublikuj"}</button>
         </div>
       </header>

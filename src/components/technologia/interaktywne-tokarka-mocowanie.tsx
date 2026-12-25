@@ -40,7 +40,7 @@ export const PrzelozenieBicie = zPrzykladem(function PrzelozenieBicie() {
   const a = (th * Math.PI) / 180, ox = r1(cx + ePx * Math.sin(a)), oy = r1(cy - ePx * Math.cos(a));
   const zatrzymaj = (v: boolean) => { if (v) setT0(t - deg / 90); else { setDeg(Math.round(th)); setZrobione(Math.max(zrobione, biegnie)); } setPlay(v); };
   return (
-    <Fig id="tpb" title="Druga strona tulei: bicie otworu po przełożeniu" h={214}
+    <Fig id="tpb-tuleja" title="Druga strona tulei: bicie otworu po przełożeniu" h={214}
       legend={[["acc", "oś otworu (przesunięcie powiększone)"], "stock"]}
       caption={<>Tuleja z kart noży tokarskich, zaciśnięta szczękami miękkimi na ⌀38, widok od czoła. Czujnik na otworze ⌀26, 5 mm od czoła. W modelu przekrój jest okrągły, a oś otworu przesunięta o 0,010 mm.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -94,7 +94,7 @@ export const PodparcieWalka = zPrzykladem(function PodparcieWalka() {
   }
   const yA = r1(ay + u * amp);
   return (
-    <Fig id="tpw" title="Wałek ⌀40 wysunięty 80 mm: gdzie podeprzeć?" h={186}
+    <Fig id="tpw-podparcie" title="Wałek ⌀40 wysunięty 80 mm: gdzie podeprzeć?" h={186}
       legend={[["acc", "oś po ugięciu (powiększone)"], ["con", "oś bez obciążenia"], "stock"]}
       caption={<>Wałek z lekcji „Ustalanie, mocowanie i podparcie”. Model belki: uchwyt to utwierdzenie, kieł i podtrzymka przy końcu to podpora przegubowa. Ugięcie podano względem końca wałka bez podparcia.</>}
       notes={<div className="wzor-suwaki fig-ws">

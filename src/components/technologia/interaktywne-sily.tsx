@@ -137,7 +137,7 @@ export const KrSplit = zPrzykladem(function KrSplit() {
           <Strz od={[r1((A[0] + k[0]) / 2), r1((A[1] + k[1]) / 2)]} w={[n[0] * 100 * K, n[1] * 100 * K]} k="r" przer />
           <Strz od={[r1((A[0] + k[0]) / 2), r1((A[1] + k[1]) / 2)]} w={[n[0] * 100 * K, 0]} k="f" t={t ? "Ff" : "Fr"} gr={3} />
           <Strz od={[r1((A[0] + k[0]) / 2), r1((A[1] + k[1]) / 2)]} w={[0, n[1] * 100 * K]} k="p" t={t ? "Fp" : "Fa"} gr={3} />
-          <line x1={120} x2={60} y1={t ? 238 : 30} y2={t ? 238 : 30} className="p-cut" markerEnd={c.a("cut")} /><T x={128} y={t ? 242 : 34} cls="t-sm">posuw</T>
+          <line x1={120} x2={60} y1={t ? 238 : 30} y2={t ? 238 : 30} className="p-cut" markerEnd={c.a("cut")} /><T x={52} y={t ? 242 : 34} anchor="end" cls="t-sm">posuw</T>
           <T x={A[0] + 78} y={t ? A[1] + 78 : A[1] - 60} cls="t-mono t-b t-acc">κr {kr}°</T>
         </g>
       )}

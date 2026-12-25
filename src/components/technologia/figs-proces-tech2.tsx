@@ -116,9 +116,9 @@ export function IndexPositions() {
           {holes.map(([x, y], k) => <T key={`t${k}`} x={x + (k === 3 ? -13 : 11)} y={y + (k === 2 ? 16 : -8)} cls="t-sm t-b">{k + 1}</T>)}
           <circle cx={holes[0][0]} cy={holes[0][1]} r={11} className="tool" fill="none" />
           <path d={`M ${cx + R * Math.cos(-0.35)} ${cy + R * Math.sin(-0.35)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos(0.9)} ${cy + R * Math.sin(0.9)}`} className="p-s2" markerEnd={c.a("s2")} fill="none" />
-          <T x={236} y={70} cls="t-sm t-b">wrzeciono nad pozycją 1</T>
-          <T x={236} y={92} cls="t-sm t-mut">stół: oś obrotowa</T>
-          <T x={236} y={110} cls="t-sm t-mut">podział co 90°</T>
+          <T x={222} y={70} cls="t-sm t-b">wrzeciono nad pozycją 1</T>
+          <T x={222} y={92} cls="t-sm t-mut">stół: oś obrotowa</T>
+          <T x={222} y={110} cls="t-sm t-mut">podział co 90°</T>
           <T x={236} y={140} cls="t-sm t-mut">jedno ustawienie,</T>
           <T x={236} y={158} cls="t-sm t-mut">cztery pozycje</T>
         </g>

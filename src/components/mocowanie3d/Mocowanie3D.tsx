@@ -8,10 +8,11 @@ import { Przyciski, Przelaczniki } from "@/components/sterowanie";
 import { useEffect, useRef, useState } from "react";
 import { wariantWyt } from "@/lib/mocowanie";
 import type { EtykietaM, NarzedzieM, ScenaM, WidokM } from "./scena-mocowanie";
+import { zOpisami } from "@/lib/opisy";
 
 const WIDOKI: { k: WidokM; label: string }[] = [{ k: "izo", label: "Izometria" }, { k: "czolo", label: "Od czoła" }, { k: "gora", label: "Z góry" }];
 
-export default function Mocowanie3D() {
+function Mocowanie3D() {
   const box = useRef<HTMLDivElement>(null);
   const scena = useRef<ScenaM | null>(null);
   const [stan, setStan] = useState<"czeka" | "laduje" | "gotowa" | "brak">("czeka");
@@ -65,3 +66,5 @@ export default function Mocowanie3D() {
     </figure>
   );
 }
+
+export default zOpisami("mocowanie-3d", Mocowanie3D);

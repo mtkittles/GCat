@@ -50,7 +50,7 @@ export function WorkTemperature() {
   ];
   const y0 = 66, dy = 24, yb = y0 + dy * rows.length - 6;
   return (
-    <Fig id="tpr" title="Do jakiej temperatury ostrze zachowuje twardość" h={244}
+    <Fig id="tpr-temperatura" title="Do jakiej temperatury ostrze zachowuje twardość" h={244}
       legend={[["acc", "orientacyjna temperatura pracy"]]}
       caption={<>Wartości orientacyjne według Zaleskiego i Matuszaka, dla CBN według Sandvik Coromant; znak „&gt;” oznacza „powyżej”. Temperaturę krawędzi z jednego badania pokazuje osobny rysunek.</>}>
       {() => (
@@ -389,7 +389,7 @@ function Section({ c, ox, oy, k, f, ap, kr, fl, hl, bl }: { c: Parameters<typeof
 export function UncutSection() {
   const k = 46;
   return (
-    <Fig id="tpw" title="Przekrój warstwy: f = 0,4 mm, ap = 2 mm" h={248}
+    <Fig id="tpw-warstwa" title="Przekrój warstwy: f = 0,4 mm, ap = 2 mm" h={248}
       legend={[["allow", "warstwa skrawana"], ["acc", "krawędź skrawająca"], "dim"]}
       caption={<>Pole przekroju f · ap jest w obu przypadkach takie samo; mniejszy kąt κr daje cieńszą i szerszą warstwę. Wymiary w mm.</>}>
       {(c) => (
@@ -438,7 +438,7 @@ export function KcVsThickness() {
             <g key={l}>
               <line x1={X(h)} y1={Y(kc(h))} x2={X(h)} y2={y0} className="p-ext" />
               <circle cx={X(h)} cy={Y(kc(h))} r={4} className="p-fill-s2" />
-              <T x={X(h) + 6} y={Y(kc(h)) - 8} cls="t-sm t-mono">{Math.round(kc(h))} ({l})</T>
+              <T x={X(h) + (h > 0.35 ? 80 : 6)} y={Y(kc(h)) - 8} anchor={h > 0.35 ? "end" : "start"} cls="t-sm t-mono">{Math.round(kc(h))} ({l})</T>
             </g>
           ))}
         </g>

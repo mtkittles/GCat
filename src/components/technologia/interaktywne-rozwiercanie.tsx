@@ -65,9 +65,9 @@ export const WarstwaNaddatku = zPrzykladem(function WarstwaNaddatku({ wariant }:
         {e > 0 && <><line x1={cx + ex} x2={cx + ex} y1={cy - 16} y2={cy + 16} className="p-cons" /><Dim c={c} x1={cx} y1={cy + 34} x2={cx + ex} y2={cy + 34} label="e" lside={1} /></>}
         <path d={P([tip, [tip[0] - 14 * Math.cos(fi - 0.35), tip[1] + 14 * Math.sin(fi - 0.35)], [tip[0] - 14 * Math.cos(fi + 0.35), tip[1] + 14 * Math.sin(fi + 0.35)]])} className="cutter" />
         <circle cx={tip[0]} cy={tip[1]} r={2.6} className={pod > 0 ? "pt-acc" : "pt"} />
-        <T x={244} y={30} cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "Ø30: oś z programu"}</T>
-        <T x={244} y={46} cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "Ø29,6: otwór wstępny"}</T>
-        <T x={244} y={210} cls="t-sm t-dim">warstwa ×{k}</T>
+        <T x={352} y={30} anchor="end" cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "Ø30: oś z programu"}</T>
+        <T x={352} y={46} anchor="end" cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "Ø29,6: otwór wstępny"}</T>
+        <T x={352} y={210} anchor="end" cls="t-sm t-dim">warstwa ×{k}</T>
       </g>}
     </Fig>
   );
@@ -85,7 +85,7 @@ export function PrzejscieRozwiercania() {
         {[[18, cxW - wl - 2], [cxW + wl + 2, cxR - wl - 2], [cxR + wl + 2, 342]].map(([x0, x1]) => <rect key={x0} x={x0} y={Y(0)} width={x1 - x0} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />)}
         <T x={18} y={Y(0) - 4} cls="t-sm t-mono">Z0</T><T x={18} y={Y(-20) + 13} cls="t-sm t-mono">Z−20</T>
         <line x1={18} x2={342} y1={Y(-20)} y2={Y(-20)} className="p-con" />
-        <T x={180} y={Y(-26.6)} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
+        <T x={180} y={Y(-26.6) + 8} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
         {/* wiertło 140° */}
         <path d={P([[cxW - wl, 4], [cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)], [cxW + wl, 4]])} className="cutter" />
         <path d={P([[cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)]], false)} className="p-acc thick" fill="none" />

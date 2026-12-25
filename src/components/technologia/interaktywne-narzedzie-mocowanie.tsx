@@ -65,7 +65,7 @@ export function Zlacza() {
   const chwyt: Pt[] = [[cx - xr(r0), fl], [cx - xr(r0 - dr), yTop + szczel * s], [cx + xr(r0 - dr), yTop + szczel * s], [cx + xr(r0), fl]];
   const yT = yTop + szczel * s;
   return (
-    <Fig id="tzl" title="Złącze oprawki z wrzecionem: co centruje, co zaciska, co przenosi moment" h={232}
+    <Fig id="tzl-wrzeciono" title="Złącze oprawki z wrzecionem: co centruje, co zaciska, co przenosi moment" h={232}
       legend={[["acc", "wybrana funkcja"], ["stock", "wrzeciono"]]}
       caption={<>Przekrój osiowy i przekrój chwytu. Zbieżności stożków narysowano w skali, pozostałe proporcje i szczelinę przy kołnierzu powiększono. Wymiary z norm i katalogów producenta.</>}
       notes={<div className="wzor-suwaki fig-ws">
@@ -122,7 +122,8 @@ function Przekroj({ z, f, cx, cy }: { z: Zl; f: Fn; cx: number; cy: number }) {
       {(z === "sk" || z === "bp") && <circle cx={cx} cy={cy} r={7} className={f === "zacisk" ? "mz-on" : "p-con"} fill="none" />}
       {z === "hsk" && [-1, 1].map((k) => <path key={k} d={R(cx + k * (r - 4) - 5, cy - 6, 10, 12)} className={f === "moment" ? "mz-on" : "holder"} />)}
       {z === "hsk" && [0, 90, 180, 270].map((a) => <circle key={a} cx={r1(cx + (r - 15) * Math.cos((a * Math.PI) / 180))} cy={r1(cy + (r - 15) * Math.sin((a * Math.PI) / 180))} r={4} className={f === "zacisk" ? "mz-on" : "holder"} />)}
-      <T x={cx} y={cy + r + 20} anchor="middle" cls="t-sm t-mut">{z === "hsk" ? "wydrążenie (puste)" : z === "capto" ? "wielokąt o wypukłych bokach" : "przekrój kołowy"}</T>
+      <T x={cx} y={cy + r + 20} anchor="middle" cls="t-sm t-mut">{z === "hsk" ? "wydrążenie (puste)" : z === "capto" ? "wielokąt o wypukłych" : "przekrój kołowy"}</T>
+      {z === "capto" && <T x={cx} y={cy + r + 34} anchor="middle" cls="t-sm t-mut">bokach</T>}
     </g>
   );
 }
@@ -226,8 +227,8 @@ export const BicieOstrzy = zPrzykladem(function BicieOstrzy() {
             <circle cx={cx} cy={cy} r={r1(tor0)} className="p-acc" fill="none" strokeDasharray="4 3" />
             <circle cx={ox} cy={oy} r={Rpx} className="p-cons" fill="none" />
             {[0, 1, 2, 3].map((k) => { const [x, y] = ostrze(k); return <g key={k}><line x1={ox} y1={oy} x2={x} y2={y} className="p-con" /><circle cx={x} cy={y} r={k === 0 ? 5 : 3.5} className={k === 0 ? "mz-on" : "pt"} /></g>; })}
-            <T x={300} y={60} anchor="middle" cls="t-sm">ślad ostrza 1:</T>
-            <T x={300} y={76} anchor="middle" cls="t-sm t-acc">okrąg wokół osi wrzeciona</T>
+            <T x={354} y={60} anchor="end" cls="t-sm">ślad ostrza 1:</T>
+            <T x={354} y={76} anchor="end" cls="t-sm t-acc">okrąg wokół osi wrzeciona</T>
           </>}
           <circle cx={ox} cy={oy} r={3} className="p-fill-acc" />
           <circle cx={cx} cy={cy} r={2} className="cz-os" />
@@ -285,7 +286,7 @@ export const UgiecieWarianty = zPrzykladem(function UgiecieWarianty() {
           {linia(L2, D2, amp, "cutter", "w2")}
           <path d={(() => { const pts: Pt[] = []; for (let x = 0; x <= L2; x += 1) pts.push([r1(hx + x * s), r1(hy + liniaUgiecia(x, L2) * amp)]); return P(pts, false); })()} className="p-acc thick" fill="none" />
           <line x1={tipX - 4} y1={r1(tipY - (D2 / 2) * s * 0.9 - 30)} x2={tipX - 4} y2={r1(tipY - (D2 / 2) * s * 0.9 - 3)} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={tipX + 2} y={r1(tipY - (D2 / 2) * s * 0.9 - 20)} cls="t-sm t-b">F⊥</T>
+          <T x={Math.min(340, tipX + 2)} y={Math.max(12, r1(tipY - (D2 / 2) * s * 0.9 - 20))} cls="t-sm t-b">F⊥</T>
           <line x1={hx} x2={hx} y1={hy + 40} y2={hy + 104} className="p-ext" /><line x1={tipX} x2={tipX} y1={tipY + 20} y2={hy + 104} className="p-ext" />
           <Dim c={c} x1={hx} y1={hy + 98} x2={tipX} y2={hy + 98} label={`L₂ ${L2}`} />
         </g>

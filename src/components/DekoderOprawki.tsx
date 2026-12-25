@@ -60,7 +60,7 @@ function Rysunek({ z, poz, idp }: { z: Record<PozOprId, string | undefined>; poz
   const tr = lewa ? "matrix(-1 0 0 1 240 0)" : undefined;
 
   // czoło trzonka (h × b), z płytką pod kątem przyłożenia
-  const ex = 290, ey = 70, sw = Math.max(26, Math.min(44, b * 1.5)), sh = Math.max(26, Math.min(44, h * 1.5));
+  const ex = 282, ey = 70, sw = Math.max(26, Math.min(44, b * 1.5)), sh = Math.max(26, Math.min(44, h * 1.5));
   const t = 7, off = Math.tan(rad(alfa)) * t * 1.6;
   const plE: Pt[] = [[ex - 4, ey - t], [ex + sw * 0.55, ey - t], [ex + sw * 0.55 - off, ey], [ex - 4 + off, ey]];
 

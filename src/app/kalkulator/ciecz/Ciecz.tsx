@@ -20,7 +20,7 @@ function Zbiornik({ czesci, cel }: { czesci: { l: number; n: string; cls: string
   const V = Math.max(cel ?? 0, czesci.reduce((a, x) => a + x.l, 0), 1e-9), wys = czesci.map((x) => (x.l / V) * 150), gora = wys.map((_, i) => 206 - wys.slice(0, i + 1).reduce((a, x) => a + x, 0));
   // podpisy co najmniej 16 jednostek od siebie, też przy cienkiej warstwie koncentratu
   const napis = gora.map((y, i) => y + wys[i] / 2 + 4).reduce<number[]>((a, y) => [...a, a.length ? Math.min(y, a[a.length - 1] - 16) : y], []);
-  return <Fig id="kci" title="Zbiornik" h={240} caption={<>Podział objętości, proporcje zachowane. W rzeczywistości ciecz jest wymieszana.</>}>
+  return <Fig bezOpisow id="kci" title="Zbiornik" h={240} caption={<>Podział objętości, proporcje zachowane. W rzeczywistości ciecz jest wymieszana.</>}>
     {() => <g>{czesci.map((x, i) => <g key={x.n}><rect x={50} y={gora[i]} width={120} height={wys[i]} className={x.cls} /><path d={`M170 ${gora[i] + wys[i] / 2}L186 ${napis[i] - 4}`} className="p-ext" /><T x={190} y={napis[i]} cls="t-sm t-b">{x.n}: {r2(x.l)} l</T></g>)}<path d="M50 44V206H170V44" className="p-con" fill="none" strokeWidth={2.4} /></g>}
   </Fig>;
 }
@@ -28,7 +28,7 @@ function Zbiornik({ czesci, cel }: { czesci: { l: number; n: string; cls: string
 /** Składniki kosztu kolejnego roku, wspólna skala; pierwsze napełnienie osobno, bo wchodzi tylko do pierwszego roku. */
 function Slupki({ k, n }: { k: ReturnType<typeof koszty>; n: number }) {
   const w: [string, number, string][] = [["dolewki", k.dolewki, "cdo-c"], ["napełnienia po wymianie", n * k.napelnienie, "cdo-c"], ["utylizacja", n * k.utylizacja, "cdo-k"], ["praca przy wymianie", n * k.praca, "cdo-w"], ["kontrola i dolewanie", k.obsluga, "cdo-w"], ["pierwsze napełnienie", k.napelnienie, "cdo-c"]], m = Math.max(...w.map((x) => x[1]), 1);
-  return <Fig id="kck" title="Z czego składa się koszt" h={284} caption={<>Pięć górnych słupków to kolejny rok. Pierwsze napełnienie wchodzi tylko do pierwszego roku.</>}>
+  return <Fig bezOpisow id="kck" title="Z czego składa się koszt" h={284} caption={<>Pięć górnych słupków to kolejny rok. Pierwsze napełnienie wchodzi tylko do pierwszego roku.</>}>
     {() => <g>{w.map(([t, v, cls], i) => { const y = 44 + i * 38 + (i === 5 ? 14 : 0); return <g key={t}><T x={16} y={y} cls="t-sm t-b">{t}</T><T x={344} y={y} anchor="end" cls="t-sm t-mono">{`${zl(v)} zł`}</T><rect x={16} y={y + 6} width={Math.max(1, Math.round((v / m) * 3280) / 10)} height={12} className={cls} /></g>; })}<path d="M16 226H344" className="p-ext" /></g>}
   </Fig>;
 }
@@ -77,8 +77,8 @@ export default function Ciecz({ children }: { children?: ReactNode }) {
           <div className="fig-ws"><div className="ia-akcje"><Przywroc onClick={() => { setP(START); setKd(KP); setNr((n) => n + 1); }} /></div></div>
         </section>
         <section className="calc-card calc-formulas kal-sz"><h2 className="calc-h">Jak to policzono</h2>
-          {t === "koszty" && <><Wz label="Jedno napełnienie" f={String.raw`K_n &= V \cdot \frac{c}{100} \cdot p_k + V \cdot \left(1 - \frac{c}{100}\right) \cdot \frac{p_w}{1000}`} sub={String.raw`&= \mathbf{${tx(Math.round(kk.napelnienie * 100) / 100)}}\ \text{zł}`} />
-            <Wz label="Jedna wymiana" f={String.raw`K_w &= K_n + V \cdot p_u + t_w \cdot s`} sub={String.raw`&= ${tx(Math.round(kk.napelnienie * 100) / 100)} + ${tx(kd.V)} \cdot ${tx(kd.ut)} + ${tx(kd.hw)} \cdot ${tx(kd.st)} = \mathbf{${tx(Math.round(kk.wymiana * 100) / 100)}}\ \text{zł}`} />
+          {t === "koszty" && <><Wz label="Jedno napełnienie" f={String.raw`K_n &= V \cdot \frac{c}{100} \cdot p_k \\ &\quad + V \cdot \left(1 - \frac{c}{100}\right) \cdot \frac{p_w}{1000}`} sub={String.raw`&= ${tx(kd.V)} \cdot \frac{${tx(kd.c)}}{100} \cdot ${tx(kd.pk)} \\ &\quad + ${tx(kd.V)} \cdot \left(1 - \frac{${tx(kd.c)}}{100}\right) \cdot \frac{${tx(kd.pw)}}{1000} \\ &= \mathbf{${tx(Math.round(kk.napelnienie * 100) / 100)}}\ \text{zł}`} />
+            <Wz label="Jedna wymiana" f={String.raw`K_w &= K_n + V \cdot p_u + t_w \cdot s`} sub={String.raw`&= ${tx(Math.round(kk.napelnienie * 100) / 100)} + ${tx(kd.V)} \cdot ${tx(kd.ut)} + ${tx(kd.hw)} \cdot ${tx(kd.st)} \\ &= \mathbf{${tx(Math.round(kk.wymiana * 100) / 100)}}\ \text{zł}`} />
             <Wz label="Kolejny rok" f={String.raw`K &= K_d + n \cdot K_w + t_k \cdot T \cdot s`} sub={String.raw`&= ${tx(Math.round(kk.dolewki * 100) / 100)} + ${tx(kd.n)} \cdot ${tx(Math.round(kk.wymiana * 100) / 100)} + ${tx(kd.hk)} \cdot ${tx(kd.tyg)} \cdot ${tx(kd.st)} \\[0.4em] &= \mathbf{${tx(Math.round(kk.kolejny * 100) / 100)}}\ \text{zł}`} />
             <p className="calc-range">Koszt dolewek K<sub>d</sub> liczy się jak napełnienie: {zl(kk.litryDolewek)} l o stężeniu {st(kd.cd)}%.</p></>}
           {t === "nowa" && <Wz label="Koncentrat" f={String.raw`V_k &= V \cdot \frac{c}{100}`} sub={String.raw`&= ${tx(p.V)} \cdot \frac{${tx(p.c)}}{100} = \mathbf{${tx(m.koncentrat)}}\ \text{l}`} />}

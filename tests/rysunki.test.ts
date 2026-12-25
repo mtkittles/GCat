@@ -36,13 +36,13 @@ const bok = (e: Element, stop: Element) => { const l: Element[] = []; for (let x
 /** rozmiar i krój jak w globals.css (.fig svg text, .t-*), wartości style i fontSize mają pierwszeństwo */
 function pismo(t: Element) {
   const k = klasy(t); let px = 11, mono = false;
-  if (k.includes("t-mono")) { px = 10.5; mono = true; }
+  if (k.includes("t-mono")) { px = 11; mono = true; }
   if (k.includes("t-big")) px = 14;
-  if (k.includes("t-sm")) px = 9.5;
+  if (k.includes("t-sm")) px = 11;
   if (k.includes("t-ax")) px = 11.5;
-  if (k.includes("t-tick")) { px = 9.5; mono = true; }
+  if (k.includes("t-tick")) { px = 11; mono = true; }
   if (k.includes("step-n")) { px = 11; mono = true; }
-  if (t.closest(".rz-ark")) px = 10; // arkusz rzutów ma własny rozmiar (narzedzie3d.css)
+  if (t.closest(".rz-ark")) px = 11; // arkusz rzutów ma własny rozmiar (narzedzie3d.css)
   const w = /font-size:\s*([\d.]+)px/.exec(t.getAttribute("style") ?? "")?.[1] ?? t.getAttribute("font-size"); if (w) px = parseFloat(w);
   return { px, mono, gruby: k.some((x) => x === "t-b" || x === "t-ax" || x === "step-n") };
 }
@@ -63,6 +63,20 @@ function napisy(svg: Element): Ramka[] {
 const rysunki = Object.entries(diagrams).map(([k, f]) => { const el = document.createElement("div"); el.innerHTML = renderToStaticMarkup(createElement(Fragment, null, f())); return { k, svg: [...el.querySelectorAll("svg[viewBox]")].filter((s) => s.getAttribute("role") === "img") }; });
 
 describe("rysunki rejestru", () => {
+  it("najmniejszy napis ma 11 px na telefonie o szerokości 390 px (rysunek zajmuje całą szerokość ekranu)", () => {
+    // rozmiary przyjęte w pismo() muszą się zgadzać z arkuszem
+    const css = (sel: string) => parseFloat(new RegExp(`${sel.replace(/[.]/g, "\\.")} \\{[^}]*?(?:font-size: |font: [^;]*?)([\\d.]+)px`).exec(CSS)?.[1] ?? "0");
+    expect([".fig svg text", ".fig svg .t-sm", ".fig svg .t-tick", ".fig svg .t-ax", ".rz-ark text", ".t3d-wyk text"].map(css)).toEqual([11, 11, 11, 11.5, 11, 11]);
+    expect(css(".fig.fig-szer svg text")).toBe(12.5);
+    const zle = new Set<string>();
+    for (const { k, svg } of rysunki) for (const s of svg) {
+      const w = parseFloat(s.getAttribute("viewBox")!.split(/\s+/)[2]), szer = !!s.closest(".fig-szer");
+      if (!s.closest(".fig")) continue;
+      for (const t of s.querySelectorAll("text")) { const px = Math.max(pismo(t).px, szer ? 12.5 : 0) * (390 / w); if ((t.textContent ?? "").trim() && px < 10.95 && !t.closest("[data-gdt]")) zle.add(`${k}: „${t.textContent}” ${px.toFixed(1)} px`); }
+    }
+    expect([...zle]).toEqual([]);
+  });
+
   it("jest co sprawdzać", () => { expect(rysunki.length).toBeGreaterThan(300); expect(rysunki.reduce((a, r) => a + r.svg.reduce((b, s) => b + napisy(s).length, 0), 0)).toBeGreaterThan(3000); });
 
   it("napisy mieszczą się w polu rysunku", () => {
@@ -73,7 +87,7 @@ describe("rysunki rejestru", () => {
 
   it("napisy nie nachodzą na siebie", () => {
     const zle: string[] = [];
-    for (const { k, svg } of rysunki) for (const s of svg) napisy(s).forEach((a, i, l) => { for (const b of l.slice(i + 1)) { const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ix > 2 && iy > Math.min(a.y1 - a.y0, b.y1 - b.y0) * 0.35) zle.push(`${k}: „${a.t}” i „${b.t}”`); } });
+    for (const { k, svg } of rysunki) for (const s of svg) napisy(s).forEach((a, i, l) => { for (const b of l.slice(i + 1)) { const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ix > 2 && iy > Math.min(a.y1 - a.y0, b.y1 - b.y0) * 0.1) zle.push(`${k}: „${a.t}” i „${b.t}”`); } });
     expect(zle).toEqual([]);
   });
 

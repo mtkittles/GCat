@@ -34,6 +34,12 @@ describe("standard UI — typografia", () => {
     expect(bad).toEqual([]);
   });
 
+  it("etykieta kolumny w tabeli na telefonie nie jest pozycjonowana (długa zachodziłaby na następny wiersz)", () => {
+    const zle: string[] = [];
+    for (const file of CSS) postcss.parse(readFileSync(file, "utf8")).walkRules(/data-label.*::before/, (r) => { r.walkDecls("position", (d) => { if (d.value === "absolute") zle.push(`${file} ${r.selector}`); }); });
+    expect(zle).toEqual([]);
+  });
+
   it("treść lekcji ma jeden rozmiar z resztą tekstu", () => {
     const g = readFileSync("src/app/globals.css", "utf8");
     expect(g).toMatch(/--fs-lesson: 1rem;/);

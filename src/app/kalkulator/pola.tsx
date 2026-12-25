@@ -3,6 +3,7 @@
 import WzorPrzewijany from "@/components/WzorPrzewijany";
 import { useEffect, useEffectEvent, useState } from "react";
 import NumberFlow from "@number-flow/react";
+import { skladWz } from "./wz";
 
 export const pl = (v: number | string) => String(v).replace(".", ",");
 
@@ -110,7 +111,7 @@ export function Wz({ label, f, sub }: { label: string; f: string; sub: string })
     <div className="calc-wz">
       <div className="wzor-lab">{label}</div>
       {tex
-        ? <WzorPrzewijany html={tex(`\\begin{aligned}${f} \\\\[0.4em] ${sub}\\end{aligned}`, true)} />
+        ? <WzorPrzewijany html={tex(skladWz(f, sub), true)} />
         : <div className="wzor-f is-wait" aria-busy="true" />}
     </div>
   );

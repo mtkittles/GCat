@@ -12,6 +12,7 @@ import { ramka } from "@/components/technologia/interaktywne-pomiar";
 import { useModel3D, usePrzejazd } from "./hak-sceny";
 import { zgodna } from "./logika";
 import { normalna, ocenaP, odchP, zarysY, type BladP, type RodzajP } from "./logika-profil";
+import { zOpisami } from "@/lib/opisy";
 
 const um = (v: number) => { const r = Math.round(v); return `${(r / 1000 || 0).toFixed(r % 10 ? 3 : 2).replace("-", "−").replace(".", ",")} mm`; };
 const START: Record<RodzajP, BladP> = { linia: { n: 0, w: 20, p: 10, s: 0 }, powierzchnia: { n: 15, w: 10, p: 0, s: 0 } };
@@ -30,7 +31,7 @@ function Zapis({ r, t, bazy }: { r: RodzajP; t: string; bazy: boolean }) {
   );
 }
 
-export default function Profil3D({ rodzaj: r }: { rodzaj: RodzajP }) {
+function Profil3D({ rodzaj: r }: { rodzaj: RodzajP }) {
   const id = useId(), lin = r === "linia";
   const [b, setB] = useState<BladP>(START[r]), [t, setT] = useState(50), [bazy, setBazy] = useState(true), [v, setV] = useState(0.6);
   const laduj = useCallback((x: HTMLElement, po: () => void) => import("./scena-profil").then(({ utworz }) => utworz(x, r, po)), [r]);
@@ -79,3 +80,5 @@ export default function Profil3D({ rodzaj: r }: { rodzaj: RodzajP }) {
     </figure>
   );
 }
+
+export default zOpisami((p) => `profil-3d-${p.rodzaj}`, Profil3D);

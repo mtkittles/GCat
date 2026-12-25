@@ -33,7 +33,7 @@ export default function Trwalosc({ children }: { children?: ReactNode }) {
           <div className="calc-grid">{pole("ts0", "Czas skrawania części", "min", 10000)}{pole("v0", "przy prędkości", "m/min", 5000)}{pole("tz", "Wymiana krawędzi", "min", 1000)}{pole("st", "Stawka maszyny", "zł/h", 100000)}{pole("cena", "Cena płytki", "zł", 100000)}{pole("kr", "Krawędzie w płytce", "", 100, true)}{pole("kw", "Krawędzie wykorzystane", "", 100)}{pole("v", "Prędkość do porównania", "m/min", 5000)}</div>
           <p className="calc-range">Krawędzie wykorzystane to średnia z Twoich danych, może być ułamkowa. Koszt krawędzi nie obejmuje oprawki, wymiany ani pozostałych kosztów produkcji.</p>
         </section>
-        <div className="kal-fig">{ok ? <Fig id="ktr" title="Koszt i czas jednej części" h={378} legend={LEG_KOSZT} caption={t === "proby" ? <>Pas to zakres Twoich prób. Linia przerywana to ekstrapolacja.</> : <>Nie podano zakresu prób, więc kalkulator nie pokaże, gdzie zaczyna się ekstrapolacja.</>}>{(c) => <Panele c={c} s={s} k={k} v={p.v} proby={t === "proby" ? [a, b] : null} />}</Fig> : <p className="note note-tip">Wykres pojawi się, gdy dane dadzą wynik.</p>}</div>
+        <div className="kal-fig">{ok ? <Fig bezOpisow id="ktr" title="Koszt i czas jednej części" h={378} legend={LEG_KOSZT} caption={t === "proby" ? <>Pas to zakres Twoich prób. Linia przerywana to ekstrapolacja.</> : <>Nie podano zakresu prób, więc kalkulator nie pokaże, gdzie zaczyna się ekstrapolacja.</>}>{(c) => <Panele c={c} s={s} k={k} v={p.v} proby={t === "proby" ? [a, b] : null} />}</Fig> : <p className="note note-tip">Wykres pojawi się, gdy dane dadzą wynik.</p>}</div>
         <section className="calc-card calc-side kal-out"><h2 className="calc-h">Wynik</h2><StaleNote show={stale} />
           {!stale && !s.ok && <p className="note note-warn">{POWOD[s.powod]}</p>}
           {!stale && zaDuzo && <p className="note note-warn">Wykorzystanych krawędzi nie może być więcej niż w płytce.</p>}
@@ -55,7 +55,7 @@ export default function Trwalosc({ children }: { children?: ReactNode }) {
             <Wz label="Koszt wykorzystanej krawędzi" f={String.raw`K_n &= \frac{\text{cena płytki}}{\text{krawędzie wykorzystane}}`} sub={String.raw`&= \frac{${tx(p.cena)}}{${tx(p.kw)}} = \mathbf{${tx(Kn, 2)}}\ \text{zł}`} />
             {t === "proby" && <Wz label="Wykładnik" f={String.raw`m &= \frac{\ln(v_1 / v_2)}{\ln(T_2 / T_1)}`} sub={String.raw`&= \frac{\ln(${tx(p.v1)} / ${tx(p.v2)})}{\ln(${tx(p.T2)} / ${tx(p.T1)})} = \mathbf{${tx(s.m, 4)}}`} />}
             <Wz label="Trwałość dla najniższego kosztu" f={String.raw`T_e &= \left(\tfrac{1}{m} - 1\right)\left(t_z + \tfrac{K_n}{K_o}\right)`} sub={String.raw`&= ${tx(o.wsp)} \cdot \left(${tx(p.tz)} + \tfrac{${tx(Kn)}}{${tx(p.st / 60)}}\right) \\[0.4em] &= \mathbf{${tx(o.Te, 2)}}\ \text{min}`} />
-            <Wz label="Prędkość dla najniższego kosztu" f={String.raw`v_e &= \frac{C}{T_e^{\,m}}`} sub={String.raw`&= \mathbf{${tx(o.ve, 1)}}\ \text{m/min}`} />
+            <Wz label="Prędkość dla najniższego kosztu" f={String.raw`v_e &= \frac{C}{T_e^{\,m}}`} sub={String.raw`&= \frac{${tx(s.C, 1)}}{${tx(o.Te, 2)}^{${tx(s.m, 4)}}} = \mathbf{${tx(o.ve, 1)}}\ \text{m/min}`} />
             <Wz label="Trwałość dla największej wydajności" f={String.raw`T_w &= \left(\tfrac{1}{m} - 1\right) t_z`} sub={String.raw`&= ${tx(o.wsp)} \cdot ${tx(p.tz)} = \mathbf{${tx(o.Tw, 2)}}\ \text{min}`} />
           </> : <p className="calc-range">Dla tych danych model nie ma rozwiązania.</p>}
         </section>

@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Przywroc, Suwak } from "@/components/sterowanie";
 import { tex } from "@/components/Wzor";
+import { zOpisami } from "@/lib/opisy";
 
 /*
   Stała prędkość skrawania (G96): obroty rosną, gdy średnica maleje,
@@ -14,7 +15,7 @@ const DMAX = 80, NMAX = 4500;
 const X = (d: number) => L + (d / DMAX) * (R - L);
 const Y = (n: number) => B - (n / NMAX) * (B - T);
 
-export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number }) {
+function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number }) {
   const id = useId(), pl = (x: number) => String(x).replace(".", ",");
   const [d, setD] = useState(40);
   const [vc, setVc] = useState(vc0);
@@ -61,3 +62,5 @@ export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; 
     </figure>
   );
 }
+
+export default zOpisami("css", CssWidget);

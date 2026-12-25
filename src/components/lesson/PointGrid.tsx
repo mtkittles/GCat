@@ -31,7 +31,7 @@ export function PointGrid({ id, title, picked, onPick, target, reveal, guides, s
   };
   const ok = picked && target && picked[0] === target[0] && picked[1] === target[1];
   return (
-    <Fig id={id} title={title} h={256}>
+    <Fig bezOpisow id={id} title={title} h={256}>
       {(c) => (
         <g>
           <Grid m={m} range={RANGE} c={c} />

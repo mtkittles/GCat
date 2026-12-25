@@ -25,7 +25,7 @@ function Panel({ y0, y1, napis, jedn, min, max, pkt, xs, wyb }: { y0: number; y1
 export function Trend({ id, z, wpisy, wyb, notes }: { id: string; z: Zbiornik; wpisy: Wpis[]; wyb: number; notes?: React.ReactNode }) {
   const t = wpisy.map((w) => Date.parse(w.data)), a = t[0], b = t[t.length - 1], xs = t.map((v) => (b === a ? (X0 + X1) / 2 : r1(X0 + 10 + ((v - a) / (b - a)) * (X1 - X0 - 20)))), o = wpisy.map((w) => ocena(w, z));
   const poza = o.some((x) => [x.c, x.ph].some((s) => s === "nisko" || s === "wysoko")), zakres = [z.cMin, z.cMax, z.phMin, z.phMax].some((v) => v !== null);
-  return <Fig id={id} title="Stężenie i pH w czasie" h={262}
+  return <Fig bezOpisow id={id} title="Stężenie i pH w czasie" h={262}
     caption={zakres ? <>Pas to zakres z karty produktu.{poza && " Trójkąt oznacza wynik poza zakresem."}</> : <>Wpisz zakresy z karty produktu, żeby zobaczyć, które wyniki się w nich mieszczą.</>} notes={notes}>
     {() => <g>
       {wyb >= 0 && <path d={`M${xs[wyb]} 30V232`} className="p-cons" />}

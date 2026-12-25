@@ -13,10 +13,10 @@ export function GdtPreview() {
         <rect x="79" y="59" width="102" height="102" className="pv-mut-s pv-dash" fill="none" />
         <g className="pq-os"><circle cx="130" cy="110" r="8" className="pq-pkt" /></g>
         <g className="pv-ink2-s"><rect x="276" y="62" width="244" height="44" fill="none" /><path d="M320 62v44M412 62v44M448 62v44M484 62v44" /><circle cx="298" cy="84" r="8" /><path d="M283 84h30M298 69v30" /></g>
-        <g className="pv-code pv-t-ink2" style={{ fontSize: 20 }}>
+        <g className="pv-code pv-t-ink2" style={{ fontSize: 21 }}>
           <text x="366" y="91" textAnchor="middle">⌀0,2</text><text x="430" y="91" textAnchor="middle">A</text><text x="466" y="91" textAnchor="middle">B</text><text x="502" y="91" textAnchor="middle">C</text>
         </g>
-        <g className="pv-code" style={{ fontSize: 15 }}><text x="276" y="140" className="pv-t-mut">oś otworu w walcu ⌀0,2 mm</text><text x="276" y="164" className="pv-t-mut">liczonym od baz A, B i C</text></g>
+        <g className="pv-code" style={{ fontSize: 21 }}><text x="276" y="142" className="pv-t-mut">oś otworu w walcu</text><text x="276" y="170" className="pv-t-mut">⌀0,2 od baz A, B, C</text></g>
       </svg>
     </div>
   );

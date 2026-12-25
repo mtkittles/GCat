@@ -6,12 +6,13 @@ import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przelaczniki, Przyciski, useClock, WidokPoczatkowy } from "@/components/sterowanie";
 import { PROP_4140, wypadkowa } from "@/lib/sily";
 import SchematToczenia from "./SchematToczenia";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-toczenie").then(({ utworz }) => utworz(w, po));
 const ZEST = { pomiar: PROP_4140, rachunek: { fc: 400 / 500, ff: 300 / 500, fp: 0 } } as const;
 const proc = (x: number) => `${Math.round(x * 100)}%`;
 
-export default function Toczenie3D() {
+function Toczenie3D() {
   const [na, setNa] = useState("noz"), [dane, setDane] = useState<"pomiar" | "rachunek">("pomiar"), [wyp, setWyp] = useState(true);
   const [ref, czas, play, setPlay] = useClock();
   const { box, et, scena, stan } = useModel3D(laduj, "");
@@ -47,3 +48,5 @@ export default function Toczenie3D() {
     </figure>
   );
 }
+
+export default zOpisami("sily-toczenie-3d", Toczenie3D);

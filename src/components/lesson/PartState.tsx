@@ -40,7 +40,7 @@ function MillState({ lessonId }: { lessonId: string }) {
     return `M ${p(0)} A ${r * m.u} ${r * m.u} 0 1 0 ${p(-Math.PI / 2)}`;
   };
   return (
-    <Fig id={`ps-${lessonId}`} code="XY" title={`Stan płytki po lekcji ${lessonId} — widok z góry`} h={224}
+    <Fig bezOpisow id={`ps-${lessonId}`} code="XY" title={`Stan płytki po lekcji ${lessonId} — widok z góry`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
       caption={<>Pomarańczowo — to, co program obrabia od tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
       {(c) => (
@@ -90,7 +90,7 @@ function LatheState({ lessonId }: { lessonId: string }) {
   const poly = (mirror: boolean) => (mirror ? view : pts).map(([z, r]) => `${m.X(z)},${m.Y(mirror ? -r : r)}`).join(" ");
   const fresh = ["rough", "steps", "radii", "groove", "hole", "face"].some(isNew);
   return (
-    <Fig id={`ps-${lessonId}`} code="Ø" title={`Stan wałka po lekcji ${lessonId} — widok z boku`} h={224}
+    <Fig bezOpisow id={`ps-${lessonId}`} code="Ø" title={`Stan wałka po lekcji ${lessonId} — widok z boku`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
       caption={<>Górna połowa w przekroju, linia przerywana — pręt Ø40. Pomarańczowo — kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
       {(c) => (

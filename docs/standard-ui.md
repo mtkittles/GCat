@@ -235,6 +235,17 @@ Pilnuje `tests/sterowanie.test.ts`.
 - **Miejsce** — sterowanie pod rysunkiem, w tej kolejności: wybór i suwaki, przyciski, wynik, objaśnienie i pytania.
 - **Pulpit symulatora** (CYCLE START, FEED HOLD) naśladuje maszynę i zostaje; wspólny z grafikami jest tylko wygląd paska postępu.
 
+## Napisy na rysunku i opisy do edycji (zatwierdzone 2026-12-25, paczka 3a audytu)
+
+- **Najmniejszy napis: 11 px** na telefonie (390 px) i na komputerze. W polu 360 jednostek najmniejsze pismo ma 11 jednostek.
+  `t-sm`, `t-tick` i `t-mono` różnią się krojem i kolorem, nie rozmiarem.
+- **Telefon:** rysunek zajmuje całą szerokość ekranu wszędzie (karty, artykuły, lekcje, słownik, kalkulatory), a w ramce od krawędzi do krawędzi.
+- **Pole szersze niż 400 jednostek** dostaje na telefonie pismo 12,5 (klasa `fig-szer`, dopisuje ją `Fig`). Nowe rysunki robimy w polu 360.
+- **Napisy nie stykają się** ze sobą i nie wychodzą poza pole, także przy skrajnym położeniu suwaka.
+- **Opisy zmienia się w edytorze**, nie w kodzie: `/edytor/rysunki` albo ołówek w pasku rysunku w trybie edycji. Liczby są zablokowane, bo wynikają z kształtu.
+  Ten edytor działa też na telefonie: rysunek u góry, pola pod nim (`EditorShell telefon`).
+- `id` rysunku jest niepowtarzalne w całym serwisie; po nim nazywa się plik `content/opisy/<id>.yaml`.
+
 ## Tabela liczb i pokaz 3D (wzory 2026-12-07, pilot: `/labs/wiertlo-pod-gwint`)
 
 **Tabela liczb — `<Table uklad="liczby">`.** Domyślnie tabela z ≥ 4 kolumnami na telefonie rozpada się na karty (`tbl-stack`),

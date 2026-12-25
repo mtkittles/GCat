@@ -15,7 +15,7 @@ const zf = (z: number) => (Number.isInteger(z) ? pl(z, 0) : Number.isInteger(z *
 const P = (p: [number, number][]) => p.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join("") + "Z";
 
 /* ================= 04.11: rodzaje gwintowników, na telefonie 2 × 2 ================= */
-const TYPY = [["proste", "rowki proste", "(wiór w rowkach)"], ["ostrze", "ostrze śrubowe", "(wiór do przodu)"], ["srubowe", "rowki śrubowe", "(wiór ku chwytowi)"], ["brak", "wygniatak", "(bez wióra)"]] as const;
+const TYPY = [["proste", "rowki proste", "(wiór w rowkach)"], ["ostrze", "ostrze śrubowe", "(wiór do przodu)"], ["srubowe", "rowki śrubowe", "(wiór do chwytu)"], ["brak", "wygniatak", "(bez wióra)"]] as const;
 export function RodzajeGwintownikow() {
   const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, hw = 18;
   const poz = (i: number): [number, number] => (waski ? [i % 2 ? 268 : 92, Math.floor(i / 2) * 250] : [50 + i * 90, 0]);

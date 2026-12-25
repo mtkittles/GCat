@@ -51,7 +51,7 @@ export function TrzyRuchy() {
   const plytka: Pkt[] = [[ox, oy], ka, [ka[0] + kb[0] - ox, ka[1] + kb[1] - oy], kb], sr: Pkt = [plytka[2][0], plytka[2][1]];
   const o = OPIS[r];
   return (
-    <Fig id="ttr" title={`Trzy ruchy noża: ${o.nazwa.toLowerCase()}`} h={236} legend={[["acc", "ruch główny, krawędź"], ["con", "ruch posuwowy"], "stock"]}
+    <Fig id="ttr-ruchy" title={`Trzy ruchy noża: ${o.nazwa.toLowerCase()}`} h={236} legend={[["acc", "ruch główny, krawędź"], ["con", "ruch posuwowy"], "stock"]}
       caption="Pręt ⌀32 w przekroju, wymiary w jednej skali. Naddatek na czole jest pogrubiony."
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Ruch noża" radio v={r} set={(v) => { setR(v as Ruch); p.odNowa(); }} items={(Object.keys(OPIS) as Ruch[]).map((k) => [k, OPIS[k].nazwa])} />

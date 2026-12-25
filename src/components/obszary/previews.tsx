@@ -18,12 +18,12 @@ export function CncPreview() {
       <path d="M60 165V24H130" className="pv-g0 pv-dash" />
       <path className="pv-g1 pv-trace" pathLength={100}
         d="M130 24V60H150v76a14 14 0 0 0 14 14h192a14 14 0 0 0 14-14V54a14 14 0 0 0-14-14H164a14 14 0 0 0-14 14" />
-      <g className="pv-code">
-        <text x="396" y="58" className="pv-t-mut">N30 G41 D1</text>
-        <text x="396" y="80" className="pv-t-g1">N40 G01 Y136.</text>
-        <text x="396" y="102" className="pv-t-g2">N50 G03 X164.</text>
-        <text x="396" y="124" className="pv-t-g2">  Y150. R14.</text>
-        <text x="396" y="146" className="pv-t-g1">N60 G01 X356.</text>
+      <g className="pv-code" style={{ fontSize: 18 }}>
+        <text x="392" y="56" className="pv-t-mut">G41 D1</text>
+        <text x="392" y="80" className="pv-t-g1">G01 Y136.</text>
+        <text x="392" y="104" className="pv-t-g2">G03 X164.</text>
+        <text x="392" y="128" className="pv-t-g2">Y150. R14.</text>
+        <text x="392" y="152" className="pv-t-g1">G01 X356.</text>
       </g>
     </svg>
   );
@@ -84,8 +84,8 @@ export function MillParts({ live }: { live: boolean }) {
   const call = (i: number, x: number, y1: number, y2: number, cy: number) => (
     <g key={i} className={p === i ? "pv-call is-on" : "pv-call"}>
       <line x1={x} y1={y1} x2={x} y2={y2} />
-      <circle cx={x} cy={cy} r="10" />
-      <text x={x} y={cy + 4} textAnchor="middle">{i + 1}</text>
+      <circle cx={x} cy={cy} r="12" />
+      <text x={x} y={cy + 5} textAnchor="middle" style={{ fontSize: 14.5 }}>{i + 1}</text>
     </g>
   );
   return (
@@ -103,7 +103,7 @@ export function MillParts({ live }: { live: boolean }) {
             {call(3, 370, 152, 128, 162)}
           </g>
           <path d="M174 184h196" className="pv-mut-s" />
-          <text x="272" y="197" textAnchor="middle" className="pv-code pv-t-mut">część robocza</text>
+          <text x="272" y="196" textAnchor="middle" className="pv-code pv-t-mut" style={{ fontSize: 14.5 }}>część robocza</text>
         </svg>
       </div>
       <ol className="pv-parts" aria-hidden>

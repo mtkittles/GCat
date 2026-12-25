@@ -120,7 +120,7 @@ export const PositionZone = zPrzykladem(function PositionZone() {
           <rect x={CX - 104} y={CY - 98} width={208} height={204} fill="transparent" style={{ cursor: "grab", touchAction: "none" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); move(e); }}
             onPointerMove={(e) => { if (drag) move(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
-          <GdtView it={ramka(246, 72, "pos", "0,2", "A|B|C", { dia: true, mod: m, size: 10 })} />
+          <GdtView it={ramka(228, 72, "pos", "0,2", "A|B|C", { dia: true, mod: m, size: 11 })} />
           <T x={246} y={108} cls="t-sm t-mut">zmierzone położenie</T>
           <T x={246} y={124} cls="t-mono">X {pl(XN + p[0])}</T><T x={246} y={139} cls="t-mono">Y {pl(YN + p[1])}</T>
           <T x={246} y={164} cls="t-sm t-mut">w kwadracie ±0,07</T><T x={246} y={179} cls={wKw ? "t-sm t-b" : "t-sm t-b t-bad"}>{wKw ? "tak" : "nie"}</T>

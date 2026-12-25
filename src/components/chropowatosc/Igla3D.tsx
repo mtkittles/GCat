@@ -8,11 +8,12 @@ import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { useModel3D, usePrzejazd } from "@/components/tolerancje3d/hak-sceny";
 import { raSladu, slad, type Tekstura } from "@/lib/chropowatosc";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-igla").then(({ utworz }) => utworz(w, po));
 const RODZAJE: [Tekstura, string][] = [["toczona", "Toczona"], ["frezowana", "Frezowana czołem"], ["szlifowana", "Szlifowana"], ["gladzona", "Gładzona"]];
 const pl = (v: number, d = 2) => v.toFixed(d).replace(".", ",");
-export default function Igla3D() {
+function Igla3D() {
   const id = useId(), [t, setT] = useState<Tekstura>("toczona"), [kat, setKat] = useState(90);
   const { box, et, scena, stan } = useModel3D(laduj, "");
   const { s, mierzy, przelacz } = usePrzejazd(6000);
@@ -48,3 +49,5 @@ export default function Igla3D() {
     </figure>
   );
 }
+
+export default zOpisami("igla-3d", Igla3D);

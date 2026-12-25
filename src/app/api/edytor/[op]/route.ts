@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { exists, GhError, history, publish, readFile, REPO, whoami, type Wersja } from "@/lib/edytor/github";
-import { rodzaj, sprawdzArtykul, sprawdzHaslo, sprawdzKarte, sprawdzObraz, sprawdzRysunek, type Problem } from "@/lib/edytor/walidacja";
+import { rodzaj, sprawdzArtykul, sprawdzHaslo, sprawdzKarte, sprawdzObraz, sprawdzOpisy, sprawdzRysunek, type Problem } from "@/lib/edytor/walidacja";
 import { rysunki } from "@/components/rys/registry";
 
 /*
@@ -116,6 +116,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ op: string }> 
     let pr: Problem[] = [];
     if (kind === "obraz") pr = sprawdzObraz(f.path, new Uint8Array(Buffer.from(f.base64!, "base64")));
     else if (kind === "rysunek") pr = sprawdzRysunek(f.path, f.text!);
+    else if (kind === "opisy") pr = sprawdzOpisy(f.path, f.text!);
     else if (kind === "haslo") pr = sprawdzHaslo(f.path, f.text!, { rysIds });
     else {
       // obrazy z <Obraz>: w tej publikacji, na dysku (lokalnie) albo w repozytorium

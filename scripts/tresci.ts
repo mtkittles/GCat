@@ -5,12 +5,14 @@
    • szukaj.json  — tekst artykułów kart do wyszukiwarki,
    • diagramy.json — id rysunków z diagrams.tsx (lista wyboru w panelu Keystatic),
    • rysunki.json — rysunki z rysownika (content/rysunki/*.yaml) dla <Rys> i słownika,
+   • opisy.json — zmienione opisy rysunków (content/opisy/*.yaml) dla src/lib/opisy.ts,
    • technologia.json — działy i artykuły Technologii (frontmatter, spis, miniatura, czas czytania),
    • szukaj-technologia.json — tekst artykułów Technologii do wyszukiwarki,
    • lekcje.json — gotowe lekcje (id, tytuł, adres) do powiązań w Technologii i kontroli w edytorze,
    • labs.json, szukaj-labs.json — wpisy Labs (content/labs/*.mdx) i ich tekst do wyszukiwarki.
    Uruchamiane automatycznie: postinstall, predev, pretest, prebuild; ręcznie: npm run tresci.
    Błąd treści = lista „plik:linia — opis” i kod wyjścia 1. Argument: katalog treści (domyślnie content). */
+import "./tresci-start";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { flat, lessonHref, type Track } from "../src/lib/course";
@@ -31,12 +33,13 @@ loadContent(root, { lessonIds: new Set(lekcje.map((l) => l.id)) })
     write("szukaj.json", Object.fromEntries(c.kody.map((k) => [k.data.slug, k.meta.text])));
     write("diagramy.json", [...diagramIds].sort());
     write("rysunki.json", c.rysunki.map((r) => r.data));
+    write("opisy.json", Object.fromEntries(c.opisy.map((x) => [x.data.id, x.data.teksty])));
     write("technologia.json", { dzialy: c.technologia.dzialy, tagi: c.technologia.tagi, artykuly: c.technologia.artykuly.map(artykulToEntry) });
     write("szukaj-technologia.json", Object.fromEntries(c.technologia.artykuly.map((a) => [`${a.data.dzial}/${a.data.slug}`, a.meta.text])));
     write("lekcje.json", lekcje);
     write("labs.json", c.labs.map(wpisToEntry));
     write("szukaj-labs.json", Object.fromEntries(c.labs.map((w) => [w.data.slug, w.meta.text])));
-    const n = { karty: c.kody.length, hasła: c.slownik.length, lekcje: c.lekcje.length, programy: c.programy.length, zadania: c.zadania.length, rysunki: c.rysunki.length, artykuły: c.technologia.artykuly.length, labs: c.labs.length };
+    const n = { karty: c.kody.length, hasła: c.slownik.length, lekcje: c.lekcje.length, programy: c.programy.length, zadania: c.zadania.length, rysunki: c.rysunki.length, opisy: c.opisy.length, artykuły: c.technologia.artykuly.length, labs: c.labs.length };
     console.log(`treści (${root}): ${Object.entries(n).map(([k, v]) => `${k} ${v}`).join(" · ")} — OK → ${out}`);
   })
   .catch((e) => {

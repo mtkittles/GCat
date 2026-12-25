@@ -9,6 +9,7 @@ import { Przyciski, Przelaczniki, Suwak } from "@/components/sterowanie";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DOF, DOF_OPIS, opis, przestalone, zablokowane, type Dof, type Tryb } from "./logika";
 import type { EtykietaB, ScenaB, WidokB } from "./scena-bazowanie";
+import { zOpisami } from "@/lib/opisy";
 
 const TRYBY: { k: Tryb; label: string }[] = [
   { k: "321", label: "Zasada 3-2-1" },
@@ -19,7 +20,7 @@ const WIDOKI: { k: WidokB; label: string }[] = [
   { k: "izo", label: "Izometria" }, { k: "gora", label: "Z góry" }, { k: "przod", label: "Z przodu" }, { k: "bok", label: "Z boku" },
 ];
 
-export default function Bazowanie3D({ children }: { children?: ReactNode }) {
+function Bazowanie3D({ children }: { children?: ReactNode }) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const scena = useRef<ScenaB | null>(null);
@@ -97,3 +98,5 @@ export default function Bazowanie3D({ children }: { children?: ReactNode }) {
     </figure>
   );
 }
+
+export default zOpisami("bazowanie-3d", Bazowanie3D);

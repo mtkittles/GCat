@@ -12,12 +12,13 @@ import NumeryCzesci from "./NumeryCzesci";
 import { MODELE_CFG, type Wartosc } from "./modele";
 import { OPISY } from "./opisy";
 import type { EtykietaM, KotwicaM, ScenaModelu, WidokModelu } from "./scena-model";
+import { zOpisami } from "@/lib/opisy";
 
 /** symbole wielkości przy nazwach parametrów */
 const SYMBOL: Record<string, string> = { D: "D", z: "z", P: "P", w: "w", "L/D": "L/D", "rε": "r_ε", "κr": "κ_r", "φ": "φ", "φn": "φ_n", "α": "α", "β": "β" };
 const WIDOKI: { k: WidokModelu; label: string }[] = [{ k: "izo", label: "Izometria" }, { k: "gora", label: "Z góry" }, { k: "bok", label: "Z boku" }, { k: "czolo", label: "Od czoła" }];
 
-export default function ModelNarzedzia({ id, children }: { id: string; children?: ReactNode }) {
+function ModelNarzedzia({ id, children }: { id: string; children?: ReactNode }) {
   const cfg = MODELE_CFG[id];
   const czesci = cfg.lista ? OPISY[cfg.lista] : undefined;
   const box = useRef<HTMLDivElement>(null);
@@ -85,3 +86,5 @@ export default function ModelNarzedzia({ id, children }: { id: string; children?
     </figure>
   );
 }
+
+export default zOpisami((p) => `model-${p.id}`, ModelNarzedzia);

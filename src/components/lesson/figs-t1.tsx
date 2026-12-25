@@ -197,7 +197,7 @@ export function LatheExit() {
           <T x={m.X(3.5)} y={m.Y(25.5) + 4} cls="t-mono t-rap t-b t-sm">U0.</T>
           <line x1={m.X(2)} y1={m.Y(30)} x2={m.X(32) - 3} y2={m.Y(30)} className="p-rap thick" markerEnd={c.a("rap")} />
           <T x={m.X(17)} y={m.Y(30) + 15} anchor="middle" cls="t-mono t-rap t-b t-sm">W0.</T>
-          <Step x={m.X(-3)} y={m.Y(30)} n={3} />
+          <Step x={m.X(-8)} y={m.Y(30)} n={3} />
           <Pt x={m.X(2)} y={m.Y(21)} label="X42 Z2" pos="e" cls="t-mono t-sm" />
           <Pt x={m.X(32)} y={m.Y(30)} label="punkt referencyjny" pos="nw" cls="t-mut t-sm" />
           <Step x={m.X(32)} y={m.Y(25.5)} n={4} />

@@ -6,6 +6,7 @@ import PasekRysunku from "@/components/PasekRysunku";
 import { Fig, T } from "@/components/fig";
 import { kieszen, objaw, OBJAWY, odpowiedz, PUSTY, sciezka, SCIANKI, tekst, walek, WALEK, wybierz, wynik, type Obrobka, type Stan, type Wynik } from "@/lib/diagnostyka";
 import { Przyciski } from "@/components/sterowanie";
+import { zOpisami } from "@/lib/opisy";
 
 /* Diagnostyka (raport 01–09, 07.L10): pytania pojedynczo, „Nie wiem” w każdym, kontrola z wynikiem; dwa ćwiczenia. Logika: lib/diagnostyka.ts. */
 const KEY = "gcat:diagnostyka:v1";
@@ -24,10 +25,10 @@ function Stop({ wroc }: { wroc: () => void }) {
   );
 }
 
-export function Diagnoza() {
+export const Diagnoza = zOpisami("diagnoza", function Diagnoza() {
   const [s, setS] = useState<Stan>(PUSTY), [krok, setKrok] = useState(0), [stop, setStop] = useState(false), h = useRef<HTMLParagraphElement>(null), start = useRef(true);
   useEffect(() => {
-    try { const v = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (v?.s) { setS(v.s); setKrok(v.krok ?? 0); } } catch { /* bez zapisu */ } // eslint-disable-line react-hooks/set-state-in-effect -- jednorazowo z sesji
+    try { const v = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (v?.s) { setS(v.s); setKrok(v.krok ?? 0); } } catch { /* bez zapisu */ }  
   }, []);
   useEffect(() => { try { sessionStorage.setItem(KEY, JSON.stringify({ s, krok })); } catch { /* bez zapisu */ } }, [s, krok]);
   useEffect(() => { if (start.current) { start.current = false; return; } h.current?.focus(); }, [krok, stop]);
@@ -96,7 +97,7 @@ export function Diagnoza() {
       <figcaption>Narzędzie podpowiada kolejność kontroli. Nie zastępuje procedury stanowiska ani decyzji technologa. Odpowiedzi zostają do zamknięcia karty przeglądarki.</figcaption>
     </figure>
   );
-}
+});
 
 /* ================= ćwiczenie 1: średnica wałka ================= */
 const YW = (d: number) => Math.round((196 - (d - 29.97) * 2800) * 10) / 10, XW = (i: number) => 92 + i * 70;

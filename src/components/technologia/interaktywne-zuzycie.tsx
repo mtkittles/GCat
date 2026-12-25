@@ -177,7 +177,7 @@ export const WearTest = zPrzykladem(function WearTest() {
         <line x1={44} x2={346} y1={232} y2={232} className="ax" markerEnd={c.a("dim")} /><line x1={44} x2={44} y1={232} y2={42} className="ax" markerEnd={c.a("dim")} />
         {[0, 5, 10, 15, 20, 25].map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={232} y2={236} className="ax" /><T x={X(v)} y={249} anchor="middle" cls="t-tick">{v}</T></g>)}{[0.1, 0.2, 0.3, 0.4].map((v) => <T key={v} x={38} y={Y(v) + 4} anchor="end" cls="t-tick">{pl(v, 1)}</T>)}
         <T x={346} y={268} anchor="end" cls="t-ax">czas skrawania, min</T><T x={52} y={46} cls="t-ax">VBB, mm</T>
-        <line x1={44} x2={338} y1={Y(prog)} y2={Y(prog)} className="p-cons" /><T x={50} y={Y(prog) - 6} cls="t-sm">granica {pl(prog)}</T>
+        <line x1={44} x2={338} y1={Y(prog)} y2={Y(prog)} className="p-cons" /><T x={prog > 0.36 ? 130 : 50} y={Y(prog) - 6} cls="t-sm">granica {pl(prog)}</T>
         {eks && <><path d={`M${X(2)} ${Y(0.08)}L${X(Math.min(26, te))} ${Y(PROBA[0].vb + 0.01 * (Math.min(26, te) - 2))}`} className="p-bad" strokeDasharray="6 5" fill="none" />{te <= 26 && <circle cx={X(te)} cy={Y(prog)} r={5} className="p-bad" fill="none" />}</>}
         <path d={p.map((x, i) => `${i ? "L" : "M"}${X(x.t)} ${Y(x.vb)}`).join("")} className="p-acc thick" fill="none" />
         {PROBA.map((x, i) => widac[i] && x.t <= czas ? <g key={x.t}><circle cx={X(x.t)} cy={Y(x.vb)} r={5} className="zpk" /><T x={X(x.t) + (i ? -5 : 6)} y={Y(x.vb) + (i ? -9 : 18)} anchor={i ? "end" : "start"} cls="t-mono t-sm">{pl(x.vb)}</T></g> : <circle key={x.t} cx={X(x.t)} cy={232} r={3} className="p-con" fill="none" />)}

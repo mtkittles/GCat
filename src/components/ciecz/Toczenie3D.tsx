@@ -4,6 +4,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { useModel3D } from "@/components/tolerancje3d/hak-sceny";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przyciski, useClock, WidokPoczatkowy } from "@/components/sterowanie";
+import { zOpisami } from "@/lib/opisy";
 
 const laduj = (w: HTMLElement, po: () => void) => import("./scena-chlodzenie").then(({ utworz }) => utworz(w, po));
 const TRYB: Record<string, { n: string; u: { nad: boolean; pod: boolean; zalew: boolean }; cel: string; kier: string; cis: string; uw: string }> = {
@@ -12,7 +13,7 @@ const TRYB: Record<string, { n: string; u: { nad: boolean; pod: boolean; zalew: 
   pod: { n: "pod płytką", u: { nad: false, pod: true, zalew: false }, cel: "Chłodzi powierzchnię przyłożenia.", kier: "Z dołu, w szczelinę między płytkę a przedmiot.", cis: "Działa już przy niskim ciśnieniu, wyższe daje większy efekt.", uw: "Sam nie odprowadza wióra." },
   oba: { n: "oba strumienie", u: { nad: true, pod: true, zalew: false }, cel: "Kontrola wióra i chłodzenie przyłożenia naraz.", kier: "Z dwóch dysz w oprawce.", cis: "Wspólna pompa zasila obie dysze, ale niekoniecznie po równo. Otwarcie drugiej może zmienić ciśnienie i cały przepływ.", uw: "Wymaga oprawki z dwoma kanałami." },
 };
-export default function ChlodzenieToczenie({ zastepczy }: { zastepczy: React.ReactNode }) {
+function ChlodzenieToczenie({ zastepczy }: { zastepczy: React.ReactNode }) {
   const [k, setK] = useState("nad"), [ref, czas, play, setPlay] = useClock(), { box, et, scena, stan } = useModel3D(laduj, ""), T = TRYB[k];
   useEffect(() => { scena.current?.ustaw({ t: czas, ...T.u }); }, [scena, stan, czas, T]);
   return (
@@ -31,3 +32,5 @@ export default function ChlodzenieToczenie({ zastepczy }: { zastepczy: React.Rea
     </figure>
   );
 }
+
+export default zOpisami("ciecz-toczenie-3d", ChlodzenieToczenie);

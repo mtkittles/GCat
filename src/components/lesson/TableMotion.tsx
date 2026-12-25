@@ -2,6 +2,7 @@
 import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przywroc, Suwak } from "@/components/sterowanie";
 import { useEffect, useId, useRef, useState } from "react";
+import { zOpisami } from "@/lib/opisy";
 
 /*
   F0.1 — ten sam program X0 → X40 na dwa sposoby (#31, V08):
@@ -29,7 +30,7 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
         {[30, 80, 130, 180, 230, 280, 330, 380].map((t) => <line key={t} x1={t} y1={118} x2={t} y2={136} className="tm-slot" />)}
         <rect x={partX} y={92} width={110 * U * 0.62} height={26} className="tm-part" />
         <circle cx={partX} cy={92} r={3.4} className="tm-w" />
-        <text x={partX - 4} y={88} textAnchor="end" className="tm-wl">W</text>
+        <text x={partX + 5} y={87} className="tm-wl">W</text>
       </g>
       {mode === "table" ? (
         <g className="tm-arrow">
@@ -48,7 +49,7 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
   );
 }
 
-export default function TableMotion() {
+function TableMotion() {
   const id = useId();
   const [x, setX] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -94,3 +95,5 @@ export default function TableMotion() {
     </figure>
   );
 }
+
+export default zOpisami("stol-ruch", TableMotion);
