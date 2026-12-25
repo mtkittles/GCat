@@ -243,6 +243,7 @@ Pilnuje `tests/sterowanie.test.ts`.
 - **Pole szersze niż 400 jednostek** dostaje na telefonie pismo 12,5 (klasa `fig-szer`, dopisuje ją `Fig`). Nowe rysunki robimy w polu 360.
 - **Napisy nie stykają się** ze sobą i nie wychodzą poza pole, także przy skrajnym położeniu suwaka.
 - **Opisy zmienia się w edytorze**, nie w kodzie: `/edytor/rysunki` albo ołówek w pasku rysunku w trybie edycji. Liczby są zablokowane, bo wynikają z kształtu.
+  Ten edytor działa też na telefonie: rysunek u góry, pola pod nim (`EditorShell telefon`).
 - `id` rysunku jest niepowtarzalne w całym serwisie; po nim nazywa się plik `content/opisy/<id>.yaml`.
 
 ## Tabela liczb i pokaz 3D (wzory 2026-12-07, pilot: `/labs/wiertlo-pod-gwint`)

@@ -167,7 +167,7 @@ export default function OpisyEditor({ id, k, tytul, initial, fresh, miejsca }: {
   );
 
   return (
-    <EditorShell d={d} path={path} current={current || opisyYaml({ id, tytul, teksty: [] })} loadText={loadText} view={view} setView={setView}
+    <EditorShell telefon d={d} path={path} current={current || opisyYaml({ id, tytul, teksty: [] })} loadText={loadText} view={view} setView={setView}
       crumbs={<><Link href="/edytor/rysunki">Rysunki</Link> › <b>{tytul}</b></>} liveHref={miejsca[0]?.href ?? "/"} defaultMessage={`Opisy rysunku: ${tytul}`}
       toolbar={<div className="rys-bar ed-bar"><span className="rys-tip">Kliknij tekst na rysunku albo wybierz go z listy. Liczby i kształty zostają w kodzie strony.</span></div>}
       page={<div className="op-graf" ref={box} onClick={(e) => { const b = (e.target as Element).closest("[data-opis]"); if (b && !b.closest("button, label, a, select, summary")) doPola(b.getAttribute("data-opis")!); }}><article className="code-card grid gap-6">{grafika()}</article></div>}

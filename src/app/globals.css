@@ -3417,8 +3417,8 @@ a.rys-btn { text-decoration: none; }
 .ed-index-grid code { font-weight: 700; color: var(--accent-ink, var(--accent)); }
 .ed-index-grid span { color: var(--ink-2); font-size: var(--fs-aux); }
 @media (max-width: 899px) {
-  .ed-shell .rys-ed, .ed-shell .ed-banner { display: none; }
-  .ed-shell::after { content: "Edytor treści działa na komputerze — otwórz tę stronę w oknie o szerokości co najmniej 900 px."; padding: 1.5rem; color: var(--ink-2); }
+  .ed-shell:not(.is-telefon) :is(.rys-ed, .ed-banner) { display: none; }
+  .ed-shell:not(.is-telefon)::after { content: "Edytor treści działa na komputerze — otwórz tę stronę w oknie o szerokości co najmniej 900 px."; padding: 1.5rem; color: var(--ink-2); }
 }
 /* bramka narzędzi redakcji (tylko właściciel) */
 .edit-gate { display: grid; gap: .8rem; justify-items: start; max-width: 40rem; margin: 3rem auto; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }

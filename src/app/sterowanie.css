@@ -131,5 +131,20 @@ html[data-rys-pelny] { overflow: hidden; }
 .op-bylo button { padding: 0 .3rem; border: 0; background: none; color: var(--accent-ink); font: inherit; text-decoration: underline; cursor: pointer; }
 .op-sym { display: grid; gap: .4rem; } .op-sym summary { cursor: pointer; color: var(--ink-2); font-weight: 600; } .op-sym .op-pole + .op-pole { margin-top: .4rem; }
 .op-gdzie { display: grid; gap: .25rem; padding-left: 1rem; list-style: disc; } .op-gdzie a { color: var(--accent-ink); text-decoration: underline; }
+/* edytor opisów na telefonie: rysunek u góry, pola pod nim; pismo 16 px, żeby Safari nie powiększał strony po dotknięciu pola */
+@media (max-width: 899px) {
+  .ed-shell.is-telefon { height: 100dvh; grid-template-columns: minmax(0, 1fr); } .is-telefon .ed-top { min-width: 0; }
+  .is-telefon .ed-top { display: flex; flex-wrap: nowrap; gap: .5rem; padding: .5rem .7rem; } .is-telefon .ed-top :is(h1, .rys-saved, .ed-live, .ed-hist) { display: none; }
+  .is-telefon .ed-top .rys-sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .is-telefon .ed-top .rys-top-actions { flex: none; margin-left: 0; gap: .4rem; }
+  .is-telefon .ed-viewseg button { min-width: 40px; min-height: 40px; justify-content: center; } .is-telefon .ed-viewseg button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .is-telefon .ed-top .btn { min-height: 44px; }
+  .is-telefon .ed-ws { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 44dvh) minmax(0, 1fr) auto; }
+  .is-telefon > .ed-ws { grid-row: 3; } .is-telefon .ed-ws > .ed-bar { display: none; } /* podgląd ma i tak szerokość telefonu */
+  .is-telefon .ed-ws > :is(.ed-stage, .ed-panel, .ed-status) { grid-column: 1; } .is-telefon .ed-ws > .ed-stage { grid-row: 1; border-bottom: 1px solid var(--line-strong); } .is-telefon .ed-ws > .ed-panel { grid-row: 2; border-left: 0; } .is-telefon .ed-ws > .ed-status { grid-row: 3; }
+  .is-telefon .ed-ws.is-preview { grid-template-rows: minmax(0, 1fr) auto; } .is-telefon .ed-ws.is-preview > .ed-status { grid-row: 2; }
+  .is-telefon .ed-page { padding: 0 0 1rem; } .is-telefon .ed-frame-wrap { padding: 0; } .is-telefon .ed-frame { max-width: 100%; height: 100%; border: 0; border-radius: 0; }
+  .is-telefon .op-graf .code-card { padding: 0 max(clamp(.9rem, 3vw, 2.75rem), env(safe-area-inset-left, 0px)); border: 0; border-radius: 0; }
+  .is-telefon :is(.op-pole textarea, .ed-search) { font-size: var(--fs-text); } .is-telefon .op-bylo button { min-height: 32px; }
+}
 .op-szukaj { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; } .op-szukaj .ed-search { flex: 1 1 18rem; min-height: 44px; }
 a.fig-nb { text-decoration: none; }
