@@ -244,6 +244,9 @@ Pilnuje `tests/sterowanie.test.ts`.
 - **Napisy nie stykają się** ze sobą i nie wychodzą poza pole, także przy skrajnym położeniu suwaka.
 - **Opisy zmienia się w edytorze**, nie w kodzie: `/edytor/rysunki` albo ołówek w pasku rysunku w trybie edycji. Liczby są zablokowane, bo wynikają z kształtu.
   Ten edytor działa też na telefonie: rysunek u góry, pola pod nim (`EditorShell telefon`).
+- **Miniatura na liście** jest osobnym płaskim rysunkiem 320 × 180 (`Mini` w `components/technologia/mini-wspolne.tsx`), nie pomniejszonym
+  rysunkiem z artykułu: jedna sylwetka albo jeden związek, akcent na tym, o czym mówi artykuł, bez legendy i numerów. Napis tylko wtedy,
+  gdy bez niego rysunek nic nie znaczy, co najmniej 14 jednostek. Pilnuje `tests/katalogi-g2.test.ts`.
 - `id` rysunku jest niepowtarzalne w całym serwisie; po nim nazywa się plik `content/opisy/<id>.yaml`.
 
 ## Tabela liczb i pokaz 3D (wzory 2026-12-07, pilot: `/labs/wiertlo-pod-gwint`)

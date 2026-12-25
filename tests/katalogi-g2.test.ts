@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { createElement, type ReactElement } from "react";
+import { createElement, Fragment, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import TechDzialList from "@/components/technologia/TechDzialList";
-import { miniFigs } from "@/components/technologia/figs-mini";
+import { diagrams } from "@/components/diagrams";
 import { PODSTAWY_FREZOWANIE, PODSTAWY_TOCZENIE } from "@/content/programy/podstawy";
 import { DOBOR, nastawy } from "@/lib/dobor-frezowania";
 import { mdxPrograms } from "@/lib/mdx/programs";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
-import { doListy, artByKey, artsOf, dzialBySlug } from "@/lib/technologia";
+import { artByKey, artsOf, artykuly, doListy, dzialBySlug } from "@/lib/technologia";
 
 /* Katalogi działów Narzędzia i Obliczenia oraz lekcja „Dobór parametrów frezowania” (raport 01–09, źródła 04 i 06; paczka G2). */
 const dom = (e: ReactElement) => { const x = document.createElement("div"); x.innerHTML = renderToStaticMarkup(e); return x; };
@@ -44,11 +44,17 @@ describe("katalogi Narzędzia i Obliczenia", () => {
     expect(b.querySelectorAll("#szkic")).toHaveLength(1);
   });
 
-  it("każda karta obu działów ma własną miniaturę z tej paczki", () => {
-    const ids = [...artsOf("narzedzia"), ...artsOf("obliczenia")].map((a) => a.thumb!.id);
-    expect(ids).toHaveLength(27);
-    expect(new Set(ids).size).toBe(27);
-    for (const id of ids) expect(miniFigs[id], id).toBeTruthy();
+  it("każdy artykuł Technologii i Pomiaru ma własną miniaturę bez drobnego tekstu (audyt 2026-12-25, paczka 3b)", () => {
+    // artykuł dodany później w edytorze może na początek pokazywać swój pierwszy rysunek, więc komplet sprawdzamy dla artykułów z dnia paczki
+    const ids = artykuly.filter((a) => a.dodano <= "2026-12-25" || a.thumb?.id.startsWith("tech-mini-")).map((a) => a.thumb!.id);
+    expect(ids.length).toBeGreaterThanOrEqual(87); expect(new Set(ids).size).toBe(ids.length);
+    const drobne: string[] = [];
+    for (const id of ids) {
+      expect(diagrams[id], id).toBeTruthy(); expect(id).toMatch(/^tech-mini-/);
+      const el = dom(createElement(Fragment, null, diagrams[id]())), svg = el.querySelector("svg[viewBox='0 0 320 180']"); expect(svg, id).toBeTruthy();
+      for (const t of svg!.querySelectorAll("text")) { const px = parseFloat(t.getAttribute("style")?.match(/font-size:\s*([\d.]+)px/)?.[1] ?? "0") || (t.classList.contains("t-big") ? 14 : 11); if (px < 14) drobne.push(`${id}: „${t.textContent}”`); }
+    }
+    expect(drobne).toEqual([]);
   });
 });
 

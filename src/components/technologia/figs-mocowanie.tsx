@@ -175,9 +175,6 @@ export function MiniUstalanie() {
           <path d={R4(50, 130, 220, 16)} className="holder" />
           <path d={R4(50, 64, 14, 52)} className="p-fill-acc" /><path d={R4(50, 64, 14, 52)} className="p-acc" fill="none" />
           <line x1={150} y1={170} x2={150} y2={150} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={160} y={26} anchor="middle" cls="t-sm t-acc">ustala: szczęka stała</T>
-          <T x={44} y={94} anchor="end" cls="t-sm t-acc">opór</T>
-          <T x={160} y={174} cls="t-sm">dociska: szczęka ruchoma</T>
         </g>
       )}
     </Fig>
@@ -191,13 +188,11 @@ export function Mini321() {
   return (
     <Fig bezOpisow id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
       {(c) => (
-        <g>
+        <g transform="translate(-15 -5)">
           <path d={R4(90, 40, 170, 100)} fill={c.hatch} className="p-con" />
           {[[110, 128], [240, 128], [175, 56]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} className="p-acc" fill="none" strokeWidth={2} />)}
           {[[120, 140], [230, 140]].map(([x, y], i) => <path key={i} d={tri(x, y)} className="p-fill-acc" />)}
           <path d={triR(90, 90)} className="p-fill-acc" />
-          <T x={175} y={170} anchor="middle" cls="t-sm t-acc">3 na spodzie · 2 z boku · 1 z czoła</T>
-          <T x={175} y={28} anchor="middle" cls="t-sm">widok z góry</T>
         </g>
       )}
     </Fig>
@@ -216,8 +211,6 @@ export function MiniImadlo() {
           <path d={R4(104, 108, 16, 38)} className="p-fill-acc" /><path d={R4(200, 108, 16, 38)} className="p-fill-acc" />
           <path d={R4(96, 62, 128, 46)} fill={c.hatch} className="p-con" />
           <line x1={292} y1={86} x2={254} y2={86} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={83} y={40} anchor="middle" cls="t-sm t-acc">szczęka stała</T>
-          <T x={160} y={176} anchor="middle" cls="t-sm t-acc">podkładki</T>
         </g>
       )}
     </Fig>
@@ -235,9 +228,6 @@ export function MiniUchwyt() {
           <path d={R4(54, 56, 40, 14)} className="p-fill-acc" /><path d={R4(54, 110, 40, 14)} className="p-fill-acc" />
           <path d={R4(54, 70, 196, 40)} fill={c.hatch} className="p-con" />
           <path d={P([[244, 90], [262, 78], [300, 78], [300, 102], [262, 102]])} className="p-fill-acc" />
-          <T x={74} y={46} anchor="middle" cls="t-sm t-acc">szczęki</T>
-          <T x={282} y={70} anchor="middle" cls="t-sm t-acc">kieł</T>
-          <T x={150} y={146} anchor="middle" cls="t-sm">zacisk · położenie · podparcie</T>
         </g>
       )}
     </Fig>
@@ -256,9 +246,6 @@ export function MiniNoz() {
           <path d={R4(232, 70, 40, 44)} className="holder" />
           <path d={R4(272, 40, 30, 104)} className="holder" />
           <line x1={150} x2={170} y1={92} y2={92} className="p-acc thick" />
-          <T x={252} y={130} anchor="middle" cls="t-sm">blok</T>
-          <T x={287} y={34} anchor="middle" cls="t-sm">głowica</T>
-          <T x={168} y={76} anchor="middle" cls="t-sm t-acc">ostrze na osi</T>
         </g>
       )}
     </Fig>
@@ -301,7 +288,6 @@ export function MiniZlacze() {
           <path d={R4(108, 112, 104, 18)} className="cutter" /><path d={R4(138, 130, 44, 36)} className="cutter" />
           <line x1={130} y1={112} x2={146} y2={42} className="p-acc thick" /><line x1={190} y1={112} x2={174} y2={42} className="p-acc thick" />
           <line x1={108} y1={111} x2={212} y2={111} className="p-acc thick" />
-          <T x={244} y={136} anchor="middle" cls="t-sm t-acc">stożek i czoło</T>
         </g>
       )}
     </Fig>
@@ -320,8 +306,6 @@ export function MiniBicie() {
           <circle cx={110} cy={90} r={2.5} className="cz-os" /><circle cx={122} cy={90} r={2.5} className="p-fill-acc" />
           <path d={R4(220, 20, 34, 40)} className="holder" />
           <path d="M 230 60 Q 230 120 244 160 L 254 160 Q 244 120 244 60 Z" className="cutter" />
-          <T x={110} y={170} anchor="middle" cls="t-sm">bicie</T>
-          <T x={262} y={170} anchor="middle" cls="t-sm">ugięcie</T>
         </g>
       )}
     </Fig>
