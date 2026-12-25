@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { SKALE, useOknoRysunku } from "@/components/okno-rysunku";
+import { SKALE, useLepkiRysunek, useOknoRysunku } from "@/components/okno-rysunku";
 import { zglosUwage } from "@/lib/uwagi";
 
 /*
@@ -11,6 +11,7 @@ import { zglosUwage } from "@/lib/uwagi";
 export default function PasekRysunku({ code, title, skala = true }: { code?: string; title: string; skala?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const o = useOknoRysunku(ref);
+  useLepkiRysunek(ref);
   return (
     <div className="fig-head" ref={ref}>
       {code && <span className="fig-code">{code}</span>}<span className="fig-tyt">{title}</span>

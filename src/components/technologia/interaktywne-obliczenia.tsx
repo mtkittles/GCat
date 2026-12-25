@@ -225,7 +225,7 @@ export const SideMillingChip = zPrzykladem(function SideMillingChip() {
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Co znasz z katalogu" v={dana} set={(k) => { setDana(k as "fz" | "hex"); setWej(0.1); }} items={[["fz", "Mam gotowe fz"], ["hex", "Mam docelowe hex"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-a`} n="Szerokość skrawania do średnicy" sym="a_e/D_c" min={0.02} max={1} step={0.01} v={a} set={setA} txt={pl(a, 2)} />
+          <Suwak id={`${id}-a`} n="Szerokość do średnicy" sym="a_e/D_c" min={0.02} max={1} step={0.01} v={a} set={setA} txt={pl(a, 2)} />
           <Suwak id={`${id}-f`} n={dana === "fz" ? "Posuw na ostrze" : "Największa grubość wióra"} sym={dana === "fz" ? "f_z" : "h_ex"} min={0.05} max={dana === "fz" ? 0.3 : 0.2} step={0.01} v={wej} set={setWej} txt={`${pl(wej, 2)} mm`} />
         </div>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /><Przywroc /></div>

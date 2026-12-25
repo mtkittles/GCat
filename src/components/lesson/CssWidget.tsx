@@ -47,8 +47,8 @@ export default function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; 
       <div className="fig-notes"><div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
           <Suwak id={`${id}d`} n="Średnica toczenia" sym="D" min={1} max={DMAX} step={0.5} v={d} set={setD} txt={`${pl(d)} mm`} />
-          <Suwak id={`${id}v`} n="Prędkość skrawania, G96 S" sym="V_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
-          <Suwak id={`${id}l`} n="Limit obrotów, G50 S" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
+          <Suwak id={`${id}v`} n="Prędkość G96 S" sym="V_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}l`} n="Limit G50 S" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
         </div>
         <div className="ia-akcje"><Przywroc zmienione={d !== 40 || vc !== vc0 || limit !== limit0} onClick={() => { setD(40); setVc(vc0); setLimit(limit0); }} /></div>
         <div className="ws-wynik" aria-live="polite"><span>n = <b>{Math.round(n)}</b> obr/min</span></div>

@@ -52,7 +52,7 @@ export const ChipGrid = zPrzykladem(function ChipGrid() {
           <Przywroc />
         </div>
         <div className="ws-rows">
-          <Suwak id={`${id}-h`} n="Grubość warstwy skrawanej" sym="h" min={0.12} max={0.3} step={0.01} v={h} set={setH} txt={`${pl(h)} mm`} />
+          <Suwak id={`${id}-h`} n="Grubość warstwy" sym="h" min={0.12} max={0.3} step={0.01} v={h} set={setH} txt={`${pl(h)} mm`} />
           <Suwak id={`${id}-t`} n="Grubość wióra" sym="h_ch" min={0.32} max={0.65} step={0.01} v={t} set={setT} txt={`${pl(t)} mm`} />
           <Suwak id={`${id}-g`} n="Kąt natarcia" sym="γ" min={-8} max={18} step={1} v={g} set={setG} txt={`${String(g).replace("-", "−")}°`} />
         </div>

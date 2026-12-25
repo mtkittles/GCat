@@ -68,3 +68,35 @@ export function useOknoRysunku(ref: RefObject<HTMLElement | null>) {
   const przelacz = () => { if (o.pelny) { o.zamknij(); return; } const e = ref.current?.closest<HTMLElement>("[data-okno]") ?? ref.current?.closest<HTMLElement>("figure"); if (e) o.otworz(e); };
   return { ...o, przelacz };
 }
+
+/* ── telefon: rysunek zostaje u góry, gdy sterowanie nie mieści się pod nim ── */
+const RYSUNEK = ".fz, .n3d-view, .cm-pole", STEROWANIE = ".ws-row, .ster-gr, .ia-akcje, .ws-wynik, .t3d-wyk";
+/** Pasek strony u góry i pasek przeglądarki u dołu; tyle ekranu nie widać podczas przewijania. */
+export const GORA = 52, DOL = 110;
+
+/** Czy przypiąć rysunek: jest niższy niż połowa ekranu, a do końca sterowania nie sięga jeden widok. */
+export function czyPrzypiac(rysunek: number, doKonca: number, ekran: number): boolean {
+  return rysunek > 0 && rysunek <= ekran * 0.5 && doKonca > ekran - GORA - DOL;
+}
+
+/** Oznacza figurę `data-lepki`, a jej rysunek `data-lepki-rys`; styl w app/sterowanie.css. */
+export function useLepkiRysunek(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const fig = ref.current?.closest<HTMLElement>("figure"), rys = fig?.querySelector<HTMLElement>(RYSUNEK);
+    if (!fig || !rys || typeof ResizeObserver === "undefined" || typeof matchMedia === "undefined") return;
+    const tel = matchMedia("(max-width: 640px)");
+    const zdejmij = () => { fig.removeAttribute("data-lepki"); rys.removeAttribute("data-lepki-rys"); };
+    const mierz = () => {
+      if (fig.closest("[data-pelny]")) return;
+      const s = tel.matches ? [...fig.querySelectorAll<HTMLElement>(STEROWANIE)].filter((x) => x.getClientRects().length) : [];
+      // wysokości z układu, nie z ekranu: przypięty rysunek stoi w innym miejscu niż jego blok
+      const doKonca = s.length ? Math.max(...s.map((x) => x.getBoundingClientRect().bottom)) - fig.getBoundingClientRect().top - (Number(fig.dataset.lepki) || rys.getBoundingClientRect().top - fig.getBoundingClientRect().top) : 0;
+      if (!czyPrzypiac(rys.offsetHeight, doKonca, document.documentElement.clientHeight)) { zdejmij(); return; }
+      if (!fig.dataset.lepki) fig.dataset.lepki = String(Math.round(rys.getBoundingClientRect().top - fig.getBoundingClientRect().top) || 1);
+      rys.dataset.lepkiRys = "";
+    };
+    const ro = new ResizeObserver(mierz);
+    ro.observe(fig); tel.addEventListener("change", mierz); mierz();
+    return () => { ro.disconnect(); tel.removeEventListener("change", mierz); zdejmij(); };
+  }, [ref]);
+}

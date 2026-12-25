@@ -167,7 +167,7 @@ export const WearTest = zPrzykladem(function WearTest() {
       caption={<>Dane przykładowe dla jednej krawędzi. Czas oznacza wyłącznie czas skrawania, a wynik nie jest czasem bezpiecznej pracy.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przelaczniki label="Pomiary po minutach (dotknij, żeby ukryć)" items={PROBA.map((x, i) => ({ n: String(x.t), opis: `pomiar po ${x.t} min`, on: widac[i], set: (v: boolean) => { pauza(); setWidac(widac.map((q, j) => (j === i ? v : q))); } }))} />
-        <div className="ws-rows"><Suwak id={`${id}-p`} n="Przyjęta granica zużycia" sym="VB_B" min={0.2} max={0.4} step={0.01} v={prog} set={setProg} txt={`${pl(prog)} mm`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-p`} n="Granica zużycia" sym="VB_B" min={0.2} max={0.4} step={0.01} v={prog} set={setProg} txt={`${pl(prog)} mm`} /></div>
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}>{w.typ === "miedzy" ? <span>między {w.a.t}. a {w.b.t}. minutą, ok. <b>{minSek(w.t)}</b></span> : w.typ === "dokladnie" ? <span>zmierzono po <b>{minSek(w.t)}</b></span> : w.typ === "wczesniej" ? <span>granica przekroczona już w pierwszym pomiarze</span> : <span>Nie zarejestrowano osiągnięcia progu.</span>}</div>
         <p className="t83-dna">{w.typ === "miedzy" ? `Przybliżenie liniowe między sąsiednimi pomiarami ${pl(w.a.vb)} i ${pl(w.b.vb)} mm.` : w.typ === "brak" ? "Nie przedłużaj krzywej poza ostatni pomiar. Potrzebny jest kolejny pomiar tej samej krawędzi." : w.typ === "dokladnie" ? "Pomiar trafił w granicę, więc nic nie trzeba przybliżać." : "Nie wiadomo, kiedy to się stało. Pierwszy pomiar był za późno."}</p>
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(czas < 24 ? t - czas / 5 : t); setPlay(true); } else pauza(); }} /><button type="button" className="ia-play" aria-pressed={eks} onClick={() => setEks(!eks)}>Pokaż prognozę z dwóch pomiarów</button><Przywroc /></div>
@@ -197,7 +197,7 @@ export const WearDimension = zPrzykladem(function WearDimension() {
       legend={[["acc", "pasmo zużycia i wymiar"], ["cons", "nowe ostrze"], "stock"]}
       caption={<>Uproszczony model: krawędź cofa się promieniowo o VBB · tg α i nic innego się nie zmienia. Nie służy do wyznaczania korekcji.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows"><Suwak id={`${id}-v`} n="Szerokość pasma zużycia" sym="VB_B" min={0} max={0.4} step={0.01} v={v} set={(x) => { setPlay(false); setVb(x); }} txt={`${pl(v)} mm`} /><Suwak id={`${id}-a`} n="Kąt przyłożenia" sym="α" min={5} max={11} step={1} v={al} set={setAl} txt={`${al}°`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-v`} n="Pasmo zużycia" sym="VB_B" min={0} max={0.4} step={0.01} v={v} set={(x) => { setPlay(false); setVb(x); }} txt={`${pl(v)} mm`} /><Suwak id={`${id}-a`} n="Kąt przyłożenia" sym="α" min={5} max={11} step={1} v={al} set={setAl} txt={`${al}°`} /></div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}><div><dt>Wałek</dt><dd><b>⌀{pl(dw, 3)} mm</b>, {poza ? `${pl(dw - 40.025, 3)} mm ponad górną granicę` : "w polu tolerancji"}</dd></div><div><dt>Otwór</dt><dd><b>⌀{pl(dO, 3)} mm</b>, {poza ? `${pl(39.975 - dO, 3)} mm poniżej dolnej granicy` : "w polu tolerancji"}</dd></div></dl>
         <p className="t83-dna">Przy α = {al}° oba wymiary wychodzą z pola już przy VBB ok. {pl(gr)} mm.</p>
         <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (!x) setVb(v); setT0(t); setPlay(x); }} /><Przywroc /></div>

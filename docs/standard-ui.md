@@ -220,6 +220,11 @@ Pilnuje `tests/sterowanie.test.ts`.
 - **Suwak** — `<Suwak n="Prędkość skrawania" sym="v_c" … />`: nazwa i symbol nad suwakiem, wartość po prawej, po bokach
   − i + (jeden krok, przytrzymanie powtarza). Symbol zapisuje się z podkreśleniem przed indeksem. We wzorze
   `<WzorSuwaki>` nazwa stoi w nawiasie po symbolu: `vc: V_c (prędkość skrawania) [m/min] 20–600 co 10 = 150`.
+- **Suwak na telefonie** — jeden rząd wysokości 44 px: − i + na całą wysokość, między nimi nazwa z wartością i pod nimi suwak.
+  Nazwa ma się zmieścić w jednym wierszu przy 390 px, więc piszemy ją krótko („Granica zużycia”, nie „Przyjęta granica zużycia”).
+- **Telefon: rysunek i sterowanie naraz** — gdy sterowanie nie mieści się pod rysunkiem na jednym ekranie, rysunek zostaje
+  pod paskiem strony, a suwaki, przyciski i wykres przewijają się pod nim. Robi to pasek (`useLepkiRysunek`) dla rysunku
+  niższego niż pół ekranu; w grafice nic się nie dopisuje. Dlatego rysunek ze sterowaniem nie powinien być wyższy.
 - **Wybór** — `<Przyciski label="…">`, nazwa nad przyciskami, wybrany pomarańczowy. Włącz/wyłącz: `<Przelaczniki label="Pokaż">`.
 - **Ruch** — `<Odtworz>`: „Odtwórz” i „Zatrzymaj”. Żadna grafika w artykule nie rusza sama. Obraz przed ruchem ma już coś
   pokazywać, dlatego `useClock(true, start)` przyjmuje chwilę początkową. (Pokazy na stronie głównej: paczka 7.)

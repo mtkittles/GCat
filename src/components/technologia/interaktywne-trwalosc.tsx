@@ -18,7 +18,7 @@ export const PartsPerEdge = zPrzykladem(function PartsPerEdge() {
       legend={[["acc", "pełne części"], ["bad", "część ponad trwałość"], ["cons", "koniec trwałości"]]}
       caption={<>Przykład z dwóch prób tej samej płytki. Oś pokazuje czas skrawania krawędzi, a nie czas cyklu maszyny.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <div className="ws-rows"><Suwak id={`${id}-t`} n="Czas skrawania jednej części" min={0.5} max={6} step={0.1} v={ts0} set={setTs} txt={`${pl(ts0)} min`} /></div>
+        <div className="ws-rows"><Suwak id={`${id}-t`} n="Czas skrawania części" min={0.5} max={6} step={0.1} v={ts0} set={setTs} txt={`${pl(ts0)} min`} /></div>
         <p className="t83-dna">To czas skrawania jednej części przy 200 m/min. Przy 250 m/min skraca się do {pl((ts0 * 200) / 250, 2)} min.</p>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}>{w.map((x) => <div key={x.v}><dt>{x.v} m/min</dt><dd><b>{x.n} {x.n === 1 ? "pełna część" : x.n % 10 > 1 && x.n % 10 < 5 && (x.n < 10 || x.n > 20) ? "pełne części" : "pełnych części"}</b>, razem {pl(x.n * x.ts)} z {x.T} min</dd></div>)}</dl>
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(czas < 21 ? t - czas / 3 : t); setPlay(true); } else { setStoj(czas); setPlay(false); } }} /><Przywroc /></div>

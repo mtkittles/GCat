@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string; children: React.ReactNode }) => createElement("a", { href, ...p }, children) }));
 import { Fig } from "@/components/fig";
 import { Odtworz, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { czyPrzypiac } from "@/components/okno-rysunku";
 import { parsujZmienne } from "@/lib/wyrazenie";
 import { useState } from "react";
 
@@ -42,6 +43,19 @@ describe("jeden zestaw w kodzie", () => {
     const mdx = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? mdx(`${d}/${e.name}`) : e.name.endsWith(".mdx") ? [`${d}/${e.name}`] : []));
     const bez = mdx("content").flatMap((f) => [...readFileSync(f, "utf8").matchAll(/<WzorSuwaki [^>]*?zmienne="([^"]*)"/g)].flatMap((m) => parsujZmienne(m[1]).filter((x) => !x.opis).map((x) => `${f}: ${x.nazwa}`)));
     expect(bez).toEqual([]);
+  });
+});
+
+describe("telefon: rysunek i sterowanie na jednym ekranie", () => {
+  it("rysunek zostaje u góry tylko wtedy, gdy sterowanie nie mieści się pod nim", () => {
+    expect(czyPrzypiac(295, 987, 780)).toBe(true); // bicie: pięć suwaków, wykres i przyciski
+    expect(czyPrzypiac(200, 420, 780)).toBe(false); // wszystko widać naraz
+    expect(czyPrzypiac(420, 900, 780)).toBe(false); // za wysoki: pod nim nie byłoby miejsca na suwaki
+    expect(czyPrzypiac(0, 900, 780)).toBe(false);
+  });
+  it("suwak na telefonie zajmuje jeden niski rząd", () => {
+    const css = readFileSync("src/app/sterowanie.css", "utf8");
+    expect(css).toMatch(/\.ws-row:not\(\.rz-pole\) \{ grid-template-columns: 2\.75rem minmax\(0, 1fr\) auto 2\.75rem/);
   });
 });
 
