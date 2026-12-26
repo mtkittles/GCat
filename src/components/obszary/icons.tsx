@@ -127,6 +127,15 @@ export const IcoCaliper = ({ className, ...p }: P) => (
   </Svg>
 );
 
+/** Przyrządy pomiarowe: kabłąk mikrometru, bęben (a). */
+export const IcoMicrometer = ({ className, ...p }: P) => (
+  <Svg className={`di-mic ${className ?? ""}`} {...p}>
+    <path d="M12 8v4.5a4 4 0 0 1-8 0V6.5H2v6a6 6 0 0 0 12 0V5h-2z" />
+    <path d="M4 7.5h1.5M9 7.5h3" />
+    <path className="a" d="M14 5.5h2.5l1-1h4.5v6h-4.5l-1-1H14z" />
+  </Svg>
+);
+
 /** Tolerancje geometryczne: ramka tolerancji z celownikiem pozycji (a). */
 export const IcoGdt = ({ className, ...p }: P) => (
   <Svg className={`di-gdt ${className ?? ""}`} {...p}>
@@ -202,7 +211,7 @@ export const IcoBasics = ({ className, ...p }: P) => (
 
 /** Ikony działów Technologii po polu `icon` z content/technologia/dzialy.yaml. */
 export const DZIAL_ICO: Record<string, ComponentType<P>> = {
-  podstawy: IcoBasics, frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty, chropowatosc: IcoRough,
+  podstawy: IcoBasics, frez: IcoMill, plytka: IcoInsert, wzory: IcoCalc, proces: IcoChip, mocowanie: IcoHolder, materialy: IcoCube, strategie: IcoPath, technologia: IcoRoute, tolerancje: IcoGdt, rzuty: IcoRzuty, chropowatosc: IcoRough, przyrzady: IcoMicrometer,
 };
 
 export const OBSZAR_ICO = { cnc: IcoCnc, tech: IcoMill, pomiar: IcoCaliper } as const;

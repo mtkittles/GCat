@@ -3441,6 +3441,84 @@ export const sources: Record<string, Source> = {
     url: "https://www.asset-trade.de/en/vertical-machine-center/chiron-fz-18-w-106-02161224", accessed: "12/2026",
     internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): Wysięg 435, czoło wrzeciona–stół 280–705. Stół 450 (FZ 18 L): machineseeker.com; budowa: chiron-group.com/storage/ds_378-03.pdf.",
   },
+  "mitutoyo-530": {
+    id: "mitutoyo-530", short: "Mitutoyo — suwmiarki serii 530", author: "Mitutoyo",
+    title: "Vernier Caliper, series 530 (karta katalogowa, PDF)",
+    url: "https://cdn.shopify.com/s/files/1/0808/8462/9830/files/MITUTOYO_530_series.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: 530-122 (0,02) i 530-101 (0,05), zakres 0–150: L 229, a 40, b 21, c 17, d 16; E ±0,03 i ±0,05; S ±0,05 i ±0,07.",
+  },
+  "mitutoyo-102": {
+    id: "mitutoyo-102", short: "Mitutoyo — mikrometry serii 102", author: "Mitutoyo",
+    title: "Outside Micrometers, series 102 (karta katalogowa, PDF)",
+    url: "https://www.sumipol.com/wp-content/uploads/2020/02/Outside-Micrometers-SERIES-102.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: 102-301: 0–25, działka 0,01, JMPE ±2 µm, płaskość 0,6, równoległość 2 µm, nacisk 5–10 N, wrzeciono ⌀6,35, bęben ⌀18, c = 26. Otwarcie 30,3, ucho 14,5, 3, 47, 17: 100y.com.tw/pdf_file/69-Mitutoyo-102.pdf.",
+  },
+  "mitutoyo-102-701": {
+    id: "mitutoyo-102-701", short: "Mitutoyo — mikrometry 102-701 i 102-707", author: "Mitutoyo",
+    title: "Ratchet Thimble Micrometer, series 102 (karta katalogowa, PDF)",
+    url: "https://www.sumipol.com/wp-content/uploads/2020/02/Ratchet-Thimble-Micrometer-Series-102.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: 102-701 działka 0,01 i 102-707 działka 0,001: obie ±2 µm, płaskość 0,6 µm, równoległość 2 µm, 5–10 N.",
+  },
+  "mitutoyo-99maa001a": {
+    id: "mitutoyo-99maa001a", short: "Mitutoyo — instrukcja mikrometru 99MAA001A", author: "Mitutoyo",
+    title: "Outside Micrometer, User's Manual No. 99MAA001A (PDF)", edition: "03/2018",
+    url: "https://propribory.ru/static/upl/06-02-2024/QMrsbidNmzvXsITA/99MAA001A.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: Błąd zera do ±0,01: obrót tulei kluczykiem; większy: poluzowanie sprzęgła i przestawienie bębna; sprzęgło 3–5 obrotów; paralaksa ok. 2 µm; odczyt 7,37 i 6,213; zero wzorcem przy zakresach powyżej 25 mm; to samo położenie przy zerowaniu i pomiarze.",
+  },
+  "mitutoyo-e12024": {
+    id: "mitutoyo-e12024", short: "Mitutoyo — kontrola przyrządów E12024", author: "Mitutoyo",
+    title: "Check Points for Measuring Instruments, Catalog No. E12024 (PDF)",
+    url: "https://www.mitutoyo.com/Images/E12024_Check_Points_for_Measuring_Instruments.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 11 suwmiarki: płynny ruch, prześwit szczęk, zero, odczyt na wprost, pomiar blisko nasady szczęk, bez przechylania; s. 3 mikrometry: zero sprzęgłem, kreski ok. 2 µm, kontrola zera przy długiej pracy.",
+  },
+  "mitutoyo-kompendium-pl": {
+    id: "mitutoyo-kompendium-pl", short: "Mitutoyo — Kompendium metrologii", author: "Mitutoyo Polska (kopia: Politechnika Wrocławska)",
+    title: "Kompendium metrologii. Przyrządy pomiarowe (PDF)",
+    url: "https://www.metrologia.pwr.edu.pl/pliki/kompendium_metrologii_mitutoyo.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 4–10 mikrometry: części, odczyt 6,21 i 6,213, zasada Abbego, ciepło dłoni, Hertz 0,82·∛(P²/D); s. 11 skok 0,5; s. 15–17 suwmiarki: części, noniusz 0,05 (działka krótsza o 0,05 od 1 albo 2 mm), mały otwór ⌀5: 0,009, 0,026, 0,047 przy H 0,3, 0,5, 0,7; przechył 0,01 na 50 mm i S = 40: 0,008 mm; otwór największe, głębokość najmniejsze wskazanie.",
+  },
+  "jenek-blad-2024": {
+    id: "jenek-blad-2024", short: "Jenek — Błąd i niepewność pomiaru", author: "Mariusz Jenek, Uniwersytet Zielonogórski",
+    title: "Błąd i niepewność pomiaru, ISBN 978-83-7842-549-6", edition: "2024",
+    url: "https://zbc.uz.zgora.pl/repozytorium//Content/84596/jenek_blad_i_niepewnosc_pomiaru.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 8–9: postulat Abbego, suwmiarka jako odstępstwo, fs = S·sin α, przedmiot głęboko między szczękami; s. 16: temperatura odniesienia 20 °C; s. 18: paralaksa.",
+  },
+  "agh-przyrzady-2021": {
+    id: "agh-przyrzady-2021", short: "Grabowski — podstawowe przyrządy pomiarowe", author: "Grzegorz Grabowski, AGH",
+    title: "Laboratorium z Nauki o Materiałach, ćwiczenie 0: podstawowe przyrządy pomiarowe", edition: "02/2021",
+    url: "https://home.agh.edu.pl/~grabowsk/nom/NOM-L-instrukcja-zero.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 1–2: części i odczyt suwmiarki, 20 i 50 działek; s. 3–5: części śruby mikrometrycznej, skok 0,5 mm, błąd półmilimetrowy, sprzęgiełko, zero.",
+  },
+  "pollub-przyrzady": {
+    id: "pollub-przyrzady", short: "Politechnika Lubelska — wybrane narzędzia pomiarowe", author: "Politechnika Lubelska (CITT)",
+    title: "Wybrane narzędzia pomiarowe wykorzystywane w metrologii wielkości geometrycznych (prezentacja)", edition: "2018",
+    url: "https://citt.pollub.pl/fcp/BPREgARcJNScXKxEMUA9DAGltVyVUFDFqUVJWazkALV96cypSPhRaWXI0D1ZUShtGPlY7MRk8VhIgXFdYVmsjBzRWenMzQDUBJwo0ZllWTllBB1kVNg/_users/code_uMh07BgoCIwQTGxQEB1dPRyc/prezentaje_rid/wybrane_narzedzia_pomiarowe_wykorzystywane_w_metrologii_wielkosci_geometrycznych.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: slajd 16: noniusz 50 działek na 49 mm.",
+  },
+  "iso-13385-1-is": {
+    id: "iso-13385-1-is", short: "ISO 13385-1:2019 — suwmiarki", author: "ISO; wydanie identyczne BIS: IS 16491 (Part 1)",
+    title: "Geometrical product specifications — Design and metrological characteristics of callipers", edition: "2024",
+    url: "https://services.bis.gov.in/tmp/1734847724.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: tabl. B.1: domyślne MPE, działka 0,05: E ±50 µm do 100 mm i ±100 µm do 500 mm; działka 0,02: ±20 µm do 50 mm i ±40 µm do 400 mm; pkt 5.5: punkty blisko prowadnicy i przy końcach szczęk; pkt 5.2: 20 °C.",
+  },
+  "iwasinska-dobor-2014": {
+    id: "iwasinska-dobor-2014", short: "Iwasińska-Kowalska — dobór narzędzia pomiarowego", author: "Olga Iwasińska-Kowalska, Politechnika Warszawska",
+    title: "Metrologiczne podejście do doboru narzędzia pomiarowego, Pomiary Automatyka Robotyka 11/2014", edition: "2014",
+    url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-9abafdee-7935-4f17-96d6-6ac58d50382a/c/Iwasinska-Kowalska_Metrologiczne_11_2014.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 98: niepewność 10 razy mniejsza od pola tolerancji, w uzasadnionych przypadkach 1:5 i większe ryzyko błędnej kwalifikacji.",
+  },
+  "iso-2768-1": {
+    id: "iso-2768-1", short: "ISO 2768-1:1989 — tolerancje ogólne", author: "ISO (próbka: iTeh)",
+    title: "General tolerances — Part 1: Linear and angular dimensions", edition: "1989",
+    url: "https://cdn.standards.iteh.ai/samples/7748/62ad250fa883403897dfadc6f29c583b/ISO-2768-1-1989.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: tabl. 1, klasa m: ±0,2 dla 6–30 mm, ±0,3 dla 30–120 mm.",
+  },
+  "mechanik-budzet-2016": {
+    id: "mechanik-budzet-2016", short: "Jakubiec i in. — budżet niepewności, Mechanik 12/2016", author: "Władysław Jakubiec, Wojciech Płowucha, Paweł Rosner, ATH Bielsko-Biała",
+    title: "Szacowanie niepewności pomiaru w budowie maszyn. Dyskusja budżetu niepewności, Mechanik 12/2016, DOI 10.17814/mechanik.2016.12.568", edition: "2016",
+    url: "https://www.mechanik.media.pl/pliki/do_pobrania/artykuly/22/2016_12_k048_050.pdf", accessed: "12/2026",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch 26.12.2026: suwmiarki cyfrowe MPE = 30 µm, wartość najczęściej deklarowana przez producentów; charakterystyki mikrometrów według PN-EN ISO 3611:2010.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

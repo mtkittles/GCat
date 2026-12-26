@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
+import { Mikrometr } from "@/components/fig-przyrzady";
 import { mikrometr, naStole, wPryzmie, zarys } from "@/components/tolerancje3d/logika";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
@@ -10,7 +11,10 @@ import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
   Rachunek z funkcji podparcia: tolerancje3d/logika.ts (test tests/tolerancje3d.test.ts). Zarys powiększony, wskazania dla R = 10 mm.
 */
 const R = 52, AP = 5, RM = 10, AM = 0.025, T2 = Math.PI * 2, CX = 130;
+/* mikrometr leży poziomo (fig-przyrzady.tsx): 4 jednostki na mm, zarys części w tej samej skali; rachunek dolnego i górnego punktu styku bez zmian */
+const MS = 4, MK = (RM * MS) / R, MX = 58, MY = 56;
 const r1 = (v: number) => Math.round(v * 10) / 10;
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const um = (v: number) => `${(Math.round(v * 100) / 100 || 0).toFixed(2).replace("-", "−").replace(".", ",")} mm`;
 type Met = "mikro" | "pryzma" | "stol";
 const METODY: [Met, string][] = [["mikro", "Mikrometr"], ["pryzma", "Pryzma 60°"], ["stol", "Stół obrotowy"]];
@@ -45,13 +49,13 @@ export function RoundnessTrap() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          {m === "mikro" && <g><path d={`M${CX - 12} ${dol}h24v14h-24z`} className="clamp" /><path d={`M${CX - 9} ${r1(gora)}V40h18V${r1(gora)}z`} className="clamp" /><path d={`M${CX} 182V196H226V30H${CX}V40`} className="spindle" fill="none" style={{ fill: "none", strokeWidth: 9, strokeLinejoin: "round" }} /></g>}
+          {m === "mikro" && <Mikrometr x={MX} y={MY} s={MS} v={((dol - gora) * MK) / MS} kreski={false} />}
           {m === "pryzma" && <g><path d={`M${CX} 206L${r1(CX - 78)} ${r1(206 - 78 * Math.sqrt(3))}H${CX - 100}V214H${CX + 100}V${r1(206 - 78 * Math.sqrt(3))}H${r1(CX + 78)}Z`} className="clamp" /></g>}
           {m === "stol" && <g><path d={`M${CX - 74} 184h148v12h-148z`} className="clamp" /><path d={`M${CX} 50V200`} className="axis-c" /></g>}
-          <path d={z} fill={c.hatch} className="p-con" /><circle cx={zn[0]} cy={zn[1]} r={4} className="pt-acc" />
+          <g transform={m === "mikro" ? `translate(${MX} ${MY}) rotate(90) scale(${r3(MK)}) translate(${-CX} ${-dol})` : undefined}><path d={z} fill={c.hatch} className="p-con" /><circle cx={zn[0]} cy={zn[1]} r={4} className="pt-acc" /></g>
           {m !== "mikro" && <g><path d={`M${r1(cx)} ${r1(gora)}V${r1(gora - 12)}`} className="p-con" /><circle cx={r1(cx)} cy={r1(gora - 27)} r={15} className="probe" /><path d={`M${r1(cx)} ${r1(gora - 27)}l${r1(11 * Math.sin(teraz * 18))} ${r1(-11 * Math.cos(teraz * 18))}`} className="p-acc" strokeWidth={1.8} /></g>}
-          <T x={252} y={64} cls="t-sm">{m === "mikro" ? "dwa punkty" : m === "pryzma" ? "trzy punkty" : "oś obrotu"}</T>
-          <T x={252} y={88} cls="t-mono t-b">{teraz >= 0.005 ? "+" : ""}{um(teraz)}</T>
+          <T x={252} y={m === "mikro" ? 128 : 64} cls="t-sm">{m === "mikro" ? "dwa punkty" : m === "pryzma" ? "trzy punkty" : "oś obrotu"}</T>
+          <T x={252} y={m === "mikro" ? 152 : 88} cls="t-mono t-b">{teraz >= 0.005 ? "+" : ""}{um(teraz)}</T>
           <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(0)} className="axis-c" />
           <path d={linia(180)} className="p-dim" opacity={0.5} /><path d={linia(Math.round(obr * 180))} className="p-acc" strokeWidth={2} /><circle cx={r1(X(obr))} cy={r1(Y(teraz))} r={4} className="pt-acc" />
           <T x={X(0)} y={301} cls="t-sm">0°</T><T x={X(1)} y={301} anchor="end" cls="t-sm">pełny obrót</T>

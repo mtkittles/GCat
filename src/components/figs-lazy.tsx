@@ -177,3 +177,7 @@ export const Relacja3D = dynamic(() => import("./tolerancje3d/Relacja3D"));
 export const Tolerancja3D = dynamic(() => import("./tolerancje3d/Tolerancja3D"));
 export const Atlas = dynamic(() => import("./wiory/Atlas"));
 export const Quiz = dynamic(() => import("./wiory/Quiz"));
+export const MalyOtwor = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.MalyOtwor));
+export const MikrometrOdczyt = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.MikrometrOdczyt));
+export const SuwmiarkaAbbe = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.SuwmiarkaAbbe));
+export const SuwmiarkaOdczyt = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.SuwmiarkaOdczyt));

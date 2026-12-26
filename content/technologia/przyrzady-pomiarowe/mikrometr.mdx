@@ -1,0 +1,128 @@
+---
+title: Mikrometr
+slug: mikrometr
+dzial: przyrzady-pomiarowe
+typ: temat
+order: 20
+short: >-
+  Jak czytać tuleję, bęben i noniusz 0,001 mm, do czego służy sprzęgło i jak
+  ustawić zero mikrometru zewnętrznego.
+obrobka:
+  - toczenie
+  - frezowanie
+poziom: 1
+normy:
+  - ISO 3611
+stan: szkic
+plan: free
+dodano: 2026-12-26
+miniatura: tech-mini-mikrometr
+sources:
+  - id: mitutoyo-102
+    where: >-
+      wymiary mikrometru 0–25 na rysunkach, zakresy co 25 mm, błąd graniczny ±2
+      µm, nacisk 5–10 N
+  - id: mitutoyo-102-701
+    where: ten sam błąd ±2 µm przy działce 0,01 i 0,001 mm
+  - id: mitutoyo-99maa001a
+    where: >-
+      zerowanie tuleją i bębnem, wzorzec powyżej 25 mm, sprzęgło 3–5 obrotów,
+      odczyt noniusza, paralaksa, szczelina przy przechowywaniu
+    loc: pkt 2–5
+  - id: mitutoyo-kompendium-pl
+    where: >-
+      części mikrometru, noniusz tulei, zasada Abbego, ciepło dłoni, wzór na
+      ugniecenie kulki, skok 0,5 mm
+    loc: s. 4–11
+  - id: agh-przyrzady-2021
+    where: skok 0,5 mm, błąd półmilimetrowy, praca sprzęgłem, błąd zera
+    loc: s. 3–5
+  - id: jenek-blad-2024
+    where: zasada Abbego, temperatura odniesienia 20 °C
+    loc: s. 8 i 16
+  - id: mfg-c45
+    where: współczynnik rozszerzalności stali C45
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Mikrometr mierzy wymiar zewnętrzny śrubą o skoku 0,5 mm. Jeden obrót bębna przesuwa wrzeciono o pół milimetra. Bęben ma 50 działek, więc jedna działka to 0,01 mm.
+
+## Budowa \{#budowa}
+
+<Diagram id="tech-prz-mikrometr" />
+
+Jeden mikrometr obejmuje zwykle 25 mm: 0–25, 25–50, 50–75 i dalej. Większy zakres to większy kabłąk, a przesuw wrzeciona nadal ma 25 mm.
+
+## Odczyt \{#odczyt}
+
+1. **Tuleja:** ostatnia widoczna kreska milimetrowa.
+2. **Połówka:** jeśli za nią widać kreskę połówki, dodaj 0,5 mm.
+3. **Bęben:** kreska na linii tulei to setne części milimetra.
+
+<Diagram id="tech-prz-mik-odczyt" />
+
+<Wzor f="W = 12 + 0,5 + 37 \cdot 0,01 = 12,87\ \text{mm}" caption="Odczyt z rysunku" kind="obliczenie" />
+
+Pominięta połówka daje wynik błędny równo o 0,5 mm. Kreska połówki wychodzi spod bębna, gdy bęben mija zero, więc przy odczytach blisko zera bębna trzeba spojrzeć na tuleję drugi raz.
+
+### Noniusz 0,001 mm \{#noniusz}
+
+Na tulei nad linią wskaźnikową jest drugi zestaw kresek. Dziesięć działek noniusza zajmuje tyle, co dziewięć działek bębna. Numer kreski, która trafia w kreskę bębna, to tysięczne części milimetra.
+
+Działka 0,001 mm nie oznacza błędu 0,001 mm. W serii Mitutoyo 102 wersje z działką 0,01 i z noniuszem 0,001 mają ten sam błąd graniczny ±0,002 mm.
+
+## Sprzęgło i nacisk \{#nacisk}
+
+Bębnem dojeżdża się blisko przedmiotu, a styk robi się sprzęgłem. Instrukcja Mitutoyo zaleca trzy do pięciu obrotów sprzęgła. Nacisk wynosi wtedy 5–10 N przy każdym pomiarze.
+
+Nacisk ugniata przedmiot. Dla stalowej kulki da się to policzyć.
+
+<Wzor f="\delta = 0,82 \cdot \sqrt[3]{\frac{P^2}{D}}" legend="δ — ugniecenie stalowej kulki [µm]; P — nacisk [N]; D — średnica kulki [mm]" caption="Kulka między płaskimi powierzchniami" />
+
+<Wzor f="\delta = 0,82 \cdot \sqrt[3]{\frac{10^2}{10}} = 1,8\ \text{µm}" caption="Kulka ⌀10 mm przy nacisku 10 N" kind="obliczenie" />
+
+## Ustawienie zera \{#zero}
+
+Wytrzyj powierzchnie pomiarowe i zamknij je sprzęgłem. Przy zakresie 25–50 mm i większych wkłada się między nie wzorzec nastawczy.
+
+<Diagram id="tech-prz-mik-zero" />
+
+Tak usuwa się błąd zera do około 0,01 mm. Przy większym luzuje się sprzęgło, przestawia bęben na zero i dopiero potem poprawia tuleją. Zeruj w tym samym położeniu, w którym będziesz mierzyć.
+
+## Teoria: podziałka na osi pomiaru \{#teoria}
+
+<Diagram id="tech-prz-abbe" />
+
+Mikrometr zewnętrzny spełnia zasadę Abbego. Niewielki przechył wrzeciona prawie nie zmienia wyniku. W [suwmiarce](/pomiar/przyrzady-pomiarowe/suwmiarka#teoria) ten sam przechył mnoży się przez odległość od prowadnicy.
+
+## Temperatura \{#temperatura}
+
+Wymiary odnosi się do 20 °C. Wałek ze stali C45 o średnicy 25 mm, cieplejszy o 10 °C, jest grubszy o 0,003 mm. To więcej niż błąd graniczny mikrometru.
+
+<Wzor f="\Delta d = 25 \cdot 11,9 \cdot 10^{-6} \cdot 10 = 0,003\ \text{mm}" caption="Rozszerzenie wałka C45" kind="obliczenie" />
+
+Inne materiały i średnice policzysz w [kalkulatorze rozszerzalności](/kalkulator/rozszerzalnosc). Kabłąk też się grzeje, dlatego trzyma się go za nakładkę izolacyjną albo mocuje w statywie.
+
+## Pomiar krok po kroku \{#pomiar}
+
+1. **Oczyść** przedmiot i obie powierzchnie pomiarowe. Wiór pod kowadełkiem dodaje się do wymiaru.
+2. **Sprawdź zero** tak, jak będziesz mierzyć: w ręce albo w statywie.
+3. **Dojedź bębnem** blisko przedmiotu, a styk zrób sprzęgłem.
+4. **Ustaw prosto.** Oś wałka ma być prostopadła do wrzeciona. Skośne ustawienie zawyża wynik.
+5. **Odczytaj na wprost.** Jeśli musisz zdjąć mikrometr, najpierw zaciśnij wrzeciono.
+
+Przy jakiej tolerancji mikrometr jest potrzebny, pokazuje [tabela przy suwmiarce](/pomiar/przyrzady-pomiarowe/suwmiarka#dobor).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Kręcenie bębnem do oporu.** Śruba dociska wtedy dużo mocniej niż sprzęgło i zaniża wynik.
+* **Odczyt z ukosa.** Bęben i tuleja leżą na różnej wysokości. Patrzenie z boku przesuwa odczyt o około 0,002 mm.
+* **Mikrometr ma dwa punkty styku.** Zarysu z trzema łukami nie wykryje, co pokazują [tolerancje kształtu](/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu).
+* **Przechowywanie.** Między powierzchniami pomiarowymi zostaw małą szczelinę i zwolnij zacisk.

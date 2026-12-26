@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 434 |
+| Strony publiczne w drzewku | 437 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
-| Artykuły Pomiaru i jakości | 11 w 3 działach |
-| Artykuły ze stanem „szkic” | 87 z 87 |
+| Artykuły Pomiaru i jakości | 13 w 4 działach |
+| Artykuły ze stanem „szkic” | 89 z 89 |
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 562 |
+| Źródła w rejestrze | 575 |
 
 ## Drzewko
 
@@ -491,17 +491,20 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── wykańczanie (10)  →  /technologia/tag/wykanczanie
         ├── wejście (3)  →  /technologia/tag/wejscie
         ├── proces technologiczny (11)  →  /technologia/tag/proces
-        ├── tolerancje (15)  →  /technologia/tag/tolerancje
-        ├── pomiar (13)  →  /technologia/tag/pomiar
+        ├── tolerancje (17)  →  /technologia/tag/tolerancje
+        ├── pomiar (15)  →  /technologia/tag/pomiar
         └── rysunek (2)  →  /technologia/tag/rysunek
 ```
 
-### Obszar 3: Pomiar i jakość (11 artykułów)
+### Obszar 3: Pomiar i jakość (13 artykułów)
 
 ```text
 └── Pomiar i jakość  →  /pomiar
     ├── Czytanie rysunku (1)  →  /pomiar/czytanie-rysunku
     │   └── Rzutowanie: pierwszy i trzeci kąt  →  /pomiar/czytanie-rysunku/rzutowanie-pierwszy-i-trzeci-kat
+    ├── Przyrządy pomiarowe (2)  →  /pomiar/przyrzady-pomiarowe
+    │   ├── Suwmiarka  →  /pomiar/przyrzady-pomiarowe/suwmiarka
+    │   └── Mikrometr  →  /pomiar/przyrzady-pomiarowe/mikrometr
     ├── Tolerancje geometryczne (6)  →  /pomiar/tolerancje-geometryczne
     │   ├── Ramka tolerancji, bazy i pole tolerancji  →  /pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy
     │   ├── Tolerancje kształtu  →  /pomiar/tolerancje-geometryczne/tolerancje-ksztaltu
@@ -514,7 +517,6 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
     │   ├── Parametry chropowatości: Ra, Rz, Rsk i inne  →  /pomiar/chropowatosc/parametry-chropowatosci
     │   ├── Krzywa materiałowa: Rmr, Rk, Rpk, Rvk  →  /pomiar/chropowatosc/krzywa-materialowa
     │   └── Dobór parametru chropowatości do funkcji  →  /pomiar/chropowatosc/dobor-parametru-do-funkcji
-    ├── Przyrządy (zapowiedź, bez strony)
     ├── Pomiar CMM (zapowiedź, bez strony)
     └── FAI (zapowiedź, bez strony)
 ```
@@ -675,6 +677,13 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Rzutowanie: pierwszy i trzeci kąt](https://gcat.pl/pomiar/czytanie-rysunku/rzutowanie-pierwszy-i-trzeci-kat) | 539 | 3 | 0 | 0 | 5 | podstawy | szkic |
+
+**Przyrządy pomiarowe**
+
+| Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
+|---|---|---|---|---|---|---|---|
+| [Suwmiarka](https://gcat.pl/pomiar/przyrzady-pomiarowe/suwmiarka) | 465 | 5 | 0 | 0 | 13 | podstawy | szkic |
+| [Mikrometr](https://gcat.pl/pomiar/przyrzady-pomiarowe/mikrometr) | 464 | 4 | 0 | 0 | 7 | podstawy | szkic |
 
 **Tolerancje geometryczne**
 
