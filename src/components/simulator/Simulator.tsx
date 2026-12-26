@@ -59,11 +59,11 @@ import { framed } from "./frame";
 import { KROK_SUWAKA, miejsce, opisObrotow, opisRef, opisWrz, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
 import { progressAfterLine, progressAtLine } from "./seek";
 import { PROG_LINE_EVENT, progHash, type ProgLineDetail } from "@/lib/progHash";
-const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} aria-busy="true" aria-label="Wczytywanie edytora" /> });
+const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} role="status" aria-busy="true" aria-label="Wczytywanie edytora" /> });
 const GcodePad = dynamic(() => import("./GcodePad"), { ssr: false });
 const StatsPanel = dynamic(() => import("./StatsPanel"), { ssr: false });
 const FullscreenSim = dynamic(() => import("./FullscreenSim"), { ssr: false });
-const Sim3D = dynamic(() => import("./Sim3D"), { ssr: false, loading: () => <div className="sim-canvas skel" style={{ height: 360 }} aria-busy="true" aria-label="Wczytywanie podglądu 3D" /> });
+const Sim3D = dynamic(() => import("./Sim3D"), { ssr: false, loading: () => <div className="sim-canvas skel" style={{ height: 360 }} role="status" aria-busy="true" aria-label="Wczytywanie podglądu 3D" /> });
 
 interface Props {
   source: string;
