@@ -1,26 +1,18 @@
 import type { ReactNode } from "react";
 import { Fig, T, type Ctx } from "@/components/fig";
+import { miniPomiar } from "./figs-mini-pomiar";
+import { miniProces } from "./figs-mini-proces";
+import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os } from "./mini-wspolne";
 import { FrezPion, Gwintownik, Plytka, Wiertlo } from "@/components/fig-narzedzia";
 import type { Pkt } from "@/lib/metody";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
 /*
-  Miniatury list działów Narzędzia i Obliczenia (raport 01–09, G2: karty 04 i 06): sylwetka z wyróżnioną krawędzią
+  Miniatury list działów Narzędzia i Obliczenia (raport 01–09, G2: karty 04 i 06), pozostałe działy w figs-mini-proces.tsx
+  i figs-mini-pomiar.tsx, części wspólne w mini-wspolne.tsx: sylwetka z wyróżnioną krawędzią
   roboczą albo jeden związek między wielkościami. Pole 320 × 180, bez numerów i wymiarów; pełne oznaczenia są w artykule.
   Artykuł wskazuje miniaturę polem `miniatura`. Kolory jak w rysunkach: akcent = krawędź albo wielkość, o której mówi karta.
 */
-const Mini = ({ id, title, children }: { id: string; title: string; children: (c: Ctx) => ReactNode }) => <Fig bezOpisow id={`mn-${id}`} title={title} w={320} h={180}>{children}</Fig>;
-const L = (pts: Pkt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${n2(x)} ${n2(y)}`).join("");
-/** materiał kreskowany z obrysem */
-const Mat = ({ c, d }: { c: Ctx; d: string }) => <path d={d} fill={c.hatch} className="p-con" />;
-/** krawędź robocza */
-const Kr = ({ d }: { d: string }) => <path d={d} className="p-acc thick" fill="none" />;
-const luk = (cx: number, cy: number, r: number, a0: number, a1: number): Pkt[] => Array.from({ length: 41 }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / 40) * Math.PI) / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; });
-/** strzałka obrotu narzędzia nad pionową osią */
-const Obrot = ({ c, x, y, r = 26 }: { c: Ctx; x: number; y: number; r?: number }) => <Glowny c={c} d={`M${x + r} ${y}A${r} ${n2(r * 0.34)} 0 0 1 ${x - r} ${y}`} />;
-/** obrót przedmiotu na tokarce: łuk przy czole */
-const ObrotP = ({ c, x, y, r }: { c: Ctx; x: number; y: number; r: number }) => <Glowny c={c} d={`M${x} ${y - r}A${n2(r * 0.34)} ${r} 0 0 1 ${x} ${y + r}`} />;
-const Os = ({ d }: { d: string }) => <path d={d} className="axis-c" />;
 /** ściany otworu w płycie: [y0, y1], promień r */
 const Otwor = ({ c, x, r, y0 = 74, y1 = 160, dno }: { c: Ctx; x: number; r: number; y0?: number; y1?: number; dno?: Pkt[] }) => dno
   ? <Mat c={c} d={P([[40, y0], [x - r, y0], ...dno, [x + r, y0], [280, y0], [280, y1], [40, y1]])} />
@@ -36,7 +28,7 @@ const Geometria = () => (
       <Kr d={L([t, [173, 64]])} /><Kr d={L([t, [218, 120]])} />
       <path d={L([[150, 132], [150, 26]])} className="p-cons" />
       <path d={L(luk(150, 132, 84, 72, 90))} className="p-acc" /><path d={L(luk(150, 132, 46, 10, 71))} className="p-acc" />
-      <T x={158} y={40} cls="t-b t-acc">γ</T><T x={188} y={100} cls="t-b t-acc">β</T><T x={236} y={128} cls="t-b t-acc">α</T>
+      <T x={158} y={40} cls="t-b t-big t-acc">γ</T><T x={188} y={100} cls="t-b t-big t-acc">β</T><T x={236} y={128} cls="t-b t-big t-acc">α</T>
     </g>;
   }}</Mini>
 );
@@ -183,7 +175,6 @@ const DwaUstawienia = () => (
 );
 
 /* ================= Obliczenia ================= */
-const Napis = ({ x, y, children, acc = false, a = "middle" }: { x: number; y: number; children: string; acc?: boolean; a?: "middle" | "start" | "end" }) => <T x={x} y={y} anchor={a} cls={`t-b${acc ? " t-acc" : ""}`}>{children}</T>;
 const Obroty = () => (
   <Mini id="ovc" title="Te same obroty, większa średnica: większa prędkość na obwodzie">{(c) => <g>
     {([[92, 34, 40], [220, 60, 72]] as const).map(([x, r, l]) => <g key={x}><circle cx={x} cy={102} r={r} fill={c.hatch} className="p-con" /><circle cx={x} cy={102} r={2.5} className="pt" /><Glowny c={c} d={`M${x} ${102 - r}H${x + l}`} /><Napis x={x + l / 2} y={102 - r - 8} acc>Vc</Napis><path d={L(luk(x, 102, 16, 150, -40))} className="p-dim" markerEnd={c.a("dim")} /></g>)}
@@ -251,6 +242,7 @@ const DoborFrez = () => (
 );
 
 export const miniFigs: Record<string, () => ReactNode> = {
+  ...miniProces, ...miniPomiar,
   "tech-mini-geometria": () => <Geometria />, "tech-mini-rodzaje-frezow": () => <Rodzaje />, "tech-mini-frez-palcowy": () => <Palcowy />, "tech-mini-frez-kulisty": () => <Kulisty />,
   "tech-mini-glowica": () => <Glowica />, "tech-mini-frez-teowy": () => <Teowy />, "tech-mini-frez-fazowy": () => <Fazowy />, "tech-mini-wiertlo": () => <WiertloKrete />,
   "tech-mini-wiertlo-plytki": () => <WiertloPlytki />, "tech-mini-nawiertak": () => <Nawiertak />, "tech-mini-gwintownik": () => <GwintownikMini />, "tech-mini-frez-gwint": () => <FrezGwint />,

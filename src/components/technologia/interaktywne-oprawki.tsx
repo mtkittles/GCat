@@ -393,7 +393,6 @@ export function MiniOprawki() {
           <path d={P([[20, 40], [120, 40], [190, 70], [190, 110], [120, 140], [20, 140]])} className="holder" />
           <path d={P([[90, 78], [300, 78], [300, 102], [90, 102]])} className="cutter" />
           <line x1={120} y1={78} x2={190} y2={78} className="p-acc thick" /><line x1={120} y1={102} x2={190} y2={102} className="p-acc thick" />
-          <T x={155} y={164} anchor="middle" cls="t-sm t-acc">zacisk chwytu</T>
         </g>
       )}
     </Fig>
