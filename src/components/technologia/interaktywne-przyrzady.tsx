@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent as RPE, type ReactNode } from "react";
+import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { LupaMik, Mikrometr, SkalaMik, SkalaSuw, Suwmiarka } from "@/components/fig-przyrzady";
 import { Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
+import { Lapka, noweCwicz, pokazane, PoleCwiczenia, type Cwicz } from "./cwiczenie-odczytu";
 import { BLAD_SUW, bladAbbego, doDzialki, kreskaNoniusza, losujOdczyt, MIKROMETR, NONIUSZ, ocenOdczyt, odczytMik, odczytSuw, srednicaSzczekami, SUWMIARKA, type DzialkaM, type DzialkaS, type Pomylka } from "@/lib/przyrzady";
 
 /*
@@ -12,63 +13,26 @@ import { BLAD_SUW, bladAbbego, doDzialki, kreskaNoniusza, losujOdczyt, MIKROMETR
 */
 const pl = (v: number, d: number) => v.toFixed(d).replace(".", ",").replace("-", "−");
 const r1 = (v: number) => Math.round(v * 10) / 10;
+type Zla = Exclude<Pomylka, "ok">;
 const lim = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-
-/** Położenie wskaźnika w jednostkach rysunku. */
-function wRys(e: RPE<Element>): [number, number] {
-  const svg = (e.target as SVGElement).ownerSVGElement!, p = svg.createSVGPoint();
-  p.x = e.clientX; p.y = e.clientY;
-  const q = p.matrixTransform(svg.getScreenCTM()!.inverse());
-  return [q.x, q.y];
-}
-/** Pole do przeciągania: `rusz` dostaje przesunięcie od chwycenia i wartość z chwili chwycenia. */
-function Lapka({ x, y, w, h, start, rusz, pion }: { x: number; y: number; w: number; h: number; start: number; rusz: (dx: number, dy: number, v0: number) => void; pion?: boolean }) {
-  const d = useRef<[number, number, number] | null>(null);
-  return <rect x={x} y={y} width={w} height={h} className={pion ? "prz-lapka is-pion" : "prz-lapka"}
-    onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); d.current = [...wRys(e), start]; }}
-    onPointerMove={(e) => { if (!d.current) return; const [px, py] = wRys(e); rusz(px - d.current[0], py - d.current[1], d.current[2]); }}
-    onPointerUp={() => { d.current = null; }} onPointerCancel={() => { d.current = null; }} />;
-}
-
-/* ── ćwiczenie odczytu wspólne dla obu przyrządów ── */
-interface Cwicz { v: number; txt: string; ocena: Pomylka | null; pokaz: boolean; dobrze: number; razem: number }
-const NOWE = (v: number, dobrze = 0, razem = 0): Cwicz => ({ v, txt: "", ocena: null, pokaz: false, dobrze, razem });
-
-function PoleCwiczenia({ id, c, set, d, miejsca, nastepny, koniec, opis, rada }: { id: string; c: Cwicz; set: (c: Cwicz) => void; d: number; miejsca: number; nastepny: () => void; koniec: () => void; opis: ReactNode; rada: Record<Exclude<Pomylka, "ok">, string> }) {
-  const po = c.ocena === "ok" || c.pokaz;
-  const sprawdz = () => { const o = ocenOdczyt(c.txt, c.v, d); set({ ...c, ocena: o, ...(o === "ok" ? { dobrze: c.dobrze + 1 } : {}) }); };
-  return (
-    <form className="prz-cw" onSubmit={(e) => { e.preventDefault(); if (po) nastepny(); else sprawdz(); }}>
-      <div className="ws-row rz-pole"><label htmlFor={`${id}o`}>Twój odczyt [mm]</label>
-        <input id={`${id}o`} inputMode="decimal" autoComplete="off" value={c.txt} readOnly={po} aria-invalid={!po && c.ocena !== null} aria-describedby={`${id}w`} onChange={(e) => set({ ...c, txt: e.target.value, ocena: null })} /></div>
-      <p id={`${id}w`} className="mz-wyj" aria-live="polite">{po ? <><b>{c.ocena === "ok" ? "Dobrze. " : `Odczyt: ${pl(c.v, miejsca)} mm. `}</b>{opis}</> : c.ocena ? <><b>Jeszcze nie. </b>{rada[c.ocena as Exclude<Pomylka, "ok">]}</> : ""}</p>
-      <div className="ia-akcje">
-        {po ? <button key="n" type="submit" className="ia-play">Następny odczyt</button> : <><button key="s" type="submit" className="ia-play" disabled={!c.txt.trim()}>Sprawdź</button>
-          <button key="p" type="button" className="ia-play" onClick={() => set({ ...c, pokaz: true })}>Pokaż wynik</button></>}
-        <button key="k" type="button" className="ia-play" onClick={koniec}>Zakończ ćwiczenie</button>
-      </div>
-      {c.razem > 0 && <p className="rz-pomoc">Dobre odczyty: {c.dobrze} z {c.razem + (po ? 1 : 0)}</p>}
-    </form>
-  );
-}
 
 /* ================= suwmiarka: odczyt ================= */
 const SS = 1.18, SX = 23.4, SY = 34, SU = 6.2, LU = 56, PX = 12, PW = 336;
 export const SuwmiarkaOdczyt = zPrzykladem(function SuwmiarkaOdczyt() {
   const id = useId();
   const [dt, setDt] = useState("0.05"), dz = Number(dt) as DzialkaS, N = NONIUSZ[dz];
-  const [w, setW] = useState(23.45), [lupa, setLupa] = useState<number | null>(null), [cw, setCw] = useState<Cwicz | null>(null);
-  const v = cw ? cw.v : w, o = odczytSuw(v, dz), jawne = !cw || cw.ocena === "ok" || cw.pokaz;
+  const [w, setW] = useState(23.45), [lupa, setLupa] = useState<number | null>(null), [cw, setCw] = useState<Cwicz<Zla> | null>(null);
+  const v = cw ? cw.v : w, o = odczytSuw(v, dz), jawne = !cw || pokazane(cw);
   const kr = lupa ?? (cw ? 0 : o.kreska), srodek = kreskaNoniusza(v, dz, kr), od = v - 2.5, lw = PW / LU, m = 2;
   const zmien = (x: number) => { setW(doDzialki(lim(x, 0, 60), dz)); setLupa(null); };
-  const nowy = (c?: Cwicz) => { setCw(NOWE(losujOdczyt(5, 58, dz, v), c?.dobrze ?? 0, c ? c.razem + 1 : 0)); setLupa(0); };
+  const nowy = (c?: Cwicz<Zla>) => { setCw(noweCwicz<Zla>(losujOdczyt(5, 58, dz, v), c?.dobrze ?? 0, c ? c.razem + 1 : 0)); setLupa(0); };
   const lx = PX + (srodek - lw / 2 - od) * SU, okno = lim(lx, PX, PX + PW - lw * SU);
   return (
     <Fig id="psu" title="Odczyt suwmiarki" h={292}
       legend={["plyta", ...(jawne ? [["acc", "zgodna kreska"] as [string, string]] : [])]}
       caption={<>U góry suwmiarka 0–150 mm w skali, w środku podziałka z noniuszem, na dole lupa. Przeciągnij suwak albo ramkę lupy.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <Przyciski radio label="Noniusz" v={dt} set={(x) => { setDt(x); const d = Number(x) as DzialkaS; setW(d === 0.02 ? 23.46 : 23.45); setLupa(null); if (cw) { setCw(NOWE(losujOdczyt(5, 58, d, v))); setLupa(0); } }} items={[["0.05", "0,05 mm"], ["0.02", "0,02 mm"]]} />
+        <Przyciski radio label="Noniusz" v={dt} set={(x) => { setDt(x); const d = Number(x) as DzialkaS; setW(d === 0.02 ? 23.46 : 23.45); setLupa(null); if (cw) { setCw(noweCwicz<Zla>(losujOdczyt(5, 58, d, v))); setLupa(0); } }} items={[["0.05", "0,05 mm"], ["0.02", "0,02 mm"]]} />
         <div className="ws-rows">
           {!cw && <Suwak id={`${id}v`} n="Rozwarcie szczęk" min={0} max={60} step={dz} v={w} set={zmien} txt={`${pl(w, m)} mm`} />}
           <Suwak id={`${id}l`} n="Lupa nad kreską noniusza" min={0} max={N.n} step={1} v={kr} set={setLupa} txt={`${kr}`} />
@@ -80,7 +44,7 @@ export const SuwmiarkaOdczyt = zPrzykladem(function SuwmiarkaOdczyt() {
             <div><dt>Odczyt</dt><dd><b>{pl(o.suma, 2)} mm</b></dd></div>
           </dl>
           <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => nowy()}>Ćwicz odczyt</button><Przywroc /></div>
-        </> : <PoleCwiczenia id={id} c={cw} set={(c) => { setCw(c); if (c.pokaz || c.ocena === "ok") setLupa(o.kreska); }} d={dz} miejsca={2} nastepny={() => nowy(cw)} koniec={() => { setCw(null); setLupa(null); }}
+        </> : <PoleCwiczenia id={id} c={cw} set={(c) => { setCw(c); if (pokazane(c)) setLupa(o.kreska); }} ocen={(t) => ocenOdczyt(t, cw.v, dz)} wynik={pl(cw.v, 2)} nastepny={() => nowy(cw)} koniec={() => { setCw(null); setLupa(null); }}
           opis={<>{o.mm} mm na lewo od zera i kreska {o.kreska}, czyli {o.kreska} × {pl(dz, 2)} = {pl(o.ulamek, 2)} mm.</>}
           rada={{
             puste: `Wpisz liczbę w milimetrach, np. ${dz === 0.02 ? "23,46" : "23,45"}.`,
@@ -112,10 +76,10 @@ const MS = 2.3, MX = 38.5, MY = 40, MU = 8, DZ_PX = 7.8 * 8 * Math.sin((7.2 * Ma
 export const MikrometrOdczyt = zPrzykladem(function MikrometrOdczyt() {
   const id = useId();
   const [dt, setDt] = useState("0.01"), dz = Number(dt) as DzialkaM, non = dz === 0.001, mj = non ? 3 : 2;
-  const [w, setW] = useState(12.87), [cw, setCw] = useState<Cwicz | null>(null);
-  const v = cw ? cw.v : w, o = odczytMik(v, dz), jawne = !cw || cw.ocena === "ok" || cw.pokaz;
+  const [w, setW] = useState(12.87), [cw, setCw] = useState<Cwicz<Zla> | null>(null);
+  const v = cw ? cw.v : w, o = odczytMik(v, dz), jawne = !cw || pokazane(cw);
   const zmien = (x: number) => setW(doDzialki(lim(x, 0, MIKROMETR.zakres), dz));
-  const nowy = (c?: Cwicz, d: DzialkaM = dz) => setCw(NOWE(losujOdczyt(1, 24, d, v), c?.dobrze ?? 0, c ? c.razem + 1 : 0));
+  const nowy = (c?: Cwicz<Zla>, d: DzialkaM = dz) => setCw(noweCwicz<Zla>(losujOdczyt(1, 24, d, v), c?.dobrze ?? 0, c ? c.razem + 1 : 0));
   const xe = non ? 140 : 214, pw = non ? 200 : PW, skladniki = <>{o.mm} mm{o.pol ? " i połówka 0,5 mm" : ""}, bęben {o.beben} × 0,01{non ? `, noniusz ${o.tys} × 0,001` : ""}</>;
   return (
     <Fig id="pmi" title="Odczyt mikrometru" h={non ? 326 : 310}
@@ -133,7 +97,7 @@ export const MikrometrOdczyt = zPrzykladem(function MikrometrOdczyt() {
             <div><dt>Odczyt</dt><dd><b>{pl(o.suma, mj)} mm</b></dd></div>
           </dl>
           <div className="ia-akcje"><button type="button" className="ia-play" onClick={() => nowy()}>Ćwicz odczyt</button><Przywroc /></div>
-        </> : <PoleCwiczenia id={id} c={cw} set={setCw} d={dz} miejsca={mj} nastepny={() => nowy(cw)} koniec={() => setCw(null)}
+        </> : <PoleCwiczenia id={id} c={cw} set={setCw} ocen={(t) => ocenOdczyt(t, cw.v, dz)} wynik={pl(cw.v, mj)} nastepny={() => nowy(cw)} koniec={() => setCw(null)}
           opis={<>{skladniki}.</>}
           rada={{
             puste: `Wpisz liczbę w milimetrach, np. ${non ? "12,873" : "12,87"}.`,

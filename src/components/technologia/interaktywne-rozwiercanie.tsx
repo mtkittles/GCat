@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { StronaTloczka } from "@/components/fig-czujniki";
 import { Plytka, RozwiertakPion, WytaczadloPion, WiertloPion } from "@/components/fig-narzedzia";
 import { stozek } from "@/lib/otwory";
 import { czasPosuwu, etapyG76, granicaH7, naddatek, naddatekHartner, nastawa, ruchyWytaczania, sprawdzian, warstwa, warstwaZakres, wzgledemGranic } from "@/lib/rozwiercanie";
@@ -152,10 +153,10 @@ export function CyklRozwiercania() {
 const ODCZYTY = [10.006, 10.012, 10.018];
 export function PomiarH7() {
   const [tryb, setTryb] = useState("s"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(), g = granicaH7(10);
-  const X = (d: number) => r1(40 + (d - 9.995) * 9333), u = play ? ((t - t0) / 5) % 1 : 1;
+  const X = (d: number) => r1(40 + (d - 9.995) * 9333), u = play ? ((t - t0) / 5) % 1 : 0.75; // bez ruchu: nieprzechodnia dosunięta do otworu
   return (
-    <Fig id="rzh" title="Ø10 H7: odczyty średnicówki i sprawdzian graniczny" h={tryb === "s" ? 150 : 200}
-      legend={tryb === "s" ? [["acc", "granice 10,000–10,015"], ["bad", "poza granicą"]] : [["cut", "strona przechodnia"], ["bad", "strona nieprzechodnia"], "stock"]}
+    <Fig id="rzh" title="Ø10 H7: odczyty średnicówki i sprawdzian graniczny" h={tryb === "s" ? 150 : 214}
+      legend={tryb === "s" ? [["acc", "granice 10,000–10,015"], ["bad", "poza granicą"]] : [["frez", "sprawdzian"], ["bad", "oznaczenie strony nieprzechodniej"], "stock"]}
       caption={tryb === "s"
         ? <>Największy odczyt z kilku przekrojów i dwóch kierunków dla trzech otworów. To odczyt granic, nie pełna ocena zgodności: potrzebna jeszcze niepewność i reguła decyzyjna.</>
         : <>Idealne sprawdziany: przechodni 10,000, nieprzechodni 10,015. Prawdziwe mają własne tolerancje i naddatek na zużycie strony przechodniej. Sprawdzian nie podaje wartości.</>}
@@ -186,14 +187,14 @@ export function PomiarH7() {
             const cx = 66 + i * 114, s = sprawdzian(d, g), go = u < 0.5, f = go ? u / 0.5 : (u - 0.5) / 0.5, gl = Math.sin(Math.PI * Math.min(1, f)) * 60;
             const wchodzi = go ? s.przechodni : s.nieprzechodni, dz = wchodzi ? gl : Math.min(gl, 2);
             return <g key={d}>
-              <rect x={cx - 46} y={96} width={30} height={76} fill={c.hatch} className="p-con" /><rect x={cx + 16} y={96} width={30} height={76} fill={c.hatch} className="p-con" />
-              <rect x={cx - 15} y={34 + dz} width={30} height={60} className={go ? "holder" : "p-fill-bad"} />
-              <rect x={cx - 6} y={6} width={12} height={28 + dz} className="holder" />
-              <T x={cx} y={188} anchor="middle" cls={`t-sm t-b${s.wynik === "dobry" ? "" : " t-bad"}`}>{`${i + 1}: ${pl(d, 3)}`}</T>
-              {!go && !wchodzi && <T x={cx} y={88 + dz} anchor="middle" cls="t-sm">opór</T>}
+              <rect x={cx - 46} y={110} width={31} height={76} fill={c.hatch} className="p-con" /><rect x={cx + 15} y={110} width={31} height={76} fill={c.hatch} className="p-con" />
+              <path d={`M${cx - 15} 110H${cx + 15}M${cx - 15} 186H${cx + 15}`} className="p-ext" />
+              <StronaTloczka x={cx} y={r1(108 + dz)} s={3} d={10} no={!go} kat={-90} dl={go ? 14 : 8} uchwyt={6} />
+              <T x={cx} y={202} anchor="middle" cls={`t-sm t-b${s.wynik === "dobry" ? "" : " t-bad"}`}>{`${i + 1}: ${pl(d, 3)}`}</T>
+              {!go && !wchodzi && <T x={cx + 22} y={100} cls="t-sm t-b">opór</T>}
             </g>;
           })}
-          <T x={180} y={22} anchor="middle" cls="t-sm t-b">{u < 0.5 ? "strona przechodnia 10,000" : "strona nieprzechodnia 10,015"}</T>
+          <T x={180} y={16} anchor="middle" cls="t-sm t-b">{u < 0.5 ? "strona przechodnia 10,000" : "strona nieprzechodnia 10,015"}</T>
         </>}
       </g>}
     </Fig>

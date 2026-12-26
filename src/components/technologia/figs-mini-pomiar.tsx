@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { dlTloczkowego, doKoncowki, Srednicowka, Tloczkowy, Zegarowy } from "@/components/fig-czujniki";
 import { Plytka } from "@/components/fig-narzedzia";
 import { Mikrometr, Suwmiarka } from "@/components/fig-przyrzady";
 import { SymbolMetody } from "@/components/rzuty/Arkusz";
+import { naPrzechyle } from "@/lib/czujniki";
 import type { Pkt } from "@/lib/metody";
-import { Kr, krzywa, L, luk, Mat, Mini, Napis, ObrotP, Os, Pl, Wal, Wym } from "./mini-wspolne";
-import { n2, P, Posuw } from "./schematy-metod";
+import { Kr, krzywa, L, Mat, Mini, Napis, ObrotP, Os, Pl, Wal, Wym } from "./mini-wspolne";
+import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
 /* Miniatury działów Materiały, Płytki ISO, Czytanie rysunku, Tolerancje geometryczne, Chropowatość i Przyrządy pomiarowe (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
 
@@ -112,8 +114,8 @@ const Polozenie = () => (
 );
 const Bicie = () => (
   <Mini id="g-bicie" title="Czujnik na obracającym się wałku">{(c) => <g>
-    <Wal d="M62 98H258V158H62Z" /><Os d="M12 128H308" /><path d="M66 128L30 112H12V144H30ZM254 128L290 112H308V144H290Z" className="holder" /><path d="M160 70V92" className="p-con thick" /><circle cx={160} cy={96} r={3.5} className="pt" />
-    <circle cx={160} cy={40} r={33} className="p-con thick" style={{ fill: "var(--paper)" }} /><path d={P([[160, 40], ...luk(160, 40, 24, 56, 112)])} className="p-fill-acc" /><path d={L(luk(160, 40, 24, 56, 112))} className="p-acc" fill="none" /><Kr d={L([[160, 40], luk(160, 40, 26, 56, 56)[0]])} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={L([luk(160, 40, 28, i * 30, i * 30)[0], luk(160, 40, 32, i * 30, i * 30)[0]])} className="p-dim" />)}
+    <Wal d="M62 98H258V158H62Z" /><Os d="M12 128H308" /><path d="M66 128L30 112H12V144H30ZM254 128L290 112H308V144H290Z" className="holder" />
+    <Zegarowy x={160} y={43} s={0.86} v={0.12} />
     <ObrotP c={c} x={84} y={128} r={22} />
   </g>}</Mini>
 );
@@ -155,7 +157,7 @@ const Funkcja = () => (
   </g>}</Mini>
 );
 
-/* ================= Przyrządy pomiarowe (paczka 5a) ================= */
+/* ================= Przyrządy pomiarowe (paczki 5a i 5b) ================= */
 const MiniSuwmiarka = () => (
   <Mini id="m-suwmiarka" title="Wałek między szczękami suwmiarki">{() => <g>
     <circle cx={42 + 13 * 2.25} cy={52 + 31 * 2.25} r={13 * 2.25} className="p-con plyta" /><Suwmiarka x={42} y={52} s={2.25} v={26} kreski={1} on="zewn" />
@@ -166,11 +168,25 @@ const MiniMikrometr = () => (
     <circle cx={36 + 9 * 2.12} cy={70} r={9 * 2.12} className="p-con plyta" /><Mikrometr x={36} y={70} s={2.12} v={18} on="beben" />
   </g>}</Mini>
 );
+const MiniCzujnik = () => (
+  <Mini id="m-czujnik" title="Czujnik zegarowy na powierzchni części">{() => <g>
+    <path d="M24 152H296V172H24Z" className="p-con plyta" /><Zegarowy x={160} y={76} s={76 / doKoncowki(1.23)} v={0.23} on="trzpien" />
+  </g>}</Mini>
+);
+const MiniSrednicowka = () => (
+  <Mini id="m-srednicowka" title="Średnicówka przechylona w otworze">{(c) => <g>
+    <Mat c={c} d="M56 76H92V172H56ZM196 76H232V172H196Z" /><Os d="M144 8V176" /><g transform="rotate(12 144 124)"><Srednicowka x={144} y={124} s={4} Dm={naPrzechyle(26, 12)} rura={40} on="ruchoma" /></g>
+    <Glowny c={c} d="M196 22A110 110 0 0 0 92 22" />
+  </g>}</Mini>
+);
+const MiniSprawdzian = () => (
+  <Mini id="m-sprawdzian" title="Sprawdzian tłoczkowy: strona przechodnia i nieprzechodnia">{() => <Tloczkowy x={14} y={88} s={292 / dlTloczkowego()} d={26} />}</Mini>
+);
 
 export const miniPomiar: Record<string, () => ReactNode> = {
   "tech-mini-oznaczenie-materialu": () => <Oznaczenie />, "tech-mini-struktury": () => <Struktury />, "tech-mini-materialy-narzedziowe": () => <Narzedziowe />, "tech-mini-od-rysunku": () => <OdRysunku />,
   "tech-mini-kod-plytki": () => <KodPlytki />, "tech-mini-ksztalty-plytek": () => <Ksztalty />, "tech-mini-lamacz": () => <Lamacz />, "tech-mini-grupy-iso": () => <Grupy />, "tech-mini-powloka": () => <Powloka />, "tech-mini-oprawka": () => <Oprawka />,
   "tech-mini-rzuty": () => <Rzuty />, "tech-mini-ramka": () => <Ramka />, "tech-mini-ksztalt": () => <Ksztalt />, "tech-mini-kierunek": () => <Kierunek />, "tech-mini-polozenie": () => <Polozenie />, "tech-mini-bicie-walka": () => <Bicie />, "tech-mini-profil": () => <Profil />,
-  "tech-mini-suwmiarka": () => <MiniSuwmiarka />, "tech-mini-mikrometr": () => <MiniMikrometr />,
+  "tech-mini-suwmiarka": () => <MiniSuwmiarka />, "tech-mini-mikrometr": () => <MiniMikrometr />, "tech-mini-czujnik": () => <MiniCzujnik />, "tech-mini-srednicowka": () => <MiniSrednicowka />, "tech-mini-sprawdziany": () => <MiniSprawdzian />,
   "tech-mini-filtr": () => <Filtr />, "tech-mini-parametry": () => <Parametry />, "tech-mini-krzywa-materialowa": () => <Abbott />, "tech-mini-funkcja-powierzchni": () => <Funkcja />,
 };

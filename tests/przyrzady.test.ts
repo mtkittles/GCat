@@ -91,9 +91,9 @@ describe("rysunki", () => {
   it("cała suwmiarka i mikrometr renderują się bez NaN w całym zakresie", () => {
     for (const v of [0, 0.02, 25]) expect(renderToStaticMarkup(h("svg", null, h(Suwmiarka, { x: 0, y: 0, s: 1, v, kreski: 1 }), h(Mikrometr, { x: 0, y: 0, s: 2, v })))).not.toMatch(/NaN|undefined/);
   });
-  it("suwmiarkę i mikrometr rysuje tylko fig-przyrzady.tsx", () => {
+  it("przyrządy rysują tylko fig-przyrzady.tsx i fig-czujniki.tsx", () => {
     const pliki = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? pliki(`${d}/${f}`) : f.endsWith(".tsx") ? [`${d}/${f}`] : []));
-    const zle = pliki("src/components").filter((f) => !f.endsWith("fig-przyrzady.tsx") && /className="prz-(staly|suwak|ciemny)/.test(readFileSync(f, "utf8")));
+    const zle = pliki("src/components").filter((f) => !/\/(fig-przyrzady|figs?-czujniki)\.tsx$/.test(f) && /className="prz-(staly|suwak|ciemny)/.test(readFileSync(f, "utf8")));
     expect(zle).toEqual([]);
   });
 });

@@ -1,0 +1,121 @@
+---
+title: Średnicówka czujnikowa
+slug: srednicowka
+dzial: przyrzady-pomiarowe
+typ: temat
+order: 40
+short: >-
+  Pomiar otworu ⌀26 H7 względem pierścienia: kołysanie, punkt zwrotny, znak
+  wskazania i miejsca pomiaru.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-26
+miniatura: tech-mini-srednicowka
+sources:
+  - id: mitutoyo-511
+    where: >-
+      średnicówka 18–35 mm na rysunkach: skok końcówki 1,2 mm, głębokość 100 mm,
+      9 kowadełek, podkładki 0,5 i 1 mm, błąd 0,002 mm
+  - id: hoffmann-435202
+    where: szerokość płytki centrującej 12,7 mm
+  - id: mitutoyo-2109
+    where: czujnik 0,001 mm, 0,2 mm na obrót, błąd 0,005 mm
+  - id: mitutoyo-handheld
+    where: >-
+      zero w pierścieniu, najpierw wchodzi strona z płytką centrującą, mniejszy
+      otwór wychyla wskazówkę w prawo
+    loc: s. 18–20
+  - id: mitutoyo-e11003
+    where: zero przy największym wskazaniu podczas kołysania w pierścieniu
+    loc: s. 17
+  - id: mahr-844-pl
+    where: punkt zwrotny szukany ruchem wahadłowym
+  - id: hoffmann-435192-pl
+    where: czujnik ze skalą rosnącą w lewo, pierścienie nastawcze
+  - id: zut-przyrzady-2021
+    where: pomiar średnicówką czujnikową jako metoda różnicowa
+  - id: pollub-otwor-cw4
+    where: co najmniej sześć miejsc pomiaru, żeby ocenić kołowość i walcowość
+    loc: pkt 6
+  - id: filipowski-walcowosc-2021
+    where: stożkowość, baryłkowatość i siodłowość jako odchyłki walcowości
+  - id: wiki-it-grade
+    where: tolerancja IT7 dla 18–30 mm, 0,021 mm
+    loc: tabl. 1
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - otwory
+---
+Średnicówka czujnikowa porównuje otwór z pierścieniem o znanej średnicy. Czujnik pokazuje samą różnicę, a wymiar trzeba policzyć. Przykładem jest otwór ⌀26 H7 w tulei M36 z karty [noża wewnętrznego](/technologia/narzedzia/noz-tokarski-wewnetrzny).
+
+## Budowa \{#budowa}
+
+<Diagram id="tech-prz-srednicowka" />
+
+Średnicówka z rysunku mierzy otwory 18–35 mm. Zakres dzieli się na dziewięć kowadełek i dwie podkładki. Końcówka ruchoma ma tylko 1,2 mm skoku, więc kowadełko dobiera się tak, żeby w otworze była już wciśnięta.
+
+## Pomiar krok po kroku \{#pomiar}
+
+1. **Wsuń średnicówkę do pierścienia.** Najpierw wchodzi strona z płytką centrującą, potem kowadełko.
+2. **Kołysz nią.** Wskazówka idzie w prawo, staje i wraca. To punkt zwrotny.
+3. **Ustaw zero.** Obróć tarczę tak, żeby punkt zwrotny wypadał na zerze.
+4. **Zmierz tuleję.** Znowu kołysz i odczytaj punkt zwrotny.
+5. **Policz średnicę.** Od wymiaru pierścienia odejmij wskazanie razem ze znakiem.
+
+<Diagram id="tech-prz-srednicowka-pomiar" />
+
+<Wzor f="D = N - W" legend="D — średnica otworu [mm]; N — średnica pierścienia z jego świadectwa [mm]; W — wskazanie w punkcie zwrotnym [mm]" caption="Średnica ze wskazania" />
+
+<Wzor f="D = 26,001 - (-0,011) = 26,012\ \text{mm}" caption="Tuleja z rysunku (wartości przyjęte)" kind="obliczenie" />
+
+Znak bierze się z budowy. Mniejszy otwór mocniej wciska końcówkę, więc wskazówka idzie w prawo. Do średnicówek są też czujniki ze skalą rosnącą w lewo i wtedy plus oznacza większy otwór. Sprawdź to przed pierwszym pomiarem.
+
+## Teoria: po co kołysać \{#teoria}
+
+W przechylonej średnicówce odległość między ściankami rośnie.
+
+<Wzor f="L = \frac{D}{\cos\varphi}" legend="L — odległość między końcówkami [mm]; D — średnica otworu [mm]; φ — przechył od osi prostopadłej do otworu" caption="Przechył w płaszczyźnie osi" />
+
+<Wzor f="L = \frac{26}{\cos 3^\circ} = 26,036\ \text{mm}" caption="Przechył 3° w otworze ⌀26" kind="obliczenie" />
+
+Trzy stopnie dodają 0,036 mm, a całe pole H7 ma 0,021 mm. Ręka nie ustawi średnicówki prosto, ale podczas kołysania na pewno przejdzie przez właściwe położenie. Tam odległość jest najmniejsza.
+
+W drugim kierunku pilnuje tego płytka. Opiera się o ściankę w dwóch miejscach i ustawia końcówki na średnicy.
+
+<Diagram id="tech-prz-srednicowka-plytka" />
+
+## Gdzie mierzyć \{#miejsca}
+
+Jeden pomiar mówi o jednym miejscu. Do oceny kształtu potrzeba co najmniej sześciu: trzech przekrojów po dwa prostopadłe kierunki.
+
+<Diagram id="tech-prz-srednicowka-miejsca" />
+
+<Table caption="Przykładowe wyniki dla otworu ⌀26 H7, granice 26,000–26,021 mm" uklad="liczby">
+  | Przekrój | Kierunek A | Kierunek B |
+  | -------- | ---------- | ---------- |
+  | I        | 26,012     | 26,011     |
+  | II       | 26,013     | 26,012     |
+  | III      | 26,019     | 26,018     |
+</Table>
+
+Każdy wynik leży w polu H7, ale w głąb otwór rośnie o 0,007 mm, czyli jest lekko stożkowy. Różnica między A i B pokazałaby owal. Zarysu o trzech łukach dwie końcówki nie wykryją, co widać w artykule o [okrągłości](/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu#okrągłość).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Nominał zamiast pierścienia.** Do wzoru wchodzi średnica ze świadectwa, tu 26,001, a nie 26.
+* **Duże wskazanie.** Czujnik ma błąd do 0,005 mm w całym zakresie, a średnicówka 0,002 mm. Dobierz pierścień bliski mierzonemu wymiarowi.
+* **Ciepła część.** Stalowy otwór ⌀26 cieplejszy od pierścienia o 5 °C mierzy się o około 0,0015 mm za duży. Policzysz to w kalkulatorze [rozszerzalności](/kalkulator/rozszerzalnosc).
+* **Faza i zadzior.** Mierz poza krawędziami otworu.
+* **Jeden odczyt.** Wykonaj kilka wahnięć. Punkt zwrotny powinien wypadać w tym samym miejscu.

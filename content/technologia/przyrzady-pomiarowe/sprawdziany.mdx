@@ -1,0 +1,141 @@
+---
+title: Sprawdziany graniczne
+slug: sprawdziany
+dzial: przyrzady-pomiarowe
+typ: temat
+order: 50
+short: >-
+  Strona przechodnia i nieprzechodnia przy otworze, wałku i gwincie M10 oraz
+  decyzja: dobra, do poprawki albo brak.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 2
+normy:
+  - ISO 1938-1
+  - ISO 1502
+stan: szkic
+plan: free
+dodano: 2026-12-26
+miniatura: tech-mini-sprawdziany
+sources:
+  - id: iso-1938-1-saso
+    where: >-
+      stałe sprawdzianów z, y i H dla IT7, temperatura 20 °C, nieprzechodnia nie
+      może zacząć wchodzić, czerwone oznaczenie strony nieprzechodniej
+    loc: tabl. 6 i 8, pkt 9 i 10
+  - id: is-3455-1971
+    where: >-
+      zasada Taylora i dopuszczone odstępstwa; przechodni wchodzi ręką bez siły,
+      nieprzechodni sprawdzany z obu końców; szczękowy pod własnym ciężarem w
+      czterech położeniach
+    loc: pkt 4–6 i 9
+  - id: pwr-sprawdziany
+    where: wzory na wymiary nowej i zużytej strony przechodniej i nieprzechodniej
+  - id: insize-4124
+    where: "sprawdzian ⌀25 H7: 0,001–0,005 i 0,019–0,023 mm, zgodny z rachunkiem"
+  - id: hoffmann-sprawdzian-h7
+    where: tłoczkowy H7, strona przechodnia z naddatkiem na ścieranie
+  - id: hoffmann-486100
+    where: trzpień gwintowy 6H według DIN ISO 1502, osobny gładki tłoczek do D1
+  - id: quality-gwinty-2013
+    where: >-
+      co sprawdza trzpień przechodni i nieprzechodni, najwyżej dwa obroty,
+      osobna kontrola średnicy wewnętrznej, zużycie strony przechodniej
+  - id: quality-gwinty-pierscienie
+    where: >-
+      pierścień nieprzechodni sprawdza tylko średnicę podziałową; średnica
+      zewnętrzna śruby mierzona osobno
+  - id: ames-gwint-wew
+    where: M10 6H, granice D1 i D2
+  - id: wiki-iso-965
+    where: M10 6g, granice d2
+  - id: zut-przyrzady-2021
+    where: sprawdzian stwierdza położenie wymiaru między granicami
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+  - gwint
+---
+Sprawdzian nie podaje wymiaru. Odpowiada tylko, czy część mieści się między granicami. Ma dwie strony: przechodnia (GO) ma wejść, a nieprzechodnia (NO-GO) nie może.
+
+## Budowa \{#budowa}
+
+<Diagram id="tech-prz-sprawdziany" />
+
+Stronę nieprzechodnią oznacza się na czerwono. Nazwy opisują zadanie strony, a nie jej wielkość: w sprawdzianie do otworu przechodnia jest mniejsza, w sprawdzianie do wałka większa.
+
+## Sprawdzenie i decyzja \{#decyzja}
+
+<Diagram id="tech-prz-sprawdzian-decyzja" />
+
+<Table caption="Co znaczy para wyników">
+  | Przechodnia | Nieprzechodnia | Decyzja     |
+  | ----------- | -------------- | ----------- |
+  | wchodzi     | nie wchodzi    | dobra       |
+  | nie wchodzi | nie wchodzi    | do poprawki |
+  | wchodzi     | wchodzi        | brak        |
+</Table>
+
+Do poprawki idzie część, na której zostało za dużo materiału. Brak oznacza, że zebrano go za dużo.
+
+* **Tłoczkowy.** Przechodnia wchodzi ręką, bez siły, na całą długość otworu. Nieprzechodnią przykłada się z obu końców.
+* **Szczękowy.** Przechodnia zsuwa się po wałku pod własnym ciężarem. Sprawdza się co najmniej cztery położenia.
+
+## Teoria: zasada Taylora \{#teoria}
+
+Strona przechodnia sprawdza wymiar razem z kształtem, więc powinna mieć pełny kształt i długość połączenia. Nieprzechodnia szuka jednego miejsca, w którym wymiar uciekł, więc powinna dotykać w dwóch punktach.
+
+<Diagram id="tech-prz-sprawdzian-taylor" />
+
+Zwykłe sprawdziany od tej zasady odstępują i norma to dopuszcza. Nieprzechodnia do otworu bywa walcem, a przechodnia do wałka ma szczęki zamiast pierścienia. Dobry wynik nie wyklucza więc owalu. Kształt mierzy się osobno, na przykład [średnicówką](/pomiar/przyrzady-pomiarowe/srednicowka).
+
+## Gwint M10 \{#gwint}
+
+<Diagram id="tech-prz-sprawdzian-gwint" />
+
+* **Przechodni.** Ma pełny zarys, więc sprawdza średnicę podziałową razem z błędami skoku i kąta. Wkręca się ręką na całą długość.
+* **Nieprzechodni.** Dotyka tylko środka boków i sprawdza samą średnicę podziałową. Może wejść najwyżej na dwa obroty, z każdej strony.
+
+<Table caption="M10 × 1,5: średnica podziałowa i strona, która pilnuje granicy [mm]">
+  | Gwint         | Przechodni | Nieprzechodni |
+  | ------------- | ---------- | ------------- |
+  | wewnętrzny 6H | 9,026      | 9,206         |
+  | zewnętrzny 6g | 8,994      | 8,862         |
+</Table>
+
+Trzpień gwintowy nie sprawdza średnicy wewnętrznej. Dla M10 6H ma ona mieć 8,376–8,676 mm i kontroluje ją osobny gładki tłoczek. Otwór pod ten gwint dobierzesz w kalkulatorze [wiertła pod gwint](/kalkulator/otwor-pod-gwint). Średnicę zewnętrzną śruby mierzy się [mikrometrem](/pomiar/przyrzady-pomiarowe/mikrometr).
+
+## Wymiary samego sprawdzianu \{#wymiary}
+
+Sprawdzian też ma tolerancję, a strona przechodnia ściera się o każdą część. Dlatego nową robi się z zapasem w głąb pola części.
+
+<Rozwin tytul="Dla zaawansowanych: pola według ISO 1938-1">
+  <Diagram id="tech-prz-sprawdzian-pola" />
+
+  <Wzor f="GO = A + z \pm \frac{H}{2}, \quad NO\text{-}GO = B \pm \frac{H}{2}" legend="A, B — dolna i górna granica otworu [mm]; z — zapas na zużycie [mm]; H — tolerancja wykonania sprawdzianu [mm]" caption="Sprawdzian do otworu, IT7" />
+
+  <Wzor f="GO = 26,000 + 0,003 \pm 0,002 = 26,001 \div 26,005\ \text{mm}" caption="Strona przechodnia do ⌀26 H7" kind="obliczenie" />
+
+  Przechodnią wycofuje się, gdy zetrze się do 25,997 mm, czyli o y = 0,003 mm poniżej granicy otworu. Nieprzechodnia ma 26,019–26,023 mm.
+</Rozwin>
+
+Nowy sprawdzian może więc odrzucić otwór 26,001 mm, choć mieści się on w H7. Taką część rozstrzyga pomiar.
+
+## Sprawdzian czy pomiar \{#dobor}
+
+Sprawdzian jest szybki i nie wymaga odczytu, więc pasuje do serii z jedną tolerancją. Nie powie jednak, o ile zmienić korekcję ani czy wymiar ucieka ze sztuki na sztukę. Do tego potrzebna jest liczba.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Dociskanie.** Liczy się to, co wchodzi ręką. Wynik uzyskany na siłę nic nie mówi o wymiarze.
+* **Ciepła część.** Granice dotyczą 20 °C. Otwór prosto z maszyny jest większy niż po ostygnięciu.
+* **Zadzior i wiór.** Zatrzymają przechodnią w dobrym otworze. Oczyść część i sprawdź jeszcze raz.
+* **Starta przechodnia.** Przepuści za ciasny otwór albo gwint. Sprawdziany trzeba okresowo mierzyć.

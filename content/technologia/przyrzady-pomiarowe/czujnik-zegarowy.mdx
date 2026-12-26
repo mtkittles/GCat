@@ -1,0 +1,124 @@
+---
+title: Czujnik zegarowy
+slug: czujnik-zegarowy
+dzial: przyrzady-pomiarowe
+typ: temat
+order: 30
+short: >-
+  Odczyt czujnika ze znakiem, zerowanie na wzorcu i kąt, przy którym czujnik
+  dźwigniowy zaczyna zawyżać wynik.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy: []
+stan: szkic
+plan: free
+dodano: 2026-12-26
+miniatura: tech-mini-czujnik
+sources:
+  - id: mitutoyo-2046
+    where: >-
+      wymiary czujnika na rysunkach; zakres 10 mm, 1 mm na obrót, błąd 0,013 mm
+      w całym zakresie i 0,005 mm w 1/10 obrotu, histereza 0,003 mm, nacisk do
+      1,4 N
+  - id: mitutoyo-seria2-2025
+    where: nazwy części i wymiary czujników serii 2
+  - id: mitutoyo-e11003
+    where: >-
+      zacisk na tulei co najmniej 8 mm od jej dolnego końca, trzpień prostopadle
+      do powierzchni, mniejszy nacisk w położeniu poziomym i odwróconym,
+      mnożniki czujnika dźwigniowego
+    loc: s. 30–31 i 35
+  - id: mitutoyo-handheld
+    where: >-
+      cofnięcie trzpienia o co najmniej 0,2 mm przed zerowaniem, sztywny uchwyt,
+      długość końcówki właściwa dla modelu, kąt do 10° bez poprawki
+    loc: s. 26–29
+  - id: mitutoyo-513
+    where: >-
+      czujnik dźwigniowy: zakres 0,8 mm, błąd 0,008 mm, nacisk do 0,3 N,
+      końcówka 20,9 mm z kulką ⌀2
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - bicie
+---
+Czujnik zegarowy nie podaje wymiaru. Pokazuje, o ile powierzchnia przesunęła się od miejsca, w którym ustawiono zero. Dlatego mierzy się nim [bicie](/pomiar/tolerancje-geometryczne/bicie), płaskość i różnicę względem wzorca.
+
+## Budowa \{#budowa}
+
+<Diagram id="tech-prz-czujnik" />
+
+Przekładnia zamienia ruch trzpienia na obrót wskazówek. Czujnik z rysunku ma działkę 0,01 mm i zakres 10 mm. W całym zakresie może się pomylić o 0,013 mm, a na odcinku 0,1 mm o 0,005 mm. Mała różnica względem wzorca wychodzi więc dokładniej niż długi przejazd.
+
+## Odczyt \{#odczyt}
+
+1. **Napięcie wstępne.** Dosuń czujnik, aż trzpień się wciśnie. Minimum to 0,2 mm, a pełny obrót daje zapas w obie strony.
+2. **Zero.** Obróć tarczę, żeby zero stanęło pod dużą wskazówką. Zapamiętaj położenie małej.
+3. **Kierunek i obroty.** Mała wskazówka pokazuje, w którą stronę poszedł trzpień i ile pełnych obrotów zrobiła duża.
+4. **Działki.** Licz je od zera w tę samą stronę. Za cyfrą 50 opis tarczy maleje, więc 63 działki w prawo stoją przy cyfrze 37.
+
+<Diagram id="tech-prz-czujnik-odczyt" />
+
+<Wzor f="W = o + 0,01 \cdot k" legend="W — wskazanie [mm], ze znakiem kierunku; o — pełne obroty po 1 mm; k — działki od zera" caption="Odczyt czujnika 0,01 mm" />
+
+<Wzor f="W = 1 + 0,01 \cdot 23 = 1,23\ \text{mm}" caption="Odczyt z rysunku" kind="obliczenie" />
+
+Plus oznacza, że trzpień się schował, czyli powierzchnia jest wyżej niż przy zerowaniu.
+
+## Zero na wzorcu \{#wzorzec}
+
+<Diagram id="tech-prz-czujnik-wzorzec" />
+
+Tak z czujnika robi się przyrząd do wymiarów. Stos płytek ma wymiar nominalny części, a czujnik dodaje do niego odchyłkę ze znakiem.
+
+<Wzor f="A = N + W" legend="A — wymiar części [mm]; N — wymiar wzorca [mm]; W — wskazanie ze znakiem [mm]" caption="Pomiar porównawczy" />
+
+<Wzor f="A = 25,00 + (-0,03) = 24,97\ \text{mm}" caption="Część z rysunku (wartości przyjęte)" kind="obliczenie" />
+
+## Teoria: kąt czujnika \{#teoria}
+
+Czujnik mierzy ruch własnego trzpienia. Gdy trzpień stoi ukośnie, przechodzi dłuższą drogę niż powierzchnia, więc wskazanie jest za duże.
+
+<Diagram id="tech-prz-czujnik-kat" />
+
+<Wzor f="L = W \cdot \cos\theta" legend="L — przesunięcie powierzchni [mm]; W — wskazanie [mm]; θ — kąt czujnika" caption="Poprawka na kąt" />
+
+W czujniku zegarowym θ liczy się od prostopadłej do powierzchni, w dźwigniowym między końcówką a powierzchnią. Do 10° błąd nie przekracza 2% i poprawkę można pominąć.
+
+<Table caption="Mnożnik wskazania czujnika dźwigniowego" uklad="liczby">
+  | Kąt θ | Mnożnik | Zamiast 0,100 mm |
+  | ----- | ------- | ---------------- |
+  | 10°   | 0,98    | 0,098            |
+  | 20°   | 0,94    | 0,094            |
+  | 30°   | 0,87    | 0,087            |
+  | 40°   | 0,77    | 0,077            |
+  | 60°   | 0,50    | 0,050            |
+</Table>
+
+## Czujnik dźwigniowy \{#dzwigniowy}
+
+<Diagram id="tech-prz-czujnik-dzwigniowy" />
+
+Mała końcówka wchodzi do otworu, w którym czujnik zegarowy się nie zmieści. Naciska też słabiej: do 0,3 N, a zegarowy z rysunku do 1,4 N. Zakres ma za to krótki, 0,8 mm. Wymieniaj końcówkę tylko na taką samą długość, bo od długości zależy przełożenie.
+
+## Mocowanie \{#mocowanie}
+
+* Zegarowy trzyma się za tuleję ⌀8, co najmniej 8 mm od jej dolnego końca.
+* Trzpień stoi prostopadle do powierzchni i nie dostaje siły z boku.
+* Statyw ma być sztywny. Ugięcie ramienia wchodzi do wyniku tak samo jak ruch powierzchni.
+* W położeniu poziomym albo odwróconym nacisk maleje. Sprawdź, czy trzpień wraca do końca.
+
+## Na co uważać \{#na-co-uważać}
+
+* **Zero przy luźnym trzpieniu.** Bez napięcia wstępnego czujnik nie pokaże ruchu w dół.
+* **Zgubiony obrót.** Przy większym ruchu patrz na małą wskazówkę. Duża po pełnym obrocie wraca w to samo miejsce.
+* **Zmiana kierunku.** Ten sam punkt najechany z dwóch stron może się różnić o 0,003 mm. Porównuj odczyty z tego samego kierunku ruchu.
+* **Tolerancja węższa niż błąd czujnika.** Przy polu 0,02 mm działka 0,01 mm to za mało. Są czujniki z działką 0,001 mm, jak w [średnicówce](/pomiar/przyrzady-pomiarowe/srednicowka).

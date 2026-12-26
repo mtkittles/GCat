@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
+import { Zegarowy } from "@/components/fig-czujniki";
 import { GdtView } from "@/components/rys/symbols";
 import type { GdtItem, GdtMod, GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
@@ -133,7 +134,7 @@ export const PositionZone = zPrzykladem(function PositionZone() {
 });
 
 /* ================= płaskość a równoległość: czujnik jedzie po powierzchni ================= */
-const N = 60, X0 = 40, X1 = 320, Y0 = 128, KZ = 700, TOL = 0.05;
+const N = 60, X0 = 40, X1 = 320, Y0 = 146, KZ = 500, TOL = 0.05;
 export const FlatnessScan = zPrzykladem(function FlatnessScan() {
   const id = useId();
   const [tryb, setTryb] = useState<"flat" | "par">("flat");
@@ -146,13 +147,12 @@ export const FlatnessScan = zPrzykladem(function FlatnessScan() {
   const ok = pas.w <= TOL + 1e-9;
   const X = (u: number) => X0 + u * (X1 - X0), Y = (v: number) => Y0 - v * KZ;
   const per = 5, f = (t % per) / per, u = f < 0.5 ? f * 2 : 2 - f * 2, v = z(u);
-  const kat = Math.max(-80, Math.min(80, (v - z(0)) * 900));
   const dx = X(u), dy = Y(v);
   const ln = (b: number) => L([[X(0), Y(b)], [X(1), Y(pas.a + b)]]);
   return (
-    <Fig id="pgf" title="Płaskość a równoległość: ta sama powierzchnia" h={232}
+    <Fig id="pgf" title="Płaskość a równoległość: ta sama powierzchnia" h={250}
       legend={[["acc", "pole: najwęższy pas, w którym mieści się powierzchnia"], "plyta"]}
-      caption={<>Kształt powierzchni powiększony 700 razy w pionie; tolerancja 0,05 mm w obu przypadkach, wartości przykładowe.</>}
+      caption={<>Kształt powierzchni powiększony 500 razy w pionie, czujnik 0,01 mm z zerem przy lewej krawędzi; tolerancja 0,05 mm w obu przypadkach, wartości przykładowe.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tolerancja" v={tryb} set={(x) => setTryb(x as "flat" | "par")} items={[["flat", "Płaskość 0,05"], ["par", "Równoległość 0,05 do A"]]} />
         <div className="ws-rows">
@@ -164,20 +164,13 @@ export const FlatnessScan = zPrzykladem(function FlatnessScan() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <path d={L([...pts.map(([q, w]): Pt => [X(q), Y(w)]), [X1, 190], [X0, 190]], true)} className="p-con plyta" />
+          <path d={L([...pts.map(([q, w]): Pt => [X(q), Y(w)]), [X1, 208], [X0, 208]], true)} className="p-con plyta" />
           <path d={`${ln(pas.lo)} L ${X1} ${r1(Y(pas.a + pas.hi))} L ${X0} ${r1(Y(pas.hi))} Z`} className={ok ? "p-fill-acc" : "p-fill-bad"} />
           <path d={ln(pas.lo)} className={ok ? "p-acc" : "p-bad"} /><path d={ln(pas.hi)} className={ok ? "p-acc" : "p-bad"} />
-          <line x1={20} y1={190} x2={340} y2={190} className="p-con" />
-          <path d="M 60 190 l -6 10 h 12 z" className="f-sym" /><rect x={53} y={202} width={14} height={14} className="p-sym" /><T x={60} y={213} anchor="middle" cls="t-sm t-b">A</T>
-          <T x={180} y={210} anchor="middle" cls="t-sm t-mut">płyta pomiarowa</T>
-          {/* czujnik zegarowy */}
-          <g>
-            <line x1={r1(dx)} y1={r1(dy - 4)} x2={r1(dx)} y2={34} className="p-con" />
-            <circle cx={r1(dx)} cy={r1(dy - 3.5)} r={3.5} className="ruby" />
-            <circle cx={r1(dx)} cy={32} r={19} className="probe" />
-            <g transform={`rotate(${r1(kat)} ${r1(dx)} 32)`}><line x1={r1(dx)} y1={32} x2={r1(dx)} y2={18} className="p-acc thick" /></g>
-            <circle cx={r1(dx)} cy={32} r={2} className="pt" />
-          </g>
+          <line x1={20} y1={208} x2={340} y2={208} className="p-con" />
+          <path d="M 60 208 l -6 10 h 12 z" className="f-sym" /><rect x={53} y={220} width={14} height={14} className="p-sym" /><T x={60} y={231} anchor="middle" cls="t-sm t-b">A</T>
+          <T x={180} y={228} anchor="middle" cls="t-sm t-mut">płyta pomiarowa</T>
+          <Zegarowy x={r1(dx)} y={46} s={0.9} v={v - z(0)} yk={r1(dy)} />
         </g>
       )}
     </Fig>
