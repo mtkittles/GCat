@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
-import { CzescRobocza } from "@/components/fig-narzedzia";
+import { CzescRobocza, FrezPion, WiertloPion } from "@/components/fig-narzedzia";
 import { dobierz, NAZWA, odleglosc, PRZYPADKI, PUNKTY, TULEJKA, TYPY, wZakresie, type Chwyt, type Operacja, type Typ, type Wejscie } from "@/lib/oprawki";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
@@ -317,7 +317,7 @@ export function DoborOprawki() {
                 <path d={P([[cx + 30, 94], [cx + 86, 94], [cx + 86, dol], [cx + 30, dol]])} fill={c.hatch} className="p-con" />
                 <path d={P([[cx - 30, 168], [cx + 30, 168], [cx + 30, dol], [cx - 30, dol]])} fill={c.hatch} className="p-con" />
               </> : <path d={P([[cx - 86, 168], [cx + 86, 168], [cx + 86, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />}
-              <path d={P([[cx - 5, yb], [cx + 5, yb], [cx + 5, 164], [cx - 5, 164]])} className="cutter" />
+              {w.op === "wiercenie" ? <WiertloPion x={cx} yTip={164} d={10} lc={52} ch={22} /> : <FrezPion x={cx} yTip={164} d={10} lc={26} ch={48} />}
               {typ && <path d={P(pts)} className={i === 0 ? "p-fill-acc" : "holder"} />}
               {typ && <path d={P(pts)} className={i === 0 ? "p-acc" : "p-con"} fill="none" />}
               <T x={cx} y={196} anchor="middle" cls={i === 0 ? "t-sm t-acc" : "t-sm t-mut"}>{typ ? `${i + 1}. ${NAZWA[typ]}` : i === 0 ? "Uzupełnij dane" : ""}</T>

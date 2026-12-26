@@ -310,7 +310,7 @@ export function RowekTeowy() {
             : <FrezPion x={X(xt)} yTip={Zb(zT1)} d={2 * R * k} lc={(12 - zT1) * k} />}
           <line x1={X(50)} y1={Zb(2)} x2={X(50)} y2={Zb(-22)} className="p-cons" />
           <T x={X(50)} y={Zb(-22) + 12} anchor="middle" cls="t-sm t-mut">X50</T>
-          <T x={X(xt)} y={Zb(0) - 8} anchor="middle" cls="t-sm t-mono">X{Math.round(xt)}</T>
+          <T x={X(0)} y={Zb(-22) + 12} cls="t-sm">oś frezu X{String(Math.round(xt)).replace("-", "−")}</T>
         </g>
       )}
     </Fig>
