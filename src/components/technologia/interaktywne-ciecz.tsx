@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Fig, T } from "@/components/fig";
+import { Wiertlo } from "@/components/fig-narzedzia";
 import { temperaturaZeba } from "@/lib/cieplo";
 import { dolewka, GLEB_ZEWN, OBJAWY, poDolaniu, poStratach, zOdczytu } from "@/lib/ciecz";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
@@ -37,8 +38,8 @@ export function MillCooling() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <path d={`M14 ${cy}H${cx - R}A${R} ${R} 0 0 0 ${cx} ${cy + R}H346V196H14Z`} fill={c.hatch} className="p-con" />
-          <circle cx={cx} cy={cy} r={R - 7} className="cutter" />
+          <path d={`M14 ${cy}H${cx - R}A${R} ${R} 0 0 0 ${cx} ${cy + R}H346V196H14Z`} className="p-con plyta" />
+          <circle cx={cx} cy={cy} r={R - 7} className="nt-korpus nt-sam" />
           {zeby.map((a, i) => { const p = (r: number, d: number) => `${r1(cx + r * Math.cos(a + d))} ${r1(cy + r * Math.sin(a + d))}`; return <path key={i} d={`M${p(R - 12, -0.3)}L${p(R, 0)}L${p(R - 9, 0.12)}Z`} className={i === 0 ? "p-fill-acc" : "ins"} />; })}
           {m === "wewn" && <><circle cx={cx} cy={cy} r={6} className="jet-f" />{zeby.map((a, i) => <g key={i}>{kr(5, (j, u) => [cx + (8 + 52 * u) * Math.cos(a - 0.3), cy + (8 + 52 * u) * Math.sin(a - 0.3)], 2, "cie-k")}</g>)}</>}
           {m === "zalew" && <>{[[258, 40], [24, 44]].map(([x, y], i) => <path key={i} d={i ? `M${x - 8} ${y - 12}l14 -6 12 22 -14 6z` : `M${x + 8} ${y - 12}l-14 -6 -12 22 14 6z`} className="ins-pin" />)}{kr(34, (j, u) => { const l = j % 2; return l ? [36 + u * 62 + (j % 5) * 2, 52 + u * 80 + (j % 3) * 3] : [248 - u * 120 - (j % 5) * 2, 52 + u * 92 + (j % 3) * 3]; }, 2.6, "cie-k")}</>}
@@ -72,8 +73,7 @@ export const DrillCooling = zPrzykladem(function DrillCooling() {
       {(c) => (
         <g ref={ref}>
           <path d={`M14 74H${X0}V${dno}L${cx} ${dno + 9}L${X0 + D} ${dno}V74H280V286H14Z`} fill={c.hatch} className="p-con" />
-          <path d={`M${X0 + 1} 20H${X0 + D - 1}V${dno}L${cx} ${dno + 8}L${X0 + 1} ${dno}Z`} className="cutter" />
-          {Array.from({ length: 12 }, (_, i) => dno - 4 - i * 22).filter((y) => y > 34).map((y) => <path key={y} d={`M${X0 + 1} ${y}C${X0 + 10} ${y - 2} ${X0 + D - 10} ${y - 18} ${X0 + D - 1} ${y - 20}`} className="cwi-r" />)}
+          <g transform={`rotate(90 ${cx} ${dno + 8})`}><Wiertlo x0={cx - dno + 12} xTip={cx} y={dno + 8} d={D - 2} lc={dno - 20} phi={(360 / Math.PI) * Math.atan((D / 2 - 1) / 8)} /></g>
           {wew && [-6, 6].map((d) => <g key={d}><line x1={cx + d} x2={cx + d} y1={20} y2={dno} className="jet" />{faz(6, 0.7).map((u, i) => <circle key={i} cx={cx + d} cy={r1(20 + u * (dno - 20))} r={2.2} className="cie-k" />)}</g>)}
           {!wew && [-1, 1].map((d) => <g key={d}><path d={d < 0 ? "M84 26l12 -8 14 22 -12 8z" : "M210 26l-12 -8 -14 22 12 8z"} className="ins-pin" />{faz(10, 0.6).map((u, i) => { const y = 46 + u * (zas + 24); return <circle key={i} cx={r1(y < 74 ? cx + d * (38 - ((y - 46) / 28) * 20) : cx + d * 15)} cy={r1(y)} r={2.3} className="cie-k" />; })}</g>)}
           {(zle ? Array.from({ length: 12 }, (_, i) => 0.02 + (i % 6) * 0.055) : faz(8, 0.45)).map((u, i) => { const y = dno - 6 - u * (gl + 26), d = i % 2 ? 1 : -1; return <path key={i} d={`M${r1(cx + d * (9 + (i % 3) * 2))} ${r1(y)}q${4 * d} -7 ${7 * d} 0`} className="cwi-w" />; })}

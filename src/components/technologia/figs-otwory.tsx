@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
-import { Wiertlo } from "@/components/fig-narzedzia";
+import { Wiertlo, FrezGwintPion, Ostrza, RozwiertakCzolo, RozwiertakPion } from "@/components/fig-narzedzia";
 import { CyklRozwiercania, CykleWiercenia, DalejOtwor, EtapyG76, FazaPoWierceniu, GlebokoscWiertla, GlowiceWytaczarskie, KatyNawiertaka, NastawaSkali, PomiarH7, PosuwGwintowania, PredkoscPlytek, PrzejscieRozwiercania, PrzekrojGwintu, PrzesuniecieWiertla, RodzajeGwintownikow, TorFrezaGwint, WarstwaNaddatku } from "@/components/figs-lazy";
 
 /*
@@ -171,7 +171,7 @@ export function ThreadMill() {
           {/* widok z góry */}
           <path d={`M ${cx - Ro - 14} ${cy} a ${Ro + 14} ${Ro + 14} 0 1 0 ${2 * (Ro + 14)} 0 a ${Ro + 14} ${Ro + 14} 0 1 0 ${-2 * (Ro + 14)} 0 Z M ${cx - Rh} ${cy} a ${Rh} ${Rh} 0 1 0 ${2 * Rh} 0 a ${Rh} ${Rh} 0 1 0 ${-2 * Rh} 0 Z`} fill={c.hatch} fillRule="evenodd" className="p-con" />
           <circle cx={cx} cy={cy} r={Ro} className="p-cons" fill="none" />
-          <circle cx={tx} cy={ty} r={Rt} className="holder" />
+          <Ostrza x={tx} y={ty} d={2 * Rt} obrot={0} />
           <circle cx={cx} cy={cy} r={A} className="p-cons" />
           <path d={`M ${cx} ${cy} L ${cx + A / 2} ${cy + A / 2} A ${A / 2} ${A / 2} 0 0 0 ${tx} ${ty}`} className="p-arc thick" />
           <path d={arc(cx, cy, A, 0, 300)} className="p-arc" markerEnd={c.a("arc")} />
@@ -186,8 +186,7 @@ export function ThreadMill() {
           <rect x={wl - 22} y={yb} width={wr - wl + 44} height={12} fill={c.hatch} className="p-con" />
           <line x1={sx} y1={yt - 6} x2={sx} y2={yb + 4} className="axis-c" />
           {/* frez */}
-          <rect x={tl + 12} y={12} width={22} height={yt + 20} className="holder" />
-          <rect x={tl} y={yt + 20} width={tr - tl} height={yb - yt - 34} className="cutter" />
+          <FrezGwintPion id="tfg" x={(tl + tr) / 2} yTip={yt + 6 + 10 * P0} d={tr - tl + 2 * dep} p={P0} lc={8 * P0 + 1} ch={40} dCh={34} />
           {Array.from({ length: 9 }, (_, k) => yt + 20 + 6 + k * P0).filter((y) => y + P0 <= yb - 14).map((y) => (
             <path key={y} d={`M ${tl} ${y} L ${tl - dep} ${y + P0 / 2} L ${tl} ${y + P0}`} className="p-acc" />
           ))}
@@ -195,7 +194,6 @@ export function ThreadMill() {
           <line x1={wr} y1={yt + 6 + 4 * P0} x2={wr + 34} y2={yt + 6 + 4 * P0} className="p-ext" /><line x1={wr} y1={yt + 6 + 5 * P0} x2={wr + 34} y2={yt + 6 + 5 * P0} className="p-ext" />
           <Dim c={c} x1={wr + 30} y1={yt + 6 + 4 * P0} x2={wr + 30} y2={yt + 6 + 5 * P0} label="P" lside={1} />
           {/* rowek wiórowy w przekroju i oznaczenia części */}
-          <rect x={(tl + tr) / 2 + 6} y={yt + 26} width={8} height={yb - yt - 52} className="holder" />
           <line x1={tl - dep} y1={yt + 34 + P0 * 3} x2={tl - 30} y2={yt + 22 + P0 * 3} className="p-ext" /><Step x={tl - 36} y={yt + 18 + P0 * 3} n={1} />
           <line x1={(tl + tr) / 2 + 14} y1={120} x2={tr + 14} y2={120} className="p-ext" /><Step x={tr + 22} y={120} n={2} />
           <line x1={tl + 34} y1={28} x2={tr + 14} y2={28} className="p-ext" /><Step x={tr + 22} y={28} n={3} />
@@ -214,14 +212,12 @@ export function Reamer() {
       {(c) => (
         <g>
           <line x1={8} y1={ax} x2={x2 + 10} y2={ax} className="axis-c" />
-          <path d={`M ${x0 + 4} ${ax - 14} H ${x1} V ${ax + 14} H ${x0 + 4} L ${x0} ${ax + 10} V ${ax - 10} Z`} className="holder" />
-          <path d={P([[x1, ax - r], [x2 - ch, ax - r], [x2, ax - r + ch], [x2, ax + r - ch], [x2 - ch, ax + r], [x1, ax + r]])} className="cutter" />
-          {[-12, 0, 12].map((y) => <line key={y} x1={x1 + 14} y1={ax + y} x2={x2 - ch - 4} y2={ax + y} className="p-con" />)}
+          <path d={`M ${x0 + 4} ${ax - 14} H ${x1} V ${ax + 14} H ${x0 + 4} L ${x0} ${ax + 10} V ${ax - 10} Z`} className="nt-chwyt" />
+          <g transform={`rotate(-90 ${x2} ${ax})`}><RozwiertakPion x={x2} yTip={ax} d={2 * r} lc={x2 - x1} nakroj={ch} /></g>
           <line x1={x2 - ch} y1={ax - r} x2={x2} y2={ax - r + ch} className="p-acc thick" />
           <line x1={x2 - ch} y1={ax + r} x2={x2} y2={ax + r - ch} className="p-acc thick" />
           {/* widok od czoła: sześć ostrzy, łysinki na obwodzie */}
-          <circle cx={ex} cy={ax} r={er} className="holder" />
-          {Array.from({ length: 6 }, (_, i) => { const [fx, fy] = at(ex, ax, er, i * 60 + 30), [gx, gy] = at(ex, ax, er * 0.55, i * 60 + 18); return <path key={i} d={`M ${fx.toFixed(1)} ${fy.toFixed(1)} L ${gx.toFixed(1)} ${gy.toFixed(1)} L ${at(ex, ax, er, i * 60 + 6)[0].toFixed(1)} ${at(ex, ax, er, i * 60 + 6)[1].toFixed(1)}`} className="panel-bg p-con" />; })}
+          <RozwiertakCzolo x={ex} y={ax} d={2 * er} obrot={44} />
           {Array.from({ length: 6 }, (_, i) => <path key={i} d={arc(ex, ax, er, i * 60 + 32, i * 60 + 44)} className="p-s2 thick" fill="none" />)}
           <line x1={64} y1={30} x2={64} y2={ax - 14} className="p-ext" /><Step x={64} y={22} n={1} />
           <line x1={190} y1={30} x2={190} y2={ax - r} className="p-ext" /><Step x={190} y={22} n={2} />

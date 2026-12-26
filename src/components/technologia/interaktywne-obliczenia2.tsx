@@ -163,10 +163,10 @@ export const ChipVolume = zPrzykladem(function ChipVolume() {
       {(c) => (
         <g ref={ref}>
           <T x={x0} y={48} cls="t-sm t-b">widok z góry</T>
-          <rect x={x0} y={y0} width={L} height={B} className="p-con" fill={c.hatch} />
+          <rect x={x0} y={y0} width={L} height={B} className="p-con plyta" />
           <rect x={x0} y={y0 + B - ae} width={Math.max(0, xC - x0)} height={ae} className="matryca" />
           <line x1={x0} y1={y0 + B - ae} x2={xC} y2={y0 + B - ae} className="p-s2 thick" />
-          <circle cx={r1(xC)} cy={r1(yC)} r={r1(r)} className="cutter" opacity={0.85} />
+          <circle cx={r1(xC)} cy={r1(yC)} r={r1(r)} className="tool" />
           <circle cx={r1(xC)} cy={r1(yC)} r={2.5} className="pt" />
           <T x={x0} y={y0 + B + 24} cls="t-sm t-mono">ap = {pl(ap, 1)} mm, ae = {ae} mm</T>
           <T x={x0} y={y0 + B + 42} cls="t-sm t-mono t-mut">czas {pl(tm, 1)} s z 60 s</T>

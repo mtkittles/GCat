@@ -52,11 +52,10 @@ export function EndMillParts() {
           <defs><clipPath id="tfb-clip"><rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} /></clipPath></defs>
           <line x1={10} y1={ax} x2={322} y2={ax} className="axis-c" />
           {/* chwyt z fazką */}
-          <path d={`M ${sx0 + 4} ${ax - rs} H ${sx1} V ${ax + rs} H ${sx0 + 4} L ${sx0} ${ax + rs - 4} V ${ax - rs + 4} Z`} className="holder" />
+          <path d={`M ${sx0 + 4} ${ax - rs} H ${sx1} V ${ax + rs} H ${sx0 + 4} L ${sx0} ${ax + rs - 4} V ${ax - rs + 4} Z`} className="nt-chwyt" />
           {/* szyjka */}
-          <rect x={sx1} y={ax - rn} width={nx1 - sx1} height={2 * rn} className="holder" />
+          <rect x={sx1} y={ax - rn} width={nx1 - sx1} height={2 * rn} className="nt-chwyt" />
           {/* część robocza */}
-          <rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} className="cutter" />
           <RowkiSrubowe id="tfb" x1={nx1} x2={cx1} y={ax} d={2 * rc} beta={30} z={4} />
           <g clipPath="url(#tfb-clip)">
             <line x1={hx} y1={top} x2={hx + run} y2={bot} className="p-acc thick" />

@@ -1,4 +1,5 @@
 import { Code, Fig, Grid, mapper, Pt, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /*
   Rysunki kart kodów dodane w paczce Y3 (audyt sekcji Kody G i M, §5.3 — nowe rysunki).
@@ -199,15 +200,15 @@ export function BoreExit() {
    G54 to wektor od zera maszyny zapisany w rejestrze. Dwa panele, ten sam detal z rowkiem. */
 export function G92vsG54() {
   /** detal 150 × 58 px z rowkiem; (x, y) — lewy dolny narożnik = zero W */
-  const part = (x: number, y: number, fill: string) => (
+  const part = (x: number, y: number) => (
     <g>
-      <rect x={x} y={y - 58} width={150} height={58} fill={fill} className="p-con" />
+      <rect x={x} y={y - 58} width={150} height={58} className="p-con plyta" />
       <line x1={x + 22} y1={y - 18} x2={x + 118} y2={y - 18} className="p-cut thick" />
     </g>
   );
   return (
     <Fig id="g92s" code="G92" title="Zero z rejestru a zero od narzędzia" h={272}
-      legend={[["acc", "G54: wektor z rejestru"], ["cut", "rowek tam, gdzie ma być"], ["bad", "rowek przesunięty"], "stock"]}
+      legend={[["acc", "G54: wektor z rejestru"], ["cut", "rowek tam, gdzie ma być"], ["bad", "rowek przesunięty"], "plyta"]}
       notes={<Code k="acc">G92 X0. Y0.</Code>}
       caption={<><b>G54</b> to wektor od zera maszyny M zapisany w rejestrze, niezależny od tego, gdzie stoi narzędzie. <b>G92 X0. Y0.</b> ustawia zero tam, gdzie narzędzie stoi w chwili tego bloku.</>}>
       {(c) => (
@@ -215,7 +216,7 @@ export function G92vsG54() {
           {/* panel G54 */}
           <rect x={4} y={4} width={352} height={124} rx={6} className="panel-bg" />
           <T x={14} y={22} cls="t-b t-big">G54</T>
-          {part(176, 102, c.hatch)}
+          {part(176, 102)}
           <Pt x={34} y={44} label="M" pos="ne" />
           <line x1={34} y1={44} x2={172} y2={100} className="p-acc" markerEnd={c.a("acc")} />
           <T x={92} y={58} cls="t-acc t-b">rejestr G54</T>
@@ -226,7 +227,7 @@ export function G92vsG54() {
           {/* panel G92 */}
           <rect x={4} y={140} width={352} height={128} rx={6} className="panel-bg" />
           <T x={14} y={158} cls="t-b t-big">G92 X0. Y0.</T>
-          {part(176, 240, c.hatch)}
+          {part(176, 240)}
           <line x1={212} y1={212} x2={308} y2={212} className="p-bad thick" />
           <circle cx={176} cy={240} r={7} className="tool" />
           <Pt x={176} y={240} label="W" pos="sw" cls="t-acc t-b" />
@@ -315,7 +316,6 @@ export function TiltPlane() {
   const M = ([x, z]: P2): P2 => [m.X(x), m.Y(z)];
   const zc = -15 * Math.tan(a);
   const tip = pl(13, 0);
-  const tool = [pl(5, 0), pl(21, 0), pl(21, 24), pl(5, 24)].map(M);
   const [ox, oy] = M(o);
   const arcR = 13 * m.u;
   return (
@@ -333,7 +333,7 @@ export function TiltPlane() {
           <line x1={M(tip)[0]} y1={M(tip)[1]} x2={M(tip)[0]} y2={m.Y(30)} className="p-bad" />
           <T x={M(tip)[0] - 4} y={m.Y(30) + 4} anchor="end" cls="t-bad t-b">bez G53.1</T>
           {/* narzędzie po G53.1 */}
-          <polygon points={pts(tool)} className="cutter" />
+          <g transform={`translate(${M(pl(13, 0)).join(" ")}) rotate(30)`}><FrezPion x={0} yTip={0} d={16 * m.u} lc={24 * m.u} /></g>
           <line x1={M(tip)[0]} y1={M(tip)[1]} x2={M(pl(13, 30))[0]} y2={M(pl(13, 30))[1]} className="p-cons" />
           <T x={M(pl(21, 12))[0] + 6} y={M(pl(21, 12))[1] + 4} cls="t-b">po G53.1</T>
           {/* osie płaszczyzny */}
@@ -372,13 +372,13 @@ export function TcpC90() {
   const rr = r * m.u;
   return (
     <Fig id="g434" code="G43.4" title="Blok C90. z TCP i bez TCP" h={254}
-      legend={[["cut", "rowek G01 X28."], ["bad", "tor wierzchołka bez TCP"], ["cons", "oś C i promień"], "stock"]}
+      legend={[["cut", "rowek G01 X28."], ["bad", "tor wierzchołka bez TCP"], ["cons", "oś C i promień"], "plyta"]}
       notes={<><Code k="acc">G43.4 H1</Code><Code>G01 C90.</Code></>}
       caption={<>Widok z góry: przy <b>G43.4</b> blok G01 C90. obraca stół, a X i Y nadążają za punktem P, więc wierzchołek stoi w miejscu detalu. Bez TCP stół obraca detal pod narzędziem.</>}>
       {(c) => (
         <g>
           <circle cx={m.X(0)} cy={m.Y(0)} r={44 * m.u} className="p-cons" />
-          <rect x={m.X(-30)} y={m.Y(30)} width={60 * m.u} height={60 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(-30)} y={m.Y(30)} width={60 * m.u} height={60 * m.u} className="p-con plyta" />
           <line x1={m.X(-30)} y1={m.Y(28)} x2={P[0] - 3} y2={P[1]} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={m.X(0)} y1={m.Y(0)} x2={P[0]} y2={P[1]} className="p-cons" />
           <line x1={m.X(0)} y1={m.Y(0)} x2={Q[0]} y2={Q[1]} className="p-cons" />

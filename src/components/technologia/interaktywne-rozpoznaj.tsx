@@ -3,6 +3,7 @@
 import PasekRysunku from "@/components/PasekRysunku";
 import { useId, useState } from "react";
 import { Dim, Fig, FigDefs, figCtx, T, type Ctx } from "@/components/fig";
+import { CzescRobocza } from "@/components/fig-narzedzia";
 import { metoda, type Pkt } from "@/lib/metody";
 import { etapy, KORPUS, ODPOWIEDZI, R_GLOW, R_LOZ, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez, type Wsk, type Zabieg } from "@/lib/zabiegi";
 import { usePrzebieg } from "./interaktywne-atlas";
@@ -47,23 +48,23 @@ function Narzedzie({ id, praca, odjazd, k, ostrza }: { id: Zabieg; praca: number
   const { x, y: y0 } = stan(id, praca).narz, y = y0 - 250 * odjazd, ph = praca * 24;
   if (id === "frezowanie") return (
     <g>
-      <rect x={n2(x - 24)} y={-10} width={48} height={62} className="holder" />
-      <path d={P([[x - 34, 52], [x + 34, 52], [x + R_GLOW - 7, yT - 26], [x + R_GLOW - 7, yT - 5], [x - R_GLOW + 7, yT - 5], [x - R_GLOW + 7, yT - 26]])} className="cutter" />
+      <rect x={n2(x - 24)} y={-10} width={48} height={62} className="opr" />
+      <path d={P([[x - 34, 52], [x + 34, 52], [x + R_GLOW - 7, yT - 26], [x + R_GLOW - 7, yT - 5], [x - R_GLOW + 7, yT - 5], [x - R_GLOW + 7, yT - 26]])} className="nt-korpus nt-sam" />
       {Array.from({ length: 6 }, (_, i) => { const a = mod1((i + praca * 40) / 6) * TAU, q = x + (R_GLOW - 5) * Math.cos(a), w = 3 + 5 * Math.abs(Math.sin(a)); return Math.sin(a) > -0.05 ? <path key={i} d={P([[q - w, yT - 16], [q + w, yT - 16], [q + w * 0.8, yT], [q - w * 0.8, yT]])} className={ostrza} /> : null; })}
     </g>
   );
   if (id === "wiercenie") { const yk = y - 6.1; return (
     <g>
-      <rect x={n2(x - 17)} y={n2(y - 162)} width={34} height={36} className="holder" />
-      <path d={P([[x - rK0, y - 126], [x + rK0, y - 126], [x + rK0, yk], [x, y], [x - rK0, yk]])} className="cutter" />
+      <rect x={n2(x - 17)} y={n2(y - 162)} width={34} height={36} className="opr" />
+      <path d={P([[x - rK0, y - 126], [x + rK0, y - 126], [x + rK0, yk], [x, y], [x - rK0, yk]])} className="nt-korpus nt-sam" />
       <Rowki id={`${k}r`} x={x - rK0} y={y - 112} w={2 * rK0} h={105} ph={ph} skok={24} />
       <path d={`M${n2(x - rK0)} ${n2(yk)}L${n2(x)} ${n2(y)}L${n2(x + rK0)} ${n2(yk)}`} className={ostrza} fill="none" />
     </g>
   ); }
   if (id === "rozwiercanie") { const yk = y - rK, yc = y - rK0 + 2; return (
     <g>
-      <rect x={n2(x - 17)} y={n2(y - 170)} width={34} height={36} className="holder" /><rect x={n2(x - 8)} y={n2(y - 134)} width={16} height={56} className="cutter" />
-      <path d={P([[x - rK, y - 80], [x + rK, y - 80], [x + rK, yk], [x + rK0 - 2, yc], [x - rK0 + 2, yc], [x - rK, yk]])} className="cutter" />
+      <rect x={n2(x - 17)} y={n2(y - 170)} width={34} height={36} className="opr" /><rect x={n2(x - 8)} y={n2(y - 134)} width={16} height={56} className="nt-chwyt" />
+      <path d={P([[x - rK, y - 80], [x + rK, y - 80], [x + rK, yk], [x + rK0 - 2, yc], [x - rK0 + 2, yc], [x - rK, yk]])} className="nt-korpus nt-sam" />
       <Proste r={rK} y0={y - 80} y1={yk} ph={ph} cx={x} />
       <path d={`M${n2(x - rK)} ${n2(yk)}L${n2(x - rK0 + 2)} ${n2(yc)}M${n2(x + rK)} ${n2(yk)}L${n2(x + rK0 - 2)} ${n2(yc)}`} className={ostrza} fill="none" />
     </g>
@@ -73,7 +74,7 @@ function Narzedzie({ id, praca, odjazd, k, ostrza }: { id: Zabieg; praca: number
   return (
     <g>
       {!przod && plytka}
-      <rect x={n2(x - 46)} y={n2(y - 170)} width={92} height={42} className="holder" /><rect x={n2(x - w)} y={n2(y - 128)} width={2 * w} height={144} className="cutter" />
+      <rect x={n2(x - 46)} y={n2(y - 170)} width={92} height={42} className="opr" /><rect x={n2(x - w)} y={n2(y - 128)} width={2 * w} height={144} className="nt-korpus nt-sam" />
       {przod && plytka}
     </g>
   );
@@ -167,11 +168,9 @@ export function WiercenieNaTokarce() {
           <rect x={14} y={y - 66} width={40} height={132} className="holder" /><rect x={54} y={y - 66} width={18} height={20} className="holder" /><rect x={54} y={y + 46} width={18} height={20} className="holder" />
           <path d={P([[xL, y - r], [xR, y - r], ...otwor, [xR, y + r], [xL, y + r]])} fill={c.hatch} className="p-con" />
           {[0, 1, 2, 3, 4].map((i) => { const a = mod1(i / 5 + p.u * 6) * Math.PI, q = r * Math.cos(a); return Math.abs(q) > R + 2 ? <path key={i} d={`M76 ${n2(y - q)}H${xR - 3}`} className="met-obrot" opacity={n2(0.25 + 0.6 * Math.sin(a))} /> : null; })}
-          <path d={P([[xs, y], [xs + tip, y - R], [xs + 128, y - R], [xs + 128, y + R], [xs + tip, y + R]])} className="cutter" />
-          <clipPath id={`${k}t`}><rect x={n2(xs + tip)} y={y - R} width={108} height={2 * R} /></clipPath>
-          <g clipPath={`url(#${k}t)`}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${n2(xs + tip + i * 26 - 24)} ${y - R}l25 ${2 * R}`} className="met-rowek" />)}</g>
+          <CzescRobocza p={{ d: 2 * R, z: 2, beta: 30, lc: 128, czolo: "stozek", kat: (360 / Math.PI) * Math.atan(R / tip) }} m={([a, b]) => [xs + b, y + a]} />
           <path d={`M${n2(xs + tip)} ${y - R}L${n2(xs)} ${y}L${n2(xs + tip)} ${y + R}`} className="rz-ostrze" fill="none" />
-          <rect x={n2(xs + 128)} y={y - 30} width={60} height={60} className="holder" /><line x1={6} y1={y} x2={354} y2={y} className="axis-c" />
+          <rect x={n2(xs + 128)} y={y - 30} width={60} height={60} className="opr" /><line x1={6} y1={y} x2={354} y2={y} className="axis-c" />
           <Glowny c={c} d={`M34 ${y - 26}A9 26 0 0 1 34 ${y + 26}`} />{odjazd === 0 && <Posuw c={c} d={`M${n2(Math.min(350, xs + 178))} ${y - 42}h-40`} />}
         </g>
       )}

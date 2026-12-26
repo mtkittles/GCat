@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 import { apToczenia, dGranica, dMaxZalecenie, fmt, KIESZEN, naroze, promienToru, WALEK, zaangazowanie } from "@/lib/od-rysunku";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
@@ -111,13 +112,13 @@ function RysKieszen({ D, R, u, c }: { D: number; R: number; u: number; c: Ctx })
       {stan === "punkt" && [[tx, ty], [tx + tw, ty], [tx, ty + th], [tx + tw, ty + th]].map(([a, b]) => <circle key={`${a}${b}`} cx={a} cy={b} r={2.5} className="mz-on" />)}
       {stan === "brak" && ([[x0, y0, 1, 1], [x0 + w, y0, -1, 1], [x0, y0 + h, 1, -1], [x0 + w, y0 + h, -1, -1]] as const).map(([a, b, kx, ky]) => <g key={`${a}${b}`}><path d={reszta(a, b, kx, ky)} className="p-fill-bad" /><path d={reszta(a, b, kx, ky)} className="p-bad" fill="none" /></g>)}
       {/* frez w ruchu po torze */}
-      <circle cx={cx} cy={cy} r={(D / 2) * s} className="cutter" opacity={0.85} />
+      <circle cx={cx} cy={cy} r={(D / 2) * s} className="tool" />
       <circle cx={cx} cy={cy} r={2} className="p-con" />
       <T x={tx + tw / 2} y={ty + th / 2 + 4} anchor="middle" cls="t-sm t-acc">{stan === "luk" ? `tor środka: łuk R${fmt(rT)}` : stan === "punkt" ? "tor środka: punkt w narożu" : "frez za duży do R" + R}</T>
       {/* przekrój: głębokość */}
       <T x={x0 + 250} y={yS - 8} anchor="end" cls="t-sm t-mut">przekrój: głębokość</T>
       <path d={P([[x0, yS], [x0 + 60, yS], [x0 + 60, yS + hS], [x0 + 190, yS + hS], [x0 + 190, yS], [x0 + 250, yS], [x0 + 250, yS + hS + 14], [x0, yS + hS + 14]])} fill={c.hatch} className="p-con" />
-      <path d={P([[x0 + 60 + 0.3 * 6, yS - 18], [x0 + 60 + 0.3 * 6 + D * 3.2, yS - 18], [x0 + 60 + 0.3 * 6 + D * 3.2, yS + hS - 1], [x0 + 60 + 0.3 * 6, yS + hS - 1]])} className="cutter" opacity={0.85} />
+      <FrezPion x={x0 + 61.8 + D * 1.6} yTip={yS + hS - 1} d={D * 3.2} lc={hS + 17} />
       <Dim c={c} x1={x0 + 196} y1={yS} x2={x0 + 196} y2={yS + hS} label="12" lside={1} />
       <T x={x0 + 66 + D * 3.2} y={yS + hS / 2} cls="t-sm">⌀{D}</T>
     </g>

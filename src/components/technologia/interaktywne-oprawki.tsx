@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
+import { CzescRobocza } from "@/components/fig-narzedzia";
 import { dobierz, NAZWA, odleglosc, PRZYPADKI, PUNKTY, TULEJKA, TYPY, wZakresie, type Chwyt, type Operacja, type Typ, type Wejscie } from "@/lib/oprawki";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
@@ -233,9 +234,9 @@ export function DwaChwyty() {
     const r = 9, x0 = 64, xc = 144, x1 = 296;
     return (
       <g>
-        <path d={P([[x0, y - r], [xc, y - r], [xc, y + r], [x0, y + r]])} className="cutter" />
-        {Array.from({ length: 5 }, (_, i) => <line key={i} x1={x0 + 6 + i * 16} y1={y - r} x2={x0 + 16 + i * 16} y2={y + r} className="p-con" />)}
-        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [236, y - rc + 3], [240, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="holder" />
+        <CzescRobocza p={{ d: 2 * r, z: 4, beta: 38, lc: 40 }} m={([a, b]) => [x0 + b, y + a]} />
+        <rect x={x0 + 40} y={y - r} width={xc - x0 - 40} height={2 * r} className="nt-chwyt" />
+        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [236, y - rc + 3], [240, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="nt-chwyt" />
         {weldon && <line x1={200} y1={y - rc + 3} x2={236} y2={y - rc + 3} className="p-acc thick" />}
         <T x={x0 - 8} y={y + 4} anchor="end" cls="t-mono t-dim">⌀10</T>
         <T x={x1 + 8} y={y + 4} cls="t-mono t-dim">{weldon ? "⌀12" : "⌀10"}</T>

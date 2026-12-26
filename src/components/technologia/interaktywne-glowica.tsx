@@ -58,15 +58,15 @@ export const FaceMillPosition = zPrzykladem(function FaceMillPosition() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <rect x={xL} y={Y(B)} width={xR - xL} height={B * k} fill={c.hatch} className="p-con" />
+          <rect x={xL} y={Y(B)} width={xR - xL} height={B * k} className="p-con plyta" />
           <rect x={xL} y={Y(gora)} width={r1(cx - xL)} height={r1((gora - dol) * k)} className="matryca" />
           {gora < B && <rect x={xL} y={Y(B)} width={r1(cx - xL)} height={r1((B - gora) * k)} className="p-fill-bad" />}
           {dol > 0 && <rect x={xL} y={Y(dol)} width={r1(cx - xL)} height={r1(dol * k)} className="p-fill-bad" />}
           <line x1={xL - 12} y1={Y(B / 2)} x2={xR + 12} y2={Y(B / 2)} className="p-cons" />
           <T x={xL + 6} y={Y(B / 2) - 6} cls="t-sm t-mut">obrobione</T>
-          <circle cx={r1(cx)} cy={r1(cy)} r={R} className="cutter" opacity={0.9} />
+          <circle cx={r1(cx)} cy={r1(cy)} r={R} className="nt-korpus nt-sam" opacity={0.9} />
           <path d={`M ${zew.join(" L ")} L ${wew.reverse().join(" L ")} Z`} className="mht-on" />
-          {[0, 1, 2, 3, 4, 5].map((i) => { const fi = (i * Math.PI) / 3 - t * 1.6, p = at(fi, R - 5); return <rect key={i} x={p[0] - 4} y={p[1] - 4} width={8} height={8} rx={1} className="holder" transform={`rotate(${r1((-fi * 180) / Math.PI)} ${p[0]} ${p[1]})`} />; })}
+          {[0, 1, 2, 3, 4, 5].map((i) => { const fi = (i * Math.PI) / 3 - t * 1.6, p = at(fi, R - 5); return <rect key={i} x={p[0] - 4} y={p[1] - 4} width={8} height={8} rx={1} className="nt-plytka" transform={`rotate(${r1((-fi * 180) / Math.PI)} ${p[0]} ${p[1]})`} />; })}
           <path d={`M ${at(2.5, R - 18).join(" ")} A ${R - 18} ${R - 18} 0 0 1 ${at(1.5, R - 18).join(" ")}`} className="rot" markerEnd={c.a("dim")} />
           <Pt x={pWej[0]} y={pWej[1]} dot="pt-s2" />
           <Pt x={pWyj[0]} y={pWyj[1]} dot="pt-s2" />

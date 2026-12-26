@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
-import { Gwintownik } from "@/components/fig-narzedzia";
+import { Gwintownik, NawiertakPion, Wiertlo } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F5 — cykle wiercenia. Styl i kolory z fig.tsx. */
 
@@ -53,8 +53,7 @@ export function SpotDepth() {
       {(c) => (
         <g>
           <polygon points={`${P(-13, 0)} ${P(-3, 0)} ${P(0, -3)} ${P(3, 0)} ${P(13, 0)} ${P(13, -7)} ${P(-13, -7)}`} fill={c.hatch} className="p-con" />
-          <polygon points={`${P(0, 3)} ${P(5, 8)} ${P(5, 15)} ${P(-5, 15)} ${P(-5, 8)}`} className="cutter" />
-          <line x1={m.X(-5)} y1={m.Y(8)} x2={m.X(5)} y2={m.Y(8)} className="p-dim" />
+          <NawiertakPion x={m.X(0)} yTip={m.Y(3)} d={10 * m.u} lc={12 * m.u} />
           <Dim x1={m.X(-3)} y1={m.Y(0)} x2={m.X(3)} y2={m.Y(0)} off={-m.u * 1.4} label="Ø6" c={c} cls="t-acc t-b t-mono" />
           <Dim x1={m.X(8)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(-3)} off={0} label="3" c={c} lside={1} cls="t-acc t-b t-mono" />
           <line x1={m.X(0)} y1={m.Y(-3)} x2={m.X(8)} y2={m.Y(-3)} className="p-cons" />
@@ -76,12 +75,12 @@ export function PlateHoles() {
   const m = mapper(R, [10, 6, 340, 220]);
   const H = [[10, 10], [70, 10], [70, 40], [10, 40]] as const;
   return (
-    <Fig id="f51ho" code="4 × M6" title="Cztery otwory M6 w środkach naroży R10" h={242} legend={["rap", "stock"]}
+    <Fig id="f51ho" code="4 × M6" title="Cztery otwory M6 w środkach naroży R10" h={242} legend={["rap", "plyta"]}
       notes={<><Code k="con">X10 Y10 → X70 → Y40 → X10</Code></>}
       caption={<>Otwory leżą w środkach zaokrągleń naroży, więc ścianka ma wszędzie 10 − 3 = 7 mm. Kolejność obiegu skraca drogę: każdy następny otwór różni się tylko jedną współrzędną.</>}>
       {(c) => (
         <g>
-          <path d={rr(m, 0, 0, 80, 50, 10)} fill={c.hatch} className="p-con" />
+          <path d={rr(m, 0, 0, 80, 50, 10)} className="p-con plyta" />
           {H.map(([x, y], i) => {
             const q = H[(i + 1) % 4];
             return (
@@ -430,9 +429,8 @@ export function RetractRun() {
 function DrillAsm({ m, x, tip, L = 40, d = 6, D = 32, H = 26, bad = false }: { m: ReturnType<typeof mapper>; x: number; tip: number; L?: number; d?: number; D?: number; H?: number; bad?: boolean }) {
   return (
     <g>
-      <rect x={m.X(x - D / 2)} y={m.Y(tip + L + H)} width={D * m.u} height={H * m.u} rx={2} className={bad ? "holder p-bad" : "holder"} />
-      <rect x={m.X(x - d / 2)} y={m.Y(tip + L)} width={d * m.u} height={L * m.u} className="cutter" />
-      <path d={`M ${m.X(x - d / 2)} ${m.Y(tip + 1.7)} L ${m.X(x)} ${m.Y(tip)} L ${m.X(x + d / 2)} ${m.Y(tip + 1.7)}`} className="cutter" />
+      <rect x={m.X(x - D / 2)} y={m.Y(tip + L + H)} width={D * m.u} height={H * m.u} rx={2} className={bad ? "opr p-bad" : "opr"} />
+      <g transform={`rotate(90 ${m.X(x)} ${m.Y(tip)})`}><Wiertlo x0={m.X(x) - L * m.u} xTip={m.X(x)} y={m.Y(tip)} d={d * m.u} lc={(L - 8) * m.u} /></g>
     </g>
   );
 }
@@ -454,7 +452,7 @@ export function RetractLevels() {
           {holes.map((h) => <rect key={h} x={m.X(h - 3)} y={m.Y(0)} width={6 * m.u} height={7 * m.u} className="panel-bg" />)}
           <line x1={m.X(-4)} y1={m.Y(30)} x2={m.X(96)} y2={m.Y(30)} className="p-cons" />
           <line x1={m.X(-4)} y1={m.Y(2)} x2={m.X(96)} y2={m.Y(2)} className="p-cons" />
-          <T x={m.X(-3)} y={m.Y(30) - 5} cls="t-mut t-sm">poziom początkowy Z30</T>
+          <T x={m.X(-3)} y={m.Y(30) - 5} cls="t-mut t-sm">początkowy Z30</T>
           <T x={m.X(95)} y={m.Y(2) - 5} anchor="end" cls="t-acc t-b">R</T>
 
           <DrillAsm m={m} x={45} tip={-7} />

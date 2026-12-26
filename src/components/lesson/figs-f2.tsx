@@ -1,12 +1,12 @@
 import { Code, Fig, mapper, Step, T } from "@/components/fig";
-import { FrezPion } from "@/components/fig-narzedzia";
+import { Ostrza, Zespol } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F2 — wrzeciono i narzędzie. Styl i kolory z fig.tsx. */
 
 /* ================= F2.1: magazyn i wymiana ================= */
 export function ToolChange() {
   const pockets = [1, 2, 3, 4, 5, 6];
-  const len = [0, 34, 26, 30, 22, 36];
+  const len = [0, 90, 82, 100, 86, 108], sr = [0, 10, 16, 8, 12, 10], typ = ["frez", "frez", "frez", "wiertlo", "gwintownik", "wiertlo"] as const;
   return (
     <Fig id="f21tc" code="T M06" title="Magazyn narzędzi i wymiana" h={236} legend={["acc", "cons"]}
       caption={<><b>T2</b> każe magazynowi podać narzędzie nr 2 do pozycji wymiany, a dopiero <b>M06</b> zamienia je z narzędziem we wrzecionie. Gniazdo 1 jest puste, bo T1 pracuje.</>}>
@@ -20,8 +20,7 @@ export function ToolChange() {
                 <rect x={x} y={34} width={30} height={20} rx={4} className={on ? "p-fill-acc" : "panel-bg"} style={{ stroke: on ? "var(--accent)" : "var(--line-strong)" }} />
                 <T x={x + 15} y={48} anchor="middle" cls={on ? "t-acc t-b t-mono" : "t-mono t-mut"}>{p}</T>
                 {len[i] > 0 && <>
-                  <rect x={x + 9} y={56} width={12} height={10} className="holder" />
-                  <FrezPion id="f2fp1" x={x + 12 + (6) / 2} yTip={66 + (len[i])} d={6} lc={len[i]} />
+                  <Zespol id={`f21-${p}`} x={x + 15} yN={56} s={0.46} L={len[i]} d={sr[i]} typ={typ[i]} />
                 </>}
               </g>
             );
@@ -29,10 +28,8 @@ export function ToolChange() {
           <T x={16 + 36 + 15} y={124} anchor="middle" cls="t-acc t-b">T2</T>
           <T x={16 + 36 + 15} y={138} anchor="middle" cls="t-acc t-sm">przygotowane</T>
 
-          <rect x={262} y={20} width={56} height={60} className="spindle" />
           <T x={290} y={14} anchor="middle" cls="t-mut">wrzeciono</T>
-          <rect x={279} y={80} width={22} height={16} className="holder" />
-          <FrezPion id="f2fp2" x={286 + (8) / 2} yTip={96 + (40)} d={8} lc={40} />
+          <Zespol x={290} yN={72} s={0.72} L={90} d={12} wrz={52} />
           <T x={304} y={128} cls="t-b t-mono">T1</T>
 
           <path d="M 70 158 C 120 205, 240 205, 290 146" className="p-acc thick" markerEnd={c.a("acc")} markerStart={c.a("acc")} />
@@ -49,16 +46,9 @@ function Rot({ cx, dir }: { cx: number; dir: 3 | 4 }) {
   const cy = 112, r = 52, cw = dir === 3;
   const end = cw ? [cx - r, cy] : [cx + r, cy];
   const d = `M ${cx} ${cy - r} A ${r} ${r} 0 1 ${cw ? 1 : 0} ${end[0]} ${end[1]}`;
-  const flutes = [0, 90, 180, 270].map((a) => {
-    const t = (a * Math.PI) / 180, k = cw ? 1 : -1;
-    const x1 = cx + Math.cos(t) * 6, y1 = cy + Math.sin(t) * 6;
-    const x2 = cx + Math.cos(t + k * 0.9) * 22, y2 = cy + Math.sin(t + k * 0.9) * 22;
-    return <path key={a} d={`M ${x1} ${y1} Q ${cx + Math.cos(t + k * 0.3) * 18} ${cy + Math.sin(t + k * 0.3) * 18} ${x2} ${y2}`} className="p-dim" />;
-  });
   return (
     <g>
-      <circle cx={cx} cy={cy} r={24} className="cutter" />
-      {flutes}
+      <g transform={cw ? undefined : `translate(${2 * cx} 0) scale(-1 1)`}><Ostrza x={cx} y={cy} d={58} obrot={40} okrag={false} /></g>
       <path d={d} className={cw ? "p-s2 thick" : "p-s3 thick"} markerEnd={`url(#f22sp-a-${cw ? "s2" : "s3"})`} />
       <T x={cx} y={30} anchor="middle" cls={cw ? "t-s2 t-b t-big t-mono" : "t-s3 t-b t-big t-mono"}>{cw ? "M03" : "M04"}</T>
       <T x={cx} y={196} anchor="middle" cls="t-b">{cw ? "w prawo (zgodnie z zegarem)" : "w lewo (przeciwnie)"}</T>
@@ -134,10 +124,8 @@ export function ToothFeed() {
 export function Coolant() {
   const panel = (x0: number, through: boolean) => (
     <g>
-      <rect x={x0 + 50} y={20} width={60} height={44} className="spindle" />
-      <rect x={x0 + 66} y={64} width={28} height={18} className="holder" />
-      <FrezPion id="f2fp3" x={x0 + 74 + (12) / 2} yTip={82 + (56)} d={12} lc={56} />
-      <rect x={x0 + 10} y={150} width={150} height={36} className="solid-hatch" />
+      <Zespol x={x0 + 80} yN={52} s={0.9} L={95} d={14} typ={through ? "wiertlo" : "frez"} wrz={34} />
+      <rect x={x0 + 10} y={150} width={150} height={36} className="p-con plyta" />
       {through ? <>
         <line x1={x0 + 80} y1={24} x2={x0 + 80} y2={136} className="cool-in" />
         {[-14, -6, 6, 14].map((dx) => <line key={dx} x1={x0 + 80} y1={140} x2={x0 + 80 + dx * 1.6} y2={150} className="cool-jet" />)}
@@ -166,7 +154,7 @@ export function PlateFeeds() {
   const m = mapper(R, [10, 8, 340, 214]);
   const r = 5;
   return (
-    <Fig id="f23pf" code="F" title="Gdzie który posuw — płytka z góry" h={240} legend={["cut", "stock", "allow"]}
+    <Fig id="f23pf" code="F" title="Gdzie który posuw — płytka z góry" h={240} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">1  G01 Z-5. F150</Code><Code k="cut">2  G01 X-5. F400</Code><Code k="cut">3  G01 Y55.</Code></>}
       caption={<>Półfabrykat 84 × 54 ma po 2 mm naddatku na każdy bok konturu gotowego 80 × 50, a zero W leży w jego lewym dolnym narożniku.</>}
       marks={[<>frez Ø10 schodzi na Z−5 w X−20 Y10; krawędź freza jest 13 mm od półfabrykatu: ruch w powietrzu</>, <>dojazd do X−5: na ostatnich 2 mm krawędź freza wchodzi w naddatek i staje na konturze gotowym X0, dlatego F400 pada już w tym bloku</>, <>ruch wzdłuż Y zbiera obwodem pas naddatku szerokości 2 mm; F400 działa dalej, bo F jest modalne</>]}>
@@ -174,7 +162,7 @@ export function PlateFeeds() {
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--paper)" }} />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <T x={m.X(44)} y={m.Y(30) + 4} anchor="middle" cls="t-mut">kontur gotowy 80 × 50</T>
           {/* zero W i kierunki osi */}
           <circle cx={m.X(0)} cy={m.Y(0)} r={3} className="pt" />

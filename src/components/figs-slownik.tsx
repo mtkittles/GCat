@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, T } from "./fig";
-import { Gwintownik } from "./fig-narzedzia";
+import { Gwintownik, Ostrza } from "./fig-narzedzia";
 import { sciezkaZarysu } from "@/lib/zarys-gwintu";
 
 /* Rysunki haseł słownika (paczka UE): posuwy, kąt przystawienia, przekrój warstwy skrawanej. */
@@ -8,13 +8,13 @@ import { sciezkaZarysu } from "@/lib/zarys-gwintu";
 export function FeedsDiag() {
   const top = 78, f = 20, marks = [150, 130, 110, 90];
   return (
-    <Fig id="feeds" code="F" title="Posuw na obrót fn i posuw minutowy vf" h={212} legend={[["acc", "posuw na obrót fn"], ["cut", "posuw minutowy vf"], "stock"]}
+    <Fig id="feeds" code="F" title="Posuw na obrót fn i posuw minutowy vf" h={212} legend={[["acc", "posuw na obrót fn"], ["cut", "posuw minutowy vf"], "plyta"]}
       notes={<><Code k="cut">vf = fn · n</Code><Code k="acc">frezowanie: fn = fz · z</Code></>}
       caption={<>Posuw na obrót <b>fn</b> to droga narzędzia na jeden obrót wrzeciona, posuw minutowy <b>vf</b> — droga na minutę.</>}>
       {(c) => (
         <g>
           <T x={86} y={22} anchor="middle" cls="t-b">jeden obrót</T>
-          <rect x={22} y={top} width={128} height={84} fill={c.hatch} className="p-con" />
+          <rect x={22} y={top} width={128} height={84} className="p-con plyta" />
           <line x1={10} y1={top + 42} x2={164} y2={top + 42} className="axis-c" />
           {marks.map((x) => <line key={x} x1={x} y1={top} x2={x} y2={top + 84} className="p-cons" />)}
           <path d={`M ${marks[3]} ${top} l -9 -30 h 26 l -5 30 z`} className="p-fill-acc" />
@@ -119,7 +119,7 @@ export function PitchDiag() {
 
           <line x1={192} y1={28} x2={192} y2={176} className="p-cons" />
           <T x={278} y={28} anchor="middle" cls="t-b">jeden obrót → droga P</T>
-          <circle cx={240} cy={96} r={26} className="holder" />
+          <g transform="translate(240 96)"><Ostrza x={0} y={0} d={52} z={3} obrot={30} okrag={false} /></g>
           <path d="M 240 64 A 32 32 0 1 1 212.3 80" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
           <T x={240} y={100} anchor="middle" cls="t-mono t-sm">n</T>
           <line x1={282} y1={96} x2={340} y2={96} className="p-acc thick" markerEnd={c.a("acc")} />
@@ -197,7 +197,7 @@ export function HelixFeedDiag() {
       caption={<>Ostrza krążą po otworze <b>D_m</b>, a środek freza po mniejszym okręgu <b>D_vf</b>. Dlatego posuw środka <b>Vf</b> jest mniejszy od posuwu na obwodzie <b>Vfm</b>.</>}>
       {(c) => (
         <g>
-          <rect x={16} y={cy - 92} width={208} height={184} fill={c.hatch} className="p-con" />
+          <rect x={16} y={cy - 92} width={208} height={184} className="p-con plyta" />
           <circle cx={cx} cy={cy} r={Rm} className="hole-top" />
           <circle cx={cx} cy={cy} r={Rv} className="p-cons" />
           <circle cx={cx + Rv} cy={cy} r={Rc} className="tool" />

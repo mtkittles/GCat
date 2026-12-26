@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
-import { Noz, Walek } from "@/components/fig-narzedzia";
+import { Noz, Walek, WytaczadloPion } from "@/components/fig-narzedzia";
 
 const deg = (a: number) => (a * Math.PI) / 180;
 
@@ -144,7 +144,7 @@ export function WorkOffset() {
   const m = mapper(R, [14, 8, 332, 230]);
   const W1 = { x: -250, y: -180 }, W2 = { x: -140, y: -180 };
   return (
-    <Fig id="wo" code="G54 G55" title="Zero maszyny i zera detali" h={250} legend={["acc", "dim", "stock"]}
+    <Fig id="wo" code="G54 G55" title="Zero maszyny i zera detali" h={250} legend={["acc", "dim", "plyta"]}
       caption={<><b>M</b> to stałe zero maszyny, a <b>G54</b> i <b>G55</b> przechowują wektory od M do zera każdego detalu. Program pisany od zera detalu działa w obu miejscach bez zmian.</>}>
       {(c) => (
         <g>
@@ -152,7 +152,7 @@ export function WorkOffset() {
           <T x={m.X(-286)} y={m.Y(-40) + 14} cls="t-mut">stół</T>
           {[W1, W2].map((w, i) => (
             <g key={i}>
-              <rect x={m.X(w.x)} y={m.Y(w.y + 50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+              <rect x={m.X(w.x)} y={m.Y(w.y + 50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
               <line x1={m.X(0)} y1={m.Y(0)} x2={m.X(w.x) + 4} y2={m.Y(w.y) - 3} className="p-acc" markerEnd={c.a("acc")} />
               <Pt x={m.X(w.x)} y={m.Y(w.y)} label={i === 0 ? "W1 — G54" : "W2 — G55"} pos="sw" cls="t-acc t-b" />
             </g>
@@ -228,7 +228,7 @@ export function Groove() {
 /* ================= G76 (frezarka): wytaczanie dokładne ================= */
 export function FineBore() {
   // wysokości bez skali: Z20 (poziom początkowy), R2, Z0, Z−25
-  const yP = 48, yR = 84, y0 = 98, yD = 196, L = 120, Rr = 220, os = 170, q = 14;
+  const yP = 48, yR = 84, y0 = 98, yD = 196, L = 120, Rr = 220, os = 170, q = 12;
   return (
     <Fig id="g76m" code="G76" title="Wytaczanie z orientacją i odsunięciem ostrza" h={252} legend={["cut", "rap", "acc", "stock"]}
       caption={<>(1) dojazd do R, (2) posuw do Z, (3) orientacja wrzeciona, (4) odsunięcie ostrza o <b>Q</b>, (5) wyjazd szybki, (6) powrót na oś otworu. Z <b>G98</b> wyjazd kończy się na poziomie początkowym, z <b>G99</b> na R.</>}>
@@ -239,8 +239,7 @@ export function FineBore() {
           <rect x={50} y={y0} width={L - 50} height={118} fill={c.hatch} className="p-con" />
           <rect x={Rr} y={y0} width={262 - Rr} height={118} fill={c.hatch} className="p-con" />
           <line x1={L} y1={y0 + 118} x2={Rr} y2={y0 + 118} className="p-con" />
-          <rect x={os - q - 20} y={yD - 24} width={40} height={18} rx={2} className="holder" />
-          <path d={`M ${os - q + 20} ${yD - 10} l 30 0 l -8 10 l -22 0 z`} className="cutter" />
+          <WytaczadloPion x={os - q} yTip={yD} r={Rr - os} s={2.78} h={yD - 58} />
           <line x1={os} y1={yP} x2={os} y2={yR} className="p-rap" markerEnd={c.a("rap")} />
           <line x1={os} y1={yR} x2={os} y2={yD} className="p-cut thick draw" pathLength={1} markerEnd={c.a("cut")} />
           <line x1={os} y1={yD + 8} x2={os - q} y2={yD + 8} className="p-acc thick" markerEnd={c.a("acc")} />
@@ -372,13 +371,13 @@ export function CompEntry() {
   const m = mapper(R, [22, 8, 330, 232]);
   const r = 8;
   return (
-    <Fig id="compin" code="G41 G40" title="Korekcja promienia: dojazd, kontur, odjazd" h={256} legend={["cut", "con", "stock", "dim"]}
+    <Fig id="compin" code="G41 G40" title="Korekcja promienia: dojazd, kontur, odjazd" h={256} legend={["cut", "con", "plyta", "dim"]}
       notes={<><Code>G41 D1 X0. Y0.</Code><Code>… kontur …</Code><Code>G40 X-25. Y-25.</Code></>}
       caption={<>Korekcję promienia włącza blok dojazdowy, a wyłącza odjazdowy — oba muszą być ruchami liniowymi dłuższymi niż promień narzędzia. Na końcu dojazdu środek freza stoi już <b>r</b> od konturu.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
-          <rect x={m.X(0)} y={m.Y(50)} width={70 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={70 * m.u} height={50 * m.u} className="p-con plyta" />
           <T x={m.X(35)} y={m.Y(25) + 4} anchor="middle" cls="t-b">kontur 70 × 50</T>
           <rect x={m.X(-r)} y={m.Y(50 + r)} width={(70 + 2 * r) * m.u} height={(50 + 2 * r) * m.u} className="p-cut thick draw" pathLength={1} fill="none" />
           <line x1={m.X(-25)} y1={m.Y(-25)} x2={m.X(-r)} y2={m.Y(0)} className="p-cut" markerEnd={c.a("cut")} />
@@ -409,7 +408,7 @@ export function ApAe() {
           <Dim x1={40} y1={96} x2={40} y2={130} label="ap" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <line x1={176} y1={30} x2={176} y2={216} className="p-cons" />
           <T x={268} y={20} anchor="middle" cls="t-b">z góry</T>
-          <rect x={196} y={40} width={80} height={170} fill={c.hatch} className="p-con" />
+          <rect x={196} y={40} width={80} height={170} className="p-con plyta" />
           <circle cx={300} cy={126} r={48} className="tool" />
           <path d={`M 276 ${126 - Math.sqrt(48 * 48 - 24 * 24)} A 48 48 0 0 0 276 ${126 + Math.sqrt(48 * 48 - 24 * 24)} Z`} className="p-fill-acc" />
           <line x1={300} y1={196} x2={300} y2={216} className="p-cut" markerEnd={c.a("cut")} />

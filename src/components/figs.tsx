@@ -1,6 +1,6 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
 import { Walek } from "@/components/fig-narzedzia";
-import { FrezPion } from "@/components/fig-narzedzia";
+import { Zespol } from "@/components/fig-narzedzia";
 
 /* ================= G02 / G03: I/J kontra R ================= */
 export function ArcIJ({ dir }: { dir: 2 | 3 }) {
@@ -47,12 +47,12 @@ export function Comp() {
   const m = mapper(R, [26, 10, 322, 236]);
   const r = 8;
   return (
-    <Fig id="comp" code="G41 G42" title="Po której stronie konturu jedzie frez" h={262} legend={["cut", "con", "stock", "dim"]}
+    <Fig id="comp" code="G41 G42" title="Po której stronie konturu jedzie frez" h={262} legend={["cut", "con", "plyta", "dim"]}
       caption={<>Patrząc w kierunku ruchu: <b>G41</b> — frez po lewej stronie konturu, <b>G42</b> — po prawej. Tor środka jest odsunięty o promień <b>r</b> z rejestru D.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
-          <rect x={m.X(0)} y={m.Y(40)} width={60 * m.u} height={40 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(40)} width={60 * m.u} height={40 * m.u} className="p-con plyta" />
           <T x={m.X(30)} y={m.Y(20) + 4} anchor="middle" cls="t-b">detal</T>
           {/* G41 — górna krawędź, ruch w +X, frez nad konturem */}
           <line x1={m.X(-6)} y1={m.Y(40 + r)} x2={m.X(66)} y2={m.Y(40 + r)} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -138,21 +138,19 @@ export function AbsInc() {
 export function ToolLen() {
   const gz = 30, surf = 190;
   return (
-    <Fig id="tlen" code="G43 H" title="Długość narzędzia: od czoła wrzeciona do ostrza" h={236} legend={["dim", "acc", "stock"]}
+    <Fig id="tlen" code="G43 H" title="Długość narzędzia: od czoła wrzeciona do ostrza" h={236} legend={["dim", "acc", "plyta"]}
       notes={<Code k="acc">G00 G43 H1 Z10.</Code>}
       caption={<><b>G43</b> dodaje do położenia czoła wrzeciona długość z rejestru <b>H</b>, więc Z10 oznacza, że <b>ostrze</b> stoi 10 mm nad Z0 detalu. <b>G49</b> kasuje korekcję.</>}>
       {(c) => (
         <g>
-          <rect x={120} y={4} width={70} height={gz - 4} className="spindle" />
+          <Zespol x={155} yN={gz} s={1.12} L={114 / 1.12} d={12} wrz={gz - 4} />
           <T x={155} y={20} anchor="middle" cls="t-mut">wrzeciono</T>
           <line x1={60} y1={gz} x2={300} y2={gz} className="p-cons" />
           <T x={300} y={gz - 5} anchor="end" cls="t-mono">czoło wrzeciona</T>
-          <rect x={138} y={gz} width={34} height={36} className="holder" />
-          <FrezPion id="gfp1" x={148 + (14) / 2} yTip={gz + 36 + (78)} d={14} lc={78} />
           <line x1={60} y1={gz + 114} x2={300} y2={gz + 114} className="p-cons" />
           <T x={300} y={gz + 109} anchor="end" cls="t-mono t-acc">ostrze</T>
-          <Dim x1={120} y1={gz} x2={120} y2={gz + 114} off={20} label="H01" c={c} lside={-1} cls="t-mono t-acc t-b" />
-          <rect x={60} y={surf} width={240} height={40} fill={c.hatch} className="p-con" />
+          <Dim x1={106} y1={gz} x2={106} y2={gz + 114} off={20} label="H01" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <rect x={60} y={surf} width={240} height={40} className="p-con plyta" />
           <T x={300} y={surf - 5} anchor="end" cls="t-mono">Z0 (G54)</T>
           <Dim x1={200} y1={gz + 114} x2={200} y2={surf} off={-26} label="Z10" c={c} lside={1} cls="t-mono t-b" />
         </g>

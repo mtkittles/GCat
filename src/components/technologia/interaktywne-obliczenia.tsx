@@ -141,11 +141,11 @@ export const MillTeethFeed = zPrzykladem(function MillTeethFeed() {
       {(c) => (
         <g ref={ref}>
           <T x={24} y={48} cls="t-sm t-b">widok z góry, posuw w prawo</T>
-          <path d={`M ${cx} ${top} H 340 V ${bot} H ${cx} A ${R + 4} ${R + 4} 0 0 0 ${cx} ${top} Z`} className="p-con" fill={c.hatch} />
+          <path d={`M ${cx} ${top} H 340 V ${bot} H ${cx} A ${R + 4} ${R + 4} 0 0 0 ${cx} ${top} Z`} className="p-con plyta" />
           <line x1={20} y1={top} x2={340} y2={top} className="p-con" />
           <line x1={20} y1={bot} x2={340} y2={bot} className="p-con" />
           {marks.map((x, i) => <path key={i} d={`M ${x} ${top + 4} A ${R} ${R} 0 0 1 ${x} ${bot - 4}`} className="p-s2" fill="none" opacity={i === 0 ? 1 : 0.75 - i * 0.1} />)}
-          <circle cx={cx} cy={cy} r={R} className="cutter" />
+          <circle cx={cx} cy={cy} r={R} className="nt-korpus nt-sam" />
           {teeth.map((d, i) => {
             const q = (d * Math.PI) / 180, ux = Math.cos(q), uy = Math.sin(q), vx = -uy, vy = ux;
             const tip: Pt = [cx + ux * (R + 4), cy + uy * (R + 4)];
@@ -237,9 +237,9 @@ export const SideMillingChip = zPrzykladem(function SideMillingChip() {
       {(c) => (
         <g ref={ref}>
           <T x={20} y={48} cls="t-sm t-b">widok z góry, posuw w górę, frezowanie współbieżne</T>
-          <path d={`M ${xs} 60 H 344 V 244 H ${cx + R} V ${cy} H ${xs} Z`} className="p-con" fill={c.hatch} />
+          <path d={`M ${xs} 60 H 344 V 244 H ${cx + R} V ${cy} H ${xs} Z`} className="p-con plyta" />
           <circle cx={cx} cy={cy + f} r={R} className="p-cons" fill="none" />
-          <circle cx={cx} cy={cy} r={R} className="cutter" />
+          <circle cx={cx} cy={cy} r={R} className="nt-korpus nt-sam" />
           <path d={P([...outer, ...inner.slice().reverse()])} className="allow" />
           {cut.length > 0 && <path d={P(cut)} className="mht-on" />}
           <line x1={cx} y1={cy} x2={r1(tip[0])} y2={r1(tip[1])} className="p-acc" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Fig, T } from "@/components/fig";
+import { Ostrza } from "@/components/fig-narzedzia";
 import { DOBOR, nastawy } from "@/lib/dobor-frezowania";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
@@ -48,11 +49,10 @@ export function DoborFrezowania() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <path d={`M${X0} 30H${X0 + LX}V${YK - R}H${gora}${front}H${X0}Z`} fill={c.hatch} className="p-con" />
+          <path d={`M${X0} 30H${X0 + LX}V${YK - R}H${gora}${front}H${X0}Z`} className="p-con plyta" />
           <path d={`M${X0} ${YK - R}H${gora}`} className="p-cons" />
           <g transform={`translate(${cx} ${YK}) rotate(${r1((ruch.o * 360) % 360)})`}>
-            <circle r={R} className="cutter" /><circle r={R * 0.5} className="holder" />
-            {[0, 90, 180, 270].map((a) => <path key={a} d={`M${R * 0.55} 0L${R + 2} 0L${R - 3} -7`} transform={`rotate(${a})`} className="p-acc thick" fill="none" />)}
+            <Ostrza x={0} y={0} d={2 * R} kraw={4} />
           </g>
           <path d="M332 146H296" className="p-dim" markerEnd={c.a("dim")} /><T x={338} y={150} cls="t-sm t-b">vf</T>
           <path d={`M${X0 - 14} ${YK - R}V${YK}`} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><T x={X0 - 20} y={YK - R / 2 + 4} anchor="end" cls="t-sm t-b">ae</T>

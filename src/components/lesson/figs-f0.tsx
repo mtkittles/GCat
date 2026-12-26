@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, T } from "@/components/fig";
-import { FrezPion } from "@/components/fig-narzedzia";
+import { FrezPion, Zespol } from "@/components/fig-narzedzia";
 import TableMotionDemo from "./TableMotion";
 
 /* Rysunki lekcji F0.1 — układ współrzędnych frezarki. Styl i kolory z fig.tsx. */
@@ -95,13 +95,13 @@ export function TopView() {
   const m = mapper(R, [20, 8, 328, 236]);
   const H = { x: 60, y: 20 };
   return (
-    <Fig id="f01top" code="XY" title="Płytka 80 × 50 z góry (rzut XY, mm) — zero w lewym dolnym narożniku" h={256} legend={["acc", "dim", "stock"]}
+    <Fig id="f01top" code="XY" title="Płytka 80 × 50 z góry (rzut XY, mm) — zero w lewym dolnym narożniku" h={256} legend={["acc", "dim", "plyta"]}
       notes={<><Code k="acc">H: X60 Y20</Code><Code k="con">P2: X80 Y0</Code><Code k="con">P3: X80 Y50</Code><Code k="con">P4: X0 Y50</Code></>}
       caption={<>Od zera <b>W</b> idziesz najpierw wzdłuż X, potem wzdłuż Y do punktu H. Wymiary w mm, siatka co 5 mm.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <line x1={m.X(H.x)} y1={m.Y(0)} x2={m.X(H.x)} y2={m.Y(H.y)} className="p-cons" />
           <line x1={m.X(0)} y1={m.Y(H.y)} x2={m.X(H.x) + 14} y2={m.Y(H.y)} className="p-cons" />
           <line x1={m.X(H.x)} y1={m.Y(0)} x2={m.X(H.x)} y2={m.Y(0) + 34} className="p-cons" />
@@ -124,8 +124,8 @@ export function SideView() {
      Frez Ø10, widok z boku (od −Y), Z0 na górnej powierzchni płytki 80 × 20. */
   const R: [number, number, number, number] = [-32, 102, -26, 36];
   const m = mapper(R, [12, 8, 336, 232]);
-  const tool = (x: number, z: number, cls: string) => (
-    <rect x={m.X(x - 5)} y={m.Y(36)} width={10 * m.u} height={m.Y(z) - m.Y(36)} className={cls} rx={2} />
+  const frez = (x: number, z: number, zle = false) => (
+    <g><FrezPion x={m.X(x)} yTip={m.Y(z)} d={10 * m.u} lc={22 * m.u} ch={Math.max(0, m.Y(z + 22) - m.Y(36))} />{zle && <rect x={m.X(x - 5)} y={m.Y(36)} width={10 * m.u} height={m.Y(z) - m.Y(36)} className="p-fill-bad" />}</g>
   );
   return (
     <Fig id="f01side" code="Z" title="Widok z boku — Z0 na górnej powierzchni" h={254} legend={["rap", "cut", "stock"]}
@@ -143,16 +143,16 @@ export function SideView() {
           <T x={m.X(95)} y={m.Y(30) + 4} cls="t-acc t-b">+Z</T>
           <T x={m.X(95)} y={m.Y(-22) + 4} cls="t-acc t-b">−Z</T>
 
-          {tool(-20, -5, "cutter")}
+          {frez(-20, -5)}
           <T x={m.X(-20)} y={m.Y(-5) + 14} anchor="middle" cls="t-cut t-b t-mono">Z−5</T>
           <T x={m.X(-20)} y={m.Y(-5) + 27} anchor="middle" cls="t-mut t-sm">obok płytki</T>
           <T x={m.X(-20)} y={m.Y(-5) + 39} anchor="middle" cls="t-mut t-sm">— powietrze</T>
 
-          {tool(25, 5, "cutter")}
+          {frez(25, 5)}
           <line x1={m.X(19)} y1={m.Y(5)} x2={m.X(31)} y2={m.Y(5)} className="p-rap" />
           <T x={m.X(32)} y={m.Y(5) + 4} cls="t-rap t-b t-mono">Z5</T>
 
-          {tool(60, -5, "cutter")}
+          {frez(60, -5)}
           <line x1={m.X(54)} y1={m.Y(-5)} x2={m.X(66)} y2={m.Y(-5)} className="p-cut" />
           <T x={m.X(67)} y={m.Y(-5) + 4} cls="t-cut t-b t-mono">Z−5</T>
           <T x={m.X(67)} y={m.Y(-5) + 17} cls="t-mut t-sm">w materiale</T>
@@ -217,8 +217,8 @@ export function ZeroChoice() {
 export function ZSign() {
   const R: [number, number, number, number] = [0, 100, -24, 28];
   const m = mapper(R, [14, 6, 332, 176]);
-  const tool = (x: number, z: number, cls: string) => (
-    <rect x={m.X(x - 5)} y={m.Y(28)} width={10 * m.u} height={m.Y(z) - m.Y(28)} className={cls} rx={2} />
+  const frez = (x: number, z: number, zle = false) => (
+    <g><FrezPion x={m.X(x)} yTip={m.Y(z)} d={10 * m.u} lc={22 * m.u} ch={Math.max(0, m.Y(z + 22) - m.Y(28))} />{zle && <rect x={m.X(x - 5)} y={m.Y(28)} width={10 * m.u} height={m.Y(z) - m.Y(28)} className="p-fill-bad" />}</g>
   );
   return (
     <Fig id="f01zs" code="Z" title="Jeden znak, trzy skutki" h={196} legend={["cut", "bad", "stock"]}
@@ -226,14 +226,14 @@ export function ZSign() {
       {(c) => (
         <g>
           <rect x={m.X(4)} y={m.Y(0)} width={92 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
-          {tool(20, 2, "cutter")}
+          {frez(20, 2)}
           <T x={m.X(27)} y={m.Y(9)} cls="t-rap t-b t-mono">Z2</T>
           <T x={m.X(27)} y={m.Y(9) + 13} cls="t-mut">powietrze</T>
           <rect x={m.X(45)} y={m.Y(0)} width={10 * m.u} height={2 * m.u} className="panel-bg" />
-          {tool(50, -2, "cutter")}
+          {frez(50, -2)}
           <T x={m.X(57)} y={m.Y(-2) + 4} cls="t-cut t-b t-mono">Z−2</T>
           <T x={m.X(57)} y={m.Y(-2) + 18} cls="t-cut">dobrze</T>
-          {tool(80, -20, "p-fill-bad")}
+          {frez(80, -20, true)}
           <T x={m.X(87)} y={m.Y(-10)} cls="t-bad t-b t-mono">Z−20</T>
           <T x={m.X(87)} y={m.Y(-10) + 14} cls="t-bad">kolizja</T>
         </g>
@@ -269,7 +269,7 @@ export function TableMotion() {
 /* ================= F0.2: punkty M, R, W, N ================= */
 export function MachinePoints() {
   return (
-    <Fig id="f02pts" code="M" title="Punkty charakterystyczne frezarki — widok z przodu" h={258} legend={["acc", "cons", "stock"]}
+    <Fig id="f02pts" code="M" title="Punkty charakterystyczne frezarki — widok z przodu" h={258} legend={["acc", "cons", "plyta"]}
       notes={<><Code k="acc">M — zero maszyny</Code><Code k="acc">R — punkt referencyjny</Code><Code k="acc">W — zero detalu</Code><Code k="con">N — odniesienie długości narzędzia</Code></>}
       caption={<>Jeden przykład położenia M i R — na konkretnej maszynie podaje je jej dokumentacja. Wektor od M do W to wartość zapisywana w rejestrze przesunięcia.</>}>
       {(c) => (
@@ -280,10 +280,8 @@ export function MachinePoints() {
           <T x={40} y={230} cls="t-mut">stół</T>
           <rect x={106} y={168} width={12} height={32} className="clamp" />
           <rect x={222} y={168} width={12} height={32} className="clamp" />
-          <rect x={118} y={160} width={104} height={40} fill={c.hatch} className="p-con" />
-          <rect x={252} y={30} width={36} height={40} className="spindle" />
-          <rect x={259} y={70} width={22} height={18} className="holder" />
-          <FrezPion id="f0fp1" x={266 + (8) / 2} yTip={88 + (40)} d={8} lc={40} />
+          <rect x={118} y={160} width={104} height={40} className="p-con plyta" />
+          <Zespol x={270} yN={70} s={0.62} L={88} d={12} wrz={40} />
           <line x1={322} y1={30} x2={121} y2={158} className="p-acc dashed" markerEnd={c.a("acc")} />
           <T x={205} y={100} cls="t-acc t-b">G54</T>
           <Pt x={322} y={30} label="M" pos="ne" cls="t-acc t-b" dot="pt-acc" />
@@ -347,11 +345,11 @@ export function DatumZero() {
     );
   };
   return (
-    <Fig id="f02dat" code="W" title="Zero detalu na przecięciu baz A i B (rzut XY, mm)" h={236} legend={["dim", "stock", "cons"]}
+    <Fig id="f02dat" code="W" title="Zero detalu na przecięciu baz A i B (rzut XY, mm)" h={236} legend={["dim", "plyta", "cons"]}
       caption={<>Wymiary otworu 60 i 20 są liczone od baz A i B. Przy W w narożniku baz trafiają do programu bez zmian (<b>X60 Y20</b>), przy W na środku trzeba liczyć: X20 Y−5.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <circle cx={m.X(60)} cy={m.Y(20)} r={5 * m.u} className="hole-top" />
           <line x1={m.X(60)} y1={m.Y(20) + 8 * m.u} x2={m.X(60)} y2={m.Y(50) - 18} className="axis-c" />
           <line x1={m.X(60) - 8 * m.u} y1={m.Y(20)} x2={m.X(80) + 18} y2={m.Y(20)} className="axis-c" />
@@ -374,12 +372,12 @@ export function EdgeFind() {
   const m = mapper(R, [16, 8, 328, 234]);
   const r = 5;
   return (
-    <Fig id="f03edge" code="G54" title="Czujnik krawędzi Ø10 — dotyk od lewej i od przodu (widok z góry)" h={250} legend={["acc", "dim", "stock"]}
+    <Fig id="f03edge" code="G54" title="Czujnik krawędzi Ø10 — dotyk od lewej i od przodu (widok z góry)" h={250} legend={["acc", "dim", "plyta"]}
       notes={<><Code k="acc">X: −325 + 5 = −320</Code><Code k="acc">Y: −265 + 5 = −260</Code></>}
       caption={<>Model pomiaru ręcznego czujnikiem cylindrycznym: krawędź = pozycja maszynowa + r. Cykl sondy pomiarowej uwzględnia promień sam.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(30)} width={48 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(30)} width={48 * m.u} height={30 * m.u} className="p-con plyta" />
           <T x={m.X(26)} y={m.Y(16)} anchor="middle" cls="t-b">detal</T>
           <circle cx={m.X(-r)} cy={m.Y(18)} r={r * m.u} className="probe" />
           <circle cx={m.X(-r)} cy={m.Y(18)} r={2} className="pt" />
@@ -407,7 +405,7 @@ export function TwoOffsets() {
   const m = mapper(R, [12, 8, 336, 220]);
   const W = [{ x: -320, y: -260, g: "G54" }, { x: -150, y: -260, g: "G55" }];
   return (
-    <Fig id="f03two" code="G54 G55" title="Dwa imadła, dwa zera, jeden program" h={244} legend={["acc", "stock"]}
+    <Fig id="f03two" code="G54 G55" title="Dwa imadła, dwa zera, jeden program" h={244} legend={["acc", "plyta"]}
       caption={<>Rejestry przechowują wektory od M do każdego W: program z <b>G54</b> obrabia detal 1, ten sam program z <b>G55</b> — detal 2. Między detalami narzędzie przejeżdża na wysokości, na której minie oba zamocowania.</>}>
       {(c) => (
         <g>
@@ -415,7 +413,7 @@ export function TwoOffsets() {
           <T x={m.X(-404)} y={m.Y(10) + 14} cls="t-mut">stół</T>
           {W.map((w, i) => (
             <g key={w.g}>
-              <rect x={m.X(w.x)} y={m.Y(w.y + 50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+              <rect x={m.X(w.x)} y={m.Y(w.y + 50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
               <T x={m.X(w.x + 40)} y={m.Y(w.y + 25) + 4} anchor="middle" cls="t-b">detal {i + 1}</T>
               <line x1={m.X(0)} y1={m.Y(0)} x2={m.X(w.x) + 3} y2={m.Y(w.y) - 3} className="p-acc" markerEnd={c.a("acc")} />
               <Pt x={m.X(w.x)} y={m.Y(w.y)} label={`${w.g}  X${w.x} Y${w.y}`.replace(/-/g, "−")} pos="s" cls="t-acc t-b t-mono" />
