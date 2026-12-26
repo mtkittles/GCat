@@ -111,7 +111,7 @@ Opisy G00 i G43–G49 są zgodne z sekcjami kart (składnia, różnice sterowań
 | SEO-06 | pola `seoTitle`, `seoDescription` w kartach; 16 kart z krótkim opisem uzupełnione; U2 — `seoTitle` też w Labs, Technologii, programach | — |
 | SEO-07 | linki bez błędów, brak sierot | — |
 | SEO-08 | cz. 4 (`feat/seo-paczka-1`): karta, lekcja i artykuł ok. 0,9 MiB zamiast 2,0–2,4, z testem importów | `feat/seo-08`: JS kart i artykułów −25…−40 %; dalej: słownik (`/slownik`, 1,9 MiB), lekcje (KaTeX przez quiz), symulator |
-| SEO-09 | następna paczka (decyzja Łukasza 24.12.2026) | osobne kalkulatory, najpierw średnica wiertła pod gwint i czas obróbki |
+| SEO-09 | `feat/kalkulatory-gwint-czas` (26.12.2026): `/kalkulator/otwor-pod-gwint`, `/kalkulator/czas-obrobki`, kalkulatory w wyszukiwarce serwisu | po danych z Search Console: osobne strony obrotów i posuwu tylko wtedy, gdy mają inną treść niż `/kalkulator` |
 | SEO-10 | brak IndexNow | po SEO-04 |
 | SEO-11 | `alt` kompletne | — |
 | SEO-12 | — | strona „O GCat”: treść tylko za zgodą Łukasza |

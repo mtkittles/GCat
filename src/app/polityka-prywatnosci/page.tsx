@@ -95,6 +95,7 @@ export default function PrivacyPage() {
           <li>postęp nauki, zaliczone zadania, zapisane programy i fiszki,</li>
           <li>ostatnio czytany artykuł i sekcja, żeby strona główna mogła do niego wrócić,</li>
           <li>wpisy z karty kontroli cieczy, jeśli z niej korzystasz,</li>
+          <li>lista zabiegów z kalkulatora czasu obróbki, jeśli z niego korzystasz,</li>
           <li>ustawienia: motyw jasny/ciemny, układ symulatora, filtry listy kodów,</li>
           <li>Twoja decyzja w sprawie ciasteczek analitycznych i jej data,</li>
           <li>u uczestników pilotażu — kod uczestnika i losowy identyfikator (punkt 2); zapisują się tylko po wejściu z linku pilotażu, czyli za Twoją zgodą.</li>

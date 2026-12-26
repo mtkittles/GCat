@@ -13,9 +13,10 @@ import { texPlain } from "@/components/Wzor";
 // Labs: wpisy laboratorium (labs.json) i ich tekst (szukaj-labs.json)
 import labsText from "../../content/.generated/szukaj-labs.json";
 import { KATEGORIA_LABEL, wpisHref, wpisy } from "./labs";
+import { KALKULATORY } from "./kalkulatory";
 
 export interface SearchDoc {
-  kind: "kod" | "lekcja" | "zadanie" | "pojęcie" | "artykuł";
+  kind: "kod" | "lekcja" | "zadanie" | "pojęcie" | "artykuł" | "kalkulator";
   title: string; subtitle: string; href: string; body: string;
 }
 
@@ -35,6 +36,7 @@ const blockText = (bs: Block[] | undefined) =>
 const plainMath = (t: string) => t.replace(/\\\((.+?)\\\)/g, (_, m: string) => texPlain(m));
 
 export const searchDocs: SearchDoc[] = [
+  ...KALKULATORY.map((k) => ({ kind: "kalkulator" as const, title: k.title, subtitle: "kalkulator", href: k.href, body: `${k.opis} ${k.title} ${k.slowa}` })),
   ...gcodes.map((g) => ({
     kind: "kod" as const, title: `${g.code} — ${g.name}`, subtitle: `${g.group} · ${g.milling ? "frezowanie" : ""}${g.milling && g.turning ? " / " : ""}${g.turning ? "toczenie" : ""}`,
     href: `/kody/${g.slug}`, body: [g.code, g.name, g.short, g.desc, g.sinumerik, ...g.pitfalls, (articleText as Record<string, string>)[g.slug] ?? ""].join(" "),
@@ -96,6 +98,8 @@ const firstLines = (s: string, n = 2) => s.split("\n").slice(0, n).join("\n");
 
 export function peek(href: string): Peek | null {
   const path = href.split("#")[0];
+  const kalk = KALKULATORY.find((k) => k.href === path);
+  if (kalk) return { kind: "kalkulator", title: kalk.title, sub: "kalkulator", text: kalk.opis, href };
   const code = gcodes.find((g) => `/kody/${g.slug}` === path);
   if (code) return {
     kind: "kod", title: code.name, sub: `${code.group} · ${code.modal ? "modalny" : "niemodalny"}`, text: clean(code.short), href,

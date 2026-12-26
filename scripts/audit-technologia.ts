@@ -64,7 +64,7 @@ async function main() {
     "/technologia", "/pomiar", ...dzialy.map((d) => `${baza(d.slug)}/${d.slug}`), ...artykuly.map((a) => `${baza(a.data.dzial)}/${a.data.dzial}/${a.data.slug}`),
     ...c.kody.map((k) => `/kody/${k.data.slug}`), ...lessons.map((l) => l.href),
     "/labs", ...c.labs.map((w) => `/labs/${w.data.slug}`), "/labs/r10",
-    "/kalkulator", "/kalkulator/ugiecie", "/kalkulator/rozszerzalnosc", "/kalkulator/ciecz", "/kalkulator/ciecz/karta", "/kalkulator/trwalosc", "/slownik", "/symulator", "/kody", "/nauka", "/nauka/frezowanie", "/nauka/toczenie", "/zadania", "/programy", "/fiszki",
+    "/kalkulator", "/kalkulator/otwor-pod-gwint", "/kalkulator/czas-obrobki", "/kalkulator/ugiecie", "/kalkulator/rozszerzalnosc", "/kalkulator/ciecz", "/kalkulator/ciecz/karta", "/kalkulator/trwalosc", "/slownik", "/symulator", "/kody", "/nauka", "/nauka/frezowanie", "/nauka/toczenie", "/zadania", "/programy", "/fiszki",
   ]);
   const anchors = new Set(c.slownik.map((h) => h.data.anchor));
   for (const h of c.slownik) known.add(hasloHref(h.data.anchor));
