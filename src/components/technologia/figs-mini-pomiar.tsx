@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Plytka } from "@/components/fig-narzedzia";
+import { Mikrometr, Suwmiarka } from "@/components/fig-przyrzady";
 import { SymbolMetody } from "@/components/rzuty/Arkusz";
 import type { Pkt } from "@/lib/metody";
 import { Kr, krzywa, L, luk, Mat, Mini, Napis, ObrotP, Os, Pl, Wal, Wym } from "./mini-wspolne";
 import { n2, P, Posuw } from "./schematy-metod";
 
-/* Miniatury działów Materiały, Płytki ISO, Czytanie rysunku, Tolerancje geometryczne i Chropowatość (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
+/* Miniatury działów Materiały, Płytki ISO, Czytanie rysunku, Tolerancje geometryczne, Chropowatość i Przyrządy pomiarowe (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
 
 /* ================= Materiały ================= */
 const Oznaczenie = () => (
@@ -154,9 +155,22 @@ const Funkcja = () => (
   </g>}</Mini>
 );
 
+/* ================= Przyrządy pomiarowe (paczka 5a) ================= */
+const MiniSuwmiarka = () => (
+  <Mini id="m-suwmiarka" title="Wałek między szczękami suwmiarki">{() => <g>
+    <circle cx={42 + 13 * 2.25} cy={52 + 31 * 2.25} r={13 * 2.25} className="p-con plyta" /><Suwmiarka x={42} y={52} s={2.25} v={26} kreski={1} on="zewn" />
+  </g>}</Mini>
+);
+const MiniMikrometr = () => (
+  <Mini id="m-mikrometr" title="Wałek w mikrometrze">{() => <g>
+    <circle cx={36 + 9 * 2.12} cy={70} r={9 * 2.12} className="p-con plyta" /><Mikrometr x={36} y={70} s={2.12} v={18} on="beben" />
+  </g>}</Mini>
+);
+
 export const miniPomiar: Record<string, () => ReactNode> = {
   "tech-mini-oznaczenie-materialu": () => <Oznaczenie />, "tech-mini-struktury": () => <Struktury />, "tech-mini-materialy-narzedziowe": () => <Narzedziowe />, "tech-mini-od-rysunku": () => <OdRysunku />,
   "tech-mini-kod-plytki": () => <KodPlytki />, "tech-mini-ksztalty-plytek": () => <Ksztalty />, "tech-mini-lamacz": () => <Lamacz />, "tech-mini-grupy-iso": () => <Grupy />, "tech-mini-powloka": () => <Powloka />, "tech-mini-oprawka": () => <Oprawka />,
   "tech-mini-rzuty": () => <Rzuty />, "tech-mini-ramka": () => <Ramka />, "tech-mini-ksztalt": () => <Ksztalt />, "tech-mini-kierunek": () => <Kierunek />, "tech-mini-polozenie": () => <Polozenie />, "tech-mini-bicie-walka": () => <Bicie />, "tech-mini-profil": () => <Profil />,
+  "tech-mini-suwmiarka": () => <MiniSuwmiarka />, "tech-mini-mikrometr": () => <MiniMikrometr />,
   "tech-mini-filtr": () => <Filtr />, "tech-mini-parametry": () => <Parametry />, "tech-mini-krzywa-materialowa": () => <Abbott />, "tech-mini-funkcja-powierzchni": () => <Funkcja />,
 };

@@ -26,6 +26,7 @@ import { obliczenia2Figs } from "./figs-obliczenia2";
 import { plytki2Figs } from "./figs-plytki2";
 import { pomiarFigs } from "./figs-pomiar";
 import { chropFigs } from "./figs-chropowatosc";
+import { przyrzadyFigs } from "./figs-przyrzady";
 import { rysunekFigs } from "./figs-rysunek";
 import { procesFigs } from "./figs-proces";
 
@@ -146,5 +147,6 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...pomiarFigs,
   ...rysunekFigs,
   ...chropFigs,
+  ...przyrzadyFigs,
   "tech-bazowanie-3d": () => <Bazowanie3D />,
 };

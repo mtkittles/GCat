@@ -1,3 +1,5 @@
+import { Suwmiarka } from "@/components/fig-przyrzady";
+
 /*
   Podglądy kart Pomiaru i jakości (2026-12-16): ruch w CSS tylko pod [data-live] (obszary.css, klasy pq-*).
   Rysunki schematyczne, aria-hidden. PomiarPreview (previews.tsx) pokazuje ten obszar na stronie głównej.
@@ -37,10 +39,8 @@ export function FitPreview() {
 export function CaliperPreview() {
   return (
     <svg viewBox="0 0 280 96" className="pq-svg" aria-hidden>
-      <rect x="20" y="10" width="244" height="16" rx="2" className="pv-shank" />
-      {Array.from({ length: 23 }, (_, i) => <path key={i} d={`M${30 + i * 10} 26v${i % 5 ? -5 : -9}`} className="pv-mut-s" />)}
-      <path d="M40 26v60l14-16V26z" className="pv-tool" /><circle cx="84" cy="62" r="30" className="pv-part" />
-      <g className="pq-szczeka"><path d="M128 26v60l-14-16V26z" className="pv-tool" /><rect x="112" y="6" width="56" height="24" rx="3" className="pv-tool" /><path d="M114 70V34" className="pv-edge" /></g>
+      <circle cx={26 + 13 * 1.12} cy={27 + 32 * 1.12} r={13 * 1.12} className="pv-part" />
+      <Suwmiarka x={26} y={27} s={1.12} v={26} ruch="pq-szczeka" />
     </svg>
   );
 }

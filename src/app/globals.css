@@ -1283,6 +1283,26 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 :is(.fig, .tech-thumb) .nt-otw { fill: var(--paper); stroke: var(--ink); stroke-width: .8; }
 :is(.fig, .tech-thumb) .nt-piasta { stroke-dasharray: none; }
 :is(.fig, .tech-thumb) .opr-w { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke: none; }
+/* przyrządy pomiarowe (paczka 5a, fig-przyrzady.tsx): część stała i bęben, suwak i wrzeciono, kreski podziałki, lupa */
+:is(.fig, .tech-thumb, .pq-svg) .prz-staly { fill: color-mix(in srgb, var(--ink) 9%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-suwak { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-ciemny { fill: color-mix(in srgb, var(--ink) 42%, var(--paper)); stroke: var(--ink); stroke-width: .8; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-weglik { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); stroke: none; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-kr { stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-ryf { stroke: var(--ink-2); stroke-width: .7; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-dzwig { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-kraw { stroke: var(--accent); stroke-width: 3; fill: none; }
+:is(.fig, .tech-thumb, .pq-svg) .prz-on { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); stroke: var(--accent-ink); }
+.fig .prz-bez { stroke: none; }
+.fig .prz-podz { stroke: var(--ink-2); stroke-width: 1; }
+.fig .prz-kr.is-on { stroke: var(--accent); stroke-width: 2.4; }
+.fig .prz-gl { stroke-width: 1.4; }
+.fig .prz-lupa .prz-kr { stroke-width: 2; } .fig .prz-lupa .prz-kr.is-on { stroke-width: 3; }
+.fig .prz-ramka { fill: none; stroke: var(--ink-2); stroke-width: 1; } .fig .prz-ramka.is-lupa { stroke: var(--ink); stroke-width: 1.6; }
+.fig .prz-lacznik { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.fig .prz-lapka { fill: transparent; cursor: ew-resize; touch-action: none; } .fig .prz-lapka.is-pion { cursor: ns-resize; }
+.prz-cw { display: grid; gap: .5rem; } .prz-cw .rz-pomoc { margin: 0; }
+.fig .prz-celownik { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.6; }
 .fig .cutter { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: var(--ink); stroke-width: 1; }
 /* noże i wałki z biblioteki (fig-narzedzia: Noz, Walek): wypełnienia kryjące, żeby nic nie prześwitywało przez narzędzie */
 :is(.fig, .jog-view, .tech-thumb) .noz-op { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }

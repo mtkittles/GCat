@@ -4,7 +4,7 @@
 > (→ `content/.generated/technologia.json`, `szukaj-technologia.json`). Kontrola: `npm run audit:technologia`.
 
 **Działy:** `dzialy.yaml` — lista (`slug`, `title`, `short`, `zakres`, `icon`, `order`, `big`, `pas`: karta na całą szerokość nad kaflami). `slug` = katalog = adres `/technologia/<slug>`.
-Ikony: `frez`, `plytka`, `wzory`, `proces`, `mocowanie`, `materialy`, `strategie` (`src/components/technologia/icons.tsx`).
+Ikony: lista `DZIAL_IKONY` w `src/lib/mdx/schema.ts`, rysunki w `src/components/obszary/icons.tsx`.
 
 **Obszar działu:** pole `obszar` w `dzialy.yaml`: brak albo `tech` = Technologia, `pomiar` = Pomiar i jakość. Pliki, edytor i audyty wspólne,
 adres działu i artykułu `/pomiar/<dział>/<slug>` (`dzialHref`, `artHref` w `src/lib/technologia.ts`; strony: `src/components/technologia/strony.tsx`).

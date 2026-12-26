@@ -222,6 +222,16 @@
     w tabliczce, krawędzie widoczne i niewidoczne, przekroje i wymiarowanie.
   icon: rzuty
   order: 85
+- slug: przyrzady-pomiarowe
+  obszar: pomiar
+  title: Przyrządy pomiarowe
+  short: Budowa, odczyt i błędy suwmiarki oraz mikrometru, z ćwiczeniem odczytu.
+  zakres: >-
+    Budowa suwmiarki i mikrometru, noniusz 0,05 i 0,02 mm, bęben 0,01 mm i
+    noniusz 0,001 mm, zerowanie, zasada Abbego oraz dobór przyrządu do
+    tolerancji.
+  icon: przyrzady
+  order: 87
 - slug: tolerancje-geometryczne
   obszar: pomiar
   title: Tolerancje geometryczne

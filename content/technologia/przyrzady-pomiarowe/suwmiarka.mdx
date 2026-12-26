@@ -1,0 +1,153 @@
+---
+title: Suwmiarka
+slug: suwmiarka
+dzial: przyrzady-pomiarowe
+typ: temat
+order: 10
+short: >-
+  Jak czytać noniusz 0,05 i 0,02 mm, skąd biorą się błędy suwmiarki i przy
+  jakiej tolerancji trzeba sięgnąć po mikrometr.
+obrobka:
+  - toczenie
+  - frezowanie
+  - wiercenie
+poziom: 1
+normy:
+  - ISO 13385-1
+stan: szkic
+plan: free
+dodano: 2026-12-26
+miniatura: tech-mini-suwmiarka
+sources:
+  - id: mitutoyo-530
+    where: >-
+      wymiary suwmiarki 0–150 na rysunkach; błąd graniczny szczęk zewnętrznych
+      ±0,05 i ±0,03 mm, wewnętrznych i głębokościomierza ±0,07 i ±0,05 mm
+  - id: mitutoyo-kompendium-pl
+    where: >-
+      części suwmiarki, noniusz 0,05 zwykły i długi, mały otwór ⌀5, przechył
+      suwaka, największe i najmniejsze wskazanie, brak stałego nacisku
+    loc: s. 15–17
+  - id: agh-przyrzady-2021
+    where: części suwmiarki, odczyt noniusza, 20 i 50 działek
+    loc: s. 1–2
+  - id: pollub-przyrzady
+    where: noniusz z 50 działkami na 49 mm
+    loc: slajd 16
+  - id: jenek-blad-2024
+    where: >-
+      zasada Abbego, wzór na błąd, przedmiot głęboko między szczękami, paralaksa
+    loc: s. 8–9 i 18
+  - id: mitutoyo-e12024
+    where: >-
+      ruch suwaka, prześwit szczęk, zero, pomiar blisko nasady szczęk, zerowanie
+      suwmiarki cyfrowej
+    loc: s. 9 i 11
+  - id: mechanik-budzet-2016
+    where: >-
+      suwmiarki cyfrowe, błąd graniczny 30 µm podawany najczęściej przez
+      producentów
+    loc: s. 1806–1808
+  - id: iso-13385-1-is
+    where: domyślne błędy graniczne, gdy nie podaje ich producent
+    loc: tabl. B.1
+  - id: iwasinska-dobor-2014
+    where: niepewność 10 razy mniejsza od tolerancji, dopuszczalnie 5 razy
+    loc: s. 98
+  - id: mitutoyo-102
+    where: błąd graniczny mikrometru 0–25 z działką 0,01 mm
+  - id: mitutoyo-102-701
+    where: błąd graniczny mikrometru z noniuszem 0,001 mm
+  - id: wiki-it-grade
+    where: "tolerancje IT dla 18–30 mm: IT7 0,021, IT9 0,052, IT13 0,33 mm"
+    loc: tabl. 1
+  - id: iso-2768-1
+    where: tolerancja ogólna klasy m dla 30–120 mm
+    loc: tabl. 1
+powiazane:
+  kody: []
+  lekcje: []
+  hasla: []
+  artykuly: []
+  kalkulator: false
+tagi:
+  - pomiar
+  - tolerancje
+---
+Suwmiarka mierzy wymiar zewnętrzny, otwór i głębokość. Wystarcza przy szerokich tolerancjach. Przy ciasnych ogranicza ją budowa, bo podziałka leży obok mierzonego wymiaru, a nacisk zależy od ręki. Wtedy mierzy się [mikrometrem](/pomiar/przyrzady-pomiarowe/mikrometr).
+
+## Budowa \{#budowa}
+
+<Diagram id="tech-prz-suwmiarka" />
+
+Głębokościomierz jest częścią suwaka. Wysuwa się o tyle samo, o ile rozchodzą się szczęki, więc wszystkie trzy pomiary czyta się na tej samej podziałce.
+
+## Odczyt noniusza \{#odczyt}
+
+Pełne milimetry pokazuje ostatnia kreska prowadnicy na lewo od zera noniusza. Ułamek daje kreska noniusza, która trafia dokładnie w kreskę prowadnicy.
+
+<Diagram id="tech-prz-suw-odczyt" />
+
+* **Noniusz 0,05 mm** ma 20 działek. Na rysunku zajmują 39 mm, więc każda jest o 0,05 mm krótsza od 2 mm.
+* **Noniusz 0,02 mm** ma 50 działek na 49 mm. Każda jest o 0,02 mm krótsza od milimetra.
+
+<Wzor f="W = L + k \cdot d" legend="W — wynik [mm]; L — pełne milimetry [mm]; k — numer zgodnej kreski noniusza; d — działka noniusza [mm]" caption="Odczyt suwmiarki z noniuszem" />
+
+<Wzor f="W = 23 + 9 \cdot 0,05 = 23,45\ \text{mm}" caption="Odczyt z rysunku" kind="obliczenie" />
+
+Przycisk „Ćwicz odczyt” losuje wymiar i sprawdza wpisany wynik. Kreski szukasz lupą.
+
+### Suwmiarka cyfrowa \{#cyfrowa}
+
+Wyświetlacz usuwa szukanie zgodnej kreski, ale nie usuwa błędów budowy. Rozdzielczość wynosi 0,01 mm, a producenci najczęściej podają błąd graniczny ±0,03 mm. Po wymianie baterii wytrzyj szczęki, zsuń je i ustaw zero przyciskiem.
+
+## Trzy pomiary \{#pomiary}
+
+<Diagram id="tech-prz-suw-sposoby" />
+
+W małym otworze suwmiarka zaniża wynik. Szczęki wewnętrzne mają grubość, więc opierają się o cięciwę, a nie o średnicę.
+
+<Diagram id="tech-prz-suw-otwor" />
+
+<Wzor f="d = \sqrt{D^2 - H^2}" legend="d — wymiar na suwmiarce [mm]; D — średnica otworu [mm]; H — grubość obu szczęk ze szczeliną [mm]" caption="Wymiar wskazany w otworze" />
+
+## Teoria: zasada Abbego \{#teoria}
+
+Podziałka i mierzony wymiar powinny leżeć na jednej linii. W suwmiarce tak nie jest. Suwak ma luz na prowadnicy i pod naciskiem się przechyla, a szczęka oddala się od miejsca wskazanego na podziałce.
+
+<Diagram id="tech-prz-suw-abbe" />
+
+<Wzor f="f = S \cdot \sin\alpha" legend="f — błąd [mm]; S — odległość przedmiotu od prowadnicy [mm]; α — kąt przechyłu suwaka" caption="Błąd od przechyłu suwaka" />
+
+Przechył 0,01 mm na długości 50 mm daje przy końcach szczęk, dla S = 40 mm, błąd 0,008 mm. Dlatego przedmiot wsuwa się głęboko, blisko prowadnicy, i dociska lekko.
+
+## Przed pomiarem \{#przed-pomiarem}
+
+1. **Suwak.** Wytrzyj prowadnicę i sprawdź, czy suwak chodzi bez zacięć.
+2. **Szczęki.** Zsuń je i spójrz pod światło. Między zewnętrznymi nie powinno być prześwitu.
+3. **Zero.** Przy zsuniętych szczękach zero noniusza stoi na zerze prowadnicy.
+4. **Oko.** Czytaj na wprost podziałki. Z ukosa widać inną zgodną kreskę.
+
+## Kiedy suwmiarka wystarczy \{#dobor}
+
+Przyjmuje się, że niepewność pomiaru powinna być 10 razy mniejsza od tolerancji. Gdy to za drogie albo niemożliwe, dopuszcza się 5 razy, ale rośnie ryzyko złej oceny części. Tabela pokazuje tolerancje policzone z samego błędu przyrządu, dla 1:5 są dwa razy mniejsze. Wymiar 50 ±0,3 to tolerancja ogólna klasy m według ISO 2768-1.
+
+<Table caption="Najmniejsza tolerancja T dla 1:10 [mm]; błędy z kart Mitutoyo, suwmiarki 0–150 mm, mikrometry 0–25 mm" uklad="liczby">
+  | Przyrząd        | Błąd   | T    | Przykład        |
+  | --------------- | ------ | ---- | --------------- |
+  | suwmiarka 0,05  | ±0,05  | 0,50 | 50 ±0,3         |
+  | suwmiarka 0,02  | ±0,03  | 0,30 | ⌀20 h13, T 0,33 |
+  | mikrometr 0,01  | ±0,005 | 0,05 | ⌀20 h9, T 0,052 |
+  | mikrometr 0,001 | ±0,002 | 0,02 | ⌀20 h7, T 0,021 |
+</Table>
+
+Błąd graniczny mikrometru 0,01 to ±0,002 mm. Przy czytaniu pełnymi działkami większe jest zaokrąglenie do pół działki, czyli 0,005 mm, i ono trafiło do tabeli.
+
+To pierwsze sito. Do niepewności dochodzą jeszcze temperatura, czystość i nacisk. Oznaczenia h7 i h13 wyjaśnia artykuł o [tolerancjach ISO 286](/technologia/proces-technologiczny/tolerancje-iso-286).
+
+## Na co uważać \{#na-co-uważać}
+
+* **Pomiar końcami szczęk.** Błąd rośnie z odległością od prowadnicy.
+* **Szczęki wewnętrzne i głębokościomierz.** Mają większy błąd graniczny: ±0,07 mm przy działce 0,05 i ±0,05 mm przy działce 0,02.
+* **Działka to nie dokładność.** Gdy producent nie podaje błędu, ISO 13385-1 dla działki 0,05 przyjmuje ±0,05 mm do 100 mm i ±0,1 mm powyżej, do 500 mm.
+* **Ściskanie na siłę.** Suwmiarka nie ma sprzęgła, więc mocniejszy docisk przechyla suwak i zaniża wynik.
