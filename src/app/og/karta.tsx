@@ -12,10 +12,11 @@ import { OG_LOGO, OG_LOGO_RATIO } from "../og-logo";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 async function fonts() {
-  const [sora, inter, mono, znaki] = await Promise.all([
+  const [sora, inter, mono, znaki, znakiB] = await Promise.all([
     readFile(join(process.cwd(), "src/app/og/sora-800.ttf")),
     readFile(join(process.cwd(), "src/app/og/inter-400.ttf")),
     readFile(join(process.cwd(), "src/app/og/mono-700.ttf")),
+    readFile(join(process.cwd(), "src/app/og/znaki-400.ttf")),
     readFile(join(process.cwd(), "src/app/og/znaki-700.ttf")),
   ]);
   return [
@@ -23,7 +24,8 @@ async function fonts() {
     { name: "Inter", data: inter, weight: 400 as const, style: "normal" as const },
     { name: "Mono", data: mono, weight: 700 as const, style: "normal" as const },
     // ⌀ i inne znaki spoza trzech krojów: generator sam sięga po nie do kolejnego kroju z listy
-    { name: "Znaki", data: znaki, weight: 700 as const, style: "normal" as const },
+    { name: "Znaki", data: znaki, weight: 400 as const, style: "normal" as const },
+    { name: "Znaki", data: znakiB, weight: 700 as const, style: "normal" as const },
   ];
 }
 

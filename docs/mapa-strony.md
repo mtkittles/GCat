@@ -107,7 +107,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── TCP (sterowanie wierzchołkiem narzędzia)  →  /slownik/tcp-sterowanie-wierzcholkiem-narzedzia
 │   ├── Układ lokalny  →  /slownik/uklad-lokalny
 │   ├── Układ współrzędnych  →  /slownik/uklad-wspolrzednych
-│   ├── Vc — prędkość skrawania  →  /slownik/vc-predkosc-skrawania
+│   ├── vc — prędkość skrawania  →  /slownik/vc-predkosc-skrawania
 │   ├── Wejście po rampie  →  /slownik/wejscie-po-rampie
 │   ├── Wejście w materiał  →  /slownik/wejscie-w-material
 │   ├── Wiercenie z wycofaniem  →  /slownik/wiercenie-z-wycofaniem
@@ -606,7 +606,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Czas przejścia i czas cyklu](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 775 | 4 | 1 | 0 | 7 | podstawy | szkic |
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 583 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
-| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
+| [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 656 | 3 | 1 | 1 | 7 | średni | szkic |
 | [Dobór parametrów toczenia i wytaczania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-toczenia) | 933 | 2 | 1 | 1 | 13 | średni | szkic |
 | [Dobór parametrów frezowania](https://gcat.pl/technologia/obliczenia/dobor-parametrow-frezowania) | 561 | 1 | 1 | 0 | 3 | średni | szkic |
 
@@ -643,7 +643,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Materiały obrabiane — od oznaczenia na rysunku do wiersza w katalogu](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 655 | 2 | 0 | 1 | 35 | podstawy | szkic |
+| [Materiały obrabiane — od oznaczenia na rysunku do wiersza w katalogu](https://gcat.pl/technologia/materialy/materialy-obrabiane) | 657 | 2 | 0 | 1 | 35 | podstawy | szkic |
 | [Skrawalność, twardość i struktura materiału](https://gcat.pl/technologia/materialy/skrawalnosc) | 774 | 5 | 0 | 0 | 10 | podstawy | szkic |
 | [Materiały narzędziowe — od HSS do PCD](https://gcat.pl/technologia/materialy/materialy-narzedziowe) | 1256 | 7 | 0 | 0 | 16 | podstawy | szkic |
 | [Od rysunku do doboru ostrza](https://gcat.pl/technologia/materialy/od-rysunku-do-doboru-ostrza) | 420 | 2 | 0 | 0 | 5 | średni | szkic |

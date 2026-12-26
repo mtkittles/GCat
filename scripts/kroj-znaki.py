@@ -2,9 +2,9 @@
 Krój src/app/fonts/inter-znaki.woff2 (paczka 6a, 2026-12-26): znaki, których nie ma w podzbiorach Inter, Sora i JetBrains Mono.
 Ⓔ Ⓜ Ⓛ Ⓟ, indeksy dolne i Σ pochodzą z Inter 4.1 (npm inter-ui), ⌀ jest narysowany tutaj, bo Inter go nie ma:
 okrąg i kreska na wysokość cyfr, grubość linii jak w Inter, oś wght 400–800.
-Osobno powstaje znaki-700.ttf: ta sama treść w jednej grubości dla obrazów OG (src/app/og), które nie czytają woff2 ani osi wght.
+Osobno powstają znaki-400.ttf i znaki-700.ttf: te same znaki w stałej grubości dla obrazów OG (src/app/og), które nie czytają woff2 ani osi wght.
 Użycie: pip install fonttools brotli; npm pack inter-ui i rozpakować;
-python3 -I scripts/kroj-znaki.py <InterVariable.woff2> src/app/fonts/inter-znaki.woff2 src/app/og/znaki-700.ttf
+python3 -I scripts/kroj-znaki.py <InterVariable.woff2> src/app/fonts/inter-znaki.woff2 src/app/og
 """
 import math, sys, tempfile
 from fontTools import subset
@@ -36,11 +36,11 @@ def znak(grubosc: float):
     return pen.glyph()
 
 
-f = instancer.instantiateVariableFont(TTFont(ZRODLO), {"opsz": 14, "wght": (400, 400, 800)})
+f = instancer.instantiateVariableFont(TTFont(ZRODLO, recalcTimestamp=False), {"opsz": 14, "wght": (400, 400, 800)})
 for t in f["cmap"].tables:
     if t.isUnicode() and 0x2205 in t.cmap: t.cmap[SREDNICA] = t.cmap[0x2205]
 with tempfile.NamedTemporaryFile(suffix=".ttf") as posredni:   # zapis i odczyt uzupełnia gvar o glify bez odmian
-    f.flavor = None; f.save(posredni.name); f = TTFont(posredni.name)
+    f.flavor = None; f.save(posredni.name); f = TTFont(posredni.name, recalcTimestamp=False)
     o = subset.Options(); o.layout_features = []; o.hinting = False; o.notdef_outline = True
     s = subset.Subsetter(o); s.populate(unicodes=ZNAKI); s.subset(f)
     n = f.getBestCmap()[SREDNICA]
@@ -51,5 +51,5 @@ with tempfile.NamedTemporaryFile(suffix=".ttf") as posredni:   # zapis i odczyt 
     if "HVAR" in f: del f["HVAR"]   # szerokości zmienia sam gvar
     f.flavor = "woff2"; f.save(WYNIK)
     f.flavor = None; f.save(posredni.name)
-    instancer.instantiateVariableFont(TTFont(posredni.name), {"wght": 700}).save(OG)
+    for w in (400, 700): instancer.instantiateVariableFont(TTFont(posredni.name, recalcTimestamp=False), {"wght": w}).save(f"{OG}/znaki-{w}.ttf")
 print(WYNIK, "".join(chr(c) for c in f.getBestCmap()))
