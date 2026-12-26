@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { Fig, T, Dim } from "@/components/fig";
+import { Noz as NozOprawka } from "@/components/fig-narzedzia";
 import Strz from "@/components/sily/Strz";
 import { kienzle, kolo, rozklad, silyFrezu, ugiecieWalka, ugiecieWspornika, type UstFrez } from "@/lib/sily";
 import { Chip, chipGeo, dp, Noz, nozGeo, type Pt } from "./fig-skrawanie";
@@ -129,7 +130,7 @@ export const KrSplit = zPrzykladem(function KrSplit() {
       </div>}>
       {(c) => (
         <g>
-          {t ? <path d={dp([[8, 60], [352, 60], [352, A[1]], A, k, [8, k[1]]])} fill={c.hatch} className="p-con" /> : <path d={dp([[8, k[1]], k, A, [352, A[1]], [352, 236], [8, 236]])} fill={c.hatch} className="p-con" />}
+          {t ? <path d={dp([[8, 60], [352, 60], [352, A[1]], A, k, [8, k[1]]])} className="p-con walek-kon" /> : <path d={dp([[8, k[1]], k, A, [352, A[1]], [352, 236], [8, 236]])} fill={c.hatch} className="p-con" />}
           {t && <line x1={4} x2={356} y1={60} y2={60} className="ax" />}
           {t && <T x={20} y={52} cls="t-sm">oś wałka</T>}
           <path d={dp([A, k, [k[0] + 60, k[1] + (t ? 12 : -12)], [A[0] + 74, A[1] + (t ? 22 : -22)]])} className="cutter" />
@@ -163,13 +164,13 @@ export const ShaftBarrel = zPrzykladem(function ShaftBarrel() {
         <div className="ws-wynik" aria-live={play ? "off" : "polite"}><span>ugięcie w tym miejscu: <b>{pl(100 * ugiecieWalka(a, 1))}%</b> największego</span></div>
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(czas); else setX(p); setPlay(v); }} /><Przywroc /></div>
       </div>}>
-      {(c) => (
+      {() => (
         <g ref={ref}>
-          <path d={`${lin(0, 100, (u) => Y0 - osi(u) - (u < p ? R + NAD : gotowy(u)))}${lin(100, 0, (u) => Y0 - osi(u) + (u < p ? R + NAD : gotowy(u))).replace("M", "L")}Z`} fill={c.hatch} className="p-con" />
+          <path d={`${lin(0, 100, (u) => Y0 - osi(u) - (u < p ? R + NAD : gotowy(u)))}${lin(100, 0, (u) => Y0 - osi(u) + (u < p ? R + NAD : gotowy(u))).replace("M", "L")}Z`} className="p-con walek-kon" />
           <path d={lin(p, 100, (u) => Y0 - osi(u) + gotowy(u))} className="p-acc thick" fill="none" />
           <line x1={X(0)} x2={X(100)} y1={Y0 + R} y2={Y0 + R} className="p-cons" /><line x1={X(0)} x2={X(100)} y1={Y0 - R} y2={Y0 - R} className="p-cons" />
           <path d={`M${X(0)} ${Y0}l-16 -12h-24v24h24zM${X(100)} ${Y0}l16 -12h24v24h-24z`} className="cutter" />
-          <path d={`M${X(p)} ${Y0 + R}l14 8v42h-22v-42z`} className="cutter" />
+          <NozOprawka typ="zgrubny" przod tip={[X(p), Y0 + R]} s={1.7} dl={38} kraw={0} />
           <Strz od={[X(p), Y0 + R]} w={[0, -44]} k="p" t="Fp′" gr={3} />
           <path d={`${lin(0, 100, (u) => 220 - (gotowy(u) - R))}`} className="p-acc thick" fill="none" /><line x1={X(0)} x2={X(100)} y1={221} y2={221} className="p-cons" />
           <T x={X(50)} y={234} anchor="middle" cls="t-sm">nadmiar, który zostaje po całym przejściu</T>

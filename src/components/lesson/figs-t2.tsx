@@ -1,39 +1,46 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Noz, Walek } from "@/components/fig-narzedzia";
+import { Glowica } from "@/components/fig-tokarka";
 
 /* Rysunki modułu T2 — narzędzie, obroty, posuw na tokarce. */
 
 /* ================= T2.1: głowica i słowo T ================= */
 export function TurretT() {
-  const cx = 104, cy = 118, r = 62;
-  const st = Array.from({ length: 8 }, (_, i) => i);
+  // tarcza ośmiopozycyjna w widoku od czoła: rozwartość 350 mm, trzonki 25 mm, wysięg noża 45 mm — w jednej skali
+  const cx = 108, cy = 118, u = 0.34, r = 175 * u, naroz = (i: number, R: number) => { const a = (Math.PI / 8) * (2 * i + 1); return `${(cx + (R / Math.cos(Math.PI / 8)) * Math.cos(a)).toFixed(1)},${(cy + (R / Math.cos(Math.PI / 8)) * Math.sin(a)).toFixed(1)}`; };
   return (
-    <Fig id="t21tu" code="T0101" title="Głowica rewolwerowa i słowo T" h={236} legend={["acc"]}
+    <Fig id="t21tu" code="T0101" title="Głowica rewolwerowa i słowo T" h={236} legend={["acc", "noz"]}
       caption={<>Dwie pierwsze cyfry wybierają pozycję w głowicy (obraca się od razu, bez M06), dwie ostatnie — rejestr korekcji: geometrię i zużycie tego noża. T0100 wyłącza korekcję.</>}>
       {() => (
         <g>
-          <circle cx={cx} cy={cy} r={r} className="spindle" />
-          <circle cx={cx} cy={cy} r={8} className="holder" />
-          {st.map((i) => {
-            const a = Math.PI + (i * Math.PI) / 4, x = cx + Math.cos(a) * (r - 4), y = cy + Math.sin(a) * (r - 4);
-            const on = i === 0;
+          <polygon points={Array.from({ length: 8 }, (_, i) => naroz(i, r)).join(" ")} className="uchwyt" />
+          <circle cx={cx} cy={cy} r={40 * u} className="noz-op" />
+          {Array.from({ length: 8 }, (_, i) => {
+            const kat = 180 + i * 45, on = i === 0, wiert = i === 2 || i === 5;
             return (
               <g key={i}>
-                <circle cx={x} cy={y} r={10} className={on ? "p-fill-acc" : "panel-bg"} style={{ stroke: on ? "var(--accent)" : "var(--ink-2)" }} />
-                <text x={x} y={y + 3.5} textAnchor="middle" style={{ font: "700 11px var(--font-mono)", fill: on ? "var(--accent)" : "var(--ink-2)" }}>{i + 1}</text>
+                {/* narzędzie w oprawce: nóż z boku (trzonek 25, płytka na wierzchu) albo wiertło w osi */}
+                <g transform={`rotate(${kat} ${cx} ${cy})`}>
+                  <rect x={cx + r - 34 * u} y={cy - 24 * u} width={40 * u} height={48 * u} rx={1.5} className="szczeka" />
+                  {wiert
+                    ? <path d={`M ${cx + r + 6 * u} ${cy - 10 * u} H ${cx + r + 48 * u} L ${cx + r + 54 * u} ${cy} L ${cx + r + 48 * u} ${cy + 10 * u} H ${cx + r + 6 * u} Z`} className="noz-pl" />
+                    : <><rect x={cx + r + 6 * u} y={cy - 12.5 * u} width={36 * u} height={25 * u} className="noz-op" />
+                      <rect x={cx + r + 33 * u} y={cy - 12.5 * u} width={13 * u} height={6 * u} className={on ? "p-fill-acc" : "noz-pl"} style={on ? { stroke: "var(--accent)", fill: "var(--accent)" } : undefined} /></>}
+                </g>
+                {(() => { const a = (kat * Math.PI) / 180, x = cx + Math.cos(a) * (r - 19), y = cy + Math.sin(a) * (r - 19); return <text x={x} y={y + 4} textAnchor="middle" style={{ font: "700 12px var(--font-mono)", fill: on ? "var(--accent)" : "var(--ink-2)" }}>{i + 1}</text>; })()}
               </g>
             );
           })}
-          <polygon points={`${cx - r - 10},${cy} ${cx - r - 22},${cy - 6} ${cx - r - 22},${cy + 6}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <T x={cx - r - 16} y={cy + 24} anchor="middle" cls="t-acc t-sm t-b">praca</T>
-          <text x={262} y={96} textAnchor="middle" style={{ font: "700 30px var(--font-mono)", fill: "var(--ink)" }}>
+          <T x={26} y={cy + 24} anchor="middle" cls="t-acc t-sm t-b">praca</T>
+          <text x={272} y={96} textAnchor="middle" style={{ font: "700 30px var(--font-mono)", fill: "var(--ink)" }}>
             <tspan style={{ fill: "var(--cm-t)" }}>T</tspan><tspan style={{ fill: "var(--accent)" }}>01</tspan><tspan style={{ fill: "var(--cm-fs)" }}>01</tspan>
           </text>
-          <line x1={262} y1={104} x2={244} y2={132} className="p-cons" />
-          <line x1={290} y1={104} x2={300} y2={156} className="p-cons" />
-          <T x={244} y={146} anchor="middle" cls="t-acc t-b">pozycja</T>
-          <T x={244} y={159} anchor="middle" cls="t-mut t-sm">w głowicy</T>
-          <T x={300} y={170} anchor="middle" cls="t-b" >korekcja</T>
-          <T x={300} y={183} anchor="middle" cls="t-mut t-sm">rejestr nr 1</T>
+          <line x1={272} y1={104} x2={250} y2={132} className="p-cons" />
+          <line x1={300} y1={104} x2={308} y2={156} className="p-cons" />
+          <T x={250} y={146} anchor="middle" cls="t-acc t-b">pozycja</T>
+          <T x={250} y={159} anchor="middle" cls="t-mut t-sm">w głowicy</T>
+          <T x={308} y={170} anchor="middle" cls="t-b" >korekcja</T>
+          <T x={308} y={183} anchor="middle" cls="t-mut t-sm">rejestr nr 1</T>
         </g>
       )}
     </Fig>
@@ -42,23 +49,25 @@ export function TurretT() {
 
 /* ================= T2.1: korekcje geometrii ================= */
 export function ToolOffsets() {
-  const R: [number, number, number, number] = [-14, 58, -4, 58];
-  const m = mapper(R, [10, 6, 340, 224]);
+  const m = mapper([-26, 104, -8, 88], [8, 8, 344, 236]);
   return (
-    <Fig id="t21of" code="X Z" title="Korekcja geometrii: od punktu bazowego głowicy do ostrza" h={248} legend={["acc", "dim"]}
+    <Fig id="t21of" code="X Z" title="Korekcja geometrii: od punktu bazowego głowicy do ostrza" h={252} legend={["acc", "dim", "noz"]}
       notes={<><Code k="acc">geometria X, Z — z pomiaru</Code><Code k="con">zużycie X, Z — drobne poprawki</Code></>}
       caption={<>Sterowanie zna położenie punktu bazowego głowicy. Korekcja mówi, jak daleko od niego leży ostrze danego noża — dzięki temu każdy nóż trafia w ten sam wymiar z programu.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(18)} y={m.Y(56)} width={38 * m.u} height={22 * m.u} className="spindle" />
-          <rect x={m.X(10)} y={m.Y(38)} width={16 * m.u} height={20 * m.u} className="holder" />
-          <polygon points={`${m.X(4)},${m.Y(12)} ${m.X(13)},${m.Y(15)} ${m.X(16)},${m.Y(24)} ${m.X(7)},${m.Y(21)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <Pt x={m.X(46)} y={m.Y(40)} label="punkt bazowy" pos="n" cls="t-mut" />
-          <Pt x={m.X(4)} y={m.Y(12)} label="ostrze" pos="w" cls="t-acc t-b" />
-          <Dim x1={m.X(4)} y1={m.Y(4)} x2={m.X(46)} y2={m.Y(4)} off={0} label="korekcja Z" c={c} cls="t-acc t-b" lside={1} />
-          <Dim x1={m.X(52)} y1={m.Y(12)} x2={m.X(52)} y2={m.Y(40)} label="korekcja X" c={c} cls="t-acc t-b" lside={1} />
-          <line x1={m.X(4)} y1={m.Y(12)} x2={m.X(56)} y2={m.Y(12)} className="p-cons" />
-          <line x1={m.X(46)} y1={m.Y(40)} x2={m.X(46)} y2={m.Y(2)} className="p-cons" />
+          <Glowica m={m} z0={4} z1={76} r={58} rMax={86} />
+          <line x1={m.X(4)} y1={m.Y(12)} x2={m.X(90)} y2={m.Y(12)} className="p-cons" />
+          <line x1={m.X(64)} y1={m.Y(58)} x2={m.X(64)} y2={m.Y(-2)} className="p-cons" />
+          <line x1={m.X(64)} y1={m.Y(58)} x2={m.X(90)} y2={m.Y(58)} className="p-cons" />
+          <line x1={m.X(4)} y1={m.Y(12)} x2={m.X(4)} y2={m.Y(-2)} className="p-cons" />
+          <Noz typ="zgrubny" tip={[m.X(4), m.Y(12)]} s={m.u} dl={52} kraw={0} />
+          <rect x={m.X(8)} y={m.Y(70)} width={32 * m.u} height={20 * m.u} rx={2} className="szczeka" />
+          <Pt x={m.X(64)} y={m.Y(58)} label="punkt bazowy" pos="n" cls="t-sm t-b" />
+          <T x={m.X(24)} y={m.Y(76)} anchor="middle" cls="t-sm t-mut">głowica</T>
+          <Pt x={m.X(4)} y={m.Y(12)} label="ostrze" pos="w" cls="t-acc t-b" dot="pt-acc" />
+          <Dim x1={m.X(4)} y1={m.Y(0)} x2={m.X(64)} y2={m.Y(0)} off={0} label="korekcja Z" c={c} cls="t-acc t-b" lside={-1} />
+          <Dim x1={m.X(86)} y1={m.Y(12)} x2={m.X(86)} y2={m.Y(58)} label="korekcja X" c={c} cls="t-acc t-b" lside={-1} lpos={0.5} />
         </g>
       )}
     </Fig>
@@ -68,31 +77,30 @@ export function ToolOffsets() {
 
 /* ================= T2.1: przykład — zmiana noża ================= */
 export function ToolChange() {
-  const R: [number, number, number, number] = [-70, 112, -4, 86];
-  const m = mapper(R, [10, 8, 340, 222]);
-  const tc = { z: 96, r: 70 };
+  const m = mapper([-70, 112, -4, 112], [8, 8, 344, 222]);
+  const tc = { z: 72, r: 62 };
   return (
-    <Fig id="t21ch" code="T0202" title="Zmiana noża: odjazd, obrót głowicy, powrót" h={240} legend={["rap", "stock"]}
+    <Fig id="t21ch" code="T0202" title="Zmiana noża: odjazd, obrót głowicy, powrót" h={240} legend={["rap", "walek", "noz"]}
       notes={<><Code k="rap">1  G28 U0. → G28 W0.</Code><Code k="con">2  T0202 · 3  G96 S250 M03</Code><Code k="rap">4  G00 X44. Z2.</Code></>}
       caption={<>Nóż T0101 kończy pracę w X42 Z2, a głowica obraca się dopiero daleko od detalu i konika. Tor ruchu szybkiego do punktu 4 jest uproszczony — zależy od sterowania.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-66)} y={m.Y(20)} width={66 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-70)} y1={m.Y(0)} x2={m.X(112)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={[[0, 18.2], [-54.8, 18.2], [-54.8, 20], [-70, 20]]} polowa urwany />
+          <line x1={m.X(-70)} y1={m.Y(0)} x2={m.X(112)} y2={m.Y(0)} className="axis-c" />
+          <Glowica m={m} z0={tc.z} z1={112} r={tc.r + 40} rMax={112} />
+          <Noz typ="wykanczajacy" tip={[m.X(tc.z), m.Y(tc.r)]} s={m.u} dl={42} kraw={0} />
           <line x1={m.X(2)} y1={m.Y(21)} x2={m.X(2)} y2={m.Y(tc.r) + 3} className="p-rap thick" markerEnd={c.a("rap")} />
-          <line x1={m.X(2)} y1={m.Y(tc.r)} x2={m.X(tc.z - 12) - 3} y2={m.Y(tc.r)} className="p-rap thick" markerEnd={c.a("rap")} />
+          <line x1={m.X(2)} y1={m.Y(tc.r)} x2={m.X(tc.z) - 6} y2={m.Y(tc.r)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(-6)} y={m.Y(46)} n={1} />
-          <circle cx={m.X(tc.z)} cy={m.Y(tc.r)} r={12 * m.u} className="spindle" />
-          {[0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3 + Math.PI; return <circle key={i} cx={m.X(tc.z) + Math.cos(a) * 9 * m.u} cy={m.Y(tc.r) + Math.sin(a) * 9 * m.u} r={2.6 * m.u} className={i === 1 ? "p-fill-acc" : "panel-bg"} style={{ stroke: i === 1 ? "var(--accent)" : "var(--ink-2)" }} />; })}
-          <path d={`M ${m.X(tc.z) + 15 * m.u} ${m.Y(tc.r) - 2 * m.u} A ${15 * m.u} ${15 * m.u} 0 0 1 ${m.X(tc.z) + 2 * m.u} ${m.Y(tc.r) + 15 * m.u}`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
-          <Step x={m.X(tc.z + 16)} y={m.Y(tc.r + 12)} n={2} />
-          <T x={m.X(tc.z - 14)} y={m.Y(tc.r + 8)} anchor="end" cls="t-mono t-acc t-b t-sm">T0202</T>
-          <Step x={m.X(60)} y={m.Y(30)} n={3} />
-          <T x={m.X(65)} y={m.Y(30) + 4} cls="t-mono t-sm">G96 S250 M03</T>
-          <line x1={m.X(tc.z - 9)} y1={m.Y(tc.r - 9)} x2={m.X(2) + 3} y2={m.Y(22) - 2} className="p-rap" strokeDasharray="6 4" markerEnd={c.a("rap")} />
-          <Step x={m.X(30)} y={m.Y(43)} n={4} />
+          <path d={`M ${m.X(tc.z - 6)} ${m.Y(tc.r + 46)} A ${9 * m.u} ${17 * m.u} 0 0 0 ${m.X(tc.z - 6)} ${m.Y(tc.r + 14)}`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
+          <Step x={m.X(tc.z - 22)} y={m.Y(tc.r + 37)} n={2} />
+          <T x={m.X(tc.z - 27)} y={m.Y(tc.r + 37) + 4} anchor="end" cls="t-mono t-acc t-b t-sm">T0202</T>
+          <Step x={m.X(52)} y={m.Y(24)} n={3} />
+          <T x={m.X(58)} y={m.Y(24) + 4} cls="t-mono t-sm">G96 S250 M03</T>
+          <line x1={m.X(tc.z) - 3} y1={m.Y(tc.r) + 3} x2={m.X(2) + 4} y2={m.Y(22) - 2} className="p-rap" strokeDasharray="6 4" markerEnd={c.a("rap")} />
+          <Step x={m.X(36)} y={m.Y(48)} n={4} />
           <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="e" cls="t-mono t-sm" />
-          <T x={m.X(-33)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">wałek</T>
+          <T x={m.X(-33)} y={m.Y(9) + 4} anchor="middle" cls="t-mut t-sm">wałek po T0101</T>
         </g>
       )}
     </Fig>
@@ -174,12 +182,12 @@ export function Roughness() {
     return `M ${cx - f / 2} ${y0 - h} A ${re} ${re} 0 0 0 ${cx + f / 2} ${y0 - h}`;
   });
   return (
-    <Fig id="t23rt" code="Rt" title="Posuw zostawia ślad promienia naroża" h={206} legend={["acc", "dim", "stock"]}
+    <Fig id="t23rt" code="Rt" title="Posuw zostawia ślad promienia naroża" h={206} legend={["acc", "dim", "walek"]}
       notes={<><Code k="acc">Rt ≈ f² / (8 · rε) · 1000 [µm]</Code><Code k="con">f 0,2, rε 0,8 → Rt ≈ 6,3 µm (Ra ≈ 1,6 — przybliżenie)</Code></>}
       caption={<>Naroże o promieniu rε zostawia na każdym posuwie f łuk, a wysokość grzbietów między łukami to teoretyczna chropowatość Rt. Skala przesadzona.</>}>
       {(c) => (
         <g>
-          <path d={`M ${x0 - f / 2} ${y0 - h} ${arcs.map((a) => a.replace(/^M [^A]+/, "")).join(" ")} L ${x0 + (n - 0.5) * f} 186 L ${x0 - f / 2} 186 Z`} fill={c.hatch} className="p-con" />
+          <path d={`M ${x0 - f / 2} ${y0 - h} ${arcs.map((a) => a.replace(/^M [^A]+/, "")).join(" ")} L ${x0 + (n - 0.5) * f} 186 L ${x0 - f / 2} 186 Z`} className="p-con walek-kon" />
           <circle cx={x0 + f} cy={y0 - re} r={re} className="p-cons" />
           <Dim x1={x0 + f / 2} y1={y0 - h - 18} x2={x0 + 1.5 * f} y2={y0 - h - 18} off={0} label="f" c={c} cls="t-acc t-b t-mono" />
           <line x1={x0 + 1.5 * f} y1={y0 - h} x2={x0 + 1.5 * f + 40} y2={y0 - h} className="p-cons" />
@@ -195,28 +203,28 @@ export function Roughness() {
 
 /* ================= T2.3: przykład — planowanie czoła ================= */
 export function FacePass() {
-  const R: [number, number, number, number] = [-16, 10, -3, 25];
-  const m = mapper(R, [30, 8, 300, 222]);
+  const m = mapper([-26, 36, -5, 46], [8, 8, 344, 236]);
   return (
-    <Fig id="t23fp" code="G01" title="Planowanie czoła wałka" h={240} legend={["rap", "cut", "stock"]}
+    <Fig id="t23fp" code="G01" title="Planowanie czoła wałka" h={252} legend={["rap", "cut", "allow", "walek", "noz"]}
       notes={<><Code k="rap">1  G00 X44. Z0.</Code><Code k="cut">2  G01 X-1.6 F0.15</Code><Code k="rap">3  G00 Z2.</Code></>}
       caption={<>Nóż z narożem R0,8 (kierunek ostrza 3), bez korekcji promienia: tor punktu P kończy się 0,8 mm za osią, w X−1,6, i dopiero wtedy naroże dochodzi do środka. Numery to kroki przykładu.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-16)} y={m.Y(20)} width={16 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
-          <rect x={m.X(0)} y={m.Y(20)} width={0.5 * m.u} height={20 * m.u} className="allow" />
-          <line x1={m.X(-16)} y1={m.Y(0)} x2={m.X(10)} y2={m.Y(0)} className="p-cons" />
-          <T x={m.X(9.5)} y={m.Y(0) - 5} anchor="end" cls="t-mut t-sm">oś</T>
-          <line x1={m.X(7)} y1={m.Y(24)} x2={m.X(0) + 3} y2={m.Y(22)} className="p-rap thick" markerEnd={c.a("rap")} />
-          <Step x={m.X(5)} y={m.Y(20.5)} n={1} />
-          <line x1={m.X(0)} y1={m.Y(22)} x2={m.X(0)} y2={m.Y(-0.8) + 3} className="p-cut thick" markerEnd={c.a("cut")} />
-          <Step x={m.X(2.5)} y={m.Y(10)} n={2} />
-          <line x1={m.X(0)} y1={m.Y(-0.8)} x2={m.X(2) - 3} y2={m.Y(-0.8)} className="p-rap thick" markerEnd={c.a("rap")} />
-          <Step x={m.X(4.5)} y={m.Y(-0.8)} n={3} />
+          <Walek m={m} pts={[[0, 20], [-26, 20]]} polowa od={-5} urwany />
+          <rect x={m.X(0)} y={m.Y(20)} width={0.5 * m.u} height={25 * m.u} className="allow" />
+          <line x1={m.X(-26)} y1={m.Y(0)} x2={m.X(36)} y2={m.Y(0)} className="axis-c" />
+          <T x={m.X(35)} y={m.Y(0) - 5} anchor="end" cls="t-mut t-sm">oś</T>
+          <Noz typ="zgrubny" tip={[m.X(0), m.Y(22)]} s={m.u} dl={22} kraw={2} />
+          <line x1={m.X(0)} y1={m.Y(42)} x2={m.X(0)} y2={m.Y(22) - 5} className="p-rap thick" markerEnd={c.a("rap")} />
+          <Step x={m.X(-4)} y={m.Y(35)} n={1} />
+          <line x1={m.X(0)} y1={m.Y(22)} x2={m.X(0)} y2={m.Y(-0.8) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
+          <Step x={m.X(5)} y={m.Y(10)} n={2} />
+          <line x1={m.X(0)} y1={m.Y(-0.8)} x2={m.X(7)} y2={m.Y(-0.8)} className="p-rap thick" markerEnd={c.a("rap")} />
+          <Step x={m.X(11)} y={m.Y(-2.4)} n={3} />
           <Pt x={m.X(0)} y={m.Y(22)} label="X44 Z0" pos="nw" cls="t-mono t-sm" />
           <Pt x={m.X(0)} y={m.Y(-0.8)} label="X−1,6" pos="sw" cls="t-mono t-cut t-b t-sm" />
-          <T x={m.X(-8)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
-          <T x={m.X(1.2)} y={m.Y(16) + 4} cls="t-mut t-sm">zbiera ok. 0,5</T>
+          <T x={m.X(-14)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
+          <T x={m.X(3)} y={m.Y(16) + 4} cls="t-mut t-sm">zbiera ok. 0,5</T>
         </g>
       )}
     </Fig>
@@ -225,24 +233,25 @@ export function FacePass() {
 
 /* ================= T2.3: planowanie do osi ================= */
 export function FaceCenter() {
-  const R: [number, number, number, number] = [-6, 5, -3, 6];
-  const m = mapper(R, [30, 8, 300, 196]);
+  const m = mapper([-7, 5, -3, 5], [8, 8, 344, 212]);
   const re = 0.8;
   return (
-    <Fig id="t23fc" code="X−1.6" title="Planowanie czoła przez oś" h={220} legend={["cut", "bad", "stock"]}
-      notes={<><Code k="cut">G01 X-1.6 F0.15</Code><Code k="bad">G01 X0. — zostaje pipka</Code></>}
+    <Fig id="t23fc" code="X−1.6" title="Planowanie czoła przez oś" h={228} legend={["cut", "bad", "walek", "noz"]}
+      notes={<><Code k="cut">G01 X-1.6 F0.15</Code><Code k="bad">G01 X0. — w środku zostaje czop</Code></>}
       caption={<>Program prowadzi teoretyczny wierzchołek ostrza, a naroże R0,8 kończy się przed nim, więc przy X0 w środku zostaje czop. Wyjazd za oś na X = −2 · rε = −1,6 zbiera go do końca.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-6)} y={m.Y(5)} width={6 * m.u} height={8 * m.u} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-6)} y1={m.Y(0)} x2={m.X(5)} y2={m.Y(0)} className="p-cons" />
-          <T x={m.X(4.5)} y={m.Y(0) - 5} anchor="end" cls="t-mut t-sm">oś</T>
+          <defs><clipPath id="t23fc-c"><rect x={m.X(-7)} y={m.Y(5)} width={12 * m.u} height={8 * m.u} /></clipPath></defs>
+          <Walek m={m} pts={[[0, 5], [-7, 5]]} polowa od={-3} urwany samoCzolo />
+          <g clipPath="url(#t23fc-c)"><Noz typ="zgrubny" tip={[m.X(0), m.Y(-re)]} s={m.u} kraw={0} glowica={false} /></g>
+          <line x1={m.X(-7)} y1={m.Y(0)} x2={m.X(5)} y2={m.Y(0)} className="axis-c" />
+          <T x={m.X(-6.8)} y={m.Y(0) - 5} cls="t-mut t-sm">oś</T>
           <circle cx={m.X(re)} cy={m.Y(re)} r={re * m.u} className="p-bad" style={{ fill: "none" }} />
-          <line x1={m.X(0.2)} y1={m.Y(5)} x2={m.X(0.2)} y2={m.Y(-0.8) + 3} className="p-cut thick" markerEnd={c.a("cut")} />
-          <circle cx={m.X(re)} cy={m.Y(-0.8 + re)} r={re * m.u} className="tool" />
-          <T x={m.X(0.4)} y={m.Y(3)} cls="t-cut t-b t-mono">X−1.6</T>
-          <T x={m.X(1.8)} y={m.Y(1.2)} cls="t-bad">przy X0</T>
-          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" />
+          <line x1={m.X(0)} y1={m.Y(4.8)} x2={m.X(0)} y2={m.Y(-re) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
+          <circle cx={m.X(re)} cy={m.Y(0)} r={re * m.u} className="p-cons" />
+          <T x={m.X(-0.3)} y={m.Y(3)} anchor="end" cls="t-cut t-b t-mono">X−1.6</T>
+          <T x={m.X(-0.3)} y={m.Y(1.2)} anchor="end" cls="t-bad">naroże przy X0</T>
+          <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
     </Fig>

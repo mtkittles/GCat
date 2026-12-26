@@ -113,5 +113,7 @@ export const t2_1: LessonDoc = {
   sources: [
     { id: "fanuc", where: "funkcja T na tokarce, korekcje geometrii i zużycia", loc: "ekran korekcji — rozdz. 1.6.1, s. 31; G10 dla geometrii i zużycia — rozdz. 4, s. 81" },
     { id: "sinumerik", where: "T i D na tokarce, dane narzędzia" },
+    { id: "hoffmann-svjbr", where: "wymiary oprawki noża wykańczającego na rysunku: trzonek 25 mm, ostrze 32 mm od tylnej ściany, kąt przystawienia 93°" },
+    { id: "mmc-vbmt160404", where: "wymiary płytki noża wykańczającego na rysunku: okrąg wpisany 9,525 mm, promień naroża 0,4 mm" },
   ],
 };

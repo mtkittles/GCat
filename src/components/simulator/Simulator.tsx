@@ -1043,7 +1043,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         pts.forEach(([dz, dx], k) => { const [x, y] = P({ ...currentPos, z: currentPos.z + dz, x: currentPos.x + dx }); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
         ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke();
       };
-      if (o.holder) poly(o.holder, COLORS.holderFill, COLORS.holderEdge);
+      const trzonek = o.body ?? o.holder;
+      if (trzonek) poly(trzonek, COLORS.holderFill, COLORS.holderEdge);
       poly(o.insert, COLORS.insertFill, COLORS.insertEdge);
     } else {
       const nose = mode === "lathe" ? noseOf(activeTool) : null;

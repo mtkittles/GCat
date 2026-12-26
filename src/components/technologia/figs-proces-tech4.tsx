@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { WalekSeg } from "@/components/fig-narzedzia";
 
 /*
   Rysunki działu Proces technologiczny, część 4 (PT-3): obróbka cieplna w procesie, dokumentacja, projektowanie procesu.
@@ -143,13 +144,13 @@ export function QuenchDistortion() {
   const bent = (cy: number, h: number) => `M 40 ${cy - h} Q 180 ${cy - h + 2 * sag} 320 ${cy - h} L 320 ${cy + h} Q 180 ${cy + h + 2 * sag} 40 ${cy + h} Z`;
   return (
     <Fig id="phd" title="Odkształcenie po hartowaniu i naddatek" h={256}
-      legend={[["allow", "naddatek na obróbkę po hartowaniu"], ["acc", "wymiar gotowy"], "stock"]}
+      legend={[["allow", "naddatek na obróbkę po hartowaniu"], ["acc", "wymiar gotowy"], "walek"]}
       caption={<>Długi wałek wygina się przy hartowaniu (tu przesadnie); naddatek musi pokryć ugięcie, żeby szlifowanie wyprowadziło prostą oś.</>}>
-      {(c) => (
+      {() => (
         <g>
           <T x={40} y={46} cls="t-sm t-b">przed hartowaniem</T>
           <rect x={40} y={55} width={280} height={60} className="allow" />
-          <path d={walek(85, seg)} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={85} seg={seg} />
           <line x1={24} y1={85} x2={336} y2={85} className="axis-c" />
           <T x={40} y={150} cls="t-sm t-b">po hartowaniu (ugięcie przesadzone)</T>
           <path d={bent(190, 30)} className="allow" />
@@ -228,15 +229,15 @@ export function InstructionCard() {
   const seg: [number, number, number][] = [[60, 120, 18], [120, 220, 26], [220, 260, 18]];
   return (
     <Fig id="pki" title="Karta instrukcyjna operacji — układ" h={318}
-      legend={[["acc", "powierzchnie obrabiane w operacji"], "stock"]}
+      legend={[["acc", "powierzchnie obrabiane w operacji"], "walek"]}
       caption={<>Układ według Politechniki Krakowskiej i Zycha: nagłówek z KT, szkic stanu po operacji z bazami, tabela zabiegów; treść przyjęta do przykładu.</>}>
-      {(c) => (
+      {() => (
         <g>
           <rect x={10} y={44} width={340} height={266} className="p-con" fill="none" />
           <line x1={10} y1={68} x2={350} y2={68} className="p-con" />
           <T x={18} y={61} cls="t-sm t-b">Op. 40 · toczenie CNC</T>
           <T x={342} y={61} anchor="end" cls="t-sm t-mut">uchwyt: kły + zabierak</T>
-          <path d={walek(120, seg)} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={120} seg={seg} />
           <path d={`M 60 ${120 - 18} L 120 ${120 - 18} M 120 ${120 - 26} L 220 ${120 - 26} M 220 ${120 - 18} L 260 ${120 - 18}`} className="p-acc thick" fill="none" />
           <line x1={40} y1={120} x2={280} y2={120} className="axis-c" />
           <path d={P([[60, 120], [48, 112], [48, 128]])} className="p-fill-acc" />
@@ -389,7 +390,7 @@ export function ExampleShaft() {
       caption={<>Część przyjęta do przykładu: czopy pod łożyska, rowek wpustowy w części środkowej; wymiary w mm, proporcje poglądowe.</>}>
       {(c) => (
         <g>
-          <path d={walek(cy, seg)} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={cy} seg={seg} />
           <path d={`M 40 ${cy - 30} L 100 ${cy - 30} M 40 ${cy + 30} L 100 ${cy + 30} M 240 ${cy - 30} L 300 ${cy - 30} M 240 ${cy + 30} L 300 ${cy + 30}`} className="p-acc thick" fill="none" />
           <rect x={140} y={cy - 38} width={60} height={9} className="hole" />
           <line x1={24} y1={cy} x2={316} y2={cy} className="axis-c" />
@@ -422,9 +423,9 @@ export function RouteShapes() {
   ];
   return (
     <Fig id="pfz" title="Kształt wałka po kolejnych operacjach" h={360}
-      legend={[["allow", "naddatek do zdjęcia"], ["acc", "czopy hartowane"], "stock"]}
+      legend={[["allow", "naddatek do zdjęcia"], ["acc", "czopy hartowane"], "walek"]}
       caption={<>Marszruta przykładu: naddatek maleje z operacji na operację, a obróbka cieplna wypada między stopniami skrawania; naddatki przesadzone.</>}>
-      {(c) => (
+      {() => (
         <g>
           {ops.map((o, i) => {
             const cy = 62 + i * 44;
@@ -435,12 +436,12 @@ export function RouteShapes() {
                 {o.shape === "bar"
                   ? <>
                       <path d={`M 192 ${cy - 20} L 344 ${cy - 20} L 344 ${cy + 20} L 192 ${cy + 20} Z ${walek(cy, fin)}`} fillRule="evenodd" className="allow" />
-                      <path d={walek(cy, fin)} fill={c.hatch} className="p-con" />
+                      <WalekSeg cy={cy} seg={fin} />
                       <rect x={192} y={cy - 20} width={152} height={40} className="p-con" fill="none" />
                     </>
                   : <>
                       {i < ops.length - 1 && <path d={`${walek(cy, o.shape)} ${walek(cy, fin)}`} fillRule="evenodd" className="allow" />}
-                      <path d={walek(cy, fin)} fill={c.hatch} className="p-con" />
+                      <WalekSeg cy={cy} seg={fin} />
                       {o.hard && <path d={`M 196 ${cy - 11} L 230 ${cy - 11} M 196 ${cy + 11} L 230 ${cy + 11} M 306 ${cy - 11} L 340 ${cy - 11} M 306 ${cy + 11} L 340 ${cy + 11}`} className="p-acc thick" fill="none" />}
                       {o.key && <rect x={254} y={cy - 14} width={28} height={4} className="hole" />}
                     </>}

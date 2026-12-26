@@ -42,7 +42,7 @@ function RysWalek({ rowek, c }: { rowek: boolean; c: Ctx }) {
   return (
     <g>
       <line x1={6} y1={ax} x2={xc + 12} y2={ax} className="axis-c" />
-      <path d={P([[xa, ax - R0], [xc, ax - R0], [xc, ax + R0], [xa, ax + R0]])} fill={c.hatch} className="p-con" />
+      <path d={P([[xa, ax - R0], [xc, ax - R0], [xc, ax + R0], [xa, ax + R0]])} className="p-con walek-kon" />
       {/* warstwa po jednej stronie */}
       <path d={P([[xb, ax - R0], [xc, ax - R0], [xc, ax - R1], [xb, ax - R1]])} className="p-fill-acc" />
       <line x1={xb} y1={ax - R1} x2={xc} y2={ax - R1} className="p-acc" strokeDasharray="5 3" />

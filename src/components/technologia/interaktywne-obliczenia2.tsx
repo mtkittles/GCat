@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
-import { Plytka, Wiertlo } from "@/components/fig-narzedzia";
+import { Wiertlo, Noz } from "@/components/fig-narzedzia";
 import { dnaWejsc, ruchyCyklu } from "@/lib/cykl-g83";
 import { KC_STAL_MIEKKA, N_BAZOWE, WRZECIONO, mocZMomentu, momentDostepny, normaCzasu, punktToczenia } from "@/lib/naped";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
@@ -86,7 +86,7 @@ export const TurningTimer = zPrzykladem(function TurningTimer() {
   const tip = w.p;
   return (
     <Fig id="tsc" title="Stoper toczenia: posuw roboczy i powroty" h={256}
-      legend={[["cut", "posuw roboczy"], ["rap", "powrót ruchem szybkim"], "stock"]}
+      legend={[["cut", "posuw roboczy"], ["rap", "powrót ruchem szybkim"], "walek", "noz"]}
       caption={<>Każde przejście ma 2 mm dobiegu, a po każdym nóż wraca na Z2. Ruch szybki 20 m/min przyjęty do rachunku, bez rozpędzania osi; animacja przyspieszona.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Liczba przejść" v={String(iP)} set={(k) => setIP(Number(k))} items={[["1", "1 przejście"], ["2", "2 przejścia"], ["3", "3 przejścia"], ["4", "4 przejścia"]]} />
@@ -105,10 +105,10 @@ export const TurningTimer = zPrzykladem(function TurningTimer() {
         <g ref={ref}>
           <T x={20} y={48} cls="t-sm t-b">wałek w widoku z boku, nóż jedzie od czoła w lewo</T>
           <rect x={14} y={y0 - 14} width={26} height={yAx - y0 + 28} className="holder" />
-          <path d={prof.map(([x, y], i) => `${i ? "L" : "M"} ${r1(x)} ${r1(y)}`).join(" ") + " Z"} className="p-con" fill={c.hatch} />
+          <path d={prof.map(([x, y], i) => `${i ? "L" : "M"} ${r1(x)} ${r1(y)}`).join(" ") + " Z"} className="p-con walek-kon" />
           <line x1={14} y1={yAx} x2={340} y2={yAx} className="axis-c" />
           {segs.map((g, i) => <line key={i} x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} className={g.k === "cut" ? "p-cut" : "p-rap"} opacity={0.35} />)}
-          <Plytka k="C" tip={[r1(tip[0]), r1(tip[1])]} kier={45} s={2} />
+          <Noz typ="zgrubny" tip={[r1(tip[0]), r1(tip[1])]} s={1.7} dl={16} />
           <T x={xE} y={yAx + 16} anchor="middle" cls="t-sm t-mono">l = {l} mm</T>
           <line x1={xE} y1={yAx + 4} x2={xF} y2={yAx + 4} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
           <T x={20} y={210} cls="t-sm t-mono"><tspan className="t-b t-acc">stoper {fmtS(done)}</tspan> · posuw {fmtS(cutDone)}</T>

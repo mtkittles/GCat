@@ -1,5 +1,6 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
-import { Wiertlo } from "@/components/fig-narzedzia";
+import { Noz, Walek, Wiertlo } from "@/components/fig-narzedzia";
+import { Urwanie } from "@/components/fig-tokarka";
 
 /* Rysunki modułu T6 — rowki i wiercenie osiowe. Z w prawo, X (promień) w górę. */
 
@@ -11,14 +12,14 @@ export function ReliefGroove() {
   const R: [number, number, number, number] = [-25, -11, 6.5, 17.5];
   const m = mapper(R, [14, 6, 332, 214]);
   return (
-    <Fig id="t61gr" code="G75" title="Podcięcie 4 × Ø17 nożem szerokim na 3 mm" h={240} legend={["cut", "acc", "stock"]}
+    <Fig id="t61gr" code="G75" title="Podcięcie 4 × Ø17 nożem szerokim na 3 mm" h={240} legend={["walek", "noz", ["cons", "nóż w drugim wcięciu"]]}
       notes={<><Code k="acc">1. wcięcie: Z−19</Code><Code k="acc">2. wcięcie: Z−20</Code><Code k="con">P — lewe naroże</Code></>}
       caption={<>Nóż zmierzony na lewym narożu, więc Z w programie to położenie jego lewej krawędzi. Rowek jest szerszy niż nóż: wcięcie w Z−19 obrabia Z−19…−16, drugie w Z−20 dochodzi do stopnia.</>}>
       {(c) => (
         <g>
-          <polygon points={`${P(m, -11, 6.5)} ${P(m, -11, 10)} ${P(m, -16, 10)} ${P(m, -16, 8.5)} ${P(m, -20, 8.5)} ${P(m, -20, 14)} ${P(m, -21, 15)} ${P(m, -25, 15)} ${P(m, -25, 6.5)}`} fill={c.hatch} className="p-con" />
-          <rect x={m.X(-19)} y={m.Y(17.5)} width={3 * m.u} height={9 * m.u} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <rect x={m.X(-20)} y={m.Y(17.5)} width={3 * m.u} height={9 * m.u} className="p-cons" style={{ fill: "none" }} />
+          <Walek m={m} pts={[[-11, 10], [-16, 10], [-16, 8.5], [-20, 8.5], [-20, 14], [-21, 15], [-25, 15]]} polowa od={6.5} urwany />
+          <Noz typ="rowek" tip={[m.X(-19), m.Y(8.5)]} s={m.u} dl={14} />
+          <path d={`M ${m.X(-20)} ${m.Y(17.5)} V ${m.Y(8.5)} H ${m.X(-17)}`} className="p-cons" />
           <Pt x={m.X(-19)} y={m.Y(8.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <Dim x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-16)} y2={m.Y(10)} off={-m.u * 0.6} label="4" c={c} cls="t-mono" />
           <Dim x1={m.X(-14)} y1={m.Y(8.5)} x2={m.X(-14)} y2={m.Y(10)} label="1,5" c={c} lside={1} cls="t-mono" />
@@ -65,12 +66,13 @@ export function AxialDrill() {
   const m = mapper(R, [12, 6, 336, 196]);
   const st = 4 / Math.tan((59 * Math.PI) / 180);          // stożek wiertła ⌀8 o kącie 118°
   return (
-    <Fig id="t62dr" code="G74" title="Wiercenie w osi: G74 z wejściami po 3 mm" h={212} legend={["dim", "stock"]}
+    <Fig id="t62dr" code="G74" title="Wiercenie w osi: G74 z wejściami po 3 mm" h={212} legend={["dim", ["stock", "przekrój przez otwór"], ["noz", "wiertło"]]}
       notes={<><Code k="cut">G74 Z-15. Q3000 F0.08</Code><Code k="con">G97 S1200</Code></>}
       caption={<>Wiertło stoi w osi (X0), a G74 wchodzi po Q = 3 mm, cofa się o R i wchodzi dalej, aż czubek dojdzie do Z−15. Obroty stałe (G97), bo w osi średnica jest zerowa.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-20)} y={m.Y(10)} width={20 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
+          <path d={`M ${m.X(-20)} ${m.Y(10)} H ${m.X(0)} V ${m.Y(-10)} H ${m.X(-20)}`} fill={c.hatch} className="p-con" />
+          <Urwanie x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-20)} y2={m.Y(-10)} />
           <polygon points={`${P(m, 0, 4)} ${P(m, -15 + st, 4)} ${P(m, -15, 0)} ${P(m, -15 + st, -4)} ${P(m, 0, -4)}`} className="hole" />
           <line x1={m.X(-15 + st)} y1={m.Y(4)} x2={m.X(-15 + st)} y2={m.Y(-4)} className="p-ext" />
           <g transform={`rotate(180 ${m.X(12.5)} ${m.Y(0)})`}>

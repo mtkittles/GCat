@@ -239,7 +239,7 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
       { k: "ld", label: "L/D", opis: "Wysięg jako wielokrotność średnicy", opcje: [2.5, 4].map((v) => ({ v, label: fmt(v), aria: `Wysięg ${fmt(v)} średnicy` })) },
     ],
     start: { k: "C", re: 0.4, d: 16, ld: 2.5 },
-    buduj: (p) => { const k = p.k as KsztaltWyt, d = num(p, "d"); return doModelu(wytaczak({ ksztalt: k, re: num(p, "re"), D: d, L: num(p, "ld") * d, l: dlugoscKrawedzi(k, icWytaczaka(d)) })); },
+    buduj: (p) => { const k = p.k as KsztaltWyt, d = num(p, "d"); return doModelu(wytaczak({ ksztalt: k, re: num(p, "re"), D: d, L: num(p, "ld") * d, l: dlugoscKrawedzi(k, icWytaczaka(d, k)) })); },
     lista: "noz-tokarski-wewnetrzny",
     widoki: ["izo", "gora", "bok", "czolo"],
     info: (p) => [["Płytka", kodWytaczaka(p.k as KsztaltWyt, num(p, "d"), num(p, "re"))], ["D · L", `⌀${p.d} · ${fmt(num(p, "ld") * num(p, "d"))} mm (L/D ${fmt(num(p, "ld"))})`], ["κr", `${KR_WYT[p.k as KsztaltWyt]}°`]],

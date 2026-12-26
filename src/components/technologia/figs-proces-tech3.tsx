@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { WalekSeg } from "@/components/fig-narzedzia";
 
 /*
   Rysunki działu Proces technologiczny, część 3 (PT-2): półfabrykat, naddatki, tolerancje ISO 286, dokładność obróbki.
@@ -23,18 +24,18 @@ export function BarVsForging() {
   const forge: [number, number, number][] = [[34, 110, 20], [110, 200, 32], [200, 326, 24]];
   return (
     <Fig id="pwo" title="Ten sam wałek z pręta i z odkuwki" h={262}
-      legend={[["s2", "materiał zamieniony w wióry"], ["cons", "obrys półfabrykatu"], "stock"]}
+      legend={[["s2", "materiał zamieniony w wióry"], ["cons", "obrys półfabrykatu"], "walek"]}
       caption={<>Gotowy wałek jest taki sam; z pręta trzeba zdjąć dużo więcej materiału niż z odkuwki o kształcie zbliżonym do gotowego.</>}>
-      {(c) => (
+      {() => (
         <g>
           <T x={34} y={48} cls="t-sm t-b">z pręta</T>
           <rect x={34} y={58} width={292} height={64} className="p-fill-s2" />
-          <path d={walek(90, seg)} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={90} seg={seg} />
           <rect x={34} y={58} width={292} height={64} className="p-con" fill="none" strokeDasharray="5 3" />
           <line x1={20} y1={90} x2={340} y2={90} className="axis-c" />
           <T x={34} y={166} cls="t-sm t-b">z odkuwki matrycowej</T>
           <path d={walek(212, forge)} className="p-fill-s2" />
-          <path d={walek(212, seg)} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={212} seg={seg} />
           <path d={walek(212, forge)} className="p-con" fill="none" strokeDasharray="5 3" />
           <line x1={20} y1={212} x2={340} y2={212} className="axis-c" />
         </g>
@@ -137,11 +138,11 @@ export function AllowanceLayers() {
   const yy = (v: number) => ax - v;
   return (
     <Fig id="pnc" title="Naddatek całkowity jako suma operacyjnych" h={232}
-      legend={[["allow", "naddatki operacyjne"], ["acc", "wymiar gotowy"], "stock"]}
-      caption={<>Połowa przekroju wałka: warstwy zdejmowane w kolejnych stopniach obróbki składają się na naddatek całkowity.</>}>
+      legend={[["allow", "naddatki operacyjne"], ["acc", "wymiar gotowy"], "walek"]}
+      caption={<>Górna połowa wałka: warstwy zdejmowane w kolejnych stopniach obróbki składają się na naddatek całkowity.</>}>
       {(c) => (
         <g>
-          <rect x={x0} y={yy(r[3])} width={x1 - x0} height={r[3]} fill={c.hatch} className="p-con" />
+          <path d={`M ${x0} ${ax} V ${yy(r[3])} H ${x1} V ${ax}`} className="p-con walek-kon" />
           <rect x={x0} y={yy(r[0])} width={x1 - x0} height={r[0] - r[1]} className="allow" />
           <rect x={x0} y={yy(r[1])} width={x1 - x0} height={r[1] - r[2]} className="allow" opacity={0.7} />
           <rect x={x0} y={yy(r[2])} width={x1 - x0} height={r[2] - r[3]} className="p-fill-acc" />

@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Fig, T, type Ctx } from "@/components/fig";
 import { miniPomiar } from "./figs-mini-pomiar";
 import { miniProces } from "./figs-mini-proces";
-import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os } from "./mini-wspolne";
-import { FrezPion, Gwintownik, Plytka, Wiertlo } from "@/components/fig-narzedzia";
+import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wal } from "./mini-wspolne";
+import { FrezPion, Gwintownik, Noz, Plytka, Wiertlo } from "@/components/fig-narzedzia";
 import type { Pkt } from "@/lib/metody";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
@@ -133,32 +133,32 @@ const WytaczadloG = ({ c }: { c: Ctx }) => (
 const Wytaczadlo = () => <Mini id="wyt" title="Wytaczadło: obraca się narzędzie">{(c) => <WytaczadloG c={c} />}</Mini>;
 const NozZewn = () => (
   <Mini id="nzw" title="Nóż zewnętrzny toczy czop">{(c) => <g>
-    <Mat c={c} d={P([[20, 22], [144, 22], [144, 40], [286, 40], [286, 108], [144, 108], [144, 126], [20, 126]])} /><Os d="M8 74H312" />
-    <path d={P([[158, 132], [206, 124], [262, 150], [262, 178], [150, 178]])} className="holder" /><Plytka k="C" tip={[144, 108]} kier={-45} s={3.6} />
-    <Kr d={L([[144, 108], [148, 130]])} /><Posuw c={c} d="M128 146H84" /><ObrotP c={c} x={296} y={74} r={24} />
+    <Wal d={P([[20, 22], [144, 22], [144, 40], [286, 40], [286, 108], [144, 108], [144, 126], [20, 126]])} kr="M144 40V108" /><Os d="M8 74H312" />
+    <Noz typ="zgrubny" przod tip={[144, 108]} s={3.6} dl={30} />
+   <Posuw c={c} d="M128 146H84" /><ObrotP c={c} x={296} y={74} r={24} />
   </g>}</Mini>
 );
 const WytaczakG = ({ c }: { c: Ctx }) => (
   <g>
     <Mat c={c} d={P([[30, 18], [208, 18], [208, 46], [92, 46], [92, 56], [30, 56]])} /><Mat c={c} d={P([[30, 162], [208, 162], [208, 134], [92, 134], [92, 124], [30, 124]])} /><Os d="M10 90H312" />
-    <rect x={104} y={62} width={150} height={34} className="cutter" /><rect x={254} y={48} width={48} height={62} className="holder" /><path d={P([[92, 46], [116, 50], [122, 72], [100, 72]])} className="met-plytka" />
-    <Kr d="M92 46L100 72" /><ObrotP c={c} x={222} y={90} r={58} />
+    <Noz typ="wytaczak" tip={[92, 46]} s={3.2} dl={64} /><rect x={254} y={48} width={48} height={66} className="holder" />
+    <ObrotP c={c} x={222} y={90} r={58} />
   </g>
 );
 const Wytaczak = () => <Mini id="wtk" title="Wytaczak: obraca się przedmiot">{(c) => <WytaczakG c={c} />}</Mini>;
 const PrzecinakMini = () => (
   <Mini id="prz" title="Przecinak wchodzi w obwód pręta">{(c) => <g>
-    <Mat c={c} d={P([[20, 26], [286, 26], [286, 110], [172, 110], [172, 84], [142, 84], [142, 110], [20, 110]])} /><Os d="M8 68H312" />
-    <rect x={148} y={96} width={18} height={56} className="cutter" /><rect x={126} y={146} width={62} height={32} className="holder" /><path d={P([[142, 84], [172, 84], [169, 100], [145, 100]])} className="met-plytka" />
-    <Kr d="M142 84H172" /><Posuw c={c} d="M210 164V124" /><ObrotP c={c} x={296} y={68} r={24} />
+    <Wal d={P([[20, 26], [286, 26], [286, 110], [157, 110], [157, 88], [142, 88], [142, 110], [20, 110]])} /><Os d="M8 68H312" />
+    <Noz typ="rowek" przod tip={[142, 88]} s={5} sz={5} dl={30} />
+    <Posuw c={c} d="M226 164V124" /><ObrotP c={c} x={296} y={68} r={24} />
   </g>}</Mini>
 );
 const NozGwint = () => {
-  const z: Pkt[] = []; for (let x = 110; x < 286; x += 22) z.push([x, 112], [x + 11, 94]); z.push([286, 112]);
+  const z: Pkt[] = []; for (let x = 94; x < 285; x += 12) z.push([x, 88], [x + 6, 80.6]); z.push([286, 88]);
   return <Mini id="ngw" title="Nóż do gwintów w zarysie gwintu">{(c) => <g>
-    <Mat c={c} d={P([[20, 26], [286, 26], [286, 112], ...[...z].reverse().slice(1), [20, 112]])} /><Os d="M8 62H312" />
-    <path d={P([[187, 94], [170, 124], [204, 124]])} className="met-plytka" /><path d={P([[160, 122], [214, 122], [214, 178], [160, 178]])} className="holder" />
-    <Kr d="M176 112L187 94L198 112" /><Posuw c={c} d="M146 146H102" /><ObrotP c={c} x={296} y={62} r={24} />
+    <Wal d={P([[20, 26], [286, 26], [286, 88], ...[...z].reverse().slice(1), [20, 88]])} /><Os d="M8 62H312" />
+    <Noz typ="gwint" przod tip={[160, 80.6]} s={8} dl={40} />
+    <Posuw c={c} d="M146 146H102" /><ObrotP c={c} x={296} y={62} r={24} />
   </g>}</Mini>;
 };
 
@@ -177,7 +177,7 @@ const DwaUstawienia = () => (
 /* ================= Obliczenia ================= */
 const Obroty = () => (
   <Mini id="ovc" title="Te same obroty, większa średnica: większa prędkość na obwodzie">{(c) => <g>
-    {([[92, 34, 40], [220, 60, 72]] as const).map(([x, r, l]) => <g key={x}><circle cx={x} cy={102} r={r} fill={c.hatch} className="p-con" /><circle cx={x} cy={102} r={2.5} className="pt" /><Glowny c={c} d={`M${x} ${102 - r}H${x + l}`} /><Napis x={x + l / 2} y={102 - r - 8} acc>Vc</Napis><path d={L(luk(x, 102, 16, 150, -40))} className="p-dim" markerEnd={c.a("dim")} /></g>)}
+    {([[92, 34, 40], [220, 60, 72]] as const).map(([x, r, l]) => <g key={x}><circle cx={x} cy={102} r={r} className="p-con walek-kon" /><circle cx={x} cy={102} r={2.5} className="pt" /><Glowny c={c} d={`M${x} ${102 - r}H${x + l}`} /><Napis x={x + l / 2} y={102 - r - 8} acc>Vc</Napis><path d={L(luk(x, 102, 16, 150, -40))} className="p-dim" markerEnd={c.a("dim")} /></g>)}
     <Napis x={92} y={130}>n</Napis><Napis x={220} y={134}>n</Napis>
   </g>}</Mini>
 );
@@ -229,8 +229,8 @@ const DoborWier = () => (
 );
 const DoborTocz = () => (
   <Mini id="odt" title="Z katalogu do programu: toczenie">{(c) => <g>
-    <Mat c={c} d={P([[16, 34], [104, 34], [104, 52], [180, 52], [180, 92], [104, 92], [104, 110], [16, 110]])} /><Os d="M8 72H190" />
-    <Plytka k="C" tip={[104, 92]} kier={-45} s={3} /><path d={P([[118, 118], [160, 112], [176, 160], [124, 160]])} className="holder" /><Plytka k="C" tip={[104, 92]} kier={-45} s={3} /><Kr d="M104 92L107 110" /><Posuw c={c} d="M90 128H52" />
+    <Wal d={P([[16, 34], [104, 34], [104, 52], [180, 52], [180, 92], [104, 92], [104, 110], [16, 110]])} kr="M104 52V92" /><Os d="M8 72H190" />
+    <Noz typ="zgrubny" przod tip={[104, 92]} s={2.8} dl={29} /><Posuw c={c} d="M90 128H52" />
     <Strz2 c={c} y={72} z="Vc" na="S" /><Strz2 c={c} y={118} z="fn" na="F" />
   </g>}</Mini>
 );

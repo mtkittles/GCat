@@ -62,8 +62,8 @@ export const ChuckForce = zPrzykladem(function ChuckForce() {
           <T x={cx} y={20} anchor="middle" cls="t-sm t-b">{z === "zew" ? "wałek, zacisk z zewnątrz" : "tuleja, zacisk w otworze"}</T>
           <circle cx={cx} cy={cy} r={R} className="holder" />
           {z === "zew"
-            ? <circle cx={cx} cy={cy} r={18} fill={c.hatch} className="p-con" />
-            : <path d={`M ${cx - 44} ${cy} a 44 44 0 1 0 88 0 a 44 44 0 1 0 -88 0 M ${cx - 30} ${cy} a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0`} fillRule="evenodd" fill={c.hatch} className="p-con" />}
+            ? <circle cx={cx} cy={cy} r={18} className="p-con walek-kon" />
+            : <path d={`M ${cx - 44} ${cy} a 44 44 0 1 0 88 0 a 44 44 0 1 0 -88 0 M ${cx - 30} ${cy} a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0`} fillRule="evenodd" className="p-con walek-kon" />}
           {[0, 120, 240].map((a) => (
             <g key={a} transform={`rotate(${a} ${cx} ${cy})`}>
               {z === "zew" ? (

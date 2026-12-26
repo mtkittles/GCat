@@ -1,10 +1,14 @@
 import { Code, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Walek, type Profil } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu T5 — cykle zgrubne. Z w prawo, X (promień) w górę. */
 
 type M = ReturnType<typeof mapper>;
 const P = (m: M, z: number, r: number) => `${m.X(z)},${m.Y(r)}`;
 const PROF: [number, number][] = [[2, 7], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 21]];
+
+/** kołnierz ⌀60 z piastą ⌀30 */
+const KOLNIERZ: Profil = [[0, 14], [-1, 15], [-15, 15], [-15, 30], [-18, 30]];
 
 /* ================= T5.1: przebieg G71 ================= */
 export function G71Passes() {
@@ -13,14 +17,14 @@ export function G71Passes() {
   const levels = [19, 17, 15, 13, 11, 9];
   const zEnd = (r: number) => (r > 18.2 ? -54.9 : r > 15.2 ? -39.9 : r > 10.2 ? -19.9 : -0.9);
   return (
-    <Fig id="t51gp" code="G71" title="G71: przejścia wzdłużne aż do konturu z naddatkiem" h={232} legend={["rap", "cut", "acc", "stock"]}
+    <Fig id="t51gp" code="G71" title="G71: przejścia wzdłużne aż do konturu z naddatkiem" h={232} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="acc">G71 U2. R0.5</Code><Code k="acc">G71 P10 Q20 U0.4 W0.1 F0.3</Code></>}
-      caption={<>Z punktu A cykl schodzi warstwami po U = 2 mm, wycofuje się pod 45° o R = 0,5, a na końcu przechodzi raz po konturze z naddatkiem (pomarańczowy). Biały kontur gotowy wykona G70 nożem wykańczającym.</>}>
-      {(c) => (
+      caption={<>Z punktu A cykl schodzi warstwami po U = 2 mm, wycofuje się pod 45° o R = 0,5, a na końcu przechodzi raz po konturze z naddatkiem (pomarańczowy). Kontur gotowy wykona G70 nożem wykańczającym.</>}>
+      {() => (
         <g>
-          <rect x={m.X(-58)} y={m.Y(20)} width={58 * m.u} height={20 * m.u} className="panel-bg" />
-          <polygon points={`${P(m, 0, 0)} ${P(m, 0, 9)} ${PROF.slice(1, -1).map(([z, r]) => P(m, z, r)).join(" ")} ${P(m, -58, 18)} ${P(m, -58, 0)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="p-cons" />
+          <path d={`M ${m.X(-60)} ${m.Y(20)} H ${m.X(0)} V ${m.Y(0)}`} className="stock-out" />
+          <Walek m={m} pts={[[0, 9], ...PROF.slice(1, 7), [-60, 18]]} polowa urwany />
+          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="axis-c" />
           {levels.map((r) => {
             const ze = zEnd(r);
             return (
@@ -81,14 +85,14 @@ export function G72Passes() {
   const m = mapper(R, [30, 6, 300, 210]);
   const levels = [0, -2, -4, -6, -8, -10, -12, -14];
   return (
-    <Fig id="t52gp" code="G72" title="G72: przejścia poprzeczne — kołnierz z pręta Ø60" h={232} legend={["rap", "cut", "acc", "stock"]}
+    <Fig id="t52gp" code="G72" title="G72: przejścia poprzeczne — kołnierz z pręta Ø60" h={232} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="acc">G72 W2. R0.5</Code><Code k="acc">G72 P10 Q20 U0.4 W0.1 F0.25</Code></>}
       caption={<>Piasta Ø30 długa na 15 mm i kołnierz Ø60: G72 schodzi warstwami w Z po W = 2 mm, a każdą warstwę toczy poprzecznie do konturu piasty. Przy detalu krótkim i szerokim to wydajniejsze niż długie, płytkie przejścia G71.</>}>
-      {(c) => (
+      {() => (
         <g>
-          <rect x={m.X(-18)} y={m.Y(30)} width={18 * m.u} height={30 * m.u} className="panel-bg" />
-          <polygon points={`${P(m, 0, 0)} ${P(m, 0, 14)} ${P(m, -1, 15)} ${P(m, -15, 15)} ${P(m, -15, 30)} ${P(m, -18, 30)} ${P(m, -18, 0)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-20)} y1={m.Y(0)} x2={m.X(4)} y2={m.Y(0)} className="p-cons" />
+          <path d={`M ${m.X(-15)} ${m.Y(30)} H ${m.X(0)} V ${m.Y(14)}`} className="stock-out" />
+          <Walek m={m} pts={KOLNIERZ} polowa />
+          <line x1={m.X(-20)} y1={m.Y(0)} x2={m.X(4)} y2={m.Y(0)} className="axis-c" />
           {levels.map((z) => (
             <g key={z}>
               <line x1={m.X(z)} y1={m.Y(32)} x2={m.X(z)} y2={m.Y(15.4)} className="p-cut" />
@@ -113,14 +117,14 @@ export function G72Layers() {
   const m = mapper(R, [30, 6, 300, 214]);
   const layers = [0, -2, -4, -6, -8, -10, -12, -14];
   return (
-    <Fig id="t52ly" code="G72" title="Kołnierz: kontur od głębi do czoła i warstwy w Z" h={236} legend={["rap", "cut", "acc", "stock"]}
+    <Fig id="t52ly" code="G72" title="Kołnierz: kontur od głębi do czoła i warstwy w Z" h={236} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="rap">1  N10 G00 Z-15.</Code><Code k="cut">2  G01 X30. F0.1 → Z-1.</Code><Code k="cut">3  N20 X28. Z0.</Code><Code k="acc">4  G72 W2. R0.5 / G72 P10 Q20 U0.4 W0.1 F0.25</Code></>}
-      caption={<>Zielone pasy to warstwy po 2 mm w Z, pomarańczowa linia — kontur z naddatkiem na nóż wykańczający. Kontur biegnie od głębi kołnierza do czoła Z0, numery to kroki przykładu.</>}>
+      caption={<>Pasy to warstwy po 2 mm w Z, a linia przy nich to kontur z naddatkiem na nóż wykańczający. Kontur biegnie od głębi kołnierza do czoła Z0, numery to kroki przykładu.</>}>
       {(c) => (
         <g>
-          <polygon points={`${P(m, 0, 0)} ${P(m, 0, 14)} ${P(m, -1, 15)} ${P(m, -15, 15)} ${P(m, -15, 30)} ${P(m, -18, 30)} ${P(m, -18, 0)}`} fill={c.hatch} className="p-con" />
+          <Walek m={m} pts={KOLNIERZ} polowa />
           {layers.map((z, i) => <rect key={z} x={m.X(Math.max(z - 2, -14.9))} y={m.Y(30)} width={(Math.min(2, z + 14.9)) * m.u} height={(30 - 15.2) * m.u} className="allow" opacity={i % 2 ? 0.35 : 0.7} />)}
-          <line x1={m.X(-20)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="p-cons" />
+          <line x1={m.X(-20)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="axis-c" />
           <polyline points={`${P(m, -14.9, 30)} ${P(m, -14.9, 15.2)} ${P(m, -0.9, 15.2)} ${P(m, 0.1, 14.2)}`} className="p-acc thick" style={{ fill: "none" }} />
           <line x1={m.X(2)} y1={m.Y(32)} x2={m.X(-15) + 3} y2={m.Y(32)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(-3)} y={m.Y(32) + 13} n={1} />

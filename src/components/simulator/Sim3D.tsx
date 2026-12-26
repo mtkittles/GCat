@@ -1046,7 +1046,7 @@ function latheToolGeo(tool: Tool): THREE.BufferGeometry {
     const podkl = bryla(odsun(o.insert, -0.6), -s - t, -s, otw * 0.8);
     const pin = new THREE.CylinderGeometry(otw * 0.72, otw * 0.72, s + t - 0.6, 20); pin.rotateX(Math.PI / 2); pin.translate(ctr[0], ctr[1], -(s + t) / 2 - 0.3);
     const [h0, h1, h2, h3] = o.holder;
-    const leb = bryla(otoczka([...odsun(o.insert, -1), h0, h1]), -25, -s - t - 0.4);
+    const leb = bryla(otoczka([...odsun(o.insert, -1), ...(o.head ?? [h0, h1])]), -25, -s - t - 0.4);
     const trzonek = bryla([h0, h1, h2, h3], -25, 0);
     return zGrupami([[plytka, 2], [podkl, 1], [pin, 0], [leb, 1], [trzonek, 1]]);
   }

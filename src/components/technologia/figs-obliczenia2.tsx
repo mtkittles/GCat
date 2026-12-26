@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
-import { Plytka } from "@/components/fig-narzedzia";
+import { Plytka, NozCzolo } from "@/components/fig-narzedzia";
 import { ChipVolume, ChipWindow, PeckDrilling, SpindleLimits, TimeNorm, TurningTimer } from "@/components/figs-lazy";
 
 /*
@@ -49,13 +49,13 @@ export function ApproachOverrun() {
 export function TurningRemoval() {
   return (
     <Fig id="twt" title="Wydajność przy toczeniu: pasek ap × fn" h={236}
-      legend={[["acc", "pole ap · fn i kierunek skrawania"], ["cut", "kierunek posuwu"], "stock"]}
+      legend={[["acc", "pole ap · fn i kierunek skrawania"], ["cut", "kierunek posuwu"], "walek"]}
       caption={<>W ciągu minuty ostrze zbiera pasek o polu przekroju ap · fn i długości Vc metrów, stąd Q = Vc · ap · fn w cm³/min. Grubość i szerokość warstwy zależą jeszcze od kąta przystawienia.</>}>
       {(c) => (
         <g>
           <ellipse cx={80} cy={130} rx={30} ry={72} className="matryca" />
-          <rect x={80} y={58} width={200} height={144} className="p-con" fill={c.hatch} />
-          <ellipse cx={280} cy={130} rx={30} ry={72} className="p-con" fill={c.hatch} />
+          <rect x={80} y={58} width={200} height={144} className="p-con walek-kon" />
+          <ellipse cx={280} cy={130} rx={30} ry={72} className="p-con walek-kon" />
           <path d="M 80 58 H 280 M 80 202 H 280" className="p-con" />
           <rect x={258} y={58} width={22} height={14} className="mht-on" />
           <Dim c={c} x1={258} y1={50} x2={280} y2={50} label="fn" />
@@ -120,10 +120,10 @@ export function TorqueArm() {
     const R = (D / 2) * k, x = cx + R;
     return (
       <g key={D}>
-        <circle cx={cx} cy={cy} r={R} className="p-con" fill={c.hatch} />
+        <circle cx={cx} cy={cy} r={R} className="p-con walek-kon" />
         <circle cx={cx} cy={cy} r={2.5} className="pt" />
         <line x1={cx} y1={cy} x2={x - 2} y2={cy} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} />
-        <Plytka k="C" tip={[x, cy]} kier={0} s={1.3} />
+        <NozCzolo tip={[x, cy]} s={k} dl={46} kraw={false} />
         <path d={`M ${x - 7} ${cy} V ${cy + 7} H ${x}`} className="p-ext" fill="none" />
         <line x1={x} y1={cy} x2={x} y2={cy + 52} className="p-acc thick" markerEnd={c.a("acc")} />
         <T x={x + 6} y={cy + 48} cls="t-sm t-mono t-b t-acc">Fc</T>
@@ -134,11 +134,11 @@ export function TorqueArm() {
   };
   return (
     <Fig id="tmr" title="Ta sama siła, dwa ramiona" h={258}
-      legend={[["acc", "siła skrawania Fc na ostrzu"], "stock", "dim"]}
+      legend={[["acc", "siła skrawania Fc na ostrzu"], "walek", "dim"]}
       caption={<>Fc jest styczna do obwodu, czyli prostopadła do promienia. Przy tej samej sile 1860 N moment na ⌀200 mm jest ponad trzy razy większy niż na ⌀60 mm.</>}>
       {(c) => (
         <g>
-          <T x={20} y={46} cls="t-sm t-b">przekrój wałka, skala wspólna</T>
+          <T x={20} y={46} cls="t-sm t-b">wałek od czoła, skala wspólna</T>
           {walek(c, 108, 136, 200, "Mc = 186 Nm")}
           {walek(c, 276, 136, 60, "Mc ≈ 56 Nm")}
         </g>

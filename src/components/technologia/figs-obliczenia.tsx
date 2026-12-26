@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Noz } from "@/components/fig-narzedzia";
 import { DrillExit } from "@/components/figs-lazy";
 
 /*
@@ -195,18 +196,18 @@ export function TurnQuantities() {
   for (let x = tx + 6; x < 330; x += fn) cusps.push(`M ${x} ${ay - Rm} A 9 9 0 0 0 ${x + fn} ${ay - Rm}`);
   return (
     <Fig id="tdt" code="ap fn Vc" title="Dobór parametrów toczenia — kolejność" h={240}
-      legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], ["cons", "średnica przed przejściem"], "stock"]}
+      legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], ["cons", "średnica przed przejściem"], "walek", "noz"]}
       marks={[<>Głębokość skrawania ap — ile przejść zdejmie naddatek.</>, <>Posuw na obrót fn — odstęp śladów ostrza na powierzchni.</>, <>Prędkość skrawania Vc — prędkość obwodowa na średnicy Dm.</>]}
       caption={<>Toczenie wzdłużne z boku: nóż jedzie w lewo, do uchwytu, a za nim średnica jest mniejsza o 2·ap i ślady ostrza leżą co fn. Proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <rect x={12} y={ay - Ru - 18} width={30} height={2 * Ru + 36} className="holder" />
-          <path d={P([[42, ay - Ru], [tx, ay - Ru], [tx, ay - Rm], [336, ay - Rm], [336, ay + Rm], [tx, ay + Rm], [tx, ay + Ru], [42, ay + Ru]])} fill={c.hatch} className="p-con" />
+          <path d={P([[42, ay - Ru], [tx, ay - Ru], [tx, ay - Rm], [336, ay - Rm], [336, ay + Rm], [tx, ay + Rm], [tx, ay + Ru], [42, ay + Ru]])} className="p-con walek-kon" />
+          <line x1={tx} y1={ay - Rm} x2={tx} y2={ay + Rm} className="walek-kr" />
           <path d={`M ${tx} ${ay - Ru} H 336 M ${tx} ${ay + Ru} H 336`} className="p-cons" fill="none" />
           <path d={cusps.join(" ")} className="p-acc" fill="none" />
           <line x1={20} y1={ay} x2={350} y2={ay} className="axis-c" />
-          <path d={P([[tx, ay - Rm], [tx + 18, ay - Rm - 30], [tx + 46, ay - Rm - 30], [tx + 26, ay - Rm - 4]])} className="cutter" />
-          <rect x={tx + 20} y={ay - Rm - 64} width={34} height={34} className="holder" />
+          <Noz typ="zgrubny" tip={[tx, ay - Rm]} s={2.7} dl={27} />
           <line x1={tx - 4} y1={ay - Ru - 26} x2={tx - 54} y2={ay - Ru - 26} className="p-cut" markerEnd={c.a("cut")} />
           <T x={tx - 30} y={ay - Ru - 32} anchor="middle" cls="t-sm">posuw</T>
           <Dim c={c} x1={tx - 22} y1={ay - Ru} x2={tx - 22} y2={ay - Rm} label="ap" lside={1} />

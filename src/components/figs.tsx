@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
+import { Walek } from "@/components/fig-narzedzia";
 import { FrezPion } from "@/components/fig-narzedzia";
 
 /* ================= G02 / G03: I/J kontra R ================= */
@@ -205,7 +206,7 @@ export function LatheRough() {
     return 0;
   };
   return (
-    <Fig id="g71" code="G71" title="Toczenie zgrubne warstwami wzdłuż osi Z" h={236} legend={["cut", "rap", "con", "dim"]}
+    <Fig id="g71" code="G71" title="Toczenie zgrubne warstwami wzdłuż osi Z" h={236} legend={["cut", "rap", "walek", "dim"]}
       caption={<>Nóż zbiera materiał przejściami równoległymi do osi, każde głębsze o <b>Δd</b> (U w 1. bloku). Wzdłuż konturu zostaje naddatek na wykończenie, który zbiera <b>G70</b>.</>}>
       {(c) => (
         <g>
@@ -214,7 +215,7 @@ export function LatheRough() {
           <line x1={zx(0)} y1={xx(-1)} x2={zx(0)} y2={xx(28)} className="ax" markerEnd={c.a("dim")} />
           <T x={zx(0) + 6} y={xx(28) + 4} cls="t-ax">X</T>
           <rect x={zx(-50)} y={xx(25)} width={zx(0) - zx(-50)} height={xx(0) - xx(25)} className="stock-out" />
-          <polygon points={[...prof.map(([z, r]) => `${zx(z)},${xx(r)}`), `${zx(-50)},${xx(0)}`, `${zx(0)},${xx(0)}`].join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={prof} polowa urwany />
           <polyline points={prof.map(([z, r]) => `${zx(z) + 3},${xx(r) - 5}`).join(" ")} className="p-cons" />
           {rough.map((xr, i) => {
             const ze = zAt(xr);
@@ -311,13 +312,13 @@ export function LatheSingle() {
   const zx = (v: number) => 300 + v * 5.6, xx = (v: number) => 226 - (v - 10) * 11;
   const A = { z: 2, r: 26.5 }, D = 23, Ze = -40;
   return (
-    <Fig id="g90t" code="G90 (tokarka)" title="Jeden blok cyklu — cztery ruchy" h={242} legend={["rap", "cut", "con"]}
+    <Fig id="g90t" code="G90 (tokarka)" title="Jeden blok cyklu — cztery ruchy" h={242} legend={["rap", "cut", "walek"]}
       notes={<Code>G90 X46. Z-40. F0.25</Code>}
       caption={<>Jeden blok z punktu startu; kolejny blok z samym X powtarza cykl głębiej.</>}
       marks={[<>dojazd na średnicę</>, <>toczenie do Z</>, <>wyjście w X</>, <>powrót szybki</>]}>
       {(c) => (
         <g>
-          <rect x={zx(-44)} y={xx(25)} width={zx(0) - zx(-44)} height={xx(10.6) - xx(25)} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[0, 25], [-46, 25]]} polowa od={10.6} urwany />
           <rect x={zx(Ze)} y={xx(25)} width={zx(0) - zx(Ze)} height={xx(D) - xx(25)} className="cut-zone" />
           <line x1={zx(-48)} y1={xx(10.6)} x2={zx(6)} y2={xx(10.6)} className="break" />
           <T x={zx(6)} y={xx(10.6) + 14} anchor="end" cls="t-mut">oś detalu niżej</T>
