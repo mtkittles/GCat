@@ -28,7 +28,7 @@ export function ExternalTool() {
   return (
     <Fig id="tnz" code="nóż zewnętrzny" title="Nóż tokarski zewnętrzny — budowa" h={268}
       legend={[["acc", "krawędź skrawająca, κr i κr′"], ["cons", "kierunek posuwu, podkładka"], "walek", "noz"]}
-      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym, w ramce przekrój gniazda. Przy κr 95° i εr 80° zostaje κr′ 5°. Wymiary z kart katalogowych: trzonek 25 × 25 mm, od ostrza do tylnej ściany 32 mm, głowica 33 mm (Mitsubishi Materials, Hoffmann Group).</>}>
+      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym, w ramce przekrój gniazda; przy κr 95° i εr 80° zostaje κr′ 5°. Wymiary z karty katalogowej: trzonek 25 × 25 mm, od ostrza do tylnej ściany 32 mm, głowica 33 mm.</>}>
       {(c) => (
         <g>
           <path d={`M 14 28 V ${ty + ap} H ${q[0]} V ${ty} H 346 V 28`} className="p-con walek-kon" />
@@ -77,7 +77,7 @@ export function BoringBar() {
   return (
     <Fig id="tbb" code="nóż wewnętrzny" title="Nóż wewnętrzny (wytaczak) — wysięg i średnica trzonka" h={236}
       legend={[["acc", "krawędź skrawająca"], ["arc", "kanał i wypływ chłodziwa"], "allow", ["stock", "przekrój przedmiotu"], "dim"]}
-      caption={<>Przekrój przez otwór: płytka rombowa 55° przy κr 93°, oś trzonka trochę wyżej niż oś otworu. Sztywność zależy od stosunku wysięgu L do średnicy D trzonka. Wymiary z karty katalogowej: trzonek ⌀16, ostrze 11 mm od osi trzonka (Sandvik Coromant, Mitsubishi Materials).</>}>
+      caption={<>Przekrój przez otwór: płytka rombowa 55° przy κr 93°, oś trzonka trochę wyżej niż oś otworu; o sztywności decyduje stosunek wysięgu L do średnicy D trzonka. Wymiary z karty katalogowej: trzonek ⌀16, ostrze 11 mm od osi trzonka.</>}>
       {(c) => (
         <g>
           {/* ścianki otworu (przedmiot w uchwycie z lewej) */}
@@ -118,7 +118,7 @@ export function PartingTool() {
   return (
     <Fig id="tpc" code="przecinak" title="Przecinak — budowa i ustawienie na wysokości osi" h={262}
       legend={[["acc", "krawędź skrawająca"], ["cons", "obszar redukcji posuwu, płytka przesunięta o h"], "walek", "noz", "dim"]}
-      caption={<>Z lewej widok z góry, z prawej od czoła: R — odległość krawędzi od osi wzdłuż posuwu, h — odchyłka wysokości prostopadle do posuwu, powiększona. Wymiary noża z karty katalogowej: płytka 3 mm, listwa 2,4 mm, przecinanie do ⌀40, trzonek 25 × 25 mm (Hoffmann Group).</>}>
+      caption={<>Z lewej widok z góry, z prawej od czoła: R — odległość krawędzi od osi wzdłuż posuwu, h — odchyłka wysokości prostopadle do posuwu, powiększona. Wymiary noża z karty katalogowej: płytka 3 mm, listwa 2,4 mm, przecinanie do ⌀40, trzonek 25 × 25 mm.</>}>
       {(c) => (
         <g>
           {/* widok z góry: pręt z rowkiem, nóż od strony operatora */}
@@ -168,7 +168,7 @@ export function ThreadingTool() {
   return (
     <Fig id="tng" code="nóż do gwintów" title="Nóż do gwintów — budowa i kąt wzniosu zwoju" h={290}
       legend={[["acc", "zarys płytki i kąty"], "walek", "noz", "dim"]}
-      caption={<>Z lewej nóż przy gwincie M36 × 1,5 (widok z góry), z prawej powiększony zarys i rozwinięcie jednego zwoju na średnicy podziałowej. Wymiary z kart katalogowych: płytka o okręgu wpisanym 9,525 mm, trzonek 25 × 25 mm, głowica 28 mm (Mitsubishi Materials).</>}>
+      caption={<>Z lewej nóż przy gwincie M36 × 1,5 (widok z góry), z prawej powiększony zarys i rozwinięcie jednego zwoju na średnicy podziałowej. Wymiary z kart katalogowych: płytka o okręgu wpisanym 9,525 mm, trzonek 25 × 25 mm, głowica 28 mm.</>}>
       {(c) => (
         <g>
           {/* przedmiot z gwintem: nóż od strony operatora, wierzchołek w bruździe */}

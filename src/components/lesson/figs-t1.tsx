@@ -123,7 +123,7 @@ export function LatheIncRun() {
   return (
     <Fig id="t12rn" code="U W" title="Przejście na Ø36 adresami U i W" h={214} legend={["rap", "cut", "acc", "allow", "walek"]}
       notes={<><Code k="acc">1 U-8. · 2 W-57. · 3 U4. · 4 G00 W57.</Code><Code k="con">absolutnie: X36. · Z-55. · X40. · Z2.</Code></>}
-      caption={<>Start w X44 Z2. Kolorem zapisano przyrost z bloku, a przy kropce punkt, w którym nóż się zatrzyma. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
+      caption={<>Start w X44 Z2: kolorem zapisano przyrost z bloku, a przy kropce punkt, w którym nóż się zatrzyma. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
       {(c) => (
         <g>
           <Bar m={m} />

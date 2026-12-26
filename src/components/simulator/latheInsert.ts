@@ -9,7 +9,7 @@ import { oprawkaZewnetrzna } from "@/lib/noze2d";
   Naroże zaokrąglone promieniem rε, styczne do obu krawędzi.
 */
 
-export interface Outline { insert: [number, number][]; holder?: [number, number][]; /** głowica oprawki noża zewnętrznego między płytką i trzonkiem */ head?: [number, number][] }
+export interface Outline { insert: [number, number][]; holder?: [number, number][]; /** głowica oprawki noża zewnętrznego między płytką i trzonkiem */ head?: [number, number][]; /** głowica i trzonek jednym obrysem (widok 2D) */ body?: [number, number][] }
 
 const EDGE: Record<string, number> = { C: 12.9, D: 15.5, V: 16.6, T: 16.5, W: 8.7, S: 12.7 };
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -81,6 +81,6 @@ export function latheOutline(t: Tool, opcje: { L?: number } = {}): Outline {
     return { insert, holder: [[z0, top], [z0 + 48, top], [z0 + 48, top - bar], [z0, top - bar]] };
   }
   // nóż zewnętrzny: trzonek 25 mm i głowica z wymiarów karty katalogowej, te same co na rysunkach (lib/noze2d.ts)
-  const { trzonek, glowica } = oprawkaZewnetrzna(insert, (kr * 180) / Math.PI);
-  return { insert, holder: trzonek, head: glowica };
+  const { trzonek, glowica, obrys } = oprawkaZewnetrzna(insert, (kr * 180) / Math.PI);
+  return { insert, holder: trzonek, head: glowica, body: obrys };
 }

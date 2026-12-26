@@ -485,6 +485,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .mz-q { margin: 0; font: 600 var(--fs-aux)/1.45 var(--font-sans); color: var(--ink); }
 .mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
 .mz-pyt .wq-odp { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+@media (max-width: 640px) { .mz-pyt .wq-odp.wq-dlugie { grid-template-columns: 1fr; } }   /* zdania w kolumnie: w trzech wąskich polach słowa wychodziły za ramkę */
 .fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
 .fig .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
 .fig .cz-kreska { stroke: var(--ink-2); stroke-width: 1; }

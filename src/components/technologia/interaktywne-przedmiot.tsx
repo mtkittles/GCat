@@ -22,7 +22,7 @@ export function Pytanie({ q, odp, dobra, wyj }: { q: ReactNode; odp: string[]; d
   return (
     <div className="mz-pyt">
       <p className="mz-q">{q}</p>
-      <div className="wq-odp" role="group" aria-label="Odpowiedzi">
+      <div className={odp.some((o) => o.length > 34 || o.split(/\s/).some((x) => x.length > 11)) ? "wq-odp wq-dlugie" : "wq-odp"} role="group" aria-label="Odpowiedzi">
         {odp.map((o, i) => (
           <button key={o} type="button" aria-pressed={w === i} className={w === i ? (i === dobra ? "is-ok" : "is-zle") : undefined} onClick={() => setW(i)}>{o}</button>
         ))}

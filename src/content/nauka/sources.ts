@@ -1936,6 +1936,13 @@ export const sources: Record<string, Source> = {
     url: "https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html", accessed: "11/2026",
     note: "Długości oprawki: D 60 … U 350 mm; wielkość płytki według kształtu.",
   },
+  "iso128-44": {
+    id: "iso128-44", short: "ISO 128-44 — przekroje i kłady", author: "ISO (tekst: BIS, IS 10714-44)",
+    title: "ISO 128-44:2001 Technical drawings — General principles of presentation — Part 44: Sections on mechanical engineering drawings", edition: "2001",
+    url: "https://law.resource.org/pub/in/bis/S01/is.10714.44.2006.pdf", accessed: "12/2026",
+    note: "Norma wycofana, zastąpiła ją ISO 128-3. Tekst dostępny jako norma indyjska IS 10714-44:2006.",
+    internal: "Potwierdzone wynikiem wyszukiwarki (26.12.2026): p. 4 — wałków, żeber, elementów złącznych i szprych zasadniczo nie przecina się w przekroju wzdłużnym.",
+  },
   // paczka 4a audytu (26.12.2026): wymiary noży i uchwytu na rysunkach (lib/noze2d.ts, components/fig-tokarka.tsx)
   "hoffmann-pclnr": {
     id: "hoffmann-pclnr", short: "Hoffmann Group — oprawka PCLNR/L 2525M12", author: "Hoffmann Group",
@@ -1966,6 +1973,11 @@ export const sources: Record<string, Source> = {
     id: "kitagawa-b208", short: "Kitagawa — uchwyt przelotowy B-208", author: "Kitagawa",
     title: "B-200, wielkość B-208 — uchwyt trójszczękowy przelotowy ⌀210 mm (karta produktu)",
     url: "https://www.kitagawa.global/in/products/power-chucks/open-centre-chucks/b-208", accessed: "12/2026",
+  },
+  "kitagawa-szczeki": {
+    id: "kitagawa-szczeki", short: "Kitagawa — szczęki miękkie do uchwytów (katalog Cutwel)", author: "Kitagawa (Cutwel)",
+    title: "Kitagawa Power Chucks — uchwyty i szczęki, katalog dystrybutora (szczęki miękkie 8″: 95 × 35 × 37 mm)",
+    url: "https://www.cutwel.co.uk/media/product-pdfs/workholding/power-chucks/kitagawa-power-chucks.pdf", accessed: "12/2026",
   },
   "haas-st10-uklad": {
     id: "haas-st10-uklad", short: "Haas — ST-10 i ST-15, rysunek układu", author: "Haas Automation",

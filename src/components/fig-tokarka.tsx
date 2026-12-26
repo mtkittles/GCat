@@ -1,7 +1,7 @@
 /*
   Tokarka na rysunkach: uchwyt ze szczękami, konik i cała przestrzeń robocza (paczka 4a audytu, 2026-12-26). Wymiary w milimetrach:
   uchwyt trójszczękowy ⌀210, szerokość 91 (Kitagawa B-208, Haas: przeciętna szerokość uchwytu 91 mm), szczęki miękkie
-  95 × 35 × 37 (Cutwel, uchwyty 210 mm), kieł obrotowy MK4: korpus ⌀68,5, wysięg 102,5, ostrze ⌀32, 60° (Röhm).
+  95 × 35 × 37 (Kitagawa, uchwyty 8″), kieł obrotowy MK4: korpus ⌀68,5, wysięg 102,5, ostrze ⌀32, 60° (Hoffmann).
   Tarcza głowicy i końcówka wrzeciona są poglądowe.
 */
 

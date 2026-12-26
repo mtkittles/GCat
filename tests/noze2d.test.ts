@@ -71,6 +71,8 @@ describe("symulator: oprawka noża zewnętrznego", () => {
       const o = latheOutline(t({ shape, angle })), g = ((180 - angle) * Math.PI) / 180;
       for (const [z, x] of [...o.head!, ...o.holder!]) expect(Math.cos(g) * x - Math.sin(g) * z, `${shape}${angle}`).toBeLessThan(0.7);
       expect(od(o.head!, 1)[0]).toBeGreaterThan(0);
+      const b = o.body!, n = b.length;                                          // jeden obrys: dwa końce trzonka i głowica między nimi
+      expect(b).toHaveLength(o.head!.length + 2); expect([b[0], b[1], b[n - 2], b[n - 1]]).toEqual([o.holder![3], o.holder![0], o.holder![1], o.holder![2]]);
     }
   });
 });

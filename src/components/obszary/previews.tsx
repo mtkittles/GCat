@@ -254,17 +254,17 @@ const NOZ = noz2d("zgrubny", 26), sciezkaNoza = (p: Pkt[]) => p.map(([z, x], i) 
 /** Toczenie: wałek w uchwycie (paski = obrót), nóż jedzie wzdłuż −Z i zostawia mniejszą średnicę. */
 export function TurnPreview() {
   const id = useId().replace(/:/g, "");
-  const n = 18;
+  const n = 19;
   return (
     <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <path d="M8 75h384" className="pv-axis" />
       <path d="M10 20h40v110H10z" className="pv-shank" />
-      <path d="M50 34h12v20H50zM50 96h12v20H50z" className="pv-shank" />
-      <rect x="62" y="36" width="300" height="78" className="pv-part" />
-      <clipPath id={`w${id}`}><rect x="62" y="36" width="300" height="78" /></clipPath>
+      <path d="M50 16h10v20H50zM50 114h10v20H50z" className="pv-shank" />
+      <rect x="50" y="36" width="312" height="78" className="pv-part" />
+      <clipPath id={`w${id}`}><rect x="50" y="36" width="312" height="78" /></clipPath>
       <g clipPath={`url(#w${id})`}>
         <g className="pv-turn-rot">
-          {Array.from({ length: n }, (_, i) => <path key={i} d={`M${62 + i * 18} 14l-14 120`} className="pv-ln-s" />)}
+          {Array.from({ length: n }, (_, i) => <path key={i} d={`M${50 + i * 18} 14l-14 120`} className="pv-ln-s" />)}
         </g>
         <g className="pv-turn-cut">
           <rect x="62" y="36" width="300" height="13" className="pv-turn-gone" />
