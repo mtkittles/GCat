@@ -67,12 +67,17 @@ describe("rysunki", () => {
     for (const f of pliki.filter((p) => !p.includes("/technologia/"))) expect(readFileSync(f, "utf8"), f).not.toMatch(/className="cutter"/);
   });
   it("legenda zgadza się z rysunkiem: kreskowanie tylko tam, gdzie jest przekrój", () => {
+    let n = 0; const puste: string[] = []; // obrys przerywany w legendzie, a narzędzie na rysunku szare
     const wyjatki = new Set(["tech-atlas-metod"]); // legenda wspólna dla siedemnastu schematów
     for (const [k, el] of Object.entries(diagrams)) {
-      const h = renderToStaticMarkup(el()), leg = (x: string) => h.includes(`lg lg-${x}"`), svg = h.slice(h.indexOf("<svg"));
-      if (!svg || wyjatki.has(k)) continue;
+      const h = renderToStaticMarkup(el()), leg = (x: string) => h.includes(`lg lg-${x}"`), svg = h.slice(h.indexOf("<svg")).replace(/<i class="lg [^>]*>/g, "");
+      if (!h.includes("<svg") || wyjatki.has(k)) continue;
+      n++;
       if (leg("stock") && /przedmiot|materiał|przekrój/.test(h.slice(h.indexOf("lg lg-stock")).slice(0, 60))) expect(/fill="url\(#[^)"]*h\)"/.test(svg), `${k}: „materiał” bez kreskowania`).toBe(true);
+      if (leg("tool") && !/class="[^"]*\btool\b/.test(svg)) puste.push(k);
       if (leg("plyta")) expect(/class="[^"]*\bplyta\b/.test(svg), `${k}: „przedmiot (widok)” bez płyty`).toBe(true);
     }
-  });
+    expect(puste).toEqual([]);
+    expect(n).toBeGreaterThan(480);
+  }, 60000);
 });

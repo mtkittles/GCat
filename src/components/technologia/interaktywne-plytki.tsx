@@ -66,7 +66,7 @@ export function InsertBuilder() {
   const lamaczJest = !lamacz.startsWith("bez");
   return (
     <Fig id="tpb-kod" title="Złóż kod płytki" h={250}
-      legend={[["tool", "płytka"], ["cons", "okrąg wpisany, łamacz"], "dim"]}
+      legend={[["noz", "płytka"], ["cons", "okrąg wpisany, łamacz"], "dim"]}
       caption={<>Symbol wielkości pochodzi z tabeli dla danego kształtu i okręgu wpisanego, jak w katalogach. Kod jest złożony według ISO 1832, a dostępność wykonania sprawdzasz u producenta.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Kształt" v={k} set={(x) => setK(x as KsztaltP)} items={(["C", "D", "S", "T", "V", "W", "R"] as KsztaltP[]).map((q) => [q, `${q} — ${KSZTALTY[q][0]}`])} />
@@ -239,7 +239,7 @@ export function HolderBuilder() {
   const kod = `P${k}${odm}N${dir} 2525M${symbolWielkosci(k, okragWpisany(k)) ?? "··"}`;
   return (
     <Fig id="tob" title="Odmiana oprawki: kąt przystawienia" h={250}
-      legend={[["tool", "płytka"], ["acc", "kąt przystawienia κr"], ["cut", "kierunek posuwu"], "walek"]}
+      legend={[["noz", "płytka"], ["acc", "kąt przystawienia κr"], ["cut", "kierunek posuwu"], "walek"]}
       caption={<>Kąty odmian według ISO 5608 i katalogu Tungaloy, widok z góry, rysunek poglądowy. Wielkość w kodzie zmienia się z kształtem, bo każdy kształt ma własne symbole.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Odmiana oprawki" v={odm} set={setOdm} items={ODM_KEYS.map((q) => [q, `${q} — ${pl(ODMIANY[q][0], ODMIANY[q][0] % 1 ? 1 : 0)}°`])} />
@@ -291,7 +291,7 @@ export const ProfileAccess = zPrzykladem(function ProfileAccess() {
   const te: Pt = [tip[0] + 60 * Math.cos(rad(a2)), tip[1] - 60 * Math.sin(rad(a2))];
   return (
     <Fig id="tpa" title="Kopiowanie konturu: czy płytka zejdzie po stoku" h={250}
-      legend={[["tool", "płytka"], ["bad", "krawędź pomocnicza wchodzi w kontur"], "walek"]}
+      legend={[["noz", "płytka"], ["bad", "krawędź pomocnicza wchodzi w kontur"], "walek"]}
       caption={<>Kąt krawędzi pomocniczej κr′ = 180° − κr − ε wynika z sumy kątów; oprawki L (95°) i J (93°) według ISO 5608, kontur poglądowy.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Płytka i oprawka" v={k} set={(x) => setK(x as "C" | "D" | "V")} items={[["C", "C 80° w oprawce L"], ["D", "D 55° w oprawce J"], ["V", "V 35° w oprawce J"]]} />
@@ -345,7 +345,7 @@ export const BreakerFlow = zPrzykladem(function BreakerFlow() {
   const OPIS = { dlugi: "Wiór za cienki dla rowka: zwija się na dużym promieniu i nie pęka (typ A–B).", dobry: "Rowek zwija wiór, wiór uderza w przedmiot albo w powierzchnię przyłożenia i pęka (typ C–D).", krotki: "Wiór za gruby dla rowka: rozpada się na bardzo krótkie odcinki (typ E)." };
   return (
     <Fig id="tlf" title="Łamacz wióra w przekroju: zmień posuw" h={240}
-      legend={[["acc", "wiór"], ["tool", "płytka z rowkiem łamacza"], "stock"]}
+      legend={[["acc", "wiór"], ["noz", "płytka z rowkiem łamacza"], "stock"]}
       caption={<>Mechanizm łamania według Mitsubishi Materials, typy wióra A–E według tego samego źródła; scenariusz dydaktyczny, nie przewiduje wióra z konkretnej płytki.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Łamacz" v={typ} set={(x) => setTyp(x as "wyk" | "sr" | "zgr")} items={[["wyk", "wykańczający"], ["sr", "średni"], ["zgr", "zgrubny"]]} />

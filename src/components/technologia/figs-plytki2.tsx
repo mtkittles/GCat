@@ -19,7 +19,7 @@ export function AngleSum() {
   const lab = (r: number, a: number, t: string, cls: string) => { const p = P(r, a); return <T x={p[0]} y={p[1] + 4} anchor="middle" cls={cls}>{t}</T>; };
   return (
     <Fig id="tks" code="κr + ε + κr′" title="Kąty przy narożu: suma 180°" h={230}
-      legend={[["tool", "płytka D w oprawce J"], ["acc", "kąty przy narożu"], ["cut", "posuw"], "stock"]}
+      legend={[["noz", "płytka D w oprawce J"], ["acc", "kąty przy narożu"], ["cut", "posuw"], "stock"]}
       caption={<>Kąty leżą na jednej prostej (kierunek posuwu i powierzchnia obrobiona), więc sumują się do 180°; κr = 93° (odmiana J, ISO 5608), ε = 55° (płytka D, ISO 1832).</>}>
       {(c) => (
         <g>

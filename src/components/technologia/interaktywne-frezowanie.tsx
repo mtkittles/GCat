@@ -37,7 +37,7 @@ export function KtoreKrawedzie() {
   const co = !tnie ? "nic, frez nie dotyka płyty" : w.dno ? "obwód i czoło" : "tylko obwód";
   const pow = !tnie ? "brak" : [w.sciany === 2 ? "dwie ścianki" : "jedna ścianka", w.dno ? "dno" : ""].filter(Boolean).join(" i ");
   return (
-    <Fig id="tkk" title="Które krawędzie freza pracują?" h={196} legend={[["acc", "pracujące krawędzie"], "stock", "tool"]}
+    <Fig id="tkk" title="Które krawędzie freza pracują?" h={196} legend={[["acc", "pracujące krawędzie"], "stock", "frez"]}
       caption="Przekrój płyty 50 × 12 mm w poprzek posuwu, frez ⌀10. Wymiary w skali."
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Zabieg" radio v={k} set={(v) => { setK(v); setY(USTAW[v].y); }} items={Object.entries(USTAW).map(([a, b]) => [a, b.nazwa])} />

@@ -306,7 +306,7 @@ export function BallEffectiveDiameter() {
   const r = (D * k) / 2, ys = yTip - ap * k, half = Math.sqrt(r * r - (r - ap * k) ** 2);
   return (
     <Fig id="tde" title="Frez kulisty: średnica efektywna De" h={248}
-      legend={["stock", "tool", "dim"]}
+      legend={["stock", "frez", "dim"]}
       caption={<>Przy głębokości ap = 1 mm frez ⌀10 mm skrawa na średnicy 6 mm, więc do tej samej Vc potrzebuje większych obrotów.</>}>
       {(c) => (
         <g>
