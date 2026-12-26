@@ -131,5 +131,6 @@ export const f5_2: LessonDoc = {
     { id: "sinumerik", where: "CYCLE83" },
     { id: "sandvik", where: "wiercenie głębokie, usuwanie wióra, geometria wierteł" },
     { id: "jemielniak", where: "wiercenie, geometria wiertła krętego" },
+    { id: "din338", where: "proporcje wiertła na rysunkach, kąt wierzchołkowy 118°" },
   ],
 };

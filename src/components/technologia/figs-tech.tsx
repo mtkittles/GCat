@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { RowkiSrubowe } from "@/components/fig-narzedzia";
+import { NARZEDZIA } from "@/lib/frezy2d";
 import { HV } from "./tech-data";
 import { frezyFigs } from "./figs-frezy";
 import { miniFigs } from "./figs-mini";
@@ -34,54 +35,47 @@ import { procesFigs } from "./figs-proces";
 */
 
 /* ================= budowa freza trzpieniowego (widok z boku, oś pozioma) ================= */
+const FZ = NARZEDZIA.frezZasieg;
 export function EndMillParts() {
-  const ax = 108;                    // oś narzędzia
-  const sx0 = 22, sx1 = 136, rs = 17; // chwyt
-  const nx1 = 160, rn = 13;           // szyjka
-  const cx1 = 292, rc = 22;           // część robocza (do czoła)
-  const top = ax - rc, bot = ax + rc;
-  const tan = Math.tan((30 * Math.PI) / 180); // linia śrubowa 30° do osi — tylko ilustracja
-  const run = (2 * rc) / tan;          // przesunięcie wzdłuż osi na wysokości średnicy
-  const hx = 182;                      // linia z kątem (7) i ostrzem obwodowym (4)
-  const hf = 60;                       // czoło oprawki
+  const ax = 108, u = 3.75, cx1 = 294;       // oś narzędzia, px na mm, czoło
+  const X = (mm: number) => cx1 - mm * u;     // odległość od czoła wzdłuż osi
+  const x0 = X(FZ.L), sx1 = X(FZ.zasieg), nx1 = X(FZ.lc), rc = (FZ.d / 2) * u, rs = (FZ.ds / 2) * u, rn = (FZ.dn / 2) * u;
+  const top = ax - rc, bot = ax + rc, hf = X(38); // czoło oprawki
+  // jedna krawędź obwodowa od czoła u dołu do góry zarysu; w połowie drogi przecina oś pod kątem linii śrubowej
+  const tan = Math.tan((FZ.beta * Math.PI) / 180), droga = (Math.PI * rc) / tan, xo = cx1 - droga / 2;
+  const kraw = Array.from({ length: 25 }, (_, i) => { const b = (droga * i) / 24; return `${i ? "L" : "M"}${(cx1 - b).toFixed(1)} ${(ax + rc * Math.cos((b * tan) / rc)).toFixed(1)}`; }).join("");
+  const kat = (FZ.beta * Math.PI) / 180;
   return (
     <Fig id="tfb" code="frez" title="Frez palcowy — budowa" h={268} legend={[["acc", "krawędź skrawająca"], "dim", "cons"]}
-      caption={<>Widok z boku, oś narzędzia pozioma, rowki pod kątem 30° poglądowo. Długość ostrzy, zasięg i wysięg mierzy się od czoła frezu wzdłuż osi.</>}>
+      caption={<>Frez ⌀10 z szyjką w skali, wymiary z karty katalogowej: ostrza 22 mm, zasięg 32 mm, długość 72 mm. Długość ostrzy, zasięg i wysięg mierzy się od czoła frezu wzdłuż osi.</>}>
       {(c) => (
         <g>
-          <defs><clipPath id="tfb-clip"><rect x={nx1} y={top} width={cx1 - nx1} height={2 * rc} /></clipPath></defs>
           <line x1={10} y1={ax} x2={322} y2={ax} className="axis-c" />
-          {/* chwyt z fazką */}
-          <path d={`M ${sx0 + 4} ${ax - rs} H ${sx1} V ${ax + rs} H ${sx0 + 4} L ${sx0} ${ax + rs - 4} V ${ax - rs + 4} Z`} className="nt-chwyt" />
-          {/* szyjka */}
+          <path d={`M ${x0 + 3} ${ax - rs} H ${sx1} V ${ax + rs} H ${x0 + 3} L ${x0} ${ax + rs - 3} V ${ax - rs + 3} Z`} className="nt-chwyt" />
           <rect x={sx1} y={ax - rn} width={nx1 - sx1} height={2 * rn} className="nt-chwyt" />
-          {/* część robocza */}
-          <RowkiSrubowe id="tfb" x1={nx1} x2={cx1} y={ax} d={2 * rc} beta={30} z={4} />
-          <g clipPath="url(#tfb-clip)">
-            <line x1={hx} y1={top} x2={hx + run} y2={bot} className="p-acc thick" />
-          </g>
-          {/* ostrze czołowe */}
+          <RowkiSrubowe id="tfb" x1={nx1} x2={cx1} y={ax} d={2 * rc} beta={FZ.beta} z={FZ.z} />
+          <path d={kraw} className="p-acc thick" fill="none" />
           <line x1={cx1} y1={top} x2={cx1} y2={bot} className="p-acc thick" />
-          {/* kąt linii śrubowej: oś równoległa do osi narzędzia przez punkt na krawędzi */}
-          <line x1={hx + 6} y1={top + 9} x2={hx + 52} y2={top + 9} className="p-cons" />
-          <path d={`M ${hx + 6 + 26} ${top + 9} A 26 26 0 0 1 ${hx + 6 + 26 * Math.cos(Math.PI / 6)} ${top + 9 + 26 * Math.sin(Math.PI / 6)}`} className="p-dim" />
+          {/* kąt linii śrubowej: między osią a styczną do krawędzi */}
+          <line x1={xo} y1={ax} x2={xo - 40 * Math.cos(kat)} y2={ax - 40 * Math.sin(kat)} className="p-cons" />
+          <path d={`M ${xo - 30} ${ax} A 30 30 0 0 1 ${(xo - 30 * Math.cos(kat)).toFixed(1)} ${(ax - 30 * Math.sin(kat)).toFixed(1)}`} className="p-dim" />
           {/* odnośniki */}
-          <line x1={78} y1={58} x2={78} y2={ax - rs} className="p-ext" /><Step x={78} y={50} n={1} />
-          <line x1={148} y1={58} x2={148} y2={ax - rn} className="p-ext" /><Step x={148} y={50} n={2} />
-          <line x1={196} y1={58} x2={196} y2={top} className="p-ext" /><Step x={196} y={50} n={3} />
-          <line x1={248} y1={58} x2={hx + 5} y2={top + 3} className="p-ext" /><Step x={248} y={50} n={4} />
+          <line x1={84} y1={58} x2={84} y2={ax - rs} className="p-ext" /><Step x={84} y={50} n={1} />
+          <line x1={(sx1 + nx1) / 2} y1={58} x2={(sx1 + nx1) / 2} y2={ax - rn} className="p-ext" /><Step x={(sx1 + nx1) / 2} y={50} n={2} />
+          <line x1={226} y1={58} x2={226} y2={top} className="p-ext" /><Step x={226} y={50} n={3} />
+          <line x1={270} y1={58} x2={xo - 9} y2={ax - 8} className="p-ext" /><Step x={270} y={50} n={4} />
           <line x1={316} y1={64} x2={cx1 + 1} y2={top + 8} className="p-ext" /><Step x={316} y={56} n={5} />
-          <line x1={262} y1={152} x2={258} y2={bot - 4} className="p-ext" /><Step x={262} y={160} n={6} />
-          <line x1={222} y1={152} x2={hx + 30} y2={top + 15} className="p-ext" /><Step x={222} y={160} n={7} />
+          <line x1={272} y1={152} x2={264} y2={bot - 5} className="p-ext" /><Step x={274} y={160} n={6} />
+          <line x1={232} y1={152} x2={xo - 28} y2={ax - 8} className="p-ext" /><Step x={230} y={160} n={7} />
           {/* wymiary */}
           <Dim c={c} x1={cx1 + 18} y1={top} x2={cx1 + 18} y2={bot} label="D" lside={-1} />
           <line x1={cx1} y1={top} x2={cx1 + 22} y2={top} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1 + 22} y2={bot} className="p-ext" />
           {/* czoło oprawki: wysięg liczony od niego */}
-          <rect x={4} y={ax - 30} width={hf - 4} height={60} className="holder" opacity={0.55} />
-          <T x={(4 + hf) / 2} y={ax - 36} anchor="middle" cls="t-sm t-mut">oprawka</T>
+          <rect x={4} y={ax - 32} width={hf - 4} height={64} className="opr" opacity={0.55} />
+          <T x={(4 + hf) / 2} y={ax - 38} anchor="middle" cls="t-sm t-mut">oprawka</T>
           <line x1={nx1} y1={bot} x2={nx1} y2={198} className="p-ext" /><line x1={sx1} y1={ax + rs} x2={sx1} y2={222} className="p-ext" />
-          <line x1={hf} y1={ax + 30} x2={hf} y2={246} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1} y2={250} className="p-ext" />
-          <Dim c={c} x1={nx1} y1={194} x2={cx1} y2={194} label="długość ostrzy" lside={-1} />
+          <line x1={hf} y1={ax + 32} x2={hf} y2={246} className="p-ext" /><line x1={cx1} y1={bot} x2={cx1} y2={250} className="p-ext" />
+          <Dim c={c} x1={nx1} y1={194} x2={cx1} y2={194} label="długość ostrzy" lside={-1} cls="t-sm" />
           <Dim c={c} x1={sx1} y1={218} x2={cx1} y2={218} label="zasięg" lside={-1} />
           <Dim c={c} x1={hf} y1={242} x2={cx1} y2={242} label="wysięg od czoła oprawki" lside={-1} />
         </g>

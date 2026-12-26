@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { Gwintownik, Ostrza } from "@/components/fig-narzedzia";
+import { NARZEDZIA } from "@/lib/frezy2d";
 import { useMedia } from "@/lib/ui/prefs";
 import { czasPosuwu, obrotyNaObieg, OTWOR, pierwszyKontakt, pierwszyPelny, posuwG84, PRZEKROJ, punkt, wciecie, zKonca } from "@/lib/gwinty";
 import { stozek } from "@/lib/otwory";
@@ -17,17 +18,17 @@ const P = (p: [number, number][]) => p.map(([x, y], i) => `${i ? "L" : "M"}${r1(
 /* ================= 04.11: rodzaje gwintowników, na telefonie 2 × 2 ================= */
 const TYPY = [["proste", "rowki proste", "(wiór w rowkach)"], ["ostrze", "ostrze śrubowe", "(wiór do przodu)"], ["srubowe", "rowki śrubowe", "(wiór do chwytu)"], ["brak", "wygniatak", "(bez wióra)"]] as const;
 export function RodzajeGwintownikow() {
-  const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, hw = 18;
+  const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, u = 3.7, hw = (NARZEDZIA.gwintownikM10.d / 2) * u; // M10 × 1,5, DIN 371, px na mm
   const poz = (i: number): [number, number] => (waski ? [i % 2 ? 268 : 92, Math.floor(i / 2) * 250] : [50 + i * 90, 0]);
   return (
     <Fig id="tgw" code="gwintownik" title="Gwintowniki: rowki i kierunek odprowadzania wióra" h={waski ? 500 : 232} tel="360 / 500" legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
-      caption={<>Widok z boku dla pokazanych geometrii. Strzałka pokazuje, dokąd uchodzi wiór.</>}>
+      caption={<>Gwintowniki M10 × 1,5 z boku. Część robocza 24 mm według DIN 371, chwyt skrócony. Strzałka pokazuje, dokąd uchodzi wiór.</>}>
       {(c) => (
         <g>
-          {TYPY.map(([t, nazwa, wior], i) => { const [ox, oy] = poz(i); return (
+          {TYPY.map(([t, nazwa, wior], i) => { const [ox, oy] = poz(i), nak = (t === "proste" || t === "ostrze" ? 4.5 : 2.5) * 1.5 * u; return (
             <g key={t} transform={`translate(${ox} ${oy}) scale(${k})`}>
-              <Gwintownik id={`tgw${i}`} x={0} yTip={160} d={2 * hw} p={9} gw={120} nakroj={24} l={144} rowki={t} />
-              <rect x={-hw - 4} y={136} width={2 * hw + 8} height={24} className="p-cons" fill="none" />
+              <Gwintownik id={`tgw${i}`} x={0} yTip={160} d={2 * hw} p={1.5 * u} gw={NARZEDZIA.gwintownikM10.lc * u} nakroj={nak} l={148} rowki={t} />
+              <rect x={-hw - 4} y={160 - nak} width={2 * hw + 8} height={nak} className="p-cons" fill="none" />
               {t === "ostrze" && <line x1={30} y1={150} x2={30} y2={182} className="p-acc" markerEnd={c.a("acc")} />}
               {t === "srubowe" && <line x1={30} y1={150} x2={30} y2={50} className="p-acc" markerEnd={c.a("acc")} />}
               {i === 0 && <>

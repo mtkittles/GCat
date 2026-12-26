@@ -177,7 +177,7 @@
 "npr": {"k":"tech-narost-predkosc","t":"Narost a prędkość skrawania"},
 "nzo": {"k":"tech-tarcie-zorev","t":"Naprężenia na natarciu: model Zoreva"},
 "odw": {"k":"tech-od-rysunku","t":"Toczenie wałka 42CrMo4: ⌀42 → ⌀40"},
-"p1mill": {"k":"p1-mill","t":"Frezarka pionowa — dwie budowy, ten sam tor"},
+"p1mill": {"k":"p1-mill","t":"Frezarka pionowa z boku — dwie budowy, ten sam tor"},
 "p2asm": {"k":"p2-assembly","t":"Zespół narzędziowy — wymiary i punkt programowany"},
 "p3set": {"k":"p3-setup","t":"Płytka w imadle — zero, szczęki i głębokość (rzut XZ, widok z przodu)"},
 "pbf": {"k":"tech-buy-to-fly","t":"Stosunek buy-to-fly 10:1"},

@@ -112,5 +112,6 @@ export const f2_1: LessonDoc = {
   sources: [
     { id: "fanuc", where: "tabela korekcji narzędzi", loc: "ekran korekcji — rozdz. 1.6.1, s. 31" },
     { id: "sinumerik", where: "wywołanie T i M6, ostrza D, zarządzanie narzędziami" },
+    { id: "haimer-sk40-weldon-10", where: "wymiary oprawek na rysunkach" },
   ],
 };

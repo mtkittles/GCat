@@ -100,5 +100,6 @@ export const f4_1: LessonDoc = {
   sources: [
     { id: "fanuc", where: "korekcja długości narzędzia G43/G44/G49, tabela korekcji", loc: "rozdz. 3.1, tab. 3.1, s. 72; rozdz. 4, s. 85" },
     { id: "sinumerik", where: "korekcja narzędzia, ostrza D, D0" },
+    { id: "haimer-sk40-weldon-10", where: "wymiary oprawek na rysunkach" },
   ],
 };

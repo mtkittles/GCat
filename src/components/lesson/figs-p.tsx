@@ -59,7 +59,7 @@ export function MillMachine() {
   return (
     <Fig id="p1mill" code="XYZ" title="Frezarka pionowa z boku — dwie budowy, ten sam tor" h={476} legend={["acc", "plyta"]}
       notes={<><Code k="con">ruch główny: obrót wrzeciona z narzędziem</Code><Code k="acc">A: stół — X, suport — Y, wrzeciennik — Z</Code><Code k="acc">B: stół stoi, stojak — X i Y, wrzeciennik — Z</Code></>}
-      caption={<><b>A</b>: suport przesuwa się w Y, stół na nim w X, wrzeciennik w Z. <b>B</b>: stół stoi, stojak jedzie w X i Y, wrzeciennik w Z. Oś X jest prostopadła do rysunku. Proporcje przestrzeni roboczej z kart dwóch maszyn, korpusy i imadło uproszczone.</>}>
+      caption={<><b>A</b>: suport przesuwa się w Y, stół na nim w X, a wrzeciennik w Z; <b>B</b>: stół stoi, stojak jedzie w X i Y, a wrzeciennik w Z. Oś X jest prostopadła do rysunku, proporcje przestrzeni roboczej pochodzą z kart dwóch maszyn, korpusy i imadło są uproszczone.</>}>
       {(c) => <g><Przestrzen y0={4} c={c} /><line x1={12} y1={237} x2={348} y2={237} className="p-cons" /><Przestrzen y0={242} b c={c} /></g>}
     </Fig>
   );

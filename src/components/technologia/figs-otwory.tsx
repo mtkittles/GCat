@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
 import { Wiertlo, FrezGwintPion, Ostrza, RozwiertakCzolo, RozwiertakPion } from "@/components/fig-narzedzia";
+import { NARZEDZIA } from "@/lib/frezy2d";
 import { CyklRozwiercania, CykleWiercenia, DalejOtwor, EtapyG76, FazaPoWierceniu, GlebokoscWiertla, GlowiceWytaczarskie, KatyNawiertaka, NastawaSkali, PomiarH7, PosuwGwintowania, PredkoscPlytek, PrzejscieRozwiercania, PrzekrojGwintu, PrzesuniecieWiertla, RodzajeGwintownikow, TorFrezaGwint, WarstwaNaddatku } from "@/components/figs-lazy";
 
 /*
@@ -19,21 +20,21 @@ const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} 
 
 /* ================= wiertło kręte — budowa: widok z boku i od czoła ================= */
 export function TwistDrill() {
-  const ax = 70, rs = 14, rb = 18;          // oś, promień chwytu i części roboczej
-  const x0 = 16, x1 = 112, x2 = 268;        // chwyt, część robocza do czoła
-  const tip = x2 + rb / Math.tan(rad(59));  // stożek 118° — poglądowo
+  const { d, L, lc, kat } = NARZEDZIA.wiertlo10, u = 2.25; // DIN 338, ⌀10, px na mm
+  const ax = 70, rb = (d / 2) * u, rs = rb, x0 = 14;       // oś, promień, koniec chwytu
+  const tip = x0 + L * u, x1 = tip - lc * u, x2 = tip - rb / Math.tan(rad(kat / 2)); // wierzchołek, początek rowków, naroża
   const top = ax - rb, bot = ax + rb;
   // widok od czoła
   const cx = 268, cy = 182, R = 34, w = 5;
   const ex = Math.sqrt(R * R - w * w);
   return (
     <Fig id="two" code="wiertło" title="Wiertło kręte — budowa" h={236} legend={[["acc", "krawędź skrawająca"], "cons"]}
-      caption={<>U góry widok z boku, u dołu z prawej widok od czoła; kąt wierzchołkowy i pochylenie rowków narysowano poglądowo.</>}>
+      caption={<>U góry widok z boku, u dołu z prawej widok od czoła. Wiertło ⌀10 w skali, długości i chwyt według DIN 338.</>}>
       {(c) => (
         <g>
           <line x1={8} y1={ax} x2={tip + 24} y2={ax} className="axis-c" />
           {/* chwyt, część robocza z rowkami i stożek ostrza — biblioteka rysunków */}
-          <Wiertlo id="two" x0={x0} xTip={tip} y={ax} d={2 * rb} lc={x2 - x1} phi={118} dCh={2 * rs} />
+          <Wiertlo id="two" x0={x0} xTip={tip} y={ax} d={2 * rb} lc={x2 - x1} phi={kat} dCh={2 * rs} />
           <line x1={x2} y1={top} x2={tip} y2={ax} className="p-acc thick" />
           <line x1={x2} y1={bot} x2={tip} y2={ax} className="p-acc thick" />
           {/* kąt wierzchołkowy */}
@@ -42,8 +43,8 @@ export function TwistDrill() {
           {/* odnośniki widoku z boku */}
           <line x1={64} y1={34} x2={64} y2={ax - rs} className="p-ext" /><Step x={64} y={26} n={1} />
           <line x1={150} y1={34} x2={150} y2={top} className="p-ext" /><Step x={150} y={26} n={2} />
-          <line x1={226} y1={112} x2={212} y2={bot - 4} className="p-ext" /><Step x={226} y={120} n={3} />
-          <line x1={300} y1={42} x2={x2 + 6} y2={top + 8} className="p-ext" /><Step x={300} y={34} n={4} />
+          <line x1={222} y1={104} x2={212} y2={bot - 4} className="p-ext" /><Step x={224} y={112} n={3} />
+          <line x1={330} y1={42} x2={x2 + 4} y2={top + 5} className="p-ext" /><Step x={332} y={34} n={4} />
           <Dim c={c} x1={x1 + 22} y1={top} x2={x1 + 22} y2={bot} label="D" lside={1} />
 
           {/* widok od czoła */}
@@ -125,25 +126,28 @@ export function InsertDrill() {
 
 /* ================= nawiertak NC i nawiertak do nakiełków ================= */
 export function SpotCenterDrill() {
+  const N = NARZEDZIA.nakielkowy, u = 2.5, x0 = 20, xe = x0 + N.L * u, y = 60;   // nawiertak A 4 × 10, px na mm
+  const R = (N.d / 2) * u, r = (N.d1 / 2) * u, stoz = (R - r) / Math.tan(rad(30)), czub = r / Math.tan(rad(59));
+  const pol = (k: 1 | -1): [number, number][] => { const o = k === 1 ? xe : x0; return [[o - k * (N.l1 * u + stoz), y - k * R], [o - k * N.l1 * u, y - k * r], [o - k * czub, y - k * r], [o, y], [o - k * czub, y + k * r], [o - k * N.l1 * u, y + k * r], [o - k * (N.l1 * u + stoz), y + k * R]]; };
+  // nakiełek ⌀4 / ⌀8,5 w czole wałka i kieł 60°: styk na stożku
+  const v = 3.2, xf = 268, a = 2 * v, b = 4.25 * v, dn = (b - a) / Math.tan(rad(30)), kon = xf + dn + N.l1 * v, ost = xf + b / Math.tan(rad(30));
   return (
-    <Fig id="tnw" code="nawiertak" title="Nawiertak do nakiełków i nakiełek" h={108} legend={[["acc", "krawędź skrawająca"], "stock"]}
-      caption={<>Nakiełek to cecha przedmiotu, a nawiertak to narzędzie. W formie A według DIN 333 kieł opiera się na stożku 60°.</>}>
+    <Fig id="tnw" code="nawiertak" title="Nawiertak do nakiełków i nakiełek" h={112} legend={[["acc", "krawędź skrawająca"], "stock"]}
+      caption={<>Nakiełek to cecha przedmiotu, a nawiertak to narzędzie, tu dwustronny A 4 × 10. W formie A według DIN 333 kieł opiera się na stożku 60°.</>}>
       {(c) => (
-        <g transform="translate(0 -128)">
-          <path d={P([[30, 174], [110, 174], [128, 184], [146, 184], [146, 192], [128, 192], [110, 202], [30, 202]])} className="cutter" />
-          <line x1={110} y1={174} x2={128} y2={184} className="p-acc thick" />
-          <line x1={110} y1={202} x2={128} y2={192} className="p-acc thick" />
-          <line x1={146} y1={184} x2={146} y2={192} className="p-acc thick" />
-          <line x1={20} y1={188} x2={160} y2={188} className="axis-c" />
-          <line x1={128} y1={160} x2={128} y2={182} className="p-ext" /><Step x={128} y={154} n={1} />
-          <line x1={104} y1={160} x2={118} y2={178} className="p-ext" /><Step x={98} y={154} n={2} />
-          <T x={88} y={222} anchor="middle" cls="t-sm t-mut">nawiertak do nakiełków</T>
-          <path d={P([[300, 160], [300, 172], [264, 172], [252, 182], [244, 182], [244, 194], [252, 194], [264, 204], [300, 204], [300, 216], [340, 216], [340, 160]])} fill={c.hatch} className="p-con" />
-          <path d={P([[190, 168], [232, 168], [264, 188], [232, 208], [190, 208]])} className="holder" />
-          <line x1={180} y1={188} x2={350} y2={188} className="axis-c" />
-          <T x={210} y={230} anchor="middle" cls="t-sm t-mut">kieł</T>
-          <T x={320} y={232} anchor="middle" cls="t-sm t-mut">wałek</T>
-          <line x1={276} y1={150} x2={258} y2={178} className="p-ext" /><Step x={280} y={146} n={3} />
+        <g>
+          <path d={P([...pol(1), ...pol(-1)])} className="nt-korpus nt-sam" />
+          <path d={P([pol(1)[0], pol(1)[1]]).replace(" Z", "") + P([pol(1)[2], pol(1)[3], pol(1)[4]]).replace(" Z", "") + P([pol(1)[5], pol(1)[6]]).replace(" Z", "")} className="p-acc thick" fill="none" />
+          <line x1={x0 - 8} y1={y} x2={xe + 8} y2={y} className="axis-c" />
+          <line x1={156} y1={28} x2={xe - 8} y2={y - r} className="p-ext" /><Step x={158} y={20} n={1} />
+          <line x1={128} y1={28} x2={xe - N.l1 * u - stoz / 2} y2={y - (R + r) / 2} className="p-ext" /><Step x={126} y={20} n={2} />
+          <T x={90} y={98} anchor="middle" cls="t-sm t-mut">nawiertak do nakiełków</T>
+          <path d={P([[xf, 24], [344, 24], [344, 96], [xf, 96], [xf, y + b], [xf + dn, y + a], [kon - a / Math.tan(rad(59)), y + a], [kon, y], [kon - a / Math.tan(rad(59)), y - a], [xf + dn, y - a], [xf, y - b]])} fill={c.hatch} className="p-con" />
+          <path d={P([[190, y - 20], [ost - 20 / Math.tan(rad(30)), y - 20], [ost - 3, y - 1.7], [ost - 3, y + 1.7], [ost - 20 / Math.tan(rad(30)), y + 20], [190, y + 20]])} className="holder" />
+          <line x1={180} y1={y} x2={352} y2={y} className="axis-c" />
+          <T x={216} y={98} anchor="middle" cls="t-sm t-mut">kieł</T>
+          <T x={318} y={108} anchor="middle" cls="t-sm t-mut">wałek</T>
+          <line x1={250} y1={24} x2={xf + dn / 2} y2={y - (a + b) / 2} className="p-ext" /><Step x={246} y={18} n={3} />
         </g>
       )}
     </Fig>
@@ -205,22 +209,23 @@ export function ThreadMill() {
 
 /* ================= rozwiertak: nakrój, część prowadząca, naddatek ================= */
 export function Reamer() {
-  const ax = 70, r = 20, x0 = 18, x1 = 110, x2 = 272, ch = 7, ex = 326, er = 20;
+  const { d: D, L, lc } = NARZEDZIA.rozwiertak, u = 2.05; // DIN 212, ⌀10, px na mm
+  const ax = 70, r = (D / 2) * u, x0 = 14, x2 = x0 + L * u, x1 = x2 - lc * u, ch = 3, ex = 326, er = 22;
   return (
     <Fig id="trw" code="rozwiertak" title="Rozwiertak maszynowy i naddatek na rozwiercanie" h={220} legend={[["acc", "krawędź skrawająca nakroju"], ["s2", "łysinka"], ["allow", "warstwa naddatku"], "stock"]}
-      caption={<>U góry rozwiertak z rowkami prostymi z boku i od czoła, u dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
+      caption={<>U góry rozwiertak ⌀10 z rowkami prostymi z boku, długości według DIN 212, i od czoła w powiększeniu. U dołu przekrój otworu przed rozwierceniem i po nim; naddatek przesadzony.</>}>
       {(c) => (
         <g>
           <line x1={8} y1={ax} x2={x2 + 10} y2={ax} className="axis-c" />
-          <path d={`M ${x0 + 4} ${ax - 14} H ${x1} V ${ax + 14} H ${x0 + 4} L ${x0} ${ax + 10} V ${ax - 10} Z`} className="nt-chwyt" />
+          <path d={`M ${x0 + 2} ${ax - r} H ${x1} V ${ax + r} H ${x0 + 2} L ${x0} ${ax + r - 2} V ${ax - r + 2} Z`} className="nt-chwyt" />
           <g transform={`rotate(-90 ${x2} ${ax})`}><RozwiertakPion x={x2} yTip={ax} d={2 * r} lc={x2 - x1} nakroj={ch} /></g>
           <line x1={x2 - ch} y1={ax - r} x2={x2} y2={ax - r + ch} className="p-acc thick" />
           <line x1={x2 - ch} y1={ax + r} x2={x2} y2={ax + r - ch} className="p-acc thick" />
           {/* widok od czoła: sześć ostrzy, łysinki na obwodzie */}
           <RozwiertakCzolo x={ex} y={ax} d={2 * er} obrot={44} />
           {Array.from({ length: 6 }, (_, i) => <path key={i} d={arc(ex, ax, er, i * 60 + 32, i * 60 + 44)} className="p-s2 thick" fill="none" />)}
-          <line x1={64} y1={30} x2={64} y2={ax - 14} className="p-ext" /><Step x={64} y={22} n={1} />
-          <line x1={190} y1={30} x2={190} y2={ax - r} className="p-ext" /><Step x={190} y={22} n={2} />
+          <line x1={64} y1={30} x2={64} y2={ax - r} className="p-ext" /><Step x={64} y={22} n={1} />
+          <line x1={236} y1={30} x2={236} y2={ax - r} className="p-ext" /><Step x={236} y={22} n={2} />
           <line x1={x2 + 6} y1={30} x2={x2 - 3} y2={ax - r + 3} className="p-ext" /><Step x={x2 + 10} y={24} n={3} />
           {/* przekrój otworu: przed (wiertło) i po (rozwiertak) */}
           <rect x={40} y={124} width={250} height={18} fill={c.hatch} className="p-con" />

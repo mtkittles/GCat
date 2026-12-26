@@ -142,5 +142,6 @@ export const f5_1: LessonDoc = {
     { id: "fanuc", where: "cykle stałe G81 i G82, płaszczyzna R, poziom początkowy, G80", loc: "rozdz. 3.1, tab. 3.1, s. 73; rozdz. 4, s. 89 (wspólny schemat cykli)" },
     { id: "sinumerik", where: "CYCLE81, CYCLE82, MCALL" },
     { id: "sandvik", where: "nawiercanie i dobór parametrów wiercenia" },
+    { id: "hoffmann-nawiertak-10", where: "wymiary nawiertaka NC ⌀10 na rysunku" },
   ],
 };
