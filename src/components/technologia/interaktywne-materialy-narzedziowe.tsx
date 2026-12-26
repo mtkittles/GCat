@@ -30,7 +30,7 @@ export function PrzekrojPlytki() {
   const on = (k: Warstwa) => (w === k ? "p-fill-acc" : "holder");
   return (
     <Fig id="tpp" title="Przekrój płytki: co oznacza który zapis?" h={190}
-      legend={[["acc", "wybrany element"], ["stock", "pozostałe"]]}
+      legend={[["acc", "wybrany element"], ["frez", "pozostałe"]]}
       caption={<>Schemat, grubość powłoki powiększona. Rodzaje i mechanizmy powłok opisuje artykuł Gatunki i powłoki.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Element" radio v={w} set={(v) => setW(v as Warstwa)} items={WARSTWY} />

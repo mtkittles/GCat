@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { FrezPion, FrezTarczowyBok, FrezTeowyPion, GlowicaBok } from "@/components/fig-narzedzia";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
@@ -11,16 +12,16 @@ import { Pytanie } from "./interaktywne-przedmiot";
   jedno zdanie o wejściu i odnośnik do karty (prototyp GCat-Dobor-frezu.html).
 */
 
-type Opcja = { k: string; cecha: string; nazwa: string; karta: string; wejscie: string; profil: string; narz: string; oprawka?: string };
+type Opcja = { k: string; cecha: string; nazwa: string; karta: string; wejscie: string; profil: string };
 const KARTA = "/technologia/narzedzia/";
 export const OPCJE: Opcja[] = [
-  { k: "dno", cecha: "Płaskie dno", nazwa: "Frez palcowy z płaskim czołem", karta: "frez-trzpieniowy-walcowy#dobór", wejscie: "Przy zamkniętej kieszeni sprawdź, czy frez pozwala wejść po rampie lub po linii śrubowej.", profil: "M98 140V196H262V140", narz: "M139 55V115H221V55" },
-  { k: "3d", cecha: "Powierzchnia 3D", nazwa: "Frez kulisty", karta: "frez-kulisty-i-z-narozem#dobór", wejscie: "Poniżej widzisz ślad jednego przejścia. Przy wykańczaniu zwróć uwagę na odstęp między torami.", profil: "M120 140A60 60 0 0 0 240 140", narz: "M139 50V74A41 41 0 0 0 221 74V50" },
-  { k: "promien", cecha: "Promień przy dnie", nazwa: "Frez z promieniem naroża", karta: "frez-kulisty-i-z-narozem#rodzaje", wejscie: "Płaski fragment czoła kształtuje dno, a promień na obwodzie tworzy przejście w ściankę.", profil: "M98 140V176Q98 196 118 196H242Q262 196 262 176V140", narz: "M139 55V100Q139 115 154 115H206Q221 115 221 100V55" },
-  { k: "plan", cecha: "Planowanie", nazwa: "Głowica do frezowania czołowego", karta: "glowica-frezowa#dobór", wejscie: "Rozpocznij z boku. Jeśli jest miejsce, zastosuj wejście po łuku zgodnie z zaleceniami producenta.", profil: "M25 140H335", narz: "M52 56H308V94L287 115H73L52 94Z" },
-  { k: "faza", cecha: "Faza", nazwa: "Frez do fazowania", karta: "frez-fazowy#dobór", wejscie: "Kąt pełny stożka wynosi tu 90°, a faza ma 45°. Przy nawiercaniu sprawdź przeznaczenie konkretnej odmiany.", profil: "M180 140L215 175", narz: "M120 53L180 113L240 53Z" },
-  { k: "rowek", cecha: "Rowek otwarty", nazwa: "Frez tarczowy", karta: "frez-tarczowy-i-teowy#dobór", wejscie: "Zapewnij miejsce na trzpień i korpus. Na przekroju wzdłuż osi narzędzia widać grubość tarczy.", profil: "M155 140V198H205V140", narz: "M155 18H205V115H155Z", oprawka: "M80 48H280V75H80Z" },
-  { k: "teowy", cecha: "Rowek teowy", nazwa: "Frez do rowków teowych", karta: "frez-tarczowy-i-teowy#dobór", wejscie: "Tarcza wjeżdża od otwartego końca rowka. Szyjka musi mieć luz w górnej części rowka.", profil: "M150 140V176H120V212H240V176H210V140", narz: "M162 54V79H120V115H240V79H198V54" },
+  { k: "dno", cecha: "Płaskie dno", nazwa: "Frez palcowy z płaskim czołem", karta: "frez-trzpieniowy-walcowy#dobór", wejscie: "Przy zamkniętej kieszeni sprawdź, czy frez pozwala wejść po rampie lub po linii śrubowej.", profil: "M98 140V196H262V140" },
+  { k: "3d", cecha: "Powierzchnia 3D", nazwa: "Frez kulisty", karta: "frez-kulisty-i-z-narozem#dobór", wejscie: "Poniżej widzisz ślad jednego przejścia. Przy wykańczaniu zwróć uwagę na odstęp między torami.", profil: "M120 140A60 60 0 0 0 240 140" },
+  { k: "promien", cecha: "Promień przy dnie", nazwa: "Frez z promieniem naroża", karta: "frez-kulisty-i-z-narozem#rodzaje", wejscie: "Płaski fragment czoła kształtuje dno, a promień na obwodzie tworzy przejście w ściankę.", profil: "M98 140V176Q98 196 118 196H242Q262 196 262 176V140" },
+  { k: "plan", cecha: "Planowanie", nazwa: "Głowica do frezowania czołowego", karta: "glowica-frezowa#dobór", wejscie: "Rozpocznij z boku. Jeśli jest miejsce, zastosuj wejście po łuku zgodnie z zaleceniami producenta.", profil: "M25 140H335" },
+  { k: "faza", cecha: "Faza", nazwa: "Frez do fazowania", karta: "frez-fazowy#dobór", wejscie: "Kąt pełny stożka wynosi tu 90°, a faza ma 45°. Przy nawiercaniu sprawdź przeznaczenie konkretnej odmiany.", profil: "M180 140L215 175" },
+  { k: "rowek", cecha: "Rowek otwarty", nazwa: "Frez tarczowy", karta: "frez-tarczowy-i-teowy#dobór", wejscie: "Zapewnij miejsce na trzpień i korpus. Na przekroju wzdłuż osi narzędzia widać grubość tarczy.", profil: "M155 140V198H205V140" },
+  { k: "teowy", cecha: "Rowek teowy", nazwa: "Frez do rowków teowych", karta: "frez-tarczowy-i-teowy#dobór", wejscie: "Tarcza wjeżdża od otwartego końca rowka. Szyjka musi mieć luz w górnej części rowka.", profil: "M150 140V176H120V212H240V176H210V140" },
 ];
 
 /** obrys przedmiotu z wycięciem: profil od lewej krawędzi przekroju do prawej */
@@ -29,12 +30,25 @@ function przedmiot(profil: string, faza: boolean) {
   return `M25 140${reszta}${faza ? "V226H25V140Z" : "H335V226H25V140Z"}`;
 }
 
+/** Narzędzie nad przekrojem z biblioteki rysunków (ten sam obrys co w kartach). */
+function NarzedzieNad({ k, pierwszy }: { k: string; pierwszy: boolean }) {
+  const x = 180, w = { x, yTip: 115 };
+  if (pierwszy) return <FrezPion {...w} d={60} lc={72} ch={34} />;
+  if (k === "dno") return <FrezPion {...w} d={82} lc={68} ch={38} />;
+  if (k === "3d") return <FrezPion {...w} d={82} lc={76} ch={30} k="kulisty" />;
+  if (k === "promien") return <FrezPion {...w} d={82} lc={68} ch={38} k="naroze" re={15} />;
+  if (k === "plan") return <GlowicaBok {...w} d={136} hs={18} kraw={false} />;
+  if (k === "faza") return <FrezPion x={x} yTip={113} d={120} lc={78} ch={28} dCh={84} k="fazowy" />;
+  if (k === "rowek") return <><rect x={80} y={42} width={200} height={40} className="nt-chwyt" /><FrezTarczowyBok x={x} y={62} d={106} b={50} /></>;
+  return <FrezTeowyPion {...w} d={120} b={36} dn={36} hn={74} ds={48} hs={32} />;
+}
+
 export function DoborFrezu() {
   const [i, setI] = useState(0);
   const [etap, setEtap] = useState<"1" | "2">("2");
   let o = OPCJE[i];
   const pierwszy = o.k === "teowy" && etap === "1";
-  if (pierwszy) o = { ...o, nazwa: "Frez palcowy ⌀10", profil: "M150 140V212H210V140", narz: "M150 55V115H210V55", wejscie: "Najpierw frezem palcowym wykonaj prosty rowek na pełną głębokość." };
+  if (pierwszy) o = { ...o, nazwa: "Frez palcowy ⌀10", profil: "M150 140V212H210V140", wejscie: "Najpierw frezem palcowym wykonaj prosty rowek na pełną głębokość." };
   return (
     <Fig id="tdf-frez" title="Co chcesz wykonać?" h={245}
       legend={[["acc", "fragment profilu pokazany na przekroju"], "stock"]}
@@ -49,9 +63,8 @@ export function DoborFrezu() {
         <g>
           <path d={przedmiot(o.profil, o.k === "faza")} fill={c.hatch} className="p-con" />
           <path d={o.profil} className="p-acc thick" fill="none" />
-          <path d={o.oprawka ?? "M162 14H198V65H162Z"} className="holder" />
-          <path d={`${o.narz}Z`} className="cutter" />
-          <path d={o.oprawka ? "M64 61H298" : "M180 6V128"} className="p-cons" />
+          <NarzedzieNad k={o.k} pierwszy={pierwszy} />
+          <path d={o.k === "rowek" ? "M64 62H298" : "M180 6V128"} className="p-cons" />
           <T x={340} y={236} anchor="end" cls="t-sm t-mut">{o.cecha.toLowerCase()}</T>
         </g>
       )}
@@ -146,7 +159,7 @@ export function CzoloFreza() {
           <T x={cx} y={cy + R + 22} anchor="middle" cls="t-sm t-mut">widok od czoła</T>
           <path d={`M ${bx - bw / 2} ${top} H ${bx - sw} V ${top + z} H ${bx + sw} V ${top} H ${bx + bw / 2} V ${top + 110} H ${bx - bw / 2} Z`}
             fill={c.hatch} className="p-con" />
-          <rect x={bx - sw} y={top + z - 70} width={2 * sw} height={70} className="cutter" />
+          <FrezPion x={bx} yTip={top + z} d={2 * sw} lc={52} ch={18} />
           <path d={`M ${bx - sw} ${top + z} H ${bx - rdz - 1}${rdz ? ` M ${bx + rdz + 1} ${top + z}` : ""} H ${bx + sw}`} className="p-acc thick" />
           {rdz > 0 && <g><rect x={bx - rdz} y={top} width={2 * rdz} height={z} fill={c.hatch} /><rect x={bx - rdz} y={top} width={2 * rdz} height={z} className="p-bad" /></g>}
           {rdz > 0 && <T x={bx + sw + 6} y={top + 12} cls="t-sm">rdzeń</T>}
@@ -275,10 +288,9 @@ export function RowekTeowy() {
         <g ref={ref}>
           <path d={rowek} fill={c.hatch} className="p-con" />
           {wPrzekroju && (e === "3"
-            ? <g><rect x={Y(-3)} y={Zp(14)} width={6 * s} height={(14 - ROWEK_T.t2Gora + 0) * s + 2} className="holder" opacity={0.7} />
-                <rect x={Y(-10)} y={Zp(ROWEK_T.t2Gora)} width={20 * s} height={6 * s} className="cutter" />
+            ? <g><FrezTeowyPion x={Y(0)} yTip={Zp(ROWEK_T.t2Dol)} d={20 * s} b={6 * s} dn={6 * s} hn={28 * s} ds={10 * s} />
                 <rect x={Y(-10)} y={Zp(ROWEK_T.t2Gora)} width={20 * s} height={6 * s} className="p-acc" fill="none" /></g>
-            : <g><rect x={Y(-5)} y={Zp(14)} width={10 * s} height={(14 - zT1) * s} className="cutter" />
+            : <g><FrezPion x={Y(0)} yTip={Zp(zT1)} d={10 * s} lc={(14 - zT1) * s} />
                 <line x1={Y(-5)} y1={Zp(zT1)} x2={Y(5)} y2={Zp(zT1)} className="p-acc thick" /></g>)}
           <line x1={Y(0)} y1={Zp(16)} x2={Y(0)} y2={Zp(-21)} className="axis-c" />
           <T x={Y(0) + 4} y={Math.max(12, Zp(16) + 4)} cls="t-sm t-mono">Y0</T>
@@ -291,15 +303,14 @@ export function RowekTeowy() {
             <line x1={Y(-10)} y1={Zp(ROWEK_T.t2Dol)} x2={Y(-26)} y2={Zp(ROWEK_T.t2Dol)} className="p-ext" />
             <Dim c={c} x1={Y(-25)} y1={Zp(ROWEK_T.t2Gora)} x2={Y(-25)} y2={Zp(ROWEK_T.t2Dol)} label="6" lside={-1} /></g>}
           {/* widok z boku */}
-          <rect x={X(0)} y={Zb(0)} width={100 * k} height={20 * k} fill={c.hatch} className="p-con" />
+          <rect x={X(0)} y={Zb(0)} width={100 * k} height={20 * k} className="p-con plyta" />
           {(xk > xs ? xt > 0 : xt < 100) && <line x1={X(xk > xs ? 0 : 100)} y1={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} x2={X(Math.min(100, Math.max(0, xt)))} y2={Zb(e === "3" ? ROWEK_T.t2Dol : zT1)} className="p-cons" />}
           {e === "3"
-            ? <g><rect x={X(xt - 3)} y={Zb(12)} width={6 * k} height={20 * k} className="holder" opacity={0.7} />
-                <rect x={X(xt - R)} y={Zb(ROWEK_T.t2Gora)} width={2 * R * k} height={6 * k} className="cutter" /></g>
-            : <rect x={X(xt - R)} y={Zb(12)} width={2 * R * k} height={(12 - zT1) * k} className="cutter" />}
+            ? <g><FrezTeowyPion x={X(xt)} yTip={Zb(ROWEK_T.t2Dol)} d={2 * R * k} b={6 * k} dn={6 * k} hn={26 * k} ds={10 * k} /></g>
+            : <FrezPion x={X(xt)} yTip={Zb(zT1)} d={2 * R * k} lc={(12 - zT1) * k} />}
           <line x1={X(50)} y1={Zb(2)} x2={X(50)} y2={Zb(-22)} className="p-cons" />
           <T x={X(50)} y={Zb(-22) + 12} anchor="middle" cls="t-sm t-mut">X50</T>
-          <T x={X(xt)} y={Zb(0) - 8} anchor="middle" cls="t-sm t-mono">X{Math.round(xt)}</T>
+          <T x={X(0)} y={Zb(-22) + 12} cls="t-sm">oś frezu X{String(Math.round(xt)).replace("-", "−")}</T>
         </g>
       )}
     </Fig>
@@ -350,7 +361,7 @@ export const FazaPrzekroj = zPrzykladem(function FazaPrzekroj() {
         <g ref={ref}>
           <path d={`M 12 ${Y(0)} H ${X(-c)} L ${X(0)} ${Y(-c)} V ${Y(-6)} H 12 Z`} fill={g.hatch} className="p-con" />
           {/* frez: stożek, korpus nad nim */}
-          <path d={`M ${X(ax - dt / 2)} ${Y(zt)} H ${X(ax + dt / 2)} L ${X(ax + D_F / 2)} ${Y(zKor)} V ${Y(zKor + 1.2)} H ${X(ax - D_F / 2)} V ${Y(zKor)} Z`} className="cutter" />
+          <FrezPion x={X(ax)} yTip={Y(zt)} d={D_F * s} lc={Y(zt) - Y(zKor + 1.2)} k="fazowy" dt={dt * s} kat={90} />
           <line x1={X(ax)} y1={Y(zKor + 1.6)} x2={X(ax)} y2={Y(zA - 0.8)} className="axis-c" />
           {/* część w kontakcie */}
           <line x1={X(0)} y1={Y(-c)} x2={X(-c)} y2={Y(0)} className={zaPlytko || zaMaly ? "p-bad" : "p-acc thick"} />

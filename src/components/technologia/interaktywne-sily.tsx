@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { Fig, T, Dim } from "@/components/fig";
-import { Noz as NozOprawka } from "@/components/fig-narzedzia";
+import { Noz as NozOprawka, WiertloPion } from "@/components/fig-narzedzia";
 import Strz from "@/components/sily/Strz";
 import { kienzle, kolo, rozklad, silyFrezu, ugiecieWalka, ugiecieWspornika, type UstFrez } from "@/lib/sily";
 import { Chip, chipGeo, dp, Noz, nozGeo, type Pt } from "./fig-skrawanie";
@@ -54,13 +54,12 @@ export function DrillForces() {
       {(c) => (
         <g>
           <path d={dp([[20, 112], [A[0] - W, 112], [A[0] - W, A[1]], [A[0], A[1] + H], [A[0] + W, A[1]], [A[0] + W, 112], [220, 112], [220, 216], [20, 216]])} fill={c.hatch} className="p-con" />
-          <path d={dp([[A[0] - W, 24], [A[0] + W, 24], [A[0] + W, A[1]], [A[0], A[1] + H], [A[0] - W, A[1]]])} className="cutter" />
-          <path d={`M${A[0] - W} 96C${A[0] - 10} 88 ${A[0] + 10} 60 ${A[0] + W} 50M${A[0] - W} ${A[1] - 8}C${A[0] - 10} 136 ${A[0] + 10} 108 ${A[0] + W} 98`} className="p-con" fill="none" />
+          <WiertloPion x={A[0]} yTip={A[1] + H} d={2 * W} lc={A[1] + H - 40} ch={18} phi={(360 / Math.PI) * Math.atan(W / H)} />
           <Strz od={[A[0], A[1] + H]} w={[0, -78]} k="f" t="Ff" gr={3} />
           <line x1={34} y1={44} x2={34} y2={92} className="p-cut" markerEnd={c.a("cut")} /><T x={42} y={72} cls="t-sm">posuw</T>
           <T x={A[0] - 30} y={A[1] + 2} anchor="middle" cls="t-b">1</T><T x={A[0] + 12} y={A[1] + H + 16} cls="t-b">2</T><T x={A[0] - 14} y={104} anchor="middle" cls="t-b">3</T>
           <g transform="translate(290 112)">
-            <circle r={50} className="cutter" />
+            <circle r={50} className="nt-korpus nt-sam" />
             <path d="M-48 -8L-7 -5M48 8L7 5" className="p-con thick" /><path d="M-7 -5L7 5" className="p-acc thick" />
             <Strz od={[-30, -6.5]} w={[0, -34]} k="c" t="Fc" /><Strz od={[30, 6.5]} w={[0, 34]} k="c" t="Fc" />
             <T x={-38} y={10} anchor="middle" cls="t-b">1</T><T x={13} y={-3} cls="t-b">2</T>

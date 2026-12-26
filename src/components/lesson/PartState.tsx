@@ -48,7 +48,7 @@ function MillState({ lessonId }: { lessonId: string }) {
       {(c) => (
         <g>
           {has("contour")
-            ? <rect {...rrect(m, 0, 0, 80, 50, has("corners") ? 10 : 0)} style={{ fill: c.hatch }} className={isNew("contour") || isNew("corners") ? "p-acc thick" : "p-con"} />
+            ? <rect {...rrect(m, 0, 0, 80, 50, has("corners") ? 10 : 0)} className={isNew("contour") || isNew("corners") ? "p-acc thick plyta" : "p-con plyta"} />
             : <rect {...rrect(m, 0, 0, 80, 50, 0)} className="stock-out" />}
           {isNew("face") && <rect {...rrect(m, 0, 0, 80, 50, 10)} className="p-fill-acc" />}
           {has("pocket") && <rect {...rrect(m, 17, 15, 43, 35, 6)} className={`${cls("pocket")}`} style={hole} />}

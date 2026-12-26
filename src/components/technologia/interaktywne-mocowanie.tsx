@@ -40,7 +40,7 @@ export const ChuckForce = zPrzykladem(function ChuckForce() {
       : "Wynik modelu nie potwierdza mocowania. Dopuszczalne obroty podaje producent uchwytu.";
   return (
     <Fig id="tuo" title="Siła zacisku a obroty: zmień sposób zacisku" h={214}
-      legend={[["dim", "siła zacisku"], ["acc", "siła odśrodkowa szczęk"], "stock"]}
+      legend={[["dim", "siła zacisku"], ["acc", "siła odśrodkowa szczęk"], "plyta"]}
       caption={<>Siła odśrodkowa według instrukcji SCHUNK (VDI 3106), suma dla wszystkich szczęk. Zakres suwaków nie jest zakresem dopuszczalnej pracy.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Sposób zacisku" v={z} set={(x) => setZ(x as Zacisk)} items={[["zew", "z zewnątrz"], ["wew", "rozprężnie w otworze"]]} />
@@ -62,8 +62,8 @@ export const ChuckForce = zPrzykladem(function ChuckForce() {
           <T x={cx} y={20} anchor="middle" cls="t-sm t-b">{z === "zew" ? "wałek, zacisk z zewnątrz" : "tuleja, zacisk w otworze"}</T>
           <circle cx={cx} cy={cy} r={R} className="holder" />
           {z === "zew"
-            ? <circle cx={cx} cy={cy} r={18} className="p-con walek-kon" />
-            : <path d={`M ${cx - 44} ${cy} a 44 44 0 1 0 88 0 a 44 44 0 1 0 -88 0 M ${cx - 30} ${cy} a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0`} fillRule="evenodd" className="p-con walek-kon" />}
+            ? <circle cx={cx} cy={cy} r={18} className="p-con plyta" />
+            : <path d={`M ${cx - 44} ${cy} a 44 44 0 1 0 88 0 a 44 44 0 1 0 -88 0 M ${cx - 30} ${cy} a 30 30 0 1 0 60 0 a 30 30 0 1 0 -60 0`} fillRule="evenodd" className="p-con plyta" />}
           {[0, 120, 240].map((a) => (
             <g key={a} transform={`rotate(${a} ${cx} ${cy})`}>
               {z === "zew" ? (

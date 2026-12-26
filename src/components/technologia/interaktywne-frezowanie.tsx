@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { FrezPion, Ostrza } from "@/components/fig-narzedzia";
 import { FREZ, grubosc, katOstrza, katStyku, krawedz, PLYTA, praca, srodekX, szerokosc, type Kierunek } from "@/lib/frezowanie-ruchy";
 import type { Pkt } from "@/lib/metody";
 import { usePrzebieg } from "./interaktywne-atlas";
@@ -36,7 +37,7 @@ export function KtoreKrawedzie() {
   const co = !tnie ? "nic, frez nie dotyka płyty" : w.dno ? "obwód i czoło" : "tylko obwód";
   const pow = !tnie ? "brak" : [w.sciany === 2 ? "dwie ścianki" : "jedna ścianka", w.dno ? "dno" : ""].filter(Boolean).join(" i ");
   return (
-    <Fig id="tkk" title="Które krawędzie freza pracują?" h={196} legend={[["acc", "pracujące krawędzie"], "stock", "tool"]}
+    <Fig id="tkk" title="Które krawędzie freza pracują?" h={196} legend={[["acc", "pracujące krawędzie"], "stock", "frez"]}
       caption="Przekrój płyty 50 × 12 mm w poprzek posuwu, frez ⌀10. Wymiary w skali."
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Zabieg" radio v={k} set={(v) => { setK(v); setY(USTAW[v].y); }} items={Object.entries(USTAW).map(([a, b]) => [a, b.nazwa])} />
@@ -52,9 +53,7 @@ export function KtoreKrawedzie() {
         <g>
           {przez ? <><path d={P(pr([[0, 0], [lewa, 0], [lewa, -12], [0, -12]]))} fill={c.hatch} className="p-con" /><path d={P(pr([[prawa, 0], [50, 0], [50, -12], [prawa, -12]]))} fill={c.hatch} className="p-con" /></>
             : <path d={P(pr(w.dno || !tnie ? zarys : [[prawa, 0], [50, 0], [50, -12], [prawa, -12]]))} fill={c.hatch} className="p-con" />}
-          <rect x={n2(X(y - R))} y={26} width={R * 2 * s} height={n2(Y(z) - 26)} className="cutter" />
-          <rect x={n2(X(y - R) - 5)} y={6} width={R * 2 * s + 10} height={20} className="holder" />
-          {[0, 1, 2, 3, 4, 5].map((i) => { const a = 34 + i * 24, b = a + 20; return b < Y(z) - 1 ? <path key={i} d={`M${n2(X(y - R))} ${b}L${n2(X(y + R))} ${a}`} className="met-rowek" /> : null; })}
+          <FrezPion x={n2(X(y))} yTip={n2(Y(z))} d={R * 2 * s} lc={n2(Math.min(22 * s, Y(z) - 16))} ch={n2(Math.max(0, Y(z) - 6 - Math.min(22 * s, Y(z) - 16)))} />
           <line x1={n2(X(y))} y1={2} x2={n2(X(y))} y2={n2(Y(z) + 8)} className="axis-c" />
           {tnie && <g className="p-acc thick"><path d={`M${n2(X(prawa))} ${Y(0)}V${n2(Y(dol))}`} />{lewa > 0 && <path d={`M${n2(X(lewa))} ${Y(0)}V${n2(Y(dol))}`} />}{w.dno && <path d={`M${n2(X(lewa))} ${n2(Y(z))}H${n2(X(prawa))}`} />}</g>}
           {tnie && w.ae < 3 && <g><path d={`M${n2(X(lewa))} ${Y(-12) + 3}v18M${n2(X(prawa))} ${Y(-12) + 3}v18`} className="p-ext" /><T x={n2(X(prawa) + 5)} y={Y(-12) + 20} cls="t-mono t-dim">{`ae ${pl1(w.ae)}`}</T></g>}
@@ -110,8 +109,8 @@ export function KierunekFrezowania() {
       </div>}>
       {(c) => (
         <g ref={p.ref}>
-          <path d={P([[X(0), 16], ...dolna, [X(80), 16]])} fill={c.hatch} stroke="none" /><path d={L([[X(0), 16], ...dolna, [X(80), 16]])} className="p-con" fill="none" />
-          <circle cx={n2(X(cx))} cy={Y(FREZ.Y)} r={R * s} className="cutter" />
+          <path d={P([[X(0), 16], ...dolna, [X(80), 16]])} className="plyta" stroke="none" /><path d={L([[X(0), 16], ...dolna, [X(80), 16]])} className="p-con" fill="none" />
+          <Ostrza x={n2(X(cx))} y={Y(FREZ.Y)} d={2 * R * s} obrot={-p.u * 2880} />
           <Glowny c={c} d={`M${n2(X(cx) - 7)} ${n2(Y(FREZ.Y) + 5)}A8.6 8.6 0 1 1 ${n2(X(cx) + 7)} ${n2(Y(FREZ.Y) + 5)}`} />
           {styk.length > 1 && <path d={L(styk)} className="p-acc thick" fill="none" />}
           <Posuw c={c} d={`M${n2(X(cx) - d * 15)} 107H${n2(X(cx) + d * 15)}`} />

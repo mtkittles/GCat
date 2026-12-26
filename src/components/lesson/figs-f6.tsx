@@ -15,12 +15,12 @@ export function FacePass() {
   const m = mapper(R, [8, 6, 344, 206]);
   const r = 31.5;
   return (
-    <Fig id="f61fp" code="Ø63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "stock"]}
+    <Fig id="f61fp" code="Ø63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="acc">ae = 50 z 63 mm ≈ 79% D</Code><Code k="cut">G01 X120. F800</Code></>}
       caption={<>Głowica startuje i kończy poza detalem — w całości, z zapasem. Oś jedzie środkiem płytki, więc po obu stronach zostaje po 6,5 mm wystającej głowicy, a ostrza wchodzą w materiał na cienkim wiórze.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           {[-40, 40].map((x, i) => <circle key={x} cx={m.X(x)} cy={m.Y(25)} r={r * m.u} className={i === 1 ? "tool" : "p-cons"} />)}
           <line x1={m.X(-40)} y1={m.Y(25)} x2={m.X(120) - 3} y2={m.Y(25)} className="p-cut thick" markerEnd={c.a("cut")} />
           <Pt x={m.X(-40)} y={m.Y(25)} label="X−40" pos="n" cls="t-mono" />
@@ -89,12 +89,12 @@ export function RectPocket() {
   const R: [number, number, number, number] = [8, 52, 8, 42];
   const m = mapper(R, [10, 6, 340, 230]);
   return (
-    <Fig id="f62rp" code="26×20" title="Kieszeń 26 × 20, R6 — zgrubnie i na gotowo" h={252} legend={["cut", "arc", "stock"]}
+    <Fig id="f62rp" code="26×20" title="Kieszeń 26 × 20, R6 — zgrubnie i na gotowo" h={252} legend={["cut", "arc", "plyta"]}
       notes={<><Code k="cut">oś X23…X37 + pętla Y21…Y29</Code><Code k="arc">G41 D1: ściany z rysunku, R6</Code></>}
       caption={<>Zgrubnie: przejście po osi i pętla 1 mm od ścian; na gotowo: ściany z korekcją promienia i najazdem po łuku R6. Obieg przeciwnie do zegara daje w kieszeni frezowanie współbieżne.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(8)} y={m.Y(42)} width={44 * m.u} height={34 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(8)} y={m.Y(42)} width={44 * m.u} height={34 * m.u} className="p-con plyta" />
           <path d={rr(m, 17, 15, 43, 35, 6)} className="panel-bg" />
           <path d={rr(m, 17, 15, 43, 35, 6)} className="p-arc thick" style={{ fill: "none" }} />
           <line x1={m.X(23)} y1={m.Y(25)} x2={m.X(37)} y2={m.Y(25)} className="p-cut thick" />
@@ -141,12 +141,12 @@ export function CirclePocket() {
   const m = mapper(R, [10, 6, 340, 226]);
   const C = { x: 60, y: 25 };
   return (
-    <Fig id="f63cp" code="Ø20" title="Kieszeń Ø20: spirala, najazd, okrąg, odjazd" h={250} legend={["acc", "arc", "stock"]}
+    <Fig id="f63cp" code="Ø20" title="Kieszeń Ø20: spirala, najazd, okrąg, odjazd" h={250} legend={["acc", "arc", "plyta"]}
       notes={<><Code k="acc">G03 I-3. Z-1. … Z-4.</Code><Code k="arc">G41 → G03 R7. → G03 I-10. → G03 R7. → G40</Code></>}
       caption={<>Spirala o promieniu 3 mm schodzi po 1 mm na obrót i od razu wybiera środek kieszeni. Ścianę wykańcza pełny okrąg z korekcją, z łukami najazdu i odjazdu R7 — większymi niż promień freza, mniejszymi niż promień kieszeni.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(44)} y={m.Y(41)} width={32 * m.u} height={32 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(44)} y={m.Y(41)} width={32 * m.u} height={32 * m.u} className="p-con plyta" />
           <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={10 * m.u} className="panel-bg" />
           <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={10 * m.u} className="p-arc thick" style={{ fill: "none" }} />
           <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={3 * m.u} className="p-acc thick" style={{ fill: "none" }} />

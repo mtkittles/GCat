@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F1 — struktura programu. Styl i kolory z fig.tsx. */
 
@@ -109,7 +110,7 @@ export function AbsIncPlate() {
       caption={<>Przy narożach biała współrzędna od zera W (G90), na krawędziach pomarańczowy ruch od bieżącego punktu (G91). Tor jest ten sam.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           {P.map((p, i) => {
             const q = P[(i + 1) % 4];
             return <line key={i} x1={m.X(p[0])} y1={m.Y(p[1])} x2={m.X(q[0])} y2={m.Y(q[1])} className="p-cut thick" markerEnd={c.a("cut")} />;
@@ -136,7 +137,7 @@ export function BlockRead() {
   const m = mapper(R, [10, 8, 340, 186]);
   const r = 5;
   return (
-    <Fig id="f11rd" code="N90" title="N90 G01 X-5. F400 — co zrobi frez" h={206} legend={["cut", "stock", "allow"]}
+    <Fig id="f11rd" code="N90" title="N90 G01 X-5. F400 — co zrobi frez" h={206} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">N90 G01 X-5. F400</Code></>}
       caption={<>Widok z góry: frez Ø10 stoi przed blokiem w X−20 Y10 na Z−5, a na ostatnich 2 mm drogi (półfabrykat od X−2) przechodzi przez naddatek i staje na konturze X0.</>}
       marks={[<>N90 to tylko etykieta</>, <>G01: ruch roboczy po prostej</>, <>X−5: cel w osi X; Y10 i Z−5 zostają, bo blok ich nie podaje</>, <>F400: prędkość ruchu 400 mm/min</>]}>
@@ -144,7 +145,7 @@ export function BlockRead() {
         <g>
           <rect x={m.X(-2)} y={m.Y(30)} width={32 * m.u} height={32 * m.u} className="allow" />
           <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} style={{ fill: "var(--paper)" }} />
-          <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(30)} width={30 * m.u} height={30 * m.u} className="p-con plyta" />
           <T x={m.X(15)} y={m.Y(22)} anchor="middle" cls="t-mut">płytka</T>
           <circle cx={m.X(-20)} cy={m.Y(10)} r={r * m.u} className="tool" opacity={0.45} />
           <T x={m.X(-20)} y={m.Y(10) + r * m.u + 13} anchor="middle" cls="t-mono t-sm">X−20 Y10</T>
@@ -171,14 +172,14 @@ export function ModalRun() {
   const R: [number, number, number, number] = [-34, 22, -12, 56];
   const m = mapper(R, [10, 8, 340, 336]);
   return (
-    <Fig id="f12rn" code="modal" title="Linie 2–5 — widok z przodu" h={352} legend={["rap", "cut", "stock", "allow"]}
+    <Fig id="f12rn" code="modal" title="Linie 2–5 — widok z przodu" h={352} legend={["rap", "cut", "plyta", "allow"]}
       notes={<><Code k="rap">2  G00 X-20. Y10.</Code><Code k="rap">3  Z5.</Code><Code k="cut">4  G01 Z-5. F150</Code><Code k="cut">5  X-5. F400</Code></>}
       caption={<>Rzut XZ (widok z przodu): narzędzie zaczyna nad W (X0 Y0) na Z50 po <code>G00 G43 H1 Z50.</code>, a od linii 2 Y10 się nie zmienia.</>}
       marks={[<>G00 nad punkt X−20 (w tym rzucie nie widać ruchu w Y)</>, <>linia bez kodu ruchu: działa G00 z linii 2</>, <>G01 i F150 zmieniają stan</>, <>znów bez kodu ruchu: działa G01 z linii 4, a F400 zastępuje F150</>]} marksFrom={2}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(0)} width={2 * m.u} height={12 * m.u} className="allow" />
-          <rect x={m.X(0)} y={m.Y(0)} width={22 * m.u} height={12 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(0)} width={22 * m.u} height={12 * m.u} className="p-con plyta" />
           <T x={m.X(11)} y={m.Y(-6) + 4} anchor="middle" cls="t-mut t-sm">płytka</T>
           <line x1={m.X(-34)} y1={m.Y(0)} x2={m.X(22)} y2={m.Y(0)} className="p-cons" strokeDasharray="3 3" />
           <T x={m.X(21)} y={m.Y(0) - 4} anchor="end" cls="t-mut t-sm">Z0</T>
@@ -193,7 +194,7 @@ export function ModalRun() {
           <line x1={m.X(-20)} y1={m.Y(-5)} x2={m.X(-5) - 3} y2={m.Y(-5)} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={m.X(-12.5)} y={m.Y(-5) + 15} anchor="middle" cls="t-cut t-b t-sm">F400</T>
           <Step x={m.X(-25)} y={m.Y(-5)} n={5} />
-          <rect x={m.X(-10)} y={m.Y(10)} width={10 * m.u} height={15 * m.u} className="tool" opacity={0.6} />
+          <FrezPion x={m.X(-5)} yTip={m.Y(-5)} d={10 * m.u} lc={15 * m.u} opacity={0.75} />
           <T x={m.X(-5)} y={m.Y(10) - 5} anchor="middle" cls="t-mono t-sm t-b">X−5 Z−5</T>
           <T x={m.X(-20) + 6} y={m.Y(5) - 2} cls="t-mono t-sm">Z5</T>
         </g>
@@ -237,12 +238,12 @@ export function InchHole() {
   const R: [number, number, number, number] = [-16, 64, -14, 34];
   const m = mapper(R, [10, 8, 340, 196]);
   return (
-    <Fig id="f14ih" code="G20 G21" title="Otwór z rysunku calowego (wymiary: cale = mm)" h={214} legend={["dim", "stock"]}
+    <Fig id="f14ih" code="G20 G21" title="Otwór z rysunku calowego (wymiary: cale = mm)" h={214} legend={["dim", "plyta"]}
       notes={<><Code k="acc">G20 … X1.5 Y0.75</Code><Code k="cut">G21 … X38.1 Y19.05</Code></>}
       caption={<>Ten sam punkt w dwóch zapisach: wymiar z rysunku w calach i po przeliczeniu × 25,4 na milimetry.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(30)} width={60 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(30)} width={60 * m.u} height={30 * m.u} className="p-con plyta" />
           <circle cx={m.X(38.1)} cy={m.Y(19.05)} r={3 * m.u} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
           <line x1={m.X(0) - 76} y1={m.Y(19.05)} x2={m.X(38.1) + 3 * m.u + 8} y2={m.Y(19.05)} className="axis-c" />
           <line x1={m.X(38.1)} y1={m.Y(19.05) - 3 * m.u - 8} x2={m.X(38.1)} y2={m.Y(0) + 26} className="axis-c" />
@@ -262,12 +263,12 @@ export function UnitsCompare() {
   const R: [number, number, number, number] = [-8, 92, -10, 40];
   const m = mapper(R, [12, 8, 336, 190]);
   return (
-    <Fig id="f14un" code="G20 G21" title="Ten sam blok X2. w milimetrach i w calach" h={212} legend={["cut", "acc", "stock"]}
+    <Fig id="f14un" code="G20 G21" title="Ten sam blok X2. w milimetrach i w calach" h={212} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="cut">G21 X2. → 2 mm</Code><Code k="acc">G20 X2. → 2 × 25,4 = 50,8 mm</Code></>}
       caption={<>Sterowanie nie wie, w jakich jednostkach zwymiarowano rysunek. Liczy tak, jak każe aktywny kod G20 albo G21.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(30)} width={80 * m.u} height={30 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(30)} width={80 * m.u} height={30 * m.u} className="p-con plyta" />
           <line x1={m.X(0)} y1={m.Y(22)} x2={m.X(2) + 2} y2={m.Y(22)} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={m.X(4)} y={m.Y(22) + 4} cls="t-cut t-b t-mono">G21: 2 mm</T>
           <line x1={m.X(0)} y1={m.Y(9)} x2={m.X(50.8) - 2} y2={m.Y(9)} className="p-acc thick" markerEnd={c.a("acc")} />

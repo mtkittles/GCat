@@ -35,7 +35,7 @@ export function PointGrid({ id, title, picked, onPick, target, reveal, guides, s
       {(c) => (
         <g>
           <Grid m={m} range={RANGE} c={c} />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <T x={m.X(0) + 5} y={m.Y(0) - 5} cls="t-acc t-b">W</T>
           {target && guides && <>
             <line x1={m.X(target[0])} y1={m.Y(RANGE[2])} x2={m.X(target[0])} y2={m.Y(RANGE[3])} className="p-cons" />

@@ -100,6 +100,8 @@ const p1 = (k: P): LessonDoc => ({
   sources: [
     { id: "iso841", where: "ruch narzędzia względem przedmiotu, kierunki osi" },
     { id: "haas-workbook", where: "osie maszyny, ruch stołu i wrzeciona, punkt zerowy maszyny", loc: "s. 1–8 (PDF 7–14)" },
+    { id: "haas-vf2-uklad", where: "proporcje frezarki ze stołem krzyżowym na rysunku" },
+    { id: "chiron-fz18", where: "proporcje frezarki z ruchomym stojakiem na rysunku" },
     { id: "kuryjanski", where: "ruch główny i ruch posuwowy, podstawowe parametry skrawania", loc: "s. 51–54" },
     { id: "kitagawa-b208", where: "średnica uchwytu na rysunku tokarki" },
     { id: "haas-st10-uklad", where: "szerokość uchwytu i układ przestrzeni roboczej tokarki" },
@@ -198,6 +200,8 @@ const p2 = (k: P): LessonDoc => ({
     { id: "haas-basic", where: "pola Length Geometry i H (Length) Wear w tabeli narzędzi", loc: "s. 39" },
     { id: "kuryjanski", where: "budowa narzędzia: część chwytowa i robocza", loc: "s. 26–29" },
     { id: "fanuc", where: "G43 H — korekcja długości z rejestru", loc: "rozdz. 4, s. 85" },
+    { id: "haas-sk40-er32", where: "wymiary oprawki ER32 na rysunku zespołu narzędziowego" },
+    { id: "hoffmann-frez-10", where: "wymiary freza ⌀10 na rysunku" },
   ],
 });
 

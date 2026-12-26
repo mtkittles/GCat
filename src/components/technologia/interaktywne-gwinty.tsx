@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
-import { Gwintownik } from "@/components/fig-narzedzia";
+import { Gwintownik, Ostrza } from "@/components/fig-narzedzia";
+import { NARZEDZIA } from "@/lib/frezy2d";
 import { useMedia } from "@/lib/ui/prefs";
 import { czasPosuwu, obrotyNaObieg, OTWOR, pierwszyKontakt, pierwszyPelny, posuwG84, PRZEKROJ, punkt, wciecie, zKonca } from "@/lib/gwinty";
 import { stozek } from "@/lib/otwory";
@@ -17,17 +18,17 @@ const P = (p: [number, number][]) => p.map(([x, y], i) => `${i ? "L" : "M"}${r1(
 /* ================= 04.11: rodzaje gwintowników, na telefonie 2 × 2 ================= */
 const TYPY = [["proste", "rowki proste", "(wiór w rowkach)"], ["ostrze", "ostrze śrubowe", "(wiór do przodu)"], ["srubowe", "rowki śrubowe", "(wiór do chwytu)"], ["brak", "wygniatak", "(bez wióra)"]] as const;
 export function RodzajeGwintownikow() {
-  const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, hw = 18;
+  const waski = useMedia("(max-width: 639px)"), k = waski ? 1.15 : 1, u = 3.7, hw = (NARZEDZIA.gwintownikM10.d / 2) * u; // M10 × 1,5, DIN 371, px na mm
   const poz = (i: number): [number, number] => (waski ? [i % 2 ? 268 : 92, Math.floor(i / 2) * 250] : [50 + i * 90, 0]);
   return (
     <Fig id="tgw" code="gwintownik" title="Gwintowniki: rowki i kierunek odprowadzania wióra" h={waski ? 500 : 232} tel="360 / 500" legend={[["acc", "kierunek wióra"], ["cons", "nakrój"]]}
-      caption={<>Widok z boku dla pokazanych geometrii. Strzałka pokazuje, dokąd uchodzi wiór.</>}>
+      caption={<>Gwintowniki M10 × 1,5 z boku. Część robocza 24 mm według DIN 371, chwyt skrócony. Strzałka pokazuje, dokąd uchodzi wiór.</>}>
       {(c) => (
         <g>
-          {TYPY.map(([t, nazwa, wior], i) => { const [ox, oy] = poz(i); return (
+          {TYPY.map(([t, nazwa, wior], i) => { const [ox, oy] = poz(i), nak = (t === "proste" || t === "ostrze" ? 4.5 : 2.5) * 1.5 * u; return (
             <g key={t} transform={`translate(${ox} ${oy}) scale(${k})`}>
-              <Gwintownik id={`tgw${i}`} x={0} yTip={160} d={2 * hw} p={9} gw={120} nakroj={24} l={144} rowki={t} />
-              <rect x={-hw - 4} y={136} width={2 * hw + 8} height={24} className="p-cons" fill="none" />
+              <Gwintownik id={`tgw${i}`} x={0} yTip={160} d={2 * hw} p={1.5 * u} gw={NARZEDZIA.gwintownikM10.lc * u} nakroj={nak} l={148} rowki={t} />
+              <rect x={-hw - 4} y={160 - nak} width={2 * hw + 8} height={nak} className="p-cons" fill="none" />
               {t === "ostrze" && <line x1={30} y1={150} x2={30} y2={182} className="p-acc" markerEnd={c.a("acc")} />}
               {t === "srubowe" && <line x1={30} y1={150} x2={30} y2={50} className="p-acc" markerEnd={c.a("acc")} />}
               {i === 0 && <>
@@ -49,17 +50,17 @@ export function RodzajeGwintownikow() {
 /* ================= 04.11: przekrój — którą głębokość programuję? ================= */
 const SZ = 5, Z0Y = 46, YZ = (z: number) => r1(Z0Y - z * SZ), CX = 140, RO = 4.25, RG = 5;
 export function PrzekrojGwintu() {
-  const [rodz, setRodz] = useState("p"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
+  const id = useId(), [rodz, setRodz] = useState("p"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock();
   const pr = rodz === "p" ? PRZEKROJ.przelotowy : PRZEKROJ.nieprzelotowy, Zk = zKonca(pr.Lg, pr.nz, pr.P), zp = pierwszyPelny(Zk, pr.nz, pr.P);
   const u = play ? ((t - t0) / 6) % 1 : 1, zc = pr.R + (Zk - pr.R) * Math.min(1, u / 0.8), zpc = pierwszyPelny(zc, pr.nz, pr.P), g = pr.grubosc;
   const dDno = rodz === "p" ? null : -(PRZEKROJ.nieprzelotowy.Lg + PRZEKROJ.nieprzelotowy.nz * 1.5 + PRZEKROJ.nieprzelotowy.luz), stz = stozek(8.5, 140);
-  const X = (r: number) => r1(CX + r * SZ * 2), zKon = Math.max(-g, Math.min(0, zpc)); // poziomo 2× dla czytelności zarysu
+  const X = (r: number) => r1(CX + r * SZ), zKon = Math.max(-g, Math.min(0, zpc));
   const zab = (s: 1 | -1) => { let d = `M${X(s * RO)} ${YZ(0)}`; for (let z = 0; z - 1.5 >= zKon - 1e-9; z -= 1.5) d += `L${X(s * RG)} ${YZ(z - 0.75)}L${X(s * RO)} ${YZ(z - 1.5)}`; return d; };
   const otwor: [number, number][] = rodz === "p" ? [[X(-RO), YZ(0)], [X(RO), YZ(0)], [X(RO), YZ(-g)], [X(-RO), YZ(-g)]] : [[X(-RO), YZ(0)], [X(RO), YZ(0)], [X(RO), YZ(dDno!)], [CX, YZ(dDno! - stz)], [X(-RO), YZ(dDno!)]];
   return (
     <Fig id="dgp" title="Którą głębokość programuję w G84?" h={246}
       legend={[["acc", "pełny zarys gwintu"], ["cons", "pierwszy pełny ząb"], "stock"]}
-      caption={<>Przekrój, Z0 na górnej powierzchni. Szerokość narysowano 2 razy większą niż głębokość. Rzeczywistą odległość do pełnego zarysu podaje rysunek narzędzia.</>}
+      caption={<>Przekrój, Z0 na górnej powierzchni. Rzeczywistą odległość do pełnego zarysu podaje rysunek narzędzia.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Otwór" radio v={rodz} set={setRodz} items={[["p", "Przelotowy, jak w programie"], ["n", "Otwór nieprzelotowy"]]} />
         <dl className="mht-dl" aria-live="polite">
@@ -71,18 +72,18 @@ export function PrzekrojGwintu() {
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /></div>
       </div>}>
       {(c) => <g ref={ref}>
-        <rect x={X(-14)} y={YZ(0)} width={r1(28 * SZ * 2)} height={g * SZ} fill={c.hatch} className="p-con" />
+        <rect x={X(-20)} y={YZ(0)} width={r1(40 * SZ)} height={g * SZ} fill={c.hatch} className="p-con" />
         <path d={P(otwor)} className="panel-bg" />
         {zpc < 0 && <><path d={zab(-1)} className="p-acc" fill="none" /><path d={zab(1)} className="p-acc" fill="none" /></>}
-        <path d={P([[X(-RG), YZ(pr.R + 9)], [X(RG), YZ(pr.R + 9)], [X(RG), YZ(zpc)], [X(RO * 0.92), YZ(zc)], [X(-RO * 0.92), YZ(zc)], [X(-RG), YZ(zpc)]])} className="cutter" opacity={0.92} />
+        <Gwintownik id={`${id}-g`} x={CX} yTip={YZ(zc)} d={2 * RG * SZ} p={pr.P * SZ} gw={24 * SZ} nakroj={pr.nz * pr.P * SZ} l={Math.max(34 * SZ, YZ(zc) - YZ(pr.R + 9))} rowki={rodz === "p" ? "ostrze" : "srubowe"} />
         <line x1={X(-RG - 1.5)} x2={X(RG + 1.5)} y1={YZ(zpc)} y2={YZ(zpc)} className="p-cons" />
         <line x1={CX} x2={CX} y1={YZ(pr.R + 9)} y2={YZ(-g - 1)} className="axis-c" />
-        <line x1={X(-13)} x2={X(-RG - 2)} y1={YZ(pr.R)} y2={YZ(pr.R)} className="p-rap" /><T x={X(-13)} y={YZ(pr.R) - 4} cls="t-sm t-mono">R5</T>
-        <T x={X(-13)} y={YZ(0) - 4} cls="t-sm t-mono">Z0</T>
-        <line x1={X(RG + 2)} x2={X(13)} y1={YZ(Zk)} y2={YZ(Zk)} className="p-cut" /><T x={X(13)} y={YZ(Zk) + 14} anchor="end" cls="t-sm t-mono t-b">Z{zf(Zk)}</T>
-        <Dim c={c} x1={X(9.5)} y1={YZ(0)} x2={X(9.5)} y2={YZ(-pr.Lg)} label={`${pr.Lg}`} lside={1} />
-        {rodz === "n" && <><Dim c={c} x1={X(-9)} y1={YZ(0)} x2={X(-9)} y2={YZ(dDno!)} label="22" lside={-1} /><T x={X(-RO) - 6} y={YZ(dDno! - stz) + 6} anchor="end" cls="t-sm t-mut">stożek wiertła</T></>}
-        {rodz === "p" && <T x={X(-13)} y={YZ(-g) + 14} cls="t-sm t-mut">pod płytą: wolne miejsce</T>}
+        <line x1={X(-19)} x2={X(-RG - 2)} y1={YZ(pr.R)} y2={YZ(pr.R)} className="p-rap" /><T x={X(-19)} y={YZ(pr.R) - 4} cls="t-sm t-mono">R5</T>
+        <T x={X(-19)} y={YZ(0) - 4} cls="t-sm t-mono">Z0</T>
+        <line x1={X(RG + 2)} x2={X(19)} y1={YZ(Zk)} y2={YZ(Zk)} className="p-cut" /><T x={X(19)} y={YZ(Zk) + 14} anchor="end" cls="t-sm t-mono t-b">Z{zf(Zk)}</T>
+        <Dim c={c} x1={X(13)} y1={YZ(0)} x2={X(13)} y2={YZ(-pr.Lg)} label={`${pr.Lg}`} lside={1} />
+        {rodz === "n" && <><Dim c={c} x1={X(-11)} y1={YZ(0)} x2={X(-11)} y2={YZ(dDno!)} label="22" lside={-1} /><T x={X(-RO) - 6} y={YZ(dDno! - stz) + 6} anchor="end" cls="t-sm t-mut">stożek wiertła</T></>}
+        {rodz === "p" && <T x={X(-19)} y={YZ(-g) + 14} cls="t-sm t-mut">wolne miejsce</T>}
       </g>}
     </Fig>
   );
@@ -104,12 +105,12 @@ export const PosuwGwintowania = zPrzykladem(function PosuwGwintowania() {
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>
-        <circle cx={cx} cy={cy} r={42} className="cutter" /><circle cx={r1(cx + 34 * Math.sin(a))} cy={r1(cy - 34 * Math.cos(a))} r={6} className="p-fill-acc" />
+        <Ostrza x={cx} y={cy} d={84} z={3} obrot={90 - (a * 180) / Math.PI} kraw={1} />
         <path d={`M${cx + 20} ${cy - 54}A56 56 0 0 1 ${cx + 56} ${cy - 20}`} className="rot" markerEnd={c.a("dim")} fill="none" /><T x={cx} y={cy + 62} anchor="middle" cls="t-sm">obroty: {pl(obr, 1)}</T>
         {Array.from({ length: 9 }, (_, i) => <g key={i}><line x1={210} x2={250} y1={r1(40 + i * 18)} y2={r1(40 + i * 18)} className="p-cons" /><T x={256} y={r1(44 + i * 18)} cls="t-sm t-mono">{pl(-i * 1.5, 1)}</T></g>)}
-        <path d={P([[214, 30], [246, 30], [246, r1(40 - (z / 1.5) * 18)], [230, r1(48 - (z / 1.5) * 18)], [214, r1(40 - (z / 1.5) * 18)]])} className="cutter" opacity={0.9} />
+        <Gwintownik id={`${id}-p`} x={230} yTip={r1(48 - (z / 1.5) * 18)} d={34} p={5.1} gw={58} nakroj={8} l={Math.max(24, r1(18 - (z / 1.5) * 18)) + 60} />
         <line x1={200} x2={262} y1={r1(40 - (z / 1.5) * 18)} y2={r1(40 - (z / 1.5) * 18)} className="p-acc thick" />
-        <T x={230} y={22} anchor="middle" cls="t-ax">Z od R, mm</T>
+        <T x={262} y={24} cls="t-ax">Z od R, mm</T>
       </g>}
     </Fig>
   );
@@ -126,7 +127,7 @@ export const TorFrezaGwint = zPrzykladem(function TorFrezaGwint() {
   const obieg = obrotyNaObieg(2, 133, OTWOR.n);
   return (
     <Fig id="dtg" title="Gdzie zaczyna się skrawanie?" h={240}
-      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["s2", "pierwszy kontakt"], "stock"]}
+      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["s2", "pierwszy kontakt"], "plyta"]}
       caption={<>M16 × 2 w otworze ⌀14, frez ⌀12, środek otworu X30 Y30. Kontrola obwiedni, a nie pomiar uszkodzenia zwoju.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tor" radio v={w} set={(v) => setW(v as "program" | "wariant")} items={[["program", "Tor z karty"], ["wariant", "Wejście półokręgiem"]]} />
@@ -138,7 +139,7 @@ export const TorFrezaGwint = zPrzykladem(function TorFrezaGwint() {
       </div>}>
       {(c) => <g ref={ref}>
         {widok === "gora" ? <>
-          <path d={`M${TX(30 - 10)} ${TY(30)}a${10 * S12} ${10 * S12} 0 1 0 ${20 * S12} 0a${10 * S12} ${10 * S12} 0 1 0 ${-20 * S12} 0ZM${TX(23)} ${TY(30)}a${7 * S12} ${7 * S12} 0 1 0 ${14 * S12} 0a${7 * S12} ${7 * S12} 0 1 0 ${-14 * S12} 0Z`} fill={c.hatch} fillRule="evenodd" className="p-con" />
+          <path d={`M${TX(30 - 10)} ${TY(30)}a${10 * S12} ${10 * S12} 0 1 0 ${20 * S12} 0a${10 * S12} ${10 * S12} 0 1 0 ${-20 * S12} 0ZM${TX(23)} ${TY(30)}a${7 * S12} ${7 * S12} 0 1 0 ${14 * S12} 0a${7 * S12} ${7 * S12} 0 1 0 ${-14 * S12} 0Z`} fillRule="evenodd" className="p-con plyta" />
           <circle cx={TX(30)} cy={TY(30)} r={8 * S12} className="p-cons" fill="none" /><T x={TX(30) + 6} y={TY(30) - 8 * S12 - 4} cls="t-sm">⌀16</T><T x={TX(30) + 6} y={TY(30) - 7 * S12 + 12} cls="t-sm t-mut">⌀14</T>
           <path d={sciezka(probki)} className="p-cons" strokeWidth={1.2} fill="none" />
           <circle cx={TX(q.x)} cy={TY(q.y)} r={6 * S12} className="p-acc" fill="none" strokeWidth={1.6} />

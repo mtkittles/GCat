@@ -119,7 +119,7 @@ export const MillTeethFeed = zPrzykladem(function MillTeethFeed() {
   const top = cy - R - 4, bot = cy + R + 4;
   return (
     <Fig id="tfp" title="Frez w rowku: ślady kolejnych ostrzy" h={250}
-      legend={[["acc", "ostrze"], ["s2", "ślad ostrza"], "stock"]}
+      legend={[["acc", "ostrze"], ["s2", "ślad ostrza"], "plyta"]}
       caption={<>Odstęp kolejnych śladów to fz. Skala odstępów jest powiększona i taka sama w obu próbach, więc można je porównać.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Co zostaje stałe" v={stale} set={(k) => { if (k === "vf") setVf(Math.round(fzZad * z * n)); else setFz(Math.min(0.2, Math.max(0.02, Math.round(fz * 100) / 100))); setStale(k as "fz" | "vf"); }}
@@ -141,11 +141,11 @@ export const MillTeethFeed = zPrzykladem(function MillTeethFeed() {
       {(c) => (
         <g ref={ref}>
           <T x={24} y={48} cls="t-sm t-b">widok z góry, posuw w prawo</T>
-          <path d={`M ${cx} ${top} H 340 V ${bot} H ${cx} A ${R + 4} ${R + 4} 0 0 0 ${cx} ${top} Z`} className="p-con" fill={c.hatch} />
+          <path d={`M ${cx} ${top} H 340 V ${bot} H ${cx} A ${R + 4} ${R + 4} 0 0 0 ${cx} ${top} Z`} className="p-con plyta" />
           <line x1={20} y1={top} x2={340} y2={top} className="p-con" />
           <line x1={20} y1={bot} x2={340} y2={bot} className="p-con" />
           {marks.map((x, i) => <path key={i} d={`M ${x} ${top + 4} A ${R} ${R} 0 0 1 ${x} ${bot - 4}`} className="p-s2" fill="none" opacity={i === 0 ? 1 : 0.75 - i * 0.1} />)}
-          <circle cx={cx} cy={cy} r={R} className="cutter" />
+          <circle cx={cx} cy={cy} r={R} className="nt-korpus nt-sam" />
           {teeth.map((d, i) => {
             const q = (d * Math.PI) / 180, ux = Math.cos(q), uy = Math.sin(q), vx = -uy, vy = ux;
             const tip: Pt = [cx + ux * (R + 4), cy + uy * (R + 4)];
@@ -220,7 +220,7 @@ export const SideMillingChip = zPrzykladem(function SideMillingChip() {
   const tq = toothTh, tip: Pt = [cx + Math.cos(tq) * (R + 3), cy - Math.sin(tq) * (R + 3)];
   return (
     <Fig id="tbk" title="Frezowanie bokiem: wiór w kształcie przecinka" h={262}
-      legend={[["acc", "wiór zbierany przez ostrze"], ["allow", "wiór do zebrania"], ["cons", "tor poprzedniego ostrza"], "stock"]}
+      legend={[["acc", "wiór zbierany przez ostrze"], ["allow", "wiór do zebrania"], ["cons", "tor poprzedniego ostrza"], "plyta"]}
       caption={<>Wiór leży między torem bieżącego i poprzedniego ostrza; przy ae poniżej połowy średnicy jego grubość hex = fz · sin φ jest mniejsza niż fz. Grubość wióra powiększona.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Co znasz z katalogu" v={dana} set={(k) => { setDana(k as "fz" | "hex"); setWej(0.1); }} items={[["fz", "Mam gotowe fz"], ["hex", "Mam docelowe hex"]]} />
@@ -237,9 +237,9 @@ export const SideMillingChip = zPrzykladem(function SideMillingChip() {
       {(c) => (
         <g ref={ref}>
           <T x={20} y={48} cls="t-sm t-b">widok z góry, posuw w górę, frezowanie współbieżne</T>
-          <path d={`M ${xs} 60 H 344 V 244 H ${cx + R} V ${cy} H ${xs} Z`} className="p-con" fill={c.hatch} />
+          <path d={`M ${xs} 60 H 344 V 244 H ${cx + R} V ${cy} H ${xs} Z`} className="p-con plyta" />
           <circle cx={cx} cy={cy + f} r={R} className="p-cons" fill="none" />
-          <circle cx={cx} cy={cy} r={R} className="cutter" />
+          <circle cx={cx} cy={cy} r={R} className="nt-korpus nt-sam" />
           <path d={P([...outer, ...inner.slice().reverse()])} className="allow" />
           {cut.length > 0 && <path d={P(cut)} className="mht-on" />}
           <line x1={cx} y1={cy} x2={r1(tip[0])} y2={r1(tip[1])} className="p-acc" />

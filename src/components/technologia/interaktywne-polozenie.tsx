@@ -36,7 +36,7 @@ export const ShortDatum = zPrzykladem(function ShortDatum() {
         const xa = X(l), xd = X(d), xk = X(kon), x2 = X(dl);
         return (
           <g ref={ref}>
-            <path d={`M${X0} ${CY - 34}H${xa + 6}V${CY - 24}H${xk - 26}V${CY - 16}H${xk}V${CY + 16}H${xk - 26}V${CY + 24}H${xa + 6}V${CY + 34}H${X0}Z`} fill={c.hatch} className="p-con" />
+            <path d={`M${X0} ${CY - 34}H${xa + 6}V${CY - 24}H${xk - 26}V${CY - 16}H${xk}V${CY + 16}H${xk - 26}V${CY + 24}H${xa + 6}V${CY + 34}H${X0}Z`} className="p-con walek-kon" />
             <path d={wach} className="allow" />
             <path d={`M${X0 - 12} ${CY}H${xk + 12}`} className="axis-c" />
             <path d={`M${X(0)} ${CY}L${xk} ${Y(kon)}`} className="p-acc" strokeWidth={2} />

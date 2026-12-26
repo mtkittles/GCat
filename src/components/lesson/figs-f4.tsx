@@ -1,19 +1,19 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
-import { FrezPion } from "@/components/fig-narzedzia";
+import { Zespol } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu F4 — korekcje. Styl i kolory z fig.tsx. */
 
 /* ================= F4.1: długość narzędzia ================= */
 export function ToolLength() {
   const top = 176;
-  const tools = [{ x: 90, L: 86, n: 1, h: "85.200" }, { x: 250, L: 118, n: 2, h: "102.700" }];
+  const tools = [{ x: 90, L: 85.2, n: 1, h: "85.200" }, { x: 250, L: 102.7, n: 2, h: "102.700" }];
   return (
-    <Fig id="f41tl" code="G43 H" title="Dwa narzędzia, ten sam cel Z5" h={246} legend={["acc", "dim", "stock"]}
+    <Fig id="f41tl" code="G43 H" title="Dwa narzędzia, ten sam cel Z5" h={246} legend={["acc", "dim", "plyta"]}
       notes={<><Code k="acc">pozycja N = Z programu + wartość z rejestru H</Code><Code k="dim">H1 — numer rejestru, 85,2 mm — liczba w nim zapisana</Code></>}
       caption={<>Program podaje tylko, gdzie ma być czubek (Z5); H1 to numer rejestru, z którego sterowanie bierze 85,2 mm. Dla dłuższego narzędzia czoło wrzeciona N staje wyżej.</>}>
       {(c) => (
         <g>
-          <rect x={20} y={top} width={320} height={40} fill={c.hatch} className="p-con" />
+          <rect x={20} y={top} width={320} height={40} className="p-con plyta" />
           <line x1={14} y1={top} x2={346} y2={top} className="p-cons" />
           <T x={344} y={top - 5} anchor="end" cls="t-mono t-mut">Z0</T>
           <line x1={14} y1={top - 14} x2={346} y2={top - 14} className="p-rap" />
@@ -22,12 +22,10 @@ export function ToolLength() {
             const tip = top - 14, nY = tip - t.L;
             return (
               <g key={t.n}>
-                <rect x={t.x - 26} y={nY - 34} width={52} height={34} className="spindle" />
-                <rect x={t.x - 12} y={nY} width={24} height={16} className="holder" />
-                <FrezPion id="f4fp1" x={t.x - 5 + (10) / 2} yTip={nY + 16 + (t.L - 16)} d={10} lc={t.L - 16} />
-                <line x1={t.x - 40} y1={nY} x2={t.x + 40} y2={nY} className="p-acc" />
+                <Zespol x={t.x} yN={nY} s={1} L={t.L} typ={t.n === 1 ? "frez" : "wiertlo"} wrz={30} />
+                <line x1={t.x - 44.4} y1={nY} x2={t.x + 58} y2={nY} className="p-acc" />
                 <Pt x={t.x} y={nY} label="N" pos="w" cls="t-acc t-b" dot="pt-acc" />
-                <Dim x1={t.x + 30} y1={nY} x2={t.x + 30} y2={tip} label={t.h.replace(/0+$/, "").replace(".", ",")} c={c} lside={1} cls="t-acc t-b t-mono" />
+                <Dim x1={t.x + 54} y1={nY} x2={t.x + 54} y2={tip} label={t.h.replace(/0+$/, "").replace(".", ",")} c={c} lside={-1} cls="t-acc t-b t-mono" />
                 <T x={t.x} y={top + 16} anchor="middle" cls="t-b t-mono">{`T${t.n} · rejestr H${t.n}`}</T>
                 <T x={t.x} y={top + 32} anchor="middle" cls="t-b t-mono">{`ekran: ${t.h}`}</T>
               </g>
@@ -50,13 +48,13 @@ export function CompPath() {
   const R: [number, number, number, number] = [-24, 92, -10, 60];
   const m = mapper(R, [10, 6, 340, 220]);
   return (
-    <Fig id="f42cp" code="G41" title="Program opisuje detal, sterowanie odsuwa środek freza" h={244} legend={["cut", "acc", "stock"]}
+    <Fig id="f42cp" code="G41" title="Program opisuje detal, sterowanie odsuwa środek freza" h={244} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="cut">program: X0…X80, R10</Code><Code k="acc">środek freza: X−5…X85, R15</Code></>}
       caption={<>Z <b>G41 D1</b> program podaje wymiary z rysunku, a sterowanie prowadzi środek freza z lewej strony konturu (patrząc w kierunku ruchu), odsunięty o promień z D1.</>}
       marks={[<>dojazd z korekcją</>, <>lewa krawędź</>, <>naroże R10</>, <>kolejne naroża</>]}>
       {(c) => (
         <g>
-          <path d={rr(m, 0, 0, 80, 50, 10)} fill={c.hatch} className="p-con" />
+          <path d={rr(m, 0, 0, 80, 50, 10)} className="p-con plyta" />
           <path d={rr(m, -5, -5, 85, 55, 15)} className="p-acc dashed" />
           <path d={rr(m, 0, 0, 80, 50, 10)} className="p-cut thick" style={{ fill: "none" }} />
           <line x1={m.X(-20)} y1={m.Y(10)} x2={m.X(0)} y2={m.Y(10)} className="p-cut" />
@@ -83,12 +81,12 @@ export function LeadInOut() {
   // naroże X0 Y0 płytki jest ostre — program go nie zaokrągla (audyt kart §5.2)
   const part = `M ${m.X(0)} ${m.Y(32)} L ${m.X(0)} ${m.Y(0)} L ${m.X(22)} ${m.Y(0)} L ${m.X(22)} ${m.Y(32)} Z`;
   return (
-    <Fig id="f43io" code="G41 G40" title="Najazd i odjazd styczny — lewy dolny róg płytki" h={250} legend={["cut", "arc", "rap", "stock"]}
+    <Fig id="f43io" code="G41 G40" title="Najazd i odjazd styczny — lewy dolny róg płytki" h={250} legend={["cut", "arc", "rap", "plyta"]}
       notes={<><Code k="cut">G41 D1 G01 X-10. Y0.</Code><Code k="arc">G03 X0. Y10. R10.</Code><Code k="arc">G03 X-10. Y20. R10.</Code><Code k="cut">G40 G01 X-20. Y10.</Code></>}
       caption={<>Frez wchodzi na kontur po łuku stycznym i tak samo z niego schodzi, więc nie zostawia śladu w miejscu wejścia. Korekcję włącza i wyłącza odcinek w powietrzu.</>}>
       {(c) => (
         <g>
-          <path d={part} fill={c.hatch} className="p-con" />
+          <path d={part} className="p-con plyta" />
           <line x1={m.X(0)} y1={m.Y(10)} x2={m.X(0)} y2={m.Y(30)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-10)} y2={m.Y(0)} className="p-cut" markerEnd={c.a("cut")} />
           <path d={arc(-10, 0, 0, 10, 10, false)} className="p-arc" markerEnd={c.a("arc")} />
@@ -114,30 +112,29 @@ export function TwoLengths() {
   const m = mapper(R, [8, 8, 344, 250]);
   const g54 = -400, z5 = g54 + 5;
   const tools = [
-    { x: 75, h: 85.2, name: "T1 frez", reg: "H1", n: g54 + 5 + 85.2, w: 10 },
+    { x: 55, h: 85.2, name: "T1 frez", reg: "H1", n: g54 + 5 + 85.2, w: 10 },
     { x: 150, h: 102.7, name: "T2 wiertło", reg: "H2", n: g54 + 5 + 102.7, w: 6 },
   ];
   const fmt = (v: number) => v.toFixed(1).replace(".", ",").replace("-", "−");
   return (
-    <Fig id="f41tw" code="G43" title="Ten sam Z5, różne pozycje wrzeciona" h={268} legend={["dim", "stock"]}
+    <Fig id="f41tw" code="G43" title="Ten sam Z5, różne pozycje wrzeciona" h={268} legend={["dim", "plyta"]}
       notes={<><Code k="acc">N = G54 Z + Z programu + wartość H</Code><Code k="dim">H1 = 85,2 · H2 = 102,7</Code></>}
       caption={<>Pionowo współrzędne maszynowe: oba czubki stoją na Z5 programu (−395), a czoło wrzeciona N wyżej o długość narzędzia — frez −309,8, wiertło −292,3. Różnica 17,5 mm to różnica rejestrów H1 i H2, a Z w G54 (−400) jest dla obu ta sama.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(g54)} width={200 * m.u} height={18 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(g54)} width={200 * m.u} height={18 * m.u} className="p-con plyta" />
           <line x1={m.X(0)} y1={m.Y(g54)} x2={m.X(200)} y2={m.Y(g54)} className="p-cons" />
           <T x={m.X(198)} y={m.Y(g54) + 13} anchor="end" cls="t-acc t-b t-mono">Z0 · G54 Z −400</T>
           <line x1={m.X(0)} y1={m.Y(z5)} x2={m.X(200)} y2={m.Y(z5)} className="p-cons" strokeDasharray="4 4" />
-          <T x={m.X(2)} y={m.Y(z5) - 4} cls="t-mono t-sm">Z5 programu = −395</T>
+          <T x={m.X(85)} y={m.Y(z5) - 5} anchor="middle" cls="t-mono t-sm">Z5 = −395</T>
           {tools.map((t) => (
             <g key={t.name}>
-              <rect x={m.X(t.x - 9)} y={m.Y(-268)} width={18 * m.u} height={m.Y(t.n) - m.Y(-268)} rx={2} className="clamp" />
-              <FrezPion id="f4fp2" x={m.X(t.x - t.w / 2) + (t.w * m.u) / 2} yTip={m.Y(t.n) + ((t.h) * m.u)} d={t.w * m.u} lc={(t.h) * m.u} />
-              <line x1={m.X(t.x - 12)} y1={m.Y(t.n)} x2={m.X(t.x + 12)} y2={m.Y(t.n)} className="p-acc thick" />
-              <T x={m.X(t.x + 13)} y={m.Y(t.n) + 4} cls="t-acc t-b t-mono">{`N ${fmt(t.n)}`}</T>
-              <Dim c={c} x1={m.X(t.x - 16)} y1={m.Y(t.n)} x2={m.X(t.x - 16)} y2={m.Y(z5)} label={fmt(t.h)} lside={1} />
-              <T x={m.X(t.x - 11)} y={m.Y(-268) + 14} anchor="end" cls="t-b t-sm">{t.name}</T>
-              <T x={m.X(t.x - 11)} y={m.Y(-268) + 27} anchor="end" cls="t-mono t-sm t-mut">{`rejestr ${t.reg}`}</T>
+              <Zespol x={m.X(t.x)} yN={m.Y(t.n)} s={m.u} L={t.h} d={t.w} typ={t.reg === "H1" ? "frez" : "wiertlo"} wrz={m.Y(t.n) - m.Y(-268)} />
+              <line x1={m.X(t.x - 44.4)} y1={m.Y(t.n)} x2={m.X(t.x + 44.4)} y2={m.Y(t.n)} className="p-acc thick" />
+              <T x={m.X(t.x)} y={m.Y(t.n) - 5} anchor="middle" cls="t-acc t-b t-mono">{`N ${fmt(t.n)}`}</T>
+              <Dim c={c} x1={m.X(t.x - 40)} y1={m.Y(t.n)} x2={m.X(t.x - 40)} y2={m.Y(z5)} label={fmt(t.h)} lside={-1} />
+              <T x={m.X(t.x)} y={m.Y(-268) + 12} anchor="middle" cls="t-b t-sm">{t.name}</T>
+              <T x={m.X(t.x)} y={m.Y(-268) + 24} anchor="middle" cls="t-mono t-sm t-mut">{`rejestr ${t.reg}`}</T>
             </g>
           ))}
         </g>

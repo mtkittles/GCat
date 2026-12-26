@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T, type Ctx } from "@/components/fig";
+import { CzescRobocza, FrezPion, WiertloPion } from "@/components/fig-narzedzia";
 import { dobierz, NAZWA, odleglosc, PRZYPADKI, PUNKTY, TULEJKA, TYPY, wZakresie, type Chwyt, type Operacja, type Typ, type Wejscie } from "@/lib/oprawki";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
@@ -28,7 +29,7 @@ interface Rys { legend: [string, string][]; caption: ReactNode; stan: (k: number
 /* ---------- ER: tulejka w gnieździe stożkowym, nakrętka z pierścieniem mimośrodowym ---------- */
 const seat = (x: number) => 19 + (x - 66) * 0.28;
 const ER: Rys = {
-  legend: [["acc", "tulejka i jej powierzchnie styku"], ["stock", "korpus i nakrętka"]],
+  legend: [["acc", "tulejka i jej powierzchnie styku"], ["frez", "korpus i nakrętka"]],
   caption: <>Przekrój osiowy i widok tulejki od czoła. Tulejka i nakrętka przesuwają się razem; po zaciśnięciu stożek tulejki leży na stożku gniazda. Kąt stożka i luz powiększone.</>,
   stan: (k) => (k > 0.98 ? "Zaciśnięta: tulejka oparta na stożku gniazda, chwyt ściśnięty" : k < 0.02 ? "Luźno: nakrętka odkręcona, tulejka nie dotyka gniazda" : "Dokręcanie: nakrętka wciska tulejkę w gniazdo"),
   svg: (k) => {
@@ -63,7 +64,7 @@ const ER: Rys = {
 
 /* ---------- Weldon: śruba na spłaszczeniu, reakcja na przeciwległej ściance ---------- */
 const WELDON: Rys = {
-  legend: [["acc", "śruba, spłaszczenie i reakcja ścianki"], ["stock", "korpus"]],
+  legend: [["acc", "śruba, spłaszczenie i reakcja ścianki"], ["frez", "korpus"]],
   caption: <>Przekrój osiowy przez śrubę i widok od czoła. Śruba dociska spłaszczenie i przesuwa chwyt do przeciwległej ścianki gniazda. Luz powiększony.</>,
   stan: (k) => (k > 0.98 ? "Dokręcona: chwyt oparty o przeciwległą ściankę" : "Śruba nie dociska jeszcze spłaszczenia"),
   svg: (k, c) => {
@@ -98,7 +99,7 @@ const WELDON: Rys = {
 
 /* ---------- hydrauliczna: olej, cienka ścianka ugina się na chwyt ---------- */
 const HYDRO: Rys = {
-  legend: [["acc", "strefa hydrauliczna (olej) i ścianka dociskająca"], ["stock", "korpus"]],
+  legend: [["acc", "strefa hydrauliczna (olej) i ścianka dociskająca"], ["frez", "korpus"]],
   caption: <>Przekrój osiowy. Dwa pola przy chwycie to strefa hydrauliczna w przekroju. Śruba podnosi ciśnienie, cienka ścianka ugina się i dociska chwyt. Ugięcie i luz powiększone.</>,
   stan: (k) => (k > 0.98 ? "Śruba dokręcona do oporu: ścianka dociska chwyt" : k < 0.02 ? "Śruba odkręcona: ścianka nie dotyka chwytu" : "Ciśnienie rośnie, ścianka ugina się"),
   svg: (k) => {
@@ -129,7 +130,7 @@ const HYDRO: Rys = {
 
 /* ---------- termokurczliwa: otwór większy po nagrzaniu, wcisk po ostygnięciu ---------- */
 const TERMO: Rys = {
-  legend: [["acc", "połączenie wciskowe"], ["stock", "oprawka"]],
+  legend: [["acc", "połączenie wciskowe"], ["frez", "oprawka"]],
   caption: <>Przekrój osiowy. Po nagrzaniu otwór jest większy od chwytu, po ostygnięciu kurczy się i powstaje połączenie wciskowe. Luz powiększony.</>,
   stan: (k) => (k > 0.98 ? "Po ostygnięciu: wcisk na całej długości otworu" : k < 0.02 ? "Po nagrzaniu: otwór większy od chwytu, chwyt wsuwa się" : "Oprawka stygnie, otwór się zmniejsza"),
   svg: (k) => {
@@ -155,7 +156,7 @@ const TERMO: Rys = {
 /* ---------- Power Milling Chuck: nakrętka z elementami igiełkowymi na stożku zewnętrznym korpusu ---------- */
 const tR = (x: number) => 40 - (x - 96) * 0.1;
 const PMC: Rys = {
-  legend: [["acc", "elementy igiełkowe i ścianka korpusu dociskająca chwyt"], ["stock", "korpus i nakrętka"]],
+  legend: [["acc", "elementy igiełkowe i ścianka korpusu dociskająca chwyt"], ["frez", "korpus i nakrętka"]],
   caption: <>Przekrój osiowy. Nakrętka toczy się na elementach igiełkowych po zewnętrznym stożku korpusu i ściska go na chwycie. Dokręca się ją do oparcia o korpus. Stożek i luz powiększone.</>,
   stan: (k) => (k > 0.98 ? "Nakrętka oparta o korpus: korpus ściska chwyt" : "Nakrętka nasuwa się na stożek korpusu"),
   svg: (k) => {
@@ -233,9 +234,9 @@ export function DwaChwyty() {
     const r = 9, x0 = 64, xc = 144, x1 = 296;
     return (
       <g>
-        <path d={P([[x0, y - r], [xc, y - r], [xc, y + r], [x0, y + r]])} className="cutter" />
-        {Array.from({ length: 5 }, (_, i) => <line key={i} x1={x0 + 6 + i * 16} y1={y - r} x2={x0 + 16 + i * 16} y2={y + r} className="p-con" />)}
-        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [236, y - rc + 3], [240, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="holder" />
+        <CzescRobocza p={{ d: 2 * r, z: 4, beta: 38, lc: 40 }} m={([a, b]) => [x0 + b, y + a]} />
+        <rect x={x0 + 40} y={y - r} width={xc - x0 - 40} height={2 * r} className="nt-chwyt" />
+        <path d={P(weldon ? [[xc, y - rc], [196, y - rc], [200, y - rc + 3], [236, y - rc + 3], [240, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]] : [[xc, y - rc], [x1, y - rc], [x1, y + rc], [xc, y + rc]])} className="nt-chwyt" />
         {weldon && <line x1={200} y1={y - rc + 3} x2={236} y2={y - rc + 3} className="p-acc thick" />}
         <T x={x0 - 8} y={y + 4} anchor="end" cls="t-mono t-dim">⌀10</T>
         <T x={x1 + 8} y={y + 4} cls="t-mono t-dim">{weldon ? "⌀12" : "⌀10"}</T>
@@ -246,7 +247,7 @@ export function DwaChwyty() {
   };
   return (
     <Fig id="tdc" title="Dwa frezy ⌀10: którą średnicę sprawdzasz?" h={170}
-      legend={[["acc", "spłaszczenie Weldon"], ["stock", "chwyt"]]}
+      legend={[["acc", "spłaszczenie Weldon"], ["frez", "chwyt"]]}
       caption={<>Widok z boku, proporcje poglądowe. Oprawkę i tulejkę dobierasz do chwytu, nie do części skrawającej.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Pytanie q="Którą średnicę sprawdzisz przed doborem tulejki?" odp={["Średnicę części skrawającej", "Średnicę i wykonanie chwytu"]} dobra={1}
@@ -316,7 +317,7 @@ export function DoborOprawki() {
                 <path d={P([[cx + 30, 94], [cx + 86, 94], [cx + 86, dol], [cx + 30, dol]])} fill={c.hatch} className="p-con" />
                 <path d={P([[cx - 30, 168], [cx + 30, 168], [cx + 30, dol], [cx - 30, dol]])} fill={c.hatch} className="p-con" />
               </> : <path d={P([[cx - 86, 168], [cx + 86, 168], [cx + 86, dol], [cx - 86, dol]])} fill={c.hatch} className="p-con" />}
-              <path d={P([[cx - 5, yb], [cx + 5, yb], [cx + 5, 164], [cx - 5, 164]])} className="cutter" />
+              {w.op === "wiercenie" ? <WiertloPion x={cx} yTip={164} d={10} lc={52} ch={22} /> : <FrezPion x={cx} yTip={164} d={10} lc={26} ch={48} />}
               {typ && <path d={P(pts)} className={i === 0 ? "p-fill-acc" : "holder"} />}
               {typ && <path d={P(pts)} className={i === 0 ? "p-acc" : "p-con"} fill="none" />}
               <T x={cx} y={196} anchor="middle" cls={i === 0 ? "t-sm t-acc" : "t-sm t-mut"}>{typ ? `${i + 1}. ${NAZWA[typ]}` : i === 0 ? "Uzupełnij dane" : ""}</T>
@@ -341,7 +342,7 @@ export const PunktyBicia = zPrzykladem(function PunktyBicia() {
   const graj = (v: boolean) => { if (v) setT0(t); else setX(Math.round(x * 2) / 2); setPlay(v); };
   return (
     <Fig id="tpb-karty" title="Bicie z dwóch kart: gdzie mierzono?" h={196}
-      legend={[["acc", "położenie czujnika"], ["dim", "przekroje z kart"], ["stock", "oprawka"]]}
+      legend={[["acc", "położenie czujnika"], ["dim", "przekroje z kart"], ["frez", "oprawka"]]}
       caption={<>Trzpień kontrolny ⌀12 w oprawce. Obie karty definiują D jako średnicę tego trzpienia: 2,5 × D to 30 mm od czoła, a 3 × D to 36 mm. Wartości z kart przyjęte do ćwiczenia.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-x`} n="Miejsce pomiaru" sym="x" min={xa} max={xb} step={0.5} v={Math.round(x * 2) / 2} set={(v) => { setPlay(false); setX(v); }} txt={`${String(Math.round(x * 2) / 2).replace(".", ",")} mm od czoła`} /></div>

@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Fig, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 import { apGraniczne, grubosc, modul, najblizsza, obrotowa, obrotyK, ostrzy, PRZYKLAD, wahanie } from "@/lib/drgania";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
@@ -130,7 +131,7 @@ export function TapTest() {
         <p className="t83-dna">{!bylo ? "Młotek mierzy siłę, a akcelerometr przyspieszenie. Uderz i zobacz oba sygnały." : "Z ilorazu odpowiedzi i siły dla każdej częstotliwości powstaje FRF. Sama FRF nie jest jeszcze mapą."}</p>
       </div>}>
       {(c) => <g ref={ref}>
-        <path d="M56 42h44v44h-44z" className="holder" /><path d={`M68 86h20l${r1(wych)} 92h-20z`} className="cutter" />
+        <path d="M56 42h44v44h-44z" className="opr" /><g transform={`matrix(1 0 ${(wych / 92).toFixed(4)} 1 ${((-86 * wych) / 92).toFixed(3)} 0)`}><FrezPion x={78} yTip={178} d={20} lc={44} ch={48} /></g>
         <rect x={r1(88 + wych)} y={156} width={13} height={14} className="p-fill-acc" /><rect x={r1((bije ? 52 : 36) + wych)} y={154} width={13} height={18} rx={2} className="clamp" /><path d={`M${bije ? 58 : 42} 172v26`} className="p-con" strokeWidth={3} />
         <path d="M8 163h17" className="p-con" strokeWidth={2} markerEnd={c.a("dim")} /><T x={14} y={152} cls="t-sm t-mono t-b">F</T><path d="M106 163h20" className="p-acc thick" markerEnd={c.a("acc")} /><T x={130} y={167} cls="t-sm t-mono t-acc">a</T>
         <T x={10} y={212} cls="t-sm">młotek</T><T x={84} y={190} cls="t-sm">akcelerometr</T>

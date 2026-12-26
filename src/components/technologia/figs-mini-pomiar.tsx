@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Plytka } from "@/components/fig-narzedzia";
 import { SymbolMetody } from "@/components/rzuty/Arkusz";
 import type { Pkt } from "@/lib/metody";
-import { Kr, krzywa, L, luk, Mat, Mini, Napis, ObrotP, Os, Wym } from "./mini-wspolne";
+import { Kr, krzywa, L, luk, Mat, Mini, Napis, ObrotP, Os, Pl, Wal, Wym } from "./mini-wspolne";
 import { n2, P, Posuw } from "./schematy-metod";
 
 /* Miniatury działów Materiały, Płytki ISO, Czytanie rysunku, Tolerancje geometryczne i Chropowatość (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
@@ -34,7 +34,7 @@ const Narzedziowe = () => (
 );
 const OdRysunku = () => (
   <Mini id="m-od-rysunku" title="Rysunek części prowadzi do kształtu ostrza">{(c) => <g>
-    <path d="M14 24H158V156H14Z" className="p-con" style={{ fill: "var(--paper)" }} /><path d="M98 134H158M98 134V156" className="p-con" /><Mat c={c} d={P([[32, 66], [82, 66], [82, 54], [140, 54], [140, 98], [82, 98], [82, 86], [32, 86]])} /><Os d="M24 76H150" /><Wym c={c} d="M32 116H82" /><path d="M32 90V120M82 102V120" className="p-ext" />
+    <path d="M14 24H158V156H14Z" className="p-con" style={{ fill: "var(--paper)" }} /><path d="M98 134H158M98 134V156" className="p-con" /><Wal d={P([[32, 66], [82, 66], [82, 54], [140, 54], [140, 98], [82, 98], [82, 86], [32, 86]])} /><Os d="M24 76H150" /><Wym c={c} d="M32 116H82" /><path d="M32 90V120M82 102V120" className="p-ext" />
     <Posuw c={c} d="M168 90H202" /><Plytka k="C" tip={[216, 46]} kier={-45} s={6} cls="met-plytka" />
   </g>}</Mini>
 );
@@ -101,17 +101,17 @@ const DatumA = ({ x, y }: { x: number; y: number }) => <g><path d={`M${x - 9} ${
 const Kierunek = () => {
   const s = krzywa((y) => 176 + (y - 10) * 0.12 + 1.6 * Math.sin(y * 0.16), 10, 106).map(([y, x]) => [x, y] as Pkt);
   return <Mini id="g-kierunek" title="Prostopadłość: ścianka między dwiema płaszczyznami prostopadłymi do bazy">{(c) => <g>
-    <path d="M172 6H194V106H172Z" className="p-fill-s2" /><Mat c={c} d={P([[96, 10], ...s, [280, 106], [280, 132], [40, 132], [40, 106], [96, 106]])} /><Kr d={L(s)} /><path d="M172 4V106M194 4V106" className="p-s2" /><DatumA x={84} y={132} />
+    <path d="M172 6H194V106H172Z" className="p-fill-s2" /><Pl d={P([[96, 10], ...s, [280, 106], [280, 132], [40, 132], [40, 106], [96, 106]])} /><Kr d={L(s)} /><path d="M172 4V106M194 4V106" className="p-s2" /><DatumA x={84} y={132} />
   </g>}</Mini>;
 };
 const Polozenie = () => (
   <Mini id="g-polozenie" title="Pozycja: oś otworu w polu wokół położenia teoretycznego">{(c) => <g>
-    <path d="M20 8H300V172H20ZM240 78A67 67 0 1 0 106 78A67 67 0 1 0 240 78Z" fillRule="evenodd" fill={c.hatch} className="p-con" /><circle cx={160} cy={91} r={34} className="p-fill-s2" /><path d="M160 32V152M100 91H222" className="axis-c" /><path d="M160 91L173 78" className="p-acc" /><circle cx={173} cy={78} r={7} className="mz-on" />
+    <path d="M20 8H300V172H20ZM240 78A67 67 0 1 0 106 78A67 67 0 1 0 240 78Z" fillRule="evenodd" className="p-con plyta" /><circle cx={160} cy={91} r={34} className="p-fill-s2" /><path d="M160 32V152M100 91H222" className="axis-c" /><path d="M160 91L173 78" className="p-acc" /><circle cx={173} cy={78} r={7} className="mz-on" />
   </g>}</Mini>
 );
 const Bicie = () => (
   <Mini id="g-bicie" title="Czujnik na obracającym się wałku">{(c) => <g>
-    <Mat c={c} d="M62 98H258V158H62Z" /><Os d="M12 128H308" /><path d="M66 128L30 112H12V144H30ZM254 128L290 112H308V144H290Z" className="holder" /><path d="M160 70V92" className="p-con thick" /><circle cx={160} cy={96} r={3.5} className="pt" />
+    <Wal d="M62 98H258V158H62Z" /><Os d="M12 128H308" /><path d="M66 128L30 112H12V144H30ZM254 128L290 112H308V144H290Z" className="holder" /><path d="M160 70V92" className="p-con thick" /><circle cx={160} cy={96} r={3.5} className="pt" />
     <circle cx={160} cy={40} r={33} className="p-con thick" style={{ fill: "var(--paper)" }} /><path d={P([[160, 40], ...luk(160, 40, 24, 56, 112)])} className="p-fill-acc" /><path d={L(luk(160, 40, 24, 56, 112))} className="p-acc" fill="none" /><Kr d={L([[160, 40], luk(160, 40, 26, 56, 56)[0]])} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={L([luk(160, 40, 28, i * 30, i * 30)[0], luk(160, 40, 32, i * 30, i * 30)[0]])} className="p-dim" />)}
     <ObrotP c={c} x={84} y={128} r={22} />
   </g>}</Mini>
@@ -120,7 +120,7 @@ const Profil = () => {
   const f = (x: number) => 96 - 40 * Math.sin(((x - 24) / 272) * Math.PI * 1.5), n = krzywa(f, 24, 296, 4);
   const od = (d: number | ((x: number) => number)) => n.map(([x, y]) => { const k = (f(x + 1) - f(x - 1)) / 2, l = Math.hypot(1, k), v = typeof d === "number" ? d : d(x); return [x + (k / l) * v, y - v / l] as Pkt; });
   return <Mini id="g-profil" title="Profil linii: zarys w paśmie wokół kształtu teoretycznego">{(c) => <g>
-    <Mat c={c} d={P([...od((x) => 5 * Math.sin(x * 0.07) + 2 * Math.sin(x * 0.19)), [296, 172], [24, 172]])} /><path d={P([...od(12), ...od(-12).reverse()])} className="p-fill-s2" /><path d={L(n)} className="p-cons" fill="none" /><path d={L(od((x) => 5 * Math.sin(x * 0.07) + 2 * Math.sin(x * 0.19)))} className="p-acc thick" fill="none" />
+    <Pl d={P([...od((x) => 5 * Math.sin(x * 0.07) + 2 * Math.sin(x * 0.19)), [296, 172], [24, 172]])} /><path d={P([...od(12), ...od(-12).reverse()])} className="p-fill-s2" /><path d={L(n)} className="p-cons" fill="none" /><path d={L(od((x) => 5 * Math.sin(x * 0.07) + 2 * Math.sin(x * 0.19)))} className="p-acc thick" fill="none" />
   </g>}</Mini>;
 };
 

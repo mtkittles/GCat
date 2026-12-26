@@ -105,7 +105,7 @@ export function IndexPositions() {
       {(c) => (
         <g>
           <circle cx={cx} cy={cy} r={R} className="panel-bg" />
-          <rect x={cx - s} y={cy - s} width={2 * s} height={2 * s} fill={c.hatch} className="p-con" />
+          <rect x={cx - s} y={cy - s} width={2 * s} height={2 * s} className="p-con plyta" />
           {holes.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={7} className={k === 0 ? "p-acc thick" : "hole"} fill={k === 0 ? "none" : undefined} />)}
           {holes.map(([x, y], k) => <T key={`t${k}`} x={x + (k === 3 ? -13 : 11)} y={y + (k === 2 ? 16 : -8)} cls="t-sm t-b">{k + 1}</T>)}
           <circle cx={holes[0][0]} cy={holes[0][1]} r={11} className="tool" fill="none" />
@@ -159,7 +159,7 @@ export function MachiningBases() {
   const col = (x0: number) => ({ L: x0 + 14, R: x0 + 104, top: 92, bot: 150 });
   return (
     <Fig id="pbo" title="Trzy rodzaje baz obróbkowych" h={226}
-      legend={[["acc", "baza"], "stock"]}
+      legend={[["acc", "baza"], "plyta"]}
       caption={<>Od lewej: przedmiot dotyka elementów ustalających, położenie mierzy sonda, baza powstaje w tym samym ustawieniu.</>}>
       {(c) => {
         const a = col(0), b = col(120), d = col(240);
@@ -171,7 +171,7 @@ export function MachiningBases() {
             <T x={180} y={42} anchor="middle" cls="t-b">nastawcza</T>
             <T x={290} y={42} anchor="middle" cls="t-b">sprzężona</T>
             {/* stykowa: podpory i oparcie boczne */}
-            <rect x={a.L} y={a.top} width={a.R - a.L} height={a.bot - a.top} fill={c.hatch} className="p-con" />
+            <rect x={a.L} y={a.top} width={a.R - a.L} height={a.bot - a.top} className="p-con plyta" />
             {podpora(a.L + 16, a.bot, "s1")}{podpora(a.R - 16, a.bot, "s2")}
             <path d={P([[a.L, 121], [a.L - 10, 114], [a.L - 10, 128]])} className="cutter" />
             <line x1={a.L} y1={a.bot} x2={a.R} y2={a.bot} className="p-acc thick" />
@@ -179,7 +179,7 @@ export function MachiningBases() {
             <T x={60} y={186} anchor="middle" cls="t-sm t-mut">dotyka podpór</T>
             <T x={60} y={202} anchor="middle" cls="t-sm t-mut">i oparcia</T>
             {/* nastawcza: sonda mierzy bok */}
-            <rect x={b.L} y={b.top} width={b.R - b.L} height={b.bot - b.top} fill={c.hatch} className="p-con" />
+            <rect x={b.L} y={b.top} width={b.R - b.L} height={b.bot - b.top} className="p-con plyta" />
             <line x1={b.L - 8} y1={b.bot} x2={b.R + 8} y2={b.bot} className="p-con" />
             <rect x={b.R + 2} y={56} width={8} height={40} className="probe" />
             <line x1={b.R + 6} y1={96} x2={b.R + 6} y2={112} className="p-con" />
@@ -188,7 +188,7 @@ export function MachiningBases() {
             <T x={180} y={186} anchor="middle" cls="t-sm t-mut">położenie zmierzone</T>
             <T x={180} y={202} anchor="middle" cls="t-sm t-mut">sondą, nie oparciem</T>
             {/* sprzężona: dwa frezy w jednym ustawieniu */}
-            <path d={P([[d.L, d.top], [d.L + 44, d.top], [d.L + 44, d.top + 24], [d.R, d.top + 24], [d.R, d.bot], [d.L, d.bot]])} fill={c.hatch} className="p-con" />
+            <path d={P([[d.L, d.top], [d.L + 44, d.top], [d.L + 44, d.top + 24], [d.R, d.top + 24], [d.R, d.bot], [d.L, d.bot]])} className="p-con plyta" />
             <rect x={d.L + 10} y={d.top - 26} width={14} height={24} className="cutter" />
             <rect x={d.L + 62} y={d.top - 2} width={14} height={24} className="cutter" />
             <line x1={d.L} y1={d.top} x2={d.L + 44} y2={d.top} className="p-acc thick" />
@@ -215,12 +215,12 @@ export function DegreesOfFreedom() {
   const faceR = [V(-h, h, h), V(h, h, h), V(h, h, -h), V(-h, h, -h)];
   return (
     <Fig id="pss" title="Sześć stopni swobody przedmiotu" h={256}
-      legend={[["s2", "przesunięcie wzdłuż osi"], ["s3", "obrót wokół osi"], "stock"]}
+      legend={[["s2", "przesunięcie wzdłuż osi"], ["s3", "obrót wokół osi"], "plyta"]}
       caption={<>Swobodny przedmiot może przesunąć się wzdłuż trzech osi i obrócić wokół każdej z nich; ustalenie odbiera te ruchy.</>}>
       {(c) => (
         <g>
-          <path d={P(faceL)} fill={c.hatch} className="p-con" />
-          <path d={P(faceR)} fill={c.hatch} className="p-con" />
+          <path d={P(faceL)} className="p-con plyta" />
+          <path d={P(faceR)} className="p-con plyta" />
           <path d={P(faceTop)} className="p-con" fill="none" />
           {(["X", "Y", "Z"] as const).map((k) => {
             const v = ax[k];
@@ -247,15 +247,15 @@ export function DegreesOfFreedom() {
 
 /* ================= ile stopni swobody odebrać ================= */
 export function DofCount() {
-  const box = (x0: number, kind: 0 | 1 | 2, cHatch: string) => {
+  const box = (x0: number, kind: 0 | 1 | 2) => {
     const w = 84, hh = 34, dx = 20, dy = -14, y0 = 92;
     const F: Pt[] = [[x0, y0], [x0 + w, y0], [x0 + w, y0 + hh], [x0, y0 + hh]];
     const T_: Pt[] = [[x0, y0], [x0 + dx, y0 + dy], [x0 + w + dx, y0 + dy], [x0 + w, y0]];
     const S: Pt[] = [[x0 + w, y0], [x0 + w + dx, y0 + dy], [x0 + w + dx, y0 + hh + dy], [x0 + w, y0 + hh]];
     return (
       <g>
-        <path d={P(F)} fill={cHatch} className="p-con" />
-        <path d={P(S)} fill={cHatch} className="p-con" />
+        <path d={P(F)} className="p-con plyta" />
+        <path d={P(S)} className="p-con plyta" />
         <path d={P(T_)} className={kind === 0 ? "p-fill-acc" : "p-con"} fill={kind === 0 ? undefined : "none"} />
         {kind === 0 && <path d={P(T_)} className="p-acc thick" fill="none" />}
         {kind === 1 && <path d={P([[x0 + 34, y0], [x0 + 34 + dx, y0 + dy], [x0 + 50 + dx, y0 + dy], [x0 + 50, y0]])} className="p-fill-acc" />}
@@ -267,11 +267,11 @@ export function DofCount() {
   };
   return (
     <Fig id="pis" title="Ile stopni swobody trzeba odebrać" h={196}
-      legend={[["acc", "obrabiana powierzchnia"], "stock"]}
+      legend={[["acc", "obrabiana powierzchnia"], "plyta"]}
       caption={<>Płytka i trzy obróbki: płaszczyzna, rowek równoległy do boku i otwór w określonym miejscu i na określoną głębokość.</>}>
       {(c) => (
         <g>
-          {box(8, 0, c.hatch)}{box(128, 1, c.hatch)}{box(248, 2, c.hatch)}
+          {box(8, 0)}{box(128, 1)}{box(248, 2)}
           {[["płaszczyzna", "3"], ["rowek wzdłuż boku", "5"], ["otwór", "6"]].map(([t, n], i) => (
             <g key={t}>
               <T x={60 + i * 120} y={46} anchor="middle" cls="t-sm t-b">{t}</T>
@@ -287,7 +287,7 @@ export function DofCount() {
 
 /* ================= przestalenie: dwa kołki okrągłe a okrągły i ścięty ================= */
 export function PinsOverlocation() {
-  const plate = (x0: number, hatch: string) => <rect x={x0 + 10} y={60} width={150} height={90} fill={hatch} className="p-con" />;
+  const plate = (x0: number) => <rect x={x0 + 10} y={60} width={150} height={90} className="p-con plyta" />;
   const diamond = (cx: number, cy: number, r: number) => {
     const f = r * 0.45; // ścięcia od strony kołka okrągłego i od zewnątrz
     const a = Math.acos(f / r);
@@ -297,20 +297,20 @@ export function PinsOverlocation() {
   };
   return (
     <Fig id="pkk" title="Dwa otwory na dwóch kołkach" h={226}
-      legend={[["bad", "kolizja: rozstaw otworów ≠ rozstaw kołków"], ["acc", "kierunek, w którym kołek ścięty nie ustala"]]}
+      legend={[["bad", "kolizja: rozstaw otworów ≠ rozstaw kołków"], ["acc", "kierunek, w którym kołek ścięty nie ustala"], "plyta"]}
       caption={<>Widok z góry: płytka z dwoma otworami; rozstaw otworów różni się od rozstawu kołków o kilka setnych, tu powiększony.</>}>
       {(c) => (
         <g>
           <line x1={180} y1={12} x2={180} y2={216} className="p-cons" />
           <T x={90} y={42} anchor="middle" cls="t-b">dwa kołki okrągłe</T>
           <T x={262} y={42} anchor="middle" cls="t-b">okrągły + ścięty</T>
-          {plate(0, c.hatch)}
+          {plate(0)}
           <circle cx={46} cy={105} r={14} className="hole" />
           <circle cx={46} cy={105} r={12} className="cutter" />
           <circle cx={126} cy={105} r={14} className="hole" />
           <circle cx={134} cy={105} r={12} className="p-fill-bad" />
           <T x={90} y={176} anchor="middle" cls="t-sm t-bad">nie wejdzie albo się zaklinuje</T>
-          {plate(180, c.hatch)}
+          {plate(180)}
           <circle cx={226} cy={105} r={14} className="hole" />
           <circle cx={226} cy={105} r={12} className="cutter" />
           <circle cx={306} cy={105} r={14} className="hole" />
@@ -442,11 +442,11 @@ export function ToleranceBands() {
 
 /* ================= rysunek konstrukcyjny i operacyjny ================= */
 export function DesignVsOperation() {
-  const blk = (x0: number, hatch: string, thick: boolean) => {
+  const blk = (x0: number, thick: boolean) => {
     const L = x0 + 34, R = x0 + 146, S = x0 + 94, top = 62, step = 100, bot = 176;
     return (
       <g>
-        <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} fill={hatch} className="p-con" />
+        <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} className="p-con plyta" />
         {thick && <path d={`M ${S} ${top} V ${step} H ${R}`} className="p-con" strokeWidth={3.2} fill="none" />}
         <T x={L + 6} y={top - 6} cls="t-sm t-b">A</T>
         <T x={L + 40} y={bot + 15} cls="t-sm t-b">C</T>
@@ -455,19 +455,19 @@ export function DesignVsOperation() {
   };
   return (
     <Fig id="pko" title="Rysunek konstrukcyjny i rysunek operacyjny" h={236}
-      legend={[["acc", "wymiar dla operatora"], "dim", "stock"]}
+      legend={[["acc", "wymiar dla operatora"], "dim", "plyta"]}
       caption={<>Po prawej szkic operacji: powierzchnie obrabiane grubą linią, wymiar przeliczony od bazy, na której leży przedmiot.</>}>
       {(c) => (
         <g>
           <line x1={180} y1={8} x2={180} y2={228} className="p-cons" />
           <T x={90} y={40} anchor="middle" cls="t-b">konstrukcyjny</T>
           <T x={262} y={40} anchor="middle" cls="t-b">operacyjny, op. 30</T>
-          {blk(0, c.hatch, false)}
+          {blk(0, false)}
           <Dim c={c} x1={22} y1={176} x2={22} y2={62} label="60" lside={-1} />
           <line x1={94} y1={62} x2={168} y2={62} className="p-ext" />
           <line x1={146} y1={100} x2={168} y2={100} className="p-ext" />
           <Dim c={c} x1={160} y1={62} x2={160} y2={100} label="20" lside={1} />
-          {blk(180, c.hatch, true)}
+          {blk(180, true)}
           {[180 + 52, 180 + 128].map((x, i) => podpora(x, 176, i))}
           <line x1={326} y1={100} x2={350} y2={100} className="p-ext" />
           <line x1={326} y1={176} x2={350} y2={176} className="p-ext" />

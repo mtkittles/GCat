@@ -39,7 +39,7 @@ export function MaterialWiersz() {
   const xs = [6, 94, 182, 270];
   return (
     <Fig id="tmw" title="Od oznaczenia do wiersza w tabeli" h={176}
-      legend={[["acc", "krok, który już masz"], ["stock", "krok przed Tobą"]]}
+      legend={[["acc", "krok, który już masz"], ["frez", "krok przed Tobą"]]}
       caption={<>Przykład 42CrMo4. Grupy ISCAR według VDI 3323 dla stali niskostopowej: wyżarzonej ok. 200 HB i ulepszonej ok. 300 HB, jak w panelu niżej.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Stan półfabrykatu" radio v={s} set={(v) => setS(v as Stan)} items={STANY} />

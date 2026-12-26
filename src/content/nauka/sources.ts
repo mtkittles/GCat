@@ -3339,6 +3339,108 @@ export const sources: Record<string, Source> = {
     note: "Odnośnik prowadzi do IS 10952:1984, normy indyjskiej o tej samej treści.",
     internal: "Treść potwierdzona WebFetch (26.12.2026, tekst z OCR): tab. 1 czytelna (M8 6,80; M10 8,50; M12 10,20), tab. 2 nieczytelna. Wstęp: wymiar otworu zależy też od ostrzenia, materiału i posuwu; większy otwór w granicach tolerancji zmniejsza ryzyko złamania gwintownika; w miękkim materiale otwór po gwintowaniu bywa mniejszy od wiertła.",
   },
+  "hoffmann-frez-10": {
+    id: "hoffmann-frez-10", short: "Hoffmann Group — frez palcowy ⌀10 (DIN 6527)", author: "Hoffmann Group",
+    title: "GARANT 203009 10 — frez węglikowy walcowo-czołowy z czterema ostrzami, DIN 6527 (karta produktu)",
+    url: "https://www.hoffmann-group.com/US/en/hus/p/203009-10", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): D 10, Lc 22, L 72, Ds 10, z 4, kąt linii śrubowej 38°, długość chwytu 40.",
+  },
+  "hoffmann-frez-10-szyjka": {
+    id: "hoffmann-frez-10-szyjka", short: "Hoffmann Group — frez ⌀10 z szyjką", author: "Hoffmann Group",
+    title: "HOLEX 203054 10 — frez węglikowy z szyjką (karta danych, PDF)",
+    url: "https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_100526.pdf", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): Szyjka D1 9,5, zasięg L1 32, pozostałe wymiary jak we frezie DIN 6527 ⌀10.",
+  },
+  "iscar-kulisty-10": {
+    id: "iscar-kulisty-10", short: "ISCAR — frez kulisty ⌀10", author: "ISCAR (karta: Hoffmann Group)",
+    title: "EB-A2 10-10C10E66 — frez kulisty z dwoma ostrzami (karta produktu)",
+    url: "https://www.hoffmann-group.com/GB/en/houk/p/5650743-", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): DC 10, RE 5, APMX 10, OAL 66, z 2, kąt linii śrubowej 30°.",
+  },
+  "hoffmann-fazowy-10": {
+    id: "hoffmann-fazowy-10", short: "Hoffmann Group — frez do fazowania ⌀10", author: "Hoffmann Group",
+    title: "208121 10 — frez do fazowania 90° z czterema ostrzami (karta produktu)",
+    url: "https://hoffmann-group.com.vn/products/10mm-20/", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): D 10, kąt 90°, z 4, L 67, Ds 10, długość krawędzi 7.",
+  },
+  "zps-teowy-21": {
+    id: "zps-teowy-21", short: "ZPS-FN — frez do rowków teowych ⌀21 (DIN 851)", author: "ZPS - FRÉZOVACÍ NÁSTROJE",
+    title: "310215, ⌀21 — frez do rowków teowych typu N, DIN 851 (karta produktu)",
+    url: "https://www.zps-fn.cz/en/catalogue/detail/t-slot-cutters,-type-n,-code-310215,-diameter-21-mm/", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): 21 × 9, szyjka 10, chwyt 12, l1 74, l3 29, z 6.",
+  },
+  "hoffmann-tarczowy-80": {
+    id: "hoffmann-tarczowy-80", short: "Hoffmann Group — frez tarczowy 80 × 10 (DIN 885 A)", author: "Hoffmann Group (karta: SFS)",
+    title: "185820 80 × 10 — frez tarczowy trzystronny, DIN 885 A (karta produktu)",
+    url: "https://www.sfs.ch/CH/en/dl/p/244872", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): 80 × 10, otwór 27, z 16. Średnica piasty 50 z karty 185005 (cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_25125.pdf).",
+  },
+  "din338": {
+    id: "din338", short: "DIN 338 — wiertła kręte, tabela długości", author: "Farnell (tabela producenta)",
+    title: "HSS jobber drills DIN 338 — średnica, długość całkowita i długość rowków (karta danych, PDF)",
+    url: "https://www.farnell.com/datasheets/15902.pdf", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): ⌀5,0: 86/52; ⌀8,5: 117/75; ⌀10,0: 133/87. Kąt 118°: hoffmann-group.com/IE/en/brownlo/p/114020-8%2C5.",
+  },
+  "hoffmann-nawiertak-10": {
+    id: "hoffmann-nawiertak-10", short: "Hoffmann Group — nawiertak NC ⌀10", author: "Hoffmann Group",
+    title: "Nawiertak NC 90°, ⌀10 (karta produktu)",
+    url: "https://hoffmann-group.com.vn/products/h6-10mm/", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): 90°, z 2, Lc 25, L 89, Ds 10.",
+  },
+  "hoffmann-nakielek-a4": {
+    id: "hoffmann-nakielek-a4", short: "Hoffmann Group — nawiertak do nakiełków A 4 (DIN 333)", author: "Hoffmann Group",
+    title: "111000 4 — nawiertak do nakiełków DIN 333 forma A, ⌀4 (karta produktu)",
+    url: "https://hoffmann-group.com/GB/en/houk/p/111000-4", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): DC 4, Ds 10, L 56, stożek 60°. Długość części prowadzącej 5 mm z oznaczenia YG-1 DV333040 (4 × 10 × 5 × 56, cutwel.co.uk); wierzchołek 118° z karty Dormer A200.",
+  },
+  "abrams-din371": {
+    id: "abrams-din371", short: "Abrams Industries — gwintowniki DIN 371", author: "Abrams Industries",
+    title: "Gwintownik maszynowy DIN 371, forma B, M3–M10 (tabela wymiarów)",
+    url: "https://eu.abrams-industries.com/tools/m-din-371-form-b/", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): M6: chwyt 6, kwadrat 4,9, L 80, gwint 19, l2 30; M10: 10, 8, 100, 24, 39. Forma C: część gwintowana 10 i 16.",
+  },
+  "din212": {
+    id: "din212", short: "CERATIZIT — rozwiertak maszynowy ⌀10 (DIN 212)", author: "CERATIZIT",
+    title: "40 110 — rozwiertak maszynowy HSS-E, DIN 212, ⌀10 (karta produktu)",
+    url: "https://cuttingtools.ceratizit.com/us/en/products/40110100.html", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): L 133, l 38, chwyt 10, z 6 (drugie źródło: toolmex.com/itemdetail/5-019-090).",
+  },
+  "sandvik-c3-r825a": {
+    id: "sandvik-c3-r825a", short: "Sandvik Coromant — głowica CoroBore 825", author: "Sandvik Coromant",
+    title: "C3-R825A-AAB106A — głowica do wytaczania dokładnego (karta produktu)",
+    url: "https://www.sandvik.coromant.com/en-us/product-details?c=c3-r825a-aab106a", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): Zakres średnic 28–36, korpus 25/26.",
+  },
+  "sandvik-corobore-katalog": {
+    id: "sandvik-corobore-katalog", short: "Sandvik Coromant — wytaczanie, katalog", author: "Sandvik Coromant",
+    title: "CoroBore 825 — tabela głowic do wytaczania dokładnego (katalog, PDF)",
+    url: "https://cdn.grovesindustrial.com/pdf/sds/Sandvik_5781746_Catalog.pdf", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): ⌀28–36: κr 92°, płytka TC..06.",
+  },
+  "haas-sk40-er32": {
+    id: "haas-sk40-er32", short: "Haas Tooling — oprawka ER32 na stożku SK40", author: "Haas Tooling",
+    title: "04-0506 — oprawka na tulejki ER32, SK40, wysięg 70 mm (karta produktu)",
+    url: "https://www.haastooling.com/p/04-0506", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): A 70, BD 50, BL 50,9.",
+  },
+  "haimer-sk40-weldon-10": {
+    id: "haimer-sk40-weldon-10", short: "HAIMER — oprawka Weldon SK40 × 10", author: "HAIMER",
+    title: "40.300.10 — oprawka Weldon ⌀10, SK40 (DIN ISO 7388-1), wysięg 50 mm (karta produktu)",
+    url: "https://shop.haimer.com/en/Weldon-Tool-Holder-DIN-ISO-7388-1-SK40/40.300.10", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): D1 10, A 50, D2 35, kołnierz 63,55, długość korpusu 30,9 (kołnierz razem 19,1).",
+  },
+  "haas-vf2-uklad": {
+    id: "haas-vf2-uklad", short: "Haas VF-2 — rysunek układu maszyny", author: "Haas Automation",
+    title: "VF-2 machine layout drawing (rysunek przestrzeni roboczej, PDF)", edition: "01/2023",
+    url: "https://haascnc.com/content/dam/haascnc/pdp_feed/mld/vf-2_mld__1_2023.pdf", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): Stół 356 mm w Y, 432 mm od osi wrzeciona do osłony, odległość czoła wrzeciona od stołu 102–610. Rowki teowe: haas.co.uk/machines/vf-2.",
+  },
+  "chiron-fz18": {
+    id: "chiron-fz18", short: "Chiron FZ 18 — dane maszyny", author: "Chiron (karta: Asset-Trade)",
+    title: "Chiron FZ 18 W — dane techniczne centrum z ruchomym stojakiem (karta maszyny używanej)",
+    url: "https://www.asset-trade.de/en/vertical-machine-center/chiron-fz-18-w-106-02161224", accessed: "12/2026",
+    internal: "Rysunki narzędzi i maszyn (audyt, paczka 4b): Wysięg 435, czoło wrzeciona–stół 280–705. Stół 450 (FZ 18 L): machineseeker.com; budowa: chiron-group.com/storage/ds_378-03.pdf.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

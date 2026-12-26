@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { Noz } from "@/components/fig-narzedzia";
+import { Noz, WiertloPion } from "@/components/fig-narzedzia";
 import { DrillExit } from "@/components/figs-lazy";
 
 /*
@@ -66,11 +66,11 @@ export function FaceMillPath() {
   const R = 38, y = 96, xa = 82, xb = 232, c1 = xa - R, c2 = xb + R;
   return (
     <Fig id="tcd" title="Droga głowicy przy frezowaniu czołowym" h={196}
-      legend={[["cut", "tor środka głowicy"], "tool", "stock", "dim"]}
+      legend={[["cut", "tor środka głowicy"], "tool", "plyta", "dim"]}
       caption={<>Oś głowicy startuje promień przed przedmiotem i kończy promień za nim, więc jej droga jest dłuższa od przedmiotu o średnicę. Przy przesuniętym torze albo łuku wjazdu drogę odczytaj z programu.</>}>
       {(c) => (
         <g>
-          <rect x={xa} y={y - 30} width={xb - xa} height={60} fill={c.hatch} className="p-con" />
+          <rect x={xa} y={y - 30} width={xb - xa} height={60} className="p-con plyta" />
           <circle cx={c1} cy={y} r={R} className="tool" />
           <circle cx={c2} cy={y} r={R} className="tool" />
           <line x1={c1} y1={y} x2={c2 - 4} y2={y} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -161,9 +161,7 @@ export function DrillQuantities() {
       {(c) => (
         <g>
           <path d={P([[20, yt], [cx - Rd, yt], [cx - Rd, yd - tip], [cx, yd], [cx + Rd, yd - tip], [cx + Rd, yt], [164, yt], [164, 214], [20, 214]])} fill={c.hatch} className="p-con" />
-          <rect x={cx - Rd} y={40} width={2 * Rd} height={yd - tip - 40} className="cutter" />
-          <path d={P([[cx - Rd, yd - tip], [cx + Rd, yd - tip], [cx, yd]])} className="cutter" />
-          {[0, 1, 2].map((k) => <line key={k} x1={cx - Rd} y1={yd - tip - 10 - k * 30} x2={cx + Rd} y2={yd - tip - 34 - k * 30} className="p-sym" />)}
+          <WiertloPion x={cx} yTip={yd} d={2 * Rd} lc={yd - 54} ch={14} phi={(360 / Math.PI) * Math.atan(Rd / tip)} />
           <line x1={cx} y1={8} x2={cx} y2={yd + 16} className="axis-c" />
           <path d={arc(cx, 52, Rd + 10, 200, 340)} className="rot" markerEnd={c.a("dim")} />
           <T x={cx + Rd + 14} y={50} cls="t-sm">n</T>

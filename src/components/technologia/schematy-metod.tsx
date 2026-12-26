@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { T, type Ctx } from "@/components/fig";
-import { Noz } from "@/components/fig-narzedzia";
+import { Noz, CzescRobocza, FrezPion, WiertloPion } from "@/components/fig-narzedzia";
 import { dziura, GWINT, PRZECIAGACZ, rGwintu, rPrzeciagniety, rZeba, suw, type Pkt } from "@/lib/metody";
 
 /*
@@ -58,7 +58,7 @@ export function Rowki({ id, x, y, w, h, ph, skok = 20 }: { id: string; x: number
 export function Proste({ r, y0, y1, ph, z = 6, cx = CX }: { r: number; y0: number; y1: number; ph: number; z?: number; cx?: number }) {
   return <g>{Array.from({ length: z }, (_, i) => { const a = mod1((i + ph) / z) * TAU; return Math.sin(a) > 0.12 ? <path key={i} d={`M${n2(cx + r * Math.cos(a))} ${n2(y0)}V${n2(y1)}`} className="met-rowek" /> : null; })}</g>;
 }
-const Oprawka = ({ w = 52, y = 6, h = 30 }: { w?: number; y?: number; h?: number }) => <rect x={CX - w / 2} y={n2(y)} width={w} height={h} className="holder" />;
+const Oprawka = ({ w = 52, y = 6, h = 30 }: { w?: number; y?: number; h?: number }) => <rect x={CX - w / 2} y={n2(y)} width={w} height={h} className="opr" />;
 const Os = ({ y0 = 2, y1 = 216 }: { y0?: number; y1?: number }) => <line x1={CX} y1={y0} x2={CX} y2={y1} className="axis-c" />;
 /** Wióry wyrzucane nad krawędź otworu. */
 function Wiory({ x, y, u, n = 4 }: { x: number; y: number; u: number; n?: number }) {
@@ -91,15 +91,14 @@ const toczenie: Rys = (u, c) => {
   };
 };
 
-const frezowanie: Rys = (u, c, id) => {
+const frezowanie: Rys = (u, c) => {
   const yT = 116, yd = 142, R = 24, x = 24 + 270 * u, xe = clamp(x + R, 40, 326);
   return {
     z: [xe, yd - 12],
     g: <g>
       <path d={P(xe > 40 ? [[40, yd], [xe, yd], [xe, yT], [326, yT], [326, 196], [40, 196]] : [[40, yT], [326, yT], [326, 196], [40, 196]])} fill={c.hatch} className="p-con" />
       {xe > 40 && <path d={`M40 ${yT}H${n2(xe)}`} className="p-cons" />}
-      <rect x={n2(x - 30)} y={6} width={60} height={34} className="holder" /><rect x={n2(x - R)} y={40} width={2 * R} height={yd - 40} className="cutter" />
-      <Rowki id={`${id}f`} x={x - R} y={62} w={2 * R} h={yd - 62} ph={u * 30} />
+      <rect x={n2(x - 30)} y={6} width={60} height={34} className="opr" /><FrezPion x={n2(x)} yTip={yd} d={2 * R} lc={yd - 62} ch={22} obrot={-u * 2700} />
       {xe < 326 && xe > 40 && [0, 1, 2, 3].map((i) => { const s = mod1(u * 12 + i / 4); return <path key={i} d={`M${n2(xe + 4 + 32 * s)} ${n2(yT - 8 - 90 * s * (1 - s))}q4 -6 9 -1q1 5 -4 5`} className="met-wior" opacity={n2(1 - s * s)} />; })}
     </g>,
     l: <g>
@@ -121,14 +120,13 @@ const osiowe = (c: Ctx, y: number, r: number, przekroj = "płyta w przekroju", p
   </g>
 );
 
-const wiercenie: Rys = (u, c, id) => {
+const wiercenie: Rys = (u, c) => {
   const yT = 96, yB = 190, R = 20, tip = 12, yb = 84 + 124 * u, yk = yb - tip;
   return {
     z: [CX + (yb > yT ? 11 : 0), clamp(yb - 6, yT, yB)],
     g: <g>
       <Przekroj c={c} h={dziura(R, tip, yb, yT, yB)} xL={70} xR={290} yT={yT} yB={yB} />
-      <Oprawka y={yb - 152} h={30} /><path d={P([[CX - R, yb - 122], [CX + R, yb - 122], [CX + R, yk], [CX, yb], [CX - R, yk]])} className="cutter" />
-      <Rowki id={`${id}w`} x={CX - R} y={yb - 104} w={2 * R} h={104 - tip} ph={u * 26} skok={26} />
+      <Oprawka y={yb - 152} h={30} /><WiertloPion x={CX} yTip={n2(yb)} d={2 * R} lc={104} ch={18} phi={(360 / Math.PI) * Math.atan(R / tip)} obrot={-u * 4680} />
       <path d={P([[CX - R, yk], [CX, yb], [CX + R, yk]]).slice(0, -1)} className="p-acc" />
       {yb > yT + 6 && <Wiory x={R + 4} y={yT} u={u} />}<Os />
     </g>,
@@ -136,14 +134,13 @@ const wiercenie: Rys = (u, c, id) => {
   };
 };
 
-const powiercanie: Rys = (u, c, id) => {
+const powiercanie: Rys = (u, c) => {
   const yT = 96, yB = 190, R = 26, tip = 15.6, yb = 84 + 128 * u, yk = yb - tip;
   return {
     z: [CX + 18, clamp(yb - 11, yT, yB)],
     g: <g>
       <Przekroj c={c} h={dziura(R, tip, yb, yT, yB, 11)} xL={70} xR={290} yT={yT} yB={yB} />
-      <Oprawka y={yb - 156} h={30} w={60} /><path d={P([[CX - R, yb - 126], [CX + R, yb - 126], [CX + R, yk], [CX, yb], [CX - R, yk]])} className="cutter" />
-      <Rowki id={`${id}p`} x={CX - R} y={yb - 104} w={2 * R} h={104 - tip} ph={u * 26} skok={30} />
+      <Oprawka y={yb - 156} h={30} w={60} /><WiertloPion x={CX} yTip={n2(yb)} d={2 * R} lc={104} ch={22} phi={(360 / Math.PI) * Math.atan(R / tip)} obrot={-u * 4680} />
       <path d={`M${CX - R} ${n2(yk)}L${CX - 11} ${n2(yb - tip * 11 / R)}M${CX + R} ${n2(yk)}L${CX + 11} ${n2(yb - tip * 11 / R)}`} className="p-acc" />
       {yb > yT + 10 && <Wiory x={R + 4} y={yT} u={u} />}<Os />
     </g>,
@@ -157,9 +154,8 @@ const rozwiercanie: Rys = (u, c) => {
     z: [CX + 16, clamp(yk + 1, yT, yB)],
     g: <g>
       <Przekroj c={c} h={dziura(R, R, yb, yT, yB, r0)} xL={70} xR={290} yT={yT} yB={yB} />
-      <Oprawka y={yb - 152} h={30} /><rect x={CX - 11} y={n2(yb - 122)} width={22} height={38} className="cutter" />
-      <path d={P([[CX - R, yb - 86], [CX + R, yb - 86], [CX + R, yk], [CX + r0 - 2, yc], [CX - r0 + 2, yc], [CX - R, yk]])} className="cutter" />
-      <Proste r={R} y0={yb - 86} y1={yk + 1} ph={u * 34} />
+      <Oprawka y={yb - 152} h={30} /><rect x={CX - 11} y={n2(yb - 122)} width={22} height={38} className="nt-chwyt" />
+      <CzescRobocza p={{ d: 2 * R, z: 6, beta: 0, lc: 86 - r0 + 2, czolo: "stozek", kat: (360 / Math.PI) * Math.atan((R - r0 + 2) / (yc - yk)), dt: 2 * r0 - 4, rowek: 0.42, obrot: -u * 2040 }} m={([a, b]) => [CX + a, yc - b]} />
       <path d={`M${CX - R} ${n2(yk)}L${CX - r0 + 2} ${n2(yc)}M${CX + R} ${n2(yk)}L${CX + r0 - 2} ${n2(yc)}`} className="p-acc" /><Os />
     </g>,
     l: <g>{osiowe(c, wys(yb), 36)}<Praca y={211}>naddatek pogrubiony</Praca></g>,
@@ -174,21 +170,20 @@ const wytaczanie: Rys = (u, c) => {
     z: [CX + R - 3, clamp(y, yT, yB)],
     g: <g>
       <Przekroj c={c} h={h} xL={70} xR={290} yT={yT} yB={yB} />
-      {!przod && plytka}<Oprawka y={y - 146} h={30} w={60} /><rect x={CX - 16} y={n2(y - 116)} width={32} height={128} className="cutter" />{przod && plytka}<Os />
+      {!przod && plytka}<Oprawka y={y - 146} h={30} w={60} /><rect x={CX - 16} y={n2(y - 116)} width={32} height={128} className="nt-korpus nt-sam" />{przod && plytka}<Os />
     </g>,
     l: <g>{osiowe(c, wys(y), 40)}<Praca y={211}>jedno ostrze</Praca></g>,
   };
 };
 
-const poglebianie: Rys = (u, c, id) => {
+const poglebianie: Rys = (u, c) => {
   const yT = 104, yB = 194, r0 = 13, R = 28, y = 90 + 52 * Math.min(1, u * 1.15);
   const h: Pkt[] = y <= yT ? [[r0, yT], [r0, yB]] : [[R, yT], [R, y], [r0, y], [r0, yB]];
   return {
     z: [CX + 21, Math.max(y, yT)],
     g: <g>
       <Przekroj c={c} h={h} xL={70} xR={290} yT={yT} yB={yB} />
-      <Oprawka y={y - 86} h={26} /><rect x={CX - R} y={n2(y - 60)} width={2 * R} height={60} className="cutter" /><rect x={CX - r0 + 1} y={n2(y)} width={2 * r0 - 2} height={26} className="cutter" />
-      <Rowki id={`${id}g`} x={CX - R} y={y - 46} w={2 * R} h={46} ph={u * 22} skok={28} />
+      <Oprawka y={y - 86} h={26} /><FrezPion x={CX} yTip={n2(y)} d={2 * R} lc={46} ch={14} beta={20} z={3} obrot={-u * 2640} /><rect x={CX - r0 + 1} y={n2(y)} width={2 * r0 - 2} height={26} className="nt-chwyt" />
       <path d={`M${CX - R} ${n2(y)}H${CX - r0}M${CX + r0} ${n2(y)}H${CX + R}`} className="p-acc" />{y > yT + 4 && <Wiory x={R + 4} y={yT} u={u} />}<Os />
     </g>,
     l: <g>{osiowe(c, wys(y), 38)}<path d={`M${CX + 8} ${n2(y + 20)}L300 206`} className="p-ext" /><Praca y={211}>czop prowadzący</Praca></g>,
@@ -205,8 +200,8 @@ const gwintowanie: Rys = (u, c) => {
     z: [CX + 17, clamp(yb - 14, yT, yB)],
     g: <g>
       <Przekroj c={c} h={otwor} xL={70} xR={290} yT={yT} yB={yB} />
-      <Oprawka y={yg - 74} h={30} /><rect x={CX - 11} y={n2(yg - 44)} width={22} height={45} className="cutter" />
-      <path d={P([...bok.map((y) => [CX + zab(y), y] as Pkt), ...bok.map((y) => [CX - zab(y), y] as Pkt).reverse()])} className="cutter" />
+      <Oprawka y={yg - 74} h={30} /><rect x={CX - 11} y={n2(yg - 44)} width={22} height={45} className="nt-chwyt" />
+      <path d={P([...bok.map((y) => [CX + zab(y), y] as Pkt), ...bok.map((y) => [CX - zab(y), y] as Pkt).reverse()])} className="nt-korpus nt-sam" />
       <Proste r={12} y0={yg} y1={yb - 2} ph={(yb / GWINT.P) * 3} z={3} /><Os />
     </g>,
     l: osiowe(c, wys(yg), 36, "otwór w przekroju", "posuw = skok"),
@@ -223,7 +218,7 @@ const przeciaganie: Rys = (u, c) => {
     z: [zx, y - rPrzeciagniety(zx - 1, x1)],
     g: <g>
       {([-1, 1] as const).map((z) => <path key={z} d={P([[xa, y + z * 72], [xb, y + z * 72], ...zarys(z)])} fill={c.hatch} className="p-con" />)}
-      <rect x={n2(x1 - zeby * p)} y={y - r0 + 4} width={n2(zeby * p)} height={2 * r0 - 8} className="cutter" /><rect x={n2(x1)} y={y - r0 + 2} width={360} height={2 * r0 - 4} className="cutter" />
+      <rect x={n2(x1 - zeby * p)} y={y - r0 + 4} width={n2(zeby * p)} height={2 * r0 - 8} className="nt-korpus nt-sam" /><rect x={n2(x1)} y={y - r0 + 2} width={360} height={2 * r0 - 4} className="nt-korpus nt-sam" />
       {Array.from({ length: zeby }, (_, i) => { const x = x1 - i * p, r = rZeba(i); return x > -10 && x < 380 ? <g key={i}>{([-1, 1] as const).map((z) => <path key={z} d={P([[x, y + z * (r0 - 4)], [x, y + z * r], [x - 5, y + z * r], [x - 15, y + z * (r0 - 4)]])} className="met-plytka" />)}</g> : null; })}
       <line x1={6} y1={y} x2={354} y2={y} className="axis-c" />
     </g>,

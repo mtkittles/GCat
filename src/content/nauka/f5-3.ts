@@ -146,5 +146,6 @@ export const f5_3: LessonDoc = {
     { id: "sinumerik", where: "CYCLE84 i CYCLE840" },
     { id: "sandvik", where: "gwintowanie, średnice otworów pod gwint" },
     { id: "vergnano", where: "formy nakroju gwintowników (C: 2–3 zwoje, E: 1,5–2)" },
+    { id: "abrams-din371", where: "wymiary gwintownika M6 na rysunku" },
   ],
 };

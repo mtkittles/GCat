@@ -12,6 +12,8 @@ export const Mini = ({ id, title, children }: { id: string; title: string; child
 export const L = (pts: Pkt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${n2(x)} ${n2(y)}`).join("");
 /** materiał kreskowany z obrysem */
 export const Mat = ({ c, d }: { c: Ctx; d: string }) => <path d={d} fill={c.hatch} className="p-con" />;
+/** płyta albo korpus w widoku z góry lub z boku: bez kreskowania */
+export const Pl = ({ d }: { d: string }) => <path d={d} className="p-con plyta" />;
 /** pełny wałek w widoku: bez kreskowania, jak na rysunkach w artykułach; `kr` — krawędzie stopni */
 export const Wal = ({ d, kr }: { d: string; kr?: string }) => <g><path d={d} className="p-con walek-kon" />{kr && <path d={kr} className="walek-kr" />}</g>;
 /** krawędź robocza albo wielkość, o której mówi karta */

@@ -269,7 +269,7 @@ export function InstructionCard() {
 export function SetupSheet() {
   return (
     <Fig id="pku" title="Karta ustawienia frezarki CNC — układ" h={318}
-      legend={[["acc", "punkt zerowy przedmiotu"], "stock"]}
+      legend={[["acc", "punkt zerowy przedmiotu"], "plyta"]}
       caption={<>Zakres według CNCCookbook i przewodnika NIMS: uchwyt i jego miejsce, punkt zerowy i rejestr korektora, lista narzędzi, kontrola pierwszej sztuki.</>}>
       {(c) => (
         <g>
@@ -279,7 +279,7 @@ export function SetupSheet() {
           {/* imadło z góry */}
           <rect x={40} y={84} width={170} height={20} className="clamp" />
           <rect x={40} y={150} width={170} height={20} className="clamp" />
-          <rect x={60} y={104} width={130} height={46} fill={c.hatch} className="p-con" />
+          <rect x={60} y={104} width={130} height={46} className="p-con plyta" />
           <rect x={30} y={104} width={10} height={46} className="clamp" />
           <circle cx={60} cy={150} r={7} className="p-fill-acc" />
           <path d="M 60 150 L 60 143 A 7 7 0 0 1 67 150 Z" className="p-con" fill="none" />

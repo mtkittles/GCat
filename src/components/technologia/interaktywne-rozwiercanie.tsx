@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
+import { Plytka, RozwiertakPion, WytaczadloPion, WiertloPion } from "@/components/fig-narzedzia";
 import { stozek } from "@/lib/otwory";
 import { czasPosuwu, etapyG76, granicaH7, naddatek, naddatekHartner, nastawa, ruchyWytaczania, sprawdzian, warstwa, warstwaZakres, wzgledemGranic } from "@/lib/rozwiercanie";
 import { useMedia } from "@/lib/ui/prefs";
@@ -87,7 +88,7 @@ export function PrzejscieRozwiercania() {
         <line x1={18} x2={342} y1={Y(-20)} y2={Y(-20)} className="p-con" />
         <T x={180} y={Y(-26.6) + 8} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
         {/* wiertło 140° */}
-        <path d={P([[cxW - wl, 4], [cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)], [cxW + wl, 4]])} className="cutter" />
+        <WiertloPion x={cxW} yTip={r1(Y(zW))} d={2 * wl} lc={r1(Y(zW)) - 14} ch={10} phi={140} />
         <path d={P([[cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)]], false)} className="p-acc thick" fill="none" />
         <path d={P([[cxW - wl, Y(zW + L118 - 0.3)], [cxW, Y(zW - 0.3) + 6], [cxW + wl, Y(zW + L118 - 0.3)]], false)} className="p-ext" fill="none" strokeDasharray="3 3" />
         <line x1={cxW - wl - 6} x2={cxW + wl + 44} y1={Y(zW + L140)} y2={Y(zW + L140)} className="p-cons" />
@@ -95,7 +96,7 @@ export function PrzejscieRozwiercania() {
         <T x={cxW} y={Y(zW) + 14} anchor="middle" cls="t-sm t-mono">Z−23</T>
         <Step x={cxW - wl - 12} y={18} n={1} />
         {/* rozwiertak, nakrój 45° */}
-        <path d={P([[cxR - wl - 1, 4], [cxR - wl - 1, Y(zR) - 9], [cxR - wl + 8, Y(zR)], [cxR + wl - 8, Y(zR)], [cxR + wl + 1, Y(zR) - 9], [cxR + wl + 1, 4]])} className="cutter" />
+        <RozwiertakPion x={cxR} yTip={Y(zR)} d={2 * wl + 2} lc={Y(zR) - 4} nakroj={9} />
         <path d={`M${r1(cxR - wl - 1)} ${r1(Y(zR) - 9)}L${r1(cxR - wl + 8)} ${Y(zR)}M${r1(cxR + wl + 1)} ${r1(Y(zR) - 9)}L${r1(cxR + wl - 8)} ${Y(zR)}`} className="p-acc thick" />
                 <T x={cxR + wl + 6} y={Y(zR) + 4} cls="t-sm t-mono">Z−22</T>
         <Step x={cxR + wl + 12} y={18} n={2} />
@@ -132,7 +133,7 @@ export function CyklRozwiercania() {
         <rect x={20} y={Y(0)} width={56} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />
         <rect x={124} y={Y(0)} width={18} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />
         <line x1={20} x2={142} y1={Y(-20)} y2={Y(-20)} className="p-con" strokeDasharray="4 3" />
-        <path d={P([[80, 6], [80, Y(z) - 7], [87, Y(z)], [113, Y(z)], [120, Y(z) - 7], [120, 6]])} className="cutter" />
+        <RozwiertakPion x={100} yTip={Y(z)} d={40} lc={Y(z) - 6} nakroj={7} />
         <line x1={80} x2={87} y1={Y(z) - 7} y2={Y(z)} className="p-acc thick" /><line x1={120} x2={113} y1={Y(z) - 7} y2={Y(z)} className="p-acc thick" />
         {stoi && <T x={100} y={Y(z) + 16} anchor="middle" cls="t-sm t-acc t-b">stop wrzeciona</T>}
         {([[START, "Z10"], [R, "R2"], [-20, "Z−20"], [Z, "Z−22"]] as const).map(([zz, s]) => <g key={s}><line x1={X0 - 4} x2={346} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={X0 - 8} y={Y(zz) + 4} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
@@ -205,7 +206,7 @@ export function EtapyG76() {
   const etapy = etapyG76(20, 2, -25, 0.2, true), dl = [0.9, 2.6, 0.9, 0.9, 1.2, 0.9], suma = dl.reduce((s, x) => s + x, 0);
   let u = play ? (t - t0) % (suma + 1) : dl[0] + dl[1] + dl[2] + dl[3], i = 0;
   while (i < etapy.length - 1 && u > dl[i]) { u -= dl[i]; i++; }
-  const e = etapy[i], f = Math.min(1, u / dl[i]), sgn = kier === "od" ? -1 : 1, K = 70;
+  const e = etapy[i], f = Math.min(1, u / dl[i]), sgn = kier === "od" ? -1 : 1, K = 30;
   const qx = (e.x0 + (e.x1 - e.x0) * f) * sgn * K, z = e.z0 + (e.z1 - e.z0) * f, Y = (zz: number) => r1(22 + (22 - zz) * 4.1);
   const cx = 104, Rw = 46, kol = kier === "do" && i >= 3 && !(i === 5 && f >= 1);
   const tipX = cx + Rw + qx, wb = kier === "do" && i >= 4;
@@ -224,8 +225,7 @@ export function EtapyG76() {
         <rect x={cx + Rw} y={Y(0)} width={196 - cx - Rw} height={Y(-20) - Y(0)} fill={c.hatch} className="p-con" />
         {([[20, "Z20 (G98)"], [2, "R2"], [-20, "Z−20"], [-25, "Z−25"]] as const).map(([zz, s]) => <g key={s}><line x1={200} x2={232} y1={Y(zz)} y2={Y(zz)} className="p-ext" /><T x={236} y={Y(zz) + 4} cls="t-sm t-mono">{s}</T></g>)}
         <line x1={cx} x2={cx} y1={4} y2={Y(-27)} className="axis-c" />
-        <rect x={cx - 26 + qx} y={4} width={52} height={Y(z) - 12} className="holder" />
-        <path d={P([[cx + 18 + qx, Y(z) - 12], [tipX, Y(z) - 3], [tipX - 4, Y(z) + 2], [cx + 14 + qx, Y(z) - 4]])} className={kol ? "p-fill-bad" : "cutter"} />
+        <WytaczadloPion x={cx + qx} yTip={Y(z)} r={Rw} s={3.07} h={Y(z) - 4} kraw={false} />
         <circle cx={tipX} cy={Y(z) - 1} r={2.4} className={kol ? "pt" : "pt-acc"} />
         {wb && <line x1={cx + Rw - 1} x2={cx + Rw - 1} y1={Y(z) + 2} y2={Y(-20)} className="p-bad thick" />}
         {i === 2 && play && <T x={cx} y={Y(-25) + 20} anchor="middle" cls="t-sm t-acc t-b">orientacja w cyklu</T>}
@@ -273,7 +273,7 @@ export function NastawaSkali() {
           {Array.from({ length: 10 }, (_, k) => { const a = (k * 36 * Math.PI) / 180; return <T key={k} x={120 + 44 * Math.sin(a)} y={104 - 44 * Math.cos(a)} anchor="middle" cls="t-sm t-mono">{k * 5}</T>; })}
         </g>
         <path d="M120 22l-6-12h12z" className="pt-acc" />
-        <rect x={232} y={94} width={92} height={16} className="holder" />
+        <rect x={232} y={92} width={92} height={20} className="nt-chwyt" />
         <path d={P([[324 + Math.max(-14, Math.min(14, n.dr * 300)), 96], [338 + Math.max(-14, Math.min(14, n.dr * 300)), 102], [324 + Math.max(-14, Math.min(14, n.dr * 300)), 108]])} className="cutter" />
         {dz !== 0 && <line x1={280} x2={280 + Math.sign(dz) * Math.max(10, Math.min(60, Math.abs(n.dr) * 300))} y1={128} y2={128} className="p-s2 thick" markerEnd={c.a("s2")} />}
         <T x={280} y={148} anchor="middle" cls="t-sm">suwak: {dz >= 0 ? "+" : ""}{pl(n.dr, 3)} mm</T>
@@ -289,16 +289,17 @@ export function GlowiceWytaczarskie() {
   const waski = useMedia("(max-width: 639px)"), [g, setG] = useState("z");
   const yt = 78, yb = 214, Rb = 52, ap = 11, yc = 150;
   const panel = (cx: number, kind: "z" | "d", c: Ctx) => {
-    const wall = (sgn: number) => { const xin = cx + sgn * Rb, xpre = cx + sgn * (Rb - ap), xo = cx + sgn * (Rb + 22); return <path d={P([[xo, yt], [xin, yt], [xin, yc], [xpre, yc + 4], [xpre, yb], [xo, yb]])} fill={c.hatch} className="p-con" />; };
-    const cart = (sgn: number) => <g>
-      <rect x={Math.min(cx + sgn * 8, cx + sgn * (Rb - 10))} y={yc - 22} width={Rb - 18} height={14} className="holder" />
-      <path d={P([[cx + sgn * (Rb - 12), yc - 22], [cx + sgn * Rb, yc - 4], [cx + sgn * (Rb - 6), yc + 2], [cx + sgn * (Rb - 18), yc - 8]])} className="cutter" />
-      <line x1={cx + sgn * Rb} y1={yc - 4} x2={cx + sgn * (Rb - 6)} y2={yc + 2} className="p-acc thick" />
+    const wall = (sgn: number) => { const xin = cx + sgn * Rb, xpre = cx + sgn * (Rb - ap), xo = cx + sgn * (Rb + 22); return <path d={P([[xo, yt], [xin, yt], [xin, yc], [xpre, yc], [xpre, yb], [xo, yb]])} fill={c.hatch} className="p-con" />; };
+    // zgrubna: dwie kasety z płytkami C (κr 90°), po lewej widać płytkę od tyłu; dokładna: jedna płytka trójkątna w kasecie
+    const kaseta = (sgn: number) => <g transform={sgn < 0 ? `translate(${2 * cx} 0) scale(-1 1)` : undefined}>
+      <path d={P([[cx + 4, yc - 34], [cx + Rb - 16, yc - 34], [cx + Rb - 5, yc - 24], [cx + Rb - 5, yc - 3], [cx + 4, yc - 3]])} className="nt-chwyt" />
+      <Plytka k="C" tip={[cx + Rb, yc]} kier={140} s={2.3} d={9.525} re={0.8} otwor={sgn > 0} cls="nt-plytka" />
+      <line x1={cx + Rb} y1={yc} x2={cx + Rb - 12} y2={yc} className="p-acc thick" />
     </g>;
     return <g key={kind}>
       {wall(-1)}{wall(1)}
-      <rect x={cx - 15} y={8} width={30} height={30} className="holder" /><rect x={cx - 30} y={38} width={60} height={yc - 60} className="holder" />
-      {kind === "z" ? <>{cart(-1)}{cart(1)}</> : cart(1)}
+      <rect x={cx - 15} y={8} width={30} height={30} className="nt-chwyt" />
+      {kind === "z" ? <><path d={P([[cx - 34, 38], [cx + 34, 38], [cx + 34, yc - 6], [cx - 34, yc - 6]])} className="opr" />{kaseta(-1)}{kaseta(1)}</> : <WytaczadloPion x={cx} yTip={yc} r={Rb} s={3.05} h={yc - 38} />}
       {kind === "d" && <g>
         <circle cx={cx - 8} cy={64} r={13} className="panel-bg" />
         {Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180; return <line key={k} x1={cx - 8 + 13 * Math.cos(a)} y1={64 - 13 * Math.sin(a)} x2={cx - 8 + (k % 3 ? 10 : 8) * Math.cos(a)} y2={64 - (k % 3 ? 10 : 8) * Math.sin(a)} className="p-acc" />; })}

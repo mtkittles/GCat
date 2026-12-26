@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { NawiertakPion, WiertloPion } from "@/components/fig-narzedzia";
 import { ruchyCyklu } from "@/lib/cykl-g83";
 import { dNawiercenia, faza, glebokoscStyku, obrotyDla, przesuniecie, stozek, styk, vNaPromieniu, zDlaPelnej } from "@/lib/otwory";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
@@ -39,7 +40,7 @@ export function GlebokoscWiertla() {
       {(c) => <g ref={ref}>
         <defs><mask id={`${id}m`}><rect x={0} y={0} width={360} height={214} fill="white" /><path d={P(wiertlo.map(([x, y]) => [x, y < 0 ? -10 : y]))} fill="black" /></mask></defs>
         <rect x={40} y={Y(0)} width={280} height={100} fill={c.hatch} className="p-con" mask={`url(#${id}m)`} />
-        <path d={P(wiertlo)} className="cutter" /><path d={`M${cx - r} ${Y(zc + L)}L${cx} ${Y(zc)}L${cx + r} ${Y(zc + L)}`} className="p-acc thick" fill="none" />
+        <WiertloPion x={cx} yTip={r1(Y(zc))} d={2 * r} lc={230} phi={Number(phi)} /><path d={`M${cx - r} ${Y(zc + L)}L${cx} ${Y(zc)}L${cx + r} ${Y(zc + L)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={Y(-26)} className="axis-c" />
         {([[0, "Z0"], [2, "R2"], [-20, "Z−20"]] as const).map(([z, s]) => <g key={s}><line x1={30} x2={44} y1={Y(z)} y2={Y(z)} className="ax" /><T x={26} y={Y(z) + (z === 2 ? 0 : z === 0 ? 9 : 4)} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
         <line x1={cx - r - 20} x2={cx + r + 70} y1={Y(pelna)} y2={Y(pelna)} className="p-cons" /><T x={cx + r + 72} y={Y(pelna) + 4} cls="t-sm">pełna ⌀</T>
@@ -176,7 +177,7 @@ export const KatyNawiertaka = zPrzykladem(function KatyNawiertaka() {
       </div>}>
       {(c) => <g ref={ref}>
         <path d={P(mat)} fill={c.hatch} className="p-con" />
-        <path d={P([[cx - R, 0], [cx - R, tipY - hW], [cx, tipY], [cx + R, tipY - hW], [cx + R, 0]])} className="cutter" />
+        <WiertloPion x={cx} yTip={tipY} d={2 * R} lc={230} phi={(360 / Math.PI) * Math.atan(R / hW)} />
         <path d={`M${cx - R} ${r1(tipY - hW)}L${cx} ${tipY}L${cx + R} ${r1(tipY - hW)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={206} className="axis-c" />
         {u >= 0.75 && (s.gdzie === "czubek" ? <circle cx={cx} cy={tipY} r={4.5} className="p-fill-s2" />
@@ -208,7 +209,7 @@ export const FazaPoWierceniu = zPrzykladem(function FazaPoWierceniu() {
         <path d={P([[16, y0], [cx - cr, y0], [cx - r, r1(y0 + cr - r)], [cx - r, 214], [16, 214]])} fill={c.hatch} className="p-con" />
         <path d={P([[344, y0], [cx + cr, y0], [cx + r, r1(y0 + cr - r)], [cx + r, 214], [344, 214]])} fill={c.hatch} className="p-con" />
         <line x1={cx - r} x2={cx - r} y1={y0} y2={214} className="p-cons" /><line x1={cx + r} x2={cx + r} y1={y0} y2={214} className="p-cons" />
-        <path d={P([[cx - Rn, -10], [cx - Rn, tipY - Rn], [cx, tipY], [cx + Rn, tipY - Rn], [cx + Rn, -10]])} className="cutter" opacity={0.85} />
+        <NawiertakPion x={cx} yTip={tipY} d={2 * Rn} lc={Math.max(Rn * 1.4, tipY + 14)} />
         <path d={`M${cx - Rn} ${r1(tipY - Rn)}L${cx} ${tipY}L${cx + Rn} ${r1(tipY - Rn)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={220} className="axis-c" />
         {u >= 0.75 && <><Dim c={c} x1={cx + r} y1={y0 + 30} x2={cx + a} y2={y0 + 30} label="s" lside={1} /><T x={cx - a - 4} y={y0 - 6} anchor="end" cls="t-sm t-mono">⌀{pl(f.d)}</T></>}

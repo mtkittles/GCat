@@ -94,7 +94,7 @@ export function ProstokatFig() {
       {(m, c) => (
         <g>
           <Stock m={m} x0={-10} y0={-10} w={100} h={70} />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <Dim x1={m.X(0)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(50)} off={-14} label="80" c={c} lside={1} />
           <Dim x1={m.X(80)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(0)} off={-14} label="50" c={c} lside={-1} />
           <W m={m} />
@@ -113,7 +113,7 @@ export function ProstokatR10Fig() {
       {(m, c) => (
         <g>
           <Stock m={m} x0={-10} y0={-10} w={100} h={70} />
-          <path d={rr(m, 0, 0, 80, 50, 10)} fill={c.hatch} className="p-con" />
+          <path d={rr(m, 0, 0, 80, 50, 10)} className="p-con plyta" />
           <Dim x1={m.X(0)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(50)} off={-14} label="80" c={c} lside={1} />
           <Dim x1={m.X(80)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(0)} off={-14} label="50" c={c} lside={-1} />
           <line x1={m.X(70)} y1={m.Y(40)} x2={m.X(77.1)} y2={m.Y(47.1)} className="p-dim" markerEnd={c.a("dim")} />
@@ -148,7 +148,7 @@ export function OtworyCyklFig() {
       caption={<>Otwory leżą w narożach prostokąta 60 × 30, przesuniętego o 20 od krawędzi półfabrykatu. Płaszczyzna R na Z+2, dno na Z−18.</>}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(70)} width={100 * m.u} height={70 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(70)} width={100 * m.u} height={70 * m.u} className="p-con plyta" />
           {H.map(([x, y], i) => <Hole key={i} m={m} x={x} y={y} d={8.5} label={i === 3 ? "4 × ⌀8,5" : undefined} />)}
           <Dim x1={m.X(0)} y1={m.Y(70)} x2={m.X(20)} y2={m.Y(70)} off={-12} label="20" c={c} lside={1} />
           <Dim x1={m.X(20)} y1={m.Y(70)} x2={m.X(80)} y2={m.Y(70)} off={-12} label="60" c={c} lside={1} />
@@ -169,7 +169,7 @@ export function WiercenieGlebokieFig() {
       caption={<>Jeden otwór w środku kostki 60 × 60 × 50. Głębokość 45 to ponad pięć średnic wiertła, dlatego cykl z pełnym wycofaniem i zagłębianiem po Q = 6.</>}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(60)} width={60 * m.u} height={60 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(60)} width={60 * m.u} height={60 * m.u} className="p-con plyta" />
           <Hole m={m} x={30} y={30} d={8} label="⌀8" />
           <Dim x1={m.X(0)} y1={m.Y(60)} x2={m.X(30)} y2={m.Y(60)} off={-12} label="30" c={c} lside={1} />
           <Dim x1={m.X(60)} y1={m.Y(30)} x2={m.X(60)} y2={m.Y(0)} off={-12} label="30" c={c} lside={-1} />
@@ -186,10 +186,10 @@ export function PrzyrostowoFig() {
   return (
     <MillFig id="z05" title="Pięć rowków 20 (frez ⌀6), rozstaw 15" range={[-16, 70, -12, 92]}
       caption={<>Wymiar 20 to droga środka freza. Pierwszy rowek zaczyna się w X10 Y10, każdy następny 15 wyżej w osi Y, głębokość 2.</>}
-      legend={[["con", "kontur gotowy"], ["stock", "materiał"], ["dim", "wymiar"]]}>
+      legend={[["con", "kontur gotowy"], ["plyta", "materiał"], ["dim", "wymiar"]]}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(80)} width={50 * m.u} height={80 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(80)} width={50 * m.u} height={80 * m.u} className="p-con plyta" />
           {[10, 25, 40, 55, 70].map((y) => <path key={y} d={slot(m, 10, 30, y, 3)} className="hole-top" />)}
           <Dim x1={m.X(10)} y1={m.Y(80)} x2={m.X(30)} y2={m.Y(80)} off={-12} label="20" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(0)} x2={m.X(10)} y2={m.Y(0)} off={12} label="10" c={c} lside={-1} />
@@ -298,7 +298,7 @@ export function KieszenFig() {
       {(m, c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(60)} width={80 * m.u} height={60 * m.u} className="p-con" style={{ fill: "none" }} />
-          <rect x={m.X(10)} y={m.Y(50)} width={60 * m.u} height={40 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(10)} y={m.Y(50)} width={60 * m.u} height={40 * m.u} className="p-con plyta" />
           <rect x={m.X(15)} y={m.Y(45)} width={50 * m.u} height={30 * m.u} className="p-cons" />
           <circle cx={m.X(15)} cy={m.Y(15)} r={5 * m.u} className="tool" />
           <Dim x1={m.X(0)} y1={m.Y(60)} x2={m.X(10)} y2={m.Y(60)} off={-12} label="10" c={c} lside={1} />
@@ -321,7 +321,7 @@ export function KompensacjaFig() {
       {(m, c) => (
         <g>
           <Stock m={m} x0={-10} y0={-10} w={90} h={65} />
-          <rect x={m.X(0)} y={m.Y(45)} width={70 * m.u} height={45 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(45)} width={70 * m.u} height={45 * m.u} className="p-con plyta" />
           <Dim x1={m.X(0)} y1={m.Y(45)} x2={m.X(70)} y2={m.Y(45)} off={-14} label="70" c={c} lside={1} />
           <Dim x1={m.X(70)} y1={m.Y(45)} x2={m.X(70)} y2={m.Y(0)} off={-14} label="45" c={c} lside={-1} />
           <line x1={m.X(-20)} y1={m.Y(-20)} x2={m.X(-1.5)} y2={m.Y(-1.5)} className="p-cons" />
@@ -342,7 +342,7 @@ export function GwintowanieFig() {
       caption={<>Otwory w narożach prostokąta 50 × 25 od punktu X20 Y20. Najpierw wiercenie ⌀6,8 na Z−20, potem gwintownik M8 × 1,25 na Z−15 z płaszczyzną R na Z+5.</>}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(65)} width={90 * m.u} height={65 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(65)} width={90 * m.u} height={65 * m.u} className="p-con plyta" />
           {H.map(([x, y], i) => (
             <g key={i}>
               <circle cx={m.X(x)} cy={m.Y(y)} r={4 * m.u} className="p-cons" />
@@ -369,7 +369,7 @@ export function HelisaFig() {
       legend={[["con", "kontur gotowy"], ["cons", "tor środka freza"], ["dim", "wymiar"]]}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(80)} width={80 * m.u} height={80 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(80)} width={80 * m.u} height={80 * m.u} className="p-con plyta" />
           <circle cx={m.X(40)} cy={m.Y(40)} r={20 * m.u} className="hole-top" />
           <circle cx={m.X(40)} cy={m.Y(40)} r={15 * m.u} className="p-cons" />
           <line x1={m.X(40)} y1={m.Y(40)} x2={m.X(29.4)} y2={m.Y(50.6)} className="p-dim" markerEnd={c.a("dim")} />
@@ -393,7 +393,7 @@ export function PodprogramFig() {
       caption={<>Wymiar 25 to droga środka freza: pierwszy rowek od X15 Y15, kolejne co 20 w osi Y, głębokość 3. Zapis dowolny — sprawdzany jest tor.</>}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(70)} width={60 * m.u} height={70 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(70)} width={60 * m.u} height={70 * m.u} className="p-con plyta" />
           {[15, 35, 55].map((y) => <path key={y} d={slot(m, 15, 40, y, 3)} className="hole-top" />)}
           <Dim x1={m.X(0)} y1={m.Y(70)} x2={m.X(15)} y2={m.Y(70)} off={-12} label="15" c={c} lside={1} />
           <Dim x1={m.X(15)} y1={m.Y(70)} x2={m.X(40)} y2={m.Y(70)} off={-12} label="25" c={c} lside={1} />
@@ -416,7 +416,7 @@ export function PlanowanieFig() {
       legend={[["con", "kontur gotowy"], ["cons", "tor środka głowicy"], ["dim", "wymiar"]]}>
       {(m, c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(60)} width={100 * m.u} height={60 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(60)} width={100 * m.u} height={60 * m.u} className="p-con plyta" />
           {[15, 30, 45].map((y) => (
             <g key={y}>
               <line x1={m.X(-30)} y1={m.Y(y)} x2={m.X(130)} y2={m.Y(y)} className="p-cons" />
@@ -486,7 +486,7 @@ export function ProgramPelnyFig() {
       {(m, c) => (
         <g>
           <Stock m={m} x0={-5} y0={-5} w={100} h={65} dy={-22} />
-          <rect x={m.X(0)} y={m.Y(55)} width={90 * m.u} height={55 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(55)} width={90 * m.u} height={55 * m.u} className="p-con plyta" />
           {[25, 65].map((x) => <Hole key={x} m={m} x={x} y={27} d={8} label={x === 65 ? "2 × ⌀8" : undefined} />)}
           <Dim x1={m.X(0)} y1={m.Y(55)} x2={m.X(90)} y2={m.Y(55)} off={-14} label="90" c={c} lside={1} />
           <Dim x1={m.X(90)} y1={m.Y(55)} x2={m.X(90)} y2={m.Y(0)} off={-14} label="55" c={c} lside={-1} />

@@ -1266,6 +1266,23 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .fig .allow { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
 .fig .spindle { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; }
 .fig .holder { fill: color-mix(in srgb, var(--ink) 14%, transparent); stroke: var(--ink-2); stroke-width: 1; }
+/* narzędzia obrotowe (paczka 4b): korpus, rowek, krawędź na widocznej stronie, zarys, chwyt, oprawka */
+:is(.fig, .tech-thumb) .nt-korpus { fill: color-mix(in srgb, var(--ink) 24%, var(--paper)); stroke: none; }
+:is(.fig, .tech-thumb) .nt-sam { stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .tech-thumb) .nt-rowek { fill: color-mix(in srgb, var(--ink) 46%, var(--paper)); stroke: none; }
+:is(.fig, .tech-thumb) .nt-kraw { fill: none; stroke: var(--ink); stroke-width: .7; }
+:is(.fig, .tech-thumb) .nt-zwoj { fill: none; stroke: var(--ink-2); stroke-width: .6; }
+:is(.fig, .tech-thumb) .nt-obrys { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+:is(.fig, .tech-thumb) .nt-okrag { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+:is(.fig, .tech-thumb) .nt-chwyt { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .tech-thumb) .opr { fill: color-mix(in srgb, var(--ink) 10%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
+:is(.fig, .tech-thumb) .wrzec { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
+:is(.fig, .tech-thumb) .mch { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
+:is(.fig, .tech-thumb) .mch-stol { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
+:is(.fig, .tech-thumb) .nt-plytka { fill: color-mix(in srgb, var(--ink) 34%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .tech-thumb) .nt-otw { fill: var(--paper); stroke: var(--ink); stroke-width: .8; }
+:is(.fig, .tech-thumb) .nt-piasta { stroke-dasharray: none; }
+:is(.fig, .tech-thumb) .opr-w { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke: none; }
 .fig .cutter { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: var(--ink); stroke-width: 1; }
 /* noże i wałki z biblioteki (fig-narzedzia: Noz, Walek): wypełnienia kryjące, żeby nic nie prześwitywało przez narzędzie */
 :is(.fig, .jog-view, .tech-thumb) .noz-op { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
@@ -1273,14 +1290,16 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 :is(.fig, .jog-view, .tech-thumb) .noz-otw { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .walek { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: none; }
 .fig .walek-kon { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+:is(.fig, .jog-view, .tech-thumb) .plyta { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }   /* płyta albo korpus w widoku, bez kreskowania */
 :is(.fig, .jog-view, .tech-thumb) .walek-kr { fill: none; stroke: var(--ink); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .uchwyt { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
 :is(.fig, .jog-view, .tech-thumb) .szczeka { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .urwanie { fill: none; stroke: var(--ink-2); stroke-width: 1; }
 .jog-view .p-con { stroke: var(--ink); stroke-width: 1.4; }
 .lj-tool.is-bad :is(.noz-op, .noz-pl) { stroke: var(--red); }
-.lg-walek { height: 9px !important; border: 1px solid var(--ink) !important; background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.lg-noz { height: 9px !important; border: 1px solid var(--ink-2) !important; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+.lg-walek, .lg-plyta { height: 9px !important; border: 1px solid var(--ink) !important; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.lg-noz, .lg-frez { height: 9px !important; border: 1px solid var(--ink-2) !important; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+.fig .plyta ~ .panel-bg { fill: var(--paper); stroke: var(--ink); }   /* otwór i kieszeń w płycie pokazanej w widoku */
 .fig .panel-bg { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: var(--line); }
 .fig .step { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 1; }
 .fig .step-n { font: 700 var(--fs-label)/1 var(--font-mono); fill: var(--ink); stroke: none; }

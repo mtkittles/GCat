@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Fig, T, type Ctx } from "@/components/fig";
 import { miniPomiar } from "./figs-mini-pomiar";
 import { miniProces } from "./figs-mini-proces";
-import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wal } from "./mini-wspolne";
-import { FrezPion, Gwintownik, Noz, Plytka, Wiertlo } from "@/components/fig-narzedzia";
+import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Pl, Wal } from "./mini-wspolne";
+import { FrezPion, Gwintownik, Noz, Plytka, Wiertlo, FrezTeowyPion, GlowicaBok, NawiertakPion, Ostrza, RozwiertakPion, WiertloPlytkiPion, WytaczadloPion } from "@/components/fig-narzedzia";
 import type { Pkt } from "@/lib/metody";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
@@ -37,7 +37,7 @@ const Rodzaje = () => (
     <FrezPion id="mnr1" x={48} yTip={150} d={46} lc={78} ch={46} dCh={30} /><Kr d="M25 150H71" />
     <FrezPion id="mnr2" x={122} yTip={150} d={46} lc={78} ch={46} dCh={30} k="kulisty" /><Kr d="M99 127A23 23 0 0 0 145 127" />
     <FrezPion id="mnr3" x={196} yTip={150} d={50} lc={62} ch={62} dCh={30} k="fazowy" dt={8} kat={90} /><Kr d="M171 129L192 150" /><Kr d="M221 129L200 150" />
-    <rect x={260} y={26} width={26} height={64} className="holder" /><rect x={266} y={90} width={14} height={36} className="cutter" /><rect x={242} y={126} width={62} height={24} rx={2} className="cutter" /><Kr d="M242 126V150" /><Kr d="M304 126V150" />
+    <FrezTeowyPion x={273} yTip={150} d={62} b={26} dn={29} hn={66} ds={35} hs={58} /><Kr d="M242 124V150H304V124" />
   </g>}</Mini>
 );
 const Palcowy = () => (
@@ -56,18 +56,15 @@ const Kulisty = () => (
 const Glowica = () => (
   <Mini id="glo" title="Głowica frezowa planuje płytę">{(c) => <g>
     <Mat c={c} d={P([[20, 128], [246, 128], [262, 112], [300, 112], [300, 168], [20, 168]])} />
-    {/* z lewej płytkę zasłania korpus, z prawej widać powierzchnię natarcia (obrót w prawo) */}
-    <Plytka k="S" tip={[74, 128]} kier={90} s={2.6} cls="met-plytka" otwor={false} />
-    <rect x={134} y={14} width={52} height={36} className="holder" /><path d={P([[84, 50], [236, 50], [256, 100], [234, 122], [86, 122], [64, 100]])} style={{ fill: "var(--paper)" }} /><path d={P([[84, 50], [236, 50], [256, 100], [234, 122], [86, 122], [64, 100]])} className="cutter" />
-    <Plytka k="S" tip={[246, 128]} kier={90} s={2.6} cls="met-plytka" /><Kr d="M246 128L262 112" />
-    <Obrot c={c} x={160} y={34} r={50} />
+    <GlowicaBok x={174} yTip={128} d={144} hs={26} kraw={false} /><Kr d="M246 128L262 112" />
+    <Obrot c={c} x={174} y={24} r={46} />
   </g>}</Mini>
 );
 const Teowy = () => (
   <Mini id="teo" title="Frez do rowków teowych w rowku">{(c) => <g>
     <Mat c={c} d={P([[40, 62], [140, 62], [140, 112], [104, 112], [104, 148], [216, 148], [216, 112], [180, 112], [180, 62], [280, 62], [280, 170], [40, 170]])} />
-    <rect x={136} y={10} width={48} height={26} className="holder" /><rect x={148} y={36} width={24} height={78} className="cutter" /><rect x={104} y={112} width={112} height={36} className="cutter" />
-    <Kr d="M104 112V148" /><Kr d="M216 112V148" /><Kr d="M104 112H140" /><Kr d="M180 112H216" />
+    <FrezTeowyPion x={160} yTip={148} d={112} b={36} dn={36} hn={106} ds={52} hs={34} />
+    <Kr d="M104 112V148" /><Kr d="M216 112V148" /><Kr d="M104 112H142" /><Kr d="M178 112H216" />
   </g>}</Mini>
 );
 const Fazowy = () => (
@@ -86,16 +83,14 @@ const WiertloKrete = () => (
 const WiertloPlytki = () => (
   <Mini id="wpl" title="Wiertło z płytką środkową i obwodową">{(c) => <g>
     <Otwor c={c} x={160} r={42} dno={[[118, 142], [202, 142]]} y1={170} />
-    <rect x={106} y={8} width={108} height={26} className="holder" /><path d={P([[122, 34], [198, 34], [198, 124], [180, 136], [140, 136], [122, 124]])} className="cutter" />
-    <path d={P([[156, 142], [158, 120], [202, 120], [202, 142]])} className="holder" />
-    <path d={P([[118, 142], [118, 122], [146, 118], [148, 142]])} className="met-plytka" /><path d={P([[168, 142], [170, 120], [202, 122], [202, 142]])} className="met-plytka" />
+    <WiertloPlytkiPion x={160} yTip={142} d={84} h={112} hk={22} />
     <Os d="M160 4V166" />
   </g>}</Mini>
 );
 const Nawiertak = () => (
   <Mini id="naw" title="Nawiertak NC nad wgłębieniem">{(c) => <g>
     <Mat c={c} d={P([[24, 96], [118, 96], [160, 138], [202, 96], [296, 96], [296, 168], [24, 168]])} />
-    <rect x={126} y={6} width={68} height={76} className="cutter" /><path d={P([[126, 82], [194, 82], [160, 116]])} className="cutter" /><path d="M160 12V108" className="met-rowek" />
+    <NawiertakPion x={160} yTip={116} d={68} lc={92} ch={18} />
     <Kr d="M126 82L160 116L194 82" /><Kr d="M118 96L160 138L202 96" /><Posuw c={c} d="M222 40V78" />
   </g>}</Mini>
 );
@@ -109,9 +104,9 @@ const GwintownikMini = () => (
 );
 const FrezGwint = () => (
   <Mini id="fgw" title="Frez do gwintów obiega otwór">{(c) => <g>
-    <path d={`M30 14H290V166H30ZM${160 + 68} 90A68 68 0 1 0 ${160 - 68} 90A68 68 0 1 0 ${160 + 68} 90Z`} fillRule="evenodd" fill={c.hatch} className="p-con" />
+    <path d={`M30 14H290V166H30ZM${160 + 68} 90A68 68 0 1 0 ${160 - 68} 90A68 68 0 1 0 ${160 + 68} 90Z`} fillRule="evenodd" className="p-con plyta" />
     <circle cx={160} cy={90} r={61} className="p-acc" fill="none" strokeDasharray="4 3" />
-    <circle cx={196} cy={90} r={32} className="cutter" /><circle cx={196} cy={90} r={17} className="holder" /><Kr d={L(luk(196, 90, 32, -42, 42))} />
+    <Ostrza x={196} y={90} d={64} obrot={0} /><Kr d={L(luk(196, 90, 32, -42, 42))} />
     <Posuw c={c} d={L(luk(160, 90, 36, 62, 205))} /><circle cx={160} cy={90} r={2.5} className="pt" />
   </g>}</Mini>
 );
@@ -119,15 +114,15 @@ const RozwiertakMini = () => (
   <Mini id="roz" title="Rozwiertak zdejmuje cienki naddatek">{(c) => <g>
     <Otwor c={c} x={160} r={32} y0={70} y1={168} />
     <path d={P([[128, 122], [135, 130], [135, 168], [128, 168]])} className="met-wior-f" /><path d={P([[192, 122], [185, 130], [185, 168], [192, 168]])} className="met-wior-f" />
-    <rect x={142} y={6} width={36} height={34} className="holder" /><path d={P([[128, 40], [192, 40], [192, 122], [184, 132], [136, 132], [128, 122]])} className="cutter" />
-    {[143, 160, 177].map((x) => <path key={x} d={`M${x} 46V128`} className="met-rowek" />)}<Kr d="M128 122L136 132" /><Kr d="M192 122L184 132" />
+    <RozwiertakPion x={160} yTip={132} d={64} lc={104} nakroj={9} ch={22} dCh={56} />
+    <Kr d="M128 122L136 132" /><Kr d="M192 122L184 132" />
   </g>}</Mini>
 );
 const WytaczadloG = ({ c }: { c: Ctx }) => (
   <g>
     <Mat c={c} d={P([[40, 82], [104, 82], [104, 136], [114, 136], [114, 170], [40, 170]])} /><Mat c={c} d={P([[216, 82], [280, 82], [280, 170], [206, 170], [206, 136], [216, 136]])} />
-    <rect x={136} y={6} width={48} height={34} className="holder" /><rect x={124} y={40} width={72} height={56} className="cutter" /><rect x={132} y={96} width={64} height={26} className="holder" />
-    <path d={P([[190, 100], [216, 134], [206, 140], [186, 124]])} className="met-plytka" /><Kr d="M216 134L206 140" /><Obrot c={c} x={160} y={26} r={46} /><Os d="M160 4V172" />
+    <WytaczadloPion x={160} yTip={136} r={56} s={3.6} h={130} />
+    <Obrot c={c} x={160} y={26} r={46} /><Os d="M160 4V172" />
   </g>
 );
 const Wytaczadlo = () => <Mini id="wyt" title="Wytaczadło: obraca się narzędzie">{(c) => <WytaczadloG c={c} />}</Mini>;
@@ -183,7 +178,7 @@ const Obroty = () => (
 );
 const PosuwMini = () => (
   <Mini id="ofz" title="Cztery kolejne ślady ostrzy w odstępie fz">{(c) => <g>
-    <Mat c={c} d={`M40 40H296V140H40Z`} /><path d="M40 41H196A49 49 0 0 1 196 139H40Z" className="panel-bg" /><path d="M40 40H196M40 140H196" className="p-con" />
+    <Pl d="M40 40H296V140H40Z" /><path d="M40 41H196A49 49 0 0 1 196 139H40Z" className="panel-bg" /><path d="M40 40H196M40 140H196" className="p-con" />
     {[0, 1, 2, 3].map((i) => <path key={i} d={`M${120 + i * 26} 42A48 48 0 0 1 ${120 + i * 26} 138`} className={i === 3 ? "p-acc thick" : "p-acc"} fill="none" opacity={0.45 + i * 0.18} />)}
     <path d="M194 90H220" className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><Napis x={208} y={80} acc>fz</Napis><Posuw c={c} d="M60 90H104" /><Napis x={82} y={78}>vf</Napis>
   </g>}</Mini>
@@ -192,7 +187,7 @@ const Grubosc = () => {
   const R = 92, f = 26, A = 62, w = (a: number): Pkt => [150 + R * Math.sin((a * Math.PI) / 180), 164 - R * Math.cos((a * Math.PI) / 180)];
   const zew = Array.from({ length: 31 }, (_, i) => w((A * i) / 30)), wew = zew.map(([x, y]) => [x - f, y] as Pkt);
   return <Mini id="ohx" title="Warstwa cieńsza niż posuw na ostrze">{(c) => <g>
-    <Mat c={c} d={P([[24, 24], [296, 24], [296, zew[30][1]], ...[...zew].reverse(), [124, 72], [24, 72]])} />
+    <Pl d={P([[24, 24], [296, 24], [296, zew[30][1]], ...[...zew].reverse(), [124, 72], [24, 72]])} />
     <path d={P([...zew, ...[...wew].reverse()])} className="met-wior-f" />
     <path d={`M${n2(wew[30][0])} ${n2(zew[30][1] + 12)}H${n2(zew[30][0])}`} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><Napis x={zew[30][0] - f / 2} y={zew[30][1] + 30}>fz</Napis>
     {(() => { const p = w(38), q: Pkt = [p[0] - f * 0.6 * Math.sin((38 * Math.PI) / 180), p[1] + f * 0.6 * Math.cos((38 * Math.PI) / 180)]; return <g><path d={L([q, p])} className="p-acc thick" /><Napis x={q[0] - 12} y={q[1] + 14} acc>h</Napis></g>; })()}
@@ -201,7 +196,7 @@ const Grubosc = () => {
 };
 const Czas = () => (
   <Mini id="ocz" title="Czas to droga podzielona przez posuw">{(c) => <g>
-    <Mat c={c} d="M64 84H222V130H64Z" /><rect x={246} y={56} width={34} height={28} rx={2} className="cutter" /><Kr d="M246 56V84" />
+    <path d="M64 74H222V130H64Z" className="p-con plyta" /><FrezPion x={263} yTip={84} d={34} lc={44} ch={26} /><Kr d="M246 66V84" />
     <Posuw c={c} d="M246 70H50" /><path d="M50 150H246" className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><path d="M50 60V156M246 88V156" className="p-ext" /><Napis x={148} y={170} acc>droga</Napis><Napis x={148} y={60}>vf</Napis>
     <circle cx={56} cy={32} r={18} className="p-con" fill="none" /><path d="M56 20V32L65 38" className="p-acc thick" fill="none" />
   </g>}</Mini>

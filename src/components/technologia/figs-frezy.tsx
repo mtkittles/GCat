@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Pt, Step, T, type Ctx } from "@/components/fig";
-import { FrezPion, Plytka, srodekPlytki } from "@/components/fig-narzedzia";
+import { FrezPion, Plytka, srodekPlytki, FrezTarczowyBok, FrezTarczowyCzolo, FrezTeowyPion, GlowicaBok } from "@/components/fig-narzedzia";
+import { NARZEDZIA } from "@/lib/frezy2d";
 import { CzoloFreza, DoborFrezu, FaceMillPosition, FazaPrzekroj, GrzbietyPrzekroj, KlinPo, NarozePr, PlaszczyznyPs, PytanieR2, RowekTeowy, WysiegFreza } from "@/components/figs-lazy";
 
 /*
@@ -36,7 +37,7 @@ export function BallBullDe() {
         <g>
           <path d={`M 14 ${y0} H ${bx - hb} A ${R} ${R} 0 0 0 ${bx + hb} ${y0} H ${ux - ht} A ${re} ${re} 0 0 0 ${ux - R + re} ${y0 + apT} H ${ux + R - re} A ${re} ${re} 0 0 0 ${ux + ht} ${y0} H 346 V 226 H 14 Z`} fill={c.hatch} className="p-con" />
           {/* frez kulisty */}
-          <FrezPion id="tkb-k" x={bx} yTip={bc + R} d={2 * R} lc={bc + R - 46} k="kulisty" z={4} />
+          <FrezPion id="tkb-k" x={bx} yTip={bc + R} d={2 * R} lc={bc + R - 46} k="kulisty" />
           <path d={`M ${bx - hb} ${y0} A ${R} ${R} 0 0 0 ${bx + hb} ${y0}`} className="p-acc thick" />
           <line x1={bx} y1={34} x2={bx} y2={y0 + apB + 14} className="axis-c" />
           {/* frez z promieniem naroża */}
@@ -79,7 +80,7 @@ export function Scallops() {
         <g>
           <path d={d} fill={c.hatch} className="p-con" />
           {xs.filter((x) => x !== t).map((x) => <circle key={x} cx={x} cy={cy} r={R} className="p-cons" />)}
-          <FrezPion id="tks" x={t} yTip={cy + R} d={2 * R} lc={cy + R - 36} k="kulisty" z={4} />
+          <FrezPion id="tks" x={t} yTip={cy + R} d={2 * R} lc={cy + R - 36} k="kulisty" />
           <line x1={t} y1={30} x2={t} y2={yb + 8} className="axis-c" />
           <line x1={a0} y1={56} x2={a0} y2={cy} className="p-ext" /><line x1={a1} y1={56} x2={a1} y2={cy} className="p-ext" />
           <Dim c={c} x1={a0} y1={60} x2={a1} y2={60} label="s" lside={-1} />
@@ -203,39 +204,37 @@ export function FaceMillParts() {
 
 /* ================= frez tarczowy i frez teowy ================= */
 export function DiscTSlot() {
+  const A = NARZEDZIA.tarczowy, B = NARZEDZIA.teowy, u = 1.5, v = 2.85;  // px na mm
+  const b = (A.b / 2) * u, R = (A.d / 2) * u, otw = (A.otwor / 2) * u, x = 90, y = 100, dno = y + R;
+  const t = 270, yT = 186, D = (B.d / 2) * v, h = B.b * v, g = 6 * v; // rowek pod śrubę M10: gardziel 12 mm
   return (
     <Fig id="tkt" code="T" title="Frez tarczowy i frez do rowków teowych" h={256}
       legend={[["acc", "krawędzie skrawające"], "dim", "stock"]}
-      caption={<>Oba przekroje oglądasz wzdłuż kierunku posuwu. Frez tarczowy ma oś poziomą i szerokość tarczy b, frez do rowków teowych ma oś pionową, średnicę D i wysokość części roboczej.</>}>
+      caption={<>Oba przekroje oglądasz wzdłuż kierunku posuwu. Frez tarczowy 80 × 10 ma oś poziomą i szerokość b, frez do rowków teowych 21 × 9 ma oś pionową i średnicę D; każdy we własnej skali.</>}>
       {(c) => (
         <g>
-          {/* frez tarczowy */}
-          <path d={P([[20, 120], [78, 120], [78, 160], [102, 160], [102, 120], [160, 120], [160, 220], [20, 220]])} fill={c.hatch} className="p-con" />
-          <rect x={10} y={94} width={156} height={12} className="holder" />
-          <line x1={6} y1={100} x2={170} y2={100} className="axis-c" />
-          <rect x={78} y={40} width={24} height={120} rx={2} className="cutter" />
-          <line x1={78} y1={160} x2={102} y2={160} className="p-acc thick" />
-          <line x1={78} y1={138} x2={78} y2={160} className="p-acc thick" /><line x1={102} y1={138} x2={102} y2={160} className="p-acc thick" />
-          <line x1={90} y1={34} x2={90} y2={58} className="p-ext" /><Step x={90} y={26} n={1} />
-          <line x1={128} y1={172} x2={100} y2={160} className="p-ext" /><Step x={136} y={176} n={2} />
-          <line x1={50} y1={148} x2={78} y2={150} className="p-ext" /><Step x={42} y={146} n={3} />
-          <line x1={30} y1={86} x2={30} y2={94} className="p-ext" /><Step x={30} y={78} n={4} />
-          <Dim c={c} x1={78} y1={232} x2={102} y2={232} label="b" lside={1} />
-          <line x1={78} y1={160} x2={78} y2={236} className="p-ext" /><line x1={102} y1={160} x2={102} y2={236} className="p-ext" />
+          {/* frez tarczowy na trzpieniu ⌀27 */}
+          <path d={P([[20, 118], [x - b, 118], [x - b, dno], [x + b, dno], [x + b, 118], [160, 118], [160, 220], [20, 220]])} fill={c.hatch} className="p-con" />
+          <rect x={10} y={y - otw} width={156} height={2 * otw} className="nt-chwyt" />
+          <FrezTarczowyBok x={x} y={y} d={2 * R} b={2 * b} />
+          <line x1={6} y1={y} x2={170} y2={y} className="axis-c" />
+          <path d={`M${x - b} ${dno - 24}V${dno}H${x + b}V${dno - 24}`} className="p-acc thick" fill="none" />
+          <line x1={x} y1={34} x2={x} y2={y - R - 2} className="p-ext" /><Step x={x} y={26} n={1} />
+          <line x1={128} y1={176} x2={x + 3} y2={dno} className="p-ext" /><Step x={136} y={180} n={2} />
+          <line x1={50} y1={146} x2={x - b} y2={148} className="p-ext" /><Step x={42} y={144} n={3} />
+          <line x1={30} y1={68} x2={30} y2={y - otw} className="p-ext" /><Step x={30} y={60} n={4} />
+          <Dim c={c} x1={x - b} y1={232} x2={x + b} y2={232} label="b" lside={1} />
+          <line x1={x - b} y1={dno} x2={x - b} y2={236} className="p-ext" /><line x1={x + b} y1={dno} x2={x + b} y2={236} className="p-ext" />
           {/* frez teowy */}
-          <path d={P([[190, 90], [258, 90], [258, 160], [238, 160], [238, 188], [302, 188], [302, 160], [282, 160], [282, 90], [350, 90], [350, 220], [190, 220]])} fill={c.hatch} className="p-con" />
-          <rect x={255} y={14} width={30} height={52} className="holder" />
-          <rect x={263} y={66} width={14} height={98} className="cutter" />
-          <rect x={240} y={163} width={60} height={22} rx={2} className="cutter" />
-          <line x1={240} y1={163} x2={240} y2={185} className="p-acc thick" /><line x1={300} y1={163} x2={300} y2={185} className="p-acc thick" />
-          <line x1={240} y1={163} x2={263} y2={163} className="p-acc" /><line x1={277} y1={163} x2={300} y2={163} className="p-acc" />
-          <line x1={240} y1={185} x2={300} y2={185} className="p-acc" />
-          <line x1={270} y1={8} x2={270} y2={200} className="axis-c" />
-          <line x1={300} y1={60} x2={277} y2={78} className="p-ext" /><Step x={308} y={54} n={5} />
-          <line x1={226} y1={112} x2={258} y2={120} className="p-ext" /><Step x={218} y={110} n={6} />
-          <line x1={326} y1={200} x2={302} y2={182} className="p-ext" /><Step x={334} y={206} n={7} />
-          <line x1={240} y1={185} x2={240} y2={236} className="p-ext" /><line x1={300} y1={185} x2={300} y2={236} className="p-ext" />
-          <Dim c={c} x1={240} y1={232} x2={300} y2={232} label="D" lside={1} />
+          <path d={P([[190, 112], [t - g, 112], [t - g, yT - h], [t - D, yT - h], [t - D, yT], [t + D, yT], [t + D, yT - h], [t + g, yT - h], [t + g, 112], [350, 112], [350, 220], [190, 220]])} fill={c.hatch} className="p-con" />
+          <FrezTeowyPion x={t} yTip={yT} d={2 * D} b={h} dn={B.dn * v} hn={B.l3 * v} ds={B.ds * v} hs={yT - B.l3 * v - 10} />
+          <path d={`M${t - (B.dn / 2) * v} ${yT - h}H${t - D}V${yT}H${t + D}V${yT - h}H${t + (B.dn / 2) * v}`} className="p-acc thick" fill="none" />
+          <line x1={t} y1={6} x2={t} y2={200} className="axis-c" />
+          <line x1={312} y1={86} x2={t + 12} y2={yT - B.l3 * v + 8} className="p-ext" /><Step x={320} y={82} n={5} />
+          <line x1={226} y1={134} x2={t - 12} y2={142} className="p-ext" /><Step x={218} y={132} n={6} />
+          <line x1={326} y1={204} x2={t + D} y2={yT - 6} className="p-ext" /><Step x={334} y={208} n={7} />
+          <line x1={t - D} y1={yT} x2={t - D} y2={236} className="p-ext" /><line x1={t + D} y1={yT} x2={t + D} y2={236} className="p-ext" />
+          <Dim c={c} x1={t - D} y1={232} x2={t + D} y2={232} label="D" lside={1} />
         </g>
       )}
     </Fig>
@@ -250,11 +249,11 @@ export function ChamferMill() {
   const ym = top + cc / 2, rm = rt + (tip - ym);   // średnica skrawania w połowie fazy
   return (
     <Fig id="tkf-faza" code="45°" title="Frez do fazowania na krawędzi — średnica skrawania" h={228}
-      legend={[["acc", "krawędź skrawająca"], "dim", "stock"]}
+      legend={[["acc", "krawędź skrawająca"], "dim", "plyta"]}
       caption={<>Stożek 90° z czołem ściętym na średnicy dₜ, czoło na głębokości h poza ścianą detalu, faza c. Program w karcie zakłada ostry wierzchołek, dₜ = 0.</>}>
       {(c) => (
         <g>
-          <path d={P([[14, top], [wall - cc, top], [wall, top + cc], [wall, 214], [14, 214]])} fill={c.hatch} className="p-con" />
+          <path d={P([[14, top], [wall - cc, top], [wall, top + cc], [wall, 214], [14, 214]])} className="p-con plyta" />
           <FrezPion id="tkf" x={ax} yTip={tip} d={2 * rMax} lc={rMax - rt + 6} ch={coneTop - 6 - 24} k="fazowy" dt={2 * rt} kat={90} />
           <line x1={ax - rMax} y1={coneTop} x2={ax - rt} y2={tip} className="p-acc thick" />
           <line x1={ax} y1={16} x2={ax} y2={tip + 16} className="axis-c" />
@@ -280,7 +279,7 @@ export function ChamferMill() {
 
 /* ================= sylwetki frezów (porównanie) ================= */
 function Sil({ x, y, kind, label }: { x: number; y: number; kind: string; label: string }) {
-  const shank = <rect x={x - 9} y={y} width={18} height={30} className="holder" />;
+  const shank = <rect x={x - 14} y={y} width={28} height={30} className="nt-chwyt" />;
   let head: ReactNode = null;
   switch (kind) {
     // frezy trzpieniowe z biblioteki rysunków (fig-narzedzia): rowki śrubowe, ten sam styl co w kartach i lekcjach
@@ -288,16 +287,11 @@ function Sil({ x, y, kind, label }: { x: number; y: number; kind: string; label:
     case "kulisty": head = <><FrezPion id="tkm-k" x={x} yTip={y + 80} d={28} lc={50} k="kulisty" /><path d={`M ${x - 14} ${y + 66} A 14 14 0 0 0 ${x + 14} ${y + 66}`} className="p-acc thick" /></>; break;
     case "naroze": head = <><FrezPion id="tkm-n" x={x} yTip={y + 78} d={28} lc={48} k="naroze" re={6} /><path d={`M ${x - 14} ${y + 72} A 6 6 0 0 0 ${x - 8} ${y + 78} H ${x + 8} A 6 6 0 0 0 ${x + 14} ${y + 72}`} className="p-acc thick" /></>; break;
     case "fazowy": head = <><FrezPion id="tkm-f" x={x} yTip={y + 72} d={36} lc={42} k="fazowy" dt={6} kat={(2 * Math.atan(15 / 28) * 180) / Math.PI} /><line x1={x - 18} y1={y + 44} x2={x - 3} y2={y + 72} className="p-acc thick" /><line x1={x + 18} y1={y + 44} x2={x + 3} y2={y + 72} className="p-acc thick" /></>; break;
-    case "glowica": head = <><rect x={x - 32} y={y + 40} width={64} height={26} rx={2} className="cutter" />{[-28, 20].map((dx) => <rect key={dx} x={x + dx} y={y + 58} width={8} height={10} className="holder" />)}<line x1={x - 32} y1={y + 68} x2={x - 24} y2={y + 68} className="p-acc thick" /><line x1={x + 24} y1={y + 68} x2={x + 32} y2={y + 68} className="p-acc thick" /></>; break;
-    case "tarczowy": {
-      // 16 zębów: grzbiet na promieniu 32, wręb do 27 (ostrza na obwodzie)
-      const zab = Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2, b = a + (Math.PI * 2) / 16 * 0.62;
-        return `${i ? "L" : "M"} ${x + 32 * Math.cos(a)} ${y + 46 + 32 * Math.sin(a)} L ${x + 27 * Math.cos(b)} ${y + 46 + 27 * Math.sin(b)}`; }).join(" ") + " Z";
-      head = <><path d={zab} className="cutter" /><path d={zab} className="p-acc" fill="none" /><circle cx={x} cy={y + 46} r={8} className="holder" /></>; break;
-    }
-    case "teowy": head = <><rect x={x - 5} y={y + 30} width={10} height={36} className="cutter" /><rect x={x - 24} y={y + 66} width={48} height={12} rx={1.5} className="cutter" /><line x1={x - 24} y1={y + 66} x2={x - 24} y2={y + 78} className="p-acc thick" /><line x1={x + 24} y1={y + 66} x2={x + 24} y2={y + 78} className="p-acc thick" /></>; break;
+    case "glowica": head = <><GlowicaBok x={x} yTip={y + 76} d={54} hs={16} kraw={false} /><path d={`M${x - 27} ${y + 76}h54`} className="p-acc thick" /></>; break;
+    case "tarczowy": head = <FrezTarczowyCzolo x={x} y={y + 44} d={68} />; break;
+    case "teowy": head = <><FrezTeowyPion x={x} yTip={y + 78} d={42} b={18} dn={20} hn={46} ds={24} hs={32} /><path d={`M${x - 21} ${y + 60}v18h42v-18`} className="p-acc thick" fill="none" /></>; break;
   }
-  return <g>{kind !== "tarczowy" && shank}{head}<T x={x} y={y + 96} anchor="middle" cls="t-sm">{label}</T></g>;
+  return <g>{!["tarczowy", "teowy", "glowica"].includes(kind) && shank}{head}<T x={x} y={y + 96} anchor="middle" cls="t-sm">{label}</T></g>;
 }
 export function MillTypes() {
   return (

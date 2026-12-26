@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { FrezPion, Noz } from "@/components/fig-narzedzia";
+import { FrezPion, Noz, Ostrza } from "@/components/fig-narzedzia";
 import Strz from "@/components/sily/Strz";
 import type { Pkt } from "@/lib/metody";
-import { Kr, krzywa, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wal, Wym } from "./mini-wspolne";
+import { Kr, krzywa, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Pl, Wal, Wym } from "./mini-wspolne";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
 /* Miniatury działów Podstawy, Proces skrawania, Proces technologiczny i Strategie (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
@@ -40,8 +40,8 @@ const Toczenie = () => (
 );
 const Frezowanie = () => (
   <Mini id="p-frezowanie" title="Obraca się frez, a przedmiot i narzędzie zbliżają się posuwem">{(c) => <g>
-    <Mat c={c} d={`${L([[20, 112], [160, 112], ...luk(160, 68, 44, -90, -6)])}H300V168H20Z`} />
-    <circle cx={160} cy={68} r={44} className="cutter" /><circle cx={160} cy={68} r={20} className="holder" />{[-20, 70, 160, 250].map((a) => <path key={a} d={L([luk(160, 68, 22, a, a)[0], luk(160, 68, 44, a - 16, a - 16)[0]])} className="met-rowek" />)}
+    <Pl d={`${L([[20, 112], [160, 112], ...luk(160, 68, 44, -90, -6)])}H300V168H20Z`} />
+    <Ostrza x={160} y={68} d={88} obrot={-48} okrag={false} />
     <Kr d={L(luk(160, 68, 44, -90, -6))} /><Glowny c={c} d={L(luk(160, 68, 32, 165, 25))} /><Posuw c={c} d="M222 40H280" />
   </g>}</Mini>
 );
@@ -135,7 +135,7 @@ const Struktura = () => (
 const Baza = ({ x, y, k, t }: { x: number; y: number; k: "lewo" | "dol"; t: string }) => { const s = k === "lewo" ? -1 : 0, q = k === "dol" ? 1 : 0; return <g><path d={k === "lewo" ? `M${x} ${y - 8}L${x - 13} ${y}L${x} ${y + 8}Z` : `M${x - 8} ${y}L${x} ${y + 13}L${x + 8} ${y}Z`} className="mz-on" /><path d={`M${x + s * 13} ${y + q * 13}L${x + s * 24} ${y + q * 22}`} className="p-con" /><rect x={k === "lewo" ? x - 50 : x - 13} y={k === "lewo" ? y - 13 : y + 20} width={26} height={24} className="p-con" style={{ fill: "var(--paper)" }} /><Napis x={k === "lewo" ? x - 37 : x} y={k === "lewo" ? y + 5 : y + 38} px={17}>{t}</Napis></g>; };
 const Bazy = () => (
   <Mini id="t-bazy" title="Wymiary otworu liczone od dwóch baz">{(c) => <g>
-    <Mat c={c} d="M84 14H262V122H84Z" /><circle cx={194} cy={58} r={20} className="hole" /><Os d="M194 28V88M164 58H224" /><Kr d="M84 14V122H262" />
+    <Pl d="M84 14H262V122H84Z" /><circle cx={194} cy={58} r={20} className="hole" /><Os d="M194 28V88M164 58H224" /><Kr d="M84 14V122H262" />
     <Baza x={84} y={90} k="lewo" t="A" /><Baza x={232} y={122} k="dol" t="B" /><path d="M194 84V152M84 126V152M228 58H298" className="p-ext" /><Wym c={c} d="M84 146H194" /><Wym c={c} d="M290 58V122" /><path d="M266 122H298" className="p-ext" />
   </g>}</Mini>
 );
@@ -147,7 +147,7 @@ const Ustalanie = () => (
 );
 const Lancuch = () => (
   <Mini id="t-lancuch" title="Dwa wymiary wykonywane i wymiar wynikowy">{(c) => <g>
-    <Mat c={c} d={P([[36, 14], [196, 14], [196, 46], [284, 46], [284, 88], [36, 88]])} /><path d="M36 92V166M196 50V126M284 92V166" className="p-ext" />
+    <Pl d={P([[36, 14], [196, 14], [196, 46], [284, 46], [284, 88], [36, 88]])} /><path d="M36 92V166M196 50V126M284 92V166" className="p-ext" />
     <Wym c={c} d="M36 118H196" /><Napis x={116} y={112} px={16}>A1</Napis><Wym c={c} d="M36 158H284" /><Napis x={160} y={152} px={16}>A2</Napis><Wym c={c} d="M196 118H284" acc /><Napis x={240} y={112} px={16} acc>N</Napis>
   </g>}</Mini>
 );
@@ -213,7 +213,7 @@ const Wejscie = () => {
 const Trochoida = () => {
   const t = (k: number): Pkt => { const a = k * Math.PI * 2; return [44 + 17 * k - 24 * Math.cos(a) + 24, 90 - 24 * Math.sin(a)]; }, tor = Array.from({ length: 281 }, (_, i) => t((i / 280) * 7.5)), e = t(7.5);
   return <Mini id="r-trochoida" title="Frez wycina rowek szerszy od siebie, idąc po pętlach">{(c) => <g>
-    <Mat c={c} d={`M16 20H304V160H16ZM16 50V130H${n2(e[0] - 20)}A40 40 0 0 0 ${n2(e[0] - 20)} 50Z`} /><path d={`M16 50V130H${n2(e[0] - 20)}A40 40 0 0 0 ${n2(e[0] - 20)} 50Z`} style={{ fill: "var(--paper)" }} className="p-con" />
+    <Pl d={`M16 20H304V160H16ZM16 50V130H${n2(e[0] - 20)}A40 40 0 0 0 ${n2(e[0] - 20)} 50Z`} /><path d={`M16 50V130H${n2(e[0] - 20)}A40 40 0 0 0 ${n2(e[0] - 20)} 50Z`} style={{ fill: "var(--paper)" }} className="p-con" />
     <path d={L(tor)} className="p-acc thick" fill="none" /><circle cx={n2(e[0])} cy={90} r={16} className="cutter" /><circle cx={n2(e[0])} cy={90} r={3} className="pt" />
   </g>}</Mini>;
 };

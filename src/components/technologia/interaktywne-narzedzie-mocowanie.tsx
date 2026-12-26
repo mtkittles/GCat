@@ -150,7 +150,7 @@ export const Zbieznosc = zPrzykladem(function Zbieznosc() {
       </div>}>
       {(c) => (
         <g>
-          <path d={P([[X(0), y0 - Ry(0)], [X(68.4), y0 - Ry(68.4)], [X(68.4), y0 + Ry(68.4)], [X(0), y0 + Ry(0)]])} fill={c.hatch} className="p-con" />
+          <path d={P([[X(0), y0 - Ry(0)], [X(68.4), y0 - Ry(68.4)], [X(68.4), y0 + Ry(68.4)], [X(0), y0 + Ry(0)]])} className="p-con walek-kon" />
           <line x1={X(0) - 10} x2={X(68.4) + 14} y1={y0} y2={y0} className="axis-c" />
           <line x1={X(0)} x2={X(0)} y1={y0 - Ry(0) - 6} y2={y0 + Ry(0) + 6} className="p-acc thick" />
           <line x1={X(L)} x2={X(L)} y1={y0 - Ry(L) - 6} y2={y0 + Ry(L) + 6} className="p-acc thick" />

@@ -62,11 +62,11 @@ export function G28Path() {
   const m = mapper(R, [8, 8, 344, 236]);
   const zRef = 56;
   return (
-    <Fig id="g28p" code="G28" title="Przejazd przez punkt pośredni" h={250} legend={["rap", "bad", "stock"]}
+    <Fig id="g28p" code="G28" title="Przejazd przez punkt pośredni" h={250} legend={["rap", "bad", "plyta"]}
       caption={<>W <b>G91 G28 Z0</b> punkt pośredni to bieżąca pozycja, więc zostaje sam ruch do punktu referencyjnego. W <b>G90 G28 Z0</b> punkt pośredni to Z0 detalu i pierwszy etap schodzi ruchem szybkim na jego powierzchnię.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(0)} y={m.Y(0)} width={110 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" />
+          <rect x={m.X(0)} y={m.Y(0)} width={110 * m.u} height={20 * m.u} className="p-con plyta" />
           <T x={m.X(108)} y={m.Y(-18)} anchor="end" cls="t-mut t-sm">detal, Z0 na górze</T>
           <line x1={m.X(-8)} y1={m.Y(zRef)} x2={m.X(118)} y2={m.Y(zRef)} className="p-cons" />
           <T x={m.X(-8)} y={m.Y(zRef) - 6} cls="t-b">punkt referencyjny Z (ustawia producent)</T>
