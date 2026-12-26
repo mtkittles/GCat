@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
+import { doKoncowki, Zegarowy } from "@/components/fig-czujniki";
 import { Mikrometr } from "@/components/fig-przyrzady";
 import { mikrometr, naStole, wPryzmie, zarys } from "@/components/tolerancje3d/logika";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
@@ -30,12 +31,14 @@ export function RoundnessTrap() {
   const dol = 168, h0 = R + AP * Math.cos(k * (-Math.PI / 2 - fi));
   const pr = wPryzmie(R, AP, k, fi), cx = m === "pryzma" ? CX + pr.x : CX, cy = m === "mikro" ? dol - h0 : m === "pryzma" ? 206 - pr.y : 116;
   const gora = cy - (R + AP * Math.cos(k * (Math.PI / 2 - fi)));
+  // oś tarczy stoi, trzpień idzie za zarysem: najwyższe położenie górnego punktu w całym obrocie
+  const gora0 = m === "stol" ? 116 - R - AP : Math.min(...Array.from({ length: 72 }, (_, i) => { const f = (i / 72) * T2; return 206 - wPryzmie(R, AP, k, f).y - (R + AP * Math.cos(k * (Math.PI / 2 - f))); }));
   const z = "M" + Array.from({ length: 120 }, (_, i) => { const [x, y] = zarys(R, AP, k, (i / 120) * T2), c = Math.cos(fi), s = Math.sin(fi); return `${r1(cx + x * c - y * s)} ${r1(cy - (x * s + y * c))}`; }).join("L") + "Z";
   const zn: [number, number] = [r1(cx + (R - 14) * Math.cos(fi + Math.PI / 2)), r1(cy - (R - 14) * Math.sin(fi + Math.PI / 2))];
   const X = (u: number) => 16 + 328 * u, Y = (v: number) => 268 - v * 300;
   const linia = (do_: number) => w.slice(0, do_ + 1).map((v, i) => `${i ? "L" : "M"}${r1(X(i / 180))} ${r1(Y(v))}`).join("");
   return (
-    <Fig id="kst" title="Ta sama część, trzy pomiary" h={306}
+    <Fig id="kst" title="Ta sama część, trzy pomiary" h={m === "mikro" ? 306 : 340}
       legend={[["acc", "wskazanie przy obrocie"]]}
       caption={<>Zarys części powiększony, wskazania policzone dla wałka o promieniu 10 mm i odchyłce okrągłości 0,05 mm (wartości przyjęte).</>}
       notes={<div className="mht-panel fig-ws">
@@ -48,12 +51,12 @@ export function RoundnessTrap() {
         </dl>
       </div>}>
       {(c) => (
-        <g ref={ref}>
+        <g ref={ref} transform={m === "mikro" ? undefined : "translate(0 34)"}>
           {m === "mikro" && <Mikrometr x={MX} y={MY} s={MS} v={((dol - gora) * MK) / MS} kreski={false} />}
           {m === "pryzma" && <g><path d={`M${CX} 206L${r1(CX - 78)} ${r1(206 - 78 * Math.sqrt(3))}H${CX - 100}V214H${CX + 100}V${r1(206 - 78 * Math.sqrt(3))}H${r1(CX + 78)}Z`} className="clamp" /></g>}
           {m === "stol" && <g><path d={`M${CX - 74} 184h148v12h-148z`} className="clamp" /><path d={`M${CX} 50V200`} className="axis-c" /></g>}
           <g transform={m === "mikro" ? `translate(${MX} ${MY}) rotate(90) scale(${r3(MK)}) translate(${-CX} ${-dol})` : undefined}><path d={z} fill={c.hatch} className="p-con" /><circle cx={zn[0]} cy={zn[1]} r={4} className="pt-acc" /></g>
-          {m !== "mikro" && <g><path d={`M${r1(cx)} ${r1(gora)}V${r1(gora - 12)}`} className="p-con" /><circle cx={r1(cx)} cy={r1(gora - 27)} r={15} className="probe" /><path d={`M${r1(cx)} ${r1(gora - 27)}l${r1(11 * Math.sin(teraz * 18))} ${r1(-11 * Math.cos(teraz * 18))}`} className="p-acc" strokeWidth={1.8} /></g>}
+          {m !== "mikro" && <Zegarowy x={r1(cx)} y={r1(gora0 - doKoncowki(1) * 0.6)} s={0.6} v={teraz} yk={r1(gora)} />}
           <T x={252} y={m === "mikro" ? 128 : 64} cls="t-sm">{m === "mikro" ? "dwa punkty" : m === "pryzma" ? "trzy punkty" : "oś obrotu"}</T>
           <T x={252} y={m === "mikro" ? 152 : 88} cls="t-mono t-b">{teraz >= 0.005 ? "+" : ""}{um(teraz)}</T>
           <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(0)} className="axis-c" />

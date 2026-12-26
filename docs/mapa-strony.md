@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 437 |
+| Strony publiczne w drzewku | 440 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
-| Artykuły Pomiaru i jakości | 13 w 4 działach |
-| Artykuły ze stanem „szkic” | 89 z 89 |
+| Artykuły Pomiaru i jakości | 16 w 4 działach |
+| Artykuły ze stanem „szkic” | 92 z 92 |
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 575 |
+| Źródła w rejestrze | 597 |
 
 ## Drzewko
 
@@ -480,31 +480,34 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
         ├── chropowatość (12)  →  /technologia/tag/chropowatosc
         ├── wysięg (10)  →  /technologia/tag/wysieg
-        ├── bicie (4)  →  /technologia/tag/bicie
+        ├── bicie (5)  →  /technologia/tag/bicie
         ├── mocowanie (11)  →  /technologia/tag/mocowanie
         ├── bazowanie (7)  →  /technologia/tag/bazowanie
-        ├── gwint (3)  →  /technologia/tag/gwint
-        ├── otwory (10)  →  /technologia/tag/otwory
+        ├── gwint (4)  →  /technologia/tag/gwint
+        ├── otwory (11)  →  /technologia/tag/otwory
         ├── frez (11)  →  /technologia/tag/frez
         ├── nóż (6)  →  /technologia/tag/noz
         ├── zgrubnie (5)  →  /technologia/tag/zgrubna
         ├── wykańczanie (10)  →  /technologia/tag/wykanczanie
         ├── wejście (3)  →  /technologia/tag/wejscie
         ├── proces technologiczny (11)  →  /technologia/tag/proces
-        ├── tolerancje (17)  →  /technologia/tag/tolerancje
-        ├── pomiar (15)  →  /technologia/tag/pomiar
+        ├── tolerancje (18)  →  /technologia/tag/tolerancje
+        ├── pomiar (18)  →  /technologia/tag/pomiar
         └── rysunek (2)  →  /technologia/tag/rysunek
 ```
 
-### Obszar 3: Pomiar i jakość (13 artykułów)
+### Obszar 3: Pomiar i jakość (16 artykułów)
 
 ```text
 └── Pomiar i jakość  →  /pomiar
     ├── Czytanie rysunku (1)  →  /pomiar/czytanie-rysunku
     │   └── Rzutowanie: pierwszy i trzeci kąt  →  /pomiar/czytanie-rysunku/rzutowanie-pierwszy-i-trzeci-kat
-    ├── Przyrządy pomiarowe (2)  →  /pomiar/przyrzady-pomiarowe
+    ├── Przyrządy pomiarowe (5)  →  /pomiar/przyrzady-pomiarowe
     │   ├── Suwmiarka  →  /pomiar/przyrzady-pomiarowe/suwmiarka
-    │   └── Mikrometr  →  /pomiar/przyrzady-pomiarowe/mikrometr
+    │   ├── Mikrometr  →  /pomiar/przyrzady-pomiarowe/mikrometr
+    │   ├── Czujnik zegarowy  →  /pomiar/przyrzady-pomiarowe/czujnik-zegarowy
+    │   ├── Średnicówka czujnikowa  →  /pomiar/przyrzady-pomiarowe/srednicowka
+    │   └── Sprawdziany graniczne  →  /pomiar/przyrzady-pomiarowe/sprawdziany
     ├── Tolerancje geometryczne (6)  →  /pomiar/tolerancje-geometryczne
     │   ├── Ramka tolerancji, bazy i pole tolerancji  →  /pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy
     │   ├── Tolerancje kształtu  →  /pomiar/tolerancje-geometryczne/tolerancje-ksztaltu
@@ -575,12 +578,12 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 8 | podstawy | szkic |
 | [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 7 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
-| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 13 | średni | szkic |
+| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1069 | 6 | 1 | 0 | 13 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 12 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 13 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 7 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1605 | 6 | 2 | 0 | 15 | zaawansowany | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1608 | 6 | 2 | 0 | 15 | zaawansowany | szkic |
 
 **Płytki ISO**
 
@@ -629,7 +632,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Ustalanie, mocowanie i podparcie](https://gcat.pl/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) | 632 | 3 | 0 | 0 | 8 | podstawy | szkic |
 | [Ustalanie i mocowanie przedmiotu według zasady 3-2-1](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 1084 | 3 | 0 | 1 | 10 | średni | szkic |
-| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 942 | 4 | 0 | 1 | 10 | podstawy | szkic |
+| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 945 | 4 | 0 | 1 | 10 | podstawy | szkic |
 | [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 930 | 4 | 0 | 0 | 13 | średni | szkic |
 | [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 685 | 2 | 0 | 0 | 8 | średni | szkic |
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 1057 | 4 | 0 | 0 | 14 | średni | szkic |
@@ -682,8 +685,11 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Suwmiarka](https://gcat.pl/pomiar/przyrzady-pomiarowe/suwmiarka) | 465 | 5 | 0 | 0 | 13 | podstawy | szkic |
+| [Suwmiarka](https://gcat.pl/pomiar/przyrzady-pomiarowe/suwmiarka) | 489 | 5 | 0 | 0 | 13 | podstawy | szkic |
 | [Mikrometr](https://gcat.pl/pomiar/przyrzady-pomiarowe/mikrometr) | 464 | 4 | 0 | 0 | 7 | podstawy | szkic |
+| [Czujnik zegarowy](https://gcat.pl/pomiar/przyrzady-pomiarowe/czujnik-zegarowy) | 408 | 5 | 0 | 0 | 5 | podstawy | szkic |
+| [Średnicówka czujnikowa](https://gcat.pl/pomiar/przyrzady-pomiarowe/srednicowka) | 373 | 4 | 0 | 0 | 11 | średni | szkic |
+| [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 442 | 5 | 0 | 0 | 11 | średni | szkic |
 
 **Tolerancje geometryczne**
 
@@ -693,7 +699,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Tolerancje kształtu](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu) | 596 | 5 | 0 | 0 | 9 | średni | szkic |
 | [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 526 | 4 | 0 | 0 | 7 | średni | szkic |
 | [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 666 | 5 | 0 | 0 | 9 | średni | szkic |
-| [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 541 | 2 | 0 | 0 | 7 | średni | szkic |
+| [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 548 | 2 | 0 | 0 | 7 | średni | szkic |
 | [Profil linii i profil powierzchni](https://gcat.pl/pomiar/tolerancje-geometryczne/profil) | 555 | 2 | 0 | 0 | 5 | zaawansowany | szkic |
 
 **Chropowatość powierzchni**

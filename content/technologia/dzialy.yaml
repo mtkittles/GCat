@@ -225,11 +225,13 @@
 - slug: przyrzady-pomiarowe
   obszar: pomiar
   title: Przyrządy pomiarowe
-  short: Budowa, odczyt i błędy suwmiarki oraz mikrometru, z ćwiczeniem odczytu.
+  short: >-
+    Suwmiarka, mikrometr, czujnik zegarowy, średnicówka i sprawdziany: budowa,
+    odczyt z ćwiczeniem i błędy pomiaru.
   zakres: >-
-    Budowa suwmiarki i mikrometru, noniusz 0,05 i 0,02 mm, bęben 0,01 mm i
-    noniusz 0,001 mm, zerowanie, zasada Abbego oraz dobór przyrządu do
-    tolerancji.
+    Budowa i odczyt suwmiarki, mikrometru, czujnika zegarowego i dźwigniowego
+    oraz średnicówki czujnikowej, zerowanie na wzorcu, sprawdziany graniczne do
+    otworu, wałka i gwintu oraz dobór przyrządu do tolerancji.
   icon: przyrzady
   order: 87
 - slug: tolerancje-geometryczne

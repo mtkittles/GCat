@@ -11,7 +11,7 @@ import { artHref, artsObszaru, artsOf, artykulow, publicArts } from "@/lib/techn
 
 export const metadata: Metadata = meta({
   tytul: "Pomiar i jakość w obróbce CNC — GCat",
-  opis: "Czytanie rysunku, suwmiarka i mikrometr, tolerancje geometryczne i chropowatość: artykuły po polsku ze źródłami i grafikami, które można przeciągać.",
+  opis: "Czytanie rysunku, przyrządy pomiarowe, tolerancje geometryczne i chropowatość: artykuły po polsku ze źródłami i grafikami, które można przeciągać.",
   sciezka: "/pomiar",
 });
 
@@ -26,7 +26,7 @@ export default function PomiarPage() {
     { key: "rysunek", href: "/pomiar/czytanie-rysunku", title: "Czytanie rysunku", icon: <IcoRzuty />, pv: <RzutPreview />,
       short: "Układ rzutów w metodzie pierwszego i trzeciego kąta.", foot: artykulow(rys.length) },
     { key: "przyrzady", href: "/pomiar/przyrzady-pomiarowe", title: "Przyrządy pomiarowe", icon: <IcoMicrometer />, pv: <CaliperPreview />,
-      short: "Suwmiarka i mikrometr: budowa, odczyt z ćwiczeniem i błędy pomiaru.", foot: artykulow(prz.length) },
+      short: "Suwmiarka, mikrometr, czujnik, średnicówka i sprawdziany, z ćwiczeniem odczytu.", foot: artykulow(prz.length) },
     { key: "chropowatosc", href: "/pomiar/chropowatosc", title: "Chropowatość powierzchni", icon: <IcoRough />, pv: <RoughPreview />,
       short: "Igła, filtr i odcinek pomiarowy; co mówią Ra, Rz, Rsk i pozostałe parametry.", foot: artykulow(chr.length) },
     { key: "iso286", href: "/technologia/proces-technologiczny/tolerancje-iso-286", title: "Tolerancje i pasowania", icon: <IcoCube />, pv: <FitPreview />,
@@ -37,7 +37,7 @@ export default function PomiarPage() {
   return (
     <div className="grid gap-6 tech">
       <PageHead title="Pomiar i jakość" count={artykulow(arts.length)}
-        lead="Od odczytu rysunku, przez suwmiarkę i mikrometr, po tolerancje geometryczne i chropowatość. Kolejne tematy są w przygotowaniu." />
+        lead="Od odczytu rysunku, przez suwmiarkę, czujnik i sprawdziany, po tolerancje geometryczne i chropowatość. Kolejne tematy są w przygotowaniu." />
       <section aria-labelledby="pom-dzialy" className="grid gap-3">
         <h2 id="pom-dzialy" className="sr-only">Tematy</h2>
         <BentoCards items={karty} className="pom-karty" />
