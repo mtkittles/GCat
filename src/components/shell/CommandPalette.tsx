@@ -31,6 +31,7 @@ const QUICK = [
 
 const GROUPS: { kind: string; label: string }[] = [
   { kind: "kod", label: "Kody G i M" },
+  { kind: "kalkulator", label: "Kalkulatory" },
   { kind: "lekcja", label: "Lekcje" },
   { kind: "program", label: "Gotowe programy" },
   { kind: "zadanie", label: "Zadania" },

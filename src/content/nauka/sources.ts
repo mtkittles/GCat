@@ -3260,6 +3260,32 @@ export const sources: Record<string, Source> = {
     url: "https://www.mscdirect.com/knowledge-center/articles/white-paper-troubleshooting-most-common-problems-metalworking-fluids", accessed: "12/2026",
     internal: "Wyszukiwarka, 19.12.2026: miękka woda i stężenie powyżej ok. 10% sprzyjają pianie; wysokie ciśnienie wylotu; korozja, osady, zapach.",
   },
+  // SEO-09: kalkulator wiertła pod gwint
+  "walter-gwinty-2024": {
+    id: "walter-gwinty-2024", short: "Walter — kompendium gwintów 2024", author: "Walter",
+    title: "Technical Compendium: Threading (otwory pod gwintownik i wygniatak, s. C 29, C 76–78, C 85)", edition: "2024",
+    url: "https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/technical-compendium-threading-2024-en.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (26.12.2026): wygniatak D − f·P, f = 0,45 dla 6H i 0,42 dla 6G; skok powyżej 3 mm i wydłużenie poniżej ok. 7% to granice wygniatania; odchyłka otworu: P ≤ 0,3 ±0,01, do 0,5 ±0,02, od 0,5 ±0,03, od 1 mm ±0,05; tablice 6H zwykłe i drobnozwojne; wiertła pod wygniatak (M8 7,40; M10 9,30).",
+  },
+  "walter-gwinty-2012": {
+    id: "walter-gwinty-2012", short: "Walter Prototyp — podręcznik gwintowania", author: "Walter",
+    title: "Threading with Walter Prototyp: Product handbook (wygniatanie gwintów, s. 97)", edition: "2012",
+    url: "https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/handbook-prototyp-threading-2012-en.pdf", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (26.12.2026): większy otwór to mniejszy moment i dłuższa trwałość wygniataka; przyrost otworu o 0,04 mm zwiększa średnicę rdzenia o co najmniej 0,08 mm; M16 × 1,5: 15,22 → 14,37, 15,30 → 14,51, 15,34 → 14,62 mm; DIN 13-50: dolna granica rdzenia 6H, górna 7H. Numery stron ze znaczników w tekście, mogą się różnić o jeden.",
+  },
+  "ceratizit-gwintowniki": {
+    id: "ceratizit-gwintowniki", short: "Ceratizit — katalog gwintowników", author: "CERATIZIT (Plansee Group)",
+    title: "Gwintowniki HSS — średnica otworów do gwintowników i dla wygniataków (s. 101–102, katalog po polsku)", edition: "2024",
+    url: "https://cdn.plansee-group.com/is/content/plansee/gd_kp_kt-hk-01-24-00024-kp-hss-gws_spl_asc_pim", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (26.12.2026): D1 min i max dla 6H zgodne z ISO 724 i ISO 965 dla M3–M39; zakres otworu pod wygniatak M3–M24 i drobnozwojne do M20 × 1,5.",
+  },
+  "iso2306": {
+    id: "iso2306", short: "ISO 2306", author: "ISO",
+    title: "ISO 2306:1972 — Drills for use prior to tapping screw threads (tab. 1: gwinty metryczne zwykłe; odnośnik do IS 10952:1984 o tej samej treści)", edition: "1972, potwierdzona w 2022",
+    url: "https://law.resource.org/pub/in/bis/S01/is.10952.1984.pdf", accessed: "12/2026",
+    note: "Odnośnik prowadzi do IS 10952:1984, normy indyjskiej o tej samej treści.",
+    internal: "Treść potwierdzona WebFetch (26.12.2026, tekst z OCR): tab. 1 czytelna (M8 6,80; M10 8,50; M12 10,20), tab. 2 nieczytelna. Wstęp: wymiar otworu zależy też od ostrzenia, materiału i posuwu; większy otwór w granicach tolerancji zmniejsza ryzyko złamania gwintownika; w miękkim materiale otwór po gwintowaniu bywa mniejszy od wiertła.",
+  },
 };
 
 /** Opis dokumentu w jednej linii: producent, tytuł, wydanie, numer. */

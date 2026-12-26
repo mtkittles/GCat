@@ -8,7 +8,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import PageHead from "@/components/ui/PageHead";
 import { Search } from "lucide-react";
 
-const KINDS = ["wszystko", "kod", "lekcja", "zadanie", "pojęcie", "artykuł"] as const;
+const KINDS = ["wszystko", "kod", "lekcja", "zadanie", "pojęcie", "artykuł", "kalkulator"] as const;
 
 /** Podświetla trafienia według tych samych reguł co `search()` (bez polskich znaków, każde słowo osobno). */
 function hl(text: string, q: string): ReactNode {

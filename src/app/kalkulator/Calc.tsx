@@ -1,17 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
-import { Copy } from "lucide-react";
 import CalcFig from "./CalcFig";
 import BentoCards, { type BentoItem } from "@/components/ui/BentoCards";
 import { IcoBook, IcoCalc, IcoCube, IcoHolder, IcoInsert } from "@/components/obszary/icons";
 import { RpmDro } from "@/components/obszary/previews";
 import { MATERIALY, PRZEWODNIK, STATUS_OPIS, vcDoKalkulatora, vcStatus, type Obrobka } from "@/lib/materialy";
-import GcodeLine from "@/components/pulpit/gcodeTokens";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import { GROUPS, MATERIALS, THREADS, TOOL_MATERIAL, hmDrill, hmMill, hmTurn, kcOf, mid } from "@/lib/machining";
 import PageHead from "@/components/ui/PageHead";
+import { CodeOut } from "./KodG";
 import { Field, Out, pl, StaleNote, Wz } from "./pola";
 
 export { check } from "./pola";
@@ -38,29 +36,14 @@ export const drillRate = (d: number, vf: number) => (Math.PI * d * d * vf) / 400
 /** Wydajność toczenia [cm³/min] = Vc [m/min] · ap [mm] · f [mm/obr]. */
 export const turnRate = (vc: number, ap: number, f: number) => vc * ap * f;
 
-/** Gotowy fragment G-kodu z kolorami ruchu i przyciskiem kopiowania (toast). */
-function CodeOut({ text, stale, brak }: { text: string; stale?: boolean; brak?: string }) {
-  const copy = async () => {
-    if (stale) return;
-    try { await navigator.clipboard.writeText(text); toast.success("Skopiowano blok G-kodu"); }
-    catch { toast.error("Przeglądarka nie pozwoliła skopiować — zaznacz tekst ręcznie."); }
-  };
-  return (
-    <div className={`codeout cb${stale ? " is-stale" : ""}`}>
-      <div className="cb-bar"><span>Blok G-kodu · Fanuc</span>
-        <button type="button" className="cd-copy" disabled={stale} aria-disabled={stale} onClick={copy}><Copy aria-hidden /> Kopiuj blok G-kodu</button>
-      </div>
-      {stale
-        ? <pre tabIndex={0} className="calc-code">{brak ?? "Popraw zaznaczone pola — wynik nie jest aktualny."}</pre>
-        : <pre tabIndex={0} className="calc-code">{text.split("\n").map((l, i) => <code key={i}><GcodeLine raw={l} /></code>)}</pre>}
-    </div>
-  );
-}
-
 /** Inne przeliczniki i ściągi technologa (adresy sprawdza tests/bento.test.ts). */
 const NARZEDZIA: BentoItem[] = [
   { key: "wzory", href: "/technologia/obliczenia", title: "Wzory skrawania", icon: <IcoCalc />, pv: (live) => <RpmDro live={live} />,
     short: "Prędkość, posuw, grubość wióra, moc, wydajność i czas maszynowy — każdy wzór z przykładem i źródłem.", foot: "dział Obliczenia" },
+  { key: "gwint", href: "/kalkulator/otwor-pod-gwint", title: "Wiertło pod gwint", icon: <IcoInsert />,
+    short: "Gwinty M3–M39 zwykłe i drobnozwojne, gwintownik i wygniatak, granice 6H i głębokość wiercenia.", foot: "kalkulator i tabela" },
+  { key: "czas", href: "/kalkulator/czas-obrobki", title: "Czas obróbki", icon: <IcoCalc />,
+    short: "Lista zabiegów, czas cyklu z wymianami narzędzi i czas na sztukę w partii.", foot: "kalkulator" },
   { key: "ugiecie", href: "/kalkulator/ugiecie", title: "Ugięcie wałka i narzędzia", icon: <IcoHolder />,
     short: "Wałek w uchwycie i z kłem, cienka ścianka, wytaczak i frez. Ugięcie w µm i wpływ na wymiar.", foot: "kalkulator" },
   { key: "rozszerzalnosc", href: "/kalkulator/rozszerzalnosc", title: "Wymiar na ciepło i w 20 °C", icon: <IcoBook />,
@@ -73,8 +56,6 @@ const NARZEDZIA: BentoItem[] = [
     short: "Stałe Taylora z dwóch prób, prędkość najniższego kosztu i największej wydajności, koszt części.", foot: "kalkulator" },
   { key: "luk", href: "/kody/g02#kalkulator-zamiany-r-i-j", title: "Łuk: R ↔ I, J", icon: <IcoBook />,
     short: "Zamiana promienia na środek łuku i z powrotem, z podglądem geometrii.", foot: "karta G02" },
-  { key: "gwint", href: "/labs/wiertlo-pod-gwint", title: "Wiertło pod gwint", icon: <IcoInsert />,
-    short: "Tabela M3–M20 i gwintów drobnych z granicami średnicy wewnętrznej 6H.", foot: "GCat Labs" },
   { key: "oprawki", href: "/technologia/plytki-iso/oznaczenie-oprawek-iso-5608", title: "Dekoder oprawek ISO 5608", icon: <IcoHolder />,
     short: "Wpisz oznaczenie oprawki tokarskiej i zobacz kąt przystawienia, mocowanie i wymiary.", foot: "Płytki i oprawki" },
   { key: "mat", href: PRZEWODNIK, title: "Przewodnik po materiałach", icon: <IcoCube />,
@@ -317,6 +298,7 @@ export default function Calc() {
             <Out label="Skok" value={th.pitch} unit="mm" />
             <Out label="⌀ pod gwint zewnętrzny" value={th.outer} unit="mm" />
           </div>
+          <p className="calc-range">Gwint drobnozwojny, wygniatak, granice 6H i głębokość wiercenia policzysz w kalkulatorze <Link href="/kalkulator/otwor-pod-gwint">Wiertło pod gwint</Link>.</p>
           <CodeOut stale={staleOf("g-")} text={`M29 S${nTap}\nG99 G84 X_ Y_ Z_ R5 F${r0(fTap)}\nG80`} />
           </div>
           <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>
@@ -369,7 +351,7 @@ export default function Calc() {
         </section>
         <section className="calc-card calc-src ls-src" aria-labelledby="calc-zrodla">
           <details className="ls-src-more">
-            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">7</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
+            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">8</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
           <ul>
             <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i Vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
@@ -377,7 +359,8 @@ export default function Calc() {
             <li>kc1 i mc materiałów — ISCAR, <i>Material groups according to DIN / ISO 513 and VDI 3323</i> (tabela grup 1–41); kc = kc1 · hm^(−mc) — Sandvik Coromant, <i>Metalcutting Technical Guide</i>, część D, s. D 23. Średnia grubość wióra przy frezowaniu — Tungaloy, <i>Slot Mills as a Machining Option</i>, rozdz. 6; przy toczeniu i wierceniu — Sandvik Coromant.</li>
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
             <li>Vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Środek zakresu jako wartość na start zaleca ISCAR dla wierteł IC908; przy frezowaniu i toczeniu kalkulator wstawia środek zakresu jako wybór do rachunku, podpisany przy polu. Opis i karty materiałów: <Link href="/technologia/materialy/materialy-obrabiane">Materiały obrabiane</Link>. Tabela IC908 nie podaje Vc dla mosiądzu, miedzi i Inconelu: pole zostaje puste. Odczyty niepewne (16MnCr5 i GJS-500 przy wierceniu) nie są wstawiane automatycznie.</li>
-            <li>Rt i otwór pod gwint — źródło do uzupełnienia.</li>
+            <li>Otwór pod gwintownik i reguła D − P — ISO 2306:1972, tab. 1.</li>
+            <li>Rt — źródło do uzupełnienia.</li>
           </ul>
           </details>
         </section>

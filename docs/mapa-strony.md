@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 432 |
+| Strony publiczne w drzewku | 434 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 531 |
+| Źródła w rejestrze | 535 |
 
 ## Drzewko
 
@@ -31,6 +31,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Nowe artykuły
 │   └── Od czego zacząć i reszta serwisu
 ├── Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie  →  /kalkulator
+│   ├── Wiertło pod gwint  →  /kalkulator/otwor-pod-gwint
+│   ├── Kalkulator czasu obróbki  →  /kalkulator/czas-obrobki
 │   ├── Kalkulator ugięcia  →  /kalkulator/ugiecie
 │   ├── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
 │   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
@@ -569,7 +571,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 3 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |
-| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 873 | 4 | 1 | 0 | 6 | średni | szkic |
+| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 6 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 12 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 10 | zaawansowany | szkic |
@@ -596,7 +598,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Prędkość skrawania i obroty wrzeciona](https://gcat.pl/technologia/obliczenia/predkosc-skrawania) | 941 | 4 | 2 | 1 | 10 | podstawy | szkic |
 | [Posuw na ostrze, na obrót i minutowy](https://gcat.pl/technologia/obliczenia/posuw) | 875 | 4 | 1 | 1 | 8 | podstawy | szkic |
 | [Grubość wióra i pocienienie](https://gcat.pl/technologia/obliczenia/grubosc-wiora) | 585 | 5 | 0 | 1 | 10 | średni | szkic |
-| [Czas przejścia i czas cyklu](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 765 | 4 | 1 | 0 | 7 | podstawy | szkic |
+| [Czas przejścia i czas cyklu](https://gcat.pl/technologia/obliczenia/czas-maszynowy) | 775 | 4 | 1 | 0 | 7 | podstawy | szkic |
 | [Wydajność skrawania Q](https://gcat.pl/technologia/obliczenia/wydajnosc-skrawania) | 583 | 4 | 0 | 1 | 6 | podstawy | szkic |
 | [Moc i moment skrawania](https://gcat.pl/technologia/obliczenia/moc-i-moment) | 549 | 2 | 0 | 1 | 10 | średni | szkic |
 | [Dobór parametrów wiercenia](https://gcat.pl/technologia/obliczenia/dobor-parametrow-wiercenia) | 655 | 3 | 1 | 1 | 7 | średni | szkic |
