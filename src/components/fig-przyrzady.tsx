@@ -151,7 +151,7 @@ export function LupaMik({ id, x, w, xe, y, u, v, zgodna }: { id: string; x: numb
         {Array.from({ length: 11 }, (_, k) => <g key={k}><line x1={xe - 30} x2={xe} y1={Y(kreskaTulei(k))} y2={Y(kreskaTulei(k))} className={k === zgodna ? "prz-kr is-on" : k ? "prz-kr" : "prz-kr prz-gl"} />
           {k % 2 === 0 && <T x={xe - 36} y={Y(kreskaTulei(k)) + 4} anchor="end" cls="t-tick">{k === 10 ? 0 : k}</T>}</g>)}
         {zakres(ob - 1, ob + 10).map((m) => <g key={m}><line x1={xe} x2={xe + (m % 5 === 0 ? 30 : 22)} y1={Y(m - ob)} y2={Y(m - ob)} className={m === naBebnie ? "prz-kr is-on" : "prz-kr"} />
-          {m % 5 === 0 && <T x={xe + 35} y={Y(m - ob) + 4} cls="t-tick">{(m + 50) % 50}</T>}</g>)}
+          {m % 5 === 0 && Y(m - ob) > g + 7 && Y(m - ob) < g + h - 7 && <T x={xe + 35} y={Y(m - ob) + 4} cls="t-tick">{(m + 50) % 50}</T>}</g>)}
       </g>
       <rect x={x} y={g} width={w} height={h} rx={8} className="prz-ramka is-lupa" />
     </g>
