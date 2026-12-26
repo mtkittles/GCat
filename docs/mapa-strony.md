@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 535 |
+| Źródła w rejestrze | 562 |
 
 ## Drzewko
 
@@ -562,23 +562,23 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Geometria ostrza](https://gcat.pl/technologia/narzedzia/geometria-ostrza) | 827 | 3 | 0 | 0 | 4 | średni | szkic |
-| [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 11 | podstawy | szkic |
-| [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 5 | podstawy | szkic |
-| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 5 | średni | szkic |
+| [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 15 | podstawy | szkic |
+| [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 7 | podstawy | szkic |
+| [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 6 | średni | szkic |
 | [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
-| [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 880 | 3 | 0 | 0 | 3 | średni | szkic |
-| [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 898 | 3 | 1 | 0 | 3 | podstawy | szkic |
-| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 3 | podstawy | szkic |
+| [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 880 | 3 | 0 | 0 | 5 | średni | szkic |
+| [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 898 | 3 | 1 | 0 | 4 | podstawy | szkic |
+| [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 4 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
-| [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 6 | podstawy | szkic |
-| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 6 | średni | szkic |
+| [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 8 | podstawy | szkic |
+| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 7 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
-| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 12 | średni | szkic |
-| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 10 | zaawansowany | szkic |
-| [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 11 | podstawy | szkic |
+| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1065 | 6 | 1 | 0 | 13 | średni | szkic |
+| [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 12 | zaawansowany | szkic |
+| [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 13 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
-| [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 6 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1605 | 6 | 2 | 0 | 13 | zaawansowany | szkic |
+| [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 7 | średni | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1605 | 6 | 2 | 0 | 15 | zaawansowany | szkic |
 
 **Płytki ISO**
 
