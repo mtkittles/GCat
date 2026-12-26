@@ -91,7 +91,7 @@ export function ViseParts() {
   const bed = 124, base = 168, top = 78;
   return (
     <Fig id="tim" title="Imadło maszynowe — budowa" h={206}
-      legend={[["acc", "płyty szczęk, siła mocowania Fsp i reakcja R"], "stock"]}
+      legend={[["acc", "płyty szczęk, siła mocowania Fsp i reakcja R"], "plyta"]}
       marks={[<>Korpus z prowadnicą, przykręcony do stołu.</>, <>Szczęka stała: baza w osi Y.</>, <>Szczęka ruchoma, przesuwana śrubą.</>, <>Śruba z łożyskiem oporowym, obracana rękojeścią.</>, <>Dwie podkładki równoległe: baza w osi Z.</>, <>Przedmiot leży na podkładkach. h to wystawanie ponad płyty szczęk, a nie prześwit dla oprawki.</>]}
       caption={<>Przekrój imadła maszynowego wzdłuż śruby; proporcje poglądowe.</>}>
       {(c) => (
@@ -109,7 +109,7 @@ export function ViseParts() {
           {Array.from({ length: 11 }, (_, i) => <line key={i} x1={160 + i * 16} y1={bed + 16} x2={166 + i * 16} y2={bed + 26} className="p-ext" />)}
           <path d={P([[336, bed + 12], [350, bed + 12], [350, bed + 30], [336, bed + 30]])} className="cutter" />
           {[94, 182].map((x) => <path key={x} d={P([[x, 102], [x + 14, 102], [x + 14, bed], [x, bed]])} className="cutter" />)}
-          <path d={P([[88, 60], [202, 60], [202, 102], [88, 102]])} fill={c.hatch} className="p-con" />
+          <path d={P([[88, 60], [202, 60], [202, 102], [88, 102]])} className="p-con plyta" />
           <line x1={250} y1={92} x2={204} y2={92} className="p-acc thick" markerEnd={c.a("acc")} />
           <T x={238} y={86} cls="t-sm t-acc t-b">Fsp</T>
           <line x1={40} y1={92} x2={86} y2={92} className="p-acc thick" markerEnd={c.a("acc")} />
@@ -178,7 +178,7 @@ export function MiniUstalanie() {
       {(c) => (
         <g>
           <path d={R4(50, 34, 220, 16)} className="p-fill-acc" /><path d={R4(50, 34, 220, 16)} className="p-acc" fill="none" />
-          <path d={R4(64, 50, 170, 80)} fill={c.hatch} className="p-con" />
+          <path d={R4(64, 50, 170, 80)} className="p-con plyta" />
           <path d={R4(50, 130, 220, 16)} className="holder" />
           <path d={R4(50, 64, 14, 52)} className="p-fill-acc" /><path d={R4(50, 64, 14, 52)} className="p-acc" fill="none" />
           <line x1={150} y1={170} x2={150} y2={150} className="p-acc thick" markerEnd={c.a("acc")} />
@@ -196,7 +196,7 @@ export function Mini321() {
     <Fig bezOpisow id="mu2" title="Ustalanie według zasady 3-2-1" w={320} h={180}>
       {(c) => (
         <g transform="translate(-15 -5)">
-          <path d={R4(90, 40, 170, 100)} fill={c.hatch} className="p-con" />
+          <path d={R4(90, 40, 170, 100)} className="p-con plyta" />
           {[[110, 128], [240, 128], [175, 56]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} className="p-acc" fill="none" strokeWidth={2} />)}
           {[[120, 140], [230, 140]].map(([x, y], i) => <path key={i} d={tri(x, y)} className="p-fill-acc" />)}
           <path d={triR(90, 90)} className="p-fill-acc" />
@@ -216,7 +216,7 @@ export function MiniImadlo() {
           <path d={R4(70, 52, 26, 94)} className="p-fill-acc" /><path d={R4(70, 52, 26, 94)} className="p-acc" fill="none" />
           <path d={R4(224, 52, 26, 94)} className="holder" />
           <path d={R4(104, 108, 16, 38)} className="p-fill-acc" /><path d={R4(200, 108, 16, 38)} className="p-fill-acc" />
-          <path d={R4(96, 62, 128, 46)} fill={c.hatch} className="p-con" />
+          <path d={R4(96, 62, 128, 46)} className="p-con plyta" />
           <line x1={292} y1={86} x2={254} y2={86} className="p-acc thick" markerEnd={c.a("acc")} />
         </g>
       )}

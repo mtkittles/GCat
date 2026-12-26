@@ -2,7 +2,7 @@
 
 import { useId, useState, type PointerEvent as RPointerEvent } from "react";
 import { Dim, Fig, Pt, T } from "@/components/fig";
-import { Wiertlo } from "@/components/fig-narzedzia";
+import { WiertloPion } from "@/components/fig-narzedzia";
 import { polozenieGlowicy, wyjscieWiertla } from "@/lib/obrobka-geometria";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 
@@ -120,7 +120,7 @@ export const DrillExit = zPrzykladem(function DrillExit() {
           <rect x={202} y={Y(-t)} width={34} height={stol * k} className="holder" />
           <rect x={20} y={Y(-t - stol)} width={226} height={14} className="holder" />
           <T x={xH} y={Y(-t - stol) + 30} anchor="middle" cls="t-sm t-mut">stół</T>
-          <g transform={`rotate(90 ${xH} ${r1(tip)})`}><Wiertlo id="t84w" x0={xH - 260} xTip={xH} y={r1(tip)} d={d} lc={245} phi={phi} /></g>
+          <WiertloPion x={xH} yTip={r1(tip)} d={d} lc={245} phi={phi} />
           <line x1={240} y1={Y(0)} x2={262} y2={Y(0)} className="p-ext" /><T x={266} y={Y(0) + 4} cls="t-sm t-mono">Z0</T>
           <line x1={240} y1={Y(-t)} x2={262} y2={Y(-t)} className="p-ext" /><T x={266} y={Y(-t) + 2} cls="t-sm t-mono">Z−30</T>
           <line x1={xH} y1={r1(tip)} x2={262} y2={r1(tip)} className={kolizja ? "p-bad" : "p-cons"} /><T x={266} y={r1(Math.max(tip + 4, Y(-t) + 16))} cls="t-sm t-mono t-b">Z{z2(z)}</T>

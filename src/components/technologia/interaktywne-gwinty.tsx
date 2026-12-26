@@ -126,7 +126,7 @@ export const TorFrezaGwint = zPrzykladem(function TorFrezaGwint() {
   const obieg = obrotyNaObieg(2, 133, OTWOR.n);
   return (
     <Fig id="dtg" title="Gdzie zaczyna się skrawanie?" h={240}
-      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["s2", "pierwszy kontakt"], "stock"]}
+      legend={[["cons", "tor osi freza"], ["acc", "obwiednia freza ⌀12"], ["s2", "pierwszy kontakt"], "plyta"]}
       caption={<>M16 × 2 w otworze ⌀14, frez ⌀12, środek otworu X30 Y30. Kontrola obwiedni, a nie pomiar uszkodzenia zwoju.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tor" radio v={w} set={(v) => setW(v as "program" | "wariant")} items={[["program", "Tor z karty"], ["wariant", "Wejście półokręgiem"]]} />

@@ -36,7 +36,7 @@ export function DoborFrezowania() {
       : "F przeliczone do nowych obrotów: fz zostaje, a Vc i posuw minutowy maleją. Przejazd trwa dłużej.";
   return (
     <Fig id="tdf" title="Limit obrotów: co zmienia się razem z S" h={272}
-      legend={[["acc", "wartość w programie"], ["cons", "wartość z rachunku bez limitu"], "stock"]}
+      legend={[["acc", "wartość w programie"], ["cons", "wartość z rachunku bez limitu"], "plyta"]}
       caption={<>Widok z góry: frez ⌀20 z czterema ostrzami, ae 10 mm, ap 2 mm, 100 mm materiału. Ruch pokazany cztery razy szybciej, obroty zwolnione.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Obroty wrzeciona" radio v={limit ? "l" : "r"} set={(k) => setLimit(k === "l")} items={[["r", `z rachunku: ${BAZA.s} obr/min`], ["l", `limit ${DOBOR.limit} obr/min`]]} />

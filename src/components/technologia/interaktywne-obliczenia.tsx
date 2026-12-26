@@ -119,7 +119,7 @@ export const MillTeethFeed = zPrzykladem(function MillTeethFeed() {
   const top = cy - R - 4, bot = cy + R + 4;
   return (
     <Fig id="tfp" title="Frez w rowku: ślady kolejnych ostrzy" h={250}
-      legend={[["acc", "ostrze"], ["s2", "ślad ostrza"], "stock"]}
+      legend={[["acc", "ostrze"], ["s2", "ślad ostrza"], "plyta"]}
       caption={<>Odstęp kolejnych śladów to fz. Skala odstępów jest powiększona i taka sama w obu próbach, więc można je porównać.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Co zostaje stałe" v={stale} set={(k) => { if (k === "vf") setVf(Math.round(fzZad * z * n)); else setFz(Math.min(0.2, Math.max(0.02, Math.round(fz * 100) / 100))); setStale(k as "fz" | "vf"); }}
@@ -220,7 +220,7 @@ export const SideMillingChip = zPrzykladem(function SideMillingChip() {
   const tq = toothTh, tip: Pt = [cx + Math.cos(tq) * (R + 3), cy - Math.sin(tq) * (R + 3)];
   return (
     <Fig id="tbk" title="Frezowanie bokiem: wiór w kształcie przecinka" h={262}
-      legend={[["acc", "wiór zbierany przez ostrze"], ["allow", "wiór do zebrania"], ["cons", "tor poprzedniego ostrza"], "stock"]}
+      legend={[["acc", "wiór zbierany przez ostrze"], ["allow", "wiór do zebrania"], ["cons", "tor poprzedniego ostrza"], "plyta"]}
       caption={<>Wiór leży między torem bieżącego i poprzedniego ostrza; przy ae poniżej połowy średnicy jego grubość hex = fz · sin φ jest mniejsza niż fz. Grubość wióra powiększona.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Co znasz z katalogu" v={dana} set={(k) => { setDana(k as "fz" | "hex"); setWej(0.1); }} items={[["fz", "Mam gotowe fz"], ["hex", "Mam docelowe hex"]]} />

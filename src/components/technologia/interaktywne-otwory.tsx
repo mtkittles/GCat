@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
-import { NawiertakPion, Wiertlo } from "@/components/fig-narzedzia";
+import { NawiertakPion, WiertloPion } from "@/components/fig-narzedzia";
 import { ruchyCyklu } from "@/lib/cykl-g83";
 import { dNawiercenia, faza, glebokoscStyku, obrotyDla, przesuniecie, stozek, styk, vNaPromieniu, zDlaPelnej } from "@/lib/otwory";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
@@ -40,7 +40,7 @@ export function GlebokoscWiertla() {
       {(c) => <g ref={ref}>
         <defs><mask id={`${id}m`}><rect x={0} y={0} width={360} height={214} fill="white" /><path d={P(wiertlo.map(([x, y]) => [x, y < 0 ? -10 : y]))} fill="black" /></mask></defs>
         <rect x={40} y={Y(0)} width={280} height={100} fill={c.hatch} className="p-con" mask={`url(#${id}m)`} />
-        <g transform={`rotate(90 ${cx} ${r1(Y(zc))})`}><Wiertlo x0={cx - 260} xTip={cx} y={r1(Y(zc))} d={2 * r} lc={230} phi={Number(phi)} /></g><path d={`M${cx - r} ${Y(zc + L)}L${cx} ${Y(zc)}L${cx + r} ${Y(zc + L)}`} className="p-acc thick" fill="none" />
+        <WiertloPion x={cx} yTip={r1(Y(zc))} d={2 * r} lc={230} phi={Number(phi)} /><path d={`M${cx - r} ${Y(zc + L)}L${cx} ${Y(zc)}L${cx + r} ${Y(zc + L)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={Y(-26)} className="axis-c" />
         {([[0, "Z0"], [2, "R2"], [-20, "Z−20"]] as const).map(([z, s]) => <g key={s}><line x1={30} x2={44} y1={Y(z)} y2={Y(z)} className="ax" /><T x={26} y={Y(z) + (z === 2 ? 0 : z === 0 ? 9 : 4)} anchor="end" cls="t-sm t-mono">{s}</T></g>)}
         <line x1={cx - r - 20} x2={cx + r + 70} y1={Y(pelna)} y2={Y(pelna)} className="p-cons" /><T x={cx + r + 72} y={Y(pelna) + 4} cls="t-sm">pełna ⌀</T>
@@ -177,7 +177,7 @@ export const KatyNawiertaka = zPrzykladem(function KatyNawiertaka() {
       </div>}>
       {(c) => <g ref={ref}>
         <path d={P(mat)} fill={c.hatch} className="p-con" />
-        <g transform={`rotate(90 ${cx} ${tipY})`}><Wiertlo x0={cx - 260} xTip={cx} y={tipY} d={2 * R} lc={230} phi={(360 / Math.PI) * Math.atan(R / hW)} /></g>
+        <WiertloPion x={cx} yTip={tipY} d={2 * R} lc={230} phi={(360 / Math.PI) * Math.atan(R / hW)} />
         <path d={`M${cx - R} ${r1(tipY - hW)}L${cx} ${tipY}L${cx + R} ${r1(tipY - hW)}`} className="p-acc thick" fill="none" />
         <line x1={cx} x2={cx} y1={0} y2={206} className="axis-c" />
         {u >= 0.75 && (s.gdzie === "czubek" ? <circle cx={cx} cy={tipY} r={4.5} className="p-fill-s2" />

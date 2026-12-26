@@ -242,6 +242,17 @@ export function Wiertlo({ x0, xTip, y, d, lc, phi = 118, beta = 30, dCh }: {
   );
 }
 
+/** Wiertło w widoku z boku, oś pionowa, wierzchołek w dół. `lc` część z rowkami razem ze stożkiem, `ch` chwyt nad nią, `obrot` w ruchu [°]. */
+export function WiertloPion({ x, yTip, d, lc, ch = 0, dCh, phi = 118, beta = 30, obrot }: { x: number; yTip: number; d: number; lc: number; ch?: number; dCh?: number; phi?: number; beta?: number; obrot?: number }) {
+  const rc = (dCh ?? d) / 2, yT = yTip - lc, f = Math.min(3, rc * 0.3, ch / 3);
+  return (
+    <g>
+      {ch > 0 && <path d={`M${n2(x - rc)} ${n2(yT)}V${n2(yT - ch + f)}L${n2(x - rc + f)} ${n2(yT - ch)}H${n2(x + rc - f)}L${n2(x + rc)} ${n2(yT - ch + f)}V${n2(yT)}Z`} className="nt-chwyt" />}
+      <CzescRobocza p={{ d, z: 2, beta, lc, czolo: "stozek", kat: phi, obrot }} m={([a, b]) => [x + a, yTip - b]} />
+    </g>
+  );
+}
+
 /**
  * Rowki śrubowe na części roboczej (widok z boku, oś pozioma, czoło w prawo): pasy od `x1` do `x2`,
  * pochylenie `beta` do osi, `z` rowków na obwodzie. Korpus rysuje rysunek.
@@ -256,12 +267,12 @@ export type KsztaltFreza = "walcowy" | "kulisty" | "naroze" | "fazowy";
  * `lc` długość części roboczej z rowkami, `ch` długość chwytu nad nią (0: chwyt poza rysunkiem), `dCh` średnica chwytu.
  * Ostrza: walcowy i z narożem 4, kulisty 2, fazowy 4 proste. Pracującą krawędź wyróżnia rysunek.
  */
-export function FrezPion({ x, yTip, d, lc, ch = 0, dCh, k = "walcowy", re, kat, dt, beta, z, opacity, kraw = true }: {
-  id?: string; x: number; yTip: number; d: number; lc: number; ch?: number; dCh?: number; k?: KsztaltFreza; re?: number; kat?: number; dt?: number; beta?: number; z?: number; opacity?: number; kraw?: boolean;
+export function FrezPion({ x, yTip, d, lc, ch = 0, dCh, k = "walcowy", re, kat, dt, beta, z, obrot, opacity, kraw = true }: {
+  id?: string; x: number; yTip: number; d: number; lc: number; ch?: number; dCh?: number; k?: KsztaltFreza; re?: number; kat?: number; dt?: number; beta?: number; z?: number; /** w ruchu [°] */ obrot?: number; opacity?: number; kraw?: boolean;
 }) {
   const yTop = yTip - lc, rc = (dCh ?? d) / 2, f = Math.min(2, ch / 4), r = d / 2;
   const p: Obrotowe = { d, z: z ?? (k === "kulisty" ? 2 : 4), beta: beta ?? (k === "fazowy" ? 0 : k === "kulisty" ? 30 : 38), lc,
-    czolo: k === "kulisty" ? "kuliste" : k === "naroze" ? "naroze" : k === "fazowy" ? "stozek" : "plaskie", re: re ?? r * 0.3, kat: kat ?? 90, dt: dt ?? (k === "fazowy" ? 0 : undefined) };
+    czolo: k === "kulisty" ? "kuliste" : k === "naroze" ? "naroze" : k === "fazowy" ? "stozek" : "plaskie", re: re ?? r * 0.3, kat: kat ?? 90, dt: dt ?? (k === "fazowy" ? 0 : undefined), obrot };
   return (
     <g opacity={opacity}>
       {ch > 0 && <path d={`M${n2(x - rc)} ${n2(yTop)}V${n2(yTop - ch + f)}L${n2(x - rc + f)} ${n2(yTop - ch)}H${n2(x + rc - f)}L${n2(x + rc)} ${n2(yTop - ch + f)}V${n2(yTop)}Z`} className="nt-chwyt" />}
@@ -271,12 +282,12 @@ export function FrezPion({ x, yTip, d, lc, ch = 0, dCh, k = "walcowy", re, kat, 
 }
 
 /** Rozwiertak maszynowy (DIN 212) w widoku z boku, oś pionowa, czoło w dół: nakrój 45°, proste ostrza z łysinkami, chwyt. */
-export function RozwiertakPion({ x, yTip, d, lc, nakroj = d * 0.12, ch = 0, dCh, z = 6 }: { x: number; yTip: number; d: number; lc: number; nakroj?: number; ch?: number; dCh?: number; z?: number }) {
+export function RozwiertakPion({ x, yTip, d, lc, nakroj = d * 0.12, ch = 0, dCh, z = 6, obrot }: { x: number; yTip: number; d: number; lc: number; nakroj?: number; ch?: number; dCh?: number; z?: number; obrot?: number }) {
   const yTop = yTip - lc, rc = (dCh ?? d) / 2;
   return (
     <g>
       {ch > 0 && <path d={`M${n2(x - rc)} ${n2(yTop)}V${n2(yTop - ch)}H${n2(x + rc)}V${n2(yTop)}Z`} className="nt-chwyt" />}
-      <CzescRobocza p={{ d, z, beta: 0, lc, czolo: "stozek", kat: 90, dt: d - 2 * nakroj, rowek: 0.42 }} m={([a, b]) => [x + a, yTip - b]} />
+      <CzescRobocza p={{ d, z, beta: 0, lc, czolo: "stozek", kat: 90, dt: d - 2 * nakroj, rowek: 0.42, obrot }} m={([a, b]) => [x + a, yTip - b]} />
     </g>
   );
 }

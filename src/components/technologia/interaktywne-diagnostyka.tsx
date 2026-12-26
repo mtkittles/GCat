@@ -150,7 +150,7 @@ export function KieszenCwiczenie() {
   const wyn = q === "nw" ? kieszen(z) : q === "cienka" ? "cienka" : q === "wszystkie" ? "wszystkie" : null;
   return (
     <Fig id="dgk" title="Ćwiczenie: ślady w kieszeni po zmianie oprawki" h={236}
-      legend={[["acc", "ścianka ze śladami"], "stock"]}
+      legend={[["acc", "ścianka ze śladami"], "plyta"]}
       caption={<>Przypadek szkoleniowy. Widok z góry na kieszeń, grubość ścianek w milimetrach.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <p className="dg-k">Czy ślady występują na wszystkich ściankach?</p>
@@ -164,7 +164,7 @@ export function KieszenCwiczenie() {
         </div>}
       </div>}>
       {(c) => <g>
-        {SCIANKI.map((s) => { const g = SC[s.id]; return <rect key={s.id} x={g.x} y={g.y} width={g.w} height={g.h} fill={c.hatch} />; })}
+        {SCIANKI.map((s) => { const g = SC[s.id]; return <rect key={s.id} x={g.x} y={g.y} width={g.w} height={g.h} className="plyta" />; })}
         {SCIANKI.map((s) => { const g = SC[s.id], on = z.includes(s.id) || (q === "wszystkie") || (q === "cienka" && s.id === "a"); return <g key={s.id}>
           <rect x={g.x} y={g.y} width={g.w} height={g.h} className={on ? "dg-sc is-on" : "dg-sc"} onClick={() => q === "nw" && zmien(s.id)} aria-hidden />
           <T x={g.tx} y={g.ty} anchor="middle" cls="t-sm t-b">{s.id.toUpperCase()}</T>

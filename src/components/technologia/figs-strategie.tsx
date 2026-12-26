@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { FrezPion } from "@/components/fig-narzedzia";
 
 /*
   Rysunki V3.5a cz. 1 (dział Strategie obróbki): naddatek na wykańczanie, sposoby wejścia w materiał.
@@ -41,11 +42,7 @@ export function StockAllowance() {
 function EndMill({ cx, yb, ghost }: { cx: number; yb: number; ghost?: boolean }) {
   const r = 10, lf = 26, ls = 12;
   return (
-    <g opacity={ghost ? 0.35 : 1}>
-      <rect x={cx - r} y={yb - lf - ls} width={2 * r} height={ls} className="holder" />
-      <rect x={cx - r} y={yb - lf} width={2 * r} height={lf} className="cutter" />
-      {[0, 1, 2].map((k) => <line key={k} x1={cx - r} y1={yb - 4 - k * 9} x2={cx + r} y2={yb - 12 - k * 9} className="p-sym" />)}
-    </g>
+    <FrezPion x={cx} yTip={yb} d={2 * r} lc={lf} ch={ls} opacity={ghost ? 0.35 : 1} />
   );
 }
 
@@ -136,15 +133,15 @@ export function Trochoid() {
   }
   return (
     <Fig id="ttr" title="Frezowanie trochoidalne rowka" h={196}
-      legend={["arc", "tool", "dim"]}
+      legend={["arc", "frez", "dim", "plyta"]}
       caption={<>Widok z góry: środek freza krąży po pętlach przesuwanych o krok s, a ostrza zbierają wąski sierp materiału przy czole rowka.</>}>
       {(c) => (
         <g>
-          <path d={P([[20, y0 - 30], [340, y0 - 30], [340, y0], [20, y0]])} fill={c.hatch} className="p-con" />
-          <path d={P([[20, y1], [340, y1], [340, y1 + 30], [20, y1 + 30]])} fill={c.hatch} className="p-con" />
-          <path d={P([[front, y0], [340, y0], [340, y1], [front, y1]])} fill={c.hatch} className="p-con" />
+          <path d={P([[20, y0 - 30], [340, y0 - 30], [340, y0], [20, y0]])} className="p-con plyta" />
+          <path d={P([[20, y1], [340, y1], [340, y1 + 30], [20, y1 + 30]])} className="p-con plyta" />
+          <path d={P([[front, y0], [340, y0], [340, y1], [front, y1]])} className="p-con plyta" />
           <path d={"M " + pts.join(" L ")} className="p-arc" fill="none" />
-          <circle cx={xe + rl} cy={yc} r={R} className="cutter" />
+          <circle cx={xe + rl} cy={yc} r={R} className="nt-korpus nt-sam" />
           <Dim c={c} x1={xe + rl - R} y1={yc + 6} x2={xe + rl + R} y2={yc + 6} label="Dc" />
           <Dim c={c} x1={34} y1={y0} x2={34} y2={y1} label="B" lside={1} />
           <line x1={xs + 10 * s} y1={yc - rl - 2} x2={xs + 10 * s} y2={y0 - 8} className="p-ext" />
@@ -183,7 +180,7 @@ export function OperationOrder() {
                 {i === 0 && (
                   <g>
                     <path d={`M ${x - 10} ${y + 12} L ${x + w + 10} ${y + 12} M ${x + w + 10} ${y + 32} L ${x - 10} ${y + 32} M ${x - 10} ${y + 52} L ${x + w + 10} ${y + 52}`} className="p-cut" />
-                    <circle cx={x + w + 10} cy={y + 52} r={16} className="cutter" />
+                    <circle cx={x + w + 10} cy={y + 52} r={16} className="nt-korpus nt-sam" />
                   </g>
                 )}
                 {i >= 1 && <rect x={bx} y={by} width={bw} height={bh} className={i === 1 ? "p-fill-acc" : "holder"} />}
@@ -191,7 +188,7 @@ export function OperationOrder() {
                   <g>
                     <rect x={bx} y={by} width={bw} height={bh} className="p-acc" />
                     <rect x={bx - 7} y={by - 7} width={bw + 14} height={bh + 14} rx={7} className="p-cut" fill="none" />
-                    <circle cx={bx + bw + 7} cy={by + bh / 2} r={7} className="cutter" />
+                    <circle cx={bx + bw + 7} cy={by + bh / 2} r={7} className="nt-korpus nt-sam" />
                   </g>
                 )}
                 {i === 2 && holes.map(([hx, hy], k) => <circle key={k} cx={hx} cy={hy} r={3.2} className="pt-acc" />)}

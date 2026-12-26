@@ -61,7 +61,7 @@ function Klocek({ x0, c }: { x0: number; c: Ctx }) {
   const L = x0 + 22, R = x0 + 150, S = x0 + 96, top = 62, step = 102, bot = 182;
   return (
     <g>
-      <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} fill={c.hatch} className="p-con" />
+      <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} className="p-con plyta" />
       <T x={L + 6} y={top - 6} cls="t-sm t-b">A</T>
       <T x={L + 40} y={bot + 15} cls="t-sm t-b">C</T>
       {[L + 18, R - 18].map((x, i) => podpora(x, bot, i))}
@@ -72,7 +72,7 @@ function Klocek({ x0, c }: { x0: number; c: Ctx }) {
 export function SubstituteBase() {
   return (
     <Fig id="tbw" title="Stopień 20 mm od powierzchni A — dwie bazy" h={236}
-      legend={[["acc", "wymiar, który trzyma obrabiarka"], ["dim", "pozostałe wymiary"], "stock"]}
+      legend={[["acc", "wymiar, który trzyma obrabiarka"], ["dim", "pozostałe wymiary"], "plyta"]}
       caption={<>Konstruktor wymiaruje stopień od górnej powierzchni A; przedmiot leży na powierzchni C, proporcje poglądowe.</>}>
       {(c) => (
         <g>
@@ -136,11 +136,11 @@ export function DimChain() {
   const L = 60, R = 186, S = 128, top = 56, step = 96, bot = 176;
   return (
     <Fig id="tlw" title="Łańcuch wymiarowy stopnia" h={214}
-      legend={[["acc", "ogniwo szukane — wymiar operacyjny"], ["dim", "ogniwa znane: A₁ i X z rysunku"], "stock"]}
+      legend={[["acc", "ogniwo szukane — wymiar operacyjny"], ["dim", "ogniwa znane: A₁ i X z rysunku"], "plyta"]}
       caption={<>Trzy wymiary tworzą zamknięty łańcuch; X powstaje sam, gdy obrabiarka trzyma A₁ i A₂.</>}>
       {(c) => (
         <g>
-          <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} fill={c.hatch} className="p-con" />
+          <path d={P([[L, top], [S, top], [S, step], [R, step], [R, bot], [L, bot]])} className="p-con plyta" />
           {[L + 18, R - 18].map((x, i) => podpora(x, bot, i))}
           <T x={L + 6} y={top - 6} cls="t-sm t-b">A</T>
           <T x={L + 40} y={bot + 15} cls="t-sm t-b">C</T>

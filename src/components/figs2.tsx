@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
-import { Noz, Walek, WytaczadloPion } from "@/components/fig-narzedzia";
+import { Noz, Walek, WytaczadloPion, FrezPion } from "@/components/fig-narzedzia";
 
 const deg = (a: number) => (a * Math.PI) / 180;
 
@@ -285,12 +285,12 @@ export function Probe() {
   const z = (v: number) => 132 - v * 8;
   const ball = z(0) - 5;
   return (
-    <Fig id="g31" code="G31" title="Ruch do styku i zapis pozycji" h={236} legend={["cut", "cons", "acc", "stock"]}
+    <Fig id="g31" code="G31" title="Ruch do styku i zapis pozycji" h={236} legend={["cut", "cons", "acc", "plyta"]}
       notes={<><Code>G31 Z-5. F150</Code><Code k="acc">#100 = #5063</Code></>}
       caption={<>Sonda jedzie do <b>Z−5</b>, ale zatrzymuje się w chwili styku, a pozycja z tej chwili trafia do <b>#5063</b>. Bez styku blok kończy się w punkcie docelowym — makro musi to sprawdzić.</>}>
       {(c) => (
         <g>
-          <rect x={60} y={z(0)} width={240} height={z(-11) - z(0)} fill={c.hatch} className="p-con" />
+          <rect x={60} y={z(0)} width={240} height={z(-11) - z(0)} className="p-con plyta" />
           <T x={66} y={z(0) - 6} cls="t-mono">Z0 — powierzchnia</T>
           <rect x={198} y={ball - 74} width={32} height={30} className="probe" />
           <line x1={214} y1={ball - 44} x2={214} y2={ball - 5} className="p-con" />
@@ -395,16 +395,15 @@ export function CompEntry() {
 /* ================= ap, ae ================= */
 export function ApAe() {
   return (
-    <Fig id="apae" title="ap i ae — głębokość i szerokość skrawania" h={236} legend={["acc", "stock", "tool"]}
+    <Fig id="apae" title="ap i ae — głębokość i szerokość skrawania" h={236} legend={["acc", "plyta", "tool"]}
       notes={<><Code k="acc">Vf = n · z · fz</Code><Code k="acc">Q = ap · ae · Vf / 1000</Code></>}
       caption={<><b>ap</b> mierzy się wzdłuż osi narzędzia, <b>ae</b> — prostopadle do kierunku posuwu, w płaszczyźnie obróbki. <b>fz</b> to posuw na jedno ostrze.</>}>
       {(c) => (
         <g>
           <T x={88} y={20} anchor="middle" cls="t-b">z boku</T>
-          <rect x={16} y={96} width={144} height={110} fill={c.hatch} className="p-con" />
+          <rect x={16} y={96} width={144} height={110} className="p-con plyta" />
+          <FrezPion x={88} yTip={130} d={48} lc={64} ch={36} />
           <rect x={64} y={96} width={48} height={34} className="p-fill-acc" />
-          <rect x={70} y={26} width={36} height={70} className="holder" />
-          <rect x={64} y={70} width={48} height={60} className="tool" />
           <Dim x1={40} y1={96} x2={40} y2={130} label="ap" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <line x1={176} y1={30} x2={176} y2={216} className="p-cons" />
           <T x={268} y={20} anchor="middle" cls="t-b">z góry</T>
@@ -428,7 +427,7 @@ export function Thinning() {
     return (
       <g>
         <T x={x0 + 80} y={22} anchor="middle" cls={`t-b ${ok ? "t-s2" : "t-bad"}`}>{title}</T>
-        <rect x={x0 + 8} y={40} width={edge - x0 - 8} height={170} fill={"url(#thin-h)"} className="p-con" />
+        <rect x={x0 + 8} y={40} width={edge - x0 - 8} height={170} className="p-con plyta" />
         <circle cx={cx} cy={cy} r={R} className="tool" />
         <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy} Z`} className={ok ? "p-fill-s2" : "p-fill-bad"} />
         <path d={`M ${edge} ${cy - hy} A ${R} ${R} 0 ${ae > R ? 1 : 0} 0 ${edge} ${cy + hy}`} className={ok ? "p-s2 thick" : "p-bad thick"} />
@@ -437,7 +436,7 @@ export function Thinning() {
     );
   };
   return (
-    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", ["s2", "warstwa: maksimum równe fz"], ["bad", "warstwa: maksimum mniejsze od fz"]]}
+    <Fig id="thin" title="Pocienianie wióra przy małym ae" h={216} legend={["tool", ["s2", "warstwa: maksimum równe fz"], ["bad", "warstwa: maksimum mniejsze od fz"], "plyta"]}
       notes={<Code k="acc">hex = fz · 2·√(ae/D − (ae/D)²)</Code>}
       caption={<>Frez o κr = 90° pracuje bokiem. Gdy <b>ae</b> jest mniejsze od połowy średnicy, największa grubość warstwy <b>hex</b> jest mniejsza niż <b>fz</b>.</>}>
       {() => (
@@ -487,7 +486,7 @@ function ClimbPanel({ x0, climb, a }: { x0: number; climb: boolean; a: (k: "dim"
   return (
     <g>
       <T x={x0 + 84} y={22} anchor="middle" cls={`t-b ${climb ? "t-cut" : "t-bad"}`}>{climb ? "współbieżne — G41" : "przeciwbieżne — G42"}</T>
-      <rect x={x0 + 10} y={matTop} width={148} height={matH} fill="url(#climb-h)" className="p-con" />
+      <rect x={x0 + 10} y={matTop} width={148} height={matH} className="p-con plyta" />
       <circle cx={cx} cy={cy} r={R} className="tool" />
       <path d={`M ${cx - 20} ${cy - R - 8} A ${R + 8} ${R + 8} 0 0 1 ${cx + 20} ${cy - R - 8}`} className="rot" markerEnd={a("dim")} />
       <T x={cx} y={cy - R - 14} anchor="middle" cls="t-mono t-sm">M03</T>
@@ -500,7 +499,7 @@ function ClimbPanel({ x0, climb, a }: { x0: number; climb: boolean; a: (k: "dim"
 
 export function Climb() {
   return (
-    <Fig id="climb" title="Frezowanie współbieżne i przeciwbieżne" h={216} legend={["tool", "cut"]}
+    <Fig id="climb" title="Frezowanie współbieżne i przeciwbieżne" h={216} legend={["tool", "cut", "plyta"]}
       caption={<>Przy obrotach M03 i ruchu <b>G41</b> ostrze wchodzi w materiał od grubego wióra — to współbieżne, zwykle lepsze na CNC. Przy <b>G42</b> ostrze zaczyna od zerowej grubości i najpierw gniecie materiał.</>}>
       {(c) => (
         <g>

@@ -151,7 +151,7 @@ export const FlatnessScan = zPrzykladem(function FlatnessScan() {
   const ln = (b: number) => L([[X(0), Y(b)], [X(1), Y(pas.a + b)]]);
   return (
     <Fig id="pgf" title="Płaskość a równoległość: ta sama powierzchnia" h={232}
-      legend={[["acc", "pole: najwęższy pas, w którym mieści się powierzchnia"], "stock"]}
+      legend={[["acc", "pole: najwęższy pas, w którym mieści się powierzchnia"], "plyta"]}
       caption={<>Kształt powierzchni powiększony 700 razy w pionie; tolerancja 0,05 mm w obu przypadkach, wartości przykładowe.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tolerancja" v={tryb} set={(x) => setTryb(x as "flat" | "par")} items={[["flat", "Płaskość 0,05"], ["par", "Równoległość 0,05 do A"]]} />
@@ -164,7 +164,7 @@ export const FlatnessScan = zPrzykladem(function FlatnessScan() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <path d={L([...pts.map(([q, w]): Pt => [X(q), Y(w)]), [X1, 190], [X0, 190]], true)} fill={c.hatch} className="p-con" />
+          <path d={L([...pts.map(([q, w]): Pt => [X(q), Y(w)]), [X1, 190], [X0, 190]], true)} className="p-con plyta" />
           <path d={`${ln(pas.lo)} L ${X1} ${r1(Y(pas.a + pas.hi))} L ${X0} ${r1(Y(pas.hi))} Z`} className={ok ? "p-fill-acc" : "p-fill-bad"} />
           <path d={ln(pas.lo)} className={ok ? "p-acc" : "p-bad"} /><path d={ln(pas.hi)} className={ok ? "p-acc" : "p-bad"} />
           <line x1={20} y1={190} x2={340} y2={190} className="p-con" />
@@ -199,7 +199,7 @@ export function DatumOrder() {
   const lift = oy - low, push = 66 - left;
   return (
     <Fig id="pgb" title="Kolejność baz: ta sama płytka, inne wymiary" h={262}
-      legend={[["acc", "baza druga w kolejności: styk w jednym punkcie"], ["con", "baza pierwsza: styk na całej długości"], "stock"]}
+      legend={[["acc", "baza druga w kolejności: styk w jednym punkcie"], ["con", "baza pierwsza: styk na całej długości"], "plyta"]}
       caption={<>Naroże odbiega od kąta prostego o 0,2 mm na 50 mm; na rysunku błąd powiększony 45 razy. Obie powierzchnie leżą już na bazie głównej A.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Kolejność baz" v={o} set={(x) => setO(x as "BC" | "CB")} items={[["BC", "A | B | C"], ["CB", "A | C | B"]]} />
@@ -215,7 +215,7 @@ export function DatumOrder() {
           <line x1={66} y1={82} x2={66} y2={214} className={o === "CB" ? "p-con thick" : "p-acc thick"} />
           <T x={322} y={oy + 16} anchor="end" cls="t-b">B</T><T x={54} y={94} anchor="end" cls="t-b">C</T>
           <g className="gdt-obrot" style={{ transform: `translate(${r1(push)}px, ${r1(lift)}px) rotate(${r1(rot)}deg)`, transformOrigin: `${ox}px ${oy}px` }}>
-            <path d={L(part, true)} fill={c.hatch} className="p-con" />
+            <path d={L(part, true)} className="p-con plyta" />
             <circle cx={S(...hole)[0]} cy={S(...hole)[1]} r={3 * k} className="hole" />
             <circle cx={S(...hole)[0]} cy={S(...hole)[1]} r={2} className="pt" />
           </g>

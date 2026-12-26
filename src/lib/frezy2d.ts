@@ -41,8 +41,9 @@ const zawin = (a: number, b: number, c: number) => Math.min(c, Math.max(b, a));
 export function rzutBoczny(p: Obrotowe): Rzut2D {
   const { d, z, beta, lc } = p, R = d / 2, { h, r } = czolo2d(p), s = (2 * PI) / z, w = s * (p.rowek ?? (z <= 2 ? 0.44 : 0.52));
   const prosto = p.czolo === "stozek" || p.czolo === "kuliste", T = Math.tan(rad(beta)) / R, wyb = Math.min(0.45 * d, lc * 0.3);
+  const ob = rad((p.obrot ?? 0) % (360 / z)); // obrót o podziałkę daje ten sam rysunek
   // na stożku i na kuli krawędzie leżą w płaszczyźnie rysunku: linia śrubowa zaczyna się nad nimi
-  const kat = (y: number) => PI / 2 + rad(p.obrot ?? 0) + Math.max(0, prosto ? y - h : y) * T;
+  const kat = (y: number) => PI / 2 + ob + Math.max(0, prosto ? y - h : y) * T;
   const ys: number[] = [], n = Math.max(10, Math.ceil(((lc - h) * Math.abs(T)) / 0.16));
   if (h > 0) for (let i = 0; i < 8; i++) ys.push(p.czolo === "stozek" ? (h * i) / 8 : h * (1 - Math.cos((i / 8) * (PI / 2))));
   for (let i = 0; i <= n; i++) ys.push(h + ((lc - h) * i) / n);

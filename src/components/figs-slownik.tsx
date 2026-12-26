@@ -1,5 +1,5 @@
 import { Code, Dim, Fig, T } from "./fig";
-import { Gwintownik, Ostrza } from "./fig-narzedzia";
+import { Gwintownik, Ostrza, FrezPion } from "./fig-narzedzia";
 import { sciezkaZarysu } from "@/lib/zarys-gwintu";
 
 /* Rysunki haseł słownika (paczka UE): posuwy, kąt przystawienia, przekrój warstwy skrawanej. */
@@ -166,7 +166,7 @@ export function RampDiag() {
   const y0 = 86, ap = 44, x0 = 40, L = 220, r = 16;
   const x1 = x0 + L;
   return (
-    <Fig id="ramp" code="rampa" title="Wejście po rampie: kąt, głębokość i długość" h={214} legend={["cut", "tool", "con", "dim"]}
+    <Fig id="ramp" code="rampa" title="Wejście po rampie: kąt, głębokość i długość" h={214} legend={["cut", "frez", "con", "dim"]}
       notes={<><Code k="dim">L = ap / tan α</Code><Code k="cut">G01 X… Z… F…</Code></>}
       caption={<>Frez zjeżdża na głębokość <b>ap</b> ruchem jednocześnie w płaszczyźnie i w Z. Mały kąt <b>α</b> oznacza długą rampę.</>}>
       {(c) => (
@@ -174,8 +174,8 @@ export function RampDiag() {
           <rect x={14} y={y0} width={332} height={96} fill={c.hatch} className="p-con" />
           <path d={`M ${x0 - r} ${y0} L ${x1 + r} ${y0 + ap} V ${y0} Z`} className="cut-zone" />
           <line x1={x0} y1={y0} x2={x1} y2={y0 + ap} className="p-cut thick" markerEnd={c.a("cut")} />
-          <rect x={x0 - r} y={y0 - 60} width={2 * r} height={60} className="tool" />
-          <rect x={x1 - r} y={y0 + ap - 60} width={2 * r} height={60} className="tool" />
+          <FrezPion x={x0} yTip={y0} d={2 * r} lc={60} opacity={0.45} />
+          <FrezPion x={x1} yTip={y0 + ap} d={2 * r} lc={60} />
           <line x1={x0 - r} y1={y0} x2={x1 + r} y2={y0 + ap} className="p-con" />
           <Dim x1={x0} y1={y0 + ap + 36} x2={x1} y2={y0 + ap + 36} label="L" c={c} lside={-1} cls="t-mono t-b" />
           <Dim x1={x1 + r + 14} y1={y0} x2={x1 + r + 14} y2={y0 + ap} label="ap" c={c} lside={-1} cls="t-mono t-acc t-b" />

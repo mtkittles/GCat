@@ -48,7 +48,7 @@ export function Zamocowania() {
   const E: Rys = (k, i, ch) => <g className={`mz-el${on(k) ? " is-on" : ""}`} onClick={() => wybierz(i)}>{ch}</g>;
   return (
     <Fig id="tzm" title="Co ustala, co dociska, co podpiera" h={u === "kostka" ? 196 : 178}
-      legend={[["acc", "wybrany element"], "stock"]}
+      legend={[["acc", "wybrany element"], ["stock", "kostka w przekroju"]]}
       caption={<>{u === "kostka" ? "Kostka w imadle: z lewej widok z góry, z prawej przekrój poprzeczny przez szczęki. Linia przerywana to podkładki pod kostką." : "Wałek w uchwycie: z lewej widok wzdłużny, z prawej widok od czoła uchwytu. Szczęki uproszczone do strefy chwytu."} Schemat nie dobiera siły mocowania.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Układ" radio v={u} set={(x) => { setU(x as Uklad); wybierz(0); }} items={[["kostka", "Kostka w imadle"], ["walek", "Wałek w uchwycie"]]} />
@@ -79,7 +79,7 @@ function KostkaWidoki({ c, E }: { c: Ctx; E: Rys }) {
       {E("stala", 0, <><path d={R(x0, yS, kw + 22, 12)} /></>)}
       {E("ruchoma", 1, <><path d={R(x0, ky + kh, kw + 22, 12)} /></>)}
       {E("opor", 2, <><path d={R(x0, ky + 14, 10, kh - 28)} /></>)}
-      <path d={R(kx, ky, kw, kh)} fill={c.hatch} className="p-con" opacity={0.75} />
+      <path d={R(kx, ky, kw, kh)} className="p-con plyta" opacity={0.85} />
       {E("podkladki", 3, <><path d={R(kx, ky + 4, kw, 9)} strokeDasharray="4 3" fillOpacity={0.45} /><path d={R(kx, ky + kh - 13, kw, 9)} strokeDasharray="4 3" fillOpacity={0.45} /></>)}
       <T x={kx + kw / 2} y={ky + kh / 2 + 4} anchor="middle" cls="t-sm">kostka</T>
       <line x1={x0} y1={186} x2={x0 + 24} y2={186} className="p-dim" markerEnd={c.a("dim")} /><T x={x0 + 28} y={190} cls="t-sm t-mono">X</T>
@@ -146,7 +146,7 @@ export function KostkaPrzesuniecie() {
   const wym = wymiarOtworu(mm);
   return (
     <Fig id="tkp-kostka" title="Ten sam program, kostka przesunięta przed zaciśnięciem" h={214}
-      legend={[["acc", "oś otworu: to samo miejsce względem stołu"], "stock", "dim"]}
+      legend={[["acc", "oś otworu: to samo miejsce względem stołu"], "plyta", "dim"]}
       caption={<>Widok z góry. Program i zero przedmiotu się nie zmieniają, więc wiertło trafia w to samo miejsce stołu. Przesunięcie kostki pokazano w powiększeniu.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Położenie kostki przed zaciśnięciem" radio v={p} set={(x) => setP(x as Poz)} items={[["-1", "1 mm w lewo"], ["0", "Jak pierwsza"], ["1", "1 mm w prawo"], ["opor", "Dosunięta do oporu"]]} />
@@ -165,7 +165,7 @@ export function KostkaPrzesuniecie() {
           {p === "opor" && <path d={R(x0 - 12, y0 + 12, 12, kh - 24)} className="cutter" />}
           {p === "opor" && <T x={x0 - 16} y={y0 + kh / 2 + 4} anchor="end" cls="t-sm">opór</T>}
           <g className="mz-ruch" style={{ transform: `translateX(${dx}px)` }}>
-            <path d={R(x0, y0, kw, kh)} fill={c.hatch} className="p-con" />
+            <path d={R(x0, y0, kw, kh)} className="p-con plyta" />
           </g>
           <line x1={ox} x2={ox} y1={y0 - 30} y2={y0 + kh + 26} className="p-acc" strokeDasharray="6 3" />
           <circle cx={ox} cy={y0 + kh / 2} r={9} className="p-acc" fill="none" />
@@ -246,7 +246,7 @@ export function Rzuty321() {
   const A = [[12, 10], [88, 10], [50, 50]] as const, Bx = [20, 80] as const;
   return (
     <Fig id="tbz" title="Ustalanie 3-2-1: trzy grupy styków w dwóch rzutach" h={212}
-      legend={[["acc", "wybrana grupa, podświetlona w obu rzutach"], "stock"]}
+      legend={[["acc", "wybrana grupa, podświetlona w obu rzutach"], "plyta"]}
       caption={<>Kostka 100 × 60 × 40 mm z lekcji „Ustalanie, mocowanie i podparcie”. Linia przerywana: styk w głębi albo pod spodem. Układ punktów to model; w imadle szczęki i podkładki stykają się całą powierzchnią.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Etap" radio v={e} set={(x) => setE(x as Etap)} items={ETAPY} />
@@ -261,7 +261,7 @@ export function Rzuty321() {
           <T x={90} y={20} anchor="middle" cls="t-b">Z przodu (XZ)</T>
           <T x={270} y={20} anchor="middle" cls="t-b">Z góry (XY)</T>
           {/* z przodu */}
-          <path d={P([F(0, 0), F(100, 0), F(100, 40), F(0, 40)])} fill={c.hatch} className="p-con" />
+          <path d={P([F(0, 0), F(100, 0), F(100, 40), F(0, 40)])} className="p-con plyta" />
           {jest("A") && <g>{[A[0], A[1]].map(([x]) => <path key={x} d={triUp(F(x, 0))} className={cls("A")} />)}<path d={triUp(F(A[2][0], 0))} className={cls("A")} strokeDasharray="2 2" opacity={0.7} /></g>}
           {jest("B") && Bx.map((x) => <circle key={x} cx={F(x, 20)[0]} cy={F(x, 20)[1]} r={5} className={cls("B")} />)}
           {jest("C") && <path d={triR(F(0, 20))} className={cls("C")} />}
@@ -269,7 +269,7 @@ export function Rzuty321() {
           <line x1={14} y1={194} x2={38} y2={194} className="p-dim" markerEnd={c.a("dim")} /><T x={42} y={198} cls="t-sm t-mono">X</T>
           <line x1={14} y1={194} x2={14} y2={172} className="p-dim" markerEnd={c.a("dim")} /><T x={10} y={168} cls="t-sm t-mono">Z</T>
           {/* z góry */}
-          <path d={P([G(0, 0), G(100, 0), G(100, 60), G(0, 60)])} fill={c.hatch} className="p-con" />
+          <path d={P([G(0, 0), G(100, 0), G(100, 60), G(0, 60)])} className="p-con plyta" />
           {jest("A") && A.map(([x, y]) => <circle key={`${x}-${y}`} cx={G(x, y)[0]} cy={G(x, y)[1]} r={5} className={cls("A")} strokeDasharray="2 2" />)}
           {jest("B") && Bx.map((x) => <path key={x} d={triUp(G(x, 0))} className={cls("B")} />)}
           {jest("C") && <path d={triR(G(0, 30))} className={cls("C")} />}
@@ -322,7 +322,7 @@ export const Zadzior = zPrzykladem(function Zadzior() {
         <g ref={svg}>
           <path d={P([[X(0), Y(0)], [X(100), Y(0)], [X(100), Y(60)], [X(0), Y(60)]])} className="p-con" fill="none" strokeDasharray="5 3" />
           <g className="mz-ruch" style={{ transform: `rotate(${-kat}deg)`, transformOrigin: `${px}px ${py}px` }}>
-            <path d={P([[X(0), Y(0)], [X(100), Y(0)], [X(100), Y(60)], [X(0), Y(60)]])} fill={c.hatch} className="p-acc" />
+            <path d={P([[X(0), Y(0)], [X(100), Y(0)], [X(100), Y(60)], [X(0), Y(60)]])} className="p-acc plyta" />
           </g>
           <path d={P([[px, py], [px - 7, py + 12], [px + 7, py + 12]])} className="cutter" />
           <T x={px} y={py + 26} anchor="middle" cls="t-sm">B1</T>
@@ -409,7 +409,7 @@ export function Przyleganie() {
   const kat = u ? -3.2 : 0;
   return (
     <Fig id="tpr-kostka" title="Kostka w imadle: przylega czy uniesiona?" h={212}
-      legend={[["acc", "odniesienia układu przedmiotu"], "stock"]}
+      legend={[["acc", "odniesienia układu przedmiotu"], "plyta"]}
       caption={<>Przekrój poprzeczny przez szczęki, uniesienie powiększone. Szczęka stała daje odniesienie w Y, podkładki w Z, a opór przy końcu szczęki w X (poza przekrojem).</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Stan" radio v={st} set={(x) => setSt(x as "ok" | "uniesiona")} items={[["ok", "Przylega"], ["uniesiona", "Uniesiona przy szczęce ruchomej"]]} />
@@ -425,7 +425,7 @@ export function Przyleganie() {
           <path d={R(bx + kw - 18, bz - hp, 14, hp)} className="cutter" />
           <line x1={bx + 4} x2={bx + kw - 4} y1={bz - hp} y2={bz - hp} className="p-acc" strokeDasharray="5 3" />
           <g className="mz-ruch" style={{ transform: `rotate(${kat}deg)`, transformOrigin: `${bx}px ${bz - hp}px` }}>
-            <path d={R(bx, bz - hp - kh, kw, kh)} fill={c.hatch} className="p-con" />
+            <path d={R(bx, bz - hp - kh, kw, kh)} className="p-con plyta" />
           </g>
           <line x1={bx + kw + 60} x2={bx + kw + 30} y1={bz - hp - kh / 2 + 10} y2={bz - hp - kh / 2 + 10} className="p-acc thick" markerEnd={c.a("acc")} />
           <T x={bx + kw + 62} y={bz - hp - kh / 2 + 6} cls="t-sm t-acc t-b">Fsp</T>

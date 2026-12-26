@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Fig, T } from "@/components/fig";
-import { Wiertlo } from "@/components/fig-narzedzia";
+import { WiertloPion } from "@/components/fig-narzedzia";
 import { temperaturaZeba } from "@/lib/cieplo";
 import { dolewka, GLEB_ZEWN, OBJAWY, poDolaniu, poStratach, zOdczytu } from "@/lib/ciecz";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
@@ -29,7 +29,7 @@ export function MillCooling() {
   const kr = (n: number, f: (i: number, u: number) => [number, number], r: number, cls: string) => Array.from({ length: n }, (_, i) => { const u = (t * 0.8 + i / n) % 1, [x, y] = f(i, u); return <circle key={i} cx={r1(x)} cy={r1(y)} r={r} className={cls} />; });
   return (
     <Fig id="cmf" title="Frezowanie: cztery sposoby" h={322}
-      legend={[["arc", "ciecz"], ["acc", "temperatura jednego ostrza"], "stock"]}
+      legend={[["arc", "ciecz"], ["acc", "temperatura jednego ostrza"], "plyta"]}
       caption={<>Schemat według Sandvik Coromant: ostrze nagrzewa się w materiale i stygnie poza nim, a ciecz pogłębia te skoki. Wykres nie podaje stopni.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski radio label="Sposób chłodzenia" v={m} set={setM} items={Object.entries(FR).map(([a, b]) => [a, b.n])} />
@@ -73,7 +73,7 @@ export const DrillCooling = zPrzykladem(function DrillCooling() {
       {(c) => (
         <g ref={ref}>
           <path d={`M14 74H${X0}V${dno}L${cx} ${dno + 9}L${X0 + D} ${dno}V74H280V286H14Z`} fill={c.hatch} className="p-con" />
-          <g transform={`rotate(90 ${cx} ${dno + 8})`}><Wiertlo x0={cx - dno + 12} xTip={cx} y={dno + 8} d={D - 2} lc={dno - 20} phi={(360 / Math.PI) * Math.atan((D / 2 - 1) / 8)} /></g>
+          <WiertloPion x={cx} yTip={dno + 8} d={D - 2} lc={dno - 12} phi={(360 / Math.PI) * Math.atan((D / 2 - 1) / 8)} />
           {wew && [-6, 6].map((d) => <g key={d}><line x1={cx + d} x2={cx + d} y1={20} y2={dno} className="jet" />{faz(6, 0.7).map((u, i) => <circle key={i} cx={cx + d} cy={r1(20 + u * (dno - 20))} r={2.2} className="cie-k" />)}</g>)}
           {!wew && [-1, 1].map((d) => <g key={d}><path d={d < 0 ? "M84 26l12 -8 14 22 -12 8z" : "M210 26l-12 -8 -14 22 12 8z"} className="ins-pin" />{faz(10, 0.6).map((u, i) => { const y = 46 + u * (zas + 24); return <circle key={i} cx={r1(y < 74 ? cx + d * (38 - ((y - 46) / 28) * 20) : cx + d * 15)} cy={r1(y)} r={2.3} className="cie-k" />; })}</g>)}
           {(zle ? Array.from({ length: 12 }, (_, i) => 0.02 + (i % 6) * 0.055) : faz(8, 0.45)).map((u, i) => { const y = dno - 6 - u * (gl + 26), d = i % 2 ? 1 : -1; return <path key={i} d={`M${r1(cx + d * (9 + (i % 3) * 2))} ${r1(y)}q${4 * d} -7 ${7 * d} 0`} className="cwi-w" />; })}

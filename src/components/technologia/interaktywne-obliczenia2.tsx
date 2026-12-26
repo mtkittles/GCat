@@ -145,7 +145,7 @@ export const ChipVolume = zPrzykladem(function ChipVolume() {
   const zestaw = Object.keys(ZESTAWY).find((k) => ZESTAWY[k][0] === ap && ZESTAWY[k][1] === ae && ZESTAWY[k][2] === vf) ?? "";
   return (
     <Fig id="tow" title="Wydajność: ile materiału w minutę" h={250}
-      legend={[["s2", "pas zebranego materiału"], ["acc", "objętość litego materiału"], "stock"]}
+      legend={[["s2", "pas zebranego materiału"], ["acc", "objętość litego materiału"], "plyta"]}
       caption={<>Objętość rośnie z Q = ap · ae · vf / 1000. Przedmiot ma 200 × 100 mm, animacja jest przyspieszona sześć razy, a moc liczona dla stałego kc = 2000 N/mm² przyjętego do rachunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Gotowe zestawy ap × ae" v={zestaw} set={(k) => { const [a, e, f] = ZESTAWY[k]; setAp(a); setAe(e); setVf(f); }} items={Object.keys(ZESTAWY).map((k) => [k, k])} />

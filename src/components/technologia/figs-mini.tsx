@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Fig, T, type Ctx } from "@/components/fig";
 import { miniPomiar } from "./figs-mini-pomiar";
 import { miniProces } from "./figs-mini-proces";
-import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wal } from "./mini-wspolne";
+import { Kr, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Pl, Wal } from "./mini-wspolne";
 import { FrezPion, Gwintownik, Noz, Plytka, Wiertlo, FrezTeowyPion, GlowicaBok, NawiertakPion, Ostrza, RozwiertakPion, WiertloPlytkiPion, WytaczadloPion } from "@/components/fig-narzedzia";
 import type { Pkt } from "@/lib/metody";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
@@ -178,7 +178,7 @@ const Obroty = () => (
 );
 const PosuwMini = () => (
   <Mini id="ofz" title="Cztery kolejne ślady ostrzy w odstępie fz">{(c) => <g>
-    <Mat c={c} d={`M40 40H296V140H40Z`} /><path d="M40 41H196A49 49 0 0 1 196 139H40Z" className="panel-bg" /><path d="M40 40H196M40 140H196" className="p-con" />
+    <Pl d="M40 40H296V140H40Z" /><path d="M40 41H196A49 49 0 0 1 196 139H40Z" className="panel-bg" /><path d="M40 40H196M40 140H196" className="p-con" />
     {[0, 1, 2, 3].map((i) => <path key={i} d={`M${120 + i * 26} 42A48 48 0 0 1 ${120 + i * 26} 138`} className={i === 3 ? "p-acc thick" : "p-acc"} fill="none" opacity={0.45 + i * 0.18} />)}
     <path d="M194 90H220" className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><Napis x={208} y={80} acc>fz</Napis><Posuw c={c} d="M60 90H104" /><Napis x={82} y={78}>vf</Napis>
   </g>}</Mini>
@@ -187,7 +187,7 @@ const Grubosc = () => {
   const R = 92, f = 26, A = 62, w = (a: number): Pkt => [150 + R * Math.sin((a * Math.PI) / 180), 164 - R * Math.cos((a * Math.PI) / 180)];
   const zew = Array.from({ length: 31 }, (_, i) => w((A * i) / 30)), wew = zew.map(([x, y]) => [x - f, y] as Pkt);
   return <Mini id="ohx" title="Warstwa cieńsza niż posuw na ostrze">{(c) => <g>
-    <Mat c={c} d={P([[24, 24], [296, 24], [296, zew[30][1]], ...[...zew].reverse(), [124, 72], [24, 72]])} />
+    <Pl d={P([[24, 24], [296, 24], [296, zew[30][1]], ...[...zew].reverse(), [124, 72], [24, 72]])} />
     <path d={P([...zew, ...[...wew].reverse()])} className="met-wior-f" />
     <path d={`M${n2(wew[30][0])} ${n2(zew[30][1] + 12)}H${n2(zew[30][0])}`} className="p-dim" markerStart={c.a("dim")} markerEnd={c.a("dim")} /><Napis x={zew[30][0] - f / 2} y={zew[30][1] + 30}>fz</Napis>
     {(() => { const p = w(38), q: Pkt = [p[0] - f * 0.6 * Math.sin((38 * Math.PI) / 180), p[1] + f * 0.6 * Math.cos((38 * Math.PI) / 180)]; return <g><path d={L([q, p])} className="p-acc thick" /><Napis x={q[0] - 12} y={q[1] + 14} acc>h</Napis></g>; })()}

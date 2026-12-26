@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { Zespol } from "@/components/fig-narzedzia";
 import { add, arcD, bueGeo, Chip, chipGeo, dp, mul, Noz, nozGeo, rotV, sub, unit } from "./fig-skrawanie";
 import { AdhesionAtlas, Atlas, BueCycle, BueSpeed, ChipGrid, ChlodzenieToczenie, CostPanels, Diagnoza, DrillCooling, DrillForces, EdgeScatter, FeedVsDepth, FluidSymptoms, ForceSignal, ForceSources, Frezowanie3D, HarmonicsLab, KieszenCwiczenie, KrSplit, Mapa, MerchantCircle, MillCooling, Overhang, PartsPerEdge, Quiz, RefractometerRead, ShaftBarrel, ShaftCooling, SpectrumQuiz, StabilityMap, TankBalance, TapTest, TaylorLab, TempMeasure, ThermalProps, Toczenie3D, TurnVsMill, WalekCwiczenie, WearAtlas, WearDimension, WearMeasure, WearMicroscope, WearSeries, WearTest, ZorevModel } from "@/components/figs-lazy";
 import { CoolantJets } from "./figs-drgania";
@@ -300,13 +301,12 @@ export function ThermalCycle() {
 export function MqlScheme() {
   return (
     <Fig id="cmq" title="Minimalne smarowanie (MQL)" h={226}
-      legend={[["acc", "mgła olejowa"], "stock"]}
+      legend={[["acc", "mgła olejowa"], "plyta"]}
       caption={<>Mgła oleju w sprężonym powietrzu trafia w strefę skrawania; według normy DIN 69090 (za Unist) do 50 ml oleju na godzinę.</>}>
       {(c) => (
         <g>
-          <path d={P([[14, 150], [346, 150], [346, 210], [14, 210]])} fill={c.hatch} className="p-con" />
-          <rect x={150} y={40} width={44} height={70} className="holder" />
-          <rect x={162} y={110} width={20} height={40} className="cutter" />
+          <path d={P([[14, 150], [346, 150], [346, 210], [14, 210]])} className="p-con plyta" />
+          <Zespol x={172} yN={2} s={1.9} L={(150 - 2) / 1.9} />
           <path d="M 300 60 L 250 90 L 254 98 L 304 68 Z" className="clamp" />
           {Array.from({ length: 18 }, (_, i) => <circle key={i} cx={246 - i * 3.6 + (i % 3) * 3} cy={100 + i * 2.6 + (i % 2) * 4} r={1.8} className="p-fill-acc" />)}
           <T x={344} y={116} anchor="end" cls="t-sm">dysza: olej + powietrze</T>

@@ -3,7 +3,7 @@
 import PasekRysunku from "@/components/PasekRysunku";
 import { useId, useState } from "react";
 import { Dim, Fig, FigDefs, figCtx, T, type Ctx } from "@/components/fig";
-import { CzescRobocza } from "@/components/fig-narzedzia";
+import { CzescRobocza, WiertloPion } from "@/components/fig-narzedzia";
 import { metoda, type Pkt } from "@/lib/metody";
 import { etapy, KORPUS, ODPOWIEDZI, R_GLOW, R_LOZ, RYS, SEKWENCJE, stan, WSKAZOWKI, X, zawez, type Wsk, type Zabieg } from "@/lib/zabiegi";
 import { usePrzebieg } from "./interaktywne-atlas";
@@ -56,8 +56,7 @@ function Narzedzie({ id, praca, odjazd, k, ostrza }: { id: Zabieg; praca: number
   if (id === "wiercenie") { const yk = y - 6.1; return (
     <g>
       <rect x={n2(x - 17)} y={n2(y - 162)} width={34} height={36} className="opr" />
-      <path d={P([[x - rK0, y - 126], [x + rK0, y - 126], [x + rK0, yk], [x, y], [x - rK0, yk]])} className="nt-korpus nt-sam" />
-      <Rowki id={`${k}r`} x={x - rK0} y={y - 112} w={2 * rK0} h={105} ph={ph} skok={24} />
+      <WiertloPion x={n2(x)} yTip={n2(y)} d={2 * rK0} lc={112} ch={14} phi={(360 / Math.PI) * Math.atan(rK0 / 6.1)} obrot={-ph * 180} />
       <path d={`M${n2(x - rK0)} ${n2(yk)}L${n2(x)} ${n2(y)}L${n2(x + rK0)} ${n2(yk)}`} className={ostrza} fill="none" />
     </g>
   ); }

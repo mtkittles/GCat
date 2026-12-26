@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { Plytka, RozwiertakPion, Wiertlo, WytaczadloPion } from "@/components/fig-narzedzia";
+import { Plytka, RozwiertakPion, WytaczadloPion, WiertloPion } from "@/components/fig-narzedzia";
 import { stozek } from "@/lib/otwory";
 import { czasPosuwu, etapyG76, granicaH7, naddatek, naddatekHartner, nastawa, ruchyWytaczania, sprawdzian, warstwa, warstwaZakres, wzgledemGranic } from "@/lib/rozwiercanie";
 import { useMedia } from "@/lib/ui/prefs";
@@ -88,7 +88,7 @@ export function PrzejscieRozwiercania() {
         <line x1={18} x2={342} y1={Y(-20)} y2={Y(-20)} className="p-con" />
         <T x={180} y={Y(-26.6) + 8} anchor="middle" cls="t-sm t-dim">pod płytą: podkładki, stół — sprawdź miejsce</T>
         {/* wiertło 140° */}
-        <g transform={`rotate(90 ${cxW} ${r1(Y(zW))})`}><Wiertlo x0={cxW - r1(Y(zW)) + 4} xTip={cxW} y={r1(Y(zW))} d={2 * wl} lc={r1(Y(zW)) - 30} phi={140} /></g>
+        <WiertloPion x={cxW} yTip={r1(Y(zW))} d={2 * wl} lc={r1(Y(zW)) - 14} ch={10} phi={140} />
         <path d={P([[cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)]], false)} className="p-acc thick" fill="none" />
         <path d={P([[cxW - wl, Y(zW + L118 - 0.3)], [cxW, Y(zW - 0.3) + 6], [cxW + wl, Y(zW + L118 - 0.3)]], false)} className="p-ext" fill="none" strokeDasharray="3 3" />
         <line x1={cxW - wl - 6} x2={cxW + wl + 44} y1={Y(zW + L140)} y2={Y(zW + L140)} className="p-cons" />
