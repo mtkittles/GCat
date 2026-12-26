@@ -1,11 +1,10 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Walek, type Profil } from "@/components/fig-narzedzia";
 
 /* T9.1 — zadanie końcowe: wałek z pręta Ø50, inne średnice i nóż zgrubny R0,4. */
 
-type M = ReturnType<typeof mapper>;
 /* profil [z, r] górnej połowy: czoło → koniec Ø46 */
-const PROF: [number, number][] = [[0, 0], [0, 11.5], [-1.5, 13], [-22, 13], [-22, 17], [-23, 18], [-38, 18], [-38, 22], [-39, 23], [-50, 23], [-50, 0]];
-const poly = (m: M, pts: [number, number][], mirror = false) => pts.map(([z, r]) => `${m.X(z)},${m.Y(mirror ? -r : r)}`).join(" ");
+const PROF: Profil = [[0, 11.5], [-1.5, 13], [-22, 13], [-22, 17], [-23, 18], [-38, 18], [-38, 22], [-39, 23], [-50, 23]];
 
 export function T91Part() {
   const R: [number, number, number, number] = [-60, 8, -50, 28];
@@ -17,15 +16,14 @@ export function T91Part() {
     </g>
   );
   return (
-    <Fig id="t91pt" code="Ø" title="Nowy wałek: pręt Ø50, trzy średnice" h={256} legend={["acc", "dim", "stock"]}
+    <Fig id="t91pt" code="Ø" title="Nowy wałek: pręt Ø50, trzy średnice" h={256} legend={["acc", "dim", "walek"]}
       notes={<><Code k="con">Ø26 × 22, faza 1,5 × 45°</Code><Code k="con">Ø36, faza 1 × 45°</Code><Code k="con">Ø46, R1 na krawędzi</Code></>}
       caption={<>Zero W na osi, na czole detalu — jak w kursie; linia przerywana to pręt Ø50.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-56)} y={m.Y(25)} width={56 * m.u} height={50 * m.u} className="stock-out" />
-          <polygon points={poly(m, PROF)} fill={c.hatch} className="p-con" />
-          <polygon points={poly(m, PROF, true)} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
-          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={PROF} />
+          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
           {vd(-11, 13, "Ø26")}{vd(-30, 18, "Ø36")}{vd(-45, 23, "Ø46")}
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-22)} y2={m.Y(-23)} off={-14} label="22" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-38)} y2={m.Y(-23)} off={-30} label="38" c={c} lside={1} />
@@ -47,8 +45,8 @@ export function T91Contour() {
       caption={<>Faza przy czole przedłużona do Z2, skąd startuje cykl: na 1,5 mm długości średnica rośnie o 3 mm, więc na Z2 wypada X19. Kontur jest monotoniczny w X i w Z — warunek G71 typu I.</>}>
       {(c) => (
         <g>
-          <polygon points={poly(m, PROF)} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-56)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={PROF} polowa />
+          <line x1={m.X(-56)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="axis-c" />
           <line x1={m.X(2)} y1={m.Y(26)} x2={m.X(2)} y2={m.Y(9.5)} className="p-rap" markerEnd={c.a("rap")} />
           <polyline points={pts.slice(0, 7).map(([z, r]) => `${m.X(z)},${m.Y(r)}`).join(" ")} className="p-cut thick" />
           <path d={`M ${m.X(-38)} ${m.Y(22)} A ${m.u} ${m.u} 0 0 0 ${m.X(-39)} ${m.Y(23)}`} className="p-arc thick" />

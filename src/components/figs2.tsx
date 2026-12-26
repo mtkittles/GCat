@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, Grid, mapper, Pt, Step, T } from "./fig";
+import { Noz, Walek } from "@/components/fig-narzedzia";
 
 const deg = (a: number) => (a * Math.PI) / 180;
 
@@ -80,22 +81,22 @@ export function Linear() {
 
 /* ================= tokarka: X jest średnicą ================= */
 export function DiaX() {
-  const zx = (v: number) => 290 + v * 3.6, xx = (v: number) => 125 - v * 4;
+  const zx = (v: number) => 258 + v * 3.6, xx = (v: number) => 162 - v * 3.6;
   return (
-    <Fig id="dia" code="X" title="Tokarka: X to średnica, nie promień" h={250} legend={["con", "dim", "acc"]}
+    <Fig id="dia" code="X" title="Tokarka: X to średnica, nie promień" h={250} legend={["walek", "noz", "dim", "acc"]}
       notes={<Code k="acc">G01 X40.</Code>}
       caption={<>Ostrze stoi 20 mm od osi obrotu, ale w programie piszesz <b>X40</b> — sterowanie liczy średnicowo. Adresy <b>I</b> i <b>R</b> łuków pozostają promieniowe.</>}>
       {(c) => (
         <g>
-          <rect x={zx(-60)} y={xx(20)} width={zx(0) - zx(-60)} height={xx(-20) - xx(20)} fill={c.hatch} className="p-con" />
-          <line x1={zx(-66)} y1={xx(0)} x2={zx(12)} y2={xx(0)} className="axis-c" />
-          <T x={zx(-56)} y={xx(0) + 15} cls="t-mut">oś obrotu (X0)</T>
-          <T x={zx(12)} y={xx(0) + 14} anchor="end" cls="t-ax">Z</T>
-          <path d={`M ${zx(-8)} ${xx(20)} l 10 -16 l 20 0 l -6 16 z`} className="cutter" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[0, 20], [-50, 20]]} />
+          <line x1={zx(-56)} y1={xx(0)} x2={zx(24)} y2={xx(0)} className="axis-c" />
+          <T x={zx(-46)} y={xx(0) + 15} cls="t-mut">oś obrotu (X0)</T>
+          <T x={zx(24)} y={xx(0) + 14} anchor="end" cls="t-ax">Z</T>
+          <Noz typ="zgrubny" tip={[zx(-8), xx(20)]} s={3.6} dl={23} kraw={0} />
           <Pt x={zx(-8)} y={xx(20)} />
           <Dim x1={zx(0)} y1={xx(0)} x2={zx(0)} y2={xx(20)} off={16} label="r = 20" c={c} lside={1} />
-          <Dim x1={zx(-60)} y1={xx(-20)} x2={zx(-60)} y2={xx(20)} off={-22} label="Ø40" c={c} lside={1} cls="t-mono t-acc t-b" />
-          <T x={zx(-30)} y={xx(-8)} anchor="middle" cls="t-b">detal</T>
+          <Dim x1={zx(-50)} y1={xx(-20)} x2={zx(-50)} y2={xx(20)} off={-22} label="Ø40" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <T x={zx(-25)} y={xx(8)} anchor="middle" cls="t-b">detal</T>
         </g>
       )}
     </Fig>
@@ -170,14 +171,14 @@ export function LatheFace() {
   const zx = (v: number) => 262 + v * 16, xx = (v: number) => 230 - v * 4.9;
   const prof: [number, number][] = [[-2, 0], [-2, 12], [-8, 12], [-8, 40]];
   return (
-    <Fig id="g72" code="G72" title="Planowanie zgrubne warstwami wzdłuż osi X" h={250} legend={["cut", "rap", "con", "dim"]}
+    <Fig id="g72" code="G72" title="Planowanie zgrubne warstwami wzdłuż osi X" h={250} legend={["cut", "rap", "walek", "dim"]}
       caption={<>Nóż zbiera materiał z czoła przejściami poprzecznymi, każde głębsze o <b>W</b> w osi Z. Ostatnią warstwę wzdłuż konturu zostawia na <b>G70</b>.</>}>
       {(c) => (
         <g>
           <line x1={zx(-12)} y1={xx(0)} x2={zx(4)} y2={xx(0)} className="axis-c" />
           <T x={zx(4)} y={xx(0) + 14} anchor="end" cls="t-ax">Z</T>
           <rect x={zx(-12)} y={xx(41)} width={zx(0) - zx(-12)} height={xx(0) - xx(41)} className="stock-out" />
-          <polygon points={[`${zx(-12)},${xx(0)}`, ...prof.map(([z, r]) => `${zx(z)},${xx(r)}`), `${zx(-12)},${xx(40)}`].join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[-2, 12], [-8, 12], [-8, 40], [-12, 40]]} polowa urwany />
           {[{ z: -2, to: 0.2 }, { z: -4, to: 12.4 }, { z: -6, to: 12.4 }, { z: -8, to: 12.4 }].map((p, i) => (
             <g key={p.z}>
               <line x1={zx(p.z + 0.15)} y1={xx(43)} x2={zx(p.z + 0.15)} y2={xx(p.to + 0.6)} className="p-cut" markerEnd={i === 0 ? c.a("cut") : undefined} />
@@ -198,12 +199,12 @@ export function Groove() {
   const zx = (v: number) => 322 + v * 7, xx = (v: number) => 236 - (v - 10) * 14;
   const plunges = [-20, -22.5, -25, -26];
   return (
-    <Fig id="g75" code="G75" title="Rowek kilkoma wgłębieniami z łamaniem wióra" h={256} legend={["cut", "rap", "con", "dim"]}
+    <Fig id="g75" code="G75" title="Rowek kilkoma wgłębieniami z łamaniem wióra" h={256} legend={["cut", "rap", "walek", "dim"]}
       notes={<><Code k="acc">G75 R0.5</Code><Code>G75 X30. Z-26. P2000 Q2500 F0.08</Code></>}
       caption={<>Nóż wcina się w X krokami <b>P</b>, po każdym cofa o <b>R</b>, a na dnie wraca i przesuwa się w Z o <b>Q</b>. Q mniejsze od szerokości płytki daje ciągłe dno.</>}>
       {(c) => (
         <g>
-          <polygon points={[[-40, 21], [-27.5, 21], [-27.5, 15], [-18.5, 15], [-18.5, 21], [0, 21], [0, 10.4], [-40, 10.4]].map(([z, r]) => `${zx(z)},${xx(r)}`).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[0, 21], [-18.5, 21], [-18.5, 15], [-27.5, 15], [-27.5, 21], [-42, 21]]} polowa od={10.4} urwany />
           <line x1={zx(-42)} y1={xx(10.4)} x2={zx(2)} y2={xx(10.4)} className="break" />
           <T x={zx(2)} y={xx(10.4) + 14} anchor="end" cls="t-mut">oś detalu niżej</T>
           {/* pierwsze wgłębienie — krokami */}
@@ -461,7 +462,7 @@ export function VcDiag() {
       caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
       {(c) => (
         <g>
-          <circle cx={cx} cy={cy} r={R} fill={c.hatch} className="p-con" />
+          <circle cx={cx} cy={cy} r={R} className="p-con walek-kon" />
           <circle cx={cx} cy={cy} r={r} className="p-cons" />
           <path d={`M ${cx - 30} ${cy - R - 12} A ${R + 12} ${R + 12} 0 0 1 ${cx + 30} ${cy - R - 12}`} className="rot" markerEnd={c.a("dim")} />
           <T x={cx} y={cy - R - 18} anchor="middle" cls="t-mono">n</T>
@@ -566,11 +567,11 @@ export function Allowance() {
 export function Runout() {
   const zx = (v: number) => 300 + v * 6.2, xx = (v: number) => 216 - (v - 6) * 10;
   return (
-    <Fig id="runout" code="G33 G76" title="Rozbieg i wybieg gwintu" h={236} legend={["cut", "rap", "con", "bad"]}
+    <Fig id="runout" code="G33 G76" title="Rozbieg i wybieg gwintu" h={236} legend={["cut", "rap", "walek", "bad"]}
       caption={<>Osie potrzebują drogi, żeby rozpędzić się do prędkości zgranej ze skokiem. Bez <b>rozbiegu</b> pierwsze zwoje mają zły skok, bez <b>wybiegu</b> lub podcięcia nóż kończy w materiale.</>}>
       {(c) => (
         <g>
-          <polygon points={[[0, 22], [-30, 22], [-30, 19.5], [-34, 19.5], [-34, 24], [-42, 24], [-42, 6.4], [0, 6.4]].map(([z, r]) => `${zx(z)},${xx(r)}`).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[0, 22], [-30, 22], [-30, 19.5], [-34, 19.5], [-34, 24], [-44, 24]]} polowa od={6.4} urwany />
           <line x1={zx(-44)} y1={xx(6.4)} x2={zx(10)} y2={xx(6.4)} className="break" />
           {Array.from({ length: 16 }).map((_, i) => <line key={i} x1={zx(-i * 1.875)} y1={xx(22)} x2={zx(-i * 1.875) - 6} y2={xx(20.4)} className="p-cons" />)}
           <line x1={zx(8)} y1={xx(20.8)} x2={zx(0)} y2={xx(20.8)} className="p-rap thick" />
@@ -588,17 +589,18 @@ export function Runout() {
 
 /* ================= G04: postój na dnie rowka ================= */
 export function Dwell() {
-  const zx = (v: number) => 180 + v * 9, xx = (v: number) => 118 - (v - 14) * 11;
+  const zx = (v: number) => 180 + v * 9, xx = (v: number) => 122 - (v - 14) * 9;
   // Oś czasu bez skali (audyt kart §5.2): wcięcie X44 → X30 przy F0.05 i 600 obr/min trwa 14 s,
   // postój 0,3 s — w jednej skali postoju nie byłoby widać, więc pasek wcięcia jest przerwany.
   const b0 = 30, b1 = 120, b2 = 150, b3 = 205, b4 = 285, b5 = 330;
   return (
-    <Fig id="g04" code="G04" title="Postój na dnie rowka: osie stoją, wrzeciono się kręci" h={250} legend={["cut", "rap", "acc", "stock"]}
+    <Fig id="g04" code="G04" title="Postój na dnie rowka: osie stoją, wrzeciono się kręci" h={250} legend={["cut", "rap", "acc", "walek", "noz"]}
       notes={<><Code>G01 X30. F0.05</Code><Code k="acc">G04 X0.3</Code><Code k="rap">G00 X44.</Code></>}
       caption={<>Nóż dochodzi do średnicy dna i stoi <b>0,3 s</b> — przy 600 obr/min to <b>trzy obroty</b>, w których ostrze wyrównuje dno. Pasek czasu nie jest w skali: samo wcięcie trwa 14 s.</>}>
       {(c) => (
         <g>
-          <polygon points={[[-14, 22], [-1.5, 22], [-1.5, 15], [1.5, 15], [1.5, 22], [14, 22], [14, 14.4], [-14, 14.4]].map(([z, r]) => `${zx(z)},${xx(r)}`).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: xx }} pts={[[16, 22], [1.5, 22], [1.5, 15], [-1.5, 15], [-1.5, 22], [-16, 22]]} polowa od={14.4} urwany />
+          <Noz typ="rowek" tip={[zx(-1.5), xx(15)]} s={9} dl={11.4} kraw={0} />
           <line x1={zx(-16)} y1={xx(14.4)} x2={zx(16)} y2={xx(14.4)} className="break" />
           <line x1={zx(0)} y1={xx(24)} x2={zx(0)} y2={xx(15.4)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={zx(0) + 8} y1={xx(15.4)} x2={zx(0) + 8} y2={xx(24)} className="p-rap" markerEnd={c.a("rap")} />

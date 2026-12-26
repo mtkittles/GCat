@@ -1,4 +1,5 @@
 import { obrysPlytki, okragWpisany, sciezka, srodekPlytki, type KsztaltP } from "@/lib/plytka2d";
+import { noz2d, type NozTyp, type Pkt } from "@/lib/noze2d";
 export { srodekPlytki };
 
 /*
@@ -31,6 +32,65 @@ export function Plytka({ k, tip, kier, s = 3, re = 0.8, d, otwor = k !== "R", cl
   );
 }
 
+/**
+ * Nóż tokarski z oprawką w skali rysunku: ostrze (punkt P) w `tip`, trzonek ku górze, `s` [px/mm], obrys z `lib/noze2d.ts`.
+ * `dl` — miejsce urwania trzonka [mm od ostrza]; `kraw` — wyróżniona krawędź: 1 główna, 2 druga (planowanie), 0 żadna;
+ * `przod` — głowica przednia (nóż od dołu); `glowica={false}` — sama płytka, gdy rysunek jest powiększeniem naroża.
+ */
+export function Noz({ typ, tip, s, dl = 60, kraw = 1, przod = false, glowica = true, re }: {
+  typ: NozTyp; tip: [number, number]; s: number; dl?: number; kraw?: 0 | 1 | 2; przod?: boolean; glowica?: boolean; re?: number;
+}) {
+  const n = noz2d(typ, dl, re), v = przod ? -1 : 1;
+  const q = ([z, x]: Pkt): [number, number] => [tip[0] + z * s, tip[1] - v * x * s];
+  const d = (pts: Pkt[]) => pts.map((p, i) => `${i ? "L" : "M"} ${q(p).map((l) => l.toFixed(1)).join(" ")}`).join(" ");
+  const kr = kraw === 2 ? n.krawedz2 ?? n.krawedz : n.krawedz;
+  // linia urwania w poprzek trzonka: płaska fala wystająca po 1,5 mm poza obrys
+  const [a, b] = [q(n.oprawka[0]), q(n.oprawka[n.oprawka.length - 1])];
+  const ux = b[0] - a[0], uy = b[1] - a[1], k = Math.min(6, 2.4 * s) / Math.hypot(ux, uy), w = (t: number, o: number) => `${(a[0] + ux * t - uy * k * o).toFixed(1)} ${(a[1] + uy * t + ux * k * o).toFixed(1)}`;
+  return (
+    <g data-noz={typ}>
+      {glowica && <>
+        <path d={`${d(n.oprawka)} Z`} className="noz-op" style={{ stroke: "none" }} />
+        <path d={d(n.oprawka)} className="noz-op" style={{ fill: "none" }} />
+        <path d={`M ${w(-0.06, 0)} C ${w(0.3, 1)} ${w(0.7, -1)} ${w(1.06, 0)}`} className="noz-op" style={{ fill: "none" }} />
+      </>}
+      <path d={`${d(n.plytka)} Z`} className="noz-pl" />
+      {n.otwor && s >= 1.1 && <circle cx={q(n.otwor.c)[0]} cy={q(n.otwor.c)[1]} r={n.otwor.r * s} className="noz-otw" />}
+      {kraw > 0 && <path d={d(kr)} className="p-acc" fill="none" style={{ strokeWidth: Math.min(2.8, 1.2 + 0.6 * s) }} />}
+    </g>
+  );
+}
+
+/** Profil walka: [z, promień] od czoła w lewo. */
+export type Profil = [number, number][];
+interface Os { X: (z: number) => number; Y: (r: number) => number }
+
+/**
+ * Pełny wałek w widoku (bez kreskowania: wałów pełnych nie przekrawa się wzdłuż, ISO 128-3). `pts` — górny zarys od czoła
+ * w lewo; krawędzie obrotowe (uskoki, fazy) jako cienkie linie. `polowa` — tylko część nad osią, `od` — dolny promień
+ * widocznej części, `urwany` — lewy koniec bez linii konturu (wałek ciągnie się dalej, do uchwytu), `samoCzolo` —
+ * powiększenie środka czoła: konturem jest tylko linia czoła.
+ */
+export function Walek({ m, pts, polowa = false, od = 0, urwany = false, samoCzolo = false, cls = "p-con", krawedzie }: {
+  m: Os; pts: Profil; polowa?: boolean; od?: number; urwany?: boolean; samoCzolo?: boolean; cls?: string; krawedzie?: number[];
+}) {
+  const p = pts.filter(([, r]) => r > od), dol = polowa ? p.map(() => od) : p.map(([, r]) => -r);
+  const g = p.map(([z, r]) => `${m.X(z).toFixed(1)} ${m.Y(r).toFixed(1)}`), d = p.map(([z], i) => `${m.X(z).toFixed(1)} ${m.Y(dol[i]).toFixed(1)}`);
+  const spod = polowa ? [d[0], d[d.length - 1]] : d;
+  const n = p.length - 1, lewy = `L ${spod[spod.length - 1]}`;
+  // krawędzie obrotowe: każdy punkt zarysu, w którym zmienia się średnica (bez czoła i lewego końca)
+  const kr = krawedzie ? krawedzie.map((z) => [z, Math.min(...p.filter(([a]) => Math.abs(a - z) < 1e-6).map(([, r]) => r))] as [number, number])
+    : p.filter(([z, r], i) => i > 0 && i < n && Math.abs(z - p[0][0]) > 1e-6 && Math.abs(z - p[n][0]) > 1e-6 && (p[i + 1][1] !== r || p[i - 1][1] !== r))
+      .map(([z]) => [z, Math.min(...p.filter(([a]) => Math.abs(a - z) < 1e-6).map(([, r]) => r))] as [number, number]);
+  const jeden = kr.filter(([z], i) => kr.findIndex(([a]) => a === z) === i);
+  return (
+    <g data-walek>
+      <path d={`M ${g.join(" L ")} ${lewy} ${polowa ? `L ${spod[0]}` : `L ${[...spod].reverse().join(" L ")}`} Z`} className="walek" />
+      <path d={samoCzolo ? `M ${spod[0]} L ${g[0]}` : `M ${spod[0]} L ${g.join(" L ")}${urwany ? "" : ` ${lewy}`}${polowa ? "" : `${urwany ? ` M ${spod[spod.length - 1]}` : ""} L ${[...spod].reverse().join(" L ")}`}`} className={cls} fill="none" />
+      {jeden.map(([z, r]) => <line key={z} x1={m.X(z)} y1={m.Y(r)} x2={m.X(z)} y2={m.Y(polowa ? od : -r)} className="walek-kr" />)}
+    </g>
+  );
+}
 
 /** Parametry gwintownika (piksele rysunku) — wspólne dla sylwetki i maski rowków. */
 export interface GwintownikP { x: number; yTip: number; d: number; p: number; gw: number; nakroj: number; l: number }

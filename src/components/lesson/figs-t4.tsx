@@ -1,4 +1,5 @@
 import { Code, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Noz, Walek } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu T4 — korekcja promienia ostrza. Z w prawo, X w górę. */
 
@@ -8,12 +9,13 @@ export function NosePoint() {
   const m = mapper(R, [20, 8, 320, 196]);
   const re = 1.4, C = { z: re, x: re };
   return (
-    <Fig id="t41np" code="P" title="Program prowadzi punkt P, a skrawa łuk naroża" h={220} legend={["acc", "cons"]}
+    <Fig id="t41np" code="P" title="Program prowadzi punkt P, a skrawa łuk naroża" h={220} legend={["noz", "cons"]}
       notes={<><Code k="acc">P — wierzchołek teoretyczny</Code><Code k="con">rε — promień naroża</Code></>}
       caption={<>P to przecięcie stycznych do naroża w osiach X i Z: wzdłuż Z i na czole naroże styka się z detalem dokładnie tam, gdzie P. Na fazach, stożkach i łukach styka się w innym miejscu.</>}>
       {(c) => (
         <g>
-          <path d={`M ${m.X(0)} ${m.Y(C.x)} A ${re * m.u} ${re * m.u} 0 0 0 ${m.X(C.z)} ${m.Y(0)} L ${m.X(3.4)} ${m.Y(0)} L ${m.X(3.4)} ${m.Y(3)} L ${m.X(0)} ${m.Y(3)} Z`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
+          <defs><clipPath id="t41np-c"><rect x={0} y={0} width={360} height={220} /></clipPath></defs>
+          <g clipPath="url(#t41np-c)"><Noz typ="zgrubny" tip={[m.X(0), m.Y(0)]} s={m.u} re={re} kraw={0} glowica={false} /></g>
           <line x1={m.X(-3)} y1={m.Y(0)} x2={m.X(3.4)} y2={m.Y(0)} className="p-cons" />
           <line x1={m.X(0)} y1={m.Y(-1.2)} x2={m.X(0)} y2={m.Y(3)} className="p-cons" />
           <circle cx={m.X(C.z)} cy={m.Y(C.x)} r={re * m.u} className="p-cons" style={{ fill: "none" }} />
@@ -34,18 +36,20 @@ export function ChamferError() {
   const re = 0.8, k = re * (Math.SQRT2 - 1) / Math.SQRT2; // przesunięcie w X i Z linii rzeczywistej
   const P0 = { z: 2, x: 7 }, P1 = { z: -1, x: 10 };
   return (
-    <Fig id="t41ce" code="0,41·rε" title="Faza bez korekcji: zostaje pasek materiału" h={220} legend={["cut", "bad", "stock"]}
+    <Fig id="t41ce" code="0,41·rε" title="Faza bez korekcji: zostaje pasek materiału" h={220} legend={["cut", "bad", "walek", "noz"]}
       notes={<><Code k="bad">błąd ⟂ fazy ≈ 0,414 · rε = 0,33 mm dla R0,8</Code></>}
       caption={<>Punkt P jedzie po linii fazy (zielona), ale naroże styka się z materiałem wyżej: rzeczywista faza (czerwona) leży o 0,414 · rε dalej od osi. G41/G42 usuwają ten błąd.</>}>
-      {(c) => (
+      {() => (
         <g>
-          <polygon points={`${m.X(0)},${m.Y(7.4)} ${m.X(0)},${m.Y(9 + k * 2)} ${m.X(-1 + k * 2)},${m.Y(10)} ${m.X(-2.8)},${m.Y(10)} ${m.X(-2.8)},${m.Y(7.4)}`} fill={c.hatch} className="p-con" />
+          <defs><clipPath id="t41ce-c"><rect x={0} y={0} width={360} height={220} /></clipPath></defs>
+          <Walek m={m} pts={[[0, 9 + k * 2], [-1 + k * 2, 10], [-2.8, 10]]} polowa od={7.4} urwany />
+          <g clipPath="url(#t41ce-c)"><Noz typ="zgrubny" tip={[m.X(-0.5), m.Y(9.5)]} s={m.u} re={re} kraw={0} glowica={false} /></g>
           <line x1={m.X(P0.z)} y1={m.Y(P0.x)} x2={m.X(P1.z)} y2={m.Y(P1.x)} className="p-cut thick" />
           <line x1={m.X(0)} y1={m.Y(9 + k * 2)} x2={m.X(-1 + k * 2)} y2={m.Y(10)} className="p-bad thick" />
-          <circle cx={m.X(-0.5 + re)} cy={m.Y(9.5 + re)} r={re * m.u} className="tool" />
+          <circle cx={m.X(-0.5 + re)} cy={m.Y(9.5 + re)} r={re * m.u} className="p-cons" />
           <Pt x={m.X(-0.5)} y={m.Y(9.5)} label="P" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <T x={m.X(1.0)} y={m.Y(7.8)} cls="t-cut t-b">program</T>
-          <T x={m.X(-2.6)} y={m.Y(10.5)} cls="t-bad t-b">skrawa naroże</T>
+          <T x={m.X(-2.7)} y={m.Y(10.4)} cls="t-bad t-b">skrawa naroże</T>
         </g>
       )}
     </Fig>
@@ -54,24 +58,26 @@ export function ChamferError() {
 
 /* ================= T4.1: G42 zewnętrznie, G41 wewnątrz ================= */
 export function LatheSides() {
-  const R: [number, number, number, number] = [-40, 6, -4, 24];
-  const m = mapper(R, [10, 6, 340, 196]);
+  // tuleja ⌀56 / ⌀36: wytaczak z trzonkiem ⌀16 mieści się w otworze, wszystko w jednej skali
+  const m = mapper([-44, 34, -6, 66], [8, 8, 344, 252]);
   return (
-    <Fig id="t41sd" code="G42 G41" title="Po której stronie konturu jest nóż" h={222} legend={["cut", "acc", "stock"]}
+    <Fig id="t41sd" code="G42 G41" title="Po której stronie konturu jest nóż" h={268} legend={["cut", "acc", ["stock", "ścianka tulei (przekrój)"], "noz"]}
       notes={<><Code k="acc">zewnętrznie, w stronę uchwytu: G42</Code><Code k="acc">wewnątrz (wytaczanie), w stronę uchwytu: G41</Code></>}
       caption={<>Patrząc w kierunku ruchu, nóż zewnętrzny jest nad konturem, po prawej (G42), a wytaczak pod konturem, po lewej (G41). Stronę odczytuje się z rysunku z X w górę.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-38)} y={m.Y(15)} width={38 * m.u} height={9 * m.u} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-40)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="p-cons" />
-          <line x1={m.X(2)} y1={m.Y(15)} x2={m.X(-34)} y2={m.Y(15)} className="p-cut thick" markerEnd={c.a("cut")} />
-          <line x1={m.X(2)} y1={m.Y(6)} x2={m.X(-34)} y2={m.Y(6)} className="p-cut thick" markerEnd={c.a("cut")} />
-          <polygon points={`${m.X(-10)},${m.Y(15)} ${m.X(-7)},${m.Y(19)} ${m.X(-3)},${m.Y(17.5)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <polygon points={`${m.X(-10)},${m.Y(6)} ${m.X(-7)},${m.Y(2.5)} ${m.X(-3)},${m.Y(3.8)}`} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
-          <T x={m.X(-20)} y={m.Y(19)} anchor="middle" cls="t-acc t-b">G42 — nóż zewnętrzny</T>
-          <T x={m.X(-20)} y={m.Y(3.4)} anchor="middle" cls="t-acc t-b">G41 — wytaczak</T>
-          <T x={m.X(-37)} y={m.Y(10.2)} cls="t-mut t-sm">ścianka tulei</T>
-          <T x={m.X(-37)} y={m.Y(1.5)} cls="t-mut t-sm">otwór</T>
+          <path d={`M ${m.X(-44)} ${m.Y(28)} H ${m.X(0)} V ${m.Y(18)} H ${m.X(-44)}`} fill={c.hatch} className="p-con" />
+          <line x1={m.X(-44)} y1={m.Y(0)} x2={m.X(34)} y2={m.Y(0)} className="axis-c" />
+          <Noz typ="zgrubny" tip={[m.X(-8), m.Y(28)]} s={m.u} dl={36} />
+          <Noz typ="wytaczak" tip={[m.X(-8), m.Y(18)]} s={m.u} dl={40} />
+          <line x1={m.X(-9)} y1={m.Y(28)} x2={m.X(-38)} y2={m.Y(28)} className="p-cut thick" markerEnd={c.a("cut")} />
+          <line x1={m.X(-9)} y1={m.Y(18)} x2={m.X(-38)} y2={m.Y(18)} className="p-cut thick" markerEnd={c.a("cut")} />
+          <T x={m.X(-12)} y={m.Y(42)} anchor="end" cls="t-acc t-b">G42</T>
+          <T x={m.X(-12)} y={m.Y(42) + 14} anchor="end" cls="t-sm">nóż zewnętrzny</T>
+          <T x={m.X(-12)} y={m.Y(10)} anchor="end" cls="t-acc t-b">G41</T>
+          <T x={m.X(-12)} y={m.Y(10) + 14} anchor="end" cls="t-sm">wytaczak</T>
+          <T x={m.X(-42)} y={m.Y(22)} cls="t-mut t-sm">ścianka</T>
+          <T x={m.X(-42)} y={m.Y(0) - 5} cls="t-mut t-sm">otwór</T>
         </g>
       )}
     </Fig>
@@ -85,15 +91,14 @@ export function CompRun() {
   const m = mapper(R, [8, 8, 344, 150]);
   const pts: [number, number][] = [[2, 7], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-39, 15], [-40, 16], [-40, 17.5], [-40.5, 18], [-55, 18], [-55, 21]];
   const line = pts.map(([z, x]) => `${m.X(z)},${m.Y(x)}`).join(" ");
-  const part = [[0, 0], [0, 9], ...pts.slice(1, 10), [-59, 18], [-59, 0]] as [number, number][];
   return (
-    <Fig id="t41rn" code="G42 G40" title="Wałek: włączenie i wyłączenie korekcji" h={172} legend={["rap", "cut", "stock"]}
+    <Fig id="t41rn" code="G42 G40" title="Wałek: włączenie i wyłączenie korekcji" h={172} legend={["rap", "cut", "walek"]}
       notes={<><Code k="rap">1  G42 G00 X14. Z2.</Code><Code k="cut">2  G01 X20. Z-1. F0.1 … X42.</Code><Code k="rap">3  G40 G00 Z2.</Code></>}
-      caption={<>Połowa przekroju wałka, X w górę jako promień.</>}
+      caption={<>Górna połowa wałka, X w górę jako promień.</>}
       marks={[<>dojazd w powietrzu do X14 Z2: na tym ruchu sterowanie odsuwa naroże o rε od konturu</>, <>kontur z wymiarów rysunku, z fazami i dwoma promieniami przy stopniu; kończy go wyjście na X42, ponad detal</>, <>odjazd w Z z G40, nóż jest już w powietrzu</>]}>
       {(c) => (
         <g>
-          <polygon points={part.map(([z, x]) => `${m.X(z)},${m.Y(x)}`).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={m} pts={[[0, 9], ...pts.slice(1, 9), [-59, 18]]} polowa urwany krawedzie={[-1, -20, -21, -39, -40]} />
           <line x1={m.X(-59)} y1={m.Y(0)} x2={m.X(13)} y2={m.Y(0)} className="p-cons" strokeDasharray="10 3 2 3" />
           <T x={m.X(12)} y={m.Y(0) - 4} anchor="end" cls="t-mut t-sm">oś</T>
           {/* 1: dojazd z G42 */}
@@ -155,37 +160,36 @@ export function TipDirections() {
 
 /* ================= T4.2: przykład — kierunek ostrza noża T0202 ================= */
 function Nose({ ox, up, n, label, steps }: { ox: number; up: boolean; n: string; label: string; steps?: boolean }) {
-  const k = 40, cz = ox + 78, cX = 120, sx = up ? -1 : 1;
-  const pz = cz - k, pX = cX + sx * k;
-  const body = up
-    ? `M ${cz - k} ${cX} A ${k} ${k} 0 0 1 ${cz} ${cX - k} L ${cz + 82} ${cX - k + 26} L ${cz + 82} ${cX + 62} L ${cz - k} ${cX + 62} Z`
-    : `M ${cz - k} ${cX} A ${k} ${k} 0 0 0 ${cz} ${cX + k} L ${cz + 82} ${cX + k - 26} L ${cz + 82} ${cX - 62} L ${cz - k} ${cX - 62} Z`;
+  const k = 40, cz = ox + 66, cX = up ? 100 : 132, sx = up ? -1 : 1;
+  const pz = cz - k, pX = cX + sx * k, id = `t42ns-${up ? "w" : "z"}`;
   return (
     <g>
-      <path d={body} className="p-fill-acc" style={{ stroke: "var(--accent)" }} />
+      {/* płytka 35° (VBMT) i 55° (wytaczak) w powiększeniu 100 razy: krawędzie styczne do naroża rε 0,4 */}
+      <defs><clipPath id={id}><rect x={ox} y={44} width={168} height={142} /></clipPath></defs>
+      <g clipPath={`url(#${id})`}><Noz typ={up ? "wytaczak" : "wykanczajacy"} tip={[pz, pX]} s={k / 0.4} kraw={0} glowica={false} /></g>
       <circle cx={cz} cy={cX} r={k} className="p-cons" style={{ fill: "none" }} />
-      <line x1={pz} y1={pX} x2={cz + 30} y2={pX} className="p-ext" />
-      <line x1={pz} y1={pX} x2={pz} y2={cX - sx * 30} className="p-ext" />
+      <line x1={pz - 6} y1={pX} x2={cz + 46} y2={pX} className="p-ext" />
+      <line x1={pz} y1={pX + sx * 6} x2={pz} y2={cX - sx * 40} className="p-ext" />
       <line x1={cz} y1={cX} x2={cz} y2={cX + sx * k} className="p-dim" />
       <T x={cz + 5} y={cX + sx * k * 0.55 + 4} cls="t-mono t-sm">rε</T>
       <line x1={cz} y1={cX} x2={pz + 5} y2={pX - sx * 5} className="p-acc" markerEnd="url(#t42ns-a-acc)" />
-      <Pt x={cz} y={cX} label="środek" pos={up ? "se" : "ne"} cls="t-mut t-sm" />
+      <Pt x={cz} y={cX} label="środek" pos={up ? "se" : "ne"} cls="t-sm" />
       <Pt x={pz} y={pX} label="P" pos={up ? "nw" : "sw"} cls="t-acc t-b" dot="pt-acc" />
-      <T x={cz} y={up ? 20 : 20} anchor="middle" cls="t-b">{label}</T>
-      <T x={cz} y={34} anchor="middle" cls="t-acc t-b t-mono">{n}</T>
-      {steps && <><Step x={cz + 30} y={cX + k * 0.55} n={1} /><Step x={pz - 4} y={cX + k * 0.45} n={2} /></>}
+      <T x={ox + 84} y={20} anchor="middle" cls="t-b">{label}</T>
+      <T x={ox + 84} y={35} anchor="middle" cls="t-acc t-b t-mono">{n}</T>
+      {steps && <><Step x={cz + 56} y={cX + k * 0.55} n={1} /><Step x={pz - 12} y={cX + k * 0.3} n={2} /></>}
     </g>
   );
 }
 export function NoseChoice() {
   return (
-    <Fig id="t42ns" code="R T" title="Gdzie leży P względem środka naroża" h={212} legend={["acc", "cons"]}
+    <Fig id="t42ns" code="R T" title="Gdzie leży P względem środka naroża" h={200} legend={["acc", "noz"]}
       notes={<><Code k="acc">VBMT 160404 → rε 0,4 · P w dół i w lewo → 3</Code><Code k="con">dla porównania: wytaczak → 2</Code></>}
       caption={<>Nóż zewnętrzny skrawa dolną częścią naroża, więc P leży w dół i w lewo od środka — kierunek 3. Wytaczak w otworze skrawa górną częścią: P w górę i w lewo, kierunek 2.</>}>
       {() => (
         <g>
-          <Nose ox={4} up={false} n="T 3" label="nóż zewnętrzny" steps />
-          <Nose ox={184} up n="T 2" label="wytaczak" />
+          <Nose ox={6} up={false} n="T 3" label="nóż zewnętrzny" steps />
+          <Nose ox={186} up n="T 2" label="wytaczak" />
         </g>
       )}
     </Fig>

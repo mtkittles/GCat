@@ -17,11 +17,11 @@ export type Kind = "rap" | "cut" | "arc" | "con" | "bad" | "dim" | "acc" | "cons
 const LEGEND: Record<string, string> = {
   rap: "G00 — ruch szybki", cut: "G01 — ruch roboczy", arc: "G02/G03 — łuk", con: "kontur detalu",
   bad: "błąd / kolizja", dim: "wymiar", acc: "parametr", stock: "materiał", cons: "linia pomocnicza",
-  tool: "narzędzie", allow: "naddatek (półfabrykat)", alt: "drugi łuk (R ujemne)",
+  tool: "narzędzie", allow: "naddatek (półfabrykat)", alt: "drugi łuk (R ujemne)", walek: "wałek (widok)", noz: "nóż",
 };
 
 /** wpis legendy: rodzaj z domyślnym opisem albo [rodzaj, opis] — gdy kolor znaczy na rysunku coś innego niż ruch (paczka Y) */
-export type LegendItem = Kind | "stock" | "tool" | "allow" | "alt" | [string, string];
+export type LegendItem = Kind | "stock" | "walek" | "noz" | "tool" | "allow" | "alt" | [string, string];
 
 export interface Ctx { a: (k: Kind) => string; hatch: string }
 
