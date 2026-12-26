@@ -22,7 +22,7 @@ export function Pytanie({ q, odp, dobra, wyj }: { q: ReactNode; odp: string[]; d
   return (
     <div className="mz-pyt">
       <p className="mz-q">{q}</p>
-      <div className="wq-odp" role="group" aria-label="Odpowiedzi">
+      <div className={odp.some((o) => o.length > 34 || o.split(/\s/).some((x) => x.length > 11)) ? "wq-odp wq-dlugie" : "wq-odp"} role="group" aria-label="Odpowiedzi">
         {odp.map((o, i) => (
           <button key={o} type="button" aria-pressed={w === i} className={w === i ? (i === dobra ? "is-ok" : "is-zle") : undefined} onClick={() => setW(i)}>{o}</button>
         ))}
@@ -60,7 +60,7 @@ export function Zamocowania() {
         <div className="ia-akcje"><button type="button" className="ia-play" disabled={!wyb.length} onClick={() => setSpr(true)}>Sprawdź</button></div>
         <p className="mz-wyj" aria-live="polite">{spr ? <><b>{zgodne(wyb, el) ? "Tak. " : `W tym układzie: ${el.f.map((f) => FUNKCJE.find(([k]) => k === f)![1].toLowerCase()).join(" i ")}. `}</b>{el.opis}</> : ""}</p>
       </div>}>
-      {(c) => u === "kostka" ? <KostkaWidoki c={c} E={E} /> : <WalekWidoki c={c} E={E} />}
+      {(c) => u === "kostka" ? <KostkaWidoki c={c} E={E} /> : <WalekWidoki E={E} />}
     </Fig>
   );
 }
@@ -102,7 +102,7 @@ function KostkaWidoki({ c, E }: { c: Ctx; E: Rys }) {
   );
 }
 
-function WalekWidoki({ c, E }: { c: Ctx; E: Rys }) {
+function WalekWidoki({ E }: { E: Rys }) {
   const ay = 92, r = 18, x0 = 40, w = WALEK.dl * 1.45, jz = WALEK.wsuniecie * 1.45;
   const cx = 302, cy = 92;
   const szczeka = (a: number) => {
@@ -118,7 +118,7 @@ function WalekWidoki({ c, E }: { c: Ctx; E: Rys }) {
       <path d={R(8, ay - 58, 26, 116)} className="holder" />
       <T x={21} y={ay + 74} anchor="middle" cls="t-sm t-mut">uchwyt</T>
       {E("opor", 1, <><path d={R(x0 - 8, ay - 12, 8, 24)} /></>)}
-      <path d={R(x0, ay - r, w, 2 * r)} fill={c.hatch} className="p-con" />
+      <path d={R(x0, ay - r, w, 2 * r)} className="p-con walek-kon" />
       {E("szczeki", 0, <><path d={R(x0, ay - r - 14, jz, 14)} /><path d={R(x0, ay + r, jz, 14)} /></>)}
       {E("kiel", 2, <><path d={P([[x0 + w - 7, ay], [x0 + w + 12, ay - 11], [x0 + w + 12, ay + 11]])} /><path d={R(x0 + w + 12, ay - 14, 18, 28)} /></>)}
       <line x1={4} x2={252} y1={ay} y2={ay} className="axis-c" />
@@ -127,7 +127,7 @@ function WalekWidoki({ c, E }: { c: Ctx; E: Rys }) {
       <Step x={x0 + w + 21} y={ay - 30} n={3} />
       {/* od czoła */}
       <circle cx={cx} cy={cy} r={46} className="holder" />
-      <circle cx={cx} cy={cy} r={r} fill={c.hatch} className="p-con" />
+      <circle cx={cx} cy={cy} r={r} className="p-con walek-kon" />
       {E("szczeki", 0, <>{[-90, 30, 150].map((a) => <path key={a} d={szczeka(a)} />)}</>)}
       <line x1={cx - 52} x2={cx + 52} y1={cy} y2={cy} className="axis-c" /><line x1={cx} x2={cx} y1={cy - 52} y2={cy + 52} className="axis-c" />
       <T x={cx} y={cy + 66} anchor="middle" cls="t-sm t-mut">trzy szczęki</T>
@@ -190,7 +190,7 @@ export function WalekOpor() {
   const xL = xU - ws * s;
   return (
     <Fig id="two-walki" title="Dwa wałki tej samej długości w tym samym uchwycie" h={190}
-      legend={["stock", "dim"]}
+      legend={["walek", "dim"]}
       caption={<>Wałek {WALEK.dl} mm, zaciśnięty na tej samej średnicy. Bez oporu głębokość wsunięcia zależy od tego, jak go włożono. Wartości przyjęte do rachunku.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wałek" radio v={v} set={(x) => setV(x as Wal)} items={[["a", "Bez oporu, sztuka 1"], ["b", "Bez oporu, sztuka 2"], ["opor", "Z oporem osiowym"]]} />
@@ -208,7 +208,7 @@ export function WalekOpor() {
           <path d={R(xU - 36 * s, ay + r, 36 * s, 14)} className="cutter" />
           {v === "opor" && <path d={R(xL - 8, ay - 12, 8, 24)} className="p-fill-acc" />}
           <g className="mz-ruch" style={{ transform: `translateX(${xL - (xU - WALEK.wsuniecie * s)}px)` }}>
-            <path d={R(xU - WALEK.wsuniecie * s, ay - r, WALEK.dl * s, 2 * r)} fill={c.hatch} className="p-con" />
+            <path d={R(xU - WALEK.wsuniecie * s, ay - r, WALEK.dl * s, 2 * r)} className="p-con walek-kon" />
           </g>
           <line x1={4} x2={356} y1={ay} y2={ay} className="axis-c" />
           <line x1={xU} x2={xU} y1={ay - 74} y2={ay + 70} className="p-ext" />

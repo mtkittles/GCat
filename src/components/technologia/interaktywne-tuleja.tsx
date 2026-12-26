@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { Noz, Walek } from "@/components/fig-narzedzia";
 import { KONTUR, PRZEJSCIA, czasOdcinka, glebokosci, obrotyRozbiegu, poziomyG71, przecinanie, przeswit, tabelaWytaczania, vfGwint, wiertlo, zPrzecinania } from "@/lib/tuleja";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 
@@ -39,8 +40,8 @@ export function TorZewnetrzny() {
   let u = play ? (jednoraz ? Math.min(t - t0, suma) : (t - t0) % (suma + 0.8)) : suma, i = 0;
   while (i < ruchy.length - 1 && u > czasy[i]) { u -= czasy[i]; i++; }
   const m = ruchy[i], f = Math.min(1, u / czasy[i]), x = m.a[0] + (m.b[0] - m.a[0]) * f, z = m.a[1] + (m.b[1] - m.a[1]) * f;
-  const zoom = etap !== "1", r0 = zoom ? 13.5 : -1, kY = zoom ? 18.5 : 7.4;
-  const Z = (zz: number) => r1(334 + zz * 6), Y = (r: number) => r1(210 - (r - r0) * kY), rE = 0.8, koniec = !play || (jednoraz && t - t0 >= suma);
+  const zoom = etap !== "1", r0 = zoom ? 13.5 : -1, sZ = 5.3, kY = zoom ? 18.5 : sZ;
+  const Z = (zz: number) => r1(258 + zz * sZ), Y = (r: number) => r1(210 - (r - r0) * kY), rE = 0.8, koniec = !play || (jednoraz && t - t0 >= suma);
   const g42 = !!m.g42 && !(etap === "3" && i === 1 && f < 1);
   const dz = m.b[1] - m.a[1], dr = (m.b[0] - m.a[0]) / 2, ln = Math.hypot(dz, dr) || 1;
   const cz = z + (rE * dr) / ln, cr = x / 2 - (rE * dz) / ln;     // środek naroża po prawej stronie toru (G42)
@@ -48,8 +49,8 @@ export function TorZewnetrzny() {
   const zmien = (v: string) => { setEtap(v); setOdp(null); setT0(t); };
   return (
     <Fig id="tzt" code="G71 G70 G42" title="Tor noża zewnętrznego: planowanie, G71, najazd z G42, G70" h={232}
-      legend={[["cut", "posuw"], ["rap", "szybko"], ["con", "kontur N10–N20"], ["acc", "naroże rε 0,8"], "allow", "stock"]}
-      caption={<>Punkt P noża, X w średnicy, połowa przekroju nad osią. Poziomy G71 poglądowe; skala osiowa i promieniowa różne.</>}
+      legend={[["cut", "posuw"], ["rap", "szybko"], ["con", "kontur N10–N20"], ["acc", "naroże rε 0,8"], "allow", "walek", "noz"]}
+      caption={<>Punkt P noża, X w średnicy, połowa wałka nad osią. Poziomy G71 poglądowe; w etapach 2–4 skala promieniowa jest większa od osiowej, dlatego nóż jest wydłużony.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Etap" radio v={etap} set={zmien} items={[["1", "1. Planowanie"], ["2", "2. G71"], ["3", "3. Najazd G42"], ["4", "4. G70"]]} />
         <dl className="mht-dl" aria-live="polite">
@@ -67,16 +68,16 @@ export function TorZewnetrzny() {
         {etap === "4" && <p className="t83-dna">G70 prowadzi naroże po konturze z F0,15. Faza: początek X30 Z2 leży na jej przedłużeniu, na materiale 1 mm promieniowo i 1 mm osiowo, czyli 45°.</p>}
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) { setT0(t); setOdp(null); } setPlay(v); }} /></div>
       </div>}>
-      {(c) => <g ref={ref}>
+      {() => <g ref={ref}>
         <defs><clipPath id="tzt-okno"><rect x={0} y={14} width={360} height={204} /></clipPath></defs>
         <g clipPath="url(#tzt-okno)">
         {!zoom && <line x1={10} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />}
-        <rect x={Z(-48)} y={Y(20)} width={Z(czolo) - Z(-48)} height={Y(Math.max(r0, 0)) - Y(20)} fill={c.hatch} className="p-con" />
+        <rect x={Z(-48)} y={Y(20)} width={Z(czolo) - Z(-48)} height={Y(Math.max(r0, 0)) - Y(20)} className="p-con walek-kon" />
         {etap !== "1" && <path d={`M${Z(-48)} ${Y(20)}L${Z(0)} ${Y(20)}L${Z(0)} ${Y(17)}L${Z(-0.9)} ${Y(18.2)}L${Z(-23.1)} ${Y(18.2)}L${Z(-24.1)} ${Y(19.2)}L${Z(-48)} ${Y(19.2)}Z`} className="allow" />}
         <path d={KONTUR.map(([xx, zz], k) => `${k ? "L" : "M"}${Z(zz)} ${Y(xx / 2)}`).join("")} fill="none" className="p-con thick" />
         {ruchy.map((r, k) => <line key={k} x1={Z(r.a[1])} y1={Y(r.a[0] / 2)} x2={Z(r.b[1])} y2={Y(r.b[0] / 2)} className={`${r.typ === "cut" ? "p-cut" : "p-rap"}${k === i && play ? " thick" : ""}`} opacity={k <= i ? 1 : 0.35} />)}
-        {g42 && <ellipse cx={Z(cz)} cy={Y(cr)} rx={r1(rE * 6)} ry={r1(rE * kY)} className="p-acc" fill="none" />}
-        <path d={`M${Z(z)} ${Y(x / 2)}l4 -14h22v-6h-26z`} className="cutter" />
+        {g42 && <ellipse cx={Z(cz)} cy={Y(cr)} rx={r1(rE * sZ)} ry={r1(rE * kY)} className="p-acc" fill="none" />}
+        <Noz typ="zgrubny" tip={[Z(z), Y(x / 2)]} s={kY} sz={sZ} dl={60} kraw={etap === "1" ? 2 : 1} />
         <circle cx={Z(z)} cy={Y(x / 2)} r={2.4} className="pt-acc" />
         </g>
         <T x={Z(0) + 3} y={226} cls="t-sm t-mono">Z0</T>
@@ -110,7 +111,7 @@ export function PrzekrojOtworu() {
   };
   return (
     <Fig id="tpo" code="wytaczak" title="Otwór ⌀20 → ⌀26: dno, Dmin i prześwit trzonka" h={250}
-      legend={[["cut", "posuw"], ["acc", "ostrze"], ["s2", "prześwit"], "allow", "stock"]}
+      legend={[["cut", "posuw"], ["acc", "ostrze"], ["s2", "prześwit"], "allow", "stock", "noz"]}
       caption={<>Przekrój przez oś. Wytaczak A16R-SDUCR 07: trzonek ⌀16, ostrze 11 mm od osi trzonka (WF), Dmin 20. Idealny stożek wiertła; skala osiowa i promieniowa różne.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wiertło ⌀20" radio v={kat} set={(v) => { setKat(v); setT0(t); }} items={[["140", "140°"], ["118", "118°"]]} />
@@ -128,9 +129,8 @@ export function PrzekrojOtworu() {
         <g fill={c.hatch} className="p-con">{wall(1)}{wall(-1)}</g>
         <rect x={Z(-30)} y={Y(p.x / 2)} width={Math.max(0, Z(Math.min(z, 0)) - Z(-30))} height={r1(Y(dPrev / 2) - Y(p.x / 2))} className="allow" />
         <line x1={10} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />
-        <rect x={Z(z) + 4} y={Y(os + 8)} width={Z(5) - Z(z) - 4} height={r1(Y(os - 8) - Y(os + 8))} className="holder" />
+        <Noz typ="wytaczak" tip={[Z(z), Y(x / 2)]} s={5.6} sz={6.6} dl={Math.max(9, 7 - z)} />
         <rect x={Z(5)} y={Y(os + 14)} width={22} height={r1(Y(os - 14) - Y(os + 14))} className="holder" />
-        <path d={`M${Z(z)} ${Y(x / 2)}l12 0l0 ${r1(5.6 * 3.2)}l-10 2z`} className="cutter" />
         <circle cx={Z(z)} cy={Y(x / 2)} r={2.4} className="pt-acc" />
         <line x1={Z(z) + 30} x2={Z(z) + 30} y1={Y(os - 8)} y2={Y(-dPrev / 2)} className="p-s2 thick" />
         <T x={Z(z) + 34} y={r1((Y(os - 8) + Y(-dPrev / 2)) / 2) + 4} cls="t-sm">{pl(ps.przeciwna, 1)}</T>
@@ -177,7 +177,7 @@ export function PrzecinanieTulei() {
   const Z = (z: number) => r1(30 + (z + 52) * 11.4), Y = (r: number) => r1(196 - r * 8.2), zL = -43, zR = -40, rc = Math.max(X / 2, 0.5);
   return (
     <Fig id="tpt" code="G01 G96" title="Przecinanie tulei: posuw przy osi i punkt odniesienia płytki" h={222}
-      legend={[["cut", "posuw 0,100"], ["acc", "posuw 0,025"], ["cons", "gotowe czoło Z−40"], "stock"]}
+      legend={[["cut", "posuw 0,100"], ["acc", "posuw 0,025"], ["cons", "gotowe czoło Z−40"], "stock", "noz"]}
       caption={<>Płytka neutralna 3 mm, przekrój przez oś, skala osiowa i promieniowa różne. Ruch kończy się przy X1: jeśli część nadal jest połączona z prętem, zostaje rdzeń ⌀1 mm. Symulacja toru nie przewiduje chwili zerwania rdzenia.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Punkt odniesienia" radio v={nar} set={(v) => setNar(v as "lewe" | "prawe")} items={[["lewe", "Lewe naroże"], ["prawe", "Prawe naroże"]]} />
@@ -199,7 +199,7 @@ export function PrzecinanieTulei() {
         <T x={Z(-38) + 4} y={Y(2) - 2} cls="t-sm">obszar redukcji</T>
         <line x1={20} x2={352} y1={Y(0)} y2={Y(0)} className="axis-c" />
         <line x1={Z(-40)} x2={Z(-40)} y1={Y(23.5)} y2={Y(-1)} className="p-cons" strokeDasharray="5 3" />
-        <rect x={Z(zL)} y={Y(Math.min(rc + 22, 23.5))} width={Z(zR) - Z(zL)} height={Math.max(0, r1(Y(rc) - Y(Math.min(rc + 22, 23.5))))} className="cutter" />
+        <Noz typ="rowek" tip={[Z(zL), Y(rc)]} s={8.2} sz={11.4} dl={Math.max(2, 23.5 - rc)} kraw={0} />
         <line x1={Z(zL)} x2={Z(zR)} y1={Y(rc)} y2={Y(rc)} className={X > 4 ? "p-cut thick" : "p-acc thick"} />
         <circle cx={Z(nar === "lewe" ? zL : zR)} cy={Y(rc)} r={3} className="pt-acc" />
         <T x={Z(nar === "lewe" ? zL : zR) + (nar === "lewe" ? -6 : 6)} y={Y(rc) - 6} anchor={nar === "lewe" ? "end" : "start"} cls="t-sm t-b">P</T>
@@ -242,10 +242,10 @@ export function SynchronizacjaG32() {
   const [zac, setZac] = useState("1"), [ref, t, play, setPlay] = useClock();
   const z = Number(zac), P = 1.5, L = z * P, n = 800, okr = 3.6;                 // pokaz: jeden obrót trwa 3,6 s
   const obr = play ? (t % (okr * 6)) / okr : obrotyRozbiegu(5, P, z), zPos = 5 - obr * L, kat = obr * 360;
-  const Z = (zz: number) => r1(206 + zz * 6.8), Yc = 112;
+  const Z = (zz: number) => r1(206 + zz * 6.8), Y = (q: number) => r1(170 - (q - 6) * 6.8), Yc = 122;
   return (
-    <Fig id="tsg" code="G32" title="G32: posuw zsynchronizowany z obrotem wrzeciona" h={206}
-      legend={[["acc", "znacznik na wrzecionie"], ["cut", "przejście G32"], ["cons", "rozbieg 5 mm"], "stock"]}
+    <Fig id="tsg" code="G32" title="G32: posuw zsynchronizowany z obrotem wrzeciona" h={196}
+      legend={[["acc", "znacznik na wrzecionie"], ["cut", "przejście G32"], ["cons", "rozbieg 5 mm"], "walek", "noz"]}
       caption={<>Pokaz zwolniony: jeden obrót wrzeciona to przesunięcie noża o L = z · P. Program tulei ma gwint jednokrotny, więc L = P = 1,5 mm.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Liczba zaczynów z" radio v={zac} set={setZac} items={[["1", "1 (L = 1,5)"], ["2", "2 (L = 3)"]]} />
@@ -258,17 +258,17 @@ export function SynchronizacjaG32() {
         <p className="t83-dna">Przy G97 obroty są stałe w całej serii przejść. Zmiana obrotów albo korekty w trakcie może przesunąć kolejne przejście względem bruzdy. Czy rozbieg wystarcza na rozpędzenie osi, zależy od maszyny.</p>
         <div className="ia-akcje"><Odtworz play={play} set={setPlay} /></div>
       </div>}>
-      {(c) => <g ref={ref}>
-        <rect x={Z(-30)} y={Yc - 40} width={Z(0) - Z(-30)} height={80} fill={c.hatch} className="p-con" />
-        <line x1={Z(5)} x2={Z(0)} y1={Yc - 50} y2={Yc - 50} className="p-cons" strokeDasharray="4 3" />
-        <line x1={Z(5)} x2={Z(Math.max(zPos, -21.5))} y1={Yc - 44} y2={Yc - 44} className="p-cut thick" />
-        <path d={`M${Z(Math.max(zPos, -21.5))} ${Yc - 40}l-6 -16h12z`} className="cutter" />
+      {() => <g ref={ref}>
+        <Walek m={{ X: Z, Y }} pts={[[0, 17], [-1, 18], [-20, 18], [-20, 16.5], [-23, 16.5], [-23, 18], [-24, 19], [-30, 19]]} polowa od={6} urwany />
+        <Noz typ="gwint" tip={[Z(Math.max(zPos, -21.5)), Y(17.06)]} s={6.8} dl={11.5} />
+        <line x1={Z(5)} x2={Z(0)} y1={Y(17.06)} y2={Y(17.06)} className="p-cons" strokeDasharray="4 3" />
+        <line x1={Z(5)} x2={Z(Math.max(zPos, -21.5))} y1={Y(17.06)} y2={Y(17.06)} className="p-cut thick" />
         <circle cx={330} cy={Yc} r={26} className="panel-bg p-con" />
         <line x1={330} y1={Yc} x2={r1(330 + 24 * Math.sin((kat * Math.PI) / 180))} y2={r1(Yc - 24 * Math.cos((kat * Math.PI) / 180))} className="p-acc thick" />
         <T x={330} y={Yc + 42} anchor="middle" cls="t-sm">wrzeciono</T>
-        <T x={Z(0)} y={Yc + 54} anchor="middle" cls="t-sm t-mono">Z0</T>
-        <T x={Z(5)} y={Yc + 54} anchor="middle" cls="t-sm t-mono">Z5</T>
-        <T x={Z(-21.5)} y={Yc + 54} anchor="middle" cls="t-sm t-mono">Z−21,5</T>
+        <T x={Z(0)} y={186} anchor="middle" cls="t-sm t-mono">Z0</T>
+        <T x={Z(5)} y={186} anchor="middle" cls="t-sm t-mono">Z5</T>
+        <T x={Z(-21.5)} y={186} anchor="middle" cls="t-sm t-mono">Z−21,5</T>
       </g>}
     </Fig>
   );

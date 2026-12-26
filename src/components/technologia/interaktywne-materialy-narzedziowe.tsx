@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Fig, T } from "@/components/fig";
+import { NozCzolo } from "@/components/fig-narzedzia";
 import { Odtworz, Przyciski, useClock } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
@@ -121,9 +122,9 @@ export function WalekRowek() {
           <circle cx={cx} cy={cy} r={3} className="p-con" />
           <path d={`M ${cx + 30} ${cy - 30} A 42 42 0 0 1 ${cx + 30} ${cy + 30}`} className="p-ext" fill="none" markerEnd={c.a("dim")} />
           {/* ostrze */}
-          <path d={P([[cx + R - 1, cy], [cx + R + 40, cy - 16], [cx + R + 60, cy - 16], [cx + R + 60, cy + 10], [cx + R + 20, cy + 10]])} className={wRowku ? "cutter" : "mz-on"} />
+          <NozCzolo tip={[cx + R - 1, cy]} s={1.9} dl={34} kraw={!wRowku} />
           <T x={236} y={cy - 30} cls="t-sm t-b">{wRowku ? "ostrze poza materiałem" : "ostrze w materiale"}</T>
-          <T x={236} y={cy + 40} cls="t-sm t-mut">{k === "rowek" ? "skrawanie przerywane" : "skrawanie ciągłe"}</T>
+          <T x={236} y={cy + 68} cls="t-sm t-mut">{k === "rowek" ? "skrawanie przerywane" : "skrawanie ciągłe"}</T>
         </g>
       )}
     </Fig>

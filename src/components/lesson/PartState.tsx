@@ -1,3 +1,5 @@
+import { Walek } from "@/components/fig-narzedzia";
+import { Urwanie } from "@/components/fig-tokarka";
 import { Code, Fig, mapper, T } from "@/components/fig";
 import { orderOf, type Track } from "@/lib/course";
 import { partFeatures } from "@/content/nauka/partstate";
@@ -68,7 +70,7 @@ function MillState({ lessonId }: { lessonId: string }) {
   );
 }
 
-/* ---------- toczenie: wałek z boku, górna połowa w przekroju ---------- */
+/* ---------- toczenie: wałek z boku w widoku, otwór w przekroju cząstkowym ---------- */
 function LatheState({ lessonId }: { lessonId: string }) {
   const { done, has, isNew, next } = reached("toczenie", lessonId);
   const R: [number, number, number, number] = [-66, 6, -24, 24];
@@ -77,29 +79,37 @@ function LatheState({ lessonId }: { lessonId: string }) {
   let prof: [number, number][];
   if (has("steps")) {
     const neck: [number, number][] = has("groove") ? [[-16, 10], [-16, 8.5], [-20, 8.5]] : [[-20, 10]];
-    prof = [[0, 9], [-1, 10], ...neck, [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 20], [-62, 20]];
+    // po T3.3: promień R1 w narożu i zaokrąglenie R0,5 na krawędzi stopnia (jak kontur programu)
+    const luk = (cz: number, cr: number, r: number, a0: number, a1: number) => Array.from({ length: 6 }, (_, i): [number, number] => { const a = ((a0 + ((a1 - a0) * i) / 5) * Math.PI) / 180; return [cz + r * Math.cos(a), cr + r * Math.sin(a)]; });
+    const stopien: [number, number][] = has("radii") ? [...luk(-39, 16, 1, 270, 180), ...luk(-40.5, 17.5, 0.5, 0, 90)] : [[-40, 15], [-40, 18]];
+    prof = [[0, 9], [-1, 10], ...neck, [-20, 14], [-21, 15], ...stopien, [-55, 18], [-55, 20], [-62, 20]];
   } else if (has("rough")) {
     prof = [[0, 18.2], [-54.8, 18.2], [-54.8, 20], [-62, 20]];
   } else {
     prof = [[0, 20], [-62, 20]];
   }
-  const core: [number, number][] = has("hole") ? [[-62, 0], [-15, 0], [-12.6, 4], [0, 4]] : [[-62, 0], [0, 0]];
-  const pts = [...prof, ...core];
-  /* dolna połowa to widok z zewnątrz — otworu osiowego w niej nie widać */
-  const view = [...prof, [-62, 0], [0, 0]] as [number, number][];
-  const poly = (mirror: boolean) => (mirror ? view : pts).map(([z, r]) => `${m.X(z)},${m.Y(mirror ? -r : r)}`).join(" ");
+  /* wałek pełny w widoku; otwór osiowy w przekroju cząstkowym, urwanym w podcięciu (Z−17,5) */
+  const zw = -17.5, wyr = [...prof.filter(([z]) => z > zw), [zw, 8.5]] as [number, number][];
+  const otw = (s: number) => ([[-12.6, 4], [0, 4]] as [number, number][]).map(([z, r]) => `${m.X(z)} ${m.Y(s * r)}`);
   const fresh = ["rough", "steps", "radii", "groove", "hole", "face"].some(isNew);
   return (
     <Fig bezOpisow id={`ps-${lessonId}`} code="Ø" title={`Stan wałka po lekcji ${lessonId} — widok z boku`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
-      caption={<>Górna połowa w przekroju, linia przerywana — pręt Ø40. Pomarańczowo — kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
+      caption={<>{has("hole") ? "Wałek w widoku, przy otworze przekrój cząstkowy. " : "Wałek w widoku. "}Linia przerywana to pręt Ø40, pomarańczowa to kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
       {(c) => (
         <g>
           <rect x={m.X(-62)} y={m.Y(20)} width={62 * m.u} height={40 * m.u} className="stock-out" />
-          <polygon points={poly(false)} style={{ fill: c.hatch }} className={fresh ? "p-acc thick" : "p-con"} />
-          <polygon points={poly(true)} className="panel-bg" style={{ stroke: "var(--ink-2)" }} />
-          {has("thread") && <line x1={m.X(-1)} y1={m.Y(-9.08)} x2={m.X(-16)} y2={m.Y(-9.08)} className={isNew("thread") ? "p-acc" : "p-dim"} />}
-          <line x1={m.X(-66)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={prof} krawedzie={has("radii") ? [-1, ...(has("groove") ? [-16] : []), -20, -21, -40, -55] : undefined} cls={fresh && !isNew("hole") ? "p-acc thick" : "p-con"} />
+          {has("hole") && <>
+            <path d={`M ${wyr.map(([z, r]) => `${m.X(z)} ${m.Y(r)}`).join(" L ")} L ${[...wyr].reverse().map(([z, r]) => `${m.X(z)} ${m.Y(-r)}`).join(" L ")} Z`} style={{ fill: "var(--paper)", stroke: "none" }} />
+            <path d={`M ${wyr.map(([z, r]) => `${m.X(z)} ${m.Y(r)}`).join(" L ")} L ${[...wyr].reverse().map(([z, r]) => `${m.X(z)} ${m.Y(-r)}`).join(" L ")} Z`} fill={c.hatch} className="p-con" style={{ stroke: "none" }} />
+            <path d={`M ${wyr.map(([z, r]) => `${m.X(z)} ${m.Y(r)}`).join(" L ")} M ${wyr.map(([z, r]) => `${m.X(z)} ${m.Y(-r)}`).join(" L ")} M ${m.X(0)} ${m.Y(9)} V ${m.Y(-9)}`} className="p-con" fill="none" />
+            <path d={`M ${otw(1)[1]} L ${otw(1)[0]} L ${m.X(-15)} ${m.Y(0)} L ${otw(-1)[0]} L ${otw(-1)[1]} Z`} className={isNew("hole") ? "p-acc thick" : "p-con"} style={{ fill: "var(--paper)" }} />
+            <line x1={m.X(-12.6)} y1={m.Y(4)} x2={m.X(-12.6)} y2={m.Y(-4)} className="walek-kr" />
+            <Urwanie x1={m.X(zw)} y1={m.Y(8.5)} x2={m.X(zw)} y2={m.Y(-8.5)} k={3} />
+          </>}
+          {has("thread") && [1, -1].map((s) => <line key={s} x1={m.X(-0.1)} y1={m.Y(s * 9.08)} x2={m.X(-16)} y2={m.Y(s * 9.08)} className={isNew("thread") ? "p-acc" : "p-dim"} />)}
+          <line x1={m.X(-66)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="axis-c" />
           {!has("face") && <T x={m.X(-2)} y={m.Y(22) - 2} anchor="end" cls="t-mut t-sm">czoło surowe</T>}
           {has("thread") && <T x={m.X(-8)} y={m.Y(-10) + 14} anchor="middle" cls="t-mut t-sm">M20 × 1,5</T>}
           <T x={m.X(0) + 4} y={m.Y(0) + 14} cls="t-acc t-b t-sm">W</T>

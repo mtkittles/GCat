@@ -34,7 +34,7 @@ describe("jeden zestaw w kodzie", () => {
   });
   it("sterowanie stoi pod rysunkiem, nie obok na pół szerokości", () => expect(gdzie(/fig-obok/)).toEqual([]));
   it("kolory G00, G01 i G02/G03 oznaczają w legendach tylko ruch", () => {
-    const RODZAJ = new Set(["rap", "cut", "arc", "con", "bad", "dim", "acc", "cons", "stock", "tool", "allow", "alt"]);
+    const RODZAJ = new Set(["rap", "cut", "arc", "con", "bad", "dim", "acc", "cons", "stock", "tool", "allow", "alt", "walek", "noz"]);
     const RUCH = /ruch|posuw|tor\b|G0|G3[23]|G76|rowek|rampa|przejście|szybk|obrót|helis|składowa|ciecz|chłodziw|przechodnia/i;
     const zle = SRC.flatMap(([f, s]) => [...s.matchAll(/\["(?:cut|arc|rap)", (?:"([^"]*)"|`([^`]*)`)/g)].map((m) => [f, m[1] ?? m[2]] as const).filter(([, o]) => !RODZAJ.has(o) && !RUCH.test(o)));
     expect(zle).toEqual([]);

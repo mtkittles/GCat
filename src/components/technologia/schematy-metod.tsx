@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { T, type Ctx } from "@/components/fig";
+import { Noz } from "@/components/fig-narzedzia";
 import { dziura, GWINT, PRZECIAGACZ, rGwintu, rPrzeciagniety, rZeba, suw, type Pkt } from "@/lib/metody";
 
 /*
@@ -75,17 +76,17 @@ const toczenie: Rys = (u, c) => {
     z: [xc, y - r1 - 6],
     g: <g>
       <rect x={14} y={y - 62} width={40} height={124} className="holder" /><rect x={54} y={y - 62} width={16} height={18} className="holder" /><rect x={54} y={y + 44} width={16} height={18} className="holder" />
-      <path d={P([[54, y - r0], [xc, y - r0], [xc, y - r1], [xk, y - r1], [xk, y + r1], [xc, y + r1], [xc, y + r0], [54, y + r0]])} fill={c.hatch} className="p-con" />
+      <path d={P([[54, y - r0], [xc, y - r0], [xc, y - r1], [xk, y - r1], [xk, y + r1], [xc, y + r1], [xc, y + r0], [54, y + r0]])} className="p-con walek-kon" />{xc < xk && <path d={`M${n2(xc)} ${y - r1}V${y + r1}`} className="walek-kr" />}
       {xc < xk && <path d={`M${n2(xc)} ${y - r0}H${xk}M${n2(xc)} ${y + r0}H${xk}`} className="p-cons" />}
       {[0, 1, 2, 3, 4].map((i) => { const a = mod1(i / 5 + u * 5) * Math.PI, k = Math.cos(a); return <path key={i} d={`M74 ${n2(y - r0 * k)}H${n2(xc - 3)}M${n2(xc + 3)} ${n2(y - r1 * k)}H${xk - 3}`} className="met-obrot" opacity={n2(0.25 + 0.6 * Math.sin(a))} />; })}
       <line x1={6} y1={y} x2={340} y2={y} className="axis-c" />
-      <path d={P([[xt, y - r1], [xt + 11, y - r1 - 32], [xt + 40, y - r1 - 32], [xt + 40, y - r1 - 20], [xt + 9, y - r1 - 2]])} className="cutter" />
+      <Noz typ="zgrubny" tip={[n2(xt), y - r1]} s={2.2} dl={36} kraw={0} />
       {xt < xk && <path d={`M${n2(xt)} ${y - r1 - 1}q-4 -14 3 -21q10 -9 14 1q2 9 -7 8`} className="met-wior" />}
     </g>,
     l: <g>
       <Glowny c={c} d={`M326 ${y - 24}A9 24 0 0 1 326 ${y + 24}`} /><T x={350} y={y + 42} anchor="end" cls="t-sm t-acc">ruch główny</T>
-      <Posuw c={c} d={`M${n2(xt + 36)} ${y - r1 - 42}H${n2(xt + 4)}`} /><T x={n2(clamp(xt + 20, 90, 310))} y={y - r1 - 50} anchor="middle" cls="t-sm">posuw</T>
-      <T x={60} y={206} cls="t-sm t-mut">uchwyt i pręt w przekroju</T>
+      <Posuw c={c} d={`M${n2(xt - 12)} ${y - r0 - 26}H${n2(xt - 44)}`} /><T x={n2(clamp(xt - 28, 34, 300))} y={y - r0 - 34} anchor="middle" cls="t-sm">posuw</T>
+      <T x={60} y={206} cls="t-sm t-mut">uchwyt i pręt</T>
     </g>,
   };
 };

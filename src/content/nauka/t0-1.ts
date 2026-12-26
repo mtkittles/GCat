@@ -18,7 +18,7 @@ export const t0_1: LessonDoc = {
     { t: "p", x: "[[zero detalu|Zero detalu]] W leży na osi obrotu i na czole gotowego detalu. Z0 to więc płaszczyzna czoła, a wszystko w stronę uchwytu ma Z ujemne. X0 to oś — X przy zwykłej obróbce zewnętrznej nie bywa ujemne. Wyjątek to planowanie czoła: nóż przechodzi kawałek za oś, żeby nie zostawić czopka na środku (lekcja T2.3)." },
     { t: "diagram", id: "t01-part" },
     { t: "p", x: "Punkt na tokarce opisują dwie liczby: X i Z. `X30 Z-21` znaczy: średnica 30 mm, 21 mm od czoła w stronę uchwytu. X podaje się jako średnicę — dlaczego i co z tego wynika, pokazuje lekcja T0.2." },
-    { t: "note", kind: "info", x: "Rysunek tokarski rysuje zwykle górną połowę detalu jako przekrój, a dolną jako widok. Program opisuje tylko górną połowę konturu — resztę tworzy obrót detalu." },
+    { t: "note", kind: "info", x: "Pełny wałek rysuje się w widoku, bez kreskowania. Przekrój pokazuje się tam, gdzie detal ma otwór. Program opisuje tylko górną połowę konturu, resztę tworzy obrót detalu." },
   ],
 
   worked: {
@@ -91,5 +91,8 @@ export const t0_1: LessonDoc = {
     { id: "iso841", where: "osie tokarki, zwroty X i Z" },
     { id: "fanuc", where: "układ współrzędnych tokarki, płaszczyzna G18", loc: "rozdz. 3.2, tab. 3.2, s. 75 (G18); układy współrzędnych — rozdz. 1.7.3, s. 44" },
     { id: "sinumerik", where: "osie i układy współrzędnych tokarki" },
+    { id: "iso128-44", where: "wałków zasadniczo nie przecina się w przekroju wzdłużnym", loc: "p. 4" },
+    { id: "hoffmann-pclnr", where: "wymiary oprawki noża na rysunkach: trzonek 25 mm, ostrze 32 mm od tylnej ściany trzonka, głowica 33 mm" },
+    { id: "mmc-cnmg120408", where: "wymiary płytki noża na rysunkach: okrąg wpisany 12,7 mm, promień naroża 0,8 mm" },
   ],
 };

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { FrezPion, Plytka } from "@/components/fig-narzedzia";
+import { FrezPion, Noz } from "@/components/fig-narzedzia";
 import Strz from "@/components/sily/Strz";
 import type { Pkt } from "@/lib/metody";
-import { Kr, krzywa, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wym } from "./mini-wspolne";
+import { Kr, krzywa, L, luk, Mat, Mini, Napis, Obrot, ObrotP, Os, Wal, Wym } from "./mini-wspolne";
 import { Glowny, n2, P, Posuw } from "./schematy-metod";
 
 /* Miniatury działów Podstawy, Proces skrawania, Proces technologiczny i Strategie (audyt 2026-12-25, paczka 3b). Zasady w mini-wspolne.tsx. */
@@ -33,8 +33,8 @@ const Rozpoznaj = () => (
 );
 const Toczenie = () => (
   <Mini id="p-toczenie" title="Obraca się przedmiot, nóż przesuwa się wzdłuż i w poprzek osi">{(c) => <g>
-    <path d="M10 22H46V138H10Z" className="holder" /><path d="M46 28H74V48H46ZM46 112H74V132H46Z" className="cutter" /><Mat c={c} d={P([[46, 48], [170, 48], [170, 60], [276, 60], [276, 100], [170, 100], [170, 112], [46, 112]])} /><Os d="M4 80H312" />
-    <path d={P([[184, 122], [232, 114], [286, 136], [286, 174], [176, 174]])} className="holder" /><Plytka k="C" tip={[170, 100]} kier={-45} s={3.2} /><Kr d="M170 100L173 120" />
+    <path d="M10 22H46V138H10Z" className="holder" /><path d="M46 28H74V48H46ZM46 112H74V132H46Z" className="cutter" /><Wal d={P([[46, 48], [170, 48], [170, 60], [276, 60], [276, 100], [170, 100], [170, 112], [46, 112]])} kr="M170 60V100" /><Os d="M4 80H312" />
+    <Noz typ="zgrubny" przod tip={[170, 100]} s={3.2} dl={23} />
     <Posuw c={c} d="M154 136H98" /><Posuw c={c} d="M302 168V122" /><ObrotP c={c} x={290} y={80} r={22} />
   </g>}</Mini>
 );
@@ -65,8 +65,8 @@ const Postacie = () => (
   </g>}</Mini>
 );
 const Sily = () => (
-  <Mini id="s-sily" title="Trzy składowe siły działające na nóż">{(c) => <g>
-    <Mat c={c} d={P([[16, 14], [304, 14], [304, 62], [150, 62], [150, 112], [16, 112]])} /><Os d="M6 24H314" />
+  <Mini id="s-sily" title="Trzy składowe siły działające na nóż">{() => <g>
+    <Wal d={P([[16, 14], [304, 14], [304, 62], [150, 62], [150, 112], [16, 112]])} /><Os d="M6 24H314" />
     <path d={P([[150, 62], [150, 122], [222, 132], [234, 74]])} className="cutter" /><Kr d="M150 62V112" />
     <Strz od={[186, 96]} w={[82, 0]} k="f" gr={4} /><Strz od={[186, 96]} w={[0, 62]} k="p" gr={4} /><g className="sf-c"><circle cx={186} cy={96} r={11} style={{ fill: "var(--paper)" }} className="sf-l" strokeWidth={3} /><path d="M179 89L193 103M193 89L179 103" className="sf-l" strokeWidth={3} /></g>
     {([["f", 280, 101, "Ff"], ["p", 204, 162, "Fp"], ["c", 204, 84, "Fc"]] as const).map(([k, x, y, t]) => <g key={k} className={`sf-${k}`}><text x={x} y={y} textAnchor="start" className="sf-t" style={{ fontSize: "17px" }}>{t}</text></g>)}
@@ -141,7 +141,7 @@ const Bazy = () => (
 );
 const Ustalanie = () => (
   <Mini id="t-ustalanie" title="Większa średnica w pryzmie przesuwa oś przedmiotu">{(c) => <g>
-    <path d={P([[56, 100], [102, 100], [160, 158], [218, 100], [264, 100], [264, 172], [56, 172]])} className="holder" /><circle cx={160} cy={102.8} r={39} fill={c.hatch} className="p-con" /><circle cx={160} cy={77.4} r={57} className="p-acc" fill="none" strokeDasharray="6 4" />
+    <path d={P([[56, 100], [102, 100], [160, 158], [218, 100], [264, 100], [264, 172], [56, 172]])} className="holder" /><circle cx={160} cy={102.8} r={39} className="p-con walek-kon" /><circle cx={160} cy={77.4} r={57} className="p-acc" fill="none" strokeDasharray="6 4" />
     <path d="M160 102.8H296M160 77.4H296" className="p-ext" /><circle cx={160} cy={102.8} r={4} className="pt" /><circle cx={160} cy={77.4} r={5} className="mz-on" /><path d="M286 52V74" className="p-acc" markerEnd={c.a("acc")} /><path d="M286 128V106" className="p-acc" markerEnd={c.a("acc")} />
   </g>}</Mini>
 );
@@ -153,9 +153,9 @@ const Lancuch = () => (
 );
 const walekSt = (y: number, d = 0): Pkt[] => [[44 - d, y - 14 - d], [118 - d, y - 14 - d], [118 - d, y - 28 - d], [204 + d, y - 28 - d], [204 + d, y - 14 - d], [276 + d, y - 14 - d], [276 + d, y + 14 + d], [204 + d, y + 14 + d], [204 + d, y + 28 + d], [118 - d, y + 28 + d], [118 - d, y + 14 + d], [44 - d, y + 14 + d]];
 const Polfabrykat = () => (
-  <Mini id="t-polfabrykat" title="Ten sam wałek z pręta i z odkuwki">{(c) => <g>
-    <path d="M38 12H282V80H38Z" className="allow" /><path d={P(walekSt(46))} style={{ fill: "var(--paper)" }} /><Mat c={c} d={P(walekSt(46))} /><Os d="M26 46H294" />
-    <path d={P(walekSt(134, 6))} className="allow" /><path d={P(walekSt(134))} style={{ fill: "var(--paper)" }} /><Mat c={c} d={P(walekSt(134))} /><Os d="M26 134H294" />
+  <Mini id="t-polfabrykat" title="Ten sam wałek z pręta i z odkuwki">{() => <g>
+    <path d="M38 12H282V80H38Z" className="allow" /><Wal d={P(walekSt(46))} kr="M118 32V60M204 32V60" /><Os d="M26 46H294" />
+    <path d={P(walekSt(134, 6))} className="allow" /><Wal d={P(walekSt(134))} kr="M118 120V148M204 120V148" /><Os d="M26 134H294" />
   </g>}</Mini>
 );
 const Naddatki = () => (
@@ -182,16 +182,16 @@ const Cieplna = () => (
   </g>}</Mini>
 );
 const Dokumenty = () => (
-  <Mini id="t-dokumenty" title="Karta technologiczna i rysunek operacyjny">{(c) => <g>
+  <Mini id="t-dokumenty" title="Karta technologiczna i rysunek operacyjny">{() => <g>
     <path d="M136 14H290V138H136Z" className="holder" /><path d="M34 34H222V168H34Z" className="p-con" style={{ fill: "var(--paper)" }} /><path d="M34 34H222V56H34Z" className="mz-on" />
-    <Mat c={c} d={P([[56, 80], [104, 80], [104, 72], [152, 72], [152, 80], [200, 80], [200, 98], [152, 98], [152, 106], [104, 106], [104, 98], [56, 98]])} /><Os d="M46 89H210" /><path d="M34 118H222M34 134H222M34 150H222M62 118V168M168 118V168" className="p-dim" />
+    <Wal d={P([[56, 80], [104, 80], [104, 72], [152, 72], [152, 80], [200, 80], [200, 98], [152, 98], [152, 106], [104, 106], [104, 98], [56, 98]])} /><Os d="M46 89H210" /><path d="M34 118H222M34 134H222M34 150H222M62 118V168M168 118V168" className="p-dim" />
   </g>}</Mini>
 );
 const Projekt = () => (
   <Mini id="t-projekt" title="Od pręta do gotowego wałka">{(c) => <g>
-    <Mat c={c} d="M14 58H86V122H14Z" /><Os d="M6 90H94" /><Posuw c={c} d="M96 90H118" />
-    <path d="M126 58H198V122H126Z" className="p-cons" fill="none" /><Mat c={c} d={P([[126, 74], [146, 74], [146, 62], [178, 62], [178, 74], [198, 74], [198, 106], [178, 106], [178, 118], [146, 118], [146, 106], [126, 106]])} /><Os d="M118 90H206" /><Posuw c={c} d="M208 90H230" />
-    <Mat c={c} d={P([[238, 82], [242, 78], [258, 78], [258, 68], [261, 65], [287, 65], [290, 68], [290, 78], [306, 78], [310, 82], [310, 98], [306, 102], [290, 102], [290, 112], [287, 115], [261, 115], [258, 112], [258, 102], [242, 102], [238, 98]])} />
+    <Wal d="M14 58H86V122H14Z" /><Os d="M6 90H94" /><Posuw c={c} d="M96 90H118" />
+    <path d="M126 58H198V122H126Z" className="p-cons" fill="none" /><Wal kr="M146 74V106M178 74V106" d={P([[126, 74], [146, 74], [146, 62], [178, 62], [178, 74], [198, 74], [198, 106], [178, 106], [178, 118], [146, 118], [146, 106], [126, 106]])} /><Os d="M118 90H206" /><Posuw c={c} d="M208 90H230" />
+    <Wal kr="M242 78V102M258 78V102M261 65V115M287 65V115M290 78V102M306 78V102" d={P([[238, 82], [242, 78], [258, 78], [258, 68], [261, 65], [287, 65], [290, 68], [290, 78], [306, 78], [310, 82], [310, 98], [306, 102], [290, 102], [290, 112], [287, 115], [261, 115], [258, 112], [258, 102], [242, 102], [238, 98]])} />
     <Kr d={`${P([[238, 82], [242, 78], [258, 78], [258, 68], [261, 65], [287, 65], [290, 68], [290, 78], [306, 78], [310, 82], [310, 98], [306, 102], [290, 102], [290, 112], [287, 115], [261, 115], [258, 112], [258, 102], [242, 102], [238, 98]])}`} /><Os d="M232 90H316" />
   </g>}</Mini>
 );

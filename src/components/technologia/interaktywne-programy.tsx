@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { Noz } from "@/components/fig-narzedzia";
 import SimClient from "@/components/simulator/SimClient";
 import type { Pkt } from "@/lib/metody";
 import { droga, naDrodze, zarys, type Ruch } from "@/lib/toczenie-ruchy";
@@ -46,13 +47,11 @@ export function TrzyRuchy() {
   const pt = ([z, m]: Pkt): Pkt => [X(z), Y(m)];
   const gora = zarys(r, p.u, zL), dol = gora.slice(0, -1).map(([z, m]) => [z, -m] as Pkt).reverse();
   const { p: ost } = naDrodze(droga(r), p.u), [ox, oy] = pt(ost), gotowe = p.u >= 0.999;
-  const L = r === "profil" ? 26 : 34, kat = (a: number): Pkt => [ox + L * Math.sin((a * Math.PI) / 180), oy - L * Math.cos((a * Math.PI) / 180)];
-  const [a, b] = r === "profil" ? [3, 38] : [5, 85], ka = kat(a), kb = kat(b);
-  const plytka: Pkt[] = [[ox, oy], ka, [ka[0] + kb[0] - ox, ka[1] + kb[1] - oy], kb], sr: Pkt = [plytka[2][0], plytka[2][1]];
+  const L = r === "profil" ? 26 : 34;                          // odstęp strzałki posuwu od ostrza
   const o = OPIS[r];
   return (
-    <Fig id="ttr-ruchy" title={`Trzy ruchy noża: ${o.nazwa.toLowerCase()}`} h={236} legend={[["acc", "ruch główny, krawędź"], ["con", "ruch posuwowy"], "stock"]}
-      caption="Pręt ⌀32 w przekroju, wymiary w jednej skali. Naddatek na czole jest pogrubiony."
+    <Fig id="ttr-ruchy" title={`Trzy ruchy noża: ${o.nazwa.toLowerCase()}`} h={236} legend={[["acc", "ruch główny, krawędź"], ["con", "ruch posuwowy"], "walek", "noz"]}
+      caption="Pręt ⌀32 i nóż w jednej skali. Naddatek na czole jest pogrubiony."
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Ruch noża" radio v={r} set={(v) => { setR(v as Ruch); p.odNowa(); }} items={(Object.keys(OPIS) as Ruch[]).map((k) => [k, OPIS[k].nazwa])} />
         <div className="ws-rows"><Suwak id={`${id}-u`} n="Przebieg" min={0} max={100} step={1} v={Math.round(p.u * 100)} set={(v) => p.ustaw(v / 100)} txt={`${Math.round(p.u * 100)}%`} /></div>
@@ -62,17 +61,16 @@ export function TrzyRuchy() {
       {(c) => (
         <g ref={p.ref}>
           <rect x={10} y={y0 - 92} width={42} height={184} className="holder" /><rect x={52} y={y0 - 92} width={20} height={92 - 16 * s} className="holder" /><rect x={52} y={y0 + 16 * s} width={20} height={92 - 16 * s} className="holder" />
-          <path d={P([...gora.map(pt), ...dol.map(pt)])} fill={c.hatch} className="p-con" />
+          <path d={P([...gora.map(pt), ...dol.map(pt)])} className="p-con walek-kon" />
           {[0, 1, 2, 3, 4].map((i) => { const f = mod1(i / 5 + p.u * 6) * Math.PI; return <path key={i} d={`M78 ${n2(y0 - 14 * s * Math.cos(f))}H${n2(X(-1))}`} className="met-obrot" opacity={n2(0.2 + 0.5 * Math.sin(f))} />; })}
           <line x1={4} y1={y0} x2={354} y2={y0} className="axis-c" />
-          <path d={P(plytka)} className="cutter" /><circle cx={n2((ox + sr[0]) / 2)} cy={n2((oy + sr[1]) / 2)} r={4} className="p-con" fill="none" />
-          <path d={r === "czolo" ? `M${n2(ox)} ${n2(oy)}L${n2(ox + (kb[0] - ox) * 0.3)} ${n2(oy + (kb[1] - oy) * 0.3)}` : `M${n2(ox)} ${n2(oy)}L${n2(ox + (ka[0] - ox) * 0.3)} ${n2(oy + (ka[1] - oy) * 0.3)}`} className="p-acc thick" />
+          <Noz typ={r === "profil" ? "wykanczajacy" : "zgrubny"} tip={[n2(ox), n2(oy)]} s={s} dl={60} kraw={r === "czolo" ? 2 : 1} />
           <Glowny c={c} d={`M30 ${y0 - 34}A9 34 0 0 1 30 ${y0 + 34}`} />
-          {!gotowe && (r === "czolo" ? <Posuw c={c} d={`M${n2(ox + 43)} ${n2(Math.min(oy - 20, 150))}v32`} /> : <Posuw c={c} d={`M${n2(ox + 34)} ${n2(oy - L - 12)}h-32`} />)}
+          {!gotowe && (r === "czolo" ? <Posuw c={c} d={`M${n2(ox - 20)} 8v32`} /> : <Posuw c={c} d={`M${n2(ox + 34)} ${n2(oy - L - 12)}h-32`} />)}
           {gotowe && r === "wzdluz" && <g><Dim c={c} x1={X(-40)} y1={Y(-15)} x2={X(0)} y2={Y(-15)} off={18} label="40" lside={1} /><Dim c={c} x1={X(-20)} y1={Y(15)} x2={X(-20)} y2={Y(-15)} label="⌀30" lside={1} lpos={0.3} /></g>}
           {gotowe && r === "profil" && <g><Dim c={c} x1={X(-8)} y1={Y(14)} x2={X(-8)} y2={Y(-14)} label="⌀28" lside={1} lpos={0.3} /><T x={X(-24)} y={Y(18.5)} anchor="middle" cls="t-mono t-dim">R2</T><line x1={X(-23.4)} y1={Y(17.6)} x2={X(-19.3)} y2={Y(14.8)} className="p-ext" /></g>}
           {gotowe && r === "czolo" && <T x={354} y={212} anchor="end" cls="t-sm">gotowe czoło</T>}
-          <T x={84} y={228} cls="t-sm t-mut">uchwyt i pręt w przekroju</T>
+          <T x={84} y={228} cls="t-sm t-mut">uchwyt i pręt</T>
         </g>
       )}
     </Fig>

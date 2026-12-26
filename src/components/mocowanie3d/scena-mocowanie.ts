@@ -111,7 +111,7 @@ export function utworzM(el: HTMLElement, start: StanM, onRender: () => void): Sc
       dodaj(pryzmat(ins, -ps, 0).applyMatrix4(T), mats.plytka);
       dodaj(pryzmat(odsun(ins, -0.6), -ps - pt, -ps).applyMatrix4(T), mats.korpus);
       // gniazdo płytki (łeb) i trzonek 25 × 25 wydłużony w głąb bloku
-      dodaj(pryzmat(otoczka([...odsun(ins, -1), h0, h1]), -25, -ps - pt - 0.4).applyMatrix4(T), mats.korpus);
+      dodaj(pryzmat(otoczka([...odsun(ins, -1), ...(o.head ?? [h0, h1])]), -25, -ps - pt - 0.4).applyMatrix4(T), mats.korpus);
       const dl0 = Math.min(h2[1], h3[1]), dl1 = Math.max(h2[1], h3[1]);
       const zx = [Math.min(h0[0], h1[0], h2[0], h3[0]), Math.max(h0[0], h1[0], h2[0], h3[0])] as const;
       dodaj(pudlo(zx[0], zx[1], Math.min(h0[1], h1[1]) + 10, dl1 + 10 + 70, -25, 0), mats.korpus);

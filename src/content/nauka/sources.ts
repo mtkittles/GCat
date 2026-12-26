@@ -1936,6 +1936,59 @@ export const sources: Record<string, Source> = {
     url: "https://www.mitsubishicarbide.net/contents/mhg/de/html/product/product_guide/information/turning/bite_1.html", accessed: "11/2026",
     note: "Długości oprawki: D 60 … U 350 mm; wielkość płytki według kształtu.",
   },
+  "iso128-44": {
+    id: "iso128-44", short: "ISO 128-44 — przekroje i kłady", author: "ISO (tekst: BIS, IS 10714-44)",
+    title: "ISO 128-44:2001 Technical drawings — General principles of presentation — Part 44: Sections on mechanical engineering drawings", edition: "2001",
+    url: "https://law.resource.org/pub/in/bis/S01/is.10714.44.2006.pdf", accessed: "12/2026",
+    note: "Norma wycofana, zastąpiła ją ISO 128-3. Tekst dostępny jako norma indyjska IS 10714-44:2006.",
+    internal: "Potwierdzone wynikiem wyszukiwarki (26.12.2026): p. 4 — wałków, żeber, elementów złącznych i szprych zasadniczo nie przecina się w przekroju wzdłużnym.",
+  },
+  // paczka 4a audytu (26.12.2026): wymiary noży i uchwytu na rysunkach (lib/noze2d.ts, components/fig-tokarka.tsx)
+  "hoffmann-pclnr": {
+    id: "hoffmann-pclnr", short: "Hoffmann Group — oprawka PCLNR/L 2525M12", author: "Hoffmann Group",
+    title: "Oprawka zaciskowa PCLNR/L 2525M12 — karta danych (trzonek 25 × 25 mm, długość 150 mm, L1 33 mm, L4 32 mm, DIN ISO 5610)",
+    url: "https://www.zoro.com/static/cms/enhanced_pdf/Hoffmann%20Quality%20Tools%20USA%20Inc_dshxxenxxgbxx34157xxb0905a.pdf", accessed: "12/2026",
+  },
+  "hoffmann-svjbr": {
+    id: "hoffmann-svjbr", short: "Hoffmann Group — oprawka SVJBR/L 2525M16", author: "Hoffmann Group",
+    title: "Oprawka zaciskowa SVJBR/L 2525M16 — karta danych (trzonek 25 × 25 mm, długość 150 mm, L1 33 mm, L4 32 mm, kąt przystawienia 93°)",
+    url: "https://www.zoro.com/static/cms/enhanced_pdf/Hoffmann%20Quality%20Tools%20USA%20Inc_dshxxenxxgbxx37572xx935e07.pdf", accessed: "12/2026",
+  },
+  "hoffmann-rowki-3": {
+    id: "hoffmann-rowki-3", short: "Hoffmann Group — oprawka do rowków i przecinania 3 mm", author: "Hoffmann Group",
+    title: "Oprawka do rowkowania i przecinania 25 × 25 mm, płytka 3 mm — karta danych (średnica przecinania do 40 mm, listwa 2,4 mm)",
+    url: "https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_3050914.pdf", accessed: "12/2026",
+  },
+  "mmc-mmte": {
+    id: "mmc-mmte", short: "Mitsubishi Materials — oprawka MMTER2525M16-C", author: "Mitsubishi Materials",
+    title: "MMTER2525M16-C — karta produktu, oprawka do gwintów zewnętrznych (H i B 25 mm, LF 150 mm, LH 28 mm, WF 32 mm)",
+    url: "https://www.mitsubishicarbide.net/OMG03F001/mmus/enus/320776", accessed: "12/2026",
+  },
+  "mmc-16er150": {
+    id: "mmc-16er150", short: "Mitsubishi Materials — płytka MMT16ER150ISO", author: "Mitsubishi Materials",
+    title: "MMT16ER150ISO — karta produktu, płytka do gwintu metrycznego o skoku 1,5 mm (IC 9,525 mm, PDX 1 mm, PDY 0,8 mm)",
+    url: "https://mmusec.mmc-carbide.com/products/369941", accessed: "12/2026",
+  },
+  "kitagawa-b208": {
+    id: "kitagawa-b208", short: "Kitagawa — uchwyt przelotowy B-208", author: "Kitagawa",
+    title: "B-200, wielkość B-208 — uchwyt trójszczękowy przelotowy ⌀210 mm (karta produktu)",
+    url: "https://www.kitagawa.global/in/products/power-chucks/open-centre-chucks/b-208", accessed: "12/2026",
+  },
+  "kitagawa-szczeki": {
+    id: "kitagawa-szczeki", short: "Kitagawa — szczęki miękkie do uchwytów (katalog Cutwel)", author: "Kitagawa (Cutwel)",
+    title: "Kitagawa Power Chucks — uchwyty i szczęki, katalog dystrybutora (szczęki miękkie 8″: 95 × 35 × 37 mm)",
+    url: "https://www.cutwel.co.uk/media/product-pdfs/workholding/power-chucks/kitagawa-power-chucks.pdf", accessed: "12/2026",
+  },
+  "haas-st10-uklad": {
+    id: "haas-st10-uklad", short: "Haas — ST-10 i ST-15, rysunek układu", author: "Haas Automation",
+    title: "ST-10/ST-15 Machine Layout Drawing — przestrzeń robocza, uchwyt i szczęki", edition: "12/2024",
+    url: "https://haascnc.com/content/dam/haascnc/pdp_feed/mld/st-10_st-15_mld_12_2024.pdf", accessed: "12/2026",
+  },
+  "hoffmann-kiel-mk4": {
+    id: "hoffmann-kiel-mk4", short: "Hoffmann Group — kieł obrotowy MK4", author: "Hoffmann Group",
+    title: "Kieł obrotowy MK4 — karta danych (korpus ⌀68,5 mm, wysięg 102,5 mm, ostrze ⌀32 mm, 60°)",
+    url: "https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_43111.pdf", accessed: "12/2026",
+  },
   "mmc-pclnr-2525m12": {
     id: "mmc-pclnr-2525m12", short: "Mitsubishi Materials — oprawka PCLNR2525M12", author: "Mitsubishi Materials",
     title: "PCLNR2525M12 — karta produktu (KAPR 95°, LF 150 mm, H i B 25 mm, płytka CN..1204)",

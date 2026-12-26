@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { WalekSeg } from "@/components/fig-narzedzia";
 
 /*
   Rysunki działu Proces technologiczny, część 2 (rozbudowa PT-1): przebieg wałka przez operacje, zabieg i przejścia,
@@ -11,13 +12,6 @@ import { Dim, Fig, T } from "@/components/fig";
 type Pt = [number, number];
 const P = (pts: Pt[], close = true) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + (close ? " Z" : "");
 const podpora = (x: number, y: number, k: string | number) => <path key={k} d={P([[x, y], [x - 7, y + 10], [x + 7, y + 10]])} className="cutter" />;
-
-/** Obrys wałka stopniowanego (rzut z boku) z odcinków [x0, x1, połowa wysokości], oś na cy. */
-function walek(cy: number, seg: [number, number, number][]) {
-  const top: Pt[] = [], bot: Pt[] = [];
-  seg.forEach(([x0, x1, h]) => { top.push([x0, cy - h], [x1, cy - h]); bot.unshift([x1, cy + h], [x0, cy + h]); });
-  return P([...top, ...bot]);
-}
 
 /* ================= wałek przez kolejne operacje ================= */
 export function PartRoute() {
@@ -31,9 +25,9 @@ export function PartRoute() {
   const dy = 58, y0 = 36;
   return (
     <Fig id="ptw" title="Wałek w kolejnych operacjach" h={318}
-      legend={[["acc", "powierzchnie obrobione w tym kroku"], "stock"]}
+      legend={[["acc", "powierzchnie obrobione w tym kroku"], "walek"]}
       caption={<>Ten sam wałek po każdej operacji i każdym ustawieniu; w ustawieniu 2 szczęki trzymają już obrobioną stronę A.</>}>
-      {(c) => (
+      {() => (
         <g>
           {rows.map((r, i) => {
             const cy = y0 + i * dy;
@@ -41,7 +35,7 @@ export function PartRoute() {
               <g key={i}>
                 <T x={8} y={cy - 3} cls="t-sm t-b">{r.lab}</T>
                 <T x={8} y={cy + 12} cls="t-sm t-mut">{r.sub}</T>
-                <path d={walek(cy, r.seg)} fill={c.hatch} className="p-con" />
+                <WalekSeg cy={cy} seg={r.seg} />
                 <line x1={124} y1={cy} x2={352} y2={cy} className="axis-c" />
                 {r.cut && <line x1={r.cut} y1={cy - 26} x2={r.cut} y2={cy + 26} className="p-acc" strokeDasharray="4 3" />}
                 {r.acc?.map(([x0, x1, h, side], k) => {
@@ -72,12 +66,12 @@ export function PassesFig() {
   const yy = (r: number) => ax - r;
   return (
     <Fig id="ptz" title="Dwa zabiegi: zgrubny w dwóch przejściach i wykańczający" h={232}
-      legend={[["s2", "warstwy zabiegu zgrubnego"], ["acc", "warstwa zabiegu wykańczającego"], "stock"]}
-      caption={<>Połowa przekroju wałka nad osią; każda warstwa zgrubna to jedno przejście, warstwa wykańczająca to osobny zabieg.</>}>
+      legend={[["s2", "warstwy zabiegu zgrubnego"], ["acc", "warstwa zabiegu wykańczającego"], "walek"]}
+      caption={<>Górna połowa wałka; każda warstwa zgrubna to jedno przejście, warstwa wykańczająca to osobny zabieg.</>}>
       {(c) => (
         <g>
           <rect x={28} y={yy(r0) - 6} width={42} height={r0 + 6} className="clamp" />
-          <rect x={x0} y={yy(rf)} width={x1 - x0} height={rf} fill={c.hatch} className="p-con" />
+          <path d={`M ${x0} ${ax} V ${yy(rf)} H ${x1} V ${ax}`} className="p-con walek-kon" />
           <rect x={x0} y={yy(r0)} width={x1 - x0} height={r0 - r1} className="p-fill-s2" />
           <rect x={x0} y={yy(r1)} width={x1 - x0} height={r1 - r2} className="p-fill-s2" />
           <rect x={x0} y={yy(r2)} width={x1 - x0} height={r2 - rf} className="p-fill-acc" />
@@ -334,7 +328,7 @@ export function PinsOverlocation() {
 export function TypicalLocating() {
   return (
     <Fig id="pub" title="Typowe układy baz" h={300}
-      legend={[["acc", "powierzchnie bazowe przedmiotu"], "stock"]}
+      legend={[["acc", "powierzchnie bazowe przedmiotu"], ["stock", "przekrój"], "walek"]}
       caption={<>Cztery częste sposoby ustalenia: płyta z kołkami, uchwyt szczękowy, trzpień z kołnierzem i kły.</>}>
       {(c) => (
         <g>
@@ -353,7 +347,7 @@ export function TypicalLocating() {
           <rect x={192} y={46} width={22} height={84} className="clamp" />
           <path d={P([[214, 52], [244, 52], [244, 66], [226, 66], [226, 70], [214, 70]])} className="clamp" />
           <path d={P([[214, 128], [244, 128], [244, 114], [226, 114], [226, 110], [214, 110]])} className="clamp" />
-          <rect x={226} y={70} width={110} height={40} fill={c.hatch} className="p-con" />
+          <rect x={226} y={70} width={110} height={40} className="p-con walek-kon" />
           <line x1={226} y1={70} x2={244} y2={70} className="p-acc thick" />
           <line x1={226} y1={110} x2={244} y2={110} className="p-acc thick" />
           <line x1={226} y1={70} x2={226} y2={110} className="p-acc thick" />
@@ -372,7 +366,7 @@ export function TypicalLocating() {
           <T x={90} y={286} anchor="middle" cls="t-sm t-mut">otwór i czoło tulei</T>
           {/* 4. kły */}
           <T x={270} y={170} anchor="middle" cls="t-sm t-b">kły</T>
-          <rect x={214} y={214} width={112} height={36} fill={c.hatch} className="p-con" />
+          <rect x={214} y={214} width={112} height={36} className="p-con walek-kon" />
           <path d={P([[190, 220], [222, 232], [190, 244]])} className="cutter" />
           <path d={P([[350, 220], [318, 232], [350, 244]])} className="cutter" />
           <path d={`M 214 224 L 222 232 L 214 240`} className="p-acc thick" fill="none" />
@@ -492,11 +486,11 @@ export function ShaftChain() {
   const xA = x0 + a2, xB = xA + x, xE = xB + a3;
   return (
     <Fig id="plw" title="Wałek: długość środkowego stopnia z trzech wymiarów" h={226}
-      legend={[["acc", "ogniwo zamykające X"], "dim", "stock"]}
+      legend={[["acc", "ogniwo zamykające X"], "dim", "walek"]}
       caption={<>Toczone są długość całkowita i oba skrajne stopnie; środkowy stopień X wychodzi z różnicy.</>}>
       {(c) => (
         <g>
-          <path d={walek(cy, [[x0, xA, 22], [xA, xB, 40], [xB, xE, 30]])} fill={c.hatch} className="p-con" />
+          <WalekSeg cy={cy} seg={[[x0, xA, 22], [xA, xB, 40], [xB, xE, 30]]} />
           <line x1={x0 - 10} y1={cy} x2={xE + 10} y2={cy} className="axis-c" />
           {[x0, xA, xB, xE].map((v, i) => <line key={i} x1={v} y1={cy + 24} x2={v} y2={i === 0 || i === 3 ? 198 : 166} className="p-ext" />)}
           <Dim c={c} x1={x0} y1={158} x2={xA} y2={158} label="A₂ = 30" />

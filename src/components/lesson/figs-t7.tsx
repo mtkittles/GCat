@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, Pt, Step, T } from "@/components/fig";
+import { Walek } from "@/components/fig-narzedzia";
 import { bruzda, sciezkaZarysu } from "@/lib/zarys-gwintu";
 
 /* Rysunki modułu T7 — gwintowanie. Z w prawo, X (promień) w górę. */
@@ -9,13 +10,13 @@ export function ThreadProfile() {
   const g = bruzda(p), yd = yg + g.h3, W = x0 + 1.5 * p, yo = yg + g.ostrze;
   const naBoku = (r: number) => ({ dx: r / 2, dy: r * Math.cos(Math.PI / 6) }), k = naBoku(g.ostrze / Math.cos(Math.PI / 6)), l = naBoku(44);
   return (
-    <Fig id="t71pr" code="M20×1,5" title="Gwint M20×1,5 — przekrój zwoju" h={196} legend={["acc", "dim", "stock"]}
+    <Fig id="t71pr" code="M20×1,5" title="Gwint M20×1,5 — zarys zwoju" h={196} legend={["acc", "dim", "walek"]}
       notes={<><Code k="acc">h3 = 0,6134 · P = 0,92</Code><Code k="acc">rdzeń: 20 − 2 · 0,92 = Ø18,16</Code></>}
       caption={<>Kąt zarysu 60°, skok P = 1,5 mm, wysokość zwoju gwintu zewnętrznego h3 ≈ 0,6134 · P, dno zaokrąglone. W programie: średnica rdzenia X18.16 i wysokość zwoju P920 (w mikrometrach).</>}>
       {(c) => (
         <g>
           <defs><clipPath id="t71pr-c"><rect x={16} y={0} width={xk - 16} height={196} /></clipPath></defs>
-          <path clipPath="url(#t71pr-c)" d={`M ${x0 - p} 172 V ${yg} ${sciezkaZarysu({ P: p, n: 5, x0: x0 - p, y0: yg })} V 172 Z`} fill={c.hatch} className="p-con" />
+          <path clipPath="url(#t71pr-c)" d={`M ${x0 - p} 172 V ${yg} ${sciezkaZarysu({ P: p, n: 5, x0: x0 - p, y0: yg })} V 172 Z`} className="p-con walek-kon" />
           <line x1={xk} y1={yg} x2={xk} y2={172} className="p-con" />
           <line x1={16} y1={yg} x2={330} y2={yg} className="p-cons" />
           <line x1={16} y1={yd} x2={330} y2={yd} className="p-cons" />
@@ -67,13 +68,12 @@ export function ThreadPasses() {
 export function G32Pass() {
   const X = (z: number) => 26 + (z + 20) * 13, Y = (r: number) => 180 - (r - 8.5) * 55;
   return (
-    <Fig id="t72pl" code="G32" title="Jedno przejście gwintu zapisane ręcznie — schemat" h={212} legend={["rap", "cut", "stock"]}
+    <Fig id="t72pl" code="G32" title="Jedno przejście gwintu zapisane ręcznie — schemat" h={212} legend={["rap", "cut", "walek"]}
       notes={<><Code k="rap">G00 X19.4</Code><Code k="cut">G32 Z-17. F1.5</Code><Code k="rap">G00 X22.</Code><Code k="rap">Z5.</Code></>}
       caption={<>G32 toczy po prostej z posuwem równym skokowi, zsynchronizowany z obrotem wrzeciona; każde przejście zaczyna się w tym samym Z. Skala pionowa powiększona.</>}>
       {(c) => (
         <g>
-          <rect x={X(-20)} y={Y(10)} width={X(0) - X(-20)} height={Y(8.5) - Y(10)} fill={c.hatch} className="p-con" />
-          <rect x={X(-20)} y={Y(10)} width={X(-16) - X(-20)} height={Y(8.5) - Y(10)} className="panel-bg" />
+          <Walek m={{ X, Y }} pts={[[0, 10], [-16, 10], [-16, 9.2], [-20, 9.2]]} polowa od={8.5} urwany />
           <line x1={X(5)} y1={Y(11)} x2={X(5)} y2={Y(9.7) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <line x1={X(5)} y1={Y(9.7)} x2={X(-17) + 3} y2={Y(9.7)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={X(-17)} y1={Y(9.7)} x2={X(-17)} y2={Y(11) + 3} className="p-rap" markerEnd={c.a("rap")} />
@@ -92,14 +92,13 @@ export function G32Pass() {
 /* ================= T7.1: przykład — gwint na wałku ================= */
 export function ThreadJob() {
   const zx = (z: number) => 18 + (z + 32) * (318 / 40), ry = (r: number) => 214 - (r - 7) * 24;
-  const poly = (pts: [number, number][]) => pts.map(([z, r]) => `${zx(z)},${ry(r)}`).join(" ");
   return (
-    <Fig id="t71jb" code="G76" title="M20×1,5: od Z5 do podcięcia w Z−17" h={236} legend={["rap", "cut", "acc", "stock"]}
+    <Fig id="t71jb" code="G76" title="M20×1,5: od Z5 do podcięcia w Z−17" h={236} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="acc">G76 P010060 Q50 R0.05</Code><Code k="acc">G76 X18.16 Z-17. P920 Q300 F1.5</Code></>}
       caption={<>Gwint zaczyna się w Z5, ponad trzy skoki przed czołem, i kończy w podcięciu Z−16…−20, przed stopniem Ø30. Pierwsze przejście schodzi na Ø19,4, ostatnie na rdzeń Ø18,16 (skala promieniowa powiększona).</>}>
       {(c) => (
         <g>
-          <polygon points={poly([[0, 7], [0, 10], [-16, 10], [-16, 8.5], [-20, 8.5], [-20, 14], [-21, 15], [-30, 15], [-30, 7]])} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: ry }} pts={[[0, 10], [-16, 10], [-16, 8.5], [-20, 8.5], [-20, 14], [-21, 15], [-30, 15]]} polowa od={7} urwany />
           <rect x={zx(-16)} y={ry(10)} width={zx(0) - zx(-16)} height={ry(9.08) - ry(10)} className="p-fill-acc" />
           <line x1={zx(5)} y1={ry(11)} x2={zx(5)} y2={ry(9.7) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <line x1={zx(5)} y1={ry(9.7)} x2={zx(-17) + 3} y2={ry(9.7)} className="p-cut thick" markerEnd={c.a("cut")} />

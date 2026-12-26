@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import type { LatheGoal } from "@/lib/lesson";
+import { Noz, Walek } from "@/components/fig-narzedzia";
+import { Uchwyt } from "@/components/fig-tokarka";
 import { JogList, JogTarget } from "./JogGoals";
 
 /*
@@ -16,6 +18,7 @@ const U = Math.min(BW / (ZMAX - ZMIN), BH / (DMAX + 10));
 const AXIS = OY + BH / 2 + 18;
 const SX = (z: number) => OX + (z - ZMIN) * U;
 const SY = (r: number) => AXIS - r * U;
+const M = { X: SX, Y: SY, u: U };
 const FACE_M = -312.4; // pozycja maszynowa czoła (ukryta do pomiaru)
 
 const f3 = (v: number) => (Object.is(v, -0) ? 0 : v).toFixed(3).replace("-", "−");
@@ -59,11 +62,8 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
     <div className="jog lj">
       <div className="jog-view">
         <svg viewBox="0 0 360 236" role="img" aria-label={`Nóż w X${pos.d} Z${pos.z}`}>
-          <rect x={SX(-90)} y={SY(34)} width={(10) * U} height={68 * U} rx={3} className="lj-chuck" />
-          <rect x={SX(-80)} y={SY(26)} width={8 * U} height={10 * U} className="lj-jaw" />
-          <rect x={SX(-80)} y={SY(-16)} width={8 * U} height={10 * U} className="lj-jaw" />
-          <rect x={SX(-80)} y={SY(20)} width={80 * U} height={40 * U} className="lj-bar" />
-          <rect x={SX(-80)} y={SY(0)} width={80 * U} height={20 * U} className="lj-bar-low" />
+          <Walek m={M} pts={[[0, 20], [ZMIN, 20]]} urwany />
+          <Uchwyt m={M} z={-70} r={20} rMax={40} lewo={ZMIN} />
           <line x1={SX(-92)} y1={AXIS} x2={SX(28)} y2={AXIS} className="lj-axis" />
           <T x={SX(26)} y={AXIS - 5} anchor="end" cls="lj-lab">oś</T>
           <line x1={SX(0)} y1={AXIS} x2={SX(24)} y2={AXIS} className="lj-ax" markerEnd="url(#lj-a)" />
@@ -85,8 +85,7 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
             </g>
           )}
           <g className={inMat ? "lj-tool is-bad" : "lj-tool"}>
-            <polygon points={`${tip.x},${tip.y} ${tip.x + 9},${tip.y - 16} ${tip.x + 22},${tip.y - 9}`} />
-            <rect x={tip.x + 10} y={tip.y - 40} width={16} height={26} rx={2} className="lj-holder" />
+            <Noz typ="zgrubny" tip={[tip.x, tip.y]} s={U} kraw={0} />
             <circle cx={tip.x} cy={tip.y} r={2.4} className="jog-tip" />
           </g>
           {radius && <line x1={tip.x} y1={tip.y} x2={tip.x} y2={AXIS} className="lj-rad" />}

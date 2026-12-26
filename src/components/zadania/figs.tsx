@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, mapper, Pt, T, type Ctx, type LegendItem } from "@/components/fig";
+import { Walek } from "@/components/fig-narzedzia";
 
 /*
   Rysunki detali do zadań (paczka UB2). Jeden styl z fig.tsx: rysunek 360 jednostek szerokości,
@@ -12,7 +13,6 @@ type M = ReturnType<typeof mapper>;
 type R4 = [number, number, number, number];
 const PLAN: R4 = [8, 8, 232, 216];
 const SIDE: R4 = [262, 8, 90, 216];
-const P = (m: M, x: number, y: number) => `${m.X(x)},${m.Y(y)}`;
 const n = (v: number) => String(v).replace(".", ",");
 
 const rr = (m: M, x0: number, y0: number, x1: number, y1: number, r: number) => {
@@ -209,7 +209,7 @@ export function PrzyrostowoFig() {
 function LatheFig({ id, title, caption, range, children }: { id: string; title: string; caption: ReactNode; range: R4; children: (m: M, c: Ctx) => ReactNode }) {
   const m = mapper(range, [8, 8, 344, 216]);
   return (
-    <Fig id={id} title={title} caption={caption} h={236} legend={[["con", "kontur gotowy"], ["stock", "półfabrykat"], ["dim", "wymiar"]]}>
+    <Fig id={id} title={title} caption={caption} h={236} legend={[["walek", "kształt gotowy (widok)"], ["cons", "pręt przed obróbką"], ["dim", "wymiar"]]}>
       {(c) => (
         <g>
           <line x1={m.X(range[0])} y1={m.Y(0)} x2={m.X(range[1])} y2={m.Y(0)} className="axis-c" />
@@ -236,14 +236,14 @@ const Dia = ({ m, c, z, d, off = 0, lside = -1 as 1 | -1 }: { m: M; c: Ctx; z: n
 
 /* ================= 6. wałek stopniowy ================= */
 export function WalekStopniowyFig() {
-  const PR: [number, number][] = [[0, 0], [0, 15], [-25, 15], [-25, 20], [-55, 20], [-55, 25], [-62, 25], [-62, 0]];
+  const PR: [number, number][] = [[0, 15], [-25, 15], [-25, 20], [-55, 20], [-55, 25], [-70, 25]];
   return (
     <LatheFig id="z06" title="Wałek stopniowy ⌀30 / ⌀40 z pręta ⌀50" range={[-78, 14, -8, 40]}
       caption={<>Nad osią X to promień, program podaje średnice. ⌀30 na długości 25, ⌀40 do Z−55, dalej pręt ⌀50, czoło na Z0.</>}>
       {(m, c) => (
         <g>
           <Bar m={m} z0={0} len={70} d={50} />
-          <polygon points={PR.map(([z, r]) => P(m, z, r)).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={m} pts={PR} polowa urwany />
           <Dia m={m} c={c} z={4} d={30} off={0} lside={1} />
           <Dia m={m} c={c} z={-40} d={40} off={0} lside={1} />
           <Dia m={m} c={c} z={-70} d={50} off={0} lside={-1} />
@@ -268,7 +268,8 @@ export function WalekZaokraglenieFig() {
       {(_, c) => (
         <g>
           <Bar m={m} z0={0} len={60} d={50} />
-          <path d={path} fill={c.hatch} className="p-con" />
+          <path d={path} className="p-con walek-kon" />
+          {[[-2, 15], [-20, 15], [-25, 20], [-45, 20], [-47, 25]].map(([z, r]) => <line key={z} x1={m.X(z)} y1={m.Y(r)} x2={m.X(z)} y2={m.Y(0)} className="walek-kr" />)}
           <Dia m={m} c={c} z={4} d={30} lside={1} />
           <Dia m={m} c={c} z={-35} d={40} lside={1} />
           <Dia m={m} c={c} z={-58} d={50} lside={-1} />
@@ -436,14 +437,14 @@ export function PlanowanieFig() {
 
 /* ================= 14. czoło i faza ================= */
 export function ToczenieCzoloFig() {
-  const PR: [number, number][] = [[0, 0], [0, 16], [-2, 18], [-30, 18], [-30, 20], [-42, 20], [-42, 0]];
+  const PR: [number, number][] = [[0, 16], [-2, 18], [-30, 18], [-30, 20], [-50, 20]];
   return (
     <LatheFig id="z14" title="Czoło na Z0, faza 2 × 45°, ⌀36 na długości 30" range={[-56, 16, -8, 32]}
       caption={<>Czoło planowane do osi (nóż z promieniem naroża 0,8 kończy przejście w X−1,6). Faza od ⌀32 do ⌀36, dalej ⌀36 do Z−30, reszta zostaje w pręcie ⌀40.</>}>
       {(m, c) => (
         <g>
           <Bar m={m} z0={0} len={50} d={40} />
-          <polygon points={PR.map(([z, r]) => P(m, z, r)).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={m} pts={PR} polowa urwany />
           <Dia m={m} c={c} z={-16} d={36} lside={1} />
           <Dia m={m} c={c} z={-48} d={40} lside={-1} />
           <Dim x1={m.X(-30)} y1={m.Y(20)} x2={m.X(0)} y2={m.Y(20)} off={-16} label="30" c={c} lside={1} />
@@ -457,14 +458,14 @@ export function ToczenieCzoloFig() {
 
 /* ================= 15. przejścia zgrubne ================= */
 export function ToczenieZgrubneFig() {
-  const PR: [number, number][] = [[0, 0], [0, 22], [-40, 22], [-40, 30], [-50, 30], [-50, 0]];
+  const PR: [number, number][] = [[0, 22], [-40, 22], [-40, 30], [-55, 30]];
   return (
     <LatheFig id="z15" title="⌀60 → ⌀44 na długości 40, cztery przejścia po 2" range={[-64, 16, -8, 40]}
       caption={<>Każde przejście zbiera 2 na promieniu, czyli 4 na średnicy: ⌀56, ⌀52, ⌀48, ⌀44 (przerywane). Po przejściu wycofanie na ⌀62 i powrót do Z+2.</>}>
       {(m, c) => (
         <g>
           <Bar m={m} z0={0} len={55} d={60} />
-          <polygon points={PR.map(([z, r]) => P(m, z, r)).join(" ")} fill={c.hatch} className="p-con" />
+          <Walek m={m} pts={PR} polowa urwany />
           {[28, 26, 24].map((r) => <line key={r} x1={m.X(2)} y1={m.Y(r)} x2={m.X(-40)} y2={m.Y(r)} className="p-cons" />)}
           <Dia m={m} c={c} z={4} d={44} lside={1} />
           <Dia m={m} c={c} z={-54} d={60} lside={-1} />

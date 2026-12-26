@@ -1,4 +1,6 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Walek } from "@/components/fig-narzedzia";
+import { Urwanie } from "@/components/fig-tokarka";
 
 /* Rysunki modułu T3 — ruchy na tokarce. Widok z boku: Z w prawo, X (promień) w górę. */
 
@@ -10,12 +12,13 @@ const P = (m: M, z: number, r: number) => `${m.X(z)},${m.Y(r)}`;
 export function PassLoop() {
   const X = (z: number) => 18 + (z + 60) * 4.6, Y = (r: number) => 200 - (r - 13) * 16;
   return (
-    <Fig id="t31pl" code="G00 G01" title="Jedno przejście zgrubne: cztery ruchy" h={222} legend={["rap", "cut", "bad", "stock"]}
+    <Fig id="t31pl" code="G00 G01" title="Jedno przejście zgrubne: cztery ruchy" h={222} legend={["rap", "cut", "bad", "walek"]}
       notes={<><Code k="rap">G00 X36.4</Code><Code k="cut">G01 Z-54.8 F0.3</Code><Code k="cut">X42.</Code><Code k="rap">G00 Z2.</Code></>}
       caption={<>Wejście na średnicę i powrót idą ruchem szybkim w powietrzu, toczenie i wyjście z materiału — posuwem. Skala pionowa powiększona.</>}>
       {(c) => (
         <g>
-          <rect x={X(-60)} y={Y(20)} width={X(0) - X(-60)} height={Y(13) - Y(20)} fill={c.hatch} className="p-con" style={{ opacity: 0.6 }} />
+          <Walek m={{ X, Y }} pts={[[0, 18.2], [-54.8, 18.2], [-54.8, 20], [-60, 20]]} polowa od={13} urwany />
+          <rect x={X(-54.8)} y={Y(20)} width={X(0) - X(-54.8)} height={Y(18.2) - Y(20)} className="allow" />
           <line x1={X(2)} y1={Y(22)} x2={X(2)} y2={Y(18.2) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <line x1={X(2)} y1={Y(18.2)} x2={X(-54.8) + 3} y2={Y(18.2)} className="p-cut thick" markerEnd={c.a("cut")} />
           <line x1={X(-54.8)} y1={Y(18.2)} x2={X(-54.8)} y2={Y(21) + 3} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -25,7 +28,7 @@ export function PassLoop() {
           <T x={X(-26)} y={Y(18.2) - 6} anchor="middle" cls="t-cut t-b">2. G01 Z-54.8</T>
           <T x={X(-26)} y={Y(21) - 6} anchor="middle" cls="t-rap t-b">4. G00 Z2.</T>
           <T x={X(2) + 6} y={Y(20.2)} cls="t-rap t-b">1.</T>
-          <T x={X(-54.8) - 6} y={Y(19.8)} anchor="end" cls="t-cut t-b">3.</T>
+          <T x={X(-54.8) - 6} y={Y(18.6)} anchor="end" cls="t-cut t-b">3.</T>
           <Pt x={X(2)} y={Y(22)} label="X44 Z2" pos="w" cls="t-mono" />
           <T x={X(-58)} y={Y(14)} cls="t-mut">pręt Ø40 — toczona warstwa</T>
         </g>
@@ -39,14 +42,15 @@ export function PassLoop() {
 export function PassClear() {
   const zx = (z: number) => 14 + (z + 84) * (332 / 98), ry = (r: number) => 208 - (r - 12) * 10.4;
   return (
-    <Fig id="t31cl" code="G00" title="Przejście: prześwit do surówki i szczęk" h={230} legend={["rap", "cut", "stock"]}
+    <Fig id="t31cl" code="G00" title="Przejście: prześwit do surówki i szczęk" h={230} legend={["rap", "cut", "allow", "walek"]}
       notes={<><Code k="rap">1  G00 X36.4</Code><Code k="cut">2  G01 Z-54.8 F0.3</Code><Code k="cut">3  X42.</Code><Code k="rap">4  G00 Z2.</Code></>}
       caption={<>Pręt Ø40 wystaje 70 mm ze szczęk; powrót ruchem szybkim idzie 1 mm na stronę nad surowym prętem, a koniec toczenia zostawia 15,2 mm do szczęk. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
       {(c) => (
         <g>
-          <rect x={zx(-84)} y={ry(28)} width={zx(-70) - zx(-84)} height={ry(20) - ry(28)} rx={3} className="clamp" />
+          <rect x={zx(-84)} y={ry(28)} width={zx(-70) - zx(-84)} height={ry(20) - ry(28)} className="szczeka" />
+          <Urwanie x1={zx(-84)} y1={ry(28)} x2={zx(-70)} y2={ry(28)} />
           <T x={zx(-77)} y={ry(28) - 5} anchor="middle" cls="t-mut t-sm">szczęki</T>
-          <rect x={zx(-84)} y={ry(20)} width={zx(0) - zx(-84)} height={ry(12) - ry(20)} fill={c.hatch} className="p-con" />
+          <Walek m={{ X: zx, Y: ry }} pts={[[0, 18.2], [-54.8, 18.2], [-54.8, 20], [-84, 20]]} polowa od={12} urwany />
           <rect x={zx(-54.8)} y={ry(20)} width={zx(0) - zx(-54.8)} height={ry(18.2) - ry(20)} className="allow" />
           <line x1={zx(2)} y1={ry(22)} x2={zx(2)} y2={ry(18.2) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={zx(6.5)} y={ry(20)} n={1} />
@@ -75,13 +79,13 @@ export function FinishContour() {
   const pts: [number, number][] = [[2, 7], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 21]];
   const labels: [number, number, string, "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw"][] = [[-1, 10, "X20 Z−1", "sw"], [-20, 14, "X28", "sw"], [-21, 15, "X30 Z−21", "nw"], [-40, 18, "X36", "nw"], [-55, 18, "Z−55", "sw"]];
   return (
-    <Fig id="t32fc" code="G01" title="Kontur wykańczający z fazami" h={230} legend={["rap", "cut", "stock"]}
+    <Fig id="t32fc" code="G01" title="Kontur wykańczający z fazami" h={230} legend={["rap", "cut", "walek"]}
       notes={<><Code k="rap">G00 X14. Z2.</Code><Code k="cut">G01 X20. Z-1. F0.1</Code></>}
       caption={<>Nóż wchodzi na fazę po jej przedłużeniu: z X14 Z2 linia 45° trafia dokładnie w początek fazy na czole. Ostre naroże przy Ø36 dostanie promień w lekcji T3.3, numery to kroki przykładu.</>}>
-      {(c) => (
+      {() => (
         <g>
-          <polygon points={`${P(m, 0, 0)} ${P(m, 0, 9)} ${pts.slice(1, -1).map(([z, r]) => P(m, z, r)).join(" ")} ${P(m, -58, 18)} ${P(m, -58, 0)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={[[0, 9], ...pts.slice(1, 7), [-60, 18]]} polowa urwany />
+          <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
           <polyline points={pts.map(([z, r]) => P(m, z, r)).join(" ")} className="p-cut thick" style={{ fill: "none" }} />
           <line x1={m.X(2)} y1={m.Y(7)} x2={m.X(0)} y2={m.Y(9)} className="p-rap" />
           {labels.map(([z, r, l, pos]) => <Pt key={l} x={m.X(z)} y={m.Y(r)} label={l} pos={pos} cls="t-mono" />)}
@@ -102,12 +106,11 @@ export function RoughLayers() {
   const m = mapper(R, [10, 8, 340, 108]);
   const layers: [number, number, number][] = [[18.2, -54.8, 20], [16, -39.8, 18.2], [15.2, -39.8, 16], [12.75, -19.8, 15.2], [10.2, -19.8, 12.75]];
   return (
-    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta Ø40" h={124} legend={["cut", "acc", "stock"]}
+    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta Ø40" h={124} legend={[["acc", "przejścia 1, 3, 5"], ["s2", "przejścia 2, 4"], "walek"]}
       notes={<><Code k="cut">Ø36,4 → Ø32 → Ø30,4 → Ø25,5 → Ø20,4</Code></>}
       caption={<>Każdy pas to jedno przejście; ostatnie na każdym stopniu zostawiają 0,2 mm na stronę (Ø +0,4) i 0,2 mm w Z na nóż wykańczający.</>}>
-      {(c) => (
+      {() => (
         <g>
-          <rect x={m.X(-58)} y={m.Y(20)} width={58 * m.u} height={20 * m.u} className="panel-bg" />
           {layers.map(([r, z, top], i) => (
             <g key={i}>
               <rect x={m.X(z)} y={m.Y(top)} width={-z * m.u} height={(top - r) * m.u} className={i % 2 ? "p-fill-s2" : "p-fill-acc"} />
@@ -115,8 +118,8 @@ export function RoughLayers() {
               <T x={m.X(0) + (i === 1 ? 49 : 8)} y={m.Y(r) + 3.5} cls="t-mono t-sm">{`Ø${(r * 2).toFixed(1).replace(".0", "").replace(".", ",")}`}</T>
             </g>
           ))}
-          <polygon points={`${P(m, 0, 0)} ${P(m, 0, 9)} ${P(m, -1, 10)} ${P(m, -20, 10)} ${P(m, -20, 14)} ${P(m, -21, 15)} ${P(m, -40, 15)} ${P(m, -40, 18)} ${P(m, -58, 18)} ${P(m, -58, 0)}`} fill={c.hatch} className="p-con" />
-          <line x1={m.X(-59)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={[[0, 9], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 20], [-59, 20]]} polowa urwany />
+          <line x1={m.X(-59)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
         </g>
       )}
     </Fig>
@@ -129,12 +132,13 @@ export function StepArcs() {
   const m = mapper(R, [30, 8, 300, 206]);
   const u = m.u;
   return (
-    <Fig id="t33ar" code="G02 G03" title="Stopień Ø30 → Ø36: naroże wklęsłe i wypukłe" h={232} legend={["cut", "arc", "stock"]}
+    <Fig id="t33ar" code="G02 G03" title="Stopień Ø30 → Ø36: naroże wklęsłe i wypukłe" h={232} legend={["cut", "arc", "walek"]}
       notes={<><Code k="arc">Z-39. → G02 X32. Z-40. R1.</Code><Code k="arc">G01 X35. → G03 X36. Z-40.5 R0.5</Code></>}
       caption={<>Widok od strony +Y (Z w prawo, X w górę, głowica tylna), nóż jedzie od czoła w stronę uchwytu. Promień wklęsły przy Ø30 to łuk G02, zaokrąglenie krawędzi Ø36 — G03.</>}>
       {(c) => (
         <g>
-          <path d={`M ${P(m, -36.5, 15)} L ${P(m, -39, 15)} A ${u} ${u} 0 0 1 ${P(m, -40, 16)} L ${P(m, -40, 17.5)} A ${0.5 * u} ${0.5 * u} 0 0 0 ${P(m, -40.5, 18)} L ${P(m, -43, 18)} L ${P(m, -43, 13.8)} L ${P(m, -36.5, 13.8)} Z`} fill={c.hatch} className="p-con" />
+          <path d={`M ${P(m, -36.5, 15)} L ${P(m, -39, 15)} A ${u} ${u} 0 0 1 ${P(m, -40, 16)} L ${P(m, -40, 17.5)} A ${0.5 * u} ${0.5 * u} 0 0 0 ${P(m, -40.5, 18)} L ${P(m, -43, 18)} L ${P(m, -43, 13.8)} L ${P(m, -36.5, 13.8)} Z`} className="walek" />
+          {[[-39, 15], [-40, 16], [-40.5, 18]].map(([z, r]) => <line key={z} x1={m.X(z)} y1={m.Y(r)} x2={m.X(z)} y2={m.Y(13.8)} className="walek-kr" style={{ opacity: 0.45 }} />)}
           <line x1={m.X(-36.5)} y1={m.Y(15)} x2={m.X(-39)} y2={m.Y(15)} className="p-cut thick" />
           <path d={`M ${P(m, -39, 15)} A ${u} ${u} 0 0 1 ${P(m, -40, 16)}`} className="p-arc thick" markerEnd={c.a("arc")} />
           <line x1={m.X(-40)} y1={m.Y(16)} x2={m.X(-40)} y2={m.Y(17.5)} className="p-cut thick" />

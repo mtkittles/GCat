@@ -1267,6 +1267,20 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .fig .spindle { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; }
 .fig .holder { fill: color-mix(in srgb, var(--ink) 14%, transparent); stroke: var(--ink-2); stroke-width: 1; }
 .fig .cutter { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: var(--ink); stroke-width: 1; }
+/* noże i wałki z biblioteki (fig-narzedzia: Noz, Walek): wypełnienia kryjące, żeby nic nie prześwitywało przez narzędzie */
+:is(.fig, .jog-view, .tech-thumb) .noz-op { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+:is(.fig, .jog-view, .tech-thumb) .noz-pl { fill: color-mix(in srgb, var(--ink) 34%, var(--paper)); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+:is(.fig, .jog-view, .tech-thumb) .noz-otw { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .jog-view, .tech-thumb) .walek { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: none; }
+.fig .walek-kon { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+:is(.fig, .jog-view, .tech-thumb) .walek-kr { fill: none; stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .jog-view, .tech-thumb) .uchwyt { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+:is(.fig, .jog-view, .tech-thumb) .szczeka { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
+:is(.fig, .jog-view, .tech-thumb) .urwanie { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.jog-view .p-con { stroke: var(--ink); stroke-width: 1.4; }
+.lj-tool.is-bad :is(.noz-op, .noz-pl) { stroke: var(--red); }
+.lg-walek { height: 9px !important; border: 1px solid var(--ink) !important; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.lg-noz { height: 9px !important; border: 1px solid var(--ink-2) !important; background: color-mix(in srgb, var(--ink) 26%, transparent); }
 .fig .panel-bg { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: var(--line); }
 .fig .step { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 1; }
 .fig .step-n { font: 700 var(--fs-label)/1 var(--font-mono); fill: var(--ink); stroke: none; }
@@ -1640,18 +1654,11 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .ptask-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* tokarka: ręczny przesuw */
-.lj-chuck { fill: color-mix(in srgb, var(--ink) 26%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
-.lj-jaw { fill: color-mix(in srgb, var(--ink) 18%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
-.lj-bar { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
-.lj-bar-low { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: none; }
 .lj-axis { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
 .lj-ax { stroke: var(--accent); stroke-width: 2; }
 .lj-axl { font: 700 var(--fs-label)/1 var(--font-sans); fill: var(--accent); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
 .lj-lab { font: 500 var(--fs-label)/1 var(--font-sans); fill: var(--muted); }
 .lj-w { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
-.lj-tool polygon { fill: #C9A227; stroke: var(--ink-2); stroke-width: 1; }
-.lj-tool .lj-holder { fill: color-mix(in srgb, var(--ink) 38%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
-.lj-tool.is-bad polygon { fill: var(--red); stroke: var(--red); }
 .lj-rad { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .lj-read { grid-template-columns: repeat(2, 1fr); }
 

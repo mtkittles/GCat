@@ -108,13 +108,13 @@ function walecZ(c: Pt, rDol: number, rGora: number, z0: number, z1: number, seg 
 export type KsztaltWyt = "C" | "D";
 /** kąt przystawienia wytaczaka: C — 95°, D — 93° (artykuł „Nóż tokarski wewnętrzny”: 91–95° przy odsadzeniu, płytka D) */
 export const KR_WYT: Record<KsztaltWyt, number> = { C: 95, D: 93 };
-/** okrąg wpisany płytki wytaczaka: 6,35 mm (symbol 06/07) dla trzonka do ⌀12, 9,525 mm (09/11) dla większych — poglądowo */
-export const icWytaczaka = (D: number) => (D <= 12 ? 6.35 : 9.525);
+/** okrąg wpisany płytki wytaczaka: 6,35 mm (symbol 06/07) dla trzonka do ⌀12, przy płytce D do ⌀16 (A16R-SDUCR 07), 9,525 mm (09/11) dla większych — poglądowo */
+export const icWytaczaka = (D: number, k: KsztaltWyt = "C") => (D <= (k === "D" ? 16 : 12) ? 6.35 : 9.525);
 export const grubosc = (ic: number) => (ic < 7 ? GRUBOSCI["02"] : GRUBOSCI.T3);
 const symbolGrubosci = (ic: number) => (ic < 7 ? "02" : "T3");
 /** Oznaczenie ISO 1832 płytki pozytywowej wytaczaka: CCMT 09T304 (C = 7°, M, T — otwór z pogłębieniem i łamacz z jednej strony). */
 export function kodWytaczaka(k: KsztaltWyt, D: number, re: number) {
-  const ic = icWytaczaka(D), l = dlugoscKrawedzi(k, ic);
+  const ic = icWytaczaka(D, k), l = dlugoscKrawedzi(k, ic);
   return `${k}CMT ${String(Math.floor(l)).padStart(2, "0")}${symbolGrubosci(ic)}${String(Math.round(re * 10)).padStart(2, "0")}`;
 }
 /** odległość wierzchołka od osi trzonka (poglądowo: D/2 plus zapas na płytkę) */

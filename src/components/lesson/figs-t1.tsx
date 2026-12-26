@@ -1,4 +1,5 @@
 import { Code, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Walek } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu T1 — struktura programu tokarskiego. */
 
@@ -11,10 +12,10 @@ function amap(z0: number, z1: number, r0: number, r1: number, box: [number, numb
 }
 
 /* pręt Ø40 (górna połowa, od r = rb), czop Ø36 do Z−55 zaznaczony jako zebrany materiał */
-function Bar({ m, hatch, zl = -66, rb = 14 }: { m: A; hatch: string; zl?: number; rb?: number }) {
+function Bar({ m, zl = -66, rb = 14 }: { m: A; zl?: number; rb?: number }) {
   return (
     <g>
-      <polygon points={[[0, rb], [0, 18], [-55, 18], [-55, 20], [zl, 20], [zl, rb]].map(([z, r]) => `${m.X(z)},${m.Y(r)}`).join(" ")} fill={hatch} className="p-con" />
+      <Walek m={m} pts={[[0, 18], [-55, 18], [-55, 20], [zl, 20]]} polowa od={rb} urwany />
       <rect x={m.X(-55)} y={m.Y(20)} width={m.X(0) - m.X(-55)} height={m.Y(18) - m.Y(20)} className="allow" />
     </g>
   );
@@ -55,12 +56,12 @@ export function LatheBlock() {
 export function LatheModalRun() {
   const m = amap(-70, 14, 13, 25, [10, 8, 340, 196]);
   return (
-    <Fig id="t11rn" code="modal" title="Linie 1–5 — widok z boku" h={214} legend={["rap", "cut", "stock"]}
+    <Fig id="t11rn" code="modal" title="Linie 1–5 — widok z boku" h={214} legend={["rap", "cut", "allow", "walek"]}
       notes={<><Code k="rap">1  G00 X44. Z2.</Code><Code k="cut">2  G01 X36. F0.2</Code><Code k="cut">3  Z-55.</Code><Code k="cut">4  X42.</Code><Code k="rap">5  G00 Z2.</Code></>}
-      caption={<>Numery to linie programu: 3 i 4 nie mają kodu G ani F, więc działa G01 z F0.2 z linii 2, a linia 5 zmienia ruch na szybki. Zielony pas to materiał zebrany z Ø40 na Ø36, skala promieniowa powiększona.</>}>
+      caption={<>Numery to linie programu: 3 i 4 nie mają kodu G ani F, więc działa G01 z F0.2 z linii 2, a linia 5 zmienia ruch na szybki. Pas nad torem to materiał zebrany z Ø40 na Ø36, skala promieniowa powiększona.</>}>
       {(c) => (
         <g>
-          <Bar m={m} hatch={c.hatch} />
+          <Bar m={m} />
           <line x1={m.X(12)} y1={m.Y(24.5)} x2={m.X(2) + 3} y2={m.Y(22) - 1} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(10)} y={m.Y(22.4)} n={1} />
           <line x1={m.X(2)} y1={m.Y(22)} x2={m.X(2)} y2={m.Y(18) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -89,13 +90,13 @@ export function LatheAbsInc() {
   const inc = ["U−10.", "W−22.", "U6.", "W−20."];
   const abs = ["X30.", "Z−20.", "X36.", "Z−40."];
   return (
-    <Fig id="t12uw" code="X U" title="Ten sam tor: X/Z absolutnie, U/W przyrostowo" h={220} legend={["cut", "acc", "stock"]}
+    <Fig id="t12uw" code="X U" title="Ten sam tor: X/Z absolutnie, U/W przyrostowo" h={220} legend={["cut", "acc", "walek"]}
       notes={<><Code k="con">X30. → Z-20. → X36. → Z-40.</Code><Code k="acc">U-10. → W-22. → U6. → W-20.</Code></>}
       caption={<>Start w X40 Z2: X i Z podają cel względem zera W, U i W — przesunięcie od bieżącego punktu. U jest w średnicy: U−10 to 5 mm bliżej osi.</>}>
       {(c) => (
         <g>
-          <rect x={m.X(-46)} y={m.Y(20)} width={46 * m.u} height={20 * m.u} fill={c.hatch} className="p-con" style={{ opacity: 0.5 }} />
-          <line x1={m.X(-48)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="p-cons" />
+          <Walek m={m} pts={[[0, 20], [-48, 20]]} polowa urwany />
+          <line x1={m.X(-48)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
           {path.slice(1).map(([z, r], i) => {
             const [z0, r0] = path[i];
             const horiz = r === r0;
@@ -120,12 +121,12 @@ export function LatheAbsInc() {
 export function LatheIncRun() {
   const m = amap(-70, 14, 13, 25, [10, 8, 340, 196]);
   return (
-    <Fig id="t12rn" code="U W" title="Przejście na Ø36 adresami U i W" h={214} legend={["rap", "cut", "acc", "stock"]}
+    <Fig id="t12rn" code="U W" title="Przejście na Ø36 adresami U i W" h={214} legend={["rap", "cut", "acc", "allow", "walek"]}
       notes={<><Code k="acc">1 U-8. · 2 W-57. · 3 U4. · 4 G00 W57.</Code><Code k="con">absolutnie: X36. · Z-55. · X40. · Z2.</Code></>}
-      caption={<>Start w X44 Z2: pomarańczowe — przyrost zapisany w bloku, białe — punkt, w którym nóż się zatrzyma. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
+      caption={<>Start w X44 Z2: kolorem zapisano przyrost z bloku, a przy kropce punkt, w którym nóż się zatrzyma. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
       {(c) => (
         <g>
-          <Bar m={m} hatch={c.hatch} />
+          <Bar m={m} />
           <line x1={m.X(2)} y1={m.Y(22)} x2={m.X(2)} y2={m.Y(18) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(6)} y={m.Y(20.6)} n={1} />
           <T x={m.X(8.2)} y={m.Y(20.6) + 4} cls="t-mono t-acc t-b t-sm">U−8.</T>
@@ -186,13 +187,13 @@ export function LatheSkeleton() {
 export function LatheExit() {
   const m = amap(-70, 44, 13, 33, [10, 8, 340, 216]);
   return (
-    <Fig id="t13ex" code="G28" title="Zakończenie: najpierw X, potem Z" h={234} legend={["rap", "stock"]}
+    <Fig id="t13ex" code="G28" title="Zakończenie: najpierw X, potem Z" h={234} legend={["rap", "allow", "walek"]}
       notes={<><Code k="con">M05 (już przed odjazdem)</Code><Code k="rap">3  G28 U0. → G28 W0.</Code><Code k="con">4  M30</Code></>}
       caption={<>Po przejściu nóż stoi w X42 Z2; kroki 1–2 tylko ustawiają tryby i zero, a położenie punktu referencyjnego jest umowne (skala promieniowa powiększona).</>}
       marks={[<>najpierw ruch promieniowy do punktu referencyjnego X, potem wzdłuż osi do punktu referencyjnego Z; wrzeciono stoi już po M05 z programu</>, <>koniec programu</>]} marksFrom={3}>
       {(c) => (
         <g>
-          <Bar m={m} hatch={c.hatch} />
+          <Bar m={m} />
           <line x1={m.X(2)} y1={m.Y(21)} x2={m.X(2)} y2={m.Y(30) - 3} className="p-rap thick" markerEnd={c.a("rap")} />
           <T x={m.X(3.5)} y={m.Y(25.5) + 4} cls="t-mono t-rap t-b t-sm">U0.</T>
           <line x1={m.X(2)} y1={m.Y(30)} x2={m.X(32) - 3} y2={m.Y(30)} className="p-rap thick" markerEnd={c.a("rap")} />

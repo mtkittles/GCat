@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T } from "@/components/fig";
+import { NozCzolo } from "@/components/fig-narzedzia";
+import { Urwanie } from "@/components/fig-tokarka";
 import { BicieOstrzy, ChuckForce, DoborOprawki, DwaChwyty, KostkaPrzesuniecie, MiniOprawki, Mocowanie3D, PodparcieWalka, PrzejazdImadlo, PrzekrojeOprawek, PrzelozenieBicie, Przyleganie, PunktyBicia, Rzuty321, UgiecieWarianty, WalekOpor, WysiegWytaczaka, WysokoscOstrza, Zadzior, Zamocowania, Zbieznosc, Zlacza } from "@/components/figs-lazy";
 
 /*
@@ -28,16 +30,21 @@ export function ChuckTailstock() {
   const fx = 84, fy = 246;
   return (
     <Fig id="tuc" title="Wałek w uchwycie podparty kłem" h={312}
-      legend={[["dim", "siła zacisku Fsp jednej szczęki"], ["acc", "siła odśrodkowa Fc i styk kła"], "stock"]}
+      legend={[["dim", "siła zacisku Fsp jednej szczęki"], ["acc", "siła odśrodkowa Fc i styk kła"], ["stock", "przekrój cząstkowy nakiełka"], "walek"]}
       marks={[<>Korpus uchwytu.</>, <>Szczęka. Przy zacisku z zewnątrz Fsp działa do osi, a siła odśrodkowa Fc od osi.</>, <>Przedmiot o stałej średnicy D. L to odległość od czoła szczęk do końca wałka. Po podparciu kłem nie jest to swobodny wysięg.</>, <>Kieł obrotowy styka się ze stożkiem nakiełka, a pod wierzchołkiem zostaje luz.</>, <>Tuleja konika.</>]}
-      caption={<>Przekrój osiowy przez jedną szczękę, pod nim trzy szczęki co 120° w widoku od czoła i powiększony nakiełek; proporcje poglądowe.</>}>
+      caption={<>Widok z boku z jedną szczęką u góry i nakiełkiem w przekroju, pod nim trzy szczęki co 120° w widoku od czoła i powiększony nakiełek; proporcje poglądowe.</>}>
       {(c) => (
         <g>
           <line x1={4} y1={ax} x2={356} y2={ax} className="axis-c" />
           <path d={P([[10, ax - 62], [60, ax - 62], [60, ax + 62], [10, ax + 62]])} className="holder" />
           <path d={P([[60, ax - 46], [xJ, ax - 46], [xJ, ax - r], [60, ax - r]])} className="cutter" />
           <path d={P([[60, ax + r], [xJ, ax + r], [xJ, ax + 30], [60, ax + 30]])} className="cutter" opacity={0.55} />
-          <path d={P([[54, ax - r], [xEnd, ax - r], ...a.dno, [xEnd, ax + r], [54, ax + r]])} fill={c.hatch} className="p-con" />
+          <path d={P([[54, ax - r], [xEnd, ax - r], [xEnd, ax + r], [54, ax + r]])} className="p-con walek-kon" />
+          {/* wałek pełny w widoku, nakiełek w przekroju cząstkowym */}
+          <path d={P([[xEnd - 38, ax - r], [xEnd, ax - r], ...a.dno, [xEnd, ax + r], [xEnd - 38, ax + r]])} style={{ fill: "var(--paper)" }} />
+          <path d={P([[xEnd - 38, ax - r], [xEnd, ax - r], ...a.dno, [xEnd, ax + r], [xEnd - 38, ax + r]])} fill={c.hatch} className="p-con" style={{ stroke: "none" }} />
+          <path d={`M ${xEnd - 38} ${ax - r} H ${xEnd} L ${a.dno.map((p) => p.join(" ")).join(" L ")} L ${xEnd} ${ax + r} H ${xEnd - 38}`} className="p-con" fill="none" />
+          <Urwanie x1={xEnd - 38} y1={ax - r} x2={xEnd - 38} y2={ax + r} k={3} />
           <path d={P([a.kiel[0], a.kiel[1], [kx + 8, ax - 13], [kx + 8, ax + 13], a.kiel[2]])} className="cutter" />
           <path d={P([[kx + 8, ax - 16], [352, ax - 16], [352, ax + 16], [kx + 8, ax + 16]])} className="holder" />
           <line x1={68} y1={ax - 40} x2={68} y2={ax - r - 2} className="p-dim thick" markerEnd={c.a("dim")} />
@@ -56,7 +63,7 @@ export function ChuckTailstock() {
           {/* widok od czoła */}
           <line x1={8} y1={174} x2={352} y2={174} className="p-cons" />
           <circle cx={fx} cy={fy} r={56} className="holder" />
-          <circle cx={fx} cy={fy} r={18} fill={c.hatch} className="p-con" />
+          <circle cx={fx} cy={fy} r={18} className="p-con walek-kon" />
           {[0, 120, 240].map((k) => (
             <g key={k} transform={`rotate(${k} ${fx} ${fy})`}>
               <rect x={fx - 9} y={fy - 50} width={18} height={32} rx={1.5} className="cutter" />
@@ -221,12 +228,12 @@ export function MiniImadlo() {
 export function MiniUchwyt() {
   return (
     <Fig bezOpisow id="mu4" title="Uchwyty tokarskie i podparcie kłem" w={320} h={180}>
-      {(c) => (
+      {() => (
         <g>
           <line x1={10} x2={310} y1={90} y2={90} className="axis-c" />
           <path d={R4(14, 30, 40, 120)} className="holder" />
           <path d={R4(54, 56, 40, 14)} className="p-fill-acc" /><path d={R4(54, 110, 40, 14)} className="p-fill-acc" />
-          <path d={R4(54, 70, 196, 40)} fill={c.hatch} className="p-con" />
+          <path d={R4(54, 70, 196, 40)} className="p-con walek-kon" />
           <path d={P([[244, 90], [262, 78], [300, 78], [300, 102], [262, 102]])} className="p-fill-acc" />
         </g>
       )}
@@ -238,12 +245,12 @@ export function MiniUchwyt() {
 export function MiniNoz() {
   return (
     <Fig bezOpisow id="mu5" title="Mocowanie noża tokarskiego i wytaczaka" w={320} h={180}>
-      {(c) => (
+      {() => (
         <g>
-          <circle cx={110} cy={92} r={56} fill={c.hatch} className="p-con" />
+          <circle cx={110} cy={92} r={56} className="p-con walek-kon" />
           <line x1={40} x2={180} y1={92} y2={92} className="axis-c" /><line x1={110} x2={110} y1={22} y2={162} className="axis-c" />
-          <path d={P([[166, 92], [180, 84], [232, 84], [232, 100], [180, 100]])} className="cutter" />
-          <path d={R4(232, 70, 40, 44)} className="holder" />
+          <NozCzolo tip={[166, 92]} s={1.9} dl={44} />
+          <path d={R4(232, 84, 40, 64)} className="holder" />
           <path d={R4(272, 40, 30, 104)} className="holder" />
           <line x1={150} x2={170} y1={92} y2={92} className="p-acc thick" />
         </g>

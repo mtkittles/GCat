@@ -1,5 +1,6 @@
 import { noseOf } from "./compensation";
 import { INSERT_ANGLE, type Tool } from "./setup";
+import { oprawkaZewnetrzna } from "@/lib/noze2d";
 
 /*
   Obrys noża tokarskiego w płaszczyźnie ZX (Z w prawo, X w górę), względem punktu P.
@@ -8,7 +9,7 @@ import { INSERT_ANGLE, type Tool } from "./setup";
   Naroże zaokrąglone promieniem rε, styczne do obu krawędzi.
 */
 
-export interface Outline { insert: [number, number][]; holder?: [number, number][] }
+export interface Outline { insert: [number, number][]; holder?: [number, number][]; /** głowica oprawki noża zewnętrznego między płytką i trzonkiem */ head?: [number, number][]; /** głowica i trzonek jednym obrysem (widok 2D) */ body?: [number, number][] }
 
 const EDGE: Record<string, number> = { C: 12.9, D: 15.5, V: 16.6, T: 16.5, W: 8.7, S: 12.7 };
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -73,15 +74,13 @@ export function latheOutline(t: Tool, opcje: { L?: number } = {}): Outline {
   const three = shape === "T" || shape === "W";
   const F: [number, number] = [N[0] + (em[0] + es[0]) * L, N[1] + (em[1] + es[1]) * L];
   const insert: [number, number][] = three ? [...arc, A, B] : [...arc, A, F, B];
-  const far = three ? [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2] : F;
   if (t.kind === "boring") {
     // wytaczak: okrągły drążek wzdłuż osi Z, wychodzący z otworu (w stronę +Z), pod płytką
     const top = Math.min(A[1], B[1], F[1]) + 1.2, bar = 9;
     const z0 = Math.min(A[0], B[0], F[0]) - 0.5;
     return { insert, holder: [[z0, top], [z0 + 48, top], [z0 + 48, top - bar], [z0, top - bar]] };
   }
-  // nóż zewnętrzny: trzonek za płytką, prostopadle do osi
-  const hw = 7;
-  const holder: [number, number][] = [[far[0] - hw, far[1] - sgn * 4], [far[0] + hw, far[1] - sgn * 4], [far[0] + hw, far[1] + sgn * 22], [far[0] - hw, far[1] + sgn * 22]];
-  return { insert, holder };
+  // nóż zewnętrzny: trzonek 25 mm i głowica z wymiarów karty katalogowej, te same co na rysunkach (lib/noze2d.ts)
+  const { trzonek, glowica, obrys } = oprawkaZewnetrzna(insert, (kr * 180) / Math.PI);
+  return { insert, holder: trzonek, head: glowica, body: obrys };
 }

@@ -35,6 +35,8 @@ describe("wytaczak (C1)", () => {
   });
   it("oznaczenie płytki", () => {
     expect(kodWytaczaka("C", 16, 0.4)).toBe("CCMT 09T304");
+    expect(kodWytaczaka("D", 16, 0.4)).toBe("DCMT 070204");   // A16R-SDUCR 07, narzędzie z programu tulei
+    expect(kodWytaczaka("D", 25, 0.4)).toBe("DCMT 11T304");
     expect(kodWytaczaka("D", 10, 0.8)).toBe("DCMT 0702" + "08");
   });
 });

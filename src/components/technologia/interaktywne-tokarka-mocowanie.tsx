@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import { Dim, Fig, T } from "@/components/fig";
+import { Konik, Uchwyt } from "@/components/fig-tokarka";
+import { Noz, NozCzolo } from "@/components/fig-narzedzia";
 import { Tarcza } from "@/components/czujnik/Tarcza";
 import { belka } from "@/lib/ugiecie";
 import { przeswit } from "@/lib/tuleja";
@@ -41,7 +43,7 @@ export const PrzelozenieBicie = zPrzykladem(function PrzelozenieBicie() {
   const zatrzymaj = (v: boolean) => { if (v) setT0(t - deg / 90); else { setDeg(Math.round(th)); setZrobione(Math.max(zrobione, biegnie)); } setPlay(v); };
   return (
     <Fig id="tpb-tuleja" title="Druga strona tulei: bicie otworu po przełożeniu" h={214}
-      legend={[["acc", "oś otworu (przesunięcie powiększone)"], "stock"]}
+      legend={[["acc", "oś otworu (przesunięcie powiększone)"], ["walek", "tuleja od czoła"]]}
       caption={<>Tuleja z kart noży tokarskich, zaciśnięta szczękami miękkimi na ⌀38, widok od czoła. Czujnik na otworze ⌀26, 5 mm od czoła. W modelu przekrój jest okrągły, a oś otworu przesunięta o 0,010 mm.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-th`} n="Kąt obrotu wrzeciona" sym="θ" min={0} max={360} step={5} v={Math.round(th)} set={(v) => { setPlay(false); setDeg(v); setZrobione(Math.max(zrobione, v)); }} txt={`${Math.round(th)}°`} /></div>
@@ -54,12 +56,12 @@ export const PrzelozenieBicie = zPrzykladem(function PrzelozenieBicie() {
         <Pytanie q="Czy jeden taki pomiar wystarcza do oceny powtarzalności uchwytu?" odp={["Tak", "Nie"]} dobra={1}
           wyj={() => <>To wynik jednego zamocowania w jednym przekroju. Powtarzalność pokazuje seria ponownych zamocowań w tych samych warunkach. Z jednego przekroju nie wynika też współosiowość całej tulei.</>} />
       </div>}>
-      {(c) => (
+      {() => (
         <g ref={ref}>
           <circle cx={cx} cy={cy} r={66} className="holder" />
           {[0, 120, 240].map((k) => <rect key={k} x={cx - 10} y={cy - 19 * s - 18} width={20} height={18} rx={1.5} className="cutter" transform={`rotate(${k} ${cx} ${cy})`} />)}
           <g transform={`rotate(${r1(th)} ${cx} ${cy})`}>
-            <path d={`M ${cx - 19 * s} ${cy} a ${19 * s} ${19 * s} 0 1 0 ${38 * s} 0 a ${19 * s} ${19 * s} 0 1 0 ${-38 * s} 0 M ${cx - 13 * s} ${cy - ePx} a ${13 * s} ${13 * s} 0 1 0 ${26 * s} 0 a ${13 * s} ${13 * s} 0 1 0 ${-26 * s} 0`} fillRule="evenodd" fill={c.hatch} className="p-con" />
+            <path d={`M ${cx - 19 * s} ${cy} a ${19 * s} ${19 * s} 0 1 0 ${38 * s} 0 a ${19 * s} ${19 * s} 0 1 0 ${-38 * s} 0 M ${cx - 13 * s} ${cy - ePx} a ${13 * s} ${13 * s} 0 1 0 ${26 * s} 0 a ${13 * s} ${13 * s} 0 1 0 ${-26 * s} 0`} fillRule="evenodd" className="p-con walek-kon" />
           </g>
           <line x1={cx - 74} x2={cx + 74} y1={cy} y2={cy} className="axis-c" /><line x1={cx} x2={cx} y1={cy - 74} y2={cy + 74} className="axis-c" />
           <circle cx={ox} cy={oy} r={3} className="p-fill-acc" />
@@ -84,7 +86,7 @@ export const PodparcieWalka = zPrzykladem(function PodparcieWalka() {
   const [ref, t, play, setPlay] = useClock();
   const a = play ? 10 + ((t - t0) * 14) % (LW - 10) : aPos;
   const u = ugiecieWzgledne(pod, a, LW);
-  const s = 3, x0 = 60, ay = 96, r = 20 * 0.95; // 1 mm = 3 jedn. wzdłuż osi
+  const s = 2.7, x0 = 66, ay = 124, r = 20 * s; // wałek i nóż w jednej skali, powiększone jest tylko ugięcie
   const X = (x: number) => r1(x0 + x * s);
   const amp = 30; // ugięcie końca wspornika rysowane jako 30 jedn.
   const pts: Pt[] = [];
@@ -94,8 +96,8 @@ export const PodparcieWalka = zPrzykladem(function PodparcieWalka() {
   }
   const yA = r1(ay + u * amp);
   return (
-    <Fig id="tpw-podparcie" title="Wałek ⌀40 wysunięty 80 mm: gdzie podeprzeć?" h={186}
-      legend={[["acc", "oś po ugięciu (powiększone)"], ["con", "oś bez obciążenia"], "stock"]}
+    <Fig id="tpw-podparcie" title="Wałek ⌀40 wysunięty 80 mm: gdzie podeprzeć?" h={262}
+      legend={[["acc", "oś po ugięciu (powiększone)"], ["con", "oś bez obciążenia"], "walek", "noz"]}
       caption={<>Wałek z lekcji „Ustalanie, mocowanie i podparcie”. Model belki: uchwyt to utwierdzenie, kieł i podtrzymka przy końcu to podpora przegubowa. Ugięcie podano względem końca wałka bez podparcia.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Podparcie" radio v={pod} set={(v) => setPod(v as TypPodparcia)} items={[["brak", "Bez podparcia"], ["kiel", "Kieł konika"], ["podtrzymka", "Podtrzymka"]]} />
@@ -108,18 +110,17 @@ export const PodparcieWalka = zPrzykladem(function PodparcieWalka() {
       </div>}>
       {(c) => (
         <g ref={ref}>
-          <path d={R(8, ay - 62, x0 - 8, 124)} className="holder" />
-          <path d={R(x0 - 34, ay - r - 12, 34, 12)} className="cutter" /><path d={R(x0 - 34, ay + r, 34, 12)} className="cutter" />
+          <Uchwyt m={{ X: (z) => x0 + z * s, Y: (q) => ay - q * s, u: s }} z={0} r={20} rMax={42} lewo={-24} />
           <line x1={4} x2={356} y1={ay} y2={ay} className="axis-c" />
-          <path d={P([[X(0), ay - r], [X(LW), ay - r], [X(LW), ay + r], [X(0), ay + r]])} fill={c.hatch} className="p-con" opacity={0.55} />
+          <path d={P([[2, ay - r], [X(LW), ay - r], [X(LW), ay + r], [2, ay + r]])} className="walek" /><path d={`M 2 ${ay - r} H ${X(LW)} V ${ay + r} H 2`} className="p-con" fill="none" />
           <path d={P(pts, false)} className="p-acc thick" fill="none" />
-          {pod === "kiel" && <path d={P([[X(LW) - 6, ay], [X(LW) + 14, ay - 12], [X(LW) + 30, ay - 12], [X(LW) + 30, ay + 12], [X(LW) + 14, ay + 12]])} className="cutter" />}
+          {pod === "kiel" && <Konik m={{ X: (z) => x0 + z * s, Y: (q) => ay - q * s, u: s }} z={LW - 4} prawo={(356 - x0) / s} />}
           {pod === "podtrzymka" && <g>{[-1, 1].map((k) => <circle key={k} cx={X(LW - 6)} cy={ay + k * (r + 6)} r={6} className="cutter" />)}<path d={R(X(LW - 6) - 4, ay - r - 34, 8, 22)} className="holder" /><path d={R(X(LW - 6) - 4, ay + r + 12, 8, 22)} className="holder" /></g>}
-          <path d={P([[X(a), yA - r - 2], [X(a) - 7, yA - r - 14], [X(a) + 7, yA - r - 14]])} className="mz-on" />
-          <line x1={X(a)} x2={X(a)} y1={yA - r - 30} y2={yA - r - 16} className="p-acc" markerEnd={c.a("acc")} />
-          <line x1={X(0)} x2={X(0)} y1={ay + r + 14} y2={ay + 70} className="p-ext" /><line x1={X(LW)} x2={X(LW)} y1={ay + r + 14} y2={ay + 70} className="p-ext" />
-          <Dim c={c} x1={X(0)} y1={ay + 64} x2={X(LW)} y2={ay + 64} label={`${LW}`} />
-          <T x={X(LW) + 4} y={ay + 76} cls="t-sm t-mut">⌀{WALEK.d} × {WALEK.dl}</T>
+          <Noz typ="zgrubny" tip={[X(a), yA - r]} s={s} dl={16} />
+          <line x1={X(a) - 12} x2={X(a) - 12} y1={yA - r - 36} y2={yA - r - 8} className="p-acc" markerEnd={c.a("acc")} />
+          <line x1={X(0)} x2={X(0)} y1={ay + r + 4} y2={ay + r + 58} className="p-ext" /><line x1={X(LW)} x2={X(LW)} y1={ay + r + 4} y2={ay + r + 58} className="p-ext" />
+          <Dim c={c} x1={X(0)} y1={ay + r + 54} x2={X(LW)} y2={ay + r + 54} label={`${LW}`} />
+          <T x={X(LW) + 4} y={ay + r + 68} cls="t-sm t-mut">⌀{WALEK.d} × {WALEK.dl}</T>
         </g>
       )}
     </Fig>
@@ -139,7 +140,7 @@ export function WysokoscOstrza() {
   const dmin = odlegloscOdOsi(h);
   return (
     <Fig id="two7" title="Planowanie: wysokość ostrza względem osi" h={210}
-      legend={[["acc", "tor punktu ostrza"], ["bad", "obszar, którego tor nie przecina"], "stock"]}
+      legend={[["acc", "tor punktu ostrza"], ["bad", "obszar, którego tor nie przecina"], "walek", "noz"]}
       caption={<>Pręt ⌀40 od czoła, planowanie do X−1.6 jak w programie tulei. Odchyłkę wysokości Δh powiększono {POW} ×. Rzeczywisty kształt i wielkość występu zależą też od geometrii i stanu ostrza.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wysokość ostrza" radio v={dh} set={(v) => setDh(v as Dh)} items={[["+", "Powyżej osi"], ["0", "Na osi"], ["-", "Poniżej osi"]]} />
@@ -150,13 +151,13 @@ export function WysokoscOstrza() {
         <p className="t83-dna">Przesunięcie w X zmienia położenie w płaszczyźnie roboczej, ale nie usuwa odchyłki wysokości. Najpierw porównaj osadzenie narzędzia z kartą ustawczą, sprawdź naroże, numer narzędzia i korekcji oraz koniec przejścia.</p>
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /></div>
       </div>}>
-      {(c) => (
+      {() => (
         <g ref={ref}>
-          <circle cx={cx} cy={cy} r={Rp} fill={c.hatch} className="p-con" />
+          <circle cx={cx} cy={cy} r={Rp} className="p-con walek-kon" />
           <line x1={cx - Rp - 14} x2={cx + Rp + 14} y1={cy} y2={cy} className="axis-c" /><line x1={cx} x2={cx} y1={cy - Rp - 14} y2={cy + Rp + 14} className="axis-c" />
           {h !== 0 && <circle cx={cx} cy={cy} r={r1(Math.abs(h) * s * POW)} className="p-fill-bad" opacity={0.5} />}
           <line x1={cx + 24 * s} x2={cx - 0.8 * s} y1={cy - h * s * POW} y2={cy - h * s * POW} className="p-acc" strokeDasharray="5 3" />
-          <path d={P([[tipX, tipY], [tipX + 10, tipY - 6], [tipX + 46, tipY - 6], [tipX + 46, tipY + 10], [tipX + 10, tipY + 10]])} className="cutter" />
+          <NozCzolo tip={[tipX, tipY]} s={s} dl={r1((348 - tipX) / s)} kraw={false} />
           <circle cx={tipX} cy={tipY} r={2.4} className="cz-os" />
           {h !== 0 && <><line x1={cx - Rp - 22} x2={cx - Rp - 22} y1={cy} y2={cy - h * s * POW} className="p-dim" /><T x={cx - Rp - 26} y={cy - h * s * POW / 2 + 4} anchor="end" cls="t-sm t-b">Δh</T></>}
           <T x={cx} y={cy + Rp + 28} anchor="middle" cls="t-sm t-mut">oś wrzeciona</T>
@@ -180,7 +181,7 @@ export const WysiegWytaczaka = zPrzykladem(function WysiegWytaczaka() {
   const ok = v.zasieg && v.zamocowanie;
   return (
     <Fig id="twl" title="Wytaczak: wysięg L i długość zamocowania Lz" h={208}
-      legend={[["acc", "długość zamocowania Lz"], ["dim", "wymiary"], "stock"]}
+      legend={[["acc", "długość zamocowania Lz"], ["dim", "wymiary"], ["stock", "przekrój części"], "noz"]}
       caption={<>Otwór ⌀26 do Z−30 w tulei z kart noży tokarskich, trzonek ⌀16. Odstęp czoła tulei od czoła części 5 mm i warunek Lz ≥ 64 mm z przykładowej karty ustawienia są przyjęte. W modelu cały wsunięty odcinek pracuje w tulei.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Wariant" radio v={war ?? ""} set={(k) => setP(k === "A" ? 0 : 12)} items={[["A", "Wariant A"], ["B", "Wariant B (wysunięty o 12 mm)"]]} />
@@ -199,8 +200,7 @@ export const WysiegWytaczaka = zPrzykladem(function WysiegWytaczaka() {
           <path d={P([[x0, ay - 20 * s], [xF, ay - 20 * s], [xF, ay - 13 * s], [xDno, ay - 13 * s], [xDno, ay + 13 * s], [xF, ay + 13 * s], [xF, ay + 20 * s], [x0, ay + 20 * s]])} fill={c.hatch} className="p-con" />
           <line x1={4} x2={356} y1={ay} y2={ay} className="axis-c" />
           {/* trzonek: ostrze na dnie przy ściance u góry, oś trzonka 2 mm od osi otworu */}
-          <path d={R(xDno - 3, ay - r1((ps.os + 8) * s), X(ZAD_WYT.odstep + p + v.Lz) - xDno + 3, 16 * s)} className="cutter" />
-          <path d={P([[xDno - 3, ay - 13 * s], [xDno + 10, ay - 13 * s], [xDno + 10, ay - 9 * s]])} className="mz-on" />
+          <Noz typ="wytaczak" tip={[xDno, ay - 13 * s]} s={s} dl={r1((X(ZAD_WYT.odstep + p + v.Lz) - xDno) / s)} />
           {/* tuleja (blok) */}
           <path d={R(xTul, ay - r1((ps.os + 8) * s) - 9, v.Lz * s, 16 * s + 18)} className="holder" />
           <path d={R(xTul, ay - r1((ps.os + 8) * s) - 3, v.Lz * s, 3)} className={v.zamocowanie ? "p-fill-acc" : "p-fill-bad"} />

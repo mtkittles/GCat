@@ -1,5 +1,6 @@
 "use client";
 /* Kalkulator ugięcia (raport 01–09, 07.L03, E1d): sześć przypadków z własnymi warunkami brzegowymi. Rachunki: lib/ugiecie.ts. */
+import { Noz } from "@/components/fig-narzedzia";
 import { useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PageHead from "@/components/ui/PageHead";
@@ -90,7 +91,7 @@ export default function Ugiecie({ children }: { children?: ReactNode }) {
                 {narz && <path d={k === "frez" ? `M${lin((s) => ug(s) - g, 0.62, 1).join("L")}V${w[1] - 10}H352V168H${P(0.62, 0)[0]}Z` : `M${xk - 92} ${w[1]}H${xk}V${w[1] - 9}H352V168H${xk - 92}Z`} fill={c.hatch} className="p-con" />}
                 {narz && <line x1={k === "frez" ? P(0.62, 0)[0] : xk - 92} x2={352} y1={n0[1]} y2={n0[1]} className="p-cons" />}
                 <path d={obrys(() => 0)} className="p-cons" fill="none" /><path d={obrys(ug)} className={narz ? "cutter" : "kal-cz"} />
-                {walek && <path d={`M${w[0]} ${w[1]}l13 8v30h-21v-30z`} className="cutter" />}
+                {walek && <Noz typ="zgrubny" przod tip={[w[0], w[1]]} s={1.5} dl={32} kraw={0} />}
                 {k === "wytaczak" && <path d={`M${xk} ${w[1]}l-4 ${-wys - 4}h-16v${wys - 4}z`} className="cutter" />}
                 {pion && <path d={`M${r1(w[0])} ${r1(w[1] - 2)}h26v48h-26z`} className="cutter" opacity={0.9} />}
                 {pion ? <Strz od={[w[0] + 70, w[1] + 8]} w={[-40, 0]} k="p" t={undefined} gr={3} /> : <Strz od={walek ? [w[0] - 18, w[1] + 40] : [xk + 30, w[1] - (zwrot > 0 ? 16 : 52)]} w={[0, walek ? -34 : -36 * zwrot]} k="p" t={undefined} gr={3} />}

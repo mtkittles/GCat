@@ -101,6 +101,10 @@ const p1 = (k: P): LessonDoc => ({
     { id: "iso841", where: "ruch narzędzia względem przedmiotu, kierunki osi" },
     { id: "haas-workbook", where: "osie maszyny, ruch stołu i wrzeciona, punkt zerowy maszyny", loc: "s. 1–8 (PDF 7–14)" },
     { id: "kuryjanski", where: "ruch główny i ruch posuwowy, podstawowe parametry skrawania", loc: "s. 51–54" },
+    { id: "kitagawa-b208", where: "średnica uchwytu na rysunku tokarki" },
+    { id: "haas-st10-uklad", where: "szerokość uchwytu i układ przestrzeni roboczej tokarki" },
+    { id: "kitagawa-szczeki", where: "wymiary szczęk na rysunku tokarki" },
+    { id: "hoffmann-kiel-mk4", where: "wymiary kła obrotowego na rysunku tokarki" },
   ],
 });
 
