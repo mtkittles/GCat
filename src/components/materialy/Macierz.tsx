@@ -1,10 +1,10 @@
-/* Macierz sześciu grup ISO 513 (kc1, Vc toczenia, wiór, zużycie, ostrze, chłodzenie); nagłówek kolumny wybiera grupę. */
+/* Macierz sześciu grup ISO 513 (kc1, vc toczenia, wiór, zużycie, ostrze, chłodzenie); nagłówek kolumny wybiera grupę. */
 import { GRUPY, GRUPY_OPIS, type Grupa } from "@/lib/materialy";
 import { Dot, kcGrupy, vtGrupy, zakres } from "./wspolne";
 
 const ROWS: { k: string; v: (x: Grupa) => string }[] = [
   { k: "kc1 [N/mm²]", v: (x) => zakres(kcGrupy(x)) },
-  { k: "Vc tocz. [m/min]", v: (x) => zakres(vtGrupy(x)) },
+  { k: "vc tocz. [m/min]", v: (x) => zakres(vtGrupy(x)) },
   { k: "Wiór", v: (x) => GRUPY_OPIS[x].krotko.wior },
   { k: "Zużycie", v: (x) => GRUPY_OPIS[x].krotko.zuzycie },
   { k: "Ostrze", v: (x) => GRUPY_OPIS[x].krotko.ostrze },

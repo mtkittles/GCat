@@ -55,7 +55,7 @@ export function BallBullDe() {
           <Dim c={c} x1={ux + R + 14} y1={y0} x2={ux + R + 14} y2={y0 + apT} label="ap" lside={1} />
           <line x1={ux - R + re} y1={tc} x2={ux - R + re - re * Math.cos(rad(45))} y2={tc + re * Math.sin(rad(45))} className="p-dim" markerEnd={c.a("dim")} />
           <T x={ux - R + re - 2} y={tc - 6} anchor="middle" cls="t-mono t-dim">rε</T>
-          <T x={bx} y={y0 + apB + 20} anchor="middle" cls="t-sm t-mut">Vc = 0 w osi</T>
+          <T x={bx} y={y0 + apB + 20} anchor="middle" cls="t-sm t-mut">vc = 0 w osi</T>
           <Pt x={bx} y={y0 + apB} />
         </g>
       )}

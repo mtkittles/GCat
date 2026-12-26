@@ -30,7 +30,7 @@ export const t0_3: LessonDoc = {
 
   worked: {
     title: "Zero Z dla wałka",
-    intro: "Sytuacja: pręt Ø40 wystaje 70 mm z uchwytu, czoło jest surowe, po piłowaniu. Zanim ruszy program wałka, trzeba ustawić Z0 na czole. Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: pręt ⌀40 wystaje 70 mm z uchwytu, czoło jest surowe, po piłowaniu. Zanim ruszy program wałka, trzeba ustawić Z0 na czole. Numery na rysunku to numery kroków.",
     fig: "t03-touch",
     steps: [
       { x: "Nóż planuje czoło, zbierając około 0,5 mm — powierzchnia staje się płaska i czysta.", code: "planowanie" },
@@ -57,7 +57,7 @@ export const t0_3: LessonDoc = {
       intro: "Zero detalu i głowica.",
       questions: [
         { kind: "order", q: "Ułóż ustawianie Z0.", items: ["zapis pozycji jako Z0", "planowanie czoła", "kolejne noże dotykają czoła", "bez odjazdu w Z"], answer: [1, 3, 0, 2], why: "Czyste czoło, nóż zostaje na miejscu, zapis, potem kolejne narzędzia." },
-        { kind: "choice", q: "Pręt wysunięto z uchwytu o 10 mm dalej, a w G54 zostało Z −312,4 z poprzedniego pomiaru. Program zaczyna od `G00 X44. Z2.`, potem `G00 X38.`. Co się stanie?", options: ["nóż wjedzie ruchem szybkim w pręt, 8 mm za nowym czołem", "nóż stanie 2 mm przed czołem, jak w programie", "nóż stanie 12 mm przed czołem i zacznie skrawać w powietrzu", "sterowanie samo wykryje nowe czoło"], answer: 0, why: "Czoło przesunęło się o 10 mm w stronę +Z, a Z0 nie. Z2 z programu leży więc 8 mm za nowym czołem, w stronę uchwytu. X44 jest jeszcze nad prętem Ø40, ale `X38.` prowadzi nóż ruchem szybkim w materiał." },
+        { kind: "choice", q: "Pręt wysunięto z uchwytu o 10 mm dalej, a w G54 zostało Z −312,4 z poprzedniego pomiaru. Program zaczyna od `G00 X44. Z2.`, potem `G00 X38.`. Co się stanie?", options: ["nóż wjedzie ruchem szybkim w pręt, 8 mm za nowym czołem", "nóż stanie 2 mm przed czołem, jak w programie", "nóż stanie 12 mm przed czołem i zacznie skrawać w powietrzu", "sterowanie samo wykryje nowe czoło"], answer: 0, why: "Czoło przesunęło się o 10 mm w stronę +Z, a Z0 nie. Z2 z programu leży więc 8 mm za nowym czołem, w stronę uchwytu. X44 jest jeszcze nad prętem ⌀40, ale `X38.` prowadzi nóż ruchem szybkim w materiał." },
         { kind: "choice", q: "Tokarka ze skośnym łożem, głowica za osią. Dokąd prowadzi +X?", options: ["od operatora", "do operatora", "w stronę uchwytu", "w górę zawsze"], answer: 0, why: "+X od osi w stronę noża, a nóż jest za osią." },
       ],
     },
@@ -79,7 +79,7 @@ export const t0_3: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "T0.2", q: "Toczysz z Ø40 na Ø34 jednym przejściem. Ile wynosi ap?", template: "{0} mm", answers: [["3"]], why: "(40 − 34) / 2 = 3." },
+    { kind: "gap", review: "T0.2", q: "Toczysz z ⌀40 na ⌀34 jednym przejściem. Ile wynosi ap?", template: "{0} mm", answers: [["3"]], why: "(40 − 34) / 2 = 3." },
     { kind: "choice", q: "Dlaczego zero detalu na tokarce ustala się zwykle tylko w Z?", options: ["X0 leży na osi obrotu", "bo X nie ma zera", "bo G54 nie ma X", "bo tak wymaga G18"], answer: 0, why: "Oś obrotu wyznacza X0 jednoznacznie. Każdy nóż i tak trzeba zmierzyć w X — to jego korekcja geometrii (lekcja T2.1)." },
     { kind: "choice", q: "Co trzeba zrobić przed pomiarem Z0 na surowym pręcie?", options: ["splanować czoło", "stoczyć średnicę", "wywiercić nakiełek", "nic"], answer: 0, why: "Pomiar na surowym czole przenosi jego nierówności na cały program." },
     { kind: "choice", q: "Pręt wysunięto dalej z uchwytu. Co z Z0?", options: ["zmierzyć ponownie", "zostawić", "zmienić X0", "zmienić program"], answer: 0, why: "Czoło jest w innym miejscu." },

@@ -134,9 +134,9 @@
   --color-amber: var(--amber);
   --color-blue: var(--blue);
   --color-red: var(--red);
-  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-sora), Sora, Inter, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: var(--font-znaki), var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-znaki), var(--font-sora), Sora, Inter, system-ui, sans-serif;
+  --font-mono: var(--font-znaki), var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
@@ -2874,8 +2874,9 @@ button.calc-preset.is-back:hover { border-color: var(--accent); color: var(--ink
 .gl-formula { display: grid; gap: .45rem; max-width: 78ch; margin-top: .25rem; }
 .gl-formula + .gl-formula { margin-top: .5rem; }
 .gl-expr { padding: .5rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); font: 600 var(--fs-text)/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.sym-i { white-space: nowrap; }
 .gl-where { display: grid; gap: .2rem; margin: 0; padding: 0 0 0 .2rem; list-style: none; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
-.gl-where li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .5rem; align-items: baseline; }
+.gl-where li { display: grid; grid-template-columns: minmax(2.4rem, max-content) minmax(0, 1fr); gap: .5rem; align-items: baseline; }
 .gl-where li.is-note { grid-template-columns: minmax(0, 1fr); }
 .gl-where b { font: 700 var(--fs-small)/1.5 var(--font-mono); color: var(--ink); }
 .gl-ex { font-size: var(--fs-aux); line-height: 1.55; color: var(--ink-2); }

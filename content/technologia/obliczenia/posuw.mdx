@@ -90,7 +90,7 @@ Przy toczeniu i wierceniu katalog podaje od razu fn. Pomnóż go przez prędkoś
 
 ## Przeliczenie krok po kroku \{#krok-po-kroku}
 
-1. Odczytaj z katalogu prędkość skrawania \[\[Vc|Vc]] i posuw na ostrze albo na obrót dla gatunku ostrza i materiału. Sprawdź, dla jakiej szerokości i głębokości skrawania je podano.
+1. Odczytaj z katalogu prędkość skrawania \[\[vc|vc]] i posuw na ostrze albo na obrót dla gatunku ostrza i materiału. Sprawdź, dla jakiej szerokości i głębokości skrawania je podano.
 2. Policz obroty i ogranicz je do możliwości maszyny. Wybór średnicy opisuje artykuł [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
 3. Policz posuw dla obrotów, które naprawdę ustawisz.
 4. Sprawdź tryb posuwu. W trybie minutowym wpisz jako F wartość vf, a w trybie na obrót wartość fn.
@@ -124,7 +124,7 @@ Przy prostym ostrzu i \[\[kąt przystawienia|kącie przystawienia]] 90° najwię
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Odpowiedź na pytanie z początku: frez ⌀8 mm o trzech ostrzach, Vc = 120 m/min, fz = 0,04 mm (wartości przyjęte do rachunku).
+Odpowiedź na pytanie z początku: frez ⌀8 mm o trzech ostrzach, vc = 120 m/min, fz = 0,04 mm (wartości przyjęte do rachunku).
 
 <Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 8} \approx 4775\ \text{obr/min} \\ v_f = 0,04 \cdot 3 \cdot 4775 = 573\ \text{mm/min}" caption="Obroty freza ⌀8 mm; Posuw minutowy" kind="obliczenie" />
 
@@ -167,7 +167,7 @@ Program frezuje rowek tym frezem. Założenia: G54 w narożu na górnej powierzc
 
 ## Posuw przy wierceniu \{#wiercenie}
 
-Posuw minutowy wiertła to posuw na obrót razy obroty. Przykład: wiertło ⌀10 mm, Vc = 80 m/min, fn = 0,2 mm/obr (wartości przyjęte do rachunku).
+Posuw minutowy wiertła to posuw na obrót razy obroty. Przykład: wiertło ⌀10 mm, vc = 80 m/min, fn = 0,2 mm/obr (wartości przyjęte do rachunku).
 
 <Wzor f="n = \frac{1000 \cdot 80}{\pi \cdot 10} \approx 2546\ \text{obr/min} \\ v_f = 0,2 \cdot 2546 \approx 509\ \text{mm/min}" caption="Obroty wiertła; Posuw minutowy" kind="obliczenie" />
 

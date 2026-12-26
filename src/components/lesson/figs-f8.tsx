@@ -1,6 +1,6 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
 
-/* F8.1 — zadanie końcowe: płytka 60 × 40, naroża R6, zero na środku, frez Ø12. */
+/* F8.1 — zadanie końcowe: płytka 60 × 40, naroża R6, zero na środku, frez ⌀12. */
 
 type M = ReturnType<typeof mapper>;
 const R: [number, number, number, number] = [-52, 40, -30, 30];
@@ -20,7 +20,7 @@ export function F81Part() {
   const m = mapper(R, [10, 8, 340, 236]);
   return (
     <Fig id="f81pt" code="XY" title="Nowy detal: płytka 60 × 40, zero na środku" h={256} legend={["con", "dim", "acc"]}
-      notes={<><Code k="con">X −30…30</Code><Code k="con">Y −20…20</Code><Code k="con">naroża R6</Code><Code k="acc">kontur gł. 4 · frez Ø12</Code></>}
+      notes={<><Code k="con">X −30…30</Code><Code k="con">Y −20…20</Code><Code k="con">naroża R6</Code><Code k="acc">kontur gł. 4 · frez ⌀12</Code></>}
       caption={<>Zero <b>W</b> leży na środku górnej powierzchni, krawędzie w X±30 i Y±20. Łuk naroża zaczyna się 6 mm przed narożnikiem — w X±24 albo Y±14.</>}>
       {(c) => (
         <g>

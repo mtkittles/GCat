@@ -41,12 +41,12 @@ function Obroty({ on }: { on: boolean }) {
   return (
     <Karta on={on} ob="Technologia" h="Obroty i posuw freza" href="/kalkulator" link="Pełny kalkulator">
       <div className="pl-siatka">
-        <Pole sym="Vc" opis="prędkość" jedn="m/min" v={vc} set={setVc} dodatnia /><Pole sym="D" opis="średnica" jedn="mm" v={d} set={setD} dodatnia />
+        <Pole sym="vc" opis="prędkość" jedn="m/min" v={vc} set={setVc} dodatnia /><Pole sym="D" opis="średnica" jedn="mm" v={d} set={setD} dodatnia />
         <Pole sym="fz" opis="na ostrze" jedn="mm" v={fz} set={setFz} dodatnia /><Pole sym="z" opis="ostrza" jedn="szt." v={z} set={setZ} dodatnia />
       </div>
       <dl className="pl-wyn pl-dwa" aria-live="polite"><div><dt>Obroty n</dt><dd>{w ? c(w.n) : "—"}<small> obr/min</small></dd></div><div><dt>Posuw vf</dt><dd>{w?.vf ? c(w.vf) : "—"}<small> mm/min</small></dd></div></dl>
-      {w && <details className="pl-obl"><summary>Pokaż obliczenia</summary><p>n = 1000 · Vc / (π · D) = 1000 · {vc} / (π · {d}) = <b>{c(w.n)}</b> obr/min</p>{w.vf !== null && <p>vf = n · fz · z = {c(w.n)} · {fz} · {z} = <b>{c(w.vf)}</b> mm/min</p>}</details>}
-      <p className="pl-uw">Wartości na start są przykładowe. Vc i fz weź z katalogu narzędzia.</p>
+      {w && <details className="pl-obl"><summary>Pokaż obliczenia</summary><p>n = 1000 · vc / (π · D) = 1000 · {vc} / (π · {d}) = <b>{c(w.n)}</b> obr/min</p>{w.vf !== null && <p>vf = n · fz · z = {c(w.n)} · {fz} · {z} = <b>{c(w.vf)}</b> mm/min</p>}</details>}
+      <p className="pl-uw">Wartości na start są przykładowe. Weź vc i fz z katalogu narzędzia.</p>
     </Karta>
   );
 }

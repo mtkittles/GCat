@@ -146,7 +146,7 @@ export function Coolant() {
 }
 
 /* ================= F2.3: posuwy w programie płytki — widok z góry =================
-   Frez Ø10. Krok 1: zejście w X−20 Y10, obok płytki (w powietrzu), F150.
+   Frez ⌀10. Krok 1: zejście w X−20 Y10, obok płytki (w powietrzu), F150.
    Krok 2: dojazd do X−5 — krawędź freza styka się z bokiem płytki X0, F400.
    Krok 3: kontur w górę do Y55 — F400 działa dalej (modalne). */
 export function PlateFeeds() {
@@ -157,7 +157,7 @@ export function PlateFeeds() {
     <Fig id="f23pf" code="F" title="Gdzie który posuw — płytka z góry" h={240} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">1  G01 Z-5. F150</Code><Code k="cut">2  G01 X-5. F400</Code><Code k="cut">3  G01 Y55.</Code></>}
       caption={<>Półfabrykat 84 × 54 ma po 2 mm naddatku na każdy bok konturu gotowego 80 × 50, a zero W leży w jego lewym dolnym narożniku.</>}
-      marks={[<>frez Ø10 schodzi na Z−5 w X−20 Y10; krawędź freza jest 13 mm od półfabrykatu: ruch w powietrzu</>, <>dojazd do X−5: na ostatnich 2 mm krawędź freza wchodzi w naddatek i staje na konturze gotowym X0, dlatego F400 pada już w tym bloku</>, <>ruch wzdłuż Y zbiera obwodem pas naddatku szerokości 2 mm; F400 działa dalej, bo F jest modalne</>]}>
+      marks={[<>frez ⌀10 schodzi na Z−5 w X−20 Y10; krawędź freza jest 13 mm od półfabrykatu: ruch w powietrzu</>, <>dojazd do X−5: na ostatnich 2 mm krawędź freza wchodzi w naddatek i staje na konturze gotowym X0, dlatego F400 pada już w tym bloku</>, <>ruch wzdłuż Y zbiera obwodem pas naddatku szerokości 2 mm; F400 działa dalej, bo F jest modalne</>]}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
@@ -173,7 +173,7 @@ export function PlateFeeds() {
           <circle cx={m.X(-20)} cy={m.Y(10)} r={r * m.u} className="tool" />
           <circle cx={m.X(-20)} cy={m.Y(10)} r={2.2} className="pt" />
           <T x={m.X(-20)} y={m.Y(10) + r * m.u + 13} anchor="middle" cls="t-mono t-sm">X−20 Y10</T>
-          <T x={m.X(-20)} y={m.Y(10) - r * m.u - 6} anchor="middle" cls="t-mono t-sm">Ø10</T>
+          <T x={m.X(-20)} y={m.Y(10) - r * m.u - 6} anchor="middle" cls="t-mono t-sm">⌀10</T>
           <Step x={m.X(-20) - 24} y={m.Y(10)} n={1} />
           {/* krok 2: dojazd — ostatnie 2 mm w naddatku */}
           <line x1={m.X(-20) + 4} y1={m.Y(10)} x2={m.X(-5) - 3} y2={m.Y(10)} className="p-cut thick" markerEnd={c.a("cut")} />
@@ -270,7 +270,7 @@ export function SpindleLimit() {
   return (
     <Fig id="f22lm" code="S" title="Wyliczone S a maksimum wrzeciona" h={150}
       notes={<><Code k="acc">stal: S2500 M03</Code><Code k="acc">aluminium: S8000 M03 → vc ≈ 251</Code></>}
-      caption={<>Słupek to obroty z wzoru dla freza Ø10, pionowa kreska — przyjęty limit 8000 obr/min (wrzeciono, oprawka i frez). Część ponad limitem (czerwona) jest nieosiągalna, więc w programie stoi S8000, a skrawanie idzie z mniejszą vc.</>}>
+      caption={<>Słupek to obroty z wzoru dla freza ⌀10, pionowa kreska — przyjęty limit 8000 obr/min (wrzeciono, oprawka i frez). Część ponad limitem (czerwona) jest nieosiągalna, więc w programie stoi S8000, a skrawanie idzie z mniejszą vc.</>}>
       {() => (
         <g>
           {rows.map(([n, v, s], i) => {

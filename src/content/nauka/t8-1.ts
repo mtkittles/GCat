@@ -57,8 +57,8 @@ export const t8_1: LessonDoc = {
   ],
 
   worked: {
-    title: "Trzy rowki na wałku Ø30",
-    intro: "Sytuacja: wałek Ø30 dostaje trzy jednakowe rowki 3 mm do Ø26, z lewą krawędzią w Z−10, Z−20 i Z−30. Nóż 3 mm zmierzony na lewym narożu. Zamiast trzech kopii tych samych bloków — jeden podprogram wywołany trzy razy. Numery na rysunku to numery kroków.",
+    title: "Trzy rowki na wałku ⌀30",
+    intro: "Sytuacja: wałek ⌀30 dostaje trzy jednakowe rowki 3 mm do ⌀26, z lewą krawędzią w Z−10, Z−20 i Z−30. Nóż 3 mm zmierzony na lewym narożu. Zamiast trzech kopii tych samych bloków — jeden podprogram wywołany trzy razy. Numery na rysunku to numery kroków.",
     fig: "t81-count",
     steps: [
       { x: "Start nad pierwszym rowkiem, ponad średnicą wałka.", code: "G00 X34. Z-10." },

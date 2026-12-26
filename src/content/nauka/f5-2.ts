@@ -51,13 +51,13 @@ export const f5_2: LessonDoc = {
     { t: "diagram", id: "f52-tip" },
     { t: "p", x: "Skąd długość stożka? Przekrój czubka to dwa trójkąty prostokątne. Przyprostokątna pozioma to promień wiertła D/2, kąt przy wierzchołku to połowa kąta wiertła. Wysokość trójkąta, czyli długość stożka, to D/2 podzielone przez tangens tej połowy." },
     { t: "wzor", f: "l = \\frac{D / 2}{\\tan(\\varphi / 2)}", legend: "l — długość stożka na końcu wiertła [mm]; D — średnica wiertła [mm]; \\varphi — kąt wierzchołkowy wiertła", caption: "Długość stożka wiertła" },
-    { t: "wzor", f: "l = \\frac{D/2}{\\tan 59^{\\circ}} \\approx \\frac{D/2}{1,66} \\approx 0,30 \\cdot D \\\\ l = \\frac{D/2}{\\tan 70^{\\circ}} \\approx \\frac{D/2}{2,75} \\approx 0,18 \\cdot D \\\\ l = \\frac{2,5}{2,75} \\approx 0,9\\ \\text{mm}", caption: "Wiertło 118°; Wiertło 140°; Ø5, 140°", kind: "obliczenie" },
+    { t: "wzor", f: "l = \\frac{D/2}{\\tan 59^{\\circ}} \\approx \\frac{D/2}{1,66} \\approx 0,30 \\cdot D \\\\ l = \\frac{D/2}{\\tan 70^{\\circ}} \\approx \\frac{D/2}{2,75} \\approx 0,18 \\cdot D \\\\ l = \\frac{2,5}{2,75} \\approx 0,9\\ \\text{mm}", caption: "Wiertło 118°; Wiertło 140°; ⌀5, 140°", kind: "obliczenie" },
     { t: "p", x: "Współczynniki 0,30 i 0,18 to tylko skróty tego samego wzoru dla dwóch najczęstszych kątów. Przy innym kącie wiertła licz z wzoru." },
   ],
 
   worked: {
     title: "Otwór pod gwint M6 — 12 mm pełnego gwintu",
-    intro: "Sytuacja: w płytce grubości 20 mm ma powstać gwint M6×1 w otworze nieprzelotowym — 12 mm pełnego zarysu od powierzchni. Gwintownik ma nakrój formy C; w tym przykładzie przyjmujemy 3 zwoje, czyli 3 mm (dla innego gwintownika sprawdź katalog). Wiertło VHM Ø5, kąt 140°. Jak głęboko wiercić i jakim cyklem? Rysunek pokazuje bilans głębokości i zagłębienia.",
+    intro: "Sytuacja: w płytce grubości 20 mm ma powstać gwint M6×1 w otworze nieprzelotowym — 12 mm pełnego zarysu od powierzchni. Gwintownik ma nakrój formy C; w tym przykładzie przyjmujemy 3 zwoje, czyli 3 mm (dla innego gwintownika sprawdź katalog). Wiertło VHM ⌀5, kąt 140°. Jak głęboko wiercić i jakim cyklem? Rysunek pokazuje bilans głębokości i zagłębienia.",
     fig: "f52-plan",
     steps: [
       { x: "Koniec gwintownika musi zejść o nakrój poniżej pełnego gwintu: 12 + 3 = 15 mm.", code: "15 mm" },
@@ -86,7 +86,7 @@ export const f5_2: LessonDoc = {
       kind: "drill",
       intro: "Głębokość i dobór cyklu.",
       questions: [
-        { kind: "gap", q: "Wiertło 118°, Ø8. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["2.4", "2,4"]], why: "\\(l = \\frac{4}{\\tan 59^{\\circ}} = \\frac{4}{1,66} \\approx 2,4\\) mm. Skrót: \\(0,3 \\cdot D\\)." },
+        { kind: "gap", q: "Wiertło 118°, ⌀8. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["2.4", "2,4"]], why: "\\(l = \\frac{4}{\\tan 59^{\\circ}} = \\frac{4}{1,66} \\approx 2,4\\) mm. Skrót: \\(0,3 \\cdot D\\)." },
         { kind: "gap", q: "Z−20, R2, Q5. Ile zagłębień wykona G83?", template: "{0}", answers: [["5"]], why: "Liczymy od R2: do Z−20 jest 22 mm. Cztery pełne zagłębienia po 5 mm (20 mm) i piąte, krótsze, na 2 mm." },
         { kind: "choice", q: "W bloku z przykładu zmieniono `Q4.` na `Q6.` (R2, Z−18 bez zmian). Gdzie wypadną dna kolejnych zagłębień?", options: ["Z−4, −10, −16, −18 — cztery zagłębienia, ostatnie krótsze", "Z−6, −12, −18 — trzy równe", "Z−2, −8, −14, −18", "jedno zagłębienie do Z−18"], answer: 0, why: "G83 liczy zagłębienia od płaszczyzny R: 2 − 6 = −4, potem −10, −16, a ostatnie kończy się na Z−18, czyli krócej niż Q." },
         { kind: "choice", q: "Stal długowiórowa, otwór 2,5 × D, wiór owija się wokół wiertła. Który cykl?", options: ["G73", "G83", "G82", "G84"], answer: 0, why: "G73 łamie wiór krótkim cofnięciem, bez straty czasu na wyjazd do R." },
@@ -113,8 +113,8 @@ export const f5_2: LessonDoc = {
     { kind: "choice", review: "F5.1", q: "Co robi `G80`?", options: ["kasuje cykl wiercenia", "włącza wiercenie", "ustawia R", "wraca do G54"], answer: 0, why: "Bez G80 kolejny ruch wierci otwór." },
     { kind: "choice", q: "Od jakiej głębokości zwykle warto wiercić z wycofaniem (wiertło bez chłodzenia przez wrzeciono)?", options: ["powyżej ok. 3 × D", "zawsze", "powyżej 10 × D", "nigdy"], answer: 0, why: "Głębiej wiór przestaje sam wychodzić." },
     { kind: "choice", q: "Co robi G83 po każdym zagłębieniu Q?", options: ["wyjeżdża do R", "cofa się o ułamek mm", "zatrzymuje wrzeciono", "zmienia narzędzie"], answer: 0, why: "Pełne wyprowadzenie wióra." },
-    { kind: "gap", q: "Wiertło 140°, Ø10. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["1.8", "1,8"]], why: "\\(l = \\frac{5}{\\tan 70^{\\circ}} = \\frac{5}{2,75} \\approx 1,8\\) mm. Skrót: \\(0,18 \\cdot D\\)." },
-    { kind: "gap", q: "Wiertło 118°, Ø6. Pełna średnica ma sięgać 20 mm w głąb. Na jakie Z zaprogramujesz czubek (do 0,1)?", template: "Z{0}", answers: [["-21.8", "-21,8"]], why: "Stożek = 3 / tan 59° = 3 / 1,66 ≈ 1,8 mm. Czubek leży o stożek niżej niż koniec pełnej średnicy: 20 + 1,8 = 21,8, więc Z−21,8." },
+    { kind: "gap", q: "Wiertło 140°, ⌀10. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["1.8", "1,8"]], why: "\\(l = \\frac{5}{\\tan 70^{\\circ}} = \\frac{5}{2,75} \\approx 1,8\\) mm. Skrót: \\(0,18 \\cdot D\\)." },
+    { kind: "gap", q: "Wiertło 118°, ⌀6. Pełna średnica ma sięgać 20 mm w głąb. Na jakie Z zaprogramujesz czubek (do 0,1)?", template: "Z{0}", answers: [["-21.8", "-21,8"]], why: "Stożek = 3 / tan 59° = 3 / 1,66 ≈ 1,8 mm. Czubek leży o stożek niżej niż koniec pełnej średnicy: 20 + 1,8 = 21,8, więc Z−21,8." },
     { kind: "token", q: "Wskaż słowo, które podaje **długość jednego zagłębienia**.", block: "G83 X10. Y10. Z-18. R2. Q4. F380", answer: 5, why: "Q4. — 4 mm na jedno wejście." },
   ],
 

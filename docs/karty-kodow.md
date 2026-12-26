@@ -74,6 +74,7 @@ Rejestr sekcji to rejestr kart krótkich i lekcji: krótkie zdania, warunek zami
 
 1. Zdanie niesie fakt o sterowaniu, o programie albo o skutku na maszynie. Zdanie, które tylko ocenia ważność („To najważniejsza rzecz…”), wypada.
 2. Bez superlatywów i „zawsze/nigdy/jedyny”, chyba że stoi przy nich źródło. Zamiast „najczęstszy błąd” — „częsty błąd” albo sam opis skutku.
+   Znaki (paczka 6a, test `tests/zapis-znakow.test.ts`): średnica to `⌀` (U+2300), nie litera `Ø`; w zdaniach `vc`, `vf`, `vfm`, we wzorach `v_c`, `v_f`, `v_{fm}`. Zdania nie zaczynamy od symbolu.
 3. Liczba ma jednostkę i pochodzi z przykładu na karcie albo ze źródła („odjazd o 50 mm z F400 trwa 7,5 s”, nie „kilkanaście sekund”).
 4. Jeden termin na pojęcie (tabela w §3.3 audytu cz. 2: sterowanie, ruch szybki, zwój, wytaczak, vc/vf/fz, „·” we wzorach). Od paczki X: „sterowanie” (układ sterowania CNC; „sterownik” tylko dla PLC), „korekcja promienia” („kompensacja” tylko jako synonim w słowniku), „punkt referencyjny” i „zero maszyny” zamiast „bazy maszyny”, „przesunięcie zera / układ G54” zamiast „bazy G54”, „płaszczyzna R”, „toczenie gwintu” (tokarka) i „gwintowanie gwintownikiem” (G84). Bez „większość” i „dokładnie” bez źródła — „na wielu maszynach”, „zależy od sterowania”.
    Stałe nazwy sekcji: „Fanuc i Sinumerik” (porównanie sterowań), „Wskazówki” (porady), „Typowe błędy”; kotwice dawnych nazw zostają.

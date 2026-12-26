@@ -23,13 +23,13 @@ export const t0_1: LessonDoc = {
 
   worked: {
     title: "Odczytaj punkty konturu wałka",
-    intro: "Sytuacja: masz rysunek wałka z pręta Ø40 i trzeba wypisać punkty konturu do programu. Czop Ø20 ma 20 mm długości i fazę 1 × 45° na czole, dalej jest stopień na Ø30 z fazą 1 × 45°. Zero W leży na osi i na czole. Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: masz rysunek wałka z pręta ⌀40 i trzeba wypisać punkty konturu do programu. Czop ⌀20 ma 20 mm długości i fazę 1 × 45° na czole, dalej jest stopień na ⌀30 z fazą 1 × 45°. Zero W leży na osi i na czole. Numery na rysunku to numery kroków.",
     fig: "t01-pts",
     steps: [
       { x: "Zero W: oś obrotu i czoło detalu.", code: "X0 Z0" },
-      { x: "Faza na czole zaczyna się na Ø18 w Z0 i kończy na pełnej średnicy czopa, 1 mm od czoła.", code: "X18 Z0 → X20 Z-1" },
-      { x: "Czop Ø20 kończy się 20 mm od czoła — tu zaczyna się stopień.", code: "X20 Z-20" },
-      { x: "Stopień na Ø30 z fazą: najpierw do Ø28, potem faza do Ø30 o 1 mm dalej.", code: "X28 Z-20 → X30 Z-21" },
+      { x: "Faza na czole zaczyna się na ⌀18 w Z0 i kończy na pełnej średnicy czopa, 1 mm od czoła.", code: "X18 Z0 → X20 Z-1" },
+      { x: "Czop ⌀20 kończy się 20 mm od czoła — tu zaczyna się stopień.", code: "X20 Z-20" },
+      { x: "Stopień na ⌀30 z fazą: najpierw do ⌀28, potem faza do ⌀30 o 1 mm dalej.", code: "X28 Z-20 → X30 Z-21" },
     ],
     result: "Kontur górnej połowy to ciąg punktów X, Z od czoła w stronę uchwytu. Każdy punkt ma Z ujemne albo zero, a X równe średnicy z rysunku.",
   },
@@ -50,7 +50,7 @@ export const t0_1: LessonDoc = {
       questions: [
         { kind: "choice", q: "W którą stronę prowadzi +Z na tokarce?", options: ["od uchwytu w stronę konika", "do uchwytu", "od osi na zewnątrz", "w stronę operatora"], answer: 0, why: "+Z oddala nóż od uchwytu i detalu." },
         { kind: "choice", q: "Nóż stoi na końcu fazy, w X20 Z−1. Następny blok miał być `G01 X20. Z-20.`, ale wpisano `Z20.`. Gdzie skończy ruch?", options: ["21 mm dalej w stronę konika, przed czołem — w powietrzu", "na końcu czopa, w Z−20", "w uchwycie", "sterowanie odrzuci blok"], answer: 0, why: "Z20 leży 20 mm przed czołem, po stronie +Z. Z Z−1 nóż przejedzie 21 mm w stronę konika i nie zetknie się z detalem — czop zostanie nietoczony." },
-        { kind: "gap", q: "Stopień Ø36 zaczyna się 40 mm od czoła (Z0 na czole). Jakie współrzędne ma punkt na krawędzi stopnia?", template: "X{0} Z{1}", answers: [["36"], ["-40"]], why: "Średnica 36, 40 mm w stronę uchwytu." },
+        { kind: "gap", q: "Stopień ⌀36 zaczyna się 40 mm od czoła (Z0 na czole). Jakie współrzędne ma punkt na krawędzi stopnia?", template: "X{0} Z{1}", answers: [["36"], ["-40"]], why: "Średnica 36, 40 mm w stronę uchwytu." },
       ],
     },
   ],
@@ -73,9 +73,9 @@ export const t0_1: LessonDoc = {
   quiz: [
     { kind: "choice", q: "Co opisują współrzędne w programie?", options: ["położenie stołu względem łoża", "położenie narzędzia względem detalu", "kąt obrotu wrzeciona", "położenie mocowania na stole"], answer: 1, why: "Program opisuje ruch narzędzia względem detalu — niezależnie od tego, który zespół maszyny się rusza.", review: "TP.1" },
     { kind: "choice", q: "Wzdłuż czego biegnie oś Z na tokarce?", options: ["wzdłuż osi wrzeciona", "promieniowo", "pionowo", "w stronę operatora"], answer: 0, why: "Z pokrywa się z osią obrotu." },
-    { kind: "choice", q: "Gdzie zwykle leży zero detalu na tokarce?", options: ["na osi obrotu, na czole detalu", "na szczękach uchwytu", "na końcu pręta w uchwycie", "na powierzchni Ø40"], answer: 0, why: "X0 na osi, Z0 na czole." },
+    { kind: "choice", q: "Gdzie zwykle leży zero detalu na tokarce?", options: ["na osi obrotu, na czole detalu", "na szczękach uchwytu", "na końcu pręta w uchwycie", "na powierzchni ⌀40"], answer: 0, why: "X0 na osi, Z0 na czole." },
     { kind: "choice", q: "Nóż ma odjechać od detalu promieniowo. W którym kierunku?", options: ["+X", "−X", "+Z", "−Z"], answer: 0, why: "+X prowadzi od osi na zewnątrz." },
-    { kind: "gap", q: "Czop Ø20 kończy się 20 mm od czoła. Jakie współrzędne ma jego koniec?", template: "X{0} Z{1}", answers: [["20"], ["-20"]], why: "Średnica 20, Z ujemne w stronę uchwytu." },
+    { kind: "gap", q: "Czop ⌀20 kończy się 20 mm od czoła. Jakie współrzędne ma jego koniec?", template: "X{0} Z{1}", answers: [["20"], ["-20"]], why: "Średnica 20, Z ujemne w stronę uchwytu." },
     { kind: "choice", q: "Dlaczego zwykła tokarka nie potrzebuje osi Y?", options: ["detal się obraca, więc cała jego powierzchnia przechodzi przed nożem", "bo ma dwie osie Z", "bo X zastępuje Y", "bo tak wymaga G18"], answer: 0, why: "Obrót detalu zastępuje trzecią oś." },
     { kind: "choice", q: "Czy X bywa ujemne przy zwykłej obróbce zewnętrznej?", options: ["nie — X0 to oś obrotu", "tak, po drugiej stronie detalu", "zawsze przy planowaniu", "tylko w G91"], answer: 0, why: "Nóż pracuje po jednej stronie osi. Wyjątek: przy planowaniu czoła nóż przechodzi kawałek za oś, np. X−1,6 (lekcja T2.3)." },
   ],

@@ -37,7 +37,7 @@ export function G71Passes() {
           })}
           <polyline points={PROF.map(([z, r]) => P(m, z + 0.1, r + 0.2)).join(" ")} className="p-acc" style={{ fill: "none" }} />
           <Pt x={m.X(2)} y={m.Y(21)} label="A" pos="nw" cls="t-mono t-b" dot="pt-acc" />
-          <T x={m.X(-57)} y={m.Y(21.4)} cls="t-mut t-sm">pręt Ø40</T>
+          <T x={m.X(-57)} y={m.Y(21.4)} cls="t-mut t-sm">pręt ⌀40</T>
           <Step x={m.X(5)} y={m.Y(23)} n={1} />
           <Step x={m.X(5)} y={m.Y(18.6)} n={2} />
           <Step x={m.X(-30)} y={m.Y(12.6)} n={3} />
@@ -85,9 +85,9 @@ export function G72Passes() {
   const m = mapper(R, [30, 6, 300, 210]);
   const levels = [0, -2, -4, -6, -8, -10, -12, -14];
   return (
-    <Fig id="t52gp" code="G72" title="G72: przejścia poprzeczne — kołnierz z pręta Ø60" h={232} legend={["rap", "cut", "acc", "walek"]}
+    <Fig id="t52gp" code="G72" title="G72: przejścia poprzeczne — kołnierz z pręta ⌀60" h={232} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="acc">G72 W2. R0.5</Code><Code k="acc">G72 P10 Q20 U0.4 W0.1 F0.25</Code></>}
-      caption={<>Piasta Ø30 długa na 15 mm i kołnierz Ø60: G72 schodzi warstwami w Z po W = 2 mm, a każdą warstwę toczy poprzecznie do konturu piasty. Przy detalu krótkim i szerokim to wydajniejsze niż długie, płytkie przejścia G71.</>}>
+      caption={<>Piasta ⌀30 długa na 15 mm i kołnierz ⌀60: G72 schodzi warstwami w Z po W = 2 mm, a każdą warstwę toczy poprzecznie do konturu piasty. Przy detalu krótkim i szerokim to wydajniejsze niż długie, płytkie przejścia G71.</>}>
       {() => (
         <g>
           <path d={`M ${m.X(-15)} ${m.Y(30)} H ${m.X(0)} V ${m.Y(14)}`} className="stock-out" />
@@ -103,7 +103,7 @@ export function G72Passes() {
           <polyline points={`${P(m, -14.9, 32.2)} ${P(m, -14.9, 15.2)} ${P(m, -0.9, 15.2)} ${P(m, 0.1, 14.2)}`} className="p-acc" style={{ fill: "none" }} />
           <Pt x={m.X(2)} y={m.Y(32)} label="A — X64 Z2" pos="ne" cls="t-mono t-b" dot="pt-acc" />
           <T x={m.X(-17.5)} y={m.Y(26)} cls="t-mut t-sm">kołnierz</T>
-          <T x={m.X(-7)} y={m.Y(8)} anchor="middle" cls="t-mut t-sm">piasta Ø30</T>
+          <T x={m.X(-7)} y={m.Y(8)} anchor="middle" cls="t-mut t-sm">piasta ⌀30</T>
         </g>
       )}
     </Fig>
@@ -134,7 +134,7 @@ export function G72Layers() {
           <Step x={m.X(-7)} y={m.Y(26)} n={4} />
           <Pt x={m.X(2)} y={m.Y(32)} label="A — X64 Z2" pos="e" cls="t-mono t-sm" dot="pt-acc" />
           <Pt x={m.X(0)} y={m.Y(14)} label="X28 Z0" pos="e" cls="t-mono t-sm" />
-          <T x={m.X(-8)} y={m.Y(7) + 4} anchor="middle" cls="t-mut t-sm">piasta Ø30</T>
+          <T x={m.X(-8)} y={m.Y(7) + 4} anchor="middle" cls="t-mut t-sm">piasta ⌀30</T>
         </g>
       )}
     </Fig>

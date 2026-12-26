@@ -45,7 +45,7 @@ export const cofniecie = (vb: number, alfa: number) => vb * Math.tan((alfa * Mat
 /** Średnica po cofnięciu krawędzi: wałek rośnie, otwór maleje. */
 export const srednica = (d: number, vb: number, alfa: number, co: "walek" | "otwor") => d + (co === "walek" ? 2 : -2) * cofniecie(vb, alfa);
 
-/** Seria wałków Ø40 ±0,025: odczyty przykładowe [mm]. Od ósmej sztuki trend jest szybszy. */
+/** Seria wałków ⌀40 ±0,025: odczyty przykładowe [mm]. Od ósmej sztuki trend jest szybszy. */
 export const SERIA = [39.998, 40.0, 39.999, 40.002, 40.003, 40.005, 40.006, 40.01, 40.015, 40.021, 40.028, 40.036];
 export const GRANICE = { dolna: 39.975, gorna: 40.025 };
 /** Średni przyrost z ostatnich `n` odstępów serii [mm na sztukę]. */

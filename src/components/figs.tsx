@@ -329,7 +329,7 @@ export function LatheSingle() {
           <Step x={zx(Ze) - 13} y={(xx(A.r) + xx(D)) / 2} n={3} />
           <Step x={zx(-19)} y={xx(A.r) - 14} n={4} />
           <Pt x={zx(A.z)} y={xx(A.r)} label="start" pos="ne" cls="t-mut" />
-          <T x={zx(-22)} y={xx(16)} anchor="middle" cls="t-b">materiał Ø50 → Ø46</T>
+          <T x={zx(-22)} y={xx(16)} anchor="middle" cls="t-b">materiał ⌀50 → ⌀46</T>
         </g>
       )}
     </Fig>

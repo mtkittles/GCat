@@ -16,7 +16,7 @@ export interface Plan { zabiegi: Zabieg[]; maszyna: Maszyna; sztuka: Sztuka }
 /** Pole zabiegu: nazwa, jednostka, największa wartość; `calk` — liczba całkowita, `zero` — dozwolone 0. */
 export interface Pole { k: string; n: string; j: string; max: number; calk?: true; zero?: true }
 export interface Opis { n: string; krotko: string; grupa: "tokarka" | "frezarka" | "otwory" | "inne"; pola: readonly Pole[]; start: Record<string, number> }
-const VC: Pole = { k: "vc", n: "Prędkość skrawania Vc", j: "m/min", max: 5000 };
+const VC: Pole = { k: "vc", n: "Prędkość skrawania vc", j: "m/min", max: 5000 };
 export const ZABIEGI: Record<Rodzaj, Opis> = {
   tocz: { n: "Toczenie wzdłużne", krotko: "przejścia od średnicy do średnicy", grupa: "tokarka",
     pola: [{ k: "D", n: "Średnica przed", j: "mm", max: 2000 }, { k: "d", n: "Średnica po", j: "mm", max: 2000 }, { k: "l", n: "Długość toczenia", j: "mm", max: 5000 }, { k: "ap", n: "Głębokość ap", j: "mm", max: 50 }, { k: "f", n: "Posuw f", j: "mm/obr", max: 5 }, VC, { k: "dob", n: "Dobieg i wybieg", j: "mm", max: 100, zero: true }],
@@ -43,7 +43,7 @@ export const ZABIEGI: Record<Rodzaj, Opis> = {
     pola: [{ k: "t", n: "Czas", j: "s", max: 100000 }], start: { t: 10 } },
 };
 
-/** Obroty z Vc i średnicy, nie większe niż maszyna. */
+/** Obroty z vc i średnicy, nie większe niż maszyna. */
 export const obroty = (vc: number, D: number, nMax: number) => { const n = (1000 * vc) / (Math.PI * D); return n > nMax ? { n: nMax, limit: true } : { n, limit: false }; };
 const ile = (a: number, b: number) => Math.max(1, Math.ceil(a / b - 1e-9));
 

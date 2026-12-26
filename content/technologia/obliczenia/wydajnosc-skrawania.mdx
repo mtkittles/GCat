@@ -61,23 +61,23 @@ Przekroje 5 × 40 mm i 20 × 10 mm mają po 200 mm², więc przy tym samym posuw
 
 <Diagram id="tech-wydajnosc-frezowanie" />
 
-Przy frezowaniu przekrój \[\[ap|ap]] · \[\[ae|ae]] przesuwa się z \[\[posuw minutowy|posuwem minutowym vf]]. Przy toczeniu pole idealnego przekroju wynosi ap · \[\[posuw na obrót|fn]] i przesuwa się z prędkością skrawania \[\[Vc|Vc]]. Kształt tej warstwy zależy też od kąta przystawienia, co opisuje [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
+Przy frezowaniu przekrój \[\[ap|ap]] · \[\[ae|ae]] przesuwa się z \[\[posuw minutowy|posuwem minutowym vf]]. Przy toczeniu pole idealnego przekroju wynosi ap · \[\[posuw na obrót|fn]] i przesuwa się z prędkością skrawania \[\[vc|vc]]. Kształt tej warstwy zależy też od kąta przystawienia, co opisuje [Grubość wióra](/technologia/obliczenia/grubosc-wiora).
 
 <Diagram id="tech-wydajnosc-toczenie" />
 
-<Wzor f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000} \\ Q = V_c \cdot a_p \cdot f_n" legend="Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; V_c — prędkość skrawania [m/min]; f_n — posuw na obrót [mm/obr]" caption="Frezowanie; Toczenie" />
+<Wzor f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000} \\ Q = v_c \cdot a_p \cdot f_n" legend="Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]; v_c — prędkość skrawania [m/min]; f_n — posuw na obrót [mm/obr]" caption="Frezowanie; Toczenie" />
 
-We wzorze na toczenie nie ma dzielenia przez 1000, bo znosi je Vc podana w metrach.
+We wzorze na toczenie nie ma dzielenia przez 1000, bo znosi je vc podana w metrach.
 
 ## Od katalogu do wyniku \{#wzór-i-przykład}
 
-**Przykład ISCAR.** Głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, posuw na ostrze \[\[fz|fz]] = 0,25 mm.
+**Przykład ISCAR.** Głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, vc = 120 m/min, posuw na ostrze \[\[fz|fz]] = 0,25 mm.
 
 <Wzor f="n = \frac{1000 \cdot 120}{\pi \cdot 250} \approx 153\ \text{obr/min} \\ v_f = 0,25 \cdot 12 \cdot 153 = 459\ \text{mm/min} \\ Q = \frac{5 \cdot 180 \cdot 459}{1000} = 413,1\ \text{cm}^3\text{/min}" caption="Obroty przyjęte po zaokrągleniu; Posuw minutowy; Wydajność" kind="obliczenie" />
 
 <WzorSuwaki f="Q = \frac{a_p \cdot a_e \cdot v_f}{1000}" wynik="Q" jednostka="cm³/min" oblicz="ap * ae * vf / 1000" zmienne="ap: a_p (głębokość skrawania) [mm] 0,5–20 co 0,5 = 5; ae: a_e (szerokość skrawania) [mm] 1–200 co 1 = 180; vf: v_f (posuw minutowy) [mm/min] 50–2000 co 1 = 459" cyfry="1" caption="Wydajność frezowania: przelicz sam" />
 
-**Przykład: toczenie.** Dane z artykułu [Moc i moment](/technologia/obliczenia/moc-i-moment): Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Z wałka trzeba usunąć 500 cm³ materiału. Zakładamy stałe Q podczas skrawania.
+**Przykład: toczenie.** Dane z artykułu [Moc i moment](/technologia/obliczenia/moc-i-moment): vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr. Z wałka trzeba usunąć 500 cm³ materiału. Zakładamy stałe Q podczas skrawania.
 
 <Wzor f="Q = 120 \cdot 3 \cdot 0,2 = 72\ \text{cm}^3\text{/min} \\ t = \frac{500}{72} \approx 6,9\ \text{min}" caption="Wydajność toczenia; Czas skrawania 500 cm³" kind="obliczenie" />
 
@@ -87,11 +87,11 @@ We wzorze na toczenie nie ma dzielenia przez 1000, bo znosi je Vc podana w metra
 
 ## Wiercenie \{#wiercenie}
 
-Przy wierceniu w pełnym materiale przekrojem jest pole otworu, które przesuwa się z posuwem minutowym. Po podstawieniu n = 1000 · Vc / (π · D) w liczniku zostaje jeden czynnik D. Stąd krótszy wzór z prędkości skrawania.
+Przy wierceniu w pełnym materiale przekrojem jest pole otworu, które przesuwa się z posuwem minutowym. Po podstawieniu n = 1000 · vc / (π · D) w liczniku zostaje jeden czynnik D. Stąd krótszy wzór z prędkości skrawania.
 
-<Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000} = \frac{V_c \cdot D \cdot f_n}{4}" legend="D — średnica wiertła [mm]" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
+<Wzor f="Q = \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000} = \frac{v_c \cdot D \cdot f_n}{4}" legend="D — średnica wiertła [mm]" caption="Wydajność wiercenia z pola otworu i z prędkości skrawania" />
 
-**Przykład.** Wiertło ⌀12 mm, Vc = 90 m/min, posuw 0,2 mm/obr. W programie są wartości całkowite S2387 i F477 (wartości przyjęte do rachunku).
+**Przykład.** Wiertło ⌀12 mm, vc = 90 m/min, posuw 0,2 mm/obr. W programie są wartości całkowite S2387 i F477 (wartości przyjęte do rachunku).
 
 <Wzor f="Q = \frac{90 \cdot 12 \cdot 0,2}{4} = 54\ \text{cm}^3\text{/min} \\ Q = \frac{\pi \cdot 12^2}{4} \cdot \frac{477}{1000} \approx 53,9\ \text{cm}^3\text{/min}" caption="Z prędkości skrawania; Z posuwu F477" kind="obliczenie" />
 

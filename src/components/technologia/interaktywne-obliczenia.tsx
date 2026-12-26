@@ -42,7 +42,7 @@ export const FaceTurning = zPrzykladem(function FaceTurning() {
   return (
     <Fig id="tcz" title="Planowanie czoła: przeciągnij nóż do osi" h={250}
       legend={[["acc", "nóż i bieżąca średnica"], ["allow", "czoło już splanowane"]]}
-      caption={<>Przy G97 obroty są stałe, a Vc spada do zera w osi; przy G96 S200 Vc jest stałe, dopóki obroty nie dojdą do limitu G50 S3000 na średnicy ok. 21 mm.</>}
+      caption={<>Przy G97 obroty są stałe, a vc spada do zera w osi; przy G96 S200 vc jest stałe, dopóki obroty nie dojdą do limitu G50 S3000 na średnicy ok. 21 mm.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tryb wrzeciona" v={mode} set={(k) => setMode(k as "g96" | "g97")} items={[["g96", "G96 S200 (limit 3000)"], ["g97", "G97 S1000"]]} />
         <div className="ws-rows">
@@ -55,7 +55,7 @@ export const FaceTurning = zPrzykladem(function FaceTurning() {
           <Przywroc />
         </div>
         <div className="ws-wynik" aria-live="polite">
-          <span>n ≈ <b>{fmtN(n)}</b> obr/min</span><span>Vc ≈ <b>{fmtN(vc)}</b> m/min</span>
+          <span>n ≈ <b>{fmtN(n)}</b> obr/min</span><span>vc ≈ <b>{fmtN(vc)}</b> m/min</span>
         </div>
       </div>}>
       {() => (
@@ -76,14 +76,14 @@ export const FaceTurning = zPrzykladem(function FaceTurning() {
           <rect x={bx} y={76} width={bw} height={10} rx={5} className="matryca" />
           <rect x={bx} y={76} width={(bw * Math.min(n, NLIM)) / NLIM} height={10} rx={5} className={mode === "g96" && n >= NLIM - 1 ? "p-fill-bad" : "mht-on"} />
           <T x={bx + bw} y={102} anchor="end" cls="t-sm t-mono">{fmtN(n)} / {fmtN(NLIM)}</T>
-          <T x={bx} y={128} cls="t-sm t-mut">prędkość Vc</T>
+          <T x={bx} y={128} cls="t-sm t-mut">prędkość vc</T>
           <rect x={bx} y={134} width={bw} height={10} rx={5} className="matryca" />
           <rect x={bx} y={134} width={(bw * Math.min(vc, 320)) / 320} height={10} rx={5} className="mht-on" />
           <T x={bx + bw} y={160} anchor="end" cls="t-sm t-mono">{fmtN(vc)} m/min</T>
           <T x={bx} y={190} cls="t-sm t-mono t-b t-acc">⌀{pl(Dnow)} mm</T>
           {mode === "g96" && Dnow < dLim && <T x={bx} y={208} cls="t-sm t-bad">limit obrotów G50</T>}
-          {mode === "g97" && Dnow > 0 && <T x={bx} y={208} cls="t-sm t-mut">Vc maleje ze średnicą</T>}
-          {Dnow === 0 && <T x={bx} y={226} cls="t-sm t-mut">w osi Vc = 0</T>}
+          {mode === "g97" && Dnow > 0 && <T x={bx} y={208} cls="t-sm t-mut">vc maleje ze średnicą</T>}
+          {Dnow === 0 && <T x={bx} y={226} cls="t-sm t-mut">w osi vc = 0</T>}
         </g>
       )}
     </Fig>

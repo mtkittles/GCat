@@ -91,11 +91,11 @@ export const t5_1: LessonDoc = {
 
   worked: {
     title: "Wałek cyklem G71 i G70",
-    intro: "Sytuacja: kontur wałka z T3.3, pręt Ø40, nóż zgrubny T0101 i wykańczający T0202. Zamiast pięciu ręcznych przejść z T3.2 — jeden cykl. Naddatek jak w wersji ręcznej: 0,4 na średnicy, 0,1 w Z. Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: kontur wałka z T3.3, pręt ⌀40, nóż zgrubny T0101 i wykańczający T0202. Zamiast pięciu ręcznych przejść z T3.2 — jeden cykl. Naddatek jak w wersji ręcznej: 0,4 na średnicy, 0,1 w Z. Numery na rysunku to numery kroków.",
     fig: "t51-g71",
     steps: [
       { x: "Punkt startowy A ponad prętem, przed czołem — z niego cykl rusza i do niego wraca.", code: "G00 X42. Z2.", line: 11 },
-      { x: "Głębokość 2 mm na stronę, wycofanie 0,5. Pierwsza warstwa: \\(42 - 2 \\cdot 2 = 38\\), czyli Ø38.", code: "G71 U2. R0.5", line: 12 },
+      { x: "Głębokość 2 mm na stronę, wycofanie 0,5. Pierwsza warstwa: \\(42 - 2 \\cdot 2 = 38\\), czyli ⌀38.", code: "G71 U2. R0.5", line: 12 },
       { x: "Kontur N10–N20, naddatki, posuw zgrubny. Ostatnie przejście cyklu idzie po konturze z naddatkiem.", code: "G71 P10 Q20 U0.4 W0.1 F0.3", line: 13 },
       { x: "Po zmianie noża: dojazd z G42 i wykończenie na wymiar z rysunku.", code: "G70 P10 Q20", line: 31 },
     ],
@@ -125,14 +125,14 @@ export const t5_1: LessonDoc = {
 
         { kind: "choice", q: "W przykładzie w drugim bloku wpisano `U4.` zamiast `U0.4`. Co się stanie?", options: ["zgrubnie zostanie 2 mm na stronę, a G70 nożem R0,4 zbierze je jednym przejściem z F0.1", "nic — U w drugim bloku jest ignorowane", "cykl zrobi warstwy po 4 mm", "kontur wyjdzie o 4 mm za mały"], answer: 0, why: "U w drugim bloku to naddatek w średnicy: 4 mm to 2 mm na stronę. G71 zostawi go w całości, a G70 przechodzi kontur tylko raz — nóż wykańczający dostanie dziesięć razy więcej materiału, niż zakładano." },
         { kind: "token", q: "W drugim bloku wskaż **naddatek w X**.", block: "G71 P10 Q20 U0.4 W0.1 F0.3", answer: 3, why: "U0.4 — naddatek w średnicy." },
-        { kind: "choice", q: "Pręt Ø40, U2. w pierwszym bloku G71. Średnica pierwszego przejścia przy starcie z X42?", options: ["Ø38", "Ø40", "Ø36", "Ø41"], answer: 0, why: "Cykl schodzi z X42 o 2 mm na stronę: 42 − 4 = 38." },
+        { kind: "choice", q: "Pręt ⌀40, U2. w pierwszym bloku G71. Średnica pierwszego przejścia przy starcie z X42?", options: ["⌀38", "⌀40", "⌀36", "⌀41"], answer: 0, why: "Cykl schodzi z X42 o 2 mm na stronę: 42 − 4 = 38." },
         { kind: "choice", q: "Pierwszy blok konturu to `N10 G01 X14. Z0.`. Co jest nie tak?", options: ["pierwszy blok G71 może mieć ruch tylko w X", "brak F", "N10 musi być G00", "nic"], answer: 0, why: "Blok ns wyznacza dojście z A do konturu w jednej osi." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Start cyklu poniżej średnicy pręta — przeciążona pierwsza warstwa", danger: true, x: "Cykl wywołany z X38 Z2 przy pręcie Ø40. Cykl liczy przejścia od punktu startu, jakby tam kończyła się surówka, więc pierwsza warstwa schodzi do X34 i bierze 3 mm na stronę zamiast 2. Start nad prętem, np. X42, daje pierwszą warstwę o zadanej głębokości." },
+    { title: "Start cyklu poniżej średnicy pręta — przeciążona pierwsza warstwa", danger: true, x: "Cykl wywołany z X38 Z2 przy pręcie ⌀40. Cykl liczy przejścia od punktu startu, jakby tam kończyła się surówka, więc pierwsza warstwa schodzi do X34 i bierze 3 mm na stronę zamiast 2. Start nad prętem, np. X42, daje pierwszą warstwę o zadanej głębokości." },
     { title: "Pomylone znaczenia U", x: "`G71 U0.4 R0.5` — w pierwszym bloku U to głębokość. Cykl robi przejścia po 0,4 mm i trwa pięć razy dłużej." },
     { title: "Kontur z podcięciem", x: "Rowek pod gwint wpisany do konturu G71 typu I. X nie może tam maleć — cykl zgłosi alarm. Rowek robi się osobnym nożem (moduł T6)." },
     { title: "Brak N w konturze", x: "`P10 Q20`, a w programie nie ma bloku N20 — alarm. Numery N w konturze to jedyne, po czym cykl go znajduje." },
@@ -157,7 +157,7 @@ export const t5_1: LessonDoc = {
   ],
 
   summary: [
-    "G71 U(głębokość) R(wycofanie) / G71 P Q U(naddatek Ø) W F — przejścia liczy sterowanie.",
+    "G71 U(głębokość) R(wycofanie) / G71 P Q U(naddatek ⌀) W F — przejścia liczy sterowanie.",
     "Kontur typu I: pierwszy blok tylko w X, kontur monotoniczny w X i w Z.",
     "G70 P Q wykonuje kontur na gotowo i wraca do punktu startowego.",
     "Kontur zapisany raz służy obróbce zgrubnej i wykańczającej.",

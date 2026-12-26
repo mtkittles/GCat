@@ -1,8 +1,8 @@
 export interface MaterialPreset {
   id: string; name: string; group: "P" | "M" | "K" | "N" | "S" | "H";
-  vcMill: [number, number];  // zakres Vc dla frezowania węglikiem z powłoką [m/min]
+  vcMill: [number, number];  // zakres vc dla frezowania węglikiem z powłoką [m/min]
   vcTurn: [number, number];  // toczenie płytką z węglika powlekanego
-  vcDrill: [number, number] | null; // wiertło pełnowęglikowe IC908; null — tabela nie podaje Vc (E5: liczby bez źródła usunięte)
+  vcDrill: [number, number] | null; // wiertło pełnowęglikowe IC908; null — tabela nie podaje vc (E5: liczby bez źródła usunięte)
   fz: [number, number];      // posuw na ostrze dla freza ⌀10 [mm]
   fTurn: [number, number];   // posuw na obrót przy toczeniu [mm/obr]
   kc1: number;               // właściwa siła skrawania kc1 dla wióra 1 mm [N/mm²] — tabela ISCAR (DIN/ISO 513, VDI 3323)
@@ -16,14 +16,14 @@ export const GROUPS: Record<string, string> = {
 };
 
 export const MATERIALS: MaterialPreset[] = [
-  /* Vc ze źródłem ISCAR (V3.5b1–b3), grupy materiałowe VDI 3323:
+  /* vc ze źródłem ISCAR (V3.5b1–b3), grupy materiałowe VDI 3323:
      frezowanie — karta 4557 (P, M, K) i tabela frezów pełnowęglikowych, katalog frezowania 2021 s. 86 (N);
      toczenie — gatunki IC8250 (P), IC6025 (M), IC5010 (K, płytka TNMG 160408-GN), IC20 (N, płytka TCMW 16T308), IC806 (S, H);
      wiercenie — wiertło pełnowęglikowe IC908 ⌀3–20 (katalog gwintowania 2023, s. 431).
      16MnCr5: wiercenie z grupy 7 (grupa 6 nieczytelna). Duplex: ISCAR łączy go ze stalą austenityczną (grupa 14).
      GJS-500 wiercenie: grupa 18 (wartość w wyciągu stoi między grupami 18 i 19).
      S i H (V3.5b3): frezowanie karta 4557, toczenie IC806 (CNGG 120408-PP), wiercenie IC908 (grupy 37 i 38).
-     Bez danych: wiercenie mosiądzu, miedzi i Inconelu (IC908 nie podaje Vc dla grup 26–28 i 31–35) — vcDrill: null
+     Bez danych: wiercenie mosiądzu, miedzi i Inconelu (IC908 nie podaje vc dla grup 26–28 i 31–35) — vcDrill: null
      (raport 01–09, 09.01: wcześniejsze liczby 110–242, 88–198 i 11–26 nie miały źródła). */
   { id: "s235", name: "Stal konstrukcyjna S235 / St3", group: "P", vcMill: [210, 300], vcTurn: [250, 380], vcDrill: [80, 120], fz: [0.04, 0.12], fTurn: [0.15, 0.4], kc1: 1350, mc: 0.21, iscar: 1 },
   { id: "c45", name: "Stal C45 (1.0503)", group: "P", vcMill: [200, 250], vcTurn: [240, 340], vcDrill: [80, 110], fz: [0.04, 0.1], fTurn: [0.15, 0.35], kc1: 1500, mc: 0.22, iscar: 2 },
@@ -35,7 +35,7 @@ export const MATERIALS: MaterialPreset[] = [
   { id: "gg25", name: "Żeliwo szare GJL-250", group: "K", vcMill: [150, 265], vcTurn: [140, 500], vcDrill: [75, 90], fz: [0.06, 0.2], fTurn: [0.2, 0.5], kc1: 1350, mc: 0.28, iscar: 16, note: "Według ISCAR chłodzenie na mokro daje szok termiczny, który skraca trwałość ostrza." },
   { id: "ggg50", name: "Żeliwo sferoidalne GJS-500", group: "K", vcMill: [90, 150], vcTurn: [140, 500], vcDrill: [65, 80], fz: [0.05, 0.15], fTurn: [0.18, 0.45], kc1: 1350, mc: 0.28, iscar: 18 },
   { id: "alsi", name: "Aluminium AlSi (odlewnicze)", group: "N", vcMill: [700, 800], vcTurn: [300, 1000], vcDrill: [70, 300], fz: [0.06, 0.2], fTurn: [0.1, 0.4], kc1: 700, mc: 0.25, iscar: 23 },
-  { id: "al6061", name: "Aluminium 6061 / AW-6082", group: "N", vcMill: [800, 900], vcTurn: [300, 1000], vcDrill: [70, 200], fz: [0.08, 0.25], fTurn: [0.1, 0.45], kc1: 800, mc: 0.25, iscar: 22, note: "Obroty z tabeli Vc często przekraczają limit wrzeciona — sprawdź maksymalne obroty maszyny i narzędzia." },
+  { id: "al6061", name: "Aluminium 6061 / AW-6082", group: "N", vcMill: [800, 900], vcTurn: [300, 1000], vcDrill: [70, 200], fz: [0.08, 0.25], fTurn: [0.1, 0.45], kc1: 800, mc: 0.25, iscar: 22, note: "Obroty z tabeli vc często przekraczają limit wrzeciona — sprawdź maksymalne obroty maszyny i narzędzia." },
   { id: "brass", name: "Mosiądz CuZn39Pb3", group: "N", vcMill: [400, 450], vcTurn: [250, 600], vcDrill: null, fz: [0.05, 0.18], fTurn: [0.1, 0.4], kc1: 700, mc: 0.27, iscar: 26 },
   { id: "copper", name: "Miedź Cu-ETP", group: "N", vcMill: [500, 550], vcTurn: [150, 300], vcDrill: null, fz: [0.05, 0.15], fTurn: [0.1, 0.35], kc1: 700, mc: 0.27, iscar: 28 },
   { id: "ti64", name: "Tytan Ti-6Al-4V", group: "S", vcMill: [60, 90], vcTurn: [50, 100], vcDrill: [15, 35], fz: [0.03, 0.08], fTurn: [0.1, 0.25], kc1: 2110, mc: 0.22, iscar: 37, note: "Według Mitsubishi Materials ciepło zostaje w ostrzu, bo materiał słabo je przewodzi." },
@@ -55,7 +55,7 @@ export const hmDrill = (f: number, kr = 70) => (f / 2) * Math.sin((kr * Math.PI)
 /** Właściwa siła skrawania kc = kc1 · hm^(−mc) dla ostrza o kącie natarcia 0° (Sandvik Coromant). Bez mc w tabeli — kc1. */
 export const kcOf = (m: Pick<MaterialPreset, "kc1" | "mc">, hm: number) => (m.mc && hm > 0 ? m.kc1 * hm ** -m.mc : m.kc1);
 
-/** Współczynnik korekcyjny Vc dla materiału narzędzia. */
+/** Współczynnik korekcyjny vc dla materiału narzędzia. */
 export const TOOL_MATERIAL: { id: string; name: string; f: number }[] = [
   { id: "hss", name: "HSS (stal szybkotnąca)", f: 0.35 },
   { id: "hsscо", name: "HSS-Co (kobaltowa)", f: 0.45 },

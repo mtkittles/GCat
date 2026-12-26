@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/* Raport 01–09, 09.01 (E5): kalkulator nie wstawia Vc bez danych w tabeli; pole i obroty czyszczą się przy zmianie operacji i materiału. */
+/* Raport 01–09, 09.01 (E5): kalkulator nie wstawia vc bez danych w tabeli; pole i obroty czyszczą się przy zmianie operacji i materiału. */
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -17,8 +17,8 @@ const material = (el: HTMLElement, id: string) => act(() => { const s = el.query
 const vc = (el: HTMLElement) => el.querySelector<HTMLInputElement>(".calc-inp input")!.value;
 const obroty = (el: HTMLElement) => el.querySelector(".calc-out.big .calc-out-v")!.textContent!;
 
-describe("kalkulator: Vc według statusu zakresu", () => {
-  it("Inconel 718: toczenie ma Vc i obroty, wiercenie czyści pole i obroty", () => {
+describe("kalkulator: vc według statusu zakresu", () => {
+  it("Inconel 718: toczenie ma vc i obroty, wiercenie czyści pole i obroty", () => {
     const el = pokaz();
     material(el, "inconel");
     zakladka(el, "Toczenie");

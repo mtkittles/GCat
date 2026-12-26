@@ -239,7 +239,7 @@ export function remarkGcat(opts: GcatRemarkOptions) {
         }
         if (el.name === "Wzor") {
           const f = strAttr(el, "f");
-          if (typeof f !== "string" || !f.trim()) at(n, `<Wzor> wymaga f="…" (zapis LaTeX, np. n = \\frac{1000 \\cdot V_c}{\\pi \\cdot D})`);
+          if (typeof f !== "string" || !f.trim()) at(n, `<Wzor> wymaga f="…" (zapis LaTeX, np. n = \\frac{1000 \\cdot v_c}{\\pi \\cdot D})`);
           else {
             const e = texError(f); if (e) at(n, `<Wzor>: błąd zapisu wzoru — ${e}`);
             const c = captionError(f, strAttr(el, "caption") as string | undefined); if (c) at(n, `<Wzor>: ${c}`);

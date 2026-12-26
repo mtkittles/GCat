@@ -36,7 +36,7 @@ export const f2_4: LessonDoc = {
     title: "Chłodziwo w programie płytki",
     intro: "Sytuacja: chłodziwo zalewowe ma płynąć przez całe skrawanie, ale nie podczas wymiany ani po zatrzymaniu wrzeciona. Numery kroków odpowiadają numerom na osi czasu.",
     data: [
-      ["Narzędzie", "frez VHM Ø10 (węglik), zalecane chłodzenie zalewowe — założenie przykładu"],
+      ["Narzędzie", "frez VHM ⌀10 (węglik), zalecane chłodzenie zalewowe — założenie przykładu"],
       ["Materiał", "stal C45, półfabrykat 84 × 54 (2 mm naddatku na bok)"],
       ["Operacja", "kontur na Z−5: ap = 5, ae = 2 mm"],
     ],

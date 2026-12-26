@@ -29,11 +29,11 @@ export function DoborFrezowania() {
   const front = Array.from({ length: 25 }, (_, i) => { const dy = R * (1 - i / 24); return `L${r1(Math.min(X0 + LX, Math.max(X0, cx - Math.sqrt(R * R - dy * dy))))} ${r1(YK - dy)}`; }).join("");
   const gora = Math.min(X0 + LX, Math.max(X0, cx));
   const wiersze: [string, string, number][] = [
-    ["n", `${w.s} obr/min`, w.s / BAZA.s], ["Vc", `${pl(w.vc)} m/min`, w.vc / BAZA.vc], ["vf", `${w.f} mm/min`, w.f / BAZA.f], ["fz", `${pl(w.fz, 3)} mm`, w.fz / BAZA.fz],
+    ["n", `${w.s} obr/min`, w.s / BAZA.s], ["vc", `${pl(w.vc)} m/min`, w.vc / BAZA.vc], ["vf", `${w.f} mm/min`, w.f / BAZA.f], ["fz", `${pl(w.fz, 3)} mm`, w.fz / BAZA.fz],
   ];
-  const zdanie = !limit ? "S i F wprost z Vc i fz: wszystkie słupki kończą się na kresce rachunku."
+  const zdanie = !limit ? "S i F wprost z vc i fz: wszystkie słupki kończą się na kresce rachunku."
     : stareF ? "Obroty spadły, a posuw minutowy został: na jedno ostrze przypada o 19% większy posuw niż w rachunku."
-      : "F przeliczone do nowych obrotów: fz zostaje, a Vc i posuw minutowy maleją. Przejazd trwa dłużej.";
+      : "F przeliczone do nowych obrotów: fz zostaje, a vc i posuw minutowy maleją. Przejazd trwa dłużej.";
   return (
     <Fig id="tdf" title="Limit obrotów: co zmienia się razem z S" h={272}
       legend={[["acc", "wartość w programie"], ["cons", "wartość z rachunku bez limitu"], "plyta"]}

@@ -1,4 +1,5 @@
 "use client";
+import Symbole from "@/components/Symbole";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "motion/react";
@@ -48,7 +49,7 @@ function Face({ c, back }: { c: Flashcard; back: boolean }) {
   return (
     <span className="fc-back">
       {c.title && <span className={`fc-title${c.titleMono ? " is-mono" : ""}`}>{c.title}</span>}
-      {c.lines?.map((l) => <span key={l} className="fc-line">{l}</span>)}
+      {c.lines?.map((l) => <span key={l} className="fc-line"><Symbole t={l} /></span>)}
       {c.back && <span className="fc-text">{rich(c.back)}</span>}
       {c.note && <span className="fc-note"><b>Przykład.</b> {c.note}</span>}
     </span>

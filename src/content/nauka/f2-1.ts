@@ -25,7 +25,7 @@ export const f2_1: LessonDoc = {
     { t: "h", x: "Numer narzędzia i tabela", id: "tabela" },
     { t: "p", x: "Trzy numery łatwo pomylić: **numer narzędzia T**, **kieszeń magazynu**, w której narzędzie leży, i **rejestr korekcji H** z jego długością. Na wielu maszynach to, w której kieszeni leży narzędzie T, zapisuje tabela narzędzi. Magazyn z dowolnym rozmieszczeniem odkłada narzędzie na wolne miejsce, a nie tam, skąd je wziął. W kursie przyjmujemy H = T, ale samo wywołanie T nie włącza korekcji długości — robi to `G43 H…` (lekcja F4.1)." },
     { t: "p", x: "Programista i operator muszą mieć ten sam spis narzędzi — wpisuje się go do nagłówka programu." },
-    { t: "table", head: ["T", "Narzędzie", "Ø", "Rejestr długości"], rows: [
+    { t: "table", head: ["T", "Narzędzie", "⌀", "Rejestr długości"], rows: [
       ["`T1`", "frez walcowo-czołowy VHM, 4 ostrza", "10", "`H1`"],
       ["`T2`", "nawiertak 90°", "10", "`H2`"],
       ["`T3`", "wiertło VHM 140° (pod gwint M6)", "5", "`H3`"],
@@ -40,7 +40,7 @@ export const f2_1: LessonDoc = {
     data: [
       ["Maszyna", "centrum z magazynem i ramieniem wymiany; T przygotowuje narzędzie z wyprzedzeniem (założenie przykładu)"],
       ["Wymiana", "M06 sama odjeżdża w Z do pozycji wymiany — według procedury tej maszyny"],
-      ["Narzędzia", "T1 — frez Ø10, rejestr H1; T2 — nawiertak, rejestr H2"],
+      ["Narzędzia", "T1 — frez ⌀10, rejestr H1; T2 — nawiertak, rejestr H2"],
     ],
     fig: "f21-time",
     steps: [
@@ -78,7 +78,7 @@ export const f2_1: LessonDoc = {
 
   pitfalls: [
     { title: "T bez M06", danger: true, x: "`T2` zamiast `T2 M06`. Magazyn przygotował nawiertak, ale we wrzecionie dalej jest frez — program nawierca frezem z posuwami nawiertaka." },
-    { title: "Numer z innej tabeli", danger: true, x: "Program pisany pod spis narzędzi, w którym T3 to wiertło Ø6,8, uruchomiony na maszynie, gdzie T3 to frez Ø20. Nagłówek z listą narzędzi pozwala to wychwycić przed startem." },
+    { title: "Numer z innej tabeli", danger: true, x: "Program pisany pod spis narzędzi, w którym T3 to wiertło ⌀6,8, uruchomiony na maszynie, gdzie T3 to frez ⌀20. Nagłówek z listą narzędzi pozwala to wychwycić przed startem." },
     { title: "Brak obrotów po wymianie", danger: true, x: "Po `M06` wrzeciono stoi. Ruch roboczy bez `M03` kończy się alarmem albo wejściem stojącego narzędzia w materiał." },
   ],
 

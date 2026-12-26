@@ -61,7 +61,7 @@ tagi:
   - posuw
   - moc
 ---
-Wiercisz otwór ⌀12 mm przez płytę 30 mm. Dobierz wiertło do materiału, średnicy, głębokości i wymaganej dokładności. Sprawdź sposób chłodzenia, dopuszczalną głębokość i zalecenia producenta dotyczące wycofań. Katalog poda prędkość skrawania \[\[Vc|Vc]] i \[\[posuw na obrót|posuw na obrót fn]], a program potrzebuje S i F. W tym przykładzie przyjmujemy 90 m/min i 0,2 mm/obr.
+Wiercisz otwór ⌀12 mm przez płytę 30 mm. Dobierz wiertło do materiału, średnicy, głębokości i wymaganej dokładności. Sprawdź sposób chłodzenia, dopuszczalną głębokość i zalecenia producenta dotyczące wycofań. Katalog poda prędkość skrawania \[\[vc|vc]] i \[\[posuw na obrót|posuw na obrót fn]], a program potrzebuje S i F. W tym przykładzie przyjmujemy 90 m/min i 0,2 mm/obr.
 
 ## Od katalogu do nastaw \{#teoria}
 
@@ -69,15 +69,15 @@ Wiercisz otwór ⌀12 mm przez płytę 30 mm. Dobierz wiertło do materiału, ś
 
 1. **Materiał.** Ustal grupę materiału: [Grupy materiałowe ISO 513](/technologia/plytki-iso/grupy-materialowe-iso-513).
 2. **Wiertło.** Wybierz typ do średnicy i głębokości: [Wiertło kręte](/technologia/narzedzia/wiertlo-krete) albo [Wiertło z płytkami](/technologia/narzedzia/wiertlo-z-plytkami).
-3. **Vc i fn.** Odczytaj je z katalogu tego wiertła. Vc dotyczy obwodu, bo w stronę osi prędkość maleje.
-4. **Obroty i posuw.** Przelicz Vc na n, a fn na \[\[posuw minutowy|posuw minutowy vf]].
+3. **vc i fn.** Odczytaj je z katalogu tego wiertła. Prędkość vc dotyczy obwodu, bo w stronę osi prędkość maleje.
+4. **Obroty i posuw.** Przelicz vc na n, a fn na \[\[posuw minutowy|posuw minutowy vf]].
 5. **Maszyna.** Porównaj moment i moc z wykresem wrzeciona przy tych obrotach. Sprawdź też siłę posuwową.
 
 <Note kind="warn">
   Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia. Właściwe podaje katalog producenta dla konkretnego wiertła i materiału.
 </Note>
 
-<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_c} \\ v_f = f_n \cdot n" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D_c — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+<Wzor f="n = \frac{v_c \cdot 1000}{\pi \cdot D_c} \\ v_f = f_n \cdot n" legend="n — obroty wrzeciona [obr/min]; v_c — prędkość skrawania [m/min]; D_c — średnica wiertła [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
 
 <Wzor f="n = \frac{90 \cdot 1000}{\pi \cdot 12} \approx 2387\ \text{obr/min} \\ v_f = 0,2 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty dla ⌀12 mm; Posuw minutowy" kind="obliczenie" />
 
@@ -97,7 +97,7 @@ Pod otworem musi być wolne miejsce na wierzchołek, z zapasem na tolerancje i r
 
 ## Moc, moment i siła posuwowa \{#wzór-i-przykład}
 
-<Wzor f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240\,000} \\ M_c = \frac{P_c \cdot 30\,000}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="P_c — moc netto [kW]; k_c — właściwa siła skrawania [N/mm²]; M_c — moment [Nm]; F_f — siła posuwowa [N]; \kappa_r — kąt przystawienia, połowa kąta wierzchołkowego [°]" caption="Moc netto; Moment; Siła posuwowa" />
+<Wzor f="P_c = \frac{v_c \cdot D_c \cdot f_n \cdot k_c}{240\,000} \\ M_c = \frac{P_c \cdot 30\,000}{\pi \cdot n} \\ F_f \approx 0,5 \cdot k_c \cdot \frac{D_c}{2} \cdot f_n \cdot \sin \kappa_r" legend="P_c — moc netto [kW]; k_c — właściwa siła skrawania [N/mm²]; M_c — moment [Nm]; F_f — siła posuwowa [N]; \kappa_r — kąt przystawienia, połowa kąta wierzchołkowego [°]" caption="Moc netto; Moment; Siła posuwowa" />
 
 Dla \[\[kc|kc]] = 2000 N/mm² i \[\[kąt przystawienia|kąta przystawienia]] 70°:
 
@@ -105,7 +105,7 @@ Dla \[\[kc|kc]] = 2000 N/mm² i \[\[kąt przystawienia|kąta przystawienia]] 70�
 
 Moment i moc porównaj tak, jak w artykule [Moc i moment](/technologia/obliczenia/moc-i-moment). Siła posuwowa obciąża napęd osi i płytę. Dociska detal do stołu tylko wtedy, gdy wiercisz pionowo w dół i płyta jest podparta obok otworu.
 
-<WzorSuwaki f="P_c = \frac{V_c \cdot D_c \cdot f_n \cdot k_c}{240\,000}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: V_c (prędkość skrawania) [m/min] 20–300 co 5 = 90; d: D_c (średnica wiertła) [mm] 3–40 co 0,5 = 12; f: f_n (posuw na obrót) [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c (właściwa siła skrawania) [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
+<WzorSuwaki f="P_c = \frac{v_c \cdot D_c \cdot f_n \cdot k_c}{240\,000}" wynik="P_c" jednostka="kW" oblicz="vc * d * f * kc / 240000" zmienne="vc: v_c (prędkość skrawania) [m/min] 20–300 co 5 = 90; d: D_c (średnica wiertła) [mm] 3–40 co 0,5 = 12; f: f_n (posuw na obrót) [mm/obr] 0,02–0,5 co 0,01 = 0,2; kc: k_c (właściwa siła skrawania) [N/mm²] 500–5000 co 100 = 2000" cyfry="2" caption="Moc netto przy wierceniu: przelicz sam" />
 
 ## Czas cyklu G81 i G83 \{#czas-g83}
 

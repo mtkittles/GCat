@@ -21,26 +21,26 @@ formulas:
     example: >-
       Otwór ⌀40 frezem ⌀10: środek krąży po okręgu ⌀30, czyli R15 — jak w
       zadaniu „Wejście po helisie”.
-  - expr: Vf = Vfm · (D_m − D_c) / D_m
+  - expr: vf = vfm · (D_m − D_c) / D_m
     where:
-      - Vf — posuw środka narzędzia (bez korekcji promienia), mm/min
-      - Vfm — posuw na obwodzie, z fz, mm/min
+      - vf — posuw środka narzędzia (bez korekcji promienia), mm/min
+      - vfm — posuw na obwodzie, z fz, mm/min
       - D_m, D_c — jak wyżej
     example: >-
-      Vfm 300 mm/min, otwór ⌀40, frez ⌀10: Vf = 300 · 30 / 40 = 225 mm/min. Z
-      korekcją promienia programuje się wprost Vfm.
+      vfm 300 mm/min, otwór ⌀40, frez ⌀10: vf = 300 · 30 / 40 = 225 mm/min. Z
+      korekcją promienia programuje się wprost vfm.
 see:
   - g02
 diagram: helix-feed
 sources:
   - id: sandvik-rampa
     where: >-
-      helisa (circular ramping) zamiast rampy liniowej; Vfm — posuw na obwodzie
-      z korekcją promienia, Vf — posuw środka; Dvf — zaprogramowany tor
+      helisa (circular ramping) zamiast rampy liniowej; vfm — posuw na obwodzie
+      z korekcją promienia, vf — posuw środka; Dvf — zaprogramowany tor
   - id: sandvik-programowanie-frez
     where: >-
-      maszyna programowana posuwem środka Vf albo obwodu Vfm; po łuku posuw na
-      obwodzie jest większy niż środka, więc Vf trzeba zmniejszyć, żeby utrzymać
+      maszyna programowana posuwem środka vf albo obwodu vfm; po łuku posuw na
+      obwodzie jest większy niż środka, więc vf trzeba zmniejszyć, żeby utrzymać
       fz
   - id: sandvik-wzory-gwinty
     where: Dvf = Dm − Dc przy frezowaniu gwintów

@@ -7,10 +7,10 @@ import { Wz } from "../pola";
 import { doTex } from "../wz";
 
 const x = (v: number, c = 4) => doTex(v, c), S = String.raw;
-/** Obroty z Vc albo z limitu maszyny. */
+/** Obroty z vc albo z limitu maszyny. */
 function Obroty({ vc, D, m, opis = "Obroty" }: { vc: number; D: number; m: Maszyna; opis?: string }) {
   const o = obroty(vc, D, m.nMax), licz = (1000 * vc) / (Math.PI * D);
-  return <Wz label={o.limit ? `${opis}: ogranicza maszyna` : opis} f={S`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={S`&= \frac{1000 \cdot ${x(vc)}}{\pi \cdot ${x(D)}} = ${o.limit ? S`${x(licz)} \\ n &= n_{max} = \mathbf{${x(m.nMax)}}` : S`\mathbf{${x(o.n)}}`}\ \text{obr/min}`} />;
+  return <Wz label={o.limit ? `${opis}: ogranicza maszyna` : opis} f={S`n &= \frac{1000 \cdot v_c}{\pi \cdot D}`} sub={S`&= \frac{1000 \cdot ${x(vc)}}{\pi \cdot ${x(D)}} = ${o.limit ? S`${x(licz)} \\ n &= n_{max} = \mathbf{${x(m.nMax)}}` : S`\mathbf{${x(o.n)}}`}\ \text{obr/min}`} />;
 }
 const PosuwFr = ({ p, n }: { p: Zabieg["p"]; n: number }) => <Wz label="Posuw minutowy" f={S`v_f &= n \cdot z \cdot f_z`} sub={S`&= ${x(n)} \cdot ${x(p.z)} \cdot ${x(p.fz)} = \mathbf{${x(n * p.z * p.fz)}}\ \text{mm/min}`} />;
 
@@ -23,8 +23,8 @@ export default function Wzory({ z, w, m }: { z: Zabieg; w: Wynik; m: Maszyna }) 
     <Wz label="Czas ostatniego przejścia" f={S`T &= \frac{60 \cdot (l + l_d)}{f \cdot n}`} sub={S`&= \frac{60 \cdot (${x(p.l)} + ${x(p.dob)})}{${x(p.f)} \cdot ${x(o)}} = \mathbf{${x(t1, 3)}}\ \text{s}`} />
     {w.k > 1 && <p className="calc-range">Wcześniejsze przejścia mają większą średnicę, więc mniejsze obroty i dłuższy czas. Razem {odmiana(w.k, "przejście", "przejścia", "przejść")}: <b>{(Math.round(w.tg * 10) / 10).toString().replace(".", ",")} s</b>.</p>}</>; }
   if (z.r === "czolo") { const Rg = (1000 * p.vc) / (2 * Math.PI * m.nMax), R1 = p.D / 2 + p.dob, R2 = p.d / 2, g = Math.min(R1, Math.max(R2, Rg)), t1 = (60 * Math.PI * (R1 ** 2 - g ** 2)) / (1000 * p.vc * p.f), t2 = (60 * (g - R2)) / (p.f * m.nMax); return <>
-    <Wz label="Promień, od którego obroty stoją na limicie" f={S`R_{gr} &= \frac{1000 \cdot V_c}{2 \cdot \pi \cdot n_{max}}`} sub={S`&= \frac{1000 \cdot ${x(p.vc)}}{2 \cdot \pi \cdot ${x(m.nMax)}} = \mathbf{${x(Rg)}}\ \text{mm}`} />
-    {t1 > 0 && <Wz label="Czas na stałej prędkości skrawania" f={S`T_1 &= \frac{60 \cdot \pi \cdot (R_1^2 - R_g^2)}{1000 \cdot V_c \cdot f}`} sub={S`&= \frac{60 \cdot \pi \cdot (${x(R1)}^2 - ${x(g)}^2)}{1000 \cdot ${x(p.vc)} \cdot ${x(p.f)}} \\ &= \mathbf{${x(t1, 3)}}\ \text{s}`} />}
+    <Wz label="Promień, od którego obroty stoją na limicie" f={S`R_{gr} &= \frac{1000 \cdot v_c}{2 \cdot \pi \cdot n_{max}}`} sub={S`&= \frac{1000 \cdot ${x(p.vc)}}{2 \cdot \pi \cdot ${x(m.nMax)}} = \mathbf{${x(Rg)}}\ \text{mm}`} />
+    {t1 > 0 && <Wz label="Czas na stałej prędkości skrawania" f={S`T_1 &= \frac{60 \cdot \pi \cdot (R_1^2 - R_g^2)}{1000 \cdot v_c \cdot f}`} sub={S`&= \frac{60 \cdot \pi \cdot (${x(R1)}^2 - ${x(g)}^2)}{1000 \cdot ${x(p.vc)} \cdot ${x(p.f)}} \\ &= \mathbf{${x(t1, 3)}}\ \text{s}`} />}
     {t2 > 0 && <Wz label="Czas na limicie obrotów" f={S`T_2 &= \frac{60 \cdot (R_g - R_2)}{f \cdot n_{max}}`} sub={S`&= \frac{60 \cdot (${x(g)} - ${x(R2)})}{${x(p.f)} \cdot ${x(m.nMax)}} = \mathbf{${x(t2, 3)}}\ \text{s}`} />}
     <Wz label="Razem (k: liczba przejść)" f={S`T &= k \cdot (T_1 + T_2)`} sub={S`&= ${w.k} \cdot (${x(t1, 3)} + ${x(t2, 3)}) = \mathbf{${x(w.tg, 3)}}\ \text{s}`} /></>; }
   if (z.r === "wierc") { const s = stozek(p.D, p.phi); return <>

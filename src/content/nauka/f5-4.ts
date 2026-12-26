@@ -16,7 +16,7 @@ export const f5_4: LessonDoc = {
     { t: "h", x: "Dwie wysokości powrotu", id: "powrot" },
     { t: "p", x: "Po każdym otworze cykl wraca w górę. [[G98]] — do **poziomu początkowego**, czyli Z sprzed cyklu. [[G99]] — tylko do **płaszczyzny R**. Kody są modalne i można je zmieniać między otworami w trakcie cyklu." },
     { t: "diagram", id: "f54-levels" },
-    { t: "p", x: "Bezpieczny tor czubka to nie wszystko. Przy dnie otworu X45 oprawka Ø32 z wysięgiem 40 mm stoi dołem na Z33, 8 mm nad dociskiem. Z wysięgiem 20 mm byłaby na Z13 — oprawka uderzyłaby w docisk, choć tor czubka jest poprawny." },
+    { t: "p", x: "Bezpieczny tor czubka to nie wszystko. Przy dnie otworu X45 oprawka ⌀32 z wysięgiem 40 mm stoi dołem na Z33, 8 mm nad dociskiem. Z wysięgiem 20 mm byłaby na Z13 — oprawka uderzyłaby w docisk, choć tor czubka jest poprawny." },
 
     { t: "h", x: "Kiedy który", id: "wybor" },
     { t: "ul", items: [
@@ -90,7 +90,7 @@ export const f5_4: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "F5.1", q: "Nawiertak 90° ma zrobić fazkę Ø6 pod gwint M6. Na jakie Z zaprogramujesz dno w G82?", template: "Z{0}", answers: [["-3", "-3."]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 6 / 2 = 3, więc Z−3 — tak jak w programie płytki." },
+    { kind: "gap", review: "F5.1", q: "Nawiertak 90° ma zrobić fazkę ⌀6 pod gwint M6. Na jakie Z zaprogramujesz dno w G82?", template: "Z{0}", answers: [["-3", "-3."]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 6 / 2 = 3, więc Z−3 — tak jak w programie płytki." },
     { kind: "choice", q: "Dokąd wraca narzędzie po otworze z G98?", options: ["do poziomu początkowego", "do płaszczyzny R", "do Z0", "do punktu referencyjnego"], answer: 0, why: "G98 — poziom sprzed cyklu." },
     { kind: "choice", q: "Co wyznacza poziom początkowy?", options: ["ostatnie Z przed cyklem", "adres R", "G54", "parametr maszyny"], answer: 0, why: "To wysokość, na której narzędzie stało przed cyklem." },
     { kind: "choice", q: "Czy G98/G99 można zmieniać między otworami w trakcie cyklu?", options: ["tak, oba są modalne", "nie, tylko przed cyklem", "tylko na Sinumeriku", "tylko z G80"], answer: 0, why: "Wystarczy dopisać G98 lub G99 do bloku z pozycją otworu." },

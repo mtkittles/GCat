@@ -4,7 +4,7 @@ import katex from "katex";
 /*
   <Wzor> — wzór w ramce pod tekstem (standard treści 2026-11-22, poprawka po pilotażu).
   Zapis wzoru (`f`) i symboli legendy — LaTeX w składni KaTeX (prawdziwy skład matematyczny):
-   • ułamek \frac{licznik}{mianownik}, pierwiastek \sqrt{x}, indeks V_c / D_{cap}, potęga D^4 / x^{2n},
+   • ułamek \frac{licznik}{mianownik}, pierwiastek \sqrt{x}, indeks v_c / D_{cap}, potęga D^4 / x^{2n},
    • znaki \cdot \approx \propto \le \ge \pm \pi \Delta \kappa_r …, tekst \text{obr/min},
    • kilka wzorów w ramce: rozdzielone \\ (jeden pod drugim, z odstępem); podpis „Obroty; Posuw” — opis nad każdym,
      z & bez opisów wierszy — wyrównane do znaku (np. n &= …),
@@ -120,7 +120,7 @@ function plError(msg: string): string {
   if (u) return `nieznane polecenie ${u[1]}`;
   if (/Unexpected end of input|Expected '\}'/.test(m)) return "niedomknięta klamra { } albo brak argumentu (np. \\frac wymaga {licznik}{mianownik})";
   if (/Expected '\\right'/.test(m)) return "\\left bez pary \\right";
-  if (/Double (subscript|superscript)/.test(m)) return "dwa indeksy przy jednej literze — ujmij w klamry, np. V_{c1}";
+  if (/Double (subscript|superscript)/.test(m)) return "dwa indeksy przy jednej literze — ujmij w klamry, np. v_{c1}";
   return m;
 }
 
@@ -132,7 +132,7 @@ export function texError(src: string): string | null {
 }
 
 export interface LegendItem { sym: string; desc: string; unit?: string }
-/** „V_c — prędkość skrawania [m/min]; D — średnica [mm]” → wpisy legendy. */
+/** „v_c — prędkość skrawania [m/min]; D — średnica [mm]” → wpisy legendy. */
 export function parseLegend(legend: string): LegendItem[] {
   return legend.split(/;\s+|;$/).map((e) => e.trim()).filter(Boolean).map((e) => {
     const m = e.match(/^(.+?)\s+[—–-]\s+(.+)$/);

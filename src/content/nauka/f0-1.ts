@@ -108,7 +108,7 @@ export const f0_1: LessonDoc = {
     { kind: "choice", q: "Z0 leży na górnej powierzchni. Frez ma zejść **3 mm** w materiał. Która wartość jest poprawna?",
       options: ["`Z3`", "`Z-3`", "`Z0.3`", "`Z-0.3`"],
       answer: 1, why: "Frez stoi nad płytką, a jej materiał jest pod Z0, więc głębokość ma minus: `Z-3`. `Z3` to 3 mm nad powierzchnią." },
-    { kind: "choice", q: "Płytka od X0 do X80, Z0 na górnej powierzchni. Frez Ø10 stoi w **X−20** Y10 **Z−5**. Gdzie jest?",
+    { kind: "choice", q: "Płytka od X0 do X80, Z0 na górnej powierzchni. Frez ⌀10 stoi w **X−20** Y10 **Z−5**. Gdzie jest?",
       options: ["obok płytki, w powietrzu — 5 mm poniżej płaszczyzny Z0", "5 mm w materiale płytki", "5 mm nad płytką", "w stole maszyny"],
       answer: 0, why: "Z−5 to 5 mm poniżej płaszczyzny Z0, ale w X−20 frez (krawędzie X−25 i X−15) jest jeszcze przed płytką, która zaczyna się w X0. O materiale decyduje Z razem z X i Y." },
     { kind: "gap", q: "Płytka 80 × 50, zero w lewym dolnym narożniku. Podaj współrzędne prawego górnego narożnika.",

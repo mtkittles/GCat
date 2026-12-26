@@ -6,7 +6,7 @@
   Zmienne suwaków (atrybut `zmienne`), wpisy rozdzielone średnikiem:
     nazwa: symbol [jednostka] od–do co krok = start      np. f: f [mm/obr] 0,05–0,5 co 0,01 = 0,2
     nazwa: symbol [jednostka] w1 | w2 | w3 = start        np. r: r_\varepsilon [mm] 0,4 | 0,8 | 1,2 = 0,8
-  Symbol w zapisie LaTeX (jak we wzorze), po nim w nawiasie nazwa wielkości, np. V_c (prędkość skrawania) [m/min].
+  Symbol w zapisie LaTeX (jak we wzorze), po nim w nawiasie nazwa wielkości, np. v_c (prędkość skrawania) [m/min].
   Nazwa stoi nad suwakiem. Jednostka opcjonalna (puste [] albo brak).
 */
 
@@ -135,7 +135,7 @@ export function parsujZmienne(src: string): Suwak[] {
     const m = /^([^:]+):\s*(.+?)\s*(?:\[([^\]]*)\])?\s+([^=\[\]()]+?)\s*=\s*(\S+)$/.exec(e);
     if (!m) throw new Error(`„${e}” — oczekiwany zapis „nazwa: symbol [jednostka] od–do co krok = start” albo „… w1 | w2 | w3 = start”`);
     const nazwa = m[1].trim();
-    if (!NAZWA.test(nazwa)) throw new Error(`„${nazwa}” — nazwa zmiennej to litery, cyfry i _ (bez polskich znaków), np. f, r, Vc`);
+    if (!NAZWA.test(nazwa)) throw new Error(`„${nazwa}” — nazwa zmiennej to litery, cyfry i _ (bez polskich znaków), np. f, r, vc`);
     if (out.some((s) => s.nazwa === nazwa)) throw new Error(`zmienna „${nazwa}” jest zdefiniowana dwa razy`);
     const sn = /^(.*\S)\s+\(([^()]*\p{L}[^()]*)\)$/u.exec(m[2].trim()), sym = sn ? sn[1] : m[2].trim(), pelna = sn?.[2].trim();
     const jedn = m[3]?.trim() || undefined, opis = m[4].trim(), start = liczba(m[5]);

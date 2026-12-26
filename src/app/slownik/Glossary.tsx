@@ -33,6 +33,8 @@ const writeHash = (h: string) => {
   subs.forEach((cb) => cb());
 };
 const LETTER = "litera-";
+/** Do porównań w wyszukiwaniu: małe litery, a Ø z klawiatury jak ⌀ z treści. */
+const szuk = (t: string) => t.toLocaleLowerCase("pl").replace(/ø/g, "⌀");
 
 /**
  * Karta hasła — ta sama na stronie /slownik i w edytorze treści. `edit` (edytor) owija pola w „kliknij i edytuj”,
@@ -88,8 +90,8 @@ export default function Glossary({ entries, lessons = {}, dane }: { entries: Glo
   const navRef = useRef<HTMLElement>(null);
 
   const found = useMemo(() => {
-    const s = q.trim().toLocaleLowerCase("pl");
-    return s ? SORTED.filter((e) => [e.term, e.def, ...e.aliases, ...(e.formulas ?? []).flatMap((f) => [f.expr, ...f.where])].join(" ").toLocaleLowerCase("pl").includes(s)) : SORTED;
+    const s = szuk(q.trim());
+    return s ? SORTED.filter((e) => szuk([e.term, e.def, ...e.aliases, ...(e.formulas ?? []).flatMap((f) => [f.expr, ...f.where])].join(" ")).includes(s)) : SORTED;
   }, [q, SORTED]);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};

@@ -172,7 +172,7 @@ const DwaUstawienia = () => (
 /* ================= Obliczenia ================= */
 const Obroty = () => (
   <Mini id="ovc" title="Te same obroty, większa średnica: większa prędkość na obwodzie">{(c) => <g>
-    {([[92, 34, 40], [220, 60, 72]] as const).map(([x, r, l]) => <g key={x}><circle cx={x} cy={102} r={r} className="p-con walek-kon" /><circle cx={x} cy={102} r={2.5} className="pt" /><Glowny c={c} d={`M${x} ${102 - r}H${x + l}`} /><Napis x={x + l / 2} y={102 - r - 8} acc>Vc</Napis><path d={L(luk(x, 102, 16, 150, -40))} className="p-dim" markerEnd={c.a("dim")} /></g>)}
+    {([[92, 34, 40], [220, 60, 72]] as const).map(([x, r, l]) => <g key={x}><circle cx={x} cy={102} r={r} className="p-con walek-kon" /><circle cx={x} cy={102} r={2.5} className="pt" /><Glowny c={c} d={`M${x} ${102 - r}H${x + l}`} /><Napis x={x + l / 2} y={102 - r - 8} acc>vc</Napis><path d={L(luk(x, 102, 16, 150, -40))} className="p-dim" markerEnd={c.a("dim")} /></g>)}
     <Napis x={92} y={130}>n</Napis><Napis x={220} y={134}>n</Napis>
   </g>}</Mini>
 );
@@ -219,20 +219,20 @@ const DoborWier = () => (
   <Mini id="odw" title="Z katalogu do programu: wiercenie">{(c) => <g>
     <Mat c={c} d={P([[24, 78], [77, 78], [77, 134], [100, 147], [123, 134], [123, 78], [176, 78], [176, 168], [24, 168]])} />
     <g transform="rotate(90 100 0)"><Wiertlo id="mnod" x0={106} xTip={247} y={0} d={46} lc={104} phi={122} dCh={34} /></g><Kr d="M77 134L100 147L123 134" />
-    <Strz2 c={c} y={72} z="Vc" na="S" /><Strz2 c={c} y={118} z="fn" na="F" />
+    <Strz2 c={c} y={72} z="vc" na="S" /><Strz2 c={c} y={118} z="fn" na="F" />
   </g>}</Mini>
 );
 const DoborTocz = () => (
   <Mini id="odt" title="Z katalogu do programu: toczenie">{(c) => <g>
     <Wal d={P([[16, 34], [104, 34], [104, 52], [180, 52], [180, 92], [104, 92], [104, 110], [16, 110]])} kr="M104 52V92" /><Os d="M8 72H190" />
     <Noz typ="zgrubny" przod tip={[104, 92]} s={2.8} dl={29} /><Posuw c={c} d="M90 128H52" />
-    <Strz2 c={c} y={72} z="Vc" na="S" /><Strz2 c={c} y={118} z="fn" na="F" />
+    <Strz2 c={c} y={72} z="vc" na="S" /><Strz2 c={c} y={118} z="fn" na="F" />
   </g>}</Mini>
 );
 const DoborFrez = () => (
   <Mini id="odf" title="Z katalogu do programu: frezowanie">{(c) => <g>
     <Mat c={c} d={P([[16, 134], [118, 134], [118, 92], [184, 92], [184, 168], [16, 168]])} /><FrezPion id="mnof" x={90} yTip={134} d={56} lc={74} ch={34} dCh={40} /><Kr d="M62 134H118V92" /><Obrot c={c} x={90} y={22} r={26} />
-    <Strz2 c={c} y={72} z="Vc" na="S" /><Strz2 c={c} y={118} z="fz" na="F" />
+    <Strz2 c={c} y={72} z="vc" na="S" /><Strz2 c={c} y={118} z="fz" na="F" />
   </g>}</Mini>
 );
 

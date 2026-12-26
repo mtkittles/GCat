@@ -36,7 +36,7 @@ sources:
       ciepło; stal powyżej około 48 HRC i żeliwo zabielone 400–600 HB w grupie H
   - id: sandvik-toczenie-materialy
     where: >-
-      stal niestopowa — duża Vc, ostre krawędzie i lekka geometria przeciw
+      stal niestopowa — duża vc, ostre krawędzie i lekka geometria przeciw
       narostowi; stal nierdzewna — zawsze chłodziwo, duplex — mały kąt
       przystawienia; żeliwo — przy ceramice fazka wstępna; aluminium — płytki
       pozytywowe z ostrymi krawędziami, powyżej 13% Si PCD, chłodziwo do
@@ -52,31 +52,31 @@ sources:
       żaroodpornych 2600–3300, tytanu 1700–2110, materiałów hartowanych
       4500–4700 N/mm²
   - id: iscar-vc-frezowanie
-    where: Vc frezowania grup 1–20 i 31–41 (P, M, K, S, H)
+    where: vc frezowania grup 1–20 i 31–41 (P, M, K, S, H)
   - id: iscar-vc-frezy-vhm
-    where: Vc frezów pełnowęglikowych dla grup 21–28 (N)
+    where: vc frezów pełnowęglikowych dla grup 21–28 (N)
     loc: s. 86
   - id: iscar-ic8250
-    where: Vc toczenia stali, grupy 1–13
+    where: vc toczenia stali, grupy 1–13
   - id: iscar-ic6025
     where: >-
-      Vc toczenia grupy 14 dla pięciu gatunków: IC807 100–200, IC808 90–200,
+      vc toczenia grupy 14 dla pięciu gatunków: IC807 100–200, IC808 90–200,
       IC3028 50–120, IC6015 140–250, IC6025 120–180 m/min
   - id: iscar-ic5010
-    where: Vc toczenia żeliwa, grupy 15–20
+    where: vc toczenia żeliwa, grupy 15–20
   - id: iscar-ic20
-    where: Vc toczenia aluminium i stopów miedzi, grupy 21–28
+    where: vc toczenia aluminium i stopów miedzi, grupy 21–28
   - id: iscar-pcd-toczenie
-    where: Vc toczenia PCD, grupy 21–28
+    where: vc toczenia PCD, grupy 21–28
     loc: s. 33
   - id: iscar-ic806
-    where: Vc toczenia stopów żaroodpornych, tytanu i stali hartowanej, grupy 31–39
+    where: vc toczenia stopów żaroodpornych, tytanu i stali hartowanej, grupy 31–39
   - id: iscar-ic908-wiertla
     where: >-
-      Vc wierteł pełnowęglikowych IC908 ⌀3–20; na start środek zakresu, potem
+      vc wierteł pełnowęglikowych IC908 ⌀3–20; na start środek zakresu, potem
       korekta według zużycia (zalecenie dla tych wierteł); przy chłodziwie
-      zewnętrznym Vc mniejsze o 10%; stal austenityczna — chłodziwo przez
-      narzędzie; brak Vc dla grup 26–28 i 31–35
+      zewnętrznym vc mniejsze o 10%; stal austenityczna — chłodziwo przez
+      narzędzie; brak vc dla grup 26–28 i 31–35
     loc: s. 431
   - id: iscar-world-zeliwo
     where: >-
@@ -161,7 +161,7 @@ Litery w kolumnie ISO zależą od tabeli. W opisie grupy P GCat ujmuje stale nie
 
 ## Panel grup ISO 513 \{#grupy-materiałów-iso-513}
 
-Macierz na górze porównuje sześć grup. Wyszukiwarka nad zakładkami prowadzi od nazwy materiału do jego wiersza. Zakładka „Narzędzie” podaje pierwszy wybór producentów osobno dla toczenia, frezowania i wiercenia. Zakładka „Parametry” podaje zakres \[\[Vc|prędkości skrawania]] z tabeli jednego narzędzia i status tego zakresu.
+Macierz na górze porównuje sześć grup. Wyszukiwarka nad zakładkami prowadzi od nazwy materiału do jego wiersza. Zakładka „Narzędzie” podaje pierwszy wybór producentów osobno dla toczenia, frezowania i wiercenia. Zakładka „Parametry” podaje zakres \[\[vc|prędkości skrawania]] z tabeli jednego narzędzia i status tego zakresu.
 
 <Widget id="materialy" />
 
@@ -171,11 +171,11 @@ Wybierz operację i sprawdź, dla jakiego narzędzia producent podał zakres pr�
   | Status                   | Co widzisz                                    | Co trafia do kalkulatora                                                            |
   | ------------------------ | --------------------------------------------- | ----------------------------------------------------------------------------------- |
   | Potwierdzono w tabeli    | zakres, narzędzie i źródło                    | wartość na start od producenta albo środek zakresu podpisany jako wybór do rachunku |
-  | Odczyt niepewny          | zakres w kreskowanym pasku i opis wątpliwości | nic; Vc wpisujesz sam z karty narzędzia                                             |
-  | Brak danych w tej tabeli | komunikat i nazwa tabeli                      | nic; pole Vc jest puste, a obroty się nie liczą                                     |
+  | Odczyt niepewny          | zakres w kreskowanym pasku i opis wątpliwości | nic; vc wpisujesz sam z karty narzędzia                                             |
+  | Brak danych w tej tabeli | komunikat i nazwa tabeli                      | nic; pole vc jest puste, a obroty się nie liczą                                     |
 </Table>
 
-Dwa odczyty z tabeli wierteł IC908 są oznaczone jako niepewne. Przy stali 16MnCr5 wartość dla grupy 6 jest nieczytelna, więc zakres pochodzi z sąsiedniej grupy 7. Przy żeliwie sferoidalnym GJS-500 wartość stoi między wierszami grup 18 i 19. Oba przypisania wymagają sprawdzenia z oryginałem tabeli. Obroty z Vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
+Dwa odczyty z tabeli wierteł IC908 są oznaczone jako niepewne. Przy stali 16MnCr5 wartość dla grupy 6 jest nieczytelna, więc zakres pochodzi z sąsiedniej grupy 7. Przy żeliwie sferoidalnym GJS-500 wartość stoi między wierszami grup 18 i 19. Oba przypisania wymagają sprawdzenia z oryginałem tabeli. Obroty z vc liczy się ze wzoru w artykule [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania).
 
 ## Kiedy stan materiału zmienia wiersz \{#stan}
 
@@ -190,7 +190,7 @@ Wybrano Inconel 718 w stanie utwardzonym, 350 HB według przykładowej karty GCa
 ## Na co uważać \{#na-co-uważać}
 
 * **Tabela dotyczy narzędzia.** Ten sam materiał ma u innego producenta albo dla innej płytki inny zakres. Strony płytek do rowków podają dla tych samych gatunków węższe zakresy niż płytki tokarskie.
-* **Brak danych to nie zero.** Gdy tabela nie podaje Vc, panel i kalkulator zostawiają pole puste. Nie przenoś zakresu z innej operacji.
-* **Chłodziwo przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
-* **Limit obrotów.** Vc aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i narzędzia.
+* **Brak danych to nie zero.** Gdy tabela nie podaje vc, panel i kalkulator zostawiają pole puste. Nie przenoś zakresu z innej operacji.
+* **Chłodziwo przy wierceniu.** Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
+* **Limit obrotów.** Prędkość vc dla aluminium daje przy małych frezach obroty rzędu kilkudziesięciu tysięcy na minutę. Sprawdź limit wrzeciona i narzędzia.
 * **Twardość w chwili skrawania.** Wiersz tabeli wybierasz dla stanu materiału przed daną operacją, nie dla wymagania z rysunku gotowej części.

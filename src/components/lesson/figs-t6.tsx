@@ -12,7 +12,7 @@ export function ReliefGroove() {
   const R: [number, number, number, number] = [-25, -11, 6.5, 17.5];
   const m = mapper(R, [14, 6, 332, 214]);
   return (
-    <Fig id="t61gr" code="G75" title="Podcięcie 4 × Ø17 nożem szerokim na 3 mm" h={240} legend={["walek", "noz", ["cons", "nóż w drugim wcięciu"]]}
+    <Fig id="t61gr" code="G75" title="Podcięcie 4 × ⌀17 nożem szerokim na 3 mm" h={240} legend={["walek", "noz", ["cons", "nóż w drugim wcięciu"]]}
       notes={<><Code k="acc">1. wcięcie: Z−19</Code><Code k="acc">2. wcięcie: Z−20</Code><Code k="con">P — lewe naroże</Code></>}
       caption={<>Nóż zmierzony na lewym narożu, więc Z w programie to położenie jego lewej krawędzi. Rowek jest szerszy niż nóż: wcięcie w Z−19 obrabia Z−19…−16, drugie w Z−20 dochodzi do stopnia.</>}>
       {(c) => (
@@ -24,9 +24,9 @@ export function ReliefGroove() {
           <Dim x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-16)} y2={m.Y(10)} off={-m.u * 0.6} label="4" c={c} cls="t-mono" />
           <Dim x1={m.X(-14)} y1={m.Y(8.5)} x2={m.X(-14)} y2={m.Y(10)} label="1,5" c={c} lside={1} cls="t-mono" />
           <line x1={m.X(-16)} y1={m.Y(8.5)} x2={m.X(-13)} y2={m.Y(8.5)} className="p-cons" />
-          <T x={m.X(-15.6)} y={m.Y(11.6)} cls="t-mut">Ø20 pod gwint</T>
-          <T x={m.X(-18)} y={m.Y(7.3)} anchor="middle" cls="t-mono t-b">Ø17</T>
-          <T x={m.X(-24.6)} y={m.Y(16)} cls="t-mut">stopień Ø30</T>
+          <T x={m.X(-15.6)} y={m.Y(11.6)} cls="t-mut">⌀20 pod gwint</T>
+          <T x={m.X(-18)} y={m.Y(7.3)} anchor="middle" cls="t-mono t-b">⌀17</T>
+          <T x={m.X(-24.6)} y={m.Y(16)} cls="t-mut">stopień ⌀30</T>
           <Step x={m.X(-17.5)} y={m.Y(14)} n={1} />
           <Step x={m.X(-17.5)} y={m.Y(9.4)} n={2} />
           <Step x={m.X(-19.5)} y={m.Y(16.6)} n={3} />
@@ -50,10 +50,10 @@ export function GroovePeck() {
           <line x1={X(0) + 16} y1={Y(10)} x2={X(0) + 16} y2={Y(8.5) - 3} className="p-cut thick" markerEnd="url(#t61pk-a-cut)" />
           <line x1={X(0) + 24} y1={Y(8.5)} x2={X(0) + 24} y2={Y(11) + 3} className="p-rap" markerEnd="url(#t61pk-a-rap)" />
           {[11, 10, 9.5, 8.5].map((r) => <line key={r} x1={X(0) - 30} y1={Y(r)} x2={X(0) + 60} y2={Y(r)} className="p-ext" />)}
-          <T x={X(0) + 66} y={Y(11) + 4} cls="t-mono">Ø22 — start</T>
-          <T x={X(0) + 66} y={Y(10) + 4} cls="t-mono t-rap">Ø20 — po wycofaniu</T>
-          <T x={X(0) + 66} y={Y(9.5) + 4} cls="t-mono t-cut">Ø19 — 1. wejście</T>
-          <T x={X(0) + 66} y={Y(8.5) + 4} cls="t-mono t-cut t-b">Ø17 — dno</T>
+          <T x={X(0) + 66} y={Y(11) + 4} cls="t-mono">⌀22 — start</T>
+          <T x={X(0) + 66} y={Y(10) + 4} cls="t-mono t-rap">⌀20 — po wycofaniu</T>
+          <T x={X(0) + 66} y={Y(9.5) + 4} cls="t-mono t-cut">⌀19 — 1. wejście</T>
+          <T x={X(0) + 66} y={Y(8.5) + 4} cls="t-mono t-cut t-b">⌀17 — dno</T>
         </g>
       )}
     </Fig>
@@ -81,7 +81,7 @@ export function AxialDrill() {
           <line x1={m.X(-20) - 6} y1={m.Y(0)} x2={m.X(23) + 4} y2={m.Y(0)} className="axis-c" />
           <Dim x1={m.X(0)} y1={m.Y(7)} x2={m.X(-15)} y2={m.Y(7)} label="Z−15" c={c} lside={1} cls="t-mono t-b" />
           <line x1={m.X(-15)} y1={m.Y(0) - 3} x2={m.X(-15)} y2={m.Y(7) - 4} className="p-ext" />
-          <T x={m.X(-6)} y={m.Y(1.4)} anchor="middle" cls="t-mono t-b">Ø8</T>
+          <T x={m.X(-6)} y={m.Y(1.4)} anchor="middle" cls="t-mono t-b">⌀8</T>
           <T x={m.X(12.5)} y={m.Y(-6.2)} anchor="middle" cls="t-mut t-sm">wiertło</T>
         </g>
       )}

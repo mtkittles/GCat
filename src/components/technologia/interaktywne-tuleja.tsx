@@ -185,7 +185,7 @@ export function PrzecinanieTulei() {
           <div><dt>Programowane Z</dt><dd>Z{pl(zProg, 0)}</dd></div>
           <div><dt>X</dt><dd>⌀{pl(X)} · R {pl(X / 2)}</dd></div>
           <div><dt>n</dt><dd>{Math.round(st.n)} obr/min{st.n >= 2500 ? " (limit G50)" : ""}</dd></div>
-          <div><dt>Vc</dt><dd>{pl(st.vc)} m/min</dd></div>
+          <div><dt>vc</dt><dd>{pl(st.vc)} m/min</dd></div>
           <div><dt>f · vf</dt><dd>{pl(st.f, 3)} mm/obr · {pl(st.f * st.n, 1)} mm/min</dd></div>
         </dl>
         <p className="t83-dna">Od ⌀4 do ⌀1 płytka robi {pl(konc.obr, 0)} obrotów, idealnie {pl(konc.s)} s bez dynamiki napędu. {nar === "lewe" ? "Lewe naroże jest po stronie uchwytu: Z−43 + 3 = Z−40." : "Przy bazie na prawym narożu ta sama płytka stoi na Z−40."}</p>

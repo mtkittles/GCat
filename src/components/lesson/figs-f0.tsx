@@ -121,7 +121,7 @@ export function TopView() {
 /* ================= widok z boku: znak Z ================= */
 export function SideView() {
   /* Ten sam Z−5 w dwóch miejscach: nad płytką frez jest w materiale, obok płytki (X−20) — w powietrzu.
-     Frez Ø10, widok z boku (od −Y), Z0 na górnej powierzchni płytki 80 × 20. */
+     Frez ⌀10, widok z boku (od −Y), Z0 na górnej powierzchni płytki 80 × 20. */
   const R: [number, number, number, number] = [-32, 102, -26, 36];
   const m = mapper(R, [12, 8, 336, 232]);
   const frez = (x: number, z: number, zle = false) => (
@@ -372,7 +372,7 @@ export function EdgeFind() {
   const m = mapper(R, [16, 8, 328, 234]);
   const r = 5;
   return (
-    <Fig id="f03edge" code="G54" title="Czujnik krawędzi Ø10 — dotyk od lewej i od przodu (widok z góry)" h={250} legend={["acc", "dim", "plyta"]}
+    <Fig id="f03edge" code="G54" title="Czujnik krawędzi ⌀10 — dotyk od lewej i od przodu (widok z góry)" h={250} legend={["acc", "dim", "plyta"]}
       notes={<><Code k="acc">X: −325 + 5 = −320</Code><Code k="acc">Y: −265 + 5 = −260</Code></>}
       caption={<>Model pomiaru ręcznego czujnikiem cylindrycznym: krawędź = pozycja maszynowa + r. Cykl sondy pomiarowej uwzględnia promień sam.</>}>
       {(c) => (

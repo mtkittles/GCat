@@ -5,7 +5,7 @@
  */
 export const norm = (s: string) => s.toLowerCase()
   .replace(/[ąàâ]/g, "a").replace(/[ćč]/g, "c").replace(/[ęèé]/g, "e").replace(/ł/g, "l")
-  .replace(/ń/g, "n").replace(/[óô]/g, "o").replace(/[śš]/g, "s").replace(/[żź]/g, "z");
+  .replace(/ń/g, "n").replace(/[óô]/g, "o").replace(/[śš]/g, "s").replace(/[żź]/g, "z").replace(/⌀/g, "ø"); // Ø i ø z klawiatury znajdują ⌀ z treści
 
 /** Słowa zapytania po normalizacji — te same, którymi punktuje `search()`. */
 export const queryTerms = (query: string) => norm(query.trim()).split(/\s+/).filter(Boolean);

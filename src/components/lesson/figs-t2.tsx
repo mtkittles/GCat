@@ -115,21 +115,21 @@ export function CssChart() {
   const dL = (1000 * 200) / (Math.PI * 3000);
   return (
     <Fig id="t22cs" code="G96" title="vc = 200 m/min: obroty w funkcji średnicy" h={214} legend={["acc", "bad"]}
-      notes={<><Code k="acc">n = 1000 · vc / (π · D)</Code><Code k="bad">G50 S3000 — od Ø21,2 w dół</Code></>}
+      notes={<><Code k="acc">n = 1000 · vc / (π · D)</Code><Code k="bad">G50 S3000 — od ⌀21,2 w dół</Code></>}
       caption={<>Im mniejsza średnica, tym szybciej musi się kręcić wrzeciono, żeby ostrze miało tę samą prędkość. Przy osi obroty rosłyby bez końca — G50 ogranicza je do bezpiecznej wartości.</>}>
       {() => (
         <g>
           <line x1={L} y1={B} x2={Rr} y2={B} className="ax" /><line x1={L} y1={B} x2={L} y2={Tt} className="ax" />
           {[0, 20, 40, 60, 80].map((v) => <T key={v} x={X(v)} y={B + 14} anchor="middle" cls="t-tick">{v}</T>)}
           {[1000, 2000, 3000, 4000].map((v) => <T key={v} x={L - 5} y={Y(v) + 3} anchor="end" cls="t-tick">{v}</T>)}
-          <T x={Rr} y={B + 28} anchor="end" cls="t-mut t-sm">średnica Ø</T>
+          <T x={Rr} y={B + 28} anchor="end" cls="t-mut t-sm">średnica ⌀</T>
           <T x={L} y={Tt - 8} cls="t-mut t-sm">obr/min</T>
           <polyline points={curve(NM)} className="p-cons" style={{ fill: "none" }} />
           <polyline points={curve(3000)} className="p-acc thick" style={{ fill: "none" }} />
           <line x1={L} y1={Y(3000)} x2={Rr} y2={Y(3000)} className="p-bad" />
           <line x1={X(dL)} y1={B} x2={X(dL)} y2={Y(3000)} className="p-cons" />
-          <T x={X(dL) + 4} y={B - 6} cls="t-mono t-sm">Ø21,2</T>
-          <Pt x={X(40)} y={Y((1000 * 200) / (Math.PI * 40))} label="Ø40: 1592" pos="ne" cls="t-mono t-acc" />
+          <T x={X(dL) + 4} y={B - 6} cls="t-mono t-sm">⌀21,2</T>
+          <Pt x={X(40)} y={Y((1000 * 200) / (Math.PI * 40))} label="⌀40: 1592" pos="ne" cls="t-mono t-acc" />
         </g>
       )}
     </Fig>
@@ -146,23 +146,23 @@ export function FaceRpm() {
   const curve = Array.from({ length: 80 }, (_, i) => { const d = dL + (i / 79) * (44 - dL); return `${X(d)},${Y(n(d))}`; }).join(" ");
   const ghost = Array.from({ length: 40 }, (_, i) => { const d = 15 + (i / 39) * (dL - 15); return `${X(d)},${Y(n(d))}`; }).join(" ");
   return (
-    <Fig id="t22fr" code="G50" title="Planowanie od Ø44 do osi: G96 S200, G50 S3000" h={222} legend={["acc", "bad"]}
-      notes={<><Code k="acc">Ø44 → Ø21,2: obroty rosną, vc = 200 m/min</Code><Code k="bad">Ø21,2 → oś: 3000 obr/min, vc spada do zera</Code></>}
-      caption={<>Nóż jedzie od prawej do lewej strony wykresu: do Ø21,2 sterowanie podnosi obroty, żeby utrzymać vc, dalej trzyma limit. W czerwonym polu prędkość skrawania nie jest już stała.</>}>
+    <Fig id="t22fr" code="G50" title="Planowanie od ⌀44 do osi: G96 S200, G50 S3000" h={222} legend={["acc", "bad"]}
+      notes={<><Code k="acc">⌀44 → ⌀21,2: obroty rosną, vc = 200 m/min</Code><Code k="bad">⌀21,2 → oś: 3000 obr/min, vc spada do zera</Code></>}
+      caption={<>Nóż jedzie od prawej do lewej strony wykresu: do ⌀21,2 sterowanie podnosi obroty, żeby utrzymać vc, dalej trzyma limit. W czerwonym polu prędkość skrawania nie jest już stała.</>}>
       {() => (
         <g>
           <rect x={L} y={Tt} width={X(dL) - L} height={B - Tt} className="p-fill-bad" opacity={0.18} />
           <line x1={L} y1={B} x2={Rr} y2={B} className="ax" /><line x1={L} y1={B} x2={L} y2={Tt} className="ax" />
           {[0, 10, 20, 30, 40].map((v) => <T key={v} x={X(v)} y={B + 14} anchor="middle" cls="t-tick">{v}</T>)}
           {[1000, 2000, 3000].map((v) => <T key={v} x={L - 5} y={Y(v) + 3} anchor="end" cls="t-tick">{v}</T>)}
-          <T x={Rr} y={B + 28} anchor="end" cls="t-mut t-sm">średnica Ø</T>
+          <T x={Rr} y={B + 28} anchor="end" cls="t-mut t-sm">średnica ⌀</T>
           <T x={L} y={Tt - 10} cls="t-mut t-sm">obr/min</T>
           <polyline points={ghost} className="p-cons" style={{ fill: "none" }} />
           <polyline points={curve} className="p-acc thick" style={{ fill: "none" }} />
           <line x1={L} y1={Y(3000)} x2={X(dL)} y2={Y(3000)} className="p-bad thick" style={{ strokeDasharray: "none" }} />
-          <Pt x={X(44)} y={Y(n(44))} label="Ø44: 1447" pos="n" cls="t-mono t-acc t-sm" />
+          <Pt x={X(44)} y={Y(n(44))} label="⌀44: 1447" pos="n" cls="t-mono t-acc t-sm" />
           <Step x={X(44)} y={Y(n(44)) + 18} n={1} />
-          <Pt x={X(dL)} y={Y(3000)} label="Ø21,2" pos="ne" cls="t-mono t-sm t-b" />
+          <Pt x={X(dL)} y={Y(3000)} label="⌀21,2" pos="ne" cls="t-mono t-sm t-b" />
           <Step x={X(dL) + 14} y={Y(3000) + 22} n={2} />
           <T x={X(dL / 2)} y={Y(3000) + 18} anchor="middle" cls="t-bad t-sm t-b">limit 3000</T>
           <Step x={X(dL / 2)} y={Y(3000) + 40} n={3} />
@@ -223,7 +223,7 @@ export function FacePass() {
           <Step x={m.X(11)} y={m.Y(-2.4)} n={3} />
           <Pt x={m.X(0)} y={m.Y(22)} label="X44 Z0" pos="nw" cls="t-mono t-sm" />
           <Pt x={m.X(0)} y={m.Y(-0.8)} label="X−1,6" pos="sw" cls="t-mono t-cut t-b t-sm" />
-          <T x={m.X(-14)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
+          <T x={m.X(-14)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt ⌀40</T>
           <T x={m.X(3)} y={m.Y(16) + 4} cls="t-mut t-sm">zbiera ok. 0,5</T>
         </g>
       )}

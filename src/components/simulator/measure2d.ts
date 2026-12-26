@@ -12,7 +12,7 @@ import { arcParams, planeAxes, pointAt, type Segment, type Vec3 } from "@/lib/pa
     położysz linię wymiarową), punkt–linia i linia–linia równoległe (prostopadle do linii),
     łuk działa jak jego środek; dwie linie nierównoległe dają kąt.
   • „Kąt”: dwie linie — kąt między nimi, po stronie wskazanych miejsc.
-  • „Ø/R”: okrąg pełny (otwór, kieszeń) — średnica, łuk — promień.
+  • „⌀/R”: okrąg pełny (otwór, kieszeń) — średnica, łuk — promień.
   Współrzędne [h, v] to osie rzutu: frezarka X/Y, tokarka Z/X (promień).
 */
 

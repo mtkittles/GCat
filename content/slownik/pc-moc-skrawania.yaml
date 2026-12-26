@@ -16,12 +16,12 @@ formulas:
       - Q — wydajność skrawania, cm³/min
       - kc — właściwy opór skrawania, N/mm²
     example: 'Q 49,7 cm³/min, kc 1500 N/mm²: Pc = 49,7 · 1500 / 60 000 = 1,24 kW.'
-  - expr: Pc = ap · ae · Vf · kc / (60 · 10⁶)
+  - expr: Pc = ap · ae · vf · kc / (60 · 10⁶)
     where:
-      - 'frezowanie: ap i ae w mm, Vf w mm/min'
-  - expr: Pc = Vc · ap · f · kc / (60 · 10³)
+      - 'frezowanie: ap i ae w mm, vf w mm/min'
+  - expr: Pc = vc · ap · f · kc / (60 · 10³)
     where:
-      - 'toczenie: Vc w m/min, ap w mm, f w mm/obr'
+      - 'toczenie: vc w m/min, ap w mm, f w mm/obr'
 see: []
 diagram: ''
 sources:

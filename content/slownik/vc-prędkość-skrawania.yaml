@@ -1,23 +1,23 @@
-term: Vc — prędkość skrawania
+term: vc — prędkość skrawania
 anchor: vc-prędkość-skrawania
 order: 680
 aliases:
-  - Vc
+  - vc
   - prędkość skrawania
 def: >-
   Prędkość, z jaką powierzchnia materiału przesuwa się względem ostrza, w
-  metrach na minutę. Zależy od średnicy i obrotów. To Vc, a nie obroty, dobiera
+  metrach na minutę. Zależy od średnicy i obrotów. To vc, a nie obroty, dobiera
   się z katalogu narzędzia dla danego materiału.
 formulas:
-  - expr: Vc = π · D · n / 1000
+  - expr: vc = π · D · n / 1000
     where:
-      - Vc — prędkość skrawania, m/min
+      - vc — prędkość skrawania, m/min
       - >-
         D — średnica narzędzia (frezowanie, wiercenie) albo obrabiana średnica
         detalu (toczenie), mm
       - n — obroty wrzeciona, obr/min
     example: >-
-      Wałek ⌀50 mm, 2000 obr/min: Vc = π · 50 · 2000 / 1000 ≈ 314 m/min. Wałek
+      Wałek ⌀50 mm, 2000 obr/min: vc = π · 50 · 2000 / 1000 ≈ 314 m/min. Wałek
       ⌀80 mm przy tych samych obrotach: 503 m/min.
 see:
   - g96-g97

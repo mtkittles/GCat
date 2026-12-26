@@ -123,12 +123,12 @@ Jeżeli producent dopuszcza oba zastosowania i dany profil, tym samym frezem mo�
 
 Posuw na ostrze dotyczy obwodu freza, a program prowadzi jego oś. Oś krąży po mniejszym okręgu, więc jej posuw jest mniejszy od posuwu na obwodzie:
 
-<Wzor f="V_{fm} = f_z \cdot z \cdot n \\ V_f = V_{fm} \cdot \frac{D_o - D}{D_o}" legend="V_{fm} — posuw na obwodzie freza [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]; V_f — posuw osi freza [mm/min]; D_o — średnica gwintu [mm]; D — średnica freza [mm]" caption="Posuw na obwodzie; Posuw osi freza" />
+<Wzor f="v_{fm} = f_z \cdot z \cdot n \\ v_f = v_{fm} \cdot \frac{D_o - D}{D_o}" legend="v_{fm} — posuw na obwodzie freza [mm/min]; f_z — posuw na ostrze [mm]; z — liczba ostrzy; n — obroty wrzeciona [obr/min]; v_f — posuw osi freza [mm/min]; D_o — średnica gwintu [mm]; D — średnica freza [mm]" caption="Posuw na obwodzie; Posuw osi freza" />
 
 ## Dane przykładu \{#dane-przykladu}
 
 <Note kind="warn">
-  Prędkość skrawania \[\[Vc|Vc]], posuw na ostrze \[\[fz|fz]] i liczbę przejść promieniowych podaje katalog producenta freza. Wartości poniżej służą tylko do rachunku.
+  Prędkość skrawania \[\[vc|vc]], posuw na ostrze \[\[fz|fz]] i liczbę przejść promieniowych podaje katalog producenta freza. Wartości poniżej służą tylko do rachunku.
 </Note>
 
 <Table caption="Dane programu z sekcji „W G-kodzie”, przyjęte do rachunku" uklad="liczby">
@@ -136,14 +136,14 @@ Posuw na ostrze dotyczy obwodu freza, a program prowadzi jego oś. Oś krąży p
   | ----------------- | ---------------- | ----------- |
   | gwint             | M16 × 2          | —           |
   | frez D            | ⌀12 mm, 4 ostrza | T2          |
-  | Vc                | 100 m/min        | —           |
+  | vc                | 100 m/min        | —           |
   | fz                | 0,05 mm          | —           |
   | obroty n          | 2653 obr/min     | S2653       |
   | posuw na obwodzie | 531 mm/min       | —           |
   | posuw osi freza   | 133 mm/min       | F133        |
 </Table>
 
-<Wzor f="n = \frac{100 \cdot 1000}{\pi \cdot 12} \approx 2653\ \text{obr/min} \\ A = \frac{16 - 12}{2} = 2\ \text{mm} \\ V_{fm} = 0,05 \cdot 4 \cdot 2653 \approx 531\ \text{mm/min} \\ V_f = 531 \cdot \frac{16 - 12}{16} \approx 133\ \text{mm/min}" caption="Obroty; Promień toru osi; Posuw na obwodzie; Posuw osi freza" kind="obliczenie" />
+<Wzor f="n = \frac{100 \cdot 1000}{\pi \cdot 12} \approx 2653\ \text{obr/min} \\ A = \frac{16 - 12}{2} = 2\ \text{mm} \\ v_{fm} = 0,05 \cdot 4 \cdot 2653 \approx 531\ \text{mm/min} \\ v_f = 531 \cdot \frac{16 - 12}{16} \approx 133\ \text{mm/min}" caption="Obroty; Promień toru osi; Posuw na obwodzie; Posuw osi freza" kind="obliczenie" />
 
 Przy trzech ostrzach ten sam rachunek daje ok. 100 mm/min. Liczbę ostrzy podaje komentarz przy T2. Otwór pod gwint przyjęto jak pod gwintownik skrawający: 16 − 2 = 14 mm. Wzory: [Prędkość skrawania](/technologia/obliczenia/predkosc-skrawania), [Posuw](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 

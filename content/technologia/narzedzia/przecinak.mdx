@@ -107,7 +107,7 @@ Rowek czołowy albo wewnętrzny wymaga oprawki do takiego rowka. Posuw boczny, n
   | drgania, nierówna ścianka nacięcia              | za długi wysięg ostrza               | wysięg ustawiony do średnicy pręta               |
 </Table>
 
-**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania \[\[Vc|Vc]] i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw około 2 mm przed osią, nawet o 75%, i zatrzymać go około 0,5 mm przed osią. Redukcję dobiera się do płytki, materiału i sposobu odbioru części. Przechwyt części wrzecionem przeciwnym to osobny wariant, opisany w instrukcji konkretnej maszyny.
+**Posuw przy osi.** Przy osi średnica spada do zera, więc przy G96 obroty rosną do limitu G50, a prędkość skrawania \[\[vc|vc]] i tak maleje. Sandvik Coromant zaleca zmniejszyć posuw około 2 mm przed osią, nawet o 75%, i zatrzymać go około 0,5 mm przed osią. Redukcję dobiera się do płytki, materiału i sposobu odbioru części. Przechwyt części wrzecionem przeciwnym to osobny wariant, opisany w instrukcji konkretnej maszyny.
 
 ## Przykład obliczeniowy \{#przyklad-obliczeniowy}
 
@@ -117,12 +117,12 @@ Rowek czołowy albo wewnętrzny wymaga oprawki do takiego rowka. Posuw boczny, n
 
 Dwa milimetry przed osią pręta pozostaje średnica 4 mm. W tym przykładzie zmniejszamy posuw o 75%, czyli zostawiamy jedną czwartą wartości początkowej. Z 0,100 mm/obr otrzymujemy 0,025 mm/obr.
 
-<Wzor f="f_o = f \cdot (1 - r) \\ V_c = \frac{\pi \cdot D \cdot n}{1000}" legend="f_o — posuw przy osi [mm/obr]; f — posuw na pełnej średnicy [mm/obr]; r — udział odejmowany od posuwu (0,75 = zmniejszenie o 75%) [–]; V_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Posuw przy osi; Prędkość skrawania" />
+<Wzor f="f_o = f \cdot (1 - r) \\ v_c = \frac{\pi \cdot D \cdot n}{1000}" legend="f_o — posuw przy osi [mm/obr]; f — posuw na pełnej średnicy [mm/obr]; r — udział odejmowany od posuwu (0,75 = zmniejszenie o 75%) [–]; v_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Posuw przy osi; Prędkość skrawania" />
 
-<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ n = \frac{1000 \cdot 120}{\pi \cdot 4} = 9549,3\ \text{obr/min} \\ V_c = \frac{\pi \cdot 4 \cdot 2500}{1000} = 31,42\ \text{m/min}" caption="Posuw przy osi; Obroty z G96 bez limitu przy ⌀4; Prędkość skrawania przy ⌀4 i limicie G50" kind="obliczenie" />
+<Wzor f="f_o = 0,1 \cdot (1 - 0,75) = 0,025\ \text{mm/obr} \\ n = \frac{1000 \cdot 120}{\pi \cdot 4} = 9549,3\ \text{obr/min} \\ v_c = \frac{\pi \cdot 4 \cdot 2500}{1000} = 31,42\ \text{m/min}" caption="Posuw przy osi; Obroty z G96 bez limitu przy ⌀4; Prędkość skrawania przy ⌀4 i limicie G50" kind="obliczenie" />
 
 <Table caption="G96 S120, limit G50 S2500 (działa poniżej ⌀15,28) — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
-  | X \[mm] | Odległość od osi \[mm] | n \[obr/min] | Vc \[m/min] | f dalej \[mm/obr] |
+  | X \[mm] | Odległość od osi \[mm] | n \[obr/min] | vc \[m/min] | f dalej \[mm/obr] |
   | ------- | ---------------------- | ------------ | ----------- | ----------------- |
   | 40      | 20                     | 955          | 120         | 0,100             |
   | 4       | 2                      | 2500         | 31,42       | 0,025             |

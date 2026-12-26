@@ -124,7 +124,7 @@ export interface WorkedStory {
   stock?: [number, number, number, number];
   /** Kontur gotowy w XY: prostokąt z promieniem naroży albo okrąg (kieszeń okrągła). */
   part?: { x: [number, number]; y: [number, number]; r?: number } | { cx: number; cy: number; d: number };
-  /** Toczenie: pręt Ø`d` od Z `z[0]` do `z[1]` — widok Z w prawo, X w górę (górna połowa). */
+  /** Toczenie: pręt ⌀`d` od Z `z[0]` do `z[1]` — widok Z w prawo, X w górę (górna połowa). */
   bar?: { d: number; z: [number, number] };
   /** Średnica freza — okrąg na końcu bieżącej linii (frezowanie). */
   tool?: number;

@@ -32,7 +32,7 @@ export const WarstwaNaddatku = zPrzykladem(function WarstwaNaddatku({ wariant }:
       legend={[["allow", "warstwa do zebrania"], ["bad", "brak materiału"], ["acc", "ostrze"], "stock"]}
       caption={roz
         ? <>Okrąg D leży na osi z programu. Warstwa przesadzona {k} razy. Rozwiertak prowadzi się w otworze wstępnym, więc nie zakładaj, że przesunie oś.</>
-        : <>Okrąg Ø30 leży na osi z programu, okrąg Ø29,6 — na osi otworu wstępnego. Warstwa przesadzona {k} razy, przekrój dwóch idealnych równoległych walców.</>}
+        : <>Okrąg ⌀30 leży na osi z programu, okrąg ⌀29,6 — na osi otworu wstępnego. Warstwa przesadzona {k} razy, przekrój dwóch idealnych równoległych walców.</>}
       notes={<div className="wzor-suwaki fig-ws">
         {roz ? <>
           <div className="ws-row rz-pole"><label htmlFor={`${id}d`}>Zmierzona średnica przed obróbką [mm]</label>
@@ -41,11 +41,11 @@ export const WarstwaNaddatku = zPrzykladem(function WarstwaNaddatku({ wariant }:
           <Suwak id={`${id}e`} n="Przesunięcie osi otworu" sym="e" min={0} max={0.15} step={0.01} v={eR} set={setER} txt={`${pl(eR)} mm`} />
         </> : <Przyciski label="Oś otworu wstępnego" radio v={eW} set={setEW} items={[["0", "Oś zgodna"], ["0.15", "Przesunięta o 0,15"], ["0.25", "Przesunięta o 0,25"]]} />}
         <dl className="mht-dl" aria-live="polite">
-          <div><dt>a (na Ø)</dt><dd>{pl(a, 3)} mm</dd></div>
+          <div><dt>a (na ⌀)</dt><dd>{pl(a, 3)} mm</dd></div>
           <div><dt>a/2</dt><dd>{pl(a2, 3)} mm na stronę</dd></div>
           {e > 0 && <div><dt>Warstwa</dt><dd>od <b className={w.min < 0 ? "t-bad" : undefined}>{pl(w.min, 3)}</b> do {pl(w.max, 3)} mm</dd></div>}
           <div><dt>Pod ostrzem</dt><dd>{pod > 0 ? `${pl(pod, 3)} mm` : "ostrze nie skrawa"}</dd></div>
-          {hart && <div><dt>Hartner</dt><dd>{pl(hart.od, 1)}{hart.od !== hart.dla ? `–${pl(hart.dla, 1)}` : ""} mm na Ø do ⌀{hart.do}</dd></div>}
+          {hart && <div><dt>Hartner</dt><dd>{pl(hart.od, 1)}{hart.od !== hart.dla ? `–${pl(hart.dla, 1)}` : ""} mm na ⌀ do ⌀{hart.do}</dd></div>}
         </dl>
         <p className="t83-dna">{w.min < 0
           ? `Po jednej stronie brakuje ${pl(-w.min, 3)} mm materiału: ${roz ? "rozwiertak nie zbierze tam warstwy, a otwór zostaje przesunięty" : "ostrze nie dotknie tam ścianki i położenia nie poprawi"}.`
@@ -67,8 +67,8 @@ export const WarstwaNaddatku = zPrzykladem(function WarstwaNaddatku({ wariant }:
         {e > 0 && <><line x1={cx + ex} x2={cx + ex} y1={cy - 16} y2={cy + 16} className="p-cons" /><Dim c={c} x1={cx} y1={cy + 34} x2={cx + ex} y2={cy + 34} label="e" lside={1} /></>}
         <path d={P([tip, [tip[0] - 14 * Math.cos(fi - 0.35), tip[1] + 14 * Math.sin(fi - 0.35)], [tip[0] - 14 * Math.cos(fi + 0.35), tip[1] + 14 * Math.sin(fi + 0.35)]])} className="cutter" />
         <circle cx={tip[0]} cy={tip[1]} r={2.6} className={pod > 0 ? "pt-acc" : "pt"} />
-        <T x={352} y={30} anchor="end" cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "Ø30: oś z programu"}</T>
-        <T x={352} y={46} anchor="end" cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "Ø29,6: otwór wstępny"}</T>
+        <T x={352} y={30} anchor="end" cls="t-sm">{roz ? `D = ${pl(D, 0)}: oś z programu` : "⌀30: oś z programu"}</T>
+        <T x={352} y={46} anchor="end" cls="t-sm">{roz ? `d = ${pl(d)}: otwór wstępny` : "⌀29,6: otwór wstępny"}</T>
         <T x={352} y={210} anchor="end" cls="t-sm t-dim">warstwa ×{k}</T>
       </g>}
     </Fig>
@@ -93,7 +93,7 @@ export function PrzejscieRozwiercania() {
         <path d={P([[cxW - wl, Y(zW + L140)], [cxW, Y(zW)], [cxW + wl, Y(zW + L140)]], false)} className="p-acc thick" fill="none" />
         <path d={P([[cxW - wl, Y(zW + L118 - 0.3)], [cxW, Y(zW - 0.3) + 6], [cxW + wl, Y(zW + L118 - 0.3)]], false)} className="p-ext" fill="none" strokeDasharray="3 3" />
         <line x1={cxW - wl - 6} x2={cxW + wl + 44} y1={Y(zW + L140)} y2={Y(zW + L140)} className="p-cons" />
-        <T x={cxW + wl + 6} y={Y(zW + L140) + 13} cls="t-sm">pełna Ø: Z{pl(zW + L140)}</T>
+        <T x={cxW + wl + 6} y={Y(zW + L140) + 13} cls="t-sm">pełna ⌀: Z{pl(zW + L140)}</T>
         <T x={cxW} y={Y(zW) + 14} anchor="middle" cls="t-sm t-mono">Z−23</T>
         <Step x={cxW - wl - 12} y={18} n={1} />
         {/* rozwiertak, nakrój 45° */}
@@ -149,13 +149,13 @@ export function CyklRozwiercania() {
   );
 }
 
-/* ================= 04.13: kontrola Ø10 H7 — średnicówka i sprawdzian ================= */
+/* ================= 04.13: kontrola ⌀10 H7 — średnicówka i sprawdzian ================= */
 const ODCZYTY = [10.006, 10.012, 10.018];
 export function PomiarH7() {
   const [tryb, setTryb] = useState("s"), [t0, setT0] = useState(0), [ref, t, play, setPlay] = useClock(), g = granicaH7(10);
   const X = (d: number) => r1(40 + (d - 9.995) * 9333), u = play ? ((t - t0) / 5) % 1 : 0.75; // bez ruchu: nieprzechodnia dosunięta do otworu
   return (
-    <Fig id="rzh" title="Ø10 H7: odczyty średnicówki i sprawdzian graniczny" h={tryb === "s" ? 150 : 214}
+    <Fig id="rzh" title="⌀10 H7: odczyty średnicówki i sprawdzian graniczny" h={tryb === "s" ? 150 : 214}
       legend={tryb === "s" ? [["acc", "granice 10,000–10,015"], ["bad", "poza granicą"]] : [["frez", "sprawdzian"], ["bad", "oznaczenie strony nieprzechodniej"], "stock"]}
       caption={tryb === "s"
         ? <>Największy odczyt z kilku przekrojów i dwóch kierunków dla trzech otworów. To odczyt granic, nie pełna ocena zgodności: potrzebna jeszcze niepewność i reguła decyzyjna.</>
@@ -250,7 +250,7 @@ export function NastawaSkali() {
       legend={[["acc", "kreska odniesienia"], ["s2", "ruch suwaka z płytką"]]}
       caption={<>Skala głowicy CoroBore 825: pełny obrót przesuwa płytkę o 0,25 mm promieniowo, więc średnica rośnie o 0,50 mm. Inna głowica — instrukcja jej producenta.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <p className="mz-q">Zadanie: po próbie otwór ma Ø29,980, cel Ø30,000. Ile działek?</p>
+        <p className="mz-q">Zadanie: po próbie otwór ma ⌀29,980, cel ⌀30,000. Ile działek?</p>
         <div className="ia-akcje" role="group" aria-label="Obrót skali">
           <button type="button" className="ia-play" onClick={() => setDz(dz - 1)}>−1 działka</button>
           <button type="button" className="ia-play" onClick={() => setDz(dz + 1)}>+1 działka</button>
@@ -324,7 +324,7 @@ export function GlowiceWytaczarskie() {
           {(!tylko || tylko === "z") && <>
             <line x1={cz - 32} y1={24} x2={cz - 16} y2={24} className="p-ext" /><Step x={cz - 40} y={24} n={1} />
             <line x1={cz - 70} y1={yc + 22} x2={cz - Rb + 4} y2={yc - 2} className="p-ext" /><Step x={cz - 74} y={yc + 28} n={2} />
-            <Dim c={c} x1={cz - Rb} y1={yb + 22} x2={cz + Rb} y2={yb + 22} label="Ø" lside={-1} />
+            <Dim c={c} x1={cz - Rb} y1={yb + 22} x2={cz + Rb} y2={yb + 22} label="⌀" lside={-1} />
           </>}
           {(!tylko || tylko === "d") && <>
             <line x1={cd + Rb - ap} y1={yc + 2} x2={cd + Rb - ap} y2={yc - 42} className="p-ext" />
@@ -332,7 +332,7 @@ export function GlowiceWytaczarskie() {
             <line x1={cd + 74} y1={yc + 22} x2={cd + Rb - 2} y2={yc - 2} className="p-ext" /><Step x={cd + 76} y={yc + 28} n={3} />
             <line x1={cd - 44} y1={44} x2={cd - 18} y2={58} className="p-ext" /><Step x={cd - 50} y={40} n={4} />
             <T x={cd - 8} y={92} anchor="middle" cls="t-sm">odczyt</T>
-            <Dim c={c} x1={cd - Rb} y1={yb + 22} x2={cd + Rb} y2={yb + 22} label="Ø" lside={-1} />
+            <Dim c={c} x1={cd - Rb} y1={yb + 22} x2={cd + Rb} y2={yb + 22} label="⌀" lside={-1} />
           </>}
           {!tylko && <><T x={90} y={254} anchor="middle" cls="t-sm">zgrubna</T><T x={270} y={254} anchor="middle" cls="t-sm">dokładna</T></>}
         </g>;

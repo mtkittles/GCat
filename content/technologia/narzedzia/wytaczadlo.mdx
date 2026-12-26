@@ -96,7 +96,7 @@ Tym różni się od [rozwiertaka](/technologia/narzedzia/rozwiertak), który idz
 
 <Diagram id="tech-wytaczadlo-naddatek" />
 
-Dla dwóch idealnych równoległych walców Ø29,6 i Ø30 naddatek promieniowy przy wspólnej osi wynosi (30 − 29,6) / 2 = 0,20 mm. Przy przesunięciu osi o 0,15 mm warstwa ma od 0,05 do 0,35 mm. Przy 0,25 mm po jednej stronie brakuje 0,05 mm materiału. Nawet przy dodatnich 0,05 mm sprawdź minimalną głębokość skrawania dla płytki.
+Dla dwóch idealnych równoległych walców ⌀29,6 i ⌀30 naddatek promieniowy przy wspólnej osi wynosi (30 − 29,6) / 2 = 0,20 mm. Przy przesunięciu osi o 0,15 mm warstwa ma od 0,05 do 0,35 mm. Przy 0,25 mm po jednej stronie brakuje 0,05 mm materiału. Nawet przy dodatnich 0,05 mm sprawdź minimalną głębokość skrawania dla płytki.
 
 ## Budowa \{#budowa}
 
@@ -107,7 +107,7 @@ Dla dwóch idealnych równoległych walców Ø29,6 i Ø30 naddatek promieniowy p
 * **(3) Ostrze głowicy dokładnej:** jedna płytka na suwaku, który przesuwa nastawa średnicy.
 * **(4) Skala nastawy:** śrubą regulacyjną przesuwasz suwak z płytką. Ze skali odczytujesz zmianę nastawy. Sprawdź w instrukcji, czy skala podaje zmianę promienia, czy średnicy.
 
-<Narzedzie3D id="wytaczadlo" caption="Głowica zgrubna z dwiema płytkami i dokładna z jedną płytką i skalą nastawy. Model startuje od Ø30 jak przykład programu; proporcje poglądowe." />
+<Narzedzie3D id="wytaczadlo" caption="Głowica zgrubna z dwiema płytkami i dokładna z jedną płytką i skalą nastawy. Model startuje od ⌀30 jak przykład programu; proporcje poglądowe." />
 
 ## Rodzaje \{#rodzaje}
 
@@ -138,25 +138,25 @@ Rozdzielczość odczytu i tolerancja wykonanego otworu to różne wielkości. Pr
 ## Dane przykładu \{#dane-przykladu}
 
 <Note kind="warn">
-  Prędkość skrawania \[\[Vc|Vc]], posuw \[\[posuw na obrót|fn]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej głowicy, płytki i materiału. Ten artykuł nie podaje wartości zalecanych.
+  Prędkość skrawania \[\[vc|vc]], posuw \[\[posuw na obrót|fn]] i głębokość skrawania \[\[ap|ap]] podaje katalog producenta dla konkretnej głowicy, płytki i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
 <Table caption="Dane programu z sekcji „W G-kodzie” — wartości przyjęte do rachunku, nie zalecenie" uklad="liczby">
   | Wielkość                | Wartość          | W programie |
   | ----------------------- | ---------------- | ----------- |
   | wybór narzędzia         | głowica dokładna | T10         |
-  | nastawa głowicy         | Ø30 mm           | —           |
-  | otwór wstępny           | Ø29,6 mm         | —           |
+  | nastawa głowicy         | ⌀30 mm           | —           |
+  | otwór wstępny           | ⌀29,6 mm         | —           |
   | ap                      | 0,2 mm           | —           |
-  | Vc                      | 150 m/min        | —           |
+  | vc                      | 150 m/min        | —           |
   | posuw fn                | 0,08 mm/obr      | —           |
   | obroty n                | 1592 obr/min     | S1592       |
   | \[\[posuw minutowy]] vf | 127 mm/min       | F127        |
 </Table>
 
-Sam numer T10 nie ustawia średnicy. Ø30 nastawia się na głowicy przed pracą. Obroty liczy się dla średnicy wytaczanej:
+Sam numer T10 nie ustawia średnicy. ⌀30 nastawia się na głowicy przed pracą. Obroty liczy się dla średnicy wytaczanej:
 
-<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 30} = 1591,55\ \text{obr/min} \\ v_f = 0,08 \cdot 1592 = 127,36\ \text{mm/min}" caption="Obroty dla Ø30; Posuw minutowy po zaokrągleniu n" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 30} = 1591,55\ \text{obr/min} \\ v_f = 0,08 \cdot 1592 = 127,36\ \text{mm/min}" caption="Obroty dla ⌀30; Posuw minutowy po zaokrągleniu n" kind="obliczenie" />
 
 Przeliczenia: [Prędkość skrawania i obroty wrzeciona](/technologia/obliczenia/predkosc-skrawania), [Posuw na ostrze, na obrót i minutowy](/technologia/obliczenia/posuw), [kalkulator](/kalkulator).
 
@@ -185,7 +185,7 @@ Znaczenie G76 dotyczy sterowań FANUC z przykładów w tych kartach. Na innym st
 
 ## W G-kodzie \{#w-g-kodzie}
 
-Na tokarce G76 oznacza cykl gwintowania. Tu chodzi o frezarkę z FANUC 0i-D. Założenia: G54, Z0 na czole płyty 80 × 60 × 20, otwór wstępny Ø29,6 przelotowy, oś X40 Y30. H10 mierzy do wierzchołka płytki.
+Na tokarce G76 oznacza cykl gwintowania. Tu chodzi o frezarkę z FANUC 0i-D. Założenia: G54, Z0 na czole płyty 80 × 60 × 20, otwór wstępny ⌀29,6 przelotowy, oś X40 Y30. H10 mierzy do wierzchołka płytki.
 
 Po dojeździe X40 Y30 poziom początkowy to Z20. Od R2 do Z−25 jest 27 mm posuwu, w tym 2 mm nad detalem. Z−25 to położenie punktu odniesienia narzędzia, 5 mm pod płytą: sprawdź miejsce pod spodem. W otworze nieprzelotowym potrzebna jest geometria dna z rysunku i miejsce na ruch poprzeczny.
 
@@ -193,7 +193,7 @@ Po dojeździe X40 Y30 poziom początkowy to Z20. Od R2 do Z−25 jest 27 mm posu
 
 Symulator GCat nie pokazuje osobno orientacji, odsunięcia, wyjazdu i powrotu do osi. Dlatego program jest do odczytu.
 
-<Code caption="Do odczytu: wytaczanie dokładne Ø30 cyklem G76 z odsunięciem osi narzędzia o 0,2 mm (FANUC 0i-D, frezarka).">
+<Code caption="Do odczytu: wytaczanie dokładne ⌀30 cyklem G76 z odsunięciem osi narzędzia o 0,2 mm (FANUC 0i-D, frezarka).">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -215,7 +215,7 @@ Symulator GCat nie pokazuje osobno orientacji, odsunięcia, wyjazdu i powrotu do
 
 ### Przebieg programu \{#przebieg-programu}
 
-1. `T10 M06` wybiera głowicę dokładną nastawioną na Ø30. `G00 G43 H10 Z50.` włącza korekcję długości.
+1. `T10 M06` wybiera głowicę dokładną nastawioną na ⌀30. `G00 G43 H10 Z50.` włącza korekcję długości.
 2. `S1592 M03` i `M08` włączają obroty i chłodziwo. `G00 X40. Y30.` i `G00 Z20.` ustawiają głowicę nad otworem.
 3. `G98 G76 Z-25. R2. Q0.2 F127` wytacza od R2 do Z−25 na posuwie.
 4. Po osiągnięciu Z−25 wrzeciono zatrzymuje się w określonym położeniu kątowym. W tym przykładzie oś narzędzia przesuwa się o 0,2 mm. Sprawdź, czy przy tej orientacji płytka odchodzi od ścianki i czy po przeciwnej stronie zostaje luz.

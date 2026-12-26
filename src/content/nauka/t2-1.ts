@@ -27,8 +27,8 @@ export const t2_1: LessonDoc = {
     { t: "h", x: "Korekcja zużycia a wymiar", id: "zuzycie" },
     { t: "p", x: "Korekcja X na tokarce jest zwykle w średnicy, tak jak programowanie. Zmierzona średnica trafia do korekcji wprost, bez dzielenia na pół." },
     { t: "table", head: ["Pomiar", "Rysunek", "Zużycie X"], rows: [
-      ["Ø30,04", "Ø30,00", "−0,04"],
-      ["Ø29,97", "Ø30,00", "+0,03"],
+      ["⌀30,04", "⌀30,00", "−0,04"],
+      ["⌀29,97", "⌀30,00", "+0,03"],
     ], caption: "Za duża średnica — korekcja w minus, nóż podejdzie bliżej osi. Inaczej niż przy korekcji promienia frezu, tu nie dzieli się odchyłki na pół." },
 
     { t: "h", x: "Plan narzędzi wałka", id: "plan" },
@@ -37,7 +37,7 @@ export const t2_1: LessonDoc = {
       ["`T0202`", "nóż wykańczający VBMT R0,4", "T3–T5"],
       ["`T0303`", "nóż do rowków 3 mm", "T6"],
       ["`T0404`", "nóż do gwintów 60°, płytka 1,5 mm", "T7"],
-      ["`T0505`", "wiertło Ø8", "T6"],
+      ["`T0505`", "wiertło ⌀8", "T6"],
     ] },
   ],
 
@@ -70,7 +70,7 @@ export const t2_1: LessonDoc = {
       intro: "Słowo T i korekcja zużycia.",
       questions: [
         { kind: "gap", q: "Wywołaj nóż z pozycji 4 z korekcją 4.", template: "T{0}", answers: [["0404"]], why: "Dwie cyfry pozycji, dwie cyfry korekcji." },
-        { kind: "gap", q: "Średnica wyszła Ø25,06 zamiast Ø25,00. O ile zmienisz zużycie X (korekcja w średnicy)?", template: "{0}", answers: [["-0.06", "-0,06", "-.06"]], why: "Korekcja X w średnicy — cała odchyłka, w minus." },
+        { kind: "gap", q: "Średnica wyszła ⌀25,06 zamiast ⌀25,00. O ile zmienisz zużycie X (korekcja w średnicy)?", template: "{0}", answers: [["-0.06", "-0,06", "-.06"]], why: "Korekcja X w średnicy — cała odchyłka, w minus." },
         { kind: "gap", q: "W przykładzie zamiast `T0202` wpisano `T0201`. W tabeli geometria X noża 1 to −182,400, noża 2 to −176,100 (w średnicy). O ile w średnicy rozminie się tor noża 2 z programem?", template: "{0} mm", answers: [["6,3", "6.3"]], why: "Nóż 2 jedzie z przesunięciem zmierzonym dla noża 1. Błąd to różnica geometrii: 182,4 − 176,1 = 6,3 mm w średnicy, czyli 3,15 mm na stronę. Każdy wymiar w X wyjdzie przesunięty o tyle samo." },
         { kind: "choice", q: "Co robi `T0100`?", options: ["zostawia nóż 1 i wyłącza korekcję", "wybiera nóż 100", "wymienia nóż na 1 z korekcją 100", "alarm"], answer: 0, why: "Korekcja 00 oznacza brak korekcji." },
         { kind: "order", q: "Ułóż zmianę noża.", items: ["T0202", "G28 W0.", "G00 X44. Z2.", "G28 U0.", "G96 S250 M03"], answer: [3, 1, 0, 4, 2], why: "Odjazd X, odjazd Z, obrót głowicy, obroty, dojazd." },
@@ -98,7 +98,7 @@ export const t2_1: LessonDoc = {
     { kind: "choice", review: "T1.3", q: "Dlaczego po toczeniu zewnętrznym odjazd zaczyna się od X?", options: ["nóż wychodzi ponad detal, zanim pojedzie wzdłuż osi", "X jest szybsze", "tak wymaga G28", "bez powodu"], answer: 0, why: "Ruch w Z przy detalu grozi kolizją. Narzędzie wewnętrzne najpierw wychodzi z otworu w Z." },
     { kind: "choice", q: "Co oznaczają ostatnie dwie cyfry w `T0305`?", options: ["numer rejestru korekcji", "pozycję w głowicy", "obroty", "promień naroża"], answer: 0, why: "Pozycja 03, korekcja 05." },
     { kind: "choice", q: "Czy tokarka Fanuc potrzebuje M06 do zmiany noża?", options: ["nie, głowica obraca się po T", "tak, zawsze", "tylko przy T0101", "tylko w G99"], answer: 0, why: "Słowo T od razu obraca głowicę." },
-    { kind: "gap", q: "Zmierzono Ø40,05, rysunek wymaga Ø40,00. O ile zmienisz zużycie X?", template: "{0}", answers: [["-0.05", "-0,05", "-.05"]], why: "Cała odchyłka, bo korekcja X jest w średnicy." },
+    { kind: "gap", q: "Zmierzono ⌀40,05, rysunek wymaga ⌀40,00. O ile zmienisz zużycie X?", template: "{0}", answers: [["-0.05", "-0,05", "-.05"]], why: "Cała odchyłka, bo korekcja X jest w średnicy." },
     { kind: "choice", q: "Co zawiera korekcja geometrii noża?", options: ["odległość ostrza od punktu bazowego głowicy w X i Z", "obroty", "posuw", "numer programu"], answer: 0, why: "Dzięki niej każdy nóż trafia w wymiar z programu." },
     { kind: "token", q: "Wskaż słowo, które **obraca głowicę**.", block: "G28 W0. | T0202 | G96 S250 M03", answer: 1, why: "T0202." },
   ],

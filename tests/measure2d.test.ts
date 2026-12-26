@@ -28,7 +28,7 @@ describe("wymiarowanie 2D", () => {
     expect(geo.arcs.find((a) => a.full)?.r).toBeCloseTo(5);
   });
 
-  it("wskazanie: punkt ma pierwszeństwo, łuk działa w narzędziu Ø/R", () => {
+  it("wskazanie: punkt ma pierwszeństwo, łuk działa w narzędziu ⌀/R", () => {
     expect(nearestPoint(geo.pts, 40.3, 0.2, 1)).toEqual([40, 0]);
     expect(pickEnt(geo, "dist", 20, 0.3, 1)?.t).toBe("l");
     const c = nearestArc(geo.arcs, 65, 25.2, 0.5)!;

@@ -139,7 +139,7 @@ export function BlockRead() {
   return (
     <Fig id="f11rd" code="N90" title="N90 G01 X-5. F400 — co zrobi frez" h={206} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">N90 G01 X-5. F400</Code></>}
-      caption={<>Widok z góry: frez Ø10 stoi przed blokiem w X−20 Y10 na Z−5, a na ostatnich 2 mm drogi (półfabrykat od X−2) przechodzi przez naddatek i staje na konturze X0.</>}
+      caption={<>Widok z góry: frez ⌀10 stoi przed blokiem w X−20 Y10 na Z−5, a na ostatnich 2 mm drogi (półfabrykat od X−2) przechodzi przez naddatek i staje na konturze X0.</>}
       marks={[<>N90 to tylko etykieta</>, <>G01: ruch roboczy po prostej</>, <>X−5: cel w osi X; Y10 i Z−5 zostają, bo blok ich nie podaje</>, <>F400: prędkość ruchu 400 mm/min</>]}>
       {(c) => (
         <g>

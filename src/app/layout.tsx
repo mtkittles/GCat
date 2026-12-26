@@ -38,6 +38,10 @@ import "./pulpit.css";
 // Pliki zmienne (oś wght), podzbiór latin + latin-ext; zakres wag jak w nazwach poniżej. Nazwy zmiennych jak w globals.css.
 const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 600", variable: "--font-inter", display: "swap" });
 const sora = localFont({ src: "./fonts/sora.woff2", weight: "600 800", variable: "--font-sora", display: "swap" });
+// Znaki, których nie ma w trzech krojach: ⌀, Ⓔ Ⓜ Ⓛ Ⓟ, indeksy dolne, Σ (scripts/kroj-znaki.py). Stoi na początku stosu, ale przez
+// unicode-range działa tylko dla tych znaków i pobiera się dopiero, gdy któryś jest na stronie.
+const znaki = localFont({ src: "./fonts/inter-znaki.woff2", weight: "400 800", variable: "--font-znaki", display: "swap", preload: false, adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+03A3, U+2080-209C, U+2300, U+24BA, U+24C1, U+24C2, U+24C5" }] });
 const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 700", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
@@ -79,7 +83,7 @@ const PALETTE_PROGRAMS: PaletteProgram[] = PROGRAMS.map((p) => ({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" data-theme="dark" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="pl" data-theme="dark" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable} ${mono.variable} ${znaki.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">
         {/* Motyw, panel boczny i dźwięk pulpitu ustawiamy przed malowaniem treści (src/lib/ui/prefs.ts). Domyślnie ciemny. */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />

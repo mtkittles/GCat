@@ -10,11 +10,11 @@ def: >-
   liczy się na promieniu, czyli jako połowa różnicy średnic; adresy I i R
   pozostają promieniowe, a przyrost U w systemie A też jest na średnicy.
 formulas:
-  - expr: ap = (D1 − D2) / 2
+  - expr: ap = (D₁ − D₂) / 2
     where:
       - ap — głębokość skrawania (na promieniu), mm
-      - D1 — średnica przed przejściem, mm
-      - D2 — średnica po przejściu, mm
+      - D₁ — średnica przed przejściem, mm
+      - D₂ — średnica po przejściu, mm
     example: >-
       Z ⌀60 na ⌀56: ap = (60 − 56) / 2 = 2 mm. W programie zmiana X o 4, w
       materiale 2 mm na stronę — jak w zadaniu „Zgrubne przejścia wałka”.

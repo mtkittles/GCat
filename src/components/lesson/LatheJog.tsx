@@ -6,7 +6,7 @@ import { Uchwyt } from "@/components/fig-tokarka";
 import { JogList, JogTarget } from "./JogGoals";
 
 /*
-  Tokarka z boku: uchwyt po lewej, pręt Ø40 wystaje 70 mm, Z0 na czole, X0 na osi.
+  Tokarka z boku: uchwyt po lewej, pręt ⌀40 wystaje 70 mm, Z0 na czole, X0 na osi.
   Głowica tylna — nóż nad osią, +X w górę. Odczyt X w średnicy (jak na tokarce),
   z przełącznikiem na promień. Tryb `setZ`: przesunięcie Z nieznane, dopóki uczeń
   nie dotknie czoła i nie zapisze Z0 — jak pomiar zera na maszynie.
@@ -96,7 +96,7 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
       <JogTarget items={items} done={done} win="Wszystkie punkty osiągnięte." />
 
       <div className="jog-read lj-read" aria-live="polite">
-        <span><i>{radius ? "X (r)" : "X (Ø)"}</i>{f3(radius ? r : pos.d)}</span>
+        <span><i>{radius ? "X (r)" : "X (⌀)"}</i>{f3(radius ? r : pos.d)}</span>
         <span><i>{zSet ? "Z" : "Z masz."}</i>{zShown}</span>
       </div>
 
@@ -119,7 +119,7 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
       </div>
 
       <p className={`jog-status${inMat ? " is-bad" : ""}`}>
-        {inMat ? "Ostrze jest w materiale: Z ujemne i średnica mniejsza niż Ø40." :
+        {inMat ? "Ostrze jest w materiale: Z ujemne i średnica mniejsza niż ⌀40." :
           setZ && !zSet ? "Dotknij ostrzem czoła pręta i zapisz tę pozycję jako Z0." :
             onSurface ? "Ostrze dotyka powierzchni pręta." : "Naciśnij + albo − przy wybranej osi."}
       </p>

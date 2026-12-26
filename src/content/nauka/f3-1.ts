@@ -49,7 +49,7 @@ export const f3_1: LessonDoc = {
     data: [
       ["Start", "X40 Y25 Z50 — po `G00 G43 H1 Z50.` (sam Z) i `G00 X40. Y25.` na tej wysokości"],
       ["Przeszkody", "docisk przy lewej krawędzi płytki; Z50 leży wyżej niż docisk, szczęki i oprawka (założenie przykładu)"],
-      ["Narzędzie", "frez Ø10; półfabrykat zaczyna się na X−2"],
+      ["Narzędzie", "frez ⌀10; półfabrykat zaczyna się na X−2"],
       ["Cel", "X−20 Y10, płaszczyzna zbliżenia Z5"],
     ],
     fig: "f31-approach",
@@ -109,7 +109,7 @@ export const f3_1: LessonDoc = {
     { kind: "choice", q: "W jakiej kolejności bezpiecznie najechać nad detal?", options: ["Z w dół, potem XY", "XY wysoko, potem Z w dół", "XY i Z razem", "kolejność nie ma znaczenia"], answer: 1, why: "Najpierw XY na wysokości bezpiecznej, potem sam Z." },
     { kind: "choice", q: "Dlaczego tor `G00` może nie być odcinkiem prostym?", options: ["osie mogą jechać niezależnie, każda z pełną prędkością", "G00 zawsze jedzie po łuku", "przez korektor posuwu", "przez G17"], answer: 0, why: "Oś z krótszą drogą kończy wcześniej." },
     { kind: "choice", q: "Po `G00 Z5.` stoi blok `Z-5.`. Co się stanie?", options: ["zejście z posuwem F", "zejście ruchem szybkim w materiał", "alarm", "nic"], answer: 1, why: "G00 jest modalne. Przed wejściem w materiał musi paść G01." },
-    { kind: "gap", q: "Frez Ø10 ma przejechać obok detalu tak, by jego krawędź była 10 mm od lewej krawędzi detalu (X0). Jaki X środka?", template: "X{0}", answers: [["-15"]], why: "Krawędź w X−10, środek dalej o promień: −10 − 5 = −15." },
+    { kind: "gap", q: "Frez ⌀10 ma przejechać obok detalu tak, by jego krawędź była 10 mm od lewej krawędzi detalu (X0). Jaki X środka?", template: "X{0}", answers: [["-15"]], why: "Krawędź w X−10, środek dalej o promień: −10 − 5 = −15." },
     { kind: "choice", q: "Co wyznacza najmniejszą wysokość przejazdu ruchem szybkim?", options: ["górna powierzchnia detalu", "najwyższa przeszkoda na trasie przejazdu, z zapasem", "położenie zera maszyny", "samo Z0 detalu"], answer: 1, why: "Wartość Z zapisujesz względem zera W, ale dobierasz ją tak, żeby cały zespół narzędziowy przeszedł z zapasem nad najwyższą przeszkodą na trasie — dociskiem, szczęką, śrubą." },
   ],
 

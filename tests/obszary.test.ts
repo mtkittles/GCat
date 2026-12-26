@@ -76,7 +76,7 @@ describe("obszary nauki (V3.0b)", () => {
     expect(PREFS_SCRIPT).toContain('"data-obszar"');
   });
 
-  it("podgląd obliczeń: n = 1000·Vc/(π·D)", () => {
+  it("podgląd obliczeń: n = 1000·vc/(π·D)", () => {
     expect(rpm(150, 10)).toBe(4775);
     expect(rpm(150, 6)).toBe(7958);
   });

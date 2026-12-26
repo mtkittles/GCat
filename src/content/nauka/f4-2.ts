@@ -43,7 +43,7 @@ export const f4_2: LessonDoc = {
 
   theory: [
     { t: "h", x: "Program opisuje detal", id: "idea" },
-    { t: "p", x: "W F3.2 i F3.3 liczyłeś tor środka freza: X−5, Y55, łuki R15. Z korekcją promienia program podaje sam kontur z rysunku, a sterowanie odsuwa środek freza o promień zapisany w rejestrze **D**. Ten sam program pasuje do freza Ø10 i Ø12 — zmienia się tylko wartość w rejestrze." },
+    { t: "p", x: "W F3.2 i F3.3 liczyłeś tor środka freza: X−5, Y55, łuki R15. Z korekcją promienia program podaje sam kontur z rysunku, a sterowanie odsuwa środek freza o promień zapisany w rejestrze **D**. Ten sam program pasuje do freza ⌀10 i ⌀12 — zmienia się tylko wartość w rejestrze." },
 
     { t: "h", x: "Lewa czy prawa", id: "strona" },
     { t: "p", x: "[[G41]] — frez po **lewej** stronie konturu, patrząc w kierunku ruchu. [[G42]] — po **prawej**. [[G40]] wyłącza korekcję. Przy obrotach M03 i zwykłym frezie prawoskrętnym G41 daje [[frezowanie współbieżne]], a G42 — przeciwbieżne." },
@@ -100,7 +100,7 @@ export const f4_2: LessonDoc = {
     {"kind":"bughunt","q":"Kompensacja promienia. Który blok zgłosi alarm na większości sterowań?","program":"G00 X-20. Y10.\nG01 Z-5. F150\nG41 D1 G03 X0. Y10. R10. F400\nG01 Y55.\nG40 G01 X-20.","answer":2,"why":"Kompensacji nie wolno włączać w bloku z łukiem. Najpierw odcinek z G41 (np. do X−10 Y0), dopiero potem G03."},
 
         { kind: "gap", q: "Płytka zmierzona: 50,06 zamiast 50,00. O ile zmienić D?", template: "{0}", answers: [["-0.03", "-0,03"]], why: "Odchyłka +0,06, połowa na każdą stronę: D − 0,03." },
-        { kind: "gap", q: "Program z przykładu, ale założono frez Ø8, a w D1 został promień 5,0 po frezie Ø10. Jaki wymiar zewnętrzny będzie miała płytka zamiast 80 × 50?", template: "{0} × {1}", answers: [["82"], ["52"]], why: "Sterowanie odsuwa środek o 5 mm, a frez ma promień 4 — na każdej stronie zostaje 1 mm materiału więcej. Wymiar rośnie o 2 mm: 82 × 52." },
+        { kind: "gap", q: "Program z przykładu, ale założono frez ⌀8, a w D1 został promień 5,0 po frezie ⌀10. Jaki wymiar zewnętrzny będzie miała płytka zamiast 80 × 50?", template: "{0} × {1}", answers: [["82"], ["52"]], why: "Sterowanie odsuwa środek o 5 mm, a frez ma promień 4 — na każdej stronie zostaje 1 mm materiału więcej. Wymiar rośnie o 2 mm: 82 × 52." },
         { kind: "choice", q: "Kieszeń obiegana przeciwnie do zegara, frez ma być po lewej stronie ruchu. Który kod?", options: ["G41", "G42", "G40", "G43"], answer: 0, why: "Lewa strona — G41." },
         { kind: "choice", q: "Czy można włączyć korekcję blokiem `G41 D1 G02 X10. Y50. R10.`?", options: ["nie — tylko ruchem liniowym", "tak", "tylko na Sinumeriku", "tylko z G91"], answer: 0, why: "Włączanie i wyłączanie korekcji odbywa się na odcinku prostym." },
       ],
@@ -110,7 +110,7 @@ export const f4_2: LessonDoc = {
   pitfalls: [
     { title: "Ruch włączający za krótki", x: "Frez stoi 3 mm od konturu, a promień ma 5 mm. Sterowanie nie ma gdzie przesunąć środka — alarm albo wcięcie w detal." },
     { title: "G42 zamiast G41", x: "Frez przejeżdża po stronie materiału: tor środka leży 5 mm w detalu, a nie 5 mm od niego. Płytka wychodzi o 20 mm mniejsza w każdym kierunku." },
-    { title: "Promień wewnętrzny mniejszy od freza", x: "Naroże wklęsłe R3 frezem Ø10. Środek freza nie zmieści się w takim łuku — alarm. Promień wewnętrzny musi być większy niż promień narzędzia." },
+    { title: "Promień wewnętrzny mniejszy od freza", x: "Naroże wklęsłe R3 frezem ⌀10. Środek freza nie zmieści się w takim łuku — alarm. Promień wewnętrzny musi być większy niż promień narzędzia." },
     { title: "Średnica w rejestrze promienia", x: "Operator wpisuje 10 zamiast 5. Środek freza odsuwa się o 10 mm, płytka wychodzi o 10 mm większa. Sprawdź, czy maszyna trzyma w D promień, czy średnicę." },
   ],
 

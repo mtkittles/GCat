@@ -51,7 +51,7 @@ export const f3_3: LessonDoc = {
     { t: "p", x: "Jeśli odległość między punktami jest większa niż 2·|R|, takiego łuku nie ma — sterowanie powinno zgłosić błąd zgodnie ze swoją tolerancją i diagnostyką. Pełnego okręgu przez R zapisać się nie da, bo start i koniec są w tym samym miejscu. Do tego służą I i J (lekcja F3.4)." },
 
     { t: "h", x: "Naroża płytki", id: "naroza" },
-    { t: "p", x: "Płytka dostaje naroża R10. Frez Ø10 jedzie środkiem o 5 mm dalej od konturu, więc na narożu wypukłym promień jego toru to 10 + 5 = 15. Środek łuku narzędzia pokrywa się ze środkiem naroża detalu." },
+    { t: "p", x: "Płytka dostaje naroża R10. Frez ⌀10 jedzie środkiem o 5 mm dalej od konturu, więc na narożu wypukłym promień jego toru to 10 + 5 = 15. Środek łuku narzędzia pokrywa się ze środkiem naroża detalu." },
     { t: "p", x: "Przy obiegu zgodnym z zegarem wszystkie cztery naroża zewnętrzne to `G02`. Proste odcinki kończą się tam, gdzie zaczyna się łuk: lewa krawędź w Y40, a nie w Y55." },
     { t: "widget", id: "arc" },
   ],
@@ -62,7 +62,7 @@ export const f3_3: LessonDoc = {
     data: [
       ["Kontur gotowy", "płytka 80 × 50, naroża R10; lewe górne naroże ma środek X10 Y40"],
       ["Półfabrykat", "84 × 54 — 2 mm naddatku na bok"],
-      ["Narzędzie", "frez Ø10 (r = 5), tor środka X−5 na lewej krawędzi"],
+      ["Narzędzie", "frez ⌀10 (r = 5), tor środka X−5 na lewej krawędzi"],
       ["Obieg", "zgodnie z zegarem (frezowanie współbieżne przy M03)"],
     ],
     fig: "f33-corner",
@@ -93,8 +93,8 @@ export const f3_3: LessonDoc = {
       intro: "Kierunek i znak R.",
       questions: [
         { kind: "choice", q: "Obieg konturu zewnętrznego zgodnie z zegarem. Którym kodem zaprogramujesz naroża wypukłe?", options: ["G02", "G03", "raz G02, raz G03", "G01"], answer: 0, why: "Przy obiegu zgodnym z zegarem łuki wypukłe też idą zgodnie z zegarem." },
-        { kind: "gap", q: "Naroże detalu R6, frez Ø8, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["10"]], why: "6 + 4 = 10." },
-        { kind: "choice", q: "W przykładzie wpisano `G03 X10. Y55. R15.` zamiast G02. Co zrobi frez?", options: ["pojedzie łukiem wygiętym w stronę detalu i podetnie naroże", "obejdzie naroże jak przy G02", "alarm — zły kierunek", "pojedzie po prostej"], answer: 0, why: "Te same punkty i promień, ale przeciwny kierunek: środek łuku wypada w X−5 Y55, po drugiej stronie cięciwy. Łuk przechodzi przez obszar naroża, a frez Ø10 wcina się w materiał." },
+        { kind: "gap", q: "Naroże detalu R6, frez ⌀8, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["10"]], why: "6 + 4 = 10." },
+        { kind: "choice", q: "W przykładzie wpisano `G03 X10. Y55. R15.` zamiast G02. Co zrobi frez?", options: ["pojedzie łukiem wygiętym w stronę detalu i podetnie naroże", "obejdzie naroże jak przy G02", "alarm — zły kierunek", "pojedzie po prostej"], answer: 0, why: "Te same punkty i promień, ale przeciwny kierunek: środek łuku wypada w X−5 Y55, po drugiej stronie cięciwy. Łuk przechodzi przez obszar naroża, a frez ⌀10 wcina się w materiał." },
         { kind: "choice", q: "Narzędzie stoi w X0 Y0. Blok `G02 X20. Y0. R10.` Ile łuków o tym promieniu i kierunku łączy te punkty?", options: ["jeden — półokrąg ze środkiem w X10 Y0", "dwa: krótki i długi", "żaden — sterowanie zgłosi błąd", "pełny okrąg"], answer: 0, why: "Odległość punktów to 20 mm, czyli dokładnie 2R. Oba możliwe środki wypadają w połowie odcinka, więc dla G02 zostaje jeden łuk 180°." },
         { kind: "choice", q: "Łuk ma 270°. Jaki znak R na Fanucu?", options: ["dodatni", "ujemny", "bez znaczenia", "łuku ponad 180° nie da się zapisać"], answer: 1, why: "Ujemne R wybiera łuk dłuższy niż 180°." },
       ],
@@ -118,10 +118,10 @@ export const f3_3: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "F3.2", q: "Frez Ø10, lewa krawędź detalu w X0. Jaki X środka przy obróbce z zewnątrz?", template: "X{0}", answers: [["-5"]], why: "0 − 5 = −5." },
+    { kind: "gap", review: "F3.2", q: "Frez ⌀10, lewa krawędź detalu w X0. Jaki X środka przy obróbce z zewnątrz?", template: "X{0}", answers: [["-5"]], why: "0 − 5 = −5." },
     { kind: "choice", q: "Co oznacza `G03`?", options: ["łuk zgodnie z zegarem", "łuk przeciwnie do zegara", "ruch szybki", "postój"], answer: 1, why: "G02 — zgodnie, G03 — przeciwnie, patrząc z góry." },
     { kind: "choice", q: "Gdzie zaczyna się łuk `G02 X10. Y55. R15.`?", options: ["w X10 Y55", "w bieżącej pozycji narzędzia", "w zerze W", "w środku łuku"], answer: 1, why: "Blok podaje tylko koniec i promień." },
-    { kind: "gap", q: "Naroże detalu R8, frez Ø12, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["14"]], why: "8 + 6 = 14." },
+    { kind: "gap", q: "Naroże detalu R8, frez ⌀12, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["14"]], why: "8 + 6 = 14." },
     { kind: "choice", q: "Odległość między startem a końcem łuku wynosi 40 mm, w bloku R15. Co się stanie?", options: ["alarm — punkty są dalej niż 2R", "łuk o promieniu 20", "odcinek prosty", "pełny okrąg"], answer: 0, why: "Łuk R15 łączy punkty odległe najwyżej o 30 mm." },
     { kind: "choice", q: "Jak zapisać pełny okrąg?", options: ["przez R ze startem równym końcowi", "przez I i J", "dwoma G01", "nie da się"], answer: 1, why: "R nie określa środka, gdy start i koniec się pokrywają." },
     { kind: "token", q: "Wskaż słowo, które podaje **promień**.", block: "G02 X85. Y40. R15.", answer: 3, why: "R15. — promień łuku." },

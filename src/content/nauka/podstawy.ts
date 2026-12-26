@@ -171,7 +171,7 @@ const p2 = (k: P): LessonDoc => ({
       intro: "Wymiary zespołu narzędziowego w liczbach i w kolejności.",
       questions: [
         { kind: "gap", q: "Frez ma długość L = 92,5 mm. Punkt programowany ma się zatrzymać na Z10. Na jakiej wysokości Z, w modelu kursu, zatrzyma się czoło wrzeciona N?", template: "Z{0}", answers: [["102.5", "102,5"]], why: "N = Z punktu programowanego + L = 10 + 92,5 = 102,5." },
-        { kind: "choice", q: "Kontur na Z−12 biegnie obok docisku, którego górna powierzchnia leży na Z10. Oprawka Ø32 jest szersza od freza i sięga nad docisk. Przy jakim wysięgu (od czoła oprawki do punktu programowanego) oprawka minie docisk?", options: ["30 mm — czoło oprawki będzie na Z18, 8 mm nad dociskiem", "15 mm — czoło oprawki będzie na Z3", "wysięg nie ma znaczenia, liczy się tylko tor freza", "każdy wysięg, bo program prowadzi frez obok docisku"], answer: 0, why: "Czoło oprawki leży na Z punktu programowanego + wysięg: −12 + 30 = 18 (nad dociskiem), −12 + 15 = 3 (poniżej górnej powierzchni docisku — kolizja). Wybierasz najkrótszy wysięg, który daje zapas." },
+        { kind: "choice", q: "Kontur na Z−12 biegnie obok docisku, którego górna powierzchnia leży na Z10. Oprawka ⌀32 jest szersza od freza i sięga nad docisk. Przy jakim wysięgu (od czoła oprawki do punktu programowanego) oprawka minie docisk?", options: ["30 mm — czoło oprawki będzie na Z18, 8 mm nad dociskiem", "15 mm — czoło oprawki będzie na Z3", "wysięg nie ma znaczenia, liczy się tylko tor freza", "każdy wysięg, bo program prowadzi frez obok docisku"], answer: 0, why: "Czoło oprawki leży na Z punktu programowanego + wysięg: −12 + 30 = 18 (nad dociskiem), −12 + 15 = 3 (poniżej górnej powierzchni docisku — kolizja). Wybierasz najkrótszy wysięg, który daje zapas." },
         { kind: "order", q: "Ułóż elementy od wrzeciona do punktu programowanego narzędzia.", items: ["część robocza", "wrzeciono", "część chwytowa narzędzia", "oprawka narzędziowa"], answer: [1, 3, 2, 0], why: "Wrzeciono trzyma oprawkę, oprawka — część chwytową narzędzia, a za nią jest część robocza z ostrzami." },
       ],
     },
@@ -235,11 +235,11 @@ const p3 = (k: P): LessonDoc => ({
 
   worked: {
     title: "Płytka w imadle: dopuszczalna głębokość",
-    intro: "Sytuacja: płytka 80 × 50 × 20 leży w imadle na podkładkach, szczęki obejmują ją na wysokości 14 mm. Kontur zewnętrzny frezem Ø12 ma mieć głębokość 5 mm; frez przechodzi tuż obok płytki, nad szczękami. Rysunek to widok z przodu (rzut XZ).",
+    intro: "Sytuacja: płytka 80 × 50 × 20 leży w imadle na podkładkach, szczęki obejmują ją na wysokości 14 mm. Kontur zewnętrzny frezem ⌀12 ma mieć głębokość 5 mm; frez przechodzi tuż obok płytki, nad szczękami. Rysunek to widok z przodu (rzut XZ).",
     data: [
       ["Przedmiot", "płytka 80 × 50 × 20 na podkładkach; szczęki obejmują 14 mm wysokości"],
       ["Zero W", "lewy przedni narożnik górnej powierzchni — w rzucie XZ lewy górny róg, w rzucie z góry (XY) lewy dolny; Z0 na górnej powierzchni"],
-      ["Narzędzie", "frez Ø12, kontur zewnętrzny tuż obok płytki"],
+      ["Narzędzie", "frez ⌀12, kontur zewnętrzny tuż obok płytki"],
       ["Założenie", "liczymy tylko frez i górną krawędź szczęk; oprawkę i kształt szczęk sprawdza się osobno"],
     ],
     steps: [

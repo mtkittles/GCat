@@ -10,16 +10,16 @@ def: >-
   Liczba obrotów wrzeciona na minutę. W programie podaje ją adres S przy stałych
   obrotach (G97). Obroty wylicza się z prędkości skrawania i średnicy. Jeśli
   wynik przekracza maksymalne obroty wrzeciona, w programie wpisuje się maksimum
-  i skrawa z mniejszą Vc.
+  i skrawa z mniejszą vc.
 formulas:
-  - expr: n = 1000 · Vc / (π · D)
+  - expr: n = 1000 · vc / (π · D)
     where:
       - n — obroty wrzeciona, obr/min
-      - Vc — prędkość skrawania, m/min
+      - vc — prędkość skrawania, m/min
       - >-
         D — średnica narzędzia (frezowanie, wiercenie) albo obrabiana średnica
         detalu (toczenie), mm
-    example: 'Vc 400 m/min, średnica 100 mm: n = 400 · 1000 / (π · 100) ≈ 1273 obr/min.'
+    example: 'vc 400 m/min, średnica 100 mm: n = 400 · 1000 / (π · 100) ≈ 1273 obr/min.'
 see:
   - m03-m05
   - g96-g97

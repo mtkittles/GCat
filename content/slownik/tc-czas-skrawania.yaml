@@ -13,13 +13,13 @@ def: >-
   zmieniają się ze średnicą. Czas cyklu detalu jest dłuższy o dojazdy, wymiany
   narzędzi i postoje.
 formulas:
-  - expr: Tc = L / Vf
+  - expr: Tc = L / vf
     where:
       - Tc — czas skrawania, min
       - L — droga skrawania (z dobiegiem i wybiegiem), mm
-      - Vf — posuw minutowy, mm/min
+      - vf — posuw minutowy, mm/min
     example: >-
-      Planowanie 100 mm z dobiegiem i wybiegiem po 30 mm przy Vf 800 mm/min: Tc
+      Planowanie 100 mm z dobiegiem i wybiegiem po 30 mm przy vf 800 mm/min: Tc
       = 160 / 800 = 0,2 min = 12 s na przejście.
   - expr: Tc = L / (f · n)
     where:

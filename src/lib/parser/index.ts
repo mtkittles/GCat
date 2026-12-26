@@ -952,7 +952,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       }
       allSegments.push(...out);
       const le = lineMap.get(i);
-      if (le) { le.segments.push(...out); le.description += ` · ${depths.length} przejść, rdzeń Ø${fmt(root * 2)}, wysokość zwoju ${fmt(k)} mm`; }
+      if (le) { le.segments.push(...out); le.description += ` · ${depths.length} przejść, rdzeń ⌀${fmt(root * 2)}, wysokość zwoju ${fmt(k)} mm`; }
       state = { ...state, pos: { ...start }, prog: { ...start } };
     };
 

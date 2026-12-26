@@ -41,12 +41,12 @@ tagi:
   - obroty
 ---
 
-Frezujesz bok płytki frezem ⌀20 z czterema ostrzami. Katalog podaje \[\[Vc]] i \[\[fz]], a program potrzebuje S i F. Rachunek jest krótki. Kłopot zaczyna się, gdy obroty z rachunku są większe niż te, które wolno ustawić. Wtedy sama zmiana S nie wystarczy.
+Frezujesz bok płytki frezem ⌀20 z czterema ostrzami. Katalog podaje \[\[vc]] i \[\[fz]], a program potrzebuje S i F. Rachunek jest krótki. Kłopot zaczyna się, gdy obroty z rachunku są większe niż te, które wolno ustawić. Wtedy sama zmiana S nie wystarczy.
 
 ## Od katalogu do nastaw \{#teoria}
 
 1. **Materiał i frez.** Ustal [grupę materiału](/technologia/plytki-iso/grupy-materialowe-iso-513) i wybierz [frez](/technologia/narzedzia/rodzaje-frezow) do powierzchni.
-2. **Vc i fz.** Odczytaj je z katalogu dla tego frezu, materiału i szerokości skrawania.
+2. **vc i fz.** Odczytaj je z katalogu dla tego frezu, materiału i szerokości skrawania.
 3. **Głębokość \[\[ap|ap]] i szerokość \[\[ae|ae]].** Sprawdź, czy przy tej szerokości trzeba [skorygować posuw](/technologia/obliczenia/grubosc-wiora). Gdy ae jest równe połowie średnicy albo większe, największa grubość warstwy przy kącie przystawienia 90° równa się fz.
 4. **S.** [Oblicz obroty](/technologia/obliczenia/predkosc-skrawania) i porównaj je z limitem obrabiarki, oprawki i frezu.
 5. **F.** [Oblicz posuw](/technologia/obliczenia/posuw) dla obrotów, które naprawdę wpiszesz do programu.
@@ -58,7 +58,7 @@ Frezujesz bok płytki frezem ⌀20 z czterema ostrzami. Katalog podaje \[\[Vc]] 
 
 ## Przykład bez limitu \{#przyklad}
 
-Dane: D = 20 mm, z = 4, Vc = 150 m/min, fz = 0,05 mm, ap = 2 mm, ae = 10 mm.
+Dane: D = 20 mm, z = 4, vc = 150 m/min, fz = 0,05 mm, ap = 2 mm, ae = 10 mm.
 
 <Wzor f="n = \frac{150 \cdot 1000}{\pi \cdot 20} \approx 2387\ \text{obr/min} \\ v_f = 0,05 \cdot 4 \cdot 2387 \approx 477\ \text{mm/min}" caption="Obroty wrzeciona; Posuw minutowy" kind="obliczenie" />
 
@@ -68,7 +68,7 @@ Do programu trafiają S2387 i F477 w trybie G94, czyli w milimetrach na minutę.
 
 Załóż, że wolno ustawić najwyżej 2000 obr/min. Prędkość skrawania spada razem z obrotami:
 
-<Wzor f="V_c = \frac{\pi \cdot 20 \cdot 2000}{1000} \approx 125,7\ \text{m/min} \\ v_f = 0,05 \cdot 4 \cdot 2000 = 400\ \text{mm/min}" caption="Prędkość skrawania przy limicie; Posuw przeliczony do nowych obrotów" kind="obliczenie" />
+<Wzor f="v_c = \frac{\pi \cdot 20 \cdot 2000}{1000} \approx 125,7\ \text{m/min} \\ v_f = 0,05 \cdot 4 \cdot 2000 = 400\ \text{mm/min}" caption="Prędkość skrawania przy limicie; Posuw przeliczony do nowych obrotów" kind="obliczenie" />
 
 Jeśli zmienisz tylko S, a F477 zostanie, posuw na ostrze wzrośnie:
 
@@ -78,14 +78,14 @@ To o 19% więcej, niż zakładał rachunek. Przełącz limit i zobacz, które wi
 
 <Diagram id="tech-dobor-frezowania" />
 
-Przed przyjęciem niższych obrotów sprawdź w katalogu, czy nowa Vc mieści się w zakresie dla tego frezu i materiału.
+Przed przyjęciem niższych obrotów sprawdź w katalogu, czy nowa vc mieści się w zakresie dla tego frezu i materiału.
 
 ## Czas i wydajność \{#czas-i-wydajnosc}
 
 Porównaj 100 mm drogi w materiale. Objętość jest za każdym razem ta sama, zmienia się czas.
 
 <Table caption="Te same 100 mm przy trzech parach S i F, bez rozpędzania osi" uklad="liczby">
-  | Nastawy    | Vc \[m/min] | fz \[mm] | Q \[cm³/min] | Czas \[s] |
+  | Nastawy    | vc \[m/min] | fz \[mm] | Q \[cm³/min] | Czas \[s] |
   | ---------- | ----------- | -------- | ------------ | --------- |
   | S2387 F477 | 150         | 0,050    | 9,5          | 12,6      |
   | S2000 F400 | 126         | 0,050    | 8,0          | 15,0      |
@@ -101,7 +101,7 @@ Wynik zgadza się z objętością warstwy: 2 · 10 · 100 = 2000 mm³, czyli 2 c
 * **Zmiana samego S.** W trybie G94 posuw minutowy nie zależy od obrotów. Po każdej zmianie S przelicz F.
 * **Pokrętło obrotów.** Korekcja obrotów na pulpicie działa tak samo: przy G94 zmienia fz, choć program zostaje bez zmian.
 * **Liczba ostrzy.** Do wzoru wchodzi z frezu, który masz w oprawce. Zamiana frezu czteroostrzowego na dwuostrzowy przy tym samym F podwaja fz.
-* **Czas przejścia.** Mniejsza Vc wydłuża przejście, jeśli zachowasz fz. Nie nadrabiaj czasu posuwem bez sprawdzenia zakresu fz w katalogu.
+* **Czas przejścia.** Mniejsza vc wydłuża przejście, jeśli zachowasz fz. Nie nadrabiaj czasu posuwem bez sprawdzenia zakresu fz w katalogu.
 
 ## W G-kodzie \{#w-g-kodzie}
 

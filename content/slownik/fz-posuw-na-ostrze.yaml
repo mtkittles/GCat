@@ -9,14 +9,14 @@ def: >-
   grubości wióra — ta zależy też od szerokości skrawania ae i kąta
   przystawienia. Podstawowy parametr doboru posuwu przy frezowaniu.
 formulas:
-  - expr: fz = Vf / (n · z)
+  - expr: fz = vf / (n · z)
     where:
       - fz — posuw na ostrze, mm
-      - Vf — posuw minutowy, mm/min
+      - vf — posuw minutowy, mm/min
       - n — obroty wrzeciona, obr/min
       - z — liczba ostrzy biorących udział w skrawaniu
     example: >-
-      Frez 4-ostrzowy, 3820 obr/min, Vf 1222 mm/min: fz = 1222 / (3820 · 4) =
+      Frez 4-ostrzowy, 3820 obr/min, vf 1222 mm/min: fz = 1222 / (3820 · 4) =
       0,08 mm.
 see:
   - g94-g95

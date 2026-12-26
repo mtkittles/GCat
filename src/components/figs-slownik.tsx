@@ -139,7 +139,7 @@ export function TapChamferDiag() {
   const yG = top + gw, yN = yG + nak, bottom = yN + zap, dol = bottom + kon + 14, xP = 196;
   return (
     <Fig id="tap-chamfer" code="nakrój" title="Nakrój gwintownika a głębokość otworu" h={262} legend={["con", ["acc", "koniec pełnego gwintu"], "stock", "dim"]}
-      notes={<Code k="dim">L_otw ≥ L_gw + z · P + zapas</Code>}
+      notes={<Code k="dim">otwór ≥ gwint + z · P + zapas</Code>}
       caption={<>Pełny zarys gwintu kończy się tam, gdzie zaczyna się stożkowy nakrój — kilka zwojów wyżej, niż stoi czubek gwintownika. Otwór nieprzelotowy musi więc być głębszy niż gwint o długość nakroju (forma C: 2–3 zwoje, forma E: 1,5–2) i o zapas na wiór nad stożkiem wiertła.</>}>
       {(c) => (
         <g>
@@ -149,10 +149,10 @@ export function TapChamferDiag() {
           <Gwintownik id="slw-gw" x={cx} yTip={yN} d={2 * r} p={P} gw={11 * P} nakroj={nak} l={yN - 14} rowki="proste" />
           <line x1={cx - r - 6} y1={yG} x2={334} y2={yG} className="p-acc" />
           {[top, yN, bottom].map((y) => <line key={y} x1={y === top ? xP : cx + 8} y1={y} x2={y === yN ? 292 : 334} y2={y} className="p-ext" />)}
-          <Dim x1={228} y1={top} x2={228} y2={yG} label="" c={c} /><T x={234} y={(top + yG) / 2 + 4} cls="t-mono t-acc t-b">L_gw</T>
+          <Dim x1={228} y1={top} x2={228} y2={yG} label="" c={c} /><T x={234} y={(top + yG) / 2 + 4} cls="t-mono t-acc t-b">gwint</T>
           <Dim x1={228} y1={yG} x2={228} y2={yN} label="" c={c} /><T x={234} y={(yG + yN) / 2 + 4} cls="t-mono">z · P</T>
           <Dim x1={228} y1={yN} x2={228} y2={bottom} label="" c={c} /><T x={234} y={(yN + bottom) / 2 + 4} cls="t-mono">zapas</T>
-          <Dim x1={314} y1={top} x2={314} y2={bottom} label="" c={c} /><T x={320} y={(top + yG) / 2 + 4} cls="t-mono t-b">L_otw</T>
+          <Dim x1={314} y1={top} x2={314} y2={bottom} label="" c={c} /><T x={320} y={(top + yG) / 2 + 4} cls="t-mono t-b">otwór</T>
           <T x={cx + r + 8} y={28} cls="t-b">gwintownik</T>
           <T x={cx - 14} y={bottom + kon + 2} anchor="end" cls="t-mut t-sm">stożek wiertła</T>
         </g>
@@ -192,9 +192,9 @@ export function RampDiag() {
 export function HelixFeedDiag() {
   const cx = 120, cy = 112, Rm = 72, Rc = 20, Rv = Rm - Rc;
   return (
-    <Fig id="helix-feed" code="Vf" title="Frezowanie otworu po helisie: tor środka i posuw" h={226} legend={["con", "tool", ["cons", "tor środka D_vf"], ["acc", "posuw na obwodzie Vfm"], ["cut", "posuw środka Vf"]]}
-      notes={<><Code k="dim">D_vf = D_m − D_c</Code><Code k="cut">Vf = Vfm · (D_m − D_c) / D_m</Code></>}
-      caption={<>Ostrza krążą po otworze <b>D_m</b>, a środek freza po mniejszym okręgu <b>D_vf</b>. Dlatego posuw środka <b>Vf</b> jest mniejszy od posuwu na obwodzie <b>Vfm</b>.</>}>
+    <Fig id="helix-feed" code="vf" title="Frezowanie otworu po helisie: tor środka i posuw" h={226} legend={["con", "tool", ["cons", "tor środka Dvf"], ["acc", "posuw na obwodzie vfm"], ["cut", "posuw środka vf"]]}
+      notes={<><Code k="dim">Dvf = Dm − Dc</Code><Code k="cut">vf = vfm · (Dm − Dc) / Dm</Code></>}
+      caption={<>Ostrza krążą po otworze <b>Dm</b>, a środek freza po mniejszym okręgu <b>Dvf</b>. Dlatego posuw środka <b>vf</b> jest mniejszy od posuwu na obwodzie <b>vfm</b>.</>}>
       {(c) => (
         <g>
           <rect x={16} y={cy - 92} width={208} height={184} className="p-con plyta" />
@@ -204,18 +204,18 @@ export function HelixFeedDiag() {
           <circle cx={cx + Rv} cy={cy} r={2} className="pt" />
           <path d={`M ${cx + Rv} ${cy - 34} A ${Rv} ${Rv} 0 0 0 ${cx + Rv * Math.cos(-1.1)} ${cy + Rv * Math.sin(-1.1)}`} className="p-cut thick" markerEnd={c.a("cut")} />
           <path d={`M ${cx + Rm} ${cy - 30} A ${Rm} ${Rm} 0 0 0 ${cx + Rm * Math.cos(-1.1)} ${cy + Rm * Math.sin(-1.1)}`} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={cx + Rv - 28} y={cy - 46} anchor="end" cls="t-cut t-b">Vf</T>
-          <T x={cx + Rm + 4} y={cy - 36} cls="t-acc t-b">Vfm</T>
-          <Dim x1={cx - Rm} y1={cy + Rm + 14} x2={cx + Rm} y2={cy + Rm + 14} label="D_m" c={c} lside={-1} cls="t-mono t-b" />
-          <Dim x1={cx - Rv} y1={cy + 30} x2={cx + Rv} y2={cy + 30} label="D_vf" c={c} lside={-1} cls="t-mono" />
-          <Dim x1={cx + Rv - Rc} y1={cy + Rc + 12} x2={cx + Rv + Rc} y2={cy + Rc + 12} label="D_c" c={c} lside={1} cls="t-mono" />
+          <T x={cx + Rv - 28} y={cy - 46} anchor="end" cls="t-cut t-b">vf</T>
+          <T x={cx + Rm + 4} y={cy - 36} cls="t-acc t-b">vfm</T>
+          <Dim x1={cx - Rm} y1={cy + Rm + 14} x2={cx + Rm} y2={cy + Rm + 14} label="Dm" c={c} lside={-1} cls="t-mono t-b" />
+          <Dim x1={cx - Rv} y1={cy + 30} x2={cx + Rv} y2={cy + 30} label="Dvf" c={c} lside={-1} cls="t-mono" />
+          <Dim x1={cx + Rv - Rc} y1={cy + Rc + 12} x2={cx + Rv + Rc} y2={cy + Rc + 12} label="Dc" c={c} lside={1} cls="t-mono" />
 
           <line x1={244} y1={30} x2={244} y2={194} className="p-cons" />
           <T x={302} y={44} anchor="middle" cls="t-b">przykład</T>
-          <T x={302} y={70} anchor="middle" cls="t-mono t-sm">D_m 40, D_c 10</T>
-          <T x={302} y={90} anchor="middle" cls="t-mono t-sm">D_vf = 30 → R15</T>
-          <T x={302} y={118} anchor="middle" cls="t-mono t-sm t-acc">Vfm 300 mm/min</T>
-          <T x={302} y={138} anchor="middle" cls="t-mono t-sm t-cut">Vf = 300 · 30/40</T>
+          <T x={302} y={70} anchor="middle" cls="t-mono t-sm">Dm 40, Dc 10</T>
+          <T x={302} y={90} anchor="middle" cls="t-mono t-sm">Dvf = 30 → R15</T>
+          <T x={302} y={118} anchor="middle" cls="t-mono t-sm t-acc">vfm 300 mm/min</T>
+          <T x={302} y={138} anchor="middle" cls="t-mono t-sm t-cut">vf = 300 · 30/40</T>
           <T x={302} y={156} anchor="middle" cls="t-mono t-sm t-cut">= 225 mm/min</T>
         </g>
       )}
