@@ -480,7 +480,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
         ├── chłodzenie (4)  →  /technologia/tag/chlodzenie
         ├── chropowatość (12)  →  /technologia/tag/chropowatosc
         ├── wysięg (10)  →  /technologia/tag/wysieg
-        ├── bicie (4)  →  /technologia/tag/bicie
+        ├── bicie (5)  →  /technologia/tag/bicie
         ├── mocowanie (11)  →  /technologia/tag/mocowanie
         ├── bazowanie (7)  →  /technologia/tag/bazowanie
         ├── gwint (4)  →  /technologia/tag/gwint
@@ -688,7 +688,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Suwmiarka](https://gcat.pl/pomiar/przyrzady-pomiarowe/suwmiarka) | 489 | 5 | 0 | 0 | 13 | podstawy | szkic |
 | [Mikrometr](https://gcat.pl/pomiar/przyrzady-pomiarowe/mikrometr) | 464 | 4 | 0 | 0 | 7 | podstawy | szkic |
 | [Czujnik zegarowy](https://gcat.pl/pomiar/przyrzady-pomiarowe/czujnik-zegarowy) | 408 | 5 | 0 | 0 | 5 | podstawy | szkic |
-| [Średnicówka czujnikowa](https://gcat.pl/pomiar/przyrzady-pomiarowe/srednicowka) | 367 | 4 | 0 | 0 | 11 | średni | szkic |
+| [Średnicówka czujnikowa](https://gcat.pl/pomiar/przyrzady-pomiarowe/srednicowka) | 373 | 4 | 0 | 0 | 11 | średni | szkic |
 | [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 442 | 5 | 0 | 0 | 11 | średni | szkic |
 
 **Tolerancje geometryczne**

@@ -91,7 +91,7 @@ function BudowaSrednicowki() {
   const s = 1.12, x = 18, y = 74;
   return (
     <Fig id="sra" title="Średnicówka czujnikowa dwupunktowa" h={156}
-      marks={[<>Końcówka ruchoma, jej ruch przechodzi rurą na czujnik</>, <>Płytka centrująca, ustawia końcówki na średnicy</>, <>Kowadełko wymienne, dobrane do zakresu</>, <>Rura, głębokość pomiaru do 100 mm</>, <>Uchwyt izolujący od ciepła dłoni</>, <>Czujnik 0,001 mm</>]}
+      marks={[<>Końcówka ruchoma, jej ruch przechodzi rurą na czujnik</>, <>Płytka centrująca, ustawia końcówki na średnicy</>, <>Kowadełko wymienne, dobrane do zakresu</>, <>Rura, głębokość pomiaru do 100 mm</>, <>Uchwyt</>, <>Czujnik 0,001 mm</>]}
       caption={<>Średnicówka o zakresie 18–35 mm w skali, rozstaw końcówek 26 mm. Kształt głowicy i uchwytu uproszczony.</>}>
       {() => (
         <g>
