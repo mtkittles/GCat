@@ -1044,6 +1044,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke();
       };
       if (o.holder) poly(o.holder, COLORS.holderFill, COLORS.holderEdge);
+      if (o.head) poly(o.head, COLORS.holderFill, COLORS.holderEdge);
       poly(o.insert, COLORS.insertFill, COLORS.insertEdge);
     } else {
       const nose = mode === "lathe" ? noseOf(activeTool) : null;

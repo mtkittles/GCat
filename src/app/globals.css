@@ -1273,7 +1273,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 :is(.fig, .jog-view, .tech-thumb) .noz-otw { fill: color-mix(in srgb, var(--ink) 14%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .walek { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); stroke: none; }
 .fig .walek-kon { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
-:is(.fig, .jog-view, .tech-thumb) .walek-kr { stroke: var(--ink); stroke-width: 1; }
+:is(.fig, .jog-view, .tech-thumb) .walek-kr { fill: none; stroke: var(--ink); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .uchwyt { fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
 :is(.fig, .jog-view, .tech-thumb) .szczeka { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); stroke: var(--ink-2); stroke-width: 1; }
 :is(.fig, .jog-view, .tech-thumb) .urwanie { fill: none; stroke: var(--ink-2); stroke-width: 1; }

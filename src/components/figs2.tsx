@@ -169,7 +169,6 @@ export function WorkOffset() {
 /* ================= G72: planowanie zgrubne ================= */
 export function LatheFace() {
   const zx = (v: number) => 262 + v * 16, xx = (v: number) => 230 - v * 4.9;
-  const prof: [number, number][] = [[-2, 0], [-2, 12], [-8, 12], [-8, 40]];
   return (
     <Fig id="g72" code="G72" title="Planowanie zgrubne warstwami wzdłuż osi X" h={250} legend={["cut", "rap", "walek", "dim"]}
       caption={<>Nóż zbiera materiał z czoła przejściami poprzecznymi, każde głębsze o <b>W</b> w osi Z. Ostatnią warstwę wzdłuż konturu zostawia na <b>G70</b>.</>}>

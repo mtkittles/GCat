@@ -113,3 +113,26 @@ function calyNoz(typ: NozTyp, re?: number): Noz2D {
     krawedz: [[-h * t, h], [0, 0], [h * t, h]],
   };
 }
+
+/** Otoczka wypukła punktów (przeciwnie do wskazówek zegara). */
+function otoczka(p: Pkt[]): Pkt[] {
+  const q = [...p].sort((a, b) => a[0] - b[0] || a[1] - b[1]), x = (o: Pkt, a: Pkt, b: Pkt) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const pol = (l: Pkt[]) => { const h: Pkt[] = []; for (const v of l) { while (h.length > 1 && x(h[h.length - 2], h[h.length - 1], v) <= 0) h.pop(); h.push(v); } return h.slice(0, -1); };
+  return [...pol(q), ...pol(q.reverse())];
+}
+
+/**
+  Oprawka noża zewnętrznego dla dowolnej płytki (symulator): trzonek 25 mm w miejscu z karty (WF 32, głowica 33 mm),
+  a między płytką i trzonkiem głowica jako otoczka tylnej części płytki. Oprawka o κr 75° ma WF 22 (ISO 5610, PSBNR 2525M12),
+  przy 45° trzonek stoi za środkiem płytki.
+*/
+export function oprawkaZewnetrzna(plytka: Pkt[], kr: number, dl = 60): { trzonek: [Pkt, Pkt, Pkt, Pkt]; glowica: Pkt[] } {
+  const { WF, B, LH } = NOZE.zgrubny, sr = plytka.reduce((a, [z]) => a + z / plytka.length, 0);
+  const z0 = kr >= 90 ? WF - B : kr >= 60 ? 22 - B : sr - B / 2, z1 = z0 + B;
+  const trzonek: [Pkt, Pkt, Pkt, Pkt] = [[z0, LH], [z1, LH], [z1, dl], [z0, dl]];
+  const daleko = Math.max(...plytka.map(([z, x]) => Math.hypot(z, x)));
+  const tyl = plytka.filter(([z, x]) => Math.hypot(z, x) > daleko * 0.45);
+  const [zd, xd] = tyl.reduce((a, b) => (b[1] - b[0] * 0.5 < a[1] - a[0] * 0.5 ? b : a));     // dolny prawy róg płytki
+  const bok = Math.min(LH - 2, Math.max(8, xd + (z1 - zd) * 0.65));                            // ścięcie głowicy do tylnej ściany
+  return { trzonek, glowica: otoczka([...tyl, [z0, LH], [z1, LH], [z1, bok]]) };
+}

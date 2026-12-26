@@ -239,7 +239,7 @@ export function HolderBuilder() {
   const kod = `P${k}${odm}N${dir} 2525M${symbolWielkosci(k, okragWpisany(k)) ?? "··"}`;
   return (
     <Fig id="tob" title="Odmiana oprawki: kąt przystawienia" h={250}
-      legend={[["tool", "płytka"], ["acc", "kąt przystawienia κr"], ["cut", "kierunek posuwu"], "stock"]}
+      legend={[["tool", "płytka"], ["acc", "kąt przystawienia κr"], ["cut", "kierunek posuwu"], "walek"]}
       caption={<>Kąty odmian według ISO 5608 i katalogu Tungaloy, widok z góry, rysunek poglądowy. Wielkość w kodzie zmienia się z kształtem, bo każdy kształt ma własne symbole.</>}
       notes={<div className="mht-panel fig-ws">
         <Przyciski label="Odmiana oprawki" v={odm} set={setOdm} items={ODM_KEYS.map((q) => [q, `${q} — ${pl(ODMIANY[q][0], ODMIANY[q][0] % 1 ? 1 : 0)}°`])} />
@@ -253,7 +253,7 @@ export function HolderBuilder() {
       </div>}>
       {(c) => (
         <g>
-          <path d={stock} className="p-con" fill={c.hatch} />
+          <path d={stock} className="p-con walek-kon" />
           <path d={pathR(head)} className="holder" />
           <rect x={r1(shankX - 24)} y={14} width={48} height={42} className="holder" />
           <path d={sciezka(ins)} className={krP > 0 ? "ins" : "p-fill-bad"} />
@@ -291,7 +291,7 @@ export const ProfileAccess = zPrzykladem(function ProfileAccess() {
   const te: Pt = [tip[0] + 60 * Math.cos(rad(a2)), tip[1] - 60 * Math.sin(rad(a2))];
   return (
     <Fig id="tpa" title="Kopiowanie konturu: czy płytka zejdzie po stoku" h={250}
-      legend={[["tool", "płytka"], ["bad", "krawędź pomocnicza wchodzi w kontur"], "stock"]}
+      legend={[["tool", "płytka"], ["bad", "krawędź pomocnicza wchodzi w kontur"], "walek"]}
       caption={<>Kąt krawędzi pomocniczej κr′ = 180° − κr − ε wynika z sumy kątów; oprawki L (95°) i J (93°) według ISO 5608, kontur poglądowy.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Płytka i oprawka" v={k} set={(x) => setK(x as "C" | "D" | "V")} items={[["C", "C 80° w oprawce L"], ["D", "D 55° w oprawce J"], ["V", "V 35° w oprawce J"]]} />
@@ -302,12 +302,12 @@ export const ProfileAccess = zPrzykladem(function ProfileAccess() {
         </div>
         <p className="t83-dna">{styk ? "Krawędź pomocnicza przylega do stoku. To granica geometryczna, w programie potrzebny jest zapas." : ok ? "β mniejsze od κr′: między krawędzią pomocniczą a stokiem zostaje zapas kątowy." : "β większe od κr′: krawędź pomocnicza wchodzi w materiał."}</p>
       </div>}>
-      {(c) => (
+      {() => (
         <g ref={ref}>
           <T x={20} y={48} cls="t-sm t-b">kontur wałka schodzący pod kątem β</T>
           <line x1={r1(xB)} y1={yB} x2={332} y2={yB} className="p-cons" />
           <T x={332} y={yB + 16} anchor="end" cls="t-sm t-mut">kierunek osi wałka</T>
-          <path d={`M 340 ${yA} H ${r1(xA)} L ${r1(xB)} ${yB} H 20 V 236 H 340 Z`} className="p-con" fill={c.hatch} />
+          <path d={`M 340 ${yA} H ${r1(xA)} L ${r1(xB)} ${yB} H 20 V 236 H 340 Z`} className="p-con walek-kon" />
           <T x={r1(Math.max(58, xB - 8))} y={yB - 10} anchor="end" cls="t-sm t-mono t-acc">β = {beta}°</T>
           <path d={`M ${r1(xB + 30)} ${yB} A 30 30 0 0 0 ${r1(xB + 30 * Math.cos(rad(beta)))} ${r1(yB - 30 * Math.sin(rad(beta)))}`} className="p-acc thick" fill="none" />
           <Plytka k={k} tip={[r1(tip[0]), r1(tip[1])]} kier={kier} s={3.4} cls={bad ? "p-fill-bad" : "ins"} />

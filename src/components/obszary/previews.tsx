@@ -1,4 +1,5 @@
 "use client";
+import { noz2d, type Pkt } from "@/lib/noze2d";
 import { useId, type CSSProperties } from "react";
 import { useTicker } from "./live";
 
@@ -248,6 +249,8 @@ export function RoutePreview() {
 
 /* ───────── Nauka (2026-12-08): podglądy kart ścieżek i narzędzi nauki ───────── */
 
+/** nóż z biblioteki rysunków: ostrze na ⌀ po toczeniu, 2,2 px/mm */
+const NOZ = noz2d("zgrubny", 26), sciezkaNoza = (p: Pkt[]) => p.map(([z, x], i) => `${i ? "L" : "M"}${(362 + z * 2.2).toFixed(1)} ${(49 - x * 2.2).toFixed(1)}`).join("");
 /** Toczenie: wałek w uchwycie (paski = obrót), nóż jedzie wzdłuż −Z i zostawia mniejszą średnicę. */
 export function TurnPreview() {
   const id = useId().replace(/:/g, "");
@@ -270,8 +273,9 @@ export function TurnPreview() {
         </g>
       </g>
       <g className="pv-turn-tool">
-        <path d="M362 49l20-34h18v34z" className="pv-tool" />
-        <path d="M362 49l7-12" className="pv-edge" />
+        <path d={sciezkaNoza(NOZ.oprawka)} className="pv-shank" />
+        <path d={sciezkaNoza(NOZ.plytka) + "Z"} className="pv-tool" />
+        <path d={sciezkaNoza(NOZ.krawedz)} className="pv-edge" />
       </g>
     </svg>
   );

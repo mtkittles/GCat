@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
-import { Plytka } from "@/components/fig-narzedzia";
+import { Noz, NozCzolo, Plytka, srodekPlytki } from "@/components/fig-narzedzia";
 import { DosuwGwintu, PrzecinanieTulei, PrzekrojOtworu, RowekWybiegowy, RysunekTulei, SynchronizacjaG32, TorZewnetrzny } from "@/components/figs-lazy";
 
 /*
@@ -20,58 +20,49 @@ const P = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"} 
 /* ================= nóż tokarski zewnętrzny: oprawka, płytka, docisk, podkładka; κr ================= */
 
 export function ExternalTool() {
-  const tx = 132, ty = 92, ap = 26, kr = 95, krp = 5, L = 62;
-  const d1: [number, number] = [-Math.cos(rad(kr)), Math.sin(rad(kr))];   // krawędź główna
-  const d2: [number, number] = [Math.cos(rad(krp)), Math.sin(rad(krp))];  // krawędź pomocnicza
-  const v1: [number, number] = [tx + L * d1[0], ty + L * d1[1]], v2: [number, number] = [tx + L * d2[0], ty + L * d2[1]];
-  const v3: [number, number] = [v1[0] + L * d2[0], v1[1] + L * d2[1]];
-  const kier = -(180 - kr + krp) / 2, sP = L / (12.7 / Math.sin(rad(80)));   // płytka C: bok L, dwusieczna naroża
-  const cx = (tx + v3[0]) / 2, cy = (ty + v3[1]) / 2;
+  // nóż w jednej skali 4,2 px/mm (oprawka 25 × 25, WF 32, głowica 33 mm); przedmiot od góry, nóż od strony operatora
+  const s = 4.2, tx = 118, ty = 92, ap = 26, kr = 95, krp = 5;
+  const d1: [number, number] = [-Math.cos(rad(kr)), Math.sin(rad(kr))];
   const q: [number, number] = [tx + (ap / d1[1]) * d1[0], ty + ap];
-  const grow = (p: [number, number], k: number): [number, number] => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k];
+  const kier = -(180 - kr + krp) / 2, [cx, cy] = srodekPlytki("C", [tx, ty], kier, s);
   return (
-    <Fig id="tnz" code="nóż zewnętrzny" title="Nóż tokarski zewnętrzny — budowa" h={244}
-      legend={[["acc", "krawędź skrawająca, κr i κr′"], ["cons", "kierunek posuwu, podkładka"], "stock"]}
-      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym, w ramce przekrój gniazda. Przy κr 95° i εr 80° zostaje κr′ 5°; proporcje poglądowe.</>}>
+    <Fig id="tnz" code="nóż zewnętrzny" title="Nóż tokarski zewnętrzny — budowa" h={268}
+      legend={[["acc", "krawędź skrawająca, κr i κr′"], ["cons", "kierunek posuwu, podkładka"], "walek", "noz"]}
+      caption={<>Widok z góry na nóż z płytką rombową 80° przy toczeniu wzdłużnym, w ramce przekrój gniazda. Przy κr 95° i εr 80° zostaje κr′ 5°. Wymiary z kart katalogowych: trzonek 25 × 25 mm, od ostrza do tylnej ściany 32 mm, głowica 33 mm (Mitsubishi Materials, Hoffmann Group).</>}>
       {(c) => (
         <g>
+          <path d={`M 14 28 V ${ty + ap} H ${q[0]} V ${ty} H 346 V 28`} className="p-con walek-kon" />
           <line x1={10} y1={22} x2={350} y2={22} className="axis-c" />
           <T x={14} y={16} cls="t-sm t-mut">oś przedmiotu</T>
-          <path d={P([[14, 28], [346, 28], [346, ty], [tx, ty], q, [14, q[1]]])} fill={c.hatch} className="p-con" />
-          {/* oprawka: głowica pod płytką i trzonek */}
-          <path d={P([[tx + 6, ty + 10], [v2[0] + 10, v2[1] - 2], [v3[0] + 22, v3[1] - 8], [350, v3[1] - 8], [350, 236], [v1[0] + 2, 236], [v1[0] - 2, v1[1] + 6]])} className="holder" />
-          {/* podkładka (obrys większy od płytki) */}
-          <Plytka k="C" tip={grow([tx, ty], 1.08)} kier={kier} s={sP * 1.08} otwor={false} cls="p-cons" fill="none" />
-          {/* płytka i docisk */}
-          <Plytka k="C" tip={[tx, ty]} kier={kier} s={sP} otwor={false} />
-          <circle cx={cx} cy={cy} r={8} className="holder" />
+          <Noz typ="zgrubny" przod tip={[tx, ty]} s={s} dl={39} kraw={0} />
+          {/* podkładka pod płytką: obrys większy od płytki */}
+          <Plytka k="C" tip={[tx - 1.5, ty - 1.5]} kier={kier} s={s * 1.08} otwor={false} cls="p-cons" fill="none" />
           <circle cx={cx} cy={cy} r={3} className="p-sym" fill="none" />
-          <line x1={tx} y1={ty} x2={tx + (q[0] - tx) * 1.5} y2={ty + (q[1] - ty) * 1.5} className="p-acc thick" />
+          <line x1={tx} y1={ty} x2={tx + (q[0] - tx) * 1.6} y2={ty + (q[1] - ty) * 1.6} className="p-acc thick" />
           {/* κr: od kierunku posuwu do krawędzi głównej */}
-          <line x1={tx} y1={ty} x2={tx - 70} y2={ty} className="p-cons" />
-          <path d={arc(tx, ty, 26, 180, 180 + kr)} className="p-acc" />
-          {(() => { const [x, y] = at(tx, ty, 40, 180 + kr * 0.7); return <T x={x - 4} y={y + 8} anchor="middle" cls="t-acc t-b">κr</T>; })()}
-          <Dim c={c} x1={64} y1={ty} x2={64} y2={q[1]} label="ap" lside={-1} />
-          <line x1={110} y1={206} x2={40} y2={206} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={75} y={198} anchor="middle" cls="t-sm t-mut">posuw f</T>
+          <line x1={tx} y1={ty} x2={tx - 62} y2={ty} className="p-cons" />
+          <path d={arc(tx, ty, 34, 180, 180 + kr)} className="p-acc" />
+          {(() => { const [x, y] = at(tx, ty, 46, 180 + kr * 0.62); return <T x={x - 4} y={y + 8} anchor="middle" cls="t-acc t-b">κr</T>; })()}
+          <Dim c={c} x1={42} y1={ty} x2={42} y2={q[1]} label="ap" lside={-1} />
+          <line x1={98} y1={160} x2={34} y2={160} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={66} y={152} anchor="middle" cls="t-sm t-mut">posuw f</T>
           {/* odnośniki */}
-          <line x1={316} y1={170} x2={300} y2={190} className="p-ext" /><Step x={322} y={162} n={1} />
-          <line x1={226} y1={70} x2={v2[0] - 12} y2={v2[1] + 14} className="p-ext" /><Step x={232} y={62} n={2} />
-          <line x1={272} y1={118} x2={cx + 7} y2={cy - 3} className="p-ext" /><Step x={280} y={112} n={3} />
-          
-          <line x1={160} y1={50} x2={tx + 2} y2={ty - 2} className="p-ext" /><Step x={166} y={44} n={5} />
+          <line x1={284} y1={214} x2={250} y2={226} className="p-ext" /><Step x={292} y={211} n={1} />
+          <line x1={214} y1={62} x2={tx + 46} y2={ty + 12} className="p-ext" /><Step x={221} y={57} n={2} />
+          <line x1={262} y1={104} x2={cx + 5} y2={cy - 1} className="p-ext" /><Step x={270} y={102} n={3} />
+          <line x1={134} y1={56} x2={tx + 1} y2={ty - 2} className="p-ext" /><Step x={138} y={49} n={5} />
           {/* κr′ między krawędzią pomocniczą a kierunkiem przeciwnym do posuwu */}
-          <line x1={tx} y1={ty} x2={tx + 46} y2={ty} className="p-cons" strokeDasharray="3 3" />
-          <path d={arc(tx, ty, 34, -krp, 0)} className="p-acc" />
-          <T x={tx + 38} y={ty - 4} cls="t-sm t-acc t-b">κr′ 5°</T>
+          <line x1={tx} y1={ty} x2={tx + 84} y2={ty} className="p-cons" strokeDasharray="3 3" />
+          <path d={arc(tx, ty, 72, -krp, 0)} className="p-acc" />
+          <T x={tx + 80} y={ty + 14} cls="t-sm t-acc t-b">κr′ 5°</T>
           {/* przekrój gniazda: oprawka, podkładka (4), płytka (2) */}
-          <g transform="translate(12 126)">
-            <rect x={0} y={0} width={84} height={58} className="panel-bg" />
-            <rect x={8} y={40} width={68} height={12} className="holder" />
-            <rect x={16} y={31} width={52} height={9} fill={c.hatch} className="p-cons" />
-            <rect x={16} y={21} width={52} height={10} className="cutter" />
-            <T x={42} y={14} anchor="middle" cls="t-sm">gniazdo</T>
-            <line x1={72} y1={36} x2={92} y2={36} className="p-ext" /><Step x={100} y={36} n={4} />
+          <g transform="translate(12 194)">
+            <rect x={0} y={0} width={84} height={62} className="panel-bg" />
+            <rect x={8} y={42} width={68} height={12} className="holder" />
+            <rect x={16} y={33} width={52} height={9} fill={c.hatch} className="p-cons" />
+            <rect x={16} y={21} width={52} height={12} className="cutter" />
+            <T x={42} y={15} anchor="middle" cls="t-sm">gniazdo</T>
+            <line x1={70} y1={38} x2={90} y2={38} className="p-ext" /><Step x={98} y={38} n={4} />
           </g>
         </g>
       )}
@@ -85,8 +76,8 @@ export function BoringBar() {
   const xt = 92, xc = 270;                                    // ostrze, czoło tulei mocującej
   return (
     <Fig id="tbb" code="nóż wewnętrzny" title="Nóż wewnętrzny (wytaczak) — wysięg i średnica trzonka" h={236}
-      legend={[["acc", "krawędź skrawająca"], ["arc", "kanał i wypływ chłodziwa"], "allow", "stock", "dim"]}
-      caption={<>Przekrój przez otwór: płytka rombowa 55° przy κr 93°, oś trzonka trochę wyżej niż oś otworu. Wytaczak skrawa od czoła w głąb, a sztywność zależy od stosunku wysięgu L do średnicy D trzonka.</>}>
+      legend={[["acc", "krawędź skrawająca"], ["arc", "kanał i wypływ chłodziwa"], "allow", ["stock", "przekrój przedmiotu"], "dim"]}
+      caption={<>Przekrój przez otwór: płytka rombowa 55° przy κr 93°, oś trzonka trochę wyżej niż oś otworu. Sztywność zależy od stosunku wysięgu L do średnicy D trzonka. Wymiary z karty katalogowej: trzonek ⌀16, ostrze 11 mm od osi trzonka (Sandvik Coromant, Mitsubishi Materials).</>}>
       {(c) => (
         <g>
           {/* ścianki otworu (przedmiot w uchwycie z lewej) */}
@@ -95,12 +86,11 @@ export function BoringBar() {
           <rect x={20} y={yt} width={xt - 20} height={6} className="allow" />
           <line x1={10} y1={ax} x2={350} y2={ax} className="axis-c" />
           {/* trzonek z kanałem chłodziwa i tuleja */}
-          <path d={P([[xt + 5, ay - rb], [340, ay - rb], [340, ay + rb], [xt + 9, ay + rb]])} className="holder" />
+          <Noz typ="wytaczak" tip={[xt, yt]} s={2.75} dl={90} kraw={0} />
           <line x1={340} y1={ay + 8} x2={xt + 34} y2={ay + 8} className="p-arc thick" />
           <path d={`M ${xt + 34} ${ay + 8} L ${xt + 2} ${yt + 26}`} className="p-arc thick" markerEnd={c.a("arc")} />
           <rect x={xc} y={ay - rb - 12} width={80} height={2 * rb + 24} className="holder" />
           {/* płytka D przy ściance: krawędź główna κr 93° (3° za prostopadłą), pomocnicza 32° do ścianki */}
-          <Plytka k="D" tip={[xt, yt]} kier={-59.5} s={2.75} d={6.35} re={0.4} />
           <line x1={xt} y1={yt} x2={xt + 0.8} y2={yt + 15} className="p-acc thick" />
           <line x1={xt - 30} y1={yt + 30} x2={xt - 60} y2={yt + 30} className="p-dim" markerEnd={c.a("dim")} />
           <T x={xt - 45} y={yt + 46} anchor="middle" cls="t-sm t-mut">posuw f</T>
@@ -122,50 +112,44 @@ export function BoringBar() {
 
 /* ================= przecinak: widok z boku i od czoła (wysokość osi, czop) ================= */
 export function PartingTool() {
-  // widok z boku: pręt, rowek szerokości w, ostrze nożowe od dołu
-  const yt = 34, yb = 154, ax = (yt + yb) / 2, gx = 92, w = 14, ytip = ax + 10;
-  // widok od czoła
-  const cx = 268, cy = 94, R = 60;
+  // 3 px/mm: pręt ⌀40, płytka 3 mm, listwa na rowek 20 mm, trzonek 25 mm
+  const s = 3, yt = 34, yb = 154, ax = (yt + yb) / 2, gx = 74, w = 3 * s, ytip = ax + 10, wy = ytip + 36;
+  const cx = 262, cy = 94, R = 60;
   return (
-    <Fig id="tpc" code="przecinak" title="Przecinak — budowa i ustawienie na wysokości osi" h={246}
-      legend={[["acc", "krawędź skrawająca"], ["cons", "obszar redukcji posuwu, płytka przesunięta o h"], "stock", "dim"]}
-      caption={<>Z lewej widok z boku, z prawej od czoła: R — odległość krawędzi od osi wzdłuż posuwu, h — odchyłka wysokości prostopadle do posuwu. Proporcje poglądowe.</>}>
+    <Fig id="tpc" code="przecinak" title="Przecinak — budowa i ustawienie na wysokości osi" h={262}
+      legend={[["acc", "krawędź skrawająca"], ["cons", "obszar redukcji posuwu, płytka przesunięta o h"], "walek", "noz", "dim"]}
+      caption={<>Z lewej widok z góry, z prawej od czoła: R — odległość krawędzi od osi wzdłuż posuwu, h — odchyłka wysokości prostopadle do posuwu, powiększona. Wymiary noża z karty katalogowej: płytka 3 mm, listwa 2,4 mm, przecinanie do ⌀40, trzonek 25 × 25 mm (Hoffmann Group).</>}>
       {(c) => (
         <g>
-          {/* widok z boku */}
-          <path d={P([[20, yt], [170, yt], [170, yb], [gx + w, yb], [gx + w, ytip], [gx, ytip], [gx, yb], [20, yb]])} fill={c.hatch} className="p-con" />
-          <line x1={10} y1={ax} x2={180} y2={ax} className="axis-c" />
-          <rect x={gx - 4} y={ax - 12} width={w + 8} height={24} className="p-cons" fill="none" />
-          <T x={gx + w + 8} y={ax - 14} cls="t-sm t-mut">obszar redukcji</T>
-          <path d={P([[gx, ytip], [gx + w, ytip], [gx + w, ytip + 14], [gx + w - 2, ytip + 16], [gx + 2, ytip + 16], [gx, ytip + 14]])} className="cutter" />
-          <line x1={gx} y1={ytip} x2={gx + w} y2={ytip} className="p-acc thick" />
-          <rect x={gx + 2} y={ytip + 16} width={w - 4} height={196 - ytip - 16} className="holder" />
-          <rect x={56} y={196} width={86} height={30} className="holder" />
-          <line x1={150} y1={214} x2={150} y2={176} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={154} y={232} cls="t-sm t-mut">posuw f</T>
-          <Dim c={c} x1={gx} y1={yt - 12} x2={gx + w} y2={yt - 12} label="w" lside={-1} />
-          <line x1={gx} y1={yt - 16} x2={gx} y2={yt} className="p-ext" />
-          <line x1={gx + w} y1={yt - 16} x2={gx + w} y2={yt} className="p-ext" />
+          {/* widok z góry: pręt z rowkiem, nóż od strony operatora */}
+          <path d={P([[10, yt], [170, yt], [170, yb], [gx + w, yb], [gx + w, ytip], [gx, ytip], [gx, yb], [10, yb]])} className="p-con walek-kon" />
+          <path d={`M ${gx} ${ytip} V ${2 * ax - ytip} H ${gx + w} V ${ytip}`} className="p-cons" />
+          <line x1={4} y1={ax} x2={180} y2={ax} className="axis-c" />
+          <Noz typ="rowek" przod tip={[gx, ytip]} s={s} dl={48} />
+          <rect x={gx - 8} y={ax - 12} width={w + 16} height={24} className="p-cons" fill="none" />
+          <T x={gx + w + 12} y={ax - 12} cls="t-sm t-mut">obszar redukcji</T>
+          <line x1={164} y1={240} x2={164} y2={204} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={162} y={198} anchor="middle" cls="t-sm t-mut">posuw f</T>
+          <Dim c={c} x1={gx} y1={yb + 14} x2={gx + w} y2={yb + 14} label="" lside={-1} />
+          <T x={gx - 5} y={yb + 18} anchor="end" cls="t-mono t-b">w</T>
           {/* widok od czoła */}
-          <circle cx={cx} cy={cy} r={R} fill={c.hatch} className="p-con" />
-          <line x1={cx - R - 18} y1={cy} x2={cx + R + 18} y2={cy} className="axis-c" />
+          <circle cx={cx} cy={cy} r={R} className="p-con walek-kon" />
+          <line x1={cx - R - 14} y1={cy} x2={cx + R + 18} y2={cy} className="axis-c" />
           <line x1={cx} y1={cy - R - 10} x2={cx} y2={cy + R + 10} className="axis-c" />
-          <rect x={cx - 10} y={cy + 8} width={20} height={14} className="cutter" />
-          <line x1={cx - 10} y1={cy + 8} x2={cx + 10} y2={cy + 8} className="p-acc thick" />
-          <rect x={cx - 8} y={cy + 22} width={16} height={196 - cy - 22} className="holder" />
-          <rect x={cx - 34} y={196} width={68} height={30} className="holder" />
+          <NozCzolo typ="rowek" tip={[cx, cy + 8]} s={s} dl={48} obrot={90} />
           <circle cx={cx} cy={cy} r={5} className="p-fill-acc" />
           <T x={cx + R + 4} y={cy - 6} cls="t-sm t-mut">oś</T>
-          {/* oś posuwu (pionowo do środka), odległość R od osi wzdłuż posuwu i odchyłka wysokości h prostopadle do niej */}
-          <line x1={cx + 30} y1={cy + 52} x2={cx + 30} y2={cy + 14} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={cx + 34} y={cy + 46} cls="t-sm t-mut">posuw</T>
-          <Dim c={c} x1={cx - 20} y1={cy} x2={cx - 20} y2={cy + 8} label="R" lside={-1} />
-          <rect x={cx - 2} y={cy + 8} width={20} height={14} className="p-cons" fill="none" strokeDasharray="3 2" />
-          <Dim c={c} x1={cx} y1={cy + 30} x2={cx + 8} y2={cy + 30} label="h" lside={1} />
+          <line x1={cx + 34} y1={cy + 52} x2={cx + 34} y2={cy + 14} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={cx + 40} y={cy + 60} cls="t-sm t-mut">posuw</T>
+          <Dim c={c} x1={cx - 74} y1={cy} x2={cx - 74} y2={cy + 8} label="R" lside={1} />
+          <line x1={cx - 78} y1={cy + 8} x2={cx - 8} y2={cy + 8} className="p-ext" />
+          {/* ta sama krawędź przesunięta o h */}
+          <path d={`M ${cx + 12} ${wy - 14} V ${cy + 8} H ${cx - 1.5}`} className="p-cons" />
+          <Dim c={c} x1={cx} y1={cy + 1} x2={cx + 12} y2={cy + 1} label="h" lside={-1} />
           {/* odnośniki */}
-          <line x1={34} y1={226} x2={56} y2={214} className="p-ext" /><Step x={28} y={232} n={1} />
-          <line x1={40} y1={180} x2={gx + 2} y2={186} className="p-ext" /><Step x={34} y={176} n={2} />
-          <line x1={58} y1={ytip + 28} x2={gx} y2={ytip + 8} className="p-ext" /><Step x={52} y={ytip + 34} n={3} />
+          <line x1={24} y1={226} x2={gx + 24} y2={238} className="p-ext" /><Step x={18} y={222} n={1} />
+          <line x1={24} y1={190} x2={gx + 2} y2={ytip + 72} className="p-ext" /><Step x={18} y={194} n={2} />
+          <line x1={40} y1={ytip + 28} x2={gx + 2} y2={ytip + 14} className="p-ext" /><Step x={33} y={ytip + 32} n={3} />
         </g>
       )}
     </Fig>
@@ -174,36 +158,38 @@ export function PartingTool() {
 
 /* ================= nóż do gwintów: oprawka, płytka, podkładka; kąt wzniosu zwoju ================= */
 export function ThreadingTool() {
-  const sy = 70, H = 22, half = H * Math.tan(rad(30));
-  const xs = [26, 52, 78, 104, 130, 156, 182];
-  const tip = 104;                          // płytka w zwoju nr 4
-  // rozwinięcie zwoju: podstawa π·d2, wysokość P
-  const bx = 228, by = 196, bw = 112, bh = 40;
+  // 4,2 px/mm: gwint M36 × 1,5 i nóż z płytką leżącą wielkości 16 w jednej skali; zarys w powiększeniu obok
+  const s = 4.2, p = 1.5 * s, tx = 92, ys = 72, h = 0.92 * s, n = 22, x0 = tx - 8 * p;
+  // od prawej do lewej: grzbiet, dno bruzdy, grzbiet
+  const zab = Array.from({ length: n }, (_, j) => n - 1 - j).flatMap((i): [number, number][] => [[x0 + i * p + h * 0.577, ys], [x0 + i * p, ys - h], [x0 + i * p - h * 0.577, ys]]);
+  // powiększony zarys: 1 mm = 40 px
+  const k = 40, gx = 292, gy = 62, P1 = 1.5 * k, H1 = 0.92 * k, t30 = Math.tan(rad(30));
+  const bx = 232, by = 246, bw = 104, bh = 36;
   return (
-    <Fig id="tng" code="nóż do gwintów" title="Nóż do gwintów — budowa i kąt wzniosu zwoju" h={250}
-      legend={[["acc", "zarys płytki i kąty"], "stock", "dim"]}
-      caption={<>Z lewej nóż w zwoju gwintu zewnętrznego (zarys uproszczony do ostrych trójkątów), z prawej rozwinięcie jednego zwoju na średnicy podziałowej.</>}>
+    <Fig id="tng" code="nóż do gwintów" title="Nóż do gwintów — budowa i kąt wzniosu zwoju" h={290}
+      legend={[["acc", "zarys płytki i kąty"], "walek", "noz", "dim"]}
+      caption={<>Z lewej nóż przy gwincie M36 × 1,5 (widok z góry), z prawej powiększony zarys i rozwinięcie jednego zwoju na średnicy podziałowej. Wymiary z kart katalogowych: płytka o okręgu wpisanym 9,525 mm, trzonek 25 × 25 mm, głowica 28 mm (Mitsubishi Materials).</>}>
       {(c) => (
         <g>
-          {/* przedmiot z zarysem gwintu (od góry) */}
-          <path d={`M 14 22 L 200 22 L 200 ${sy} ${xs.map((x) => `L ${x + half} ${sy} L ${x} ${sy + H} L ${x - half} ${sy}`).reverse().join(" ")} L 14 ${sy} Z`} fill={c.hatch} className="p-con" />
-          <line x1={10} y1={30} x2={206} y2={30} className="axis-c" />
-          {/* oprawka, podkładka, płytka */}
-          <path d={P([[tip - 34, sy + H + 40], [tip + 40, sy + H + 40], [tip + 40, 228], [tip - 34, 228]])} className="holder" />
-          <rect x={tip - 30} y={sy + H + 30} width={66} height={10} className="p-cons" fill="none" />
-          <path d={P([[tip, sy + H], [tip + half + 8, sy + H + 30], [tip - half - 8, sy + H + 30]])} className="cutter" />
-          <path d={`M ${tip - half - 8} ${sy + H + 30} L ${tip} ${sy + H} L ${tip + half + 8} ${sy + H + 30}`} className="p-acc thick" fill="none" />
-          <circle cx={tip} cy={sy + H + 22} r={4} className="holder" />
-          <path d={arc(tip, sy + H, 16, 60, 120)} className="p-acc" />
-          <T x={tip} y={sy + H - 20} anchor="middle" cls="t-acc t-b">60°</T>
-          <Dim c={c} x1={xs[1]} y1={sy - 16} x2={xs[2]} y2={sy - 16} label="P" lside={-1} />
-          <line x1={xs[1]} y1={sy - 20} x2={xs[1]} y2={sy + H} className="p-ext" />
-          <line x1={xs[2]} y1={sy - 20} x2={xs[2]} y2={sy + H} className="p-ext" />
+          {/* przedmiot z gwintem: nóż od strony operatora, wierzchołek w bruździe */}
+          <path d={P([[14, 20], [x0 + (n - 0.5) * p, 20], [x0 + (n - 0.5) * p, ys], ...zab, [14, ys]])} className="p-con walek-kon" style={{ strokeWidth: 1.2 }} />
+          <line x1={10} y1={26} x2={194} y2={26} className="axis-c" />
+          <T x={16} y={14} cls="t-sm t-mut">oś przedmiotu</T>
+          <Noz typ="gwint" przod tip={[tx, ys - h]} s={s} dl={47} kraw={1} />
+          <path d={P([[tx - 1.6 * s, ys + 1.6 * s], [tx + 14 * s, ys + 6.6 * s], [tx - 1.6 * s, ys + 15.8 * s]])} className="p-cons" fill="none" />
+          <line x1={70} y1={218} x2={30} y2={218} className="p-dim" markerEnd={c.a("dim")} />
+          <T x={50} y={234} anchor="middle" cls="t-sm t-mut">posuw</T>
           {/* odnośniki */}
-          <line x1={176} y1={214} x2={tip + 40} y2={206} className="p-ext" /><Step x={182} y={220} n={1} />
-          <line x1={176} y1={124} x2={tip + 12} y2={sy + H + 18} className="p-ext" /><Step x={182} y={120} n={2} />
-          <line x1={40} y1={140} x2={tip - 30} y2={sy + H + 36} className="p-ext" /><Step x={34} y={144} n={3} />
-          <line x1={40} y1={176} x2={tip - 4} y2={sy + H + 22} className="p-ext" /><Step x={34} y={182} n={4} />
+          <line x1={196} y1={236} x2={176} y2={222} className="p-ext" /><Step x={200} y={243} n={1} />
+          <line x1={188} y1={98} x2={tx + 9 * s} y2={ys + 6 * s} className="p-ext" /><Step x={195} y={96} n={2} />
+          <line x1={52} y1={150} x2={tx - 1.2 * s} y2={ys + 14 * s} className="p-ext" /><Step x={46} y={155} n={3} />
+          <line x1={52} y1={108} x2={tx + 2.4 * s} y2={ys + 6.4 * s} className="p-ext" /><Step x={46} y={112} n={4} />
+          {/* zarys w powiększeniu */}
+          <path d={`M 234 ${gy + H1 + 24} V ${gy} H ${(gx - P1 / 2 - H1 * t30).toFixed(1)} L ${(gx - P1 / 2).toFixed(1)} ${gy + H1} L ${(gx - P1 / 2 + H1 * t30).toFixed(1)} ${gy} H ${(gx + P1 / 2 - H1 * t30).toFixed(1)} L ${gx + P1 / 2} ${gy + H1} L ${(gx + P1 / 2 + H1 * t30).toFixed(1)} ${gy} H 350 V ${gy + H1 + 24}`} className="p-con walek-kon" />
+          <path d={`M ${(gx - P1 / 2 - (H1 + 14) * t30).toFixed(1)} ${gy - 14} L ${(gx - P1 / 2).toFixed(1)} ${gy + H1} L ${(gx - P1 / 2 + (H1 + 14) * t30).toFixed(1)} ${gy - 14}`} className="p-acc thick" fill="none" />
+          <T x={gx - P1 / 2} y={gy + 4} anchor="middle" cls="t-acc t-b t-sm">60°</T>
+          <Dim c={c} x1={gx - P1 / 2} y1={gy + H1 + 12} x2={gx + P1 / 2} y2={gy + H1 + 12} label="P" lside={1} />
+          <T x={350} y={36} anchor="end" cls="t-sm t-mut">zarys w powiększeniu</T>
           {/* rozwinięcie zwoju */}
           <path d={P([[bx, by], [bx + bw, by], [bx + bw, by - bh]])} className="p-cons" fill="none" />
           <line x1={bx} y1={by} x2={bx + bw} y2={by - bh} className="p-acc thick" />
@@ -211,9 +197,8 @@ export function ThreadingTool() {
           <T x={bx + 42} y={by - 5} cls="t-acc t-b">φ</T>
           <T x={bx + bw / 2} y={by + 16} anchor="middle" cls="t-sm t-mono">π · d2</T>
           <T x={bx + bw + 6} y={by - bh / 2 + 4} cls="t-sm t-mono">L</T>
-          <T x={bx + bw / 2} y={by + 32} anchor="middle" cls="t-sm t-mut">dla jednego zaczynu L = P</T>
-          <T x={14} y={14} cls="t-sm t-mut">przykład metryczny 60°</T>
-          <T x={bx + bw / 2} y={by - bh - 22} anchor="middle" cls="t-sm t-mut">rozwinięcie zwoju</T>
+          <T x={bx + bw / 2} y={by + 32} anchor="middle" cls="t-sm t-mut">jeden zaczyn: L = P</T>
+          <T x={bx + bw / 2} y={by - bh - 16} anchor="middle" cls="t-sm t-mut">rozwinięcie zwoju</T>
         </g>
       )}
     </Fig>
