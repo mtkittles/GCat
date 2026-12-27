@@ -537,6 +537,13 @@ export const sources: Record<string, Source> = {
     id: "iscar-hsk", short: "ISCAR — chwyty HSK DIN 69893", author: "ISCAR",
     title: "HSK DIN 69893 (ISO 12164-1) — wymiary chwytów HSK-A i zalety styku stożka i czoła (strona katalogu, PDF)",
     url: "https://www.iscar.com/eCatalog/Ecat/datafileENM/INFO/1352.pdf", accessed: "11/2026",
+    note: "DIN 69893-1 jest wycofana, zastąpiła ją ISO 12164-1:2023.",
+  },
+  "kemmler-hsk": {
+    id: "kemmler-hsk", short: "Kemmler — oprawki HSK, wymiary chwytu", author: "Kemmler Präzisionswerkzeuge",
+    title: "Werkzeugaufnahmen ISO 12164 & DIN 69893 (HSK) — rysunek i tabela wymiarów (rozdział katalogu, PDF)",
+    url: "https://awa.pl/wp-content/uploads/2024/03/KEMMLER_HSKE.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6c, wyszukiwarka 27.12.2026: na rysunku 1:9.98 i (2°52'5\"); d2 dla HSK 25–50: 19,006, 24,007, 30,007, 38,009 mm. Kąt to połowa kąta stożka, sprawdza tests/mocowanie-narzedzia.test.ts.",
   },
   "mmc-sztywnosc-frez": {
     id: "mmc-sztywnosc-frez", short: "Mitsubishi Materials — sztywność freza trzpieniowego", author: "Mitsubishi Materials",
@@ -617,12 +624,6 @@ export const sources: Record<string, Source> = {
     url: "https://ctemag.com/node/35454", accessed: "12/2026",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór w uchwycie służy do powtarzalnego położenia części w Z i zamocowania prosto w szczękach; ustawianie bazy Z przy pracy z uchwytu.",
   },
-  "travers-oporka": {
-    id: "travers-oporka", short: "Travers — opór tokarski", author: "Travers Tool",
-    title: "How To Choose & Use A Work Stop For Your Lathe (poradnik dystrybutora)", edition: "2021-11-09",
-    url: "https://solutions.travers.com/metalworking-machining/turning/how-to-choose-use-a-work-stop-for-your-lathe", accessed: "12/2026",
-    internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór pozwala szybko i dokładnie ustawić przedmiot i wracać do tego samego położenia przy kolejnych sztukach.",
-  },
   "haas-tg0092": {
     id: "haas-tg0092", short: "Haas — drgania na tokarce (TG0092)", author: "Haas Automation",
     title: "Lathe Chatter — Troubleshooting, TG0092 (poradnik serwisowy)", number: "TG0092",
@@ -660,6 +661,7 @@ export const sources: Record<string, Source> = {
     id: "iscar-vdi", short: "ISCAR — VDI DIN 69880", author: "ISCAR",
     title: "Threading Handbook, s. 89: VDI DIN 69880",
     url: "https://iscar.com/Catalogs/flipview/reference-user-guides/Threading_Handbook/files/basic-html/page89.html", accessed: "12/2026",
+    note: "DIN 69880-1 jest wycofana, zastąpiła ją DIN ISO 10889-1:2023.",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): VDI DIN 69880 to system szybkiej wymiany oprawek do tokarek z głowicą tarczową, głównie dla narzędzi stałych; sztywność z prostego chwytu i styku czołowego kołnierza.",
   },
   "novagrup-bmt": {
@@ -686,12 +688,6 @@ export const sources: Record<string, Source> = {
     title: "Beam deflection during cantilever bending",
     url: "https://www.doitpoms.ac.uk/tlplib/thermal-expansion/derivation1.php", accessed: "12/2026",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): y = F·x²(3L − x)/(6EI), na końcu δ = F·L³/(3EI) dla belki utwierdzonej z siłą na końcu.",
-  },
-  "travers-imadlo": {
-    id: "travers-imadlo", short: "Travers — ustawienie imadła", author: "Travers Tool",
-    title: "How to tram a vise on your milling machine (poradnik dystrybutora)",
-    url: "https://solutions.travers.com/how-to-tram-a-vise-on-your-milling-machine", accessed: "12/2026",
-    internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): po ustawieniu najpierw dokręcić luźną nakrętkę, potem drugą; po dokręceniu ponownie przejechać czujnikiem wzdłuż szczęki.",
   },
   "sav-plyta-magnetyczna": {
     id: "sav-plyta-magnetyczna", short: "SAV — płyta magnetyczna, instrukcja", author: "SAV",
@@ -777,7 +773,7 @@ export const sources: Record<string, Source> = {
     title: "Ćwiczenia z analizy tolerancji w technologii maszyn",
     edition: "wyd. I, Politechnika Gdańska, Gdańsk 2006",
     url: "https://pbc.gda.pl/Content/4430/pbc_meller_cwicz.pdf", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026), rozdz. 2 (s. 16–21): łańcuch wymiarowy — zamknięty ciąg wymiarów tolerowanych z jednym wymiarem wynikowym; metoda max-min: odchyłka górna wynikowego = suma odchyłek górnych składowych zwiększających − suma odchyłek dolnych zmniejszających, dolna odwrotnie; tolerancja wymiaru wynikowego w łańcuchu liniowym = suma tolerancji wszystkich składowych.",
+    internal: "Paczka 6c, wyszukiwarka 27.12.2026, rozdz. 1: rozrzut wymiarów od błędów geometrycznych obrabiarki, niedokładności ruchów roboczych, ograniczonej sztywności i dokładności sprzętu pomiarowego; zakres zmian zależy od sposobu obróbki i świadczy o jej dokładności. Treść potwierdzona WebFetch (12/2026), rozdz. 2 (s. 16–21): łańcuch wymiarowy — zamknięty ciąg wymiarów tolerowanych z jednym wymiarem wynikowym; metoda max-min: odchyłka górna wynikowego = suma odchyłek górnych składowych zwiększających − suma odchyłek dolnych zmniejszających, dolna odwrotnie; tolerancja wymiaru wynikowego w łańcuchu liniowym = suma tolerancji wszystkich składowych.",
   },
   "lv-blad-ustalenia": {
     id: "lv-blad-ustalenia", short: "Lv — błąd ustalenia (positioning error)", author: "Shuping Lv, Dalian Vocational & Technical College",
@@ -820,29 +816,11 @@ export const sources: Record<string, Source> = {
     url: "https://faculty.washington.edu/fscholz/DATAFILES498B2008/TOLSTACK.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): rozdz. 3, s. 7 — arytmetycznie T = Σ|a_i|T_i, każdy zespół pasuje z pewnością; rozdz. 4.1, s. 9–13 — RSS T = √(Σ a_i² T_i²), założenia: losowość, niezależność, rozkład normalny, wartość średnia w środku tolerancji, T = 3σ (99,73%); przy równych tolerancjach T√n — dla n = 4 o połowę mniej niż arytmetycznie; rozdz. 5 — przesunięcia wartości średniej psują wynik RSS.",
   },
-  "wiki-tolerance-analysis": {
-    id: "wiki-tolerance-analysis", short: "Wikipedia — Tolerance analysis", author: "Wikipedia (en)",
-    title: "Tolerance analysis — worst-case i statystyczne składanie tolerancji",
-    url: "https://en.wikipedia.org/wiki/Tolerance_analysis", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): metoda najgorszego przypadku gwarantuje montaż 100% części niezależnie od rozrzutu; statystyczna (RSS, Monte Carlo) uwzględnia prawdopodobieństwo wartości skrajnych; najgorszy przypadek bywa wymagany przez klienta dla połączeń krytycznych i części zamiennych; statystyczna pozwala na szersze tolerancje i niższy koszt.",
-  },
   "autodesk-tolerancje": {
     id: "autodesk-tolerancje", short: "Autodesk — podstawy analizy tolerancji", author: "Autodesk",
     title: "Inventor Tolerance Analysis — About Tolerance Analysis (pomoc programu)",
     url: "https://help.autodesk.com/cloudhelp/2027/ENU/INVTOL/files/GUID-38E025E4-D5C1-46CC-B5CC-67F52CB39139.htm", accessed: "12/2026",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): metoda najgorszego przypadku zakłada części na granicach tolerancji i nie uwzględnia rozkładu; jej wadą są wąskie tolerancje składowych, drogie wykonanie i kontrola, większe braki; metoda statystyczna przewiduje rozkład wymiaru wynikowego zamiast granic.",
-  },
-  "ruiyi-blad-kolka": {
-    id: "ruiyi-blad-kolka", short: "Ruiyi — błąd ustalenia na kołku z luzem", author: "Ruiyi CNC Machining (blog)",
-    title: "How to design a fixture? Clamp multiple parts at once — analiza dokładności ustalenia",
-    url: "https://ruiyi-cncmachining.com/how-to-design-a-fixture-clamp-multiple-parts-at-once/", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): luz między kołkiem a otworem przesuwa bazę; liniowy błąd przesunięcia bazy równy największemu luzowi; przy dwóch kołkach dochodzi błąd kątowy tan Δα = (X1max + X2max)/(2L).",
-  },
-  "jlc-pasowania": {
-    id: "jlc-pasowania", short: "JLC CNC — pasowania i luz", author: "JLC CNC (blog)",
-    title: "Engineering Fits Explained: 3 Types & Tolerance Basics",
-    url: "https://jlccnc.com/blog/engineering-fits", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): luz największy = największy otwór − najmniejszy wałek; przykład 25,021 − 24,980 = 0,041 mm; luz najmniejszy = najmniejszy otwór − największy wałek.",
   },
   "agh-lab-parametry": {
     id: "agh-lab-parametry", short: "AGH — laboratorium: parametry obróbki skrawaniem", author: "AGH w Krakowie (strona prowadzącego zajęcia, kierunek Mechatronika)",
@@ -917,25 +895,6 @@ export const sources: Record<string, Source> = {
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=78411", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): frezowanie obwodowe — IT10, Ra 2,5 µm; frezowanie czołowe — IT8, Ra 0,63 µm; przeciąganie — IT6–7, Ra 0,16–0,32 µm.",
   },
-  "xometry-pasowania": {
-    id: "xometry-pasowania", short: "Xometry — Limits & Fits", author: "Andreas Velling, Atman Aksin (Xometry Pro)",
-    title: "Limits & Fits: A Complete Guide for Engineers",
-    edition: "listopad 2025",
-    url: "https://xometry.pro/en/?p=131415", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): typowe klasy IT procesów: docieranie, honowanie IT4–5; szlifowanie wałków IT5–7; płaszczyzn IT5–6; toczenie i wytaczanie diamentem IT5–6; przeciąganie IT5–7; rozwiercanie IT6–10; toczenie IT7–13; wytaczanie IT8–13; frezowanie IT10–13; struganie IT10–13; wiercenie IT10–13; rzeczywista zdolność zależy od wymiaru, materiału, mocowania, stanu narzędzia; litera = położenie pola, liczba = szerokość; H i h — odchyłka podstawowa 0; zasada stałego otworu preferowana; pasowania luźne (H9/d9, H7/h6), mieszane (H7/k6, H7/j6), ciasne (H7/p6, H7/s6); 40H7 = 40,000–40,025.",
-  },
-  "engineersedge-it": {
-    id: "engineersedge-it", short: "Engineers Edge — wzory klas IT (ISO 286-1)", author: "Engineers Edge",
-    title: "Formulas International Tolerance (IT) Grades per ISO 286-1:1993",
-    url: "https://engineersedge.com/mechanical,045tolerances/formulas_international_tolerance_it_grades__15523.htm", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): i = 0,45·∛D + 0,001·D [µm], D — średnia geometryczna granic przedziału [mm], do 500 mm; IT5 = 7i, IT6 = 10i, IT7 = 16i, IT8 = 25i, IT9 = 40i, IT10 = 64i, IT11 = 100i, IT12 = 160i, IT13 = 250i, IT14 = 400i …; od IT6 co pięć klas ×10; obecna norma ISO nie podaje już wzorów (tylko tablice).",
-  },
-  "wiki-it-grade": {
-    id: "wiki-it-grade", short: "Wikipedia — IT Grade", author: "Wikipedia (en)",
-    title: "IT Grade",
-    url: "https://en.wikipedia.org/wiki/IT_Grade", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): ISO 286 definiuje klasy IT do 3150 mm; od IT6 do IT18 tolerancja rośnie 10× co pięć klas; proces ma przypisaną klasę IT (wtryskiwanie IT13 nie zrobi części IT5); tablica dla 30–50 mm: IT5 11, IT6 16, IT7 25, IT8 39, IT9 62, IT10 100, IT11 160, IT12 250, IT13 390, IT14 620 µm.",
-  },
   "roymech-iso-tolerancje": {
     id: "roymech-iso-tolerancje", short: "Roymech — jak czytać oznaczenie ISO tolerancji", author: "Roymech",
     title: "How to use ISO tolerances — Ø40 H7/g6",
@@ -947,18 +906,6 @@ export const sources: Record<string, Source> = {
     title: "Zasady pasowania (materiał do zajęć, wg PN-EN 20286-1)",
     url: "https://m.bogdan-chudy.po.edu.pl/pdf/Zasady_pasowania.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): pasowanie wg PN-EN 20286-1 — relacja między wymiarami otworu i wałka przed połączeniem; charakterystyczne luzy lub wciski; układ pasowań; zasada stałego otworu — otwór podstawowy z EI = 0 łączony z wałkami o różnych polach tolerancji.",
-  },
-  "simplybearings-iso": {
-    id: "simplybearings-iso", short: "Simply Bearings — tablice ISO 286", author: "Simply Bearings Ltd",
-    title: "ISO 286 Limits and Fits reference",
-    url: "https://simplybearings.co.uk/shop/Info-Pages-ISO-Limits/c4746_4779/index.html", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): tablica odchyłek wałków; dla 30–40 mm g6: −9 / −25 µm; h6: 0 / −16 µm.",
-  },
-  "wiki-engineering-fit": {
-    id: "wiki-engineering-fit", short: "Wikipedia — Engineering fit", author: "Wikipedia (en)",
-    title: "Engineering fit",
-    url: "https://en.wikipedia.org/wiki/Engineering_fit", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): pasowanie suwliwe H7/g6 (G7/h6 w stałym wałku) — małe luzy, łatwy montaż, swobodny obrót i przesuw, np. prowadzenie wałków, przesuwne koła zębate, czopy wałów korbowych.",
   },
   "swic-walki": {
     id: "swic-walki", short: "Świć — technologia obróbki wałów", author: "Antoni Świć",
@@ -973,12 +920,6 @@ export const sources: Record<string, Source> = {
     edition: "Wydawnictwo Uczelniane Politechniki Koszalińskiej, Koszalin 2024, ISBN 978-83-7365-649-9",
     url: "https://dlibra.tu.koszalin.pl//Content/2034/2024_LIM.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): s. 45–46 — wyżarzanie odprężające stopów żelaza poniżej Ac1, zwykle poniżej 650 °C; s. 97–98 — hartowanie: wygrzewanie w temperaturze austenitu, 30–50 °C powyżej A3 (stale podeutektoidalne), chłodzenie dość szybkie, by uzyskać martenzyt lub bainit; s. 100 — odpuszczanie niskie 150–250 °C (usuwa naprężenia hartownicze, zachowuje wysoką twardość), średnie 250–500 °C, wysokie 500–650 °C (s. 119: 550–650 °C) — największa ciągliwość; ulepszanie cieplne = hartowanie + wysokie odpuszczanie, struktura sorbityczna.",
-  },
-  "jlc-obrobka-cieplna": {
-    id: "jlc-obrobka-cieplna", short: "JLC CNC — obróbka cieplna a obróbka skrawaniem", author: "JLC CNC (blog)",
-    title: "Heat Treatment of Metals: Processes, Property Effects, and Manufacturing Decisions",
-    url: "https://jlccnc.com/blog/heat-treatment-metal-cnc", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): kolejność — obróbka zgrubna w stanie miękkim (wyżarzonym lub znormalizowanym) z naddatkiem, w razie potrzeby odprężanie po zgrubnej, hartowanie i odpuszczanie, obróbka końcowa po ostatnim odpuszczaniu; naddatek na obróbkę po hartowaniu zwykle 0,2–1 mm zależnie od kształtu (wały długie 0,3–1 mm, cienkie ścianki 0,2–0,5 mm); twardość: wyżarzony ok. 150–200 HB, normalizowany ok. 200–250 HB, hartowany 55–65 HRC, odpuszczony 45–55 HRC; nawęglanie: warstwa 0,3–2 mm, powierzchnia 60+ HRC, rdzeń ok. 30–35 HRC; azotowanie 55–65 HRC, małe odkształcenia (niższa temperatura); odkształcenie po hartowaniu jest normalne — tolerancje przed hartowaniem są tymczasowe; odpuszczanie nie usuwa odkształceń hartowniczych; po hartowaniu przy wąskich tolerancjach toczenie na twardo lub szlifowanie.",
   },
   "voestalpine-hartownia": {
     id: "voestalpine-hartownia", short: "voestalpine — hartownia usługowa", author: "voestalpine High Performance Metals Polska",
@@ -1011,23 +952,17 @@ export const sources: Record<string, Source> = {
     url: "https://bc.pollub.pl//Content/8262/PDF/BN_67_1063_01.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026), skan z błędami OCR: cztery wzory kart (nr 1 A3 — szczegółowa technologia dla produkcji seryjnej i masowej; nr 2 — nagrzewanie indukcyjne i płomieniowe; nr 3 A4 — uproszczona, małe ilości lub pojedyncze operacje; nr 4 — rodzina narzędzi różniących się wymiarami); karta zawiera: dane dokumentacyjne (nazwa i numer części, numer rysunku, operacja), dane materiałowe (gatunek, norma, stan przed obróbką cieplną: walcowany, kuty, ulepszony), dane technologiczne (szkic części z wymiarami i naddatkami na dalszą obróbkę, kolejne zabiegi, temperatury i czasy grzania i chłodzenia, ośrodki, uchwyty, wielkość wsadu, kontrola międzyoperacyjna), pracochłonność; podpisy i rubryka zmian.",
   },
+  "ustawa-normalizacja-1995": {
+    id: "ustawa-normalizacja-1995", short: "Ustawa z 8 czerwca 1995 r. o zmianie ustawy o normalizacji", author: "Sejm RP",
+    title: "Ustawa z dnia 8 czerwca 1995 r. o zmianie ustawy o normalizacji (Dz.U. 1995, poz. 471)", edition: "1995",
+    url: "https://eli.gov.pl/api/acts/DU/1995/471/text/T/D19950471L.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6c, wyszukiwarka 27.12.2026: art. 1 pkt 3, nowe brzmienie art. 26 ust. 4 ustawy z 3 kwietnia 1993 r.: Komitet zastąpi normy branżowe Polskimi Normami najpóźniej do 31 grudnia 1997 r. Z zapisu wynika termin, a nie status konkretnej normy BN.",
+  },
   "pk-projekt-procesu": {
     id: "pk-projekt-procesu", short: "PK — projekt procesu obróbki (etapy, karty)", author: "Zakład Projektowania Procesów Wytwarzania, Politechnika Krakowska",
     title: "Projektowanie procesów technologicznych obróbki: projekt, moduł 2 (bryła obrotowa)", edition: "2015-05-23",
     url: "https://zppw.pk.edu.pl/zppw/A_DO%20PUBLIKACJI/Zajecia%20dydaktyczne/Materialy%20do%20zajec/2019_2020_letni/2.%20PPT/LG/M2_bryla%20obrotowa/PPT-Projekt%20M2-Obrobka_v2.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): etapy: 1 rysunek wykonawczy, 2 wstępny dobór półfabrykatu, 3 struktura dziewięciofazowa, 4 wybór wariantu procesu, 5 rodzaj i typ obrabiarek, 6–7 naddatki i rysunek półfabrykatu, 8 grupowanie zadań w operacje, 9 obrabiarki i oprzyrządowanie, 10 karta technologiczna obróbki (półfabrykat, materiał, operacje z numerami, wydział i stanowisko, oprzyrządowanie), 11 karta ustalenia przedmiotu, 12 karty instrukcyjne (nazwa i numer operacji, stanowisko, uchwyt, zabiegi z numerami, narzędzia, oprzyrządowanie narzędziowe, parametry skrawania dla zabiegów, rysunki operacyjne lub zabiegowe na końcu).",
-  },
-  "cnccookbook-karta-ustawienia": {
-    id: "cnccookbook-karta-ustawienia", short: "CNCCookbook — karta ustawienia (setup sheet)", author: "CNCCookbook (Bob Warfield)",
-    title: "The Art of the CNC Setup Sheet",
-    url: "https://www.cnccookbook.com/art-setup-sheet", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): nagłówek (część, klient, operacja, maszyna, najniższe Z), półfabrykat (materiał, wymiary, postać), lista narzędzi z numerami, zdjęcia narzędzi i oprawek, uchwyt: opis, ustawienie, korektory przedmiotu (offsety) i jak je ustawić, położenie baz i punktu zerowego, ustawienie zderzaków; zdjęcia uchwytu pustego, z przedmiotem i z gotową częścią; wymiary krytyczne i co robić, gdy wyjdą poza tolerancję (korekta zużycia); dane programu (nazwa, wersja, programista, maszyna, sterowanie, czas).",
-  },
-  "nims-karta-ustawienia": {
-    id: "nims-karta-ustawienia", short: "NIMS (przewodnik) — karta ustawienia CNC", author: "Open Exam Prep, przewodnik do egzaminu NIMS CNC Mill",
-    title: "3.6 Create and Check a CNC Setup Sheet", edition: "11/2026",
-    url: "https://open-exam-prep.com/study-guides/nims-cnc/cnc-machine-setup-operations/cnc-setup-sheets", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): karta wskazuje zatwierdzony program i rysunek (rewizje), maszynę, uchwyt, półfabrykat, punkt zerowy, zespoły narzędziowe i kontrolę pierwszej sztuki; numer korektora przedmiotu, mm/cale; wysięg narzędzi; najwyższa przeszkoda i płaszczyzna powrotu; niezgodność rysunku, programu, uchwytu lub narzędzia rozwiązać przed ruchem maszyny; zawartość rejestru G54 może być zła dla nowego zlecenia.",
   },
   "mms-dokumentacja-zlecenia": {
     id: "mms-dokumentacja-zlecenia", short: "MMS — ile dokumentacji przy uruchomieniu", author: "Modern Machine Shop (felieton)",
@@ -1045,7 +980,7 @@ export const sources: Record<string, Source> = {
     id: "zaleski-matuszak-ubytkowa", short: "Zaleski, Matuszak — Podstawy obróbki ubytkowej (PL 2016)", author: "Kazimierz Zaleski, Jakub Matuszak",
     title: "Podstawy obróbki ubytkowej", edition: "Politechnika Lubelska, Lublin 2016, ISBN 978-83-7947-224-6",
     url: "https://bc.pollub.pl//Content/12886/PDF/ubytkowa.pdf", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026), rozdz. 4: współczynnik spęczenia wióra = przekrój wióra / przekrój warstwy skrawanej, dla żeliwa ok. 1,1–1,3, dla aluminium ok. 10–11, zależy od materiału, grubości warstwy, geometrii ostrza i prędkości; wióry odrywane i ścinane (elementowe, schodkowe, ciągłe); narost przy materiałach plastycznych w określonym zakresie prędkości, zrywany z częstotliwością od kilku do kilkudziesięciu Hz, pogarsza chropowatość; ponad 99,5% pracy skrawania zamienia się w ciepło; źródła ciepła: odkształcenia plastyczne, tarcie na natarciu i przyłożeniu; odbiorcy: wiór, przedmiot, narzędzie, ciecz, otoczenie, najwięcej zwykle wiór; temperatura na natarciu 1,5–2 razy wyższa niż na przyłożeniu, maksimum w połowie styku; ciecze: olejowe, emulsyjne, wodorozcieńczalne (syntetyczne); funkcje: chłodzenie, smarowanie, odprowadzanie wiórów; MQL; zużycie mechaniczne (ścierne, wytrzymałościowe), adhezyjne, dyfuzyjne, chemiczne, cieplne; ciągłe i nagłe; wskaźniki VBB, VBmax, VBC, VBN, KF, KT, KM, KB, KE wg PN-ISO 3685; krzywa VBB(t) w trzech okresach; kryterium VBB: HSS ok. 0,2–1 mm, węgliki ok. 0,3–0,5 mm, ceramika ok. 0,15–0,3 mm; trwałość T w min; wykładnik s 1,25–12, HSS s = 8, węgliki s = 5, ceramika s = 2; żywotność = suma okresów trwałości; trwałość wymiarowa.",
+    internal: "Treść potwierdzona WebFetch (12/2026), rozdz. 4: współczynnik spęczenia wióra = przekrój wióra / przekrój warstwy skrawanej, dla żeliwa ok. 1,1–1,3, dla aluminium ok. 10–11, zależy od materiału, grubości warstwy, geometrii ostrza i prędkości; wióry odrywane i ścinane (elementowe, schodkowe, ciągłe); narost przy materiałach plastycznych w określonym zakresie prędkości, zrywany z częstotliwością od kilku do kilkudziesięciu Hz, pogarsza chropowatość; ponad 99,5% pracy skrawania zamienia się w ciepło; źródła ciepła: odkształcenia plastyczne, tarcie na natarciu i przyłożeniu; odbiorcy: wiór, przedmiot, narzędzie, ciecz, otoczenie, najwięcej zwykle wiór; temperatura na natarciu 1,5–2 razy wyższa niż na przyłożeniu, maksimum w połowie styku; ciecze: olejowe, emulsyjne, wodorozcieńczalne (syntetyczne); funkcje: chłodzenie, smarowanie, odprowadzanie wiórów; MQL; zużycie mechaniczne (ścierne, wytrzymałościowe), adhezyjne, dyfuzyjne, chemiczne, cieplne; ciągłe i nagłe; wskaźniki VBB, VBmax, VBC, VBN, KF, KT, KM, KB, KE wg PN-ISO 3685; krzywa VBB(t) w trzech okresach; kryterium VBB: HSS ok. 0,2–1 mm, węgliki ok. 0,3–0,5 mm, ceramika ok. 0,15–0,3 mm; trwałość T w min; wykładnik s 1,25–12, HSS s = 8, węgliki s = 5, ceramika s = 2; żywotność = suma okresów trwałości; trwałość wymiarowa. Paczka 6c, WebFetch 27.12.2026: s. 84 rozwiercanie wstępne IT9–IT11 i Ra 2,5–10 µm, wykończeniowe IT6–IT8 i Ra 0,32–1,25 µm; tab. 11.1, s. 177–178, Ra: szlifowanie wstępne 1,25–3,2, dokładne 0,2–1,25, gładkościowe 0,05–0,25, dogładzanie oscylacyjne 0,032–0,25, gładzenie 0,012–0,4, docieranie 0,02–0,8; dla toczenia, wiercenia i frezowania podręcznik nie podaje klas IT.",
   },
   "zaleski-lozak-lab": {
     id: "zaleski-lozak-lab", short: "Zaleski, Łozak — Laboratorium obróbki wiórowej (PL 1998)", author: "Kazimierz Zaleski, Marian Łozak",
@@ -1185,18 +1120,6 @@ export const sources: Record<string, Source> = {
     url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-LODC-0002-0008/c/httpwww_not_plwydawnictwoinz2012z18jemielniak.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): analiza stabilności = poszukiwanie granicznej szerokości warstwy skrawanej b_lim, powyżej której występują drgania samowzbudne, w funkcji prędkości obrotowej wrzeciona.",
   },
-  "cnccookbook-stol-podcisnieniowy": {
-    id: "cnccookbook-stol-podcisnieniowy", short: "CNCCookbook — stoły podciśnieniowe", author: "CNCCookbook",
-    title: "Total Guide to CNC Router Vacuum Tables (poradnik)",
-    url: "https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCVacuumTable.html", accessed: "12/2026",
-    internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): dwie siły zrywają przedmiot ze stołu podciśnieniowego — boczna i do góry; boczną przenosi tarcie, więc powierzchnia stołu nie może być zbyt śliska.",
-  },
-  "wikipedia-stol-podcisnieniowy": {
-    id: "wikipedia-stol-podcisnieniowy", short: "Wikipedia — stół podciśnieniowy", author: "Wikipedia",
-    title: "Vacuum table (hasło encyklopedyczne)",
-    url: "https://en.wikipedia.org/wiki/Vacuum_table", accessed: "12/2026",
-    internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): stół wykorzystuje ciśnienie atmosferyczne, które dociska przedmiot i zwiększa tarcie; na poziomie morza docisk do ok. 14 psi; mocuje też materiały niemagnetyczne. Źródło pomocnicze — fizyka F = Δp · A.",
-  },
   "carrlane-lapa": {
     id: "carrlane-lapa", short: "Carr Lane — kalkulator łapy dociskowej", author: "Carr Lane Mfg.",
     title: "Clamp strap — kalkulator siły docisku łapy (strona producenta)",
@@ -1232,11 +1155,6 @@ export const sources: Record<string, Source> = {
     id: "mms-szczeki", short: "Modern Machine Shop — mocowanie szczęk", author: "Modern Machine Shop",
     title: "Accurately Mounting Jaws On Three-Jaw Chucks",
     url: "https://mmsonline.com/columns/accurately-mounting-jaws-on-three-jaw-chucks", accessed: "11/2026",
-  },
-  "cnccookbook-uchwyty": {
-    id: "cnccookbook-uchwyty", short: "CNCCookbook — mocowanie na tokarce", author: "CNCCookbook",
-    title: "Lathe Workholding — porównanie uchwytów (dokładność, powtarzalność, wygoda)",
-    url: "https://s3.amazonaws.com/s3.cnccookbook.com/MTLatheHolding.htm", accessed: "11/2026",
   },
   "haas-pierscien-szczeki": {
     id: "haas-pierscien-szczeki", short: "Haas — pierścień do toczenia szczęk", author: "Haas Automation",
@@ -1469,7 +1387,7 @@ export const sources: Record<string, Source> = {
     id: "prz-wytaczanie-struganie", short: "PRz — metody obróbki: wytaczanie, struganie, dłutowanie", author: "Politechnika Rzeszowska (e-learning, przedmiot Technologia lotnicza)",
     title: "Technologia lotnicza — metody obróbki: wytaczanie, struganie i dłutowanie, wiercenie (slajdy wykładu)",
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=78409", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): na wytaczarce ruch główny to obrót narzędzia, posuw wykonuje narzędzie lub przedmiot; struganie poprzeczne: ruch główny narzędzia, posuw skokowy przedmiotu; wzdłużne odwrotnie.",
+    internal: "Treść potwierdzona wyszukiwarką (12/2026): struganie i dłutowanie — klasy IT 7–14, Ra 0,32–20 µm; na wytaczarce ruch główny to obrót narzędzia, posuw wykonuje narzędzie lub przedmiot; struganie poprzeczne: ruch główny narzędzia, posuw skokowy przedmiotu; wzdłużne odwrotnie.",
   },
   "zut-obrobka-scierna": {
     id: "zut-obrobka-scierna", short: "ZUT — obróbka ścierna", author: "Zachodniopomorski Uniwersytet Technologiczny w Szczecinie",
@@ -1677,12 +1595,6 @@ export const sources: Record<string, Source> = {
     url: "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-082-en.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): powyżej 6 do 10 mm H7 = 0 / +0,015, powyżej 18 do 30 mm H7 = 0 / +0,021.",
   },
-  "wevolver-h7": {
-    id: "wevolver-h7", short: "Wevolver — tolerancja H7 (ISO 286)", author: "Wevolver",
-    title: "H7 Tolerance Explained: ISO 286 Hole Tolerance Charts",
-    url: "https://www.wevolver.com/article/h7-tolerance-explained-iso-286-hole-tolerance-charts", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): 10H7 = 10,000–10,015 mm, bo 10 należy do przedziału powyżej 6 do 10; H7 nie określa kształtu, walcowość i prostoliniowość wymagają osobnego oznaczenia (ISO 14405-1).",
-  },
   "hoffmann-sprawdzian-h7": {
     id: "hoffmann-sprawdzian-h7", short: "Hoffmann — sprawdziany tłoczkowe graniczne H7", author: "Hoffmann Group",
     title: "Sprawdziany tłoczkowe graniczne H7 (karta danych, nr kat. 484000)",
@@ -1830,12 +1742,6 @@ export const sources: Record<string, Source> = {
     note: "Strony katalogu C58–C60.",
     internal: "Wyciąg z katalogu Kennametal na serwerze dystrybutora (MSC); wydania nie podano.",
   },
-  "cnccookbook-g76": {
-    id: "cnccookbook-g76", short: "CNCCookbook — cykl G76 na tokarce", author: "CNCCookbook",
-    title: "G76 Lathe Threading Cycle — kurs G-kodu: zapis dwublokowy Fanuc, kąt w adresie P a kąt dosuwu",
-    url: "https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCGCodeG76LatheThreadingCycle.htm", accessed: "11/2026",
-    note: "Poradnik, nie instrukcja sterowania; zakres kątów i działanie cyklu podaje instrukcja maszyny.",
-  },
   // C1 — model noża do gwintów: wysokość zarysu i średnica podziałowa
   "iso68-1": {
     id: "iso68-1", short: "ISO 68-1", author: "ISO",
@@ -1874,7 +1780,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 965-2:1998 — ISO general purpose metric screw threads — Tolerances — Part 2: Limits of sizes for general purpose external and internal screw threads — Medium quality",
     edition: "1998",
     url: "https://cdn.standards.iteh.ai/samples/23594/74d3eec3e0d04d999a1680f11b4f04ec/ISO-965-2-1998.pdf", accessed: "12/2026",
-    note: "Granice wymiarów gwintów o jakości średniej (6H/6g). W 2025 r. ISO wydało ISO 965-6 z granicami wymiarów — przy odbiorze sprawdzaj wydanie wskazane na rysunku.",
+    note: "Granice wymiarów gwintów o jakości średniej (6H/6g). Wydanie z 1998 r. jest wycofane: zastąpiło je ISO 965-2:2024, a w 2025 r. wyszła też ISO 965-6. Przy odbiorze sprawdzaj wydanie wskazane na rysunku.",
     internal: "Czytano próbkę normy (iteh, tab. 3 — gwinty drobnozwojne 6H: M8×1, M10×1, M10×1,25, M12×1,25). Wartości dla gwintów zwykłych potwierdzone w wyciągu z DIN 13 (ganter-din13) i ISO/R 965-2:1969 (próbka iteh: M4–M10).",
   },
   "ganter-din13": {
@@ -2462,12 +2368,6 @@ export const sources: Record<string, Source> = {
     url: "https://www.sumitool.com/en/downloads/cutting-tools/general-catalog/assets/pdf/a.pdf#page=33", accessed: "12/2026",
     internal: "Treść potwierdzona WebSearch (12/2026, katalog ogólny w wersji przeglądowej): BN350 — gatunek o największej wytrzymałości krawędzi, do ciężkiego skrawania przerywanego stali utwardzonej.",
   },
-  "wiki-materialy-narzedziowe": {
-    id: "wiki-materialy-narzedziowe", short: "Wikipedia — Cutting tool material", author: "Wikipedia (j. angielski)",
-    title: "Cutting tool material",
-    url: "https://en.wikipedia.org/wiki/Cutting_tool_material", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): żaden materiał nie ma wszystkich pożądanych cech; bardzo twarde materiały mają mniejszą ciągliwość.",
-  },
   "wat-skrawalnosc": {
     id: "wat-skrawalnosc", short: "Pluciński, Gąsienica-Samek — ocena skrawalności (WAT)", author: "Kazimierz Pluciński, Jan Gąsienica-Samek (Wojskowa Akademia Techniczna)",
     title: "Ocena skrawalności metali przy toczeniu za pomocą wskaźnika wydajności właściwej skrawania",
@@ -2486,7 +2386,7 @@ export const sources: Record<string, Source> = {
     title: "ISO/TR 11255:1994 Applicability of hard cutting materials for machining by chip removal — Information additional to ISO 513 designation",
     edition: "1994",
     url: "https://cdn.standards.iteh.ai/samples/19233/bfb79229657947d3bdebf769d7a8c737/ISO-TR-11255-1994.pdf", accessed: "12/2026",
-    note: "Raport techniczny; podstawą zakresów warunków skrawania i ciągliwości w raporcie jest toczenie.",
+    note: "Raport wycofany w 2004 r., gdy wyszło nowe wydanie ISO 513. Podstawą zakresów warunków skrawania i ciągliwości w raporcie jest toczenie.",
     internal: "Bezpłatna próbka (standards.iteh.ai): przykład — posuw 0,06 mm/obr w korzystnych warunkach daje numer 01, posuw 1,2 mm/obr w niekorzystnych warunkach numer 50 (rozdz. 4).",
   },
   "iscar-world-2018-iso513": {
@@ -2594,24 +2494,6 @@ export const sources: Record<string, Source> = {
     note: "Artykuł opisuje normę ASME Y14.5; pole płaskości to w obu systemach dwie płaszczyzny równoległe.",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dwie płaszczyzny nie są niczym ustawione; pomiar wysokościomierzem bez poziomowania ocenia w praktyce równoległość do stołu; CMM: płaszczyzna średnia albo strefa minimalna, strefa minimalna najbliższa normie.",
   },
-  "cnccookbook-plaskosc": {
-    id: "cnccookbook-plaskosc", short: "CNCCookbook — płaskość i równoległość", author: "CNCCookbook",
-    title: "Beginner's Guide to GD&T: Flatness",
-    url: "https://s3.amazonaws.com/s3.cnccookbook.com/GD&T/GD&TFlatness.html", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): równoległość wymaga bazy, płaskość nie; powierzchnia może być płaska i nierównoległa.",
-  },
-  "wevolver-pozycja": {
-    id: "wevolver-pozycja", short: "Wevolver — tolerancja pozycji, wzór i pole", author: "Wevolver",
-    title: "True Position in GD&T: Formula, Tolerance Zones, and MMC",
-    url: "https://www.wevolver.com/article/true-position-in-gdt-formula-tolerance-zones-and-mmc", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): TP = 2·√(Δx² + Δy²); walec opisany na kwadracie ma pole większe o 57%.",
-  },
-  "efunda-mmc": {
-    id: "efunda-mmc", short: "eFunda — powiększenie tolerancji przy maksimum materiału", author: "eFunda",
-    title: "GD&T — Bonus Tolerance",
-    url: "https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dla otworu maksimum materiału to najmniejszy otwór; większy otwór daje zapas położenia.",
-  },
   "gdtbasics-rzuty": {
     id: "gdtbasics-rzuty", short: "GD&T Basics — rzutowanie w pierwszym kącie", author: "GD&T Basics",
     title: "How does 1st angle projection work?",
@@ -2696,12 +2578,6 @@ export const sources: Record<string, Source> = {
     url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-d3fc71f7-5b24-40f6-acea-b96f6cb27a85/c/Filipowski_Algorytmy_1_2018.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): odchyłkę w mm/m mnoży się przez długość elementu / 1000 (s. 36); przykład prostopadłości osi cylindra 0,6310 mm/m × 61,3606 mm = 0,0387 mm (s. 40); pola tolerancji równoległości i prostopadłości (s. 34–35); punkty bazy możliwie daleko od siebie (s. 35).",
   },
-  "wevolver-symetria": {
-    id: "wevolver-symetria", short: "Wevolver — symetria", author: "Wevolver",
-    title: "Symmetry GD&T: definition, application and measurement",
-    url: "https://www.wevolver.com/article/symmetry-gdt-definition-application-and-measurement", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): pole symetrii — dwie płaszczyzny po połowie tolerancji od płaszczyzny bazowej; sprawdza się punkty środkowe par punktów na ściankach; ISO 1101 zachowuje symetrię, ASME Y14.5-2018 ją usunęła i zastępuje pozycją.",
-  },
   "mitutoyo-y145-2018": {
     id: "mitutoyo-y145-2018", short: "Mitutoyo — zmiany w ASME Y14.5-2018", author: "J. Salsbury, Mitutoyo America",
     title: "ASME Y14.5-2018", edition: "2019",
@@ -2725,12 +2601,6 @@ export const sources: Record<string, Source> = {
     title: "What is the difference between roundness, cylindricity, coaxiality, concentricity, runout and total runout?",
     url: "https://www.crossco.com/wp-content/uploads/2018/01/Roundness-Cylindricity-Coaxiality-Concentricity-Runout-and-Total-Runout.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): bicie łączy w jednym wyniku okrągłość i błąd współśrodkowości; dla części idealnie okrągłej bicie = błąd położenia osi, dla idealnie współosiowej = błąd okrągłości; bicie całkowite obejmuje całą powierzchnię.",
-  },
-  "fractory-bicie": {
-    id: "fractory-bicie", short: "Fractory — bicie całkowite", author: "Fractory",
-    title: "Total Runout (GD&T) Explained",
-    url: "https://fractory.com/?p=10842", accessed: "12/2026",
-    internal: "Treść potwierdzona WebFetch (12/2026): pole — dwa walce współosiowe z bazą albo dwie płaszczyzny prostopadłe do osi; pomiar na pryzmach, czujnik przesuwany wzdłuż części bez zerowania; bicie całkowite czoła obejmuje płaskość i prostopadłość.",
   },
   "mms-cosinus": {
     id: "mms-cosinus", short: "Modern Machine Shop — błąd kąta czujnika dźwigniowego", author: "Modern Machine Shop",
@@ -2766,7 +2636,7 @@ export const sources: Record<string, Source> = {
     id: "mitutoyo-chropowatosc", short: "Mitutoyo — szybki przewodnik po chropowatości", author: "Mitutoyo",
     title: "Quick Guide to Surface Roughness Measurement", number: "Bulletin No. 2229",
     url: "https://www.mitutoyo.com/webfoo/wp-content/uploads/1984_Surf_Roughness_PG.pdf", accessed: "12/2026",
-    note: "Opiera się na starszych normach ISO 4287 i ISO 4288.",
+    note: "Opiera się na normach ISO 4287 i ISO 4288, które w 2021 r. zastąpiła seria ISO 21920.",
     internal: "Treść potwierdzona WebFetch (12/2026): profil P, R i W, filtry λs i λc (s. 1–2); Ra, RSm, Rt, Rz, Rz1max (s. 2–3); tabela warunków pomiaru: promień końcówki, λc = lr, ln, lt (s. 4); reguła 16% i reguła max (s. 5); pomiar w poprzek śladów (s. 1). Nie definiuje Rq, Rp, Rv, Rsk i Rku. Grafika własna.",
   },
   "polytec-iso21920": {
@@ -3583,7 +3453,8 @@ export const sources: Record<string, Source> = {
     id: "iso-1938-1-saso", short: "ISO 1938-1:2015 — sprawdziany graniczne", author: "ISO; wydanie identyczne SASO",
     title: "Geometrical product specifications (GPS) — Dimensional measuring equipment — Part 1: Plain limit gauges of linear size", edition: "2015 (SASO 2019)",
     url: "https://www.saso.gov.sa/ar/Laws-And-Regulations/public_multimedia/Documents/SASO-ISO-1938-1-2019-E.pdf", accessed: "12/2026",
-    internal: "Przyrządy pomiarowe (audyt, paczka 5b), WebFetch i wyszukiwarka 26.12.2026: tabl. 6: H = IT3 dla IT7 (tłoczek walcowy, sprawdzian szczękowy, pierścień); tabl. 8, 18–30 mm, IT7: T 21, z 3, α 0, y 3 µm; pkt 9: temperatura odniesienia 20 °C, strona nieprzechodnia nie może zacząć wchodzić; pkt 10: nieprzechodnia oznaczona na czerwono, przechodnia opcjonalnie na zielono. Od 2026 r. jest nowe wydanie, tabel z niego nie sprawdzano.",
+    note: "W maju 2026 r. zastąpiło ją wydanie ISO 1938-1:2026.",
+    internal: "Przyrządy pomiarowe (audyt, paczka 5b), WebFetch i wyszukiwarka 26.12.2026: tabl. 6: H = IT3 dla IT7 (tłoczek walcowy, sprawdzian szczękowy, pierścień); tabl. 8, 18–30 mm, IT7: T 21, z 3, α 0, y 3 µm; pkt 9: temperatura odniesienia 20 °C, strona nieprzechodnia nie może zacząć wchodzić; pkt 10: nieprzechodnia oznaczona na czerwono, przechodnia opcjonalnie na zielono. Wydanie 2026 (iso.org/standard/87858.html): przedmowa mówi o zmianie definicji 3.1.3, 3.1.4 i 3.2.1, cech typów B–K w rozdz. 5 oraz tablic 4 i 5; tablic z niego nie porównano.",
   },
   "is-3455-1971": {
     id: "is-3455-1971", short: "IS 3455:1971 — tolerancje i użycie sprawdzianów", author: "Bureau of Indian Standards",
@@ -3626,12 +3497,6 @@ export const sources: Record<string, Source> = {
     title: "Metric Internal Thread Dimensions Chart",
     url: "https://amesweb.info/Screws/metric-internal-thread-dimensions-chart.aspx", accessed: "12/2026",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), WebFetch i wyszukiwarka 26.12.2026: M10 × 1,5 6H: D1 8,376–8,676, D2 9,026–9,206 mm.",
-  },
-  "wiki-iso-965": {
-    id: "wiki-iso-965", short: "Wikipedia — ISO 965, granice gwintów", author: "Wikipedia (en)",
-    title: "ISO 965: limits for standard metric coarse threads",
-    url: "https://en.wikipedia.org/wiki/ISO_965", accessed: "12/2026",
-    internal: "Przyrządy pomiarowe (audyt, paczka 5b), WebFetch i wyszukiwarka 26.12.2026: M10 6g: d 9,732–9,968, d2 8,862–8,994 mm; zgodne z tabelą AMESWeb.",
   },
   "pollub-otwor-cw4": {
     id: "pollub-otwor-cw4", short: "Politechnika Lubelska — pomiar średnicy otworu, protokół", author: "Politechnika Lubelska, laboratorium metrologii",

@@ -43,29 +43,29 @@ sources:
   - id: bogdan-chudy-naddatki
     where: długość półfabrykatu LPF = L + 2qc
     loc: wykład „Naddatki na obróbkę”
-  - id: xometry-pasowania
-    where: szlifowanie wałków IT5–7, toczenie IT7–13, frezowanie IT10–13
-    loc: rozdz. o klasach IT procesów
+  - id: prz-toczenie
+    where: "toczenie: klasy IT7–14"
+    loc: slajdy „Toczenie”
+  - id: zaleski-matuszak-ubytkowa
+    where: "szlifowanie dokładne: Ra 0,2–1,25 µm"
+    loc: tab. 11.1, s. 177–178
   - id: prz-metody-obrobki
     where: frezowanie czołowe IT8, obwodowe IT10
     loc: slajdy „Metody obróbki”
+  - id: iso-286-1
+    where: "tolerancje normalne dla 30–50 mm: IT6 16, IT9 62, IT12 250 µm"
+    loc: tabl. 1
+  - id: iso-286-2
+    where: "wałek g6 dla 30–50 mm: odchyłki −9 / −25 µm"
+    loc: tablice wałków
   - id: zpe-dokumentacja-odlewow
     where: >-
       dokumentacja uproszczona dla produkcji jednostkowej i małoseryjnej
       prostych części
     loc: e-book, rozdz. o dokumentacji technologicznej
-  - id: wiki-it-grade
-    where: tolerancje IT dla 30–50 mm (IT6 16, IT9 62, IT12 250 µm)
-    loc: tablica
-  - id: simplybearings-iso
-    where: wałek g6 dla 30–40 mm, odchyłki −9 / −25 µm
-    loc: tablica wałków
   - id: zych-projektowanie-procesow
     where: numeracja operacji co 5 albo co 10; czasy tpz i tj
     loc: s. 16–17
-  - id: jlc-obrobka-cieplna
-    where: obróbka zgrubna w stanie miękkim, obróbka końcowa po odpuszczaniu
-    loc: cały artykuł
   - id: sandvik-toczenie-twarde
     where: toczenie na twardo krótsze i tańsze od szlifowania o 70% lub więcej
     loc: strona gatunków do stali hartowanej
@@ -101,9 +101,9 @@ Wałek ma dwa czopy ⌀40 g6 pod łożyska, część środkową ⌀50 i rowek wp
 
 Z rysunku wynikają trzy wnioski:
 
-* **Czopy ⌀40 g6** to klasa IT6, a \[\[Rz — chropowatość|Ra]] 0,4 µm to wymaganie gładkości. Według Xometry toczenie daje IT7–13, a szlifowanie wałków IT5–7. Czopy trzeba więc szlifować.
-* **Hartowanie czopów** oznacza, że szlifowanie wypada po obróbce cieplnej (Świć, JLC CNC).
-* **Rowek wpustowy 14 N9** wymaga frezowania. Szerokość N9 to klasa IT9. Xometry podaje dla frezowania IT10–13, PRz dla frezowania czołowego IT8. Rowek jest więc na granicy możliwości frezowania i trafia do kontroli pierwszej sztuki.
+* **Czopy ⌀40 g6** to klasa IT6, a \[\[Rz — chropowatość|Ra]] 0,4 µm to wymaganie gładkości. Toczenie daje według PRz klasy IT7–14, więc IT6 leży poza jego zakresem. Szlifowanie dokładne daje Ra 0,2–1,25 µm (Zaleski, Matuszak), dlatego czopy trzeba szlifować.
+* **Hartowanie czopów** oznacza, że szlifowanie wypada po obróbce cieplnej (Świć).
+* **Rowek wpustowy 14 N9** wymaga frezowania. Szerokość N9 to klasa IT9. PRz podaje IT10 dla frezowania obwodowego i IT8 dla czołowego. Rowek jest więc na granicy możliwości frezowania i trafia do kontroli pierwszej sztuki.
 
 ## Krok 2: półfabrykat \{#polfabrykat}
 
@@ -142,7 +142,7 @@ Ulepszanie przed toczeniem kształtującym odpowiada kolejności ze Świcia: wys
 
 ## Krok 5: dokładność i naddatki czopów \{#naddatki}
 
-Każda operacja zawęża tolerancję czopa. Wartości IT dla przedziału 30–50 mm pochodzą z tablicy ISO 286 (Wikipedia):
+Każda operacja zawęża tolerancję czopa. Wartości IT dla przedziału powyżej 30 do 50 mm podaje ISO 286-1:
 
 <Table caption="Średnica czopa po operacjach">
   | Operacja | Średnica | Klasa | Tolerancja |
@@ -156,15 +156,15 @@ Naddatek na szlifowanie to nominalnie 0,3 mm na średnicy. Świć podaje tę war
 
 <Wzor f="q_{min} = 40,238 - 39,991 = 0,247 \\ q_{max} = 40,300 - 39,975 = 0,325" caption="Naddatek minimalny na średnicy, mm; Naddatek maksymalny na średnicy, mm" kind="obliczenie" />
 
-Wymiary graniczne: po toczeniu ⌀40,3 h9, czyli 40,238–40,300 mm; po szlifowaniu ⌀40 g6, czyli 39,975–39,991 mm (SimplyBearings). Szlifowanie zdejmuje więc od 0,247 do 0,325 mm na średnicy. Mieści się to w zaleceniu Świcia. Jeśli po hartowaniu czop się wygnie, naddatek minimalny musi pokryć także to ugięcie. Opis w artykule [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
+Wymiary graniczne: po toczeniu ⌀40,3 h9, czyli 40,238–40,300 mm; po szlifowaniu ⌀40 g6, czyli 39,975–39,991 mm (ISO 286-2). Szlifowanie zdejmuje więc od 0,247 do 0,325 mm na średnicy. Mieści się to w zaleceniu Świcia. Jeśli po hartowaniu czop się wygnie, naddatek minimalny musi pokryć także to ugięcie. Opis w artykule [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
 
 ### Wariant: toczenie na twardo \{#wariant}
 
-Etap wyboru wariantu (Politechnika Krakowska) pozwala sprawdzić inną drogę. Operację 70 można by zastąpić toczeniem na twardo ostrzem CBN. Sandvik podaje, że skraca to czas i koszt o 70% lub więcej w porównaniu ze szlifowaniem. The Engineer stawia jednak warunek smukłości przedmiotu:
+Etap wyboru wariantu (Politechnika Krakowska) pozwala sprawdzić inną drogę. Operację 70 można by zastąpić toczeniem na twardo ostrzem CBN. Sandvik podaje, że skraca to czas i koszt o 70% lub więcej w porównaniu ze szlifowaniem. Ten sam producent, w piśmie The Engineer, stawia jednak warunek smukłości przedmiotu:
 
 <Wzor f="\frac{L}{D} = \frac{250}{40} \approx 6,3" caption="Smukłość wałka" kind="obliczenie" />
 
-Przy mocowaniu jednostronnym zalecane jest 2:1, najwyżej 4:1. Z podparciem konikiem dopuszczalne jest 8:1. Wałek mieści się więc w granicy tylko z konikiem. Klasa IT6 leży przy tym poza typowym zakresem toczenia, który Xometry podaje jako IT7–13. W przykładzie zostaje szlifowanie; toczenie na twardo trzeba by potwierdzić próbą.
+Przy mocowaniu jednostronnym zalecane jest 2:1, najwyżej 4:1. Z podparciem konikiem dopuszczalne jest 8:1. Wałek mieści się więc w granicy tylko z konikiem. Klasa IT6 leży przy tym poza zakresem IT7–14, który PRz podaje dla toczenia. W przykładzie zostaje szlifowanie; toczenie na twardo trzeba by potwierdzić próbą.
 
 ## Krok 6: dokumenty \{#dokumenty}
 

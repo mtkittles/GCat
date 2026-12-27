@@ -271,31 +271,33 @@ export function KoScale() {
 
 /* ================= klasy IT osiągalne w procesach ================= */
 export function ProcessIt() {
-  const rows: [string, number, number][] = [
-    ["docieranie, honowanie", 4, 5], ["szlifowanie wałków", 5, 7], ["szlifowanie płaszczyzn", 5, 6], ["przeciąganie", 5, 7],
-    ["rozwiercanie", 6, 10], ["toczenie", 7, 13], ["wytaczanie", 8, 13], ["frezowanie", 10, 13], ["wiercenie", 10, 13],
+  const rows: [string, number, number, string][] = [
+    ["przeciąganie", 6, 7, "0,16–0,32"], ["rozwierc. wykańczające", 6, 8, "0,32–1,25"], ["toczenie", 7, 14, "0,32–20"], ["struganie, dłutowanie", 7, 14, "0,32–20"],
+    ["frezowanie czołowe", 8, 8, "0,63"], ["rozwierc. wstępne", 9, 11, "2,5–10"], ["frezowanie obwodowe", 10, 10, "2,5"],
   ];
-  const x0 = 150, k = 20; // IT4 → x0
-  const X = (it: number) => x0 + (it - 4) * k;
+  const x0 = 146, k = 15; // IT6 → x0
+  const X = (it: number) => x0 + (it - 6) * k, y0 = 26, dol = y0 + rows.length * 27 - 8;
   return (
-    <Fig id="pip" title="Klasy IT osiągalne w typowych procesach" h={306}
-      legend={[["acc", "zakres typowy"]]}
-      caption={<>Zakresy według zestawienia Xometry opartego na ISO 286; rzeczywisty wynik zależy od maszyny, mocowania, narzędzia i materiału.</>}>
+    <Fig id="pip" title="Klasy IT osiągalne w typowych procesach" h={dol + 34}
+      legend={[["acc", "zakres klas IT"]]}
+      caption={<>Dane Politechniki Rzeszowskiej, rozwiercanie według Zaleskiego i Matuszaka. Wynik zależy od maszyny, mocowania, narzędzia i materiału.</>}>
       {() => (
         <g>
-          {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((it) => (
+          {[6, 7, 8, 9, 10, 11, 12, 13, 14].map((it) => (
             <g key={it}>
-              <line x1={X(it) + k / 2} y1={44} x2={X(it) + k / 2} y2={276} className="p-cons" />
-              <T x={X(it) + k / 2} y={292} anchor="middle" cls="t-sm t-mono">{it}</T>
+              <line x1={X(it) + k / 2} y1={y0 - 12} x2={X(it) + k / 2} y2={dol} className="p-cons" />
+              {it % 2 === 0 && <T x={X(it) + k / 2} y={dol + 16} anchor="middle" cls="t-sm t-mono">{it}</T>}
             </g>
           ))}
-          {rows.map(([t, a, b], i) => (
+          <T x={x0 - 6} y={dol + 16} anchor="end" cls="t-sm t-mut">klasa IT</T>
+          <T x={352} y={dol + 16} anchor="end" cls="t-sm t-mut">Ra [µm]</T>
+          {rows.map(([t, od, do_, ra], i) => (
             <g key={t}>
-              <T x={x0 - 6} y={60 + i * 25 + 4} anchor="end" cls="t-sm">{t}</T>
-              <rect x={X(a) + 2} y={60 + i * 25 - 8} width={(b - a + 1) * k - 4} height={16} rx={4} className="p-fill-acc" />
+              <T x={x0 - 6} y={y0 + i * 27 + 4} anchor="end" cls="t-sm">{t}</T>
+              <rect x={X(od) + 1.5} y={y0 + i * 27 - 8} width={(do_ - od + 1) * k - 3} height={16} rx={4} className="p-fill-acc" />
+              <T x={352} y={y0 + i * 27 + 4} anchor="end" cls="t-sm t-mono">{ra}</T>
             </g>
           ))}
-          <T x={x0 - 6} y={292} anchor="end" cls="t-sm t-mut">klasa IT</T>
         </g>
       )}
     </Fig>

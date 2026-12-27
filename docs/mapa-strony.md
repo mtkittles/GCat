@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 605 |
+| Źródła w rejestrze | 582 |
 
 ## Drzewko
 
@@ -584,7 +584,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 13 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 7 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1608 | 6 | 2 | 0 | 15 | zaawansowany | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1608 | 6 | 2 | 0 | 14 | zaawansowany | szkic |
 
 **Płytki ISO**
 
@@ -593,7 +593,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Oznaczenie płytek tokarskich (ISO 1832)](https://gcat.pl/technologia/plytki-iso/oznaczenie-plytek-tokarskich) | 723 | 3 | 0 | 1 | 9 | podstawy | szkic |
 | [Kształt płytki i promień naroża](https://gcat.pl/technologia/plytki-iso/ksztalt-i-promien-naroza) | 733 | 4 | 0 | 2 | 6 | podstawy | szkic |
 | [Łamacze wióra](https://gcat.pl/technologia/plytki-iso/lamacze-wiora) | 761 | 4 | 0 | 0 | 7 | podstawy | szkic |
-| [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 576 | 3 | 0 | 0 | 8 | podstawy | szkic |
+| [Grupy materiałowe P, M, K, N, S, H](https://gcat.pl/technologia/plytki-iso/grupy-materialowe-iso-513) | 594 | 3 | 0 | 0 | 8 | podstawy | szkic |
 | [Gatunki i powłoki płytek](https://gcat.pl/technologia/plytki-iso/gatunki-i-powloki) | 674 | 3 | 0 | 1 | 13 | średni | szkic |
 | [Oznaczenie oprawek tokarskich (ISO 5608)](https://gcat.pl/technologia/plytki-iso/oznaczenie-oprawek-iso-5608) | 623 | 4 | 0 | 1 | 10 | podstawy | szkic |
 
@@ -623,7 +623,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 890 | 7 | 0 | 0 | 9 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 716 | 5 | 0 | 1 | 14 | średni | szkic |
 | [Drgania przy skrawaniu](https://gcat.pl/technologia/proces/drgania) | 868 | 6 | 0 | 0 | 11 | średni | szkic |
-| [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 878 | 5 | 0 | 0 | 19 | podstawy | szkic |
+| [Chłodzenie i smarowanie podczas obróbki](https://gcat.pl/technologia/proces/chlodzenie) | 931 | 5 | 0 | 0 | 19 | podstawy | szkic |
 | [Przygotowanie i kontrola cieczy obróbkowych](https://gcat.pl/technologia/proces/kontrola-cieczy) | 802 | 3 | 0 | 0 | 18 | podstawy | szkic |
 | [Diagnostyka problemów skrawania](https://gcat.pl/technologia/proces/diagnostyka) | 532 | 3 | 0 | 0 | 6 | średni | szkic |
 
@@ -631,13 +631,13 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
-| [Ustalanie, mocowanie i podparcie](https://gcat.pl/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) | 632 | 3 | 0 | 0 | 8 | podstawy | szkic |
-| [Ustalanie i mocowanie przedmiotu według zasady 3-2-1](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 1084 | 3 | 0 | 1 | 10 | średni | szkic |
-| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 945 | 4 | 0 | 1 | 10 | podstawy | szkic |
-| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 930 | 4 | 0 | 0 | 13 | średni | szkic |
-| [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 685 | 2 | 0 | 0 | 8 | średni | szkic |
+| [Ustalanie, mocowanie i podparcie](https://gcat.pl/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) | 633 | 3 | 0 | 0 | 7 | podstawy | szkic |
+| [Ustalanie i mocowanie przedmiotu według zasady 3-2-1](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) | 1087 | 3 | 0 | 1 | 8 | średni | szkic |
+| [Imadło maszynowe](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) | 944 | 4 | 0 | 1 | 9 | podstawy | szkic |
+| [Uchwyty tokarskie, tuleje zaciskowe i kieł](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) | 930 | 4 | 0 | 0 | 12 | średni | szkic |
+| [Złącza oprawki z wrzecionem](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) | 704 | 2 | 0 | 0 | 9 | średni | szkic |
 | [Oprawki do narzędzi z chwytem walcowym](https://gcat.pl/technologia/mocowanie/oprawki-narzedziowe) | 1057 | 4 | 0 | 0 | 14 | średni | szkic |
-| [Mocowanie noża tokarskiego i wytaczaka](https://gcat.pl/technologia/mocowanie/mocowanie-noza-i-wytaczaka) | 804 | 3 | 0 | 0 | 9 | podstawy | szkic |
+| [Mocowanie noża tokarskiego i wytaczaka](https://gcat.pl/technologia/mocowanie/mocowanie-noza-i-wytaczaka) | 810 | 3 | 0 | 0 | 9 | podstawy | szkic |
 | [Bicie i wysięg narzędzia](https://gcat.pl/technologia/mocowanie/bicie-i-wysieg) | 629 | 3 | 0 | 0 | 10 | średni | szkic |
 
 **Materiały**
@@ -663,16 +663,16 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Struktura procesu technologicznego](https://gcat.pl/technologia/proces-technologiczny/struktura-procesu) | 904 | 4 | 0 | 0 | 4 | podstawy | szkic |
-| [Bazy i ich dobór](https://gcat.pl/technologia/proces-technologiczny/bazy-obrobkowe) | 858 | 3 | 0 | 0 | 6 | średni | szkic |
-| [Ustalanie przedmiotu i błąd ustalenia](https://gcat.pl/technologia/proces-technologiczny/ustalanie-przedmiotu) | 833 | 7 | 0 | 0 | 9 | średni | szkic |
-| [Łańcuch wymiarowy i przeliczanie wymiarów](https://gcat.pl/technologia/proces-technologiczny/lancuch-wymiarowy) | 880 | 4 | 0 | 0 | 7 | średni | szkic |
-| [Dobór półfabrykatu](https://gcat.pl/technologia/proces-technologiczny/polfabrykat) | 803 | 4 | 0 | 0 | 5 | średni | szkic |
-| [Naddatki na obróbkę](https://gcat.pl/technologia/proces-technologiczny/naddatki-na-obrobke) | 803 | 4 | 0 | 0 | 5 | zaawansowany | szkic |
+| [Bazy i ich dobór](https://gcat.pl/technologia/proces-technologiczny/bazy-obrobkowe) | 869 | 3 | 0 | 0 | 6 | średni | szkic |
+| [Ustalanie przedmiotu i błąd ustalenia](https://gcat.pl/technologia/proces-technologiczny/ustalanie-przedmiotu) | 845 | 7 | 0 | 0 | 9 | średni | szkic |
+| [Łańcuch wymiarowy i przeliczanie wymiarów](https://gcat.pl/technologia/proces-technologiczny/lancuch-wymiarowy) | 876 | 4 | 0 | 0 | 6 | średni | szkic |
+| [Dobór półfabrykatu](https://gcat.pl/technologia/proces-technologiczny/polfabrykat) | 826 | 4 | 0 | 0 | 5 | średni | szkic |
+| [Naddatki na obróbkę](https://gcat.pl/technologia/proces-technologiczny/naddatki-na-obrobke) | 810 | 4 | 0 | 0 | 5 | zaawansowany | szkic |
 | [Tolerancje i pasowania ISO 286](https://gcat.pl/technologia/proces-technologiczny/tolerancje-iso-286) | 727 | 6 | 0 | 0 | 7 | średni | szkic |
-| [Dokładność osiągalna w obróbce](https://gcat.pl/technologia/proces-technologiczny/dokladnosc-obrobki) | 787 | 3 | 0 | 0 | 6 | średni | szkic |
-| [Obróbka cieplna w procesie](https://gcat.pl/technologia/proces-technologiczny/obrobka-cieplna-w-procesie) | 828 | 5 | 0 | 0 | 7 | średni | szkic |
-| [Dokumentacja technologiczna](https://gcat.pl/technologia/proces-technologiczny/dokumentacja-technologiczna) | 794 | 4 | 0 | 0 | 8 | średni | szkic |
-| [Projektowanie procesu krok po kroku](https://gcat.pl/technologia/proces-technologiczny/projektowanie-procesu) | 846 | 3 | 0 | 0 | 14 | zaawansowany | szkic |
+| [Dokładność osiągalna w obróbce](https://gcat.pl/technologia/proces-technologiczny/dokladnosc-obrobki) | 835 | 3 | 0 | 0 | 10 | średni | szkic |
+| [Obróbka cieplna w procesie](https://gcat.pl/technologia/proces-technologiczny/obrobka-cieplna-w-procesie) | 826 | 5 | 0 | 0 | 9 | średni | szkic |
+| [Dokumentacja technologiczna](https://gcat.pl/technologia/proces-technologiczny/dokumentacja-technologiczna) | 793 | 4 | 0 | 0 | 7 | średni | szkic |
+| [Projektowanie procesu krok po kroku](https://gcat.pl/technologia/proces-technologiczny/projektowanie-procesu) | 857 | 3 | 0 | 0 | 14 | zaawansowany | szkic |
 
 ### Pomiar i jakość
 
@@ -690,7 +690,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Mikrometr](https://gcat.pl/pomiar/przyrzady-pomiarowe/mikrometr) | 464 | 4 | 0 | 0 | 7 | podstawy | szkic |
 | [Czujnik zegarowy](https://gcat.pl/pomiar/przyrzady-pomiarowe/czujnik-zegarowy) | 408 | 5 | 0 | 0 | 5 | podstawy | szkic |
 | [Średnicówka czujnikowa](https://gcat.pl/pomiar/przyrzady-pomiarowe/srednicowka) | 373 | 4 | 0 | 0 | 11 | średni | szkic |
-| [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 443 | 5 | 0 | 0 | 11 | średni | szkic |
+| [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 482 | 5 | 0 | 0 | 11 | średni | szkic |
 
 **Tolerancje geometryczne**
 
@@ -698,9 +698,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Ramka tolerancji, bazy i pole tolerancji](https://gcat.pl/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy) | 589 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Tolerancje kształtu](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu) | 596 | 5 | 0 | 0 | 9 | średni | szkic |
-| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 526 | 4 | 0 | 0 | 7 | średni | szkic |
-| [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 666 | 5 | 0 | 0 | 9 | średni | szkic |
-| [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 548 | 2 | 0 | 0 | 7 | średni | szkic |
+| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 526 | 4 | 0 | 0 | 6 | średni | szkic |
+| [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 666 | 5 | 0 | 0 | 6 | średni | szkic |
+| [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 548 | 2 | 0 | 0 | 6 | średni | szkic |
 | [Profil linii i profil powierzchni](https://gcat.pl/pomiar/tolerancje-geometryczne/profil) | 555 | 2 | 0 | 0 | 5 | zaawansowany | szkic |
 
 **Chropowatość powierzchni**
@@ -708,8 +708,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | Artykuł | Słowa | Grafiki | Programy | Suwaki i widżety | Źródła | Poziom | Stan |
 |---|---|---|---|---|---|---|---|
 | [Profil powierzchni: kształt, falistość, chropowatość](https://gcat.pl/pomiar/chropowatosc/profil-i-filtr) | 572 | 3 | 0 | 0 | 6 | średni | szkic |
-| [Parametry chropowatości: Ra, Rz, Rsk i inne](https://gcat.pl/pomiar/chropowatosc/parametry-chropowatosci) | 589 | 2 | 0 | 0 | 7 | średni | szkic |
-| [Krzywa materiałowa: Rmr, Rk, Rpk, Rvk](https://gcat.pl/pomiar/chropowatosc/krzywa-materialowa) | 554 | 3 | 0 | 0 | 9 | zaawansowany | szkic |
+| [Parametry chropowatości: Ra, Rz, Rsk i inne](https://gcat.pl/pomiar/chropowatosc/parametry-chropowatosci) | 592 | 2 | 0 | 0 | 7 | średni | szkic |
+| [Krzywa materiałowa: Rmr, Rk, Rpk, Rvk](https://gcat.pl/pomiar/chropowatosc/krzywa-materialowa) | 555 | 3 | 0 | 0 | 9 | zaawansowany | szkic |
 | [Dobór parametru chropowatości do funkcji](https://gcat.pl/pomiar/chropowatosc/dobor-parametru-do-funkcji) | 573 | 2 | 0 | 0 | 10 | zaawansowany | szkic |
 
 ## Karty kodów bez pełnego artykułu

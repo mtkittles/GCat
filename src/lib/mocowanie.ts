@@ -122,7 +122,11 @@ export const ZESPOL = { zlacze: "SK40", frez: { D: 10, z: 4 }, trzpien: 12 } as 
 
 /** Zbieżność stożka kołowego C = (D − d) / L; zmiana średnicy na długości L. */
 export const zmianaSrednicy = (L: number, licznik: number, mianownik: number) => (L * licznik) / mianownik;
-export const ZBIEZNOSCI: [string, number, number][] = [["7:24", 7, 24], ["1:10 (HSK)", 1, 10], ["1:20 (Capto)", 1, 20]];
+/** HSK: 1:9,98 (w zaokrągleniu 1:10), z rysunku wymiarowego Kemmler (ISO 12164-1, dawniej DIN 69893-1). */
+export const ZBIEZNOSC_HSK = 9.98;
+/** Kąt pochylenia tworzącej do osi [°] przy zbieżności 1:x; dla HSK 2°52′5″. */
+export const pochylenieTworzacej = (x: number) => (Math.atan(1 / (2 * x)) * 180) / Math.PI;
+export const ZBIEZNOSCI: [string, number, number][] = [["7:24", 7, 24], ["1:9,98 (HSK)", 1, ZBIEZNOSC_HSK], ["1:20 (Capto)", 1, 20]];
 
 /* ───────── 08.08: bicie na trzpieniu kontrolnym i promienie ostrzy ───────── */
 /** Pytanie otwierające 08.08: wskazania −0,004…+0,006 mm; model czystego mimośrodu: e = 5 µm, przesunięcie zera +0,001 mm. */
