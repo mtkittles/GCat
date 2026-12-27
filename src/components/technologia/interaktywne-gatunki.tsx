@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
 import { Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
+import { chwytPionowy, chwytPoziomy } from "@/lib/ui/chwyt";
 
 /*
   Grafiki działu Płytki ISO, część „materiał i gatunek” (raport 01–09, paczka D2): mapa obszarów łamaczy, numer grupy
@@ -89,7 +90,7 @@ export const BreakerMap = zPrzykladem(function BreakerMap() {
           <line x1={r1(X(f))} y1={r1(Y(a))} x2={r1(X(f))} y2={y0} className="p-ext" />
           <line x1={x0} y1={r1(Y(a))} x2={r1(X(f))} y2={r1(Y(a))} className="p-ext" />
           <circle cx={r1(X(f))} cy={r1(Y(a))} r={drag ? 9 : 8} fill="var(--s2)" stroke="var(--ink)" strokeWidth={1.5} />
-          <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" style={{ cursor: "move", touchAction: "pan-y" }} {...zdarzenia} />
+          <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" ref={chwytPoziomy} style={{ cursor: "move" }} {...zdarzenia} />
         </g>
       )}
     </Fig>
@@ -202,7 +203,7 @@ export function GroupNumbers() {
           <T x={x1 + 10} y={108} anchor="end" cls="t-sm">odporność na wykruszenia</T>
           <circle cx={r1(X(n))} cy={y} r={drag ? 12 : 11} fill={g.col} stroke="var(--ink)" strokeWidth={1.5} />
           <T x={r1(X(n))} y={y + 52} anchor="middle" cls="t-mono t-b">{lab}</T>
-          <rect x={x0 - 10} y={y - 20} width={x1 - x0 + 20} height={40} fill="transparent" style={{ cursor: "ew-resize", touchAction: "pan-y" }} {...zdarzenia} />
+          <rect x={x0 - 10} y={y - 20} width={x1 - x0 + 20} height={40} fill="transparent" ref={chwytPoziomy} style={{ cursor: "ew-resize" }} {...zdarzenia} />
         </g>
       )}
     </Fig>
@@ -265,7 +266,7 @@ export const CoatingLayers = zPrzykladem(function CoatingLayers() {
           <circle cx={xc} cy={r1(y0 + gl)} r={6} fill="var(--s2)" stroke="var(--ink)" strokeWidth={1.5} />
           <line x1={x1 + 82} y1={ySub} x2={x1 + 82} y2={y0} className="p-acc" markerEnd={c.a("acc")} />
           <T x={x1 + 92} y={46} anchor="end" cls="t-sm t-acc">kolejność</T>
-          <rect x={x0} y={y0 - 16} width={x1 - x0} height={max + 34} fill="transparent" style={{ cursor: "ns-resize", touchAction: "pan-x" }} {...zdarzenia} />
+          <rect x={x0} y={y0 - 16} width={x1 - x0} height={max + 34} fill="transparent" ref={chwytPionowy} style={{ cursor: "ns-resize" }} {...zdarzenia} />
         </g>
       )}
     </Fig>

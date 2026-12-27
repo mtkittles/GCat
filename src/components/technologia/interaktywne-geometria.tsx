@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { Fig, T } from "@/components/fig";
 import { Przelaczniki, Przyciski, Przywroc, Suwak, zPrzykladem } from "@/components/sterowanie";
+import { chwytPoziomy } from "@/lib/ui/chwyt";
 
 /*
   Karta 04.01 „Geometria ostrza” (raport 01–09, E6; prototyp GCat-Geometria-ostrza.html): trzy widoki jednego ostrza
@@ -187,7 +188,7 @@ export const PlaszczyznyPs = zPrzykladem(function PlaszczyznyPs() {
         <p className="t83-dna" aria-live="polite">λₛ = {fmt(l)}°: {znak === "zero" ? "krawędź leży w Pr." : `kąt ${znak} w przyjętej orientacji widoku (krawędź wznosi się ${l > 0 ? "przeciwnie do" : "zgodnie z"} założonym ruchem głównym).`} Przy κᵣ = 90° płaszczyzny Po i Pf pokrywają się.</p>
       </div>}>
       {(c) => (
-        <g style={{ touchAction: "none" }}
+        <g ref={chwytPoziomy}
           onPointerDown={(ev) => { drag.current = [ev.clientX, ev.clientY, u, v]; (ev.currentTarget as Element).setPointerCapture?.(ev.pointerId); }}
           onPointerMove={(ev) => { const d0 = drag.current; if (!d0) return; setU(Math.round(Math.max(-180, Math.min(180, d0[2] + ev.clientX - d0[0])))); setV(Math.round(Math.max(-80, Math.min(80, d0[3] + ev.clientY - d0[1])))); }}
           onPointerUp={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>

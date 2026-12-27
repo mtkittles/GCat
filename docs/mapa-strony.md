@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 440 |
+| Strony publiczne w drzewku | 441 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 597 |
+| Źródła w rejestrze | 605 |
 
 ## Drzewko
 
@@ -33,6 +33,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 ├── Kalkulator: frezowanie, toczenie, wiercenie, gwintowanie  →  /kalkulator
 │   ├── Wiertło pod gwint  →  /kalkulator/otwor-pod-gwint
 │   ├── Kalkulator czasu obróbki  →  /kalkulator/czas-obrobki
+│   ├── Kalkulator pasowań ISO 286  →  /kalkulator/pasowania
 │   ├── Kalkulator ugięcia  →  /kalkulator/ugiecie
 │   ├── Kalkulator rozszerzalności cieplnej  →  /kalkulator/rozszerzalnosc
 │   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
@@ -578,7 +579,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 8 | podstawy | szkic |
 | [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 7 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
-| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1069 | 6 | 1 | 0 | 13 | średni | szkic |
+| [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1070 | 6 | 1 | 0 | 13 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 12 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 13 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
@@ -617,7 +618,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Jak powstaje wiór](https://gcat.pl/technologia/proces/powstawanie-wiora) | 839 | 3 | 0 | 0 | 9 | podstawy | szkic |
 | [Rodzaje i postacie wiórów](https://gcat.pl/technologia/proces/wior) | 1044 | 4 | 0 | 0 | 17 | podstawy | szkic |
 | [Siły skrawania](https://gcat.pl/technologia/proces/sily-skrawania) | 1073 | 10 | 0 | 0 | 17 | średni | szkic |
-| [Ciepło i temperatura przy skrawaniu](https://gcat.pl/technologia/proces/cieplo-i-temperatura) | 837 | 5 | 0 | 0 | 17 | średni | szkic |
+| [Ciepło i temperatura przy skrawaniu](https://gcat.pl/technologia/proces/cieplo-i-temperatura) | 833 | 5 | 0 | 0 | 17 | średni | szkic |
 | [Tarcie i narost na ostrzu](https://gcat.pl/technologia/proces/tarcie-i-narost) | 776 | 5 | 0 | 0 | 16 | średni | szkic |
 | [Zużycie ostrza](https://gcat.pl/technologia/proces/zuzycie-ostrza) | 890 | 7 | 0 | 0 | 9 | średni | szkic |
 | [Trwałość ostrza](https://gcat.pl/technologia/proces/trwalosc-ostrza) | 716 | 5 | 0 | 1 | 14 | średni | szkic |
@@ -667,7 +668,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Łańcuch wymiarowy i przeliczanie wymiarów](https://gcat.pl/technologia/proces-technologiczny/lancuch-wymiarowy) | 880 | 4 | 0 | 0 | 7 | średni | szkic |
 | [Dobór półfabrykatu](https://gcat.pl/technologia/proces-technologiczny/polfabrykat) | 803 | 4 | 0 | 0 | 5 | średni | szkic |
 | [Naddatki na obróbkę](https://gcat.pl/technologia/proces-technologiczny/naddatki-na-obrobke) | 803 | 4 | 0 | 0 | 5 | zaawansowany | szkic |
-| [Tolerancje i pasowania ISO 286](https://gcat.pl/technologia/proces-technologiczny/tolerancje-iso-286) | 814 | 4 | 0 | 0 | 7 | średni | szkic |
+| [Tolerancje i pasowania ISO 286](https://gcat.pl/technologia/proces-technologiczny/tolerancje-iso-286) | 727 | 6 | 0 | 0 | 7 | średni | szkic |
 | [Dokładność osiągalna w obróbce](https://gcat.pl/technologia/proces-technologiczny/dokladnosc-obrobki) | 787 | 3 | 0 | 0 | 6 | średni | szkic |
 | [Obróbka cieplna w procesie](https://gcat.pl/technologia/proces-technologiczny/obrobka-cieplna-w-procesie) | 828 | 5 | 0 | 0 | 7 | średni | szkic |
 | [Dokumentacja technologiczna](https://gcat.pl/technologia/proces-technologiczny/dokumentacja-technologiczna) | 794 | 4 | 0 | 0 | 8 | średni | szkic |
@@ -689,7 +690,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Mikrometr](https://gcat.pl/pomiar/przyrzady-pomiarowe/mikrometr) | 464 | 4 | 0 | 0 | 7 | podstawy | szkic |
 | [Czujnik zegarowy](https://gcat.pl/pomiar/przyrzady-pomiarowe/czujnik-zegarowy) | 408 | 5 | 0 | 0 | 5 | podstawy | szkic |
 | [Średnicówka czujnikowa](https://gcat.pl/pomiar/przyrzady-pomiarowe/srednicowka) | 373 | 4 | 0 | 0 | 11 | średni | szkic |
-| [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 442 | 5 | 0 | 0 | 11 | średni | szkic |
+| [Sprawdziany graniczne](https://gcat.pl/pomiar/przyrzady-pomiarowe/sprawdziany) | 443 | 5 | 0 | 0 | 11 | średni | szkic |
 
 **Tolerancje geometryczne**
 

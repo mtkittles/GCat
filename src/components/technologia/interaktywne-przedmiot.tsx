@@ -5,6 +5,7 @@ import { Dim, Fig, Step, T, type Ctx } from "@/components/fig";
 import { DROGA_IMADLO, ELEMENTY, FUNKCJE, katZadzior, odczyt, PRZEBIEGI_IMADLO, rozstep, WARUNEK_IMADLO, KOSTKA, przesuniecieZadzior, WALEK, wymiarOtworu, wystaje, zgodne, type Funkcja } from "@/lib/mocowanie";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Tarcza } from "@/components/czujnik/Tarcza";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /*
   Dział Mocowanie, mocowanie przedmiotu (raport 01–09, paczka E4a, karty 08.01–08.03).
@@ -326,7 +327,7 @@ export const Zadzior = zPrzykladem(function Zadzior() {
           </g>
           <path d={P([[px, py], [px - 7, py + 12], [px + 7, py + 12]])} className="cutter" />
           <T x={px} y={py + 26} anchor="middle" cls="t-sm">B1</T>
-          <g className="mz-uchwyt" onPointerDown={(e) => { drag.current = true; (e.target as Element).setPointerCapture(e.pointerId); ustaw(e); }}
+          <g ref={chwyt} className="mz-uchwyt" onPointerDown={(e) => { drag.current = true; (e.target as Element).setPointerCapture(e.pointerId); ustaw(e); }}
             onPointerMove={(e) => drag.current && ustaw(e)} onPointerUp={() => { drag.current = false; }} onPointerCancel={() => { drag.current = false; }}>
             <circle cx={X(B1 + L)} cy={py + 6} r={16} fill="transparent" />
             <path d={P([[X(B1 + L), py], [X(B1 + L) - 7, py + 12], [X(B1 + L) + 7, py + 12]])} className={delta ? "p-fill-acc p-acc" : "cutter"} />

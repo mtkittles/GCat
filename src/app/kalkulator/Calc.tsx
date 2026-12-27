@@ -44,6 +44,8 @@ const NARZEDZIA: BentoItem[] = [
     short: "Gwinty M3–M39 zwykłe i drobnozwojne, gwintownik i wygniatak, granice 6H i głębokość wiercenia.", foot: "kalkulator i tabela" },
   { key: "czas", href: "/kalkulator/czas-obrobki", title: "Czas obróbki", icon: <IcoCalc />,
     short: "Lista zabiegów, czas cyklu z wymianami narzędzi i czas na sztukę w partii.", foot: "kalkulator" },
+  { key: "pasowania", href: "/kalkulator/pasowania", title: "Pasowania ISO 286", icon: <IcoCube />,
+    short: "Średnica i dwa symbole, np. H7/g6: odchyłki, wymiary graniczne, luz albo wcisk.", foot: "kalkulator" },
   { key: "ugiecie", href: "/kalkulator/ugiecie", title: "Ugięcie wałka i narzędzia", icon: <IcoHolder />,
     short: "Wałek w uchwycie i z kłem, cienka ścianka, wytaczak i frez. Ugięcie w µm i wpływ na wymiar.", foot: "kalkulator" },
   { key: "rozszerzalnosc", href: "/kalkulator/rozszerzalnosc", title: "Wymiar na ciepło i w 20 °C", icon: <IcoBook />,

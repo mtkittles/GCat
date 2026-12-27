@@ -207,7 +207,7 @@ export function AllowanceMinMax() {
   const yNp = 70, Tp = 40, yNb = 160, Tb = 20;
   return (
     <Fig id="pmm" title="Naddatek minimalny i maksymalny" h={250}
-      legend={[["s2", "pole tolerancji operacji poprzedniej"], ["acc", "pole tolerancji operacji bieżącej"], "dim"]}
+      legend={[["s2", "tolerancja operacji poprzedniej"], ["acc", "tolerancja operacji bieżącej"], "dim"]}
       caption={<>Wymiary zewnętrzne wałka: odchyłki w głąb materiału; naddatek zmienia się w granicach wyznaczonych przez obie tolerancje.</>}>
       {(c) => (
         <g>
@@ -263,123 +263,6 @@ export function KoScale() {
             </g>
           ))}
           <T x={x0} y={160} cls="t-sm t-mono">Ko = Tpf / Tp</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= pole tolerancji otworu i wałka ================= */
-export function ToleranceZones() {
-  const y0 = 128; // linia zerowa
-  const k = 2.6; // px na µm
-  return (
-    <Fig id="ppl" title="Pole tolerancji otworu i wałka" h={236}
-      legend={[["acc", "otwór H7"], ["s2", "wałek g6"], "dim"]}
-      caption={<>Linia zerowa to wymiar nominalny; odchyłki odkłada się od niej w mikrometrach, tu dla ⌀40 H7 i ⌀40 g6.</>}>
-      {(c) => (
-        <g>
-          <line x1={30} y1={y0} x2={340} y2={y0} className="p-con" />
-          <T x={340} y={y0 - 6} anchor="end" cls="t-sm t-b">linia zerowa ⌀40</T>
-          <rect x={90} y={y0 - 25 * k} width={70} height={25 * k} className="p-fill-acc" />
-          <rect x={90} y={y0 - 25 * k} width={70} height={25 * k} className="p-con" fill="none" />
-          <T x={125} y={y0 - 25 * k / 2 + 4} anchor="middle" cls="t-sm t-b">H7</T>
-          <rect x={200} y={y0 + 9 * k} width={70} height={16 * k} className="p-fill-s2" />
-          <rect x={200} y={y0 + 9 * k} width={70} height={16 * k} className="p-con" fill="none" />
-          <T x={235} y={y0 + 17 * k + 4} anchor="middle" cls="t-sm t-b">g6</T>
-          <T x={84} y={y0 - 25 * k + 4} anchor="end" cls="t-sm t-mono">ES +25</T>
-          <T x={84} y={y0 + 14} anchor="end" cls="t-sm t-mono">EI 0</T>
-          <T x={276} y={y0 + 9 * k + 4} cls="t-sm t-mono">es −9</T>
-          <T x={276} y={y0 + 25 * k + 4} cls="t-sm t-mono">ei −25</T>
-          <Dim c={c} x1={172} y1={y0} x2={172} y2={y0 - 25 * k} label="IT7" cls="t-mono" lside={1} />
-          <T x={30} y={226} cls="t-sm t-mut">wartości w µm · otwór: wielkie litery, wałek: małe</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= klasy IT dla 30–50 mm ================= */
-export function ItBars() {
-  const rows: [string, number][] = [["IT5", 11], ["IT6", 16], ["IT7", 25], ["IT8", 39], ["IT9", 62], ["IT10", 100], ["IT11", 160]];
-  const k = 1.5;
-  return (
-    <Fig id="pit" title="Szerokość tolerancji w klasach IT (30–50 mm)" h={244}
-      legend={[["acc", "klasy typowe dla pasowań"], "dim"]}
-      caption={<>Tolerancja wymiaru z przedziału 30–50 mm w kolejnych klasach; co pięć klas rośnie dziesięciokrotnie.</>}>
-      {() => (
-        <g>
-          {rows.map(([t, v], i) => (
-            <g key={t}>
-              <T x={50} y={50 + i * 26 + 4} anchor="end" cls="t-sm t-mono t-b">{t}</T>
-              <rect x={58} y={50 + i * 26 - 8} width={v * k} height={16} className={t === "IT6" || t === "IT7" ? "p-fill-acc" : "panel-bg"} />
-              <rect x={58} y={50 + i * 26 - 8} width={v * k} height={16} className="p-con" fill="none" />
-              <T x={58 + v * k + 6} y={50 + i * 26 + 4} cls="t-sm t-mono">{v} µm</T>
-            </g>
-          ))}
-          <T x={58} y={236} cls="t-sm t-mut">IT6 → IT11: 16 → 160 µm</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= rodzaje pasowań ================= */
-export function FitTypes() {
-  const y0 = 128, H = 40;
-  const col = (x: number, t: string, sy: number, sh: number) => (
-    <g key={t}>
-      <rect x={x} y={y0 - H} width={34} height={H} className="p-fill-acc" />
-      <rect x={x} y={y0 - H} width={34} height={H} className="p-con" fill="none" />
-      <rect x={x + 40} y={sy} width={34} height={sh} className="p-fill-s2" />
-      <rect x={x + 40} y={sy} width={34} height={sh} className="p-con" fill="none" />
-      <T x={x + 37} y={204} anchor="middle" cls="t-sm t-b">{t}</T>
-    </g>
-  );
-  return (
-    <Fig id="ppa" title="Rodzaje pasowań (stały otwór)" h={232}
-      legend={[["acc", "otwór H"], ["s2", "wałek"]]}
-      caption={<>Otwór H ma dolną odchyłkę równą zero; rodzaj pasowania wybiera się położeniem pola wałka.</>}>
-      {() => (
-        <g>
-          <line x1={20} y1={y0} x2={340} y2={y0} className="p-con" />
-          <T x={20} y={y0 + 16} cls="t-sm t-mut">0</T>
-          {col(36, "luźne", y0 + 12, 30)}
-          {col(140, "mieszane", y0 - 24, 34)}
-          {col(244, "ciasne", y0 - 84, 32)}
-          <T x={73} y={222} anchor="middle" cls="t-sm t-mut">zawsze luz</T>
-          <T x={177} y={222} anchor="middle" cls="t-sm t-mut">luz albo wcisk</T>
-          <T x={281} y={222} anchor="middle" cls="t-sm t-mut">zawsze wcisk</T>
-        </g>
-      )}
-    </Fig>
-  );
-}
-
-/* ================= luz w pasowaniu 40 H7/g6 ================= */
-export function FitClearance() {
-  const x0 = 60, k = 4; // px na µm, oś pozioma od −25 do +25
-  const X = (v: number) => x0 + (v + 25) * k;
-  return (
-    <Fig id="pgr-luz" title="Luz w pasowaniu ⌀40 H7/g6" h={210}
-      legend={[["acc", "otwór 40,000–40,025"], ["s2", "wałek 39,975–39,991"], "dim"]}
-      caption={<>Luz minimalny przy otworze dolnym i wałku górnym, maksymalny odwrotnie; wartości w mikrometrach.</>}>
-      {(c) => (
-        <g>
-          <line x1={X(0)} y1={44} x2={X(0)} y2={170} className="p-cons" />
-          <T x={X(0)} y={186} anchor="middle" cls="t-sm t-mono">0</T>
-          <T x={X(-25)} y={186} anchor="middle" cls="t-sm t-mono">−25</T>
-          <T x={X(25)} y={186} anchor="middle" cls="t-sm t-mono">+25</T>
-          <rect x={X(0)} y={64} width={25 * k} height={22} className="p-fill-acc" />
-          <rect x={X(0)} y={64} width={25 * k} height={22} className="p-con" fill="none" />
-          <T x={X(12.5)} y={80} anchor="middle" cls="t-sm t-b">H7</T>
-          <rect x={X(-25)} y={100} width={16 * k} height={22} className="p-fill-s2" />
-          <rect x={X(-25)} y={100} width={16 * k} height={22} className="p-con" fill="none" />
-          <T x={X(-17)} y={116} anchor="middle" cls="t-sm t-b">g6</T>
-          <Dim c={c} x1={X(-9)} y1={140} x2={X(0)} y2={140} label="9" cls="t-mono t-b" />
-          <Dim c={c} x1={X(-25)} y1={160} x2={X(25)} y2={160} label="50" cls="t-mono t-b" lpos={0.7} />
-          <T x={X(25) + 8} y={144} cls="t-sm t-mut">luz min</T>
-          <T x={X(25) + 8} y={164} cls="t-sm t-mut">luz max</T>
         </g>
       )}
     </Fig>
@@ -453,7 +336,7 @@ export function ToleranceFunnel() {
   return (
     <Fig id="plj" title="Tolerancja średnicy po kolejnych operacjach" h={214}
       legend={[["acc", "tolerancja po operacji (30–50 mm)"]]}
-      caption={<>Przykład trasy wałka ⌀40 g6, klasy przyjęte do przykładu: każda operacja zawęża pole tolerancji, aż do klasy z rysunku.</>}>
+      caption={<>Przykład trasy wałka ⌀40 g6, klasy przyjęte do przykładu: każda operacja zawęża tolerancję, aż do klasy z rysunku.</>}>
       {() => (
         <g>
           {ops.map(([n, v, it], i) => (
@@ -478,10 +361,6 @@ export const procesTechFigs3: Record<string, () => ReactNode> = {
   "tech-skladniki-naddatku": () => <AllowanceParts />,
   "tech-naddatek-min-max": () => <AllowanceMinMax />,
   "tech-wskaznik-ko": () => <KoScale />,
-  "tech-pole-tolerancji": () => <ToleranceZones />,
-  "tech-klasy-it": () => <ItBars />,
-  "tech-rodzaje-pasowan": () => <FitTypes />,
-  "tech-luz-h7g6": () => <FitClearance />,
   "tech-it-procesy": () => <ProcessIt />,
   "tech-stopnie-obrobki": () => <StagesItRa />,
   "tech-tolerancja-trasa": () => <ToleranceFunnel />,

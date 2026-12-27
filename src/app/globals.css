@@ -1302,7 +1302,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .fig .prz-lupa .prz-kr { stroke-width: 2; } .fig .prz-lupa .prz-kr.is-on { stroke-width: 3; }
 .fig .prz-ramka { fill: none; stroke: var(--ink-2); stroke-width: 1; } .fig .prz-ramka.is-lupa { stroke: var(--ink); stroke-width: 1.6; }
 .fig .prz-lacznik { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
-.fig .prz-lapka { fill: transparent; cursor: ew-resize; touch-action: none; } .fig .prz-lapka.is-pion { cursor: ns-resize; } .fig .prz-lapka.is-obrot { cursor: grab; }
+.fig .prz-lapka { fill: transparent; cursor: ew-resize; } .fig .prz-lapka.is-pion { cursor: ns-resize; } .fig .prz-lapka.is-obrot { cursor: grab; }
 .prz-cw { display: grid; gap: .5rem; } .prz-cw .rz-pomoc { margin: 0; }
 .fig .prz-celownik { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.6; }
 .fig .cutter { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: var(--ink); stroke-width: 1; }

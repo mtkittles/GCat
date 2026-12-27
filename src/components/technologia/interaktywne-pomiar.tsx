@@ -8,6 +8,7 @@ import type { GdtItem, GdtMod, GdtSym } from "@/lib/rys/model";
 import { gdtLayout } from "@/lib/rys/symbols";
 import { kolejnoscBaz, odchylkaPozycji, pasMinimalny, premiaMmr } from "@/lib/gdt";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /*
   Grafiki interaktywne działu Pomiar i jakość: tolerancje geometryczne (2026-12-16). Rachunki w src/lib/gdt.ts (test tests/gdt.test.ts),
@@ -118,7 +119,7 @@ export const PositionZone = zPrzykladem(function PositionZone() {
           <line x1={CX} y1={CY} x2={px} y2={CY} className="p-s2" /><line x1={px} y1={CY} x2={px} y2={py} className="p-s3" />
           <line x1={CX} y1={CY} x2={px} y2={py} className={ok ? "p-con" : "p-bad"} />
           <circle cx={px} cy={py} r={drag ? 8 : 7} className={ok ? "mht-on" : "p-fill-bad"} /><circle cx={px} cy={py} r={2.2} className="pt" />
-          <rect x={CX - 104} y={CY - 98} width={208} height={204} fill="transparent" style={{ cursor: "grab", touchAction: "none" }}
+          <rect x={CX - 104} y={CY - 98} width={208} height={204} fill="transparent" ref={chwyt} style={{ cursor: "grab" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); move(e); }}
             onPointerMove={(e) => { if (drag) move(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
           <GdtView it={ramka(228, 72, "pos", "0,2", "A|B|C", { dia: true, mod: m, size: 11 })} />

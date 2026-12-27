@@ -250,8 +250,8 @@ function PolaSprawdzianu() {
     </g>;
   };
   return (
-    <Fig id="sdp" title="Pola sprawdzianów przy ⌀26 H7 i h7" h={212}
-      legend={[["plyta", "pole części"], ["frez", "strona przechodnia, nowa"], ["acc", "granica zużycia"], ["bad", "strona nieprzechodnia"]]}
+    <Fig id="sdp" title="Tolerancje sprawdzianów przy ⌀26 H7 i h7" h={212}
+      legend={[["plyta", "przedział części"], ["frez", "strona przechodnia, nowa"], ["acc", "granica zużycia"], ["bad", "strona nieprzechodnia"]]}
       caption={<>Odchyłki od 26 mm w mikrometrach, stałe z ISO 1938-1 dla IT7 i wymiarów 18–30 mm: z = {STALE_IT7.z}, y = {STALE_IT7.y}, H = {STALE_IT7.H}.</>}>
       {() => <g>
         <Wykres x={10} y0={178} naz="Otwór ⌀26 H7" pole={[0, um(OTWOR.max)]} go={[um(t.goMin), um(t.goMax)]} zuz={um(t.zuzycie)} no={[um(t.noMin), um(t.noMax)]} />

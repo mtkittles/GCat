@@ -63,7 +63,7 @@
   "proces-technologiczny/polfabrykat": ["krok-po-kroku", "kryteria", "na-co-uważać", "odlew", "przyklad", "rodzaje", "teoria", "wiory"],
   "proces-technologiczny/projektowanie-procesu": ["analiza", "bazy", "dokumenty", "marszruta", "na-co-uważać", "naddatki", "polfabrykat", "teoria", "wariant"],
   "proces-technologiczny/struktura-procesu": ["na-co-uważać", "operacja", "przejscie", "przyklad", "teoria", "ustawienie-i-pozycja", "w-g-kodzie", "zabieg"],
-  "proces-technologiczny/tolerancje-iso-286": ["klasy-it", "na-co-uważać", "odchylka-podstawowa", "pasowania", "pojecia", "przyklad", "tablica", "teoria"],
+  "proces-technologiczny/tolerancje-iso-286": ["dobor", "dwa-punkty", "klasy-it", "na-co-uważać", "odchylka-podstawowa", "pasowania", "pojecia", "przyklad", "tablica", "teoria"],
   "proces-technologiczny/ustalanie-przedmiotu": ["elementy-ustalajace", "ile-stopni-odebrac", "kolek-z-luzem", "na-co-uważać", "przestalenie", "stopnie-swobody", "teoria", "walek-w-pryzmie", "wzór-i-przykład"],
   "proces/chlodzenie": ["frezowanie", "mql", "na-co-uważać", "podstawy", "rodzaje-cieczy", "stezenie", "teoria", "toczenie", "utrzymanie", "w-g-kodzie", "wiercenie"],
   "proces/cieplo-i-temperatura": ["mapa", "material", "na-co-uważać", "odplyw", "parametry", "pojecia", "teoria", "toczenie-i-frezowanie", "wymiar", "zrodla"],

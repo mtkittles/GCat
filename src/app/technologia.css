@@ -486,7 +486,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
 .mz-pyt .wq-odp { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
 @media (max-width: 640px) { .mz-pyt .wq-odp.wq-dlugie { grid-template-columns: 1fr; } }   /* zdania w kolumnie: w trzech wąskich polach słowa wychodziły za ramkę */
-.fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
+.fig .mz-uchwyt { cursor: ew-resize; }
 :is(.fig, .tech-thumb) .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
 :is(.fig, .tech-thumb) .cz-kreska { stroke: var(--ink-2); stroke-width: 1; } :is(.fig, .tech-thumb) .cz-kreska.is-drobna { stroke-width: .7; } :is(.fig, .tech-thumb) .cz-mala { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
 :is(.fig, .tech-thumb) .cz-wskazowka { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
@@ -641,3 +641,15 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 @media (min-width: 1000px) { .cz .kal-uklad { grid-template-areas: "in prawa" "mas prawa"; grid-template-rows: auto 1fr; } .cz-prawa { grid-area: prawa; } .cz-mas { grid-area: mas; } .cz-prawa > .kal-fig { position: static; } }
 .kal .calc-side .calc-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 359px) { .kal .calc-out .calc-out-v, .kal .calc-out.big .calc-out-v { font-size: var(--fs-aux); } } /* „4 min 19 s” i „100,0100 mm” mieszczą się w kafelku */
 .cz-por li { grid-template-columns: minmax(0, 1fr) 5rem 4.6rem; } .cz .calc-out-v:not(:has(> span:not(:empty))) span { display: none; }
+
+/* Pasowania (paczka 6b): tablica w ćwiczeniu, dwa pola obok siebie, wałek wygięty */
+.pas-tab { width: 100%; border-collapse: collapse; font: 500 var(--fs-label)/1.3 var(--font-mono); text-align: right; }
+.pas-tab caption { text-align: left; font: 600 var(--fs-label)/1.5 var(--font-sans); color: var(--muted); padding-bottom: .25rem; }
+.pas-tab :is(th, td) { padding: .34rem .3rem; border-bottom: 1px solid var(--line); } .pas-tab thead th { color: var(--ink); vertical-align: bottom; }
+.pas-tab thead small { display: block; font-weight: 500; color: var(--muted); } .pas-tab tbody th { text-align: left; font-weight: 600; white-space: nowrap; color: var(--ink-2); }
+.pas-tab td.is-on { background: color-mix(in srgb, var(--s2) 22%, transparent); font-weight: 700; } .pas-tab tr.is-on th { color: var(--ink); }
+.pas-pola { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.fig .pas-kr { stroke-dasharray: 5 4; } .fig .pas-poza { stroke: none; } .fig .pas-wcisk { fill: color-mix(in srgb, var(--accent) 60%, transparent); } .fig .zn-kol { fill: var(--paper); }
+.kpas-sym { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpas .kal-in { gap: .9rem; } .kpas-para { margin: 0; font-size: var(--fs-aux); line-height: 1.55; }
+.kpas-tab tbody th { font-family: var(--font-sans); } .kpas-lista :is(th, td) { text-align: left; } .kpas-lista td:last-child, .kpas-lista th:last-child { text-align: right; } .kpas-lista td:nth-child(2) { font-family: var(--font-sans); }
+.kpas-wyb { font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; cursor: pointer; } .kpas-lista tr.is-on .kpas-wyb { color: var(--ink); } .kpas-lista tr.is-on { background: color-mix(in srgb, var(--s2) 14%, transparent); }

@@ -2556,11 +2556,11 @@ export const sources: Record<string, Source> = {
   },
   "humienny-metrologia": {
     id: "humienny-metrologia", short: "Humienny — Podstawy nowoczesnej metrologii warsztatowej", author: "Zbigniew Humienny",
-    title: "Podstawy nowoczesnej metrologii warsztatowej — rozdz. 4: Tolerancje geometryczne GDT/GPS (materiały studiów podyplomowych)",
+    title: "Podstawy nowoczesnej metrologii warsztatowej (materiały studiów podyplomowych)",
     edition: "Politechnika Warszawska, 2010",
     url: "https://zasobyip2.ore.edu.pl/pl/publications/download/13557", accessed: "12/2026",
     note: "Materiał z 2010 roku; normy ISO 1101, ISO 5459 i ISO 2692 mają nowsze wydania.",
-    internal: "Treść potwierdzona WebFetch (12/2026): pola ramki od lewej — znak, wartość w mm, litery baz głównej, drugiej i trzeciej; ⌀ = pole walcowe; modyfikatory M, L, CZ (s. 25–26); wymiary teoretycznie dokładne w prostokątnej ramce (s. 39); pozycja osi otworu względem A, B, C (s. 39–43); kolejność baz zmienia współrzędne otworu (s. 40–41, rys. 4.17); wymaganie maksimum materiału: MMVS = MMS + T dla wałka, MMS − T dla otworu (s. 53–56).",
+    internal: "Rozdz. 3.1–3.2, s. 14–20 (audyt, paczka 6b): wymiar domyślnie dwupunktowy, bez ograniczenia kształtu; Ⓔ: walec MMS i sprawdzian nie krótszy niż otwór, LMS średnicówką; przedział tolerancji zamiast pola, oznaczenie tolerancji zamiast klasy. Rozdz. 4: treść potwierdzona WebFetch (12/2026): pola ramki od lewej — znak, wartość w mm, litery baz głównej, drugiej i trzeciej; ⌀ = pole walcowe; modyfikatory M, L, CZ (s. 25–26); wymiary teoretycznie dokładne w prostokątnej ramce (s. 39); pozycja osi otworu względem A, B, C (s. 39–43); kolejność baz zmienia współrzędne otworu (s. 40–41, rys. 4.17); wymaganie maksimum materiału: MMVS = MMS + T dla wałka, MMS − T dla otworu (s. 53–56).",
   },
   "prz-iso1101": {
     id: "prz-iso1101", short: "PRz — tolerancje geometryczne według ISO 1101", author: "Politechnika Rzeszowska (slajdy wykładu)",
@@ -3650,6 +3650,54 @@ export const sources: Record<string, Source> = {
     title: "Pomiary odchyłki walcowości, Obróbka Metalu 2/2021 (PDF)",
     url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-ca28069e-9309-4dcd-ac07-261bfbe90239/c/13-19_FILIPOWSKI_ZAWORA_art.nauk.pdf", accessed: "12/2026",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), wyszukiwarka 26.12.2026: szczególne przypadki odchyłki walcowości: baryłkowatość, siodłowość, wygięcie, stożkowość; stożkowość z różnicy średnic na długości L.",
+  },
+  "iso-286-1": {
+    id: "iso-286-1", short: "ISO 286-1:2010 — tolerancje i pasowania", author: "ISO (w Polsce: PN-EN ISO 286-1:2011)",
+    title: "Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits",
+    url: "https://www.iso.org/standard/45975.html", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, 27.12.2026: strona normy (status: opublikowana, potwierdzona w 2026). Treść tablic 1–5 przez opracowania uczelni (ZUT 2025) i porównanie z tablicami JIS B 0401, Elesa+Ganter, Mitsubishi; reguła Δ, wyjątek M6 dla 250–315 mm i wzór na i z IS 919-1:1993 (identyczna z ISO 286-1:1988). PN-EN 20286-1:1996 i PN-ISO 1829 wycofane, zastąpione przez PN-EN ISO 286-1:2011.",
+  },
+  "iso-286-2": {
+    id: "iso-286-2", short: "ISO 286-2:2010 — tablice odchyłek", author: "ISO (próbka: iTeh)",
+    title: "ISO code system for tolerances on linear sizes — Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts",
+    url: "https://standards.iteh.ai/catalog/standards/iso/ea02e880-259a-40c5-9a58-022dc3cb4694/iso-286-2-2010", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, 27.12.2026: odchyłki graniczne stosowanych oznaczeń policzone z tablic ISO 286-1; dotyczy walców i pary równoległych płaszczyzn.",
+  },
+  "zut-pasowania-2025": {
+    id: "zut-pasowania-2025", short: "ZUT Szczecin — tolerancje i pasowania", author: "Rafał Grzejda, Zachodniopomorski Uniwersytet Technologiczny", edition: "2025",
+    title: "Przewodnik do ćwiczeń projektowych z podstaw konstrukcji maszyn, ćwiczenie 1: Podstawy tolerancji wymiarów liniowych i pasowań (PDF)",
+    url: "https://rgrzejda.zut.edu.pl/fileadmin/1-Podstawy.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, WebFetch 27.12.2026: definicje i wzory s. 3–4 (Lmin = EI − es, Lmax = ES − ei, Lmin ≥ 0 luźne), układ stałego otworu EI = 0 i stałego wałka es = 0, przykłady 30F8, 50k5, 80N7, 100K6/d5, 70M7/h6, 25H7/p6 (s. 5–6), tab. 1–5 według PN-EN ISO 286-1:2011 (s. 7–11). Przykłady liczy tests/pasowania.test.ts.",
+  },
+  "prz-waly": {
+    id: "prz-waly", short: "Politechnika Rzeszowska — zalecenia do wałów", author: "Paweł Fudali, Politechnika Rzeszowska",
+    title: "Zalecenia do konstruowania wałów, pkt 1: pasowania (PDF)",
+    url: "https://pfudali.v.prz.edu.pl/download/hxFVUFNQB2bB53fxQkJ0IQLFMDDyEDEBwBAywfTgECRC0XQQ,QcN2wkHCUkDXcIaCMJLiIsYj9ybgoScDk5NxJ8MmVqfVBgKg/waly_maszynowe.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, wyszukiwarka 27.12.2026 (plik waly_maszynowe.pdf, w WebFetch bez tekstu): koła zębate H7/p6 (d < 120), H7/r6 (d ≥ 120), przy częstym demontażu H7/k6, H7/n6; półsprzęgła H7/k6, H7/n6; tuleje dystansowe H7/h6, H8/h7.",
+  },
+  "misumi-pasowania": {
+    id: "misumi-pasowania", short: "MISUMI — dobór pasowań", author: "MISUMI Europa",
+    title: "Tolerance tables according to JIS, commonly used hole-basis fits (PDF)",
+    url: "https://uk.misumi-ec.com/files/images/techblog/1_general-tolerances/tolerance-tables-according-to-ji.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, WebFetch 27.12.2026: H7/g6 mały luz, precyzyjne elementy przesuwne; H7/h6 przesuw ręką po nasmarowaniu; H7/k6 montaż młotkiem albo prasą ręczną; H7/p6 wciskanie; H7/s6 połączenie trwałe, rozebranie niszczy części.",
+  },
+  "elesa-iso-286": {
+    id: "elesa-iso-286", short: "Elesa+Ganter — tolerancje DIN ISO 286", author: "Elesa+Ganter Polska",
+    title: "DIN ISO 286: tolerancje podstawowe ISO dla otworów i wałków (PDF)",
+    url: "https://www.elesa-ganter.pl/siteassets/technical/DIN_ISO_286_ISO_Fundamental_Tolerances_PL.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, WebFetch 27.12.2026: D9–P9, f7, h6–h14, js14, n6, p6 dla 1–250 mm; N9 i P9 bez poprawki Δ.",
+  },
+  "mitsubishi-pasowania": {
+    id: "mitsubishi-pasowania", short: "Mitsubishi Materials — tablica pasowań, wałki", author: "Mitsubishi Materials",
+    title: "Fit tolerance table (shaft) (PDF)",
+    url: "https://www.mitsubishicarbide.net/contents/mhg/enuk/html/product/technical_information/information/pdf/fit_tolerance_table_shaft.pdf", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, WebFetch 27.12.2026: b9–x6; czytelne wiersze do 14 mm (u6, x6, s6), dalsze w odczycie nieczytelne.",
+  },
+  "miki-jis-b0401": {
+    id: "miki-jis-b0401", short: "Miki Pulley — tablice odchyłek (JIS B 0401)", author: "Miki Pulley",
+    title: "List of Fit Tolerances (Excerpt from JIS B 0401)",
+    url: "https://www.mikipulley.co.jp/en/resources/standards-fitting-tolerances", accessed: "12/2026",
+    internal: "Audyt, paczka 6b, WebFetch 27.12.2026: odchyłki d9–r6 i E8–R7 dla 3–500 mm; wartości w tests/pasowania.test.ts zgodne z rachunkiem.",
   },
 };
 
