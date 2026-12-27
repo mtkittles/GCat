@@ -36,7 +36,8 @@ describe("źródła", () => {
     expect(Object.values(sources).filter((s) => SLABE.test(`${s.url ?? ""} ${s.author}`)).map((s) => s.id)).toEqual([]);
   });
   it("nazwy usuniętych źródeł nie zostały w tekście ani w podpisach", () => {
-    const kod = ["src/components", "src/app"].flatMap(function k(d): string[] { return readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? k(p) : /\.tsx$/.test(n) ? [p] : []; }); });
+    const tsx = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? tsx(p) : /\.tsx$/.test(n) ? [p] : []; });
+    const kod = ["src/components", "src/app"].flatMap(tsx);
     const zle = [...TRESC, ...kod].filter((p) => /Wikipedia|Xometry|JLC CNC|CNCCookbook|Wevolver|Fractory|SimplyBearings|Ruiyi|przewodnik\w* (?:do egzaminu )?NIMS/.test(readFileSync(p, "utf8")));
     expect(zle).toEqual([]);
   });
