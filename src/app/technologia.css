@@ -486,7 +486,7 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .mz-wyj { margin: 0; min-height: 1.5em; font-size: var(--fs-aux); line-height: 1.5; color: var(--ink-2); }
 .mz-pyt .wq-odp { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
 @media (max-width: 640px) { .mz-pyt .wq-odp.wq-dlugie { grid-template-columns: 1fr; } }   /* zdania w kolumnie: w trzech wąskich polach słowa wychodziły za ramkę */
-.fig .mz-uchwyt { cursor: ew-resize; touch-action: none; }
+.fig .mz-uchwyt { cursor: ew-resize; }
 :is(.fig, .tech-thumb) .cz-lico { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
 :is(.fig, .tech-thumb) .cz-kreska { stroke: var(--ink-2); stroke-width: 1; } :is(.fig, .tech-thumb) .cz-kreska.is-drobna { stroke-width: .7; } :is(.fig, .tech-thumb) .cz-mala { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
 :is(.fig, .tech-thumb) .cz-wskazowka { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
@@ -652,4 +652,4 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 .fig .pas-kr { stroke-dasharray: 5 4; } .fig .pas-poza { stroke: none; } .fig .pas-wcisk { fill: color-mix(in srgb, var(--accent) 60%, transparent); } .fig .zn-kol { fill: var(--paper); }
 .kpas-sym { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpas .kal-in { gap: .9rem; } .kpas-para { margin: 0; font-size: var(--fs-aux); line-height: 1.55; }
 .kpas-tab tbody th { font-family: var(--font-sans); } .kpas-lista :is(th, td) { text-align: left; } .kpas-lista td:last-child, .kpas-lista th:last-child { text-align: right; } .kpas-lista td:nth-child(2) { font-family: var(--font-sans); }
-.kpas-wyb { font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; cursor: pointer; } .kpas-lista tr.is-on { background: color-mix(in srgb, var(--s2) 14%, transparent); }
+.kpas-wyb { font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; cursor: pointer; } .kpas-lista tr.is-on .kpas-wyb { color: var(--ink); } .kpas-lista tr.is-on { background: color-mix(in srgb, var(--s2) 14%, transparent); }

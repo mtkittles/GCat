@@ -75,7 +75,7 @@ export const DwaPunkty = zPrzykladem(function DwaPunkty() {
   const mm = play ? Math.round(140 - 140 * Math.cos(((czas - t0.t) / 5) * 2 * Math.PI + Math.acos(1 - t0.m / 140))) : m;
   const oc = ocenWalek(d, f, H6), W = powloka(d, f), zE = e === "e", ok = zE ? oc.zE : oc.bezE;
   const rs = DP + ((d - 20) * 1000 * DK) / 2, B = f * 1000 * DK, os = (x: number) => DY + B / 2 - B * (1 - (2 * x / DL - 1) ** 2), nach = (x: number) => (4 * B * (2 * x / DL - 1)) / DL;
-  const krz = (zz: number) => Array.from({ length: 41 }, (_, i) => { const x = (DL * i) / 40; return `${r1(DX + x)} ${r1(os(x) + zz * rs)}`; });
+  const krz = (zz: number) => Array.from({ length: 41 }, (_, i) => { const x = (DL * i) / 40, k = Math.atan(nach(x)); return `${r1(DX + x - Math.sin(k) * zz * rs)} ${r1(os(x) + Math.cos(k) * zz * rs)}`; }); // odsunięcie prostopadle do osi: średnica taka sama w każdym przekroju
   const wal = `M${krz(-1).join("L")}L${krz(1).reverse().join("L")}Z`;
   const kat = Math.atan(nach(mm)), px = DX + mm, py = os(mm), nx = -Math.sin(kat), ny = Math.cos(kat), pkt = (r: number) => [r1(px + nx * r), r1(py + ny * r)] as const;
   const [ax, ay] = pkt(-rs), [bx, by] = pkt(rs), [cx, cy] = pkt(-rs - 22), [ex, ey] = pkt(rs + 22);
@@ -88,7 +88,7 @@ export const DwaPunkty = zPrzykladem(function DwaPunkty() {
         <div className="ws-rows">
           <Suwak id={`${id}m`} n="Miejsce pomiaru" min={0} max={DL} step={5} v={mm} set={(v) => { setPlay(false); setM(v); }} txt={`${Math.round((mm / DL) * 100)}% długości`} />
           <Suwak id={`${id}f`} n="Wygięcie osi" min={0} max={0.04} step={0.001} v={f} set={setF} txt={`${pl(f)} mm`} />
-          <Suwak id={`${id}d`} n="Średnica w każdym przekroju" min={19.98} max={20.005} step={0.001} v={d} set={setD} txt={`${pl(d)} mm`} />
+          <Suwak id={`${id}d`} n="Średnica przekroju" min={19.98} max={20.005} step={0.001} v={d} set={setD} txt={`${pl(d)} mm`} />
         </div>
         <dl className="mht-dl" aria-live={play ? "off" : "polite"}>
           <div><dt>Mikrometr</dt><dd>{pl(d)} mm w każdym miejscu, {oc.dwaPunkty ? "w granicach h6" : <b>poza granicami h6</b>}</dd></div>

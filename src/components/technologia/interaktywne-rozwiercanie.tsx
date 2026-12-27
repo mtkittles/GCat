@@ -9,6 +9,7 @@ import { stozek } from "@/lib/otwory";
 import { czasPosuwu, etapyG76, granicaH7, naddatek, naddatekHartner, nastawa, ruchyWytaczania, sprawdzian, warstwa, warstwaZakres, wzgledemGranic } from "@/lib/rozwiercanie";
 import { useMedia } from "@/lib/ui/prefs";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /* Rozwiertak i wytaczadło (raport 01–09, E7c: karty 04.13–04.14). Rachunki: lib/rozwiercanie.ts. Proporcje poglądowe, warstwy przesadzone. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -265,7 +266,7 @@ export function NastawaSkali() {
         <p className="t83-dna">{dz === cel ? "Tak: 2 działki to +0,020 mm na średnicy. Po przejściu zmierz otwór, bo ugięcie zmienia wynik." : "Rozdzielczość odczytu (0,010 mm, z noniuszem 0,002 mm) to nie tolerancja otworu."}</p>
       </div>}>
       {(c) => <g>
-        <g transform={`rotate(${dz * 7.2} 120 100)`} style={{ cursor: "grab", touchAction: "none" }}
+        <g transform={`rotate(${dz * 7.2} 120 100)`} ref={chwyt} style={{ cursor: "grab" }}
           onPointerDown={(ev) => { (ev.target as Element).setPointerCapture?.(ev.pointerId); drag.current = kat(ev); }}
           onPointerMove={(ev) => { if (drag.current === null) return; const a = kat(ev), d = Math.round(((a - drag.current) * 180) / Math.PI / 7.2); if (d) { setDz((x) => x + d); drag.current = a; } }}
           onPointerUp={() => { drag.current = null; }} aria-hidden>

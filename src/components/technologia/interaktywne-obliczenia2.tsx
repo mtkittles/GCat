@@ -6,6 +6,7 @@ import { Wiertlo, Noz } from "@/components/fig-narzedzia";
 import { dnaWejsc, ruchyCyklu } from "@/lib/cykl-g83";
 import { KC_STAL_MIEKKA, N_BAZOWE, WRZECIONO, mocZMomentu, momentDostepny, normaCzasu, punktToczenia } from "@/lib/naped";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt, chwytPoziomy } from "@/lib/ui/chwyt";
 
 /*
   Grafiki interaktywne paczki Obliczenia cz. 2 (czas maszynowy, wydajność, moc i moment, dobór toczenia
@@ -264,7 +265,7 @@ export const SpindleLimits = zPrzykladem(function SpindleLimits() {
             {punkt(YP(w.moc), YP(w.pDost!), w.moc > PX, `${pl(w.moc, 2)} kW`, w.n <= N_BAZOWE ? Math.min(yP0 - 4, Math.max(YP(w.moc), YP(w.pDost!)) + 13) : YP(w.moc) + (zle ? -8 : 16))}
             {punkt(YM(w.moment), YM(w.mDost!), w.moment > MX, `${pl(w.moment, 0)} Nm`, zle && w.obc! > 1.3 ? YM(w.moment) + 4 : zle ? YM(w.moment) - 6 : Math.min(yM0 - 4, YM(w.moment) + 13))}
           </> : <T x={x1} y={yP0 - 22} anchor="end" cls="t-sm t-b t-bad">n ≈ {Math.round(w.n)}: poza zakresem</T>}
-          <rect x={x0} y={yP1 - 10} width={x1 - x0} height={yM0 - yP1 + 10} fill="transparent" style={{ cursor: "ew-resize", touchAction: "pan-y" }}
+          <rect x={x0} y={yP1 - 10} width={x1 - x0} height={yM0 - yP1 + 10} fill="transparent" ref={chwytPoziomy} style={{ cursor: "ew-resize" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFromX(e); }}
             onPointerMove={(e) => { if (drag) setFromX(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
         </g>
@@ -379,7 +380,7 @@ export function ChipWindow() {
           <rect x={X(area.fx)} y={Y(area.fy + area.fh)} width={area.fw * w} height={area.fh * h} rx={10} className="allow" />
           <T x={X(area.fx) + 6} y={Y(area.fy + area.fh) + 14} cls="t-sm t-acc">obszar łamacza</T>
           <circle cx={r1(X(p[0]))} cy={r1(Y(p[1]))} r={drag ? 8 : 7} className={stan === "dobry" ? "p-fill-s2" : "p-fill-bad"} />
-          <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" style={{ cursor: "move", touchAction: "none" }}
+          <rect x={x0} y={y0 - h} width={w} height={h} fill="transparent" ref={chwyt} style={{ cursor: "move" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
             onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
           <rect x={250} y={62} width={92} height={120} rx={8} className="panel-bg" />

@@ -219,7 +219,7 @@ Pilnuje `tests/sterowanie.test.ts`.
   sterowanie przewija się pod nim. Komputer: rysunek po lewej, sterowanie po prawej. Rysunek płaski ma skalę 1×–3×.
 - **Suwak** — `<Suwak n="Prędkość skrawania" sym="v_c" … />`: nazwa i symbol nad suwakiem, wartość po prawej, po bokach
   − i + (jeden krok, przytrzymanie powtarza). Symbol zapisuje się z podkreśleniem przed indeksem. We wzorze
-  `<WzorSuwaki>` nazwa stoi w nawiasie po symbolu: `vc: V_c (prędkość skrawania) [m/min] 20–600 co 10 = 150`.
+  `<WzorSuwaki>` nazwa stoi w nawiasie po symbolu: `vc: v_c (prędkość skrawania) [m/min] 20–600 co 10 = 150`.
 - **Suwak na telefonie** — jeden rząd wysokości 44 px: − i + na całą wysokość, między nimi nazwa z wartością i pod nimi suwak.
   Nazwa ma się zmieścić w jednym wierszu przy 390 px, więc piszemy ją krótko („Granica zużycia”, nie „Przyjęta granica zużycia”).
 - **Telefon: rysunek i sterowanie naraz** — gdy sterowanie nie mieści się pod rysunkiem na jednym ekranie, rysunek zostaje
@@ -228,6 +228,8 @@ Pilnuje `tests/sterowanie.test.ts`.
 - **Wybór** — `<Przyciski label="…">`, nazwa nad przyciskami, wybrany pomarańczowy. Włącz/wyłącz: `<Przelaczniki label="Pokaż">`.
 - **Ruch** — `<Odtworz>`: „Odtwórz” i „Zatrzymaj”. Żadna grafika w artykule nie rusza sama. Obraz przed ruchem ma już coś
   pokazywać, dlatego `useClock(true, start)` przyjmuje chwilę początkową. (Pokazy na stronie głównej: paczka 7.)
+- **Ciągnięcie** — element rysunku z `onPointerDown` dostaje `ref={chwyt}` (`src/lib/ui/chwyt.ts`), inaczej telefon przewija stronę
+  i przerywa ruch. To samo da się zawsze ustawić suwakiem.
 - **Powrót** — `<Przywroc>`: „Przywróć przykład”, nieaktywny, dopóki nic się nie zmieniło. Grafika 2D z suwakami jest
   opakowana w `zPrzykladem(…)` i przycisk działa bez dopisywania czegokolwiek; model 3D podaje `onClick` i `zmienione`.
   Ćwiczenie zaczyna się od początku przyciskiem „Zacznij od nowa”.

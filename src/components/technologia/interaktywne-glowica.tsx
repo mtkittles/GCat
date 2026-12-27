@@ -5,6 +5,7 @@ import { Dim, Fig, Pt, T } from "@/components/fig";
 import { WiertloPion } from "@/components/fig-narzedzia";
 import { polozenieGlowicy, wyjscieWiertla } from "@/lib/obrobka-geometria";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /* Paczka C2b: położenie głowicy względem płyty (04.05) i wyjście wiertła z płyty (06.07). */
 
@@ -79,7 +80,7 @@ export const FaceMillPosition = zPrzykladem(function FaceMillPosition() {
           <T x={xR + 8} y={Y(0) + 4} cls="t-sm t-mono t-mut">Y0</T>
           <line x1={xL} y1={248} x2={xL + 46} y2={248} className="p-cut" markerEnd={c.a("cut")} />
           <T x={xL + 54} y={252} cls="t-sm">posuw +X</T>
-          <circle cx={r1(cx)} cy={r1(cy)} r={R} fill="transparent" style={{ cursor: "ns-resize", touchAction: "none" }}
+          <circle cx={r1(cx)} cy={r1(cy)} r={R} fill="transparent" ref={chwyt} style={{ cursor: "ns-resize" }}
             onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); setDrag(true); setFrom(e); }}
             onPointerMove={(e) => { if (drag) setFrom(e); }} onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)} />
         </g>

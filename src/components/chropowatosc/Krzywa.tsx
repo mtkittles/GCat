@@ -7,6 +7,7 @@ import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Fig, T } from "@/components/fig";
 import { krzywa, NAZWY, profil, rmr, type RodzajPow } from "@/lib/chropowatosc";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt } from "@/lib/ui/chwyt";
 import { rysujProfil } from "./rysuj";
 
 const r1 = (v: number) => Math.round(v * 10) / 10, pl = (v: number, d = 1) => v.toFixed(d).replace(".", ",");
@@ -44,7 +45,7 @@ export default zPrzykladem(function Krzywa() {
           <line x1={X0} y1={y} x2={KX + KW} y2={y} className="p-cons" /><path d={ciecia} className="chr-ciecie" />
           <line x1={r1(KX + KW * p)} y1={y} x2={r1(KX + KW * p)} y2={YD + 6} className="p-cons" /><circle cx={r1(KX + KW * p)} cy={y} r={4.5} className="pt-acc" />
           <path d={`M${X0 + W + 10} ${YG}V${y}`} className="p-dim" markerEnd={lim > 0.5 ? u.a("dim") : undefined} />
-          <rect x={X0} y={y - 22} width={KX + KW - X0} height={44} fill="transparent" className="chr-chwyt"
+          <rect x={X0} y={y - 22} width={KX + KW - X0} height={44} fill="transparent" ref={chwyt} className="chr-chwyt"
             onPointerDown={(e) => { ciagnie.current = true; e.currentTarget.setPointerCapture(e.pointerId); rusz(e); }} onPointerMove={(e) => { if (ciagnie.current) rusz(e); }} onPointerUp={() => { ciagnie.current = false; }} onPointerCancel={() => { ciagnie.current = false; }} />
         </g>
       )}

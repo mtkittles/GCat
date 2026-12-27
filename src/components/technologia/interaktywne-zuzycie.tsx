@@ -5,6 +5,7 @@ import { Dim, Fig, T } from "@/components/fig";
 import { cofniecie, czasDoProgu, GRANICE, maksimum, minSek, PASMA, type Pasmo, PROBA, PROG, przyrost, SERIA, srednia, srednica, STREFY, szerokosc, tempo } from "@/lib/zuzycie";
 import { WearPanel } from "./figs-proces";
 import { Odtworz, Przelaczniki, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /* Zużycie ostrza (raport 01–09, 07.L07): atlas ośmiu postaci, wskaźniki, mikroskop poglądowy, próba z pięcioma pomiarami, wymiar wałka i otworu, seria części. Rachunki: lib/zuzycie.ts. */
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -147,7 +148,7 @@ export const WearMicroscope = zPrzykladem(function WearMicroscope() {
         </g>
         {([["C", 0.4], ["B", zoom === "1" ? 1.6 : zad === "kb" ? 2 : 1.6], ["N", 2.8]] as const).map(([n, v]) => X(v) > 14 && X(v) < 346 && <T key={n} x={X(v)} y={42} anchor="middle" cls={`t-mono ${n === (zad === "kb" ? "N" : "B") ? "t-acc t-b" : "t-mut"}`}>{n}</T>)}
         <rect x={12} y={48} width={336} height={200} className="p-con" fill="none" pointerEvents="none" />
-        <rect x={12} y={Math.max(48, Y(m) - 22)} width={336} height={44} fill="transparent" className="chr-chwyt"
+        <rect x={12} y={Math.max(48, Y(m) - 22)} width={336} height={44} fill="transparent" ref={chwyt} className="chr-chwyt"
           onPointerDown={(e) => { ciagnie.current = true; e.currentTarget.setPointerCapture(e.pointerId); rusz(e); }} onPointerMove={(e) => { if (ciagnie.current) rusz(e); }} onPointerUp={() => { ciagnie.current = false; }} onPointerCancel={() => { ciagnie.current = false; }} />
         <T x={12} y={262} cls="t-sm">przeciągnij linię na dolny brzeg pasma</T>
       </g>}

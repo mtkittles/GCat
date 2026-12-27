@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent as RPE, type ReactNode } from "react";
+import { chwyt } from "@/lib/ui/chwyt";
 
 /*
   Części wspólne grafik Przyrządów pomiarowych (paczki 5a i 5b): przeciąganie elementów rysunku i ćwiczenie z wpisywaniem wyniku.
@@ -15,7 +16,7 @@ export function wRys(e: RPE<Element>): [number, number] {
 /** Pole do przeciągania: `rusz` dostaje przesunięcie od chwycenia i wartość z chwili chwycenia. */
 export function Lapka({ x, y, w, h, start, rusz, pion }: { x: number; y: number; w: number; h: number; start: number; rusz: (dx: number, dy: number, v0: number) => void; pion?: boolean }) {
   const d = useRef<[number, number, number] | null>(null);
-  return <rect x={x} y={y} width={w} height={h} className={pion ? "prz-lapka is-pion" : "prz-lapka"}
+  return <rect ref={chwyt} x={x} y={y} width={w} height={h} className={pion ? "prz-lapka is-pion" : "prz-lapka"}
     onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); d.current = [...wRys(e), start]; }}
     onPointerMove={(e) => { if (!d.current) return; const [px, py] = wRys(e); rusz(px - d.current[0], py - d.current[1], d.current[2]); }}
     onPointerUp={() => { d.current = null; }} onPointerCancel={() => { d.current = null; }} />;
@@ -24,7 +25,7 @@ export function Lapka({ x, y, w, h, start, rusz, pion }: { x: number; y: number;
 export function LapkaObrotu({ cx, cy, r, start, rusz }: { cx: number; cy: number; r: number; start: number; rusz: (kat: number, v0: number) => void }) {
   const d = useRef<{ a: number; suma: number; v0: number } | null>(null);
   const kat = (e: RPE<Element>) => { const [x, y] = wRys(e); return (Math.atan2(y - cy, x - cx) * 180) / Math.PI; };
-  return <circle cx={cx} cy={cy} r={r} className="prz-lapka is-obrot"
+  return <circle ref={chwyt} cx={cx} cy={cy} r={r} className="prz-lapka is-obrot"
     onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); d.current = { a: kat(e), suma: 0, v0: start }; }}
     onPointerMove={(e) => { const o = d.current; if (!o) return; const a = kat(e); o.suma += ((a - o.a + 540) % 360) - 180; o.a = a; rusz(o.suma, o.v0); }}
     onPointerUp={() => { d.current = null; }} onPointerCancel={() => { d.current = null; }} />;
