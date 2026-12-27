@@ -1,7 +1,7 @@
 /*
   Lekcja 09.04 „Od rysunku do doboru ostrza” (raport 01–09, E5): dwa przykłady dydaktyczne.
-  Wałek 42CrMo4: Ø42 → Ø40 na długości 45 mm, jedno przejście; świadectwo 220 HBW, rysunek 50 HRC po końcowej obróbce cieplnej.
-  Kieszeń: 50 × 30 mm, głębokość 12 mm, naroża R6, naddatek na ścianach 0,3 mm, frezy Ø8, Ø12, Ø16.
+  Wałek 42CrMo4: ⌀42 → ⌀40 na długości 45 mm, jedno przejście; świadectwo 220 HBW, rysunek 50 HRC po końcowej obróbce cieplnej.
+  Kieszeń: 50 × 30 mm, głębokość 12 mm, naroża R6, naddatek na ścianach 0,3 mm, frezy ⌀8, ⌀12, ⌀16.
   Liczby przyjęte do ćwiczenia. Bez prędkości i posuwów: te przychodzą z katalogu dla konkretnego narzędzia.
 */
 

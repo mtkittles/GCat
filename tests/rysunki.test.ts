@@ -10,7 +10,7 @@ import szer from "./fixtures/inter-szerokosci.json";
 /*
   Kontrola wszystkich rysunków rejestru (audyt 2026-12-25, paczka 1): napis mieści się w polu, napisy na siebie nie nachodzą,
   żaden kształt nie zostaje z domyślnym czarnym wypełnieniem SVG. Szerokości znaków Inter zmierzone w przeglądarce (fixture),
-  krój maszynowy ma stałe 0,6 em. Stan początkowy grafik interaktywnych; położenia po ruchu sprawdza przegląd stron.
+  krój maszynowy ma stałe 0,6 em, tylko ⌀ jest z kroju znaków. Stan początkowy grafik interaktywnych; położenia po ruchu sprawdza przegląd stron.
 */
 const CSS = readdirSync("src/app").filter((f) => f.endsWith(".css")).map((f) => readFileSync(`src/app/${f}`, "utf8")).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
 /** klasy, którym arkusz ustawia wypełnienie */
@@ -47,7 +47,7 @@ function pismo(t: Element) {
   return { px, mono, gruby: k.some((x) => x === "t-b" || x === "t-ax" || x === "step-n") };
 }
 const W = szer as Record<"400" | "700", Record<string, number>>;
-const dlugosc = (s: string, p: ReturnType<typeof pismo>) => [...s].reduce((a, z) => a + (p.mono ? 60 : W[p.gruby ? 700 : 400][z] ?? 60), 0) * (p.px / 100);
+const dlugosc = (s: string, p: ReturnType<typeof pismo>) => [...s].reduce((a, z) => a + (p.mono ? (z === "⌀" ? W[400][z] : 60) : W[p.gruby ? 700 : 400][z] ?? 60), 0) * (p.px / 100);
 
 type Ramka = { t: string; x0: number; x1: number; y0: number; y1: number };
 function napisy(svg: Element): Ramka[] {

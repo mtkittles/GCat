@@ -7,7 +7,7 @@ import { Dim, Fig, mapper, T } from "@/components/fig";
 
 /* ===== G84: cztery różne głębokości przy gwintowaniu (M10×1,5) =====
    Założenia przykładu: gwintownik z nakrojem ok. 3 zwojów (3 × 1,5 = 4,5 mm),
-   pełny gwint L = 15 mm, otwór Ø8,5 z zapasem 2,5 mm i stożkiem 118°. */
+   pełny gwint L = 15 mm, otwór ⌀8,5 z zapasem 2,5 mm i stożkiem 118°. */
 export function TapDepths() {
   const R: [number, number, number, number] = [-34, 34, -30, 9];
   const m = mapper(R, [8, 8, 344, 236]);
@@ -47,7 +47,7 @@ export function TapDepths() {
           <Dim c={c} x1={m.X(4)} y1={m.Y(-L)} x2={m.X(4)} y2={m.Y(zTool)} label="nakrój ≈ 4,5" lside={-1} />
           <Dim c={c} x1={m.X(26)} y1={m.Y(0)} x2={m.X(26)} y2={m.Y(zHole)} label="otwór 22" lside={1} lpos={0.56} />
           <T x={m.X(xs) + 44} y={m.Y(zTool - 1.25) + 4} cls="t-mut t-sm">miejsce na wióry</T>
-          <T x={m.X(xs) + 44} y={m.Y(zHole - cone / 2) + 4} cls="t-mut t-sm">Ø8,5, stożek 118°</T>
+          <T x={m.X(xs) + 44} y={m.Y(zHole - cone / 2) + 4} cls="t-mut t-sm">⌀8,5, stożek 118°</T>
         </g>
       )}
     </Fig>
@@ -99,7 +99,7 @@ export function DiaTaper() {
       caption={<>Faza 1 × 45° (u góry) zmienia promień o 1, więc <b>|ΔX| = 2</b>; |ΔX| = 1 przy |ΔZ| = 1 (u dołu) daje stożek o półkącie ok. 26,6°, a nie fazę. Znaki ΔX i ΔZ zależą od kierunku ruchu, wzory dotyczą wartości bezwzględnych.</>}>
       {(c) => (
         <g>
-          {/* górny wariant: Ø28 → Ø30 na 1 mm, poziom r 14..15 */}
+          {/* górny wariant: ⌀28 → ⌀30 na 1 mm, poziom r 14..15 */}
           <polyline points={`${m.X(-8)},${m.Y(15)} ${m.X(-2)},${m.Y(15)} ${m.X(-1)},${m.Y(14)} ${m.X(2)},${m.Y(14)}`} className="p-cut thick" fill="none" />
           <Dim c={c} x1={m.X(-2)} y1={m.Y(15)} x2={m.X(-1)} y2={m.Y(15)} off={-12} label="ΔZ 1" />
           <Dim c={c} x1={m.X(-0.6)} y1={m.Y(14)} x2={m.X(-0.6)} y2={m.Y(15)} label="Δr 1" lside={1} />

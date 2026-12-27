@@ -48,13 +48,13 @@ export default function R10Lab() {
       <div className="lab-ctl">
         <TactileSegmentedControl<string> label="Średnica freza" value={String(d)} size="sm"
           onChange={(v) => { setD(Number(v) as ToolD); setPick(null); }}
-          options={TOOLS.map((t) => ({ value: String(t), label: `Frez Ø${t}` }))} />
+          options={TOOLS.map((t) => ({ value: String(t), label: `Frez ⌀${t}` }))} />
         <TactileSegmentedControl<Layer> label="Warstwy rysunku" value={layer} onChange={setLayer} size="sm"
           options={[{ value: "oba", label: "Obrys i tor" }, { value: "obrys", label: "Obrys detalu" }, { value: "tor", label: "Tor środka" }]} />
       </div>
 
       <figure className="lab-fig">
-        <svg viewBox="-22 -22 124 94" fontSize={4.4} role="img" aria-label={`Płytka 80 × 50 z narożami R10 i tor środka freza Ø${d}: łuki R${R}`}>
+        <svg viewBox="-22 -22 124 94" fontSize={4.4} role="img" aria-label={`Płytka 80 × 50 z narożami R10 i tor środka freza ⌀${d}: łuki R${R}`}>
           <g transform="translate(0 50) scale(1 -1)">
             {showPart && <path d={part.full} className="lab-part" />}
             {showPath && <>
@@ -72,18 +72,18 @@ export default function R10Lab() {
           {/* opisy (układ ekranu: y w dół) */}
           {showPart && <text x={cx - 3} y={50 - cy + 9} className="lab-t">R{PART.r}</text>}
           {showPath && <text x={tx + r + 1.5} y={50 - ty - r - 1} className="lab-t is-path">R{R}</text>}
-          <text x={tx + r + 1.5} y={50 - ty + 3} className="lab-t is-tool">Ø{d}</text>
+          <text x={tx + r + 1.5} y={50 - ty + 3} className="lab-t is-tool">⌀{d}</text>
           <text x={0} y={50 + 9 + r} className="lab-t is-muted">X0 Y0</text>
         </svg>
         <figcaption>
           <span><i className="lab-k is-part" aria-hidden />obrys detalu R{PART.r}</span>
           <span><i className="lab-k is-path" aria-hidden />tor środka (G01 zieleń, G02 błękit) R{R}</span>
-          <span><i className="lab-k is-tool" aria-hidden />frez Ø{d}, r = {pl(r)} mm</span>
+          <span><i className="lab-k is-tool" aria-hidden />frez ⌀{d}, r = {pl(r)} mm</span>
         </figcaption>
       </figure>
 
       <section className="lab-q" aria-labelledby="lab-q">
-        <h2 id="lab-q" className="lab-h">Program bez korekcji (G40), frez Ø{d}. Jaki promień wpiszesz w bloku łuku naroża?</h2>
+        <h2 id="lab-q" className="lab-h">Program bez korekcji (G40), frez ⌀{d}. Jaki promień wpiszesz w bloku łuku naroża?</h2>
         <div className="lab-opts" role="radiogroup" aria-labelledby="lab-q">
           {options.map((o) => (
             <button key={o} type="button" role="radio" aria-checked={pick === o}
@@ -98,7 +98,7 @@ export default function R10Lab() {
               ? <>Tak. Przy G40 współrzędne opisują tor środka freza: naroże R{PART.r} + promień freza {pl(r)} mm = <b>R{R}</b>, a proste biegną {pl(r)} mm od krawędzi.</>
               : pick === PART.r
                 ? <>R{PART.r} to promień naroża detalu. Gdyby środek freza poszedł po obrysie z rysunku, frez zebrałby {pl(r)} mm z każdej strony i zostałaby płytka <b>{wp.w} × {wp.h} z narożami R{pl(wp.r)}</b>. Tor środka ma łuk R{PART.r} + {pl(r)} = R{R}.</>
-                : <>R{pick} to tor środka dla innego freza (Ø{(pick - PART.r) * 2}). Dla Ø{d} odsunięcie wynosi {pl(r)} mm, więc łuk ma R{R}.</>}
+                : <>R{pick} to tor środka dla innego freza (⌀{(pick - PART.r) * 2}). Dla ⌀{d} odsunięcie wynosi {pl(r)} mm, więc łuk ma R{R}.</>}
           </p>
         )}
       </section>
@@ -115,7 +115,7 @@ export default function R10Lab() {
             : <>Z korekcją G41 piszesz obrys z rysunku (łuki R{PART.r}), a sterowanie odsuwa środek freza o wartość D1 z tabeli korekcji ({pl(r)} mm). Zmiana freza to zmiana jednej liczby w tabeli.</>}
         </p>
         <CodeBlock src={src} mode="mill" dialect="fanuc" />
-        <Link className="btn ghost w-fit" href={simHref({ src, mode: "mill", name: `Labs R10 — ${prog.toUpperCase()}, Ø${d}` })}><Play aria-hidden /> Otwórz w symulatorze</Link>
+        <Link className="btn ghost w-fit" href={simHref({ src, mode: "mill", name: `Labs R10 — ${prog.toUpperCase()}, ⌀${d}` })}><Play aria-hidden /> Otwórz w symulatorze</Link>
       </section>
     </div>
   );

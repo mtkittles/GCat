@@ -11,13 +11,14 @@ import { zOpisami } from "@/lib/opisy";
 */
 
 const END = 40;
-const U = 2.6; // px na mm
+const U = 2; // px na mm
+const X0 = 180; // narzędzie na starcie; przy stole przesuniętym o 40 mm zero W zostaje w polu rysunku
 const DUR = 2400;
 
 function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
   const tableShift = mode === "table" ? -x * U : 0;
-  const toolX = 140 + (mode === "tool" ? x * U : 0);
-  const partX = 140 - 20 * U; // W na lewej krawędzi detalu, narzędzie startuje 20 mm na prawo od W
+  const toolX = X0 + (mode === "tool" ? x * U : 0);
+  const partX = X0 - 20 * U; // W na lewej krawędzi detalu, narzędzie startuje 20 mm na prawo od W
   return (
     <svg viewBox="0 0 360 170" role="img"
       aria-label={mode === "table" ? `Stół przesunięty o ${x} mm w lewo, narzędzie stoi` : `Narzędzie ${x} mm w prawo względem detalu`}>
@@ -26,9 +27,9 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
       <rect x={toolX - 6} y={42} width={12} height={44} className="tm-tool" />
       <circle cx={toolX} cy={86} r={2.6} className="tm-tip" />
       <g transform={`translate(${tableShift} 0)`}>
-        <rect x={10} y={118} width={420} height={18} className="tm-table" />
-        {[30, 80, 130, 180, 230, 280, 330, 380].map((t) => <line key={t} x1={t} y1={118} x2={t} y2={136} className="tm-slot" />)}
-        <rect x={partX} y={92} width={110 * U * 0.62} height={26} className="tm-part" />
+        <rect x={10} y={118} width={450} height={18} className="tm-table" />
+        {[30, 80, 130, 180, 230, 280, 330, 380, 430].map((t) => <line key={t} x1={t} y1={118} x2={t} y2={136} className="tm-slot" />)}
+        <rect x={partX} y={92} width={88 * U} height={26} className="tm-part" />
         <circle cx={partX} cy={92} r={3.4} className="tm-w" />
         <text x={partX + 5} y={87} className="tm-wl">W</text>
       </g>

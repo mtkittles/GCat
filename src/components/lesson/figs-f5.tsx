@@ -48,16 +48,16 @@ export function SpotDepth() {
   const P = (x: number, z: number) => `${m.X(x)},${m.Y(z)}`;
   return (
     <Fig id="f51sp" code="90°" title="Nawiertak 90°: głębokość = połowa średnicy fazki" h={230} legend={["dim", "stock"]}
-      notes={<><Code k="acc">fazka Ø6 → Z−3</Code><Code k="acc">fazka Ø8 → Z−4</Code></>}
+      notes={<><Code k="acc">fazka ⌀6 → Z−3</Code><Code k="acc">fazka ⌀8 → Z−4</Code></>}
       caption={<>Kąt 90° znaczy, że ścianka stożka biegnie pod 45°: ile w głąb, tyle w bok. Fazka odrobinę większa niż średnica gwintu chroni pierwszy zwój przed wyrwaniem.</>}>
       {(c) => (
         <g>
           <polygon points={`${P(-13, 0)} ${P(-3, 0)} ${P(0, -3)} ${P(3, 0)} ${P(13, 0)} ${P(13, -7)} ${P(-13, -7)}`} fill={c.hatch} className="p-con" />
           <NawiertakPion x={m.X(0)} yTip={m.Y(3)} d={10 * m.u} lc={12 * m.u} />
-          <Dim x1={m.X(-3)} y1={m.Y(0)} x2={m.X(3)} y2={m.Y(0)} off={-m.u * 1.4} label="Ø6" c={c} cls="t-acc t-b t-mono" />
+          <Dim x1={m.X(-3)} y1={m.Y(0)} x2={m.X(3)} y2={m.Y(0)} off={-m.u * 1.4} label="⌀6" c={c} cls="t-acc t-b t-mono" />
           <Dim x1={m.X(8)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(-3)} off={0} label="3" c={c} lside={1} cls="t-acc t-b t-mono" />
           <line x1={m.X(0)} y1={m.Y(-3)} x2={m.X(8)} y2={m.Y(-3)} className="p-cons" />
-          <T x={m.X(-7)} y={m.Y(11)} anchor="end" cls="t-mut">nawiertak Ø10</T>
+          <T x={m.X(-7)} y={m.Y(11)} anchor="end" cls="t-mut">nawiertak ⌀10</T>
         </g>
       )}
     </Fig>
@@ -160,7 +160,7 @@ export function PeckCompare() {
 }
 
 /* ================= F5.2: stożek wiertła ================= */
-/* Wiertło Ø5, 140° z przykładu F5.2: stożek 2,5 / tan 70° ≈ 0,9 mm. */
+/* Wiertło ⌀5, 140° z przykładu F5.2: stożek 2,5 / tan 70° ≈ 0,9 mm. */
 export function DrillTip() {
   const R: [number, number, number, number] = [-10, 12, -20, 3];
   const m = mapper(R, [14, 6, 332, 214]);
@@ -169,7 +169,7 @@ export function DrillTip() {
   return (
     <Fig id="f52tp" code="140°" title="Z w programie to czubek wiertła" h={236} legend={["dim", "stock"]}
       notes={<><Code k="acc">118°: stożek ≈ 0,3 · D</Code><Code k="acc">140°: stożek ≈ 0,18 · D</Code></>}
-      caption={<>Wiertło Ø5 o kącie 140°: czubek w Z−18, pełna średnica kończy się 0,9 mm wyżej, w Z−17,1. Wiertło 118° tej samej średnicy miałoby stożek 1,5 mm.</>}>
+      caption={<>Wiertło ⌀5 o kącie 140°: czubek w Z−18, pełna średnica kończy się 0,9 mm wyżej, w Z−17,1. Wiertło 118° tej samej średnicy miałoby stożek 1,5 mm.</>}>
       {(c) => (
         <g>
           <polygon points={`${P(-10, 0)} ${P(-2.5, 0)} ${P(-2.5, full)} ${P(0, tip)} ${P(2.5, full)} ${P(2.5, 0)} ${P(12, 0)} ${P(12, -20)} ${P(-10, -20)}`} fill={c.hatch} className="p-con" />
@@ -178,7 +178,7 @@ export function DrillTip() {
           <Dim x1={m.X(-6)} y1={m.Y(0)} x2={m.X(-6)} y2={m.Y(full)} label="17,1" c={c} lside={-1} cls="t-mono" />
           <Dim x1={m.X(9)} y1={m.Y(0)} x2={m.X(9)} y2={m.Y(tip)} label="Z−18" c={c} lside={1} cls="t-mono t-acc t-b" />
           <T x={m.X(3.5)} y={m.Y(-17.4)} cls="t-acc t-sm">0,9</T>
-          <Dim x1={m.X(-2.5)} y1={m.Y(0)} x2={m.X(2.5)} y2={m.Y(0)} off={-16} label="Ø5" c={c} cls="t-mono" />
+          <Dim x1={m.X(-2.5)} y1={m.Y(0)} x2={m.X(2.5)} y2={m.Y(0)} off={-16} label="⌀5" c={c} cls="t-mono" />
         </g>
       )}
     </Fig>
@@ -191,7 +191,7 @@ export function DrillPlan() {
   const m = mapper(R, [8, 8, 344, 232]);
   const P = (x: number, z: number) => `${m.X(x)},${m.Y(z)}`;
   const xs = -10, rH = 2.5;
-  const lv: [number, string, string, number][] = [[-15, "Z−15 gwintownik", "t-acc t-b", 0], [-17, "Z−17 min. pełna Ø5", "t-mut", -2], [-18, "Z−18 czubek", "t-cut t-b", 12]];
+  const lv: [number, string, string, number][] = [[-15, "Z−15 gwintownik", "t-acc t-b", 0], [-17, "Z−17 min. pełna ⌀5", "t-mut", -2], [-18, "Z−18 czubek", "t-cut t-b", 12]];
   const pecks = [-2, -6, -10, -14, -18];
   return (
     <Fig id="f52pl" code="G83" title="Głębokość otworu i zagłębienia Q4" h={250} legend={["cut", "dim", "stock"]}
@@ -258,7 +258,7 @@ export function TapCycle() {
 
 /* ================= F5.3: cztery głębokości otworu gwintowanego =================
    Założenia lekcji F5.2/F5.3: M6×1, pełny gwint 12 mm, nakrój 3 zwoje (3 mm),
-   wiertło Ø5 140°, czubek Z−18. Fazka z nawiercania pominięta. */
+   wiertło ⌀5 140°, czubek Z−18. Fazka z nawiercania pominięta. */
 export function TapDepthM6() {
   const R: [number, number, number, number] = [-16, 22, -20.5, 3];
   const m = mapper(R, [8, 8, 344, 226]);
@@ -268,7 +268,7 @@ export function TapDepthM6() {
   const lv: { z: number; t: string; cls: string; dy: number }[] = [
     { z: -L, t: "Z−12 koniec pełnego gwintu", cls: "t-acc t-b", dy: -4 },
     { z: zTap, t: "Z−15 koniec gwintownika (G84)", cls: "t-cut t-b", dy: -4 },
-    { z: zFull, t: "Z−17,1 koniec pełnej Ø5", cls: "t-mut", dy: -4 },
+    { z: zFull, t: "Z−17,1 koniec pełnej ⌀5", cls: "t-mut", dy: -4 },
     { z: zTip, t: "Z−18 czubek wiertła (G83)", cls: "t-mut", dy: 12 },
   ];
   return (
@@ -316,7 +316,7 @@ export function TapRun() {
   const lv: { z: number; t: string; cls: string; dy: number }[] = [
     { z: -L, t: "Z−12 pełny gwint", cls: "t-acc t-b", dy: 2 },
     { z: zTap, t: "Z−15 koniec gwintownika", cls: "t-cut t-b", dy: 2 },
-    { z: zFull, t: "Z−17,1 pełna Ø5", cls: "t-mut", dy: 2 },
+    { z: zFull, t: "Z−17,1 pełna ⌀5", cls: "t-mut", dy: 2 },
     { z: zTip, t: "Z−18 czubek wiertła", cls: "t-mut", dy: 12 },
   ];
   return (
@@ -441,8 +441,8 @@ export function RetractLevels() {
   const holes = [15, 45, 75];
   return (
     <Fig id="f54lv" code="G98 G99" title="Powrót do R albo do poziomu początkowego — tor i cały zespół narzędzia" h={262} legend={["rap", "bad", "dim", "stock"]}
-      notes={<><Code k="rap">G99 G81 X15. …</Code><Code k="rap">G98 X45.</Code><Code k="rap">G99 X75.</Code><Code k="dim">wiertło Ø6, wysięg 40 · oprawka Ø32 (przykład)</Code></>}
-      caption={<><b>G99</b> wraca do płaszczyzny R, <b>G98</b> — do poziomu początkowego Z30, nad docisk wysoki na 25 mm. Przy dnie otworu X45 docisk musi minąć także oprawka Ø32.</>}>
+      notes={<><Code k="rap">G99 G81 X15. …</Code><Code k="rap">G98 X45.</Code><Code k="rap">G99 X75.</Code><Code k="dim">wiertło ⌀6, wysięg 40 · oprawka ⌀32 (przykład)</Code></>}
+      caption={<><b>G99</b> wraca do płaszczyzny R, <b>G98</b> — do poziomu początkowego Z30, nad docisk wysoki na 25 mm. Przy dnie otworu X45 docisk musi minąć także oprawka ⌀32.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(0)} width={90 * m.u} height={10 * m.u} fill={c.hatch} className="p-con" />
@@ -466,7 +466,7 @@ export function RetractLevels() {
           <T x={m.X(30)} y={m.Y(2) - 6} anchor="middle" cls="t-rap t-b">G99</T>
           <T x={m.X(72)} y={m.Y(30) - 6} anchor="middle" cls="t-rap t-b">G98</T>
           <T x={m.X(68)} y={m.Y(2) + 18} cls="t-bad t-sm">G99 tu — kolizja</T>
-          <T x={m.X(28)} y={m.Y(46)} anchor="end" cls="t-mut t-sm">oprawka Ø32</T>
+          <T x={m.X(28)} y={m.Y(46)} anchor="end" cls="t-mut t-sm">oprawka ⌀32</T>
         </g>
       )}
     </Fig>

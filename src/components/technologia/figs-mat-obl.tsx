@@ -262,14 +262,14 @@ export function CastIronGraphite() {
 export function VcVsDiameter() {
   const x0 = 50, y0 = 206, X = (d: number) => x0 + d * 2.4, Y = (v: number) => y0 - v * 0.45;
   const dLim = (1000 * 200) / (Math.PI * 3000);   // tu zaczyna działać limit G50
-  const dRowne = (1000 * 200) / (Math.PI * 1000); // tu oba tryby dają tę samą Vc
+  const dRowne = (1000 * 200) / (Math.PI * 1000); // tu oba tryby dają tę samą vc
   return (
-    <Fig id="tvd" title="Vc w funkcji średnicy na tokarce" h={248}
+    <Fig id="tvd" title="vc w funkcji średnicy na tokarce" h={248}
       legend={[["s2", "G97 S1000 — stałe obroty"], ["acc", "G96 S200, limit 3000 obr/min"]]}
-      caption={<>Przy stałych obrotach Vc maleje liniowo ze średnicą; przy G96 jest stała, dopóki obroty nie dojdą do limitu na ⌀21 mm. Na ⌀64 mm obie nastawy dają tę samą Vc.</>}>
+      caption={<>Przy stałych obrotach vc maleje liniowo ze średnicą; przy G96 jest stała, dopóki obroty nie dojdą do limitu na ⌀21 mm. Na ⌀64 mm obie nastawy dają tę samą vc.</>}>
       {(c) => (
         <g>
-          <Axes c={c} x0={x0} y0={y0} x1={346} y1={44} xl="D [mm]" yl="Vc [m/min]" />
+          <Axes c={c} x0={x0} y0={y0} x1={346} y1={44} xl="D [mm]" yl="vc [m/min]" />
           {[0, 25, 50, 75, 100].map((d) => (
             <g key={d}>
               <line x1={X(d)} y1={y0} x2={X(d)} y2={y0 + 5} className="p-con" />
@@ -307,7 +307,7 @@ export function BallEffectiveDiameter() {
   return (
     <Fig id="tde" title="Frez kulisty: średnica efektywna De" h={248}
       legend={["stock", "frez", "dim"]}
-      caption={<>Przy głębokości ap = 1 mm frez ⌀10 mm skrawa na średnicy 6 mm, więc do tej samej Vc potrzebuje większych obrotów.</>}>
+      caption={<>Przy głębokości ap = 1 mm frez ⌀10 mm skrawa na średnicy 6 mm, więc do tej samej vc potrzebuje większych obrotów.</>}>
       {(c) => (
         <g>
           <path d={`M 24 ${ys} H ${cx - half} A ${r} ${r} 0 0 0 ${cx + half} ${ys} H 336 V 236 H 24 Z`} className="p-con" fill={c.hatch} />

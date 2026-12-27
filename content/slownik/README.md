@@ -17,10 +17,10 @@ aliases:
 def: >-
   Frezowanie, w którym kierunek obrotu narzędzia…
 formulas:                        # wzory; [] = brak
-  - expr: n = 1000 · Vc / (π · D)
+  - expr: n = 1000 · vc / (π · D)
     where:                       # „symbol — znaczenie, jednostka”; wiersz bez „ — ” to uwaga do wzoru
       - n — obroty wrzeciona, obr/min
-    example: 'Vc 400 m/min, średnica 100 mm: n = 1274 obr/min.'   # pole można pominąć
+    example: 'vc 400 m/min, średnica 100 mm: n = 1274 obr/min.'   # pole można pominąć
 see:
   - g40-g42                      # slugi kart, sprawdzane przy buildzie
 diagram: climb                   # id rysunku z diagrams.tsx; '' = brak

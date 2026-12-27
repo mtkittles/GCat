@@ -31,7 +31,7 @@ export default function TechSearch({ arts, dzialy }: { arts: ArtSzukaj[]; dzialy
       <label htmlFor={id} className="sr-only">Szukaj w Technologii</label>
       <div className="tech-search-box">
         <Search aria-hidden />
-        <input id={id} type="search" value={q} placeholder="Szukaj, np. frez, Vc, węglik…" autoComplete="off" onChange={(e) => setQ(e.target.value)} />
+        <input id={id} type="search" value={q} placeholder="Szukaj, np. frez, vc, węglik…" autoComplete="off" onChange={(e) => setQ(e.target.value)} />
       </div>
       {norm(q.trim()).length >= 2 && (
         <div className="tech-search-res" aria-live="polite">

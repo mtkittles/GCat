@@ -47,7 +47,7 @@ function Mill({ d, ae, ap, z }: Extract<CalcFigProps, { kind: "mill" }>) {
       <Ext d={`M206 ${top}H228M206 ${top + e}H228`} />
       <VDim x={220} y1={top} y2={top + e} under>ae {n(ae)}</VDim>
       <path className="cf-edge" d={`M14 ${top + e}H${cx}`} />
-      <text className="cf-feed-t" x="14" y="222">posuw Vf</text><path className="cf-feed" d="M76 218h40" markerEnd="url(#cf-f)" />
+      <text className="cf-feed-t" x="14" y="222">posuw vf</text><path className="cf-feed" d="M76 218h40" markerEnd="url(#cf-f)" />
 
       <text className="cf-cap" x={sl - 26} y="16">Wzdłuż posuwu</text>
       <rect className="cf-stock" x={sl} y="120" width="64" height="76" />

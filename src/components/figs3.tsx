@@ -303,7 +303,7 @@ export function RotaryAxes() {
 
 /* ================= G68.2 + G53.1: płaszczyzna pochylona (3+2) =================
    Przykład karty: G68.2 X15. Y0. Z0. I90. J30. K-90. = 30° wokół +Y (Euler Z, nowa X, nowa Z),
-   detal 60 × 60 × 40, zero na środku górnej powierzchni; przejścia frezu Ø16 w X′4. i X′13.
+   detal 60 × 60 × 40, zero na środku górnej powierzchni; przejścia frezu ⌀16 w X′4. i X′13.
    Przekrój XZ (widok od −Y): obrót dodatni wokół +Y pochyla Z′ w stronę +X.
    Rysunek w układzie detalu: obrót stołu wygląda jak pochylenie narzędzia. */
 export function TiltPlane() {

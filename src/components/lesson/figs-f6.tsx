@@ -15,7 +15,7 @@ export function FacePass() {
   const m = mapper(R, [8, 6, 344, 206]);
   const r = 31.5;
   return (
-    <Fig id="f61fp" code="Ø63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "plyta"]}
+    <Fig id="f61fp" code="⌀63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="acc">ae = 50 z 63 mm ≈ 79% D</Code><Code k="cut">G01 X120. F800</Code></>}
       caption={<>Głowica startuje i kończy poza detalem — w całości, z zapasem. Oś jedzie środkiem płytki, więc po obu stronach zostaje po 6,5 mm wystającej głowicy, a ostrza wchodzą w materiał na cienkim wiórze.</>}>
       {(c) => (
@@ -141,7 +141,7 @@ export function CirclePocket() {
   const m = mapper(R, [10, 6, 340, 226]);
   const C = { x: 60, y: 25 };
   return (
-    <Fig id="f63cp" code="Ø20" title="Kieszeń Ø20: spirala, najazd, okrąg, odjazd" h={250} legend={["acc", "arc", "plyta"]}
+    <Fig id="f63cp" code="⌀20" title="Kieszeń ⌀20: spirala, najazd, okrąg, odjazd" h={250} legend={["acc", "arc", "plyta"]}
       notes={<><Code k="acc">G03 I-3. Z-1. … Z-4.</Code><Code k="arc">G41 → G03 R7. → G03 I-10. → G03 R7. → G40</Code></>}
       caption={<>Spirala o promieniu 3 mm schodzi po 1 mm na obrót i od razu wybiera środek kieszeni. Ścianę wykańcza pełny okrąg z korekcją, z łukami najazdu i odjazdu R7 — większymi niż promień freza, mniejszymi niż promień kieszeni.</>}>
       {(c) => (
@@ -156,7 +156,7 @@ export function CirclePocket() {
           <Pt x={m.X(C.x)} y={m.Y(C.y)} label="X60 Y25" pos="w" cls="t-mono" />
           <Pt x={m.X(63)} y={m.Y(25)} label="start" pos="e" cls="t-mono t-acc" />
           <Pt x={m.X(70)} y={m.Y(25)} label="X70" pos="e" cls="t-mono t-b" />
-          <T x={m.X(60)} y={m.Y(36.5)} anchor="middle" cls="t-arc t-b">Ø20</T>
+          <T x={m.X(60)} y={m.Y(36.5)} anchor="middle" cls="t-arc t-b">⌀20</T>
         </g>
       )}
     </Fig>

@@ -59,13 +59,13 @@ export const f5_1: LessonDoc = {
     { t: "h", x: "Nawiercenie przed wierceniem", id: "nawiercanie" },
     { t: "p", x: "Nawiertak robi krótki stożek, w który trafia potem wiertło. Wiertło nie ucieka na boki przy wejściu, a otwór ma właściwe położenie. Stożek zostaje jako fazka — pod gwint robi się ją nieco większą niż średnica gwintu." },
     { t: "diagram", id: "f51-spot" },
-    { t: "p", x: "W programie płytki jedno przejście nawiertakiem 90° robi dwie rzeczy: fazkę Ø6 pod gwint M6 i miejsce startu dla wiertła Ø5. To założenie przykładu, a nie jedyna technologia." },
+    { t: "p", x: "W programie płytki jedno przejście nawiertakiem 90° robi dwie rzeczy: fazkę ⌀6 pod gwint M6 i miejsce startu dla wiertła ⌀5. To założenie przykładu, a nie jedyna technologia." },
     { t: "note", kind: "warn", x: "Uwaga na kąty. Stożek 90° jest bardziej stromy niż wierzchołek wiertła 140° z lekcji F5.2. Wiertło wchodzące w taki stożek dotyka najpierw narożami, a nie środkiem — przy węgliku grozi to wykruszeniem naroży. Dlatego przy wiertłach VHM często nawierca się kątem równym albo większym niż kąt wiertła albo wierci bez nawiercania, a fazkę robi się osobno. Rozstrzyga zalecenie producenta wybranego wiertła." },
   ],
 
   worked: {
     title: "Nawiercenie czterech otworów płytki",
-    intro: "Sytuacja: w płytce trzeba nawiercić cztery otwory pod gwint M6 w środkach naroży R10: X10 Y10, X70 Y10, X70 Y40, X10 Y40. Nawiertak Ø10 90° ma zostawić fazkę Ø6. Z0 na górnej powierzchni. Numery na rysunku to kolejność otworów.",
+    intro: "Sytuacja: w płytce trzeba nawiercić cztery otwory pod gwint M6 w środkach naroży R10: X10 Y10, X70 Y10, X70 Y40, X10 Y40. Nawiertak ⌀10 90° ma zostawić fazkę ⌀6. Z0 na górnej powierzchni. Numery na rysunku to kolejność otworów.",
     fig: "f51-holes",
     steps: [
       { x: "Głębokość: przy 90° ile w głąb, tyle w bok — połowa średnicy fazki, 6 / 2 = 3.", code: "Z-3.", line: 9 },
@@ -96,8 +96,8 @@ export const f5_1: LessonDoc = {
     {"kind":"bughunt","q":"Cykl wiercenia. Który blok jest błędny?","program":"G00 X15. Y20. Z30.\nG99 G81 X15. Y20. Z3. R2. F120\nX45.\nX75.\nG80","answer":1,"why":"Z3. to dno otworu 3 mm NAD powierzchnią — wiertło niczego nie wywierci albo sterowanie zgłosi alarm. Dno musi być ujemne: Z-7."},
 
         { kind: "token", q: "Wskaż słowo, które podaje **płaszczyznę R**.", block: "G81 X20. Y15. Z-8. R3. F100", answer: 4, why: "R3. — posuw zaczyna się 3 mm nad Z0." },
-        { kind: "gap", q: "Nawiertak 90°, fazka Ø8. Na jakie Z ma zejść czubek nawiertaka?", template: "Z{0}", answers: [["-4"]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 8 / 2 = 4, więc Z−4." },
-        { kind: "choice", q: "W bloku cyklu z przykładu wpisano `Z-4.` zamiast `Z-3.`. Jaka fazka powstanie?", options: ["Ø8 — większa niż zakładane Ø6", "Ø6, bez zmian", "Ø4", "Ø10 — cała średnica nawiertaka"], answer: 0, why: "Nawiertak 90°: średnica fazki = 2 × głębokość = 8 mm. Zbyt duża fazka zjada pierwsze zwoje gwintu M6." },
+        { kind: "gap", q: "Nawiertak 90°, fazka ⌀8. Na jakie Z ma zejść czubek nawiertaka?", template: "Z{0}", answers: [["-4"]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 8 / 2 = 4, więc Z−4." },
+        { kind: "choice", q: "W bloku cyklu z przykładu wpisano `Z-4.` zamiast `Z-3.`. Jaka fazka powstanie?", options: ["⌀8 — większa niż zakładane ⌀6", "⌀6, bez zmian", "⌀4", "⌀10 — cała średnica nawiertaka"], answer: 0, why: "Nawiertak 90°: średnica fazki = 2 × głębokość = 8 mm. Zbyt duża fazka zjada pierwsze zwoje gwintu M6." },
         { kind: "choice", q: "Czym G82 różni się od G81?", options: ["postojem na dnie przez czas P", "wycofaniem co Q", "gwintowaniem", "niczym"], answer: 0, why: "G82 = G81 + postój P." },
       ],
     },
@@ -125,7 +125,7 @@ export const f5_1: LessonDoc = {
     { kind: "choice", q: "Od jakiej wysokości cykl G81 jedzie posuwem?", options: ["od płaszczyzny R", "od poziomu początkowego", "od Z0", "od dna"], answer: 0, why: "Do R ruch szybki, dalej posuw." },
     { kind: "order", q: "Ułóż ruchy cyklu G81.", items: ["posuw do Z", "ruch szybki nad otwór", "ruch szybki w górę", "ruch szybki do R"], answer: [1, 3, 0, 2], why: "XY, R, dno, powrót." },
     { kind: "choice", q: "Po `G81 X10. Y10. Z-10. R2. F120` stoi blok `X40.`. Co się stanie?", options: ["kolejny otwór w X40 Y10", "ruch szybki bez wiercenia", "alarm", "ruch G01"], answer: 0, why: "Cykl jest modalny." },
-    { kind: "gap", q: "Nawiertak 90°, fazka Ø10. Na jakie Z ma zejść czubek nawiertaka?", template: "Z{0}", answers: [["-5"]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 10 / 2 = 5, więc Z−5." },
+    { kind: "gap", q: "Nawiertak 90°, fazka ⌀10. Na jakie Z ma zejść czubek nawiertaka?", template: "Z{0}", answers: [["-5"]], why: "Przy kącie 90° wysokość stożka równa się promieniowi fazki: 10 / 2 = 5, więc Z−5." },
     { kind: "token", q: "Wskaż słowo, które podaje **postój na dnie**.", block: "G82 X10. Y10. Z-3. R2. P300 F150", answer: 5, why: "P300 — 0,3 s." },
     { kind: "choice", q: "Po co nawiercać przed wierceniem?", options: ["wiertło nie ucieka i otwór ma właściwe położenie", "żeby otwór był głębszy", "bo wymaga tego G81", "żeby ominąć G80"], answer: 0, why: "Stożek prowadzi wiertło przy wejściu." },
   ],

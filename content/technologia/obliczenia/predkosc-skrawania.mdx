@@ -23,7 +23,7 @@ sources:
       vc = π · Dcap · n / 1000 i n = vc · 1000 / (π · Dcap); Dcap — średnica
       skrawania na głębokości ap
   - id: sandvik-wzory-toczenie
-    where: n = Vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
+    where: n = vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
   - id: sandvik-tg-d
     where: średnica efektywna freza kulistego De = √(D² − (D − 2 · ap)²)
     loc: s. D 24
@@ -70,29 +70,29 @@ tagi:
   - vc
   - obroty
 ---
-Prędkość skrawania \[\[Vc|Vc]] mówi, jak szybko ostrze przesuwa się względem materiału w kierunku ruchu głównego. Podaje się ją w m/min. Obroty \[\[n — obroty wrzeciona|n]] mówią, ile obrotów wykonuje wrzeciono w ciągu minuty. Przy tej samej prędkości skrawania frez ⌀10 mm potrzebuje dwa razy więcej obrotów niż frez ⌀20 mm.
+Prędkość skrawania \[\[vc|vc]] mówi, jak szybko ostrze przesuwa się względem materiału w kierunku ruchu głównego. Podaje się ją w m/min. Obroty \[\[n — obroty wrzeciona|n]] mówią, ile obrotów wykonuje wrzeciono w ciągu minuty. Przy tej samej prędkości skrawania frez ⌀10 mm potrzebuje dwa razy więcej obrotów niż frez ⌀20 mm.
 
 ## Teoria \{#teoria}
 
 <Diagram id="vc" />
 
-W jednym obrocie punkt na obwodzie przebywa drogę π · D. Przy n obrotach to π · D · n milimetrów na minutę. Dzielenie przez 1000 daje metry na minutę. Katalog podaje Vc dla gatunku ostrza i materiału, a średnicę znasz z rysunku albo z narzędzia. Z tych dwóch liczb wychodzą obroty.
+W jednym obrocie punkt na obwodzie przebywa drogę π · D. Przy n obrotach to π · D · n milimetrów na minutę. Dzielenie przez 1000 daje metry na minutę. Katalog podaje vc dla gatunku ostrza i materiału, a średnicę znasz z rysunku albo z narzędzia. Z tych dwóch liczb wychodzą obroty.
 
 ## Wzór i przykład \{#wzór-i-przykład}
 
-<Wzor f="V_c = \frac{\pi \cdot D \cdot n}{1000} \\ n = \frac{1000 \cdot V_c}{\pi \cdot D}" legend="V_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Prędkość skrawania; Obroty wrzeciona" />
+<Wzor f="v_c = \frac{\pi \cdot D \cdot n}{1000} \\ n = \frac{1000 \cdot v_c}{\pi \cdot D}" legend="v_c — prędkość skrawania [m/min]; D — średnica [mm]; n — obroty wrzeciona [obr/min]" caption="Prędkość skrawania; Obroty wrzeciona" />
 
-**Przykład.** Frez ⌀10 mm ma pracować z Vc = 150 m/min (wartość przyjęta do rachunku).
+**Przykład.** Frez ⌀10 mm ma pracować z vc = 150 m/min (wartość przyjęta do rachunku).
 
 <Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 10} \approx 4775\ \text{obr/min}" caption="Obroty freza ⌀10 mm" kind="obliczenie" />
 
 W drugą stronę: porównaj dwa stopnie wałka, ⌀50 i ⌀80 mm, przy tych samych 2000 obr/min.
 
-<Wzor f="V_c = \frac{\pi \cdot 50 \cdot 2000}{1000} \approx 314\ \text{m/min} \\ V_c = \frac{\pi \cdot 80 \cdot 2000}{1000} \approx 503\ \text{m/min}" caption="Stopień ⌀50 mm; Stopień ⌀80 mm" kind="obliczenie" />
+<Wzor f="v_c = \frac{\pi \cdot 50 \cdot 2000}{1000} \approx 314\ \text{m/min} \\ v_c = \frac{\pi \cdot 80 \cdot 2000}{1000} \approx 503\ \text{m/min}" caption="Stopień ⌀50 mm; Stopień ⌀80 mm" kind="obliczenie" />
 
 We wszystkich rachunkach π ma pełną dokładność, a zaokrągla się dopiero wynik. Przy π zaokrąglonym do dwóch miejsc obroty wychodzą o kilka wyższe. W obróbce nie ma to znaczenia, ale liczby w tabelach przestają się zgadzać.
 
-<WzorSuwaki f="n = \frac{1000 \cdot V_c}{\pi \cdot D}" wynik="n" jednostka="obr/min" oblicz="1000 * vc / (pi * d)" zmienne="vc: V_c (prędkość skrawania) [m/min] 20–600 co 10 = 150; d: D (średnica) [mm] 1–200 co 1 = 10" cyfry="0" warunek="1000 * vc / (pi * d) <= 20000 ~ To wynik obliczony, a nie nastawa. Porównaj go z maksimum wrzeciona i narzędzia." caption="Obroty z prędkości skrawania: przelicz sam" />
+<WzorSuwaki f="n = \frac{1000 \cdot v_c}{\pi \cdot D}" wynik="n" jednostka="obr/min" oblicz="1000 * vc / (pi * d)" zmienne="vc: v_c (prędkość skrawania) [m/min] 20–600 co 10 = 150; d: D (średnica) [mm] 1–200 co 1 = 10" cyfry="0" warunek="1000 * vc / (pi * d) <= 20000 ~ To wynik obliczony, a nie nastawa. Porównaj go z maksimum wrzeciona i narzędzia." caption="Obroty z prędkości skrawania: przelicz sam" />
 
 ## Którą średnicę podstawić \{#srednica}
 
@@ -102,25 +102,25 @@ We wszystkich rachunkach π ma pełną dokładność, a zaokrągla się dopiero 
 
 <Diagram id="tech-de-kulisty" />
 
-**Przykład: frez kulisty ⌀10 mm, ap = 1 mm, Vc = 150 m/min.** Wzór dotyczy freza ustawionego prostopadle do powierzchni, gdy skrawa tylko część kulista, czyli dla ap do połowy średnicy.
+**Przykład: frez kulisty ⌀10 mm, ap = 1 mm, vc = 150 m/min.** Wzór dotyczy freza ustawionego prostopadle do powierzchni, gdy skrawa tylko część kulista, czyli dla ap do połowy średnicy.
 
 <Wzor f="D_e = \sqrt{D^2 - (D - 2 \cdot a_p)^2} \\ D_e = \sqrt{10^2 - 8^2} = 6\ \text{mm}" legend="D_e — średnica efektywna [mm]; D — średnica freza [mm]; a_p — głębokość skrawania [mm]" caption="Średnica efektywna freza kulistego; Frez ⌀10 mm, ap = 1 mm" />
 
-<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 6} \approx 7958\ \text{obr/min} \\ V_c = \frac{\pi \cdot 6 \cdot 4775}{1000} \approx 90\ \text{m/min}" caption="Obroty liczone z De; Vc na De, gdy obroty policzono z D = 10 mm" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 6} \approx 7958\ \text{obr/min} \\ v_c = \frac{\pi \cdot 6 \cdot 4775}{1000} \approx 90\ \text{m/min}" caption="Obroty liczone z De; vc na De, gdy obroty policzono z D = 10 mm" kind="obliczenie" />
 
 To prędkość na zewnętrznej granicy kontaktu. Bliżej osi freza jest mniejsza.
 
 ## Gdy wrzeciono nie ma tylu obrotów \{#limit-wrzeciona}
 
-Jeśli ze wzoru wychodzi więcej, niż daje maszyna, pracujesz na obrotach maksymalnych, a prędkość skrawania jest mniejsza od katalogowej. Przykład: frez ⌀3 mm, Vc = 150 m/min, wrzeciono do 10 000 obr/min.
+Jeśli ze wzoru wychodzi więcej, niż daje maszyna, pracujesz na obrotach maksymalnych, a prędkość skrawania jest mniejsza od katalogowej. Przykład: frez ⌀3 mm, vc = 150 m/min, wrzeciono do 10 000 obr/min.
 
-<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 3} \approx 15\,915\ \text{obr/min} \\ V_c = \frac{\pi \cdot 3 \cdot 10\,000}{1000} \approx 94\ \text{m/min}" caption="Obroty potrzebne do Vc = 150 m/min; Prędkość skrawania przy 10 000 obr/min" kind="obliczenie" />
+<Wzor f="n = \frac{1000 \cdot 150}{\pi \cdot 3} \approx 15\,915\ \text{obr/min} \\ v_c = \frac{\pi \cdot 3 \cdot 10\,000}{1000} \approx 94\ \text{m/min}" caption="Obroty potrzebne do vc = 150 m/min; Prędkość skrawania przy 10 000 obr/min" kind="obliczenie" />
 
 Po ograniczeniu obrotów przelicz też [posuw minutowy](/technologia/obliczenia/posuw). Inaczej zmieni się posuw na ostrze.
 
 ## Stała prędkość skrawania na tokarce \{#stała-prędkość-skrawania-na-tokarce}
 
-Przy planowaniu średnica zmienia się w trakcie przejścia. Przy stałych obrotach (G97) prędkość skrawania spada razem z nią. W trybie G96 sterowanie oblicza obroty na bieżąco z zadanej Vc i aktualnej średnicy. Przy małej średnicy szybko rosną, dlatego przed G96 ustawia się limit: na Fanucu w systemie A adresem G50 S…, na Sinumeriku przez LIMS=.
+Przy planowaniu średnica zmienia się w trakcie przejścia. Przy stałych obrotach (G97) prędkość skrawania spada razem z nią. W trybie G96 sterowanie oblicza obroty na bieżąco z zadanej vc i aktualnej średnicy. Przy małej średnicy szybko rosną, dlatego przed G96 ustawia się limit: na Fanucu w systemie A adresem G50 S…, na Sinumeriku przez LIMS=.
 
 <Diagram id="tech-vc-srednica" />
 
@@ -191,7 +191,7 @@ Drugi wariant ma ten sam tor, ale od początku stałe obroty. Przejdź oba progr
   ```
 </Sim>
 
-<Table caption="Co pokazuje odtwarzacz w obu wariantach; Vc i posuw minutowy to rachunek" uklad="liczby">
+<Table caption="Co pokazuje odtwarzacz w obu wariantach; vc i posuw minutowy to rachunek" uklad="liczby">
   | Miejsce                           | G96 S200, limit 3000                | G97 S1000                           |
   | --------------------------------- | ----------------------------------- | ----------------------------------- |
   | ⌀56 mm, przejście wzdłużne, F0.25 | 1137 obr/min, 200 m/min, 284 mm/min | 1000 obr/min, 176 m/min, 250 mm/min |
@@ -212,4 +212,4 @@ Drugi wariant ma ten sam tor, ale od początku stałe obroty. Przejdź oba progr
 
 ## Prędkość a temperatura \{#temperatura}
 
-Sandvik Coromant podaje, że prędkość skrawania wpływa na temperaturę i zużycie ostrza bardziej niż inne parametry. W doświadczeniu Vornberger i współautorów po zwiększeniu Vc ze 120 do 180 m/min maksymalna temperatura na krawędzi węglika wzrosła z 671 do 715 °C. Wynik dotyczy badanych warunków. Jak prędkość skraca życie ostrza, opisuje artykuł [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).
+Sandvik Coromant podaje, że prędkość skrawania wpływa na temperaturę i zużycie ostrza bardziej niż inne parametry. W doświadczeniu Vornberger i współautorów po zwiększeniu vc ze 120 do 180 m/min maksymalna temperatura na krawędzi węglika wzrosła z 671 do 715 °C. Wynik dotyczy badanych warunków. Jak prędkość skraca życie ostrza, opisuje artykuł [Trwałość ostrza](/technologia/proces/trwalosc-ostrza).

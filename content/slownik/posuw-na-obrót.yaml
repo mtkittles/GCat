@@ -8,12 +8,12 @@ def: >-
   Jednostka posuwu typowa dla toczenia: droga narzędzia na jeden obrót wrzeciona
   (G95; na tokarce Fanuc w systemie A — G99).
 formulas:
-  - expr: f = Vf / n
+  - expr: f = vf / n
     where:
       - f — posuw na obrót, mm/obr
-      - Vf — posuw minutowy, mm/min
+      - vf — posuw minutowy, mm/min
       - n — obroty wrzeciona, obr/min
-    example: 'Vf 300 mm/min przy 1500 obr/min: f = 300 / 1500 = 0,2 mm/obr.'
+    example: 'vf 300 mm/min przy 1500 obr/min: f = 300 / 1500 = 0,2 mm/obr.'
   - expr: f = fz · z
     where:
       - fz — posuw na ostrze, mm (frezowanie)

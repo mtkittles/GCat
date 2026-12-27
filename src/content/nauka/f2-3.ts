@@ -22,7 +22,7 @@ export const f2_3: LessonDoc = {
     { t: "diagram", id: "f23-fz" },
     { t: "p", x: "Grubość wióra h to coś innego niż fz. Zależy od tego, w którym miejscu obwodu ostrze pracuje: w kierunku posuwu h = fz, z boku freza h maleje do zera. Przy małej szerokości skrawania (ae mniejsze niż połowa średnicy) ostrza pracują tylko przy boku, więc największa grubość wióra jest mniejsza niż fz — to [[pocienianie wióra]]. Katalogi podają wtedy korektę fz w górę. Zbyt cienki wiór może nie skrawać, tylko trzeć — granica zależy od narzędzia i materiału." },
     { t: "h", x: "Ile materiału zbiera frez: ap i ae", id: "ap-ae" },
-    { t: "p", x: "Posuw F mówi, jak szybko frez jedzie. **ap** i **ae** mówią, ile materiału zbiera. **ap** to głębokość skrawania mierzona wzdłuż osi freza. **ae** to szerokość skrawania mierzona prostopadle do kierunku posuwu. W przykładzie płytki frez schodzi na Z−5 i zbiera 2 mm naddatku z boku: ap = 5 mm, ae = 2 mm. Przy ae = 2 mm na frezie Ø10 wiór jest cieńszy niż fz. Przy prawdziwej obróbce sprawdź w katalogu, jaką korektę fz producent zaleca dla takiego ae." },
+    { t: "p", x: "Posuw F mówi, jak szybko frez jedzie. **ap** i **ae** mówią, ile materiału zbiera. **ap** to głębokość skrawania mierzona wzdłuż osi freza. **ae** to szerokość skrawania mierzona prostopadle do kierunku posuwu. W przykładzie płytki frez schodzi na Z−5 i zbiera 2 mm naddatku z boku: ap = 5 mm, ae = 2 mm. Przy ae = 2 mm na frezie ⌀10 wiór jest cieńszy niż fz. Przy prawdziwej obróbce sprawdź w katalogu, jaką korektę fz producent zaleca dla takiego ae." },
     { t: "more", title: "ap i ae — rysunek", blocks: [{ t: "diagram", id: "apae" }] },
 
     { t: "h", x: "Dwa posuwy w jednym programie", id: "dwa-posuwy" },
@@ -39,7 +39,7 @@ export const f2_3: LessonDoc = {
       ["Jednostki", "mm, posuw w mm/min (G21, G94)"],
       ["Zero W", "lewy dolny narożnik konturu gotowego, Z0 na górnej powierzchni"],
       ["Półfabrykat", "84 × 54 × 20, stal C45 — po 2 mm naddatku na bok płytki 80 × 50"],
-      ["Narzędzie", "frez VHM Ø10, 4 ostrza; S2500 (lekcja F2.2); fz = 0,04 mm/ostrze — przyjęte do przykładu"],
+      ["Narzędzie", "frez VHM ⌀10, 4 ostrza; S2500 (lekcja F2.2); fz = 0,04 mm/ostrze — przyjęte do przykładu"],
       ["Stan początkowy", "frez nad X−20 Y10, Z5, wrzeciono i chłodziwo włączone"],
     ],
     fig: "f23-feeds",
@@ -70,7 +70,7 @@ export const f2_3: LessonDoc = {
         { kind: "gap", q: "fz = 0,05, z = 3, n = 3000. Ile wynosi F?", template: "F{0}", answers: [["450"]], why: "\\(F = 0,05 \\cdot 3 \\cdot 3000 = 450\\) mm/min." },
         { kind: "gap", q: "Program ma F600, frez 4-ostrzowy, S3000. Jakie jest fz?", template: "fz = {0}", answers: [["0.05", "0,05", ".05"]], why: "\\(f_z = \\frac{600}{4 \\cdot 3000} = 0,05\\) mm/ostrze." },
         { kind: "token", q: "Wskaż słowo, które ustawia **posuw**.", block: "G01 X80. Y0. F400", answer: 3, why: "F400 — 400 mm/min." },
-        { kind: "choice", q: "Po bloku `G01 X-5. F400` frez Ø10 stoi w X−5 Y10 Z−5; jego krawędź leży na konturze gotowym X0, a półfabrykat zaczyna się na X−2. Następny blok to `G01 Y55.`. Co się stanie?", options: ["frez jedzie wzdłuż boku z F400 i zbiera obwodem 2 mm naddatku", "frez jedzie z F150, bo to był pierwszy posuw", "alarm — w bloku brak F", "ruch szybki, bo brak G01 w poprzednim bloku"], answer: 0, why: "G01 i F400 są modalne. Między X−2 a X0 jest naddatek, więc ruch wzdłuż Y zbiera go obwodem freza." },
+        { kind: "choice", q: "Po bloku `G01 X-5. F400` frez ⌀10 stoi w X−5 Y10 Z−5; jego krawędź leży na konturze gotowym X0, a półfabrykat zaczyna się na X−2. Następny blok to `G01 Y55.`. Co się stanie?", options: ["frez jedzie wzdłuż boku z F400 i zbiera obwodem 2 mm naddatku", "frez jedzie z F150, bo to był pierwszy posuw", "alarm — w bloku brak F", "ruch szybki, bo brak G01 w poprzednim bloku"], answer: 0, why: "G01 i F400 są modalne. Między X−2 a X0 jest naddatek, więc ruch wzdłuż Y zbiera go obwodem freza." },
         { kind: "choice", q: "Frez 2-ostrzowy zamiast 4-ostrzowego, to samo fz i S. Co dzieje się z posuwem F?", options: ["zostaje taki sam", "maleje o połowę", "rośnie dwukrotnie", "zależy od średnicy"], answer: 1, why: "F jest proporcjonalne do liczby ostrzy." },
       ],
     },
@@ -94,7 +94,7 @@ export const f2_3: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "F2.2", q: "Frez Ø10, vc = 94 m/min. Ile obrotów wpiszesz (w pełnych obr/min)?", template: "n = {0}", answers: [["2992", "2991", "2993"]], why: "\\(n = \\frac{1000 \\cdot 94}{\\pi \\cdot 10} \\approx 2992\\) obr/min." },
+    { kind: "gap", review: "F2.2", q: "Frez ⌀10, vc = 94 m/min. Ile obrotów wpiszesz (w pełnych obr/min)?", template: "n = {0}", answers: [["2992", "2991", "2993"]], why: "\\(n = \\frac{1000 \\cdot 94}{\\pi \\cdot 10} \\approx 2992\\) obr/min." },
     { kind: "choice", q: "Co oznacza `F400` przy aktywnym `G94`?", options: ["400 mm/min", "400 mm/obr", "400 obr/min", "400 m/min"], answer: 0, why: "G94 — posuw minutowy." },
     { kind: "gap", q: "fz = 0,06, z = 2, n = 5000. Ile wynosi F?", template: "F{0}", answers: [["600"]], why: "\\(F = 0,06 \\cdot 2 \\cdot 5000 = 600\\) mm/min." },
     { kind: "choice", q: "Frez zagłębia się pionowo w materiał. Dlaczego posuw zejścia przyjmuje się mniejszy niż konturowy?", options: ["pracują ostrza czołowe: przy osi prędkość skrawania spada do zera, a wiór trudno wychodzi", "oś Z jest słabsza", "tak wymaga G01", "żeby oszczędzić chłodziwo"], answer: 0, why: "Przy zagłębianiu skrawa czoło freza, a nie obwód. Dopuszczalny posuw wgłębny podaje producent freza. Zejście obok detalu, w powietrzu, nie obciąża ostrzy." },

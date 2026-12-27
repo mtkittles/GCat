@@ -8,17 +8,17 @@ def: >-
   Jednostka posuwu typowa dla frezowania: droga narzędzia na minutę (G94; na
   tokarce Fanuc w systemie A — G98).
 formulas:
-  - expr: Vf = fz · z · n
+  - expr: vf = fz · z · n
     where:
-      - Vf — posuw minutowy, mm/min
+      - vf — posuw minutowy, mm/min
       - fz — posuw na ostrze, mm
       - z — liczba ostrzy
       - n — obroty wrzeciona, obr/min
-    example: 'fz 0,08 mm, 4 ostrza, 3820 obr/min: Vf = 0,08 · 4 · 3820 = 1222 mm/min.'
-  - expr: Vf = f · n
+    example: 'fz 0,08 mm, 4 ostrza, 3820 obr/min: vf = 0,08 · 4 · 3820 = 1222 mm/min.'
+  - expr: vf = f · n
     where:
       - f — posuw na obrót, mm/obr (toczenie, wiercenie)
-    example: 'f 0,2 mm/obr, 1500 obr/min: Vf = 0,2 · 1500 = 300 mm/min.'
+    example: 'f 0,2 mm/obr, 1500 obr/min: vf = 0,2 · 1500 = 300 mm/min.'
 see:
   - g94-g95
 diagram: feeds

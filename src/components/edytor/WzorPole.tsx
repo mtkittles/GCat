@@ -21,7 +21,7 @@ const els = (rows: string[][]): El[] => rows.map(([t, title, label]) => ({ t, ti
 const GRUPY: { name: string; items: El[] }[] = [
   { name: "Układ", items: els([
     ["\\frac{#@}{#?}", "Ułamek: licznik nad mianownikiem"],
-    ["#@_{#?}", "Indeks dolny (V_c)"],
+    ["#@_{#?}", "Indeks dolny (v_c)"],
     ["#@^{#?}", "Potęga / indeks górny"],
     ["#@_{#?}^{#?}", "Indeks dolny i górny"],
     ["\\sqrt{#0}", "Pierwiastek kwadratowy"],

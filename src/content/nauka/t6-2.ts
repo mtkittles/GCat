@@ -43,7 +43,7 @@ export const t6_2: LessonDoc = {
 
     { t: "h", x: "Obroty — G97", id: "obroty" },
     { t: "p", x: "W osi średnica jest równa zeru. Przy G96 sterowanie od razu podniosłoby obroty do limitu G50 (lekcja T2.2). Przy klasycznym wierceniu nieruchomym wiertłem w osi programuje się więc G97, z obrotami liczonymi dla średnicy wiertła." },
-    { t: "wzor", f: "n = \\frac{1000 \\cdot 30}{\\pi \\cdot 8} \\approx 1194\\ \\text{obr/min}", caption: "Wiertło HSS Ø8, vc ≈ 30 m/min — w programie G97 S1200", kind: "obliczenie" },
+    { t: "wzor", f: "n = \\frac{1000 \\cdot 30}{\\pi \\cdot 8} \\approx 1194\\ \\text{obr/min}", caption: "Wiertło HSS ⌀8, vc ≈ 30 m/min — w programie G97 S1200", kind: "obliczenie" },
 
     { t: "h", x: "Cykl G74", id: "g74" },
     { t: "code", x: "G74 R0.5\nG74 Z-15. Q3000 F0.08" },
@@ -54,15 +54,15 @@ export const t6_2: LessonDoc = {
       ["**F**", "posuw na obrót"],
     ], caption: "Efekt wycofania jest taki jak w G73 na frezarce: krótkie cofnięcie łamie wiór, ale go nie wyprowadza z otworu. Składnia i ustawienia obu cykli są inne. Przy głębokich otworach programista dodaje pełne wyjście albo używa cyklu wiercenia z wyprowadzeniem wióra." },
     { t: "p", x: "Z tym samym cyklem, z adresami X i P, wykonuje się rowki czołowe — nóż wcina się w czoło w kolejnych średnicach. W tej lekcji używamy go tylko do wiercenia." },
-    { t: "note", kind: "info", x: "Z w programie to czubek wiertła. Stożek wiertła 118° ma długość około 0,3 · D, więc pełna średnica Ø8 kończy się 2,4 mm wyżej — przy otworze pod gwint liczy się właśnie ta głębokość." },
+    { t: "note", kind: "info", x: "Z w programie to czubek wiertła. Stożek wiertła 118° ma długość około 0,3 · D, więc pełna średnica ⌀8 kończy się 2,4 mm wyżej — przy otworze pod gwint liczy się właśnie ta głębokość." },
   ],
 
   worked: {
-    title: "Otwór Ø8 w czole wałka",
-    intro: "Sytuacja: po toczeniu z G96 w czole wałka trzeba wywiercić otwór Ø8 wiertłem HSS z pozycji 5, czubek na Z−15. Numery na rysunku to numery kroków.",
+    title: "Otwór ⌀8 w czole wałka",
+    intro: "Sytuacja: po toczeniu z G96 w czole wałka trzeba wywiercić otwór ⌀8 wiertłem HSS z pozycji 5, czubek na Z−15. Numery na rysunku to numery kroków.",
     fig: "t62-pecks",
     steps: [
-      { x: "Obroty stałe dla Ø8 — G96 z toczenia trzeba wyłączyć.", code: "G97 S1200 M03", line: 5 },
+      { x: "Obroty stałe dla ⌀8 — G96 z toczenia trzeba wyłączyć.", code: "G97 S1200 M03", line: 5 },
       { x: "Nad osią, 2 mm przed czołem.", code: "G00 X0. Z2.", line: 7 },
       { x: "Wycofanie 0,5 po każdym wejściu.", code: "G74 R0.5", line: 8 },
       { x: "Do Z−15 po 3 mm, posuw 0,08 mm/obr.", code: "G74 Z-15. Q3000 F0.08", line: 9 },
@@ -89,8 +89,8 @@ export const t6_2: LessonDoc = {
       kind: "drill",
       intro: "Wiercenie w osi.",
       questions: [
-        { kind: "gap", q: "W przykładzie pominięto krok 1 — zostało `G96 S200` z toczenia przy `G50 S3000`. Z jakimi obrotami pracuje wiertło w X0?", template: "{0} obr/min", answers: [["3000"]], why: "W X0 średnica jest zerowa, więc G96 od razu dochodzi do limitu G50: 3000 obr/min. Wiertło Ø8 ma wtedy vc ≈ π · 8 · 3000 / 1000 ≈ 75 m/min zamiast zakładanych 30." },
-        { kind: "gap", q: "Wiertło Ø10, vc = 25 m/min. Jakie obroty wpiszesz przy G97 (pełne obr/min)?", template: "S{0}", answers: [["796", "795", "800"]], why: "\\(n = \\frac{1000 \\cdot 25}{\\pi \\cdot 10} \\approx 796\\) obr/min." },
+        { kind: "gap", q: "W przykładzie pominięto krok 1 — zostało `G96 S200` z toczenia przy `G50 S3000`. Z jakimi obrotami pracuje wiertło w X0?", template: "{0} obr/min", answers: [["3000"]], why: "W X0 średnica jest zerowa, więc G96 od razu dochodzi do limitu G50: 3000 obr/min. Wiertło ⌀8 ma wtedy vc ≈ π · 8 · 3000 / 1000 ≈ 75 m/min zamiast zakładanych 30." },
+        { kind: "gap", q: "Wiertło ⌀10, vc = 25 m/min. Jakie obroty wpiszesz przy G97 (pełne obr/min)?", template: "S{0}", answers: [["796", "795", "800"]], why: "\\(n = \\frac{1000 \\cdot 25}{\\pi \\cdot 10} \\approx 796\\) obr/min." },
         { kind: "choice", q: "Dlaczego wiercenie w osi w G97?", options: ["przy D = 0 G96 dałby od razu limit obrotów", "G96 nie działa z G74", "bo tak jest szybciej", "bez powodu"], answer: 0, why: "Obroty z G96 dążą do nieskończoności przy osi." },
         { kind: "gap", q: "Wejścia po 4 mm. Jaką wartość Q wpiszesz w G74 (µm, bez kropki)?", template: "Q{0}", answers: [["4000"]], why: "Mikrometry, bez kropki." },
       ],

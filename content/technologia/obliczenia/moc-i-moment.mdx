@@ -90,21 +90,21 @@ Właściwa siła skrawania \[\[kc|kc]] mówi, ile niutonów przypada na 1 mm² p
 
 ## Moc \{#wzór-i-przykład}
 
-Moc \[\[Pc|Pc]] to siła razy prędkość skrawania \[\[Vc|Vc]]. Nie zależy od średnicy. Z mocy i obrotów można też wrócić do momentu \[\[Mc|Mc]].
+Moc \[\[Pc|Pc]] to siła razy prędkość skrawania \[\[vc|vc]]. Nie zależy od średnicy. Z mocy i obrotów można też wrócić do momentu \[\[Mc|Mc]].
 
-<Wzor f="P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_c}{60\,000} \\ M_c = \frac{P_c \cdot 30\,000}{\pi \cdot n}" legend="P_c — moc skrawania netto [kW]; V_c — prędkość skrawania [m/min]; n — obroty wrzeciona [obr/min]" caption="Moc przy toczeniu; Moment z mocy" />
+<Wzor f="P_c = \frac{v_c \cdot a_p \cdot f_n \cdot k_c}{60\,000} \\ M_c = \frac{P_c \cdot 30\,000}{\pi \cdot n}" legend="P_c — moc skrawania netto [kW]; v_c — prędkość skrawania [m/min]; n — obroty wrzeciona [obr/min]" caption="Moc przy toczeniu; Moment z mocy" />
 
 <Wzor f="P_c = \frac{120 \cdot 3 \cdot 0,2 \cdot 3100}{60\,000} = 3,72\ \text{kW} \\ P_{we} = \frac{3,72}{0,8} = 4,65\ \text{kW}" legend="P_{we} — moc na wejściu napędu [kW]" caption="Moc netto na ostrzu; Moc na wejściu przy sprawności 0,8" kind="obliczenie" />
 
 Mitsubishi podaje w tym przykładzie od razu 4,65 kW, czyli moc z uwzględnieniem sprawności. Przy sprawności 80% moc na wejściu jest o 25% większa od mocy netto. Do wykresu na wyjściu wrzeciona porównuj moc netto i nie odejmuj strat drugi raz.
 
-<WzorSuwaki f="P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_c}{60\,000}" wynik="P_c" jednostka="kW" oblicz="vc * ap * f * kc / 60000" zmienne="vc: V_c (prędkość skrawania) [m/min] 50–400 co 10 = 120; ap: a_p (głębokość skrawania) [mm] 0,5–8 co 0,5 = 3; f: f_n (posuw na obrót) [mm/obr] 0,05–0,6 co 0,05 = 0,2; kc: k_c (właściwa siła skrawania) [N/mm²] 1000–5000 co 20 = 3100" cyfry="2" caption="Moc netto przy podanym kc: przelicz sam" />
+<WzorSuwaki f="P_c = \frac{v_c \cdot a_p \cdot f_n \cdot k_c}{60\,000}" wynik="P_c" jednostka="kW" oblicz="vc * ap * f * kc / 60000" zmienne="vc: v_c (prędkość skrawania) [m/min] 50–400 co 10 = 120; ap: a_p (głębokość skrawania) [mm] 0,5–8 co 0,5 = 3; f: f_n (posuw na obrót) [mm/obr] 0,05–0,6 co 0,05 = 0,2; kc: k_c (właściwa siła skrawania) [N/mm²] 1000–5000 co 20 = 3100" cyfry="2" caption="Moc netto przy podanym kc: przelicz sam" />
 
 ## Jak czytać wykres wrzeciona \{#wykres-wrzeciona}
 
 Producent obrabiarki podaje moc i moment w funkcji obrotów. W typowym układzie poniżej obrotów bazowych moment jest stały, a moc rośnie z obrotami. Powyżej stała jest moc, a moment maleje. W przykładzie przyjęto 70 Nm i 11 kW na wyjściu wrzeciona, więc granica wypada przy ok. 1500 obr/min.
 
-<Table caption="To samo skrawanie przy Vc = 120 m/min: ile potrzeba i ile daje wrzeciono" uklad="liczby">
+<Table caption="To samo skrawanie przy vc = 120 m/min: ile potrzeba i ile daje wrzeciono" uklad="liczby">
   | Wielkość          | ⌀60 mm      | ⌀200 mm     |
   | ----------------- | ----------- | ----------- |
   | Obroty \[obr/min] | 637         | 191         |
@@ -119,7 +119,7 @@ Na ⌀200 mm brakuje i momentu, i mocy. To dwa opisy jednego ograniczenia w tym 
 
 * **Zmniejsz ap albo posuw.** Maleje siła, a z nią moment i moc. Na ⌀200 mm graniczne ap wynosi ok. 1,1 mm, bez żadnego zapasu.
 * **Sprawdź niższy zakres przekładni,** jeśli maszyna go ma. Przy małych obrotach może dać większy moment. Potem odczytaj nowy wykres.
-* **Sama mniejsza Vc nie zmniejszy momentu.** Przy stałej sile i średnicy zmieniają się tylko obroty, a z nimi moment dostępny. Pomaga dopiero powyżej obrotów bazowych, gdy ogranicza moc.
+* **Sama mniejsza vc nie zmniejszy momentu.** Przy stałej sile i średnicy zmieniają się tylko obroty, a z nimi moment dostępny. Pomaga dopiero powyżej obrotów bazowych, gdy ogranicza moc.
 
 <Wzor f="a_p = \frac{70 \cdot 2000}{3100 \cdot 0,2 \cdot 200} \approx 1,13\ \text{mm} \\ M_c = \frac{3100 \cdot 1 \cdot 0,2 \cdot 200}{2000} = 62\ \text{Nm}" caption="Granica momentu na ⌀200 mm; Moment przy ap = 1 mm" kind="obliczenie" />
 
@@ -135,7 +135,7 @@ Większy posuw zmniejsza więc kc. W tabeli Mitsubishi dla tej samej stali przy 
 
 ## Przykład: frezowanie \{#frezowanie}
 
-ISCAR liczy frez ⌀16 mm o 4 ostrzach: Vc = 120 m/min, \[\[fz|fz]] = 0,1 mm, głębokość 4 mm, szerokość 9,5 mm. Materiał ma kc1 = 2450 N/mm² i mc = 0,23, a kąt natarcia to 10°. Średnia grubość warstwy 0,1 mm jest założeniem, nie wynika z samego fz.
+ISCAR liczy frez ⌀16 mm o 4 ostrzach: vc = 120 m/min, \[\[fz|fz]] = 0,1 mm, głębokość 4 mm, szerokość 9,5 mm. Materiał ma kc1 = 2450 N/mm² i mc = 0,23, a kąt natarcia to 10°. Średnia grubość warstwy 0,1 mm jest założeniem, nie wynika z samego fz.
 
 <Wzor f="k_c = 2450 \cdot 0,1^{-0,23} \cdot 0,9 \approx 3745\ \text{N/mm}^2 \\ v_f = 0,1 \cdot 4 \cdot 2387 \approx 954,8\ \text{mm/min} \\ P_c = \frac{4 \cdot 9,5 \cdot 954,8 \cdot 3745}{60 \cdot 10^6} \approx 2,26\ \text{kW} \\ M_c = \frac{2,26 \cdot 30\,000}{\pi \cdot 2387} \approx 9\ \text{Nm}" caption="Właściwa siła skrawania; Posuw minutowy; Moc netto; Moment na wrzecionie" kind="obliczenie" />
 

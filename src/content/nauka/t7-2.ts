@@ -57,7 +57,7 @@ export const t7_2: LessonDoc = {
 
   worked: {
     title: "Pięć przejść M20×1,5",
-    intro: "Sytuacja: ten sam gwint M20×1,5 co w T7.1, ale zapisany ręcznie — żeby zobaczyć, co robi cykl. Gwint jednozwojny, skok 1,5 mm, rdzeń Ø18,16, start X22 Z5. Wejścia prostopadłe, coraz płytsze — ten rozkład to założenie przykładu; rzeczywisty dobiera się do płytki, materiału i skoku według zaleceń producenta płytki. Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: ten sam gwint M20×1,5 co w T7.1, ale zapisany ręcznie — żeby zobaczyć, co robi cykl. Gwint jednozwojny, skok 1,5 mm, rdzeń ⌀18,16, start X22 Z5. Wejścia prostopadłe, coraz płytsze — ten rozkład to założenie przykładu; rzeczywisty dobiera się do płytki, materiału i skoku według zaleceń producenta płytki. Numery na rysunku to numery kroków.",
     fig: "t72-depths",
     steps: [
       { x: "Pierwsze przejście: 0,3 mm na stronę.", code: "X19.4", line: 8, lineTo: 11 },

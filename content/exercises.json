@@ -4,7 +4,7 @@
     "title": "Pierwszy ruch: popraw jeden wymiar",
     "level": 1,
     "mode": "mill",
-    "brief": "Program prowadzi środek freza Ø10 po prostokącie 80 × 50 mm na głębokości 3 mm. Jeden blok ma zły wymiar. Sprawdź program, znajdź ten blok i popraw go.",
+    "brief": "Program prowadzi środek freza ⌀10 po prostokącie 80 × 50 mm na głębokości 3 mm. Jeden blok ma zły wymiar. Sprawdź program, znajdź ten blok i popraw go.",
     "goal": "Popraw jeden blok tak, żeby środek freza obszedł cały prostokąt 80 × 50 mm.",
     "steps": [
       "Kliknij „Sprawdź program” i zobacz, którego fragmentu toru brakuje.",
@@ -36,7 +36,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -79,7 +79,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -123,7 +123,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -169,7 +169,7 @@
     "tools": {
       "1": {
         "kind": "drill",
-        "name": "Wiertło Ø8,5",
+        "name": "Wiertło ⌀8,5",
         "d": 8.5,
         "angle": 118
       }
@@ -216,7 +216,7 @@
     "tools": {
       "1": {
         "kind": "drill",
-        "name": "Wiertło Ø8",
+        "name": "Wiertło ⌀8",
         "d": 8,
         "angle": 118
       }
@@ -262,7 +262,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø6",
+        "name": "Frez walcowy ⌀6",
         "d": 6
       }
     }
@@ -395,7 +395,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -441,7 +441,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -487,7 +487,7 @@
     "tools": {
       "1": {
         "kind": "drill",
-        "name": "Wiertło Ø6,8",
+        "name": "Wiertło ⌀6,8",
         "d": 6.8,
         "angle": 118
       },
@@ -538,7 +538,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       }
     }
@@ -581,7 +581,7 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø6",
+        "name": "Frez walcowy ⌀6",
         "d": 6
       }
     }
@@ -624,7 +624,7 @@
     "tools": {
       "1": {
         "kind": "facemill",
-        "name": "Głowica Ø50",
+        "name": "Głowica ⌀50",
         "d": 50,
         "flutes": 5
       }
@@ -757,12 +757,12 @@
     "tools": {
       "1": {
         "kind": "endmill",
-        "name": "Frez walcowy Ø10",
+        "name": "Frez walcowy ⌀10",
         "d": 10
       },
       "2": {
         "kind": "drill",
-        "name": "Wiertło Ø8",
+        "name": "Wiertło ⌀8",
         "d": 8,
         "angle": 118
       }

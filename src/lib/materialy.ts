@@ -1,7 +1,7 @@
 /*
   Materiały obrabiane (dział Technologia → Materiały, paczka M1).
-  Liczby Vc, kc1 i mc są w jednym miejscu — `MATERIALS` w `machining.ts` (kalkulator). Tu dochodzi do nich opis:
-  stan i twardość z tabel ISCAR, źródło każdego zakresu Vc z nazwą narzędzia i profil skrawania grupy ISO 513.
+  Liczby vc, kc1 i mc są w jednym miejscu — `MATERIALS` w `machining.ts` (kalkulator). Tu dochodzi do nich opis:
+  stan i twardość z tabel ISCAR, źródło każdego zakresu vc z nazwą narzędzia i profil skrawania grupy ISO 513.
   Każde zdanie ma identyfikatory źródeł z rejestru `src/content/nauka/sources.ts`; `tests/materialy.test.ts` pilnuje kompletności.
 */
 import { MATERIALS, GROUPS, mid, type MaterialPreset } from "@/lib/machining";
@@ -17,9 +17,9 @@ export const OBROBKI: { k: Obrobka; label: string; pole: "vcMill" | "vcTurn" | "
 ];
 
 /**
-  Źródło zakresu Vc: id w rejestrze i narzędzie, którego dotyczy tabela (rodzina, gatunek materiału ostrza, seria).
+  Źródło zakresu vc: id w rejestrze i narzędzie, którego dotyczy tabela (rodzina, gatunek materiału ostrza, seria).
   Status (raport 01–09, 09.01): „ok” — zakres potwierdzony w tabeli; „niepewny” — odczyt wymaga sprawdzenia z oryginałem,
-  bez automatycznego podstawienia; „brak” — tabela nie podaje Vc (`src: null`).
+  bez automatycznego podstawienia; „brak” — tabela nie podaje vc (`src: null`).
   `start` — wartość początkowa wskazana przez producenta dla tych warunków (tylko wtedy panel pokazuje znacznik startu).
 */
 export type VcStatus = "ok" | "niepewny" | "brak";
@@ -59,7 +59,7 @@ export interface GrupaOpis {
 
 const F4557: VcZrodlo = { src: "iscar-vc-frezowanie", narz: "ISCAR, karta 4557" };
 const FVHM: VcZrodlo = { src: "iscar-vc-frezy-vhm", narz: "ISCAR, frezy pełnowęglikowe (katalog 2021, s. 86)" };
-const W908: VcZrodlo = { src: "iscar-ic908-wiertla", narz: "wiertła pełnowęglikowe ISCAR, gatunek IC908, ⌀3–20 mm", start: "srodek", warunki: "chłodziwo przez narzędzie; przy zewnętrznym ISCAR zaleca Vc mniejsze o 10%" };
+const W908: VcZrodlo = { src: "iscar-ic908-wiertla", narz: "wiertła pełnowęglikowe ISCAR, gatunek IC908, ⌀3–20 mm", start: "srodek", warunki: "chłodziwo przez narzędzie; przy zewnętrznym ISCAR zaleca vc mniejsze o 10%" };
 const BRAK = (narz: string): VcZrodlo => ({ src: null, narz, status: "brak" });
 const T = (src: string, narz: string): VcZrodlo => ({ src, narz });
 const IC8250 = T("iscar-ic8250", "płytka IC8250 (CVD), WNMG 080416-M3P");
@@ -87,17 +87,17 @@ export const MATERIALY_OPIS: Record<string, MaterialOpis> = {
   },
   alsi: { id: "alsi", stan: "stop odlewniczy ≤ 12% Si, nieutwardzalny", twardosc: "75 HB", vc: { frez: FVHM, tocz: IC20, wierc: W908 } },
   al6061: { id: "al6061", stan: "stop do obróbki plastycznej, utwardzalny", twardosc: "100 HB", vc: { frez: FVHM, tocz: IC20, wierc: W908 } },
-  brass: { id: "brass", stan: "stop miedzi > 1% Pb, automatowy", twardosc: "110 HB", vc: { frez: FVHM, tocz: IC20, wierc: BRAK("tabela IC908 nie podaje Vc dla stopów miedzi") } },
-  copper: { id: "copper", stan: "miedź elektrolityczna", twardosc: "100 HB", vc: { frez: FVHM, tocz: IC20, wierc: BRAK("tabela IC908 nie podaje Vc dla stopów miedzi") } },
+  brass: { id: "brass", stan: "stop miedzi > 1% Pb, automatowy", twardosc: "110 HB", vc: { frez: FVHM, tocz: IC20, wierc: BRAK("tabela IC908 nie podaje vc dla stopów miedzi") } },
+  copper: { id: "copper", stan: "miedź elektrolityczna", twardosc: "100 HB", vc: { frez: FVHM, tocz: IC20, wierc: BRAK("tabela IC908 nie podaje vc dla stopów miedzi") } },
   ti64: { id: "ti64", stan: "stop tytanu α+β, utwardzony", twardosc: "310 HB", vc: { frez: F4557, tocz: IC806, wierc: W908 } },
-  inconel: { id: "inconel", stan: "stop na bazie niklu, utwardzony", twardosc: "350 HB", vc: { frez: F4557, tocz: IC806, wierc: BRAK("tabela IC908 nie podaje Vc dla stopów żaroodpornych") } },
+  inconel: { id: "inconel", stan: "stop na bazie niklu, utwardzony", twardosc: "350 HB", vc: { frez: F4557, tocz: IC806, wierc: BRAK("tabela IC908 nie podaje vc dla stopów żaroodpornych") } },
   hardened: {
     id: "hardened", stan: "stal hartowana", twardosc: "55 HRC", vc: { frez: F4557, tocz: IC806, wierc: W908 },
-    uwaga: { t: "Tabela IC806 podaje Vc dla 55 HRC, a przewodnik ISCAR wskazuje węglik do 45 HRC; twardsze detale — ceramika albo CBN.", src: ["iscar-ic806", "iscar-twarde-materialy"] },
+    uwaga: { t: "Tabela IC806 podaje vc dla 55 HRC, a przewodnik ISCAR wskazuje węglik do 45 HRC; twardsze detale — ceramika albo CBN.", src: ["iscar-ic806", "iscar-twarde-materialy"] },
   },
 };
 
-const ISCAR_FREZ: Wiersz = { k: "ISCAR", v: "zakres Vc z karty 4557 (zalecane parametry początkowe, grupy VDI 3323)", src: ["iscar-vc-frezowanie"] };
+const ISCAR_FREZ: Wiersz = { k: "ISCAR", v: "zakres vc z karty 4557 (zalecane parametry początkowe, grupy VDI 3323)", src: ["iscar-vc-frezowanie"] };
 
 export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
   P: {
@@ -112,7 +112,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
         { k: "Sandvik — gatunek", v: "GC4415 w dobrych warunkach, GC4425 w średnich, GC4335 w trudnych", src: ["sandvik-tmax-p"] },
         { k: "Sandvik — geometria", v: "-PF wykańczanie, -PM obróbka średnia, -PR zgrubna", src: ["sandvik-tmax-p"] },
         { k: "ISCAR — gatunek", v: "IC8250 (CVD, P10–P35) do ogólnej obróbki stali", src: ["iscar-ic8250"] },
-        { k: "Krawędź", v: "stal niestopowa: ostre krawędzie, lekka geometria i duża Vc przeciw narostowi", src: ["sandvik-toczenie-materialy"] },
+        { k: "Krawędź", v: "stal niestopowa: ostre krawędzie, lekka geometria i duża vc przeciw narostowi", src: ["sandvik-toczenie-materialy"] },
       ],
       frez: [
         { k: "Sandvik — gatunek", v: "GC4330 do zgrubnego frezowania czołowego, GC4340 do zgrubnego frezowania bokiem i rowków, GC1130 od wykańczania do lekkiej obróbki zgrubnej", src: ["sandvik-frez-gatunki-stal"] },
@@ -120,11 +120,11 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
       ],
       wierc: [
         { k: "Sandvik", v: "CoroDrill 870: gatunek GC4334, geometria -PM; CoroDrill 860: geometria -PM do stali", src: ["sandvik-corodrill-870-dane", "sandvik-corodrill-860"] },
-        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy Vc dla grup 1–11", src: ["iscar-ic908-wiertla"] },
+        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy vc dla grup 1–11", src: ["iscar-ic908-wiertla"] },
       ],
     },
     problemy: [
-      { objaw: "Narost na ostrzu, rozmazana powierzchnia (stal niestopowa)", rada: "Zwiększ Vc, użyj ostrej krawędzi i lekkiej geometrii.", src: ["sandvik-toczenie-materialy"] },
+      { objaw: "Narost na ostrzu, rozmazana powierzchnia (stal niestopowa)", rada: "Zwiększ vc, użyj ostrej krawędzi i lekkiej geometrii.", src: ["sandvik-toczenie-materialy"] },
       { objaw: "Wiór się nie łamie", rada: "Dobierz geometrię do operacji: -PF, -PM albo -PR.", src: ["sandvik-tmax-p", "sandvik-toczenie-materialy"] },
       { objaw: "Szybkie zużycie ostrza przy twardym materiale", rada: "Sprawdź, czy tabela gatunku obejmuje twardość materiału w chwili skrawania i rodzaj obróbki.", src: ["sandvik-tmax-p"] },
     ],
@@ -146,7 +146,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
         { k: "Duplex", v: "mały kąt przystawienia przeciw karbowi i zadziorowi", src: ["sandvik-toczenie-materialy"] },
       ],
       frez: [
-        { k: "Sandvik — gatunek", v: "GC1040 (PVD) od zgrubnego do wykańczania; GC2030 do dużej Vc na sucho w dobrych warunkach; cermetal CT530 do wykańczania na sucho", src: ["sandvik-frez-gatunki-nierdzewne"] },
+        { k: "Sandvik — gatunek", v: "GC1040 (PVD) od zgrubnego do wykańczania; GC2030 do dużej vc na sucho w dobrych warunkach; cermetal CT530 do wykańczania na sucho", src: ["sandvik-frez-gatunki-nierdzewne"] },
         ISCAR_FREZ,
       ],
       wierc: [
@@ -182,7 +182,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
       ],
       wierc: [
         { k: "Sandvik", v: "CoroDrill 870: gatunek GC3334, geometria -KM", src: ["sandvik-corodrill-870-dane"] },
-        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy Vc dla grup 15–18", src: ["iscar-ic908-wiertla"] },
+        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy vc dla grup 15–18", src: ["iscar-ic908-wiertla"] },
       ],
     },
     problemy: [
@@ -208,11 +208,11 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
       ],
       frez: [
         { k: "Sandvik — gatunek", v: "CD10 (PCD) od lekkiej obróbki zgrubnej do wykańczania w stabilnych warunkach; twardy gatunek bez powłoki z ostrymi krawędziami", src: ["sandvik-frez-gatunki-niezelazne"] },
-        { k: "ISCAR", v: "zakres Vc z tabeli frezów pełnowęglikowych", src: ["iscar-vc-frezy-vhm"] },
+        { k: "ISCAR", v: "zakres vc z tabeli frezów pełnowęglikowych", src: ["iscar-vc-frezy-vhm"] },
       ],
       wierc: [
         { k: "Sandvik", v: "CoroDrill 860: geometria -NM do aluminium, magnezu i stopów miedzi", src: ["sandvik-corodrill-860"] },
-        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy Vc dla aluminium; dla stopów miedzi brak wartości", src: ["iscar-ic908-wiertla"] },
+        { k: "ISCAR", v: "wiertło pełnowęglikowe IC908, zakresy vc dla aluminium; dla stopów miedzi brak wartości", src: ["iscar-ic908-wiertla"] },
       ],
     },
     problemy: [
@@ -231,7 +231,7 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
     krotko: { wior: "lepki, umocnienie", zuzycie: "ciepło, karb", ostrze: "węglik PVD, ceramika", chlodzenie: "strumień w strefę skrawania" },
     narzedzie: {
       tocz: [
-        { k: "Sandvik — gatunek", v: "GC1105 w dobrych warunkach, GC1115 w średnich, GC1125 w trudnych; S205 (CVD) do półwykańczania i wykańczania przy większej Vc", src: ["sandvik-tmax-p", "sandvik-toczenie-hrsa-gatunki"] },
+        { k: "Sandvik — gatunek", v: "GC1105 w dobrych warunkach, GC1115 w średnich, GC1125 w trudnych; S205 (CVD) do półwykańczania i wykańczania przy większej vc", src: ["sandvik-tmax-p", "sandvik-toczenie-hrsa-gatunki"] },
         { k: "Sandvik — geometria", v: "-SF wykańczanie, -SM obróbka średnia, -SMR zgrubna", src: ["sandvik-tmax-p"] },
         { k: "ISCAR — gatunek", v: "IC806 (PVD, S15–S25)", src: ["iscar-ic806"] },
         { k: "Płytka", v: "płytki okrągłe i geometria pozytywowa; ceramika zależnie od zastosowania", src: ["sandvik-hrsa-msc"] },
@@ -242,12 +242,12 @@ export const GRUPY_OPIS: Record<Grupa, GrupaOpis> = {
       ],
       wierc: [
         { k: "Sandvik", v: "CoroDrill 860: geometria -SM do tytanu; CoroDrill 870: GC4334 i GC2334", src: ["sandvik-corodrill-860", "sandvik-corodrill-870-dane"] },
-        { k: "ISCAR", v: "wiertło IC908 — Vc tylko dla stopu tytanu α+β; dla stopów żaroodpornych brak wartości", src: ["iscar-ic908-wiertla"] },
+        { k: "ISCAR", v: "wiertło IC908 — vc tylko dla stopu tytanu α+β; dla stopów żaroodpornych brak wartości", src: ["iscar-ic908-wiertla"] },
       ],
     },
     problemy: [
       { objaw: "Karb na maksymalnej głębokości skrawania", rada: "Płytki okrągłe i geometria pozytywowa.", src: ["sandvik-hrsa-msc"] },
-      { objaw: "Przegrzanie ostrza, krótka trwałość", rada: "Sprawdź Vc, bo wpływa na temperaturę najmocniej, oraz to, czy chłodziwo dociera do krawędzi.", src: ["sandvik-precyzyjne-chlodziwo"] },
+      { objaw: "Przegrzanie ostrza, krótka trwałość", rada: "Sprawdź vc, bo wpływa na temperaturę najmocniej, oraz to, czy chłodziwo dociera do krawędzi.", src: ["sandvik-precyzyjne-chlodziwo"] },
       { objaw: "Duże, zmienne siły skrawania", rada: "Geometria pozytywowa.", src: ["sandvik-hrsa-msc"] },
     ],
   },
@@ -290,7 +290,7 @@ export const zakresGrupy = (g: Grupa, f: (m: Material) => number[]): [number, nu
 /** Materiały w kolejności kalkulatora (grupami P → H), z opisem. */
 export const MATERIALY: Material[] = MATERIALS.map((m) => ({ ...m, ...MATERIALY_OPIS[m.id] }));
 
-/** Zakres Vc z tabeli; null — tabela nie podaje wartości. */
+/** Zakres vc z tabeli; null — tabela nie podaje wartości. */
 export const vcOf = (m: Material, o: Obrobka): [number, number] | null => m[OBROBKI.find((x) => x.k === o)!.pole];
 export const vcStatus = (m: Pick<Material, "vc">, o: Obrobka): VcStatus => m.vc[o].status ?? (m.vc[o].src ? "ok" : "brak");
 /** Wartość początkowa wskazana przez producenta (ISCAR dla IC908: środek zakresu); null — producent jej nie podaje albo odczyt niepewny. */
@@ -304,14 +304,14 @@ export const STATUS_OPIS: Record<VcStatus, string> = {
   brak: "Brak danych w tej tabeli",
 };
 /**
-  Wartość, którą kalkulator wstawia do pola Vc (przed korektą materiału narzędzia) i jej opis.
+  Wartość, którą kalkulator wstawia do pola vc (przed korektą materiału narzędzia) i jej opis.
   „ok” ze startem producenta — ta wartość; „ok” bez startu — środek zakresu jako wybór do rachunku, podpisany wprost;
   „niepewny” i „brak” — nic (pole puste, wynik obrotów wyczyszczony).
 */
 export function vcDoKalkulatora(m: Material, o: Obrobka): { v: number | null; opis: string } {
   const r = vcOf(m, o), st = vcStatus(m, o), z = m.vc[o];
-  if (!r || st === "brak") return { v: null, opis: `${z.narz.charAt(0).toUpperCase()}${z.narz.slice(1)}. Wpisz Vc z karty wybranego narzędzia.` };
-  if (st === "niepewny") return { v: null, opis: `Odczyt niepewny: ${z.wyjasnij ?? ""} Zakres ${r[0]}–${r[1]} m/min nie jest wstawiany automatycznie. Wpisz Vc z karty narzędzia.` };
+  if (!r || st === "brak") return { v: null, opis: `${z.narz.charAt(0).toUpperCase()}${z.narz.slice(1)}. Wpisz vc z karty wybranego narzędzia.` };
+  if (st === "niepewny") return { v: null, opis: `Odczyt niepewny: ${z.wyjasnij ?? ""} Zakres ${r[0]}–${r[1]} m/min nie jest wstawiany automatycznie. Wpisz vc z karty narzędzia.` };
   const s = vcStart(m, o);
   if (s !== null) return { v: s, opis: `Środek zakresu ${r[0]}–${r[1]} m/min — wartość na start według producenta (${z.narz}).` };
   return { v: Math.round(mid(r)), opis: `Zakres ${r[0]}–${r[1]} m/min (${z.narz}). Producent nie podaje wartości na start; w polu środek zakresu przyjęty do rachunku. Zmień go według warunków.` };
@@ -325,7 +325,7 @@ export function zrodlaGrupy(g: Grupa): string[] {
   return [...new Set(ids)];
 }
 
-/** Źródła użyte w karcie materiału (kc1, Vc, opis grupy, uwaga) — bez powtórzeń. */
+/** Źródła użyte w karcie materiału (kc1, vc, opis grupy, uwaga) — bez powtórzeń. */
 export function zrodlaMaterialu(m: Material): string[] {
   const g = GRUPY_OPIS[m.group];
   const ids = ["iscar-grupy-materialow", ...OBROBKI.map((o) => m.vc[o.k].src), ...[g.zakres, g.wior, g.zuzycie, g.ostrze, g.chlodzenie, m.uwaga].flatMap((z) => z?.src ?? [])];

@@ -55,7 +55,7 @@ export const t1_3: LessonDoc = {
 
   worked: {
     title: "Początek i koniec programu wałka",
-    intro: "Sytuacja: program wałka ma już komentarze z zerem i surówką, obroty i jedno przejście na Ø36. Brakuje trybów na starcie, zera detalu i zakończenia. Numery na rysunku to numery kroków — kroki 1 i 2 nie ruszają osiami, więc na rysunku są tylko 3 i 4.",
+    intro: "Sytuacja: program wałka ma już komentarze z zerem i surówką, obroty i jedno przejście na ⌀36. Brakuje trybów na starcie, zera detalu i zakończenia. Numery na rysunku to numery kroków — kroki 1 i 2 nie ruszają osiami, więc na rysunku są tylko 3 i 4.",
     fig: "t13-exit",
     steps: [
       { x: "Tryby: płaszczyzna, jednostki, kasowanie korekcji i cykli, posuw na obrót.", code: "G18 G21 G40 G80 G99", line: 2 },
@@ -94,7 +94,7 @@ export const t1_3: LessonDoc = {
   ],
 
   pitfalls: [
-    { title: "Odjazd w Z przy stopniu", danger: true, x: "Nóż kończy toczenie Ø30 tuż przy stopniu Ø36 i program jedzie `G28 W0.` jako pierwszy. Ostrze trze po czole stopnia albo w nie uderza. Najpierw X." },
+    { title: "Odjazd w Z przy stopniu", danger: true, x: "Nóż kończy toczenie ⌀30 tuż przy stopniu ⌀36 i program jedzie `G28 W0.` jako pierwszy. Ostrze trze po czole stopnia albo w nie uderza. Najpierw X." },
     { title: "Brak G99", x: "Poprzedni program zostawił G98 (mm/min). `F0.2` to wtedy 0,2 mm na minutę — nóż prawie stoi w materiale i go grzeje, a obróbka trwa godziny." },
     { title: "G17 z frezarki", x: "Blok startowy przepisany z programu frezarskiego: `G17` zamiast `G18`. Łuki i korekcja ostrza trafiają do złej płaszczyzny." },
   ],
@@ -110,7 +110,7 @@ export const t1_3: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "T1.2", q: "Nóż w X40. Zapisz przyrost do Ø34.", template: "U{0}", answers: [["-6", "-6."]], why: "34 − 40 = −6." },
+    { kind: "gap", review: "T1.2", q: "Nóż w X40. Zapisz przyrost do ⌀34.", template: "U{0}", answers: [["-6", "-6."]], why: "34 − 40 = −6." },
     { kind: "choice", q: "Którą płaszczyznę ustawia blok startowy tokarki?", options: ["G18", "G17", "G19", "żadną"], answer: 0, why: "Tokarka pracuje w płaszczyźnie ZX." },
     { kind: "choice", q: "Dlaczego po toczeniu zewnętrznym odjazd zaczyna się od X?", options: ["nóż wychodzi ponad detal, zanim pojedzie wzdłuż osi", "X jest szybsze", "tak wymaga G28", "bez powodu"], answer: 0, why: "Ruch w Z przy detalu grozi kolizją ze stopniem. Przy narzędziu wewnętrznym (wytaczak, wiertło) kolejność jest inna — najpierw wyjście z otworu w Z." },
     { kind: "choice", q: "Co znaczy `F0.2` przy aktywnym `G98` na tokarce Fanuc?", options: ["0,2 mm/min", "0,2 mm/obr", "20 mm/min", "alarm"], answer: 0, why: "G98 — posuw minutowy." },

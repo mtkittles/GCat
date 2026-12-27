@@ -1,6 +1,6 @@
 /*
   Program pokazowy strony głównej: płytka mocująca 80 × 50 z narożami R10, dwa narzędzia, cztery operacje.
-  Kontur bez kompensacji (G40): współrzędne to tor środka freza Ø10, odsunięty od krawędzi detalu o 5 mm —
+  Kontur bez kompensacji (G40): współrzędne to tor środka freza ⌀10, odsunięty od krawędzi detalu o 5 mm —
   proste w X−5 / X85 / Y−5 / Y55, naroża R10 + 5 = R15. Ten sam tor i kierunek (G02, współbieżnie) co w lekcji F3.3.
   Półfabrykat w oknie strony głównej: 90 × 60 (naddatek 5 mm na stronę, heroData.ts).
   Wymiary w zapisie Fanuc mają kropkę: bez niej znaczenie liczby zależy od parametru 3401#0 DPI (test strona-glowna).

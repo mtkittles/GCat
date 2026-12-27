@@ -27,7 +27,7 @@ export function SafeApproach() {
           <T x={m.X(8)} y={m.Y(S.z) - 7} anchor="middle" cls="t-rap t-b">1. XY wysoko</T>
           <T x={m.X(E.x) - 5} y={m.Y(28)} anchor="end" cls="t-rap t-b">2. Z w dół</T>
           <Pt x={m.X(S.x)} y={m.Y(S.z)} label="Z50." pos="ne" cls="t-mono t-b" />
-          {/* frez Ø10 w pozycji końcowej: krawędzie X−25 i X−15 */}
+          {/* frez ⌀10 w pozycji końcowej: krawędzie X−25 i X−15 */}
           <FrezPion x={m.X(E.x)} yTip={m.Y(E.z)} d={10 * m.u} lc={16 * m.u} ch={6 * m.u} opacity={0.7} />
           <Pt x={m.X(E.x)} y={m.Y(E.z)} label="X−20 Z5" pos="sw" cls="t-mono t-b" />
           <line x1={m.X(-25)} y1={m.Y(E.z)} x2={m.X(-25)} y2={m.Y(-12)} className="p-ext" />
@@ -70,7 +70,7 @@ export function CornerArc() {
   const C = { x: 10, y: 40 };
   const part = `M ${m.X(0)} ${m.Y(20)} L ${m.X(0)} ${m.Y(40)} A ${10 * m.u} ${10 * m.u} 0 0 1 ${m.X(10)} ${m.Y(50)} L ${m.X(36)} ${m.Y(50)} L ${m.X(36)} ${m.Y(20)} Z`;
   return (
-    <Fig id="f33co" code="R15" title="Naroże R10 detalu i tor środka freza Ø10" h={248} legend={["cut", "arc", "plyta", "allow"]}
+    <Fig id="f33co" code="R15" title="Naroże R10 detalu i tor środka freza ⌀10" h={248} legend={["cut", "arc", "plyta", "allow"]}
       notes={<><Code k="con">naroże detalu R10</Code><Code k="arc">G02 X10. Y55. R15.</Code></>}
       caption={<><b>R10</b> to promień naroża detalu, <b>R15</b> — promień toru środka freza (10 + promień freza 5). Oba łuki mają środek w X10 Y40, a łuk toru styka się z odcinkami w X−5 Y40 i X10 Y55.</>}>
       {(c) => (
@@ -86,7 +86,7 @@ export function CornerArc() {
           <T x={m.X(C.x) - 7.5 * m.u * Math.cos(Math.PI / 4) + 6} y={m.Y(C.y) - 7.5 * m.u * Math.sin(Math.PI / 4) + 12} cls="t-arc t-b t-mono">R15</T>
           <line x1={m.X(C.x)} y1={m.Y(C.y)} x2={m.X(C.x) - 10 * m.u * Math.cos(Math.PI / 2.4) + 1} y2={m.Y(C.y) - 10 * m.u * Math.sin(Math.PI / 2.4) + 2} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(C.x) - 5 * m.u * Math.cos(Math.PI / 2.4) + 6} y={m.Y(C.y) - 5 * m.u * Math.sin(Math.PI / 2.4)} cls="t-b t-mono">R10</T>
-          <T x={m.X(-5)} y={m.Y(40) + 5 * m.u + 14} anchor="middle" cls="t-mono t-sm">Ø10</T>
+          <T x={m.X(-5)} y={m.Y(40) + 5 * m.u + 14} anchor="middle" cls="t-mono t-sm">⌀10</T>
           <Pt x={m.X(C.x)} y={m.Y(C.y)} label="środek X10 Y40" pos="se" cls="t-mono" />
           <Pt x={m.X(-5)} y={m.Y(40)} label="X−5 Y40" pos="w" cls="t-mono t-b" />
           <Pt x={m.X(10)} y={m.Y(55)} label="X10 Y55" pos="n" cls="t-mono t-b" />
@@ -104,7 +104,7 @@ export function FullCircle() {
   return (
     <Fig id="f34fc" code="I J" title="Pełny okrąg: start = koniec, środek przez I i J" h={236} legend={["arc", "acc", "plyta"]}
       notes={<><Code k="arc">G02 I-10. J0.</Code><Code k="acc">I = X środka − X startu</Code></>}
-      caption={<>Środek okręgu leży 10 mm w lewo od startu X50 Y25, więc I−10 J0, a blok bez X i Y kończy łuk w punkcie startu. Pomarańczowy pierścień to idealizowany rowek po frezie Ø10.</>}>
+      caption={<>Środek okręgu leży 10 mm w lewo od startu X50 Y25, więc I−10 J0, a blok bez X i Y kończy łuk w punkcie startu. Pomarańczowy pierścień to idealizowany rowek po frezie ⌀10.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
@@ -128,7 +128,7 @@ export function PlatePath() {
   const m = mapper(R, [10, 8, 340, 214]);
   const P: [number, number][] = [[-5, 10], [-5, 55], [85, 55], [85, -5], [-5, -5], [-5, 10]];
   return (
-    <Fig id="f32pp" code="G01" title="Kontur gotowy 80 × 50 i tor środka freza Ø10" h={232} legend={["cut", "plyta", "allow"]}
+    <Fig id="f32pp" code="G01" title="Kontur gotowy 80 × 50 i tor środka freza ⌀10" h={232} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">Y55. → X85. → Y-5. → X-5. → Y10.</Code></>}
       caption={<>Tor środka leży 5 mm (promień freza) na zewnątrz konturu gotowego, więc krawędź freza biegnie po konturze i zbiera pas naddatku. Numery to kroki przykładu: lewa, górna, prawa i dolna krawędź.</>}>
       {(c) => (
@@ -137,7 +137,7 @@ export function PlatePath() {
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} style={{ fill: "var(--paper)" }} />
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
           <circle cx={m.X(-5)} cy={m.Y(25)} r={5 * m.u} className="tool" />
-          <T x={m.X(-5) - 5 * m.u - 4} y={m.Y(25) + 4} anchor="end" cls="t-mono t-sm">Ø10</T>
+          <T x={m.X(-5) - 5 * m.u - 4} y={m.Y(25) + 4} anchor="end" cls="t-mono t-sm">⌀10</T>
           <line x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-5) - 3} y2={m.Y(10)} className="p-cut" markerEnd={c.a("cut")} />
           <Pt x={m.X(-20)} y={m.Y(10)} label="X−20 Y10" pos="n" cls="t-mono t-sm" />
           {P.slice(0, -1).map((p, i) => {

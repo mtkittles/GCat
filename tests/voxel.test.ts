@@ -28,7 +28,7 @@ describe("ubytek objętościowy (5 osi)", () => {
     expect(voxVolume(voxInit(m, box), m)).toBeLessThan(8000 * 1.07);
   });
 
-  it("rowek z góry: frez Ø6 pionowo, głębokość 2 → ok. 40·6·2 mm³", () => {
+  it("rowek z góry: frez ⌀6 pionowo, głębokość 2 → ok. 40·6·2 mm³", () => {
     const { removed, dirty } = run([seg([-30, 0, -2], [30, 0, -2], [0, 0, 1])]);
     expect(removed).toBeGreaterThan(480 * 0.8);
     expect(removed).toBeLessThan(480 * 1.25);

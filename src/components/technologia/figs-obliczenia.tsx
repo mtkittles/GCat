@@ -155,9 +155,9 @@ export function DrillQuantities() {
   const cx = 92, yt = 70, Rd = 26, tip = 14, yd = 172;   // yd — wierzchołek wiertła
   const ex = 272, ey = 126, Re = 62;
   return (
-    <Fig id="tdw" code="Dc n vf Vc Mc" title="Wielkości przy wierceniu" h={240}
-      legend={[["acc", "prędkość skrawania Vc i moment Mc"], ["cut", "posuw"], "stock"]}
-      caption={<>Z lewej przekrój: wiertło Dc obraca się z obrotami n i zagłębia z posuwem minutowym vf (fn na obrót). Z prawej widok od czoła: Vc rośnie od zera w osi do największej na obwodzie, dlatego Vc z katalogu dotyczy średnicy Dc.</>}>
+    <Fig id="tdw" code="Dc n vf vc Mc" title="Wielkości przy wierceniu" h={240}
+      legend={[["acc", "prędkość skrawania vc i moment Mc"], ["cut", "posuw"], "stock"]}
+      caption={<>Z lewej przekrój: wiertło Dc obraca się z obrotami n i zagłębia z posuwem minutowym vf (fn na obrót). Z prawej widok od czoła: vc rośnie od zera w osi do największej na obwodzie, dlatego vc z katalogu dotyczy średnicy Dc.</>}>
       {(c) => (
         <g>
           <path d={P([[20, yt], [cx - Rd, yt], [cx - Rd, yd - tip], [cx, yd], [cx + Rd, yd - tip], [cx + Rd, yt], [164, yt], [164, 214], [20, 214]])} fill={c.hatch} className="p-con" />
@@ -178,8 +178,8 @@ export function DrillQuantities() {
           {[0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1={ex + Re * f} y1={ey} x2={ex + Re * f} y2={ey - 44 * f} className="p-acc" markerEnd={c.a("acc")} />)}
           <line x1={ex} y1={ey} x2={ex + Re} y2={ey - 44} className="p-cons" />
           <circle cx={ex} cy={ey} r={2.5} className="pt" />
-          <T x={ex - 4} y={ey + 16} anchor="end" cls="t-sm t-mut">Vc = 0</T>
-          <T x={ex + Re} y={ey - 52} anchor="middle" cls="t-sm t-acc">Vc</T>
+          <T x={ex - 4} y={ey + 16} anchor="end" cls="t-sm t-mut">vc = 0</T>
+          <T x={ex + Re} y={ey - 52} anchor="middle" cls="t-sm t-acc">vc</T>
           <path d={arc(ex, ey, Re + 10, 120, 170)} className="rot" markerEnd={c.a("dim")} />
         </g>
       )}
@@ -187,15 +187,15 @@ export function DrillQuantities() {
   );
 }
 
-/* ================= dobór parametrów toczenia: ap → fn → Vc ================= */
+/* ================= dobór parametrów toczenia: ap → fn → vc ================= */
 export function TurnQuantities() {
   const ay = 132, Ru = 66, ap = 16, Rm = Ru - ap, tx = 196, fn = 14;
   const cusps: string[] = [];
   for (let x = tx + 6; x < 330; x += fn) cusps.push(`M ${x} ${ay - Rm} A 9 9 0 0 0 ${x + fn} ${ay - Rm}`);
   return (
-    <Fig id="tdt" code="ap fn Vc" title="Dobór parametrów toczenia — kolejność" h={240}
+    <Fig id="tdt" code="ap fn vc" title="Dobór parametrów toczenia — kolejność" h={240}
       legend={[["acc", "dobierana wielkość"], ["cut", "posuw"], ["cons", "średnica przed przejściem"], "walek", "noz"]}
-      marks={[<>Głębokość skrawania ap — ile przejść zdejmie naddatek.</>, <>Posuw na obrót fn — odstęp śladów ostrza na powierzchni.</>, <>Prędkość skrawania Vc — prędkość obwodowa na średnicy Dm.</>]}
+      marks={[<>Głębokość skrawania ap — ile przejść zdejmie naddatek.</>, <>Posuw na obrót fn — odstęp śladów ostrza na powierzchni.</>, <>Prędkość skrawania vc — prędkość obwodowa na średnicy Dm.</>]}
       caption={<>Toczenie wzdłużne z boku: nóż jedzie w lewo, do uchwytu, a za nim średnica jest mniejsza o 2·ap i ślady ostrza leżą co fn. Proporcje poglądowe.</>}>
       {(c) => (
         <g>
@@ -215,7 +215,7 @@ export function TurnQuantities() {
           <T x={tx + 6 + 2.5 * fn} y={ay - Rm + 34} anchor="middle" cls="t-sm t-acc">fn</T>
           <Step x={tx + 6 + 4.5 * fn + 8} y={ay - Rm + 30} n={2} />
           <path d={arc(306, ay, Rm + 12, 70, 110)} className="p-acc" markerEnd={c.a("acc")} />
-          <T x={306} y={ay - Rm - 18} anchor="middle" cls="t-sm t-acc">Vc</T>
+          <T x={306} y={ay - Rm - 18} anchor="middle" cls="t-sm t-acc">vc</T>
           <Step x={330} y={ay - Rm - 22} n={3} />
           <path d={arc(344, ay, 11, 100, 260)} className="rot" markerEnd={c.a("dim")} />
           <T x={344} y={ay + 28} anchor="middle" cls="t-sm">n</T>

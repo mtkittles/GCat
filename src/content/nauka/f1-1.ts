@@ -50,7 +50,7 @@ export const f1_1: LessonDoc = {
     intro: "Następny blok programu to `N90 G01 X-5. F400`. Przeczytaj go słowo po słowie i powiedz, gdzie stanie frez. Numery odpowiadają numerom na rysunku.",
     data: [
       ["Półfabrykat", "84 × 54 — 2 mm naddatku na bok płytki 80 × 50; W w lewym dolnym narożniku konturu gotowego"],
-      ["Narzędzie", "frez Ø10"],
+      ["Narzędzie", "frez ⌀10"],
       ["Stan przed blokiem", "frez obok półfabrykatu w X−20 Y10, na Z−5; aktywne G90"],
     ],
     fig: "f11-read",
@@ -72,7 +72,7 @@ export const f1_1: LessonDoc = {
         { kind: "token", q: "Wskaż **funkcję pomocniczą**.", block: "N30 S2000 M03", answer: 2, why: "M03 włącza obroty wrzeciona w prawo — to funkcja M." },
         { kind: "token", q: "Wskaż słowo, które podaje cel w osi **Z**.", block: "N40 G00 Z5. M08", answer: 2, why: "Z5. — cel 5 mm nad zerem Z." },
         { kind: "gap", q: "Uzupełnij blok: ruch roboczy do X80 Y0 z posuwem 300 mm/min.", template: "G{0} X{1}. Y0. F{2}", answers: [["01", "1"], ["80"], ["300"]], why: "G01 to ruch roboczy, X80. to cel, F300 to posuw." },
-        { kind: "choice", q: "W bloku z przykładu zgubiła się kropka: `N90 G01 X-5 F400`. Fanuc bez zapisu kalkulatorowego (parametr 3401#0), przy przyroście 0,001 mm, czyta X-5 jako −0,005 mm. Co się stanie, gdy frez Ø10 stoi w X−20 Y10 na Z−5?", options: ["pojedzie do X−0,005 — krawędź freza wejdzie prawie 5 mm w płytkę", "sterowanie zgłosi alarm", "pojedzie do X−5", "nie ruszy się"], answer: 0, why: "Bez kropki wartość jest 1000 razy mniejsza: cel to X−0,005. Środek freza staje prawie w X0, a krawędź Ø10 sięga X+5 — w materiał. Brak kropki nie wywołuje alarmu." },
+        { kind: "choice", q: "W bloku z przykładu zgubiła się kropka: `N90 G01 X-5 F400`. Fanuc bez zapisu kalkulatorowego (parametr 3401#0), przy przyroście 0,001 mm, czyta X-5 jako −0,005 mm. Co się stanie, gdy frez ⌀10 stoi w X−20 Y10 na Z−5?", options: ["pojedzie do X−0,005 — krawędź freza wejdzie prawie 5 mm w płytkę", "sterowanie zgłosi alarm", "pojedzie do X−5", "nie ruszy się"], answer: 0, why: "Bez kropki wartość jest 1000 razy mniejsza: cel to X−0,005. Środek freza staje prawie w X0, a krawędź ⌀10 sięga X+5 — w materiał. Brak kropki nie wywołuje alarmu." },
         { kind: "choice", q: "Punkt ma X40 Y10. Ktoś zamienił adresy i napisał `G01 X10. Y40.`. Gdzie pojedzie frez?", options: ["do innego punktu: 10 mm od zera w X i 40 mm w Y", "do tego samego punktu — kolejność adresów nie ma znaczenia", "sterowanie zgłosi alarm", "frez pojedzie tylko w X"], answer: 0, why: "Adres mówi, do której osi należy liczba. Zamiana X i Y przy punkcie niesymetrycznym prowadzi do innego miejsca — tu 30 mm w lewo i 30 mm w górę od właściwego." },
         { kind: "choice", q: "Który zapis na Fanucu na pewno oznacza 60 mm?", options: ["`X60`", "`X60.`", "`X0.60`", "`X6.0`"], answer: 1, why: "Kropka dziesiętna usuwa zależność od parametru." },
       ],

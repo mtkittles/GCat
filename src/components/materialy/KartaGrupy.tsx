@@ -1,6 +1,6 @@
 "use client";
 /*
-  Karta grupy ISO 513: nagłówek (nazwa, zakres, kc1, Vc toczenia), zakładki Opis · Narzędzie · Parametry · Problemy,
+  Karta grupy ISO 513: nagłówek (nazwa, zakres, kc1, vc toczenia), zakładki Opis · Narzędzie · Parametry · Problemy,
   „Więcej w Technologii” i źródła z numerami. Pełny przewodnik podaje `onTab` (pasek zakładek, strzałki);
   fragment w innym artykule pokazuje jedną zakładkę bez paska i z odnośnikiem do przewodnika.
   Identyfikatory z useId — pełny przewodnik i fragmenty mogą stać na jednej stronie.
@@ -51,7 +51,7 @@ export default function KartaGrupy({ g, tab, onTab, mid, onPick, zrodla }: Props
         <p className="mt-meta">{o.zakres.t}{refs(o.zakres.src)}</p>
         <div className="mt-stats">
           <span><small>kc1</small><b>{zakres(kcGrupy(g))}</b> N/mm²</span>
-          <span><small>Vc toczenia</small><b>{zakres(vtGrupy(g))}</b> m/min</span>
+          <span><small>vc toczenia</small><b>{zakres(vtGrupy(g))}</b> m/min</span>
         </div>
       </header>
 

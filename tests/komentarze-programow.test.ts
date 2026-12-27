@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 */
 const pliki = ["src/content", "src/content/nauka", "src/content/programy", "content", "content/kody"].flatMap((d) => readdirSync(d).filter((f) => /\.(ts|mdx|json)$/.test(f)).map((f) => `${d}/${f}`));
 /** Linia programu z otwartym nawiasem komentarza: tekst wielkimi literami bez polskich znaków, jak na sterowaniu. */
-const OTWARTY = /^[^()"'`]*\((?!RTP\b)[A-Z0-9 .,\-+=/:;×Ø]{6,}$/;
+const OTWARTY = /^[^()"'`]*\((?!RTP\b)[A-Z0-9 .,\-+=/:;×⌀]{6,}$/;
 
 describe("komentarze w programach", () => {
   it("każdy nawias komentarza jest zamknięty w swojej linii", () => {

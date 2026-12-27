@@ -7,7 +7,7 @@ export function liczba(s: string): number | null {
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
   return Number(t);
 }
-/** Obroty [obr/min] i posuw [mm/min] z Vc [m/min], średnicy [mm], posuwu na ostrze [mm] i liczby ostrzy. */
+/** Obroty [obr/min] i posuw [mm/min] z vc [m/min], średnicy [mm], posuwu na ostrze [mm] i liczby ostrzy. */
 export function obrotyPosuw(vc: number | null, d: number | null, fz: number | null, z: number | null) {
   if (!vc || !d || vc < 0 || d < 0) return null;
   const n = (1000 * vc) / (Math.PI * d);

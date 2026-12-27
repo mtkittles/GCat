@@ -69,7 +69,7 @@ export function MillMachine() {
 export function ToolAssembly() {
   const s = 1.5, x = 170, yN = 58, L = 102, yT = yN + L * s, yO = yN + 70 * s;   // oprawka ER32 na stożku 40, frez ⌀10 z chwytem wsuniętym 40 mm
   return (
-    <Fig id="p2asm" code="L Ø" title="Zespół narzędziowy — wymiary i punkt programowany" h={262} legend={["acc", "dim", "cons"]}
+    <Fig id="p2asm" code="L ⌀" title="Zespół narzędziowy — wymiary i punkt programowany" h={262} legend={["acc", "dim", "cons"]}
       notes={<><Code k="acc">punkt programowany: oś freza, płaszczyzna czoła</Code><Code k="dim">L — od płaszczyzny odniesienia N</Code><Code k="dim">wysięg — od czoła oprawki</Code></>}
       caption={<>Długość narzędzia <b>L</b> mierzy się od płaszczyzny odniesienia <b>N</b> (w kursie czoło wrzeciona), wysięg — od czoła oprawki. Program opisuje tylko punkt programowany na osi freza, a o odstępie od docisku czy imadła decyduje cały zespół.</>}>
       {(c) => (
@@ -85,7 +85,7 @@ export function ToolAssembly() {
           <line x1={x + 7.5} y1={yT} x2={x + 7.5} y2={246} className="p-cons" />
           <Dim c={c} x1={52} y1={yN} x2={52} y2={yT} label="L" lside={-1} />
           <Dim c={c} x1={230} y1={yO} x2={230} y2={yT} label="wysięg" lside={1} />
-          <Dim c={c} x1={x - 7.5} y1={242} x2={x + 7.5} y2={242} label="Ø" />
+          <Dim c={c} x1={x - 7.5} y1={242} x2={x + 7.5} y2={242} label="⌀" />
           <line x1={x} y1={4} x2={x} y2={yT + 14} className="p-cons" strokeDasharray="8 3 2 3" />
           <circle cx={x} cy={yT} r={3.4} className="pt-acc" />
           <T x={x + 14} y={yT + 18} cls="t-acc t-b t-sm">punkt programowany</T>
@@ -106,7 +106,7 @@ export function SetupSide() {
   return (
     <Fig id="p3set" code="W" title="Płytka w imadle — zero, szczęki i głębokość (rzut XZ, widok z przodu)" h={236} legend={["acc", "dim", "plyta", "bad"]}
       notes={<><Code k="acc">W — lewy przedni narożnik górnej powierzchni</Code><Code k="dim">szczęki od Z−6 w dół</Code><Code k="bad">kontur na Z−8 przecina szczękę</Code></>}
-      caption={<>Płytka 80 × 50 × 20 leży na podkładkach, a szczęki imadła kończą się na Z−6. Frez Ø12 na Z−5 mija szczękę o 1 mm (po lewej), ten sam kontur na Z−8 ją przecina (po prawej).</>}>
+      caption={<>Płytka 80 × 50 × 20 leży na podkładkach, a szczęki imadła kończą się na Z−6. Frez ⌀12 na Z−5 mija szczękę o 1 mm (po lewej), ten sam kontur na Z−8 ją przecina (po prawej).</>}>
       {(c) => (
         <g>
           <rect x={X(-12)} y={Y(-28)} width={104 * k} height={4 * k} className="clamp" />
@@ -133,7 +133,7 @@ export function SetupSide() {
           <Dim c={c} x1={X(107)} y1={Y(-6)} x2={X(107)} y2={Y(-20)} label="14" lside={1} />
           <T x={X(-6)} y={Y(-28) + 16} anchor="middle" cls="t-sm t-mut">szczęka</T>
           <T x={X(86)} y={Y(-28) + 16} anchor="middle" cls="t-sm t-mut">szczęka</T>
-          <T x={X(-6)} y={Y(44) - 4} anchor="middle" cls="t-sm">frez Ø12</T>
+          <T x={X(-6)} y={Y(44) - 4} anchor="middle" cls="t-sm">frez ⌀12</T>
         </g>
       )}
     </Fig>

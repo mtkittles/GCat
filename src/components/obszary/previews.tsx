@@ -131,15 +131,15 @@ export function IsoDecoder({ live }: { live: boolean }) {
   );
 }
 
-/** Obliczenia: wyświetlacz obrotów n = 1000·Vc/(π·D) dla Vc = 150 m/min i średnic 6…24 mm. */
+/** Obliczenia: wyświetlacz obrotów n = 1000·vc/(π·D) dla vc = 150 m/min i średnic 6…24 mm. */
 const DS = [6, 8, 10, 12, 16, 20, 24, 20, 16, 12, 10, 8];
 export const rpm = (vc: number, d: number) => Math.round((1000 * vc) / (Math.PI * d));
 export function RpmDro({ live }: { live: boolean }) {
   const d = DS[useTicker(live, 1100, DS.length) % DS.length] ?? 10;
   return (
     <div className="pv-dro-wrap" aria-hidden>
-      <div className="pv-dro"><b>n</b><span className="pv-dro-v">{rpm(150, d).toLocaleString("pl-PL")}</span><small>⌀{d} · Vc 150</small></div>
-      <p className="pv-cap pv-mono">n = 1000 · Vc / (π · D)</p>
+      <div className="pv-dro"><b>n</b><span className="pv-dro-v">{rpm(150, d).toLocaleString("pl-PL")}</span><small>⌀{d} · vc 150</small></div>
+      <p className="pv-cap pv-mono">n = 1000 · vc / (π · D)</p>
     </div>
   );
 }

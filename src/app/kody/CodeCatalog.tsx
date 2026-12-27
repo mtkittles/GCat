@@ -30,7 +30,7 @@ function loadSaved(): Partial<Saved> | null {
   try { const v = JSON.parse(window.sessionStorage.getItem(KEY) || "null"); return v && typeof v === "object" ? v : null; } catch { return null; }
 }
 
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/⌀/g, "ø");
 
 function Code({ code }: { code: string }) {
   const parts = codeParts(code);

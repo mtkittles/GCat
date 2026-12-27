@@ -1,6 +1,6 @@
 /*
   GCat Labs · R10 (pakiet I, audyt 12.2026): obrys detalu a tor środka freza.
-  Płytka 80 × 50, naroża R10, zero w lewym dolnym narożu detalu. Frez Ø6 albo Ø10 (r = Ø/2).
+  Płytka 80 × 50, naroża R10, zero w lewym dolnym narożu detalu. Frez ⌀6 albo ⌀10 (r = ⌀/2).
   Bez korekcji (G40) programujesz tor środka: proste odsunięte o r, łuki R10 + r.
   Z korekcją (G41 D…) programujesz obrys detalu, a odsunięcie robi sterowanie.
 */
@@ -10,7 +10,7 @@ export type ToolD = (typeof TOOLS)[number];
 
 const n = (v: number) => (Number.isInteger(v) ? `${v}.` : String(v));
 
-/** Promień łuku toru środka przy narożu R10 dla freza Ø d. */
+/** Promień łuku toru środka przy narożu R10 dla freza ⌀ d. */
 export const pathRadius = (d: ToolD) => PART.r + d / 2;
 
 /** Gdyby środek freza poprowadzić po obrysie z rysunku (G40, R10): co zostanie z płytki. */

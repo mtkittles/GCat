@@ -24,20 +24,20 @@ export const PROGRAMS: LibProgram[] = [
     stock: { x: 90, y: 60, z: 21, ox: 5, oy: 5, oz: 20 },
     lesson: L("frezowanie", "F7.1"),
     ops: [
-      { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica Ø63, G01 na Z0" },
+      { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica ⌀63, G01 na Z0" },
       { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03; współrzędne to kontur detalu (R10), środek freza odsuwa sterowanie. Pokaz na stronie głównej zapisuje ten sam kontur bez korekcji: torem środka, z łukami R15" },
       { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa wahadłowa, zygzak, obwiednia z G41" },
-      { t: 1, op: "Kieszeń okrągła Ø20, gł. 4", how: "spirala: podprogram O2000 M98 P2000 L4" },
+      { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "spirala: podprogram O2000 M98 P2000 L4" },
       { t: 2, op: "Nawiercanie otworów", how: "G82 z postojem" },
-      { t: 3, op: "Wiercenie Ø5 pod gwint M6", how: "G83 Q4" },
+      { t: 3, op: "Wiercenie ⌀5 pod gwint M6", how: "G83 Q4" },
       { t: 4, op: "Gwintowanie M6×1", how: "G84" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez walcowo-czołowy Ø10", d: 10, flutes: 4 },
-    2: { kind: "spotdrill", name: "Nawiertak Ø10 90°", d: 10, angle: 90 },
-    3: { kind: "drill", name: "Wiertło VHM Ø5 140°", d: 5, angle: 140 },
+    1: { kind: "endmill", name: "Frez walcowo-czołowy ⌀10", d: 10, flutes: 4 },
+    2: { kind: "spotdrill", name: "Nawiertak ⌀10 90°", d: 10, angle: 90 },
+    3: { kind: "drill", name: "Wiertło VHM ⌀5 140°", d: 5, angle: 140 },
     4: { kind: "tap", name: "Gwintownik M6×1", d: 6, flutes: 1 },
-    5: { kind: "facemill", name: "Głowica Ø63", d: 63, flutes: 5 }
+    5: { kind: "facemill", name: "Głowica ⌀63", d: 63, flutes: 5 }
     },
     src: `O1000 (PLYTKA 80X50X20 - GCAT)
 (ZERO W: LEWY DOLNY NAROZNIK, Z0 NA GORZE)
@@ -166,16 +166,16 @@ M99`,
     features: ["G43", "G41", "G83", "wiele narzędzi"],
     stock: { x: 120, y: 80, z: 25, ox: 0, oy: 0, oz: 25 },
     ops: [
-      { t: 1, op: "Planowanie czoła, 1 mm", how: "trzy przejścia G01 głowicą Ø50" },
+      { t: 1, op: "Planowanie czoła, 1 mm", how: "trzy przejścia G01 głowicą ⌀50" },
       { t: 2, op: "Kieszeń 64 × 24, gł. 9", how: "3 przejścia po 3 mm, tor środka odsunięty o promień" },
       { t: 3, op: "Fasolka zaokrąglona frezem kulistym", how: "G02/G03 w dnie kieszeni" },
-      { t: 4, op: "4 otwory przelotowe Ø10", how: "G83 Q7" },
+      { t: 4, op: "4 otwory przelotowe ⌀10", how: "G83 Q7" },
     ],
     tools: {
-    1: { kind: "facemill", name: "Głowica Ø50", d: 50, flutes: 5 },
-    2: { kind: "endmill", name: "Frez walcowy Ø16", d: 16 },
-    3: { kind: "ballnose", name: "Frez kulisty Ø10", d: 10 },
-    4: { kind: "drill", name: "Wiertło Ø10", d: 10 }
+    1: { kind: "facemill", name: "Głowica ⌀50", d: 50, flutes: 5 },
+    2: { kind: "endmill", name: "Frez walcowy ⌀16", d: 16 },
+    3: { kind: "ballnose", name: "Frez kulisty ⌀10", d: 10 },
+    4: { kind: "drill", name: "Wiertło ⌀10", d: 10 }
     },
     src: `O0600 (KORPUS 120x80x25)
 (POLFABRYKAT 120 x 80 x 25, ZERO: LEWY DOLNY NAROZNIK, Z NA GORZE)
@@ -288,16 +288,16 @@ M30`,
     summary: "Krótszy korpus: planowanie, kieszeń, nawiercanie i wiercenie przelotowe.",
     features: ["G43", "G81", "G83"],
     ops: [
-      { t: 1, op: "Planowanie", how: "głowica Ø50" },
-      { t: 2, op: "Kieszeń", how: "frez Ø16, przejścia warstwami" },
+      { t: 1, op: "Planowanie", how: "głowica ⌀50" },
+      { t: 2, op: "Kieszeń", how: "frez ⌀16, przejścia warstwami" },
       { t: 3, op: "Nawiercanie", how: "G82 z postojem P300" },
-      { t: 4, op: "Otwory przelotowe Ø10", how: "G83 Q7" },
+      { t: 4, op: "Otwory przelotowe ⌀10", how: "G83 Q7" },
     ],
     tools: {
-    1: { kind: "facemill", name: "Głowica Ø50", d: 50, flutes: 5 },
-    2: { kind: "endmill", name: "Frez Ø16", d: 16 },
-    3: { kind: "spotdrill", name: "Nawiertak Ø10 90°", d: 10, angle: 90 },
-    4: { kind: "drill", name: "Wiertło Ø10", d: 10 }
+    1: { kind: "facemill", name: "Głowica ⌀50", d: 50, flutes: 5 },
+    2: { kind: "endmill", name: "Frez ⌀16", d: 16 },
+    3: { kind: "spotdrill", name: "Nawiertak ⌀10 90°", d: 10, angle: 90 },
+    4: { kind: "drill", name: "Wiertło ⌀10", d: 10 }
     },
     src: `O0300 (KORPUS)
 G21 G90 G94 G17 G54 G40 G49 G80
@@ -363,18 +363,18 @@ M30`,
   },
   {
     slug: "plytka-m10", title: "Płytka z gwintami M10", mode: "mill", category: "Płyty i korpusy", level: "średni",
-    summary: "Kontur frezem Ø12, cztery otwory Ø8,5 i gwintowanie M10×1,5 cyklem G84.",
+    summary: "Kontur frezem ⌀12, cztery otwory ⌀8,5 i gwintowanie M10×1,5 cyklem G84.",
     features: ["G81", "G84", "G43"],
     stock: { x: 90, y: 60, z: 25, ox: 0, oy: 0, oz: 25 },
     lesson: L("frezowanie", "F5.3"),
     ops: [
       { t: 1, op: "Kontur 80 × 50, gł. 4", how: "G42 D01 — korekcja po prawej" },
-      { t: 2, op: "4 otwory Ø8,5 pod M10", how: "G83 Q6" },
+      { t: 2, op: "4 otwory ⌀8,5 pod M10", how: "G83 Q6" },
       { t: 3, op: "Gwintowanie M10×1,5", how: "G84" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez walcowy Ø12", d: 12 },
-    2: { kind: "drill", name: "Wiertło Ø8,5", d: 8.5 },
+    1: { kind: "endmill", name: "Frez walcowy ⌀12", d: 12 },
+    2: { kind: "drill", name: "Wiertło ⌀8,5", d: 8.5 },
     3: { kind: "tap", name: "Gwintownik M10×1,5", d: 10, flutes: 1.5 }
     },
     src: `O0200 (PLYTKA 90x60x20)
@@ -426,20 +426,20 @@ M30`,
   },
   {
     slug: "kolnierz-okragly", title: "Kołnierz z otworami na okręgu", mode: "mill", category: "Płyty i korpusy", level: "zaawansowany",
-    summary: "Okrągły kołnierz Ø90 na kwadratowej płycie: narożniki zebrane okręgami o malejącym promieniu, kontur na gotowo pełnym łukiem z korekcją, kieszeń Ø40 z wejściem po spirali i sześć otworów na średnicy podziałowej 70.",
+    summary: "Okrągły kołnierz ⌀90 na kwadratowej płycie: narożniki zebrane okręgami o malejącym promieniu, kontur na gotowo pełnym łukiem z korekcją, kieszeń ⌀40 z wejściem po spirali i sześć otworów na średnicy podziałowej 70.",
     features: ["G41", "G02 pełny okrąg", "spirala", "M98", "G82", "G83"],
     stock: { x: 100, y: 100, z: 15, ox: 50, oy: 50, oz: 15 },
     lesson: L("frezowanie", "F6.3"),
     ops: [
-      { t: 1, op: "Naroża płyty i kontur kołnierza Ø90", how: "G41, kontur kołowy na gotowo" },
-      { t: 1, op: "Kieszeń Ø40, gł. 8", how: "spirala z podprogramu M98 P2002 L8" },
+      { t: 1, op: "Naroża płyty i kontur kołnierza ⌀90", how: "G41, kontur kołowy na gotowo" },
+      { t: 1, op: "Kieszeń ⌀40, gł. 8", how: "spirala z podprogramu M98 P2002 L8" },
       { t: 2, op: "Nawiercanie otworów na okręgu", how: "G82" },
-      { t: 3, op: "Wiercenie Ø8,5", how: "G83 Q4" },
+      { t: 3, op: "Wiercenie ⌀8,5", how: "G83 Q4" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez Ø12", d: 12 },
-    2: { kind: "spotdrill", name: "Nawiertak Ø10 90°", d: 10, angle: 90 },
-    3: { kind: "drill", name: "Wiertło Ø8,5", d: 8.5 }
+    1: { kind: "endmill", name: "Frez ⌀12", d: 12 },
+    2: { kind: "spotdrill", name: "Nawiertak ⌀10 90°", d: 10, angle: 90 },
+    3: { kind: "drill", name: "Wiertło ⌀8,5", d: 8.5 }
     },
     src: `O1102 (KOLNIERZ OKRAGLY Z OTWORAMI)
 (PLYTA 100X100X15, ZERO: SRODEK, Z0 NA GORZE)
@@ -512,19 +512,19 @@ M99`,
   },
   {
     slug: "gwint-frezem", title: "Gwint wewnętrzny M24×2 frezem", mode: "mill", category: "Płyty i korpusy", level: "zaawansowany",
-    summary: "Wiercenie Ø20, wytaczanie po spirali do Ø22 i frezowanie gwintu M24×2 — każdy zwój to jeden obrót G03 z przesuwem o skok, powtarzany podprogramem.",
+    summary: "Wiercenie ⌀20, wytaczanie po spirali do ⌀22 i frezowanie gwintu M24×2 — każdy zwój to jeden obrót G03 z przesuwem o skok, powtarzany podprogramem.",
     features: ["G83", "interpolacja śrubowa", "M98", "frez do gwintów"],
     stock: { x: 60, y: 60, z: 30, ox: 30, oy: 30, oz: 30 },
     lesson: L("frezowanie", "F6.3"),
     ops: [
-      { t: 1, op: "Otwór wstępny Ø20", how: "G83 Q5" },
+      { t: 1, op: "Otwór wstępny ⌀20", how: "G83 Q5" },
       { t: 2, op: "Wytaczanie frezem pod gwint", how: "spirala: M98 P2000 L16" },
       { t: 3, op: "Frezowanie gwintu M24×2", how: "linia śrubowa w górę: M98 P2001 L10" },
     ],
     tools: {
-    1: { kind: "drill", name: "Wiertło Ø20", d: 20 },
-    2: { kind: "endmill", name: "Frez Ø10", d: 10 },
-    3: { kind: "threadmill", name: "Frez do gwintów Ø16, skok 2", d: 16, flutes: 2 }
+    1: { kind: "drill", name: "Wiertło ⌀20", d: 20 },
+    2: { kind: "endmill", name: "Frez ⌀10", d: 10 },
+    3: { kind: "threadmill", name: "Frez do gwintów ⌀16, skok 2", d: 16, flutes: 2 }
     },
     src: `O1101 (GWINT WEWN. M24X2 FREZEM)
 (PLYTA 60X60X30, ZERO: SRODEK OTWORU, Z0 NA GORZE)
@@ -575,21 +575,21 @@ M99`,
   },
   {
     slug: "wpust-faza", title: "Płytka z rowkiem wpustowym, otworami i fazą", mode: "mill", category: "Płyty i korpusy", level: "średni",
-    summary: "Rowek 8 × 40 wybierany wahadłowo po rampie, cztery otwory przelotowe Ø6,6 z nawierceniem i faza 1 × 45° fazownikiem po obwodzie z korekcją G41.",
+    summary: "Rowek 8 × 40 wybierany wahadłowo po rampie, cztery otwory przelotowe ⌀6,6 z nawierceniem i faza 1 × 45° fazownikiem po obwodzie z korekcją G41.",
     features: ["rampa", "G82", "G83", "G41", "fazownik"],
     stock: { x: 80, y: 40, z: 20, ox: 0, oy: 0, oz: 20 },
     lesson: L("frezowanie", "F6.2"),
     ops: [
       { t: 1, op: "Rowek 8 × 40, gł. 4", how: "wahadłowo po rampie, 1 mm na przejście" },
       { t: 3, op: "Nawiercanie 4 otworów", how: "G82 Z−3,3" },
-      { t: 4, op: "4 otwory przelotowe Ø6,6", how: "G83 Q5" },
+      { t: 4, op: "4 otwory przelotowe ⌀6,6", how: "G83 Q5" },
       { t: 2, op: "Faza 1 × 45° na obwodzie", how: "G41 D2, obejście współbieżne" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez Ø8", d: 8 },
-    2: { kind: "chamfer", name: "Fazownik Ø10 90°", d: 10, angle: 90 },
-    3: { kind: "spotdrill", name: "Nawiertak Ø10 90°", d: 10, angle: 90 },
-    4: { kind: "drill", name: "Wiertło Ø6,6", d: 6.6, angle: 118 }
+    1: { kind: "endmill", name: "Frez ⌀8", d: 8 },
+    2: { kind: "chamfer", name: "Fazownik ⌀10 90°", d: 10, angle: 90 },
+    3: { kind: "spotdrill", name: "Nawiertak ⌀10 90°", d: 10, angle: 90 },
+    4: { kind: "drill", name: "Wiertło ⌀6,6", d: 6.6, angle: 118 }
     },
     src: `O1103 (PLYTKA - ROWEK WPUSTOWY, OTWORY I FAZA)
 (PLYTA 80X40X20, ZERO: LEWY DOLNY NAROZNIK, Z0 NA GORZE)
@@ -661,11 +661,11 @@ M30`,
     stock: { x: 60, y: 40, z: 40, ox: 0, oy: 20, oz: 20 },
     ops: [
       { t: 1, op: "Rowek wzdłużny na A0 i A180, gł. 2", how: "podprogram O4100, odjazd Z40 przed obrotem" },
-      { t: 2, op: "Po dwa otwory Ø6 na A90 i A270", how: "podprogram O4200 z G81" },
+      { t: 2, op: "Po dwa otwory ⌀6 na A90 i A270", how: "podprogram O4200 z G81" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez walcowo-czołowy Ø8", d: 8, flutes: 3 },
-    2: { kind: "drill", name: "Wiertło Ø6", d: 6, angle: 118 }
+    1: { kind: "endmill", name: "Frez walcowo-czołowy ⌀8", d: 8, flutes: 3 },
+    2: { kind: "drill", name: "Wiertło ⌀6", d: 6, angle: 118 }
     },
     src: `O4001 (KOSTKA 60X40X40 - 4 SCIANY NA OSI A)
 (ZERO: X0 LEWE CZOLO, Y0 Z0 NA OSI OBROTU A)
@@ -717,16 +717,16 @@ M99`,
   korpus5OsiSinumerik,
   {
     slug: "cam-forma", title: "Forma z powierzchnią swobodną (program z CAM)", mode: "mill", category: "Programy z CAM", level: "zaawansowany",
-    summary: "Tak wygląda program z CAM dla kształtu z modelu 3D: zgrubnie warstwami frezem Ø10 z naddatkiem, potem wykańczanie frezem kulistym Ø6 co 1 mm — około 7 tysięcy bloków samych współrzędnych.",
+    summary: "Tak wygląda program z CAM dla kształtu z modelu 3D: zgrubnie warstwami frezem ⌀10 z naddatkiem, potem wykańczanie frezem kulistym ⌀6 co 1 mm — około 7 tysięcy bloków samych współrzędnych.",
     features: ["CAM", "G01", "frez kulisty", "3D"],
     stock: { x: 80, y: 60, z: 25, ox: 0, oy: 0, oz: 25 },
     ops: [
-      { t: 1, op: "Zgrubnie warstwami co 3 mm, naddatek 0,8", how: "frez Ø10, G01 po powierzchni" },
-      { t: 2, op: "Wykańczanie co 1 mm", how: "frez kulisty Ø6, raster ok. 6 tys. bloków" },
+      { t: 1, op: "Zgrubnie warstwami co 3 mm, naddatek 0,8", how: "frez ⌀10, G01 po powierzchni" },
+      { t: 2, op: "Wykańczanie co 1 mm", how: "frez kulisty ⌀6, raster ok. 6 tys. bloków" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez walcowo-czołowy Ø10", d: 10, flutes: 3 },
-    2: { kind: "ballnose", name: "Frez kulisty Ø6", d: 6, flutes: 2, len: 20 }
+    1: { kind: "endmill", name: "Frez walcowo-czołowy ⌀10", d: 10, flutes: 3 },
+    2: { kind: "ballnose", name: "Frez kulisty ⌀6", d: 6, flutes: 2, len: 20 }
     },
     src: camForma(),
   },
@@ -740,8 +740,8 @@ M99`,
       { t: 2, op: "Wykańczanie 5-osiowe po spirali", how: "G43.4 (TCP), A i C w każdym bloku" },
     ],
     tools: {
-    1: { kind: "endmill", name: "Frez walcowo-czołowy Ø12", d: 12, flutes: 4 },
-    2: { kind: "ballnose", name: "Frez kulisty Ø6", d: 6, flutes: 2, len: 25 }
+    1: { kind: "endmill", name: "Frez walcowo-czołowy ⌀12", d: 12, flutes: 4 },
+    2: { kind: "ballnose", name: "Frez kulisty ⌀6", d: 6, flutes: 2, len: 25 }
     },
     src: camKopula(),
   },
@@ -755,14 +755,14 @@ M99`,
       { t: 202, op: "Toczenie na gotowo", how: "G42 + G70" },
       { t: 303, op: "Podcięcie pod gwint", how: "G75" },
       { t: 404, op: "Gwint M20×1,5", how: "G76" },
-      { t: 505, op: "Otwór osiowy Ø8, gł. 15", how: "G74 Q3000" },
+      { t: 505, op: "Otwór osiowy ⌀8, gł. 15", how: "G74 Q3000" },
     ],
     tools: {
     101: { kind: "turning", name: "Nóż zewnętrzny CNMG 120408", d: 0.8, angle: 95, shape: "C" },
     202: { kind: "turning", name: "Nóż wykańczający VBMT 160404", d: 0.4, angle: 93, shape: "V" },
     303: { kind: "grooving", name: "Nóż do rowków 3 mm", d: 3 },
     404: { kind: "threading", name: "Nóż do gwintów 60°", angle: 60 },
-    505: { kind: "drill", name: "Wiertło Ø8", d: 8 }
+    505: { kind: "drill", name: "Wiertło ⌀8", d: 8 }
     },
     src: `O2001 (WALEK STOPNIOWANY - GCAT)
 (ZERO W: OS OBROTU, CZOLO DETALU)
@@ -917,18 +917,18 @@ M30`,
   },
   {
     slug: "tuleja-gwint-wewn", title: "Tuleja z gwintem wewnętrznym M30×1,5", mode: "lathe", category: "Wałki i tuleje", level: "zaawansowany",
-    summary: "Toczenie zewnętrzne, wiercenie Ø20, wytaczanie cyklem G71 od środka i gwint wewnętrzny G76 nożem skierowanym od osi.",
+    summary: "Toczenie zewnętrzne, wiercenie ⌀20, wytaczanie cyklem G71 od środka i gwint wewnętrzny G76 nożem skierowanym od osi.",
     features: ["G71 wewnętrzny", "G74", "G76 wewnętrzny", "wytaczak"],
     lesson: L("toczenie", "T7.1"),
     ops: [
       { t: 101, op: "Planowanie, toczenie zewnętrzne zgrubnie i na gotowo", how: "G71 / G70" },
-      { t: 202, op: "Wiercenie Ø20", how: "G74 Q5000" },
-      { t: 303, op: "Wytaczanie pod gwint Ø28,4", how: "G71 wewnętrzny (U−0,4) i G70" },
+      { t: 202, op: "Wiercenie ⌀20", how: "G74 Q5000" },
+      { t: 303, op: "Wytaczanie pod gwint ⌀28,4", how: "G71 wewnętrzny (U−0,4) i G70" },
       { t: 404, op: "Gwint wewnętrzny M30×1,5", how: "G76" },
     ],
     tools: {
     101: { kind: "turning", name: "Nóż zewnętrzny CNMG 120408", d: 0.8, angle: 95, shape: "C" },
-    202: { kind: "drill", name: "Wiertło Ø20", d: 20 },
+    202: { kind: "drill", name: "Wiertło ⌀20", d: 20 },
     303: { kind: "boring", name: "Wytaczak DNMG 110404", d: 0.4, angle: 93, shape: "D" },
     404: { kind: "threading", name: "Nóż do gwintów wewnętrznych 60°", angle: 60, tip: 6 }
     },
@@ -991,21 +991,21 @@ M30`,
   },
   {
     slug: "walek-stozek", title: "Wałek ze stożkiem 1:10, otworem osiowym i rowkiem", mode: "lathe", category: "Wałki i tuleje", level: "średni",
-    summary: "Stożek zapisany jednym blokiem G01 w obu osiach (średnica rośnie o 1 mm na 10 mm długości), toczenie G71 / G70, otwór osiowy Ø10 wiercony cyklem G74, rowek na Ø36 i odcięcie od pręta.",
+    summary: "Stożek zapisany jednym blokiem G01 w obu osiach (średnica rośnie o 1 mm na 10 mm długości), toczenie G71 / G70, otwór osiowy ⌀10 wiercony cyklem G74, rowek na ⌀36 i odcięcie od pręta.",
     features: ["G01 X Z", "stożek", "G71", "G70", "G74", "G75", "odcinanie"],
     lesson: L("toczenie", "T3.2"),
     ops: [
       { t: 101, op: "Planowanie czoła i toczenie zgrubne", how: "G71 U2 R0,5" },
       { t: 202, op: "Stożek 1:10 i stopnie na gotowo", how: "G42 + G70" },
-      { t: 505, op: "Otwór osiowy Ø10, gł. 20", how: "G74 Q3000 — wiercenie z wycofaniem" },
-      { t: 303, op: "Rowek Ø32 na Ø36", how: "G75" },
+      { t: 505, op: "Otwór osiowy ⌀10, gł. 20", how: "G74 Q3000 — wiercenie z wycofaniem" },
+      { t: 303, op: "Rowek ⌀32 na ⌀36", how: "G75" },
       { t: 303, op: "Odcięcie", how: "G01 X−0,5 F0,04" },
     ],
     tools: {
     101: { kind: "turning", name: "Nóż zewnętrzny CNMG 120408", d: 0.8, angle: 95, shape: "C" },
     202: { kind: "turning", name: "Nóż wykańczający VBMT 160404", d: 0.4, angle: 93, shape: "V" },
     303: { kind: "grooving", name: "Nóż do rowków i odcinania 3 mm", d: 3 },
-    505: { kind: "drill", name: "Wiertło Ø10", d: 10 }
+    505: { kind: "drill", name: "Wiertło ⌀10", d: 10 }
     },
     src: `O3007 (WALEK ZE STOZKIEM 1:10)
 (SUROWKA: PRET FI40, WYSIEG 75)
@@ -1066,13 +1066,13 @@ M30`,
   },
   {
     slug: "koncowka-kulista", title: "Końcówka kulista R10 z rowkiem i odcięciem", mode: "lathe", category: "Wałki i tuleje", level: "średni",
-    summary: "Półkula R10 na czole wałka: zgrubnie G71, na gotowo wąską płytką V 35°, która przechodzi cały łuk bez podcinania. Potem rowek Ø20 na czopie i odcięcie gotowej końcówki od pręta.",
+    summary: "Półkula R10 na czole wałka: zgrubnie G71, na gotowo wąską płytką V 35°, która przechodzi cały łuk bez podcinania. Potem rowek ⌀20 na czopie i odcięcie gotowej końcówki od pręta.",
     features: ["G03", "G71", "G70", "płytka V", "G75", "odcinanie"],
     lesson: L("toczenie", "T3.3"),
     ops: [
       { t: 101, op: "Planowanie czoła i toczenie zgrubne", how: "G71 U1,5 R0,5" },
       { t: 202, op: "Półkula R10 i czop na gotowo", how: "G42 + G70, płytka V 35°" },
-      { t: 303, op: "Rowek Ø20 na czopie Ø24", how: "G75" },
+      { t: 303, op: "Rowek ⌀20 na czopie ⌀24", how: "G75" },
       { t: 303, op: "Odcięcie końcówki", how: "G01 X−0,5 F0,04" },
     ],
     tools: {
@@ -1131,21 +1131,21 @@ M30`,
   },
   {
     slug: "kolnierz-g72", title: "Kołnierz z piastą — G72, wiercenie, wytaczanie, odcięcie", seoTitle: "Kołnierz z piastą — G72, wiercenie, wytaczanie", mode: "lathe", category: "Wałki i tuleje", level: "średni",
-    summary: "Detal krótki i szeroki: przejścia poprzeczne cyklem G72 i wykończenie G70, otwór Ø16 przez piastę cyklem G74, wytaczanie do Ø20 z fazą cyklem G71 od środka i odcięcie kołnierza od pręta.",
+    summary: "Detal krótki i szeroki: przejścia poprzeczne cyklem G72 i wykończenie G70, otwór ⌀16 przez piastę cyklem G74, wytaczanie do ⌀20 z fazą cyklem G71 od środka i odcięcie kołnierza od pręta.",
     features: ["G72", "G70", "G74", "G71 wewnętrzny", "wytaczak", "odcinanie"],
     lesson: L("toczenie", "T5.2"),
     ops: [
-      { t: 101, op: "Planowanie i piasta Ø30 zgrubnie", how: "G72 W2 R0,5 — przejścia poprzeczne" },
+      { t: 101, op: "Planowanie i piasta ⌀30 zgrubnie", how: "G72 W2 R0,5 — przejścia poprzeczne" },
       { t: 202, op: "Piasta na gotowo", how: "G70 P10 Q20" },
-      { t: 505, op: "Otwór Ø16 przez piastę", how: "G74 Q4000" },
-      { t: 606, op: "Wytaczanie Ø20 z fazą 1 × 45°", how: "G71 wewnętrzny (U−0,3) i G70" },
+      { t: 505, op: "Otwór ⌀16 przez piastę", how: "G74 Q4000" },
+      { t: 606, op: "Wytaczanie ⌀20 z fazą 1 × 45°", how: "G71 wewnętrzny (U−0,3) i G70" },
       { t: 303, op: "Odcięcie kołnierza", how: "G01 X18 — do otworu" },
     ],
     tools: {
     101: { kind: "turning", name: "Nóż zewnętrzny CNMG 120408", d: 0.8, angle: 95, shape: "C" },
     202: { kind: "turning", name: "Nóż wykańczający VBMT 160404", d: 0.4, angle: 93, shape: "V" },
     303: { kind: "grooving", name: "Nóż do odcinania 3 mm", d: 3 },
-    505: { kind: "drill", name: "Wiertło Ø16", d: 16 },
+    505: { kind: "drill", name: "Wiertło ⌀16", d: 16 },
     606: { kind: "boring", name: "Wytaczak DNMG 110404", d: 0.4, angle: 93, shape: "D" }
     },
     src: `O2005 (KOLNIERZ Z PIASTA)

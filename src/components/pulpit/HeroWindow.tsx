@@ -114,7 +114,7 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
   // S i F z tego samego stanu parsera co w symulatorze; w G00 obroty G96 liczą się dla końca ruchu
   const s = curSeg.s, koniecRuchu = curSeg.pts.at(-1)!, n = s && "vc" in s ? obrotyG96({ css: s.vc, maxRpm: s.max, units: "mm" }, curSeg.kind === "rapid" ? koniecRuchu[1] : pos[1]) : null;
   const tech = t === null ? [["Linia", `${line + 1}, koniec programu`]] : [["Linia", `${line + 1} ${curSeg.g}`],
-    ...(!s ? [] : "vc" in s ? [["Vc", `${s.vc}`, "m/min"], ...(n === null ? [] : [["n", `${Math.round(n)}`, "obr/min"]])] : [["S", `${s.n}`, "obr/min"]]),
+    ...(!s ? [] : "vc" in s ? [["vc", `${s.vc}`, "m/min"], ...(n === null ? [] : [["n", `${Math.round(n)}`, "obr/min"]])] : [["S", `${s.n}`, "obr/min"]]),
     ["F", curSeg.f ? `${curSeg.f.v}` : "szybki", curSeg.f ? (curSeg.f.obr ? "mm/obr" : "mm/min") : ""]];
   const code = d.code;
 

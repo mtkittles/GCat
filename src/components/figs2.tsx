@@ -95,7 +95,7 @@ export function DiaX() {
           <Noz typ="zgrubny" tip={[zx(-8), xx(20)]} s={3.6} dl={23} kraw={0} />
           <Pt x={zx(-8)} y={xx(20)} />
           <Dim x1={zx(0)} y1={xx(0)} x2={zx(0)} y2={xx(20)} off={16} label="r = 20" c={c} lside={1} />
-          <Dim x1={zx(-50)} y1={xx(-20)} x2={zx(-50)} y2={xx(20)} off={-22} label="Ø40" c={c} lside={-1} cls="t-mono t-acc t-b" />
+          <Dim x1={zx(-50)} y1={xx(-20)} x2={zx(-50)} y2={xx(20)} off={-22} label="⌀40" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <T x={zx(-25)} y={xx(8)} anchor="middle" cls="t-b">detal</T>
         </g>
       )}
@@ -217,8 +217,8 @@ export function Groove() {
           {plunges.slice(1).map((z) => <line key={z} x1={zx(z)} y1={xx(21.5)} x2={zx(z)} y2={xx(15)} className="p-cut" markerEnd={c.a("cut")} />)}
           <Dim x1={zx(-16)} y1={xx(21.5)} x2={zx(-16)} y2={xx(19)} off={0} label="P" c={c} lside={-1} cls="t-mono t-acc t-b" />
           <Dim x1={zx(plunges[0])} y1={xx(23)} x2={zx(plunges[1])} y2={xx(23)} label="Q" c={c} lside={-1} cls="t-mono t-acc t-b" />
-          <T x={zx(-23)} y={xx(15) + 16} anchor="middle" cls="t-mono t-b">dno Ø30</T>
-          <T x={zx(-34)} y={xx(17)} anchor="middle" cls="t-b">detal Ø42</T>
+          <T x={zx(-23)} y={xx(15) + 16} anchor="middle" cls="t-mono t-b">dno ⌀30</T>
+          <T x={zx(-34)} y={xx(17)} anchor="middle" cls="t-b">detal ⌀42</T>
         </g>
       )}
     </Fig>
@@ -396,7 +396,7 @@ export function CompEntry() {
 export function ApAe() {
   return (
     <Fig id="apae" title="ap i ae — głębokość i szerokość skrawania" h={236} legend={["acc", "plyta", "tool"]}
-      notes={<><Code k="acc">Vf = n · z · fz</Code><Code k="acc">Q = ap · ae · Vf / 1000</Code></>}
+      notes={<><Code k="acc">vf = n · z · fz</Code><Code k="acc">Q = ap · ae · vf / 1000</Code></>}
       caption={<><b>ap</b> mierzy się wzdłuż osi narzędzia, <b>ae</b> — prostopadle do kierunku posuwu, w płaszczyźnie obróbki. <b>fz</b> to posuw na jedno ostrze.</>}>
       {(c) => (
         <g>
@@ -450,13 +450,13 @@ export function Thinning() {
   );
 }
 
-/* ================= Vc ================= */
+/* ================= vc ================= */
 export function VcDiag() {
   const cx = 130, cy = 120, R = 86, r = 40;
   return (
-    <Fig id="vc" title="Vc — prędkość skrawania na obwodzie" h={240} legend={[["s2", "Vc na obwodzie"], ["s3", "Vc bliżej osi"], "dim"]}
-      notes={<Code k="acc">Vc = π · D · n / 1000</Code>}
-      caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc Vc rośnie razem z D.</>}>
+    <Fig id="vc" title="vc — prędkość skrawania na obwodzie" h={240} legend={[["s2", "vc na obwodzie"], ["s3", "vc bliżej osi"], "dim"]}
+      notes={<Code k="acc">vc = π · D · n / 1000</Code>}
+      caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc vc rośnie razem z D.</>}>
       {(c) => (
         <g>
           <circle cx={cx} cy={cy} r={R} className="p-con walek-kon" />
@@ -464,9 +464,9 @@ export function VcDiag() {
           <path d={`M ${cx - 30} ${cy - R - 12} A ${R + 12} ${R + 12} 0 0 1 ${cx + 30} ${cy - R - 12}`} className="rot" markerEnd={c.a("dim")} />
           <T x={cx} y={cy - R - 18} anchor="middle" cls="t-mono">n</T>
           <line x1={cx} y1={cy - R} x2={cx + 62} y2={cy - R} className="p-s2 thick" markerEnd={c.a("s2")} />
-          <T x={cx + 68} y={cy - R + 4} cls="t-s2 t-b">Vc</T>
+          <T x={cx + 68} y={cy - R + 4} cls="t-s2 t-b">vc</T>
           <line x1={cx} y1={cy - r} x2={cx + 29} y2={cy - r} className="p-s3 thick" markerEnd={c.a("s3")} />
-          <T x={cx + 34} y={cy - r + 4} cls="t-s3">mniejsza Vc</T>
+          <T x={cx + 34} y={cy - r + 4} cls="t-s3">mniejsza vc</T>
           <Dim x1={cx - R} y1={cy + 6} x2={cx + R} y2={cy + 6} label="D" c={c} lside={1} cls="t-mono t-b" />
           <Pt x={cx} y={cy} dot="pt" />
           <T x={242} y={80} cls="t-mut">na zewnątrz:</T>
@@ -604,8 +604,8 @@ export function Dwell() {
           <path d={`M ${zx(0) - 26} ${xx(15) - 2} a 12 7 0 1 1 0.1 0`} className="p-acc" markerEnd={c.a("acc")} />
           <T x={zx(0) - 42} y={xx(15) + 2} anchor="end" cls="t-acc t-b">3 obroty</T>
           <T x={zx(0) + 16} y={xx(23.4)} cls="t-rap">wyjazd G00</T>
-          <T x={zx(-13)} y={xx(22) - 6} cls="t-b">Ø44</T>
-          <T x={zx(0)} y={xx(15) + 16} anchor="middle" cls="t-mono t-b">Ø30</T>
+          <T x={zx(-13)} y={xx(22) - 6} cls="t-b">⌀44</T>
+          <T x={zx(0)} y={xx(15) + 16} anchor="middle" cls="t-mono t-b">⌀30</T>
           {/* oś czasu — bez skali */}
           <rect x={b0} y={190} width={b1 - b0} height={14} rx={3} className="p-fill-cut" />
           <rect x={b2} y={190} width={b3 - b2} height={14} rx={3} className="p-fill-cut" />

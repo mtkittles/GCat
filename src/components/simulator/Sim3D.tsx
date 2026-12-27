@@ -706,7 +706,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         for (const z of range(Math.min(0, b.min.z), Math.max(0, b.max.z))) if (z !== 0) add(`${z}`, new THREE.Vector3(-4, z, 4), "#7DD3FC");
       } else {
         for (const z of range(Math.min(0, b.min.z), Math.max(0, b.max.z))) if (z !== 0) add(`${z}`, new THREE.Vector3(z, -4, 0), "#7DD3FC");
-        for (const x of range(0, b.max.x)) if (x !== 0) add(`Ø${Math.round(x * 2 * 1000) / 1000}`, new THREE.Vector3(4, x, 0), "#FCA5A5");
+        for (const x of range(0, b.max.x)) if (x !== 0) add(`⌀${Math.round(x * 2 * 1000) / 1000}`, new THREE.Vector3(4, x, 0), "#FCA5A5");
       }
       st.scene.add(g);
     }

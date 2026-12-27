@@ -91,7 +91,7 @@ export const f3_4: LessonDoc = {
   practice: [
     {
       kind: "task",
-      intro: "Rowek pierścieniowy: tor osi narzędzia to okrąg R10 o środku X40 Y25, 2 mm w głąb. W modelu frez Ø10 tworzy rowek szerokości 10 mm — od promienia 5 do 15 mm. Frez stoi już nad punktem X50 Y25.",
+      intro: "Rowek pierścieniowy: tor osi narzędzia to okrąg R10 o środku X40 Y25, 2 mm w głąb. W modelu frez ⌀10 tworzy rowek szerokości 10 mm — od promienia 5 do 15 mm. Frez stoi już nad punktem X50 Y25.",
       starter,
       checks: [
         { t: "cut", reference: "G90\nG00 X50. Y25.\nG00 Z5.\nG01 Z-2. F100\nG02 I-10. J0. F300\nG00 Z5.", tolerance: 0.05 },
@@ -130,7 +130,7 @@ export const f3_4: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "F3.3", q: "Naroże detalu R5, frez Ø6, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["8"]], why: "5 + 3 = 8." },
+    { kind: "gap", review: "F3.3", q: "Naroże detalu R5, frez ⌀6, obróbka z zewnątrz. Jaki promień ma łuk toru środka freza?", template: "R{0}", answers: [["8"]], why: "5 + 3 = 8." },
     { kind: "choice", q: "Od czego liczy się I i J na Fanucu?", options: ["od punktu startu łuku", "od zera W", "od końca łuku", "zależnie od G90/G91"], answer: 0, why: "I i J są przyrostowe od startu, niezależnie od G90." },
     { kind: "gap", q: "Start X30 Y20, środek X30 Y5. Podaj I i J.", template: "I{0} J{1}", answers: [["0"], ["-15"]], why: "I = 0, J = 5 − 20 = −15." },
     { kind: "choice", q: "Który zapis da pełny okrąg?", options: ["`G02 X50. Y25. R10.` ze startem w X50 Y25", "`G02 I-10.` ze startem w X50 Y25", "`G01 I-10.`", "`G02 R-10.`"], answer: 1, why: "Blok z I i bez X, Y kończy łuk w punkcie startu." },

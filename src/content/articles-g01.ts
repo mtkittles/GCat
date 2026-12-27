@@ -46,7 +46,7 @@ export const g01: Block[] = [
   { t: "note", kind: "warn", x: "Odwrotna strona medalu: jeżeli zapomnisz przełączyć się na [[G00]] przed odjazdem, powrót na wysokość bezpieczną wykona się z posuwem roboczym. Program nie zepsuje detalu, ale czas cyklu urośnie o kilkanaście sekund na każdym przejeździe." },
 
   { t: "h", x: "Dobór posuwu" },
-  { t: "p", x: "Przy frezowaniu posuw liczy się z posuwu na ostrze: **Vf = n × z × fz**, gdzie n to obroty, z liczba ostrzy, a fz [[fz — posuw na ostrze|posuw na ostrze]] z katalogu narzędzia. Frez ⌀10 z czterema ostrzami przy 3000 obr/min i fz 0,05 mm daje F = 3000 × 4 × 0,05 = **600 mm/min**." },
+  { t: "p", x: "Przy frezowaniu posuw liczy się z posuwu na ostrze: **vf = n × z × fz**, gdzie n to obroty, z liczba ostrzy, a fz [[fz — posuw na ostrze|posuw na ostrze]] z katalogu narzędzia. Frez ⌀10 z czterema ostrzami przy 3000 obr/min i fz 0,05 mm daje F = 3000 × 4 × 0,05 = **600 mm/min**." },
   { t: "p", x: "Przy toczeniu podaje się wprost posuw na obrót, bo bezpośrednio odpowiada za grubość wióra i [[Rz — chropowatość|chropowatość]]: typowo 0,25–0,45 mm/obr zgrubnie i 0,08–0,20 mm/obr wykańczająco. Gotowe wartości dla konkretnego materiału policzysz w [kalkulatorze](/kalkulator)." },
   { t: "note", kind: "warn", x: "Pomylenie jednostek to najdroższy błąd przy G01. `F0.2` na frezarce w trybie [[G94]] oznacza 0,2 mm na minutę — narzędzie praktycznie stoi i wypala się w materiale. Odwrotnie, `F250` na tokarce w trybie [[G95]] to 250 mm na obrót, czyli natychmiastowe zniszczenie płytki." },
 

@@ -1,5 +1,5 @@
 /*
-  Zakładka Parametry: materiały grupy, zakres Vc ze statusem i źródłem dla trzech operacji, porównanie dwóch materiałów
+  Zakładka Parametry: materiały grupy, zakres vc ze statusem i źródłem dla trzech operacji, porównanie dwóch materiałów
   przy tej samej operacji, kc1 na tle wszystkich, przejście do kalkulatora.
   Raport 01–09, 09.01: oba końce zakresu i jednostka na pasku; znacznik startu tylko z zaleceniem producenta;
   przy „Odczyt niepewny” i „Brak danych w tej tabeli” komunikat widoczny od razu, bez rozwijania.
@@ -30,7 +30,7 @@ function WierszVc({ m, o, label, refs }: { m: Material; o: Obrobka; label: strin
       ) : null}
       <span className="mt-vc-n">{z.narz}{z.src ? refs([z.src]) : null}{z.warunki ? <> · {z.warunki}</> : null}</span>
       {st === "niepewny" && <span className="mt-vc-none">{z.wyjasnij} Zakres nie trafia automatycznie do kalkulatora.</span>}
-      {st === "brak" && <span className="mt-vc-none">Weź Vc z karty wybranego narzędzia albo z innego źródła z warunkami.</span>}
+      {st === "brak" && <span className="mt-vc-none">Weź vc z karty wybranego narzędzia albo z innego źródła z warunkami.</span>}
     </li>
   );
 }

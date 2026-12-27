@@ -63,7 +63,7 @@ export function MaterialWiersz() {
   );
 }
 
-/** 09.01: Inconel 718 — toczenie ma zakres, wiercenie nie; skąd wziąć Vc. */
+/** 09.01: Inconel 718 — toczenie ma zakres, wiercenie nie; skąd wziąć vc. */
 export function CwInconel() {
   const m = MATERIALY.find((x) => x.id === "inconel")!;
   const tz = vcOf(m, "tocz")!, sw = vcStatus(m, "wierc");

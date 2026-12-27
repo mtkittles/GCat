@@ -30,7 +30,7 @@ export function PassLoop() {
           <T x={X(2) + 6} y={Y(20.2)} cls="t-rap t-b">1.</T>
           <T x={X(-54.8) - 6} y={Y(18.6)} anchor="end" cls="t-cut t-b">3.</T>
           <Pt x={X(2)} y={Y(22)} label="X44 Z2" pos="w" cls="t-mono" />
-          <T x={X(-58)} y={Y(14)} cls="t-mut">pręt Ø40 — toczona warstwa</T>
+          <T x={X(-58)} y={Y(14)} cls="t-mut">pręt ⌀40 — toczona warstwa</T>
         </g>
       )}
     </Fig>
@@ -44,7 +44,7 @@ export function PassClear() {
   return (
     <Fig id="t31cl" code="G00" title="Przejście: prześwit do surówki i szczęk" h={230} legend={["rap", "cut", "allow", "walek"]}
       notes={<><Code k="rap">1  G00 X36.4</Code><Code k="cut">2  G01 Z-54.8 F0.3</Code><Code k="cut">3  X42.</Code><Code k="rap">4  G00 Z2.</Code></>}
-      caption={<>Pręt Ø40 wystaje 70 mm ze szczęk; powrót ruchem szybkim idzie 1 mm na stronę nad surowym prętem, a koniec toczenia zostawia 15,2 mm do szczęk. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
+      caption={<>Pręt ⌀40 wystaje 70 mm ze szczęk; powrót ruchem szybkim idzie 1 mm na stronę nad surowym prętem, a koniec toczenia zostawia 15,2 mm do szczęk. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
       {(c) => (
         <g>
           <rect x={zx(-84)} y={ry(28)} width={zx(-70) - zx(-84)} height={ry(20) - ry(28)} className="szczeka" />
@@ -65,7 +65,7 @@ export function PassClear() {
           <T x={zx(-41)} y={ry(23.6)} anchor="middle" cls="t-mono t-sm">1 mm</T>
           <Dim x1={zx(-70)} y1={ry(14)} x2={zx(-54.8)} y2={ry(14)} off={0} label="15,2" c={c} cls="t-mono t-b t-sm" lside={-1} />
           <line x1={zx(-54.8)} y1={ry(18.2)} x2={zx(-54.8)} y2={ry(13.5)} className="p-ext" />
-          <T x={zx(-27)} y={ry(13.5)} anchor="middle" cls="t-mut t-sm">pręt Ø40</T>
+          <T x={zx(-27)} y={ry(13.5)} anchor="middle" cls="t-mut t-sm">pręt ⌀40</T>
         </g>
       )}
     </Fig>
@@ -81,7 +81,7 @@ export function FinishContour() {
   return (
     <Fig id="t32fc" code="G01" title="Kontur wykańczający z fazami" h={230} legend={["rap", "cut", "walek"]}
       notes={<><Code k="rap">G00 X14. Z2.</Code><Code k="cut">G01 X20. Z-1. F0.1</Code></>}
-      caption={<>Nóż wchodzi na fazę po jej przedłużeniu: z X14 Z2 linia 45° trafia dokładnie w początek fazy na czole. Ostre naroże przy Ø36 dostanie promień w lekcji T3.3, numery to kroki przykładu.</>}>
+      caption={<>Nóż wchodzi na fazę po jej przedłużeniu: z X14 Z2 linia 45° trafia dokładnie w początek fazy na czole. Ostre naroże przy ⌀36 dostanie promień w lekcji T3.3, numery to kroki przykładu.</>}>
       {() => (
         <g>
           <Walek m={m} pts={[[0, 9], ...pts.slice(1, 7), [-60, 18]]} polowa urwany />
@@ -106,16 +106,16 @@ export function RoughLayers() {
   const m = mapper(R, [10, 8, 340, 108]);
   const layers: [number, number, number][] = [[18.2, -54.8, 20], [16, -39.8, 18.2], [15.2, -39.8, 16], [12.75, -19.8, 15.2], [10.2, -19.8, 12.75]];
   return (
-    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta Ø40" h={124} legend={[["acc", "przejścia 1, 3, 5"], ["s2", "przejścia 2, 4"], "walek"]}
-      notes={<><Code k="cut">Ø36,4 → Ø32 → Ø30,4 → Ø25,5 → Ø20,4</Code></>}
-      caption={<>Każdy pas to jedno przejście; ostatnie na każdym stopniu zostawiają 0,2 mm na stronę (Ø +0,4) i 0,2 mm w Z na nóż wykańczający.</>}>
+    <Fig id="t32rl" code="ap" title="Pięć przejść zgrubnych z pręta ⌀40" h={124} legend={[["acc", "przejścia 1, 3, 5"], ["s2", "przejścia 2, 4"], "walek"]}
+      notes={<><Code k="cut">⌀36,4 → ⌀32 → ⌀30,4 → ⌀25,5 → ⌀20,4</Code></>}
+      caption={<>Każdy pas to jedno przejście; ostatnie na każdym stopniu zostawiają 0,2 mm na stronę (⌀ +0,4) i 0,2 mm w Z na nóż wykańczający.</>}>
       {() => (
         <g>
           {layers.map(([r, z, top], i) => (
             <g key={i}>
               <rect x={m.X(z)} y={m.Y(top)} width={-z * m.u} height={(top - r) * m.u} className={i % 2 ? "p-fill-s2" : "p-fill-acc"} />
               <line x1={m.X(0)} y1={m.Y(r)} x2={m.X(0) + (i === 1 ? 46 : 5)} y2={m.Y(r)} className="p-ext" />
-              <T x={m.X(0) + (i === 1 ? 49 : 8)} y={m.Y(r) + 3.5} cls="t-mono t-sm">{`Ø${(r * 2).toFixed(1).replace(".0", "").replace(".", ",")}`}</T>
+              <T x={m.X(0) + (i === 1 ? 49 : 8)} y={m.Y(r) + 3.5} cls="t-mono t-sm">{`⌀${(r * 2).toFixed(1).replace(".0", "").replace(".", ",")}`}</T>
             </g>
           ))}
           <Walek m={m} pts={[[0, 9], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 20], [-59, 20]]} polowa urwany />
@@ -132,9 +132,9 @@ export function StepArcs() {
   const m = mapper(R, [30, 8, 300, 206]);
   const u = m.u;
   return (
-    <Fig id="t33ar" code="G02 G03" title="Stopień Ø30 → Ø36: naroże wklęsłe i wypukłe" h={232} legend={["cut", "arc", "walek"]}
+    <Fig id="t33ar" code="G02 G03" title="Stopień ⌀30 → ⌀36: naroże wklęsłe i wypukłe" h={232} legend={["cut", "arc", "walek"]}
       notes={<><Code k="arc">Z-39. → G02 X32. Z-40. R1.</Code><Code k="arc">G01 X35. → G03 X36. Z-40.5 R0.5</Code></>}
-      caption={<>Widok od strony +Y (Z w prawo, X w górę, głowica tylna), nóż jedzie od czoła w stronę uchwytu. Promień wklęsły przy Ø30 to łuk G02, zaokrąglenie krawędzi Ø36 — G03.</>}>
+      caption={<>Widok od strony +Y (Z w prawo, X w górę, głowica tylna), nóż jedzie od czoła w stronę uchwytu. Promień wklęsły przy ⌀30 to łuk G02, zaokrąglenie krawędzi ⌀36 — G03.</>}>
       {(c) => (
         <g>
           <path d={`M ${P(m, -36.5, 15)} L ${P(m, -39, 15)} A ${u} ${u} 0 0 1 ${P(m, -40, 16)} L ${P(m, -40, 17.5)} A ${0.5 * u} ${0.5 * u} 0 0 0 ${P(m, -40.5, 18)} L ${P(m, -43, 18)} L ${P(m, -43, 13.8)} L ${P(m, -36.5, 13.8)} Z`} className="walek" />

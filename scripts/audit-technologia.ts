@@ -9,7 +9,7 @@
    • nazwa gatunku z przewodnika po materiałach (GC…, IC…, CB…) w innym artykule — tabele doboru są tylko w przewodniku.
   Raport (bez błędu): sekcje szablonu, których brakuje, artykuły bez rysunku, szkice do weryfikacji, artykuły Pro,
   źródła z rejestru bez wydania lub adresu, liczba wartości liczbowych do sprawdzenia ze źródłem,
-  symbole (Vc, fz, kc, hm…) w tekście bez dymka [[hasło|symbol]] w artykule, mniej niż 2 tagi.
+  symbole (vc, fz, kc, hm…) w tekście bez dymka [[hasło|symbol]] w artykule, mniej niż 2 tagi.
 */
 import { hasloHref } from "@/lib/glossaryIndex";
 import { readFileSync } from "node:fs";
@@ -38,7 +38,7 @@ const LICZBA = /\d+(?:[,.]\d+)?\s?(?:mm|m\/min|obr\/min|mm\/min|mm\/obr|µm|°|H
 
 /** Symbole z hasłem w słowniku: przy pierwszym wystąpieniu w tekście dymek [[hasło|symbol]] (audyt 2026-12-08). */
 const SYMBOLE: [string, string, string][] = ([
-  ["[Vv]c", "vc-prędkość-skrawania", "Vc"], ["fz", "fz-posuw-na-ostrze"], ["fn", "posuw-na-obrót"], ["vf", "posuw-minutowy"],
+  ["vc", "vc-prędkość-skrawania"], ["fz", "fz-posuw-na-ostrze"], ["fn", "posuw-na-obrót"], ["vf", "posuw-minutowy"],
   ["ap", "ap-głębokość-skrawania"], ["ae", "ae-szerokość-skrawania"], ["[kK]c1?", "kc-właściwy-opór-skrawania", "kc"], ["Pc", "pc-moc-skrawania"],
   ["Mc", "mc-moment-skrawania"], ["Tc", "tc-czas-skrawania"], ["De", "de-średnica-efektywna"], ["hex|hm", "pocienianie-wióra", "hex/hm"],
   ["rε", "promień-naroża-płytki"], ["κr?", "kąt-przystawienia", "κr"], ["VB", "vb-zużycie-przyłożenia"], ["R[atz]", "rz-chropowatość", "Ra/Rz"],

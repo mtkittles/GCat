@@ -53,24 +53,24 @@ export const f5_3: LessonDoc = {
     { t: "diagram", id: "f53-depth" },
 
     { t: "h", x: "Otwór pod gwint", id: "otwor" },
-    { t: "p", x: "Dla gwintów metrycznych zwykłych i gwintownika skrawającego średnica wiertła to w przybliżeniu średnica gwintu minus skok. Stąd wiertło Ø5 w lekcji F5.2. Gwintownik wygniatający nie usuwa materiału i potrzebuje większego otworu — średnicę podaje jego producent." },
+    { t: "p", x: "Dla gwintów metrycznych zwykłych i gwintownika skrawającego średnica wiertła to w przybliżeniu średnica gwintu minus skok. Stąd wiertło ⌀5 w lekcji F5.2. Gwintownik wygniatający nie usuwa materiału i potrzebuje większego otworu — średnicę podaje jego producent." },
     { t: "table", head: ["Gwint", "Skok P", "Wiertło"], rows: [
-      ["M4", "0,7", "Ø3,3"], ["M5", "0,8", "Ø4,2"], ["M6", "1", "Ø5,0"],
-      ["M8", "1,25", "Ø6,8"], ["M10", "1,5", "Ø8,5"], ["M12", "1,75", "Ø10,2"],
-    ], caption: "Gwintownik skrawający: D wiertła ≈ d − P, zaokrąglone do typowego wiertła. Tabele producentów mogą podawać nieco inne wartości (np. Ø6,7 lub Ø6,8 pod M8) — rozstrzyga zalecenie dla wybranego gwintownika." },
+      ["M4", "0,7", "⌀3,3"], ["M5", "0,8", "⌀4,2"], ["M6", "1", "⌀5,0"],
+      ["M8", "1,25", "⌀6,8"], ["M10", "1,5", "⌀8,5"], ["M12", "1,75", "⌀10,2"],
+    ], caption: "Gwintownik skrawający: D wiertła ≈ d − P, zaokrąglone do typowego wiertła. Tabele producentów mogą podawać nieco inne wartości (np. ⌀6,7 lub ⌀6,8 pod M8) — rozstrzyga zalecenie dla wybranego gwintownika." },
     { t: "p", x: "Płaszczyznę R przy gwintowaniu ustawia się często wyżej niż przy wierceniu — w tym przykładzie R5. Od R gwintownik i oś Z ruszają razem, a zapas nad materiałem daje im odcinek na rozpędzenie się w zsynchronizowanym ruchu. Ile zapasu potrzeba, zależy od maszyny i obrotów — sprawdź instrukcję." },
   ],
 
   worked: {
     title: "Gwinty M6 w płytce",
-    intro: "Sytuacja: w płytce są cztery otwory Ø5 z lekcji F5.2 — czubek wiertła w Z−18, pełna średnica do Z−17,1. Rysunek wymaga gwintu M6×1 na 12 mm pełnego zarysu. We wrzecionie gwintownik maszynowy z nakrojem 3 zwojów (założenie przykładu), S500. Numery kroków odpowiadają numerom na rysunku.",
+    intro: "Sytuacja: w płytce są cztery otwory ⌀5 z lekcji F5.2 — czubek wiertła w Z−18, pełna średnica do Z−17,1. Rysunek wymaga gwintu M6×1 na 12 mm pełnego zarysu. We wrzecionie gwintownik maszynowy z nakrojem 3 zwojów (założenie przykładu), S500. Numery kroków odpowiadają numerom na rysunku.",
     fig: "f53-run",
     steps: [
       { x: "Krok 1: na Fanucu tryb sztywny włącza się przed cyklem — kod ustawia parametr maszyny, najczęściej M29.", code: "M29 S500", line: 8 },
       { x: "Krok 2: płaszczyzna R5. Od niej obroty i oś Z ruszają razem, a 5 mm nad materiałem daje im odcinek na zsynchronizowany rozbieg.", code: "R5.", line: 10 },
       { x: "Krok 3: wejście. Na jeden obrót gwintownik wchodzi o skok 1 mm, więc posuw wynika z obrotów: 500 · 1.", code: "F500", line: 10 },
       { x: "Krok 4: koniec gwintownika o nakrój poniżej pełnego gwintu: 12 + 3.", code: "Z-15.", line: 10 },
-      { x: "Krok 5: kontrola otworu. Pełna Ø5 kończy się w Z−17,1, czyli pod końcem gwintownika zostaje zapas na wióry.", code: "17,1 − 15 = 2,1" },
+      { x: "Krok 5: kontrola otworu. Pełna ⌀5 kończy się w Z−17,1, czyli pod końcem gwintownika zostaje zapas na wióry.", code: "17,1 − 15 = 2,1" },
       { x: "Krok 6: na dnie cykl odwraca obroty i wykręca gwintownik tym samym torem do R5. Kroki 2–6 robi jeden blok:", code: "G84 X10. Y10. Z-15. R5. F500", line: 10 },
       { x: "Pozostałe otwory to same współrzędne — cykl jest modalny. Na koniec skasowanie cyklu.", code: "X70. → Y40. → X10. → G80", line: 11, lineTo: 14 },
     ],
@@ -96,7 +96,7 @@ export const f5_3: LessonDoc = {
       intro: "Posuw gwintowania i otwór pod gwint.",
       questions: [
         { kind: "gap", q: "Gwintujesz M10×1,5 cyklem G84 przy S300, posuw minutowy (G94). Jaki posuw F wpiszesz w bloku?", template: "F{0}", answers: [["450"]], why: "Gwintownik wchodzi o skok na każdy obrót: \\(F = S \\cdot P = 300 \\cdot 1,5 = 450\\) mm/min." },
-        { kind: "gap", q: "Jaką średnicę wiertła dobierzesz pod gwint M8×1,25 (gwintownik skrawający)?", template: "Ø{0}", answers: [["6.8", "6,8", "6.75", "6,75", "6.7", "6,7"]], why: "d − P = 8 − 1,25 = 6,75 → najbliższe typowe wiertło Ø6,8. Niektóre tabele podają Ø6,7 — rozstrzyga zalecenie producenta gwintownika." },
+        { kind: "gap", q: "Jaką średnicę wiertła dobierzesz pod gwint M8×1,25 (gwintownik skrawający)?", template: "⌀{0}", answers: [["6.8", "6,8", "6.75", "6,75", "6.7", "6,7"]], why: "d − P = 8 − 1,25 = 6,75 → najbliższe typowe wiertło ⌀6,8. Niektóre tabele podają ⌀6,7 — rozstrzyga zalecenie producenta gwintownika." },
         { kind: "gap", q: "Gwint M6×1, wymagane 10 mm pełnego gwintu, nakrój gwintownika 3 zwoje. Na jakie Z zaprogramujesz G84?", template: "Z{0}", answers: [["-13", "-13.", "-13.0"]], why: "Nakrój \\(3 \\cdot 1 = 3\\) mm, więc koniec gwintownika w Z−(10 + 3)." },
         { kind: "choice", q: "Ktoś wpisał `G84 X10. Y10. Z-12. R5. F500`, bo rysunek wymaga 12 mm gwintu M6×1. Gwintownik ma nakrój 3 zwojów. Gdzie skończy się pełny zarys gwintu?", options: ["około Z−9 — gwint o 3 mm za krótki", "w Z−12, jak w programie", "w Z−15", "w Z−17,1, na końcu pełnej średnicy"], answer: 0, why: "Z w G84 to koniec gwintownika. Nad nim pracuje nakrój 3 · 1 = 3 mm, który nie tnie pełnego zarysu — pełny gwint kończy się około 3 mm wyżej, w Z−9." },
         { kind: "choice", q: "Gwintownik M6×1, S600, w programie F500. Co się stanie?", options: ["posuw nie zgadza się ze skokiem — zerwany gwint albo złamany gwintownik", "gwint wyjdzie płytszy", "nic, sterowanie poprawi", "gwint wyjdzie lewy"], answer: 0, why: "Przy S600 potrzeba F600." },
@@ -123,11 +123,11 @@ export const f5_3: LessonDoc = {
   },
 
   quiz: [
-    { kind: "gap", review: "F5.2", q: "Wiertło 140°, Ø5. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["0.9", "0,9"]], why: "\\(l = \\frac{2,5}{\\tan 70^{\\circ}} = \\frac{2,5}{2,75} \\approx 0,9\\) mm. Skrót \\(0,18 \\cdot D\\) wynika z tego samego wzoru: \\(\\frac{1}{2 \\cdot \\tan 70^{\\circ}} \\approx 0,18\\) (lekcja F5.2)." },
+    { kind: "gap", review: "F5.2", q: "Wiertło 140°, ⌀5. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["0.9", "0,9"]], why: "\\(l = \\frac{2,5}{\\tan 70^{\\circ}} = \\frac{2,5}{2,75} \\approx 0,9\\) mm. Skrót \\(0,18 \\cdot D\\) wynika z tego samego wzoru: \\(\\frac{1}{2 \\cdot \\tan 70^{\\circ}} \\approx 0,18\\) (lekcja F5.2)." },
     { kind: "gap", q: "Gwintownik M6×1, S450, posuw minutowy (G94). Jaki posuw F wpiszesz w G84?", template: "F{0}", answers: [["450"]], why: "\\(F = 450 \\cdot 1 = 450\\) mm/min." },
     { kind: "choice", q: "Co robi G84 na dnie otworu?", options: ["odwraca obroty i wychodzi posuwem", "wychodzi ruchem szybkim", "zatrzymuje się na czas P", "cofa się o Q"], answer: 0, why: "Gwintownik musi się wykręcić tym samym torem." },
     { kind: "choice", q: "Co włącza `M29` na Fanucu?", options: ["gwintowanie sztywne", "chłodziwo", "wymianę narzędzia", "cykl G83"], answer: 0, why: "Sprzężenie obrotów wrzeciona z osią Z." },
-    { kind: "gap", q: "Jaką średnicę wiertła dobierzesz pod gwint M12×1,75 (gwintownik skrawający)?", template: "Ø{0}", answers: [["10.2", "10,2", "10.25", "10,25"]], why: "12 − 1,75 = 10,25 → Ø10,2." },
+    { kind: "gap", q: "Jaką średnicę wiertła dobierzesz pod gwint M12×1,75 (gwintownik skrawający)?", template: "⌀{0}", answers: [["10.2", "10,2", "10.25", "10,25"]], why: "12 − 1,75 = 10,25 → ⌀10,2." },
     { kind: "choice", q: "Dlaczego korektor posuwu zwykle nie działa podczas G84?", options: ["zmiana posuwu zniszczyłaby gwint", "bo G84 jest ruchem szybkim", "przez M29", "działa normalnie"], answer: 0, why: "Posuw musi dokładnie odpowiadać obrotom i skokowi." },
     { kind: "token", q: "Wskaż słowo, które musi być równe **S · P**.", block: "G84 X10. Y10. Z-15. R5. F500", answer: 5, why: "F500, bo \\(500 \\cdot 1 = 500\\)." },
   ],

@@ -28,16 +28,16 @@ describe("materiały obrabiane (dział Materiały, M1)", () => {
       for (const id of zrodlaGrupy(g)) expect(sources[id], `${g}: ${id}`).toBeDefined();
     }
   });
-  it("każda grupa ISO ma opis ze źródłem, a każdy zakres Vc ma źródło albo opis braku", () => {
+  it("każda grupa ISO ma opis ze źródłem, a każdy zakres vc ma źródło albo opis braku", () => {
     for (const g of GRUPY) expect(GRUPY_OPIS[g].zakres.src.length).toBeGreaterThan(0);
     for (const m of MATERIALY) for (const o of OBROBKI) expect(m.vc[o.k].narz.length, `${m.id} ${o.k}`).toBeGreaterThan(0);
-    // znane braki: IC908 nie podaje Vc dla stopów miedzi i stopów żaroodpornych
+    // znane braki: IC908 nie podaje vc dla stopów miedzi i stopów żaroodpornych
     const bez = MATERIALY.flatMap((m) => OBROBKI.filter((o) => !m.vc[o.k].src).map((o) => `${m.id}:${o.k}`));
     expect(bez.sort()).toEqual(["brass:wierc", "copper:wierc", "inconel:wierc"]);
   });
 });
 
-describe("09.01: status zakresu Vc i przekazanie do kalkulatora (raport 01–09, E5)", () => {
+describe("09.01: status zakresu vc i przekazanie do kalkulatora (raport 01–09, E5)", () => {
   const M = (id: string) => MATERIALY.find((m) => m.id === id)!;
   it("mosiądz, miedź i Inconel przy wierceniu: brak danych, bez liczb w kalkulatorze", () => {
     for (const id of ["brass", "copper", "inconel"]) {

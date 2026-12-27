@@ -12,7 +12,7 @@ export interface Nastawy {
   /** wydajność [cm³/min], czas 100 mm w materiale [s], objętość [cm³] */
   q: number; t: number; v: number;
 }
-/** S z Vc, ucięte do `limit`; F z fz albo podane z góry (`f`), gdy zostaje stara wartość. */
+/** S z vc, ucięte do `limit`; F z fz albo podane z góry (`f`), gdy zostaje stara wartość. */
 export function nastawy({ limit = Infinity, f }: { limit?: number; f?: number } = {}): Nastawy {
   const { d, z, vc, fz, ap, ae, l } = DOBOR;
   const s = Math.min(limit, Math.round((1000 * vc) / (Math.PI * d))), F = f ?? Math.round(fz * z * s);

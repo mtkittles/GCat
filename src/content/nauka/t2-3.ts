@@ -60,14 +60,14 @@ export const t2_3: LessonDoc = {
 
   worked: {
     title: "Planowanie czoła wałka",
-    intro: "Sytuacja: pręt Ø40, nóż CNMG z narożem R0,8 (kierunek ostrza 3, korekcja promienia wyłączona), `G96 S200`, `G50 S3000`. Trzeba splanować czoło na Z0, zbierając ok. 0,5 mm. Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: pręt ⌀40, nóż CNMG z narożem R0,8 (kierunek ostrza 3, korekcja promienia wyłączona), `G96 S200`, `G50 S3000`. Trzeba splanować czoło na Z0, zbierając ok. 0,5 mm. Numery na rysunku to numery kroków.",
     fig: "t23-pass",
     steps: [
       { x: "Dojazd ruchem szybkim na Z0, poza średnicą pręta.", code: "G00 X44. Z0.", line: 8 },
       { x: "Przejście przez oś z posuwem wykańczającym. Koniec za osią: \\(X = -2 \\cdot 0,8 = -1,6\\).", code: "G01 X-1.6 F0.15", line: 9 },
       { x: "Odjazd od czoła w Z, zanim nóż wróci w X.", code: "G00 Z2.", line: 10 },
     ],
-    result: "Od Ø21 w dół obroty stoją na limicie, więc posuw minutowy też przestaje rosnąć: \\(v_f = 0,15 \\cdot 3000 = 450\\) mm/min.",
+    result: "Od ⌀21 w dół obroty stoją na limicie, więc posuw minutowy też przestaje rosnąć: \\(v_f = 0,15 \\cdot 3000 = 450\\) mm/min.",
     story: { program: story, from: 7, bar: { d: 40, z: [-70, 0.5] } },
   },
 
@@ -89,7 +89,7 @@ export const t2_3: LessonDoc = {
       intro: "Posuw, chropowatość i czas.",
       questions: [
         { kind: "gap", q: "f = 0,15 mm/obr, naroże rε = 0,8 mm. Ile wynosi teoretyczna wysokość nierówności Rt (µm, do 0,1)?", template: "{0} µm", answers: [["3.5", "3,5"]], why: "\\(R_t = \\frac{0,15^2}{8 \\cdot 0,8} \\cdot 1000 \\approx 3,5\\) µm." },
-        { kind: "choice", q: "W przykładzie koniec przejścia zmieniono z `X-1.6` na `X0.`. Co zostanie na czole?", options: ["czopek w środku, o średnicy u podstawy ok. 1,6 mm", "nic — X0 to środek", "wgłębienie w środku czoła", "zadzior na krawędzi Ø40"], answer: 0, why: "Przy X0 punkt P stoi na osi, ale czoło styka się z narożem 0,8 mm wyżej. Środek o promieniu ok. 0,8 mm zostaje nietoczony — czopek o średnicy ok. 1,6 mm." },
+        { kind: "choice", q: "W przykładzie koniec przejścia zmieniono z `X-1.6` na `X0.`. Co zostanie na czole?", options: ["czopek w środku, o średnicy u podstawy ok. 1,6 mm", "nic — X0 to środek", "wgłębienie w środku czoła", "zadzior na krawędzi ⌀40"], answer: 0, why: "Przy X0 punkt P stoi na osi, ale czoło styka się z narożem 0,8 mm wyżej. Środek o promieniu ok. 0,8 mm zostaje nietoczony — czopek o średnicy ok. 1,6 mm." },
         { kind: "gap", q: "f = 0,25 mm/obr, n = 1200 obr/min. Ile wynosi posuw minutowy vf (mm/min)?", template: "{0}", answers: [["300"]], why: "\\(v_f = 0,25 \\cdot 1200 = 300\\) mm/min." },
         { kind: "gap", q: "Nóż z narożem R1,2 planuje czoło do osi (model z lekcji, bez korekcji). Do jakiego X ma dojechać punkt P?", template: "X{0}", answers: [["-2.4", "-2,4"]], why: "−2 · 1,2." },
       ],
@@ -98,7 +98,7 @@ export const t2_3: LessonDoc = {
 
   pitfalls: [
     { title: "Posuw na obrót przy G98", x: "`F0.2` przy aktywnym posuwie minutowym to 0,2 mm/min — nóż prawie stoi w materiale. Blok startowy z G99 (T1.3) chroni przed tym." },
-    { title: "Planowanie tylko do X0", x: "Przejście kończy się w X0. Naroże R0,8 zostawia w środku czoła czop Ø1,6 — widoczny i wyczuwalny, a przy nakiełku przeszkadza." },
+    { title: "Planowanie tylko do X0", x: "Przejście kończy się w X0. Naroże R0,8 zostawia w środku czoła czop ⌀1,6 — widoczny i wyczuwalny, a przy nakiełku przeszkadza." },
     { title: "Za mały posuw wykańczający", x: "f = 0,03 dla gładszej powierzchni. Płytka przestaje łamać wiór, a ostrze zaczyna trzeć zamiast skrawać — powierzchnia bywa gorsza niż przy f = 0,1." },
   ],
 

@@ -11,7 +11,7 @@ export function ThreadProfile() {
   const naBoku = (r: number) => ({ dx: r / 2, dy: r * Math.cos(Math.PI / 6) }), k = naBoku(g.ostrze / Math.cos(Math.PI / 6)), l = naBoku(44);
   return (
     <Fig id="t71pr" code="M20×1,5" title="Gwint M20×1,5 — zarys zwoju" h={196} legend={["acc", "dim", "walek"]}
-      notes={<><Code k="acc">h3 = 0,6134 · P = 0,92</Code><Code k="acc">rdzeń: 20 − 2 · 0,92 = Ø18,16</Code></>}
+      notes={<><Code k="acc">h3 = 0,6134 · P = 0,92</Code><Code k="acc">rdzeń: 20 − 2 · 0,92 = ⌀18,16</Code></>}
       caption={<>Kąt zarysu 60°, skok P = 1,5 mm, wysokość zwoju gwintu zewnętrznego h3 ≈ 0,6134 · P, dno zaokrąglone. W programie: średnica rdzenia X18.16 i wysokość zwoju P920 (w mikrometrach).</>}>
       {(c) => (
         <g>
@@ -27,8 +27,8 @@ export function ThreadProfile() {
           <Dim x1={x0 + 2 * p} y1={yg - 20} x2={x0 + 3 * p} y2={yg - 20} label="P 1,5" c={c} cls="t-mono t-acc t-b" />
           <Dim x1={318} y1={yg} x2={318} y2={yd} label="" c={c} />
           <T x={324} y={(yg + yd) / 2 + 4} cls="t-mono t-acc t-b">0,92</T>
-          <T x={20} y={yg - 8} cls="t-mono">Ø20</T>
-          <T x={20} y={yd + 16} cls="t-mono">Ø18,16</T>
+          <T x={20} y={yg - 8} cls="t-mono">⌀20</T>
+          <T x={20} y={yd + 16} cls="t-mono">⌀18,16</T>
         </g>
       )}
     </Fig>
@@ -81,7 +81,7 @@ export function G32Pass() {
           <T x={X(5) - 6} y={Y(11) - 8} anchor="end" cls="t-mono t-b">X22 Z5</T>
           <T x={X(-6)} y={Y(9.7) - 6} anchor="middle" cls="t-cut t-b">G32 Z-17. F1.5</T>
           <T x={X(-18)} y={Y(8.5) + 14} anchor="middle" cls="t-mut t-sm">podcięcie</T>
-          <T x={X(-8)} y={Y(8.5) + 14} anchor="middle" cls="t-mut t-sm">czop Ø20</T>
+          <T x={X(-8)} y={Y(8.5) + 14} anchor="middle" cls="t-mut t-sm">czop ⌀20</T>
         </g>
       )}
     </Fig>
@@ -95,7 +95,7 @@ export function ThreadJob() {
   return (
     <Fig id="t71jb" code="G76" title="M20×1,5: od Z5 do podcięcia w Z−17" h={236} legend={["rap", "cut", "acc", "walek"]}
       notes={<><Code k="acc">G76 P010060 Q50 R0.05</Code><Code k="acc">G76 X18.16 Z-17. P920 Q300 F1.5</Code></>}
-      caption={<>Gwint zaczyna się w Z5, ponad trzy skoki przed czołem, i kończy w podcięciu Z−16…−20, przed stopniem Ø30. Pierwsze przejście schodzi na Ø19,4, ostatnie na rdzeń Ø18,16 (skala promieniowa powiększona).</>}>
+      caption={<>Gwint zaczyna się w Z5, ponad trzy skoki przed czołem, i kończy w podcięciu Z−16…−20, przed stopniem ⌀30. Pierwsze przejście schodzi na ⌀19,4, ostatnie na rdzeń ⌀18,16 (skala promieniowa powiększona).</>}>
       {(c) => (
         <g>
           <Walek m={{ X: zx, Y: ry }} pts={[[0, 10], [-16, 10], [-16, 8.5], [-20, 8.5], [-20, 14], [-21, 15], [-30, 15]]} polowa od={7} urwany />
@@ -111,8 +111,8 @@ export function ThreadJob() {
           <Step x={zx(-18)} y={ry(11.2)} n={2} />
           <Step x={zx(1)} y={ry(10.5)} n={3} />
           <Step x={zx(9.5)} y={ry(11)} n={4} />
-          <T x={zx(-25)} y={ry(11.5)} anchor="middle" cls="t-mut t-sm">stopień Ø30</T>
-          <T x={zx(-4)} y={ry(7.6)} anchor="middle" cls="t-mut t-sm">czop Ø20</T>
+          <T x={zx(-25)} y={ry(11.5)} anchor="middle" cls="t-mut t-sm">stopień ⌀30</T>
+          <T x={zx(-4)} y={ry(7.6)} anchor="middle" cls="t-mut t-sm">czop ⌀20</T>
           <line x1={zx(0)} y1={ry(7)} x2={zx(0)} y2={ry(12)} className="p-cons" strokeDasharray="3 3" />
           <T x={zx(0.4)} y={ry(12)} cls="t-mut t-sm">Z0</T>
         </g>
@@ -134,7 +134,7 @@ export function G32Depths() {
       {() => (
         <g>
           <line x1={20} y1={top} x2={340} y2={top} className="p-cons" />
-          <T x={24} y={top - 6} cls="t-mut t-sm">Ø20</T>
+          <T x={24} y={top - 6} cls="t-mut t-sm">⌀20</T>
           {depths.map(([d, x, n], i) => (
             <g key={x}>
               <polyline points={v(d)} className={i === depths.length - 1 ? "p-acc thick" : "p-cut"} style={{ fill: "none" }} />

@@ -188,7 +188,7 @@ function BlockPanel({ editor }: { editor: Editor }) {
     <Group title={a.kind === "obliczenie" ? "Obliczenie" : "Wzór"}>
       <Seg label="Rodzaj" value={a.kind === "obliczenie" ? "obliczenie" : "wzor"} options={[["wzor", "Wzór w ramce"], ["obliczenie", "Obliczenie"]]} onChange={(v) => set({ kind: v === "obliczenie" ? "obliczenie" : null })} />
       <WzorPole value={String(a.f ?? "")} onChange={(v) => set({ f: v })} />
-      {a.kind !== "obliczenie" && <Text label="Legenda" rows={4} value={String(a.legend ?? "")} placeholder="n — obroty wrzeciona [obr/min]; D — średnica [mm]" onChange={(v) => set({ legend: v })} hint="Wpisy rozdzielone średnikiem i spacją: symbol — znaczenie [jednostka]. Symbol w tym samym zapisie co wzór (V_c, \kappa_r, \propto)." />}
+      {a.kind !== "obliczenie" && <Text label="Legenda" rows={4} value={String(a.legend ?? "")} placeholder="n — obroty wrzeciona [obr/min]; D — średnica [mm]" onChange={(v) => set({ legend: v })} hint="Wpisy rozdzielone średnikiem i spacją: symbol — znaczenie [jednostka]. Symbol w tym samym zapisie co wzór (v_c, \kappa_r, \propto)." />}
       <Text label={a.kind === "obliczenie" ? "Opis (opcjonalnie)" : "Podpis nad wzorem"} value={String(a.caption ?? "")} onChange={(v) => set({ caption: v || null })}
         hint={captionError(String(a.f ?? ""), String(a.caption ?? "")) ?? "Kilka wzorów jeden pod drugim: opisy rozdzielone średnikiem, w kolejności wierszy (np. Obroty wrzeciona; Posuw minutowy) — opis nad każdym wzorem."} />
     </Group>

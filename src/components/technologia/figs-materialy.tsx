@@ -4,7 +4,7 @@ import { CwInconel, CwTwardosc, MaterialWiersz, OdRysunku, OdRysunkuSprawdz } fr
 
 /*
   Rysunki V3.5b (dział Materiały): zakresy prędkości skrawania i skrawalność z publikacji ISCAR.
-  Pasek = zakres Vc z tabeli. Bez kreski startu: producent nie podaje wartości początkowej dla tych tabel (raport 01–09, 09.01).
+  Pasek = zakres vc z tabeli. Bez kreski startu: producent nie podaje wartości początkowej dla tych tabel (raport 01–09, 09.01).
 */
 
 type Row = { g: string; n: string; bars: { k: "acc" | "dim"; a: number; b: number }[] };
@@ -21,7 +21,7 @@ function RangeBars({ rows, max, step, x0 = 118, y0 = 36, dy = 34 }: { rows: Row[
           <T x={sx(v)} y={yb + 14} anchor="middle" cls="t-sm t-mut">{v}</T>
         </g>
       ))}
-      <T x={x1} y={yb + 30} anchor="end" cls="t-sm t-mut">Vc [m/min]</T>
+      <T x={x1} y={yb + 30} anchor="end" cls="t-sm t-mut">vc [m/min]</T>
       {rows.map((r, i) => {
         const y = y0 + i * dy, h = r.bars.length > 1 ? 9 : 12;
         return (
@@ -55,7 +55,7 @@ export function SteelVc() {
   return (
     <Fig id="tst" code="P" title="Prędkość skrawania stali według ISCAR" h={206}
       legend={[["acc", "toczenie, IC8250"], ["dim", "frezowanie, karta 4557"]]}
-      caption={<>Zakresy Vc z tabel ISCAR dla czterech grup VDI 3323. Producent nie podaje tu wartości na start; dobierasz ją według warunków.</>}>
+      caption={<>Zakresy vc z tabel ISCAR dla czterech grup VDI 3323. Producent nie podaje tu wartości na start; dobierasz ją według warunków.</>}>
       {() => <RangeBars rows={rows} max={400} step={100} />}
     </Fig>
   );
@@ -71,9 +71,9 @@ export function StainlessGrades() {
     { g: "IC6025", n: "CVD", bars: [{ k: "acc", a: 120, b: 180 }] },
   ];
   return (
-    <Fig id="tsm" code="M" title="Toczenie stali austenitycznej — Vc według gatunku" h={232}
-      legend={[["acc", "zakres Vc, grupa 14"]]}
-      caption={<>Ta sama grupa materiałowa i pięć gatunków płytek ISCAR; każdy gatunek ma inny zakres Vc.</>}>
+    <Fig id="tsm" code="M" title="Toczenie stali austenitycznej — vc według gatunku" h={232}
+      legend={[["acc", "zakres vc, grupa 14"]]}
+      caption={<>Ta sama grupa materiałowa i pięć gatunków płytek ISCAR; każdy gatunek ma inny zakres vc.</>}>
       {() => <RangeBars rows={rows} max={300} step={50} dy={30} />}
     </Fig>
   );
@@ -132,7 +132,7 @@ export function NonFerrousVc() {
   return (
     <Fig id="tal" code="N" title="Toczenie aluminium i miedzi — węglik a PCD" h={206}
       legend={[["acc", "węglik IC20"], ["dim", "PCD"]]}
-      caption={<>Zakresy Vc z tabel ISCAR dla tych samych grup materiałowych; ostrze PCD ma zakresy przesunięte ku większym prędkościom.</>}>
+      caption={<>Zakresy vc z tabel ISCAR dla tych samych grup materiałowych; ostrze PCD ma zakresy przesunięte ku większym prędkościom.</>}>
       {() => <RangeBars rows={rows} max={2500} step={500} />}
     </Fig>
   );
@@ -149,8 +149,8 @@ export function HeatResistantVc() {
   ];
   return (
     <Fig id="tsr" code="S" title="Toczenie grupy S gatunkiem IC806" h={232}
-      legend={[["acc", "zakres Vc, IC806"]]}
-      caption={<>Zakresy Vc z jednej tabeli ISCAR: utwardzone stopy niklu mają kilka razy niższe Vc niż czysty tytan.</>}>
+      legend={[["acc", "zakres vc, IC806"]]}
+      caption={<>Zakresy vc z jednej tabeli ISCAR: utwardzone stopy niklu mają kilka razy niższe vc niż czysty tytan.</>}>
       {() => <RangeBars rows={rows} max={250} step={50} dy={30} />}
     </Fig>
   );

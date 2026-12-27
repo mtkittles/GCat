@@ -1,7 +1,7 @@
 import type { LessonDoc } from "@/lib/lesson";
 
 /*
-  Zadanie końcowe ścieżki toczenia: inny wałek (pręt Ø50, średnice Ø26/Ø36/Ø46)
+  Zadanie końcowe ścieżki toczenia: inny wałek (pręt ⌀50, średnice ⌀26/⌀36/⌀46)
   i nóż zgrubny o innym promieniu ostrza (R0,4 zamiast R0,8). Uczeń pisze cały program.
 */
 
@@ -59,8 +59,8 @@ export const t9_1: LessonDoc = {
     { t: "h", x: "Co się zmienia", id: "zmiany" },
     { t: "p", x: "Program wałka z kursu powstawał po kawałku. Tu dostajesz nowy rysunek i piszesz program od pustej strony: planowanie czoła, cykl zgrubny G71 i wykańczanie G70 z korekcją promienia ostrza. Układ programu jest znany, liczby — nowe." },
     { t: "table", head: ["", "Wałek z kursu", "Nowy wałek"], rows: [
-      ["Surówka", "pręt Ø40", "pręt Ø50"],
-      ["Średnice", "Ø20, Ø30, Ø36", "Ø26, Ø36, Ø46"],
+      ["Surówka", "pręt ⌀40", "pręt ⌀50"],
+      ["Średnice", "⌀20, ⌀30, ⌀36", "⌀26, ⌀36, ⌀46"],
       ["Fazy i promienie", "1 × 45°, R1, R0,5", "1,5 × 45°, 1 × 45°, R1"],
       ["Nóż zgrubny", "CNMG R0,8", "CNMG R0,4"],
       ["Nóż wykańczający", "VBMT R0,4", "VBMT R0,2"],
@@ -72,7 +72,7 @@ export const t9_1: LessonDoc = {
     { t: "note", kind: "info", x: "Wzór −2·rε dotyczy noża z kierunkiem ostrza 3 i programowania bez korekcji. Przy innym położeniu noża i innym kierunku ostrza sprawdź geometrię na rysunku narzędzia." },
 
     { t: "h", x: "Kontur dla G71", id: "kontur" },
-    { t: "p", x: "Kontur między N10 i N20 zaczyna się w punkcie startu cyklu, tu Z2. Dlatego faza przy czole jest przedłużona do Z2. Faza 1,5 × 45° na Ø26 kończy się w Z−1,5. Na każdy 1 mm w Z średnica zmienia się o 2 mm, więc w Z2 wypada X19 (lekcja T0.2). Kontur jest monotoniczny: X nie maleje, Z nie rośnie. Tego wymaga G71 typu I (lekcja T5.1)." },
+    { t: "p", x: "Kontur między N10 i N20 zaczyna się w punkcie startu cyklu, tu Z2. Dlatego faza przy czole jest przedłużona do Z2. Faza 1,5 × 45° na ⌀26 kończy się w Z−1,5. Na każdy 1 mm w Z średnica zmienia się o 2 mm, więc w Z2 wypada X19 (lekcja T0.2). Kontur jest monotoniczny: X nie maleje, Z nie rośnie. Tego wymaga G71 typu I (lekcja T5.1)." },
     { t: "diagram", id: "t91-contour" },
 
     { t: "h", x: "Plan programu", id: "plan" },
@@ -92,10 +92,10 @@ export const t9_1: LessonDoc = {
     fig: "t91-contour",
     steps: [
       { x: "Początek konturu: faza 1,5 × 45° przedłużona do Z2. Na 3,5 mm drogi w Z średnica zmienia się o 7 mm: 26 − 7 = 19.", code: "N10 G00 X19." },
-      { x: "Faza do Ø26 w Z−1,5, potem walec Ø26 do Z−22.", code: "G01 X26. Z-1.5 F0.1  Z-22." },
-      { x: "Czoło stopnia do początku fazy 1 × 45° i faza do Ø36.", code: "X34.  X36. Z-23." },
-      { x: "Walec Ø36 do Z−38, czoło stopnia do X44 i łuk R1 na krawędzi Ø46.", code: "Z-38.  X44.  G03 X46. Z-39. R1." },
-      { x: "Walec Ø46 do Z−50 i wyjście nad pręt Ø50.", code: "G01 Z-50.  N20 X52." },
+      { x: "Faza do ⌀26 w Z−1,5, potem walec ⌀26 do Z−22.", code: "G01 X26. Z-1.5 F0.1  Z-22." },
+      { x: "Czoło stopnia do początku fazy 1 × 45° i faza do ⌀36.", code: "X34.  X36. Z-23." },
+      { x: "Walec ⌀36 do Z−38, czoło stopnia do X44 i łuk R1 na krawędzi ⌀46.", code: "Z-38.  X44.  G03 X46. Z-39. R1." },
+      { x: "Walec ⌀46 do Z−50 i wyjście nad pręt ⌀50.", code: "G01 Z-50.  N20 X52." },
     ],
     result: "Każdy punkt to wymiar z rysunku albo różnica wymiarów: średnice wprost, a fazy i łuk — z ich długości. Ten sam kontur obsłuży G71 i G70.",
   },
@@ -106,7 +106,7 @@ export const t9_1: LessonDoc = {
       intro: "Zanim napiszesz program — przewiduj.",
       questions: [
         { kind: "choice", q: "Program planowania napisano dla noża R0,4 (`X-0.8`), ale w głowicy jest nóż R0,8 z kursu. Co zobaczysz na czole?", options: ["czopek w środku czoła, o średnicy ok. 0,8 mm", "czyste czoło", "wgłębienie w środku", "alarm sterowania"], answer: 0, why: "Nóż R0,8 potrzebuje przejazdu do X−1,6. Kończąc w X−0,8, zostawia w środku nietoczony czopek o średnicy ok. \\(2 \\cdot (0,8 - 0,4) = 0,8\\) mm. Odwrotna sytuacja, X−1,6 przy nożu R0,4, tylko wydłuża ruch za osią." },
-        { kind: "gap", q: "Faza 1,5 × 45° na Ø26 przedłużona do Z2. Jaki X zapiszesz w N10?", template: "X{0}", answers: [["19"]], why: "Od Z2 do Z−1,5 jest 3,5 mm. Średnica zmienia się o \\(2 \\cdot 3,5 = 7\\) mm: \\(26 - 7 = 19\\)." },
+        { kind: "gap", q: "Faza 1,5 × 45° na ⌀26 przedłużona do Z2. Jaki X zapiszesz w N10?", template: "X{0}", answers: [["19"]], why: "Od Z2 do Z−1,5 jest 3,5 mm. Średnica zmienia się o \\(2 \\cdot 3,5 = 7\\) mm: \\(26 - 7 = 19\\)." },
         { kind: "choice", q: "Kontur ma zostać obrobiony nożem R0,2 zamiast R0,4. Co zmieniasz w programie z G42?", options: ["nic w konturze — promień i kierunek ostrza są w korekcji narzędzia", "wszystkie współrzędne fazy", "G42 na G41", "X w N10"], answer: 0, why: "Z korekcją promienia ostrza program opisuje kontur z rysunku, a sterowanie liczy przesunięcie z danych narzędzia (lekcja T4.1)." },
       ],
     },
@@ -133,8 +133,8 @@ export const t9_1: LessonDoc = {
   ],
 
   pitfalls: [
-    { title: "Stare liczby z poprzedniego wałka", x: "Program przerobiony z wałka z kursu: zostało `X-1.6` w planowaniu albo `G00 X42.` przed cyklem przy pręcie Ø50. Przy X42 start cyklu leży poniżej średnicy pręta — patrz niżej. Pisząc od nowa, bierz każdą liczbę z nowego rysunku i nowej karty narzędzi." },
-    { title: "Start cyklu poniżej średnicy pręta", danger: true, x: "Cykl liczy przejścia od punktu startu, jakby tam kończyła się surówka. Przy pręcie Ø50 i starcie w X42 pierwsze przejście schodzi do X39, czyli bierze 5,5 mm na stronę zamiast 1,5. Start w X52 leży 1 mm nad prętem." },
+    { title: "Stare liczby z poprzedniego wałka", x: "Program przerobiony z wałka z kursu: zostało `X-1.6` w planowaniu albo `G00 X42.` przed cyklem przy pręcie ⌀50. Przy X42 start cyklu leży poniżej średnicy pręta — patrz niżej. Pisząc od nowa, bierz każdą liczbę z nowego rysunku i nowej karty narzędzi." },
+    { title: "Start cyklu poniżej średnicy pręta", danger: true, x: "Cykl liczy przejścia od punktu startu, jakby tam kończyła się surówka. Przy pręcie ⌀50 i starcie w X42 pierwsze przejście schodzi do X39, czyli bierze 5,5 mm na stronę zamiast 1,5. Start w X52 leży 1 mm nad prętem." },
     { title: "Kontur niemonotoniczny w G71 typu I", x: "Podcięcie albo rowek wpisane między N10 i N20. G71 typu I wymaga, żeby X tylko rósł, a Z tylko malał — inaczej sterowanie zgłasza alarm albo, zależnie od wersji, wymaga typu II. Rowki toczy się osobną operacją (lekcja T6.1)." },
   ],
 
@@ -151,8 +151,8 @@ export const t9_1: LessonDoc = {
   quiz: [
     { kind: "choice", review: "T2.3", q: "Do jakiego X planujesz czoło nożem R0,4 z kierunkiem ostrza 3, bez korekcji?", options: ["X−0,8", "X0", "X−0,4", "X−1,6"], answer: 0, why: "Za oś o \\(2 \\cdot r_{\\varepsilon}\\), a X jest w średnicy: \\(2 \\cdot 0,4 = 0,8\\)." },
     { kind: "choice", review: "T5.1", q: "Dlaczego kontur N10–N20 zaczyna się na Z2, a nie na Z0?", options: ["bo cykl startuje z Z2, a kontur musi zacząć się w punkcie startu w Z", "bo Z0 jest zajęte przez G54", "bo faza wymaga Z2", "bez powodu"], answer: 0, why: "G71 prowadzi przejścia od punktu startu. Przedłużenie fazy do Z2 daje ciągły kontur od tego punktu." },
-    { kind: "gap", q: "Faza 1 × 45° na krawędzi Ø36 zaczyna się na czole stopnia w Z−22. Jaki X ma początek fazy?", template: "X{0}", answers: [["34"]], why: "36 − 2 · 1 = 34." },
-    { kind: "choice", q: "Gdzie ustawisz punkt startu cyklu przy pręcie Ø50?", options: ["nad prętem, np. X52", "na Ø46", "na osi", "na Ø26"], answer: 0, why: "Start nad surówką, z zapasem — tak jak X42 nad prętem Ø40 w kursie." },
+    { kind: "gap", q: "Faza 1 × 45° na krawędzi ⌀36 zaczyna się na czole stopnia w Z−22. Jaki X ma początek fazy?", template: "X{0}", answers: [["34"]], why: "36 − 2 · 1 = 34." },
+    { kind: "choice", q: "Gdzie ustawisz punkt startu cyklu przy pręcie ⌀50?", options: ["nad prętem, np. X52", "na ⌀46", "na osi", "na ⌀26"], answer: 0, why: "Start nad surówką, z zapasem — tak jak X42 nad prętem ⌀40 w kursie." },
     { kind: "choice", q: "Co zmieni się w programie z G42, gdy nóż wykańczający R0,2 zastąpisz R0,4?", options: ["nic w programie — zmieniają się dane narzędzia", "współrzędne konturu", "G70 na G71", "punkt startu cyklu"], answer: 0, why: "Kontur jest zapisany z rysunku; promień i kierunek ostrza siedzą w korekcji." },
   ],
 

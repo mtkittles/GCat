@@ -19,7 +19,7 @@ short: >-
 seoTitle: G50 — limit obrotów i ustawienie układu (tokarka)
 desc: >-
   Przy **G96** obroty rosną, gdy nóż zbliża się do osi, bo maleje średnica. Na
-  średnicy 2 mm przy Vc = 200 m/min wrzeciono dążyłoby do około 32 000 obr/min.
+  średnicy 2 mm przy vc = 200 m/min wrzeciono dążyłoby do około 32 000 obr/min.
   **G50 S2500** ogranicza je do 2500.
 
 
@@ -76,8 +76,8 @@ example:
 
 Przy G96 sterowanie liczy obroty z zadanej prędkości skrawania i bieżącej średnicy:
 
-<Wzor f="n = \frac{1000 \cdot V_c}{\pi \cdot D}" legend="n — obroty wrzeciona [obr/min]; V_c — prędkość skrawania [m/min]; D — średnica toczona [mm]" caption="Obroty wrzeciona" />
+<Wzor f="n = \frac{1000 \cdot v_c}{\pi \cdot D}" legend="n — obroty wrzeciona [obr/min]; v_c — prędkość skrawania [m/min]; D — średnica toczona [mm]" caption="Obroty wrzeciona" />
 
-Przykład: Vc = 200 m/min na średnicy 2 mm. Bez limitu G50 S2500 wrzeciono dążyłoby do:
+Przykład: vc = 200 m/min na średnicy 2 mm. Bez limitu G50 S2500 wrzeciono dążyłoby do:
 
 <Wzor f="n = \frac{1000 \cdot 200}{\pi \cdot 2} \approx 31\,831\ \text{obr/min}" kind="obliczenie" />

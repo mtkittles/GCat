@@ -16,7 +16,7 @@ vi.mock("next/link", () => ({ default: ({ href, children, ...p }: { href: string
 const sims = (plik: string) => [...readFileSync(`content/technologia/narzedzia/${plik}.mdx`, "utf8").matchAll(/<Sim mode="mill"[^>]*>\s*```\n([\s\S]*?)\n\s*```/g)].map((m) => m[1].split("\n").map((l) => l.replace(/^ {2}/, "")).join("\n"));
 
 describe("rozwiertak: wymaganie i naddatek", () => {
-  it("Ø10 H7 = 10,000–10,015 (przedział powyżej 6 do 10), Ø30 H7 = 30,000–30,021", () => {
+  it("⌀10 H7 = 10,000–10,015 (przedział powyżej 6 do 10), ⌀30 H7 = 30,000–30,021", () => {
     expect(granicaH7(10)).toEqual({ min: 10, max: 10.015, it: 15 }); expect(granicaH7(30).max).toBe(30.021); expect(granicaH7(6).it).toBe(12);
   });
   it("odczyty 10,006 i 10,012 w granicach, 10,018 ponad górną o 3 µm; sprawdzian: nieprzechodni wchodzi tylko w trzeci", () => {
@@ -24,7 +24,7 @@ describe("rozwiertak: wymaganie i naddatek", () => {
     expect([10.006, 10.012].map((d) => wzgledemGranic(d, g).stan)).toEqual(["w", "w"]); expect(wzgledemGranic(10.018, g)).toEqual({ stan: "ponad", um: 3 });
     expect([10.006, 10.012, 10.018].map((d) => sprawdzian(d, g).wynik)).toEqual(["dobry", "dobry", "za duży"]); expect(sprawdzian(9.999, g).wynik).toBe("za mały");
   });
-  it("naddatek: 9,8 → 0,2 / 0,1; zmierzone 9,86 → 0,14 / 0,07; przy e = 0,10 warstwa znika; Hartner Ø10 = 0,2", () => {
+  it("naddatek: 9,8 → 0,2 / 0,1; zmierzone 9,86 → 0,14 / 0,07; przy e = 0,10 warstwa znika; Hartner ⌀10 = 0,2", () => {
     expect(naddatek(10, 9.8)).toEqual({ a: 0.2, a2: 0.1 }); expect(naddatek(10, 9.86)).toEqual({ a: 0.14, a2: 0.07 });
     expect(warstwaZakres(10, 9.8, 0.1).min).toBe(0); expect(naddatekHartner(10)).toEqual({ do: 10, od: 0.2, dla: 0.2 }); expect(naddatekHartner(20)!.od).toBe(0.3);
     expect(warstwa(10, 9.8, 0.1, 0)).toBeCloseTo(0, 9); expect(warstwa(10, 9.8, 0.1, Math.PI)).toBeCloseTo(0.2, 9);
@@ -35,7 +35,7 @@ describe("rozwiertak: wymaganie i naddatek", () => {
 });
 
 describe("rozwiertak: przejście przez płytę, prędkości i czas", () => {
-  it("Ø9,8 do Z−23: przy 140° pełna Ø 1,217 mm pod płytą, przy 118° tylko 0,056 mm", () => {
+  it("⌀9,8 do Z−23: przy 140° pełna ⌀ 1,217 mm pod płytą, przy 118° tylko 0,056 mm", () => {
     expect(-20 - pelnaDo(-23, 9.8, 140)).toBeCloseTo(1.217, 3); expect(-20 - pelnaDo(-23, 9.8, 118)).toBeCloseTo(0.056, 3);
   });
   it("vc 30,79 i 15,71 m/min; dokładnie połowa vc → 490 obr/min", () => {
@@ -62,7 +62,7 @@ describe("wytaczadło: G76 i nastawa", () => {
     expect(e[1].z0 - e[1].z1).toBe(27); expect(e[3].x1).toBe(0.2); expect(e[4].z1).toBe(20); expect(e.at(-1)!.x1).toBe(0);
     expect(etapyG76(20, 2, -25, 0.2, false)[4].z1).toBe(2);
   });
-  it("n = 1591,55 obr/min dla Ø30 i vc 150; vf = 127,36 przy S1592 i 0,08", () => {
+  it("n = 1591,55 obr/min dla ⌀30 i vc 150; vf = 127,36 przy S1592 i 0,08", () => {
     expect(obroty(150, 30)).toBeCloseTo(1591.55, 2); expect(0.08 * 1592).toBeCloseTo(127.36, 9);
   });
   it("skala: działka 0,005 promieniowo i 0,010 na średnicy, obrót 0,25 / 0,50", () => {

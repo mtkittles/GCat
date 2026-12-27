@@ -9,6 +9,7 @@ export function monoFamily(): string {
   if (fam) return fam;
   if (typeof document === "undefined") return FALLBACK;
   const v = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
+  document.fonts?.load(`12px ${v || FALLBACK}`, "⌀").catch(() => {}); // osobny krój ze znakiem ⌀ pobiera się dopiero na żądanie
   fam = v ? `${v}, ${FALLBACK}` : FALLBACK;
   return fam;
 }

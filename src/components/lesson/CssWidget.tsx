@@ -35,7 +35,7 @@ function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number
           <line x1={L} y1={B} x2={L} y2={T} className="css-ax" />
           {[0, 20, 40, 60, 80].map((v) => <text key={v} x={X(v)} y={B + 14} textAnchor="middle" className="css-t">{v}</text>)}
           {[0, 1000, 2000, 3000, 4000].map((v) => <text key={v} x={L - 5} y={Y(v) + 3} textAnchor="end" className="css-t">{v}</text>)}
-          <text x={R} y={B + 28} textAnchor="end" className="css-t">średnica Ø [mm]</text>
+          <text x={R} y={B + 28} textAnchor="end" className="css-t">średnica ⌀ [mm]</text>
           <text x={L} y={T - 3} className="css-t">n [obr/min]</text>
           <polyline points={pts} className="css-raw" />
           <polyline points={ptsL} className="css-cur" />
@@ -48,14 +48,14 @@ function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number
       <div className="fig-notes"><div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
           <Suwak id={`${id}d`} n="Średnica toczenia" sym="D" min={1} max={DMAX} step={0.5} v={d} set={setD} txt={`${pl(d)} mm`} />
-          <Suwak id={`${id}v`} n="Prędkość G96 S" sym="V_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}v`} n="Prędkość G96 S" sym="v_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
           <Suwak id={`${id}l`} n="Limit G50 S" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
         </div>
         <div className="ia-akcje"><Przywroc zmienione={d !== 40 || vc !== vc0 || limit !== limit0} onClick={() => { setD(40); setVc(vc0); setLimit(limit0); }} /></div>
         <div className="ws-wynik" aria-live="polite"><span>n = <b>{Math.round(n)}</b> obr/min</span></div>
         <p className={`t83-dna${clamped ? " t-bad" : ""}`}>
         {clamped
-          ? `Limit G50: sterowanie trzyma ${limit} obr/min. Prędkość skrawania spada poniżej ${vc} m/min — poniżej Ø${pl(Number(dLimit.toFixed(1)))}.`
+          ? `Limit G50: sterowanie trzyma ${limit} obr/min. Prędkość skrawania spada poniżej ${vc} m/min — poniżej ⌀${pl(Number(dLimit.toFixed(1)))}.`
           : <><span dangerouslySetInnerHTML={{ __html: tex(String.raw`n = \frac{1000 \cdot ${vc}}{\pi \cdot ${String(d).replace(".", ",")}} \approx ${Math.round(raw)}\ \text{obr/min}`, false) }} />. Prędkość skrawania stała: {vc} m/min.</>}
         </p>
       </div></div>

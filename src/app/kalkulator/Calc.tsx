@@ -33,7 +33,7 @@ export const cutPower = (q: number, kc: number) => (q * kc) / 60000;
 export const spindleTorque = (p: number, n: number) => (n > 0 ? (p * 30000) / (Math.PI * n) : 0);
 /** Wydajność wiercenia [cm³/min]: pole przekroju otworu [mm²] · posuw minutowy [mm/min] / 1000. */
 export const drillRate = (d: number, vf: number) => (Math.PI * d * d * vf) / 4000;
-/** Wydajność toczenia [cm³/min] = Vc [m/min] · ap [mm] · f [mm/obr]. */
+/** Wydajność toczenia [cm³/min] = vc [m/min] · ap [mm] · f [mm/obr]. */
 export const turnRate = (vc: number, ap: number, f: number) => vc * ap * f;
 
 /** Inne przeliczniki i ściągi technologa (adresy sprawdza tests/bento.test.ts). */
@@ -59,7 +59,7 @@ const NARZEDZIA: BentoItem[] = [
   { key: "oprawki", href: "/technologia/plytki-iso/oznaczenie-oprawek-iso-5608", title: "Dekoder oprawek ISO 5608", icon: <IcoHolder />,
     short: "Wpisz oznaczenie oprawki tokarskiej i zobacz kąt przystawienia, mocowanie i wymiary.", foot: "Płytki i oprawki" },
   { key: "mat", href: PRZEWODNIK, title: "Przewodnik po materiałach", icon: <IcoCube />,
-    short: "Grupy ISO P–H: skrawalność, zakresy Vc i gatunki narzędzi producentów.", foot: "Materiały obrabiane" },
+    short: "Grupy ISO P–H: skrawalność, zakresy vc i gatunki narzędzi producentów.", foot: "Materiały obrabiane" },
 ];
 
 export default function Calc() {
@@ -72,7 +72,7 @@ export default function Calc() {
   const [toolMatId, setToolMatId] = useState("carbide");
   const mat = MATERIALS.find((m) => m.id === matId)!;
   const tm = TOOL_MATERIAL.find((t) => t.id === toolMatId)!;
-  // Vc z tabeli materiału według statusu zakresu (raport 01–09, 09.01): przy „niepewny” i „brak” pole zostaje puste
+  // vc z tabeli materiału według statusu zakresu (raport 01–09, 09.01): przy „niepewny” i „brak” pole zostaje puste
   const matO = MATERIALY.find((m) => m.id === matId)!;
   const tabVc = (o: Obrobka) => { const v = vcDoKalkulatora(matO, o).v; return v === null ? undefined : r0(v * tm.f); };
   const tabM = tabVc("frez"), tabT = tabVc("tocz"), tabD = tabVc("wierc");
@@ -137,7 +137,7 @@ export default function Calc() {
   const [nTap, setNTap] = useState(400);
   const fTap = nTap * th.pitch;
 
-  // wynik bez Vc (brak danych, odczyt niepewny, pole puste) jest wyczyszczony jak przy błędnym wpisie
+  // wynik bez vc (brak danych, odczyt niepewny, pole puste) jest wyczyszczony jak przy błędnym wpisie
   const sM = staleOf("m-") || !vcMill, sT = staleOf("t-") || !vcTurn, sD = staleOf("d-") || !vcDrill;
   const reset = () => { setVcM(0); setFzM(0); setVcT(0); setFT(0); setVcD(0); };
 
@@ -176,7 +176,7 @@ export default function Calc() {
       {tab === "mill" && (
         <section className="grid gap-3 calc-section">
           <div className="calc-card calc-in"><h2 className="calc-h">Dane</h2>{matBox("frez")}<div className="calc-grid">
-            <Field id="m-vc" label="Prędkość skrawania Vc" unit="m/min" value={vcMill} onChange={setVcM} rule={{ min: 0, max: 2000 }} preset={!vcM && tabM !== undefined} table={tabM} pusty onValid={onValid} />
+            <Field id="m-vc" label="Prędkość skrawania vc" unit="m/min" value={vcMill} onChange={setVcM} rule={{ min: 0, max: 2000 }} preset={!vcM && tabM !== undefined} table={tabM} pusty onValid={onValid} />
             <Field id="m-d" label="Średnica freza D" unit="mm" value={d} onChange={setD} rule={{ min: 0, max: 200 }} onValid={onValid} />
             <Field id="m-z" label="Liczba ostrzy z" value={z} onChange={setZ} rule={{ min: 1, max: 20, int: true, minIncl: true }} onValid={onValid} />
             <Field id="m-fz" label="Posuw na ostrze fz" unit="mm" value={fz} onChange={setFzM} rule={{ min: 0, max: 2 }} preset={!fzM} table={r3(mid(mat.fz))} onValid={onValid} />
@@ -193,7 +193,7 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pMill)} unit="kW" stale={sM} />
             <Out label="Moment na wrzecionie" value={r2(mMill)} unit="Nm" stale={sM} />
           </div>
-          <CodeOut brak={!vcMill ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} text={`S${r0(nMill)} M03\nG01 X_ Y_ F${r0(vfMill)}`} stale={sM} />
+          <CodeOut brak={!vcMill ? "Brak prędkości skrawania vc — wpisz ją z karty narzędzia." : undefined} text={`S${r0(nMill)} M03\nG01 X_ Y_ F${r0(vfMill)}`} stale={sM} />
           </div>
           {thin > 1.01 && (
             <div className="note note-tip max-w-prose">
@@ -201,8 +201,8 @@ export default function Calc() {
               Posuw skorygowano współczynnikiem {r2(thin)}, czyli fz efektywne {r3(fzCorr)} mm. Bez korekty wiór byłby cieńszy, niż zakłada fz — ostrze może wtedy trzeć zamiast skrawać.
             </div>
           )}
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcMill ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
-            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcMill)}}{\pi \cdot ${pl(d)}} = \mathbf{${pl(r0(nMill))}}\ \text{obr/min}`} />
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcMill ? <p className="text-sm text-muted">Wpisz prędkość skrawania vc z karty narzędzia, a pojawi się rachunek.</p> : <>
+            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot v_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcMill)}}{\pi \cdot ${pl(d)}} = \mathbf{${pl(r0(nMill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot z \cdot f_z`} sub={String.raw`&= ${pl(r0(nMill))} \cdot ${pl(z)} \cdot ${pl(r3(fzCorr))} = \mathbf{${pl(r0(vfMill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{a_p \cdot a_e \cdot v_f}{1000}`} sub={String.raw`&= \frac{${pl(ap)} \cdot ${pl(ae)} \cdot ${pl(r0(vfMill))}}{1000} = \mathbf{${pl(r2(qMill))}}\ \text{cm}^3\text{/min}`} />
             <Wz label="Średnia grubość wióra" f={String.raw`h_m &= \frac{2 \cdot f_z \cdot a_e / D}{\arccos(1 - 2 \cdot a_e / D)}`} sub={String.raw`&= \frac{2 \cdot ${pl(r3(fzCorr))} \cdot ${pl(ae)} / ${pl(d)}}{${pl(r3(Math.acos(1 - 2 * Math.min(ae / d, 1))))}} = \mathbf{${pl(r3(hMill))}}\ \text{mm}`} />
@@ -217,7 +217,7 @@ export default function Calc() {
       {tab === "turn" && (
         <section className="grid gap-3 calc-section">
           <div className="calc-card calc-in"><h2 className="calc-h">Dane</h2>{matBox("tocz")}<div className="calc-grid">
-            <Field id="t-vc" label="Prędkość skrawania Vc" unit="m/min" value={vcTurn} onChange={setVcT} rule={{ min: 0, max: 2000 }} preset={!vcT && tabT !== undefined} table={tabT} pusty onValid={onValid} />
+            <Field id="t-vc" label="Prędkość skrawania vc" unit="m/min" value={vcTurn} onChange={setVcT} rule={{ min: 0, max: 2000 }} preset={!vcT && tabT !== undefined} table={tabT} pusty onValid={onValid} />
             <Field id="t-d" label="Średnica D" unit="mm" value={dT} onChange={setDT} rule={{ min: 0, max: 1000 }} onValid={onValid} />
             <Field id="t-f" label="Posuw f" unit="mm/obr" value={fTurn} onChange={setFT} rule={{ min: 0, max: 3 }} preset={!fT} table={r2(mid(mat.fTurn))} onValid={onValid} />
             <Field id="t-ap" label="Głębokość ap" unit="mm" value={apT} onChange={setApT} rule={{ min: 0, max: 50 }} onValid={onValid} />
@@ -233,11 +233,11 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pTurn)} unit="kW" stale={sT} />
             <Out label="Moment na wrzecionie" value={r2(mTurn)} unit="Nm" stale={sT} />
           </div>
-          <CodeOut brak={!vcTurn ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} stale={sT} text={`G50 S${Math.min(4000, r0(nTurn * 2))}   (LIMIT OBROTOW - DOBIERZ DO UCHWYTU)\nG96 S${vcTurn} M03\nG99   (MM/OBR: FANUC SYSTEM A; SINUMERIK I FANUC B/C: G95)\nG01 X_ Z_ F${fTurn}`} />
+          <CodeOut brak={!vcTurn ? "Brak prędkości skrawania vc — wpisz ją z karty narzędzia." : undefined} stale={sT} text={`G50 S${Math.min(4000, r0(nTurn * 2))}   (LIMIT OBROTOW - DOBIERZ DO UCHWYTU)\nG96 S${vcTurn} M03\nG99   (MM/OBR: FANUC SYSTEM A; SINUMERIK I FANUC B/C: G95)\nG01 X_ Z_ F${fTurn}`} />
           </div>
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcTurn ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
-            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcTurn)}}{\pi \cdot ${pl(dT)}} = \mathbf{${pl(r0(nTurn))}}\ \text{obr/min}`} />
-            <Wz label="Wydajność skrawania" f={String.raw`Q &= V_c \cdot a_p \cdot f`} sub={String.raw`&= ${pl(vcTurn)} \cdot ${pl(apT)} \cdot ${pl(fTurn)} = \mathbf{${pl(r2(qTurn))}}\ \text{cm}^3\text{/min}`} />
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcTurn ? <p className="text-sm text-muted">Wpisz prędkość skrawania vc z karty narzędzia, a pojawi się rachunek.</p> : <>
+            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot v_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcTurn)}}{\pi \cdot ${pl(dT)}} = \mathbf{${pl(r0(nTurn))}}\ \text{obr/min}`} />
+            <Wz label="Wydajność skrawania" f={String.raw`Q &= v_c \cdot a_p \cdot f`} sub={String.raw`&= ${pl(vcTurn)} \cdot ${pl(apT)} \cdot ${pl(fTurn)} = \mathbf{${pl(r2(qTurn))}}\ \text{cm}^3\text{/min}`} />
             <Wz label="Średnia grubość wióra" f={String.raw`h_m &= f \cdot \sin \kappa_r`} sub={String.raw`&= ${pl(fTurn)} \cdot \sin 90^{\circ} = \mathbf{${pl(r3(hTurn))}}\ \text{mm}`} />
             <Wz label="Właściwa siła skrawania" f={String.raw`k_c &= k_{c1} \cdot h_m^{-m_c}`} sub={mat.mc ? String.raw`&= ${pl(mat.kc1)} \cdot ${pl(r3(hTurn))}^{-${pl(mat.mc)}} = \mathbf{${pl(r0(kcTurn))}}\ \text{N/mm}^2` : String.raw`&= k_{c1} = \mathbf{${pl(mat.kc1)}}\ \text{N/mm}^2\ \text{(brak } m_c \text{ w tabeli)}`} />
             <Wz label="Moc skrawania" f={String.raw`P &= \frac{Q \cdot k_c}{60\,000}`} sub={String.raw`&= \frac{${pl(r2(qTurn))} \cdot ${pl(r0(kcTurn))}}{60\,000} = \mathbf{${pl(r2(pTurn))}}\ \text{kW}`} />
@@ -252,7 +252,7 @@ export default function Calc() {
       {tab === "drill" && (
         <section className="grid gap-3 calc-section">
           <div className="calc-card calc-in"><h2 className="calc-h">Dane</h2>{matBox("wierc")}<div className="calc-grid">
-            <Field id="d-vc" label="Prędkość skrawania Vc" unit="m/min" value={vcDrill} onChange={setVcD} rule={{ min: 0, max: 500 }} preset={!vcD && tabD !== undefined} table={tabD} pusty onValid={onValid} />
+            <Field id="d-vc" label="Prędkość skrawania vc" unit="m/min" value={vcDrill} onChange={setVcD} rule={{ min: 0, max: 500 }} preset={!vcD && tabD !== undefined} table={tabD} pusty onValid={onValid} />
             <Field id="d-d" label="Średnica wiertła D" unit="mm" value={dD} onChange={setDD} rule={{ min: 0, max: 100 }} onValid={onValid} />
             <Field id="d-f" label="Posuw f" unit="mm/obr" value={fDrill} onChange={setFD} rule={{ min: 0, max: 2 }} preset={!fD} table={r3(Math.min(0.3, dD * 0.02))} onValid={onValid} />
           </div></div>
@@ -266,10 +266,10 @@ export default function Calc() {
             <Out label="Szacowana moc skrawania" value={r2(pDrill)} unit="kW" stale={sD} />
             <Out label="Moment na wrzecionie" value={r2(mDrill)} unit="Nm" stale={sD} />
           </div>
-          <CodeOut brak={!vcDrill ? "Brak prędkości skrawania Vc — wpisz ją z karty narzędzia." : undefined} stale={sD} text={`S${r0(nDrill)} M03\nG99 G83 X_ Y_ Z_ R2 Q${Math.max(1, Math.round(dD * 0.7))} F${r0(vfDrill)}\nG80`} />
+          <CodeOut brak={!vcDrill ? "Brak prędkości skrawania vc — wpisz ją z karty narzędzia." : undefined} stale={sD} text={`S${r0(nDrill)} M03\nG99 G83 X_ Y_ Z_ R2 Q${Math.max(1, Math.round(dD * 0.7))} F${r0(vfDrill)}\nG80`} />
           </div>
-          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcDrill ? <p className="text-sm text-muted">Wpisz prędkość skrawania Vc z karty narzędzia, a pojawi się rachunek.</p> : <>
-            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot V_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcDrill)}}{\pi \cdot ${pl(dD)}} = \mathbf{${pl(r0(nDrill))}}\ \text{obr/min}`} />
+          <div className="calc-card calc-formulas"><h2 className="calc-h">Jak to policzono</h2>{!vcDrill ? <p className="text-sm text-muted">Wpisz prędkość skrawania vc z karty narzędzia, a pojawi się rachunek.</p> : <>
+            <Wz label="Obroty wrzeciona" f={String.raw`n &= \frac{1000 \cdot v_c}{\pi \cdot D}`} sub={String.raw`&= \frac{1000 \cdot ${pl(vcDrill)}}{\pi \cdot ${pl(dD)}} = \mathbf{${pl(r0(nDrill))}}\ \text{obr/min}`} />
             <Wz label="Posuw minutowy" f={String.raw`v_f &= n \cdot f`} sub={String.raw`&= ${pl(r0(nDrill))} \cdot ${pl(fDrill)} = \mathbf{${pl(r0(vfDrill))}}\ \text{mm/min}`} />
             <Wz label="Wydajność skrawania" f={String.raw`Q &= \frac{\pi \cdot D^2}{4} \cdot \frac{v_f}{1000}`} sub={String.raw`&= \frac{\pi \cdot (${pl(dD)})^2}{4} \cdot \frac{${pl(r0(vfDrill))}}{1000} = \mathbf{${pl(r2(qDrill))}}\ \text{cm}^3\text{/min}`} />
             <Wz label="Średnia grubość wióra" f={String.raw`h_m &= \frac{f}{2} \cdot \sin \kappa_r`} sub={String.raw`&= \frac{${pl(fDrill)}}{2} \cdot \sin 70^{\circ} = \mathbf{${pl(r3(hDrill))}}\ \text{mm}`} />
@@ -333,7 +333,7 @@ export default function Calc() {
       <div className="calc-notes">
         <section className="calc-card">
           <h2 className="calc-h">Wartości z tabeli</h2>
-          <p>Vc, fz i f oznaczone „tabela” to orientacyjne punkty startowe dla wybranej pary materiałów — nie dane katalogowe konkretnego narzędzia. Przed obróbką porównaj je z katalogiem producenta. Każde pole możesz nadpisać, a przyciskiem „↺ tabela” wrócić do wartości z tabeli.</p>
+          <p>vc, fz i f oznaczone „tabela” to orientacyjne punkty startowe dla wybranej pary materiałów — nie dane katalogowe konkretnego narzędzia. Przed obróbką porównaj je z katalogiem producenta. Każde pole możesz nadpisać, a przyciskiem „↺ tabela” wrócić do wartości z tabeli.</p>
         </section>
         <section className="calc-card">
           <h2 className="calc-h">Moc skrawania a moc wrzeciona</h2>
@@ -353,12 +353,12 @@ export default function Calc() {
           <details className="ls-src-more">
             <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">8</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
           <ul>
-            <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i Vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
+            <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
             <li>Wydajność Q i moc netto przy frezowaniu i toczeniu — Sandvik Coromant, <i>Milling formulas and definitions</i> oraz <i>Turning formulas and definitions</i> (sandvik.coromant.com, dostęp 2026-11-14). Wiercenie liczone tym samym modelem P = Q · kc, gdzie Q to pole przekroju otworu razy posuw minutowy.</li>
             <li>kc1 i mc materiałów — ISCAR, <i>Material groups according to DIN / ISO 513 and VDI 3323</i> (tabela grup 1–41); kc = kc1 · hm^(−mc) — Sandvik Coromant, <i>Metalcutting Technical Guide</i>, część D, s. D 23. Średnia grubość wióra przy frezowaniu — Tungaloy, <i>Slot Mills as a Machining Option</i>, rozdz. 6; przy toczeniu i wierceniu — Sandvik Coromant.</li>
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
-            <li>Vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Środek zakresu jako wartość na start zaleca ISCAR dla wierteł IC908; przy frezowaniu i toczeniu kalkulator wstawia środek zakresu jako wybór do rachunku, podpisany przy polu. Opis i karty materiałów: <Link href="/technologia/materialy/materialy-obrabiane">Materiały obrabiane</Link>. Tabela IC908 nie podaje Vc dla mosiądzu, miedzi i Inconelu: pole zostaje puste. Odczyty niepewne (16MnCr5 i GJS-500 przy wierceniu) nie są wstawiane automatycznie.</li>
+            <li>vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Środek zakresu jako wartość na start zaleca ISCAR dla wierteł IC908; przy frezowaniu i toczeniu kalkulator wstawia środek zakresu jako wybór do rachunku, podpisany przy polu. Opis i karty materiałów: <Link href="/technologia/materialy/materialy-obrabiane">Materiały obrabiane</Link>. Tabela IC908 nie podaje vc dla mosiądzu, miedzi i Inconelu: pole zostaje puste. Odczyty niepewne (16MnCr5 i GJS-500 przy wierceniu) nie są wstawiane automatycznie.</li>
             <li>Otwór pod gwintownik i reguła D − P — ISO 2306:1972, tab. 1.</li>
             <li>Rt — źródło do uzupełnienia.</li>
           </ul>

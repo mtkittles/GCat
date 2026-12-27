@@ -4,8 +4,8 @@ export const part3: Record<string, Block[]> = {
   "g96-g97": [
     { t: "p", x: "**G96** i **G97** decydują, co oznacza liczba przy adresie **S**. Przy **G97** jest to bezpośrednio prędkość obrotowa wrzeciona w obr/min. Przy **G96** — **prędkość skrawania w m/min**, a obroty sterownik przelicza sam, na bieżąco, w zależności od aktualnej średnicy toczenia." },
     { t: "h", x: "Dlaczego to ma znaczenie" },
-    { t: "p", x: "Prędkość skrawania — czyli prędkość, z jaką materiał przesuwa się względem ostrza — zależy od średnicy: **Vc = π · D · n / 1000**. Podczas toczenia poprzecznego (planowania czoła) średnica maleje od zewnątrz do osi. Przy stałych obrotach prędkość skrawania spada wtedy proporcjonalnie i w pobliżu osi dochodzi do zera: ostrze przestaje skrawać, zaczyna gnieść materiał, powierzchnia się psuje, a płytka wykrusza." },
-    { t: "p", x: "**G96 utrzymuje Vc na stałym poziomie**, podnosząc obroty w miarę zmniejszania średnicy. Efekt: równa chropowatość na całej powierzchni czoła i przewidywalna trwałość ostrza." },
+    { t: "p", x: "Prędkość skrawania — czyli prędkość, z jaką materiał przesuwa się względem ostrza — zależy od średnicy: **vc = π · D · n / 1000**. Podczas toczenia poprzecznego (planowania czoła) średnica maleje od zewnątrz do osi. Przy stałych obrotach prędkość skrawania spada wtedy proporcjonalnie i w pobliżu osi dochodzi do zera: ostrze przestaje skrawać, zaczyna gnieść materiał, powierzchnia się psuje, a płytka wykrusza." },
+    { t: "p", x: "**G96 utrzymuje vc na stałym poziomie**, podnosząc obroty w miarę zmniejszania średnicy. Efekt: równa chropowatość na całej powierzchni czoła i przewidywalna trwałość ostrza." },
     { t: "diagram", id: "g96-g97" },
     { t: "h", x: "Składnia" },
     { t: "code", x: "G50 S3000          (Fanuc: ograniczenie obrotów — obowiązkowe przed G96)\nG96 S220 M03       (stała prędkość skrawania 220 m/min)\n...toczenie...\nG97 S1500          (powrót do stałych obrotów)", caption: "W Sinumerik ograniczenie zapisuje się jako `LIMS=3000`." },
@@ -18,9 +18,9 @@ export const part3: Record<string, Block[]> = {
       "**Detale niewyważone, mimośrodowe, w uchwycie szczękowym** — bezpieczniej trzymać stałe, umiarkowane obroty.",
     ] },
     { t: "h", x: "Przykład" },
-    { t: "sim", src: "G18 G21 G40 G99\nG50 S3000\nG97 S1500 M03\nG00 X62 Z2\nG96 S220\nG01 X0 Z0 F0.15\nG00 X60 Z2\nG01 X40 F0.3\nG01 Z-30\nG01 X62\nG00 Z2\nG97 S1500\nM30", caption: "Planowanie czoła do osi przy stałej Vc, następnie toczenie wzdłużne, na końcu powrót do stałych obrotów przed odjazdem. Panel stanu pokazuje aktualną pozycję średnicową." },
+    { t: "sim", src: "G18 G21 G40 G99\nG50 S3000\nG97 S1500 M03\nG00 X62 Z2\nG96 S220\nG01 X0 Z0 F0.15\nG00 X60 Z2\nG01 X40 F0.3\nG01 Z-30\nG01 X62\nG00 Z2\nG97 S1500\nM30", caption: "Planowanie czoła do osi przy stałej vc, następnie toczenie wzdłużne, na końcu powrót do stałych obrotów przed odjazdem. Panel stanu pokazuje aktualną pozycję średnicową." },
     { t: "h", x: "Dobór prędkości skrawania" },
-    { t: "table", head: ["Materiał", "Vc dla węglika [m/min]", "Uwagi"], rows: [
+    { t: "table", head: ["Materiał", "vc dla węglika [m/min]", "Uwagi"], rows: [
       ["Aluminium", "300–1000", "Ograniczeniem są zwykle obroty maszyny, nie materiał"],
       ["Stal konstrukcyjna (S235, C45)", "150–300", "Najszerszy zakres zastosowań"],
       ["Stal stopowa ulepszana", "100–200", "Niższe wartości przy większej twardości"],
@@ -33,7 +33,7 @@ export const part3: Record<string, Block[]> = {
     { t: "ul", items: [
       "**Brak G50 / LIMS** przed G96.",
       "**Pozostawienie G96 przed wierceniem w osi** — alarm albo maksymalne obroty.",
-      "**Wpisanie obrotów zamiast Vc** — `G96 S1500` to polecenie utrzymania 1500 m/min, czyli zawsze maksymalne obroty maszyny.",
+      "**Wpisanie obrotów zamiast vc** — `G96 S1500` to polecenie utrzymania 1500 m/min, czyli zawsze maksymalne obroty maszyny.",
       "**Brak powrotu do G97** przed odjazdem i zatrzymaniem — kolejna operacja startuje w nieoczekiwanym trybie.",
     ] },
   ],

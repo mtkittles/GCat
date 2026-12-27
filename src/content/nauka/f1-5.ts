@@ -48,7 +48,7 @@ export const f1_5: LessonDoc = {
     data: [
       ["Maszyna", "frezarka pionowa, 3 osie, zapis Fanuc — profil kursu"],
       ["Detal", "płytka 80 × 50 (półfabrykat 84 × 54), zero W w lewym dolnym narożniku konturu gotowego"],
-      ["Narzędzie", "frez Ø10 jako T1, H1, S2500"],
+      ["Narzędzie", "frez ⌀10 jako T1, H1, S2500"],
       ["Stan wejściowy", "nieznany — mógł zostać po poprzednim programie"],
     ],
     fig: "f15-skeleton",

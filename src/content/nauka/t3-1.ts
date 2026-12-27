@@ -40,18 +40,18 @@ export const t3_1: LessonDoc = {
 
     { t: "h", x: "Punkt startowy i punkt wymiany", id: "punkty" },
     { t: "p", x: "Najazd z punktu referencyjnego albo wymiany narzędzia może iść w X i Z naraz, jeśli z tamtej strony nic nie wystaje. Przy detalu obowiązuje reguła z T1.3: odjazd najpierw w X, potem w Z. Punkt nad czołem, np. X44 Z2, to bezpieczne miejsce, z którego zaczyna się każde przejście." },
-    { t: "p", x: "Prześwit liczy się od tego, co naprawdę stoi na drodze: od surowego pręta i od szczęk uchwytu, a nie od gotowego konturu. Surowy pręt ma odchyłki średnicy i bicie, więc w kursie powrót nad surówką idzie 1 mm na stronę nad nią — dla pręta Ø40 w X42. Koniec toczenia w Z porównuje się z wysięgiem pręta ze szczęk." },
+    { t: "p", x: "Prześwit liczy się od tego, co naprawdę stoi na drodze: od surowego pręta i od szczęk uchwytu, a nie od gotowego konturu. Surowy pręt ma odchyłki średnicy i bicie, więc w kursie powrót nad surówką idzie 1 mm na stronę nad nią — dla pręta ⌀40 w X42. Koniec toczenia w Z porównuje się z wysięgiem pręta ze szczęk." },
     { t: "note", kind: "warn", x: "Konik, szczęki uchwytu i długie wiertło w głowicy to typowe przeszkody na drodze ruchu szybkiego. Przy pierwszym uruchomieniu programu ustaw [[potencjometr korekty]] ruchu szybkiego na 25% i pracuj blok po bloku." },
   ],
 
   worked: {
     title: "Pierwsze przejście zgrubne wałka",
-    intro: "Sytuacja: po planowaniu nóż stoi w X−1,6 Z2. Pręt Ø40 wystaje 70 mm ze szczęk. Pierwsze przejście ma zdjąć pręt na Ø36,4 do Z−54,8 (0,2 mm naddatku w Z przed stopniem Ø36). Gdzie można jechać ruchem szybkim i ile zostaje miejsca? Numery na rysunku to numery kroków.",
+    intro: "Sytuacja: po planowaniu nóż stoi w X−1,6 Z2. Pręt ⌀40 wystaje 70 mm ze szczęk. Pierwsze przejście ma zdjąć pręt na ⌀36,4 do Z−54,8 (0,2 mm naddatku w Z przed stopniem ⌀36). Gdzie można jechać ruchem szybkim i ile zostaje miejsca? Numery na rysunku to numery kroków.",
     fig: "t31-clear",
     steps: [
       { x: "Ruch szybki w X na średnicę przejścia — przed czołem, w powietrzu.", code: "G00 X36.4", line: 11 },
       { x: "Toczenie wzdłużne z posuwem zgrubnym. Koniec w Z−54,8: do szczęk w Z−70 zostaje 15,2 mm.", code: "G01 Z-54.8 F0.3", line: 12 },
-      { x: "Wyjście w X na posuwie, 1 mm na stronę nad surowym prętem Ø40.", code: "X42.", line: 13 },
+      { x: "Wyjście w X na posuwie, 1 mm na stronę nad surowym prętem ⌀40.", code: "X42.", line: 13 },
       { x: "Powrót ruchem szybkim nad czoło — nóż jest już ponad surówką.", code: "G00 Z2.", line: 14 },
     ],
     result: "Cztery bloki, dwa kody G. Oba prześwity, nad surówką i do szczęk, wynikają z półfabrykatu i zamocowania, a nie z rysunku detalu. W T3.2 dojdą kolejne przejścia według tego samego wzoru.",

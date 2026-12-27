@@ -15,7 +15,7 @@ describe("strona główna — widżety", () => {
     expect([liczba("0,05"), liczba("-0.04"), liczba("−3"), liczba(" 12 ")]).toEqual([0.05, -0.04, -3, 12]);
     for (const s of ["", "a", "1,2,3", "-", "1e3"]) expect(liczba(s), s).toBeNull();
   });
-  it("obroty i posuw: Vc 120, D 10, fz 0,05, z 4; brak danych = null", () => {
+  it("obroty i posuw: vc 120, D 10, fz 0,05, z 4; brak danych = null", () => {
     const w = obrotyPosuw(120, 10, 0.05, 4)!;
     expect(w.n).toBeCloseTo(3819.7, 1); expect(w.vf).toBeCloseTo(763.9, 1);
     expect(obrotyPosuw(120, 0, 0.05, 4)).toBeNull(); expect(obrotyPosuw(-1, 10, 0.05, 4)).toBeNull(); expect(obrotyPosuw(120, 10, null, 4)!.vf).toBeNull();

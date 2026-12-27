@@ -28,7 +28,7 @@ sources:
       · fn; Tc = lm / (fn · n); przy kącie przystawienia 75° i większym sin KAPR
       ≈ 1
   - id: iscar-ic6025
-    where: 'Vc toczenia grupy 14: IC6015 140–250, IC6025 120–180 m/min'
+    where: 'vc toczenia grupy 14: IC6015 140–250, IC6025 120–180 m/min'
   - id: sandvik-nierdzewne-amtil
     where: >-
       stal austenityczna: twarda powierzchnia i twardy wiór po obróbce, zużycie
@@ -88,13 +88,13 @@ Nóż ma kąt przystawienia 95°. Sandvik podaje, że od 75° wzwyż sin KAPR �
   | 1.4301   | 2150         | 0,20 | 2837        |
 </Table>
 
-Stal 1.4301 wymaga o 39% większej właściwej siły skrawania. Przy tych samych Vc, ap i fn moc rośnie w tej samej proporcji.
+Stal 1.4301 wymaga o 39% większej właściwej siły skrawania. Przy tych samych vc, ap i fn moc rośnie w tej samej proporcji.
 
 <Wzor f="P_c = \frac{150 \cdot 2 \cdot 0,25 \cdot 2837}{60 \cdot 10^3} \approx 3,55\ \text{kW} \\ P_c = \frac{150 \cdot 2 \cdot 0,25 \cdot 2035}{60 \cdot 10^3} \approx 2,54\ \text{kW}" caption="Moc netto, stal 1.4301; Moc netto, stal grupy 2" kind="obliczenie" />
 
 Suwaki liczą moc netto dla dowolnych danych. Domyślnie ustawiono przypadek z tego wpisu.
 
-<WzorSuwaki f="P_c = \frac{V_c \cdot a_p \cdot f_n \cdot k_{c1} \cdot f_n^{-m_c}}{60 \cdot 10^3}" wynik="P_c" jednostka="kW" oblicz="vc * ap * f * kc1 * f ^ (0 - mc) / 60000" zmienne="vc: V_c (prędkość skrawania) [m/min] 50–300 co 10 = 150; ap: a_p (głębokość skrawania) [mm] 0,5–5 co 0,5 = 2; f: f_n (posuw na obrót) [mm/obr] 0,1–0,5 co 0,05 = 0,25; kc1: k_{c1} (właściwa siła skrawania przy h = 1 mm) [N/mm²] 1300–2600 co 50 = 2150; mc: m_c (wykładnik Kienzle’a) 0,15–0,3 co 0,01 = 0,2" cyfry="2" caption="Moc netto przy toczeniu (hm ≈ fn): przelicz sam" />
+<WzorSuwaki f="P_c = \frac{v_c \cdot a_p \cdot f_n \cdot k_{c1} \cdot f_n^{-m_c}}{60 \cdot 10^3}" wynik="P_c" jednostka="kW" oblicz="vc * ap * f * kc1 * f ^ (0 - mc) / 60000" zmienne="vc: v_c (prędkość skrawania) [m/min] 50–300 co 10 = 150; ap: a_p (głębokość skrawania) [mm] 0,5–5 co 0,5 = 2; f: f_n (posuw na obrót) [mm/obr] 0,1–0,5 co 0,05 = 0,25; kc1: k_{c1} (właściwa siła skrawania przy h = 1 mm) [N/mm²] 1300–2600 co 50 = 2150; mc: m_c (wykładnik Kienzle’a) 0,15–0,3 co 0,01 = 0,2" cyfry="2" caption="Moc netto przy toczeniu (hm ≈ fn): przelicz sam" />
 
 ### Umacnianie: stała głębokość skrawania \{#umacnianie}
 
@@ -111,7 +111,7 @@ Sandvik zaleca chłodziwo przy toczeniu stali nierdzewnej w każdym przypadku. M
 
 ### Prędkość skrawania \{#predkosc}
 
-Zakres Vc dla stali nierdzewnej zależy od gatunku płytki. Dla gatunku ISCAR do skrawania przerywanego wynosi 120–180 m/min. Gatunki pokazuje przewodnik poniżej. Przyjęto 150 m/min, środek zakresu. W G96 sterowanie liczy obroty dla średnicy pod ostrzem.
+Zakres vc dla stali nierdzewnej zależy od gatunku płytki. Dla gatunku ISCAR do skrawania przerywanego wynosi 120–180 m/min. Gatunki pokazuje przewodnik poniżej. Przyjęto 150 m/min, środek zakresu. W G96 sterowanie liczy obroty dla średnicy pod ostrzem.
 
 <Widget id="materialy" grupa="m" zakladka="narzedzie" />
 
@@ -122,18 +122,18 @@ Zakres Vc dla stali nierdzewnej zależy od gatunku płytki. Dla gatunku ISCAR do
 Sandvik opisał dwa testy toczenia stali nierdzewnej o twardości 200 HB. Kolumny Q, kc i Pc policzono tu wzorami z tego wpisu. Dla obu testów przyjęto kc1 i mc grupy 14.
 
 <Table caption="Dane skrawania: testy Sandvik (AMTIL) i wałek z tego wpisu. Q, kc i Pc policzone" uklad="liczby">
-  | Przypadek        | Vc \[m/min] | fn \[mm/obr] | ap \[mm] | Q \[cm³/min] | kc \[N/mm²] | Pc \[kW] |
+  | Przypadek        | vc \[m/min] | fn \[mm/obr] | ap \[mm] | Q \[cm³/min] | kc \[N/mm²] | Pc \[kW] |
   | ---------------- | ----------- | ------------ | -------- | ------------ | ----------- | -------- |
   | Zawór (test)     | 107         | 0,3          | 1,3      | 41,7         | 2735        | 1,90     |
   | Kołnierz (test)  | 160         | 0,2          | 2        | 64,0         | 2966        | 3,16     |
   | Wałek (ten wpis) | 150         | 0,25         | 2        | 75,0         | 2837        | 3,55     |
 </Table>
 
-Wałek z tego wpisu mieści się w zakresie testów producenta. Ma tę samą ap co kołnierz, większy posuw i trochę mniejszą Vc.
+Wałek z tego wpisu mieści się w zakresie testów producenta. Ma tę samą ap co kołnierz, większy posuw i trochę mniejszą vc.
 
 ## Program \{#program}
 
-Tokarka z Fanuc, system A. Jedno przejście zgrubne z ⌀50 na ⌀46, stała Vc 150 m/min z limitem obrotów 2500 obr/min, chłodziwo M08. Limit obrotów przyjęto do rachunku.
+Tokarka z Fanuc, system A. Jedno przejście zgrubne z ⌀50 na ⌀46, stała vc 150 m/min z limitem obrotów 2500 obr/min, chłodziwo M08. Limit obrotów przyjęto do rachunku.
 
 <Sim mode="lathe" caption="Przejście zgrubne ⌀50 → ⌀46 na długości 80 mm: G96 S150, posuw 0,25 mm/obr, stała głębokość 2 mm.">
   ```
@@ -158,7 +158,7 @@ Tokarka z Fanuc, system A. Jedno przejście zgrubne z ⌀50 na ⌀46, stała Vc 
 
 ## Wniosek \{#wniosek}
 
-* Przy tych samych Vc, ap i fn stal 1.4301 potrzebuje około 39% większej mocy niż stal niestopowa grupy 2. Dla wałka to 3,55 kW zamiast 2,54 kW netto.
+* Przy tych samych vc, ap i fn stal 1.4301 potrzebuje około 39% większej mocy niż stal niestopowa grupy 2. Dla wałka to 3,55 kW zamiast 2,54 kW netto.
 * Głębokość skrawania ma być stała i nie płytsza niż warstwa umocniona po poprzednim przejściu. Krawędź ma być ostra.
 * Chłodziwo przy każdym przejściu.
-* Vc ze środka zakresu producenta dla grupy 14, a nie z tabeli dla stali konstrukcyjnej.
+* vc ze środka zakresu producenta dla grupy 14, a nie z tabeli dla stali konstrukcyjnej.

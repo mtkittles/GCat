@@ -1,9 +1,9 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
 import { Walek, type Profil } from "@/components/fig-narzedzia";
 
-/* T9.1 — zadanie końcowe: wałek z pręta Ø50, inne średnice i nóż zgrubny R0,4. */
+/* T9.1 — zadanie końcowe: wałek z pręta ⌀50, inne średnice i nóż zgrubny R0,4. */
 
-/* profil [z, r] górnej połowy: czoło → koniec Ø46 */
+/* profil [z, r] górnej połowy: czoło → koniec ⌀46 */
 const PROF: Profil = [[0, 11.5], [-1.5, 13], [-22, 13], [-22, 17], [-23, 18], [-38, 18], [-38, 22], [-39, 23], [-50, 23]];
 
 export function T91Part() {
@@ -16,15 +16,15 @@ export function T91Part() {
     </g>
   );
   return (
-    <Fig id="t91pt" code="Ø" title="Nowy wałek: pręt Ø50, trzy średnice" h={256} legend={["acc", "dim", "walek"]}
-      notes={<><Code k="con">Ø26 × 22, faza 1,5 × 45°</Code><Code k="con">Ø36, faza 1 × 45°</Code><Code k="con">Ø46, R1 na krawędzi</Code></>}
-      caption={<>Zero W na osi, na czole detalu — jak w kursie; linia przerywana to pręt Ø50.</>}>
+    <Fig id="t91pt" code="⌀" title="Nowy wałek: pręt ⌀50, trzy średnice" h={256} legend={["acc", "dim", "walek"]}
+      notes={<><Code k="con">⌀26 × 22, faza 1,5 × 45°</Code><Code k="con">⌀36, faza 1 × 45°</Code><Code k="con">⌀46, R1 na krawędzi</Code></>}
+      caption={<>Zero W na osi, na czole detalu — jak w kursie; linia przerywana to pręt ⌀50.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-56)} y={m.Y(25)} width={56 * m.u} height={50 * m.u} className="stock-out" />
           <Walek m={m} pts={PROF} />
           <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
-          {vd(-11, 13, "Ø26")}{vd(-30, 18, "Ø36")}{vd(-45, 23, "Ø46")}
+          {vd(-11, 13, "⌀26")}{vd(-30, 18, "⌀36")}{vd(-45, 23, "⌀46")}
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-22)} y2={m.Y(-23)} off={-14} label="22" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-38)} y2={m.Y(-23)} off={-30} label="38" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-23)} x2={m.X(-50)} y2={m.Y(-23)} off={-46} label="50" c={c} lside={1} />
@@ -57,9 +57,9 @@ export function T91Contour() {
           <Step x={m.X(-22) + 12} y={m.Y(15)} n={3} />
           <Step x={m.X(-38) + 12} y={m.Y(20)} n={4} />
           <Step x={m.X(-50) + 12} y={m.Y(24.5)} n={5} />
-          <T x={m.X(-11)} y={m.Y(13) + 16} anchor="middle" cls="t-mono t-sm">Ø26</T>
-          <T x={m.X(-30)} y={m.Y(18) + 16} anchor="middle" cls="t-mono t-sm">Ø36</T>
-          <T x={m.X(-45)} y={m.Y(23) + 16} anchor="middle" cls="t-mono t-sm">Ø46</T>
+          <T x={m.X(-11)} y={m.Y(13) + 16} anchor="middle" cls="t-mono t-sm">⌀26</T>
+          <T x={m.X(-30)} y={m.Y(18) + 16} anchor="middle" cls="t-mono t-sm">⌀36</T>
+          <T x={m.X(-45)} y={m.Y(23) + 16} anchor="middle" cls="t-mono t-sm">⌀46</T>
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}

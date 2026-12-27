@@ -41,7 +41,7 @@ export const RODZAJ_OPIS: Record<WpisLabsDane["rodzaj"], string> = {
 
 /** Doświadczenia interaktywne: zmieniasz jedną wartość i widzisz skutek na torze narzędzia. Kolejność z audytu produktu 01.12.2026. */
 export const DOSWIADCZENIA: { href?: string; title: string; lead: string }[] = [
-  { href: "/labs/r10", title: "R10: obrys a tor środka", lead: "Naroże R10, frez Ø6 albo Ø10 — jaki promień łuku wpisać bez korekcji." },
+  { href: "/labs/r10", title: "R10: obrys a tor środka", lead: "Naroże R10, frez ⌀6 albo ⌀10 — jaki promień łuku wpisać bez korekcji." },
   { title: "G90 a G91", lead: "Ten sam program w wymiarach bezwzględnych i przyrostowych." },
   { title: "G96 z limitem obrotów", lead: "Stała prędkość skrawania przy malejącej średnicy." },
   { title: "Wejście po helisie", lead: "Średnica helisy, skok i korekta posuwu." },

@@ -86,7 +86,7 @@ tagi:
   - naroze
   - chropowatosc
 ---
-Z pręta ⌀60 mm wykonamy czop ⌀51 mm na długości 50 mm. Średnica zmaleje o 9 mm, więc na stronę mamy 4,5 mm naddatku. W dwóch przejściach zgrubnych zbierzemy po 2 mm, a na wykończenie zostawimy 0,5 mm. Najpierw sprawdzimy, czy dla wybranej płytki głębokość \[\[ap|ap]] i posuw \[\[posuw na obrót|fn]] mieszczą się w obszarze pracy łamacza. Potem dobierzemy prędkość skrawania \[\[Vc|Vc]] dla materiału i gatunku ostrza.
+Z pręta ⌀60 mm wykonamy czop ⌀51 mm na długości 50 mm. Średnica zmaleje o 9 mm, więc na stronę mamy 4,5 mm naddatku. W dwóch przejściach zgrubnych zbierzemy po 2 mm, a na wykończenie zostawimy 0,5 mm. Najpierw sprawdzimy, czy dla wybranej płytki głębokość \[\[ap|ap]] i posuw \[\[posuw na obrót|fn]] mieszczą się w obszarze pracy łamacza. Potem dobierzemy prędkość skrawania \[\[vc|vc]] dla materiału i gatunku ostrza.
 
 ## Kolejność doboru \{#teoria}
 
@@ -94,12 +94,12 @@ Prędkość skrawania ma duży wpływ na trwałość ostrza, posuw mniejszy, a g
 
 1. **Głębokość ap.** Podziel naddatek na przejścia.
 2. **Posuw fn.** Wybierz go z zalecanego obszaru dla przyjętego ap. Jeśli wiór się nie łamie, sprawdź, czy możesz zwiększyć posuw bez przekroczenia wymagań powierzchni i obciążenia. W innym przypadku zmień geometrię płytki.
-3. **Prędkość Vc.** Weź wartość zalecaną dla gatunku i materiału.
+3. **Prędkość vc.** Weź wartość zalecaną dla gatunku i materiału.
 
 <Diagram id="tech-dobor-toczenia" />
 
 <Note kind="warn">
-  Zakresy ap, fn i Vc podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
+  Zakresy ap, fn i vc podaje katalog producenta dla konkretnej płytki, gatunku i materiału. Liczby w przykładach to wartości przyjęte do rachunku, nie zalecenia.
 </Note>
 
 ## Okno pracy łamacza \{#okno-lamacza}
@@ -110,7 +110,7 @@ Posuw i głębokość muszą leżeć w obszarze pracy geometrii płytki. Większ
 
 | Parametr | Za mały                                                    | Za duży                                                                  |
 | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Vc       | narost, tępienie krawędzi, pogorszenie jakości powierzchni | szybkie zużycie powierzchni przyłożenia i krater, odkształcenie krawędzi |
+| vc       | narost, tępienie krawędzi, pogorszenie jakości powierzchni | szybkie zużycie powierzchni przyłożenia i krater, odkształcenie krawędzi |
 | fn       | długi wiór, zużycie powierzchni przyłożenia, narost        | gorsza kontrola wióra i powierzchni, duża moc, uderzenia wióra           |
 | ap       | słaba kontrola wióra, drgania, nagrzewanie                 | duża siła i moc, pęknięcie płytki                                        |
 
@@ -118,12 +118,12 @@ Posuw i głębokość muszą leżeć w obszarze pracy geometrii płytki. Większ
 
 W programie X oznacza średnicę. Gdy nóż pracuje na X56, jego punkt odniesienia jest 28 mm od osi. Przy G96 obroty liczy się z tej średnicy, a nie z ⌀60 pręta.
 
-<Wzor f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m} \\ v_f = f_n \cdot n" legend="n — obroty [obr/min]; V_c — prędkość skrawania [m/min]; D_m — obrabiana średnica [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
+<Wzor f="n = \frac{v_c \cdot 1000}{\pi \cdot D_m} \\ v_f = f_n \cdot n" legend="n — obroty [obr/min]; v_c — prędkość skrawania [m/min]; D_m — obrabiana średnica [mm]; v_f — posuw minutowy [mm/min]; f_n — posuw na obrót [mm/obr]" caption="Obroty wrzeciona; Posuw minutowy" />
 
 <Wzor f="n = \frac{200 \cdot 1000}{\pi \cdot 56} \approx 1137\ \text{obr/min} \\ v_f = 0,3 \cdot 1136,8 \approx 341\ \text{mm/min} \\ T = \frac{52}{341} \cdot 60 \approx 9,1\ \text{s}" caption="Pierwsze przejście: obroty na ⌀56 mm; Posuw minutowy; Czas od Z2 do Z−50" kind="obliczenie" />
 
 <Table caption="Przejścia z programu; czas bloku od Z2 do Z−50, czyli 52 mm" uklad="liczby">
-  | Średnica | Vc  | fn  | n    | Czas   |
+  | Średnica | vc  | fn  | n    | Czas   |
   | -------- | --- | --- | ---- | ------ |
   | ⌀56      | 200 | 0,3 | 1137 | 9,1 s  |
   | ⌀52      | 200 | 0,3 | 1224 | 8,5 s  |
@@ -132,7 +132,7 @@ W programie X oznacza średnicę. Gdy nóż pracuje na X56, jego punkt odniesien
 
 Trzy bloki wzdłużne trwają 37,6 s. Z wyjazdami po czole stopnia do X62 wszystkie ruchy robocze zajmują 41,4 s, a cały program w symulatorze 42,8 s. To nie jest czas cyklu na maszynie, bo brakuje wymiany noża i rozpędzania. Opisuje to [Czas przejścia i czas cyklu](/technologia/obliczenia/czas-maszynowy).
 
-<WzorSuwaki f="n = \frac{V_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: V_c (prędkość skrawania) [m/min] 30–500 co 5 = 200; d: D_m (średnica toczenia) [mm] 5–300 co 1 = 56" cyfry="0" warunek="vc * 1000 / (pi * d) <= 2500 ~ Limit G50 S2500 z programu zatrzyma obroty na 2500, więc rzeczywista Vc będzie mniejsza." caption="Obroty dla obrabianej średnicy: przelicz sam" />
+<WzorSuwaki f="n = \frac{v_c \cdot 1000}{\pi \cdot D_m}" wynik="n" jednostka="obr/min" oblicz="vc * 1000 / (pi * d)" zmienne="vc: v_c (prędkość skrawania) [m/min] 30–500 co 5 = 200; d: D_m (średnica toczenia) [mm] 5–300 co 1 = 56" cyfry="0" warunek="vc * 1000 / (pi * d) <= 2500 ~ Limit G50 S2500 z programu zatrzyma obroty na 2500, więc rzeczywista vc będzie mniejsza." caption="Obroty dla obrabianej średnicy: przelicz sam" />
 
 ## Moc i powierzchnia \{#moc-i-powierzchnia}
 
@@ -148,7 +148,7 @@ Gdy pracuje głównie zaokrąglenie naroża, siła promieniowa odpycha nóż od 
 
 ## Wytaczanie \{#wytaczanie}
 
-Przy wytaczaniu średnica rośnie, więc głębokość to połowa przyrostu. Otwór ⌀30 mm powiększamy do ⌀32 mm przy Vc = 120 m/min i posuwie 0,15 mm/obr (wartości przyjęte do rachunku).
+Przy wytaczaniu średnica rośnie, więc głębokość to połowa przyrostu. Otwór ⌀30 mm powiększamy do ⌀32 mm przy vc = 120 m/min i posuwie 0,15 mm/obr (wartości przyjęte do rachunku).
 
 <Wzor f="a_p = \frac{32 - 30}{2} = 1\ \text{mm} \\ n = \frac{120 \cdot 1000}{\pi \cdot 32} \approx 1194\ \text{obr/min} \\ v_f = 0,15 \cdot 1194 \approx 179\ \text{mm/min} \\ T = \frac{60}{179} \cdot 60 \approx 20,1\ \text{s}" caption="Głębokość skrawania; Obroty na ⌀32 mm; Posuw minutowy; Czas na 60 mm bez dobiegu" kind="obliczenie" />
 
@@ -172,7 +172,7 @@ Trzonek zamocuj na długości co najmniej 4 × BD. Wyjątkiem jest wytaczak tłu
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Moc rośnie proporcjonalnie tylko przy stałym kc.** Podwojenie ap, fn albo Vc podwaja ją, gdy reszta się nie zmienia. Po zmianie posuwu dobierz kc od nowa.
+* **Moc rośnie proporcjonalnie tylko przy stałym kc.** Podwojenie ap, fn albo vc podwaja ją, gdy reszta się nie zmienia. Po zmianie posuwu dobierz kc od nowa.
 * **Kod płytki to nie wszystko.** CNMG 120408 podaje kształt i promień naroża. Nie mówi, czy łamacz pasuje do tej stali.
 
 ## W G-kodzie \{#w-g-kodzie}

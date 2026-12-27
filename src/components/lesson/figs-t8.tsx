@@ -26,7 +26,7 @@ export function ThreeGrooves() {
             </g>
           ))}
           <T x={m.X(-15)} y={m.Y(18.4)} anchor="middle" cls="t-rap t-sm t-b">W−10</T>
-          <T x={m.X(-40)} y={m.Y(12)} cls="t-mut t-sm">wałek Ø30</T>
+          <T x={m.X(-40)} y={m.Y(12)} cls="t-mut t-sm">wałek ⌀30</T>
         </g>
       )}
     </Fig>
@@ -61,7 +61,7 @@ export function GrooveCount() {
           <Step x={m.X(-15)} y={m.Y(19.4)} n={3} />
           <Pt x={m.X(-40)} y={m.Y(17.6)} label="po L3: Z−40" pos="n" cls="t-mono t-acc t-b t-sm" />
           <Step x={m.X(-44)} y={m.Y(17.6)} n={4} />
-          <T x={m.X(-40)} y={m.Y(11)} anchor="middle" cls="t-mut t-sm">wałek Ø30</T>
+          <T x={m.X(-40)} y={m.Y(11)} anchor="middle" cls="t-mut t-sm">wałek ⌀30</T>
         </g>
       )}
     </Fig>

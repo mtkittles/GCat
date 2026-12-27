@@ -4,9 +4,9 @@ import { Glowica, Konik, Uchwyt } from "@/components/fig-tokarka";
 
 /* Rysunki modułu T0 — tokarka. Widok z boku: Z w prawo, X (promień) w górę. */
 
-/* profil wałka: [z, r] — górna połowa od czoła do końca Ø36 */
+/* profil wałka: [z, r] — górna połowa od czoła do końca ⌀36 */
 export const PROFILE: [number, number][] = [[0, 0], [0, 9], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 0]];
-/** pręt Ø40 od czoła w lewo do `z` */
+/** pręt ⌀40 od czoła w lewo do `z` */
 const PRET = (z: number): Profil => [[0, 20], [z, 20]];
 
 /* ================= T0.1: przestrzeń robocza tokarki (#31, V15; paczka 4a: prawdziwe proporcje) ================= */
@@ -16,7 +16,7 @@ export function LatheMachine() {
   return (
     <Fig id="t01mc" code="T" title="Tokarka: przestrzeń robocza (widok od operatora, głowica tylna)" h={252} legend={["walek", "noz"]}
       notes={<><Code k="con">ruch główny: wrzeciono, uchwyt i przedmiot</Code><Code k="acc">ruchy posuwowe X i Z: suport z głowicą</Code><Code k="dim">konik: wyposażenie opcjonalne</Code></>}
-      caption={<>Wrzeciono obraca uchwyt z prętem wokół osi Z, a głowica z nożem przesuwa się na suporcie w X i Z, konik podpiera długi wałek. Proporcje jak na tokarce z uchwytem Ø210; głowica bywa za osią obrotu (jak w kursie) albo przed nią, zależnie od maszyny.</>}>
+      caption={<>Wrzeciono obraca uchwyt z prętem wokół osi Z, a głowica z nożem przesuwa się na suporcie w X i Z, konik podpiera długi wałek. Proporcje jak na tokarce z uchwytem ⌀210; głowica bywa za osią obrotu (jak w kursie) albo przed nią, zależnie od maszyny.</>}>
       {() => (
         <g>
           <rect x={m.X(-232)} y={m.Y(120)} width={20 * m.u} height={240 * m.u} className="holder" />
@@ -66,7 +66,7 @@ export function LatheAxes() {
           <T x={m.X(-22)} y={m.Y(-26) + 16} anchor="middle" cls="t-mut">−Z w stronę uchwytu</T>
           <T x={m.X(31.5)} y={m.Y(52)} anchor="middle" cls="t-sm">nóż</T>
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
-          <T x={m.X(-36)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt Ø40</T>
+          <T x={m.X(-36)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt ⌀40</T>
           <T x={m.X(-36)} y={m.Y(0) + 14} anchor="middle" cls="t-mut t-sm">oś obrotu</T>
           <T x={m.X(-84)} y={m.Y(38)} anchor="middle" cls="t-sm">szczęki</T>
         </g>
@@ -86,15 +86,15 @@ export function LathePart() {
     </g>
   );
   return (
-    <Fig id="t01pt" code="Ø" title="Wałek stopniowany — detal przewodni ścieżki" h={250} legend={["acc", "dim", "walek"]}
-      notes={<><Code k="con">Ø20 × 20</Code><Code k="con">Ø30 × 20</Code><Code k="con">Ø36 × 15</Code><Code k="con">fazy 1 × 45°</Code></>}
-      caption={<>Pełny wałek rysuje się w widoku, bez kreskowania, a średnice wymiaruje się przez oś. Zero W leży na osi, na czole detalu; linia przerywana to pręt Ø40.</>}>
+    <Fig id="t01pt" code="⌀" title="Wałek stopniowany — detal przewodni ścieżki" h={250} legend={["acc", "dim", "walek"]}
+      notes={<><Code k="con">⌀20 × 20</Code><Code k="con">⌀30 × 20</Code><Code k="con">⌀36 × 15</Code><Code k="con">fazy 1 × 45°</Code></>}
+      caption={<>Pełny wałek rysuje się w widoku, bez kreskowania, a średnice wymiaruje się przez oś. Zero W leży na osi, na czole detalu; linia przerywana to pręt ⌀40.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-62)} y={m.Y(20)} width={62 * m.u} height={40 * m.u} className="stock-out" />
           <Walek m={m} pts={PROFILE} />
           <line x1={m.X(-66)} y1={m.Y(0)} x2={m.X(10)} y2={m.Y(0)} className="axis-c" />
-          {vd(-10, 10, "Ø20")}{vd(-30, 15, "Ø30")}{vd(-48, 18, "Ø36")}
+          {vd(-10, 10, "⌀20")}{vd(-30, 15, "⌀30")}{vd(-48, 18, "⌀36")}
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-20)} y2={m.Y(-20)} off={-14} label="20" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-40)} y2={m.Y(-20)} off={-34} label="40" c={c} lside={1} />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
@@ -117,7 +117,7 @@ export function ContourPoints() {
       {() => (
         <g>
           <line x1={m.X(-44)} y1={m.Y(20)} x2={m.X(4)} y2={m.Y(20)} className="stock-out" />
-          <T x={m.X(-44)} y={m.Y(20) - 5} cls="t-mut t-sm">pręt Ø40</T>
+          <T x={m.X(-44)} y={m.Y(20) - 5} cls="t-mut t-sm">pręt ⌀40</T>
           <Walek m={m} pts={[...pts.slice(1, 6), [-44, 15]]} polowa urwany />
           <line x1={m.X(-46)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(0)} className="axis-c" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W  X0 Z0" pos="se" cls="t-mono t-b t-sm" dot="pt-acc" />
@@ -141,9 +141,9 @@ export function DiaRadius() {
   const m = mapper([-46, 34, -23, 44], [8, 8, 344, 236]);
   const nad = (y: number) => <rect x={m.X(-30)} y={m.Y(y)} width={30 * m.u} height={5 * m.u} className="allow" />;
   return (
-    <Fig id="t02dr" code="Ø / r" title="X w programie to średnica" h={252} legend={["acc", "cut", "allow", "walek", "noz"]}
+    <Fig id="t02dr" code="⌀ / r" title="X w programie to średnica" h={252} legend={["acc", "cut", "allow", "walek", "noz"]}
       notes={<><Code k="acc">X30 → promień 15</Code><Code k="cut">ap = (40 − 30) / 2 = 5</Code></>}
-      caption={<>Nóż w X30 stoi 15 mm od osi. Z Ø40 na Ø30 schodzi 5 mm materiału na stronę — głębokość skrawania to połowa różnicy średnic.</>}>
+      caption={<>Nóż w X30 stoi 15 mm od osi. Z ⌀40 na ⌀30 schodzi 5 mm materiału na stronę — głębokość skrawania to połowa różnicy średnic.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 15], [-30, 15], [-30, 20], [-46, 20]]} urwany />
@@ -153,7 +153,7 @@ export function DiaRadius() {
           <line x1={m.X(0)} y1={m.Y(-15)} x2={m.X(23)} y2={m.Y(-15)} className="p-ext" />
           <Noz typ="zgrubny" tip={[m.X(0), m.Y(15)]} s={m.u} dl={28} />
           <Dim x1={m.X(8)} y1={m.Y(0)} x2={m.X(8)} y2={m.Y(15)} label="r 15" c={c} lside={1} cls="t-mono t-acc t-b" />
-          <Dim x1={m.X(21)} y1={m.Y(-15)} x2={m.X(21)} y2={m.Y(15)} lpos={0.3} label="Ø30" c={c} lside={1} cls="t-mono t-b" />
+          <Dim x1={m.X(21)} y1={m.Y(-15)} x2={m.X(21)} y2={m.Y(15)} lpos={0.3} label="⌀30" c={c} lside={1} cls="t-mono t-b" />
           <Dim x1={m.X(-33)} y1={m.Y(15)} x2={m.X(-33)} y2={m.Y(20)} off={0} label="ap 5" c={c} lside={-1} cls="t-mono t-cut t-b" />
           <line x1={m.X(-32)} y1={m.Y(15)} x2={m.X(0)} y2={m.Y(15)} className="p-cut dashed" />
         </g>
@@ -168,7 +168,7 @@ export function TwoPasses() {
   const R: [number, number, number, number] = [-25, 9, 9, 23];
   const m = mapper(R, [10, 8, 340, 214]);
   return (
-    <Fig id="t02tp" code="ap" title="Z Ø40 na Ø30 w dwóch przejściach" h={232} legend={["cut", "allow", "walek"]}
+    <Fig id="t02tp" code="ap" title="Z ⌀40 na ⌀30 w dwóch przejściach" h={232} legend={["cut", "allow", "walek"]}
       notes={<><Code k="cut">1. przejście X35. — ap 2,5</Code><Code k="cut">2. przejście X30. — ap 2,5</Code></>}
       caption={<>Górna krawędź pręta w powiększeniu: 5 mm na stronę w dwóch pasach po 2,5 mm. W programie X zmienia się w każdym przejściu o 5, bo X to średnica.</>}>
       {(c) => (
@@ -187,7 +187,7 @@ export function TwoPasses() {
           <Step x={m.X(-22.5)} y={m.Y(21.8)} n={1} />
           <T x={m.X(-3)} y={m.Y(21.4) + 4} anchor="end" cls="t-mono t-sm">2,5 + 2,5</T>
           <Step x={m.X(-1)} y={m.Y(21.4)} n={2} />
-          <T x={m.X(-12)} y={m.Y(12) + 4} anchor="middle" cls="t-mut t-sm">czop Ø30</T>
+          <T x={m.X(-12)} y={m.Y(12) + 4} anchor="middle" cls="t-mut t-sm">czop ⌀30</T>
           <line x1={m.X(0)} y1={m.Y(9)} x2={m.X(0)} y2={m.Y(22.5)} className="p-cons" strokeDasharray="3 3" />
           <T x={m.X(0.5)} y={m.Y(9.4)} cls="t-mut t-sm">Z0</T>
         </g>
@@ -274,7 +274,7 @@ export function FaceTouch() {
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <Step x={m.X(-10)} y={m.Y(-6)} n={4} />
           <T x={m.X(-13)} y={m.Y(-6) + 4} anchor="end" cls="t-mono t-sm">Z0 = czoło</T>
-          <T x={m.X(-22)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt Ø40</T>
+          <T x={m.X(-22)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt ⌀40</T>
         </g>
       )}
     </Fig>

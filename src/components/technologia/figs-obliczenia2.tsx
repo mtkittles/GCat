@@ -45,12 +45,12 @@ export function ApproachOverrun() {
   );
 }
 
-/* ================= wydajność przy toczeniu: taśma ap × fn przesuwana z prędkością Vc ================= */
+/* ================= wydajność przy toczeniu: taśma ap × fn przesuwana z prędkością vc ================= */
 export function TurningRemoval() {
   return (
     <Fig id="twt" title="Wydajność przy toczeniu: pasek ap × fn" h={236}
       legend={[["acc", "pole ap · fn i kierunek skrawania"], ["cut", "kierunek posuwu"], "walek"]}
-      caption={<>W ciągu minuty ostrze zbiera pasek o polu przekroju ap · fn i długości Vc metrów, stąd Q = Vc · ap · fn w cm³/min. Grubość i szerokość warstwy zależą jeszcze od kąta przystawienia.</>}>
+      caption={<>W ciągu minuty ostrze zbiera pasek o polu przekroju ap · fn i długości vc metrów, stąd Q = vc · ap · fn w cm³/min. Grubość i szerokość warstwy zależą jeszcze od kąta przystawienia.</>}>
       {(c) => (
         <g>
           <ellipse cx={80} cy={130} rx={30} ry={72} className="matryca" />
@@ -63,7 +63,7 @@ export function TurningRemoval() {
           <T x={180} y={54} anchor="end" cls="t-sm t-b t-cut">posuw</T>
           <Dim c={c} x1={292} y1={58} x2={292} y2={72} label="ap" lside={-1} />
           <path d="M 318 70 C 334 74 342 96 342 120" className="p-acc thick" fill="none" markerEnd={c.a("acc")} />
-          <T x={344} y={140} anchor="end" cls="t-sm t-mono t-b t-acc">Vc</T>
+          <T x={344} y={140} anchor="end" cls="t-sm t-mono t-b t-acc">vc</T>
           <path d="M 100 214 A 30 10 0 0 0 150 214" className="p-con" fill="none" markerEnd={c.a("dim")} />
           <T x={154} y={222} cls="t-sm t-mut">obrót detalu</T>
         </g>

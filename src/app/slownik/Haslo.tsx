@@ -1,3 +1,4 @@
+import Symbole from "@/components/Symbole";
 import type { GlossaryEntry } from "@/lib/content";
 
 /* Części hasła wspólne dla karty w słowniku (klient) i strony hasła (serwer). */
@@ -18,13 +19,13 @@ export function zamienne(e: Pick<GlossaryEntry, "term" | "aliases">): string[] {
 export function Wzory({ e }: { e: Pick<GlossaryEntry, "formulas"> }) {
   return <>{e.formulas?.map((f) => (
     <div key={f.expr} className="gl-formula">
-      <p className="gl-expr">{f.expr}</p>
+      <p className="gl-expr"><Symbole t={f.expr} /></p>
       {f.where.length > 0 && (
         <ul className="gl-where">
           {f.where.map((w) => {
             // „symbol — znaczenie, jednostka” (symbol do 6 znaków, np. D_otw, albo para „D_m, D_c”); wiersz bez myślnika to uwaga do wzoru
             const m = w.match(/^(\S{1,6}(?:, \S{1,4})?) — (.+)$/);
-            return m ? <li key={w}><b>{m[1]}</b><span>{m[2]}</span></li> : <li key={w} className="is-note"><span>{w}</span></li>;
+            return m ? <li key={w}><b><Symbole t={m[1]} /></b><span>{m[2]}</span></li> : <li key={w} className="is-note"><span>{w}</span></li>;
           })}
         </ul>
       )}

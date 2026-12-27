@@ -10,7 +10,7 @@ import { meta, OPIS_MAX, tytul } from "@/lib/seo";
 import { doListy, artsByTag, artykulow, dzialBySlug, tagBySlug, tagHref, tagi, type Tag } from "@/lib/technologia";
 
 /* /technologia/tag/<tag> — definicja (hasło słownika albo opis tagu) i artykuły z tym tagiem. Tagi: content/technologia/tagi.yaml. */
-/** Nazwa strony tagu: termin hasła słownika („Vc — prędkość skrawania”), a bez hasła nazwa tagu wielką literą. Bez „#” w tytule i adresie. */
+/** Nazwa strony tagu: termin hasła słownika („vc — prędkość skrawania”), a bez hasła nazwa tagu wielką literą. Bez „#” w tytule i adresie. */
 const hasloOf = (t: Tag) => (t.haslo ? glossary.find((g) => g.anchor === t.haslo) : undefined);
 const nazwaStrony = (t: Tag) => hasloOf(t)?.term ?? t.nazwa.charAt(0).toUpperCase() + t.nazwa.slice(1);
 

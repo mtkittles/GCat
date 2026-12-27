@@ -198,7 +198,7 @@ export const SpindleLimits = zPrzykladem(function SpindleLimits() {
   const kc = KC_STAL_MIEKKA.find(([x]) => x === f)![1];
   const w = punktToczenia(D, vc, ap, f, kc);
   const zakres = w.mDost !== null, zle = !zakres || w.obc! > 1;
-  const opis = !zakres ? `Obroty poza zakresem wrzeciona (do ${WRZECIONO.nMax} obr/min). Zmniejsz Vc albo weź większą średnicę.`
+  const opis = !zakres ? `Obroty poza zakresem wrzeciona (do ${WRZECIONO.nMax} obr/min). Zmniejsz vc albo weź większą średnicę.`
     : w.obc! > 1 ? `Za duże obciążenie. ${w.n <= N_BAZOWE ? "Przy tych obrotach ogranicza moment 70 Nm." : "Przy tych obrotach ogranicza moc 11 kW."} Graniczne ap to ok. ${pl(Math.floor(w.apMax! * 10) / 10, 1)} mm, bez zapasu.`
     : "Punkt leży pod krzywą. Zapas na wahania siły i stępienie ostrza oceniasz osobno.";
   // wykresy
@@ -235,7 +235,7 @@ export const SpindleLimits = zPrzykladem(function SpindleLimits() {
         <Przyciski label="Posuw na obrót" v={String(f)} set={(k) => setF(Number(k))} items={KC_STAL_MIEKKA.map(([x]) => [String(x), `fn ${pl(x, 1)}`])} />
         <div className="ws-rows">
           <Suwak id={`${id}-d`} n="Średnica" sym="D" min={10} max={300} step={1} v={D} set={setD} txt={`${D} mm`} />
-          <Suwak id={`${id}-v`} n="Prędkość skrawania" sym="V_c" min={50} max={300} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}-v`} n="Prędkość skrawania" sym="v_c" min={50} max={300} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
           <Suwak id={`${id}-a`} n="Głębokość skrawania" sym="a_p" min={0.5} max={6} step={0.5} v={ap} set={setAp} txt={`${pl(ap, 1)} mm`} />
         </div>
         <div className="ia-akcje"><Przywroc /></div>
