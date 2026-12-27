@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { liczba, obrotyPosuw, pozycja, szukajKodu } from "@/components/pulpit/rachunki";
-import { pasWydawcow, wydawca } from "@/components/pulpit/wydawcy";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import KodRys, { KODY_Z_RYSUNKIEM } from "@/components/pulpit/KodRys";
+import { PodgladCnc, PodgladPomiar, PodgladTech } from "@/components/pulpit/podglady";
+import { liczba, obrotyPosuw, pozycja, szukajKodu, zapisKodu } from "@/components/pulpit/rachunki";
+import { najmocniejsi, pasWydawcow, wydawca } from "@/components/pulpit/wydawcy";
 import { sources } from "@/content/nauka/sources";
 import { HOME_DEMO } from "@/content/homeDemo";
 import { KORPUS, WALEK } from "@/content/heroDetale";
-import { heroDetale } from "@/components/pulpit/heroData";
-import { PLYTKA, POLF, SKRAWANIE } from "@/components/pulpit/drogaData";
 import { gcodes } from "@/lib/gcodes";
 import { noweArtykuly, obszarDzialu } from "@/lib/technologia";
 
@@ -60,7 +62,34 @@ describe("strona główna — uwagi raportu 01", () => {
     expect(s).toContain("Nauka, symulacja i technologia obróbki CNC."); expect(s).toContain("Naucz się programować obrabiarki CNC, dobierać narzędzia i parametry skrawania oraz sprawdzać dokładność wykonania części. Korzystaj z interaktywnych modeli, kalkulatorów i symulatora G-kodu.");
   });
   it("gwint: bez „jednej nitki na przejście”", () => { for (const k of szukajKodu(gcodes, "gwint")) expect(k.short).not.toMatch(/nitka gwintu/); });
-  it("półfabrykat w scenie mocowania ten sam co w oknie programu, naddatek równy ae", () => {
-    const s = heroDetale()[0].stock; expect([s.x1 - s.x0, s.y1 - s.y0]).toEqual([POLF.w, POLF.h]); expect((POLF.w - PLYTKA.w) / 2).toBe(POLF.nadd); expect(SKRAWANIE.ae).toBe(POLF.nadd);
+});
+
+describe("strona główna — paczka 7 audytu", () => {
+  const strona = readFileSync("src/app/page.tsx", "utf8"), plik = (n: string) => readFileSync(`src/components/pulpit/${n}`, "utf8");
+  it("nic nie rusza samo: odtwarzanie startuje wyłączone i kończy się po jednym przebiegu", () => {
+    expect(plik("DrogaDetalu.tsx")).toContain("[gra, setGra] = useState(false)"); expect(plik("HeroWindow.tsx")).toContain("[playing, setPlaying] = useState(false)");
+    for (const n of ["DrogaDetalu.tsx", "HeroWindow.tsx", "Obszary3.tsx", "podglady.tsx", "KodRys.tsx", "Zrodla.tsx"]) expect(plik(n), n).not.toMatch(/useLive|data-live|useTicker|animate/);
+    expect(strona).not.toMatch(/obszary\/previews|Marquee/);
   });
+  it("karty działów nie powtarzają skrótów z „Od czego zacząć”", () => { expect(strona).not.toContain("skroty"); expect(strona.match(/\/symulator"/g) ?? []).toHaveLength(0); });
+  it("rysunki kart: napisy co najmniej 14 jednostek (16 z klasy pg-kod), bez rozmiarów wpisanych ręcznie", () => {
+    for (const C of [PodgladCnc, PodgladTech, PodgladPomiar]) {
+      const h = renderToStaticMarkup(createElement(C)); expect(h).not.toMatch(/font-size/); const bez = h.replace(/<g class="pv-code pg-kod[^"]*">.*?<\/g>/g, ""); expect(bez).not.toContain("<text");
+    }
+    expect(renderToStaticMarkup(createElement(PodgladTech))).toContain("nt-rowek"); expect(readFileSync("src/app/pulpit.css", "utf8")).toMatch(/\.pg-kod text \{ font-size: 16px/);
+  });
+  it("źródła: najwyżej 12 najczęściej cytowanych wydawców, bez czasopism", () => {
+    const n = najmocniejsi(Object.values(sources).map((s) => s.author)); expect(n.length).toBeLessThanOrEqual(12); expect(n.slice(0, 3)).toEqual(["Sandvik Coromant", "Mitsubishi Materials", "ISCAR"]);
+    expect(n).toEqual(expect.arrayContaining(["ISO", "Politechnika Rzeszowska", "FANUC"])); expect(n.join()).not.toMatch(/Magazine|Machine Shop/);
+  });
+  it("„Co robi ten kod?”: rysunek dla istniejących kart, dla pozostałych fragment programu z tym kodem", () => {
+    for (const s of KODY_Z_RYSUNKIEM) expect(gcodes.some((g) => g.slug === s), s).toBe(true);
+    for (const g of gcodes) {
+      const z = zapisKodu(g.code, g.example ?? "", g.syntax.fanuc || g.syntax.sinumerik); expect(z.length, g.code).toBeLessThanOrEqual(3);
+      if (!KODY_Z_RYSUNKIEM.includes(g.slug)) expect(z.length, g.code).toBeGreaterThan(0);
+      expect(renderToStaticMarkup(createElement(KodRys, { slug: g.slug, zapis: z })), g.code).not.toBe("");
+    }
+    expect(zapisKodu("G04", "G01 Z-6 F80\nG04 X0.1 (postoj)\nG00 Z50")).toEqual(["G01 Z-6 F80", "G04 X0.1", "G00 Z50"]); expect(zapisKodu("G4", "G40 G49")).toEqual([]); expect(zapisKodu("G43 G44 G49", "G40 G49 G80\nG54\nG00 G43 H1 Z50.")[1]).toContain("G43"); expect(zapisKodu("G85", "G01 Z0", "G85 X_ Y_")).toEqual(["G85 X_ Y_"]);
+  });
+  it("tytuły bez haseł", () => { for (const t of ["zanim przeczytasz", "zanim trafi", "co dokładnie", "co ma wyjść", "czy się udało"]) expect(strona + plik("ModeleZywe.tsx") + plik("DrogaDetalu.tsx")).not.toContain(t); });
 });

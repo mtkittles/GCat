@@ -1,12 +1,13 @@
 /*
-  Program pokazowy strony głównej: płytka mocująca 80 × 50 z narożami R10, dwa narzędzia, cztery operacje.
-  Kontur bez kompensacji (G40): współrzędne to tor środka freza ⌀10, odsunięty od krawędzi detalu o 5 mm —
+  Program pokazowy strony głównej: płytka 90 × 60 × 12 ze stopniem 80 × 50 × 3 o narożach R10, dwa narzędzia, cztery operacje.
+  Boki i spód 90 × 60 są gotowe przed tym zamocowaniem (bazy A, B, C), a kontur stopnia powstaje na głębokości 3 mm (paczka 7).
+  Kontur bez kompensacji (G40): współrzędne to tor środka freza ⌀10, odsunięty od krawędzi stopnia o 5 mm —
   proste w X−5 / X85 / Y−5 / Y55, naroża R10 + 5 = R15. Ten sam tor i kierunek (G02, współbieżnie) co w lekcji F3.3.
-  Półfabrykat w oknie strony głównej: 90 × 60 (naddatek 5 mm na stronę, heroData.ts).
+  Przedmiot w oknie strony głównej: 90 × 60 (frez zbiera 5 mm wokół stopnia, heroData.ts).
   Wymiary w zapisie Fanuc mają kropkę: bez niej znaczenie liczby zależy od parametru 3401#0 DPI (test strona-glowna).
 */
-export const HOME_DEMO = `(PLYTKA MOCUJACA 80 x 50)
-(DETAL 80 x 50 R10, ZERO W LEWYM DOLNYM NAROZU DETALU)
+export const HOME_DEMO = `(PLYTKA 90 x 60 x 12 ZE STOPNIEM)
+(STOPIEN 80 x 50 x 3 R10, ZERO W JEGO LEWYM DOLNYM NAROZU)
 G21 G90 G94 G17 G54 G40 G80
 T01 M06 (FREZ FI10)
 G00 G43 H01 Z50.
@@ -65,8 +66,8 @@ export const HOME_DEMO_OPS = ["(KONTUR", "(KIESZEN", "(DWA ROWKI", "(CZTERY OTWO
   cykl wiercenia MCALL CYCLE81(RTP, RFP, SDIS, DP) zamiast G99 G81 … R, puste MCALL kasuje wywołanie.
   Tylko do pokazu: symulator czyta zapis ISO (Fanuc), więc „Otwórz w symulatorze” wysyła HOME_DEMO.
 */
-export const HOME_DEMO_SINUMERIK = `; PLYTKA MOCUJACA 80 x 50
-; DETAL 80 x 50 R10, ZERO W LEWYM DOLNYM NAROZU DETALU
+export const HOME_DEMO_SINUMERIK = `; PLYTKA 90 x 60 x 12 ZE STOPNIEM
+; STOPIEN 80 x 50 x 3 R10, ZERO W JEGO LEWYM DOLNYM NAROZU
 G17 G90 G94 G54 G40 G71
 T1 D1 ; FREZ FI10
 M6

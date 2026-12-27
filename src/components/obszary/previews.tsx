@@ -1,15 +1,16 @@
 "use client";
 import { noz2d, type Pkt } from "@/lib/noze2d";
 import { useId, type CSSProperties } from "react";
+import { CzescRobocza, Noz, WiertloPion } from "@/components/fig-narzedzia";
 import { useTicker } from "./live";
 
 /*
-  Podglądy „żywych kart” (pulpit i Technologia). Rysunki schematyczne — bez wymiarów do odczytu; liczby, które
+  Podglądy „żywych kart” (nauka i Technologia); karty strony głównej mają własne rysunki w components/pulpit/podglady.tsx. Rysunki schematyczne — bez wymiarów do odczytu; liczby, które
   pokazują (obroty, oznaczenie płytki, twardość), wynikają ze wzoru albo z danych artykułów. Kolory z klas pv-* (obszary.css):
   akcent, tekst, linie i kolory ruchu G00/G01/G02-G03. Ruch tylko pod [data-live] i przy `live` (useLive).
 */
 
-/* ---------- pulpit: obszary ---------- */
+/* ---------- nauka ---------- */
 
 /** Programowanie CNC: kontur z korekcją promienia rysowany po torze + bloki programu w kolorach ruchu. */
 export function CncPreview() {
@@ -30,47 +31,13 @@ export function CncPreview() {
   );
 }
 
-/** Frez trzpieniowy z przesuwającymi się rowkami (obrót) — wspólny dla Technologii na pulpicie i karty Narzędzia. */
-function MillBody({ x, y, w, h, cut }: { x: number; y: number; w: number; h: number; cut: string }) {
-  const n = Math.ceil((w + h) / 24) + 2;
+/** Frez trzpieniowy poziomo, czoło po prawej: kształt z biblioteki narzędzi (`CzescRobocza`), nie prostokąt z kreskami. */
+function MillBody({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} className="pv-tool" />
-      <clipPath id={cut}><rect x={x} y={y} width={w} height={h} /></clipPath>
-      <g clipPath={`url(#${cut})`}>
-        <g className="pv-flutes">
-          {Array.from({ length: n }, (_, i) => <path key={i} d={`M${x - h - 24 + i * 24} ${y}l${h} ${h}`} className="pv-ink2" />)}
-        </g>
-      </g>
+      <CzescRobocza p={{ d: h, z: 4, beta: 38, lc: w, czolo: "plaskie" }} m={([a, b]) => [x + w - b, y + h / 2 + a]} />
       <path d={`M${x + w} ${y}v${h}`} className="pv-edge" />
     </g>
-  );
-}
-
-export function TechPreview() {
-  const id = useId().replace(/:/g, "");
-  return (
-    <svg viewBox="50 34 430 122" preserveAspectRatio="xMidYMid meet" aria-hidden>
-      <path d="M30 95h500" className="pv-axis" />
-      <path d="M60 74h150v42H60z" className="pv-shank" />
-      <path d="M210 80h32v30h-32z" className="pv-shank" />
-      <MillBody x={242} y={66} w={220} h={58} cut={`m${id}`} />
-    </svg>
-  );
-}
-
-/** Pomiar i jakość: oś otworu krąży w polu ⌀ (ruch pq-os), ramka tolerancji i profil powierzchni pod igłą. */
-const PROFIL_P = Array.from({ length: 58 }, (_, i) => `${i ? "L" : "M"}${214 + i * 5} ${(122 + 9 * Math.sin(i * 0.9) + 6 * Math.sin(i * 2.3 + 1)).toFixed(1)}`).join("");
-export function PomiarPreview() {
-  return (
-    <svg viewBox="28 8 480 156" preserveAspectRatio="xMidYMid meet" aria-hidden>
-      <path d="M36 86h144M108 14v144" className="pv-axis" />
-      <circle cx="108" cy="86" r="58" className="pq-pole" />
-      <g transform="translate(108 86) scale(.72)"><g className="pq-os"><circle r="10" className="pq-pkt" /></g></g>
-      <g className="pv-ink2-s"><rect x="214" y="28" width="250" height="40" fill="none" /><path d="M258 28v40M352 28v40M389 28v40M427 28v40" /><circle cx="236" cy="48" r="8" /><path d="M222 48h28M236 34v28" /></g>
-      <g className="pv-code pv-t-ink2" style={{ fontSize: 19 }}><text x="305" y="55" textAnchor="middle">⌀0,2</text><text x="371" y="55" textAnchor="middle">A</text><text x="408" y="55" textAnchor="middle">B</text><text x="446" y="55" textAnchor="middle">C</text></g>
-      <path d="M208 122h298" className="pv-axis" /><path d={PROFIL_P} className="pv-a pv-trace" pathLength={100} />
-    </svg>
   );
 }
 
@@ -80,7 +47,6 @@ const PARTS = ["chwyt", "szyjka", "część robocza", "ostrze czołowe"];
 
 /** Narzędzia: frez z odnośnikami 1–4 podświetlanymi po kolei. */
 export function MillParts({ live }: { live: boolean }) {
-  const id = useId().replace(/:/g, "");
   const p = useTicker(live, 1400, PARTS.length);
   const call = (i: number, x: number, y1: number, y2: number, cy: number) => (
     <g key={i} className={p === i ? "pv-call is-on" : "pv-call"}>
@@ -92,18 +58,18 @@ export function MillParts({ live }: { live: boolean }) {
   return (
     <div className="pv-mill">
       <div className="well pv-mill-fig">
-        <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid meet" aria-hidden>
+        <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid meet" className="rys-narz" aria-hidden>
           <path d="M14 100h392" className="pv-axis" />
           <path d="M28 82h118v36H28z" className="pv-shank" />
           <path d="M146 87h28v26h-28z" className="pv-shank" />
-          <MillBody x={174} y={72} w={196} h={56} cut={`p${id}`} />
+          <MillBody x={174} y={72} w={196} h={56} />
           <g className="pv-code">
             {call(0, 86, 46, 82, 36)}
             {call(1, 160, 46, 87, 36)}
             {call(2, 250, 46, 72, 36)}
             {call(3, 370, 152, 128, 162)}
           </g>
-          <path d="M174 184h196" className="pv-mut-s" />
+          <path d="M174 180h196" className="pv-mut-s" />
           <text x="272" y="196" textAnchor="middle" className="pv-code pv-t-mut" style={{ fontSize: 14.5 }}>część robocza</text>
         </svg>
       </div>
@@ -150,15 +116,15 @@ export function BasicsPreview() {
   const id = useId().replace(/:/g, "");
   return (
     <div className="well pv-strip pv-pas" aria-hidden>
-      <svg viewBox="0 0 620 100" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="0 0 620 100" preserveAspectRatio="xMidYMid meet" className="rys-narz">
         <path d="M8 56h196" className="pv-axis" />
         <path d="M10 22h22v68H10z" className="pv-shank" />
         <path d="M32 32h82v8h72v32h-72v8H32z" className="pv-part" />
         <clipPath id={`b${id}`}><path d="M32 32h82v8h72v32h-72v8H32z" /></clipPath>
         <g clipPath={`url(#b${id})`}><g className="pv-turn-rot">{Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${32 + i * 18} 14l-9 84`} className="pv-ln-s" />)}</g></g>
-        <path d="m114 40 7-26h22v10z" className="pv-tool" /><path d="m114 40 7-26" className="pv-edge" />
+        <Noz typ="zgrubny" tip={[114, 40]} s={1.1} dl={42} kraw={0} />
         <path d="M230 46h62v26l16 9 16-9V46h62v48H230z" className="pv-part" />
-        <rect x="292" y="4" width="32" height="68" className="pv-tool" /><clipPath id={`c${id}`}><path d="M292 4h32v68h-32z" /></clipPath><g clipPath={`url(#c${id})`}><g transform="matrix(-1 0 0 1 616 0)"><g className="pv-flutes">{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${220 + i * 24} 4l68 68`} className="pv-ink2" />)}</g></g></g><path d="m292 72 16 9 16-9" className="pv-edge" />
+        <WiertloPion x={308} yTip={81} d={32} lc={90} /><path d="m292 72 16 9 16-9" className="pv-edge" />
         <path d="M430 70h78l22-6h60v30H430z" className="pv-part" />
         <circle cx="508" cy="39" r="31" className="pv-tool" /><g transform="translate(508 39)"><path d={ZIARNA_P} className="pv-edge pv-kolo" /></g><circle cx="508" cy="39" r="6" className="pv-shank" />
       </svg>

@@ -6,18 +6,19 @@ import HeroWindow from "@/components/pulpit/HeroWindow";
 import ModeleZywe from "@/components/pulpit/ModeleZywe";
 import Obszary3, { type ObszarKarta } from "@/components/pulpit/Obszary3";
 import Policz from "@/components/pulpit/Policz";
-import SourcesMarquee from "@/components/pulpit/SourcesMarquee";
-import { CncPreview, PomiarPreview, TechPreview } from "@/components/obszary/previews";
+import Zrodla from "@/components/pulpit/Zrodla";
+import { PodgladCnc, PodgladPomiar, PodgladTech } from "@/components/pulpit/podglady";
+import { zapisKodu } from "@/components/pulpit/rachunki";
 import { IcoCaliper, IcoCnc, IcoMill } from "@/components/obszary/icons";
 import { OBSZAR } from "@/lib/obszary";
-import { artHref, artsObszaru, artykulow, BAZA, dzialBySlug, noweArtykuly, obszarDzialu, publicArts } from "@/lib/technologia";
+import { artHref, artsObszaru, artykulow, dzialBySlug, noweArtykuly, publicArts } from "@/lib/technologia";
 import { wpisy } from "@/lib/labs";
 import DrogaDetalu from "@/components/pulpit/DrogaDetalu";
 import { torIso } from "@/components/pulpit/drogaData";
 import Start from "@/components/pulpit/Start";
 import Reveal from "@/components/pulpit/Reveal";
 import { heroDetale } from "@/components/pulpit/heroData";
-import { pasWydawcow } from "@/components/pulpit/wydawcy";
+import { najmocniejsi } from "@/components/pulpit/wydawcy";
 import { lessonHref, readyLessons } from "@/lib/course";
 import { exercises, glossary } from "@/lib/content";
 import { gcodes } from "@/lib/gcodes";
@@ -36,32 +37,28 @@ export const metadata = meta({
 
 /*
   Strona startowa (przebudowa 2026-12-16, decyzja Łukasza: GCat to G-kod, technologia i jakość po równo). Kolejno: hasło
-  i wybór działu, pas źródeł, droga detalu, modele do poruszania, widżety „Policz i sprawdź” (po jednym na dział), okno
+  i wybór działu, najczęściej cytowane źródła, droga detalu, modele do poruszania, widżety „Policz i sprawdź” (po jednym na dział), okno
   programu z symulatora, nowe artykuły, cztery drogi na start i zwarta lista reszty. Liczby i listy z danych serwisu.
 */
 const LESSONS: ResumeLesson[] = (["frezowanie", "toczenie"] as const).flatMap((t) =>
   readyLessons(t).map((l) => ({ track: t, id: l.id, title: l.title, href: lessonHref(t, l.slug!) })));
 const DETALE = heroDetale();
 const DPI = lessonHref("frezowanie", readyLessons("frezowanie").find((l) => l.id === "F1.1")!.slug!);
-const AUTHORS = pasWydawcow(Object.values(sources).map((s) => s.author));
-const KODY = gcodes.map(({ code, name, short, slug }) => ({ code, name, short, slug }));
+const AUTHORS = najmocniejsi(Object.values(sources).map((s) => s.author));
+const KODY = gcodes.map(({ code, name, short, slug, example, syntax }) => ({ code, name, short, slug, zapis: zapisKodu(code, example ?? "", syntax.fanuc || syntax.sinumerik) }));
 
 const ARTY = { tech: artsObszaru("tech"), pomiar: artsObszaru("pomiar") };
-const dzial = (slug: string, t?: string) => ({ href: `${BAZA[obszarDzialu(slug)].href}/${slug}`, t: t ?? dzialBySlug(slug)!.title });
 const OBSZARY: ObszarKarta[] = [
   {
-    key: "cnc", href: OBSZAR.cnc.href!, title: OBSZAR.cnc.title, short: OBSZAR.cnc.lead, icon: <IcoCnc />, pv: <CncPreview />,
-    skroty: [{ href: "/nauka/start", t: "Plan na 7 dni" }, { href: "/nauka/frezowanie", t: "Frezowanie" }, { href: "/nauka/toczenie", t: "Toczenie" }, { href: "/kody", t: "Kody G i M" }, { href: "/symulator", t: "Symulator" }],
+    key: "cnc", href: OBSZAR.cnc.href!, title: OBSZAR.cnc.title, short: OBSZAR.cnc.lead, icon: <IcoCnc />, pv: <PodgladCnc />,
     foot: `${pl(LESSONS.length, "lekcja", "lekcje", "lekcji")}, ${pl(gcodes.length, "karta kodu", "karty kodów", "kart kodów")}`,
   },
   {
-    key: "tech", href: OBSZAR.tech.href!, title: OBSZAR.tech.title, short: OBSZAR.tech.lead, icon: <IcoMill />, pv: <TechPreview />,
-    skroty: [dzial("narzedzia"), dzial("plytki-iso"), dzial("obliczenia", "Parametry i wzory"), { href: "/kalkulator", t: "Kalkulatory" }, dzial("mocowanie")],
+    key: "tech", href: OBSZAR.tech.href!, title: OBSZAR.tech.title, short: OBSZAR.tech.lead, icon: <IcoMill />, pv: <PodgladTech />,
     foot: artykulow(ARTY.tech.length),
   },
   {
-    key: "pomiar", href: OBSZAR.pomiar.href!, title: OBSZAR.pomiar.title, short: OBSZAR.pomiar.lead, icon: <IcoCaliper />, pv: <PomiarPreview />,
-    skroty: [dzial("czytanie-rysunku"), dzial("tolerancje-geometryczne"), dzial("chropowatosc", "Chropowatość")],
+    key: "pomiar", href: OBSZAR.pomiar.href!, title: OBSZAR.pomiar.title, short: OBSZAR.pomiar.lead, icon: <IcoCaliper />, pv: <PodgladPomiar />,
     foot: artykulow(ARTY.pomiar.length),
   },
 ];
@@ -103,20 +100,20 @@ export default function Home() {
         <Obszary3 items={OBSZARY} />
       </div>
 
-      <SourcesMarquee authors={AUTHORS} n={Object.keys(sources).length} />
+      <Zrodla nazwy={AUTHORS} n={Object.keys(sources).length} />
 
       <section className="pz" aria-labelledby="pz-droga" data-rv>
         <header className="pz-head">
           <h2 id="pz-droga" className="pz-title">Jeden detal, od rysunku do pomiaru</h2>
-          <p className="pz-lead">Ta sama płytka przechodzi przez wszystkie trzy działy. Wybierz etap i zobacz, co się z nią dzieje.</p>
+          <p className="pz-lead">Ta sama płytka przechodzi przez wszystkie trzy działy.</p>
         </header>
         <DrogaDetalu tor={torIso(DETALE[0])} code={DETALE[0].code} simHref={DETALE[0].simHref} />
       </section>
 
       <section className="pz" aria-labelledby="pz-modele" data-rv>
         <header className="pz-head">
-          <h2 id="pz-modele" className="pz-title">Zobacz, zanim przeczytasz</h2>
-          <p className="pz-lead">Artykuły mają modele, które obracasz i zmieniasz sam. Dwa z nich masz tutaj.</p>
+          <h2 id="pz-modele" className="pz-title">Modele z artykułów</h2>
+          <p className="pz-lead">Dwa z modeli 3D, które w artykułach obracasz i zmieniasz sam.</p>
         </header>
         <ModeleZywe />
       </section>
@@ -131,7 +128,7 @@ export default function Home() {
 
       <section className="pz" aria-labelledby="pz-sym" data-rv>
         <header className="pz-head">
-          <h2 id="pz-sym" className="pz-title">Program, zanim trafi na maszynę</h2>
+          <h2 id="pz-sym" className="pz-title">Sprawdź program w symulatorze</h2>
           <p className="pz-lead">Symulator pokazuje tor narzędzia, zebrany materiał i błędy w kodzie. Wybierz płytkę, wałek albo korpus.</p>
         </header>
         <HeroWindow detale={DETALE} />

@@ -10,12 +10,11 @@ import type { HDetal, HSeg } from "./heroData";
 /*
   Strona startowa (V3.1): okno programu pod nagłówkiem. Trzy detale na zmianę (płytka, wałek, korpus): program
   wykonuje się płynnie, narzędzie zbiera materiał (ślad o szerokości freza, przy toczeniu — zebrany obszar przekroju),
-  bieżąca linia kodu podświetla się, na żywo X/Y/Z, numer linii z aktywną funkcją G, S i F (SG-14). Po programie — przejście do następnego detalu.
+  bieżąca linia kodu podświetla się, na żywo X/Y/Z, numer linii z aktywną funkcją G, S i F (SG-14).
   Kod w zapisie Fanuc (ISO); najechanie na linię podświetla jej ruch. Zapis Sinumerik — w nauce, nie na stronie głównej.
-  Ruch tylko w widoku; „ogranicz ruch” — gotowy detal bez odtwarzania, ▶ uruchamia ręcznie.
+  Widać gotowy detal; program rusza po ▶, wykonuje się raz i zostaje na końcu (paczka 7: ruch tylko po „Odtwórz”).
 */
 const DUR = 11; // s na program
-const HOLD = 1.8; // s pauzy po programie
 const COL = { rapid: "var(--pv-g0)", linear: "var(--pv-g1)", arc: "var(--pv-g2)" } as const;
 
 function timeline(segs: HSeg[]) {
@@ -45,8 +44,7 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
   const [ref, inView] = useWidok<HTMLDivElement>();
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [di, setDi] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [started, setStarted] = useState(false); // przy „ogranicz ruch” odtwarzanie tylko po ▶
+  const [playing, setPlaying] = useState(false);
   const [t, setT] = useState<number | null>(null); // s od startu programu; null = gotowy detal
   const [fade, setFade] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
@@ -54,21 +52,18 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
 
   const d = detale[di];
   const tl = useMemo(() => timeline(d.segs), [d]);
-  const run = inView && playing && (!reduce || started);
+  const run = inView && playing;
 
-  // pętla odtwarzania (requestAnimationFrame); zmiana detalu z krótkim przejściem
+  // pętla odtwarzania (requestAnimationFrame): jeden przebieg programu
   useEffect(() => {
     if (!run) return;
-    let raf = 0, last = performance.now(), cur = t ?? 0, switching = false;
+    let raf = 0, last = performance.now(), cur = t ?? 0;
     const step = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!document.hidden && !switching) {
+      if (!document.hidden) {
         cur += dt;
-        if (cur >= DUR + HOLD) {
-          switching = true;
-          setFade(true);
-          window.setTimeout(() => { setDi((x) => (x + 1) % detale.length); setT(0); setFade(false); }, 380);
-        } else setT(cur);
+        if (cur >= DUR) { setT(null); setPlaying(false); return; }
+        setT(cur);
       }
       raf = requestAnimationFrame(step);
     };
@@ -118,11 +113,11 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
     ["F", curSeg.f ? `${curSeg.f.v}` : "szybki", curSeg.f ? (curSeg.f.obr ? "mm/obr" : "mm/min") : ""]];
   const code = d.code;
 
-  const pick = (k: number) => { if (k === di) return; setFade(true); window.setTimeout(() => { setDi(k); setT(run ? 0 : null); setFade(false); }, 260); };
+  const pick = (k: number) => { if (k === di) return; setPlaying(false); setFade(true); window.setTimeout(() => { setDi(k); setT(null); setFade(false); }, 260); };
   const toggle = () => {
-    if (run) { setPlaying(false); return; }
-    if (t === null || t >= DUR) setT(0);
-    setStarted(true); setPlaying(true);
+    if (playing) { setPlaying(false); return; }
+    if (t === null) setT(0);
+    setPlaying(true);
   };
 
   return (
@@ -136,8 +131,8 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
               <button key={x.key} type="button" aria-pressed={k === di} onClick={() => pick(k)}>{x.name.split(" ")[0]}</button>
             ))}
           </div>
-          <button type="button" className="hw-play" onClick={toggle} aria-label={run ? "Zatrzymaj" : "Odtwórz"}>
-            {run ? <Pause aria-hidden /> : <Play aria-hidden />}
+          <button type="button" className="hw-play" onClick={toggle} aria-label={playing ? "Zatrzymaj" : "Odtwórz"} title={playing ? "Zatrzymaj" : "Odtwórz"}>
+            {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
           </button>
         </header>
 
@@ -178,7 +173,7 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
                 })}
               </g>
 
-              {/* krawędź gotowego detalu — tor środka freza biegnie obok niej, o promień narzędzia dalej */}
+              {/* krawędź stopnia — tor środka freza biegnie obok niej, o promień narzędzia dalej */}
               {!lathe && d.part && (
                 <rect x={d.part.x0 - vx0} y={vy1 - d.part.y1} width={d.part.x1 - d.part.x0} height={d.part.y1 - d.part.y0}
                   rx={d.part.r} className="hw-part" />
@@ -209,9 +204,9 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
             <p className="hw-name"><b>{d.name}</b><span>{d.sub}</span></p>
             {!lathe && d.part && (
               <ul className="hw-leg" aria-label="Legenda rysunku">
-                <li><i className="hw-leg-part" aria-hidden />krawędź detalu</li>
+                <li><i className="hw-leg-part" aria-hidden />krawędź stopnia</li>
                 <li><i className="hw-leg-path" aria-hidden />tor środka freza</li>
-                <li><i className="hw-leg-tool" aria-hidden />średnica freza</li>
+                <li><i className="hw-leg-tool" aria-hidden />narzędzie</li>
               </ul>
             )}
           </div>

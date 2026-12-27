@@ -45,6 +45,8 @@ export interface HDetal {
   segs: HSeg[];
   simHref: string;
 }
+/** Półfabrykat przekazany do symulatora: wymiary i położenie zera w nim (ox, oy od lewego dolnego naroża, oz od spodu). */
+type StockSym = NonNullable<Parameters<typeof simHref>[0]["stock"]>;
 
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const TAU = Math.PI * 2;
@@ -93,7 +95,7 @@ function opIndex(lines: string[], starts: string[]) {
 
 function build(o: {
   key: string; name: string; sub: string; mode: "mill" | "lathe"; fanuc: string;
-  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"]; part?: HDetal["part"];
+  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"]; part?: HDetal["part"]; sym?: StockSym;
 }): HDetal {
   const lathe = o.mode === "lathe";
   const prog = parseProgram(o.fanuc, { diameterX: lathe });
@@ -140,18 +142,19 @@ function build(o: {
     ops: fStart.map((line, k) => ({ name: o.opNames[k], tool: o.opTools[k], line })),
     code: colorize(o.fanuc, o.ops),
     segs,
-    simHref: simHref({ src: o.fanuc, mode: o.mode, name: o.name }),
+    simHref: simHref({ src: o.fanuc, mode: o.mode, name: o.name, stock: o.sym }),
   };
 }
 
 export function heroDetale(): HDetal[] {
   return [
     build({
-      key: "plytka", name: "Płytka mocująca 80 × 50", sub: "frezowanie · 2 narzędzia", mode: "mill",
+      key: "plytka", name: "Płytka 90 × 60 ze stopniem", sub: "frezowanie · 2 narzędzia", mode: "mill",
       fanuc: HOME_DEMO, ops: HOME_DEMO_OPS,
       opNames: ["Kontur R10", "Kieszeń ⌀30", "Rowki", "Otwory G81"], opTools: ["frez ⌀10", "frez ⌀10", "frez ⌀10", "wiertło ⌀6"],
       stock: { x0: -5, y0: -5, x1: 85, y1: 55 },
       part: { x0: 0, y0: 0, x1: 80, y1: 50, r: 10 },
+      sym: { x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 },
     }),
     build({
       key: "walek", name: "Wałek stopniowany ⌀50", sub: "toczenie · nóż zewnętrzny", mode: "lathe",

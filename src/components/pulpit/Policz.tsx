@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import KodRys from "./KodRys";
 import { liczba, obrotyPosuw, pozycja, szukajKodu, type KodMini } from "./rachunki";
 
 /*
@@ -28,8 +29,9 @@ function Kod({ kody, on }: { kody: KodMini[]; on: boolean }) {
   return (
     <Karta on={on} ob="Programowanie CNC" h="Co robi ten kod?" href="/kody" link="Wszystkie kody G i M">
       <div className="pl-pole is-szer"><label htmlFor={id}>Kod albo słowo, np. „gwint”</label><span><input id={id} type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} value={q} onChange={(e) => setQ(e.target.value)} /></span></div>
-      <div className="pl-chips" role="group" aria-label="Częste kody">{["G00", "G41", "G54", "G81", "M03"].map((k) => <button key={k} type="button" aria-pressed={q.toUpperCase() === k} onClick={() => setQ(k)}>{k}</button>)}</div>
+      <div className="pl-chips" role="group" aria-label="Częste kody">{["G01", "G02", "G41", "G54", "G81", "M03"].map((k) => <button key={k} type="button" aria-pressed={q.toUpperCase() === k} onClick={() => setQ(k)}>{k}</button>)}</div>
       <div className="pl-wyn" aria-live="polite">
+        {a && <KodRys slug={a.slug} zapis={a.zapis} />}
         {a ? <Link href={`/kody/${a.slug}`} className="pl-kod"><code>{a.code}</code><b>{a.name}</b><span>{a.short}</span></Link> : <p>Nie ma takiego kodu. Spróbuj „łuk”, „posuw” albo „M08”.</p>}
         {inne.length > 0 && <p className="pl-inne">Podobne: {inne.map((x) => <Link key={x.slug} href={`/kody/${x.slug}`}>{x.code}</Link>)}</p>}
       </div>

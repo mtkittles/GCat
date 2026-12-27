@@ -2,7 +2,7 @@ import { Suwmiarka } from "@/components/fig-przyrzady";
 
 /*
   Podglądy kart Pomiaru i jakości (2026-12-16): ruch w CSS tylko pod [data-live] (obszary.css, klasy pq-*).
-  Rysunki schematyczne, aria-hidden. PomiarPreview (previews.tsx) pokazuje ten obszar na stronie głównej.
+  Rysunki schematyczne, aria-hidden. Rysunek tego obszaru na stronie głównej: components/pulpit/podglady.tsx.
 */
 
 /** Tolerancje geometryczne: zmierzona oś krąży w polu ⌀ obok ramki tolerancji. */

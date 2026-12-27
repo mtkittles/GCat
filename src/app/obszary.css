@@ -180,8 +180,6 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 /* ruch tylko w widoku: [data-live] na kontenerze kart */
 [data-live] .pv-trace { stroke-dashoffset: 100; animation: pv-trace var(--dur, 5s) linear infinite; }
 @keyframes pv-trace { 0% { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
-[data-live] .pv-flutes { animation: pv-spin 1.4s linear infinite; }
-@keyframes pv-spin { to { transform: translateX(24px); } }
 [data-live] .pv-needle { animation: pv-needle 3.2s ease-in-out infinite; }
 @keyframes pv-needle { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(12deg); } }
 
