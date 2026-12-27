@@ -57,10 +57,10 @@ const GG = 100.015, GD = 99.985;
 export const ShaftCooling = zPrzykladem(function ShaftCooling() {
   const id = useId(), [d, setD] = useState(100), [T1, setT1] = useState(45), [mat, setMat] = useState("stal");
   const al = mat === "stal" ? 11.5 : MAT_CIEPLNE.find((m) => m.id === mat)!.alfa, d20 = wymiar20(d, T1, al), dm = (d - d20) * 1000, X = (v: number) => r1(Math.min(350, Math.max(10, 180 + (v - 100) * 2400)));
-  const ok = (v: number) => v <= GG && v >= GD, sl = (v: number) => (ok(v) ? "w polu tolerancji" : v > GG ? "powyżej górnej granicy" : "poniżej dolnej granicy"), w = wymiarW(d20, T1, al);
+  const ok = (v: number) => v <= GG && v >= GD, sl = (v: number) => (ok(v) ? "w granicach" : v > GG ? "powyżej górnej granicy" : "poniżej dolnej granicy"), w = wymiarW(d20, T1, al);
   return (
     <Fig id="cwr" title="Wałek ⌀100 ±0,015 stygnie do 20 °C" h={190}
-      legend={[["s2", "pole tolerancji"]]}
+      legend={[["s2", "przedział tolerancji"]]}
       caption={<>Tolerancja przyjęta do przykładu. Model zakłada jednakową temperaturę całego wałka i swobodne kurczenie. Nie uwzględnia temperatury przyrządu ani niepewności pomiaru.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows">

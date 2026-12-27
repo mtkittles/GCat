@@ -39,7 +39,7 @@ export const OPISY: Record<string, string> = {
   "/technologia/proces-technologiczny/ustalanie-przedmiotu": "Stopnie swobody przedmiotu, typowe elementy ustalające, przestalenie i rachunek błędu ustalenia w pryzmie oraz na kołku z luzem.",
   "/technologia/proces-technologiczny/polfabrykat": "Jak dobrać półfabrykat do kształtu części i wielkości serii oraz ile materiału trafia przy tym do wiórów.",
   "/technologia/proces-technologiczny/naddatki-na-obrobke": "Z czego składa się naddatek na obróbkę, jak policzyć minimalny i maksymalny, ile stopni obróbki potrzeba i jaką średnicę pręta wybrać.",
-  "/technologia/proces-technologiczny/tolerancje-iso-286": "Co znaczy zapis ⌀40 H7: klasy IT, położenie pola tolerancji i rodzaje pasowań. Jak z tablic ISO 286 odczytać wymiary graniczne i luz.",
+  "/technologia/proces-technologiczny/tolerancje-iso-286": "Jak czytać ⌀40 H7 i H7/g6: litera, klasa IT, luz albo wcisk. Pasowanie z suwakami, ćwiczenie z tablicą ISO 286 i znak Ⓔ przy wygiętym wałku.",
   "/technologia/proces-technologiczny/dokladnosc-obrobki": "Jakie klasy IT i chropowatość daje każdy sposób obróbki. Stopnie obróbki od zgrubnej do wykańczającej i trasa wałka do klasy IT6.",
   // Labs
   "/labs/wiertlo-pod-gwint": "Reguła „średnica minus skok” sprawdzona na granicach gwintu 6H dla M3–M20 i czterech gwintów drobnozwojnych, z programem dla M8.",

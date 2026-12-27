@@ -76,11 +76,11 @@ tagi:
   - materialy
   - tolerancje
 ---
-Dlaczego średnica wałka po ostygnięciu może znaleźć się poniżej dolnej granicy tolerancji, choć tuż po toczeniu odczyt mieścił się w polu tolerancji? Sprawdź to na stalowym wałku, który stygnie z 45 °C do 20 °C:
+Dlaczego średnica wałka po ostygnięciu może znaleźć się poniżej dolnej granicy tolerancji, choć tuż po toczeniu odczyt mieścił się w granicach? Sprawdź to na stalowym wałku, który stygnie z 45 °C do 20 °C:
 
 <Diagram id="tech-cieplo-walek" />
 
-Ustaw odczyt 100,010 mm. Na ciepło wałek jest w polu tolerancji, a w 20 °C już nie.
+Ustaw odczyt 100,010 mm. Na ciepło wałek jest w granicach, a w 20 °C już nie.
 
 ## Teoria \{#teoria}
 
@@ -160,7 +160,7 @@ W drugą stronę, od odczytu na ciepło do 20 °C, dzieli się przez ten sam naw
 
 <Wzor f="D_{20} = \frac{100,02875}{1 + 0,0000115 \cdot 25} = 100\ \text{mm}" caption="Średnica odniesiona do 20 °C" kind="obliczenie" />
 
-Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje. Przy ±0,015 mm zajmuje prawie całe pole tolerancji, które ma 30 µm.
+Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje. Przy ±0,015 mm zajmuje prawie całą tolerancję, czyli 30 µm.
 
 Otwór, długość, inne materiały i własne granice policzysz w [kalkulatorze rozszerzalności](/kalkulator/rozszerzalnosc).
 

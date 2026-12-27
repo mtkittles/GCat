@@ -180,7 +180,7 @@ export function PomiarH7() {
           {[9.995, 10, 10.005, 10.01, 10.015, 10.02, 10.025].map((d) => <g key={d}><line x1={X(d)} x2={X(d)} y1={80} y2={86} className="ax" /><T x={X(d)} y={100} anchor="middle" cls="t-sm t-mono">{pl(d, 3)}</T></g>)}
           {[10, 10.015].map((d) => <line key={d} x1={X(d)} x2={X(d)} y1={36} y2={86} className="p-acc thick" />)}
           {ODCZYTY.map((d, i) => <g key={d}><path d={P([[X(d), 78], [X(d) - 6, 66], [X(d) + 6, 66]])} className={d > g.max ? "p-fill-bad" : "cutter"} /><T x={X(d)} y={60} anchor="middle" cls={`t-sm t-b${d > g.max ? " t-bad" : ""}`}>{i + 1}</T></g>)}
-          <T x={X(10.0075)} y={28} anchor="middle" cls="t-sm">pole H7: 15 µm</T>
+          <T x={X(10.0075)} y={28} anchor="middle" cls="t-sm">H7: 15 µm</T>
           <T x={40} y={130} cls="t-sm t-dim">mm, skala przesadzona</T>
         </> : <>
           {ODCZYTY.map((d, i) => {

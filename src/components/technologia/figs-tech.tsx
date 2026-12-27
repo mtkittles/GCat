@@ -27,6 +27,7 @@ import { plytki2Figs } from "./figs-plytki2";
 import { pomiarFigs } from "./figs-pomiar";
 import { chropFigs } from "./figs-chropowatosc";
 import { czujnikiFigs } from "./figs-czujniki";
+import { pasowaniaFigs } from "./figs-pasowania";
 import { przyrzadyFigs } from "./figs-przyrzady";
 import { rysunekFigs } from "./figs-rysunek";
 import { procesFigs } from "./figs-proces";
@@ -148,6 +149,6 @@ export const techFigs: Record<string, () => ReactNode> = {
   ...pomiarFigs,
   ...rysunekFigs,
   ...chropFigs,
-  ...przyrzadyFigs, ...czujnikiFigs,
+  ...przyrzadyFigs, ...czujnikiFigs, ...pasowaniaFigs,
   "tech-bazowanie-3d": () => <Bazowanie3D />,
 };

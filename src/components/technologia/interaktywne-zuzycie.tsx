@@ -198,8 +198,8 @@ export const WearDimension = zPrzykladem(function WearDimension() {
       caption={<>Uproszczony model: krawędź cofa się promieniowo o VBB · tg α i nic innego się nie zmienia. Nie służy do wyznaczania korekcji.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <div className="ws-rows"><Suwak id={`${id}-v`} n="Pasmo zużycia" sym="VB_B" min={0} max={0.4} step={0.01} v={v} set={(x) => { setPlay(false); setVb(x); }} txt={`${pl(v)} mm`} /><Suwak id={`${id}-a`} n="Kąt przyłożenia" sym="α" min={5} max={11} step={1} v={al} set={setAl} txt={`${al}°`} /></div>
-        <dl className="mht-dl" aria-live={play ? "off" : "polite"}><div><dt>Wałek</dt><dd><b>⌀{pl(dw, 3)} mm</b>, {poza ? `${pl(dw - 40.025, 3)} mm ponad górną granicę` : "w polu tolerancji"}</dd></div><div><dt>Otwór</dt><dd><b>⌀{pl(dO, 3)} mm</b>, {poza ? `${pl(39.975 - dO, 3)} mm poniżej dolnej granicy` : "w polu tolerancji"}</dd></div></dl>
-        <p className="t83-dna">Przy α = {al}° oba wymiary wychodzą z pola już przy VBB ok. {pl(gr)} mm.</p>
+        <dl className="mht-dl" aria-live={play ? "off" : "polite"}><div><dt>Wałek</dt><dd><b>⌀{pl(dw, 3)} mm</b>, {poza ? `${pl(dw - 40.025, 3)} mm ponad górną granicę` : "w granicach"}</dd></div><div><dt>Otwór</dt><dd><b>⌀{pl(dO, 3)} mm</b>, {poza ? `${pl(39.975 - dO, 3)} mm poniżej dolnej granicy` : "w granicach"}</dd></div></dl>
+        <p className="t83-dna">Przy α = {al}° oba wymiary wychodzą poza granice już przy VBB ok. {pl(gr)} mm.</p>
         <div className="ia-akcje"><Odtworz play={play} set={(x) => { if (!x) setVb(v); setT0(t); setPlay(x); }} /><Przywroc /></div>
       </div>}>
       {(c) => <g ref={ref}>

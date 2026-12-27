@@ -413,7 +413,7 @@ export function ToleranceBands() {
   return (
     <Fig id="ppt" title="Tolerancja ogniwa zamykającego jako suma" h={210}
       legend={[["s2", "udział A₁"], ["acc", "udział A₂"], "dim"]}
-      caption={<>Każdy pasek to pole tolerancji; pole wymiaru X składa się z pól obu ogniw składowych, więc jest od nich szersze.</>}>
+      caption={<>Każdy pasek to przedział tolerancji. Przedział wymiaru X to suma tolerancji obu ogniw, więc jest od nich szerszy.</>}>
       {() => (
         <g>
           {[-0.1, -0.05, 0, 0.05, 0.1].map((v) => (

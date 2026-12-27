@@ -9,6 +9,7 @@ const NARZEDZIA = { "zastosowanie": "dobór", "typowe-błędy": "na-co-uważać"
 const n = (parametry?: string, inne: Record<string, string> = {}) => ({ ...NARZEDZIA, ...(parametry ? { "parametry-startowe": parametry } : {}), ...inne });
 
 export const DAWNE_KOTWICE: Record<string, Record<string, string>> = {
+  "proces-technologiczny/tolerancje-iso-286": { "teoria": "pojecia", "przyklad": "pasowania" },
   "materialy/materialy-narzedziowe": { "weglik": "hss", "grupy-zastosowań-iso-513": "iso-513" },
   "materialy/materialy-obrabiane": {
     "skrawalnosc": "/technologia/materialy/skrawalnosc#teoria",
