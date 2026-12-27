@@ -42,10 +42,10 @@ function LiteryWalka() {
       caption={<>Odchyłki z tablic w µm, w skali. Każdy słupek ma tę samą wysokość 16 µm.</>}>
       {() => (
         <g>
-          <line x1={30} x2={354} y1={y0} y2={y0} className="p-con" /><T x={26} y={y0 + 4} anchor="end" cls="t-sm t-mono">0</T>
-          {[50, -50, -100].map((v) => <g key={v}><line x1={28} x2={33} y1={r1(y0 - v * k)} y2={r1(y0 - v * k)} className="p-ext" /><T x={26} y={r1(y0 - v * k + 4)} anchor="end" cls="t-sm t-mono">{zn(v)}</T></g>)}
+          <line x1={36} x2={356} y1={y0} y2={y0} className="p-con" /><T x={31} y={y0 + 4} anchor="end" cls="t-sm t-mono">0</T>
+          {[50, -50, -100].map((v) => <g key={v}><line x1={34} x2={38} y1={r1(y0 - v * k)} y2={r1(y0 - v * k)} className="p-ext" /><T x={31} y={r1(y0 - v * k + 4)} anchor="end" cls="t-sm t-mono">{zn(v)}</T></g>)}
           {LITERY.map((l, i) => {
-            const o = odchylki(40, { co: "walek", lit: l, kl: 6 }), x = 34 + i * krok, yg = r1(y0 - o.g * k), yd = r1(y0 - o.d * k);
+            const o = odchylki(40, { co: "walek", lit: l, kl: 6 }), x = 38 + i * krok, yg = r1(y0 - o.g * k), yd = r1(y0 - o.d * k);
             return <g key={l}><rect x={x} y={yg} width={sz} height={r1(yd - yg)} className="p-fill-s3" />{o.podst !== "js" && <line x1={x} x2={x + sz} y1={o.podst === "g" ? yg : yd} y2={o.podst === "g" ? yg : yd} className="p-acc thick" />}
               <T x={x + sz / 2} y={o.g <= 0 ? r1(yd + 13) : r1(yg - 6)} anchor="middle" cls="t-b">{l}</T></g>;
           })}
