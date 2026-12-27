@@ -211,13 +211,13 @@ export function FluidTypes() {
   ];
   const X = (p: number) => 150 + p * 1.9;
   return (
-    <Fig id="crc" title="Ciecze obróbkowe: udział oleju" h={236}
+    <Fig id="crc" title="Ciecze obróbkowe: udział oleju w koncentracie" h={204}
       legend={[["acc", "udział oleju w koncentracie"]]}
-      caption={<>Podział według Zaleskiego i Matuszaka oraz Master Fluid Solutions; udział oleju dotyczy koncentratu, który miesza się z wodą.</>}>
+      caption={<>Podział koncentratów według Master Fluid Solutions. Udział dotyczy koncentratu, a nie cieczy w zbiorniku.</>}>
       {() => (
         <g>
           {rows.map(([n, a, b, t], i) => {
-            const y = 56 + i * 32;
+            const y = 24 + i * 32;
             return (
               <g key={n}>
                 <T x={142} y={y + 4} anchor="end" cls="t-sm">{n}</T>
@@ -227,7 +227,7 @@ export function FluidTypes() {
               </g>
             );
           })}
-          {[0, 50, 100].map((p) => <T key={p} x={X(p)} y={220} anchor="middle" cls="t-sm t-mono">{p}%</T>)}
+          {[0, 50, 100].map((p) => <T key={p} x={X(p)} y={188} anchor="middle" cls="t-sm t-mono">{p}%</T>)}
         </g>
       )}
     </Fig>

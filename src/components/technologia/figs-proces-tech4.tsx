@@ -76,20 +76,20 @@ export function HeatRanges() {
 /* ================= miejsce obróbki cieplnej w marszrucie ================= */
 export function HeatInRoute() {
   const steps: { t: string; t2: string; heat?: boolean; opt?: boolean; n: string }[] = [
-    { t: "toczenie zgrubne", t2: "stan miękki", n: "150–250 HB" },
-    { t: "odprężanie", t2: "gdy potrzebne", heat: true, opt: true, n: "< 650 °C" },
-    { t: "toczenie kształtujące", t2: "z naddatkiem", n: "0,2–1 mm" },
-    { t: "hartowanie + odpuszczanie", t2: "", heat: true, n: "55–65 HRC" },
+    { t: "toczenie zgrubne", t2: "stan miękki", n: "" },
+    { t: "wysokie odpuszczanie", t2: "albo odprężanie", heat: true, opt: true, n: "500–650 °C" },
+    { t: "toczenie kształtujące", t2: "z naddatkiem", n: "0,3 mm na ⌀" },
+    { t: "hartowanie + odpuszczanie", t2: "", heat: true, n: "od ok. 55 HRC" },
     { t: "szlifowanie", t2: "albo toczenie na twardo", n: "wymiar z rysunku" },
   ];
   return (
-    <Fig id="pmr" title="Gdzie w procesie wypada obróbka cieplna" h={290}
+    <Fig id="pmr" title="Gdzie w procesie wypada obróbka cieplna" h={242}
       legend={[["s2", "obróbka skrawaniem"], ["acc", "obróbka cieplna"]]}
-      caption={<>Typowa kolejność według JLC CNC i Świcia: skrawanie zgrubne w stanie miękkim, hartowanie, a po nim tylko obróbka wykańczająca.</>}>
+      caption={<>Kolejność uproszczona z marszruty wału u Świcia. Po hartowaniu zostaje tylko obróbka wykańczająca.</>}>
       {(c) => (
         <g>
           {steps.map((s, i) => {
-            const y = 50 + i * 46;
+            const y = 10 + i * 46;
             return (
               <g key={s.t}>
                 <Box x={14} y={y} w={210} h={34} t={s.t} t2={s.t2 || undefined} cls={s.heat ? "p-fill-acc" : "p-fill-s2"} dash={s.opt} />
@@ -106,31 +106,32 @@ export function HeatInRoute() {
 
 /* ================= twardość a sposób obróbki ================= */
 export function HardnessLadder() {
-  const rows: [string, string, boolean][] = [
-    ["wyżarzony", "ok. 150–200 HB", false],
-    ["normalizowany", "ok. 200–250 HB", false],
-    ["hartowany i odpuszczony", "45–55 HRC", false],
-    ["hartowany", "55–65 HRC", true],
-    ["nawęglany: warstwa", "60 HRC i więcej", true],
-  ];
+  const rows: [string, number, number][] = [["węglik", 20, 45], ["ceramika", 45, 60], ["PCBN", 55, 70]];
+  const x0 = 76, k = 5.2, X = (hrc: number) => x0 + (hrc - 20) * k, dol = 130; // HRC 20 → x0
   return (
-    <Fig id="pth" title="Twardość stali po obróbce cieplnej" h={262}
-      legend={[["s2", "skrawanie narzędziami z węglików"], ["acc", "szlifowanie albo toczenie CBN"]]}
-      caption={<>Twardość orientacyjna według JLC CNC; od ok. 55 HRC Sandvik i The Engineer wskazują toczenie na twardo ostrzami CBN albo szlifowanie.</>}>
+    <Fig id="pth" title="Twardość stali a materiał ostrza" h={156}
+      legend={[["s2", "ostrze do danej twardości"], ["acc", "początek stali hartowanej"]]}
+      caption={<>Zakresy według przewodnika ISCAR do toczenia. Granicę ok. 55 HRC dla stali hartowanej podaje Sandvik Coromant.</>}>
       {() => (
         <g>
-          {rows.map(([n, v, hard], i) => {
-            const y = 52 + i * 36;
+          {[20, 30, 40, 50, 60, 70].map((v) => (
+            <g key={v}>
+              <line x1={X(v)} y1={10} x2={X(v)} y2={dol} className="p-cons" />
+              <T x={X(v)} y={dol + 16} anchor="middle" cls="t-sm t-mono">{v}</T>
+            </g>
+          ))}
+          {rows.map(([n, od, do_], i) => {
+            const y = 20 + i * 36;
             return (
               <g key={n}>
-                <rect x={14} y={y} width={332} height={28} rx={4} className={hard ? "p-fill-acc" : "p-fill-s2"} />
-                <T x={24} y={y + 18} cls="t-sm t-b">{n}</T>
-                <T x={336} y={y + 18} anchor="end" cls="t-sm t-mono">{v}</T>
+                <T x={x0 - 8} y={y + 16} anchor="end" cls="t-sm t-b">{n}</T>
+                <rect x={X(od)} y={y} width={(do_ - od) * k} height={24} rx={4} className="p-fill-s2" />
+                <T x={X(od) + 8} y={y + 16} cls="t-sm t-mono">{i ? `${od}–${do_}` : `do ${do_}`}</T>
               </g>
             );
           })}
-          <line x1={8} y1={156} x2={352} y2={156} className="p-con thick" strokeDasharray="6 4" />
-          <T x={14} y={244} cls="t-sm t-mut">twardość rośnie w dół · granica ok. 55 HRC</T>
+          <line x1={X(55)} y1={6} x2={X(55)} y2={dol} className="p-acc thick" />
+          <T x={x0 - 16} y={dol + 16} anchor="end" cls="t-sm t-mut">HRC</T>
         </g>
       )}
     </Fig>
@@ -179,8 +180,8 @@ export function CaseDepth() {
           <rect x={40} y={yS + g + cs} width={200} height={90} fill={c.hatch} className="p-con" />
           <line x1={40} y1={yS} x2={240} y2={yS} className="p-con" strokeDasharray="5 3" />
           <line x1={40} y1={yS + g} x2={240} y2={yS + g} className="p-acc thick" />
-          <T x={140} y={yS + g + 30} anchor="middle" cls="t-sm t-b">warstwa 60+ HRC</T>
-          <T x={140} y={yS + g + cs + 50} anchor="middle" cls="t-sm t-b">rdzeń ok. 30–35 HRC</T>
+          <T x={140} y={yS + g + 30} anchor="middle" cls="t-sm t-b">warstwa twarda</T>
+          <T x={140} y={yS + g + cs + 50} anchor="middle" cls="t-sm t-b">rdzeń bardziej miękki</T>
           <Dim c={c} x1={258} y1={yS} x2={258} y2={yS + g + cs} label="" />
           <T x={266} y={yS + 14} cls="t-sm">przed</T>
           <Dim c={c} x1={312} y1={yS + g} x2={312} y2={yS + g + cs} label="" />
@@ -270,7 +271,7 @@ export function SetupSheet() {
   return (
     <Fig id="pku" title="Karta ustawienia frezarki CNC — układ" h={318}
       legend={[["acc", "punkt zerowy przedmiotu"], "plyta"]}
-      caption={<>Zakres według CNCCookbook i przewodnika NIMS: uchwyt i jego miejsce, punkt zerowy i rejestr korektora, lista narzędzi, kontrola pierwszej sztuki.</>}>
+      caption={<>Przykładowy układ na jednej stronie: uchwyt i jego miejsce, punkt zerowy z rejestrem, lista narzędzi i kontrola pierwszej sztuki.</>}>
       {(c) => (
         <g>
           <rect x={10} y={44} width={340} height={266} className="p-con" fill="none" />
@@ -323,7 +324,7 @@ export function DocLevels() {
   return (
     <Fig id="pdp" title="Dokumentacja uproszczona i pełna" h={290}
       legend={[["s2", "uproszczona"], ["acc", "pełna"]]}
-      caption={<>Według e-materiału ZPE: uproszczona dla produkcji jednostkowej i małoseryjnej, pełna dla seryjnej; podobny podział mają wzory kart w BN-67/1063-01.</>}>
+      caption={<>Według e-materiału ZPE: uproszczona dla produkcji jednostkowej i małoseryjnej, pełna dla seryjnej; podobny podział miały wzory kart w dawnej normie BN-67/1063-01.</>}>
       {() => (
         <g>
           <T x={14} y={52} cls="t-sm t-b">uproszczona</T>

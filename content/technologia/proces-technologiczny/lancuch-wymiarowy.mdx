@@ -48,12 +48,6 @@ sources:
       arytmetyczne składanie T = Σ|a_i|T_i; RSS T = √(Σ a_i² T_i²) i jego
       założenia; przy równych tolerancjach T√n; przesunięcia wartości średniej
     loc: rozdz. 3, 4.1, 5; s. 7–13, 20–43
-  - id: wiki-tolerance-analysis
-    where: >-
-      najgorszy przypadek gwarantuje 100% zgodnych zespołów; statystyczny
-      uwzględnia prawdopodobieństwo; najgorszy przypadek wymagany dla połączeń
-      krytycznych i części zamiennych
-    loc: rozdz. „Worst-case”, „Statistical variation”
   - id: autodesk-tolerancje
     where: >-
       metoda najgorszego przypadku wymaga wąskich tolerancji składowych, co
@@ -155,7 +149,7 @@ Dla przykładu 2 wynik jest wyraźnie węższy niż z max-min:
 
 Przy równych tolerancjach RSS daje T√n zamiast n·T (Scholz). Dla trzech ogniw to około 0,17 mm zamiast 0,30 mm.
 
-**Którą metodę wybrać.** Max-min gwarantuje, że każda sztuka z tolerancją ogniw spełni wymiar zamykający (Wikipedia). Bywa wymagana dla połączeń krytycznych i części zamiennych. Jej wadą są wąskie tolerancje ogniw, a więc droższe wykonanie i kontrola (Autodesk). RSS pozwala na szersze tolerancje, ale przyjmuje ryzyko kilku sztuk poza polem. Scholz pokazuje też, że przesunięcie wartości średniej, np. od zużycia narzędzia, psuje wynik RSS.
+**Którą metodę wybrać.** Max-min daje pewność: gdy ogniwa mieszczą się w swoich tolerancjach, wymiar zamykający też się zmieści (Scholz). Jej wadą są wąskie tolerancje ogniw, a więc droższe wykonanie i kontrola (Autodesk). RSS pozwala na szersze tolerancje, ale przyjmuje ryzyko kilku sztuk poza polem. Scholz pokazuje też, że przesunięcie wartości średniej, np. od zużycia narzędzia, psuje wynik RSS.
 
 ## Rysunek operacyjny \{#rysunek-operacyjny}
 

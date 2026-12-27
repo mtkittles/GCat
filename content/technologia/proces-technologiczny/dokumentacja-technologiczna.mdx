@@ -13,7 +13,7 @@ obrobka:
   - toczenie
 poziom: 2
 normy:
-  - BN-67/1063-01
+  - BN-67/1063-01 (dawna)
 stan: szkic
 plan: free
 dodano: 2026-12-14
@@ -47,21 +47,16 @@ sources:
       cztery wzory kart obróbki cieplnej; dane dokumentacyjne, materiałowe i
       technologiczne; szkic z naddatkami; kontrola międzyoperacyjna
     loc: p. 2.2, 3.1
-  - id: cnccookbook-karta-ustawienia
+  - id: ustawa-normalizacja-1995
     where: >-
-      zawartość karty ustawienia: nagłówek, półfabrykat, narzędzia, uchwyt,
-      korektory, punkt zerowy, zdjęcia, wymiary krytyczne, dane programu
-    loc: cały artykuł
-  - id: nims-karta-ustawienia
-    where: >-
-      karta wskazuje zatwierdzony program i rysunek, punkt zerowy, rejestr
-      korektora, narzędzia z wysięgiem, płaszczyznę powrotu, kontrolę pierwszej
-      sztuki; niezgodności rozwiązać przed ruchem
-    loc: rozdz. 3.6
+      normy branżowe miały być zastąpione Polskimi Normami najpóźniej do 31
+      grudnia 1997 r.
+    loc: art. 1 pkt 3
   - id: mms-dokumentacja-zlecenia
     where: >-
-      karta ustawienia na jedną stronę; ilość dokumentacji według najmniej
-      doświadczonego ustawiacza; mocowanie, korektory, wymiana narzędzi
+      karta ustawienia na jedną stronę: uchwyt, miejsce na stole, narzędzia i
+      gniazda; ilość dokumentacji według najmniej doświadczonego ustawiacza;
+      docisk, korektory, wymiana narzędzi, czynności ręczne
     loc: cały felieton
 powiazane:
   kody:
@@ -115,21 +110,21 @@ Zych opisuje rysunek w instrukcji obróbki: przedmiot w stanie po operacji, powi
 
 <Diagram id="tech-karta-ustawienia" />
 
-Na obrabiarce CNC część instrukcji przejmuje program. Operator potrzebuje jednak wiedzy, której w programie nie ma: gdzie stoi uchwyt, gdzie jest punkt zerowy, które narzędzie siedzi w którym gnieździe. Zapisuje się to w karcie ustawienia, po angielsku setup sheet. CNCCookbook i przewodnik do egzaminu NIMS wymieniają jej zawartość:
+Na obrabiarce CNC część instrukcji przejmuje program. Operator potrzebuje jednak wiedzy, której w programie nie ma: gdzie stoi uchwyt, gdzie jest punkt zerowy, które narzędzie siedzi w którym gnieździe. Zapisuje się to w karcie ustawienia, po angielsku setup sheet. Karta łączy dane z karty instrukcyjnej z tym, co zaleca opisać Modern Machine Shop (MMS):
 
-* **Identyfikacja:** numer części, rewizja rysunku, numer operacji, zatwierdzona wersja programu, maszyna i sterowanie.
-* **Półfabrykat:** materiał, wymiary, postać.
-* **Uchwyt:** opis, miejsce na stole, zderzaki, kolejność i siła docisku.
-* **Punkt zerowy:** położenie na przedmiocie i numer rejestru korektora, np. G54. Także jednostki, mm albo cale.
-* **Narzędzia:** numery, opis, korektory, wysięg.
-* **Bezpieczeństwo ruchu:** wysokość przeszkód i płaszczyzna powrotu (NIMS).
-* **Kontrola:** wymiary pierwszej sztuki i wymiary krytyczne, z opisem, co zrobić, gdy wyjdą poza tolerancję, np. zmienić korektor zużycia (CNCCookbook).
+* **Identyfikacja:** część i rewizja rysunku, numer operacji, nazwa programu, maszyna.
+* **Półfabrykat:** rodzaj, wymiary i materiał.
+* **Uchwyt:** opis i miejsce na stole, kolejność i siła docisku (MMS).
+* **Punkt zerowy:** położenie na przedmiocie i numer rejestru, np. [G54](/kody/g54-g59).
+* **Narzędzia:** lista z numerami gniazd magazynu (MMS), korektory i wysięg.
+* **Korektory:** która powierzchnia zależy od którego korektora (MMS).
+* **Kontrola:** wymiary krytyczne i co zrobić, gdy wyjdą poza tolerancję.
 
-CNCCookbook zaleca zdjęcia: uchwyt pusty, uchwyt z przedmiotem przed obróbką i z gotową częścią. Przewodnik NIMS przypomina, że rejestr G54 może zawierać wartość z poprzedniego zlecenia. Niezgodność rysunku, programu, uchwytu albo narzędzia trzeba rozwiązać, zanim maszyna wykona pierwszy ruch.
+Rejestr G54 trzyma wartość, dopóki ktoś jej nie zmieni. Może więc zostać w nim zero z poprzedniego zlecenia. Przed pierwszym ruchem porównaj rejestr z kartą i z ustawieniem na stole.
 
 ### Karta obróbki cieplnej \{#karta-obrobki-cieplnej}
 
-Operacja obróbki cieplnej ma własną kartę. Norma branżowa BN-67/1063-01 podawała jej wzory i zawartość:
+Operacja obróbki cieplnej ma własną kartę. Jej wzory i zawartość podawała dawna norma branżowa BN-67/1063-01:
 
 * dane dokumentacyjne: nazwa i numer części, numer rysunku, operacja,
 * dane materiałowe: gatunek, norma hutnicza i stan przed obróbką cieplną, np. walcowany, kuty, ulepszony,
@@ -137,19 +132,19 @@ Operacja obróbki cieplnej ma własną kartę. Norma branżowa BN-67/1063-01 pod
 * kolejne zabiegi z temperaturami i czasami grzania i chłodzenia, ośrodki, uchwyty, wielkość wsadu,
 * sposób kontroli międzyoperacyjnej i pracochłonność.
 
-Norma pochodzi z 1967 roku, ale lista danych pokazuje, czego potrzebuje hartownia od technologa. Gdzie obróbka cieplna wypada w procesie, opisuje artykuł [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
+Norma pochodzi z 1967 roku. Ustawa o normalizacji kazała zastąpić normy branżowe Polskimi Normami do końca 1997 roku. Sama lista danych nadal pokazuje, czego potrzebuje hartownia od technologa. Gdzie obróbka cieplna wypada w procesie, opisuje artykuł [Obróbka cieplna w procesie](/technologia/proces-technologiczny/obrobka-cieplna-w-procesie).
 
 ## Ile dokumentacji \{#ile-dokumentacji}
 
 <Diagram id="tech-dokumentacja-pelna-uproszczona" />
 
-E-materiał ZPE rozróżnia dokumentację pełną i uproszczoną. Pełną wykonuje się dla produkcji seryjnej i wielkoseryjnej, z różnym stopniem szczegółowości. Uproszczona wystarcza w produkcji jednostkowej i małoseryjnej prostych części. Składa się wtedy z rysunku z naniesionymi uwagami technologicznymi, karty technologicznej i karty kalkulacyjnej. BN-67/1063-01 dzieliła tak samo wzory kart obróbki cieplnej. Wzór szczegółowy był dla produkcji seryjnej i masowej, uproszczony dla małych ilości.
+E-materiał ZPE rozróżnia dokumentację pełną i uproszczoną. Pełną wykonuje się dla produkcji seryjnej i wielkoseryjnej, z różnym stopniem szczegółowości. Uproszczona wystarcza w produkcji jednostkowej i małoseryjnej prostych części. Składa się wtedy z rysunku z naniesionymi uwagami technologicznymi, karty technologicznej i karty kalkulacyjnej. Dawna norma BN-67/1063-01 dzieliła tak samo wzory kart obróbki cieplnej. Wzór szczegółowy był dla produkcji seryjnej i masowej, uproszczony dla małych ilości.
 
 Modern Machine Shop podaje praktyczną miarę: dokumentacji ma być tyle, żeby najmniej doświadczony ustawiacz nie musiał zgadywać. Brak widać po pytaniach, powtórkach, błędach i brakach. Wiele warsztatów zaczyna od jednej strony karty ustawienia: uchwyt, jego miejsce na stole, lista narzędzi i gniazd.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **Wersje.** Karta, rysunek i program muszą mieć zgodne rewizje. Przewodnik NIMS każe potwierdzić zatwierdzoną rewizję przed uruchomieniem.
+* **Wersje.** Karta, rysunek i program muszą mieć zgodne rewizje. Sprawdź to przed uruchomieniem.
 * **Numeracja operacji.** Numery co 10 pozwalają dopisać operację 25 bez przenumerowania całego procesu (Zych).
 * **Powierzchnie i korektory.** MMS zaleca przypisać każdą obrabianą powierzchnię do numeru korektora. Operator wie wtedy, co poprawić, gdy wymiar ucieka.
 * **Trwałość narzędzi.** Karta powinna podać, kiedy wymienić krytyczne narzędzie. Inaczej każdy operator ocenia to po swojemu (MMS).

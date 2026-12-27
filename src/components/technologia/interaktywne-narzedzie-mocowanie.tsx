@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
 import { Tarcza } from "@/components/czujnik/Tarcza";
 import { liczba } from "@/lib/ugiecie";
-import { BICIE_TRZPIEN, liniaUgiecia, tir, promienieOstrzy, stosunekUgiec, zmianaSrednicy, ZBIEZNOSCI, ZESPOL } from "@/lib/mocowanie";
+import { BICIE_TRZPIEN, liniaUgiecia, tir, promienieOstrzy, stosunekUgiec, zmianaSrednicy, ZBIEZNOSCI, ZBIEZNOSC_HSK, ZESPOL } from "@/lib/mocowanie";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { Pytanie } from "./interaktywne-przedmiot";
 
@@ -38,7 +38,7 @@ const OPIS: Record<Zl, Record<Fn, string>> = {
     moment: "Moment przenoszą zabieraki, jak w standardowym stożku 7:24.",
   },
   hsk: {
-    centr: "Krótki stożek wydrążony 1:10 i czoło kołnierza przylegają jednocześnie.",
+    centr: "Krótki stożek wydrążony 1:9,98 i czoło kołnierza przylegają jednocześnie.",
     zacisk: "Segmenty mechanizmu zaciskają oprawkę od wewnątrz, na powierzchni w wydrążeniu chwytu. Szczegóły zależą od wykonania.",
     moment: "W formie A moment przenoszą zabieraki w rowkach na końcu chwytu i tarcie. Forma E (DIN 69893-5) nie ma rowków zabieraków.",
   },
@@ -56,8 +56,8 @@ export function Zlacza() {
   const hi = (a: boolean) => (a ? "mz-on" : "cutter");
   const s = 1.25, cx = 104, face = 132; // przekrój osiowy: 1 mm = 1,25 jedn.
   const sk = z === "sk" || z === "bp";
-  // chwyt: 7:24 wielkości 40 (średnica na czole 44,45, długość 68,4 — zbieżność w skali); HSK/Capto: krótki chwyt 32 mm, zbieżność 1:10 / 1:20
-  const L = sk ? 68.4 : 32, r0 = sk ? 22.2 : 24, dr = sk ? zmianaSrednicy(L, 7, 24) / 2 : z === "hsk" ? zmianaSrednicy(L, 1, 10) / 2 : zmianaSrednicy(L, 1, 20) / 2;
+  // chwyt: 7:24 wielkości 40 (średnica na czole 44,45, długość 68,4 — zbieżność w skali); HSK/Capto: krótki chwyt 32 mm, zbieżność 1:9,98 / 1:20
+  const L = sk ? 68.4 : 32, r0 = sk ? 22.2 : 24, dr = sk ? zmianaSrednicy(L, 7, 24) / 2 : z === "hsk" ? zmianaSrednicy(L, 1, ZBIEZNOSC_HSK) / 2 : zmianaSrednicy(L, 1, 20) / 2;
   const yTop = face - L * s, xr = (r: number) => r * s;
   const szczel = z === "sk" ? 3 : 0; // szczelina rysowana powiększona
   const fl = face + szczel * s;
@@ -97,7 +97,7 @@ export function Zlacza() {
             : <path key={k} d={R(cx + k * xr(r0 - dr) - (k > 0 ? 7 : 0), yT - 2, 7, 10)} className={hi(on("moment"))} />)}
           <line x1={cx} x2={cx} y1={8} y2={face + 70} className="axis-c" />
           <T x={cx - 64} y={face - 4} anchor="end" cls="t-sm t-mut">czoło</T>
-          <T x={cx} y={face + 84} anchor="middle" cls="t-sm t-mut">{sk ? "stożek 7:24" : z === "hsk" ? "stożek wydrążony 1:10" : "stożek wielokątny 1:20"}</T>
+          <T x={cx} y={face + 84} anchor="middle" cls="t-sm t-mut">{sk ? "stożek 7:24" : z === "hsk" ? "stożek wydrążony 1:9,98" : "stożek wielokątny 1:20"}</T>
           {/* przekrój chwytu */}
           <line x1={222} y1={8} x2={222} y2={226} className="p-cons" />
           <T x={290} y={22} anchor="middle" cls="t-b">Przekrój chwytu</T>

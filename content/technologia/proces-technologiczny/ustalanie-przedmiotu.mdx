@@ -57,16 +57,12 @@ sources:
       płaszczyźnie i na trzpieniu wciskanym; pryzma: ΔY = δd / (2 sin(α/2));
       przyjęcie robocze ok. 1/3 tolerancji
     loc: rozdz. 2, s. 264–266
-  - id: ruiyi-blad-kolka
-    where: >-
-      luz między kołkiem a otworem przesuwa bazę o maksymalny luz; przy dwóch
-      kołkach dochodzi błąd kątowy
-    loc: rozdz. „Clamp positioning accuracy analysis”
-  - id: jlc-pasowania
-    where: >-
-      luz maksymalny = maksymalny otwór − minimalny wałek; przykład 25,021 −
-      24,980 = 0,041 mm
-    loc: rozdz. „How Clearance Is Determined”
+  - id: zut-pasowania-2025
+    where: "luz największy: największy otwór minus najmniejszy wałek"
+    loc: s. 3–4
+  - id: iso-286-2
+    where: "otwór ⌀25 H7 i wałek ⌀25 g6: odchyłki 0 / +21 i −7 / −20 µm"
+    loc: tablice otworów i wałków
   - id: carrlane-bazowanie
     where: zasada 3-2-1; oparcia jak najdalej od siebie; siły skrawania w oparcia
     loc: Locating & Clamping Principles
@@ -161,17 +157,17 @@ Lv przyjmuje roboczo, że błąd ustalenia nie powinien przekraczać mniej więc
 
 ### Otwór na kołku z luzem \{#kolek-z-luzem}
 
-Gdy przedmiot ustala się otworem na kołku albo trzpieniu z luzem, oś otworu może przesunąć się w obrębie luzu. Ruiyi przyjmuje jako błąd przesunięcia bazy luz maksymalny.
+Gdy przedmiot ustala się otworem na kołku albo trzpieniu z luzem, oś otworu może przesunąć się w obrębie luzu. W najgorszym razie dwie sztuki leżą po przeciwnych stronach kołka. Za błąd przesunięcia bazy przyjmuje się więc cały luz największy.
 
 <Diagram id="tech-kolek-luz" />
 
 <Wzor f="\Delta Y = S_{max} = D_{max} - d_{min}" legend="\Delta Y — przesunięcie osi otworu [mm]; S_{max} — luz maksymalny [mm]; D_{max} — maksymalna średnica otworu [mm]; d_{min} — minimalna średnica kołka [mm]" caption="Przesunięcie osi otworu na kołku z luzem" />
 
-Przykład z JLC CNC: otwór 25,000–25,021 mm i kołek 24,980–24,993 mm.
+Przykład: otwór ⌀25 H7 ma 25,000–25,021 mm, a kołek ⌀25 g6 ma 24,980–24,993 mm.
 
 <Wzor f="S_{max} = 25,021 - 24,980 = 0,041\ \text{mm}" caption="Luz maksymalny otworu ⌀25 na kołku" kind="obliczenie" />
 
-Oś otworu może więc leżeć w pasie 0,041 mm. Przy dwóch kołkach dochodzi jeszcze błąd kątowy, bo oba otwory mogą przesunąć się w przeciwne strony (Ruiyi). Trzpień rozprężny albo wciskany usuwa luz, więc ΔY = 0 (Lv).
+Oś otworu może więc leżeć w pasie 0,041 mm. Przy dwóch kołkach dochodzi jeszcze błąd kątowy, bo oba otwory mogą przesunąć się w przeciwne strony. Trzpień rozprężny albo wciskany usuwa luz, więc ΔY = 0 (Lv).
 
 ## Na co uważać \{#na-co-uważać}
 

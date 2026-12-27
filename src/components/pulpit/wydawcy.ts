@@ -5,7 +5,7 @@
 const UCZELNIA = /(Politechnika [A-ZŁŚŻ][a-ząćęłńóśźż]+|AGH|Akademia Górniczo-Hutnicza|Purdue University|Michigan State University|King Saud University|Universität Stuttgart)/;
 const IMIE = /^(Andreas|Andrzej|Antoni|Elżbieta|Fritz|Kazimierz|Krzysztof|Marta|Michał|Mieczysław|Paweł|Radosław|Scott|Shuping|Stanisław|Yusuf|Zbigniew) /;
 /** Zapisy, które nie są nazwą wydawcy (tytuły, sygnatury, opisy kursów). */
-const INNE = /Wikipedia|arXiv|^Plakat |^Norma branżowa|^Open Exam|\d{3}|, .*,/;
+const INNE = /Wikipedia|arXiv|^Plakat |^Norma branżowa|^Sejm |\d{3}|, .*,/;
 export function wydawca(autor: string): string | null {
   const u = UCZELNIA.exec(autor)?.[1];
   if (u) return u === "Akademia Górniczo-Hutnicza" ? "AGH" : u;
