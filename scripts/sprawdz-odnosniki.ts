@@ -10,7 +10,7 @@ import { sources } from "@/content/nauka/sources";
 import { bibliografia } from "@/lib/bibliografia";
 
 export type Wynik = { stan: "ok" } | { stan: "martwy" | "niepewny"; powod: string };
-const CZAS = 25_000, PRZERWA = 1_200, NARAZ = 12;
+const CZAS = 20_000, PRZERWA = 1_200, NARAZ = 12;
 const AGENT = "GCatLinkCheck/1.0 (+https://gcat.pl/bibliografia)";
 const spij = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -35,6 +35,17 @@ export async function sprawdz(url: string, pobierz: typeof fetch = fetch, czas =
     }
   }
   return w;
+}
+
+/** Adresy jednego serwisu po kolei. Po czterech odmowach z rzędu nie pytamy dalej: serwis nie wpuszcza automatów. */
+export async function serwis<T extends { url: string }>(lista: T[], pytaj: (url: string) => Promise<Wynik>, przerwa = PRZERWA): Promise<{ o: T; w: Wynik }[]> {
+  const out: { o: T; w: Wynik }[] = []; let odmowy = 0;
+  for (const o of lista) {
+    if (odmowy >= 4) { out.push({ o, w: { stan: "niepewny", powod: "serwis nie wpuszcza automatów" } }); continue; }
+    const w = await pytaj(o.url); odmowy = w.stan === "niepewny" ? odmowy + 1 : 0;
+    out.push({ o, w }); await spij(przerwa);
+  }
+  return out;
 }
 
 export interface Odnosnik { url: string; id: string; skrot: string; strony: string[] }
@@ -64,7 +75,7 @@ async function main() {
   for (const o of lista) { const h = new URL(o.url).host; wedlug.set(h, [...(wedlug.get(h) ?? []), o]); }
   const serwisy = [...wedlug.values()].sort((a, b) => b.length - a.length);
   await Promise.all(Array.from({ length: NARAZ }, async () => {
-    for (let s = serwisy.shift(); s; s = serwisy.shift()) for (const o of s) { wyniki.push({ o, w: await sprawdz(o.url) }); await spij(PRZERWA); }
+    for (let s = serwisy.shift(); s; s = serwisy.shift()) wyniki.push(...await serwis(s, sprawdz));
   }));
   // druga próba po przerwie: chwilowa awaria nie trafia na listę
   await spij(20_000);

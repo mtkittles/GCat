@@ -43,7 +43,8 @@ function Pozycja({ z, miejsca, ukryta, otwarta }: { z: PozycjaBib; miejsca: Dane
       {(z.c || z.n) && <p className="bib-uw">{[z.c, z.n].filter(Boolean).join(". ").replace("..", ".")}</p>}
       <details className="bib-cyt" onToggle={wczytaj} open={otwarta || undefined}>
         <summary><span>Cytuje {strony(z.m.length)}</span><ChevronDown aria-hidden /></summary>
-        <div className="bib-miejsca">
+        {/* spis stron ukrytych pozycji powstaje dopiero po ich pokazaniu: bez tego HTML jest o połowę cięższy */}
+        {!ukryta && <div className="bib-miejsca">
           {MIEJSCA.map((k) => { const l = z.m.filter((i) => miejsca[i].k === k); return l.length > 0 && (
             <div key={k} className="bib-dzial">
               <span className="bib-gdzie">{MIEJSCE_NAZWA[k]}</span>
@@ -57,7 +58,7 @@ function Pozycja({ z, miejsca, ukryta, otwarta }: { z: PozycjaBib; miejsca: Dane
               </ul>
             </div>
           ); })}
-        </div>
+        </div>}
       </details>
       {z.u && <a className="bib-otw" href={z.u} target="_blank" rel="noopener noreferrer">Otwórz źródło ↗{z.w && <small> dostęp {z.w}</small>}</a>}
     </li>
