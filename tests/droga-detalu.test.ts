@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { iso, KIESZEN, OTWORY, PODST, POMIAR, ROWKI, SKRAWANIE, STOP, TEO, TOL_POZ, torIso } from "@/components/pulpit/drogaData";
-import { scena } from "@/components/pulpit/drogaSceny";
+import { KIESZEN, OTWORY, PODST, POMIAR, ROWKI, SKRAWANIE, STOP, TEO, TOL_POZ } from "@/components/pulpit/drogaData";
+import { pozycja, scena } from "@/components/pulpit/drogaSceny";
 import { readSimLink } from "@/lib/simLink";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { HOME_DEMO } from "@/content/homeDemo";
@@ -31,17 +31,17 @@ describe("droga detalu", () => {
     for (const [x, y] of [[-5, -5], [85, -5], [85, 55], [-5, 55]]) expect(odl(x, y), `${x} ${y}`).toBeLessThanOrEqual(SKRAWANIE.d / 2);
   });
   it("sceny: wymiary i bazy na rysunku, frez z biblioteki, napisy w polu 480 × 350", () => {
-    const tor = torIso(heroDetale()[0]), h = [0, 1, 2, 3, 4].map((e) => renderToStaticMarkup(createElement("svg", null, scena(e, 1, 0, tor)))), t = (i: number) => [...h[i].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+    const h = [0, 1, 2, 3, 4].map((e) => renderToStaticMarkup(createElement("svg", null, scena(e, 1, 0)))), t = (i: number) => [...h[i].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
     expect(t(0)).toEqual(expect.arrayContaining(["80", "90", "60", "12", "3", "17", "56", "15", "30", "4× ⌀6", "⌀30", "2× 20 × 10", "R6", "A", "B", "C", "⌀0,2"])); expect(h[0].match(/dd-teo/g)).toHaveLength(4);
     expect(h[1]).toContain("nt-rowek"); expect(h[4].match(/dd-wyn/g)).toHaveLength(4);
     // szerokość napisu na telefonie: 15 jednostek, około 9 na znak pisma stałego
     for (const [i, x] of h.entries()) for (const m of x.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)"(?: text-anchor="(\w+)")?[^>]*>([^<]*)</g)) { const w = m[4].length * 9, a = Number(m[1]) - (m[3] === "end" ? w : m[3] === "middle" ? w / 2 : 0); expect(a, `${i}: ${m[4]}`).toBeGreaterThanOrEqual(0); expect(Number(m[2]), m[4]).toBeLessThan(345); expect(Number(m[2]), m[4]).toBeGreaterThan(12); }
-    expect(iso(0, 0, 0)[0]).toBeLessThan(iso(10, 0, 0)[0]);
+    expect(h[3]).toBe("<svg></svg>"); // etap „Program” rysuje model na płótnie
   });
-  it("tor z parsera mieści się w scenie 480 × 350", () => {
-    const tor = torIso(heroDetale()[0]);
-    expect(tor.length).toBeGreaterThan(20);
-    for (const [x, y] of tor.flatMap((s) => s.pts)) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(480); expect(y).toBeGreaterThan(0); expect(y).toBeLessThan(350); }
+  it("etap „Program” idzie ruch po ruchu po torze z parsera i kończy na ostatnim", () => {
+    const { segs } = heroDetale()[0]; let poprz = -1;
+    for (let u = 0; u <= 1.0001; u += 0.01) { const { i, f } = pozycja(segs, Math.min(1, u)); expect(i + f).toBeGreaterThanOrEqual(poprz); poprz = i + f; }
+    expect(pozycja(segs, 1)).toEqual({ i: segs.length - 1, f: 1 });
   });
   it("przykładowe wyniki pomiaru: cztery otwory, wszystkie w tolerancji", () => {
     expect(POMIAR).toHaveLength(4);

@@ -1,5 +1,4 @@
 import { odchylkaPozycji } from "@/lib/gdt";
-import type { HDetal } from "./heroData";
 
 /*
   Dane sekcji „Jeden detal, od rysunku do pomiaru”: ta sama płytka co w programie pokazowym (src/content/homeDemo.ts).
@@ -7,7 +6,7 @@ import type { HDetal } from "./heroData";
   w stopniu kieszeń ⌀30 i dwa rowki o głębokości 2 mm, cztery otwory przelotowe ⌀6. Zero programu leży w lewym dolnym narożu
   stopnia, a bazy A, B, C na spodzie i bokach podstawy, więc wymiary od baz są większe o `STOP.x` i `STOP.y`.
   Parametry skrawania policzone z S i F programu, tor z parsera (heroData), wyniki pomiaru przykładowe, odchyłka z tego
-  samego wzoru co w artykule o ramce tolerancji (src/lib/gdt.ts).
+  samego wzoru co w artykule o ramce tolerancji (src/lib/gdt.ts). Etap „Program” rysuje model bryla3d.ts z tego samego toru.
 */
 export const PODST = { w: 90, h: 60, g: 12 };
 /** Stopień: `x`, `y` to odległość jego naroża (zera programu) od baz C i B. */
@@ -26,16 +25,3 @@ export const TOL_POZ = 0.2;
 /** Zmierzone przesunięcia osi otworów [mm] — wartości przykładowe. */
 const ODCH = [[0.03, -0.04], [0.02, 0.01], [-0.05, 0.02], [0.01, -0.03]] as const;
 export const POMIAR = ODCH.map(([dx, dy], i) => ({ nr: i + 1, dx, dy, poz: odchylkaPozycji(dx, dy) }));
-
-/** Rzut izometryczny płytki: X w prawo w dół, Y w prawo w górę (px sceny 480 × 350, współrzędne programu). */
-export const ISO_K = 2.75;
-export const iso = (x: number, y: number, z: number): [number, number] =>
-  [Math.round((85 + (x + y) * 0.866 * ISO_K) * 10) / 10, Math.round((152 + (x - y) * 0.5 * ISO_K - z * ISO_K) * 10) / 10];
-export interface IsoSeg { d: string; kind: "rapid" | "linear" | "arc"; line: number; w: number; a: [number, number]; dia: number; pts: [number, number][] }
-/** Tor programu w rzucie; dojazdy wysoko nad detalem obcięte do 14 mm, a tor wiertła do powierzchni, bo w otworze go nie widać. */
-export function torIso(d: HDetal): IsoSeg[] {
-  return d.segs.map((s) => {
-    const otw = s.dia === OTWORY.d, pts = s.pts.map(([x, y, z]) => iso(x, y, Math.max(otw ? 0 : -PODST.g, Math.min(z, 14))));
-    return { d: pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(""), kind: s.kind, line: s.line, w: s.w, a: pts[0], dia: s.dia, pts };
-  });
-}

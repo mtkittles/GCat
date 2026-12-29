@@ -115,6 +115,8 @@ export const PREFS_SCRIPT = [
   'if(!m){m=document.createElement("meta");m.setAttribute("name","theme-color");document.head.appendChild(m)}',
   `var c=q.theme==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}";if(m.getAttribute("content")!==c)m.setAttribute("content",c)},`,
   'ap=function(){var q=window.__gcatPrefs||p;for(var k in q)if(q[k]&&d.dataset[k]!==q[k])d.dataset[k]=q[k];tc(q)};',
+  // telefon: bez View Transitions (React bierze wtedy zwykłą podmianę), przejście robi components/shell/Ruch.tsx
+  'if(matchMedia("(max-width: 767px)").matches)document.startViewTransition=void 0;',
   'ap();new MutationObserver(ap).observe(d,{attributes:true,attributeFilter:["data-theme","data-sb","data-sound","data-haptic","data-ruch","data-obszar"]})}catch(e){}',
 ].join("");
 

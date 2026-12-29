@@ -4,14 +4,17 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type PointerEv
 import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
 import Kroki, { type StanKroku } from "@/components/Kroki";
 import { useWidok } from "@/components/obszary/live";
+import { chwytModelu } from "@/lib/ui/chwyt";
 import { useRuch, useTheme } from "@/lib/ui/prefs";
+import { stoi } from "@/lib/ui/wyjscie";
 import type { HDetal } from "./heroData";
-import { Plytka3D, odcinek, type Kolory, type Widok } from "./plytka3d";
+import { koloryPlotna } from "./BrylaPlotno";
+import { nowyModel, stanNarzedzia, type Kolory, type Model3D } from "./bryla3d";
 import { BLOK, klatka, kursor, osPokazu, T, widokPokazu, type Cel } from "./pokazScenariusz";
 
 /*
   Pokaz na pierwszym ekranie (uwagi Łukasza z 2026-12-29): kursor wpisuje brakujący blok, uruchamia program i obraca gotową płytkę.
-  Scenariusz jest funkcją czasu (pokazScenariusz.ts), model rysuje plytka3d.ts z toru policzonego parserem.
+  Scenariusz jest funkcją czasu (pokazScenariusz.ts), model rysuje bryla3d.ts z toru policzonego parserem.
   Gra tylko na ekranie i tylko przy włączonym „Ruch”; płytkę można w każdej chwili złapać i obrócić samemu.
 */
 const ZADANIA = [<>Wpisz blok <code>G02</code></>, "Uruchom program", "Obróć gotową płytkę"];
@@ -33,7 +36,7 @@ export default function Pokaz({ d }: { d: HDetal }) {
   const idzie = graj && (ruch || recznie), run = naEkranie && idzie;
   const plotno = useRef<HTMLCanvasElement>(null), kodRef = useRef<HTMLOListElement>(null), start = useRef<HTMLButtonElement>(null), dro = useRef<HTMLParagraphElement>(null), kur = useRef<HTMLDivElement>(null);
   const s = useRef({ t: T.koniec as number, obrot: 0, az: 0, el: 0, v: 0, wlasny: false, trzyma: false, W: 0, H: 0, para: "", pkt: [[0, 0], [0, 0]] as [number, number][], ost: "" });
-  const bryla = useRef<Plytka3D | null>(null), kolory = useRef<Kolory | null>(null);
+  const bryla = useRef<Model3D | null>(null), kolory = useRef<Kolory | null>(null);
 
   const miejsce = useCallback((c: Cel): [number, number] => {
     const b = ref.current!.getBoundingClientRect(), m = plotno.current!.getBoundingClientRect(), wzgl = (r: DOMRect, fx: number, fy: number): [number, number] => [r.left - b.left + r.width * fx, r.top - b.top + r.height * fy];
@@ -46,13 +49,13 @@ export default function Pokaz({ d }: { d: HDetal }) {
 
   const rysuj = useCallback((dt: number) => {
     const st = s.current, c = plotno.current, ctx = c?.getContext("2d"); if (!c || !ctx || !st.W || !kolory.current) return;
-    bryla.current ??= new Plytka3D(d.segs);
-    const k = klatka(st.t, d, os), seg = d.segs[k.seg], pos = odcinek(seg.pts, 0, k.f).at(-1)!;
+    bryla.current ??= nowyModel(d);
+    const k = klatka(st.t, d, os), seg = d.segs[k.seg], nst = stanNarzedzia(d, k.seg, k.f, 0, k.narzedzie, k.gra), pos = nst.pos;
     if (k.gra || (st.t < T.poProgramie && dt)) st.obrot -= dt * (k.gra ? 15 : 9);
     if (!st.wlasny) { const v = widokPokazu(st.t); st.az = v.az; st.el = v.el; } else if (!st.trzyma && Math.abs(st.v) > 0.001) { st.az += st.v * dt; st.v *= Math.exp(-3.2 * dt); }
     bryla.current.wytnij(k.seg, k.f);
     const czekaZbloku = st.t > T.pisze && st.t < T.luk + 0.05 ? { pts: d.segs[os.luk].pts, f: Math.max(0, (k.znaki - 4) / (BLOK.length - 4)) } : null;
-    bryla.current.rysuj(ctx, st.W, st.H, c.width / st.W, st as Widok, { seg: k.seg, f: k.f, pos, dia: seg.dia, wiertlo: seg.op === 3, skrawa: k.gra && (seg.cut || !!seg.hole) && pos[2] <= 0, obrot: st.obrot, narzedzie: k.narzedzie }, kolory.current, czekaZbloku, k.tor);
+    bryla.current.rysuj(ctx, st.W, st.H, c.width / st.W, st, { st: { ...nst, obrot: st.obrot }, kol: kolory.current, tor: k.tor, podglad: czekaZbloku });
     // zmiana samej treści węzła: nowy węzeł tekstu kazałby przeglądarce przeliczyć style całej strony (reguły z :has() na <body>)
     if (dro.current?.firstChild) dro.current.firstChild.nodeValue = `X${pos[0].toFixed(3)}  Y${pos[1].toFixed(3)}  Z${pos[2].toFixed(3)}`;
     ref.current?.querySelector<HTMLElement>(".kk-os")?.style.setProperty("--p", String(k.os));
@@ -74,8 +77,7 @@ export default function Pokaz({ d }: { d: HDetal }) {
   // wymiary płótna i kolory z motywu
   useEffect(() => {
     const c = plotno.current; if (!c) return;
-    const cs = getComputedStyle(c), v = (n: string) => cs.getPropertyValue(n).trim();
-    kolory.current = { g0: v("--pv-g0") || v("--path-g00"), g1: v("--pv-g1") || v("--path-g01"), g2: v("--pv-g2") || v("--path-g02"), akcent: v("--accent"), jasny: motyw === "light" };
+    kolory.current = koloryPlotna(c, motyw === "light");
     const mierz = () => { const r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); if (!r.width) return; s.current.W = r.width; s.current.H = r.height; s.current.para = ""; c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); rysuj(0); };
     mierz(); const ro = new ResizeObserver(mierz); ro.observe(c); return () => ro.disconnect();
   }, [motyw, rysuj]);
@@ -89,7 +91,7 @@ export default function Pokaz({ d }: { d: HDetal }) {
     let raf = 0, last = performance.now(), gasnie = 0;
     const krok = (now: number) => {
       const st = s.current, dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!document.hidden) {
+      if (!stoi()) {
         if (gasnie) { if (now > gasnie) { gasnie = 0; st.t = 0; ref.current?.removeAttribute("data-gasnie"); } }
         else if (st.t < T.koniec) st.t = Math.min(T.koniec, st.t + dt);
         else if (!st.wlasny && !recznie) { gasnie = now + T.reset * 1000; ref.current?.setAttribute("data-gasnie", ""); }
@@ -109,12 +111,13 @@ export default function Pokaz({ d }: { d: HDetal }) {
 
   const odnowa = () => { const st = s.current; st.wlasny = false; st.v = 0; st.t = 0; setWlasny(false); setRecznie(true); setGraj(true); };
   const uruchom = () => { const st = s.current; st.t = st.t < T.klikStart || st.t >= T.poProgramie ? T.program : st.t; setRecznie(true); setGraj(true); };
-  // obrót palcem albo myszą: w bok obraca, myszą także pochyla
-  const chwyc = (e: RPointer<HTMLCanvasElement>) => { const st = s.current; st.trzyma = true; st.wlasny = true; st.v = 0; setWlasny(true); e.currentTarget.setPointerCapture(e.pointerId); poprz.current = [e.clientX, e.clientY, e.timeStamp]; };
+  // obrót palcem albo myszą, w bok i z pochyleniem; przewinięcie strony w pionie nie rusza modelu (chwytModelu)
+  useEffect(() => (plotno.current ? chwytModelu(plotno.current) : undefined), []);
+  const chwyc = (e: RPointer<HTMLCanvasElement>) => { const st = s.current; st.trzyma = true; e.currentTarget.setPointerCapture(e.pointerId); poprz.current = [e.clientX, e.clientY, e.timeStamp]; };
   const poprz = useRef([0, 0, 0]);
   const ciagnij = (e: RPointer<HTMLCanvasElement>) => {
-    const st = s.current; if (!st.trzyma) return; const [x, y, t] = poprz.current, dx = e.clientX - x, dy = e.clientY - y; poprz.current = [e.clientX, e.clientY, e.timeStamp];
-    const da = dx * 0.0085; st.az += da; st.v = st.v * 0.6 + 0.4 * (da / Math.max(0.008, (e.timeStamp - t) / 1000)); if (e.pointerType === "mouse") st.el = Math.min(1.35, Math.max(0.3, st.el + dy * 0.006)); if (!run) rysuj(0);
+    const st = s.current; if (!st.trzyma) return; if (!st.wlasny) { st.wlasny = true; st.v = 0; setWlasny(true); } const [x, y, t] = poprz.current, dx = e.clientX - x, dy = e.clientY - y; poprz.current = [e.clientX, e.clientY, e.timeStamp];
+    const da = dx * 0.0085; st.az += da; st.v = st.v * 0.6 + 0.4 * (da / Math.max(0.008, (e.timeStamp - t) / 1000)); st.el = Math.min(1.35, Math.max(0.3, st.el + dy * 0.006)); if (!run) rysuj(0);
   };
   const pusc = () => { s.current.trzyma = false; };
   const klawisz = (e: React.KeyboardEvent) => { const da = e.key === "ArrowLeft" ? -0.2 : e.key === "ArrowRight" ? 0.2 : 0; if (!da) return; e.preventDefault(); const st = s.current; st.wlasny = true; setWlasny(true); st.az += da; rysuj(0); };

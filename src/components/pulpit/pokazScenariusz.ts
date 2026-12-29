@@ -1,3 +1,4 @@
+import { WIDOK_FREZ } from "./bryla3d";
 import type { HDetal } from "./heroData";
 
 /*
@@ -64,7 +65,7 @@ export function klatka(t: number, d: HDetal, o: Os): Klatka {
 }
 
 /** Widok modelu: na końcu jeden spokojny obrót za kursorem (kąt w radianach) i pochylenie. */
-export const WIDOK0 = { az: -0.52, el: 0.72 };
+export const WIDOK0 = WIDOK_FREZ;
 const OBROT = -2.35;
 export function widokPokazu(t: number) {
   const g = miedzy(t, T.chwyt + 0.15, T.puszcza + 0.35);

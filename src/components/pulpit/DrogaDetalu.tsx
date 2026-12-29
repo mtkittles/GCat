@@ -4,13 +4,15 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useWidok } from "@/components/obszary/live";
 import { useRuch } from "@/lib/ui/prefs";
-import { MATERIAL, PODST, POMIAR, SKRAWANIE, STOP, TOL_POZ, type IsoSeg } from "./drogaData";
+import { stoi } from "@/lib/ui/wyjscie";
+import BrylaPlotno from "./BrylaPlotno";
+import { MATERIAL, PODST, POMIAR, SKRAWANIE, STOP, TOL_POZ } from "./drogaData";
 import { clamp, pl, pozycja, r3, scena, ZMIERZONE } from "./drogaSceny";
-import type { CodeLine } from "./heroData";
+import type { HDetal } from "./heroData";
 
 /*
   Strona główna: „Jeden detal, od rysunku do pomiaru” (2026-12-16, przebudowa w paczce 7 audytu 2026-12-27). Ta sama płytka
-  przechodzi pięć etapów; każdy ma scenę w SVG (drogaSceny.tsx, funkcja czasu 0–1), dane i odnośnik do działu. Na ekranie
+  przechodzi pięć etapów; każdy ma scenę jako funkcję czasu 0–1 (rysunki SVG w drogaSceny.tsx, program na tym samym modelu co pokaz u góry), dane i odnośnik. Na ekranie
   etapy grają jeden po drugim i przenikają się; wybrany etap gra raz i zostaje w stanie gotowym. Przycisk zatrzymuje ruch, a przy
   „ogranicz ruch” i wyłączonym „Ruch” etap stoi gotowy, dopóki ktoś go nie odtworzy. Style dd-* w pulpit.css.
 */
@@ -27,7 +29,10 @@ const ETAPY: Etap[] = [
   { k: "pomiar", tyt: "Pomiar", h: "Pomiar położenia otworu", opis: "Układ pomiarowy powstaje z baz A, B i C. Sonda wyznacza środek każdego otworu w jednym przekroju, więc wynik nie mówi o przebiegu osi na całej głębokości.", href: "/pomiar", link: "Pomiar i jakość", obszar: "Pomiar i jakość" },
 ];
 
-export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; code: CodeLine[]; simHref: string }) {
+const PROGRAM = 3; // etap z modelem obróbki
+
+export default function DrogaDetalu({ d }: { d: HDetal }) {
+  const { code, simHref } = d;
   const [ref, inView] = useWidok<HTMLDivElement>();
   const [e, setE] = useState(0);
   const [t, setT] = useState<number | null>(null); // s od początku etapu; null = stan końcowy
@@ -43,7 +48,7 @@ export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; cod
     let raf = 0, last = performance.now(), cur = t ?? 0;
     const step = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!document.hidden) cur += dt;
+      if (!stoi()) cur += dt;
       if (dalej && cur >= CZAS[e] + POSTOJ) { setStara(e); setE((e + 1) % ETAPY.length); setT(0); return; }
       if (!dalej && cur >= CZAS[e]) { setT(null); setGra(false); return; }
       setT(cur);
@@ -57,7 +62,7 @@ export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; cod
   const et = ETAPY[e];
   const wybierz = (i: number) => { setDalej(false); if (i !== e) setStara(e); setE(i); setT(ruch ? 0 : null); setGra(ruch); };
   const przelacz = () => { if (run) { setGra(false); return; } if (t === null) setT(0); setRecznie(true); setGra(true); };
-  const line = useMemo(() => (e === 3 ? tor[pozycja(tor, clamp(u / 0.94)).i].line : 0), [e, u, tor]);
+  const ruchN = useMemo(() => pozycja(d.segs, clamp(u / 0.94)), [d, u]), line = e === PROGRAM ? d.segs[ruchN.i].line : 0;
   const od = Math.max(0, Math.min(code.length - 5, line - 2));
   const zm = e === 4 ? ZMIERZONE(u) : [];
 
@@ -81,8 +86,14 @@ export default function DrogaDetalu({ tor, code, simHref }: { tor: IsoSeg[]; cod
       </div>
       <div className="dd-body">
         <div className="dd-scena">
-          {stara !== null && stara !== e && <svg key={`s${stara}`} viewBox="0 0 480 350" aria-hidden className="dd-schodzi" onAnimationEnd={() => setStara(null)}>{scena(stara, 1, CZAS[stara], tor)}</svg>}
-          <svg key={e} viewBox="0 0 480 350" role="img" className="dd-wchodzi" aria-label={`Etap ${e + 1}: ${et.tyt.toLowerCase()}. ${et.opis}`}>{scena(e, u, t ?? 0, tor)}</svg>
+          {stara !== null && stara !== e && stara !== PROGRAM && <svg key={`s${stara}`} viewBox="0 0 480 350" aria-hidden className="dd-schodzi" onAnimationEnd={() => setStara(null)}>{scena(stara, 1, CZAS[stara])}</svg>}
+          {/* model zostaje ten sam, gdy etap wchodzi i gdy gaśnie pod następnym */}
+          {(e === PROGRAM || stara === PROGRAM) && (
+            <div key="model" className={`dd-model ${e === PROGRAM ? "dd-wchodzi" : "dd-schodzi"}`} inert={e !== PROGRAM} onAnimationEnd={() => { if (e !== PROGRAM) setStara(null); }}>
+              <BrylaPlotno d={d} seg={e === PROGRAM ? ruchN.i : d.segs.length - 1} f={e === PROGRAM ? ruchN.f : 1} gra={run && e === PROGRAM && u < 0.94} label="Płytka w trakcie obróbki, z torem narzędzia z programu." />
+            </div>
+          )}
+          {e !== PROGRAM && <svg key={e} viewBox="0 0 480 350" role="img" className="dd-wchodzi" aria-label={`Etap ${e + 1}: ${et.tyt.toLowerCase()}. ${et.opis}`}>{scena(e, u, t ?? 0)}</svg>}
           <button type="button" className="hw-play dd-play" onClick={przelacz} aria-label={gra && (ruch || recznie) ? "Zatrzymaj" : "Odtwórz"} title={gra && (ruch || recznie) ? "Zatrzymaj" : "Odtwórz"}>{gra && (ruch || recznie) ? <Pause aria-hidden /> : <Play aria-hidden />}</button>
         </div>
         <div className="dd-panel">

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { FrezPion, Ostrza } from "@/components/fig-narzedzia";
-import { ISO_K, iso, KIESZEN, OTWORY, PODST, POMIAR, ROWKI, SKRAWANIE, STOP, TEO, type IsoSeg } from "./drogaData";
+import { KIESZEN, OTWORY, PODST, POMIAR, ROWKI, SKRAWANIE, STOP, TEO } from "./drogaData";
 
 /*
   Sceny sekcji „Jeden detal, od rysunku do pomiaru” (480 × 350): każda jest funkcją czasu etapu 0–1, a 1 to stan gotowy,
@@ -188,60 +188,14 @@ export function Mocowanie({ t }: { t: number }) {
   );
 }
 
-/* ---------- 4. program: tor w rzucie izometrycznym ---------- */
-const ring = (x0: number, y0: number, w: number, h: number, r: number, z: number) => {
-  const pts: string[] = [];
-  for (const [cx, cy, a0] of [[x0 + w - r, y0 + h - r, 0], [x0 + r, y0 + h - r, 90], [x0 + r, y0 + r, 180], [x0 + w - r, y0 + r, 270]]) {
-    for (let i = 0; i <= 8; i++) { const a = ((a0 + (i * 90) / 8) * Math.PI) / 180; pts.push(iso(cx + r * Math.cos(a), cy + r * Math.sin(a), z).join(" ")); }
-  }
-  return `M${pts.join("L")}Z`;
-};
-const wiel = (p: [number, number, number][]) => `M${p.map(([x, y, z]) => iso(x, y, z).join(" ")).join("L")}Z`;
-const B = { x0: -STOP.x, y0: -STOP.y, x1: PODST.w - STOP.x, y1: PODST.h - STOP.y, z0: -PODST.g, z1: -STOP.g };
-const wneki: { d: (z: number) => string; g: number }[] = [
-  { d: (z) => ring(KIESZEN.x - KIESZEN.d / 2, KIESZEN.y - KIESZEN.d / 2, KIESZEN.d, KIESZEN.d, KIESZEN.d / 2, z), g: KIESZEN.g },
-  ...ROWKI.xy.map(([x, y]) => ({ d: (z: number) => ring(x, y, ROWKI.w, ROWKI.h, ROWKI.h / 2, z), g: ROWKI.g })),
-];
-const BRYLA = {
-  bok: wiel([[B.x0, B.y0, B.z0], [B.x1, B.y0, B.z0], [B.x1, B.y0, B.z1], [B.x0, B.y0, B.z1]]), czolo: wiel([[B.x1, B.y0, B.z0], [B.x1, B.y1, B.z0], [B.x1, B.y1, B.z1], [B.x1, B.y0, B.z1]]),
-  polka: wiel([[B.x0, B.y0, B.z1], [B.x1, B.y0, B.z1], [B.x1, B.y1, B.z1], [B.x0, B.y1, B.z1]]),
-  stopien: [-3, -2, -1, 0].map((z) => ring(0, 0, STOP.w, STOP.h, STOP.r, z)), wneki: wneki.map((w) => [w.d(0), w.d(-w.g)] as const),
-  otwory: OTWORY.xy.map(([x, y]) => ring(x - 3, y - 3, 6, 6, 3, 0)),
-};
-export function pozycja(tor: IsoSeg[], t: number) {
+/* ---------- 4. program: model na płótnie (BrylaPlotno.tsx), tu tylko miejsce na torze ---------- */
+/** Który ruch trwa po ułamku `t` całego programu i jaka jego część już minęła. */
+export function pozycja(tor: readonly { w: number }[], t: number) {
+  if (t >= 1) return { i: tor.length - 1, f: 1 };
   const suma = tor.reduce((a, s) => a + s.w, 0);
   let left = t * suma, i = 0;
   while (i < tor.length - 1 && left > tor[i].w) { left -= tor[i].w; i++; }
   return { i, f: clamp(left / tor[i].w) };
-}
-/** Obwiednia narzędzia w rzucie izometrycznym: okrąg średnicy d to elipsa o półosiach d/2 · √1,5 i d/2 · √0,5. */
-function Obwiednia({ d }: { d: number }) {
-  const a = r1((d / 2) * ISO_K * Math.sqrt(1.5)), b = r1((d / 2) * ISO_K * Math.SQRT1_2), h = 22 * ISO_K, wiertlo = d === OTWORY.d, cz = wiertlo ? r1((d / 2 / Math.tan((59 * Math.PI) / 180)) * ISO_K) : 0;
-  return (
-    <g>
-      <path d={wiertlo ? `M${-a} ${-h}V${-cz}L0 0L${a} ${-cz}V${-h}z` : `M${-a} ${-h}V0a${a} ${b} 0 0 0 ${2 * a} 0V${-h}z`} className="dd-frez3" /><ellipse cy={-h} rx={a} ry={b} className="dd-frez3" />
-      <path d={wiertlo ? `M${-a} ${-cz}L0 0L${a} ${-cz}` : `M${-a} 0a${a} ${b} 0 0 0 ${2 * a} 0`} className="dd-ostrze" />
-    </g>
-  );
-}
-const DRO: Record<IsoSeg["kind"], string> = { rapid: "var(--pv-g0)", linear: "var(--pv-g1)", arc: "var(--pv-g2)" };
-export function Program({ t, tor }: { t: number; tor: IsoSeg[] }) {
-  const { i, f } = pozycja(tor, clamp(t / 0.94));
-  const s = tor[i], q = f * (s.pts.length - 1), j = Math.min(s.pts.length - 2, Math.floor(q)), a = s.pts[j], b = s.pts[j + 1];
-  const x = r1(a[0] + (b[0] - a[0]) * (q - j)), y = r1(a[1] + (b[1] - a[1]) * (q - j));
-  return (
-    <g>
-      <defs>{BRYLA.wneki.map(([rant], k) => <clipPath key={k} id={`dd-wn${k}`}><path d={rant} /></clipPath>)}</defs>
-      <path d={BRYLA.bok} className="dd-bok" /><path d={BRYLA.czolo} className="dd-bok is-2" /><path d={BRYLA.polka} className="dd-polka" />
-      {BRYLA.stopien.map((d, k) => <path key={k} d={d} className={k === 3 ? "dd-gora" : "dd-sciana"} />)}
-      {BRYLA.wneki.map(([rant, dno], k) => <g key={k}><path d={rant} className="dd-wneka" /><path d={dno} className="dd-dno" clipPath={`url(#dd-wn${k})`} /><path d={rant} className="dd-rant" /></g>)}
-      {BRYLA.otwory.map((d) => <path key={d} d={d} className="dd-otw" />)}
-      {tor.slice(0, i + 1).map((w, k) => (
-        <path key={k} d={w.d} stroke={DRO[w.kind]} className="dd-tor" {...(w.kind === "rapid" ? { strokeDasharray: "4 4", opacity: k === i ? 0.4 : 0.7 } : draw(k < i ? 1 : f))} />
-      ))}
-      <g transform={`translate(${x} ${y})`}><Obwiednia d={s.dia} /></g>
-    </g>
-  );
 }
 
 /* ---------- 5. pomiar: kulka sondy w czterech otworach, pola tolerancji w powiększeniu ---------- */
@@ -279,5 +233,6 @@ export function Pomiar({ t }: { t: number }) {
 }
 
 /** Scena etapu; `s` to sekundy od początku, potrzebne tylko do obrotu freza. */
-export const scena = (e: number, u: number, s: number, tor: IsoSeg[]): ReactNode =>
-  e === 0 ? <Rysunek t={u} /> : e === 1 ? <Narzedzie t={u} s={s} /> : e === 2 ? <Mocowanie t={u} /> : e === 3 ? <Program t={u} tor={tor} /> : <Pomiar t={u} />;
+/** Sceny SVG etapów 0, 1, 2 i 4; etap 3 („Program”) rysuje BrylaPlotno. */
+export const scena = (e: number, u: number, s: number): ReactNode =>
+  e === 0 ? <Rysunek t={u} /> : e === 1 ? <Narzedzie t={u} s={s} /> : e === 2 ? <Mocowanie t={u} /> : e === 4 ? <Pomiar t={u} /> : null;

@@ -89,43 +89,17 @@
 .hw-code li:hover { background: var(--surface-2); }
 
 .hw-view { position: relative; background: var(--hw-bg); container-type: inline-size; }
-.hw-view::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px; -webkit-mask: radial-gradient(ellipse, #000 30%, transparent 78%); mask: radial-gradient(ellipse, #000 30%, transparent 78%);
-}
-.hw-view svg { position: absolute; inset: 2.6rem 1.2rem 3.7rem; width: calc(100% - 2.4rem); height: calc(100% - 6.3rem); overflow: visible; }
-.hw-stock { fill: color-mix(in srgb, var(--ink) 9%, var(--hw-bg)); stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hw-chuck { fill: var(--surface-3, var(--surface-2)); stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hw-axis { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 18 5 3 5; fill: none; vector-effect: non-scaling-stroke; }
-.hw-cut { fill: var(--hw-bg); stroke: none; }
-.hw-cut .hw-sweep { fill: none; stroke: var(--hw-bg); stroke-linecap: round; stroke-linejoin: round; }
-.hw-path { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hw-path.is-rapid { stroke-dasharray: 5 4; stroke-width: 1.4; }
-.hw-path.is-hot { stroke-width: 4; }
-.hw-part { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
-.hw-leg {
-  position: absolute; right: 1rem; bottom: .8rem; margin: 0; padding: 0; list-style: none; display: flex; gap: .9rem;
-  font: 500 var(--fs-label)/1 var(--font-sans); color: var(--muted);
-}
-.hw-leg li { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
-.hw-leg i { flex: none; display: inline-block; }
-/* wąski widok (pokaz obok tekstu, telefon): legenda w wierszu pod nazwą, a rysunek zaczyna się pod nią */
-@container (max-width: 640px) { .hw-leg { top: 2.35rem; left: 1rem; right: auto; bottom: auto; gap: .75rem; } .hw-view svg { inset: 3.7rem .8rem 3.5rem; width: calc(100% - 1.6rem); height: calc(100% - 7.2rem); } .hw-name span { display: none; } }
-.hw-leg-part { width: 16px; border-top: 1.5px dashed var(--ink-2); }
-.hw-leg-path { width: 16px; border-top: 2px solid var(--pv-g1); }
-.hw-leg-tool { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.hw-tool { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-.hw-tool * { vector-effect: non-scaling-stroke; }
-.hw-tool.is-up { opacity: .55; }
-.hw-tool .hw-tip { fill: var(--accent); stroke: none; }
+/* model obróbki na płótnie, wspólny dla drogi detalu i okna programu (BrylaPlotno.tsx); tło jak w pokazie u góry */
+.br-plotno { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -4px; } .br-plotno:active { cursor: grabbing; }
+.hw-view, .dd-model { background: radial-gradient(75% 65% at 50% 55%, color-mix(in srgb, var(--ink) 7%, var(--card)), var(--card)); }
+.hw-view .br-plotno { position: absolute; inset: 2.4rem 0 2.6rem; height: calc(100% - 5rem); }
+.dd-model { aspect-ratio: 480 / 350; width: 100%; max-height: 460px; }
 .hw-dro {
   position: absolute; left: 1rem; right: 1rem; bottom: .8rem; display: grid; gap: .55rem;
   font: 600 var(--fs-label)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink);
 }
 .hw-dro p { display: flex; gap: 1.1rem; margin: 0; white-space: nowrap; }
 .hw-dro i { font-style: normal; font-weight: 500; color: var(--muted); }
-@container (max-width: 340px) { .hw-leg { gap: .5rem; } .hw-leg-part, .hw-leg-path { width: 11px; } }
 /* wąski widok: bez jednostek, na najwęższym także bez słowa „Linia” (G96 ma jeden odczyt więcej) */
 @container (max-width: 560px) { .hw-dro i { display: none; } }
 @container (max-width: 320px) { .hw-dro p { gap: .75rem; } .hw-dro [data-k="Linia"] b { display: none; } }
@@ -228,7 +202,6 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 }
 
 /* UI-9: jasny motyw — rysunek okna programu i makieta symulatora na papierze technicznym */
-[data-theme="light"] .hw-view { background: var(--paper); --line: var(--paper-grid); }
 
 /* ---------- „Jeden detal, od rysunku do pomiaru” (DrogaDetalu.tsx, 2026-12-16) ---------- */
 .dd { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
@@ -273,7 +246,7 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .dd-scena .dd-mono { font-family: var(--font-mono); fill: var(--ink); } .dd-scena .dd-acc { fill: var(--accent-ink); } .dd-scena .dd-ok { fill: var(--green-ink); }
 [data-theme="light"] .dd-scena text { stroke: none; }
 .dd-scena .dd-mut { stroke: none; fill: var(--muted); font-weight: 500; } .dd-scena .dd-op { font-weight: 500; fill: var(--ink-2); } .dd-scena text.dd-lit { font: 700 18px/1 var(--font-display); fill: var(--accent-ink); }
-.dd-obrys, .dd-k, .dd-l, .dd-pom, .dd-os, .dd-a, .dd-baza, .dd-tor, .dd-ostrze, .dd-plan { fill: none; }
+.dd-obrys, .dd-k, .dd-l, .dd-pom, .dd-os, .dd-a, .dd-baza, .dd-ostrze, .dd-plan { fill: none; }
 .dd-obrys, .dd-k { stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
 .dd-czesc .dd-obrys { fill: color-mix(in srgb, var(--ink) 9%, transparent); stroke: var(--ink-2); stroke-width: 1.4; } .dd-czesc .dd-k { stroke: var(--ink-2); stroke-width: 1.2; }
 .dd-l { stroke: var(--ink-2); stroke-width: 1.1; } .dd-pom { stroke: var(--muted); stroke-width: .8; } .dd-os { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 12 3 3 3; } .dd-os.is-kr { stroke-dasharray: none; }
@@ -286,14 +259,6 @@ a.mq-it:hover, a.mq-it:focus-visible { color: var(--ink); }
 .dd-szcz, .dd-frez { fill: color-mix(in srgb, var(--ink) 38%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1; }
 .dd-ostrze { stroke: var(--accent); stroke-width: 3; }
 .dd-pods { fill: color-mix(in srgb, var(--ink) 9%, var(--paper, #111)); stroke: var(--line-strong); stroke-width: 1; }
-.dd-gora { fill: color-mix(in srgb, var(--ink) 24%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1.2; }
-.dd-polka { fill: color-mix(in srgb, var(--ink) 15%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
-.dd-bok, .dd-sciana { fill: color-mix(in srgb, var(--ink) 32%, var(--paper, #111)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; } .dd-bok.is-2 { fill: color-mix(in srgb, var(--ink) 42%, var(--paper, #111)); }
-.dd-sciana { stroke: color-mix(in srgb, var(--ink) 32%, var(--paper, #111)); stroke-width: 3; }
-.dd-wneka { fill: color-mix(in srgb, var(--ink) 42%, var(--paper, #111)); } .dd-dno { fill: color-mix(in srgb, var(--ink) 15%, var(--paper, #111)); } .dd-rant { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-.dd-otw { fill: var(--paper, #111); stroke: var(--ink-2); stroke-width: 1; } [data-theme="light"] .dd-otw { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); }
-.dd-tor { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.dd-frez3 { fill: color-mix(in srgb, var(--accent) 20%, transparent); stroke: var(--accent); stroke-width: 1.4; }
 .dd-strefa { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .dd-strefa.is-ok { stroke: var(--green); stroke-dasharray: none; fill: color-mix(in srgb, var(--green) 12%, transparent); }
 .dd-wyn { fill: var(--green-ink); } .dd-rubin { fill: #E0457B; stroke: var(--paper, #111); stroke-width: 1; }

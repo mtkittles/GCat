@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useRuch } from "@/lib/ui/prefs";
+import { stoi } from "@/lib/ui/wyjscie";
 
 /*
   „Żywe” podglądy kart: ruch tylko gdy karta jest w widoku i strona widoczna, nigdy przy „ogranicz ruch” ani przy wyłączonym „Ruch”.
@@ -41,7 +42,7 @@ export function useCzas(live: boolean): number {
   useEffect(() => {
     if (!live) return;
     let raf = 0, last = performance.now();
-    const krok = (now: number) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!document.hidden) setT((x) => x + dt); raf = requestAnimationFrame(krok); };
+    const krok = (now: number) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!stoi()) setT((x) => x + dt); raf = requestAnimationFrame(krok); };
     raf = requestAnimationFrame(krok);
     return () => cancelAnimationFrame(raf);
   }, [live]);

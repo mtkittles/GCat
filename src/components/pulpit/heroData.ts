@@ -34,11 +34,15 @@ export interface HSeg {
   s: { n: number } | { vc: number; max: number | null } | null;
 }
 export interface HOp { name: string; tool: string; line: number }
+/** Okolica ze ścianami o innym środku niż cały detal (kieszeń, wyspa): z niego model na płótnie bierze odcień ściany. */
+export interface PoleScian { srodek: [number, number]; szer: number; wys: number; okrag?: boolean; /** normalne ściany patrzą do środka (wnęka) */ doSrodka?: boolean }
 export interface HDetal {
   key: string; name: string; sub: string; mode: "mill" | "lathe";
   stock: { x0: number; y0: number; x1: number; y1: number };
   /** frezowanie: obrys gotowego detalu (krawędź), rysowany przerywaną linią obok toru środka narzędzia */
   part?: { x0: number; y0: number; x1: number; y1: number; r: number };
+  /** frezowanie: spód detalu i pola ścian do modelu na płótnie (bryla3d.ts) */
+  bryla?: { spod: number; pola: PoleScian[] };
   ops: HOp[];
   code: CodeLine[];
   /** indeks linii Sinumerik odpowiadający linii Fanuc */
@@ -95,7 +99,7 @@ function opIndex(lines: string[], starts: string[]) {
 
 function build(o: {
   key: string; name: string; sub: string; mode: "mill" | "lathe"; fanuc: string;
-  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"]; part?: HDetal["part"]; sym?: StockSym;
+  ops: string[]; opNames: string[]; opTools: string[]; stock: HDetal["stock"]; part?: HDetal["part"]; bryla?: HDetal["bryla"]; sym?: StockSym;
 }): HDetal {
   const lathe = o.mode === "lathe";
   const prog = parseProgram(o.fanuc, { diameterX: lathe });
@@ -138,7 +142,7 @@ function build(o: {
   }
 
   return {
-    key: o.key, name: o.name, sub: o.sub, mode: o.mode, stock: o.stock, part: o.part,
+    key: o.key, name: o.name, sub: o.sub, mode: o.mode, stock: o.stock, part: o.part, bryla: o.bryla,
     ops: fStart.map((line, k) => ({ name: o.opNames[k], tool: o.opTools[k], line })),
     code: colorize(o.fanuc, o.ops),
     segs,
@@ -154,6 +158,7 @@ export function heroDetale(): HDetal[] {
       opNames: ["Kontur R6", "Kieszeń ⌀30", "Rowki", "Otwory G81"], opTools: ["frez ⌀10", "frez ⌀10", "frez ⌀10", "wiertło ⌀6"],
       stock: { x0: -5, y0: -5, x1: 85, y1: 55 },
       part: { x0: 0, y0: 0, x1: 80, y1: 50, r: 6 },
+      bryla: { spod: -12, pola: [{ srodek: [40, 25], szer: 75, wys: 45, doSrodka: true }, { srodek: [40, 25], szer: 33, wys: 33, okrag: true, doSrodka: true }] },
       sym: { x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 },
     }),
     build({
@@ -167,6 +172,7 @@ export function heroDetale(): HDetal[] {
       fanuc: KORPUS, ops: KORPUS_OPS,
       opNames: ["Kieszeń z wyspą", "Otwory G81"], opTools: ["frez ⌀10", "wiertło ⌀6,8"],
       stock: { x0: 0, y0: 0, x1: 90, y1: 70 },
+      bryla: { spod: -20, pola: [{ srodek: [45, 35], szer: 80, wys: 60, doSrodka: true }, { srodek: [45, 35], szer: 24, wys: 24, okrag: true }] },
     }),
   ];
 }

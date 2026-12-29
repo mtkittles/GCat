@@ -15,7 +15,6 @@ import { OBSZAR } from "@/lib/obszary";
 import { artHref, artsObszaru, artykulow, dzialBySlug, noweArtykuly, publicArts } from "@/lib/technologia";
 import { wpisy } from "@/lib/labs";
 import DrogaDetalu from "@/components/pulpit/DrogaDetalu";
-import { torIso } from "@/components/pulpit/drogaData";
 import Start from "@/components/pulpit/Start";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { najmocniejsi } from "@/components/pulpit/wydawcy";
@@ -107,7 +106,7 @@ export default function Home() {
           <h2 id="pz-droga" className="pz-title">Jeden detal, od rysunku do pomiaru</h2>
           <p className="pz-lead">Ta sama płytka przechodzi przez wszystkie trzy działy.</p>
         </header>
-        <DrogaDetalu tor={torIso(DETALE[0])} code={DETALE[0].code} simHref={DETALE[0].simHref} />
+        <DrogaDetalu d={DETALE[0]} />
       </section>
 
       <section className="pz" aria-labelledby="pz-modele">

@@ -48,8 +48,9 @@ html[data-gora] #postep-strony { opacity: 0; }
   .bottom-nav.dock .dock-key[aria-current="page"], .bottom-nav.dock .dock-key.is-active { background: transparent; }
   /* spokojny pasek: kolor ma tylko aktywny dział */
   .bottom-nav.dock .dock-key { z-index: 1; color: var(--muted); font-weight: 500; }
-  .bottom-nav.dock .dock-key[aria-current="page"], .bottom-nav.dock .dock-key.is-active { color: var(--ink); font-weight: 600; }
+  .bottom-nav.dock .dock-key.is-active { color: var(--ink); font-weight: 600; }
   .bottom-nav.dock .dock-key.is-active svg { color: var(--accent-ink); }
+  .bottom-nav.dock .dock-key[data-gasnie], .bottom-nav.dock .dock-key[data-gasnie] svg { color: var(--muted); font-weight: 500; }
   .dock-wsk { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 5); border-radius: 13px; background: color-mix(in srgb, var(--ink) 11%, transparent); transform: translateX(calc(var(--i) * (100% + 2px))); transition: transform .52s var(--sprezyna), opacity .25s ease; }
   .dock-wsk[data-brak] { opacity: 0; }
   .bottom-nav.dock .dock-key svg { transition: transform .3s var(--sprezyna), color .25s ease; }
@@ -60,7 +61,8 @@ html[data-gora] #postep-strony { opacity: 0; }
   }
 }
 
-/* ---------- przejścia między stronami ---------- */
+/* ---------- przejścia między stronami: komputer, zmiana działu; telefon i reszta w Ruch.tsx ---------- */
+@media (min-width: 768px) { .site-header.topbar { view-transition-name: pasek-gorny; } }
 ::view-transition-old(.page-out) { animation: 160ms cubic-bezier(.4, 0, 1, 1) both vt-fade-out; }
 ::view-transition-new(.page-in) { animation: 460ms var(--ruch) 60ms both vt-fade-in; }
 ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ruch); }

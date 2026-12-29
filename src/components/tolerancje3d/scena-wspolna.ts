@@ -2,6 +2,7 @@
   Wspólna część scen pola tolerancji (scena-tolerancje.ts: kształt, scena-relacje.ts: kierunek i położenie): renderer, światło,
   kamera z obracaniem, materiały, siatki liczone z funkcji, motyw, sprzątanie. Ładowana dynamicznie razem ze sceną.
 */
+import { chwytModelu } from "@/lib/ui/chwyt";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -44,7 +45,8 @@ export function podstawa(el: HTMLElement) {
   const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(90, 220, 140); scene.add(dl);
   const camera = new THREE.PerspectiveCamera(26, el.clientWidth / el.clientHeight, 5, 3000);
   const controls = new OrbitControls(camera, renderer.domElement); controls.enablePan = false; controls.enableZoom = false; controls.minPolarAngle = 0.15; controls.maxPolarAngle = Math.PI * 0.62;
-  renderer.domElement.style.touchAction = "pan-y"; // pion przewija stronę, poziom obraca model
+  renderer.domElement.style.touchAction = "pan-y"; // pion przewija stronę, bok i ukos obracają model
+  const pusc = chwytModelu(el);
   const smieci: { dispose(): void }[] = []; const D = <T extends { dispose(): void }>(x: T) => { smieci.push(x); return x; };
 
   const K = { czesc: new THREE.Color(), zle: new THREE.Color(), acc: new THREE.Color() };
@@ -92,6 +94,6 @@ export function podstawa(el: HTMLElement) {
     /** Podłącza scenę: funkcja liczenia (false = nic do narysowania), widok początkowy, wywołanie po klatce. */
     start(f: () => boolean, w: { poz: V; cel: V; k: number }, poKlatce: () => void) { rysuj = f; widok = w; po = poKlatce; reset(); },
     naEkran(p: V) { const v = new THREE.Vector3(...p).applyEuler(grupa.rotation).project(camera); return { x: ((v.x + 1) / 2) * el.clientWidth, y: ((1 - v.y) / 2) * el.clientHeight }; },
-    zwolnij() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); smieci.forEach((x) => x.dispose()); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+    zwolnij() { pusc(); cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); smieci.forEach((x) => x.dispose()); env.dispose(); renderer.dispose(); renderer.domElement.remove(); },
   };
 }

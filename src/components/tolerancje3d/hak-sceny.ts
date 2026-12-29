@@ -36,7 +36,10 @@ export function useModel3D<S extends ScenaM>(laduj: (w: HTMLElement, po: () => v
     io.observe(w);
     const mo = new MutationObserver(() => scena.current?.motyw());
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => { zywy = false; io.disconnect(); mo.disconnect(); scena.current?.zwolnij(); scena.current = null; };
+    return () => { zywy = false; io.disconnect(); mo.disconnect(); 
+      // po wyjściu ze strony zwalnianie WebGL czeka, aż nowa treść wejdzie; przy podmianie modelu w miejscu od razu
+      const s = scena.current; scena.current = null; if (!s) return; if (w.isConnected) s.zwolnij(); else window.setTimeout(() => s.zwolnij(), 700);
+    };
   }, [laduj]);
   return { box, et, scena, stan };
 }
