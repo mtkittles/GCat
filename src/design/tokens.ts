@@ -106,12 +106,12 @@ export const colors: Group[] = [
 
 export const fonts: Group[] = [
   { id: "kroje", title: "Kroje", tokens: [
-    { name: "--font-sans", value: 'var(--font-znaki), var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif', use: "interfejs i tekst (Inter)", src: rule("@theme inline", "--font-sans") },
-    { name: "--font-display", value: "var(--font-znaki), var(--font-sora), Sora, Inter, system-ui, sans-serif", use: "nagłówki h1–h3, tytuły rysunków (Sora)", src: rule("@theme inline", "--font-display") },
+    { name: "--font-sans", value: 'var(--font-znaki), var(--font-greka), var(--font-tekst), system-ui, -apple-system, "Segoe UI", sans-serif', use: "interfejs i tekst (Atkinson Hyperlegible Next); w SVG Inter", src: rule("@theme inline", "--font-sans") },
+    { name: "--font-display", value: "var(--font-znaki), var(--font-greka), var(--font-sora), Sora, system-ui, sans-serif", use: "nagłówki h1–h3, tytuły rysunków (Sora)", src: rule("@theme inline", "--font-display") },
     { name: "--font-mono", value: 'var(--font-znaki), var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace', use: "G-kod, kod inline, liczby w rysunkach (JetBrains Mono)", src: rule("@theme inline", "--font-mono") },
   ] },
   { id: "wagi", title: "Zakres wag czcionek (next/font/local, pliki zmienne)", tokens: [
-    { name: "--font-weights-sans", value: "400 600", use: "Inter", src: { kind: "file", file: "src/app/layout.tsx", re: String.raw`inter = localFont\(\{[^}]*weight: "([^"]*)"` } },
+    { name: "--font-weights-sans", value: "400 700", use: "Atkinson Hyperlegible Next", src: { kind: "file", file: "src/app/layout.tsx", re: String.raw`tekst = localFont\(\{[^}]*weight: "([^"]*)"` } },
     { name: "--font-weights-display", value: "600 800", use: "Sora", src: { kind: "file", file: "src/app/layout.tsx", re: String.raw`sora = localFont\(\{[^}]*weight: "([^"]*)"` } },
     { name: "--font-weights-mono", value: "400 700", use: "JetBrains Mono", src: { kind: "file", file: "src/app/layout.tsx", re: String.raw`mono = localFont\(\{[^}]*weight: "([^"]*)"` } },
   ] },

@@ -1,21 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, User, Vibrate, VibrateOff, Volume2, VolumeX } from "lucide-react";
+import { Moon, Pause, Sun, User, Wind, Volume2, VolumeX } from "lucide-react";
+import { PrzelacznikZnak } from "@/components/Przelacznik";
 import StatusLed from "@/components/tactile/StatusLed";
 import Tip, { TipProvider } from "./Tip";
 import { KONTA_WLACZONE } from "@/lib/funkcje";
 
 const KONTO_ETYKIETA = KONTA_WLACZONE ? "Konto" : "Twój postęp";
-import { setHapticOn, setSoundOn, useHapticOn, useSoundOn, useTheme } from "@/lib/ui/prefs";
+import { setHapticOn, setRuchOn, setSoundOn, useHapticOn, useRuchOn, useSoundOn, useTheme } from "@/lib/ui/prefs";
 import { toggleTheme } from "@/lib/ui/themeSwitch";
 import { useTactileFeedback } from "@/lib/ui/useTactileFeedback";
 
-/* Klawisze pulpitu: motyw, dźwięk pulpitu, (telefon) wibracje, konto. Komputer — w górnym pasku, telefon — w arkuszu „Więcej”. Przełączniki z diodą stanu. */
+/* Klawisze pulpitu: motyw, dźwięk pulpitu, ruch, (telefon) wibracje, konto. Komputer — w górnym pasku, telefon — w arkuszu „Więcej”. Przełączniki z diodą stanu. */
 export default function ShellKeys({ tipSide = "top", labels }: { tipSide?: "top" | "right" | "bottom"; labels?: boolean }) {
   const theme = useTheme();
   const sound = useSoundOn();
   const haptic = useHapticOn();
+  const ruch = useRuchOn();
   const feedback = useTactileFeedback();
   const path = usePathname();
   const acct = path === "/konto" || path.startsWith("/konto/");
@@ -34,18 +36,20 @@ export default function ShellKeys({ tipSide = "top", labels }: { tipSide?: "top"
       <Tip side={tipSide} label={sound ? "Dźwięk pulpitu: wł." : "Dźwięk pulpitu: wył."}>
         <button type="button" className="key" role="switch" aria-checked={sound} aria-label="Dźwięk pulpitu"
           onClick={() => { setSoundOn(!sound); if (!sound) requestAnimationFrame(() => feedback()); }}>
-          {sound ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}
-          {labels && <span>Dźwięk</span>}
-          <StatusLed state={sound ? "on" : "idle"} pulse={false} className="key-led" />
+          {labels ? <><PrzelacznikZnak maly on={sound} /><span>Dźwięk</span></> : <>{sound ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}<StatusLed state={sound ? "on" : "idle"} pulse={false} className="key-led" /></>}
+        </button>
+      </Tip>
+      <Tip side={tipSide} label={ruch ? "Ruch na stronie: wł." : "Ruch na stronie: wył."}>
+        <button type="button" className="key" role="switch" aria-checked={ruch} aria-label="Ruch na stronie"
+          onClick={() => { feedback(); setRuchOn(!ruch); }}>
+          {labels ? <><PrzelacznikZnak maly on={ruch} /><span>Ruch</span></> : <>{ruch ? <Wind aria-hidden /> : <Pause aria-hidden />}<StatusLed state={ruch ? "on" : "idle"} pulse={false} className="key-led" /></>}
         </button>
       </Tip>
       {labels && (
         // wibracje — tylko w arkuszu „Więcej” na telefonie (na komputerze nie działają)
         <button type="button" className="key" role="switch" aria-checked={haptic} aria-label="Wibracje przycisków"
           onClick={() => { setHapticOn(!haptic); if (!haptic) requestAnimationFrame(() => feedback()); }}>
-          {haptic ? <Vibrate aria-hidden /> : <VibrateOff aria-hidden />}
-          <span>Wibracje</span>
-          <StatusLed state={haptic ? "on" : "idle"} pulse={false} className="key-led" />
+          <PrzelacznikZnak maly on={haptic} /><span>Wibracje</span>
         </button>
       )}
       <Tip side={tipSide} label={KONTO_ETYKIETA}>

@@ -82,11 +82,11 @@ export default function Zgoda() {
       {ustawienia ? (
         <form className="zgoda-form" onSubmit={(e) => { e.preventDefault(); decyzja(stat); }}>
           <label className="zgoda-opcja">
-            <input type="checkbox" checked disabled />
+            <input type="checkbox" role="switch" className="prz" checked disabled />
             <span><b>Niezbędne</b> — pamięć przeglądarki na postęp, programy i ustawienia. Zawsze włączone.</span>
           </label>
           <label className="zgoda-opcja">
-            <input type="checkbox" checked={stat} onChange={(e) => setStat(e.target.checked)} />
+            <input type="checkbox" role="switch" className="prz" checked={stat} onChange={(e) => setStat(e.target.checked)} />
             <span><b>Statystyki (Google Analytics)</b> — ciasteczka _ga, liczenie odwiedzin i ścieżek po stronie. Bez reklam.</span>
           </label>
           <div className="zgoda-btns">

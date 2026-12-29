@@ -11,7 +11,7 @@ import { ArrowRight } from "lucide-react";
 const Pole = dynamic(() => import("@/components/tolerancje3d/Tolerancja3D"), { ssr: false });
 const Rzuty = dynamic(() => import("@/components/rzuty/Rzuty3D"), { ssr: false });
 const MODELE = [
-  { k: "pole", tab: "Pole tolerancji", h: "Płaskość 0,05, czyli co dokładnie?", p: "Na rysunku to znak i liczba. W rzeczywistości dwie równoległe płaszczyzny, między którymi musi zmieścić się cała powierzchnia.", zrob: ["Zwiększ odchyłkę, aż powierzchnia wyjdzie z pola.", "Zmień pochylenie: płaskość się nie zmieni.", "Naciśnij „Mierz” i zobacz wykres."], href: "/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu", link: "Tolerancje kształtu" },
+  { k: "pole", tab: "Pole tolerancji", h: "Pole tolerancji płaskości", p: "Znak płaskości z liczbą 0,05 to dwie równoległe płaszczyzny odległe o 0,05 mm. Cała powierzchnia musi się między nimi zmieścić.", zrob: ["Zwiększ odchyłkę, aż powierzchnia wyjdzie z pola.", "Zmień pochylenie: płaskość się nie zmieni.", "Naciśnij „Odtwórz” i zobacz wykres pomiaru."], href: "/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu", link: "Tolerancje kształtu" },
   { k: "rzuty", tab: "Rzutowanie", h: "Skąd na rysunku biorą się rzuty", p: "Klocek zsuwa się po misce albo po kopule. Od tego zależy, po której stronie rysunku leży widok z góry i z boku.", zrob: ["Przesuń klocek i zobacz, który rzut powstaje.", "Przełącz pierwszy i trzeci kąt.", "Porównaj oba arkusze."], href: "/pomiar/czytanie-rysunku/rzutowanie-pierwszy-i-trzeci-kat", link: "Pierwszy i trzeci kąt" },
 ] as const;
 export default function ModeleZywe() {

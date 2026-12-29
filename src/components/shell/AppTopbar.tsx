@@ -12,6 +12,7 @@ import ShellKeys from "./ShellKeys";
   Pasek nad treścią. Komputer: nazwa działu, pole szukania (Ctrl+K — jedyne w powłoce) i klawisze
   motyw / dźwięk / konto. Telefon: logo, przycisk szukania; motyw i konto są w „Więcej” w doku.
   #topbar-slot — przycisk kontekstowy strony (spis lekcji / karty, src/lib/ui/topbarSlot.ts).
+  #postep-strony — cienka linia przewinięcia strony; ją i cień paska prowadzi Ruch.tsx.
   Klasa site-header zostaje (wydruk, panel treści i symulator ukrywają go po niej).
 */
 export default function AppTopbar() {
@@ -27,6 +28,7 @@ export default function AppTopbar() {
 
   return (
     <header className="site-header topbar">
+      <i id="postep-strony" aria-hidden />
       <div className="wrap topbar-in">
         <Link href="/" className="topbar-brand" aria-label="GCat — pulpit"><BrandLogo height={34} /></Link>
         <div className="topbar-sec">

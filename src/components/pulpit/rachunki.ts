@@ -19,10 +19,19 @@ export function pozycja(dx: number | null, dy: number | null, tol: number | null
   const p = odchylkaPozycji(dx, dy);
   return { p, ok: tol !== null && tol > 0 ? p <= tol + 1e-9 : null };
 }
-export interface KodMini { code: string; name: string; short: string; slug: string }
+export interface KodMini { code: string; name: string; short: string; slug: string; /** fragment programu z karty: blok z kodem i sąsiednie */ zapis: string[] }
+/** Do trzech bloków z przykładu karty: blok z kodem (najpierw pierwszym z nazwy karty), przed nim i po nim, bez komentarzy. Gdy przykład go nie ma, zapis ogólny z karty. */
+export function zapisKodu(code: string, przyklad: string, zapis = ""): string[] {
+  const linie = (t: string) => t.split("\n").map((x) => x.replace(/\s*(\(.*\)|;.*)$/, "").trim()).filter(Boolean), l = linie(przyklad);
+  for (const c of code.split(/\s+/).filter((x) => /^[A-Z]+\d|^[A-Z]{3,}$/.test(x))) {
+    const re = new RegExp(`(^|\\s)${c.replace(/^([GM])0/, "$10?").replace(/\./g, "\\.")}(?![\\d.])`), i = l.findIndex((x) => re.test(x));
+    if (i >= 0) return l.slice(Math.max(0, i - 1), i + 2);
+  }
+  return linie(zapis).slice(0, 3);
+}
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").trim();
 /** „g2”, „G02”, „g 02” → G02; słowa szukane w nazwie i opisie. Zgodny kod wystarcza; bez niego kody o tym początku, a dla słów najpierw nazwa, potem opis. */
-export function szukajKodu(k: KodMini[], q: string, n = 4): KodMini[] {
+export function szukajKodu<K extends Omit<KodMini, "zapis">>(k: K[], q: string, n = 4): K[] {
   const t = norm(q); if (!t) return [];
   const m = /^([gm])\s*0*(\d+)$/.exec(t);
   // „G54–G59” to także G55…G58

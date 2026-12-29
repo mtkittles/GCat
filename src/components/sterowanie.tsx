@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { PrzelacznikZnak } from "@/components/Przelacznik";
 import { OknoCtx, useOkno } from "@/components/okno-rysunku";
 
 /*
@@ -119,7 +120,7 @@ export function Przelaczniki({ label, items }: { label: string; items: readonly 
   return (
     <div className="ster-gr">
       <span className="ster-n" id={id}>{label}</span>
-      <div className="mht-chips" role="group" aria-labelledby={id}>{items.map((x) => <button key={x.n} type="button" aria-pressed={x.on} aria-label={x.opis} disabled={x.disabled} onClick={() => x.set(!x.on)}>{x.n}</button>)}</div>
+      <div className="mht-chips" role="group" aria-labelledby={id}>{items.map((x) => <button key={x.n} type="button" role="switch" className="prz-b" aria-checked={x.on} aria-label={x.opis} disabled={x.disabled} onClick={() => x.set(!x.on)}><PrzelacznikZnak maly on={x.on} />{x.n}</button>)}</div>
     </div>
   );
 }

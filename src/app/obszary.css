@@ -113,7 +113,7 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 .at-item[aria-current="page"] svg.lucide { color: var(--accent-ink); }
 .at-item.is-trail { color: var(--ink); --di-a: var(--accent-ink); }
 .at-ico { width: 17px; height: 17px; flex: none; stroke-width: 1.75; }
-.at-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.at-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: .2em; margin-block: -.2em; }
 .at-n { margin-left: auto; font: 600 var(--fs-label)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
 .at-led { margin-left: auto; flex: none; }
 .at-dot { width: 17px; flex: none; display: grid; place-items: center; }
@@ -180,8 +180,6 @@ a.at-item:hover { background: var(--surface-2); color: var(--ink); }
 /* ruch tylko w widoku: [data-live] na kontenerze kart */
 [data-live] .pv-trace { stroke-dashoffset: 100; animation: pv-trace var(--dur, 5s) linear infinite; }
 @keyframes pv-trace { 0% { stroke-dashoffset: 100; } 70%, 100% { stroke-dashoffset: 0; } }
-[data-live] .pv-flutes { animation: pv-spin 1.4s linear infinite; }
-@keyframes pv-spin { to { transform: translateX(24px); } }
 [data-live] .pv-needle { animation: pv-needle 3.2s ease-in-out infinite; }
 @keyframes pv-needle { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(12deg); } }
 

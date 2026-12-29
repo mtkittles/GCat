@@ -53,26 +53,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article className="task">
       <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/zadania", label: "Zadania" }, { label: `Zadanie ${i + 1}` }]} />
-      <Runner ex={e}>
-        <header className="task-head">
-          <span className="task-kicker">Zadanie {i + 1} z {exercises.length}</span>
-          <h1><Shared name={vtName("zad", e.slug)}><span className="vt-inline">{e.title}</span></Shared></h1>
-          <div className="task-chips">
-            <Chip>{LEVEL[e.level]}</Chip>
-            <Chip>{e.mode === "mill" ? "frezowanie" : "toczenie"}</Chip>
-            {e.requireCodes?.map((c) => <code key={c} className={`task-code${motionClass(c)}`}>{c}</code>)}
-          </div>
-        </header>
-        {e.steps?.length ? (
-          <>
-            {e.goal && <p className="task-goal">{e.goal}</p>}
-            {Drawing && <div className="task-fig"><Drawing /></div>}
-            <section aria-labelledby="task-steps-h">
-              <h2 id="task-steps-h" className="task-h">Co zrobić</h2>
-              <ol className="task-steps">{e.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
-            </section>
-          </>
-        ) : <p className="task-goal">{e.brief}</p>}
+      <Runner ex={e} dane={<>
         <section aria-labelledby="task-data-h">
           <h2 id="task-data-h" className="task-h">Dane</h2>
           <dl className="task-data">
@@ -93,6 +74,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <ul className="task-rev">{links.map((l) => <li key={l.id}><Link href={l.href}><b>{l.id}</b> {l.title}</Link></li>)}</ul>
           </section>
         )}
+      </>}>
+        <header className="task-head">
+          <span className="task-kicker">Zadanie {i + 1} z {exercises.length}</span>
+          <h1><Shared name={vtName("zad", e.slug)}><span className="vt-inline">{e.title}</span></Shared></h1>
+          <div className="task-chips">
+            <Chip>{LEVEL[e.level]}</Chip>
+            <Chip>{e.mode === "mill" ? "frezowanie" : "toczenie"}</Chip>
+            {e.requireCodes?.map((c) => <code key={c} className={`task-code${motionClass(c)}`}>{c}</code>)}
+          </div>
+        </header>
+        <p className="task-goal">{e.steps?.length && e.goal ? e.goal : e.brief}</p>
+        {e.steps?.length && Drawing ? <div className="task-fig"><Drawing /></div> : null}
       </Runner>
       <p className="task-note">Sprawdzanie porównuje tor narzędzia w symulatorze GCat. Nie zastępuje sprawdzenia programu na konkretnej maszynie.</p>
       <nav className="task-nav">

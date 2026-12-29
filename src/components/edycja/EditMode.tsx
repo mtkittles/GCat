@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type RefObject } from "react";
 import { editStore, editTarget, panelUrl, type Kolekcja } from "@/lib/edycja";
+import { PrzelacznikZnak } from "@/components/Przelacznik";
 import { useAdmin } from "@/lib/edytor/admin";
 
 export const useEditMode = () => useSyncExternalStore(editStore.subscribe, editStore.get, () => false);
@@ -67,7 +68,7 @@ export function EditSwitch() {
   const on = useEditMode();
   return (
     <button type="button" role="switch" aria-checked={on} className="edit-switch" onClick={() => editStore.set(!on)}>
-      <span className="edit-switch-track" aria-hidden><span /></span>
+      <PrzelacznikZnak on={on} />
       <span>{on ? "Tryb edycji jest włączony w tej przeglądarce" : "Włącz tryb edycji w tej przeglądarce"}</span>
     </button>
   );

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Drawer } from "vaul";
 import { ChevronRight, Ellipsis } from "lucide-react";
 import StatusLed from "@/components/tactile/StatusLed";
@@ -9,6 +9,7 @@ import ShellKeys from "./ShellKeys";
 import AreaTree from "@/components/obszary/AreaTree";
 import { OBSZAR_ICO } from "@/components/obszary/icons";
 import { COMMON, DOCK, MORE, isActive } from "./nav";
+import { CZEKAJ } from "@/lib/ui/wyjscie";
 import { useTactileFeedback } from "@/lib/ui/useTactileFeedback";
 import { setObszar, useObszar } from "@/lib/ui/prefs";
 import { OBSZAR, OBSZARY, treeOf, type TechData } from "@/lib/obszary";
@@ -30,6 +31,8 @@ function useHideOnScroll() {
       const y = window.scrollY, dy = y - last; last = y;
       const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 24;
       if (y < 64 || atEnd) { acc = 0; setHidden(false); return; }
+      // skok (powrót do miejsca na stronie) to nie przewijanie palcem: pasek zostaje, jaki był
+      if (Math.abs(dy) > window.innerHeight * 0.5) { acc = 0; return; }
       // próg kilku pikseli: drganie palca i odbicie Safari nie przełączają doku
       acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
       if (acc > 12) setHidden(true);
@@ -47,11 +50,16 @@ export default function MobileDock({ tech }: { tech: TechData }) {
   const feedback = useTactileFeedback();
   const obszar = useObszar();
   const nodes = useMemo(() => treeOf(obszar, tech), [obszar, tech]);
+  // wybrana zakładka świeci od dotknięcia, nie dopiero po wczytaniu strony; gdyby strona nie przyszła, wybór wraca
+  const [cel, setCel] = useState<number | null>(null);
+  useEffect(() => { if (cel === null) return; const t = window.setTimeout(() => setCel(null), CZEKAJ); return () => clearTimeout(t); }, [cel]);
   const moreOn = MORE.some((m) => isActive(path, m.href)) || isActive(path, "/konto");
 
+  // wskaźnik pod zakładką: otwarty arkusz albo dział spoza doku stoi przy „Więcej”
+  const dock = cel ?? DOCK.findIndex((t) => isActive(path, t.href)), akt = open ? DOCK.length : dock >= 0 ? dock : moreOn ? DOCK.length : -1;
   const [hidden, setHidden] = useHideOnScroll();
   const [prev, setPrev] = useState(path);
-  if (prev !== path) { setPrev(path); if (open) setOpen(false); if (hidden) setHidden(false); }
+  if (prev !== path) { setPrev(path); setCel(null); if (open) setOpen(false); if (hidden) setHidden(false); }
   // bezpiecznik po zmianie strony: gdyby blokada przewijania z arkusza (position: fixed na <body>) została, zdejmij ją
   useEffect(() => {
     const b = document.body.style;
@@ -63,21 +71,21 @@ export default function MobileDock({ tech }: { tech: TechData }) {
     <Drawer.Root noBodyStyles open={open} onOpenChange={setOpen}>
       <nav className="bottom-nav dock" data-hidden={hidden && !open ? "" : undefined} aria-label="Nawigacja mobilna"
         onFocusCapture={() => setHidden(false)}>
-        {DOCK.map((t) => {
-          const on = isActive(path, t.href);
+        <i aria-hidden className="dock-wsk" style={{ "--i": Math.max(0, akt) } as CSSProperties} data-brak={akt < 0 ? "" : undefined} />
+        {DOCK.map((t, i) => {
+          const on = isActive(path, t.href), sw = dock === i;
           const Icon = t.icon;
           return (
-            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className="dock-key" onClick={() => feedback(0.7)}>
+            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`dock-key${sw ? " is-active" : ""}`} data-gasnie={on && !sw ? "" : undefined}
+              onClick={(e) => { feedback(0.7); if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !on) setCel(i); }}>
               <Icon aria-hidden />
               <span>{t.short ?? t.label}</span>
-              {on && <StatusLed state="on" pulse={false} className="dock-led" />}
             </Link>
           );
         })}
         <Drawer.Trigger className={`dock-key${moreOn || open ? " is-active" : ""}`} onClick={() => feedback(0.7)}>
           <Ellipsis aria-hidden />
           <span>Więcej</span>
-          {moreOn && <StatusLed state="on" pulse={false} className="dock-led" />}
         </Drawer.Trigger>
       </nav>
 

@@ -147,7 +147,7 @@ export default function ArcCalc() {
             <Num label="Koniec Y" unit="mm" value={y2} onChange={setY2} />
             <Num label="Promień R" unit="mm" value={R} onChange={setR} />
             <label className="arc-check">
-              <input type="checkbox" checked={longArc} onChange={(e) => setLongArc(e.target.checked)} />
+              <input type="checkbox" role="switch" className="prz" checked={longArc} onChange={(e) => setLongArc(e.target.checked)} />
               <span>Łuk większy niż 180° (R ujemne)</span>
             </label>
           </div>

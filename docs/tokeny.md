@@ -102,15 +102,15 @@ Wygenerowane z `src/design/tokens.ts` (`npm run tokeny`) — nie edytuj ręcznie
 
 | Token | Wartość | Gdzie używany |
 |---|---|---|
-| `--font-sans` | `var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif` | interfejs i tekst (Inter) · `@theme inline { --font-sans }` |
-| `--font-display` | `var(--font-sora), Sora, Inter, system-ui, sans-serif` | nagłówki h1–h3, tytuły rysunków (Sora) · `@theme inline { --font-display }` |
-| `--font-mono` | `var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace` | G-kod, kod inline, liczby w rysunkach (JetBrains Mono) · `@theme inline { --font-mono }` |
+| `--font-sans` | `var(--font-znaki), var(--font-greka), var(--font-tekst), system-ui, -apple-system, "Segoe UI", sans-serif` | interfejs i tekst (Atkinson Hyperlegible Next); w SVG Inter · `@theme inline { --font-sans }` |
+| `--font-display` | `var(--font-znaki), var(--font-greka), var(--font-sora), Sora, system-ui, sans-serif` | nagłówki h1–h3, tytuły rysunków (Sora) · `@theme inline { --font-display }` |
+| `--font-mono` | `var(--font-znaki), var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace` | G-kod, kod inline, liczby w rysunkach (JetBrains Mono) · `@theme inline { --font-mono }` |
 
 ### Zakres wag czcionek (next/font/local, pliki zmienne)
 
 | Token | Wartość | Gdzie używany |
 |---|---|---|
-| `--font-weights-sans` | `400 600` | Inter · `src/app/layout.tsx` |
+| `--font-weights-sans` | `400 700` | Atkinson Hyperlegible Next · `src/app/layout.tsx` |
 | `--font-weights-display` | `600 800` | Sora · `src/app/layout.tsx` |
 | `--font-weights-mono` | `400 700` | JetBrains Mono · `src/app/layout.tsx` |
 

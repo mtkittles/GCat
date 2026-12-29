@@ -101,7 +101,7 @@ describe("standard UI — strony robocze (UI-8)", () => {
   const g = readFileSync("src/app/globals.css", "utf8");
   const rule = (sel: string) => { const i = g.indexOf(`\n${sel} {`); expect(i, sel).toBeGreaterThan(-1); return g.slice(i, g.indexOf("}", i)); };
   it("ramki lekcji na tle karty, kolor tylko w ramce", () => {
-    for (const sel of [".ls-data", ".ls-result", ".ls-pit.is-danger", ".ptask-brief"]) expect(rule(sel), sel).toMatch(/background: var\(--card\)/);
+    for (const sel of [".ls-data", ".ls-result", ".ls-pit.is-danger"]) expect(rule(sel), sel).toMatch(/background: var\(--card\)/);
     expect(rule(".ls-goal")).not.toMatch(/--accent/);
   });
   it("numery sekcji i nagłówki bez pomarańczu, „Następna” zostaje pomarańczowa", () => {
