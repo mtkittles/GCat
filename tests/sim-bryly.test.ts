@@ -101,6 +101,10 @@ describe("wałek w 3D", () => {
     }
     expect(czolo).toBeGreaterThan(20);
   });
+  it("przy pręcie w uchwycie nie ma ukrytego czoła na styku, a reszta bryły zostaje", () => {
+    const tyl = (wUchwycie: boolean) => { const w = new WalekProfilu(24); w.aktualizuj(petle, wUchwycie); const n = w.geo.getAttribute("normal"), p = w.geo.getAttribute("position"), ile = (w.geo.drawRange.count / 6 / 24) * 50; let s = 0; for (let v = 0; v < ile; v++) if (n.getX(v) < -0.999 && Math.abs(p.getX(v) - pr.z0) < 1e-3) s++; return { s, ile }; };
+    const a = tyl(false), b = tyl(true); expect(a.s).toBe(50); expect(b.s).toBe(0); expect(b.ile).toBe(a.ile - 50);
+  });
   it("szczęki dochodzą do pręta i kończą się tam, gdzie liczy je kontrola kolizji", () => {
     const ch = latheChuck(pr), g = uchwyt3d({ x: ch.zFace, chwyt: ch.jawLen, R: ch.R0, jawR: ch.jawR, bodyR: ch.bodyR, bodyLen: 26 }), sz = g.children.filter((o) => (o as THREE.Group).isGroup && o.children.length > 1); expect(sz).toHaveLength(3);
     const geo = (sz[0].children[0] as THREE.Mesh).geometry; geo.computeBoundingBox(); const b = geo.boundingBox!;

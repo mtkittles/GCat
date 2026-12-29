@@ -194,9 +194,11 @@ export class WalekProfilu {
   readonly geo = new THREE.BufferGeometry();
   private poj = 0;
   constructor(private podzial: number) {}
-  aktualizuj(petle: P2[][]) {
+  /** `wUchwycie` — za początkiem profilu biegnie dalej pręt, więc pełnego czoła w tym miejscu nie ma (przy przekroju prześwitywało cienką kreską). */
+  aktualizuj(petle: P2[][], wUchwycie = false) {
     const S = this.podzial, odc: [P2, P2, number, number, number, number, number][] = [];
-    for (const p of petle) {
+    for (const cala of petle) {
+      const k = cala.length, p = wUchwycie && !cala[k - 1][2] && cala[k - 2][1] < 0.01 ? cala.slice(0, -1) : cala;
       const o = p.slice(1).flatMap((b, i) => { const a = p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return l > 1e-6 ? [{ a, b, l, n: [-(b[1] - a[1]) / l, (b[0] - a[0]) / l] as [number, number] }] : []; });
       o.forEach((q, i) => {
         // wspólna normalna w punkcie styku, gdy zarys skręca łagodnie; dłuższy odcinek waży więcej, więc walec zostaje walcem

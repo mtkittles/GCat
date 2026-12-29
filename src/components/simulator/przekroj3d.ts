@@ -178,8 +178,6 @@ export class Ciecie {
     const k = detal.worldToLocal(kamera.clone()), x = p.rodzaj === "plaszczyzna" && p.os === "x", c = p.rodzaj === "polowa" ? 0 : x ? p.poz : -p.poz, d = (x ? k.x : k.z) - c;
     // przejście kamery na drugą stronę odsłania drugą połowę; zapas, żeby nie skakała przy patrzeniu wzdłuż płaszczyzny
     if (Math.abs(d) > 4) this.strona = d > 0 ? 1 : -1;
-    // pole wałka o włos przed płaszczyzną: czoło profilu stykające się z prętem nie prześwituje wtedy cienką kreską
-    this.siatka.position.z = p.rodzaj === "polowa" ? 0.04 * this.strona : 0;
     this.plan.set(x ? new THREE.Vector3(-this.strona, 0, 0) : new THREE.Vector3(0, 0, -this.strona), c * this.strona).applyMatrix4(detal.matrixWorld);
   }
   /** Czy punkt świata leży w odciętej części. */

@@ -663,7 +663,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       const pr = latheProfileCached(latheRef, program, program.segments, lengths, progress, setup), petle = pr ? zarysWalka(pr) : [];
       if (pr) { let pole = 0, czolo = -1e9; for (let k = 0; k < pr.rout.length; k++) { const g = pr.rout[k] - pr.rin[k]; if (g > 0.02) { pole += g; czolo = pr.z0 + k * pr.dz; } } if (skrawa && pole < rch.pole - 1e-3) rch.ostatnie = performance.now(); rch.pole = pole; rch.gora = czolo; }
       const w = (walekRef.current ??= new WalekProfilu(window.innerWidth < 900 ? 96 : 144));
-      if (w.aktualizuj(petle)) {
+      if (w.aktualizuj(petle, true)) {
         if (st.stock?.userData.walek === w) fresh = false;
         else { const q = new THREE.Mesh(w.geo, st.stockMat); q.userData.walek = w; q.castShadow = q.receiveShadow = true; q.frustumCulled = false; obj = q; }
       }
