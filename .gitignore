@@ -45,3 +45,6 @@ next-env.d.ts
 
 # dane generowane z content/ (npm run tresci)
 /content/.generated/
+
+# wynik npm run odnosniki
+/odnosniki.md

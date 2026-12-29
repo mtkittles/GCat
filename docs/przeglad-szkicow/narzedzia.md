@@ -40,13 +40,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Rodzaje frezów
 
 [Strona](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/rodzaje-frezow) · dodano 2026-11-22 · poziom 1
 
-**Źródła (11)**
+**Źródła (15)**
 
 - Mitsubishi Materials: Basic Milling — kurs e-learningowy producenta, część End milling (Parts names and functions, Classification, Types) — [otwórz](https://www.mmc-carbide.com/permanent/courses/83/)  
   potwierdza: czoło płaskie, z promieniem naroża i kuliste; frez z ostrzem przez środek skrawa w kierunku osi
@@ -70,6 +70,14 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: głowica do faz z dwoma ostrzami nadaje się do nawiercania
 - Sandvik Coromant: Formulas and definitions for milling — metric (arkusz wzorów z materiałów szkoleniowych) — [otwórz](https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-milling-metric-enu.pdf)  
   potwierdza: średnica skrawania na głębokości roboczej
+- Hoffmann Group: GARANT 203009 10 — frez węglikowy walcowo-czołowy z czterema ostrzami, DIN 6527 (karta produktu) — [otwórz](https://www.hoffmann-group.com/US/en/hus/p/203009-10)  
+  potwierdza: sylwetka frezu palcowego: ⌀10, cztery ostrza, kąt linii śrubowej 38°
+- ISCAR (karta: Hoffmann Group): EB-A2 10-10C10E66 — frez kulisty z dwoma ostrzami (karta produktu) — [otwórz](https://www.hoffmann-group.com/GB/en/houk/p/5650743-)  
+  potwierdza: sylwetka frezu kulistego: dwa ostrza, kąt linii śrubowej 30°
+- ZPS - FRÉZOVACÍ NÁSTROJE: 310215, ⌀21 — frez do rowków teowych typu N, DIN 851 (karta produktu) — [otwórz](https://www.zps-fn.cz/en/catalogue/detail/t-slot-cutters,-type-n,-code-310215,-diameter-21-mm/)  
+  potwierdza: sylwetka frezu do rowków teowych 21 × 9 mm
+- Hoffmann Group (karta: SFS): 185820 80 × 10 — frez tarczowy trzystronny, DIN 885 A (karta produktu) — [otwórz](https://www.sfs.ch/CH/en/dl/p/244872)  
+  potwierdza: sylwetka frezu tarczowego 80 × 10 mm z 16 ostrzami
 
 **Do sprawdzenia**
 
@@ -81,13 +89,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Dla aₚ = 1 mm: 2√[1 · (10 − 1)] = 6 mm.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Frez palcowy walcowo-czołowy
 
 [Strona](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/frez-trzpieniowy-walcowy) · dodano 2026-11-21 · poziom 1
 
-**Źródła (5)**
+**Źródła (7)**
 
 - Mitsubishi Materials: Basic Milling — kurs e-learningowy producenta, część End milling (Parts names and functions, Classification, Types) — [otwórz](https://www.mmc-carbide.com/permanent/courses/83/)  
   potwierdza: nazwy części freza (chwyt, szyjka, ostrze obwodowe i czołowe, rowek wiórowy, długość robocza, kąt linii śrubowej); liczba ostrzy i jej wpływ; ugięcie proporcjonalne do sześcianu wysięgu; kąt linii śrubowej zwykle 30° i…
@@ -99,6 +107,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: dwukrotnie dłuższy wysięg z oprawki daje w teorii ośmiokrotnie większe ugięcie, dwukrotnie większa średnica szesnastokrotnie mniejsze
 - Harvey Performance Company: In The Loupe: 10 Reasons to Use Flat Bottom Tools / Tool selection — zasięg (LBS) frezów z szyjką, długość ostrzy dobrana do najdłuższego styku — [otwórz](https://www.harveyperformance.com/in-the-loupe/category/tool-selection/page/5/)  
   potwierdza: zasięg (długość poniżej chwytu) frezów z szyjką; długość ostrzy dobrana do najdłuższego styku w operacji
+- Hoffmann Group: HOLEX 203054 10 — frez węglikowy z szyjką (karta danych, PDF) — [otwórz](https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_100526.pdf)  
+  potwierdza: wymiary frezu na rysunku budowy: ⌀10, ostrza 22 mm, szyjka ⌀9,5, zasięg 32 mm
+- Hoffmann Group: GARANT 203009 10 — frez węglikowy walcowo-czołowy z czterema ostrzami, DIN 6527 (karta produktu) — [otwórz](https://www.hoffmann-group.com/US/en/hus/p/203009-10)  
+  potwierdza: długość 72 mm, chwyt ⌀10, cztery ostrza i kąt linii śrubowej 38° na rysunku budowy
 
 **Do sprawdzenia**
 
@@ -108,7 +120,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Przy głębokości większej niż 3 × D producent zaleca frez z szyjką.
   - Przy tej samej sile i przekroju wydłużenie wysięgu z 30 do 45 mm zwiększa ugięcie 3,375 razy.
   - Tabela: średnica D · 10 mm · T1
-  - Tabela: Vc · 150 m/min · —
+  - Tabela: vc · 150 m/min · —
   - Tabela: fz · 0,05 mm · —
   - Tabela: obroty n · 4775 obr/min · S4775
   - Tabela: posuw minutowy vf · 955 mm/min · F955
@@ -121,13 +133,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Frez kulisty i frez z promieniem naroża
 
 [Strona](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/frez-kulisty-i-z-narozem) · dodano 2026-11-22 · poziom 2
 
-**Źródła (5)**
+**Źródła (6)**
 
 - Sandvik Coromant: Metalcutting Technical Guide, część D — Milling (wyciąg z katalogu) — [otwórz](https://dcngli4g50fhp.cloudfront.net/userfiles/ad/sandvik/documents/sandvik_5747275_catalog.pdf)  
   potwierdza: średnica efektywna freza kulistego De = √(D² − (D − 2 · ap)²); dla głowic z płytkami okrągłymi De = Dc + √(iC² − (iC − 2 · ap)²)
@@ -139,6 +151,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: czoło z promieniem naroża do płaszczyzn i naroży z promieniem
 - Helical Solutions: Machining Guidebook — poradnik obróbki frezami trzpieniowymi (© 2016) — [otwórz](https://web.mae.ufl.edu/designlab/Advanced%20Manufacturing/Helical_Machining_Guidebook.pdf)  
   potwierdza: średnica efektywna frezu kulistego bez pochylenia zależy od głębokości osiowej; obroty liczone z tej średnicy
+- ISCAR (karta: Hoffmann Group): EB-A2 10-10C10E66 — frez kulisty z dwoma ostrzami (karta produktu) — [otwórz](https://www.hoffmann-group.com/GB/en/houk/p/5650743-)  
+  potwierdza: frez kulisty ⌀10 na rysunkach: promień 5 mm, dwa ostrza, kąt linii śrubowej 30°
 
 **Do sprawdzenia**
 
@@ -150,7 +164,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Tabela: kula R5, h = 0,01 mm · s ≈ 0,6321 mm
   - Dane programu z sekcji „W G-kodzie” (wartości przyjęte do rachunku, nie zalecenie): frez kulisty ⌀10, ap = 1 mm.
   - Podpis: Obroty i posuw liczone ze średnicy De = 6,0 mm
-  - Tabela: Vc · 150 m/min · —
+  - Tabela: vc · 150 m/min · —
   - Tabela: fz · 0,05 mm · —
   - Tabela: obroty n · 7958 obr/min · S7958
   - Tabela: posuw minutowy vf · 796 mm/min · F796
@@ -166,7 +180,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Głowica frezowa
 
@@ -211,7 +225,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - 45°: najczęstszy wybór do ogólnego planowania.
   - Obciążenie rozkłada się między kierunek osiowy i promieniowy, a wiór jest cieńszy niż przy 90°.
   - 10°: głowice do dużych posuwów, z małą głębokością ap.
-  - Do przykładu przyjęto Vc = 250 m/min, sześć ostrzy, kąt 45° i docelową grubość wióra hex 0,1 mm.
+  - Do przykładu przyjęto vc = 250 m/min, sześć ostrzy, kąt 45° i docelową grubość wióra hex 0,1 mm.
   - Przy kącie 45° średnica skrawania zależy też od głębokości.
   - Przy głowicy 90° jest ono szczególnie ważne, a gdy tor na to nie pozwala, zmniejsz posuw na wejściu.
   - Producent zaleca je omijać albo zmniejszyć tam posuw o 50%.
@@ -223,13 +237,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Frez tarczowy i frez do rowków teowych
 
 [Strona](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/frez-tarczowy-i-teowy) · dodano 2026-11-22 · poziom 2
 
-**Źródła (3)**
+**Źródła (5)**
 
 - Sandvik Coromant: Groove or slot milling — frezowanie rowków frezem tarczowym, frezem z długą krawędzią i frezem trzpieniowym (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-us/knowledge/milling/groove-or-slot-milling)  
   potwierdza: frez tarczowy jest najwydajniejszy przy długich i głębokich rowkach, szczególnie na frezarkach poziomych; na centrach obróbkowych pionowych rowki frezuje się też frezami trzpieniowymi i frezami z długą krawędzią; wybór…
@@ -237,6 +251,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: frez trzystronny (full side and face), dwustronny (half side and face) i do czoła tylnego; mocowanie: otwór z rowkiem wpustowym, chwyt walcowy, Weldon; rowkowanie, przecinanie, frezowanie dwóch boków naraz, zestaw frezó…
 - DATRON: T-Slot Mill — opis narzędzia w sklepie producenta — [otwórz](https://shop.datron.com/?p=9504)  
   potwierdza: frez teowy nie jest przeznaczony do wcinania — najpierw trzeba wykonać rowek albo kieszeń
+- Hoffmann Group (karta: SFS): 185820 80 × 10 — frez tarczowy trzystronny, DIN 885 A (karta produktu) — [otwórz](https://www.sfs.ch/CH/en/dl/p/244872)  
+  potwierdza: wymiary frezu tarczowego na rysunku: 80 × 10 mm, otwór ⌀27, 16 ostrzy
+- ZPS - FRÉZOVACÍ NÁSTROJE: 310215, ⌀21 — frez do rowków teowych typu N, DIN 851 (karta produktu) — [otwórz](https://www.zps-fn.cz/en/catalogue/detail/t-slot-cutters,-type-n,-code-310215,-diameter-21-mm/)  
+  potwierdza: wymiary frezu do rowków teowych na rysunku: 21 × 9 mm, szyjka ⌀10, chwyt ⌀12, sześć ostrzy
 
 **Do sprawdzenia**
 
@@ -244,7 +262,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - W górnej części rowek ma 10 mm szerokości.
   - Przy dnie rozszerza się do 20 mm.
   - Jak wprowadzić do niego frez o średnicy 20 mm?
-  - Przycisk „Dane z programu” ustawia ⌀20 × 6 mm jak T2 w programie.
+  - Przycisk „Przywróć przykład” ustawia ⌀20 × 6 mm jak T2 w programie.
   - Podpis: Model poglądowy: frez do rowków teowych ⌀25 albo ⌀20 × 6 mm na chwycie walcowym i frez tarczowy ⌀80 × 10 mm na trzpieniu frezarskim.
   - Ostrza uproszczone, numery 1–5 jak w liście wyżej.
   - Tabela: frez walcowy · ⌀10 mm · T1
@@ -261,13 +279,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Y0.` i `G00 Z5.` ustawiają T2 przed płytą, 10 mm od jej krawędzi. `G01 Z-14.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Frez do fazowania
 
 [Strona](https://gcat.pl/technologia/narzedzia/frez-fazowy) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/frez-fazowy) · dodano 2026-11-22 · poziom 1
 
-**Źródła (3)**
+**Źródła (4)**
 
 - Sandvik Coromant: Chamfer milling — frezowanie faz: dobór narzędzia, dane skrawania, programowanie (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/milling/chamfer-milling)  
   potwierdza: fazy, rowki V, podcięcia, przygotowanie do spawania i gratowanie krawędzi; wybór narzędzia zależy od fazowania od czoła albo od tyłu, kąta fazy, maksymalnej głębokości fazy i materiału; ap i ae są małe w stosunku do śre…
@@ -275,6 +293,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: głowice do faz o kątach 15°, 30°, 45°, 49° i 60°; głowica z dwoma ostrzami nadaje się do nawiercania; fazowanie wewnętrzne i zewnętrzne
 - Sandvik Coromant: Formulas and definitions for milling — metric (arkusz wzorów z materiałów szkoleniowych) — [otwórz](https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-milling-metric-enu.pdf)  
   potwierdza: n = vc · 1000 / (π · Dcap), vf = fz · n · zc; Dcap — średnica skrawania na głębokości ap
+- Hoffmann Group: 208121 10 — frez do fazowania 90° z czterema ostrzami (karta produktu) — [otwórz](https://hoffmann-group.com.vn/products/10mm-20/)  
+  potwierdza: frez do fazowania ⌀10 na rysunkach: kąt 90°, cztery proste ostrza, chwyt ⌀10
 
 **Do sprawdzenia**
 
@@ -290,7 +310,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Tabela: dₜ = 2 mm · 2,5 mm · 5 / 6 / 7 mm
   - Dane programu z sekcji „W G-kodzie” (wartości przyjęte do rachunku, nie zalecenie): frez 90° z ostrym wierzchołkiem (dₜ = 0), faza 1 × 45°, h = 2,5 mm.
   - Podpis: Obroty i posuw liczone ze średnicy De = 4,0 mm
-  - Tabela: Vc · 100 m/min · —
+  - Tabela: vc · 100 m/min · —
   - Tabela: fz · 0,025 mm · —
   - Tabela: obroty n · 7958 obr/min · S7958
   - Tabela: posuw minutowy vf · 398 mm/min · F398
@@ -307,13 +327,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Wiertło kręte
 
 [Strona](https://gcat.pl/technologia/narzedzia/wiertlo-krete) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/wiertlo-krete) · dodano 2026-11-28 · poziom 1
 
-**Źródła (3)**
+**Źródła (4)**
 
 - Mitsubishi Materials: Advanced Drilling — kurs: budowa wiertła, kąt wierzchołkowy, chłodzenie, dobór wiertła — [otwórz](https://www.mmc-carbide.com/permanent/courses/68/parts%2c-properties---functions.html)  
   potwierdza: kąt linii śrubowej zwykle ok. 30°; grubość rdzenia 10–20% średnicy dla HSS i 20–30% dla węglika; pocienienie rdzenia skraca ścin i zmniejsza siłę osiową; szerokość łysinki ok. 6–10% średnicy; kąt przyłożenia zwykle 7–15…
@@ -321,6 +341,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: n = vc · 1000 / (π · Dc), vf = fn · n
 - FANUC: Operator's Manual (For Machining Center System) (01) — [otwórz](https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf)  
   potwierdza: G81: posuw do Z i powrót; G82: postój P na dnie przy obracającym się wrzecionie; G83: krok Q od płaszczyzny R z powrotem do R po każdym wejściu
+- Farnell (tabela producenta): HSS jobber drills DIN 338 — średnica, długość całkowita i długość rowków (karta danych, PDF) — [otwórz](https://www.farnell.com/datasheets/15902.pdf)  
+  potwierdza: wymiary wiertła ⌀10 na rysunku: długość 133 mm, rowki 87 mm
 
 **Do sprawdzenia**
 
@@ -332,7 +354,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Podpis: Kąt 140°; Kąt 118°
   - Przy wierzchołku na Z−23 pełna średnica wiertła 140° kończy się na Z−21,45, czyli 1,45 mm pod płytą.
   - Tabela: wiertło · ⌀8,5 mm, 140° · T2
-  - Tabela: Vc · 80 m/min · —
+  - Tabela: vc · 80 m/min · —
   - Tabela: posuw f · 0,15 mm/obr · —
   - Tabela: obroty n · 2996 obr/min · S2996
   - Tabela: posuw minutowy vf · 449 mm/min · F449
@@ -350,7 +372,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Wiertło z płytkami
 
@@ -374,7 +396,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Środek płytki środkowej leży konstrukcyjnie 0,15–0,2 mm poniżej osi wrzeciona.
   - Tabela: wiertło · ⌀20 mm · T0505
   - Tabela: obroty n · 2387 obr/min · G97 S2387
-  - Tabela: Vc · ok. 150 m/min na ⌀20, ok. 153 m/min na ⌀20,4 · —
+  - Tabela: vc · ok. 150 m/min na ⌀20, ok. 153 m/min na ⌀20,4 · —
   - Tabela: posuw f · 0,08 mm/obr · G99, F0.08
   - Tabela: przesunięcie e · 0,2 mm · X0.4
   - Przy S2387 posuw minutowy wynosi 2387 · 0,08 ≈ 191 mm/min, a droga od Z2 do Z−40 trwa ok. 13 s bez przyspieszeń.
@@ -387,13 +409,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Nawiertak
 
 [Strona](https://gcat.pl/technologia/narzedzia/nawiertak) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/nawiertak) · dodano 2026-11-28 · poziom 1
 
-**Źródła (6)**
+**Źródła (8)**
 
 - Titan USA, Harvey Performance Company: Spot Drills — Carbide: kąty 90°, 120°, 142°; kąt nawiertaka równy kątowi wiertła albo większy (strona producenta) — [otwórz](https://www.titancuttingtools.com/products/spot-drills)  
   potwierdza: nawiertaki NC o kątach 90°, 120° i 142°; poprawiają dokładność wiercenia i fazują krawędź otworu; zalecany kąt nawiertaka równy kątowi wiertła albo większy
@@ -407,6 +429,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: nawiertak DIN 333 forma A — kąt 60°, bez stożka ochronnego, do nakiełków w przedmiotach obracanych
 - Mitsubishi Materials: Advanced Drilling — kurs: budowa wiertła, kąt wierzchołkowy, chłodzenie, dobór wiertła — [otwórz](https://www.mmc-carbide.com/permanent/courses/68/parts%2c-properties---functions.html)  
   potwierdza: wiertła HSS zwykle 118°; otwór już wywiercony prowadzi wiertło
+- Hoffmann Group: Nawiertak NC 90°, ⌀10 (karta produktu) — [otwórz](https://hoffmann-group.com.vn/products/h6-10mm/)  
+  potwierdza: nawiertak NC ⌀10 na rysunkach: kąt 90°, dwa ostrza
+- Hoffmann Group: 111000 4 — nawiertak do nakiełków DIN 333 forma A, ⌀4 (karta produktu) — [otwórz](https://hoffmann-group.com/GB/en/houk/p/111000-4)  
+  potwierdza: wymiary nawiertaka do nakiełków na rysunku: A 4 × 10, długość 56 mm, stożek 60°
 
 **Do sprawdzenia**
 
@@ -429,13 +455,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Gwintownik
 
 [Strona](https://gcat.pl/technologia/narzedzia/gwintownik) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/gwintownik) · dodano 2026-11-28 · poziom 2
 
-**Źródła (6)**
+**Źródła (7)**
 
 - Sandvik Coromant: How to choose the right type of tap — rowki proste, ostrze śrubowe, rowki śrubowe, gwintownik wygniatający (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/threading/tapping/how-to-choose-tap-type)  
   potwierdza: cztery rodzaje: z rowkami prostymi, z ostrzem śrubowym, z rowkami śrubowymi i wygniatający; wybór zależy od otworu (przelotowy, nieprzelotowy) i materiału; gwintownik wygniatający nie daje wióra; rodzaj otworu decyduje…
@@ -449,6 +475,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: F = skok × obroty przy G94 i F = skok przy G95 w cyklu G84
 - Butler Bros (dystrybutor Seco Tools): T32-PN08B93-8-32-21R Spiral Point Tap — [otwórz](https://shop.butlerbros.com/catalogue/product/2739479)  
   potwierdza: gwintownik z ostrzem śrubowym serii T32 do otworów przelotowych, nakrój 3,5P–5P, grupa długości 3 × D (przykład jednej serii)
+- Abrams Industries: Gwintownik maszynowy DIN 371, forma B, M3–M10 (tabela wymiarów) — [otwórz](https://eu.abrams-industries.com/tools/m-din-371-form-b/)  
+  potwierdza: wymiary gwintownika M10 na rysunku: część robocza 24 mm, chwyt ⌀10, kwadrat 8 mm
 
 **Do sprawdzenia**
 
@@ -466,7 +494,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Frez do gwintów
 
@@ -500,7 +528,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Sandvik Coromant zaleca przy gwincie wewnętrznym frez nie większy niż 70% średnicy gwintu, żeby ograniczyć odchyłkę zarysu.
   - Przykład: ⌀12 przy M16 to 75%, a granica według tej wskazówki wynosi 11,2 mm.
   - Tabela: frez D · ⌀12 mm, 4 ostrza · T2
-  - Tabela: Vc · 100 m/min · —
+  - Tabela: vc · 100 m/min · —
   - Tabela: fz · 0,05 mm · —
   - Tabela: obroty n · 2653 obr/min · S2653
   - Tabela: posuw na obwodzie · 531 mm/min · —
@@ -516,24 +544,24 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (2): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Rozwiertak
 
 [Strona](https://gcat.pl/technologia/narzedzia/rozwiertak) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/rozwiertak) · dodano 2026-11-28 · poziom 2
 
-**Źródła (12)**
+**Źródła (13)**
 
-- Wevolver: H7 Tolerance Explained: ISO 286 Hole Tolerance Charts — [otwórz](https://www.wevolver.com/article/h7-tolerance-explained-iso-286-hole-tolerance-charts)  
-  potwierdza: 10H7 = 10,000–10,015 mm, bo 10 należy do przedziału powyżej 6 do 10; H7 nie określa kształtu otworu
+- ISO (w Polsce: PN-EN ISO 286-1:2011): Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits — [otwórz](https://www.iso.org/standard/45975.html)  
+  potwierdza: litera oznacza położenie przedziału tolerancji, liczba jego szerokość; dla H odchyłka podstawowa wynosi 0; wymiar 10 należy do przedziału powyżej 6 do 10 mm
+- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
+  potwierdza: sam wymiar, np. ⌀10 H7, nie ogranicza kształtu otworu
 - Bossard: Tolerancje podstawowe i pola tolerancji wymiarów wewnętrznych wg ISO 286 (karta techniczna F-082) — [otwórz](https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-082-en.pdf)  
   potwierdza: H7 powyżej 6 do 10 mm: 0 / +0,015 mm
-- Andreas Velling, Atman Aksin (Xometry Pro): Limits & Fits: A Complete Guide for Engineers (listopad 2025) — [otwórz](https://xometry.pro/en/?p=131415)  
-  potwierdza: litera oznacza położenie pola, liczba jego szerokość; dla H odchyłka podstawowa wynosi 0
 - Taylor & Jones: Reamers — Nomenclature and Definitions; Reaming Tips (materiał producenta) — [otwórz](https://web.mae.ufl.edu/designlab/Lab%20Resources/ReamingTips.pdf)  
   potwierdza: nakrój 45° to część skrawająca rozwiertaka maszynowego, łysinki tylko prowadzą i centrują; standardowy rozwiertak ma lewy skręt rowków przy prawym kierunku skrawania i odsuwa wiór od krawędzi; za mały naddatek powoduje…
 - Hartner: Reibahlen / Reamers 2025 — rozwiertaki H7, zalecany naddatek na rozwiercanie (katalog producenta) (2025 (z dopiskiem „Edition 2026”)) — [otwórz](https://www.hartner.de/wp-content/uploads/2025/12/HAR_Reibahlen_2025_EN_Web.pdf)  
-  potwierdza: naddatek na średnicy, wiersz dla wszystkich materiałów: do Ø6 0,1–0,2, do Ø10 0,2, do Ø16 0,2–0,3, do Ø25 0,3, do Ø40 0,3–0,4 mm; stal hartowana do 48 HRC: 0,2 mm do Ø25; rozwiertaki do otworów nieprzelotowych z rowkami…
+  potwierdza: naddatek na średnicy, wiersz dla wszystkich materiałów: do ⌀6 0,1–0,2, do ⌀10 0,2, do ⌀16 0,2–0,3, do ⌀25 0,3, do ⌀40 0,3–0,4 mm; stal hartowana do 48 HRC: 0,2 mm do ⌀25; rozwiertaki do otworów nieprzelotowych z rowkami…
 - Kennametal: Machining Guide: Reaming Tool Basics (Tech Tip 80) — [otwórz](https://www.kennametal.com/ca/en/resources/technical-tips/holemaking/tech-tip-80.html)  
   potwierdza: rozwiertak idzie za otworem: bicie i znoszenie z wiercenia zostają po rozwiercaniu
 - Hurco: Bore and Ream Operations (pomoc programowania warsztatowego frezarek Hurco) — [otwórz](https://support.hurco.com/wp-content/uploads/hurco_mill/Conversational_Programming/Bore_and_Ream_Operations.htm)  
@@ -548,13 +576,15 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: sprawdzian tłoczkowy graniczny H7 ma stronę przechodnią i nieprzechodnią; strona przechodnia z naddatkiem na ścieranie
 - ISO: Inspection by measurement of workpieces and measuring equipment — Part 1: Decision rules for verifying conformity or nonconformity with specifications (3, 2017) — [otwórz](https://www.iso.org/standard/70137.html)  
   potwierdza: domyślna reguła decyzyjna przy wykazywaniu zgodności z wymaganiem
+- CERATIZIT: 40 110 — rozwiertak maszynowy HSS-E, DIN 212, ⌀10 (karta produktu) — [otwórz](https://cuttingtools.ceratizit.com/us/en/products/40110100.html)  
+  potwierdza: wymiary rozwiertaka ⌀10 na rysunku: długość 133 mm, część robocza 38 mm, sześć ostrzy
 
 **Do sprawdzenia**
 
 - [ ] Wartości liczbowe zgodne ze źródłami (31 miejsc):
-  - W tym ćwiczeniu chcesz uzyskać Ø10 H7, czyli średnicę od 10,000 do 10,015 mm.
+  - W tym ćwiczeniu chcesz uzyskać ⌀10 H7, czyli średnicę od 10,000 do 10,015 mm.
   - Wymiar 10 mm należy do przedziału powyżej 6 do 10 mm włącznie.
-  - Pole ma tam 15 µm szerokości, a nie ±15 µm.
+  - Tolerancja wynosi tam 15 µm, a nie ±15 µm.
   - (3) Nakrój: stożkowe ścięcie na czole, w tym modelu pod kątem 45°.
   - Podpis: Model poglądowy: ostrza proste, nakrój 45°, część robocza 3 · D.
   - Numery 1–3 jak w liście wyżej, numer 4 opisuje przekrój.
@@ -564,19 +594,19 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Tabela: ponad 16 do 25 mm · 0,3 mm
   - Tabela: ponad 25 do 40 mm · 0,3–0,4 mm
   - Dla stali hartowanej do 48 HRC ta sama tabela podaje miejscami mniej, np. 0,2 zamiast 0,3 mm w zakresie ponad 16 do 25 mm.
-  - Przy Ø10 oba wiersze podają 0,2 mm.
-  - Jeśli zmierzysz otwór wstępny Ø9,86, zostaje 0,14 mm na średnicy i 0,07 mm na stronę.
-  - Przy odsunięciu 0,10 mm dla Ø9,8 warstwa po jednej stronie znika.
+  - Przy ⌀10 oba wiersze podają 0,2 mm.
+  - Jeśli zmierzysz otwór wstępny ⌀9,86, zostaje 0,14 mm na średnicy i 0,07 mm na stronę.
+  - Przy odsunięciu 0,10 mm dla ⌀9,8 warstwa po jednej stronie znika.
   - W programie wiertło pracuje przy 1000 obr/min i 0,1 mm/obr, a rozwiertak przy 500 obr/min i 0,2 mm/obr.
   - Prędkość skrawania nie spadła jednak dokładnie o połowę, bo średnica wzrosła z 9,8 do 10 mm:
   - Dla dokładnie połowy prędkości wiercenia byłoby n = 1000 · 9,8 / (2 · 10) = 490 obr/min i F98.
-  - Wiertło Ø9,8 ma kąt wierzchołkowy 140°.
+  - Wiertło ⌀9,8 ma kąt wierzchołkowy 140°.
   - G81 do Z−23 daje 3 mm wyjścia wierzchołka.
   - Przy 140° stożek ma 1,78 mm, więc pełna średnica kończy się na Z−21,22, czyli 1,22 mm pod płytą.
   - Przy 118° wyszłaby tylko 0,06 mm pod płytę.
   - G85 do Z−22 daje 2 mm wyjścia czoła.
   - Sam kąt 45° nie określa długości nakroju.
-  - Podpis: Otwór Ø10 H7: wiercenie Ø9,8 cyklem G81, rozwiercanie cyklem G85 przy 500 obr/min i 100 mm/min.
+  - Podpis: Otwór ⌀10 H7: wiercenie ⌀9,8 cyklem G81, rozwiercanie cyklem G85 przy 500 obr/min i 100 mm/min.
   - Ruch na posuwie ma 25 mm, czyli 15 s.
   - Dwa odcinki po 24 mm na posuwie trwają razem 28,8 s.
   - Odczyty 10,006 i 10,012 mm leżą w granicach liczbowych, a 10,018 przekracza górną o 3 µm.
@@ -587,13 +617,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Wytaczadło
 
 [Strona](https://gcat.pl/technologia/narzedzia/wytaczadlo) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/wytaczadlo) · dodano 2026-11-28 · poziom 3
 
-**Źródła (10)**
+**Źródła (12)**
 
 - NPTEL, Indian Institutes of Technology: Design for Manufacturing, moduł 3, wykład 3 — wiercenie, rozwiercanie, wytaczanie — [otwórz](https://archive.nptel.ac.in/content/storage2/courses/107103012/module3/lec3.pdf)  
   potwierdza: wytaczanie powiększa istniejący otwór; otwory wytaczane zaleca się, gdy wymagana jest dokładność średnicy, położenia, prostoliniowości albo kierunku
@@ -615,11 +645,15 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: Q — odsunięcie, zawsze przyrostowe; I albo J zamiast Q; P — postój na dnie
 - Industrial Press: Machinery's Handbook, 31st Edition — CNC programming, Fig. 23 G76 Fixed Cycle (31)  
   potwierdza: przy ustawianiu wytaczadła do G76 wierzchołek ostrza kieruje się przeciwnie do odsunięcia, w trybie orientacji wrzeciona; po powrocie na poziom wycofania wrzeciono rusza
+- Sandvik Coromant: C3-R825A-AAB106A — głowica do wytaczania dokładnego (karta produktu) — [otwórz](https://www.sandvik.coromant.com/en-us/product-details?c=c3-r825a-aab106a)  
+  potwierdza: proporcje głowicy do wytaczania dokładnego na rysunku: zakres 28–36 mm, korpus ⌀25
+- Sandvik Coromant: CoroBore 825 — tabela głowic do wytaczania dokładnego (katalog, PDF) — [otwórz](https://cdn.grovesindustrial.com/pdf/sds/Sandvik_5781746_Catalog.pdf)  
+  potwierdza: kąt przystawienia 92° i płytka trójkątna na rysunku głowicy dokładnej
 
 **Do sprawdzenia**
 
 - [ ] Wartości liczbowe zgodne ze źródłami (21 miejsc):
-  - Dla dwóch idealnych równoległych walców Ø29,6 i Ø30 naddatek promieniowy przy wspólnej osi wynosi (30 − 29,6) / 2 = 0,20 mm.
+  - Dla dwóch idealnych równoległych walców ⌀29,6 i ⌀30 naddatek promieniowy przy wspólnej osi wynosi (30 − 29,6) / 2 = 0,20 mm.
   - Przy przesunięciu osi o 0,15 mm warstwa ma od 0,05 do 0,35 mm.
   - Przy 0,25 mm po jednej stronie brakuje 0,05 mm materiału.
   - Nawet przy dodatnich 0,05 mm sprawdź minimalną głębokość skrawania dla płytki.
@@ -627,17 +661,17 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Większość głowic dokładnych Sandvik Coromant ma kąt 92°, który pozwala obrabiać stopnie i otwory nieprzelotowe.
   - W głowicy CoroBore 825 pełny obrót skali przesuwa płytkę o 0,25 mm i zmienia średnicę o 0,50 mm.
   - Jedna z 50 działek daje 0,010 mm na średnicy, noniusz 0,002 mm.
-  - Tabela: nastawa głowicy · Ø30 mm · —
-  - Tabela: otwór wstępny · Ø29,6 mm · —
+  - Tabela: nastawa głowicy · ⌀30 mm · —
+  - Tabela: otwór wstępny · ⌀29,6 mm · —
   - Tabela: ap · 0,2 mm · —
-  - Tabela: Vc · 150 m/min · —
+  - Tabela: vc · 150 m/min · —
   - Tabela: posuw fn · 0,08 mm/obr · —
   - Tabela: obroty n · 1592 obr/min · S1592
   - Tabela: posuw minutowy vf · 127 mm/min · F127
   - Po wierceniu z `Q5.` cykl G76 bez własnego Q odsunąłby ostrze o 5 mm.
   - Od R2 do Z−25 jest 27 mm posuwu, w tym 2 mm nad detalem.
   - Z−25 to położenie punktu odniesienia narzędzia, 5 mm pod płytą: sprawdź miejsce pod spodem.
-  - Podpis: Do odczytu: wytaczanie dokładne Ø30 cyklem G76 z odsunięciem osi narzędzia o 0,2 mm (FANUC 0i-D, frezarka).
+  - Podpis: Do odczytu: wytaczanie dokładne ⌀30 cyklem G76 z odsunięciem osi narzędzia o 0,2 mm (FANUC 0i-D, frezarka).
   - W tym przykładzie oś narzędzia przesuwa się o 0,2 mm.
   - Sandvik Coromant podaje 92°, głębokości poniżej 0,5 mm i wariant trzyostrzowy dla własnych głowic.
 - [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (2 zdania):
@@ -646,13 +680,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Nóż tokarski zewnętrzny
 
 [Strona](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/noz-tokarski-zewnetrzny) · dodano 2026-11-28 · poziom 1
 
-**Źródła (11)**
+**Źródła (13)**
 
 - Sandvik Coromant: How to choose correct turning insert — dobór płytki tokarskiej (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-choose-correct-turning-insert)  
   potwierdza: kąt przystawienia KAPR — kąt między krawędzią skrawającą a kierunkiem posuwu; kształt płytki dobiera się do dostępu, możliwie duży kąt naroża dla wytrzymałości; mały kąt naroża słabszy, mniej drgań; możliwie duży promie…
@@ -676,6 +710,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: przy korekcji promienia naroża G41 albo G42 podaje się przed cyklem wielokrotnym (G70), a G40 po nim, poza blokami P–Q konturu
 - Haas Automation: Lathe Programming Workbook — Tool Nose Compensation (G40, G41, G42), Tool Tip Direction Charts — [otwórz](https://ise.ncsu.edu/wp-content/uploads/sites/11/2013/08/LatheProgrammingWorkbook-xlwb.pdf)  
   potwierdza: korekcję włącza ruch G00 albo G01, na początku najazdu pozycja nie jest skorygowana; przed włączeniem korekcji co najmniej dwa promienie od detalu; toczenie zewnętrzne G42; promień i kierunek ostrza w tabeli korektorów;…
+- Hoffmann Group: Oprawka zaciskowa PCLNR/L 2525M12 — karta danych (trzonek 25 × 25 mm, długość 150 mm, L1 33 mm, L4 32 mm, DIN ISO 5610) — [otwórz](https://www.zoro.com/static/cms/enhanced_pdf/Hoffmann%20Quality%20Tools%20USA%20Inc_dshxxenxxgbxx34157xxb0905a.pdf)  
+  potwierdza: wymiary oprawki na rysunku: trzonek 25 mm, ostrze 32 mm od tylnej ściany trzonka, głowica 33 mm
+- Mitsubishi Materials: CNMG120408 — karta produktu (L 12,9 mm, IC 12,7 mm, S 4,76 mm, RE 0,8 mm) — [otwórz](https://mmusec.mmc-carbide.com/products/644578)  
+  potwierdza: wymiary płytki na rysunku: okrąg wpisany 12,7 mm, promień naroża 0,8 mm
 
 **Do sprawdzenia**
 
@@ -689,7 +727,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   - Płytka negatywowa i pozytywowa: negatywowa ma nominalny kąt przyłożenia 0°.
   - Pozytywowa ma kąt przyłożenia większy od zera, np. 7°, i mniejsze siły skrawania.
   - Przy toczeniu wzdłużnym κr bliski 90° ogranicza składową promieniową siły i zginanie przedmiotu.
-  - Tabela: Vc · 200 m/min · G96 S200
+  - Tabela: vc · 200 m/min · G96 S200
   - Tabela: limit obrotów · 3000 obr/min · G50 S3000
   - Tabela: obroty na ⌀40 · 1592 obr/min · —
   - Tabela: obroty na ⌀38 · 1675 obr/min · —
@@ -712,7 +750,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Nóż tokarski wewnętrzny (wytaczak)
 
@@ -744,7 +782,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 **Do sprawdzenia**
 
 - [ ] Wartości liczbowe zgodne ze źródłami (24 miejsca):
-  - Przycisk „Ustaw jak w programie” ustawia DCMT 070204, ⌀16 i L = 35 mm.
+  - Przycisk „Przywróć przykład” ustawia DCMT 070204, ⌀16 i L = 35 mm.
   - Tabela: stalowy · 4 × D · 3 × D
   - Tabela: węglikowy · 6 × D · 5 × D
   - Tabela: stalowy z tłumikiem drgań · 10 × D · 5 × D
@@ -772,13 +810,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Przecinak i nóż do rowków
 
 [Strona](https://gcat.pl/technologia/narzedzia/przecinak) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/przecinak) · dodano 2026-11-28 · poziom 2
 
-**Źródła (6)**
+**Źródła (7)**
 
 - Sandvik Coromant: Parting off — wysięg, wysokość osi, zmniejszenie posuwu przy osi, szerokość płytki (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/parting-and-grooving/parting-off)  
   potwierdza: przecinanie zwykle na końcu obróbki, pęknięcie narzędzia może zniszczyć gotową część; wąska płytka daje mniejsze siły i oszczędza materiał; wysokość osi ±0,1 mm, przy długim wysięgu do +0,1 mm powyżej osi; poniżej osi w…
@@ -792,6 +830,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: G96 z limitem G50 (system A), G75 — cykl rowkowania
 - Haas Automation: Lathe Programming Workbook — Tool Nose Compensation (G40, G41, G42), Tool Tip Direction Charts — [otwórz](https://ise.ncsu.edu/wp-content/uploads/sites/11/2013/08/LatheProgrammingWorkbook-xlwb.pdf)  
   potwierdza: G40 wyłącza korekcję promienia naroża
+- Hoffmann Group: Oprawka do rowkowania i przecinania 25 × 25 mm, płytka 3 mm — karta danych (średnica przecinania do 40 mm, listwa 2,4 mm) — [otwórz](https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_3050914.pdf)  
+  potwierdza: wymiary na rysunku: płytka 3 mm, listwa 2,4 mm, trzonek 25 mm, średnica przecinania do 40 mm
 
 **Do sprawdzenia**
 
@@ -817,13 +857,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Nóż do gwintów
 
 [Strona](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) · [Edytor](https://gcat.pl/edytor/technologia/narzedzia/noz-do-gwintow) · dodano 2026-11-28 · poziom 3
 
-**Źródła (13)**
+**Źródła (14)**
 
 - Sandvik Coromant: How to choose thread turning insert and shim — płytki z pełnym zarysem i V, nachylenie płytki równe kątowi wzniosu (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/how-to-choose-thread-turning-insert-and-shim)  
   potwierdza: trzy rodzaje płytek — z pełnym zarysem (osobna płytka na każdy skok i zarys, naddatek 0,05–0,07 mm na średnicy na ścięcie wierzchołków), V i wieloostrzowa; płytka V nie ścina wierzchołków zarysu — średnicę toczy się prz…
@@ -839,8 +879,6 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: dosuw zmodyfikowany zalecany dla ochrony naroża; zmiana z dosuwu wzdłuż boku na zmodyfikowany wydłuża trwałość i poprawia powierzchnię; ostatnie przejście 0,025–0,05 mm; duże głębokości powodują drgania; w większości pr…
 - Kennametal: Threading Tools, Technical Data (Top Notch) — kąt dosuwu, sposoby dosuwu, głębokość ostatniego przejścia — [otwórz](https://www1.mscdirect.com/images/solutions/kennametal/tnThreadingTechData.pdf)  
   potwierdza: dosuw promieniowy — obie krawędzie w skrawaniu, wiór trudny do odprowadzenia; wzdłuż boku — wiór wypływa z bruzdy, druga krawędź ociera się i wykrusza; zmodyfikowany — zalecany, kąt dosuwu 3–5° mniejszy od kąta boku; na…
-- CNCCookbook: G76 Lathe Threading Cycle — kurs G-kodu: zapis dwublokowy Fanuc, kąt w adresie P a kąt dosuwu — [otwórz](https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCGCodeG76LatheThreadingCycle.htm)  
-  potwierdza: zapis dwublokowy G76 Fanuc — P(m)(r)(a) Q(dmin) R(d), X Z P(k) Q(d) F; przy a = 60 nóż wchodzi pod kątem 30°, skrawając jedną stroną; G76 sam zmniejsza kolejne wejścia, wyrównując ilość zdejmowanego materiału
 - ISO: ISO 68-1:1998 — ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads — [otwórz](https://webstore.ansi.org/preview-pages/ISO/preview_ISO+68-1-1998.pdf)  
   potwierdza: model noża: wysokość zarysu gwintu zewnętrznego około 0,614 · P i średnica podziałowa d2 = d − 0,6495 · P do kąta wzniosu
 - Bolt Science: Information on Screw Threads — British Standard Whitworth (BSW): kąt 55°, głębokość i promień zarysu — [otwórz](https://www.boltscience.com/pages/screw4.htm)  
@@ -851,6 +889,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
   potwierdza: G76 — X i Z w drugim bloku to punkt końcowy skrawania, posuw ze skokiem tylko na odcinku skrawania, głębokość kolejnych przejść Δd · √n, skrawanie jedną krawędzią, fazowanie wyjścia w dziesiątych częściach skoku
 - Haas Automation: G76 Threading Cycle, Multiple Pass (Group 00) — opis kodu G tokarki — [otwórz](https://www.haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G76.html)  
   potwierdza: przy skrawaniu jednostronnym cały wiór zdejmuje krawędź prowadząca
+- Mitsubishi Materials: MMTER2525M16-C — karta produktu, oprawka do gwintów zewnętrznych (H i B 25 mm, LF 150 mm, LH 28 mm, WF 32 mm) — [otwórz](https://www.mitsubishicarbide.net/OMG03F001/mmus/enus/320776)  
+  potwierdza: wymiary oprawki na rysunku: trzonek 25 mm, WF 32 mm, głowica 28 mm
+- Mitsubishi Materials: MMT16ER150ISO — karta produktu, płytka do gwintu metrycznego o skoku 1,5 mm (IC 9,525 mm, PDX 1 mm, PDY 0,8 mm) — [otwórz](https://mmusec.mmc-carbide.com/products/369941)  
+  potwierdza: wymiary płytki na rysunku: okrąg wpisany 9,525 mm, PDX 1 mm, PDY 0,8 mm
 
 **Do sprawdzenia**
 
@@ -890,4 +932,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 18
 - [ ] Programy (2): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

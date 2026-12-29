@@ -46,7 +46,7 @@ async function build(path: string, text: string): Promise<State | { error: strin
     if (!r.success) return { error: `Pola artykułu: ${r.error.issues.map((i) => `${i.path.join(".")} — ${i.message}`).join("; ")}` };
     try {
       const { code, meta } = await compileContentMeta(f.body, { file: path, sources: liveSources, components: componentNames, diagramIds, programLinks: true });
-      const art = artykulToEntry({ data: r.data, meta, thumb: firstThumb(f.body), model3d: maModel3D(f.body), minutes: readingMinutes(meta.text) });
+      const art = artykulToEntry({ data: r.data, src: f.body, meta, thumb: firstThumb(f.body), model3d: maModel3D(f.body), minutes: readingMinutes(meta.text) });
       return { art, body: await renderContent(code, mdxComponents) };
     } catch (e) {
       return { error: e instanceof Error ? e.message : String(e) };

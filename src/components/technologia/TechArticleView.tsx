@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import LeftToc from "@/components/LeftToc";
 import ProgLinks from "@/components/ProgLinks";
+import { dataKrotka } from "@/lib/odcisk";
 import SourceList from "@/components/lesson/SourceList";
 import TocDrawer from "@/components/TocDrawer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -35,10 +36,12 @@ export function relatedOf(a: Pick<TechArt, "powiazane">) {
   };
 }
 
-export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, v) => v, gate }: {
+export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, v) => v, redakcja, gate }: {
   a: TechArt; dzial: Dzial; body: ReactNode; nav?: TechNav;
   /** tryb edycji: owija pola artykułu (kliknij i edytuj) */
   edit?: EditSlot;
+  /** na końcu artykułu, tylko strona: przycisk „Oznacz jako sprawdzony” w trybie edycji */
+  redakcja?: ReactNode;
   /** artykuł Pro: bramka zamiast treści dla gościa (strona); w edytorze brak */
   gate?: (content: ReactNode) => ReactNode;
 }) {
@@ -56,6 +59,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
         <PageBanner plain title={a.title}
           meta={<p className="tech-meta">
             {a.stan === "szkic" && <span className="tech-meta-szkic"><Link href={`${dzialHref(dzial.slug)}#szkic`}>szkic</Link></span>}
+            {a.sprawdzono && <span>sprawdzono <time dateTime={a.sprawdzono}>{dataKrotka(a.sprawdzono)}</time></span>}
             {a.plan === "pro" && <span className="tech-meta-pro">Pro</span>}
             <span>{levelName(a.poziom)}</span>
             {a.obrobka.length > 0 && <span>{a.obrobka.map((o) => OBROBKA_LABEL[o]).join(", ")}</span>}
@@ -105,6 +109,7 @@ export default function TechArticleView({ a, dzial, body, nav = {}, edit = (_k, 
         {gate ? gate(content) : content}
         {tagsSec}
         {sourcesSec}
+        {redakcja}
         {footerNav}
       </article>
       <aside className="cc-right">

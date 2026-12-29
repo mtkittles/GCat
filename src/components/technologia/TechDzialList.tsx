@@ -92,7 +92,7 @@ export default function TechDzialList({ arts, thumbs, grupy = [], filtr = "metod
       {all.some((a) => a.stan === "szkic") && (
         <details className="tech-szkic" ref={szkic}>
           <summary>Co znaczy „szkic”?</summary>
-          <p id="szkic">Artykuł jest kompletny i podaje źródła, ale autor nie zakończył jeszcze sprawdzania tekstu, źródeł i rysunków. Po sprawdzeniu napis znika. Nastawy do obrabiarki bierz zawsze z katalogu narzędzia i instrukcji sterowania.</p>
+          <p id="szkic">Artykuł jest kompletny i podaje źródła, ale autor nie zakończył jeszcze sprawdzania tekstu, źródeł i rysunków. Po sprawdzeniu w miejscu napisu pojawia się data. Gdy później zmieni się liczba, wzór, program albo źródło, artykuł wraca do sprawdzenia. Nastawy do obrabiarki bierz zawsze z katalogu narzędzia i instrukcji sterowania.</p>
         </details>
       )}
       {grupy.length === 0 ? lista(shown) : (() => {

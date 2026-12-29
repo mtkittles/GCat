@@ -162,6 +162,15 @@ export const ARTYKUL_TYPY = ["narzedzie", "temat", "porownanie"] as const;
 export const OBROBKI = ["frezowanie", "toczenie", "wiercenie"] as const;
 const sourcesField = z.array(z.strictObject({ id: text, where: text, loc: z.string().default(""), url: z.string().default("") })).default([]);
 
+/**
+ * Sprawdzenie przez autora: data i odcisk liczb, wzorów, programów i źródeł z tego dnia (src/lib/odcisk.ts). Oba pola wpisuje przycisk
+ * „Oznacz jako sprawdzony” na stronie albo w edytorze, nigdy ręka. Bez nich, albo gdy odcisk już się nie zgadza, artykuł jest szkicem.
+ */
+const sprawdzenieFields = {
+  sprawdzono: z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "sprawdzono: RRRR-MM-DD"), z.literal("")]).optional(),
+  odcisk: z.union([z.string().regex(/^[0-9a-z]{11}$/, "odcisk: wpisuje go przycisk „Oznacz jako sprawdzony”"), z.literal("")]).optional(),
+};
+
 /** Powiązania artykułu Technologii i wpisu Labs z kartami, lekcjami, hasłami i artykułami. */
 const powiazaneField = z.strictObject({
   /** slugi kart kodów */
@@ -196,8 +205,7 @@ export const artykulSchema = z.strictObject({
   normy: z.array(text).default([]),
   /** tagi z content/technologia/tagi.yaml (2–6) — zamiast list „Powiązane” */
   tagi: z.array(slug).max(6, "tagi: najwyżej 6").default([]),
-  /** szkic = treść czeka na weryfikację merytoryczną (plakietka na stronie, lista w audit:technologia) */
-  stan: z.enum(["szkic", "sprawdzony"]).default("szkic"),
+  ...sprawdzenieFields,
   /** pro = widoczne tylko dla planu Pro i konta redakcji */
   plan: z.enum(["free", "pro"]).default("free"),
   /** data dodania RRRR-MM-DD („Ostatnio dodane”) */
@@ -230,7 +238,7 @@ export const wpisLabsSchema = z.strictObject({
   seoTitle: z.string().max(53, "seoTitle: najwyżej 53 znaki (z „ — GCat” razem 60)").optional(),
   obrobka: z.array(z.enum(OBROBKI)).min(1),
   poziom: level123,
-  stan: z.enum(["szkic", "sprawdzony"]).default("szkic"),
+  ...sprawdzenieFields,
   sources: sourcesField,
   powiazane: powiazaneField,
 });

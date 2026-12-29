@@ -1,16 +1,17 @@
 /* GCat Labs — laboratorium: wpisy z content/labs/*.mdx (przez content/.generated/labs.json, npm run tresci)
    i doświadczenia interaktywne (strony w kodzie, np. /labs/r10). Decyzja 2026-12-07: oba formaty pod jednym /labs. */
 import data from "../../content/.generated/labs.json";
+import type { Sprawdzenie } from "@/lib/odcisk";
 import type { Obrobka, TechArt } from "@/lib/technologia";
 
 export type LabsKategoria = "studium" | "porownanie" | "dobor";
 export type LabsFiltr = LabsKategoria | "doswiadczenie";
 
-export interface WpisLabsDane {
+export interface WpisLabsDane extends Sprawdzenie {
   slug: string; title: string; kategoria: LabsKategoria; rodzaj: "obliczeniowe" | "produkcja";
   /** RRRR-MM-DD */
   data: string; autor: string; short: string; seoTitle?: string;
-  obrobka: Obrobka[]; poziom: 1 | 2 | 3; stan: "szkic" | "sprawdzony";
+  obrobka: Obrobka[]; poziom: 1 | 2 | 3; 
   sources: { id: string; where: string; loc?: string; url?: string }[];
   powiazane: TechArt["powiazane"];
   headings: { id: string; label: string }[];

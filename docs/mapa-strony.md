@@ -6,7 +6,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 441 |
+| Strony publiczne w drzewku | 442 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 584 |
+| Źródła w rejestrze | 581 |
 
 ## Drzewko
 
@@ -139,6 +139,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Wiertło pod gwint: dlaczego M8 to 6,8, a nie 6,6 ani 7,0  →  /labs/wiertlo-pod-gwint
 │   └── Doświadczenie R10  →  /labs/r10
 ├── Twój postęp  →  /konto
+├── Bibliografia  →  /bibliografia
 ├── Regulamin  →  /regulamin
 └── Polityka prywatności  →  /polityka-prywatnosci
 ```

@@ -52,7 +52,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Kształt płytki i promień naroża
 
@@ -100,7 +100,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (6): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Łamacze wióra
 
@@ -138,7 +138,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Grupy materiałowe P, M, K, N, S, H
 
@@ -184,7 +184,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (1): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Gatunki i powłoki płytek
 
@@ -230,7 +230,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   - Grubsza powłoka nie zawsze pracuje dłużej: może łatwiej się wykruszyć i bardziej zaokrągla krawędź.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Oznaczenie oprawek tokarskich (ISO 5608)
 
@@ -296,4 +296,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

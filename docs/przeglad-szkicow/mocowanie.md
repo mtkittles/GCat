@@ -6,7 +6,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 
 [Strona](https://gcat.pl/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) · [Edytor](https://gcat.pl/edytor/technologia/mocowanie/ustalanie-mocowanie-i-podparcie) · dodano 2026-12-22 · poziom 1
 
-**Źródła (8)**
+**Źródła (7)**
 
 - Carr Lane Mfg.: Guide To Locating & Clamping Principles — stopnie swobody, bazowanie 3-2-1, zasady mocowania (strona producenta) — [otwórz](https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles)  
   potwierdza: elementy ustalające wyznaczają położenie przedmiotu, docisk utrzymuje kontakt z nimi; siły skrawania mają iść w oparcia
@@ -18,8 +18,6 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   potwierdza: przedmiot na podkładkach, obrobiona krawędź przy szczęce stałej, po zaciśnięciu dobity młotkiem z miękkim bijakiem
 - B. Taylor, Cutting Tool Engineering: The chuck stops here (2020-05-18) — [otwórz](https://ctemag.com/node/35454)  
   potwierdza: opór w uchwycie daje powtarzalne położenie części w osi Z i pomaga zamocować ją prosto w szczękach
-- Travers Tool: How To Choose & Use A Work Stop For Your Lathe (poradnik dystrybutora) (2021-11-09) — [otwórz](https://solutions.travers.com/metalworking-machining/turning/how-to-choose-use-a-work-stop-for-your-lathe)  
-  potwierdza: opór pozwala wracać z kolejnymi sztukami do tego samego położenia
 - L. Luminoso, Canadian Metalworking: Finding the right support in long-part turning (2024-01-04) — [otwórz](https://cimindustry.com/canadianmetalworking/article/metalworking/finding-the-right-support-in-long-part-turning)  
   potwierdza: konik podpiera koniec długiego przedmiotu; kieł obrotowy obraca się razem z przedmiotem
 - Haas Automation: Lathe Chatter — Troubleshooting, TG0092 (poradnik serwisowy) — [otwórz](https://www.haascnc.com/service/troubleshooting-and-how-to/troubleshooting/lathe-chatter---troubleshooting.html)  
@@ -39,13 +37,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   - Zasada 3-2-1 i dobór miejsc styku: Ustalanie według zasady 3-2-1.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Ustalanie i mocowanie przedmiotu według zasady 3-2-1
 
 [Strona](https://gcat.pl/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) · [Edytor](https://gcat.pl/edytor/technologia/mocowanie/bazowanie-i-mocowanie-przedmiotu) · dodano 2026-12-08 · poziom 2
 
-**Źródła (10)**
+**Źródła (8)**
 
 - Politechnika Rzeszowska (e-learning): Zasady ustalania przedmiotów do obróbki — podział baz wg PN-83/M-01250 (slajdy wykładu) — [otwórz](https://e-learning.prz.edu.pl/mod/resource/view.php?id=51992)  
   potwierdza: 6 stopni swobody — 3 przesunięcia i 3 obroty; przestalenie zwiększa błąd wykonania partii
@@ -59,10 +57,6 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   potwierdza: siła trzymania prostopadle do płyty; siła ścinająca 15–30% siły trzymania, zależnie od chropowatości; minimalna grubość przedmiotu względem podziałki biegunów
 - Eclipse Magnetics: Magnetic workholding brochure — szczelina powietrzna, minimalna grubość przedmiotu (katalog producenta) — [otwórz](https://www.eclipsemagnetics.com/site/assets/files/2396/magnetic_workholding_brochure.pdf)  
   potwierdza: szczelina powietrzna zmniejsza siłę; pełną siłę daje przedmiot o minimalnej grubości; rodzaj materiału zmienia siłę
-- Wikipedia: Vacuum table (hasło encyklopedyczne) — [otwórz](https://en.wikipedia.org/wiki/Vacuum_table)  
-  potwierdza: ciśnienie atmosferyczne dociska przedmiot i zwiększa tarcie; na poziomie morza do ok. 14 psi; mocuje materiały niemagnetyczne
-- CNCCookbook: Total Guide to CNC Router Vacuum Tables (poradnik) — [otwórz](https://s3.amazonaws.com/s3.cnccookbook.com/CCCNCVacuumTable.html)  
-  potwierdza: przedmiot zrywa siła boczna i siła do góry; boczną przenosi tarcie
 - J. Schmalz GmbH: Vacuum Block CMB-HD — instrukcja: mocowanie do obróbki, siła docisku i tarcia, opory boczne (01, 08/23) — [otwórz](https://media.schmalz.com/MAM_Library/Dokumente/Montageanleitung/30/3030/303001/30300103560/2fa006c75f76_MONT_30.30.01.03560_en-EN.pdf)  
   potwierdza: nie każdą obróbkę da się wykonać z mocowaniem podciśnieniowym; docisk z różnicy ciśnień i pola, tarcie μ · FN, wynik teoretyczny sprawdza się próbą; chłodziwo zmniejsza tarcie; opory boczne przejmują część obciążenia
 - Schmalz: Theoretical Holding Force of a Suction Cup — współczynniki tarcia i bezpieczeństwa (strona producenta) — [otwórz](https://www.schmalz.com/en/vacuum-knowledge/the-vacuum-system-and-its-components/system-design-calculation-example/theoretical-holding-force-of-a-suction-cup)  
@@ -70,7 +64,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (12 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (13 miejsc):
   - Ta lekcja opisuje zasadę 3-2-1 na tej samej kostce 100 × 60 × 40 mm.
   - Oparcie B1 stoi 20 mm od lewego czoła.
   - Przy oparciu B2 został zadzior δ = 0,05 mm, więc kostka obraca się wokół B1.
@@ -80,7 +74,8 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   - W karcie jednej płyty MPI to 160 N/cm².
   - Przy pełnym styku i 50 cm² daje to 8000 N.
   - Dla innej płyty SAV podaje, że siła w bok wynosi 15–30% siły trzymania, zależnie od chropowatości.
-  - Na poziomie morza daje to do ok. 14 psi (ok. 0,1 MPa).
+  - Docisk nie przekroczy więc ok. 0,1 MPa, czyli 10 N na każdy cm² uszczelnionego pola.
+  - Instrukcja Schmalz liczy przykład przy różnicy 0,08 MPa.
   - Załóżmy, że pole efektywne wynosi 30 000 mm², a różnica ciśnień 0,08 MPa.
   - Schmalz podaje dla przyssawek μ = 0,2–0,3 przy powierzchni mokrej i 0,1–0,3 przy naoliwionej.
 - [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (1 zdanie):
@@ -88,13 +83,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 - [ ] Wzory (4): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Imadło maszynowe
 
 [Strona](https://gcat.pl/technologia/mocowanie/imadlo-maszynowe) · [Edytor](https://gcat.pl/edytor/technologia/mocowanie/imadlo-maszynowe) · dodano 2026-12-08 · poziom 1
 
-**Źródła (10)**
+**Źródła (9)**
 
 - Kurt Workholding: HDL6 Operating Instruction Manual — płyty szczęk (instrukcja producenta, pobrana z Haas) — [otwórz](https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/setup-manuals/Kurt-HDL6_Manual_2024-05-10.pdf)  
   potwierdza: zawsze mocować przez płyty szczęk; bez nich uszkadza się powierzchnię szczęk, co obniża dokładność i powtarzalność
@@ -104,8 +99,6 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   potwierdza: tabela siły mocowania od momentu na rękojeści: 40 ft-lb — 4650 lb, 50 ft-lb — 6250 lb, 60 ft-lb — 7500 lb (s. 4); przy mocowaniu jednostronnym przedmiot zastępczy po drugiej stronie; gdy potrzeba większej siły — większe…
 - CIMCO: CNC Book, Project 1: Install Vise — ustawienie imadła równolegle do osi X czujnikiem (podręcznik) — [otwórz](https://www.cimco.com/docs/cncbook/en/AppxA_Project01.html)  
   potwierdza: lewa śruba mocno, prawa lekko; czujnik na szczęce stałej, przejazd w X, stukanie gumowym młotkiem; dokręcić prawą, potem lewą, sprawdzić ponownie; w ćwiczeniu końcowa kontrola 0,001″ na pełnej szerokości szczęki
-- Travers Tool: How to tram a vise on your milling machine (poradnik dystrybutora) — [otwórz](https://solutions.travers.com/how-to-tram-a-vise-on-your-milling-machine)  
-  potwierdza: po dokręceniu ponownie przejechać czujnikiem wzdłuż szczęki i sprawdzić, czy imadło się nie przesunęło
 - Carr Lane Mfg.: Guide To Calculating Clamping Force — przykład z tarciem, współczynnik bezpieczeństwa (strona producenta) — [otwórz](https://www.carrlane.com/engineering-resources/fixture-design-priciples/clamping-force)  
   potwierdza: przypadek bez oparć — całą siłę skrawania przenosi tarcie; μ = 0,19; współczynnik bezpieczeństwa 2:1; zbyt duża siła szkodzi tak jak zbyt mała
 - Enerpac: Workholding Clamping Cylinders — obliczanie siły mocowania z siły skrawania i tarcia (strona producenta) — [otwórz](https://www.enerpac.com/en-US/resources/education/workholding-clamping-cylinders)  
@@ -131,18 +124,16 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Uchwyty tokarskie, tuleje zaciskowe i kieł
 
 [Strona](https://gcat.pl/technologia/mocowanie/uchwyty-tokarskie-i-kiel) · [Edytor](https://gcat.pl/edytor/technologia/mocowanie/uchwyty-tokarskie-i-kiel) · dodano 2026-11-29 · poziom 2
 
-**Źródła (13)**
+**Źródła (12)**
 
 - M. Minton, M. Sullivan (ATS Workholding), Modern Machine Shop: When To Use A Collet Chuck — [otwórz](https://mmsonline.com/articles/when-to-use-a-collet-chuck)  
   potwierdza: uchwyt trzyszczękowy z napędem to standard tokarki CNC; siła odśrodkowa rośnie z kwadratem obrotów i odciąga szczęki, w uchwycie tulejkowym nie ma istotnego wpływu; uchwyt tulejkowy ma węższy zakres średnic, jest dłuższ…
-- CNCCookbook: Lathe Workholding — porównanie uchwytów (dokładność, powtarzalność, wygoda) — [otwórz](https://s3.amazonaws.com/s3.cnccookbook.com/MTLatheHolding.htm)  
-  potwierdza: uchwyt trzyszczękowy ze szczękami twardymi — mała dokładność i powtarzalność, duża wygoda; ze szczękami miękkimi — duża dokładność i powtarzalność; przy szczękach twardych całą obróbkę w jednym zamocowaniu
 - Modern Machine Shop: Accurately Mounting Jaws On Three-Jaw Chucks — [otwórz](https://mmsonline.com/columns/accurately-mounting-jaws-on-three-jaw-chucks)  
   potwierdza: szczęki ustawia się tak, żeby zaciskały przedmiot w połowie skoku; przy szczękach miękkich trzeba uwzględnić materiał zdjęty przy ich toczeniu
 - Haas Automation: HJB Jaw Boring Ring — technical details (PDF) — [otwórz](https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/lathe_workholding/lathe-boring-rings/technical-details/(05-0510%20to%2005-0515)%20HJB%20jaw%20boring%20ring%20tech%20details.pdf)  
@@ -181,13 +172,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Złącza oprawki z wrzecionem
 
 [Strona](https://gcat.pl/technologia/mocowanie/zlacza-wrzeciona) · [Edytor](https://gcat.pl/edytor/technologia/mocowanie/zlacza-wrzeciona) · dodano 2026-11-29 · poziom 2
 
-**Źródła (8)**
+**Źródła (9)**
 
 - Sandvik Coromant (Machinery): Interface choice — moment i zginanie w złączach wrzeciono–oprawka (artykuł w Machinery na podstawie materiałów Sandvik Coromant) — [otwórz](https://www.machinery.co.uk/content/features/interface-choice)  
   potwierdza: stożek 7:24 od 1927 r., w latach 60. rowek chwytaka i trzpień, odmiany MAS-BT, ISO/DIN, CAT-V; wady 7:24 — mała sztywność na zginanie i ograniczone obroty z powodu małej siły zacisku trzpieniem i braku styku czoła; BIG-…
@@ -203,13 +194,16 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   potwierdza: HSK forma E do szybkoobrotowych wrzecion, moment przenoszony tarciem, wymiana automatyczna
 - ISCAR: HSK DIN 69893 (ISO 12164-1) — wymiary chwytów HSK-A i zalety styku stożka i czoła (strona katalogu, PDF) — [otwórz](https://www.iscar.com/eCatalog/Ecat/datafileENM/INFO/1352.pdf)  
   potwierdza: wielkości HSK-A 40, 50, 63, 80, 100 (średnica kołnierza d1); styk stożka i czoła, do obróbki szybkościowej, małe bicie, duża sztywność
+- Kemmler Präzisionswerkzeuge: Werkzeugaufnahmen ISO 12164 & DIN 69893 (HSK) — rysunek i tabela wymiarów (rozdział katalogu, PDF) — [otwórz](https://awa.pl/wp-content/uploads/2024/03/KEMMLER_HSKE.pdf)  
+  potwierdza: zbieżność stożka HSK 1:9,98, kąt pochylenia tworzącej 2°52′5″; wymiary chwytu, np. HSK 40: d2 30,007 mm
 - ISO: ISO 26623-1 — Polygonal taper interface with flange contact surface — Part 1: Dimensions and designation of shanks (2020 (wydanie 3)) — [otwórz](https://www.iso.org/standard/72968.html)  
   potwierdza: stożek wielokątny ze stykiem czoła, kołnierz z rowkiem do automatycznej wymiany; zacisk segmentami w rowku albo śrubą centralną; moment przenoszony kształtem
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (7 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (8 miejsc):
   - Meusburger podaje, że SK opisuje ISO 7388-1 (dawniej DIN 69871), a BT ISO 7388-2 (dawniej JIS B 6339).
+  - Tworząca stożka jest wtedy pochylona do osi o 2°52′5″.
   - ISO 12164-1:2023 wymienia typy A, AB, C, CB i EB.
   - Formę E opisuje osobno DIN 69893-5; nie jest tym samym co EB.
   - Wymiary i oznaczenia chwytu opisuje ISO 26623-1.
@@ -218,7 +212,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   - Podpis: Trzy funkcje złącza według Meusburger, BIG DAISHOWA, ISO 12164-1, DIN 69893-5 i Sandvik Coromant
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Oprawki do narzędzi z chwytem walcowym
 
@@ -279,7 +273,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   - Sandvik Coromant zaleca przy frezowaniu zmniejszyć bicie narzędzia poniżej 0,02 mm, czyli 20 µm, i sprawdzić uchwyt oraz tulejkę.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Mocowanie noża tokarskiego i wytaczaka
 
@@ -308,7 +302,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (14 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (15 miejsc):
   - Przykład pochodzi z tulei z kart noży tokarskich: pręt ⌀40, wysięg 60 mm, nóż CNMG 120408 i wytaczak ⌀16 w otworze ⌀26.
   - D: średnica trzonka, tu 16 mm,
   - H: wymagana głębokość obróbki, tu 30 mm,
@@ -323,9 +317,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
   - Tabela: B · 47 mm · 2,94 · 52 mm · sięga do dna, ale za krótki odcinek jest zamocowany
   - W obu wariantach L + Lz = 99 mm, bo cały wsunięty odcinek pracuje w tulei.
   - Wysunięcie o 12 mm zwiększa zasięg i zmniejsza długość zamocowania.
+  - VDI (DIN 69880, wycofana i zastąpiona przez DIN ISO 10889-1).
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Bicie i wysięg narzędzia
 
@@ -377,4 +372,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 8.
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

@@ -20,11 +20,13 @@ import { MARKER_RE } from "@/lib/mdx/remark";
 import { glossaryAnchor, resolveKey, sourcesFrom } from "@/lib/mdx/resolve";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
+import { stanSprawdzenia } from "@/lib/odcisk";
 import { sources } from "@/content/nauka/sources";
 import { pl } from "@/lib/plural";
 import { GRUPY, PRZEWODNIK, ZAKLADKI, gatunkiW } from "@/lib/materialy";
 
 /** Sekcje szablonów (src/lib/edytor/szablony.ts) — kotwice, których szukamy w artykule danego typu. */
+const szkic = (a: ArtykulEntry | WpisLabsEntry) => stanSprawdzenia(a.data, a.src).stan === "szkic";
 const SEKCJE: Record<string, string[]> = {
   // Karta narzędzia (decyzja 2026-12-12): obowiązkowe Budowa, Dobór, Na co uważać; Rodzaje, Parametry startowe, W G-kodzie — gdy niosą treść.
   narzedzie: ["budowa", "dobór", "na-co-uważać"],
@@ -137,16 +139,16 @@ async function main() {
   console.log(`Technologia: ${pl(dzialy.length, "dział", "działy", "działów")}, ${pl(artykuly.length, "artykuł", "artykuły", "artykułów")}\n`);
   for (const d of dzialy) {
     const arts = artykuly.filter((a) => a.data.dzial === d.slug);
-    console.log(`${d.title.padEnd(20)} ${arts.length ? arts.map((a) => `${a.data.slug} (${a.data.typ}${a.data.stan === "szkic" ? ", szkic" : ""}${a.data.plan === "pro" ? ", Pro" : ""})`).join(" · ") : "—"}`);
+    console.log(`${d.title.padEnd(20)} ${arts.length ? arts.map((a) => `${a.data.slug} (${a.data.typ}${szkic(a) ? ", szkic" : ""}${a.data.plan === "pro" ? ", Pro" : ""})`).join(" · ") : "—"}`);
   }
   const liczby = artykuly.map((a) => [a, per(a)] as const);
   const labs = c.labs.map((w) => [w, per(w)] as const);
-  const szkice = artykuly.filter((a) => a.data.stan === "szkic");
+  const szkice = artykuly.filter((a) => szkic(a));
   const pro = artykuly.filter((a) => a.data.plan === "pro");
-  console.log(`\nDo weryfikacji merytorycznej (stan: szkic): ${szkice.length || "brak"}`);
-  for (const [a, n] of liczby) if (a.data.stan === "szkic") console.log(`  • ${a.data.dzial}/${a.data.slug} — ${a.data.title}: ${pl(a.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe do sprawdzenia ze źródłem: ${n}`);
+  console.log(`\nDo weryfikacji merytorycznej (szkic): ${szkice.length || "brak"}`);
+  for (const [a, n] of liczby) if (szkic(a)) console.log(`  • ${a.data.dzial}/${a.data.slug} — ${a.data.title}: ${pl(a.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe do sprawdzenia ze źródłem: ${n}`);
   console.log(`\nLabs: ${pl(c.labs.length, "wpis", "wpisy", "wpisów")}`);
-  for (const [w, n] of labs) console.log(`  • labs/${w.data.slug} — ${w.data.title} (${w.data.kategoria}, ${w.data.rodzaj}${w.data.stan === "szkic" ? ", szkic" : ""}): ${pl(w.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe: ${n}`);
+  for (const [w, n] of labs) console.log(`  • labs/${w.data.slug} — ${w.data.title} (${w.data.kategoria}, ${w.data.rodzaj}${szkic(w) ? ", szkic" : ""}): ${pl(w.data.sources.length, "źródło", "źródła", "źródeł")}, wartości liczbowe: ${n}`);
   if (pro.length) console.log(`\nArtykuły Pro (widoczne tylko dla redakcji i planu Pro): ${pro.map((a) => `${a.data.dzial}/${a.data.slug}`).join(", ")}`);
   if (notes.length) { console.log("\nUwagi:"); notes.forEach((n) => console.log("  ~ " + n)); }
   if (errors.length) { console.log("\nBłędy:"); errors.forEach((e) => console.log("  ✗ " + e)); }

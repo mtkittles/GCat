@@ -38,10 +38,10 @@ export interface ZadanieEntry { file: string; data: Zadanie }
 /** rysunek z rysownika: `data` w kształcie, którego używa strona (slug = nazwa pliku) */
 export interface RysunekEntry { file: string; data: RysFigure }
 /** artykuł Technologii: frontmatter, skompilowana treść, spis, miniatura (pierwszy rysunek) i czas czytania */
-export interface ArtykulEntry { file: string; data: Artykul; body: string; meta: GcatMeta; thumb: Thumb | null; model3d: boolean; minutes: number }
+export interface ArtykulEntry { file: string; data: Artykul; /** treść MDX z pliku */ src: string; /** po kompilacji */ body: string; meta: GcatMeta; thumb: Thumb | null; model3d: boolean; minutes: number }
 /** zmienione opisy rysunku z kodu */
 export interface OpisyEntry { file: string; data: OpisyPlik }
-export interface WpisLabsEntry { file: string; data: WpisLabs; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
+export interface WpisLabsEntry { file: string; data: WpisLabs; src: string; body: string; meta: GcatMeta; thumb: Thumb | null; minutes: number }
 export interface Content { kody: KodEntry[]; slownik: HasloEntry[]; lekcje: LekcjaEntry[]; programy: ProgramEntry[]; zadania: ZadanieEntry[]; rysunki: RysunekEntry[]; opisy: OpisyEntry[]; technologia: { dzialy: Dzial[]; artykuly: ArtykulEntry[]; tagi: Tag[] }; labs: WpisLabsEntry[] }
 
 export { firstThumb, readingMinutes, type Thumb } from "./tech-meta";
@@ -301,7 +301,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
         if (r.data.dzial !== dir) fail(file, [{ message: `dzial „${r.data.dzial}” ≠ katalog „${dir}”` }]);
         checkMarkers(file, r.data);
         const { code: body, meta } = await tryCompileMeta(file, r.body);
-        out.technologia.artykuly.push({ file: rel(file), data: r.data, body, meta, thumb: firstThumb(r.body), model3d: maModel3D(r.body), minutes: readingMinutes(meta.text) });
+        out.technologia.artykuly.push({ file: rel(file), data: r.data, src: r.body, body, meta, thumb: firstThumb(r.body), model3d: maModel3D(r.body), minutes: readingMinutes(meta.text) });
       }
     }
     out.technologia.artykuly.sort((x, y) => x.data.dzial.localeCompare(y.data.dzial) || x.data.order - y.data.order);
@@ -319,7 +319,7 @@ export async function loadContent(root = "content", o: LoadOptions = {}): Promis
       if ((LABS_ZAJETE as readonly string[]).includes(r.data.slug)) fail(file, [{ message: `slug „${r.data.slug}” zajęty przez stronę /labs/${r.data.slug}` }]);
       checkMarkers(file, r.data);
       const { code: body, meta } = await tryCompileMeta(file, r.body);
-      out.labs.push({ file: rel(file), data: r.data, body, meta, thumb: firstThumb(r.body), minutes: readingMinutes(meta.text) });
+      out.labs.push({ file: rel(file), data: r.data, src: r.body, body, meta, thumb: firstThumb(r.body), minutes: readingMinutes(meta.text) });
     }
     out.labs.sort((x, y) => y.data.data.localeCompare(x.data.data) || x.data.slug.localeCompare(y.data.slug));
   }

@@ -1,15 +1,15 @@
 # Przegląd szkiców Technologii
 
-Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **87**.
+Plik generowany: `npm run przeglad:szkice` (skrypt `scripts/przeglad-szkicow.ts`). Artykułów do przeglądu: **92**.
 
-Każdy artykuł ma plakietkę „do weryfikacji”, dopóki ma `stan: szkic`. Przegląd robi osoba znająca obróbkę (redakcja), dział po dziale.
+Artykuł ma napis „szkic”, dopóki autor go nie sprawdzi. Potem w tym miejscu stoi data sprawdzenia. Gdy później zmieni się liczba, wzór, program albo źródło, artykuł wraca na tę listę.
 
 ## Jak przejrzeć artykuł
 
 1. Otwórz plik działu poniżej (na telefonie: GitHub → ten katalog).
 2. Przy artykule kliknij **Strona** — czytasz artykuł tak, jak widzi go czytelnik.
 3. Idź po liście „Do sprawdzenia”. Wartości liczbowe porównaj ze źródłem (link **otwórz** przy źródle; strony Sandvik otwierają się w przeglądarce).
-4. Wszystko się zgadza → kliknij **Edytor** (logowanie kontem GitHub), w panelu po prawej pole **Stan** → **Sprawdzony**, potem **Opublikuj**. Edytor sam zakłada PR i go scala.
+4. Wszystko się zgadza → włącz tryb edycji (stopka → **Tryb edycji**) i na końcu artykułu dotknij **Oznacz jako sprawdzony**. Data pojawi się na stronie po 2–3 minutach.
 5. Coś nie gra → zapisz uwagę (numer działu, artykuł, zdanie) i przekaż w czacie — poprawię w osobnej paczce.
 
 Audyty sprawdzają automatycznie: źródła z rejestru, programy (parser i walidator), odnośniki, dymki, sekcje szablonu. Przegląd dotyczy tego, czego automat nie oceni: czy liczba i zdanie zgadzają się ze źródłem i z praktyką.
@@ -28,5 +28,6 @@ Audyty sprawdzają automatycznie: źródła z rejestru, programy (parser i walid
 | [Strategie obróbki](strategie.md) | 4 | Obróbka zgrubna i wykańczająca, Wejście w materiał — rampa i helisa, Frezowanie trochoidalne, Kolejność operacji i karta technologiczna |
 | [Proces technologiczny](proces-technologiczny.md) | 11 | Struktura procesu technologicznego, Bazy i ich dobór, Ustalanie przedmiotu i błąd ustalenia, Łańcuch wymiarowy i przeliczanie wymiarów, Dobór półfabrykatu, Naddatki na obróbkę, Tolerancje i pasowania ISO 286, Dokładność osiągalna w obróbce, Obróbka cieplna w procesie, Dokumentacja technologiczna, Projektowanie procesu krok po kroku |
 | [Czytanie rysunku](czytanie-rysunku.md) | 1 | Rzutowanie: pierwszy i trzeci kąt |
+| [Przyrządy pomiarowe](przyrzady-pomiarowe.md) | 5 | Suwmiarka, Mikrometr, Czujnik zegarowy, Średnicówka czujnikowa, Sprawdziany graniczne |
 | [Tolerancje geometryczne](tolerancje-geometryczne.md) | 6 | Ramka tolerancji, bazy i pole tolerancji, Tolerancje kształtu, Tolerancje kierunku, Tolerancje położenia, Bicie promieniowe, osiowe i całkowite, Profil linii i profil powierzchni |
 | [Chropowatość powierzchni](chropowatosc.md) | 4 | Profil powierzchni: kształt, falistość, chropowatość, Parametry chropowatości: Ra, Rz, Rsk i inne, Krzywa materiałowa: Rmr, Rk, Rpk, Rvk, Dobór parametru chropowatości do funkcji |

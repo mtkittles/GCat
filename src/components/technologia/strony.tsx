@@ -7,10 +7,11 @@ import { artykulMdx } from "@/lib/mdx/technologia";
 import { jsonLdArtykul, jsonLdTekst } from "@/lib/jsonld";
 import { lastmod } from "@/lib/lastmod";
 import { meta, tytul } from "@/lib/seo";
-import { doListy, artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialyObszaru, obszarDzialu, type Obszar } from "@/lib/technologia";
+import { doListy, artByKey, artHref, artsOf, artykuly, artykulow, BAZA, dzialBySlug, dzialHref, dzialy, dzialyObszaru, obszarDzialu, type Obszar, type TechArt } from "@/lib/technologia";
 import { DzialIcon } from "./icons";
 import ProGate from "./ProGate";
 import SledzArtykul from "./SledzArtykul";
+import Sprawdzenie from "@/components/edycja/Sprawdzenie";
 import { kotwiceGdzieIndziej } from "@/lib/dawne-kotwice";
 import DawnaKotwica from "./DawnaKotwica";
 import TechArticleView from "./TechArticleView";
@@ -92,6 +93,12 @@ export function metaArtykulu(o: Obszar, dzial: string, slug: string): Metadata {
   return meta({ tytul: tytul(a.seoTitle || a.title, dzialBySlug(a.dzial)?.title ?? BAZA[o].title, "GCat"), opis: a.short, sciezka: artHref(a), noindex: a.plan === "pro", wlasnyObraz: true });
 }
 
+/** Następny artykuł do sprawdzenia po `a`, w kolejności działów (przycisk w trybie edycji). */
+function nastepnySzkic(a: TechArt) {
+  const l = dzialy.flatMap((d) => artsOf(d.slug)), i = l.findIndex((x) => x.key === a.key), n = [...l.slice(i + 1), ...l.slice(0, i)].find((x) => x.stan === "szkic");
+  return n ? { href: artHref(n), tytul: n.title } : null;
+}
+
 /** Artykuł; układ: TechArticleView (ten sam widok w edytorze treści). */
 export async function StronaArtykulu({ obszar, dzial, slug }: { obszar: Obszar; dzial: string; slug: string }) {
   const a = artByKey(`${dzial}/${slug}`);
@@ -110,7 +117,7 @@ export async function StronaArtykulu({ obszar, dzial, slug }: { obszar: Obszar; 
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(ld) }} />}
       {Object.keys(przeniesione).length > 0 && <DawnaKotwica mapa={przeniesione} />}
       {a.plan === "free" && <SledzArtykul href={artHref(a)} title={a.title} sekcje={a.headings.map(({ id, label }) => ({ id, label }))} />}
-      <TechArticleView a={a} dzial={d} body={body} nav={{ prev: list[i - 1], next: list[i + 1] }} gate={a.plan === "pro" ? (c) => <ProGate>{c}</ProGate> : undefined} />
+      <TechArticleView a={a} dzial={d} body={body} nav={{ prev: list[i - 1], next: list[i + 1] }} redakcja={<Sprawdzenie plik={`content/technologia/${a.key}.mdx`} tytul={a.title} s={{ stan: a.stan, dane: a.dane, sprawdzono: a.sprawdzono, zmienionyPo: a.zmienionyPo }} nast={nastepnySzkic(a)} />} gate={a.plan === "pro" ? (c) => <ProGate>{c}</ProGate> : undefined} />
     </>
   );
 }

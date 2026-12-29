@@ -1,6 +1,6 @@
 /*
   przeglad:szkice — lista kontrolna przeglądu artykułów Technologii w stanie „szkic” (decyzja 2026-12-08:
-  przegląd szkiców dział po dziale → `stan: sprawdzony`). Uruchom: npm run przeglad:szkice
+  przegląd szkiców dział po dziale, potem przycisk „Oznacz jako sprawdzony”). Uruchom: npm run przeglad:szkice
   Wynik: docs/przeglad-szkicow/README.md (spis i instrukcja) + jeden plik na dział.
   Plik generowany — po zmianie treści uruchom skrypt ponownie; zaznaczenia [x] zrób w kopii albo w PR, nie tutaj.
 */
@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { flat, lessonHref, type Track } from "@/lib/course";
 import { loadContent, splitFrontmatter, type ArtykulEntry } from "@/lib/mdx/loader";
 import { mdxPrograms } from "@/lib/mdx/programs";
+import { stanSprawdzenia } from "@/lib/odcisk";
 import { sources } from "@/content/nauka/sources";
 import { pl } from "@/lib/plural";
 
@@ -76,7 +77,7 @@ function sekcja(a: ArtykulEntry): string {
   if (progs) L.push(`- [ ] Programy (${progs}): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.`);
   L.push(rys ? `- [ ] Rysunki (${rys}): zgodne z tekstem, oznaczenia jak w treści.` : "- [ ] Brak rysunku — czy jest potrzebny?");
   L.push("- [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.");
-  L.push("- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.", "");
+  L.push("- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.", "");
   return L.join("\n");
 }
 
@@ -88,7 +89,7 @@ async function main() {
   const spis: string[] = [];
   let razem = 0;
   for (const dz of dzialy) {
-    const lista = artykuly.filter((a) => a.data.dzial === dz.slug && a.data.stan === "szkic").sort((a, b) => a.data.order - b.data.order);
+    const lista = artykuly.filter((a) => a.data.dzial === dz.slug && stanSprawdzenia(a.data, a.src).stan === "szkic").sort((a, b) => a.data.order - b.data.order);
     if (!lista.length) continue;
     razem += lista.length;
     const plik = `${dz.slug}.md`;
@@ -102,12 +103,12 @@ async function main() {
   writeFileSync(`${OUT}/README.md`, [
     "# Przegląd szkiców Technologii", "",
     `Plik generowany: \`npm run przeglad:szkice\` (skrypt \`scripts/przeglad-szkicow.ts\`). Artykułów do przeglądu: **${razem}**.`, "",
-    "Każdy artykuł ma plakietkę „do weryfikacji”, dopóki ma `stan: szkic`. Przegląd robi osoba znająca obróbkę (redakcja), dział po dziale.", "",
+    "Artykuł ma napis „szkic”, dopóki autor go nie sprawdzi. Potem w tym miejscu stoi data sprawdzenia. Gdy później zmieni się liczba, wzór, program albo źródło, artykuł wraca na tę listę.", "",
     "## Jak przejrzeć artykuł", "",
     "1. Otwórz plik działu poniżej (na telefonie: GitHub → ten katalog).",
     "2. Przy artykule kliknij **Strona** — czytasz artykuł tak, jak widzi go czytelnik.",
     "3. Idź po liście „Do sprawdzenia”. Wartości liczbowe porównaj ze źródłem (link **otwórz** przy źródle; strony Sandvik otwierają się w przeglądarce).",
-    "4. Wszystko się zgadza → kliknij **Edytor** (logowanie kontem GitHub), w panelu po prawej pole **Stan** → **Sprawdzony**, potem **Opublikuj**. Edytor sam zakłada PR i go scala.",
+    "4. Wszystko się zgadza → włącz tryb edycji (stopka → **Tryb edycji**) i na końcu artykułu dotknij **Oznacz jako sprawdzony**. Data pojawi się na stronie po 2–3 minutach.",
     "5. Coś nie gra → zapisz uwagę (numer działu, artykuł, zdanie) i przekaż w czacie — poprawię w osobnej paczce.", "",
     "Audyty sprawdzają automatycznie: źródła z rejestru, programy (parser i walidator), odnośniki, dymki, sekcje szablonu. Przegląd dotyczy tego, czego automat nie oceni: czy liczba i zdanie zgadzają się ze źródłem i z praktyką.", "",
     "## Działy", "",

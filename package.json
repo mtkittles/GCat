@@ -23,6 +23,7 @@
     "tokeny": "npx --yes tsx scripts/tokeny.ts",
     "opisy": "ZAPISZ_OPISY=1 vitest run tests/opisy.test.ts",
     "kotwice": "tsx scripts/kotwice.ts",
+    "odnosniki": "tsx scripts/sprawdz-odnosniki.ts",
     "mapa": "tsx scripts/mapa-strony.ts",
     "tresci": "tsx scripts/tresci.ts",
     "porownaj": "tsx scripts/porownaj-build.ts",

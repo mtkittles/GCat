@@ -11,7 +11,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - Sandvik Coromant: Formulas and definitions for milling — metric (arkusz wzorów z materiałów szkoleniowych) — [otwórz](https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-milling-metric-enu.pdf)  
   potwierdza: vc = π · Dcap · n / 1000 i n = vc · 1000 / (π · Dcap); Dcap — średnica skrawania na głębokości ap
 - Sandvik Coromant: Turning formulas and definitions — wzory i definicje dla toczenia (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions)  
-  potwierdza: n = Vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
+  potwierdza: n = vc · 1000 / (π · Dm); Dm — obrabiana średnica detalu
 - Sandvik Coromant: Metalcutting Technical Guide, część D — Milling (wyciąg z katalogu) — [otwórz](https://dcngli4g50fhp.cloudfront.net/userfiles/ad/sandvik/documents/sandvik_5747275_catalog.pdf)  
   potwierdza: średnica efektywna freza kulistego De = √(D² − (D − 2 · ap)²)
 - Sandvik Coromant: Drilling formulas and definitions — obroty, posuw na obrót i posuw minutowy przy wierceniu (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/drilling-formulas-definitions)  
@@ -33,15 +33,15 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 
 - [ ] Wartości liczbowe zgodne ze źródłami (27 miejsc):
   - Przy tej samej prędkości skrawania frez ⌀10 mm potrzebuje dwa razy więcej obrotów niż frez ⌀20 mm.
-  - Frez ⌀10 mm ma pracować z Vc = 150 m/min (wartość przyjęta do rachunku).
+  - Frez ⌀10 mm ma pracować z vc = 150 m/min (wartość przyjęta do rachunku).
   - Podpis: Obroty freza ⌀10 mm
   - W drugą stronę: porównaj dwa stopnie wałka, ⌀50 i ⌀80 mm, przy tych samych 2000 obr/min.
   - Podpis: Stopień ⌀50 mm; Stopień ⌀80 mm
-  - Przykład: frez kulisty ⌀10 mm, ap = 1 mm, Vc = 150 m/min.
+  - Przykład: frez kulisty ⌀10 mm, ap = 1 mm, vc = 150 m/min.
   - Podpis: Średnica efektywna freza kulistego; Frez ⌀10 mm, ap = 1 mm
-  - Podpis: Obroty liczone z De; Vc na De, gdy obroty policzono z D = 10 mm
-  - Przykład: frez ⌀3 mm, Vc = 150 m/min, wrzeciono do 10 000 obr/min.
-  - Podpis: Obroty potrzebne do Vc = 150 m/min; Prędkość skrawania przy 10 000 obr/min
+  - Podpis: Obroty liczone z De; vc na De, gdy obroty policzono z D = 10 mm
+  - Przykład: frez ⌀3 mm, vc = 150 m/min, wrzeciono do 10 000 obr/min.
+  - Podpis: Obroty potrzebne do vc = 150 m/min; Prędkość skrawania przy 10 000 obr/min
   - Na wykresie porównujesz dwie nastawy dla tego samego czoła ⌀100 mm: G97 S1000 oraz G96 S200 z limitem G50 S3000.
   - Na ⌀64 mm obie nastawy dają tę samą prędkość.
   - Dopiero na ⌀21 mm wrzeciono osiąga limit obrotów:
@@ -58,12 +58,12 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - Od ⌀21,2 mm w odczycie jest „limit G50”.
   - 5. `G00 Z2.` i `G00 X56.` odsuwają nóż od czoła i ustawiają go na średnicy przejścia, czyli ap = 2 mm.
   - Od Z2 do Z−30 to 32 mm drogi, z czego 30 mm w materiale. `G01 X62.` wychodzi po czole stopnia.
-  - W doświadczeniu Vornberger i współautorów po zwiększeniu Vc ze 120 do 180 m/min maksymalna temperatura na krawędzi węglika wzrosła z 671 do 715 °C.
+  - W doświadczeniu Vornberger i współautorów po zwiększeniu vc ze 120 do 180 m/min maksymalna temperatura na krawędzi węglika wzrosła z 671 do 715 °C.
 - [ ] Wzory (7): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Programy (2): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Posuw na ostrze, na obrót i minutowy
 
@@ -101,7 +101,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - Żeby po wymianie freza zachować 0,10 mm na ostrze, z obliczeń wynika F800.
   - Przy prostym ostrzu i kącie przystawienia 90° największa grubość jest równa fz, jeśli frez pracuje na co najmniej połowie średnicy.
   - Frez ⌀10 mm na szerokości 1 mm i z fz = 0,10 mm daje najwyżej 0,06 mm.
-  - Odpowiedź na pytanie z początku: frez ⌀8 mm o trzech ostrzach, Vc = 120 m/min, fz = 0,04 mm (wartości przyjęte do rachunku).
+  - Odpowiedź na pytanie z początku: frez ⌀8 mm o trzech ostrzach, vc = 120 m/min, fz = 0,04 mm (wartości przyjęte do rachunku).
   - Podpis: Obroty freza ⌀8 mm; Posuw minutowy
   - Założenia: G54 w narożu na górnej powierzchni, materiał X0–80, Y0–40, Z0 do −20, zaciski poza torem, oś freza prowadzona środkiem rowka (G40).
   - Podpis: Rowek szerokości 8 mm i głębokości 2 mm: F200 w powietrzu, F573 w materiale.
@@ -109,13 +109,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - To 7 mm poza materiałem, czyli ok. 2,1 s.
   - Blok ma 100 mm i trwa ok. 10,5 s, choć materiał ma 80 mm.
   - Na frezarce Fanuc F przy G94 to mm/min, a przy G95 mm/obr.
-  - Przykład: wiertło ⌀10 mm, Vc = 80 m/min, fn = 0,2 mm/obr (wartości przyjęte do rachunku).
+  - Przykład: wiertło ⌀10 mm, vc = 80 m/min, fn = 0,2 mm/obr (wartości przyjęte do rachunku).
   - Podpis: Promień 0,8 mm, posuw 0,2 mm/obr; Promień 0,8 mm, posuw 0,1 mm/obr
 - [ ] Wzory (7): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Grubość wióra i pocienienie
 
@@ -168,7 +168,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Wzory (9): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Czas przejścia i czas cyklu
 
@@ -214,7 +214,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Wydajność skrawania Q
 
@@ -241,10 +241,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - Wyobraź sobie frez, który na prostym odcinku zbiera pas o głębokości 5 mm i szerokości 40 mm.
   - Przy posuwie 600 mm/min w minutę usunie 120 000 mm³, czyli 120 cm³ litego materiału.
   - Przekroje 5 × 40 mm i 20 × 10 mm mają po 200 mm², więc przy tym samym posuwie minutowym dają to samo Q.
-  - Głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, Vc = 120 m/min, posuw na ostrze fz = 0,25 mm.
-  - Dane z artykułu Moc i moment: Vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr.
+  - Głowica ⌀250 mm z 12 ostrzami, ap = 5 mm, ae = 180 mm, vc = 120 m/min, posuw na ostrze fz = 0,25 mm.
+  - Dane z artykułu Moc i moment: vc = 120 m/min, ap = 3 mm, posuw 0,2 mm/obr.
   - W artykule Czas przejścia i czas cyklu nóż toczy wałek z ⌀40 na ⌀36 mm na długości 60 mm i jest w materiale 12 s, czyli 0,2 min.
-  - Wiertło ⌀12 mm, Vc = 90 m/min, posuw 0,2 mm/obr.
+  - Wiertło ⌀12 mm, vc = 90 m/min, posuw 0,2 mm/obr.
   - Dla obu wariantów przyjmujemy kc = 2000 N/mm² i stałe warunki na całej drodze.
   - Czy frez dopuszcza ap = 12 mm: długość ostrza, luz za nią i wysięg.
   - Po przekształceniu widać, jaką objętość usuwasz w minutę przy mocy skrawania 1 kW.
@@ -254,7 +254,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Wzory (8): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Moc i moment skrawania
 
@@ -297,7 +297,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - Mitsubishi podaje w tym przykładzie od razu 4,65 kW, czyli moc z uwzględnieniem sprawności.
   - Przy sprawności 80% moc na wejściu jest o 25% większa od mocy netto.
   - W przykładzie przyjęto 70 Nm i 11 kW na wyjściu wrzeciona, więc granica wypada przy ok. 1500 obr/min.
-  - Podpis: To samo skrawanie przy Vc = 120 m/min: ile potrzeba i ile daje wrzeciono
+  - Podpis: To samo skrawanie przy vc = 120 m/min: ile potrzeba i ile daje wrzeciono
   - Tabela: Wielkość · ⌀60 mm · ⌀200 mm
   - Tabela: Obciążenie · 80% · 266%
   - Na ⌀200 mm brakuje i momentu, i mocy.
@@ -307,13 +307,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - W tabeli Mitsubishi dla tej samej stali przy posuwie 0,3 mm/obr kc spada do 2720 N/mm².
   - Siła rośnie wtedy o 32%, mimo że posuw wzrósł o połowę:
   - Podpis: Siła przy posuwie 0,3 mm/obr; Moment na ⌀60 mm, już ponad 70 Nm
-  - ISCAR liczy frez ⌀16 mm o 4 ostrzach: Vc = 120 m/min, fz = 0,1 mm, głębokość 4 mm, szerokość 9,5 mm.
+  - ISCAR liczy frez ⌀16 mm o 4 ostrzach: vc = 120 m/min, fz = 0,1 mm, głębokość 4 mm, szerokość 9,5 mm.
   - Materiał ma kc1 = 2450 N/mm² i mc = 0,23, a kąt natarcia to 10°.
   - Średnia grubość warstwy 0,1 mm jest założeniem, nie wynika z samego fz.
 - [ ] Wzory (8): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Dobór parametrów wiercenia
 
@@ -360,7 +360,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Dobór parametrów toczenia i wytaczania
 
@@ -409,7 +409,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
   - Porównaj je z wykresem wrzeciona przy 1137 obr/min, jak w artykule Moc i moment.
   - Na wykończeniu płytka ma promień naroża 0,4 mm, a posuw 0,1 mm/obr.
   - Teoretyczna wysokość nierówności to ok. 3,1 µm.
-  - Otwór ⌀30 mm powiększamy do ⌀32 mm przy Vc = 120 m/min i posuwie 0,15 mm/obr (wartości przyjęte do rachunku).
+  - Otwór ⌀30 mm powiększamy do ⌀32 mm przy vc = 120 m/min i posuwie 0,15 mm/obr (wartości przyjęte do rachunku).
   - Podpis: Głębokość skrawania; Obroty na ⌀32 mm; Posuw minutowy; Czas na 60 mm bez dobiegu
   - Najpierw sprawdź, czy kompletny wytaczak z płytką mieści się w otworze ⌀30 mm i zostawia miejsce na wióry.
   - Tabela: stal · 4 × BD · 3 × BD
@@ -433,7 +433,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Dobór parametrów frezowania
 
@@ -452,7 +452,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 
 - [ ] Wartości liczbowe zgodne ze źródłami (12 miejsc):
   - Gdy ae jest równe połowie średnicy albo większe, największa grubość warstwy przy kącie przystawienia 90° równa się fz.
-  - Dane: D = 20 mm, z = 4, Vc = 150 m/min, fz = 0,05 mm, ap = 2 mm, ae = 10 mm.
+  - Dane: D = 20 mm, z = 4, vc = 150 m/min, fz = 0,05 mm, ap = 2 mm, ae = 10 mm.
   - Załóż, że wolno ustawić najwyżej 2000 obr/min.
   - To o 19% więcej, niż zakładał rachunek.
   - Porównaj 100 mm drogi w materiale.
@@ -467,4 +467,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 9.
 - [ ] Programy (1): parser i walidator przechodzą (sprawdza audyt) — oceń sens technologiczny: kolejność, dojazdy, parametry.
 - [ ] Rysunki (1): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

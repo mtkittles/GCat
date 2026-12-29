@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Sprawdzenie from "@/components/edycja/Sprawdzenie";
 import LabsWpisView from "@/components/labs/LabsWpisView";
 import { jsonLdTekst, jsonLdWpis } from "@/lib/jsonld";
 import { wpisBySlug, wpisHref, wpisy } from "@/lib/labs";
@@ -30,7 +31,8 @@ export default async function WpisPage({ params }: P) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(jsonLdWpis(w)) }} />
-      <LabsWpisView w={w} body={body} nav={{ prev: wpisy[i - 1], next: wpisy[i + 1] }} />
+      <LabsWpisView w={w} body={body} nav={{ prev: wpisy[i - 1], next: wpisy[i + 1] }}
+        redakcja={<Sprawdzenie plik={`content/labs/${w.slug}.mdx`} tytul={w.title} s={{ stan: w.stan, dane: w.dane, sprawdzono: w.sprawdzono, zmienionyPo: w.zmienionyPo }} />} />
     </>
   );
 }

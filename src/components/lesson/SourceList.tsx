@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { czyKopia } from "@/lib/bibliografia-typy";
 import { sourceDoc, sources } from "@/content/nauka/sources";
 
 /*
@@ -29,10 +31,11 @@ export default function SourceList({ items, id = "zrodla" }: { items: SourceRef[
               <li key={s.id + s.where} className="ls-src-item">
                 <span className="ls-src-head"><b>{src?.short ?? s.id}</b>{src && <span className="ls-src-doc"> — {sourceDoc(src)}{src.control && `, ${src.control}`}</span>}</span>
                 <span className="ls-src-where">{s.where}</span>
-                {(s.loc || s.url || url) && (
+                {(s.loc || s.url || url || src) && (
                   <span className="ls-src-meta">
                     {(s.loc || s.url) && <span>{s.loc || "strona pod linkiem"}</span>}
-                    {url && <a href={url} target="_blank" rel="noopener noreferrer">Otwórz ↗{src?.accessed && <small> dostęp {src.accessed}</small>}</a>}
+                    {url && <a href={url} target="_blank" rel="noopener noreferrer">{czyKopia(url) ? "Otwórz kopię w Internet Archive ↗" : "Otwórz ↗"}{src?.accessed && <small> dostęp {src.accessed}</small>}</a>}
+                    {src && <Link className="ls-src-bib" href={`/bibliografia#${s.id}`} prefetch={false}>W bibliografii</Link>}
                   </span>
                 )}
                 {src?.note && <span className="ls-src-note">{src.note}</span>}

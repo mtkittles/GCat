@@ -37,7 +37,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   - Przyjmij, że wiór jest dwa razy grubszy i o 10% szerszy od warstwy.
   - Wiór ma 45,5% długości warstwy, a nie 50%.
   - Dla danych z tej lekcji (Λh = 2,50) i tej samej szerszej wstęgi wychodzi 36,4%.
-  - Gotowe dane: wałek Ø50 mm, wiór z jednego obrotu ma 63 mm.
+  - Gotowe dane: wałek ⌀50 mm, wiór z jednego obrotu ma 63 mm.
   - Gdy wiór jest o 10% szerszy, spęczenie z przekrojów jest większe:
   - Dla r = 0,40 i γ = 10°:
   - Wynik mieści się w zakresie 10–35°, który MSU podaje jako typowy.
@@ -47,7 +47,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (10): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Rodzaje i postacie wiórów
 
@@ -99,7 +99,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   - Usuń wióry odpowiednim przyrządem, nigdy gołymi rękami, dopiero gdy ustanie ruch, a maszyna jest zabezpieczona przed ponownym rozruchem.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Siły skrawania
 
@@ -159,7 +159,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (8): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (10): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Ciepło i temperatura przy skrawaniu
 
@@ -213,11 +213,11 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   - Wałek ma w 20 °C średnicę 100 mm.
   - Podpis: Przyrost średnicy w mm, czyli 28,75 µm; Średnica na ciepło w mm
   - Przy szerokiej tolerancji, na przykład ±0,2 mm, ta zmiana rzadko decyduje.
-  - Przy ±0,015 mm zajmuje prawie całe pole tolerancji, które ma 30 µm.
+  - Przy ±0,015 mm zajmuje prawie całą tolerancję, czyli 30 µm.
 - [ ] Wzory (5): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Tarcie i narost na ostrzu
 
@@ -264,7 +264,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Zużycie ostrza
 
@@ -300,16 +300,16 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   - Tabela: ceramika · ok. 0,15–0,3
   - Dla płytek frezarskich Kennametal zaleca przy obróbce zgrubnej obrócenie płytki, gdy pasmo ma 0,38–0,50 mm.
   - Pasmo w strefie B jest równe, a dla tej próby przyjęto granicę VBB = 0,30 mm.
-  - Wałek i otwór ⌀40,000 ±0,025 mm wykonano początkowo w środku pola.
+  - Wałek i otwór ⌀40,000 ±0,025 mm wykonano początkowo w środku przedziału tolerancji.
   - Kąt przyłożenia α = 6°, pasmo VBB = 0,30 mm.
   - Wałek wychodzi 0,038 mm ponad granicę, choć ostrze dopiero osiąga VBB = 0,30 mm.
-  - Pole ma szerokość 0,050 mm, ale od środka do granicy jest tylko 0,025 mm.
+  - Tolerancja to 0,050 mm, ale od środka do granicy jest tylko 0,025 mm.
 - [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (1 zdanie):
   - Większy promień naroża nie zawsze pomaga.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (7): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Trwałość ostrza
 
@@ -367,7 +367,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (9): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Drgania przy skrawaniu
 
@@ -410,7 +410,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (6): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Chłodzenie i smarowanie podczas obróbki
 
@@ -459,13 +459,14 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (3 miejsca):
+- [ ] Wartości liczbowe zgodne ze źródłami (4 miejsca):
+  - Koncentrat z 50% oleju, rozcieńczony do 6%, daje ciecz z 3% oleju (wartości przyjęte do rachunku).
   - Sandvik Coromant zaleca doprowadzenie przez wiertło przy otworach głębszych niż 3 × D i przy materiałach, które dają długi wiór.
   - Na wiórach zostaje mniej niż 2% cieczy, więc są prawie suche.
   - Tabela: przez wiertło powyżej 3 × D · zalecenie producenta: Sandvik Coromant
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Przygotowanie i kontrola cieczy obróbkowych
 
@@ -525,7 +526,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
 - [ ] Wzory (7): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Diagnostyka problemów skrawania
 
@@ -553,4 +554,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 11
   - Kolejne wyniki rosną o 5 µm na część, a ostatniemu brakuje 1 µm do górnej granicy.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

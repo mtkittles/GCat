@@ -9,6 +9,7 @@ import Chip from "@/components/ui/Chip";
 import PageBanner from "@/components/ui/PageBanner";
 import { relatedOf } from "@/components/technologia/TechArticleView";
 import { levelName } from "@/lib/gcodes";
+import { dataKrotka } from "@/lib/odcisk";
 import { dataPl, KATEGORIA_LABEL, RODZAJ_LABEL, RODZAJ_OPIS, type WpisLabsDane } from "@/lib/labs";
 import { OBROBKA_LABEL } from "@/lib/technologia";
 
@@ -22,7 +23,7 @@ function H({ id, children }: { id: string; children: ReactNode }) {
   return <h2 id={id} className="card-h">{children}</h2>;
 }
 
-export default function LabsWpisView({ w, body, nav = {} }: { w: WpisLabsDane; body: ReactNode; nav?: { prev?: WpisLabsDane; next?: WpisLabsDane } }) {
+export default function LabsWpisView({ w, body, nav = {}, redakcja }: { /** przycisk „Oznacz jako sprawdzony” w trybie edycji */ redakcja?: ReactNode; w: WpisLabsDane; body: ReactNode; nav?: { prev?: WpisLabsDane; next?: WpisLabsDane } }) {
   const rel = relatedOf(w);
   const relItems = [...rel.artykuly, ...rel.kody, ...rel.lekcje, ...rel.hasla];
   const hasRel = relItems.length > 0 || rel.kalkulator;
@@ -43,6 +44,7 @@ export default function LabsWpisView({ w, body, nav = {} }: { w: WpisLabsDane; b
           subtitle={`${data} · ${w.autor}`}
           meta={<>
             {w.stan === "szkic" && <Chip tone="warning">szkic — do weryfikacji</Chip>}
+            {w.sprawdzono && <Chip>sprawdzono {dataKrotka(w.sprawdzono)}</Chip>}
             <Chip tone="accent">{RODZAJ_LABEL[w.rodzaj]}</Chip>
             <Chip tone="neutral">{levelName(w.poziom)}</Chip>
             {w.obrobka.map((o) => <Chip key={o} tone="neutral">{OBROBKA_LABEL[o]}</Chip>)}
@@ -66,6 +68,7 @@ export default function LabsWpisView({ w, body, nav = {} }: { w: WpisLabsDane; b
             <p className="ls-src-note">Do uzupełnienia — wpis nie ma jeszcze wskazanych źródeł.</p>
           </section>
         )}
+        {redakcja}
         <nav className="article-nav">
           <span>{nav.prev && <Link href={`/labs/${nav.prev.slug}`}>‹ {nav.prev.title}</Link>}</span>
           <Link href="/labs">GCat Labs</Link>
