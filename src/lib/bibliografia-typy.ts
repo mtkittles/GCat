@@ -1,5 +1,7 @@
 /* Typy, nazwy i filtrowanie bibliografii: bez importu rejestru źródeł, bo używa ich komponent w przeglądarce (dane buduje lib/bibliografia.ts). */
 
+import { norm, queryTerms } from "./searchNorm";
+
 export const RODZAJE = ["producenci", "uczelnie", "badania", "prasa", "normy", "sterowanie"] as const;
 export type RodzajZrodla = (typeof RODZAJE)[number];
 export const RODZAJ_NAZWA: Record<RodzajZrodla, string> = {
@@ -42,17 +44,17 @@ export const czyKopia = (url: string) => url.startsWith("https://web.archive.org
 export type Kolejnosc = "cytowania" | "nazwa";
 export interface FiltrBib { q: string; rodzaj: RodzajZrodla | ""; miejsce: RodzajMiejsca | ""; kolejnosc: Kolejnosc }
 
-/** Do porównań: małe litery, bez znaków diakrytycznych (Ł osobno, NFD go nie rozkłada), przekreślone o z klawiatury jak ⌀. */
-export const szukBib = (t: string) => t.toLocaleLowerCase("pl").replace(/ł/g, "l").replace(/ø/g, "⌀").normalize("NFD").replace(/\p{M}/gu, "");
+/** Słowo bez końcówki odmiany: „suwmiarki” znajduje też „Suwmiarka”. Krótkie słowa, numery norm i oznaczenia zostają całe. */
+const rdzen = (w: string) => (w.length >= 5 && /^[a-z]+$/.test(w) ? w.replace(/(?<=^.{4,})(?:ami|ach|owi|iem|ow|om|em|ie|ia|[aeiouy])$/, "") : w);
 
 /** Każde słowo zapytania musi wystąpić w opisie źródła albo w tytule strony, która je cytuje. */
 export function filtrujBib({ zrodla, miejsca }: DaneBib, f: FiltrBib): PozycjaBib[] {
-  const slowa = szukBib(f.q).split(/\s+/).filter(Boolean);
+  const slowa = queryTerms(f.q).map(rdzen);
   const wynik = zrodla.filter((z) => {
     if (f.rodzaj && z.r !== f.rodzaj) return false;
     if (f.miejsce && !z.m.some((i) => miejsca[i].k === f.miejsce)) return false;
     if (!slowa.length) return true;
-    const t = szukBib([z.s, z.d, z.c, z.n, ...z.m.map((i) => miejsca[i].t)].filter(Boolean).join(" "));
+    const t = norm([z.s, z.d, z.c, z.n, ...z.m.map((i) => miejsca[i].t)].filter(Boolean).join(" "));
     return slowa.every((x) => t.includes(x));
   });
   return f.kolejnosc === "nazwa" ? wynik.sort((a, b) => a.s.localeCompare(b.s, "pl")) : wynik;

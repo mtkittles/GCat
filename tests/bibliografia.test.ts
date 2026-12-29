@@ -38,6 +38,7 @@ describe("bibliografia", () => {
   it("szukanie bez polskich znaków, po wszystkich słowach i po tytule strony, która cytuje", () => {
     expect(id({ q: "lancuchy wymiarowe" })).toContain("prz-lancuchy");
     expect(id({ q: "Kuryjanski skrawaniem" })).toEqual(["kuryjanski"]);
+    expect(id({ q: "suwmiarki" })).toEqual(id({ q: "Suwmiarka" })); expect(id({ q: "suwmiarki" }).length).toBeGreaterThan(5); expect(id({ q: "iso 513" })).toContain("iso513");
     expect(id({ q: "zuzycie ostrza" }).length).toBeGreaterThan(5);
     expect(id({ q: "nie ma takiego słowa" })).toEqual([]);
     expect(id({ rodzaj: "normy", miejsce: "pomiar" })).toContain("iso1101"); expect(id({ rodzaj: "normy", miejsce: "pomiar" })).not.toContain("iso513");

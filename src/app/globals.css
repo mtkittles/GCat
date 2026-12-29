@@ -2775,6 +2775,7 @@ button.calc-preset.is-back:hover { border-color: var(--accent); color: var(--ink
 .calc-src { font-size: var(--fs-small); }
 .calc-src .ls-src-more > summary { border: 0; padding-block: 0; }
 .calc-src .ls-src-more > ul { margin-top: .5rem; }
+.calc-src-bib { margin: .6rem 0 0; } .calc-src-bib a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .25em; }
 .calc-src li { padding-left: .9rem; position: relative; }
 .calc-src li::before { content: ""; position: absolute; left: 0; top: .65em; width: 5px; height: 1px; background: var(--muted); }
 
