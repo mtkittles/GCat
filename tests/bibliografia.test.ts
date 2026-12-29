@@ -8,7 +8,7 @@ import { sources } from "@/content/nauka/sources";
 import { KALKULATORY } from "@/lib/kalkulatory";
 import { ZRODLA_KALK } from "@/lib/kalkulatory-zrodla";
 import { search } from "@/lib/searchIndex";
-import { ocen, odnosniki, raport, serwis, sprawdz } from "../scripts/sprawdz-odnosniki";
+import { kopia, ocen, odnosniki, raport, serwis, sprawdz } from "../scripts/sprawdz-odnosniki";
 
 const { dane, cytaty } = bibliografia();
 const F: FiltrBib = { q: "", rodzaj: "", miejsce: "", kolejnosc: "cytowania" }, id = (f: Partial<FiltrBib>) => filtrujBib(dane, { ...F, ...f }).map((z) => z.id);
@@ -57,6 +57,12 @@ describe("sprawdzanie odnośników", () => {
     expect((await sprawdz("https://a.pl", siec(() => 404))).stan).toBe("martwy");
     expect(await sprawdz("https://a.pl", siec(() => Object.assign(new TypeError("fetch failed"), { cause: { code: "ENOTFOUND" } })))).toMatchObject({ stan: "martwy", powod: "nie ma takiej domeny" });
     expect((await sprawdz("https://a.pl", siec(() => Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNRESET" } })))).stan).toBe("niepewny");
+  });
+  it("kopia w Internet Archive: krótkie zapytanie, a gdy puste, pełny spis", async () => {
+    const siec2 = (krotkie: unknown, spis: unknown) => (async (u: string) => Response.json(u.includes("/wayback/available") ? krotkie : spis)) as unknown as typeof fetch;
+    expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: { closest: { available: true, status: "200", url: "http://web.archive.org/web/1/https://a.pl/x" } } }, []))).toBe("https://web.archive.org/web/1/https://a.pl/x");
+    expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: {} }, [["timestamp", "original"], ["2025", "https://a.pl/x"]]))).toBe("https://web.archive.org/web/2025/https://a.pl/x");
+    expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: {} }, []))).toBeNull();
   });
   it("po czterech odmowach z rzędu nie pyta tego serwisu dalej", async () => {
     let n = 0; const w = await serwis(Array.from({ length: 9 }, (_, i) => ({ url: String(i) })), async (u) => { n++; return u === "2" ? { stan: "ok" } : { stan: "niepewny", powod: "odpowiedź 403" }; }, 0);

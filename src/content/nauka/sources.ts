@@ -354,7 +354,7 @@ export const sources: Record<string, Source> = {
   "iscar-zuzycie-frezowanie": {
     id: "iscar-zuzycie-frezowanie", short: "ISCAR — zużycie płytek frezarskich", author: "ISCAR",
     title: "Milling Inserts Wear Problems and Solutions — przyczyny i środki zaradcze (strona producenta)",
-    url: "https://www.iscar.com/products.aspx/countryid/1/productid/12356", accessed: "11/2026",
+    url: "https://web.archive.org/web/20250712231731/https://www.iscar.com/products.aspx/countryid/1/productid/12356", accessed: "12/2026",
   },
   "iscar-gwintowniki": {
     id: "iscar-gwintowniki", short: "ISCAR — formy nakroju gwintowników (DIN 2197)", author: "ISCAR",
@@ -365,7 +365,7 @@ export const sources: Record<string, Source> = {
   "cadem-rt": {
     id: "cadem-rt", short: "CADEM — promień naroża, posuw i chropowatość", author: "CADEM Technologies",
     title: "Insert nose radius chart — for feed rate selection in turning",
-    url: "https://cadem.com/?p=2527", accessed: "11/2026",
+    url: "https://cadem.com/insert-nose-radius-chart-turning/", accessed: "12/2026",
     note: "Wartości teoretyczne — rzeczywista chropowatość zależy od zużycia narzędzia, maszyny i drgań.",
     internal: "Strona podaje zależność (Rmax rośnie z kwadratem posuwu, maleje z promieniem naroża) i tabelę; sam wzór jest na obrazku, nie w tekście. Do zastąpienia źródłem książkowym, gdy będzie potwierdzone.",
   },
@@ -634,8 +634,8 @@ export const sources: Record<string, Source> = {
   // ── Technologia: mocowanie przedmiotu (raport 01–09, E4a) ──
   "sbctc-frezarka": {
     id: "sbctc-frezarka", short: "SBCTC — Introduction to Machining, frezarka", author: "Washington State Board for Community and Technical Colleges (SBCTC)",
-    title: "Introduction to Machining, rozdz. 9 cz. 2: Manual Vertical Milling Machines (podręcznik otwarty, CC BY 4.0)",
-    url: "https://openwa.pressbooks.pub/machining1/?p=691", accessed: "12/2026",
+    title: "Introduction to Machining, rozdz. 9: Manual Vertical Milling Machines (podręcznik otwarty, CC BY 4.0)",
+    url: "https://openwa.pressbooks.pub/intromachining1/part/chapter-9/", accessed: "12/2026",
     internal: "Potwierdzone WebFetch (12/2026): szczęka stała daje dokładną powierzchnię pionową prostopadłą do podstawy; szczęka ruchoma przesuwa się śrubą i dociska przedmiot do szczęki stałej; przedmiot dobija się do podkładek młotkiem z miękkim bijakiem.",
   },
   "utoronto-frezarka": {
@@ -1034,7 +1034,7 @@ export const sources: Record<string, Source> = {
   "msu-teoria-skrawania": {
     id: "msu-teoria-skrawania", short: "Michigan State University — teoria skrawania (slajdy)", author: "Michigan State University, College of Engineering (slajdy kursu ME 478)",
     title: "Material Removal Processes: Theory of Metal Machining",
-    url: "https://www.egr.msu.edu/~pkwon/me478/machining.pdf", accessed: "12/2026",
+    url: "https://web.archive.org/web/20260214083545/https://www.egr.msu.edu/~pkwon/me478/machining.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): r = to / tc < 1; tg φ = r cos α / (1 − r sin α); φ zwykle 10–35°, większy φ = mniejsze odkształcenie; wióry: nieciągły (kruche, mała prędkość), ciągły (ciągliwe, duża prędkość, mały posuw), ciągły z narostem (ciągliwe, mała i średnia prędkość), segmentowy (trudnoskrawalne, duża prędkość).",
   },
   "dobrzynski-pcbn-zuzycie": {
@@ -1485,7 +1485,7 @@ export const sources: Record<string, Source> = {
   "psu-material-removal": {
     id: "psu-material-removal", short: "Penn State — Material Removal Processes", author: "Pennsylvania State University, Engineering Science and Mechanics",
     title: "Material Removal Processes: Machining Processes — turning, drilling, milling, shaping, planing, broaching",
-    url: "https://sites.esm.psu.edu/courses/emch213d/links/manufacturing/metals/machining_operations.php", accessed: "12/2026",
+    url: "https://web.archive.org/web/20251205110525/https://sites.esm.psu.edu/courses/emch213d/links/manufacturing/metals/machining_operations.php", accessed: "12/2026",
     poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): angielskie nazwy metod, planing — ruch stołu z przedmiotem, broaching — wieloostrzowe narzędzie przesuwane wzdłuż osi.",
   },
@@ -1609,7 +1609,7 @@ export const sources: Record<string, Source> = {
     id: "hartner-rozwiertaki", short: "Hartner — katalog rozwiertaków", author: "Hartner",
     title: "Reibahlen / Reamers 2025 — rozwiertaki H7, zalecany naddatek na rozwiercanie (katalog producenta)",
     edition: "2025 (z dopiskiem „Edition 2026”)",
-    url: "https://www.hartner.de/wp-content/uploads/2025/12/HAR_Reibahlen_2025_EN_Web.pdf", accessed: "11/2026",
+    url: "https://web.archive.org/web/20260121200002/https://www.hartner.de/wp-content/uploads/2025/12/HAR_Reibahlen_2025_EN_Web.pdf", accessed: "12/2026",
     note: "Naddatki dla rozwiertaków tego producenta; inne narzędzia — według ich katalogu.",
   },
   "sandvik-rozwiercanie": {
@@ -1644,7 +1644,7 @@ export const sources: Record<string, Source> = {
   "haas-tokarka-tnc": {
     id: "haas-tokarka-tnc", short: "Haas — korekcja promienia naroża na tokarce", author: "Haas Automation",
     title: "Lathe Programming Workbook — Tool Nose Compensation (G40, G41, G42), Tool Tip Direction Charts",
-    url: "https://ise.ncsu.edu/wp-content/uploads/sites/11/2013/08/LatheProgrammingWorkbook-xlwb.pdf", accessed: "12/2026",
+    url: "https://web.archive.org/web/20250219135845/https://ise.ncsu.edu/wp-content/uploads/sites/11/2013/08/LatheProgrammingWorkbook-xlwb.pdf", accessed: "12/2026",
     control: "Haas; porównawczo, nie przenosić ustawień Haas na FANUC",
     note: "Kopia zeszytu Haas na serwerze uczelni (NC State University).",
     internal: "Potwierdzone WebFetch (22.12.2026): s. 58, 62 — korekcję włącza ruch G00 albo G01, na początku ruchu najazdu pozycja nie jest skorygowana; s. 72 — przed włączeniem korekcji co najmniej dwa promienie od detalu; s. 60 — toczenie zewnętrzne G42, wewnętrzne G41; s. 68–69 — promień w kolumnie RADIUS, kierunek ostrza w kolumnie TIP; s. 76 — przykład zewnętrzny z kierunkiem 3, s. 89 — wewnętrzny z kierunkiem 2; s. 79 — w Haas G42 w bloku P konturu.",
@@ -1688,7 +1688,7 @@ export const sources: Record<string, Source> = {
   "bossard-tolerancje": {
     id: "bossard-tolerancje", short: "Bossard — tolerancje ISO 286 (tabela)", author: "Bossard",
     title: "Tolerancje podstawowe i pola tolerancji wymiarów wewnętrznych wg ISO 286 (karta techniczna F-082)",
-    url: "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-082-en.pdf", accessed: "12/2026",
+    url: "https://www.bossard.com/au-en/knowledge-hub/resources/technical-information/basic-tolerances-and-tolerance-fields/", accessed: "12/2026",
     poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): powyżej 6 do 10 mm H7 = 0 / +0,015, powyżej 18 do 30 mm H7 = 0 / +0,021.",
   },
@@ -1995,7 +1995,7 @@ export const sources: Record<string, Source> = {
   "kitagawa-b208": {
     id: "kitagawa-b208", short: "Kitagawa — uchwyt przelotowy B-208", author: "Kitagawa",
     title: "B-200, wielkość B-208 — uchwyt trójszczękowy przelotowy ⌀210 mm (karta produktu)",
-    url: "https://www.kitagawa.global/in/products/power-chucks/open-centre-chucks/b-208", accessed: "12/2026",
+    url: "https://web.archive.org/web/20230331224800/https://www.kitagawa.global/in/products/power-chucks/open-centre-chucks/b-208", accessed: "12/2026",
   },
   "kitagawa-szczeki": {
     id: "kitagawa-szczeki", short: "Kitagawa — szczęki miękkie do uchwytów (katalog Cutwel)", author: "Kitagawa (Cutwel)",
@@ -2299,7 +2299,7 @@ export const sources: Record<string, Source> = {
   "iscar-zuzycie-toczenie": {
     id: "iscar-zuzycie-toczenie", short: "ISCAR — zużycie płytek tokarskich", author: "ISCAR",
     title: "Insert Wear Problems and Solutions: ISO Turn",
-    url: "https://www.iscar.com/products.aspx/countryid/3/productid/12344", accessed: "12/2026",
+    url: "https://web.archive.org/web/20210621184438/https://www.iscar.com/products.aspx/countryid/3/productId/12344", accessed: "12/2026",
     poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: karb — twarda powierzchnia materiału, zmieniać głębokość skrawania, mniejszy kąt przystawienia przy materiałach umacniających się; krater i przyłożenie — mniejsza prędkość; pęknięcia cieplne — skrawanie przerywane i zmienne podawanie cieczy.",
   },
@@ -2507,7 +2507,7 @@ export const sources: Record<string, Source> = {
   "osg-exocarb-wxs": {
     id: "osg-exocarb-wxs", short: "OSG — frezy EXOCARB WXL i WXS", author: "OSG",
     title: "EXOCARB® WXL® and WXS® — carbide end mills for pre-hardened and hardened steels",
-    url: "https://osgtool.com/exocarb-wxl-and-wxs", accessed: "12/2026",
+    url: "https://web.archive.org/web/20190825062616/https://osgtool.com/exocarb-wxl-and-wxs", accessed: "12/2026",
     poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): WXS do stali hartowanych (D2, A2, S7, H13, CPM), frezowanie do 65 HRC; WXL do metali nieżelaznych i stali do 55 HRC. Raport 01–09 podaje serię WXS-LN-EBD (OSG Shape It, lato 2019, s. 20).",
   },
@@ -3652,7 +3652,7 @@ export const sources: Record<string, Source> = {
   "iso-1938-1-saso": {
     id: "iso-1938-1-saso", short: "ISO 1938-1:2015 — sprawdziany graniczne", author: "ISO; wydanie identyczne SASO",
     title: "Geometrical product specifications (GPS) — Dimensional measuring equipment — Part 1: Plain limit gauges of linear size", edition: "2015 (SASO 2019)",
-    url: "https://www.saso.gov.sa/ar/Laws-And-Regulations/public_multimedia/Documents/SASO-ISO-1938-1-2019-E.pdf", accessed: "12/2026",
+    url: "https://web.archive.org/web/20260209115801/https://saso.gov.sa/ar/Laws-And-Regulations/public_multimedia/Documents/SASO-ISO-1938-1-2019-E.pdf", accessed: "12/2026",
     note: "W maju 2026 r. zastąpiło ją wydanie ISO 1938-1:2026.",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), WebFetch i wyszukiwarka 26.12.2026: tabl. 6: H = IT3 dla IT7 (tłoczek walcowy, sprawdzian szczękowy, pierścień); tabl. 8, 18–30 mm, IT7: T 21, z 3, α 0, y 3 µm; pkt 9: temperatura odniesienia 20 °C, strona nieprzechodnia nie może zacząć wchodzić; pkt 10: nieprzechodnia oznaczona na czerwono, przechodnia opcjonalnie na zielono. Wydanie 2026 (iso.org/standard/87858.html): przedmowa mówi o zmianie definicji 3.1.3, 3.1.4 i 3.2.1, cech typów B–K w rozdz. 5 oraz tablic 4 i 5; tablic z niego nie porównano.",
   },

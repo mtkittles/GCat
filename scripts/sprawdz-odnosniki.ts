@@ -53,7 +53,13 @@ export async function kopia(url: string, pobierz: typeof fetch = fetch): Promise
   try {
     const r = await pobierz(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(CZAS), headers: { "User-Agent": AGENT } });
     const k = ((await r.json()) as { archived_snapshots?: { closest?: { available: boolean; status: string; url: string } } }).archived_snapshots?.closest;
-    return k?.available && k.status === "200" ? k.url.replace(/^http:/, "https:") : null;
+    if (k?.available && k.status === "200") return k.url.replace(/^http:/, "https:");
+  } catch { /* dalej pełny spis kopii */ }
+  // krótkie zapytanie wyżej bywa puste mimo istniejącej kopii; spis CDX podaje ostatnią z odpowiedzią 200
+  try {
+    const r = await pobierz(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(url)}&output=json&filter=statuscode:200&fl=timestamp,original&limit=-1`, { signal: AbortSignal.timeout(CZAS * 2), headers: { "User-Agent": AGENT } });
+    const w = ((await r.json()) as string[][])[1];
+    return w ? `https://web.archive.org/web/${w[0]}/${w[1]}` : null;
   } catch { return null; }
 }
 

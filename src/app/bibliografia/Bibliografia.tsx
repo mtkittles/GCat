@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useEditMode } from "@/components/edycja/EditMode";
 import EmptyState from "@/components/ui/EmptyState";
-import { filtrujBib, MIEJSCA, MIEJSCE_NAZWA, RODZAJ_NAZWA, RODZAJE, type CytatBib, type DaneBib, type FiltrBib, type Kolejnosc, type PozycjaBib, type RodzajMiejsca, type RodzajZrodla } from "@/lib/bibliografia-typy";
+import { czyKopia, filtrujBib, MIEJSCA, MIEJSCE_NAZWA, RODZAJ_NAZWA, RODZAJE, type CytatBib, type DaneBib, type FiltrBib, type Kolejnosc, type PozycjaBib, type RodzajMiejsca, type RodzajZrodla } from "@/lib/bibliografia-typy";
 import { useAdmin } from "@/lib/edytor/admin";
 import { pl } from "@/lib/plural";
 
@@ -60,7 +60,7 @@ function Pozycja({ z, miejsca, ukryta, otwarta }: { z: PozycjaBib; miejsca: Dane
           ); })}
         </div>}
       </details>
-      {z.u && <a className="bib-otw" href={z.u} target="_blank" rel="noopener noreferrer">Otwórz źródło ↗{z.w && <small> dostęp {z.w}</small>}</a>}
+      {z.u && <a className="bib-otw" href={z.u} target="_blank" rel="noopener noreferrer">{czyKopia(z.u) ? "Kopia w Internet Archive ↗" : "Otwórz źródło ↗"}{z.w && <small> dostęp {z.w}</small>}</a>}
     </li>
   );
 }

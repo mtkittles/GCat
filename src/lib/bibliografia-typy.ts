@@ -36,6 +36,9 @@ export interface DaneBib { zrodla: PozycjaBib[]; miejsca: MiejsceBib[] }
 /** Cytowanie: numer miejsca, co źródło potwierdza, rozdział i strona. Wczytywane dopiero po rozwinięciu pozycji. */
 export type CytatBib = [miejsce: number, co: string, gdzie?: string];
 
+/** Adres prowadzi do kopii w Internet Archive, bo pierwotny przestał działać. */
+export const czyKopia = (url: string) => url.startsWith("https://web.archive.org/");
+
 export type Kolejnosc = "cytowania" | "nazwa";
 export interface FiltrBib { q: string; rodzaj: RodzajZrodla | ""; miejsce: RodzajMiejsca | ""; kolejnosc: Kolejnosc }
 
