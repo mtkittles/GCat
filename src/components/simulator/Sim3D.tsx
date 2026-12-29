@@ -13,7 +13,11 @@ import { axisAt, rotAt, type PartSeg } from "./multiaxis";
 import { allChunks, voxCarve, voxChunkMesh, voxInit, voxMeta, type VoxMeta } from "./voxel";
 import { stockBoxes } from "./pieces";
 import { carve, millMeta, ostre } from "./heightmap";
-import { glebiaOprawki, materialPolfabrykatu, materialZnikajacy, PlytkaMapy, WalekProfilu, zarysWalka } from "./polfabrykat3d";
+import { glebiaOprawki, ILE_SLADOW, materialPolfabrykatu, materialZnikajacy, PlytkaMapy, sladyKolizji, WalekProfilu, zarysWalka, type SladyKolizji } from "./polfabrykat3d";
+import { Ciecie, czoloPlytki, czoloPola, czoloWalca, czoloWalka } from "./przekroj3d";
+import { PasekPrzekroju, usePrzekroj } from "./PasekPrzekroju";
+import type { Kolizja } from "./kolizje";
+import { kolizjaTu } from "./useKolizje";
 import { kadr, osie, otoczenie, podloga, swiatlo } from "./scena3d";
 import { tor3d, type Tor3D } from "./tor3d";
 import { DOJAZD, innyProgram, poZmianieOkna, tlumienie, zapamietaj, zapamietana, type Okno } from "./kamera3d";
@@ -37,7 +41,8 @@ const OTWOROWE: Tool["kind"][] = ["drill", "spotdrill", "reamer", "tap"];
 const wezNarzedzie = (m: Map<string, Bryla3>, t: Tool, k: "cw" | "ccw", mode: SimMode) => { const kl = JSON.stringify([mode, k, t.kind, t.d, t.flutes, t.angle, t.corner, t.len, t.tip, t.shape]); return m.get(kl) ?? (m.set(kl, narzedzie3d(t, mode, k)), m.get(kl)!); };
 
 export interface Sim3DApi { exportStl: () => Blob | null }
-interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy; /** start z materiałem przezroczystym (pokaz wiercenia: widać otwór i tor w środku) */ ghostStart?: boolean; /** podpis „Obracaj palcem…” pod widokiem (w pokazie bez niego) */ hint?: boolean; /** odtwarzanie trwa: kręci się wrzeciono, lecą wióry i chłodziwo; po zatrzymaniu wszystko staje (decyzja Łukasza 2026-12-29) */ gra?: boolean }
+interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy; /** start z materiałem przezroczystym (pokaz wiercenia: widać otwór i tor w środku) */ ghostStart?: boolean; /** podpis „Obracaj palcem…” pod widokiem (w pokazie bez niego) */ hint?: boolean; /** odtwarzanie trwa: kręci się wrzeciono, lecą wióry i chłodziwo; po zatrzymaniu wszystko staje (decyzja Łukasza 2026-12-29) */ gra?: boolean; /** kolizje z kontroli programu (kolizje.ts): czerwony ślad na detalu */ kolizje?: Kolizja[] }
+const BEZ_KOLIZJI: Kolizja[] = [];
 
 
 /**
@@ -51,7 +56,7 @@ function gridMax() {
   return mem < 4 ? 240 : 340;
 }
 
-export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true, gra = false }: Props) {
+export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true, gra = false, kolizje = BEZ_KOLIZJI }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const showStockRef = useRef(showStock);
   const showPathRef = useRef(showPath);
@@ -83,6 +88,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const maCiecz = useMemo(() => program.lines.some((l) => l.state.coolant), [program]);
   const ruch = useRef<Ruch3>({ gra: false, obrot: { znak: 0, n: 0 }, wiory: true, ciecz: false, m08: false, kier: [1, 0], gora: 0, ostatnie: -1e9, rodzaj: "endmill", poprz: null, droga: 0, pole: 0 });
   const brylyN = useRef(new Map<string, Bryla3>());
+  const prz = usePrzekroj(program, lengths, progress, setup, mode, multi);
 
   // scena
   const [failed, setFailed] = useState<null | "no-webgl" | "error">(null);
@@ -142,7 +148,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const toolRef = useRef<Tool>(tool);
   const programRef = useRef(program);
   useEffect(() => { toolRef.current = tool; programRef.current = program; }, [tool, program]);
-  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: Tor3D | null; tool: THREE.Group; zaloz: (b: Bryla3, wjazd: boolean) => void; wiory: Wiory; naped: Naped; podlogaY: number; wysokosc: ((x: number, z: number) => number) | null; render: () => void; stockMat: THREE.MeshStandardMaterial; spodMat: THREE.MeshStandardMaterial } | null>(null);
+  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: Tor3D | null; tool: THREE.Group; zaloz: (b: Bryla3, wjazd: boolean) => void; wiory: Wiory; naped: Naped; podlogaY: number; wysokosc: ((x: number, z: number) => number) | null; render: () => void; stockMat: THREE.MeshStandardMaterial; spodMat: THREE.MeshStandardMaterial; ciecie: Ciecie; slady: SladyKolizji; /** pręt za profilem wałka, w uchwycie */ pret: { x0: number; x1: number; R: number } | null; /** narzędzie, które uderzyło, świeci na czerwono */ alarm: (r: Kolizja["rodzaj"] | null, blad: boolean) => void } | null>(null);
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
     if (!webglAvailable()) { queueMicrotask(() => setFailed("no-webgl")); return; }
@@ -200,14 +206,24 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     scene.add(uchwytN);
     const pamiec = brylyN.current, naped = new Naped(), wiory = new Wiory(ILE_WIOROW[jakosc], material), ciecz = new Chlodziwo(mode === "lathe"); scene.add(wiory.siatka, ciecz.grupa);
 
-    const stockMat = materialPolfabrykatu(WYGLAD[material]), spodMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material] }); // spód płytki, widoczny tylko od dołu
+    const slady = sladyKolizji(), ciecie = new Ciecie(jasny); part.add(ciecie.siatka);
+    const stockMat = materialPolfabrykatu(WYGLAD[material], slady), spodMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material] }); // spód płytki, widoczny tylko od dołu
     // materiał przezroczysty od startu (ghostStart) i po przebudowie sceny — jak przełącznik „Materiał przezroczysty”
     if (ghostRef.current) { stockMat.transparent = true; stockMat.opacity = 0.28; stockMat.depthWrite = false; }
     stockMat.visible = spodMat.visible = showStockRef.current;
+    ciecie.dodaj(stockMat, spodMat); renderer.localClippingEnabled = true;
+    let alarmT: string | null = null;
+    const alarm = (r: Kolizja["rodzaj"] | null, blad: boolean) => {
+      const kl = r && `${r}${blad}`; if (kl === alarmT) return; alarmT = kl;
+      const swieci = (m: THREE.Material, on: boolean) => { const q = m as THREE.MeshStandardMaterial; if (!q.emissive) return; q.emissive.setHex(on ? (blad ? 0xd01212 : 0xd97706) : 0); q.emissiveIntensity = on ? 0.62 : 1; };
+      // 0 ostrze, 1 oprawka, 2 płytka, 3 zagłębienia, 4 korpus głowicy
+      (toolMesh.material as THREE.Material[]).forEach((m, k) => swieci(m, !!r && (r === "oprawka" ? k === 1 || k === 3 : k !== 1 && k !== 3)));
+      scene.getObjectByName("chuck")?.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && m !== stockMat) swieci(m, r === "oprzyrzad"); });
+    };
     // Renderowanie na żądanie: klatka powstaje tylko po zmianie (ruch kamery, postęp, widok).
     // Bezczynna scena nie obciąża karty graficznej ani wątku strony.
     let dirty = true;
-    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as Tor3D | null, tool: uchwytN, zaloz, wiory, naped, podlogaY: -40, wysokosc: null as ((x: number, z: number) => number) | null, render: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, stockMat, spodMat };
+    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as Tor3D | null, tool: uchwytN, zaloz, wiory, naped, podlogaY: -40, wysokosc: null as ((x: number, z: number) => number) | null, render: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, stockMat, spodMat, ciecie, slady, pret: null as { x0: number; x1: number; R: number } | null, alarm };
     sceneRef.current = st;
 
     // Kadr: półfabrykat, uchwyt i miejsce na narzędzie nad nim, z marginesem na przyciski leżące na widoku.
@@ -230,7 +246,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const castAt = (cx: number, cy: number, r: DOMRect) => {
       ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      return ray.intersectObject(part, true).find((h) => (h.object as THREE.Mesh).material === stockMat && !!h.face);
+      return ray.intersectObject(part, true).find((h) => !!h.face && ((h.object as THREE.Mesh).material === stockMat ? !ciecie.odciety(h.point) : h.object === ciecie.siatka));
     };
     const onUp = (e: PointerEvent) => {
       const d = downAt; downAt = null;
@@ -328,7 +344,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const moved = controls.update();
         // po puszczeniu i wygaszeniu bezwładności — z powrotem pełna gęstość pikseli, jedna ostra klatka
         if (koniecRuchu && !moved && !ruchKamery.current) { koniecRuchu = false; if (renderer.getPixelRatio() !== pikseleSpoczynek) { renderer.setPixelRatio(pikseleSpoczynek); dirty = true; } }
-        if (dirty || moved) { dirty = false; ustawKrycie(); renderer.render(scene, camera); }
+        if (dirty || moved) { dirty = false; ustawKrycie(); ciecie.przedKlatka(camera.position, part); renderer.render(scene, camera); }
       } catch { queueMicrotask(() => setFailed("error")); return; }
       raf = requestAnimationFrame(loop);
     };
@@ -339,7 +355,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       renderer.setSize(w, h); okno = poZmianieOkna(camera, okno, w, h, touched);
       if (!touched) apply(lastView);
       // zmiana rozmiaru czyści płótno, więc obraz od razu, bez pustej klatki
-      dirty = false; ustawKrycie(); renderer.render(scene, camera);
+      dirty = false; ustawKrycie(); ciecie.przedKlatka(camera.position, part); renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
@@ -352,7 +368,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       renderer.domElement.removeEventListener("pointerup", onUp);
       ro?.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
-      envTex.dispose(); lampaCien(scene); wiory.zwolnij(); ciecz.zwolnij();
+      envTex.dispose(); lampaCien(scene); wiory.zwolnij(); ciecz.zwolnij(); ciecie.zwolnij();
       for (const b of pamiec.values()) b.geo.dispose(); pamiec.clear();
       renderer.dispose();
       el.innerHTML = "";
@@ -649,6 +665,13 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       }
     }
 
+    // pole przekroju z tych samych danych co bryła
+    const cc = cylRef.current, vv = voxRef.current, hh = hmRef.current;
+    if (isCyl(setup, mode)) { const A = (angleAt(program, lengths, progress) * Math.PI) / 180; st.ciecie.dane(cc ? (o, p, katy) => { if (p.rodzaj === "wycinek") katy.forEach((f, i) => czoloWalca(o, cc.h, cc.meta, A, f, i ? -1 : 1)); } : null, cc?.meta.axisZ ?? 0); }
+    else if (multi) st.ciecie.dane(vv ? (o, p) => { if (p.rodzaj === "plaszczyzna") czoloPola(o, vv.f, vv.meta, p.os, p.poz); } : null);
+    else if (mode === "mill") st.ciecie.dane(hh ? (o, p) => { if (p.rodzaj === "plaszczyzna") for (const q of hh.parts) czoloPlytki(o, q.geo.getAttribute("position").array, q.m, p.os, p.poz); } : null);
+    else { const pr = latheRef.current?.pr; st.ciecie.dane(pr ? (o, p, katy) => { if (p.rodzaj === "wycinek") { const petle = zarysWalka(pr); katy.forEach((f, i) => czoloWalka(o, petle, st.pret, f, i ? -1 : 1)); } } : null); }
+
     // zarys gwintu w otworach — przebudowa tylko, gdy zmienił się zestaw lub głębokość otworów
     if (mode === "mill" && !multi) {
       const holes = threadHoles(program, lengths, progress, setup, mode);
@@ -657,7 +680,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         threadKey.current = hk;
         if (st.threads) { st.part.remove(st.threads); disposeTree(st.threads); st.threads = null; }
         const tg = holes.length ? threadGroup(holes) : null;
-        if (tg) { st.threads = tg; st.part.add(tg); }
+        if (tg) { st.threads = tg; st.part.add(tg); tg.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) st.ciecie.dodaj(m); }); }
       }
     } else if (st.threads) { st.part.remove(st.threads); disposeTree(st.threads); st.threads = null; threadKey.current = ""; }
     st.render();
@@ -665,6 +688,27 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     if (broke) queueMicrotask(() => setFailed("error"));
   }, [program, lengths, progress, mode, setup, tool, failed, source, meshTick, multi, machineView, kin, total3d]);
   useEffect(() => () => { if (trailT.current) clearTimeout(trailT.current); }, []);
+
+  // Przekrój: płaszczyzna albo wycinek z suwaka; kreskowanie co 1/30 wielkości detalu.
+  useEffect(() => {
+    const st = sceneRef.current; if (!st || failed) return;
+    st.ciecie.ustaw(prz.stan, prz.podzialka); st.render();
+  }, [prz.stan, prz.podzialka, mode, failed]);
+
+  // Kolizje na przejechanej drodze: czerwony ślad na detalu, a w miejscu styku także narzędzie albo uchwyt.
+  useEffect(() => {
+    const st = sceneRef.current; if (!st || failed) return;
+    const u = st.slady, V = (p: Vec3) => toW(p, mode), tu = kolizjaTu(kolizje, progress);
+    const byly = kolizje.filter((k) => k.rodzaj === "material" && k.od <= progress + 1e-3).slice(-ILE_SLADOW);
+    byly.forEach((k, i) => {
+      const t = k.do > k.od ? Math.min(1, Math.max(0, (progress - k.od) / (k.do - k.od))) : 1, a = V(k.a), b = a.clone().lerp(V(k.b), t);
+      // walec na 4. osi obraca się ze stołem, więc miejsce styku przeliczamy do układu detalu
+      if (isCyl(setup, mode)) { const A = (-angleAt(program, lengths, k.od + 1e-4) * Math.PI) / 180, X = new THREE.Vector3(1, 0, 0), os = -setup.stock.oz; for (const q of [a, b]) { q.y -= os; q.applyAxisAngle(X, A); } }
+      u.uKa.value[i].set(a.x, a.y, a.z, k.r + (mode === "lathe" ? 0 : 1.2)); u.uKb.value[i].set(b.x, b.y, b.z, k.level === "error" ? 1 : 0.6);
+    });
+    u.uKn.value = byly.length; u.uKs.value = mode === "lathe" ? 1 : multi || isCyl(setup, mode) ? 2 : 0;
+    st.alarm(tu?.rodzaj ?? null, tu?.level === "error"); st.render();
+  }, [kolizje, progress, mode, failed, setup, program, lengths, multi]);
 
   // Materiał półfabrykatu (ustawienie albo komentarz programu) — kolor i połysk bez przebudowy sceny.
   useEffect(() => {
@@ -756,7 +800,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const g = uchwyt3d({ x: ch.zFace, chwyt: ch.jawLen, R: ch.R0, jawR: ch.jawR, bodyR: ch.bodyR, bodyLen: dlK }); g.name = "chuck"; g.rotation.x = st.naped.kat;
         // pręt od końca liczonego profilu przez szczęki do otworu uchwytu
         const pret = new THREE.CylinderGeometry(ch.R0, ch.R0, pr.z0 - x0 + 14, 96, 1, true); pret.rotateZ(Math.PI / 2); pret.translate((pr.z0 + x0 - 14) / 2, 0, 0);
-        g.add(new THREE.Mesh(pret, st.stockMat));
+        g.add(new THREE.Mesh(pret, st.stockMat)); st.pret = { x0: x0 - 14, x1: pr.z0, R: ch.R0 }; st.ciecie.przebuduj();
         g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = o.receiveShadow = true; } });
         st.scene.add(g);
         const bb = new THREE.Box3(new THREE.Vector3(x0 - dlK, -ch.bodyR, -ch.bodyR), new THREE.Vector3(Math.max(pr.z1, 0) + 2, ch.bodyR, ch.bodyR)), koniec = Math.max(pr.z1, 0);
@@ -873,6 +917,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
               <button key={k} onClick={(e) => { setView(k); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>{l}</button>
             ))}
             <button onClick={toggleGhost} aria-pressed={ghost}>{ghost ? "Materiał pełny" : "Materiał przezroczysty"}</button>
+            <button className="view3d-sw" role="switch" aria-checked={prz.on} onClick={(e) => { prz.przelacz(); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>Przekrój<PrzelacznikZnak on={prz.on} maly /></button>
             {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView}>{machineView ? "Detal nieruchomy, narzędzie pochylone" : "Ruch stołu (jak na maszynie)"}</button>}
             {onTogglePath && <button onClick={onTogglePath} aria-pressed={!showPath}>{showPath ? "Ukryj tor narzędzia" : "Pokaż tor narzędzia"}</button>}
             <button className="view3d-sw" role="switch" aria-checked={wioryOn} onClick={() => setWioryOn(!wioryOn)}>Wióry<PrzelacznikZnak on={wioryOn} maly /></button>
@@ -891,12 +936,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           <button onClick={toggleGhost} aria-pressed={ghost} title="Półfabrykat półprzezroczysty — widać gotowy detal w jego wnętrzu">
             Przezroczysty
           </button>
+          <button onClick={prz.przelacz} aria-pressed={prz.on} title={mode === "lathe" ? "Wycięta część wałka: widać otwór, gwint i nóż w środku" : "Detal przecięty płaszczyzną: widać głębokość kieszeni i otworów"}>Przekrój</button>
           {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView} title="Widok maszyny stół–stół: obraca się detal, wrzeciono stoi pionowo">Stół</button>}
           {onTogglePath && <button onClick={onTogglePath} aria-pressed={showPath} title="Tor narzędzia na podglądzie">Tor</button>}
           <button onClick={() => setWioryOn(!wioryOn)} aria-pressed={wioryOn} title="Wióry podczas odtwarzania. Kształt zależy od zabiegu i materiału, wielkość, lot i obroty na podglądzie są poglądowe">Wióry</button>
           {maCiecz && <button onClick={() => setCieczOn(!cieczOn)} aria-pressed={cieczOn} title="Strugi chłodziwa w blokach z włączonym M08">Chłodziwo</button>}
           <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">Miara</button>
         </div></div>
+        {prz.on && <PasekPrzekroju p={prz} />}
         {(measure || meas.length > 0) && (
           <div className="m3d" aria-live="polite">
             {measure && (

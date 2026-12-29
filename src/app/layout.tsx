@@ -35,6 +35,7 @@ import "./narzedzie3d.css";
 import "./obszary.css";
 import "./pulpit.css";
 import "./kroki.css";
+import "./sim-funkcje.css";
 import "./ruch.css";
 
 // Czcionki z repozytorium (src/app/fonts, licencja OFL): build nie pobiera nic z Google Fonts.

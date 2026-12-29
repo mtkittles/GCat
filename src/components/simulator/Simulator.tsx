@@ -5,18 +5,18 @@ import { jakoscDla, materialZProgramu, urzadzenie, useJakosc3d } from "./wyglad3
 import { mono } from "./canvasFont";
 import { useLightTheme } from "./simTheme";
 import { SIM_DARK, SIM_LIGHT } from "./simPalette";
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { formatTime, validate, type StockBox } from "@/lib/parser/validate";
+import { formatTime, validate, type Issue, type StockBox } from "@/lib/parser/validate";
 import { applyCompensation, noseOf } from "./compensation";
 import { autoStartOk, reduceMotion } from "./motion";
-import { initLatheProfile, latheProfileCached, type LatheCache, latheChuck, latheCollisions } from "./latheStock";
+import { initLatheProfile, latheProfileCached, type LatheCache, latheChuck } from "./latheStock";
 import { latheOutline } from "./latheInsert";
 import { setLayout, useSimLayout, type SimView } from "./simLayout";
 import { stockBoxes } from "./pieces";
-import { cylCollisions, isCyl } from "./cylinder";
+import { isCyl } from "./cylinder";
 import { drawUnrolled, type UnrollCache } from "./unrolled";
 import SetupPanel from "./SetupPanel";
 import LearnPanel, { BlockChanges } from "./LearnPanel";
@@ -57,7 +57,11 @@ import { segSeconds } from "@/lib/parser/stats";
 import { useMedia } from "@/lib/ui/prefs";
 import { useSimBarSlot } from "./simBarSlot";
 import { framed } from "./frame";
-import { KROK_SUWAKA, miejsce, opisObrotow, opisRef, opisWrz, opisX, wierszeObrotow, zSuwaka } from "./odczyt";
+import { miejsce, opisObrotow, opisRef, opisWrz, opisX, wierszeObrotow } from "./odczyt";
+import OsCzasu from "./OsCzasu";
+import { kolizjaTu, useKolizje } from "./useKolizje";
+import { osCzasu, zabiegi, type KartaZabieg } from "./zabiegi";
+import type { Kolizja } from "./kolizje";
 import { progressAfterLine, progressAtLine } from "./seek";
 import { PROG_LINE_EVENT, progHash, type ProgLineDetail } from "@/lib/progHash";
 const GcodeEditor = dynamic(() => import("./GcodeEditor"), { ssr: false, loading: () => <div className="gcode-editor skel skel-code" style={{ minHeight: 200 }} role="status" aria-busy="true" aria-label="Wczytywanie edytora" /> });
@@ -101,6 +105,8 @@ interface Props {
   lesson?: boolean;
   /** Widok na starcie w trybie osadzonym (treści: <Sim widok="3d">). Wiercenie i gwintowanie — 3D, bo z góry otwór to punkt. */
   initialView?: "2d" | "3d";
+  /** Karta programu z galerii: nazwy zabiegów na osi czasu. */
+  karta?: KartaZabieg[];
 }
 
 type MTab = "code" | "sim" | "tools" | "set";
@@ -117,7 +123,7 @@ const ZMIN = 0.5, ZMAX = 80;
 /** Paleta bieżąca kanwy 2D — rysowanie przepisuje do niej SIM_DARK albo SIM_LIGHT (simPalette.ts). */
 const COLORS = { ...SIM_DARK };
 
-export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, deviation = null, lesson = false, initialView = "2d" }: Props) {
+export default function Simulator({ source, mode = "mill", editable = true, onSourceChange, compact = false, autoplay = false, controls = false, dialect = "fanuc", allow3d = true, stock: stockProp, tools: toolsProp, showcase = false, codeTop, settingsExtra, fileItems, appLayout = false, reference, deviation = null, lesson = false, initialView = "2d", karta }: Props) {
   const [units, setUnits] = useState<"auto" | "mm" | "inch">("auto");
   // Kinematyka frezarki 4/5-osiowej: „auto” — z liter osi w programie (B → B/C, inaczej A/C).
   const [kinSel, setKinSel] = useState<Kin | "auto">("auto");
@@ -222,14 +228,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const cutZs = useMemo(() => { const z: number[] = []; for (const sg of program.segments) if (sg.kind !== "rapid" && sg.kind !== "dwell") z.push(sg.from.z, sg.to.z); return z; }, [program]);
   // promień narzędzia aktywnego w bloku z G41/G42 (dojazd sprawdzany względem właściwego freza)
   const compR = useMemo(() => (tool: number | null) => cuttingRadius(toolOf(setup, tool, mode)), [setup, mode]);
-  const issues = useMemo(() => {
-    const base = validate(program, dialect, stockBox, undefined, compR);
-    // 4. oś: kolizje z uchwytem i konikiem; tokarka: kolizje ze szczękami uchwytu
-    const extra = isCyl(setup, mode) ? cylCollisions(program, setup) : mode === "lathe" ? latheCollisions(program, program.segments, setup) : [];
-    return extra.length ? [...base, ...extra].sort((a, b) => a.line - b.line) : base;
-  }, [program, dialect, stockBox, compR, setup, mode]);
-  const errorLines = useMemo(() => issues.filter((i) => i.level === "error").map((i) => i.line), [issues]);
-  const warnLines = useMemo(() => [...new Set([...issues.filter((i) => i.level === "warn").map((i) => i.line), ...(deviation?.lines ?? [])])], [issues, deviation]);
+  const uwagiProgramu = useMemo(() => validate(program, dialect, undefined, undefined, compR), [program, dialect, compR]);
 
   // narzędzia użyte w programie -> uzupełnij tabelę
   const { usedTools, toolNotes } = useMemo(() => {
@@ -315,6 +314,16 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     return { min, max };
   }, [partSegs, program, mode, showStock, compact, showcase, stockBox, refSegments]);
   const lengths = useMemo(() => segments.map(playLength), [segments]);
+  // kolizje na bieżącym materiale, liczone w tle (kolizje.ts); pokaz na stronie i miniatury ich nie potrzebują
+  const styki = useKolizje(program, segments, lengths, setup, mode, !showcase && !compact);
+  const issues = useMemo<Issue[]>(() => {
+    if (!styki.length) return uwagiProgramu;
+    const byly = new Set<string>(), w = styki.filter((k) => { const q = `${k.line}:${k.rodzaj}`; return byly.has(q) ? false : !!byly.add(q); });
+    // „G00 w dół poniżej zera” na linii z prawdziwą kolizją powtarzałoby to samo
+    return [...uwagiProgramu.filter((i) => !(/^G00 w dół/.test(i.msg) && byly.has(`${i.line}:material`))), ...w].sort((x, y) => x.line - y.line);
+  }, [uwagiProgramu, styki]);
+  const errorLines = useMemo(() => issues.filter((i) => i.level === "error").map((i) => i.line), [issues]);
+  const warnLines = useMemo(() => [...new Set([...issues.filter((i) => i.level === "warn").map((i) => i.line), ...(deviation?.lines ?? [])])], [issues, deviation]);
   // fragment kodu w opisie artykułu (data-prog-line) ustawia ten symulator na wskazanej linii — standard treści 2026-11-22
   const srcHash = useMemo(() => progHash(source), [source]);
   useEffect(() => {
@@ -363,6 +372,9 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     }
     stopAtRef.current = stops[sbkTarget.current]?.at ?? Infinity;
   }, [playing, runMode, stops]);
+  // kolizja zatrzymuje odtwarzanie w miejscu styku; CYCLE START jedzie dalej
+  const stykiRef = useRef<number[]>([]);
+  useEffect(() => { stykiRef.current = styki.filter((k) => k.stop).map((k) => k.od); }, [styki]);
 
   // pętla animacji
   useEffect(() => {
@@ -384,12 +396,12 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         raf = requestAnimationFrame(tick);
         return;
       }
-      const r = advance(p, dt, { segments, lengths, marks, feed, mode: runMode, stopAt: stopAtRef.current, base });
+      const styk = stykiRef.current.find((x) => x > p + 1e-3) ?? Infinity, r = advance(p, dt, { segments, lengths, marks, feed, mode: runMode, stopAt: Math.min(stopAtRef.current, styk), base });
       progressRef.current = r.p;
       setProgress(r.p);
       if (r.stop && !(showcase && r.p >= total)) {
         const idx = sbkTarget.current;
-        if (idx !== null) setSbk({ idx, p: r.p });
+        if (idx !== null && r.p >= stopAtRef.current - 1e-6) setSbk({ idx, p: r.p });
         setPlaying(false);
         return;
       }
@@ -422,6 +434,17 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const togglePlay = () => (playing ? feedHold() : cycleStart());
   // czas programu (przy zaprogramowanym F) pod bieżącym punktem — do kapsuły statusu
   const cumSecs = useMemo(() => cumulativeSeconds(segments, (sg) => segSeconds(sg, program)), [segments, program]);
+  const opisNarzedzia = useCallback((t: number | null) => { const n = toolOf(setup, t, mode); return { t: slowoT(t, mode), nazwa: `${TOOL_LABEL[n.kind]} ${isLatheTool(n.kind) ? `rε ${n.d}` : `⌀${n.d}`}` }; }, [setup, mode]);
+  const os = useMemo(() => osCzasu(zabiegi(program, segments, marks, cumSecs, karta, (t) => (t === null ? "Program" : `${slowoT(t, mode)} ${opisNarzedzia(t).nazwa}`)), marks, cumSecs), [program, segments, marks, cumSecs, karta, mode, opisNarzedzia]);
+  const kolizja = kolizjaTu(styki, progress);
+  /** Uwaga walidatora → miejsce w symulacji: kolizja dokładnie w punkcie styku, reszta na początku bloku. */
+  const doUwagi = (i: Issue) => { const p = "od" in i ? (i as Kolizja).od : progressAtLine(segments, lengths, i.line); if (p !== null) { userPlay(false); setProgress(p); } };
+  const dymekKolizji = kolizja && (
+    <div className={`kol-dymek is-${kolizja.level}`} role="status">
+      <b>{kolizja.level === "error" ? "Kolizja" : "Uwaga"}, linia {kolizja.line + 1}</b>
+      <span>{kolizja.msg}</span>
+    </div>
+  );
 
   // aktualna linia i pozycja narzędzia
   const { line: motionLine, i: segIdx, pos: currentPos } = useMemo(() => miejsce(segments, lengths, progress, total), [segments, progress, lengths, total]);
@@ -1045,6 +1068,13 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       for (const r of deviation.out) if (r.length > 1) poly(r);
       ctx.restore();
     }
+    // kolizje na przejechanej drodze: pas szerokości narzędzia od pierwszego styku do końca styku
+    if (!compact && !showcase) for (const k of styki) {
+      if (k.rodzaj === "ostrze" || k.od > progress + 1e-3) continue;
+      const u = k.do > k.od ? Math.min(1, (progress - k.od) / (k.do - k.od)) : 1, [ax, ay] = P(k.a), [bx, by] = P({ x: k.a.x + (k.b.x - k.a.x) * u, y: k.a.y + (k.b.y - k.a.y) * u, z: k.a.z + (k.b.z - k.a.z) * u });
+      ctx.save(); ctx.lineCap = "round"; ctx.strokeStyle = k.level === "error" ? COLORS.devMiss : COLORS.rapid; ctx.globalAlpha = 0.42; ctx.lineWidth = Math.max(7, mode === "mill" ? 2 * k.r * scale : 7);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx + 0.01, by); ctx.stroke(); ctx.restore();
+    }
     // narzędzie
     const [tx, ty] = P(currentPos);
     // Narzędzie: obrys o rzeczywistej średnicy plus krzyż w osi wrzeciona.
@@ -1130,7 +1160,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       ctx.restore();
     }
 
-  }, [light, program, segments, segIdx, progress, lengths, total, mode, compact, showcase, currentPos, setup, activeTool, activeLine, activeToolNo, probe, resizeTick, fs, showStock, comp, showComp, latheStockBox, appLayout, layout.hud, layout.zero, showRef, refSegments, refProgram, deviation, stockBox, zeroMark, viewBounds, multi, partSegs, kin, source, showPath, showRapid, showGrid, pv, cutZs, zoom, meas, picks, placing, pending, hover, measure, mTool]);
+  }, [light, program, segments, segIdx, progress, lengths, total, mode, compact, showcase, currentPos, setup, styki, activeTool, activeLine, activeToolNo, probe, resizeTick, fs, showStock, comp, showComp, latheStockBox, appLayout, layout.hud, layout.zero, showRef, refSegments, refProgram, deviation, stockBox, zeroMark, viewBounds, multi, partSegs, kin, source, showPath, showRapid, showGrid, pv, cutZs, zoom, meas, picks, placing, pending, hover, measure, mTool]);
 
   /** Bieżący punkt we współrzędnych programu (po odjęciu przesunięć układu i obrotu). */
   const progPos = st ? inverseFrames(currentPos, st) : currentPos;
@@ -1392,8 +1422,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <OverrideKnob value={feed} onChange={setFeed} label="Override posuwu (FEED)" size={showcase ? 40 : 46} />
         <span className="sp-feed-cap" aria-hidden><b>FEED</b><span>%</span></span>
       </div>
-      <input type="range" className="sim-scrub" min={0} max={total || 1} step={KROK_SUWAKA} value={progress} style={{ "--p": `${total ? (100 * progress) / total : 0}%` } as CSSProperties}
-        onChange={(e) => { userPlay(false); setProgress(zSuwaka(Number(e.target.value), total)); }} aria-label="Postęp programu" />
+      <OsCzasu os={os} progress={progress} skok={(p) => { userPlay(false); setProgress(p); }} kolizje={styki} light={light} wiersz={!!appLayout} narzedzie={opisNarzedzia} />
     </div>
   );
 
@@ -1790,7 +1819,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           )}
           {issues.length > 0 && (
             <ul className="sim-issues">
-              {issues.map((i, k) => <li key={k} className={i.level}><b>linia {i.line + 1}</b> {i.msg}</li>)}
+              {issues.map((i, k) => <li key={k} className={i.level}><button type="button" onClick={() => doUwagi(i)} title="Pokaż to miejsce w symulacji">linia {i.line + 1}</button> {i.msg}</li>)}
             </ul>
           )}
           {lesson ? <details className="sim-lines-more"><summary>Opis bloków</summary>{simLines}</details> : simLines}
@@ -1830,8 +1859,9 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             <canvas ref={canvasRef} className={`sim-canvas sim-canvas-2d${measure ? " is-measure" : ""}`} style={{ height: compact ? 220 : tall ? "62vh" : 380, touchAction: "none" }} {...canvasEvents} />
             {view !== "3d" && zoomTools}
           </div>
-          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} /></Sim3DBoundary></div>}
+          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} kolizje={styki} /></Sim3DBoundary></div>}
           {asideOver && stateAside}
+          {dymekKolizji}
         </div>
         {asideRight && stateAside}
         {appLayout && !compact && (
@@ -1936,9 +1966,9 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             onClose={() => { setFs(false); setSheet(false); }}
             title={mode === "lathe" ? "Toczenie" : "Frezowanie"}
             toolbar={viewSwitch}
-            view={show3d
-              ? <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} /></Sim3DBoundary>
-              : <div className="c2d c2d-fs"><canvas ref={fsCanvasRef} className={`fs-canvas${measure ? " is-measure" : ""}`} style={{ touchAction: "none" }} {...canvasEvents} />{zoomTools}</div>}
+            view={<>{show3d
+              ? <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} kolizje={styki} /></Sim3DBoundary>
+              : <div className="c2d c2d-fs"><canvas ref={fsCanvasRef} className={`fs-canvas${measure ? " is-measure" : ""}`} style={{ touchAction: "none" }} {...canvasEvents} />{zoomTools}</div>}{dymekKolizji}</>}
             status={statusStrip}
             transport={transportBar}
             sheetOpen={sheet}
@@ -1950,7 +1980,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
                 <GcodePad onInsert={(t) => editorRef.current?.insert(t)} />
                 {issues.length > 0 && (
                   <ul className="sim-issues">
-                    {issues.slice(0, 8).map((i, k) => <li key={k} className={i.level}><b>linia {i.line + 1}</b> {i.msg}</li>)}
+                    {issues.slice(0, 8).map((i, k) => <li key={k} className={i.level}><button type="button" onClick={() => doUwagi(i)} title="Pokaż to miejsce w symulacji">linia {i.line + 1}</button> {i.msg}</li>)}
                   </ul>
                 )}
               </div>

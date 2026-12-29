@@ -231,7 +231,7 @@ export default function SimPage({ programs: PROGRAMS }: { programs: LibProgram[]
         <Link href="/programy" className="sim-bar-lib"><span className="lbl-long">Galeria programów →</span><span className="lbl-short">Galeria →</span></Link>
       </div>
       {picker}
-      <Simulator appLayout source={src} onSourceChange={setSrc} mode={mode} dialect={dialect} stock={stock} tools={tools}
+      <Simulator appLayout source={src} onSourceChange={setSrc} mode={mode} dialect={dialect} stock={stock} tools={tools} karta={cur?.ops}
         codeTop={<>{programTabs}</>}
         fileItems={<>
           <button type="button" onClick={() => copyText(src, "Skopiowano kod programu")}><Copy aria-hidden /> Kopiuj kod</button>

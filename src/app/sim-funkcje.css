@@ -1,0 +1,84 @@
+/* Symulator, paczka 3 (2026-12-29): oś czasu z zabiegami, dymek kolizji, pasek przekroju. */
+
+/* ───────────── oś czasu ───────────── */
+.osc { flex: 1 1 100%; order: 10; min-width: 0; position: relative; display: grid; gap: .3rem; }
+.osc-g { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .3rem; align-items: center; }
+.osc-k { display: grid; place-items: center; width: 40px; height: 34px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--ink-2); }
+.osc-k:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+.osc-k:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.osc-op { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; min-height: 34px; padding: 0 .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); text-align: left; }
+.osc-op:hover, .osc-op[aria-expanded="true"] { border-color: var(--line-strong); background: var(--surface-2); }
+.osc-op > i, .osc-l i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.osc-nr { font: 700 var(--fs-label)/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.osc-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-aux); font-weight: 600; }
+.osc-t { font: 500 var(--fs-label)/1 var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.osc-t b { color: var(--ink); font-weight: 700; margin-right: .35rem; }
+@media (max-width: 480px) { .osc-op { gap: .4rem; padding: 0 .5rem; } .osc-t b, .osc-t > span { display: none; } }
+
+/* pasek: odcinki zabiegów pod przezroczystym suwakiem; koniec odcinka i kciuk suwaka liczą się od tej samej szerokości */
+.osc-p { position: relative; height: 26px; }
+.osc-seg { position: absolute; inset: 0 9px; }
+.osc-seg > span { position: absolute; top: 8px; height: 10px; padding-right: 2px; background-clip: content-box; background-color: color-mix(in srgb, var(--k) 26%, var(--surface-2)); overflow: hidden; transition: top .18s ease, height .18s ease; }
+.osc-seg > span:last-child { padding-right: 0; }
+.osc-seg > span.is-on { top: 6px; height: 14px; }
+.osc-seg > span:first-child { border-radius: 5px 0 0 5px; }
+.osc-seg > span:last-child { border-radius: 0 5px 5px 0; }
+.osc-seg > span:only-child { border-radius: 5px; }
+.osc-seg b { display: block; height: 100%; background: var(--k); transform-origin: 0 50%; }
+.sim-panel .osc-p .sim-scrub { position: absolute; inset: 0; width: 100%; height: 26px; }
+.osc .osc-p input.sim-scrub::-webkit-slider-runnable-track { background: none; border-color: transparent; }
+.osc .osc-p input.sim-scrub::-moz-range-track { background: none; border-color: transparent; }
+.osc .osc-p input.sim-scrub::-moz-range-progress { background: none; }
+.osc-u { position: absolute; top: -9px; width: 24px; height: 18px; margin-left: -12px; padding: 0; border: 0; background: none; --c: var(--red); }
+.osc-u.is-warn { --c: var(--amber); }
+.osc-u::after { content: ""; position: absolute; left: 6px; top: 4px; border: 6px solid transparent; border-top: 9px solid var(--c); border-bottom: 0; }
+.osc-u:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 4px; }
+
+.osc-l { position: absolute; z-index: 30; left: 0; right: 0; bottom: calc(100% + .4rem); max-height: min(46vh, 380px); overflow: auto; margin: 0; padding: .3rem; list-style: none; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 14px 40px rgba(0, 0, 0, .22); }
+.osc-l button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; min-height: 44px; padding: .35rem .6rem; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); text-align: left; }
+.osc-l button:hover { background: var(--surface-2); }
+.osc-l button[aria-current] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.osc-ln { font-size: var(--fs-aux); font-weight: 600; line-height: 1.25; }
+.osc-ln small { display: block; font-size: var(--fs-label); font-weight: 500; color: var(--muted); }
+.osc-lt { font: 600 var(--fs-label)/1 var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ───────────── kolizja ───────────── */
+.kol-dymek { position: absolute; z-index: 6; left: .6rem; right: .6rem; bottom: .6rem; width: fit-content; max-width: min(34rem, calc(100% - 1.2rem)); display: grid; gap: .15rem; padding: .55rem .75rem; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-left: 4px solid var(--c); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 8px 26px rgba(0, 0, 0, .18); font-size: var(--fs-small); line-height: 1.4; --c: var(--red); --ci: var(--red-ink); animation: kol-wejscie .22s var(--ruch, ease) both; }
+/* kanwa 2D ma w prawym dolnym rogu powiększanie i miarkę */
+@media (min-width: 561px) { .stage-view.v-2d > .kol-dymek { max-width: min(34rem, calc(100% - 11rem)); } }
+@media (max-width: 560px) { .stage-view.v-2d > .kol-dymek { bottom: 3.6rem; } }
+.kol-dymek.is-warn { --c: var(--amber); --ci: var(--amber-ink); }
+.kol-dymek b { color: var(--ci); }
+@keyframes kol-wejscie { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .kol-dymek { animation: none; } .osc-seg > span { transition: none; } }
+.sim-issues li button { padding: 0; border: 0; background: none; color: inherit; font: 700 1em/1.3 var(--font-mono); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.sim-issues li button:hover { text-decoration-color: currentColor; }
+.fs-view > .kol-dymek { height: auto; }
+
+/* ───────────── przekrój: pasek na podglądzie 3D ───────────── */
+.prz-pasek { position: absolute; z-index: 4; left: 50%; bottom: .6rem; translate: -50% 0; width: min(30rem, calc(100% - 1.2rem)); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .3rem 1rem; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(10px); }
+.prz-pasek.is-wal { grid-template-columns: minmax(0, 1fr); width: min(22rem, calc(100% - 1.2rem)); }
+.prz-g { display: grid; gap: .35rem; justify-items: start; }
+.prz-os button { min-width: 44px; }
+.prz-n { display: inline-flex; align-items: center; gap: .5rem; min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-label); font-weight: 600; white-space: nowrap; }
+/* telefon: przyciski i przełącznik w jednym wierszu, pod nimi sam suwak z wartością; w artykule wszystko w jednym wierszu */
+@media (max-width: 560px) {
+  .prz-pasek, .prz-pasek.is-wal { grid-template-columns: minmax(0, 1fr); gap: .1rem; width: calc(100% - 1rem); bottom: .5rem; padding: .35rem .55rem; }
+  .prz-g { display: flex; align-items: center; justify-content: space-between; }
+  .prz-os { padding: 2px; }
+  .prz-os button { min-height: 32px; padding: 0 .7rem; }
+  .prz-pasek .ws-row:not(.rz-pole) { grid-template: 2.5rem / 2.5rem minmax(0, 1fr) 3.5rem 2.5rem; gap: 0 .45rem; align-items: center; }
+  .prz-pasek .ws-tor > .kn { grid-area: 1 / 2; }
+  .prz-pasek .ws-val { grid-area: 1 / 3; }
+  .prz-pasek .kn-krok { grid-area: 1 / 1; min-height: 0; height: 2.5rem; align-self: center; } .prz-pasek .kn-krok:last-child { grid-column: 4; }
+  .prz-pasek .ws-sym { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .showcase .prz-pasek:not(.is-wal) { grid-template-columns: auto minmax(0, 1fr); gap: .5rem; }
+  .showcase .prz-n, .showcase .prz-pasek .kn-krok { display: none; }
+  .showcase .prz-pasek .ws-row:not(.rz-pole) { grid-template-columns: 0 minmax(0, 1fr) 3.5rem 0; }
+}
+.stage-view:has(.prz-pasek) > .kol-dymek, .fs-view:has(.prz-pasek) > .kol-dymek { bottom: 6.4rem; }
+@media (max-width: 560px) { .stage-view:has(.prz-pasek) > .kol-dymek, .fs-view:has(.prz-pasek) > .kol-dymek { bottom: 6.6rem; } }
+.view3d:has(.prz-pasek) .m3d { bottom: 6.4rem; }
+.prz-os button[aria-pressed="true"], .prz-os button[aria-pressed="true"]:hover { background: var(--accent); color: var(--on-accent); }
+/* telefon w artykułach i zadaniach: grupa przycisków widoku w jednym rzędzie, przewijana w bok, żeby nie zasłaniała modelu */
+@media (max-width: 560px) { .view3d-bar > div { flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .view3d-bar > div::-webkit-scrollbar { display: none; } .view3d-bar button { flex: none; } }

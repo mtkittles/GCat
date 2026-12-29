@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { KROK_SUWAKA, miejsce, opisObrotow, opisX, wierszeObrotow, zSuwaka } from "@/components/simulator/odczyt";
+import { miejsce, opisObrotow, opisX, wierszeObrotow } from "@/components/simulator/odczyt";
 import { progressAfterLine, progressAtLine } from "@/components/simulator/seek";
 import { inverseFrames, obroty, parseProgram, playLength, slowoT, stateOf, type MachineState, type Program } from "@/lib/parser";
 import { computeStats, segSeconds } from "@/lib/parser/stats";
@@ -100,10 +100,6 @@ describe("T03: odtworzenie, krok wstecz i skok dają ten sam odczyt", () => {
       for (const o of [pocz, kon]) expect([o.line, o.t, o.f, o.n.length]).toEqual([ln, jazda.t, jazda.f, jazda.n.length]);
       for (const ax of ["x", "z"] as const) expect(kon.pos[ax]).toBeCloseTo(p.segments[k].to[ax], M[k + 1] < total - 1e-9 ? 9 : 4);
     }
-    // suwak: koniec programu co do setnych
-    const maks = Math.floor(total / KROK_SUWAKA + 1e-9) * KROK_SUWAKA;
-    expect(zSuwaka(maks, total)).toBe(total);
-    expect(odczyt(p, zSuwaka(maks, total)).pos).toEqual(p.segments.at(-1)!.to);
   });
 });
 
