@@ -253,7 +253,7 @@ function tag(ctx: CanvasRenderingContext2D, W: number, H: number, x: number, y: 
   ctx.font = mono(10.5); const w2 = subTxt ? ctx.measureText(subTxt).width : 0;
   const w = Math.max(w1, w2) + 14, h = subTxt ? 34 : 20;
   const bx = Math.max(4, Math.min(W - w - 4, x - w / 2)), by = Math.max(4, Math.min(H - h - 4, y - h / 2));
-  ctx.fillStyle = isLight() ? "rgba(255,252,245,0.94)" : "rgba(5,7,10,0.88)"; ctx.strokeStyle = isLight() ? "rgba(161,98,7,0.6)" : "rgba(250,204,21,0.7)"; ctx.lineWidth = 1;
+  ctx.fillStyle = isLight() ? "rgba(255,255,255,0.94)" : "rgba(5,7,10,0.88)"; ctx.strokeStyle = isLight() ? "rgba(161,98,7,0.6)" : "rgba(250,204,21,0.7)"; ctx.lineWidth = 1;
   ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx + 0.5, by + 0.5, w - 1, h - 1);
   ctx.fillStyle = yel(); ctx.font = mono(12, 600); ctx.fillText(main, bx + 7, by + 14);
   if (subTxt) { ctx.fillStyle = isLight() ? "#57534E" : "#CBD5E1"; ctx.font = mono(10.5); ctx.fillText(subTxt, bx + 7, by + 28); }

@@ -20,7 +20,7 @@ interface Opts {
 
 const COL_DARK = { rapid: "#F59E0B", linear: "#22C55E", arc: "#38BDF8", grid: "rgba(255,255,255,0.07)", axis: "rgba(255,255,255,0.35)", text: "rgba(226,232,240,0.75)", tool: "#FFFFFF", jaw: "rgba(239,68,68,0.16)", jawEdge: "rgba(239,68,68,0.55)", jawText: "rgba(252,165,165,0.9)", probe: "rgba(90,169,240,0.9)", hudBg: "rgba(5,7,10,0.85)", probeText: "#5AA9F0" };
 /** Papier jasnego motywu (UI-9): te same role, ciemniejsze odcienie. */
-const COL_LIGHT: typeof COL_DARK = { rapid: "#B45309", linear: "#15803D", arc: "#0369A1", grid: "rgba(28,25,23,0.10)", axis: "rgba(28,25,23,0.5)", text: "rgba(28,25,23,0.75)", tool: "#1C1917", jaw: "rgba(185,28,28,0.10)", jawEdge: "rgba(185,28,28,0.55)", jawText: "#B91C1C", probe: "rgba(29,78,216,0.85)", hudBg: "rgba(255,252,245,0.94)", probeText: "#1D4ED8" };
+const COL_LIGHT: typeof COL_DARK = { rapid: "#B45309", linear: "#15803D", arc: "#0369A1", grid: "rgba(24,26,30,0.10)", axis: "rgba(24,26,30,0.5)", text: "rgba(24,26,30,0.75)", tool: "#1C1917", jaw: "rgba(185,28,28,0.10)", jawEdge: "rgba(185,28,28,0.55)", jawText: "#B91C1C", probe: "rgba(29,78,216,0.85)", hudBg: "rgba(255,255,255,0.94)", probeText: "#1D4ED8" };
 const COL = { ...COL_DARK };
 
 export function drawUnrolled(ctx: CanvasRenderingContext2D, W: number, H: number, o: Opts) {

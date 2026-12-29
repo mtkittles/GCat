@@ -1,6 +1,6 @@
 /*
   Wygląd sceny 3D symulatora (paczka S1, decyzje Łukasza 2026-11-29): odbicia z mapy otoczenia, materiały
-  (półfabrykat według materiału, ostrze, oprzyrządowanie), obrysy krawędzi brył jak w modelu noża z artykułu,
+  (półfabrykat według materiału, ostrze, oprzyrządowanie), od 2026-12-29 jasny metal jak na stronie głównej i cienie,
   przełącznik jakości z wyborem automatycznym (pełna na komputerze, lżejsza na słabszym telefonie).
   Kolory toru (G00/G01/G02) się nie zmieniają: bez mapowania tonów, linie toru nie odbijają światła.
 */
@@ -19,19 +19,20 @@ export const MATERIALY_POLF: { k: MaterialPolf; label: string }[] = [
 
 /** Wygląd metalu w scenie (kolor bazowy, metaliczność, chropowatość odbić) — dobrany do oka, nie z normy. */
 export const WYGLAD: Record<MaterialPolf, { color: number; metalness: number; roughness: number }> = {
-  stal: { color: 0x9aa1aa, metalness: 0.85, roughness: 0.38 },
-  nierdzewna: { color: 0xb6bbc2, metalness: 0.9, roughness: 0.27 },
-  zeliwo: { color: 0x75787d, metalness: 0.55, roughness: 0.68 },
-  aluminium: { color: 0xcbd0d6, metalness: 0.85, roughness: 0.3 },
-  mosiadz: { color: 0xc9a54e, metalness: 0.9, roughness: 0.3 },
-  tytan: { color: 0x8e8b86, metalness: 0.8, roughness: 0.42 },
+  stal: { color: 0xc2c8d0, metalness: 0.62, roughness: 0.36 },
+  nierdzewna: { color: 0xd3d6da, metalness: 0.7, roughness: 0.28 },
+  zeliwo: { color: 0x8f9296, metalness: 0.4, roughness: 0.62 },
+  aluminium: { color: 0xdfe3e8, metalness: 0.6, roughness: 0.32 },
+  mosiadz: { color: 0xd9b65c, metalness: 0.72, roughness: 0.3 },
+  tytan: { color: 0xaba69f, metalness: 0.6, roughness: 0.42 },
 };
 /** ostrze narzędzia (węglik, stal szybkotnąca) i oprzyrządowanie (uchwyt, szczęki, stół) */
-export const WYGLAD_OSTRZE = { color: 0xc6cbd2, metalness: 0.9, roughness: 0.24 };
-export const WYGLAD_OPRZYRZAD = { color: 0x4d535c, metalness: 0.7, roughness: 0.45 };
-/** oprawka narzędzia (stal, jaśniejsza od stołu i uchwytu) i płytka wymienna (węglik powlekany, ciemny) — S2 */
-export const WYGLAD_OPRAWKA = { color: 0x8a9099, metalness: 0.8, roughness: 0.35 };
-export const WYGLAD_PLYTKA = { color: 0x33373d, metalness: 0.6, roughness: 0.4 };
+export const WYGLAD_OSTRZE = { color: 0xd4d9df, metalness: 0.85, roughness: 0.2 };
+export const WYGLAD_OPRZYRZAD = { color: 0x5b6067, metalness: 0.7, roughness: 0.42 };
+export const WYGLAD_SZCZEKI = { color: 0x7d838b, metalness: 0.7, roughness: 0.38 };
+/** oprawka narzędzia (stal, jaśniejsza od stołu i uchwytu) i płytka wymienna (węglik, jasny jak na rysunkach) */
+export const WYGLAD_OPRAWKA = { color: 0x868c95, metalness: 0.75, roughness: 0.34 };
+export const WYGLAD_PLYTKA = { color: 0xd9dde2, metalness: 0.55, roughness: 0.34 };
 
 /** Słowa kluczowe w komentarzu z materiałem (kolejność: najpierw nazwy szczegółowe). */
 const SLOWA: [MaterialPolf, RegExp][] = [
@@ -75,10 +76,8 @@ export const urzadzenie = (): Urzadzenie => typeof window === "undefined" ? { sz
 };
 /** Ekran dotykowy (telefon, tablet): niższa gęstość pikseli podczas obracania palcami. */
 export const dotyk = () => typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches;
-/** Ustawienia jakości dla renderera: gęstość pikseli i obrysy krawędzi półfabrykatu. */
-export const parametryJakosci = (j: "pelna" | "lekka") => j === "pelna"
-  ? { pikseleMax: 2, obrysPolf: true, katObrysu: 30 }
-  : { pikseleMax: 1.25, obrysPolf: false, katObrysu: 40 };
+/** Ustawienia jakości dla renderera: gęstość pikseli i cienie. */
+export const parametryJakosci = (j: "pelna" | "lekka") => j === "pelna" ? { pikseleMax: 2, cienie: true } : { pikseleMax: 1.25, cienie: false };
 
 const KLUCZ = "gcat-jakosc-3d";
 const ZDARZENIE = "gcat:jakosc-3d";

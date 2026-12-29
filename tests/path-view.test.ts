@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEPTH_DEEP, DEPTH_TOP, deepestCut, depthShade, normalizeView, pathWindow, segPart, tailLength, toolColor, toolSpanAt, VIEW_LESSON, VIEW_MATERIAL } from "../src/components/simulator/pathView";
+import { DEPTH_DEEP, DEPTH_DEEP_LIGHT, DEPTH_TOP, DEPTH_TOP_LIGHT, deepestCut, depthShade, normalizeView, pathWindow, segPart, tailLength, toolColor, toolSpanAt, VIEW_LESSON, VIEW_MATERIAL } from "../src/components/simulator/pathView";
 
 describe("pathWindow — widoczna część toru", () => {
   const total = 1000;
@@ -84,6 +84,10 @@ describe("depthShade — cieniowanie głębokości", () => {
   it("wierzch półfabrykatu w ciemnym tonie stali — nie jaśniejszy niż tor i opisy (V5)", () => {
     for (const v of DEPTH_TOP) expect(v).toBeLessThanOrEqual(120);
     DEPTH_TOP.forEach((v, i) => expect(v).toBeGreaterThan(DEPTH_DEEP[i] + 40)); // skala głębokości dalej czytelna
+  });
+  it("jasny motyw: jasny metal, a skala głębokości dalej czytelna", () => {
+    DEPTH_TOP_LIGHT.forEach((v, i) => { expect(v).toBeGreaterThan(200); expect(v).toBeGreaterThan(DEPTH_DEEP_LIGHT[i] + 40); });
+    expect(depthShade(-5, 0, -20, -5, true)).toBe(`rgb(${DEPTH_DEEP_LIGHT.join(",")})`);
   });
   it("zły półfabrykat (top ≤ bottom) — nic", () => {
     expect(depthShade(-1, 0, 0)).toBeNull();

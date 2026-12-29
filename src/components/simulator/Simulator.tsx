@@ -45,7 +45,7 @@ export type SimMode = "mill" | "lathe";
 export type Dialect = "fanuc" | "sinumerik";
 
 import { carveRange } from "./carveRange";
-import { DEPTH_DEEP, DEPTH_TOP, deepestCut, depthShade, pathWindow, PATH_MODES, segPart, toolColor, toolSpanAt, VIEW_BACKPLOT, VIEW_CLEAN, VIEW_LESSON, VIEW_MATERIAL, type PathMode, type PathView, type Span } from "./pathView";
+import { DEPTH_DEEP, DEPTH_DEEP_LIGHT, DEPTH_TOP, DEPTH_TOP_LIGHT, deepestCut, depthShade, pathWindow, PATH_MODES, segPart, toolColor, toolSpanAt, VIEW_BACKPLOT, VIEW_CLEAN, VIEW_LESSON, VIEW_MATERIAL, type PathMode, type PathView, type Span } from "./pathView";
 import SplitHandle from "./SplitHandle";
 import SimDro from "./SimDro";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
@@ -585,18 +585,29 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
     if (showGrid) for (let v = Math.floor(vis.h0 / step) * step; v <= vis.h1 + step; v += step) {
       const [x] = P({ x: 0, y: 0, z: 0, [ha]: v } as Vec3);
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      if (!compact) ctx.fillText(String(round(v)), x + 2, H - 4);
     }
     if (showGrid) for (let v = Math.floor(vis.v0 / step) * step; v <= vis.v1 + step; v += step) {
       const [, y] = P({ x: 0, y: 0, z: 0, [va]: v } as Vec3);
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      if (!compact) ctx.fillText(String(round(v)), 4, y - 2);
+    }
+    // siatka blednie ku brzegom, jak podłoga w 3D (rysowana jako pierwsza, więc nic innego nie ginie); opisy podziałki zostają pełne
+    if (showGrid && !compact) {
+      const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.85)");
+      ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+    }
+    ctx.fillStyle = COLORS.opis;
+    if (showGrid && !compact) {
+      // telefon: w lewym górnym rogu leży skala głębokości
+      const odY = W < 600 && mode === "mill" && showStock && pv.depth ? 48 : 0;
+      for (let v = Math.floor(vis.h0 / step) * step; v <= vis.h1 + step; v += step) ctx.fillText(String(round(v)), P({ x: 0, y: 0, z: 0, [ha]: v } as Vec3)[0] + 2, H - 4);
+      for (let v = Math.floor(vis.v0 / step) * step; v <= vis.v1 + step; v += step) { const y = P({ x: 0, y: 0, z: 0, [va]: v } as Vec3)[1] - 2; if (y > odY) ctx.fillText(String(round(v)), 4, y); }
     }
     // osie zerowe
     ctx.strokeStyle = COLORS.axis;
     const [zx, zy] = P({ x: 0, y: 0, z: 0 });
     ctx.beginPath(); ctx.moveTo(zx, 0); ctx.lineTo(zx, H); ctx.moveTo(0, zy); ctx.lineTo(W, zy); ctx.stroke();
-    ctx.fillStyle = COLORS.axis; ctx.font = mono(11);
+    ctx.fillStyle = COLORS.opis; ctx.font = mono(11);
     ctx.fillText(ha.toUpperCase(), W - 14, zy - 6);
     ctx.fillText(va.toUpperCase(), zx + 6, 14);
 
@@ -628,7 +639,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       ctx.fillRect(ax, by2, bx2 - ax, ay - by2); ctx.strokeRect(ax, by2, bx2 - ax, ay - by2);
       ctx.save(); ctx.strokeStyle = COLORS.center; ctx.setLineDash([8, 4, 2, 4]);
       const [, cy] = P({ x: 0, y: 0, z: 0 }); ctx.beginPath(); ctx.moveTo(ax - 10, cy); ctx.lineTo(bx2 + 10, cy); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = COLORS.axis; ctx.font = mono(11);
+      ctx.fillStyle = COLORS.opis; ctx.font = mono(11);
       ctx.fillText(`walec ⌀${st.d} × ${st.len} mm, oś A`, ax + 4, by2 - 6);
     } else if (!setup.stock.auto && mode === "mill") {
       const st = setup.stock;
@@ -637,7 +648,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         const [ax, ay] = P({ x: b.x0, y: b.y0, z: 0 }); const [bx2, by2] = P({ x: b.x1, y: b.y1, z: 0 });
         ctx.fillStyle = COLORS.stock; ctx.strokeStyle = COLORS.stockEdge; ctx.lineWidth = 1.5;
         ctx.fillRect(ax, by2, bx2 - ax, ay - by2); ctx.strokeRect(ax, by2, bx2 - ax, ay - by2);
-        ctx.fillStyle = COLORS.axis; ctx.font = mono(11);
+        ctx.fillStyle = COLORS.opis; ctx.font = mono(11);
         ctx.fillText(`${st.x} × ${st.y} × ${st.z} mm`, ax + 4, by2 - 6);
       }
     } else if (cut.length && mode === "mill" && setup.stock.perWcs !== false && stockBoxes(program, segments, setup, false).length > 1) {
@@ -707,7 +718,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         if (lx) {
           const rects = boxes.map((box) => { const [mx0, my0] = P({ x: box.x0, y: box.y0, z: 0 }); const [mx1, my1] = P({ x: box.x1, y: box.y1, z: 0 }); return [Math.min(mx0, mx1), Math.min(my0, my1), Math.abs(mx1 - mx0), Math.abs(my1 - my0)] as const; });
           const depth = pv.depth;
-          const lkey = `${cv.width}x${cv.height}|${dpr}|${scale}|${ox}|${oy}|${mode}|${depth}|${rects.map((r) => r.join(",")).join(";")}`;
+          const lkey = `${cv.width}x${cv.height}|${dpr}|${scale}|${ox}|${oy}|${mode}|${depth}|${light}|${rects.map((r) => r.join(",")).join(";")}`;
           const prev = layerState.current;
           const fresh = !prev || prev.key !== lkey || prev.segs !== segments || prev.setup !== setup || prev.program !== program || progress < prev.progress
             || layer.width !== cv.width || layer.height !== cv.height;
@@ -718,7 +729,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             lx.setTransform(dpr, 0, 0, dpr, 0, 0);
             lx.globalCompositeOperation = "source-over";
             // cieniowanie głębokości: nieprzezroczysta powierzchnia (krycie przy nakładaniu na podgląd); bez — półprzezroczysty prostokąt
-            lx.fillStyle = depth ? `rgb(${DEPTH_TOP.join(",")})` : COLORS.flat;
+            lx.fillStyle = depth ? `rgb(${(light ? DEPTH_TOP_LIGHT : DEPTH_TOP).join(",")})` : COLORS.flat;
             for (const r of rects) lx.fillRect(...r);
           }
 
@@ -731,7 +742,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           const pieces = (sg: Segment, d0: number, d1: number, box: { top: number; bottom: number }, deep: number) => {
             // podział wzdłuż Z tylko tam, gdzie zmienia się barwa głębokości (program z CAM: krótkie odcinki, 1 kawałek)
             const za = pointAt(sg, d0).z, zb = pointAt(sg, d1).z, dz = Math.abs(zb - za);
-            const zSteps = depth && dz > 1e-6 && depthShade(za, box.top, box.bottom, deep) !== depthShade(zb, box.top, box.bottom, deep)
+            const zSteps = depth && dz > 1e-6 && depthShade(za, box.top, box.bottom, deep, light) !== depthShade(zb, box.top, box.bottom, deep, light)
               ? Math.min(32, Math.max(2, Math.ceil(dz / 0.5))) : 1;
             // od początku odcinka — jak dotąd (40 kroków na łuk); dokładany kawałek — proporcjonalnie mniej
             const arcSteps = sg.kind === "arc" ? (d0 === 0 ? 40 : Math.max(1, Math.ceil(40 * (d1 - d0)))) : 1;
@@ -753,7 +764,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
               const flush = () => { if (style !== null) lx.stroke(); style = null; };
               for (let k = 0; k < n; k++) {
                 const a = pointAt(sg, d0 + (k / n) * (d1 - d0)), b = pointAt(sg, d0 + ((k + 1) / n) * (d1 - d0));
-                const shade = depthShade(Math.min(a.z, b.z), box.top, box.bottom, deeps[bi]);
+                const shade = depthShade(Math.min(a.z, b.z), box.top, box.bottom, deeps[bi], light);
                 if (shade === null) { flush(); continue; }
                 const st = !depth || shade === "through" ? "out" : shade;
                 const [sx, sy] = P(a), [ex, ey] = P(b);
@@ -772,7 +783,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           layerState.current = { key: lkey, segs: segments, setup, program, progress };
 
           ctx.save();
-          if (pv.depth) ctx.globalAlpha = 0.6;
+          if (pv.depth) ctx.globalAlpha = light ? 0.86 : 0.7;
           ctx.drawImage(layer, 0, 0, W, H);
           ctx.restore();
 
@@ -788,10 +799,10 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             ctx.save();
             ctx.globalAlpha = 0.85;
             const gr = ctx.createLinearGradient(lxp, 0, lxp + lw, 0);
-            gr.addColorStop(0, `rgb(${DEPTH_TOP.join(",")})`); gr.addColorStop(1, `rgb(${DEPTH_DEEP.join(",")})`);
+            gr.addColorStop(0, `rgb(${(light ? DEPTH_TOP_LIGHT : DEPTH_TOP).join(",")})`); gr.addColorStop(1, `rgb(${(light ? DEPTH_DEEP_LIGHT : DEPTH_DEEP).join(",")})`);
             ctx.fillStyle = gr; ctx.fillRect(lxp, lyp, lw, lh);
             ctx.strokeStyle = COLORS.frame; ctx.lineWidth = 1; ctx.strokeRect(lxp + 0.5, lyp + 0.5, lw - 1, lh - 1);
-            ctx.globalAlpha = 1; ctx.fillStyle = COLORS.axis; ctx.font = mono(10);
+            ctx.globalAlpha = 1; ctx.fillStyle = COLORS.opis; ctx.font = mono(10);
             ctx.fillText("GŁĘBOKOŚĆ", lxp, lyp - 5);
             ctx.fillText(`Z${round(b0.top)}`, lxp, lyp + lh + 12);
             const zb = `Z${round(deeps[0])}`; ctx.fillText(zb, lxp + lw - ctx.measureText(zb).width, lyp + lh + 12);
@@ -815,7 +826,10 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           for (let k = n; k >= 0; k -= every) { const [x, y] = P({ x: sgn * pr.rin[k], y: 0, z: pr.z0 + k * pr.dz }); ctx.lineTo(x, y); }
           { const [x, y] = P({ x: sgn * pr.rin[0], y: 0, z: pr.z0 }); ctx.lineTo(x, y); }
           ctx.closePath();
-          ctx.fillStyle = sgn > 0 ? COLORS.latheFill : COLORS.latheFillIn;
+          // blik w poprzek osi, jak na walcu oświetlonym z góry; dolna połowa to odbicie przekroju, więc bledsza
+          const [, yo] = P({ x: 0, y: 0, z: 0 }), [, yr] = P({ x: sgn * pr.R0, y: 0, z: 0 }), gr = ctx.createLinearGradient(0, yr, 0, yo);
+          (sgn > 0 ? [0.55, 0.9, 1, 0.8] : [0.5, 0.42, 0.36, 0.34]).forEach((a, q) => gr.addColorStop([0, 0.3, 0.45, 1][q], `rgba(${COLORS.metal},${a * (light ? 0.95 : 0.5)})`));
+          ctx.fillStyle = gr;
           ctx.strokeStyle = sgn > 0 ? COLORS.latheEdge : COLORS.latheEdgeIn;
           ctx.lineWidth = 1.2;
           ctx.fill(); ctx.stroke();
