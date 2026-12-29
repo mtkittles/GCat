@@ -89,6 +89,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const ruch = useRef<Ruch3>({ gra: false, obrot: { znak: 0, n: 0 }, wiory: true, ciecz: false, m08: false, kier: [1, 0], gora: 0, ostatnie: -1e9, rodzaj: "endmill", poprz: null, droga: 0, pole: 0 });
   const brylyN = useRef(new Map<string, Bryla3>());
   const prz = usePrzekroj(program, lengths, progress, setup, mode, multi);
+  const polowaRef = useRef(false);
+  useEffect(() => { polowaRef.current = prz.on && prz.polowa; }, [prz.on, prz.polowa]);
 
   // scena
   const [failed, setFailed] = useState<null | "no-webgl" | "error">(null);
@@ -115,7 +117,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const innyRef = useRef<(() => void) | null>(null);
   const zrodlo = useRef(source);
   /** podłoga, światło i kadr dopasowane do tego, co stoi na scenie: `calosc` z uchwytem albo stołem, `y` — poziom podłogi */
-  const frameRef = useRef<((calosc: THREE.Box3, y: number, punkty?: THREE.Vector3[]) => void) | null>(null);
+  const frameRef = useRef<((calosc: THREE.Box3, y: number, punkty?: THREE.Vector3[], /** kadr półprzekroju: szczęki i wałek, bez korpusu uchwytu */ bok?: THREE.Vector3[]) => void) | null>(null);
   const lastFrameKey = useRef<string | null>(null);
   /** scena, do której należą policzone bryły */
   const brylyDla = useRef<object | null>(null);
@@ -227,15 +229,15 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     sceneRef.current = st;
 
     // Kadr: półfabrykat, uchwyt i miejsce na narzędzie nad nim, z marginesem na przyciski leżące na widoku.
-    let punkty: THREE.Vector3[] = [new THREE.Vector3(-25, -10, -25), new THREE.Vector3(25, 30, 25)];
-    let lastView: Widok3 = "iso";
+    let bokP: THREE.Vector3[] | null = null, punkty: THREE.Vector3[] = [new THREE.Vector3(-25, -10, -25), new THREE.Vector3(25, 30, 25)];
+    let lastView: Widok3 = polowaRef.current ? "polowa" : "iso", przedPrzekrojem: { poz: THREE.Vector3; cel: THREE.Vector3; recznie: boolean; widok: Widok3 } | null = null;
     const apply = (v: Widok3) => {
       lastView = v;
       const w = el.clientWidth || W, h = el.clientHeight || H, waski = w < 560, tok = mode === "lathe";
       // „Dopasuj” zostawia kierunek patrzenia i zmienia tylko odległość
       const dir = v === "fit" ? camera.position.clone().sub(controls.target).normalize() : v === "top" ? new THREE.Vector3(0, 1, 0.001) : v === "front" ? new THREE.Vector3(0, 0.15, 1) : v === "side" ? new THREE.Vector3(1, 0.15, 0)
-        : v === "ostrze" ? new THREE.Vector3(0.5, 0.36, -0.8 * (brylaN?.strona || 1)) : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
-      const k = kadr(punkty, dir, camera.fov, camera.aspect, [Math.min(0.24, Math.max(54, (el.parentElement?.querySelector<HTMLElement>(".view3d-bar")?.offsetHeight ?? 0) + 18) / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
+        : v === "polowa" ? new THREE.Vector3(0, 0.07, 1) : v === "ostrze" ? new THREE.Vector3(0.5, 0.36, -0.8 * (brylaN?.strona || 1)) : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
+      const k = kadr(v === "polowa" && bokP ? bokP : punkty, dir, camera.fov, camera.aspect, [Math.min(0.24, Math.max(54, (el.parentElement?.querySelector<HTMLElement>(".view3d-bar")?.offsetHeight ?? 0) + 18) / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
       camera.position.copy(k.poz); controls.target.copy(k.cel); controls.update(); dirty = true;
     };
     // pomiar: stuknięcie/kliknięcie bez przeciągania — punkt na powierzchni półfabrykatu
@@ -287,13 +289,22 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     });
     controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; puszczona = performance.now(); });
     const odNowa = () => { touched = false; zapamietaj(null); okno = poZmianieOkna(camera, okno, el.clientWidth || W, el.clientHeight || H, false); };
-    viewApi.current = (v) => { odNowa(); apply(v); };
+    viewApi.current = (v) => {
+      if (v === "powrot") {
+        // wyłączenie przekroju wraca do poprzedniej kamery, chyba że użytkownik ustawił w tym czasie własną
+        const b = przedPrzekrojem; przedPrzekrojem = null; if (!b || touched || lastView !== "polowa") return;
+        lastView = b.widok; touched = b.recznie; if (!b.recznie) { apply(b.widok); return; }
+        camera.position.copy(b.poz); controls.target.copy(b.cel); controls.update(); dirty = true; return;
+      }
+      if (v === "polowa") przedPrzekrojem = { poz: camera.position.clone(), cel: controls.target.clone(), recznie: touched, widok: lastView };
+      odNowa(); apply(v);
+    };
     innyRef.current = odNowa;
     const zapisz = () => zapamietaj({ program: zrodlo.current, tryb: mode, poz: camera.position.toArray(), cel: controls.target.toArray() });
     let osieGr: THREE.Group | null = null;
-    frameRef.current = (bb, y, pkt) => {
+    frameRef.current = (bb, y, pkt, bok) => {
       lampa.ustaw(bb); ziemia.ustaw(bb, y); st.podlogaY = y;
-      punkty = pkt ?? naroza(bb);
+      punkty = pkt ?? naroza(bb); bokP = bok ?? null;
       const dl = Math.min(70, Math.max(16, bb.getSize(new THREE.Vector3()).length() * 0.2));
       if (osieGr) { scene.remove(osieGr); osieGr.traverse((o) => { const m = (o as THREE.Sprite).material as THREE.SpriteMaterial | undefined; m?.map?.dispose(); m?.dispose(); }); }
       osieGr = osie(OSIE[mode].map(({ kier, kolor }) => ({ kier, kolor: parseInt(ink(kolor, jasny).slice(1), 16) })), dl); om.scale.setScalar(dl * 0.036);
@@ -302,7 +313,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       if (!touched) apply(lastView);
       st.render();
     };
-    apply("iso");
+    apply(lastView);
     const wraca = zapamietana(zrodlo.current, mode);
     if (wraca) { touched = true; camera.position.fromArray(wraca.poz); controls.target.fromArray(wraca.cel); controls.update(); }
 
@@ -561,7 +572,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         if (key !== lastFrameKey.current) {
           lastFrameKey.current = key;
           const Rk = fx.jawR + 13, xk = fx.x0 + fx.grip - chwyt - dlK, xp = fx.tail ? fx.tail.x1 : fx.x1, y = c.meta.axisZ;
-          frameRef.current?.(new THREE.Box3(new THREE.Vector3(xk, y - Rk, -Rk), new THREE.Vector3(xp, y + Rk, Rk)), y - Rk - 3);
+          frameRef.current?.(new THREE.Box3(new THREE.Vector3(xk, y - Rk, -Rk), new THREE.Vector3(xp, y + Rk, Rk)), y - Rk - 3, undefined, [new THREE.Vector3(xk + dlK - 4, y - fx.jawR, 0), new THREE.Vector3(xk + dlK - 4, y + fx.jawR, 0), new THREE.Vector3(xp + 4, y - fx.R, 0), new THREE.Vector3(xp + 4, y + fx.R + 34, 0)]);
         }
       }
       // obrót stołu A (prawoskrętnie wokół +X maszyny = wokół +X świata)
@@ -667,10 +678,10 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
 
     // pole przekroju z tych samych danych co bryła
     const cc = cylRef.current, vv = voxRef.current, hh = hmRef.current;
-    if (isCyl(setup, mode)) { const A = (angleAt(program, lengths, progress) * Math.PI) / 180; st.ciecie.dane(cc ? (o, p, katy) => { if (p.rodzaj === "wycinek") katy.forEach((f, i) => czoloWalca(o, cc.h, cc.meta, A, f, i ? -1 : 1)); } : null, cc?.meta.axisZ ?? 0); }
+    if (isCyl(setup, mode)) { const A = (angleAt(program, lengths, progress) * Math.PI) / 180; st.ciecie.dane(cc ? (o, p) => { if (p.rodzaj === "polowa") for (const g of [1, -1] as const) czoloWalca(o, cc.h, cc.meta, A, g); } : null); }
     else if (multi) st.ciecie.dane(vv ? (o, p) => { if (p.rodzaj === "plaszczyzna") czoloPola(o, vv.f, vv.meta, p.os, p.poz); } : null);
     else if (mode === "mill") st.ciecie.dane(hh ? (o, p) => { if (p.rodzaj === "plaszczyzna") for (const q of hh.parts) czoloPlytki(o, q.geo.getAttribute("position").array, q.m, p.os, p.poz); } : null);
-    else { const pr = latheRef.current?.pr; st.ciecie.dane(pr ? (o, p, katy) => { if (p.rodzaj === "wycinek") { const petle = zarysWalka(pr); katy.forEach((f, i) => czoloWalka(o, petle, st.pret, f, i ? -1 : 1)); } } : null); }
+    else { const pr = latheRef.current?.pr; st.ciecie.dane(pr ? (o, p) => { if (p.rodzaj === "polowa") { const petle = zarysWalka(pr); for (const g of [1, -1] as const) czoloWalka(o, petle, st.pret, g); } } : null); }
 
     // zarys gwintu w otworach — przebudowa tylko, gdy zmienił się zestaw lub głębokość otworów
     if (mode === "mill" && !multi) {
@@ -689,7 +700,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   }, [program, lengths, progress, mode, setup, tool, failed, source, meshTick, multi, machineView, kin, total3d]);
   useEffect(() => () => { if (trailT.current) clearTimeout(trailT.current); }, []);
 
-  // Przekrój: płaszczyzna albo wycinek z suwaka; kreskowanie co 1/30 wielkości detalu.
+  // Przekrój: płaszczyzna z suwaka albo połowa wałka.
   useEffect(() => {
     const st = sceneRef.current; if (!st || failed) return;
     st.ciecie.ustaw(prz.stan, prz.podzialka); st.render();
@@ -763,6 +774,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const setView = (v: Widok3) => {
     const api = viewApi.current; if (api) api(v);
   };
+  /** Wałek: włączenie przekroju ustawia kamerę z boku, prosto na pole przekroju. */
+  const przelaczPrzekroj = () => { prz.przelacz(); if (prz.polowa) setView(prz.on ? "powrot" : "polowa"); };
 
   // Podziałka współrzędnych w 3D: liczby wzdłuż osi (co „ładny” krok), w układzie G-kodu.
   useEffect(() => {
@@ -806,7 +819,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const bb = new THREE.Box3(new THREE.Vector3(x0 - dlK, -ch.bodyR, -ch.bodyR), new THREE.Vector3(Math.max(pr.z1, 0) + 2, ch.bodyR, ch.bodyR)), koniec = Math.max(pr.z1, 0);
         const okr = (x: number, r: number) => Array.from({ length: 12 }, (_, i) => new THREE.Vector3(x, r * Math.cos((i * Math.PI) / 6), r * Math.sin((i * Math.PI) / 6)));
         // miejsce na nóż: nad czołem i kawałek za nim
-        frameRef.current?.(bb, -ch.bodyR - 3, [...okr(x0 - dlK, ch.bodyR), ...okr(x0, ch.bodyR), ...okr(koniec, ch.R0), new THREE.Vector3(koniec + 18, ch.R0 + 26, 0), new THREE.Vector3(koniec + Math.min(84, bb.getSize(new THREE.Vector3()).length() * 0.25), 0, 0)]);
+        frameRef.current?.(bb, -ch.bodyR - 3, [...okr(x0 - dlK, ch.bodyR), ...okr(x0, ch.bodyR), ...okr(koniec, ch.R0), new THREE.Vector3(koniec + 18, ch.R0 + 26, 0), new THREE.Vector3(koniec + Math.min(84, bb.getSize(new THREE.Vector3()).length() * 0.25), 0, 0)],
+          [new THREE.Vector3(x0 - 4, -ch.jawR, 0), new THREE.Vector3(x0 - 4, ch.jawR, 0), new THREE.Vector3(koniec + 16, ch.R0 + 14, 0), new THREE.Vector3(koniec + 16, -ch.R0, 0)]);
       }
     }
     st.render();
@@ -917,7 +931,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
               <button key={k} onClick={(e) => { setView(k); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>{l}</button>
             ))}
             <button onClick={toggleGhost} aria-pressed={ghost}>{ghost ? "Materiał pełny" : "Materiał przezroczysty"}</button>
-            <button className="view3d-sw" role="switch" aria-checked={prz.on} onClick={(e) => { prz.przelacz(); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>Przekrój<PrzelacznikZnak on={prz.on} maly /></button>
+            <button className="view3d-sw" role="switch" aria-checked={prz.on} onClick={(e) => { przelaczPrzekroj(); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>Przekrój<PrzelacznikZnak on={prz.on} maly /></button>
             {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView}>{machineView ? "Detal nieruchomy, narzędzie pochylone" : "Ruch stołu (jak na maszynie)"}</button>}
             {onTogglePath && <button onClick={onTogglePath} aria-pressed={!showPath}>{showPath ? "Ukryj tor narzędzia" : "Pokaż tor narzędzia"}</button>}
             <button className="view3d-sw" role="switch" aria-checked={wioryOn} onClick={() => setWioryOn(!wioryOn)}>Wióry<PrzelacznikZnak on={wioryOn} maly /></button>
@@ -936,14 +950,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           <button onClick={toggleGhost} aria-pressed={ghost} title="Półfabrykat półprzezroczysty — widać gotowy detal w jego wnętrzu">
             Przezroczysty
           </button>
-          <button onClick={prz.przelacz} aria-pressed={prz.on} title={mode === "lathe" ? "Wycięta część wałka: widać otwór, gwint i nóż w środku" : "Detal przecięty płaszczyzną: widać głębokość kieszeni i otworów"}>Przekrój</button>
+          <button onClick={przelaczPrzekroj} aria-pressed={prz.on} title={prz.polowa ? "Połowa wałka przecięta przez oś, widok z boku: widać otwór, gwint i nóż w środku" : "Detal przecięty płaszczyzną: widać głębokość kieszeni i otworów"}>Przekrój</button>
           {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView} title="Widok maszyny stół–stół: obraca się detal, wrzeciono stoi pionowo">Stół</button>}
           {onTogglePath && <button onClick={onTogglePath} aria-pressed={showPath} title="Tor narzędzia na podglądzie">Tor</button>}
           <button onClick={() => setWioryOn(!wioryOn)} aria-pressed={wioryOn} title="Wióry podczas odtwarzania. Kształt zależy od zabiegu i materiału, wielkość, lot i obroty na podglądzie są poglądowe">Wióry</button>
           {maCiecz && <button onClick={() => setCieczOn(!cieczOn)} aria-pressed={cieczOn} title="Strugi chłodziwa w blokach z włączonym M08">Chłodziwo</button>}
           <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">Miara</button>
         </div></div>
-        {prz.on && <PasekPrzekroju p={prz} />}
+        {prz.on && !prz.polowa && <PasekPrzekroju p={prz} />}
         {(measure || meas.length > 0) && (
           <div className="m3d" aria-live="polite">
             {measure && (
@@ -980,7 +994,8 @@ function webglAvailable() {
   } catch { return false; }
 }
 
-type Widok3 = "iso" | "top" | "front" | "side" | "ostrze" | "fit";
+/** `polowa` — półprzekrój wałka prosto z boku; `powrot` — kamera sprzed włączenia przekroju */
+type Widok3 = "iso" | "top" | "front" | "side" | "ostrze" | "fit" | "polowa" | "powrot";
 /** Osie układu programu w scenie (three: Y w górę): frezarka X, Y od patrzącego, Z w górę; tokarka Z wzdłuż wałka, X w górę. */
 const OSIE: Record<SimMode, { n: string; kier: [number, number, number]; kolor: string }[]> = {
   mill: [{ n: "X", kier: [1, 0, 0], kolor: "#EF4444" }, { n: "Y", kier: [0, 0, -1], kolor: "#22C55E" }, { n: "Z", kier: [0, 1, 0], kolor: "#38BDF8" }],

@@ -8,7 +8,7 @@ import { carve, millMeta, ostre } from "@/components/simulator/heightmap";
 import { latheProfile } from "@/components/simulator/latheStock";
 import { dosun, osieOtworow } from "@/components/simulator/PasekPrzekroju";
 import { PlytkaMapy, zarysWalka } from "@/components/simulator/polfabrykat3d";
-import { Ciecie, czoloPlytki, czoloPola, czoloWalca, czoloWalka, granice, powierzchnia, pustePole } from "@/components/simulator/przekroj3d";
+import { Ciecie, czoloPlytki, czoloPola, czoloWalca, czoloWalka, powierzchnia, pustePole } from "@/components/simulator/przekroj3d";
 import { defaultSetup, makeTool, type Setup } from "@/components/simulator/setup";
 import { voxInit, voxMeta } from "@/components/simulator/voxel";
 
@@ -27,6 +27,9 @@ describe("pole przekroju", () => {
     expect(pole((o) => czoloPlytki(o, a, b.m, "y", 50))).toBeCloseTo(100 * 20, 1);
     // cięcie poza detalem nic nie rysuje
     expect(pole((o) => czoloPlytki(o, a, b.m, "x", 100))).toBe(0);
+    // kontur rowka w poprzek: góra, dwie ścianki po 6 mm, boki po 20 mm i spód
+    const k = pustePole(); czoloPlytki(k, a, b.m, "x", 41.3); let dl = 0; for (let i = 0; i < k.kontur.length; i += 6) dl += Math.hypot(k.kontur[i + 3] - k.kontur[i], k.kontur[i + 4] - k.kontur[i + 1], k.kontur[i + 5] - k.kontur[i + 2]);
+    expect(dl).toBeCloseTo(60 + 12 + 40 + 60, 0);
     // punkty leżą w płaszczyźnie cięcia (Y programu to −z sceny)
     const o = pustePole(); czoloPlytki(o, a, b.m, "y", 30); for (let i = 2; i < o.pos.length; i += 3) expect(o.pos[i]).toBe(-30);
   });
@@ -42,9 +45,9 @@ describe("pole przekroju", () => {
   it("wałek z galerii: pole połowy przekroju zgadza się z profilem, a walec na 4. osi z prostokątem", () => {
     const w = programBySlug("walek-gcat")!, p = parseProgram(w.src, { diameterX: true }), L = p.segments.map(playLength), s: Setup = { tools: simTools(w), stock: { ...defaultSetup("lathe").stock, ...w.stock, auto: !w.stock } };
     const pr = latheProfile(p, p.segments, L, L.reduce((a, b) => a + b, 0), s)!; let suma = 0; for (let k = 0; k < pr.rout.length; k++) suma += (pr.rout[k] - pr.rin[k]) * pr.dz;
-    expect(Math.abs(pole((o) => czoloWalka(o, zarysWalka(pr), null, 0)) / suma - 1)).toBeLessThan(0.01);
+    expect(Math.abs(pole((o) => czoloWalka(o, zarysWalka(pr), null, 1)) / suma - 1)).toBeLessThan(0.01);
     const c = { ...defaultSetup("mill") }, st = { ...c, stock: { ...c.stock, shape: "cylX" as const, d: 60, len: 80 } }, m = cylMeta(st, 120), h = cylInit(m);
-    expect(pole((o) => czoloWalca(o, h, m, 0.7, 0.2))).toBeCloseTo(80 * 30, 2);
+    expect(pole((o) => czoloWalca(o, h, m, 0.7, -1))).toBeCloseTo(80 * 30, 2);
   });
 });
 
@@ -56,14 +59,19 @@ describe("cięcie bryły", () => {
     c.przedKlatka(kam(50, 100, -200), detal); expect(c.odciety(kam(50, 0, -10))).toBe(false); expect(c.odciety(kam(50, 0, -50))).toBe(true);
     c.ustaw(null, 3); expect(c.odciety(kam(50, 0, -50))).toBe(false);
   });
-  it("wycinek 90°: górna ćwiartka od strony patrzącego, przy 180° połowa, przy 0° nic", () => {
-    const c = new Ciecie(true), gora = kam(0, 5, 1), przod = kam(0, 1, 5), dol = kam(0, -5, 1), tyl = kam(0, 1, -5);
-    c.ustaw({ rodzaj: "wycinek", kat: 90 }, 3); c.przedKlatka(kam(0, 100, 200), detal);
-    expect([gora, przod, dol, tyl].map((p) => c.odciety(p))).toEqual([true, true, false, false]);
-    c.przedKlatka(kam(0, 100, -200), detal); expect([przod, tyl].map((p) => c.odciety(p))).toEqual([false, true]);
-    c.ustaw({ rodzaj: "wycinek", kat: 180 }, 3); c.przedKlatka(kam(0, 100, 200), detal); expect(c.odciety(kam(0, -1, 5))).toBe(true); expect(c.odciety(kam(0, -5, 1))).toBe(false);
-    c.ustaw({ rodzaj: "wycinek", kat: 0 }, 3); expect(c.aktywne).toBe(false);
-    expect(granice(90, 1)[0]).toBeCloseTo(0, 9); expect(granice(90, 1)[1]).toBeCloseTo(Math.PI / 2, 9);
+  it("wałek: płaszczyzna przez oś, znika cała połowa od strony patrzącego", () => {
+    const c = new Ciecie(true), gora = kam(0, 5, 1), przod = kam(0, 0, 5), dol = kam(0, -5, 1), tyl = kam(0, 1, -5);
+    c.ustaw({ rodzaj: "polowa" }, 3); c.przedKlatka(kam(0, 20, 200), detal);
+    expect([gora, przod, dol, tyl].map((p) => c.odciety(p))).toEqual([true, true, true, false]);
+    c.przedKlatka(kam(0, 200, 1), detal); expect(c.odciety(tyl)).toBe(false); // patrzenie z góry nie przerzuca przekroju
+    c.przedKlatka(kam(0, 20, -200), detal); expect([gora, przod, dol, tyl].map((p) => c.odciety(p))).toEqual([false, false, false, true]);
+  });
+  it("wałek: pole leży w płaszczyźnie osi, nad nią i pod nią, z kreskami ciągłymi przez oś", () => {
+    const m = cylMeta({ ...defaultSetup("mill"), stock: { ...defaultSetup("mill").stock, shape: "cylX", d: 60, len: 80, oz: 0 } }, 120), h = cylInit(m), o = pustePole();
+    czoloWalca(o, h, m, 0, 1); const n = o.pos.length; czoloWalca(o, h, m, 0, -1);
+    for (let i = 2; i < o.pos.length; i += 3) expect(o.pos[i]).toBe(0);
+    expect(Math.max(...o.pos.filter((_, i) => i < n && i % 3 === 1))).toBeCloseTo(30, 6); expect(Math.min(...o.pos.filter((_, i) => i >= n && i % 3 === 1))).toBeCloseTo(-30, 6);
+    for (let i = 0; i < o.uv.length / 2; i++) expect(o.uv[i * 2 + 1]).toBeCloseTo(o.pos[i * 3 + 1], 6);
   });
 });
 
