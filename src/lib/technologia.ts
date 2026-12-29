@@ -2,6 +2,7 @@
 import data from "../../content/.generated/technologia.json";
 import lekcjeData from "../../content/.generated/lekcje.json";
 import type { Dzial, Tag } from "@/lib/mdx/schema";
+import type { Sprawdzenie } from "@/lib/odcisk";
 import { pl } from "@/lib/plural";
 import { BAZA, OBROBKA_LABEL, TYP_LABEL, type ArtTyp, type Obrobka } from "./technologia-etykiety";
 
@@ -9,14 +10,15 @@ export type { Dzial, Tag };
 export { BAZA, OBROBKA_LABEL, TYP_LABEL };
 export type { ArtTyp, Obrobka };
 
-export interface TechArt {
+/** `stan`, `sprawdzono`, `zmienionyPo` i `dane`: src/lib/odcisk.ts */
+export interface TechArt extends Sprawdzenie {
   /** <dział>/<slug> */
   key: string;
   title: string; slug: string; dzial: string; typ: ArtTyp; order: number; short: string; seoTitle?: string;
   obrobka: Obrobka[]; poziom: 1 | 2 | 3; normy: string[];
   /** tagi z content/technologia/tagi.yaml */
   tagi: string[];
-  stan: "szkic" | "sprawdzony"; plan: "free" | "pro"; dodano: string;
+  plan: "free" | "pro"; dodano: string;
   sources: { id: string; where: string; loc?: string; url?: string }[];
   powiazane: { kody: string[]; lekcje: string[]; hasla: string[]; artykuly: string[]; kalkulator: boolean };
   headings: { id: string; label: string }[];

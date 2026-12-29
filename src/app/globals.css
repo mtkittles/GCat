@@ -1467,6 +1467,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .ls-src-meta a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ls-src-meta a small { font-weight: 400; color: var(--muted); font-size: inherit; }
 .ls-src-note { font-size: var(--fs-small); color: var(--muted); }
+.ls-src-meta a.ls-src-bib { color: var(--ink-2); font-weight: 400; }
 .ls-sum { display: grid; gap: .45rem; }
 .ls-sum li { position: relative; padding: .65rem .8rem .65rem 2.3rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); line-height: 1.5; font-size: var(--fs-text); }
 .ls-sum li::before { content: ""; position: absolute; left: .9rem; top: 1.02rem; width: 9px; height: 5px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
@@ -3421,6 +3422,16 @@ a.rys-btn { text-decoration: none; }
   .ed-shell:not(.is-telefon)::after { content: "Edytor treści działa na komputerze — otwórz tę stronę w oknie o szerokości co najmniej 900 px."; padding: 1.5rem; color: var(--ink-2); }
 }
 /* bramka narzędzi redakcji (tylko właściciel) */
+/* „Oznacz jako sprawdzony” na końcu artykułu (tryb edycji) */
+.spr { display: grid; gap: .6rem; justify-items: start; padding: 1.1rem 1.2rem; border: 1px solid var(--line-strong); border-radius: var(--radius-lg, 16px); background: var(--card); }
+.spr h2 { margin: 0; font: 600 var(--fs-h3)/1.3 var(--font-display); }
+.spr p { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: var(--fs-aux); line-height: 1.55; }
+.spr-akcje { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.spr-nast { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--fs-aux); color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.spr p.spr-info:empty, .spr-info:empty { display: none; }
+.spr p.spr-blad, .spr-blad { margin: 0; color: var(--red-ink, var(--ink)); font-size: var(--fs-aux); }
+.spr-info { margin: 0; font-size: var(--fs-aux); color: var(--ink-2); }
+.ed-spr { display: grid; gap: .45rem; justify-items: start; font-size: var(--fs-aux); }
 .edit-gate { display: grid; gap: .8rem; justify-items: start; max-width: 40rem; margin: 3rem auto; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
 .edit-gate h1 { margin: 0; font: 700 var(--fs-h1)/1.2 var(--font-display); }
 .edit-gate p { margin: 0; color: var(--ink-2); line-height: 1.6; }

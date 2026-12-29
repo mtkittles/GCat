@@ -1,0 +1,63 @@
+name: Odnośniki bibliografii
+
+# Raz w miesiącu sprawdza adresy źródeł i prowadzi jedno zgłoszenie z listą niedziałających (scripts/sprawdz-odnosniki.ts).
+# W PR rusza tylko po zmianie samego sprawdzania: wynik widać w podsumowaniu, zgłoszenia nie zakłada.
+on:
+  schedule:
+    - cron: "17 4 2 * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/sprawdz-odnosniki.ts
+      - .github/workflows/odnosniki.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      martwe: ${{ steps.s.outputs.martwe }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: s
+        run: npm run -s odnosniki
+      - run: cat odnosniki.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: odnosniki
+          path: odnosniki.md
+          retention-days: 30
+
+  zgloszenie:
+    needs: sprawdz
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: odnosniki
+      - name: Jedno zgłoszenie, aktualizowane co miesiąc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MARTWE: ${{ needs.sprawdz.outputs.martwe }}
+          TYTUL: Odnośniki bibliografii, które nie działają
+        run: |
+          nr=$(gh issue list --state open --search "in:title \"$TYTUL\"" --json number,title --jq "[.[] | select(.title == env.TYTUL)][0].number // empty")
+          if [ "$MARTWE" = "0" ]; then
+            if [ -n "$nr" ]; then gh issue close "$nr" --comment "Wszystkie odnośniki znowu działają."; fi
+          elif [ -n "$nr" ]; then
+            gh issue edit "$nr" --body-file odnosniki.md
+          else
+            gh issue create --title "$TYTUL" --body-file odnosniki.md
+          fi

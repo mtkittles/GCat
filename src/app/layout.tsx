@@ -110,7 +110,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span className="footer-tag ml-auto"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span>{ROZWINIECIE.pl}</span></span>
                 <span className="footer-ver" title="Wersja strony (commit)">v {(process.env.VERCEL_GIT_COMMIT_SHA ?? "dev").slice(0, 7)}</span>
               </div>
-              <nav className="wrap pb-3 text-sm flex flex-wrap gap-x-5 gap-y-2" aria-label="Informacje prawne">
+              <nav className="wrap pb-3 text-sm flex flex-wrap gap-x-5 gap-y-2" aria-label="Informacje o serwisie">
+                <Link href="/bibliografia" className="text-muted">Bibliografia</Link>
                 <Link href="/regulamin" className="text-muted">Regulamin</Link>
                 <Link href="/polityka-prywatnosci" className="text-muted">Polityka prywatności</Link>
                 <Link href="/konto" className="text-muted">{KONTA_WLACZONE ? "Konto" : "Twój postęp"}</Link>

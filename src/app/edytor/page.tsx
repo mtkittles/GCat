@@ -5,7 +5,8 @@ import PageHead from "@/components/ui/PageHead";
 import { glossary } from "@/lib/content";
 import { gcodes } from "@/lib/gcodes";
 import { panelUrl } from "@/lib/edycja";
-import { artsOf, dzialy, TYP_LABEL } from "@/lib/technologia";
+import { dataKrotka } from "@/lib/odcisk";
+import { artsOf, artykuly, dzialy, TYP_LABEL } from "@/lib/technologia";
 
 export const metadata: Metadata = { title: "Edytor treści — GCat", robots: { index: false, follow: false } };
 
@@ -27,11 +28,12 @@ export default function EdytorIndex() {
         </section>
       ))}
       <section className="grid gap-2">
-        <h2 className="card-h" id="technologia">Technologia</h2>
+        <h2 className="card-h" id="technologia">Technologia i Pomiar</h2>
+        <p className="edit-fine">Sprawdzone artykuły: {artykuly.filter((a) => a.stan === "sprawdzony").length} z {artykuly.length}. Oznaczysz je na końcu artykułu, gdy tryb edycji jest włączony. Szkic z odnośnikami do źródeł i listą liczb: katalog <code>docs/przeglad-szkicow</code> w repozytorium.</p>
         <div className="ed-index-grid">
           <Link href="/edytor/technologia/nowy" className="ed-index-new"><code>+ Nowy artykuł</code><span>Dział, szablon, tytuł</span></Link>
           {dzialy.flatMap((d) => artsOf(d.slug).map((a) => (
-            <Link key={a.key} href={`/edytor/technologia/${a.key}`}><code>{d.title}{a.stan === "szkic" ? " · szkic" : ""}{a.plan === "pro" ? " · Pro" : ""}</code><span>{a.title} — {TYP_LABEL[a.typ]}</span></Link>
+            <Link key={a.key} href={`/edytor/technologia/${a.key}`}><code>{d.title}{a.stan === "szkic" ? (a.zmienionyPo ? " · zmieniony" : " · szkic") : ` · ${dataKrotka(a.sprawdzono!)}`}{a.plan === "pro" ? " · Pro" : ""}</code><span>{a.title} — {TYP_LABEL[a.typ]}</span></Link>
           )))}
         </div>
       </section>

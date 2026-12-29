@@ -7,6 +7,7 @@ import { rysunki } from "@/components/rys/registry";
 import TechArticleView from "@/components/technologia/TechArticleView";
 import { canon, docToMdx, mdxToDoc } from "@/lib/edytor/mdx";
 import { joinFile, splitFile, type Data } from "@/lib/edytor/plik";
+import { cofnijSprawdzenie, dzis, poSprawdzeniu } from "@/lib/odcisk";
 import { artykulToEntry } from "@/lib/mdx/gcode";
 import { artykulSchema, type Artykul } from "@/lib/mdx/schema";
 import { firstThumb, maModel3D, readingMinutes } from "@/lib/mdx/tech-meta";
@@ -34,7 +35,7 @@ function markOrigins(p: ReturnType<typeof mdxToDoc>, doc: JSONContent) {
 
 /** Frontmatter + spis z edytora → wpis jak z npm run tresci (do widoku strony). */
 const toArt = (d: Artykul, headings: { id: string; label: string }[], body: string, text: string): TechArt =>
-  artykulToEntry({ data: d, meta: { headings }, thumb: firstThumb(body), model3d: maModel3D(body), minutes: readingMinutes(text) });
+  artykulToEntry({ data: d, src: body, meta: { headings }, thumb: firstThumb(body), model3d: maModel3D(body), minutes: readingMinutes(text) });
 
 const stubDzial = (slug: string): Dzial => ({ obszar: "tech", slug, title: slug, short: "", zakres: "", lead: "", naglowek: "", wejscia: [], sciezki: [], filtr: "metoda" as const, grupy: [], icon: "frez", order: 999, big: false, pas: false });
 
@@ -51,6 +52,8 @@ export default function ArtykulEditor({ path, initial, isNew = false }: { path: 
       return next;
     });
   }, []);
+  /** dzień sprawdzenia ustawiony w tej sesji edytora */
+  const [spr, setSpr] = useState<string | null>(null);
   const [rev, setRev] = useState(0);
   const [tab, setTab] = useState<Tab>(isNew ? "karta" : "blok");
   const [inline, setInline] = useState<string | null>(null);
@@ -73,13 +76,15 @@ export default function ArtykulEditor({ path, initial, isNew = false }: { path: 
     const f = splitFile(text);
     const p = mdxToDoc(f.body);
     setSrc({ file: f, parsed: p });
-    setData(f.data);
+    setData(f.data); setSpr(null);
     if (editor) { editor.commands.setContent(p.doc, { emitUpdate: false }); markOrigins(p, editor.getJSON()); }
     setRev((r) => r + 1);
-  }, [editor, setData]);
+  }, [editor, setData, setSpr]);
 
   const body = useMemo(() => (editor ? docToMdx(editor.getJSON(), parsed) : file.body), [editor, parsed, file, rev]); // eslint-disable-line react-hooks/exhaustive-deps
-  const current = useMemo(() => joinFile(file, data, body), [file, data, body]);
+  // data sprawdzenia dostaje odcisk treści z chwili publikacji, więc poprawki po dotknięciu przycisku też się liczą
+  const dane = useMemo(() => (spr ? poSprawdzeniu(data, body, spr) : data), [spr, data, body]);
+  const current = useMemo(() => joinFile(file, dane, body), [file, dane, body]);
 
   const pendingRys = pend.pending.rys;
   const validate = useCallback(async (text: string) => {
@@ -91,7 +96,7 @@ export default function ArtykulEditor({ path, initial, isNew = false }: { path: 
 
   const meta = useMemo(() => (editor ? articleMeta(editor.state.doc) : null), [editor, rev]); // eslint-disable-line react-hooks/exhaustive-deps
   const text = useMemo(() => (editor ? editor.state.doc.textContent : ""), [editor, rev]); // eslint-disable-line react-hooks/exhaustive-deps
-  const a = useMemo(() => toArt(okData, meta?.headings ?? [], body, text), [okData, meta, body, text]);
+  const a = useMemo(() => toArt({ ...okData, sprawdzono: dane.sprawdzono as string | undefined, odcisk: dane.odcisk as string | undefined }, meta?.headings ?? [], body, text), [okData, dane, meta, body, text]);
   const dzial = dzialBySlug(okData.dzial) ?? stubDzial(okData.dzial);
 
   const edit: EditSlot = (k, v) => {
@@ -118,7 +123,7 @@ export default function ArtykulEditor({ path, initial, isNew = false }: { path: 
         toolbar={<Toolbar editor={editor} />}
         page={<TechArticleView a={a} dzial={dzial} body={articleNode} edit={edit} nav={{ prev: list.filter((x) => x.order < a.order).at(-1), next: list.find((x) => x.order > a.order) }} />}
         panel={<Panel tab={tab} setTab={setTab} editor={editor} data={data} onData={setData} problems={d.problems} checking={d.checking}
-          fields={{ label: "Artykuł", node: <ArtykulPanel data={data} onChange={setData} /> }} />}
+          fields={{ label: "Artykuł", node: <ArtykulPanel data={data} onChange={setData} stan={a} sprawdz={(tak) => { setSpr(tak ? dzis() : null); if (!tak) setData((x) => cofnijSprawdzenie(x)); }} /> }} />}
         status={<><StatusCheck problems={d.problems} /><span>{meta.headings.length} sekcji · {a.minutes} min czytania</span>{pend.labels.length > 0 && <span>do publikacji także: {pend.labels.join(", ")}</span>}<span className="rys-hint">Klik w tekst na stronie — edycja w miejscu. Pola artykułu: zakładka „Artykuł”. Szkic zapisuje się sam.</span></>}
         overlay={pend.overlay} previewRys={pend.rysList} />
     </pend.Provider>

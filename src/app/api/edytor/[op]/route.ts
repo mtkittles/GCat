@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { exists, GhError, history, publish, readFile, REPO, whoami, type Wersja } from "@/lib/edytor/github";
-import { rodzaj, sprawdzArtykul, sprawdzHaslo, sprawdzKarte, sprawdzObraz, sprawdzOpisy, sprawdzRysunek, type Problem } from "@/lib/edytor/walidacja";
+import { rodzaj, sprawdzArtykul, sprawdzHaslo, sprawdzKarte, sprawdzObraz, sprawdzOpisy, sprawdzOtwarte, sprawdzRysunek, sprawdzWpis, type Problem } from "@/lib/edytor/walidacja";
+import { doOtwarcia } from "@/lib/bibliografia-redakcja";
 import { rysunki } from "@/components/rys/registry";
 
 /*
@@ -16,6 +17,7 @@ import { rysunki } from "@/components/rys/registry";
   GET  /api/edytor/plik?path=…            — treść pliku i sha (do wykrycia równoległej zmiany)
   GET  /api/edytor/historia?path=…        — wersje pliku (commity)
   GET  /api/edytor/wersja?path=…&sha=…    — treść pliku w danej wersji
+  GET  /api/edytor/zrodla                 — źródła znane tylko z fragmentów albo bez notatki (bibliografia, „Do otwarcia”)
   GET  /api/edytor/strona                 — commit, z którego zbudowano działającą stronę (czy publikacja już widać)
   POST /api/edytor/zapisz { files, message, base } — walidacja i zapis
 */
@@ -61,6 +63,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ op: string }> }
       if (e instanceof GhError && e.status === 401) return json({ mode: "github", canWrite: false, user: null, expired: true });
       return fail(e);
     }
+  }
+  if (op === "zrodla") {
+    const token = tokenOf(req);
+    if (!LOCAL && !token) return json({ error: "Zaloguj się przez GitHub.", login: true }, 401);
+    try { if (!LOCAL && !(await whoami(token!)).canWrite) return json({ error: "To konto nie ma prawa zapisu do repozytorium." }, 403); } catch (e) { return fail(e); }
+    return json({ zrodla: doOtwarcia() });
   }
   if (!okPath(p) || rodzaj(p)?.kind === "obraz") return json({ error: "Niedozwolona ścieżka pliku." }, 400);
   if (LOCAL) {
@@ -117,13 +125,14 @@ export async function POST(req: Request, ctx: { params: Promise<{ op: string }> 
     if (kind === "obraz") pr = sprawdzObraz(f.path, new Uint8Array(Buffer.from(f.base64!, "base64")));
     else if (kind === "rysunek") pr = sprawdzRysunek(f.path, f.text!);
     else if (kind === "opisy") pr = sprawdzOpisy(f.path, f.text!);
+    else if (kind === "otwarte") pr = sprawdzOtwarte(f.text!);
     else if (kind === "haslo") pr = sprawdzHaslo(f.path, f.text!, { rysIds });
     else {
       // obrazy z <Obraz>: w tej publikacji, na dysku (lokalnie) albo w repozytorium
       const srcs = [...f.text!.matchAll(/<Obraz[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]).filter((s) => s.startsWith("/rysunki/") && !newImg.has(s));
       const known = new Set<string>(newImg);
       for (const s of srcs) if (LOCAL ? existsSync(path.join(process.cwd(), "public", s)) : await exists(token0!, `public${s}`).catch(() => false)) known.add(s);
-      const check = kind === "artykul" ? sprawdzArtykul : sprawdzKarte;
+      const check = kind === "artykul" ? sprawdzArtykul : kind === "wpis" ? sprawdzWpis : sprawdzKarte;
       pr = (await check(f.path, f.text!, { rysIds, publicFile: (s) => known.has(s) })).problems;
     }
     problems.push(...pr.map((x) => ({ ...x, file: f.path })));

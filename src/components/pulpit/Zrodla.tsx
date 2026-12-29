@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pl } from "@/lib/plural";
 
 /*
@@ -9,6 +10,7 @@ export default function Zrodla({ nazwy, n }: { nazwy: string[]; n: number }) {
     <section className="src-mq" aria-labelledby="src-mq-t">
       <p id="src-mq-t" className="src-mq-k">Najczęściej cytowani wydawcy z {pl(n, "pozycji", "pozycji", "pozycji")} bibliografii</p>
       <ul className="src-row">{nazwy.map((a) => <li key={a} className="src-it">{a}</li>)}</ul>
+      <Link href="/bibliografia" className="src-mq-l">Zobacz bibliografię</Link>
     </section>
   );
 }

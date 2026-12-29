@@ -15,29 +15,29 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
 - Sandvik Coromant: Workpiece materials — sześć grup ISO i klasyfikacja MC (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials)  
   potwierdza: opisy grup P, M, K, N, S, H: zakres materiałów, wiór, narost, ścieranie, ciepło; stal powyżej około 48 HRC i żeliwo zabielone 400–600 HB w grupie H
 - Sandvik Coromant: How to do turning in different materials — toczenie stali, stali nierdzewnych i żeliwa (strona producenta) — [otwórz](https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-do-turning-in-different-materials)  
-  potwierdza: stal niestopowa — duża Vc, ostre krawędzie i lekka geometria przeciw narostowi; stal nierdzewna — zawsze chłodziwo, duplex — mały kąt przystawienia; żeliwo — przy ceramice fazka wstępna; aluminium — płytki pozytywowe z…
+  potwierdza: stal niestopowa — duża vc, ostre krawędzie i lekka geometria przeciw narostowi; stal nierdzewna — zawsze chłodziwo, duplex — mały kąt przystawienia; żeliwo — przy ceramice fazka wstępna; aluminium — płytki pozytywowe z…
 - Mitsubishi Materials: Advanced workpiece materials — kurs e-learningowy producenta, rozdziały Classification i Group P…Group H — [otwórz](https://www.mmc-carbide.com/permanent/courses/78/classification.html)  
   potwierdza: wiór i zużycie w grupach P, M, K, N, S, H; umacnianie, karb, ciepło w ostrzu, sztywność przy materiałach twardych; wióry magnezu
 - ISCAR: Material groups according to DIN / ISO 513 and VDI 3323 — tabela grup 1–41 z kc1 i mc (wyciąg z katalogu) — [otwórz](https://www.iscar.com/lms/wp-content/uploads/2021/04/Materials-group.pdf)  
   potwierdza: kc1 i mc dla grup 1–41 według VDI 3323; kc1 stali niestopowej 1350–1900, nierdzewnej 1875–2150, żeliwa 1150–1420, aluminium 700–800, stopów żaroodpornych 2600–3300, tytanu 1700–2110, materiałów hartowanych 4500–4700 N/m…
 - ISCAR: Recommended initial metric cutting parameters — Vc, fz i fz na start dla grup 1–41 według ISO 513 i VDI 3323 (karta danych 4557) — [otwórz](https://www.iscar.com/eCatalog/Ecat/datafileENM/INFO/4557.pdf)  
-  potwierdza: Vc frezowania grup 1–20 i 31–41 (P, M, K, S, H)
+  potwierdza: vc frezowania grup 1–20 i 31–41 (P, M, K, S, H)
 - ISCAR: Machining Data for Solid Carbide and MULTI-MASTER Endmills (Milling catalog 38, 2021, s. 86) — [otwórz](https://iscar.com/Catalogs/flipview/flipview2022/english-1/MILLING-CATALOG-38_2021-p095-186/files/basic-html/page86.html)  
-  potwierdza: Vc frezów pełnowęglikowych dla grup 21–28 (N)
+  potwierdza: vc frezów pełnowęglikowych dla grup 21–28 (N)
 - ISCAR: Grade IC8250 — zalecana prędkość skrawania dla grup 1–13 (e-katalog, płytka WNMG 080416-M3P) — [otwórz](https://www.iscar.com/eCatalog/Grade.aspx?grade=IC8250&item=5569365&fnum=3543&mapp=IS)  
-  potwierdza: Vc toczenia stali, grupy 1–13
+  potwierdza: vc toczenia stali, grupy 1–13
 - ISCAR: IC6025 (M20-M35) — opis gatunku i tabela Vc dla IC807, IC808, IC3028, IC6015, IC6025 (grupy 12–14) — [otwórz](https://www.iscar.com/products.aspx/countryid/1/productid/5389)  
-  potwierdza: Vc toczenia grupy 14 dla pięciu gatunków: IC807 100–200, IC808 90–200, IC3028 50–120, IC6015 140–250, IC6025 120–180 m/min
+  potwierdza: vc toczenia grupy 14 dla pięciu gatunków: IC807 100–200, IC808 90–200, IC3028 50–120, IC6015 140–250, IC6025 120–180 m/min
 - ISCAR: Grade IC5010 — zalecana prędkość skrawania dla grup 15–20 (e-katalog, płytka TNMG 160408-GN) — [otwórz](https://www.iscar.com/ecatalog/Grade.aspx?grade=IC5010&item=5591057&fnum=445&mapp=IS&app=28)  
-  potwierdza: Vc toczenia żeliwa, grupy 15–20
+  potwierdza: vc toczenia żeliwa, grupy 15–20
 - ISCAR: Grade IC20 — zalecana prędkość skrawania dla grup 21–37 (e-katalog, płytka TCMW 16T308) — [otwórz](https://www.iscar.pl/eCatalog/Grade.aspx?grade=IC20&item=5501324&fnum=433&mapp=IT&app=0)  
-  potwierdza: Vc toczenia aluminium i stopów miedzi, grupy 21–28
+  potwierdza: vc toczenia aluminium i stopów miedzi, grupy 21–28
 - ISCAR: Machining Data and Speed Recommendations for Turning ISOTURN — PCD (Aluminum Machining catalog 2023, s. 33) — [otwórz](https://iscar.com/Catalogs/publication-2023/english-1/Aluminum_Machining_catalog_2023/flipview-Aluminum_Machining_catalog_2023/files/basic-html/page33.html)  
-  potwierdza: Vc toczenia PCD, grupy 21–28
+  potwierdza: vc toczenia PCD, grupy 21–28
 - ISCAR: Grade IC806 — zalecana prędkość skrawania dla grup 14–39 (e-katalog, płytka CNGG 120408-PP) — [otwórz](https://www.iscar.com/eCatalog/Grade.aspx?grade=IC806&item=5550566&fnum=59&mapp=IS)  
-  potwierdza: Vc toczenia stopów żaroodpornych, tytanu i stali hartowanej, grupy 31–39
+  potwierdza: vc toczenia stopów żaroodpornych, tytanu i stali hartowanej, grupy 31–39
 - ISCAR: Machining Data for Solid Carbide Drills — IC908, D = 3,0–20,0 mm (Threading catalog 62, 2023, s. 431) — [otwórz](https://iscar.com/Catalogs/publication-2023/english-1/THREADING-CATALOG-62-ver-3-3431159/flipview-THREADING-CATALOG-62-ver-3-3431159/files/basic-html/page431.html)  
-  potwierdza: Vc wierteł pełnowęglikowych IC908 ⌀3–20; na start środek zakresu, potem korekta według zużycia (zalecenie dla tych wierteł); przy chłodziwie zewnętrznym Vc mniejsze o 10%; stal austenityczna — chłodziwo przez narzędzie;…
+  potwierdza: vc wierteł pełnowęglikowych IC908 ⌀3–20; na start środek zakresu, potem korekta według zużycia (zalecenie dla tych wierteł); przy chłodziwie zewnętrznym vc mniejsze o 10%; stal austenityczna — chłodziwo przez narzędzie;…
 - ISCAR: ISCAR World 2021 — artykuł o obróbce żeliwa, tabela skrawalności rodzajów żeliwa (s. 18–19) — [otwórz](https://iscar.com/Catalogs/flipview/flipview2021/ISCAR_WORLD_2021/files/basic-html/page19.html)  
   potwierdza: skrawalność rodzajów żeliwa względem szarego perlitycznego; szok termiczny przy chłodzeniu na mokro
 - ISCAR: Turning with advanced materials — przewodnik ISCAR (ceramika, PCBN, skala twardości) — [otwórz](https://iscar.com/ITC/UserGuide/Turning%20with%20advanced%20materials.pdf)  
@@ -83,10 +83,10 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
 
 - [ ] Wartości liczbowe zgodne ze źródłami (2 miejsca):
   - Numer grupy w tabeli producenta, na przykład grupa 1–41 w tabelach ISCAR według VDI 3323 (niemieckiej wytycznej klasyfikacji materiałów).
-  - Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca Vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
+  - Dla wierteł IC908 bez chłodzenia przez narzędzie ISCAR zaleca vc mniejsze o 10%, a do stali austenitycznej chłodziwo przez narzędzie.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Skrawalność, twardość i struktura materiału
 
@@ -129,7 +129,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
 - [ ] Wzory (1): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Materiały narzędziowe — od HSS do PCD
 
@@ -205,7 +205,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Zaleski i Matuszak podają też dydaktyczną wskazówkę, że ostrze powinno być twardsze od materiału o ok. 20 HRC w temperaturze skrawania.
 - [ ] Rysunki (7): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Od rysunku do doboru ostrza
 
@@ -241,4 +241,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Największy frez nie zawsze najlepszy.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

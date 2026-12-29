@@ -36,6 +36,7 @@ const blockText = (bs: Block[] | undefined) =>
 const plainMath = (t: string) => t.replace(/\\\((.+?)\\\)/g, (_, m: string) => texPlain(m));
 
 export const searchDocs: SearchDoc[] = [
+  { kind: "artykuł", title: "Bibliografia", subtitle: "źródła serwisu", href: "/bibliografia", body: "Bibliografia: źródła lekcji, kart kodów, artykułów i kalkulatorów. Normy, podręczniki, literatura, instrukcje sterowań, katalogi producentów." },
   ...KALKULATORY.map((k) => ({ kind: "kalkulator" as const, title: k.title, subtitle: "kalkulator", href: k.href, body: `${k.opis} ${k.title} ${k.slowa}` })),
   ...gcodes.map((g) => ({
     kind: "kod" as const, title: `${g.code} — ${g.name}`, subtitle: `${g.group} · ${g.milling ? "frezowanie" : ""}${g.milling && g.turning ? " / " : ""}${g.turning ? "toczenie" : ""}`,

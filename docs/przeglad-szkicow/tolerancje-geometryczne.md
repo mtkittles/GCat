@@ -8,7 +8,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 **Źródła (6)**
 
-- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej — rozdz. 4: Tolerancje geometryczne GDT/GPS (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
+- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
   potwierdza: pola ramki od lewej: znak, wartość w mm, bazy główna, druga i trzecia; znak ⌀ — pole walcowe; wymiary teoretycznie dokładne w ramkach; pozycja otworu względem baz A, B, C; zamiana kolejności baz zmienia współrzędne otwo…
 - ZEISS: Form and location tolerances (plakat ISO GPS) — [otwórz](https://qualityforum.zeiss.com/migration/images/164_b7bebd63b9157b13a3346b47708107dd.pdf)  
   potwierdza: strzałka na zarysie — powierzchnia albo tworząca, na przedłużeniu wymiaru — oś albo płaszczyzna środkowa; tak samo trójkąt bazy
@@ -29,7 +29,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
   - To więcej niż cała tolerancja pozycji ⌀0,2 mm.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Tolerancje kształtu
 
@@ -39,7 +39,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 
 - ZEISS: Form and location tolerances (plakat ISO GPS) — [otwórz](https://qualityforum.zeiss.com/migration/images/164_b7bebd63b9157b13a3346b47708107dd.pdf)  
   potwierdza: pola tolerancji: dwie proste albo walec ⌀ (prostoliniowość), dwie płaszczyzny (płaskość), dwa okręgi (okrągłość), dwa walce (walcowość); ocena Gaussa albo strefa minimalna
-- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej — rozdz. 4: Tolerancje geometryczne GDT/GPS (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
+- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
   potwierdza: znak ⌀ przed wartością — pole walcowe
 - Politechnika Rzeszowska (slajdy wykładu): Tolerancje geometryczne — wybrane przykłady z normy ISO 1101 (prezentacja Katedry Technik Wytwarzania i Automatyzacji) — [otwórz](https://slidetodoc.com/politechnika-rzeszowska-wydzia-budowy-maszyn-i-lotnictwa-katedra-2/)  
   potwierdza: grupa tolerancji kształtu — cztery tolerancje bez bazy
@@ -70,13 +70,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Tolerancje kierunku
 
 [Strona](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) · [Edytor](https://gcat.pl/edytor/technologia/tolerancje-geometryczne/tolerancje-kierunku) · dodano 2026-12-16 · poziom 2
 
-**Źródła (7)**
+**Źródła (6)**
 
 - Plakat GD&T według DIN EN ISO 1101 (kopia HCMUTE): Geometrical tolerances — tolerance zones (2022) — [otwórz](https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf)  
   potwierdza: pola równoległości, prostopadłości i nachylenia osi — walec ustawiony względem bazy, kąt teoretycznie dokładny
@@ -89,9 +89,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - GD&T Basics: Angularity — [otwórz](https://app.gdandtbasics.com/symbol/angularity)  
   potwierdza: nachylenie — pole o stałej szerokości w milimetrach; pomiar na liniale sinusowym; kierunek obejmuje płaskość
 - FARO Technologies: How to Evaluate Flatness in GD&T (artykuł producenta) — [otwórz](https://www.faro.com/en/Resource-Library/Article/how-to-evaluate-flatness-in-gd-t)  
-  potwierdza: pomiar od stołu bez wypoziomowania ocenia równoległość, a nie płaskość
-- CNCCookbook: Beginner's Guide to GD&T: Flatness — [otwórz](https://s3.amazonaws.com/s3.cnccookbook.com/GD&T/GD&TFlatness.html)  
-  potwierdza: równoległość wymaga bazy, płaskość nie; powierzchnia płaska może być nierównoległa
+  potwierdza: płaskość nie ma bazy, równoległość ma; pomiar od stołu bez wypoziomowania ocenia równoległość, a nie płaskość
 
 **Do sprawdzenia**
 
@@ -105,26 +103,20 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (4): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Tolerancje położenia
 
 [Strona](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) · [Edytor](https://gcat.pl/edytor/technologia/tolerancje-geometryczne/tolerancje-polozenia) · dodano 2026-12-16 · poziom 2
 
-**Źródła (9)**
+**Źródła (6)**
 
 - Plakat GD&T według DIN EN ISO 1101 (kopia HCMUTE): Geometrical tolerances — tolerance zones (2022) — [otwórz](https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf)  
   potwierdza: pola pozycji, współosiowości (także z osią wspólną A-B) i symetrii
 - Politechnika Rzeszowska (slajdy wykładu): Tolerancje geometryczne — wybrane przykłady z normy ISO 1101 (prezentacja Katedry Technik Wytwarzania i Automatyzacji) — [otwórz](https://slidetodoc.com/politechnika-rzeszowska-wydzia-budowy-maszyn-i-lotnictwa-katedra-2/)  
   potwierdza: grupa tolerancji położenia; współosiowość — walec, symetria — dwie płaszczyzny symetryczne do bazy
-- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej — rozdz. 4: Tolerancje geometryczne GDT/GPS (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
-  potwierdza: wymiary teoretycznie dokładne w ramkach; pozycja otworu względem baz A, B, C; wymaganie maksimum materiału i wymiar wirtualny MMS − T dla otworu
-- Wevolver: True Position in GD&T: Formula, Tolerance Zones, and MMC — [otwórz](https://www.wevolver.com/article/true-position-in-gdt-formula-tolerance-zones-and-mmc)  
-  potwierdza: odchyłka pozycji 2·√(Δx² + Δy²); pole walca opisanego na kwadracie większe o 57%
-- eFunda: GD&T — Bonus Tolerance — [otwórz](https://www.efunda.com/designstandards/gdt/2D_bonus_tol.cfm)  
-  potwierdza: maksimum materiału otworu to najmniejszy otwór; większy otwór daje zapas położenia
-- Wevolver: Symmetry GD&T: definition, application and measurement — [otwórz](https://www.wevolver.com/article/symmetry-gdt-definition-application-and-measurement)  
-  potwierdza: połowa tolerancji z każdej strony bazy; punkty środkowe par punktów; ASME Y14.5-2018 zastępuje symetrię pozycją
+- Zbigniew Humienny: Podstawy nowoczesnej metrologii warsztatowej (materiały studiów podyplomowych) (Politechnika Warszawska, 2010) — [otwórz](https://zasobyip2.ore.edu.pl/pl/publications/download/13557)  
+  potwierdza: wymiary teoretycznie dokładne w ramkach; pozycja otworu względem baz A, B, C w polu walcowym; wymaganie maksimum materiału i wymiar wirtualny MMS − T dla otworu
 - Keyence: Measuring Coaxiality — [otwórz](https://www.keyence.com/ss/products/measure-sys/gd-and-t/location-tolerance/coaxiality.jsp)  
   potwierdza: pomiar współosiowości na CMM — najpierw walec bazowy, potem mierzony
 - ZEISS Quality Forum (wątek użytkowników): CMM runout reading different from hard gaging — [otwórz](https://qualityforum.zeiss.com/topic/22955-cmm-runout-reading-different-from-hard-gaging/)  
@@ -154,20 +146,18 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (3): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (5): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Bicie promieniowe, osiowe i całkowite
 
 [Strona](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) · [Edytor](https://gcat.pl/edytor/technologia/tolerancje-geometryczne/bicie) · dodano 2026-12-16 · poziom 2
 
-**Źródła (7)**
+**Źródła (6)**
 
 - Plakat GD&T według DIN EN ISO 1101 (kopia HCMUTE): Geometrical tolerances — tolerance zones (2022) — [otwórz](https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf)  
   potwierdza: pola bicia promieniowego, osiowego i całkowitego; pierścień, pasek na walcu, dwa walce, dwie płaszczyzny
 - J.A. King (Cross Company): What is the difference between roundness, cylindricity, coaxiality, concentricity, runout and total runout? — [otwórz](https://www.crossco.com/wp-content/uploads/2018/01/Roundness-Cylindricity-Coaxiality-Concentricity-Runout-and-Total-Runout.pdf)  
-  potwierdza: bicie łączy okrągłość i położenie osi; dla części okrągłej zostaje samo przesunięcie osi, dla współosiowej sama okrągłość
-- Fractory: Total Runout (GD&T) Explained — [otwórz](https://fractory.com/?p=10842)  
-  potwierdza: pomiar bicia całkowitego na pryzmach bez zerowania czujnika; bicie całkowite czoła obejmuje płaskość i prostopadłość
+  potwierdza: bicie łączy okrągłość i położenie osi; dla części okrągłej zostaje samo przesunięcie osi, dla współosiowej sama okrągłość; bicie całkowite obejmuje całą powierzchnię
 - eFunda: GD&T — Cylindrical Specs — [otwórz](https://www.efunda.com/designstandards/gdt/cylindricalspecs.cfm)  
   potwierdza: bicie sprawdza każdy przekrój osobno, całkowite całą długość; pomiar okrągłości w kłach to w rzeczywistości bicie
 - Modern Machine Shop: Dimensional Collateral: Do Two Sines Equal a Cosine? — [otwórz](https://mmsonline.com/columns/dimensional-collateral-do-two-sines-equal-a-cosine)  
@@ -189,7 +179,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Profil linii i profil powierzchni
 
@@ -219,4 +209,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 6.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

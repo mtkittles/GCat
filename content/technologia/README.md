@@ -29,9 +29,10 @@ obrobka:                          # frezowanie | toczenie | wiercenie (filtr na 
 poziom: 1                         # 1 podstawy · 2 średni · 3 zaawansowany
 normy: []                         # np. ISO 513
 miniatura: tech-mini-…            # rysunek na liście działu, własny dla każdego artykułu (figs-mini*.tsx); brak = pierwszy z treści
-stan: szkic                       # szkic = plakietka „do weryfikacji”; sprawdzony po weryfikacji
 plan: free                        # pro = tylko konto redakcji i plan Pro (znika z list, wyszukiwarki, mapy)
 dodano: 2026-11-21                # „Ostatnio dodane”
+# sprawdzono i odcisk wpisuje przycisk „Oznacz jako sprawdzony” na końcu artykułu (tryb edycji), nigdy ręka;
+# bez nich artykuł ma napis „szkic”, a zmiana liczby, wzoru, programu albo źródła przywraca go do sprawdzenia
 sources:                          # rejestr src/content/nauka/sources.ts (jak karty kodów)
   - id: sandvik-wzory-frezowanie
     where: co dokładnie źródło potwierdza

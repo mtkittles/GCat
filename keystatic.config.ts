@@ -194,7 +194,8 @@ export default config({
         seoTitle: fields.text({ label: "Tytuł w Google (opcjonalnie, do 53 znaków; puste = tytuł wpisu)", validation: { length: { max: 53 } } }),
         obrobka: fields.multiselect({ label: "Obróbka", options: [{ label: "frezowanie", value: "frezowanie" }, { label: "toczenie", value: "toczenie" }, { label: "wiercenie", value: "wiercenie" }] }),
         poziom: fields.integer({ label: "Poziom (1 podstawy, 2 średni, 3 zaawansowany)", validation: { isRequired: true, min: 1, max: 3 } }),
-        stan: fields.select({ label: "Stan", options: [{ label: "szkic — do weryfikacji", value: "szkic" }, { label: "sprawdzony", value: "sprawdzony" }], defaultValue: "szkic" }),
+        sprawdzono: fields.text({ label: "Sprawdzono (data; wpisuje przycisk na stronie wpisu)" }),
+        odcisk: fields.text({ label: "Odcisk danych (wpisuje przycisk na stronie wpisu)" }),
         sources: zrodlaPole,
         powiazane: fields.object({
           kody: fields.array(fields.relationship({ label: "Karta", collection: "kody" }), { label: "Karty kodów", itemLabel: (p) => p.value ?? "" }),

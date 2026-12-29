@@ -353,7 +353,7 @@ export default function Calc() {
         </section>
         <section className="calc-card calc-src ls-src" aria-labelledby="calc-zrodla">
           <details className="ls-src-more">
-            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">8</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy</span></summary>
+            <summary><h2 id="calc-zrodla">Źródła <span className="ls-src-n">8</span></h2><span className="ls-src-names">Kuryjański · Storch · Sandvik Coromant · ISCAR · Tungaloy · ISO · Mitsubishi Materials</span></summary>
           <ul>
             <li>Prędkość skrawania i posuw na ostrze (z nich wzory na n i vf) — R. Kuryjański, <i>Obróbka skrawaniem i obrabiarki</i>, Warszawa 2011, rozdz. 3, s. 53–54 (wzory 3.1 i 3.4).</li>
             <li>Dobór parametrów jako kompromis dokładności, wydajności i kosztu — B. Storch, <i>Podstawy obróbki skrawaniem</i>, Koszalin (rok wydania nieustalony), rozdz. 4.1, s. 168.</li>
@@ -362,7 +362,7 @@ export default function Calc() {
             <li>Moment na wrzecionie M = P · 30 · 10³ / (π · n) — Sandvik Coromant, <i>Formulas and definitions for milling</i>; ta sama zależność mocy i obrotów (P = M · ω) przy toczeniu i wierceniu.</li>
             <li>vc grup ISO P–H — ISCAR: frezowanie według karty 4557 (zalecane początkowe parametry skrawania) i tabeli frezów pełnowęglikowych (katalog frezowania 2021, s. 86, grupa N), toczenie według stron gatunków IC8250, IC6025, IC5010, IC20 i IC806, wiercenie według tabeli wierteł pełnowęglikowych IC908 ⌀3–20 mm (katalog gwintowania 2023, s. 431). Środek zakresu jako wartość na start zaleca ISCAR dla wierteł IC908; przy frezowaniu i toczeniu kalkulator wstawia środek zakresu jako wybór do rachunku, podpisany przy polu. Opis i karty materiałów: <Link href="/technologia/materialy/materialy-obrabiane">Materiały obrabiane</Link>. Tabela IC908 nie podaje vc dla mosiądzu, miedzi i Inconelu: pole zostaje puste. Odczyty niepewne (16MnCr5 i GJS-500 przy wierceniu) nie są wstawiane automatycznie.</li>
             <li>Otwór pod gwintownik i reguła D − P — ISO 2306:1972, tab. 1.</li>
-            <li>Rt — źródło do uzupełnienia.</li>
+            <li>Teoretyczna wysokość nierówności Rt = f² / (8 · rε) — Mitsubishi Materials, wzory do toczenia.</li>
           </ul>
           </details>
         </section>

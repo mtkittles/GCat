@@ -2,6 +2,7 @@
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { gcodes } from "@/lib/gcodes";
 import { ARTYKUL_TYPY, OBROBKI } from "@/lib/mdx/schema";
+import { dataKrotka, type Sprawdzenie } from "@/lib/odcisk";
 import { dzialHref, lekcje, OBROBKA_LABEL, tagi as TAGI, TYP_LABEL } from "@/lib/technologia";
 import { Group, ListEdit, Seg, Text, type Src } from "./Panel";
 
@@ -25,7 +26,7 @@ function Picker({ label, value, options, onChange, id }: { label: string; value:
   );
 }
 
-export default function ArtykulPanel({ data, onChange }: { data: Data; onChange: (d: Data) => void }) {
+export default function ArtykulPanel({ data, onChange, stan, sprawdz }: { data: Data; onChange: (d: Data) => void; stan: Sprawdzenie; /** oznacz jako sprawdzony dziś albo cofnij */ sprawdz: (tak: boolean) => void }) {
   const set = (k: string, v: unknown) => onChange({ ...data, [k]: v });
   const s = (k: string) => String(data[k] ?? "");
   const obrobka = (data.obrobka ?? []) as string[];
@@ -48,7 +49,10 @@ export default function ArtykulPanel({ data, onChange }: { data: Data; onChange:
         <Text label="Jedno zdanie pod tytułem" rows={3} value={s("short")} onChange={(v) => set("short", v)} hint="Widać je też na liście działu i w wyszukiwarce." />
       </Group>
       <Group title="Stan i dostęp">
-        <Seg label="Stan" value={s("stan") || "szkic"} options={[["szkic", "Szkic — do weryfikacji"], ["sprawdzony", "Sprawdzony"]]} onChange={(v) => set("stan", v)} />
+        <div className="ed-spr">
+          <span>{stan.sprawdzono ? <>Sprawdzono <b>{dataKrotka(stan.sprawdzono)}</b></> : stan.zmienionyPo ? <>Sprawdzony {dataKrotka(stan.zmienionyPo)}, potem zmieniły się dane</> : "Szkic, do sprawdzenia"}</span>
+          <button type="button" className="btn ghost" onClick={() => sprawdz(!stan.sprawdzono)}>{stan.sprawdzono ? "Cofnij" : "Oznacz jako sprawdzony"}</button>
+        </div>
         <Seg label="Plan" value={s("plan") || "free"} options={[["free", "Dla wszystkich"], ["pro", "Pro"]]} onChange={(v) => set("plan", v)} />
         <p className="rys-tip">Pro: artykuł widzi tylko konto redakcji i plan Pro (znika z list, wyszukiwarki i mapy strony).</p>
         <div className="ed-two">

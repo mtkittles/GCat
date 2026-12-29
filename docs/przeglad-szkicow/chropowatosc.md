@@ -30,7 +30,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Tabela: 0,8 mm · 0,309 · 0,856
   - Tabela: 2,5 mm · 0,853 · 0,897
   - W nawiasie przy λc stoi nazwa klasy z ISO 21920-3:
-  - Podpis: Warunki pomiaru: Mitutoyo według ISO 4288, klasy według ISO 21920-3
+  - Podpis: Warunki pomiaru: Mitutoyo według ISO 4288 (wycofana), klasy według ISO 21920-3
   - Tabela: 0,006–0,02 · 0,08 (Sc1) · 0,4 mm · 2 µm
   - Tabela: 0,02–0,1 · 0,25 (Sc2) · 1,25 mm · 2 µm
   - Tabela: 0,1–2 · 0,8 (Sc3) · 4 mm · 2 µm
@@ -46,7 +46,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Trzeba by przejść na λc 2,5 mm.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Parametry chropowatości: Ra, Rz, Rsk i inne
 
@@ -71,7 +71,7 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
 
 **Do sprawdzenia**
 
-- [ ] Wartości liczbowe zgodne ze źródłami (9 miejsc):
+- [ ] Wartości liczbowe zgodne ze źródłami (10 miejsc):
   - Rysa 8 µm prawie nie rusza Ra, bo średnia rozkłada ją na cały odcinek.
   - Przykład (wartości przyjęte do rachunku): w pięciu odcinkach wysokości wyniosły 4,2, 5,1, 4,6, 9,8 i 4,3 µm.
   - Na rysunku stoi Rz 6,3 µm.
@@ -79,12 +79,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Cztery profile mają Ra 0,80 µm, a zachowują się inaczej.
   - Podpis: Powierzchnie o Sa ok. 0,21 µm, K.
   - Reguła 16%: wartość może przekroczyć do 16% wyników.
+  - W ISO 4288 (wycofana, zastąpiona przez ISO 21920-3) była regułą domyślną.
   - Regułę 16% sprawdza się krokami.
   - Pierwszy wynik poniżej 70% wymagania kończy pomiar.
 - [ ] Wzory (4): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Krzywa materiałowa: Rmr, Rk, Rpk, Rvk
 
@@ -129,13 +130,13 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
   - Trelleborg dla chromu tnie na 0,25 Rz od poziomu 5% i zaleca 50–70%.
   - Ustaw na rysunku Cref 0% i c 0,25 Rz: to już trzeci wynik z tego samego profilu.
   - Dwie powierzchnie o Ra 2,4 µm miały Rk 8,2 i 1,9 µm.
-  - Rk, Rpk i Rvk opisywała ISO 13565-2, dziś ISO 21920-2.
+  - Rk, Rpk i Rvk opisywała ISO 13565-2 (wycofana), dziś ISO 21920-2.
 - [ ] Stanowcze sformułowania — czy źródło je potwierdza, czy złagodzić (1 zdanie):
   - Krzywa materiałowa mówi, ile materiału jest na każdej głębokości.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (3): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.
 
 ### Dobór parametru chropowatości do funkcji
 
@@ -183,4 +184,4 @@ Plik generowany: `npm run przeglad:szkice`. Artykułów w stanie „szkic”: 4.
 - [ ] Wzory (2): oznaczenia i jednostki jak w źródle, przykład liczbowy przeliczony.
 - [ ] Rysunki (2): zgodne z tekstem, oznaczenia jak w treści.
 - [ ] Język: zrozumiały dla operatora, bez skrótów bez objaśnienia.
-- [ ] **Decyzja:** w edytorze pole „Stan” → „Sprawdzony” i „Opublikuj” — albo uwagi do poprawy.
+- [ ] **Decyzja:** na końcu artykułu „Oznacz jako sprawdzony” (tryb edycji) albo uwagi do poprawy.

@@ -27,6 +27,11 @@ export interface Source {
   accessed?: string;
   /** zastrzeżenie dla czytelnika — jedno krótkie zdanie, pokazywane przy każdym odwołaniu */
   note?: string;
+  /**
+   * Skąd znamy treść, jeśli nie z dokumentu: „fragmenty” — z fragmentów pokazanych przez wyszukiwarkę, „opis” — z opisu normy albo
+   * streszczenia. Czytelnik tego nie widzi; redakcja ma z tego listę „do otwarcia” w bibliografii (decyzja Łukasza 2026-12-29).
+   */
+  poznane?: "fragmenty" | "opis";
   /** notatka redakcyjna (stan prac, czego nie potwierdzono) — nie trafia na stronę */
   internal?: string;
 }
@@ -57,12 +62,14 @@ export const sources: Record<string, Source> = {
     id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
     title: "G76 Threading Cycle, Multiple Pass (Group 00) — opis kodu G tokarki",
     url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G76.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona z menu przed treścią; zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): przy skrawaniu jednostronnym pracuje krawędź prowadząca (leading edge).",
   },
   "patent-mns-wior": {
     id: "patent-mns-wior", short: "US 6 764 645 — wtrącenia MnS a łamanie wióra", author: "USPTO",
     title: "Steel for machine structural use having good machinability and chip-breakability (opis patentowy)",
     url: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6764645", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026): łamliwość wióra rośnie z liczbą cząstek MnS na mm² (co najmniej 5 na 0,01% S). PDF bez warstwy tekstowej, właściciela patentu nie sprawdzono.",
   },
   "ccohs-tokarki": {
@@ -76,6 +83,7 @@ export const sources: Record<string, Source> = {
     id: "schunk-rota-s2", short: "SCHUNK — uchwyt ROTA-S plus 2.0", author: "SCHUNK",
     title: "Manual chuck ROTA-S plus 2.0 — Translation of the original manual: siła zacisku, siła odśrodkowa, VDI 3106 i DIN EN 1550",
     url: "https://cdn.mscdirect.com/global/images/ProductDataSheet/pds_rota-splus20operatingmanual_manual%20data%20sheet.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): Fsp0 — siła początkowa na postoju, działa promieniowo na przedmiot przez szczęki; siła odśrodkowa zmniejsza ją albo zwiększa zależnie od tego, czy zacisk jest z zewnątrz do środka, czy od środka na zewnątrz; Sz ≥ 1,5 i Ssp ≥ 1,5 (VDI 3106); siła odśrodkowa najwyżej 67% siły początkowej (DIN EN 1550); wynik nie może przekroczyć siły wybitej na uchwycie.",
   },
   "fanuc-30i-programowanie": {
@@ -117,6 +125,7 @@ export const sources: Record<string, Source> = {
     id: "sinumerik-840d-nc", short: "SINUMERIK 840D sl — NC programming", author: "Siemens",
     title: "SINUMERIK 840D sl / 840DE sl — NC programming, Programming Manual", edition: "12/2019",
     url: "https://cache.industry.siemens.com/dl/files/937/109777937/att_1014249/v1/840Dsl_ncprogramming_progr_man_1219_en-US.pdf?download=true", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026), 2.6.3: bez nowego S po G97 zostają ostatnie obroty ustawione przez G96 (G961, G962). To samo w ISO Turning 02/2012.",
   },
   "sinumerik-808d-toczenie": {
@@ -216,6 +225,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-wzory-toczenie", short: "Sandvik Coromant — wzory toczenia", author: "Sandvik Coromant",
     title: "Turning formulas and definitions — wzory i definicje dla toczenia (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/general-turning-formulas-definitions", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem, wzory obrazkami. Wzory Q = vc · ap · fn, Pc = vc · ap · fn · kc / (60 · 10³) i Tc = lm / (fn · n) potwierdzone wynikiem wyszukiwarki z tej strony (11/2026).",
   },
   "sandvik-wzory-frezowanie": {
@@ -234,12 +244,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-plytka-tokarska", short: "Sandvik Coromant — dobór płytki tokarskiej", author: "Sandvik Coromant",
     title: "How to choose correct turning insert — dobór płytki tokarskiej (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-choose-correct-turning-insert", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb i en-us).",
   },
   "sandvik-kat-frezowanie": {
     id: "sandvik-kat-frezowanie", short: "Sandvik Coromant — kąt przystawienia i grubość wióra", author: "Sandvik Coromant",
     title: "Entering angle and chip thickness in milling — kąt przystawienia i grubość wióra przy frezowaniu (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/entering-angle-and-chip-thickness", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Treść potwierdzona wynikami wyszukiwarki z tej strony (11/2026): przy kącie 90° fz = hex; tabela współczynników kąta przystawienia (90° 1,0; 75° 1,0; 65° 1,1; 45° 1,4; 10° 5,8); przy ae/DC poniżej 50% hex mniejsze niż fz; przykład DC 20 mm, ae 2 mm (10%), hex 0,1 mm → fz 0,17 mm; za cienki wiór — najczęstsza przyczyna słabej wydajności.",
   },
   "tungaloy-grubosc-wiora": {
@@ -252,6 +264,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-kc", short: "Sandvik Coromant — właściwa siła skrawania", author: "Sandvik Coromant",
     title: "Specific cutting force — właściwa siła skrawania kc1 (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/specific-cutting-force", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Treść potwierdzona wynikiem wyszukiwarki (11/2026): kc1 — siła w kierunku skrawania dla wióra o przekroju 1 mm² i grubości 1 mm, różna dla sześciu grup materiałów i w grupie; kc1 dla płytki o kącie natarcia 0°; bardziej dodatni kąt natarcia zmniejsza kc; cieńszy wiór — większe kc.",
   },
   "iscar-obliczenia": {
@@ -286,12 +299,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-frez-problemy", short: "Sandvik Coromant — rozwiązywanie problemów przy frezowaniu", author: "Sandvik Coromant",
     title: "Milling troubleshooting — drgania, bicie, zużycie (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/troubleshooting-milling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): drgania — słabe mocowanie, długi wysięg: skrócić wysięg, podziałka rzadka i nierówna, kąt 45° lub płytki okrągłe, mniejsze ap; narost — większa vc, wyłączyć ciecz; pęknięcia termiczne — skrawanie przerywane, zmienne doprowadzenie cieczy, gatunek odporny na szok cieplny.",
   },
   "sandvik-drgania": {
     id: "sandvik-drgania", short: "Sandvik Coromant — drgania przy frezowaniu", author: "Sandvik Coromant",
     title: "How to reduce vibration in milling — wysięg, sztywność mocowania, kierunek sił (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/vibration", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): drgania z narzędzia, oprawki, maszyny, przedmiotu lub mocowania; lekki frez; najkrótsze narzędzie; przy wysięgu ponad 4 × średnica — frezy tłumione; Dc o 20–50% większe od ae; podziałka rzadka lub nierówna; długi wysięg — mały kąt przystawienia (siła osiowa); cienkie ścianki — duży kąt przystawienia; słabe mocowanie — frezowanie przeciwbieżne.",
   },
   // V3.4a cz. 2 — drgania i chłodzenie
@@ -305,30 +320,35 @@ export const sources: Record<string, Source> = {
     id: "sandvik-chlodziwo-toczenie", short: "Sandvik Coromant — chłodziwo przy toczeniu", author: "Sandvik Coromant",
     title: "How to apply coolant and cutting fluid in turning — chłodziwo precyzyjne nad i pod płytką, obróbka na sucho (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-apply-coolant-and-cutting-fluid-in-turning", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): obróbka na sucho bywa korzystna ze względu na środowisko i koszt; chłodziwo precyzyjne nad płytką (dysza na strefę skrawania od strony natarcia) obniża temperaturę i poprawia kontrolę wióra, przy wysokim ciśnieniu pomaga łamać wiór; chłodziwo pod płytką skuteczne już przy niskim ciśnieniu, wyższe ciśnienie bardziej wydłuża trwałość.",
   },
   "sandvik-klin-hydrauliczny": {
     id: "sandvik-klin-hydrauliczny", short: "Sandvik Coromant — chłodziwo precyzyjne w lotnictwie", author: "Sandvik Coromant",
     title: "Precision coolant advantages for machining aerospace materials (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/industry-solutions/aerospace/aero-knowledge/precision-coolant-advantages-for-aerospace", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (19.12.2026): strumienie tworzą klin hydrauliczny między płytką a wiórem, skracają styk i obniżają temperaturę.",
   },
   "sandvik-frezowanie-na-sucho": {
     id: "sandvik-frezowanie-na-sucho", short: "Sandvik Coromant — frezowanie na sucho czy z cieczą", author: "Sandvik Coromant",
     title: "Dry milling or with cutting fluid — pęknięcia termiczne, frezowanie na sucho (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/dry-milling-or-with-cutting-fluid", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): frezowanie jest przerywane, temperatura ostrza zmienia się między ok. 1000 °C a zimnym stanem; frezowanie na sucho wydłuża trwałość krawędzi; obróbkę zgrubną prowadzić na sucho; gdy na mokro — obficie.",
   },
   "sandvik-frezowanie-materialy": {
     id: "sandvik-frezowanie-materialy", short: "Sandvik Coromant — frezowanie różnych materiałów", author: "Sandvik Coromant",
     title: "How to do milling in different materials — stal nierdzewna: pęknięcia termiczne, narost, frezowanie na sucho (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/milling-different-materials", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Potwierdzone wyszukiwarką (11/2026): stal austenityczna i duplex — wykruszenia od pęknięć termicznych, karb, narost; zgrubnie na sucho; wykańczająco ciecz albo mgła / minimalne smarowanie bywa potrzebne dla powierzchni. Potwierdzone wyszukiwarką (19.12.2026): przy aluminium, inaczej niż w większości frezowania, ciecz stosuje się, żeby uniknąć mazania na krawędziach i poprawić powierzchnię.",
   },
   "sandvik-precyzyjne-chlodziwo": {
     id: "sandvik-precyzyjne-chlodziwo", short: "Sandvik Coromant — chłodziwo precyzyjne (lotnictwo)", author: "Sandvik Coromant",
     title: "Precision coolant advantages for machining aerospace materials (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/industry-solutions/aerospace/aero-knowledge/precision-coolant-advantages-for-aerospace", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (11/2026): strumienie cieczy pod ciśnieniem 100–1000 bar w narzędziach do materiałów trudnoobrabialnych; chłodziwo nad płytką — kontrola wióra, pod płytką — trwałość; często 50% dłuższa trwałość; prędkość skrawania wpływa na temperaturę i zużycie bardziej niż inne czynniki.",
   },
   "iscar-zuzycie-frezowanie": {
@@ -397,6 +417,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-materialy", short: "Sandvik Coromant — materiały narzędziowe", author: "Sandvik Coromant",
     title: "Cutting tool materials — materiały narzędziowe (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/materials/cutting-tool-materials", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — narzędzie do pobierania stron nie czyta treści. Zdanie o udziale powlekanego węglika potwierdzone w wyniku wyszukiwarki z tej strony (11/2026); do sprawdzenia w przeglądarce.",
   },
   "bigdaishowa-pcd": {
@@ -416,18 +437,21 @@ export const sources: Record<string, Source> = {
     id: "bigdaishowa-bicie-frezy", short: "BIG DAISHOWA — bicie a trwałość frezów", author: "BIG DAISHOWA",
     title: "Combat Rising Carbide Costs with Better Tool Holders (artykuł producenta)",
     url: "https://www.bigdaishowa.com/en/node/1652", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Wynik próby (frez VHM ⌀10, 4 ostrza, 0,0006″ → 0,00008″, droga skrawania ok. +30%) potwierdzony wynikiem wyszukiwarki z tej strony.",
   },
   "sandvik-wybor-oprawki": {
     id: "sandvik-wybor-oprawki", short: "Sandvik Coromant — wybór oprawki", author: "Sandvik Coromant",
     title: "Chuck selection — porównanie oprawek hydraulicznych, termokurczliwych, mechanicznych, ER i Weldon (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/machine-tooling-solutions/tooling-considerations/chuck-selection", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; tabela (pewność trzymania i przenoszenie momentu) i zdania o oprawkach termokurczliwych, ER (DIN 6499) i Weldon potwierdzone wynikami wyszukiwarki z tej strony (11/2026).",
   },
   "sandvik-corochuck-930": {
     id: "sandvik-corochuck-930", short: "Sandvik Coromant — CoroChuck 930", author: "Sandvik Coromant",
     title: "CoroChuck® 930 — oprawka hydrauliczna wysokiej dokładności (strona produktu)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/tooling-systems/machining-centres-tooling/corochuck-930", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; bicie < 4 µm przy 2,5 × DC i zaciskanie kluczem dynamometrycznym potwierdzone wynikiem wyszukiwarki z tej strony i informacją prasową (Machinery, 2013).",
   },
   "seco-oprawki": {
@@ -511,12 +535,14 @@ export const sources: Record<string, Source> = {
     id: "meusburger-chwyty", short: "Meusburger — normy chwytów narzędziowych", author: "Meusburger",
     title: "Tool holder standards — SK (ISO 7388-1/-2), HSK (ISO 12164), PSC (ISO 26623) (strona producenta)",
     url: "https://www.meusburger.com/da-dk/tool-holders-overview-of-the-most-important-connections", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Narzędzie do pobierania stron nie dostało treści artykułu (tylko menu); zdania o ISO 7388-1/-2, trzpieniu i wielkościach SK potwierdzone wynikami wyszukiwarki z tej strony (wersje językowe CS, DA, SV).",
   },
   "iso12164-1": {
     id: "iso12164-1", short: "ISO 12164-1", author: "ISO",
     title: "ISO 12164-1 — Hollow taper interface with flange contact surface — Part 1: Shanks — Dimensions",
     url: "https://knowledge.bsigroup.com/products/hollow-taper-interface-with-flange-contact-surface-shanks-dimensions", accessed: "11/2026",
+    poznane: "opis",
     internal: "Czytany tylko zakres normy (opis BSI: formy A i C, moment przez zabieraki i tarcie) i spis treści wydania 2023 (DIN). Wymiary HSK-A z tabeli ISCAR (DIN 69893).",
   },
   "din69893-5": {
@@ -524,6 +550,7 @@ export const sources: Record<string, Source> = {
     title: "DIN 69893-5 — Kegel-Hohlschäfte mit Plananlage — Teil 5: Form E — Maße und Ausführung",
     edition: "2024-05",
     url: "https://www.din.de/en/getting-involved/standards-committees/fws/publications/wdc-beuth:din21:378149482", accessed: "11/2026",
+    poznane: "opis",
     internal: "Czytany opis normy na stronie DIN (zastosowanie: szybkoobrotowe wrzeciona; moment przez tarcie), nie tekst.",
   },
   "iso26623-1": {
@@ -531,6 +558,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 26623-1 — Polygonal taper interface with flange contact surface — Part 1: Dimensions and designation of shanks",
     edition: "2020 (wydanie 3)",
     url: "https://www.iso.org/standard/72968.html", accessed: "11/2026",
+    poznane: "opis",
     internal: "Czytany opis normy na stronie ISO, nie tekst.",
   },
   "iscar-hsk": {
@@ -543,6 +571,7 @@ export const sources: Record<string, Source> = {
     id: "kemmler-hsk", short: "Kemmler — oprawki HSK, wymiary chwytu", author: "Kemmler Präzisionswerkzeuge",
     title: "Werkzeugaufnahmen ISO 12164 & DIN 69893 (HSK) — rysunek i tabela wymiarów (rozdział katalogu, PDF)",
     url: "https://awa.pl/wp-content/uploads/2024/03/KEMMLER_HSKE.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Audyt, paczka 6c, wyszukiwarka 27.12.2026: na rysunku 1:9.98 i (2°52'5\"); d2 dla HSK 25–50: 19,006, 24,007, 30,007, 38,009 mm. Kąt to połowa kąta stożka, sprawdza tests/mocowanie-narzedzia.test.ts.",
   },
   "mmc-sztywnosc-frez": {
@@ -578,6 +607,7 @@ export const sources: Record<string, Source> = {
     id: "kurt-dl640", short: "Kurt — instrukcja imadła DL640", author: "Kurt Workholding",
     title: "DL640 Operating Instructions — zasady mocowania w imadle (instrukcja producenta, manualslib)",
     url: "https://www.manualslib.com/manual/1019572/Kurt-Dl640.html?page=14", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): mocować naprzeciw siebie albo z przekładką; tylko rękojeść z kompletu albo klucz dynamometryczny — znamionowa siła mocowania dotyczy tych rękojeści; bez przedłużek i młotka (łożysko oporowe); przy podkładkach dół przedmiotu na wysokości górnej powierzchni szczęki ruchomej albo niżej, inaczej szczęka się unosi.",
   },
   "kurt-3400v": {
@@ -591,12 +621,14 @@ export const sources: Record<string, Source> = {
     id: "kurt-hdl6", short: "Kurt — instrukcja imadła HDL6", author: "Kurt Workholding",
     title: "HDL6 Operating Instruction Manual — płyty szczęk (instrukcja producenta, pobrana z Haas)",
     url: "https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/setup-manuals/Kurt-HDL6_Manual_2024-05-10.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdanie potwierdzone wynikiem wyszukiwarki (12/2026): zawsze mocować przez płyty szczęk; bez nich uszkadza się powierzchnię szczęki stałej i ruchomej, co obniża dokładność i powtarzalność.",
   },
   "cimco-imadlo": {
     id: "cimco-imadlo", short: "CIMCO — ustawienie imadła", author: "CIMCO",
     title: "CNC Book, Project 1: Install Vise — ustawienie imadła równolegle do osi X czujnikiem (podręcznik)",
     url: "https://www.cimco.com/docs/cncbook/en/AppxA_Project01.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): lewą śrubę dokręcić mocno (oś obrotu), prawą lekko; czujnik na szczęce stałej, przejazd w X, stukanie gumowym młotkiem aż wskazanie stałe; dokręcić prawą, potem lewą, sprawdzić ponownie.",
   },
   // ── Technologia: mocowanie przedmiotu (raport 01–09, E4a) ──
@@ -610,6 +642,7 @@ export const sources: Record<string, Source> = {
     id: "utoronto-frezarka", short: "University of Toronto — Module 2: The Mill", author: "University of Toronto, Mechanical & Industrial Engineering",
     title: "Introduction to Machining, Module 2: The Mill (materiał warsztatu wydziałowego)",
     url: "https://www.mie.utoronto.ca/wp-content/uploads/2016/10/MODULE-2-The-Mill.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): podkładki równoległe unoszą przedmiot ponad prowadnice szczęk imadła; przedmiot mocuje się na stole albo w imadle przykręconym do stołu.",
   },
   "uw-imadlo": {
@@ -622,6 +655,7 @@ export const sources: Record<string, Source> = {
     id: "ctemag-oporka", short: "CTE — opór w uchwycie tokarskim", author: "B. Taylor, Cutting Tool Engineering",
     title: "The chuck stops here", edition: "2020-05-18",
     url: "https://ctemag.com/node/35454", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór w uchwycie służy do powtarzalnego położenia części w Z i zamocowania prosto w szczękach; ustawianie bazy Z przy pracy z uchwytu.",
   },
   "haas-tg0092": {
@@ -636,6 +670,7 @@ export const sources: Record<string, Source> = {
     id: "gutenberg-planowanie", short: "Elementary lathe practice — planowanie", author: "Project Gutenberg (książka w domenie publicznej)",
     title: "Elementary lathe practice, rozdz. o planowaniu końców wałka", number: "eBook #76925",
     url: "https://gutenberg.org/cache/epub/76925/pg76925-images.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): nóż do toczenia przy planowaniu zostawia wypukłość przy środku; nóż nad osią nie skrawa w środku, pod osią skrawa źle (rys. 8–10).",
   },
   "otmt-sc4": {
@@ -643,18 +678,21 @@ export const sources: Record<string, Source> = {
     title: "SC4 Lathe — instrukcja obsługi, ustawienie wysokości noża (s. 23)",
     url: "https://www.manualslib.com/manual/640479/Otmt-Sc4.html?page=23", accessed: "12/2026",
     note: "Tokarka konwencjonalna; zasada wysokości ostrza ta sama, sposób regulacji inny.",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): przy planowaniu ostrze za wysoko albo za nisko zostawia mały występ w środku czoła; planowanie to wygodny sposób sprawdzenia wysokości.",
   },
   "sandvik-ustawienie-toczenia": {
     id: "sandvik-ustawienie-toczenia", short: "Sandvik Coromant — ustawienie narzędzi tokarskich", author: "Sandvik Coromant",
     title: "Turning tool set-up (strona wiedzy producenta)",
     url: "https://sandvik.coromant.com/en-gb/knowledge/general-turning/tool-set-up", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): przy długim wysięgu zalecana długość zamocowania 4 × średnica trzonka; tuleje EasyFix ustawiają wysokość ostrza zatrzaskiem w rowku trzonka.",
   },
   "sandvik-ustawienie-gwintowania": {
     id: "sandvik-ustawienie-gwintowania", short: "Sandvik Coromant — ustawienie noża do gwintów", author: "Sandvik Coromant",
     title: "Thread turning tool set-up (strona wiedzy producenta)",
     url: "https://sandvik.coromant.com/en-us/knowledge/threading/thread-turning/thread-turning-tool-set-up", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): zalecana długość zamocowania 2,5–5 × średnica trzonka, zależnie od konstrukcji wytaczaka.",
   },
   "iscar-vdi": {
@@ -662,18 +700,21 @@ export const sources: Record<string, Source> = {
     title: "Threading Handbook, s. 89: VDI DIN 69880",
     url: "https://iscar.com/Catalogs/flipview/reference-user-guides/Threading_Handbook/files/basic-html/page89.html", accessed: "12/2026",
     note: "DIN 69880-1 jest wycofana, zastąpiła ją DIN ISO 10889-1:2023.",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): VDI DIN 69880 to system szybkiej wymiany oprawek do tokarek z głowicą tarczową, głównie dla narzędzi stałych; sztywność z prostego chwytu i styku czołowego kołnierza.",
   },
   "novagrup-bmt": {
     id: "novagrup-bmt", short: "Nova Grup — instrukcja oprawek BMT", author: "Nova Grup (dystrybutor oprawek)",
     title: "BMT Live — instrukcja montażu oprawki na głowicy",
     url: "https://ngt.novagrup.ro/userfiles/fdebc878-00d3-420b-9067-cc212a362ef1/prod_files/BMT LIVE INSTRUCTION.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): oprawka BMT przykręcona śrubami bezpośrednio do głowicy; przed montażem czysta powierzchnia styku; oprawki centrowane i ustawiane elementami głowicy.",
   },
   "themachinist-bmt": {
     id: "themachinist-bmt", short: "The Machinist — oprawki BMT", author: "The Machinist (artykuł gościnny)",
     title: "BMT tool disc & holders", edition: "2018-12-15",
     url: "https://www.themachinist.in/products/4952/bmt-tool-disc-holders", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): oprawka BMT przylega do czoła tarczy, cztery śruby i cztery wpusty ustalające.",
   },
   // ── Technologia: mocowanie narzędzia (raport 01–09, E4c1) ──
@@ -681,30 +722,35 @@ export const sources: Record<string, Source> = {
     id: "bigdaishowa-big-plus", short: "BIG DAISHOWA — BIG-PLUS Dual Contact", author: "BIG DAISHOWA",
     title: "BIG-PLUS Dual Contact Spindle System (katalog producenta)",
     url: "https://catalog.bigdaishowa.com/view/987237610/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): wrzeciono i oprawka wykonane tak, że szczelina między czołem wrzeciona a kołnierzem zamyka się razem ze stykiem stożka; oprawki standardowe pracują we wrzecionach BIG-PLUS i odwrotnie, ale bez jednoczesnego styku; standardowa oprawka 7:24 podparta na średnicy linii pomiarowej stożka.",
   },
   "doitpoms-ugiecie": {
     id: "doitpoms-ugiecie", short: "DoITPoMS — ugięcie belki wspornikowej", author: "University of Cambridge, DoITPoMS",
     title: "Beam deflection during cantilever bending",
     url: "https://www.doitpoms.ac.uk/tlplib/thermal-expansion/derivation1.php", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): y = F·x²(3L − x)/(6EI), na końcu δ = F·L³/(3EI) dla belki utwierdzonej z siłą na końcu.",
   },
   "sav-plyta-magnetyczna": {
     id: "sav-plyta-magnetyczna", short: "SAV — płyta magnetyczna, instrukcja", author: "SAV",
     title: "Instrukcja płyty elektropermanentnej SAV 243.40 — siły trzymania (manualslib)",
     url: "https://www.manualslib.com/manual/3222197/Sav-243-40.html?page=16", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): podana siła trzymania działa prostopadle do płyty; siła ścinająca zależy od chropowatości i wynosi 15–30% siły trzymania; za duża podziałka biegunów względem grubości przedmiotu zmniejsza siłę — trzeba uwzględnić minimalną grubość.",
   },
   "mpi-plyta-magnetyczna": {
     id: "mpi-plyta-magnetyczna", short: "MPI — płyta magnetyczna do frezowania", author: "Magnetic Products Inc.",
     title: "Rare Earth Compact Milling Chuck — karta katalogowa i instrukcja (producent)",
     url: "https://www.zoro.com/static/cms/enhanced_pdf/Magnetic Products Inc_CMCxxSeriesxxMillingxxchuckxxdataxxsheet.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): siła trzymania 160 N/cm² (145 lbs/in²), najmniejszy przedmiot 0,6 × 0,6 × 0,2 in; z instrukcji: przedmiot musi przechodzić przez bieguny N i S, przy krawędziach płyty siła mniejsza.",
   },
   "eclipse-magnesy": {
     id: "eclipse-magnesy", short: "Eclipse Magnetics — mocowanie magnetyczne", author: "Eclipse Magnetics",
     title: "Magnetic workholding brochure — szczelina powietrzna, minimalna grubość przedmiotu (katalog producenta)",
     url: "https://www.eclipsemagnetics.com/site/assets/files/2396/magnetic_workholding_brochure.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): pełną siłę mocowania daje przedmiot o minimalnej grubości; szczelina powietrzna zmniejsza siłę; rodzaj materiału zmienia siłę.",
   },
   "schmalz-cmb-hd": {
@@ -760,6 +806,7 @@ export const sources: Record<string, Source> = {
     id: "prz-technologicznosc", short: "PRz — technologiczność konstrukcji", author: "Politechnika Rzeszowska (e-learning)",
     title: "Technologiczność konstrukcji wyrobów (slajdy wykładu)",
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=70486", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): części bazowe łatwe do ustawienia, powierzchnie bazowe mają spełniać wymagania względem baz (pokrywanie się różnych baz, niezmienność), co zwiększa dokładność; powierzchnie baz wystarczająco duże dla stabilnego położenia i sztywności.",
   },
   "prz-lancuchy": {
@@ -807,6 +854,7 @@ export const sources: Record<string, Source> = {
     id: "carrlane-kolki", short: "Carr Lane — kołki ustalające okrągłe i ścięte", author: "Carr Lane Mfg.",
     title: "Diamond Pins — kołek okrągły i ścięty w dwóch otworach (strona producenta)",
     url: "https://www.carrlane.com/product/locators/locating-pins/round-diamond-pins/diamond-pins", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): kołek okrągły i ścięty (diamond) razem ustalają z dwóch otworów bez zakleszczenia; okrągły ustala w dwóch osiach, ścięty w jednej — tylko promieniowo wokół okrągłego, co unika nadmiarowego ustalenia.",
   },
   "scholz-tolerancje": {
@@ -820,6 +868,7 @@ export const sources: Record<string, Source> = {
     id: "autodesk-tolerancje", short: "Autodesk — podstawy analizy tolerancji", author: "Autodesk",
     title: "Inventor Tolerance Analysis — About Tolerance Analysis (pomoc programu)",
     url: "https://help.autodesk.com/cloudhelp/2027/ENU/INVTOL/files/GUID-38E025E4-D5C1-46CC-B5CC-67F52CB39139.htm", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): metoda najgorszego przypadku zakłada części na granicach tolerancji i nie uwzględnia rozkładu; jej wadą są wąskie tolerancje składowych, drogie wykonanie i kontrola, większe braki; metoda statystyczna przewiduje rozkład wymiaru wynikowego zamiast granic.",
   },
   "agh-lab-parametry": {
@@ -857,6 +906,7 @@ export const sources: Record<string, Source> = {
     id: "bogdan-chudy-kolejnosc", short: "Bogdan-Chudy — kolejność wyznaczania naddatków", author: "Marta Bogdan-Chudy, Politechnika Opolska",
     title: "Kolejność postępowania przy ustalaniu naddatków (materiał do ćwiczeń)",
     url: "https://m.bogdan-chudy.po.edu.pl/pdf/naddatki_kolejnosc.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): w produkcji jednostkowej i małoseryjnej dla odlewów i odkuwek naddatki z Polskich Norm (naddatek całkowity); w wielkoseryjnej i masowej metodą analityczno-obliczeniową; Ko = Tpf/Tp; Ko ≤ 10 — jedna operacja (zgrubna), 10 < Ko ≤ 50 — dwie (zgrubna i kształtująca), Ko > 50 — trzy (zgrubna, kształtująca, wykańczająca); naddatek na kolejną operację z błędów T, Rz, W, S poprzedniej i błędu ustalenia.",
   },
   "prz-naddatki": {
@@ -875,18 +925,21 @@ export const sources: Record<string, Source> = {
     id: "asm-buy-to-fly", short: "ASM — buy-to-fly ratio", author: "ASM International, Advanced Materials & Processes",
     title: "Advanced Materials & Processes, marzec 2024 — artykuł o stopach aluminium w lotnictwie (fragment „Buy-to-fly ratio”)",
     url: "https://static.asminternational.org/amp/202403/29/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): buy-to-fly = masa kupionego metalu / masa gotowej części; 10 kg płyty na część 1 kg → 10:1, 90% w wióry; przy obróbce z płyty 20:1 nie jest rzadkością; profile wyciskane i odkuwki dają kształt bliższy gotowemu.",
   },
   "mms-buy-to-fly": {
     id: "mms-buy-to-fly", short: "MMS — buy-to-fly i near-net", author: "Modern Machine Shop",
     title: "Lower Buy-to-Fly Ratios with Near-Net Additive Manufacturing",
     url: "https://mmsonline.com/articles/lower-buy-to-fly-ratios-with-near-net-additive-manufacturing", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): przy obróbce dużej części lotniczej z pełnego materiału do 90% idzie w wióry; buy-to-fly jako stosunek materiału kupionego do masy gotowej części; przy drogich metalach (tytan) wióry podnoszą koszt.",
   },
   "prz-toczenie": {
     id: "prz-toczenie", short: "PRz — sposoby obróbki: toczenie", author: "Politechnika Rzeszowska (e-learning)",
     title: "Proces produkcyjny — sposoby obróbki, toczenie (slajdy wykładu)",
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=49553", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): toczeniem osiąga się klasy dokładności IT 7–14 i Ra 0,32–20 µm; stosowane od produkcji jednostkowej do masowej.",
   },
   "prz-metody-obrobki": {
@@ -894,18 +947,6 @@ export const sources: Record<string, Source> = {
     title: "Technologia lotnicza — metody obróbki (slajdy wykładu)",
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=78411", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): frezowanie obwodowe — IT10, Ra 2,5 µm; frezowanie czołowe — IT8, Ra 0,63 µm; przeciąganie — IT6–7, Ra 0,16–0,32 µm.",
-  },
-  "roymech-iso-tolerancje": {
-    id: "roymech-iso-tolerancje", short: "Roymech — jak czytać oznaczenie ISO tolerancji", author: "Roymech",
-    title: "How to use ISO tolerances — Ø40 H7/g6",
-    url: "https://www.roymech.co.uk/Useful_Tables/ISO_Tolerances/how-to-use-iso-tolerances/", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): Ø40 H7: ES +25, EI 0 → 40,000–40,025; 40 g6: es −9, ei −25 (IT6 = 16) → 39,975–39,991; z połączenia granic wynika zakres luzu pasowania H7/g6.",
-  },
-  "bogdan-chudy-pasowania": {
-    id: "bogdan-chudy-pasowania", short: "Bogdan-Chudy — zasady pasowania", author: "Marta Bogdan-Chudy, Politechnika Opolska",
-    title: "Zasady pasowania (materiał do zajęć, wg PN-EN 20286-1)",
-    url: "https://m.bogdan-chudy.po.edu.pl/pdf/Zasady_pasowania.pdf", accessed: "12/2026",
-    internal: "Treść potwierdzona wyszukiwarką (12/2026): pasowanie wg PN-EN 20286-1 — relacja między wymiarami otworu i wałka przed połączeniem; charakterystyczne luzy lub wciski; układ pasowań; zasada stałego otworu — otwór podstawowy z EI = 0 łączony z wałkami o różnych polach tolerancji.",
   },
   "swic-walki": {
     id: "swic-walki", short: "Świć — technologia obróbki wałów", author: "Antoni Świć",
@@ -937,6 +978,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-toczenie-twarde", short: "Sandvik — toczenie stali hartowanej", author: "Sandvik Coromant",
     title: "Turning inserts and grades for hardened steel",
     url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-hardened-steel", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; treść potwierdzona wynikiem wyszukiwarki (12/2026): toczenie stali hartowanej wymaga gatunków supertwardych (CBN); toczenie na twardo skraca czas i koszt obróbki o 70% lub więcej.",
   },
   "engineer-toczenie-twarde": {
@@ -956,6 +998,7 @@ export const sources: Record<string, Source> = {
     id: "ustawa-normalizacja-1995", short: "Ustawa z 8 czerwca 1995 r. o zmianie ustawy o normalizacji", author: "Sejm RP",
     title: "Ustawa z dnia 8 czerwca 1995 r. o zmianie ustawy o normalizacji (Dz.U. 1995, poz. 471)", edition: "1995",
     url: "https://eli.gov.pl/api/acts/DU/1995/471/text/T/D19950471L.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Audyt, paczka 6c, wyszukiwarka 27.12.2026: art. 1 pkt 3, nowe brzmienie art. 26 ust. 4 ustawy z 3 kwietnia 1993 r.: Komitet zastąpi normy branżowe Polskimi Normami najpóźniej do 31 grudnia 1997 r. Z zapisu wynika termin, a nie status konkretnej normy BN.",
   },
   "pk-projekt-procesu": {
@@ -1010,42 +1053,49 @@ export const sources: Record<string, Source> = {
     id: "purdue-wzory", short: "Purdue University — ME 363, zestaw wzorów", author: "Purdue University, School of Mechanical Engineering (ME 363)",
     title: "Exam 1 equation sheet (2014)",
     url: "https://engineering.purdue.edu/ME363/public-web/exam1_eq_2014.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): V Tⁿ = C; trwałość minimalnego kosztu T_min = (1/n − 1)(Tc + Ct/Co); Co koszt pracy na minutę, Tc czas wymiany, Ct koszt narzędzia; tg φ = r cos α / (1 − r sin α).",
   },
   "machinerys-handbook-ekonomia": {
     id: "machinerys-handbook-ekonomia", short: "Machinery's Handbook 31 — ekonomika skrawania", author: "Industrial Press",
     title: "Machinery's Handbook, 31st Edition — Machining Econometrics", edition: "s. 1212–1214",
     url: "https://online.flippingbook.com/view/954192180/1365", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ekonomiczna trwałość T_E = T_V (1/n − 1), ekonomiczna prędkość V_E = C / T_E^n; T_V równoważny czas kosztu narzędzia; trwałość ekonomiczna rośnie z kosztem ostrza i maleje ze stawką maszyny; stawkę i wykładnik n trzeba znać z rozsądną dokładnością.",
   },
   "masterfluids-stezenie": {
     id: "masterfluids-stezenie", short: "Master Fluid Solutions — stężenie cieczy (biuletyn)", author: "Master Fluid Solutions",
     title: "Technical Bulletin 110 — Coolant concentrate, working solutions, Brix factors",
     url: "https://www.masterfluids.com/na/en-us/technical-information/tb.php?tbid=110", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): roztwór roboczy zwykle 5–10% koncentratu; stężenie = odczyt refraktometru × współczynnik Brix; współczynniki od 0,9 (emulsje) do 3,4 (syntetyczne); dla wielu emulsji 1,0; rodzaje koncentratów: emulsje (≥ 40% oleju), mikroemulsje (20–50%), półsyntetyczne niskoolejowe (0–20%), syntetyczne; najpierw woda, potem koncentrat; nigdy wody do koncentratu (emulsja odwrócona); dolewka mieszaniną.",
   },
   "fuchs-ciecze": {
     id: "fuchs-ciecze", short: "FUCHS — podstawy stosowania cieczy wodnych (PL)", author: "FUCHS Oil Corporation (PL)",
     title: "Basics of using water-based coolants for machine cutting (instrukcja)",
     url: "https://www.fuchs.com/fileadmin/pl/CEE/FUCHS_metalworking_fluids_instructions.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): koncentrat dolewać do wody; nigdy nie dolewać samej wody; stężenie dolewki zwykle 1/3–1/2 stężenia początkowego; pomiar stężenia przy stałym, wysokim poziomie w zbiorniku; filtracja; reagować na zapach, osady, grzyby.",
   },
   "hoffmann-refraktometr": {
     id: "hoffmann-refraktometr", short: "Hoffmann — refraktometr do emulsji (karta danych PL)", author: "Hoffmann Group",
     title: "Karta danych: refraktometr ręczny DIGITAL 084321",
     url: "https://cdn.hoffmann-group.com/dsh/pl-PL/dsh_pl-pl_1047298.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): refraktometr do określania stężenia emulsji, tylko chłodziwa mieszające się z wodą; zakres 0–50% Brix, rozdzielczość 0,1%; uwzględniać współczynniki korekcyjne chłodziw, np. emulsja do szlifowania mnożnik 2,1 (odczyt 5% = 10,5%).",
   },
   "unist-mql": {
     id: "unist-mql", short: "Unist / Ford — MQL w produkcji (IMTS 2018)", author: "Unist, Ford (prezentacja IMTS 2018)",
     title: "Minimum Quantity Lubrication (MQL): Benefits and Lessons Learned for Production Implementation",
     url: "https://mys.mapyourshow.com/mys_shared/imts18/handouts/IMTS46Ford%20Unist%20IMTS%202018.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): DIN 69090 — do 50 ml/h środka smarnego, wyjątkowo do 150 ml/h; inni do 500 ml/h; zadaniem jest smarowanie, nie chłodzenie; obróbka prawie na sucho, mniej niż 2% cieczy zostaje na wiórach; przy dużej produkcji suche filtry z detekcją iskier i gaszeniem.",
   },
   "boswell-mql": {
     id: "boswell-mql", short: "Boswell i in. — przegląd skuteczności MQL", author: "B. Boswell, M.N. Islam, I.J. Davies, Y.R. Ginting, A.K. Ong (Curtin University)",
     title: "A review identifying the effectiveness of minimum quantity lubrication (MQL) during conventional machining",
     url: "https://core.ac.uk/download/195686123.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): MQL nazywane obróbką prawie na sucho; zużycie cieczy według Tschätscha i Reichelta 50 ml/h – 2 l/h, w innych pracach 10–100 ml/h; znacznie mniej niż przy chłodzeniu zalewowym.",
   },
   "weremczuk-drgania": {
@@ -1081,26 +1131,31 @@ export const sources: Record<string, Source> = {
   "seco-dlugi-wysieg": {
     id: "seco-dlugi-wysieg", short: "Seco Tools — obróbka z długim wysięgiem", author: "Seco Tools",
     title: "Overcome the ongoing challenges of long-reach machining", edition: "03.2019", url: "https://www.secotools.com/article/89275", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): podstawą ograniczania drgań jest jak największa sztywność elementów układu; źródłem drgań bywa też zużyte narzędzie albo zbyt mała głębokość skrawania. E4b (12/2026): wytaczak możliwie krótki, ale sięgający całego otworu; średnica możliwie duża, mieszcząca się w otworze z miejscem na wióry.",
   },
   "seco-zuzycie-postacie": {
     id: "seco-zuzycie-postacie", short: "Seco Tools — postacie zużycia narzędzi", author: "Seco Tools",
     title: "Tool Wear Patterns & How to optimize them", url: "https://www.secotools.com/article/122073", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): narost to materiał przedmiotu przywarty do krawędzi, widoczny jako błyszczący materiał na natarciu albo przyłożeniu; po oderwaniu zabiera fragmenty krawędzi i prowadzi do wykruszeń.",
   },
   "sandvik-wytaczanie-wior": {
     id: "sandvik-wytaczanie-wior", short: "Sandvik Coromant — wytaczanie, kontrola wióra", author: "Sandvik Coromant",
     title: "How to apply boring", url: "https://www.sandvik.coromant.com/en-us/knowledge/boring/how-to-apply-boring", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): w otworach, zwłaszcza nieprzelotowych, długie wióry zbierają się w otworze, pogarszają powierzchnię i mogą zakleszczyć się, niszcząc płytkę.",
   },
   "seco-t32-dystrybutor": {
     id: "seco-t32-dystrybutor", short: "Seco T32 — gwintownik z ostrzem śrubowym (karta dystrybutora)", author: "Butler Bros (dystrybutor Seco Tools)",
     title: "T32-PN08B93-8-32-21R Spiral Point Tap", url: "https://shop.butlerbros.com/catalogue/product/2739479", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): seria T32, ostrze śrubowe, otwory przelotowe, nakrój 3,5P–5P, grupa długości 3xD. Karta jednego narzędzia, nie zasada dla wszystkich gwintowników.",
   },
   "iscar-frez-gwint-70": {
     id: "iscar-frez-gwint-70", short: "ISCAR — średnica freza do gwintów wewnętrznych", author: "ISCAR",
     title: "Threading Handbook, Machining Diameter", url: "https://iscar.com/Catalogs/flipview/reference-user-guides/Threading_Handbook/files/basic-html/page221.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): przy frezowaniu gwintu wewnętrznego zalecana początkowa średnica freza zwykle do 70% średnicy zewnętrznej gwintu; przykład: gwint 20 mm, frez najwyżej 14 mm.",
   },
   "schmitz-mapa": {
@@ -1126,16 +1181,11 @@ export const sources: Record<string, Source> = {
     url: "https://link.springer.com/10.1007/s00170-021-06610-9", accessed: "12/2026",
     internal: "Streszczenie potwierdzone WebFetch (12/2026): części cienkościenne mają małą sztywność w kierunku normalnym do powierzchni, co sprzyja drganiom.",
   },
-  "jemielniak-stabilnosc": {
-    id: "jemielniak-stabilnosc", short: "Jemielniak i in. — granica stabilności przy toczeniu (PW 2012)", author: "Krzysztof Jemielniak, Mirosław Nejman, Dominika Śniegulska-Grądzka (Politechnika Warszawska)",
-    title: "Analityczne i numeryczne wyznaczanie granicy stabilności przy toczeniu", edition: "Inżynieria Maszyn R. 17, z. 1, 2012",
-    url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-LODC-0002-0008/c/httpwww_not_plwydawnictwoinz2012z18jemielniak.pdf", accessed: "12/2026",
-    internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): analiza stabilności = poszukiwanie granicznej szerokości warstwy skrawanej b_lim, powyżej której występują drgania samowzbudne, w funkcji prędkości obrotowej wrzeciona.",
-  },
   "carrlane-lapa": {
     id: "carrlane-lapa", short: "Carr Lane — kalkulator łapy dociskowej", author: "Carr Lane Mfg.",
     title: "Clamp strap — kalkulator siły docisku łapy (strona producenta)",
     url: "https://www.carrlane.com/engineering-resources/technical-design-information/clamp-strap", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdanie potwierdzone wynikiem wyszukiwarki (12/2026): siłę docisku łapy liczy się z średnicy śruby, momentu dokręcenia, współczynnika tarcia i proporcji ramion łapy.",
   },
   "schunk-rota-g": {
@@ -1143,6 +1193,7 @@ export const sources: Record<string, Source> = {
     title: "ROTA-G — Montage- und Betriebsanleitung (instrukcja uchwytu ręcznego): siła zacisku i siła odśrodkowa wg VDI 3106",
     url: "https://www.manualslib.de/manual/838898/Schunk-Rota-G.html?page=14", accessed: "11/2026",
     note: "Kopia instrukcji w serwisie ManualsLib (s. 14–15), bez numeru wydania.",
+    poznane: "fragmenty",
     internal: "Tekst strony zniekształcony przy odczycie; wzory i przykład (3000 N, 2,668 kgm, 42 131 N) potwierdzone wynikiem wyszukiwarki z tej strony.",
   },
   "optimum-uchwyt": {
@@ -1156,6 +1207,7 @@ export const sources: Record<string, Source> = {
     title: "VDI 3106 — Ermittlung der zulässigen Drehzahl von Drehfuttern (Backenfuttern)",
     edition: "2004-04",
     url: "https://www.din.de/en/wdc-beuth:din21:71770471/toc-9555184/download", accessed: "11/2026",
+    poznane: "opis",
     internal: "Czytany tylko spis treści; wzory i współczynniki bezpieczeństwa z instrukcji SCHUNK, która się na niego powołuje.",
   },
   "ats-uchwyt-tulejkowy": {
@@ -1191,12 +1243,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-toczenie-ustawienie", short: "Sandvik Coromant — ustawienie narzędzia przy toczeniu", author: "Sandvik Coromant",
     title: "Turning tool set-up (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/tool-set-up", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zalecenie podparcia przeciwwrzecionem albo konikiem i tabela maksymalnego wysięgu wytaczaków (stalowe 4/3/3 × BD, węglikowe 6/5/5, stalowe tłumione 7–10/5/5, węglikowe wzmacniane tłumione 14/7/7 dla toczenia/rowków/gwintów) potwierdzone wynikiem wyszukiwarki z tej strony (11–12/2026).",
   },
   "haas-m21-m22": {
     id: "haas-m21-m22", short: "Haas — M21/M22 konik", author: "Haas Automation",
     title: "M21 / M22 Tailstock Advance/Retract (Optional) — opis kodu M tokarki",
     url: "https://www.haascnc.com/service/codes-settings.type=mcode.machine=lathe.value=M21.html", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona z menu przed treścią; treść (ostrzeżenie o M21 przy koniku ustawionym ręcznie, ustawienia 105, 341, 342) potwierdzona wynikiem wyszukiwarki z tej strony i strony M22.",
   },
   "helical-guidebook": {
@@ -1255,6 +1309,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-frezowanie-czolowe", short: "Sandvik Coromant — frezowanie czołowe", author: "Sandvik Coromant",
     title: "Face milling — frezowanie czołowe: kąt przystawienia, średnica i położenie głowicy, wejście w materiał (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/face-milling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — narzędzie do pobierania stron nie czyta treści. Zdania potwierdzone w wynikach wyszukiwarki z tej strony (11/2026): 45° najczęściej, 90° do ścianek cienkich i słabo zamocowanych, średnica 20–50% większa od przedmiotu, wtoczenie w materiał (roll into cut), położenie poza osią przy krawędziach cienkich ścianek. Do sprawdzenia w przeglądarce.",
   },
   // ── Technologia (V3.5a cz. 1): strategie — zgrubna i wykańczająca, wejście w materiał ──
@@ -1272,6 +1327,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-rampowanie", short: "Sandvik Coromant — wejście po rampie i helisie", author: "Sandvik Coromant",
     title: "Ramping: two axis linear and circular (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/milling-holes-cavities-pockets/ramping", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania o przewadze rampy kołowej (łagodniej, współbieżnie, lepszy odpływ wióra) i Dm max = 2 × D3 z czopem na dnie potwierdzone wynikami wyszukiwarki (wersje en-gb i th-th).",
   },
   "tungaloy-helisa": {
@@ -1293,30 +1349,35 @@ export const sources: Record<string, Source> = {
     id: "sandvik-tor-freza", short: "Sandvik Coromant — tor freza i tworzenie wióra", author: "Sandvik Coromant",
     title: "Cutter path and chip formation in milling — wejście, łuk przyporu i wyjście ostrza, położenie freza (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/cutter-path-and-chip-formation", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — zdania potwierdzone w wynikach wyszukiwarki z tej strony (11/2026): Dc o 20–50% większe od ae, frez poza osią, wyjście z materiału najbardziej wrażliwe, gruby wiór na wyjściu przy wejściu na wprost. Do sprawdzenia w przeglądarce.",
   },
   "sandvik-frezowanie-kopiowe": {
     id: "sandvik-frezowanie-kopiowe", short: "Sandvik Coromant — frezowanie kopiowe", author: "Sandvik Coromant",
     title: "Profile milling — frezowanie kopiowe: płytki okrągłe, frezy z promieniem i frezy kuliste (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/profile-milling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — zdanie o płytkach okrągłych i promieniu (zgrubnie) i frezach kulistych (wykańczająco) potwierdzone w wyniku wyszukiwarki (11/2026); podział na co najmniej trzy etapy i stały naddatek — wynik wyszukiwarki 11/2026 (V3.5a).",
   },
   "sandvik-rowki": {
     id: "sandvik-rowki", short: "Sandvik Coromant — frezowanie rowków", author: "Sandvik Coromant",
     title: "Groove or slot milling — frezowanie rowków frezem tarczowym, frezem z długą krawędzią i frezem trzpieniowym (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/groove-or-slot-milling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — treść potwierdzona w wyniku wyszukiwarki (11/2026).",
   },
   "sandvik-corom331": {
     id: "sandvik-corom331", short: "Sandvik Coromant — frez tarczowy CoroMill 331", author: "Sandvik Coromant",
     title: "How to use CoroMill 331 — frez tarczowy trzystronny i dwustronny: dobór korpusu, montaż zestawu (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/tools/milling-tools/cut-off-slot-and-groove-milling-tools/coromill-331/how-to-use-coromill-331", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — treść potwierdzona w wyniku wyszukiwarki (11/2026).",
   },
   "sandvik-fazowanie": {
     id: "sandvik-fazowanie", short: "Sandvik Coromant — frezowanie faz", author: "Sandvik Coromant",
     title: "Chamfer milling — frezowanie faz: dobór narzędzia, dane skrawania, programowanie (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/milling/chamfer-milling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem — treść potwierdzona w wynikach wyszukiwarki (11/2026).",
   },
   "sandvik-corom316-faza": {
@@ -1363,42 +1424,49 @@ export const sources: Record<string, Source> = {
     id: "prz-cwiczenie-toczenie", short: "Politechnika Rzeszowska — ćwiczenie „Toczenie cz. I”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
     title: "Obróbka skrawaniem i narzędzia, ćwiczenie 2: Toczenie cz. I — ruch główny, odmiany toczenia według kierunku posuwu",
     url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): ruch główny obrotowy przedmiotu; odmiany według kierunku ruchu posuwowego i kształtu powierzchni; toczenie wzdłużne i poprzeczne, zewnętrzne i wewnętrzne; tor po linii śrubowej, na czole po spirali.",
   },
   "prz-cwiczenie-frezowanie": {
     id: "prz-cwiczenie-frezowanie", short: "Politechnika Rzeszowska — ćwiczenie „Frezowanie”", author: "Politechnika Rzeszowska (materiały do ćwiczeń, J. Lisowicz)",
     title: "Ćwiczenie 3 — Frezowanie (instrukcja)",
     url: "https://jlisowicz.v.prz.edu.pl/download/GzOHgoGC1bQDxZUjkJCm87AWo4JxYLNT42MSdvUz04IgoxfSYYMGFcegxr,rHP2QsFC0sBX8AYCsBJiokazh5ZgIaeDExPxp0OmticVhoIg/cwiczenie_3_frezowanie.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): podział według położenia osi (walcowe, czołowe, skośne), konstrukcyjny (pełne — trzy powierzchnie, niepełne — dwie, swobodne — jedna) i kinematyczny; współbieżne, gdy ruch przedmiotu jest zgodny z obrotem freza. Pliku nie udało się odczytać w całości.",
   },
   "mechanik-frezowanie-alsi10mg": {
     id: "mechanik-frezowanie-alsi10mg", short: "Mechanik 10/2018 — siły przy frezowaniu współbieżnym i przeciwbieżnym", author: "Politechnika Lubelska, Wydział Mechaniczny (czasopismo „Mechanik”)",
     title: "Analiza sił skrawania przy frezowaniu współbieżnym i przeciwbieżnym stopu AlSi10Mg (Mechanik 10/2018)",
     url: "https://www.mechanik.media.pl/pliki/do_pobrania/artykuly/22/2018_10_s0871.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): współbieżne — zgodne kierunki prędkości stycznej freza i posuwu przedmiotu; przeciwbieżne — warstwa rośnie od zera i na końcu osiąga maksimum.",
   },
   "harvey-kierunek-frezowania": {
     id: "harvey-kierunek-frezowania", short: "Harvey Performance — frezowanie współbieżne i przeciwbieżne", author: "Harvey Performance Company",
     title: "In the Loupe — conventional and climb milling (artykuł producenta)",
     url: "https://www.harveyperformance.com/in-the-loupe/tag/chip-evacuation/page/4/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): conventional — grubość od zera w górę, climb — od największej w dół.",
   },
   "pk-dobor-toczenie": {
     id: "pk-dobor-toczenie", short: "Politechnika Krakowska — dobór narzędzi i parametrów do toczenia", author: "Instytut Technologii Maszyn i Automatyzacji Produkcji, Politechnika Krakowska",
     title: "Dobór parametrów skrawania i narzędzi do toczenia (na podstawie katalogu CoroKey 2008)",
     url: "https://zppw.pk.edu.pl/zppw/A_DO%20PUBLIKACJI/Materialy%20dydaktyczne/BAZA/1_Podstawy%20projektowania%20procesow%20technologicznych/1.5_Dobor%20narzedzi%20i%20parametrow%20skrawania/COROMANT-Dobor_Narz_i_Param.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026), rozdz. 1.2: toczenie wzdłużne, poprzeczne (planowanie) z posuwem prostopadłym do osi i profilowe.",
   },
   "prz-obrobka-otworow": {
     id: "prz-obrobka-otworow", short: "Politechnika Rzeszowska — ćwiczenie „Wiercenie, rozwiercanie, pogłębianie, gwintowanie”", author: "Katedra Technik Wytwarzania i Automatyzacji, Politechnika Rzeszowska",
     title: "Obróbka skrawaniem i narzędzia, ćwiczenie 4: Wiercenie, rozwiercanie, pogłębianie, gwintowanie — ruchy narzędzia i podział operacji",
     url: "https://jlisowicz.v.prz.edu.pl", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): poza tokarkami ruch główny i posuwowy wykonuje narzędzie; podział: wiercenie w pełnym materiale, powiercanie, rozwiercanie, pogłębianie, gwintowanie, nawiercanie.",
   },
   "prz-wytaczanie-struganie": {
     id: "prz-wytaczanie-struganie", short: "PRz — metody obróbki: wytaczanie, struganie, dłutowanie", author: "Politechnika Rzeszowska (e-learning, przedmiot Technologia lotnicza)",
     title: "Technologia lotnicza — metody obróbki: wytaczanie, struganie i dłutowanie, wiercenie (slajdy wykładu)",
     url: "https://e-learning.prz.edu.pl/mod/resource/view.php?id=78409", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): struganie i dłutowanie — klasy IT 7–14, Ra 0,32–20 µm; na wytaczarce ruch główny to obrót narzędzia, posuw wykonuje narzędzie lub przedmiot; struganie poprzeczne: ruch główny narzędzia, posuw skokowy przedmiotu; wzdłużne odwrotnie.",
   },
   "zut-obrobka-scierna": {
@@ -1411,12 +1479,14 @@ export const sources: Record<string, Source> = {
     id: "lapping-mdpi-2020", short: "Model docierania płaskich części ze stali (2020)", author: "artykuł w PubMed Central, PMC7142579",
     title: "Developing an Analytical Model and Computing Tool for Optimizing Lapping Operations of Flat Objects Made of Alloyed Steels",
     url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7142579/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): docieranie luźnymi ziarnami w zawiesinie; zastosowania m.in. uszczelnienia mechaniczne, przyrządy pomiarowe.",
   },
   "psu-material-removal": {
     id: "psu-material-removal", short: "Penn State — Material Removal Processes", author: "Pennsylvania State University, Engineering Science and Mechanics",
     title: "Material Removal Processes: Machining Processes — turning, drilling, milling, shaping, planing, broaching",
     url: "https://sites.esm.psu.edu/courses/emch213d/links/manufacturing/metals/machining_operations.php", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (12/2026): angielskie nazwy metod, planing — ruch stołu z przedmiotem, broaching — wieloostrzowe narzędzie przesuwane wzdłuż osi.",
   },
   "prz-szlifowanie": {
@@ -1454,12 +1524,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-wzory-wiercenie", short: "Sandvik Coromant — wzory wiercenia", author: "Sandvik Coromant",
     title: "Drilling formulas and definitions — obroty, posuw na obrót i posuw minutowy przy wierceniu (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/drilling-formulas-definitions", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem, wzory obrazkami; treść (n, vf, fn; prędkość skrawania wiertła z płytkami spada od 100% na obwodzie do zera w osi) potwierdzona wynikiem wyszukiwarki.",
   },
   "sandvik-wzory-wiercenie-arkusz": {
     id: "sandvik-wzory-wiercenie-arkusz", short: "Sandvik Coromant — arkusz wzorów wiercenia", author: "Sandvik Coromant",
     title: "Formulas and definitions for drilling — metric (arkusz wzorów z materiałów szkoleniowych, s. H 81)",
     url: "https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-deinitions-for-drilling-metric-enu.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść PDF potwierdzona wynikiem wyszukiwarki (12/2026): vf = fn · n, vc = π · Dc · n / 1000, n = vc · 1000 / (π · Dc), Q = vc · Dc · fn / 4, Pc = vc · Dc · fn · kc / (240 · 10³), Mc = Pc · 30 · 10³ / (π · n), Ff ≈ 0,5 · kc · (Dc / 2) · fn · sin κr; jednostki: Pc kW, Mc Nm, Ff N, Q cm³/min.",
   },
   "sumitomo-wiertla-plytki": {
@@ -1478,6 +1550,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-wiercenie-promieniowe", short: "Sandvik Coromant — wiercenie z przesunięciem promieniowym", author: "Sandvik Coromant",
     title: "Radial adjusted drilling — zmiana średnicy wiertła z płytkami przez przesunięcie (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/drilling/radial-adjusted-drilling", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "titan-nawiertaki": {
@@ -1490,6 +1563,7 @@ export const sources: Record<string, Source> = {
     title: "DIN 333 — Zentrierbohrer 60°; Form R, A und B (nawiertaki do nakiełków 60°, formy R, A i B)",
     edition: "1986-04",
     url: "https://www.din.de/en/wdc-beuth:din21:1284124", accessed: "11/2026",
+    poznane: "opis",
     internal: "Treści normy nie czytano — tytuł i formy z karty normy w katalogu DIN; forma A bez stożka ochronnego potwierdzona kartą produktu RECA.",
   },
   "reca-din333": {
@@ -1501,6 +1575,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-typ-gwintownika", short: "Sandvik Coromant — wybór rodzaju gwintownika", author: "Sandvik Coromant",
     title: "How to choose the right type of tap — rowki proste, ostrze śrubowe, rowki śrubowe, gwintownik wygniatający (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/tapping/how-to-choose-tap-type", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; podział na cztery rodzaje i cechy gwintownika wygniatającego potwierdzone wynikiem wyszukiwarki.",
   },
   "seco-gwintowniki": {
@@ -1512,6 +1587,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-frezowanie-gwintow", short: "Sandvik Coromant — frezowanie gwintów", author: "Sandvik Coromant",
     title: "Thread milling application tips — kierunek obiegu, wejście i wyjście, osie X, Y, Z (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/threading/thread-milling/application-tips", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "iscar-frezowanie-gwintow": {
@@ -1540,18 +1616,21 @@ export const sources: Record<string, Source> = {
     id: "sandvik-rozwiercanie", short: "Sandvik Coromant — rozwiercanie", author: "Sandvik Coromant",
     title: "How to ream a hole — naddatek, otwór wstępny, wejście na skos (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/reaming/how-to-ream-a-hole", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-wytaczanie-zgrubne": {
     id: "sandvik-wytaczanie-zgrubne", short: "Sandvik Coromant — wytaczanie zgrubne", author: "Sandvik Coromant",
     title: "Rough boring — wytaczanie wieloostrzowe, stopniowe i jednoostrzowe (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/boring/rough-boring", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-wytaczanie-dokladne": {
     id: "sandvik-wytaczanie-dokladne", short: "Sandvik Coromant — wytaczanie dokładne", author: "Sandvik Coromant",
     title: "Finish boring — małe głębokości skrawania, nastawa średnicy, kąt przystawienia (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/boring/finish-boring", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "taylorjones-rozwiertaki": {
@@ -1574,12 +1653,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-a16r-sducr07", short: "Sandvik Coromant A16R-SDUCR 07 (karta dystrybutora)", author: "Sandvik Coromant (Government Veterans)",
     title: "Indexable Boring Bar A16R-SDUCR07, CoroTurn 107",
     url: "https://govets.com/sandvik-310-49440597.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (22.12.2026): Dmin 20 mm, trzonek 16 mm, odległość ostrza od osi 11,00 mm, kąt -3° (κr 93°), płytka DCMT 07 02 04 mocowana śrubą, chłodziwo przez narzędzie, trzonek stalowy, długość 200 mm.",
   },
   "mmc-c16rsducr07": {
     id: "mmc-c16rsducr07", short: "Mitsubishi Materials C16RSDUCR07", author: "Mitsubishi Materials",
     title: "Boring — S_SDUC_C — C16RSDUCR07 (karta produktu)",
     url: "https://www.mitsubishicarbide.net/mhg/enuk/boring/10000119/20055589", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (22.12.2026): DMIN 20, DCON 16, KAPR 93°, WF 11; l/d 3–5 × D, do 7 × D z trzonkiem węglikowym.",
   },
   // raport 01–09, E7c: rozwiertak i wytaczadło
@@ -1587,41 +1668,48 @@ export const sources: Record<string, Source> = {
     id: "kennametal-rozwiertaki", short: "Kennametal — podstawy rozwiercania", author: "Kennametal",
     title: "Machining Guide: Reaming Tool Basics (Tech Tip 80)",
     url: "https://www.kennametal.com/ca/en/resources/technical-tips/holemaking/tech-tip-80.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (22.12.2026): rozwiertak „idzie za otworem” — bicie i znoszenie z wiercenia zostają po rozwiercaniu; rozwiertak wymaga otworu wstępnego o określonej średnicy.",
   },
   "hurco-wytaczanie-rozwiercanie": {
     id: "hurco-wytaczanie-rozwiercanie", short: "Hurco — operacje wytaczania i rozwiercania", author: "Hurco",
     title: "Bore and Ream Operations (pomoc programowania warsztatowego frezarek Hurco)",
     url: "https://support.hurco.com/wp-content/uploads/hurco_mill/Conversational_Programming/Bore_and_Ream_Operations.htm", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): przy rozwiercaniu narzędzie idzie za kierunkiem istniejącego otworu i nie prostuje go; głowica wytaczarska z pokrętłem nastawy głębokości ostrza.",
   },
   "nptel-otwory": {
     id: "nptel-otwory", short: "NPTEL (IIT) — projektowanie otworów", author: "NPTEL, Indian Institutes of Technology",
     title: "Design for Manufacturing, moduł 3, wykład 3 — wiercenie, rozwiercanie, wytaczanie",
     url: "https://archive.nptel.ac.in/content/storage2/courses/107103012/module3/lec3.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): wytaczanie powiększa istniejący otwór; otwory wytaczane zaleca się, gdy wymagana jest dokładność średnicy, położenia, prostoliniowości albo kierunku.",
   },
   "bossard-tolerancje": {
     id: "bossard-tolerancje", short: "Bossard — tolerancje ISO 286 (tabela)", author: "Bossard",
     title: "Tolerancje podstawowe i pola tolerancji wymiarów wewnętrznych wg ISO 286 (karta techniczna F-082)",
     url: "https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-082-en.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): powyżej 6 do 10 mm H7 = 0 / +0,015, powyżej 18 do 30 mm H7 = 0 / +0,021.",
   },
   "hoffmann-sprawdzian-h7": {
     id: "hoffmann-sprawdzian-h7", short: "Hoffmann — sprawdziany tłoczkowe graniczne H7", author: "Hoffmann Group",
     title: "Sprawdziany tłoczkowe graniczne H7 (karta danych, nr kat. 484000)",
     url: "https://cdn.hoffmann-group.com/dsh/pl-PL/dsh_pl-pl_55026.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): sprawdziany tłoczkowe graniczne o tolerancji H7 ze stroną przechodnią i nieprzechodnią; strona przechodnia sprawdzianów roboczych z naddatkiem na ścieranie wg DIN 7164; tolerancje wg ISO 1938-1 i DIN 2245-1.",
   },
   "mitutoyo-srednicowki": {
     id: "mitutoyo-srednicowki", short: "Mitutoyo — średnicówki czujnikowe (karta dystrybutora)", author: "Mitutoyo (Sumipol)",
     title: "Bore Gages — Technical Data", url: "https://www.sumipol.com/en/?p=22297", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): do ustawienia średnicówki przed pomiarem służą pierścienie nastawcze i przyrząd do sprawdzania średnicówek.",
   },
   "sandvik-corobore-skala": {
     id: "sandvik-corobore-skala", short: "Sandvik Coromant — skala CoroBore 825", author: "Sandvik Coromant",
     title: "Setting scale for CoroBore 825 and Fine boring head 391.37A / 391.37B (Fine boring — how to apply)",
     url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/299ea0ea-017f-4e91-b921-46947da5f3b8/setting_scale_for_corobore825.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): pełny obrót skali przesuwa płytkę o 0,25 mm promieniowo, średnica zmienia się o 0,5 mm; 50 działek, działka 0,010 mm na średnicy; noniusz 5 działek, 0,002 mm.",
   },
   "haas-g76-frezarka": {
@@ -1629,12 +1717,14 @@ export const sources: Record<string, Source> = {
     title: "G76 Fine Boring Canned Cycle (Group 09)",
     url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=mill.value=G76.html", accessed: "12/2026",
     control: "Haas NGC; nie przenosić ustawień Haas na FANUC",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): Q — wartość odsunięcia, zawsze przyrostowa; I, J — odsunięcie w X albo Y, gdy brak Q; P — postój na dnie; cykl używa ostatniego kierunku obrotów.",
   },
   "machinerys-handbook-31": {
     id: "machinerys-handbook-31", short: "Machinery's Handbook, wyd. 31 — cykl G76", author: "Industrial Press",
     title: "Machinery's Handbook, 31st Edition — CNC programming, Fig. 23 G76 Fixed Cycle", edition: "31",
     note: "Cytowane bez odnośnika: dostępna kopia nie pochodzi od wydawcy.",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (22.12.2026): po osiągnięciu głębokości wrzeciono zatrzymuje się w orientacji, narzędzie odsuwa się o Q i wraca do poziomu R; przy ustawianiu wytaczadła operator kieruje wierzchołek ostrza przeciwnie do kierunku odsunięcia, w trybie orientacji (M19 w MDI).",
   },
   // V3.1c — noże tokarskie
@@ -1642,30 +1732,35 @@ export const sources: Record<string, Source> = {
     id: "sandvik-jakosc-toczenie", short: "Sandvik Coromant — jakość przy toczeniu", author: "Sandvik Coromant",
     title: "How to achieve good component quality in turning — wiór, kąt przystawienia, chropowatość, płytki wiper (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-achieve-good-component-quality-in-turning", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-trwalosc-toczenie": {
     id: "sandvik-trwalosc-toczenie", short: "Sandvik Coromant — trwałość ostrza przy toczeniu", author: "Sandvik Coromant",
     title: "How to improve tool life in turning — wpływ vc, fn i ap na trwałość, skutki za małych i za dużych wartości (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-improve-tool-life-in-turning", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (12/2026): vc ma duży wpływ na trwałość, fn mniejszy, ap mały; listy skutków „too low / too high” dla vc, fn, ap.",
   },
   "sandvik-silent-tools-toczenie": {
     id: "sandvik-silent-tools-toczenie", short: "Sandvik Coromant — wytaczaki tłumione, zalecenia", author: "Sandvik Coromant",
     title: "Silent Tools for turning — how to use: wysięg, długość mocowania (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/silent-tools/what-is-silent-tools/silent-tools-turning/how-to-use-silent-tools-turning", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (12/2026): tłumione wytaczaki przy wysięgu ponad 3 × D, długość mocowania co najmniej 4 × D, stalowe tłumione do 10 × D, węglikowe wzmacniane tłumione ponad 10 × D.",
   },
   "mmc-wytaczak-ld": {
     id: "mmc-wytaczak-ld", short: "Mitsubishi Materials — wysięg wytaczaka i L/D", author: "Mitsubishi Materials",
     title: "Tool overhang and L/D — kurs e-learningowy producenta (toczenie)",
     url: "https://www.mmc-carbide.com/permanent/courses/85/tool-overhand-and-ld.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki (12/2026): L/D = wysięg od imaka do ostrza / średnica; stalowy trzonek przy L/D ponad 4–5 skłonny do drgań, co ogranicza głębokość i posuw; trzonki z węglika i metali ciężkich sztywniejsze.",
   },
   "sandvik-toczenie-wewnetrzne": {
     id: "sandvik-toczenie-wewnetrzne", short: "Sandvik Coromant — toczenie wewnętrzne", author: "Sandvik Coromant",
     title: "Internal turning — wysięg, wielkość narzędzia, płytki pozytywowe, kąt przystawienia (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/internal-turning", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-wytaczaki-wysieg": {
@@ -1673,6 +1768,7 @@ export const sources: Record<string, Source> = {
     title: "Turning application guide — największy zalecany wysięg wytaczaków stalowych, węglikowych i tłumionych (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/turning-appl-guide", accessed: "11/2026",
     note: "Wysięg podany jako wielokrotność średnicy trzonka BD; dane konkretnego wytaczaka podaje katalog.",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; tabela wysięgów potwierdzona wynikiem wyszukiwarki.",
   },
   "mmc-wytaczak-drgania": {
@@ -1700,6 +1796,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-przecinanie", short: "Sandvik Coromant — przecinanie", author: "Sandvik Coromant",
     title: "Parting off — wysięg, wysokość osi, zmniejszenie posuwu przy osi, szerokość płytki (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/parting-and-grooving/parting-off", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb i en-us).",
   },
   "iscar-przecinanie": {
@@ -1723,18 +1820,21 @@ export const sources: Record<string, Source> = {
     id: "sandvik-dosuw-gwint", short: "Sandvik Coromant — sposób dosuwu przy toczeniu gwintu", author: "Sandvik Coromant",
     title: "How to choose infeed method in thread turning operations — dosuw zmodyfikowany wzdłuż boku, promieniowy, naprzemienny (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/how-to-choose-infeed-method-in-thread-turning-operations", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-plytka-gwint": {
     id: "sandvik-plytka-gwint", short: "Sandvik Coromant — płytka i podkładka do gwintów", author: "Sandvik Coromant",
     title: "How to choose thread turning insert and shim — płytki z pełnym zarysem i V, nachylenie płytki równe kątowi wzniosu (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/how-to-choose-thread-turning-insert-and-shim", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-gwint-wskazowki": {
     id: "sandvik-gwint-wskazowki", short: "Sandvik Coromant — wskazówki do toczenia gwintów", author: "Sandvik Coromant",
     title: "Thread turning application tips — wiór, średnica przed gwintowaniem, gwinty wielokrotne (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/thread-turning-application-tips", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "iscar-toczenie-gwintow": {
@@ -1760,6 +1860,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 68-1:1998 — ISO general purpose screw threads — Basic profile — Part 1: Metric screw threads",
     url: "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+68-1-1998.pdf", accessed: "11/2026",
     note: "Zarys podstawowy gwintu metrycznego: kąt 60°, H = 0,866 · P, d2 = d − 0,6495 · P; głębokość gwintu zewnętrznego około 0,614 · P.",
+    poznane: "opis",
     internal: "Tekstu normy nie czytano (strona tytułowa podglądu ANSI). Wartości: Engineers Edge „ISO 68-1 Metric Thread Profile” (głębokość 0,614 × P, ścięcie 1/8 i 1/4 H) i tabela LBL threadtech.pdf (H = 0,866025P, d2 = d − 0,649519P).",
   },
   "boltscience-whitworth": {
@@ -1767,6 +1868,7 @@ export const sources: Record<string, Source> = {
     title: "Information on Screw Threads — British Standard Whitworth (BSW): kąt 55°, głębokość i promień zarysu",
     url: "https://www.boltscience.com/pages/screw4.htm", accessed: "11/2026",
     note: "Głębokość zarysu 0,640327 · P, promień wierzchołka i dna 0,137329 · P.",
+    poznane: "fragmenty",
     internal: "Średnica podziałowa d2 = d − 0,640327 · P — RoyMech „Pipe Threads” (BS EN ISO 228), sprawdzone w wyszukiwarce.",
   },
   // V3.2a — oznaczenie płytek ISO 1832
@@ -1776,6 +1878,7 @@ export const sources: Record<string, Source> = {
     edition: "2017 (wydanie 6), potwierdzona 2022",
     url: "https://www.iso.org/standard/69202.html", accessed: "11/2026",
     note: "Pozycje 1–7 obowiązkowe (rozdz. 5.1–5.7), stan krawędzi i kierunek posuwu opcjonalne (rozdz. 6.2–6.3); wartości tolerancji, wielkości i grubości w tabelach i załącznikach A–B normy.",
+    poznane: "opis",
     internal: "Tekstu normy nie czytano. Zakres i spis treści: strona ISO i spis treści DIN ISO 1832 udostępniony przez DIN (din.de, plik toc-2649995). Podgląd ISO 1832:2017 (iteh, 69202): lista pozycji 1–13, rozdz. 4–5, tolerancje G i M dla okręgu 12,7 mm. Litery i wartości z katalogów producentów (kennametal-plytki-oznaczenie, iscar-poradnik-narzedzia, kyocera-plytki-oznaczenie).",
   },
   // Labs (2026-12-07) — wiertło pod gwint: wymiary nominalne i granice średnicy wewnętrznej gwintu 6H
@@ -1816,6 +1919,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 5609-1:2012 — Tool holders for internal turning with cylindrical shank for indexable inserts — Part 1: Designation, styles, dimensions and calculation for corrections",
     edition: "2012", url: "https://www.iso.org/standard/60124.html", accessed: "12/2026",
     note: "Oznaczenia oprawek do toczenia wewnętrznego z chwytem walcowym; zastąpiła ISO 6261:2011.",
+    poznane: "opis",
     internal: "Czytano opis normy na stronie ISO i BSI, bez tekstu.",
   },
   "walter-klucz-plytki": {
@@ -1859,6 +1963,7 @@ export const sources: Record<string, Source> = {
     title: "ISO 128-44:2001 Technical drawings — General principles of presentation — Part 44: Sections on mechanical engineering drawings", edition: "2001",
     url: "https://law.resource.org/pub/in/bis/S01/is.10714.44.2006.pdf", accessed: "12/2026",
     note: "Norma wycofana, zastąpiła ją ISO 128-3. Tekst dostępny jako norma indyjska IS 10714-44:2006.",
+    poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (26.12.2026): p. 4 — wałków, żeber, elementów złącznych i szprych zasadniczo nie przecina się w przekroju wzdłużnym.",
   },
   // paczka 4a audytu (26.12.2026): wymiary noży i uchwytu na rysunkach (lib/noze2d.ts, components/fig-tokarka.tsx)
@@ -1922,6 +2027,7 @@ export const sources: Record<string, Source> = {
     id: "tungaloy-oprawki-oznaczenie", short: "Tungaloy — klucz oznaczeń oprawek zewnętrznych", author: "Tungaloy",
     title: "General Catalogue 2021–2022, rozdział C External turning — identification system (litery odmian z kątami)",
     url: "https://tungaloy.com/wpdata/wp-content/uploads/GC_2021-2022_US_C_Ex.Turning.pdf", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Tekst katalogu wyciągnięty z układu graficznego; kąty liter K, N, V, L odczytane z wyniku wyszukiwarki.",
   },
   "kennametal-plytki-oznaczenie": {
@@ -1958,6 +2064,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-problemy-toczenie", short: "Sandvik Coromant — problemy przy toczeniu", author: "Sandvik Coromant",
     title: "Troubleshooting in turning — kontrola wióra, chropowatość, zadziory (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/troubleshooting-turning", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   // V3.2c — grupy materiałowe ISO 513
@@ -1965,12 +2072,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-materialy-obrabiane", short: "Sandvik Coromant — materiały obrabiane", author: "Sandvik Coromant",
     title: "Workpiece materials — sześć grup ISO i klasyfikacja MC (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb, ja-jp, pl-pl).",
   },
   "sandvik-toczenie-materialy": {
     id: "sandvik-toczenie-materialy", short: "Sandvik Coromant — toczenie różnych materiałów", author: "Sandvik Coromant",
     title: "How to do turning in different materials — toczenie stali, stali nierdzewnych i żeliwa (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-do-turning-in-different-materials", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb i en-us).",
   },
   "mmc-grupy-materialow": {
@@ -1998,6 +2107,7 @@ export const sources: Record<string, Source> = {
     title: "Recommended initial metric cutting parameters — Vc, fz i fz na start dla grup 1–41 według ISO 513 i VDI 3323 (karta danych 4557)",
     url: "https://www.iscar.com/eCatalog/Ecat/datafileENM/INFO/4557.pdf", accessed: "11/2026",
     note: "Posuw podany jako krotność średnicy freza (fz = … × D).",
+    poznane: "fragmenty",
     internal: "Karta nie podaje nazwy rodziny narzędzi ani gatunku. Tekst PDF wyciągnięty z przestawionymi kolumnami; Vc grup 1–14 przypisane według numeru grupy, grupa 14 potwierdzona fragmentem z wyszukiwarki (60–110, fz 0,002–0,007 × D, start 0,003 × D).",
   },
   "iscar-ic8250": {
@@ -2010,6 +2120,7 @@ export const sources: Record<string, Source> = {
     id: "iscar-ic6025", short: "ISCAR — gatunki IC6015 i IC6025 (toczenie stali nierdzewnej)", author: "ISCAR",
     title: "IC6025 (M20-M35) — opis gatunku i tabela Vc dla IC807, IC808, IC3028, IC6015, IC6025 (grupy 12–14)",
     url: "https://www.iscar.com/products.aspx/countryid/1/productid/5389", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Wiersz grupy 14 potwierdzony wynikiem wyszukiwarki z wersji iscar.de (countryid/5). Strona e-katalogu IC6015 dla płytki DNMG 150408-M3M podaje dla grupy 14 140–300 m/min, tabela na tej stronie 140–250.",
   },
   "iscar-ic908-wiertla": {
@@ -2060,12 +2171,14 @@ export const sources: Record<string, Source> = {
     id: "iscar-twarde-materialy", short: "ISCAR — Turning with advanced materials", author: "ISCAR",
     title: "Turning with advanced materials — przewodnik ISCAR (ceramika, PCBN, skala twardości)",
     url: "https://iscar.com/ITC/UserGuide/Turning%20with%20advanced%20materials.pdf", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "PDF nie dał się pobrać (robots.txt). Zdanie o skali twardości (węglik do 45 HRC, ceramika 45–60, PCBN 55–70) potwierdzone wynikiem wyszukiwarki z tego pliku.",
   },
   "iscar-cbn-hartowane": {
     id: "iscar-cbn-hartowane", short: "ISCAR — płytki CBN do stali hartowanej", author: "ISCAR",
     title: "ISCAR PCBN Grades — zalecane warunki skrawania stali hartowanej 50–65 HRC (artykuł ISCAR)",
     url: "https://www.iscar.com/newarticles.aspx/countryid/5/newarticleid/2358", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Tabela renderowana skryptem; WebFetch widzi tylko menu. Wartości (IB05H 100–300 m/min cięcie ciągłe, f 0,03–0,18, ap 0,05–0,30; IB90 30–120 m/min cięcie mocno przerywane) z wyników wyszukiwarki tej strony.",
   },
   // Materiały M1b — dobór narzędzia wg grup ISO (Sandvik Coromant)
@@ -2073,90 +2186,105 @@ export const sources: Record<string, Source> = {
     id: "sandvik-tmax-p", short: "Sandvik Coromant — T-Max P, dobór gatunku i geometrii", author: "Sandvik Coromant",
     title: "How to use T-Max P — gatunki płytek wg warunków obróbki (dobre, średnie, trudne) i geometrie wg operacji dla grup P, M, K, S, H",
     url: "https://www.sandvik.coromant.com/en-us/tools/turning-tools/external-turning-tools/t-max-p/how-to-use-t-max-p", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-toczenie-nierdzewne-gatunki": {
     id: "sandvik-toczenie-nierdzewne-gatunki", short: "Sandvik Coromant — gatunki do toczenia stali nierdzewnej", author: "Sandvik Coromant",
     title: "Turning inserts and grades for stainless steel (GC2220, GC2025)",
     url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-stainless-steel", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-toczenie-niezelazne-gatunki": {
     id: "sandvik-toczenie-niezelazne-gatunki", short: "Sandvik Coromant — gatunki do toczenia metali nieżelaznych", author: "Sandvik Coromant",
     title: "Turning inserts and grades for non ferrous materials (H10, CD10, CD05)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-non-ferrous-materia", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-toczenie-hrsa-gatunki": {
     id: "sandvik-toczenie-hrsa-gatunki", short: "Sandvik Coromant — gatunki do toczenia tytanu i HRSA", author: "Sandvik Coromant",
     title: "Turning inserts and grades for titanium and HRSA (S205, GC1205, GC1210)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-for-titanium-hrsa", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-hrsa-msc": {
     id: "sandvik-hrsa-msc", short: "Sandvik Coromant — dobór płytki do HRSA (MSC)", author: "Sandvik Coromant",
     title: "Selecting the Right Turning Insert for HRSA Materials — artykuł Sandvik Coromant w serwisie MSC (2018)",
     url: "https://mscdirect.com/betterMRO/metalworking/selecting-right-turning-insert-hrsa-materials", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Artykuł producenta opublikowany u dystrybutora; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-nierdzewne-amtil": {
     id: "sandvik-nierdzewne-amtil", short: "Sandvik Coromant — toczenie stali nierdzewnej (AMTIL)", author: "Sandvik Coromant",
     title: "How to optimise stainless steel turning — artykuł Sandvik Coromant w AMTIL",
     url: "https://amtil.com.au/how-to-optimise-stainless-steel-turning/", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Artykuł producenta w czasopiśmie branżowym; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-stal": {
     id: "sandvik-frez-gatunki-stal", short: "Sandvik Coromant — gatunki do frezowania stali", author: "Sandvik Coromant",
     title: "Milling inserts and grades for steel (GC4330, GC4340, GC1130)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-steel", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-nierdzewne": {
     id: "sandvik-frez-gatunki-nierdzewne", short: "Sandvik Coromant — gatunki do frezowania stali nierdzewnej", author: "Sandvik Coromant",
     title: "Milling inserts and grades for stainless steel (GC1040, GC2030, CT530)",
     url: "https://sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-stainless-steel", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-zeliwo": {
     id: "sandvik-frez-gatunki-zeliwo", short: "Sandvik Coromant — gatunki do frezowania żeliwa", author: "Sandvik Coromant",
     title: "Milling inserts and grades for cast iron (GC3330)",
     url: "https://sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-cast-iron", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-niezelazne": {
     id: "sandvik-frez-gatunki-niezelazne", short: "Sandvik Coromant — gatunki do frezowania metali nieżelaznych", author: "Sandvik Coromant",
     title: "Milling inserts and grades for non ferrous materials (CD10)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-non-ferrous-materia", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-hrsa": {
     id: "sandvik-frez-gatunki-hrsa", short: "Sandvik Coromant — gatunki do frezowania tytanu i HRSA", author: "Sandvik Coromant",
     title: "Milling inserts and grades for titanium and HRSA (S30T)",
     url: "https://www.sandvik.coromant.com/en-gb/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-titanium-hrsa", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-frez-gatunki-hartowane": {
     id: "sandvik-frez-gatunki-hartowane", short: "Sandvik Coromant — gatunki do frezowania stali hartowanej", author: "Sandvik Coromant",
     title: "Milling inserts and grades for hardened steel (GC1010)",
     url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/milling-inserts-grades/milling-inserts-grades-hardened-steel", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-corodrill-860": {
     id: "sandvik-corodrill-860", short: "Sandvik Coromant — CoroDrill 860, geometrie", author: "Sandvik Coromant",
     title: "CoroDrill 860 — wiertła pełnowęglikowe, geometrie -PM, -NM, -SM, -GM",
     url: "https://www.sandvik.coromant.com/en-gb/tools/drilling-tools/solid-carbide-drills/corodrill-860", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "sandvik-corodrill-870-dane": {
     id: "sandvik-corodrill-870-dane", short: "Sandvik Coromant — CoroDrill 870, gatunki wg grup", author: "Sandvik Coromant",
     title: "Cutting data recommendations CoroDrill 870, metric < 6×D — gatunki i geometrie dla grup P, M, K, N, S (PDF)",
     url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/b5d45529-dbf3-4d55-942d-6933ede3e23a/cutting-data-recommendations-corodrill-870-metric-lt-6xd.pdf", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "PDF producenta; przypisanie gatunków do grup potwierdzone wynikiem wyszukiwarki (wersje < 6×D i > 6×D).",
   },
   "sandvik-cbn-hartowane": {
     id: "sandvik-cbn-hartowane", short: "Sandvik Coromant — CBN do stali nawęglanej", author: "Sandvik Coromant",
     title: "Broszura CBN do toczenia wykańczającego stali nawęglanej — gatunki CB7015, CB7025, geometria i przygotowanie krawędzi",
     url: "https://learn.ztu.edu.ua/mod/resource/view.php?id=222243", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Kopia broszury producenta na serwerze uczelni; zdania potwierdzone wynikiem wyszukiwarki.",
   },
   // V3.2d — łamacze wióra
@@ -2165,18 +2293,21 @@ export const sources: Record<string, Source> = {
     id: "sandvik-zuzycie-ostrza", short: "Sandvik Coromant — zużycie krawędzi skrawającej", author: "Sandvik Coromant",
     title: "Wear on cutting edges — formy zużycia ostrza i ich przyczyny (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/wear-on-cutting-edges", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem. Zdania potwierdzone wynikiem wyszukiwarki (11/2026): zużycie przyłożenia — najczęstsze i pożądane, przewidywalna trwałość, ścieranie twardymi składnikami; nadmierny krater osłabia krawędź; narost — zgrzewanie wióra, materiały lepkie (stal niskowęglowa, nierdzewna, aluminium), mała prędkość sprzyja; karb — adhezja i umocniona warstwa na linii głębokości, częsty w nierdzewnych i HRSA; odkształcenie plastyczne — zbyt wysoka temperatura dla gatunku, twardsze gatunki i grubsze powłoki pomagają; pęknięcia termiczne — skrawanie przerywane, chłodziwo nasila; wykruszenie — przeciążenie mechaniczne.",
   },
   "iscar-zuzycie-toczenie": {
     id: "iscar-zuzycie-toczenie", short: "ISCAR — zużycie płytek tokarskich", author: "ISCAR",
     title: "Insert Wear Problems and Solutions: ISO Turn",
     url: "https://www.iscar.com/products.aspx/countryid/3/productid/12344", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: karb — twarda powierzchnia materiału, zmieniać głębokość skrawania, mniejszy kąt przystawienia przy materiałach umacniających się; krater i przyłożenie — mniejsza prędkość; pęknięcia cieplne — skrawanie przerywane i zmienne podawanie cieczy.",
   },
   "kennametal-frez-problemy": {
     id: "kennametal-frez-problemy", short: "Kennametal — problemy przy frezowaniu płytkami", author: "Kennametal",
     title: "Troubleshooting Indexable Milling; Essential Tips for Troubleshooting Indexable Milling",
     url: "https://www.kennametal.com/us/en/resources/technical-tips/milling/troubleshooting-indexable-milling.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: zwykłe pasmo na przyłożeniu jest drobne i gładkie, wykruszenie ma poszarpany ślad jak ząbki piły i bywa mylone z pasmem albo karbem; przy wykruszeniu sprawdzić sztywność, zamocowanie części i mocowanie frezu; zmieniać jedną rzecz naraz; płytki frezarskie obraca się zgrubnie przy 0,38–0,50 mm.",
   },
   "mmc-uszkodzenia-ostrza": {
@@ -2195,30 +2326,35 @@ export const sources: Record<string, Source> = {
     id: "vagnorius-wymiana", short: "Vagnorius, Rausand, Sørby — czas wymiany ostrza (2010)", author: "Zydrunas Vagnorius, Marvin Rausand, Knut Sørby",
     title: "Determining optimal replacement time for metal cutting tools", edition: "European Journal of Operational Research 206(2), 407–416, 2010",
     url: "https://doi.org/10.1016/j.ejor.2010.03.023", accessed: "12/2026",
+    poznane: "opis",
     internal: "Wskazał Łukasz (20.12.2026), sprawdzone w streszczeniu: rzeczywista trwałość rzadko zgadza się z przewidywaną; wczesna wymiana podnosi koszt narzędzi, późna grozi uszkodzeniem części; model niezawodności z rozkładem Weibulla.",
   },
   "patino-wymiana": {
     id: "patino-wymiana", short: "Patiño Rodriguez, Souza — niezawodność a wymiana ostrza (2010)", author: "Carmen Elena Patiño Rodriguez, Gilberto Francisco Martha de Souza",
     title: "Reliability concepts applied to cutting tool change time", edition: "Reliability Engineering & System Safety 95(8), 866–873, 2010",
     url: "https://doi.org/10.1016/j.ress.2010.03.005", accessed: "12/2026",
+    poznane: "opis",
     internal: "Wskazał Łukasz (20.12.2026), sprawdzone w streszczeniu: czas wymiany wyznaczany z rozkładu trwałości i wymaganej niezawodności procesu.",
   },
   "machinerys-handbook-krawedz": {
     id: "machinerys-handbook-krawedz", short: "Machinery's Handbook 31 — koszt krawędzi", author: "Industrial Press",
     title: "Machinery's Handbook, 31st Edition: Cost per Edge, Tools with Inserts", edition: "strona elektroniczna 1371",
     url: "https://online.flippingbook.com/view/954192180/1371", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: koszt krawędzi = koszt płytki / liczba krawędzi + udział korpusu; w praktyce przyjmuje się, że skutecznie wykorzystuje się 3 z 4 krawędzi.",
   },
   "umons-wymiana-ostrzy": {
     id: "umons-wymiana-ostrzy", short: "UMONS — wymiana płytek przy toczeniu", author: "Université de Mons",
     title: "Praca o polityce wymiany ostrzy skrawających (IFAC-PapersOnLine, 2020; tytuł opisowy)",
     url: "https://orbi.umons.ac.be/bitstream/20.500.12907/25689/1/1-s2.0-S240589632030183X-main.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: rozrzut płytek, materiału i operacji sprawia, że próby prowadzą do bardzo ostrożnych czasów wymiany albo do braków.",
   },
   "machinerys-handbook-taylor": {
     id: "machinerys-handbook-taylor", short: "Machinery's Handbook 31 — równanie Taylora", author: "Industrial Press",
     title: "Machinery's Handbook, 31st Edition: Influence of Cutting Speed on Tool Life", edition: "strony elektroniczne 1350–1351",
     url: "https://online.flippingbook.com/view/954192180/1350", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: prosta w skali logarytmicznej; C to prędkość przy T = 1 min; wykładnik z dwóch punktów; zakres trwałości do wyznaczania wykładnika dobiera się ostrożnie; stałe dotyczą jednego posuwu, głębokości i geometrii.",
   },
   "johansson-trwalosc": {
@@ -2278,6 +2414,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-podrecznik-szkoleniowy", short: "Sandvik Coromant — podręcznik szkoleniowy", author: "Sandvik Coromant",
     title: "Metal cutting training handbook — część Turning: kąt przystawienia a grubość wióra (2017.11)",
     url: "https://api.dgisupply.ca/uploads/literature/0F05F3n1r0r00cFjfpG1mVHh5bNAluN3Ddh1FdO0.pdf", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Kopia PDF u dystrybutora; przykład hex ≈ fn · 0,71 przy kącie przystawienia 45° potwierdzony wynikiem wyszukiwarki.",
   },
   // V3.2e — gatunki i powłoki
@@ -2291,12 +2428,14 @@ export const sources: Record<string, Source> = {
     id: "sandvik-gatunki-toczenie-stal", short: "Sandvik Coromant — gatunki do toczenia stali", author: "Sandvik Coromant",
     title: "Turning inserts and grades for steel — gatunki CVD i PVD, obszar zastosowania (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; zdania potwierdzone wynikiem wyszukiwarki (wersje en-gb i en-us).",
   },
   "seco-gatunki-toczenie": {
     id: "seco-gatunki-toczenie", short: "Seco Tools — dobór gatunków do toczenia", author: "Seco Tools",
     title: "How to select the right turning grades according to materials and solutions — mapa gatunków (artykuł producenta)",
     url: "https://www.secotools.com/article/126457", accessed: "11/2026",
+    poznane: "fragmenty",
     internal: "Zdania potwierdzone wynikiem wyszukiwarki.",
   },
   "ceratizit-gatunki-p": {
@@ -2324,18 +2463,21 @@ export const sources: Record<string, Source> = {
     id: "sandvik-gc4425", short: "Sandvik Coromant — gatunki do toczenia stali (GC4425)", author: "Sandvik Coromant",
     title: "Turning inserts and grades for steel",
     url: "https://www.sandvik.coromant.com/en-us/tools/inserts-grades/insert-grade-information/boring-inserts-grades/turning-inserts-grades-steel", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): GC4425 — gatunek pierwszego wyboru do toczenia stali, odporność na zużycie, ciepło i wytrzymałość krawędzi w szerokim zakresie zastosowań; asortyment z powłokami CVD i PVD.",
   },
   "sandvik-naroza-wewnetrzne": {
     id: "sandvik-naroza-wewnetrzne", short: "Sandvik Coromant — frezowanie naroży wewnętrznych", author: "Sandvik Coromant",
     title: "Milling inside corners (wiedza o frezowaniu)",
     url: "https://www.sandvik.coromant.com/en-us/knowledge/milling/milling-inside-corners", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): przy wejściu w naroże rośnie łuk przyporu, proces bywa niestabilny; zalecenie: programowany promień (frezowanie po łuku) albo mniejszy frez; zgrubnie promień programowany 50% DC. Zdanie o średnicy freza przy wykańczaniu (raport: do 1,5 × R części) ucięte w odczycie — do sprawdzenia na stronie.",
   },
   "mmc-naroza-wewnetrzne": {
     id: "mmc-naroza-wewnetrzne", short: "Mitsubishi Materials — promień naroża a średnica freza", author: "Mitsubishi Materials",
     title: "Milling precautions — for steels (frezy czołowe, wskazówki)",
     url: "https://www.mmc-carbide.com/in/technical_information/tec_rotating_tools/face_mills/guide/tec_milling_precautions/tec_milling_precautions_pmc", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): płaskie powierzchnie większym narzędziem, naroża mniejszym; najmniejszy promień naroża przedmiotu ok. 0,6–0,7 × DC; mniejsze (tylko > 0,5 × DC) przy zmniejszeniu szerokości skrawania, prędkości i posuwu.",
   },
   "iscar-drilling-handbook": {
@@ -2366,18 +2508,21 @@ export const sources: Record<string, Source> = {
     id: "osg-exocarb-wxs", short: "OSG — frezy EXOCARB WXL i WXS", author: "OSG",
     title: "EXOCARB® WXL® and WXS® — carbide end mills for pre-hardened and hardened steels",
     url: "https://osgtool.com/exocarb-wxl-and-wxs", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): WXS do stali hartowanych (D2, A2, S7, H13, CPM), frezowanie do 65 HRC; WXL do metali nieżelaznych i stali do 55 HRC. Raport 01–09 podaje serię WXS-LN-EBD (OSG Shape It, lato 2019, s. 20).",
   },
   "sandvik-cb7125-cb7135": {
     id: "sandvik-cb7125-cb7135", short: "Sandvik Coromant — CB7125 i CB7135", author: "Sandvik Coromant",
     title: "Hard part turning with CB7125 and CB7135 (film producenta)",
     url: "https://videos.sandvik.coromant.com/hard-part-turning-with-cb7125-and", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026): gatunki CBN zoptymalizowane do średnich i ciężkich przerw skrawania przy toczeniu stali utwardzonej.",
   },
   "sumitomo-bn350": {
     id: "sumitomo-bn350", short: "Sumitomo — SUMIBORON BN350", author: "Sumitomo Electric Hardmetal",
     title: "General Catalog — gatunki CBN SUMIBORON do stali utwardzonej",
     url: "https://www.sumitool.com/en/downloads/cutting-tools/general-catalog/assets/pdf/a.pdf#page=33", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona WebSearch (12/2026, katalog ogólny w wersji przeglądowej): BN350 — gatunek o największej wytrzymałości krawędzi, do ciężkiego skrawania przerywanego stali utwardzonej.",
   },
   "wat-skrawalnosc": {
@@ -2391,6 +2536,7 @@ export const sources: Record<string, Source> = {
     id: "arxiv-kienzle", short: "ETH Zürich — skrawanie Ti6Al4V i Ck45 na sucho", author: "H. Klippel, S. Süssmaier, M. Kuffa, K. Wegener (ETH Zürich, IWF)",
     title: "Dry Cutting Experiments Database Ti6Al4V and Ck45", edition: "arXiv 2209.04197",
     url: "https://arxiv.org/pdf/2209.04197", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Barwy wióra (WebFetch 19.12.2026, część strony): temperatura wióra Ck45 oszacowana z barw nalotowych, ok. 200–360 °C; siłomierz Kistler 9121A5. Treść potwierdzona wynikiem wyszukiwarki (12/2026): Fc = kc1.1 · b · h^(1−mc); kc1.1 — właściwa siła skrawania przy b = h = 1 mm; siła rośnie liniowo z b, z h potęgowo.",
   },
   "iso-tr-11255": {
@@ -2410,6 +2556,7 @@ export const sources: Record<string, Source> = {
     id: "machinerys-handbook-hm", short: "Machinery's Handbook 31 — kąt przyporu i średnia grubość wióra", author: "Industrial Press",
     title: "Machinery's Handbook, 31st Edition — Mean Chip Thickness hm and Equivalent Chip Thickness",
     url: "https://online.flippingbook.com/view/954192180/1380/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): kąt przyporu przy frezowaniu bokiem cos AE = 1 − 2 · (ar/D).",
   },
   "prz-norma-czasu": {
@@ -2428,24 +2575,28 @@ export const sources: Record<string, Source> = {
     id: "cte-wrzeciono", short: "Cutting Tool Engineering — moc i moment wrzeciona", author: "Scott Smith (Cutting Tool Engineering)",
     title: "Spindle power and torque limitations", edition: "Cutting Tool Engineering, maj 2012",
     url: "https://www.ctemag.com/articles/spindle-power-and-torque-limitations", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): moc i moment silnika wrzeciona to dwa podstawowe ograniczenia; producent obrabiarki podaje wykresy mocy i momentu; dwie postacie: stały moment oraz stały moment, a potem stała moc.",
   },
   "iscar-podstawy-frezow": {
     id: "iscar-podstawy-frezow", short: "ISCAR — podstawy frezów", author: "ISCAR",
     title: "Milling Applications and Cutter Basics Guide — symbole, geometria freza, podziałka kątowa",
     url: "https://www.iscar.com/Catalogs/Publication/english_1/Milling_Applications_and_Cutter_Basics_Guide/Milling_Applications_and_Cutter_Basics_Guide.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): wykaz symboli, φ — angular pitch (pitch angle), rozdział Pitch of a Milling Cutter. WebFetch (19.12.2026, adres wskazał Łukasz): s. 28 — kierunek i kąt linii śrubowej wpływają na siłę osiową, która może wcisnąć frez we wrzeciono albo go wyciągnąć; s. 40 — Ft, Fr, Fa. Unoszenie przedmiotu na s. 12 i 45 dotyczy frezowania przeciwbieżnego, nie linii śrubowej.",
   },
   "sandvik-silent-tools-poradnik": {
     id: "sandvik-silent-tools-poradnik", short: "Sandvik Coromant — poradnik Silent Tools, toczenie", author: "Sandvik Coromant",
     title: "Application guide: Silent Tools for turning — największy zalecany wysięg według rodzaju trzonka (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/turning-appl-guide", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Strona renderowana skryptem; tabela potwierdzona wynikiem wyszukiwarki (12/2026): stal 4/3/3 × BD, węglik 6/5/5, stalowe tłumione 10/5/5 (rowki i gwinty: typ 570-4C), tłumione wzmacniane węglikiem 14/7/7; wersja krótka 4–7 × BD, długa 7–10 × BD (zgodnie z katalogiem 570-3C: short 7, long 10 × dmm); mocowanie 4 × BD, a 570-3C w wersji krótkiej skrócony do minimum najwyżej 3 × BD, żeby nie ściskać tłumika; do 4 × BD zwykle wystarcza stal albo węglik; do toczenia wewnętrznego pierwszy wybór 570-3C.",
   },
   "haas-tokarka-zeszyt": {
     id: "haas-tokarka-zeszyt", short: "Haas — zeszyt programowania tokarki", author: "Haas Automation",
     title: "Lathe Programming Workbook — G96, G97 i bloki na początku i końcu pracy narzędzia",
     url: "https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/lathe---programming-workbook.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ze względów bezpieczeństwa G97 z obrotami na początku i końcu pracy każdego narzędzia; przykłady G97 S… przed G28 do wymiany.",
   },
   "mazak-wrzeciono": {
@@ -2458,12 +2609,14 @@ export const sources: Record<string, Source> = {
     id: "mms-moment", short: "Modern Machine Shop — przekładnia a moment wrzeciona", author: "Modern Machine Shop",
     title: "On Power, Torque, Speed and Hogging Titanium — moment przy małych obrotach i rola przekładni",
     url: "https://mmsonline.com/articles/on-power-torque-speed-and-hogging-titanium", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): silniki wrzecion nie dają największego momentu w całym zakresie obrotów; do zamiany mocy na moment przy małych obrotach zwykle potrzebna jest przekładnia.",
   },
   "sirris-moment": {
     id: "sirris-moment", short: "Sirris — moment a granice obróbki", author: "Sirris",
     title: "Torque defines the real limit in machining",
     url: "https://www.sirris.be/en/inspiration/torque-defines-real-limit-machining", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): P = T · n / 9550 (kW, Nm, obr/min); poniżej obrotów bazowych stały moment, moc rośnie z obrotami; powyżej moc stała, moment maleje odwrotnie do obrotów; moment potrzebny do skrawania zależy od siły i średnicy narzędzia, nie od obrotów.",
   },
   "humienny-metrologia": {
@@ -2484,6 +2637,7 @@ export const sources: Record<string, Source> = {
     id: "iso1101", short: "ISO 1101 — tolerancje geometryczne", author: "ISO",
     title: "ISO 1101 Geometrical product specifications (GPS) — Geometrical tolerancing — Tolerances of form, orientation, location and run-out",
     url: "https://www.din.de/de/mitwirken/normenausschuesse/natg/veroeffentlichungen/wdc-beuth:din21:153529563/toc-1898693/download", accessed: "12/2026",
+    poznane: "opis",
     internal: "Dostępny tytuł i spis treści (wyd. 2012); treść za Humiennym i PRz.",
   },
   "iso5459": {
@@ -2497,6 +2651,7 @@ export const sources: Record<string, Source> = {
     title: "PC-DMIS 2022.2 Help — How PC-DMIS Solves Datums", edition: "2022.2",
     url: "https://docs.hexagonmi.com/pcdmis/2022.2/en/helpcenter/mergedProjects/core/geometric_tolerances/How_PC-DMIS_Solves_Datums.htm", accessed: "12/2026",
     note: "Opis jednego programu pomiarowego.",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): tolerancja bez baz nie odbiera stopni swobody; każda kolejna baza odbiera następne; trzecia baza dopasowana z zachowaniem głównej i drugiej.",
   },
   "faro-plaskosc": {
@@ -2504,6 +2659,7 @@ export const sources: Record<string, Source> = {
     title: "How to Evaluate Flatness in GD&T (artykuł producenta)",
     url: "https://www.faro.com/en/Resource-Library/Article/how-to-evaluate-flatness-in-gd-t", accessed: "12/2026",
     note: "Artykuł opisuje normę ASME Y14.5; pole płaskości to w obu systemach dwie płaszczyzny równoległe.",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dwie płaszczyzny nie są niczym ustawione; pomiar wysokościomierzem bez poziomowania ocenia w praktyce równoległość do stołu; CMM: płaszczyzna średnia albo strefa minimalna, strefa minimalna najbliższa normie.",
   },
   "gdtbasics-rzuty": {
@@ -2522,18 +2678,21 @@ export const sources: Record<string, Source> = {
     id: "agh-krawedzie", short: "AGH — ćwiczenia z rzutowania", author: "Akademia Górniczo-Hutnicza, Wydział Energetyki i Paliw",
     title: "Grafika inżynierska wspomagana komputerowo — zestaw 7",
     url: "https://home.agh.edu.pl/~tadziok/wp-content/uploads/2023/10/Grafika_TCh_zestaw_7.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): krawędzie niewidoczne przedstawia się linią kreskową; trzy rzutnie wzajemnie prostopadłe.",
   },
   "upsl-rzutowanie": {
     id: "upsl-rzutowanie", short: "Akademia Pomorska — rzutowanie według PN-EN ISO 5456-2", author: "Akademia Pomorska w Słupsku, Instytut Fizyki",
     title: "Grafika inżynierska — rzutowanie prostokątne wg PN-EN ISO 5456-2",
     url: "https://sitech.upsl.edu.pl/content/download/7811/file/Rzutowanie Prostokątne.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): dwie metody — europejska (pierwszego kąta) i amerykańska (trzeciego kąta); w metodzie amerykańskiej rzutnia leży między obserwatorem a przedmiotem, co przestawia niektóre rzuty.",
   },
   "zeiss-normy-gdt": {
     id: "zeiss-normy-gdt", short: "ZEISS — porównanie ASME Y14.5 i ISO", author: "ZEISS Quality Forum",
     title: "Zestawienie różnic ASME Y14.5 i ISO (tabela)",
     url: "https://qualityforum.zeiss.com/migration/images/164_7dbf6b039a080958cc59411c619ac190.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): rzutowanie — ASME trzeci kąt, ISO pierwszy; ASME: wymiar ogranicza kształt (Rule #1), ISO: kształt niezależny od wymiaru; okrągłość: ASME circularity, ISO roundness.",
   },
   "zeiss-pola": {
@@ -2582,6 +2741,7 @@ export const sources: Record<string, Source> = {
     id: "gdtbasics-nachylenie", short: "GD&T Basics — nachylenie", author: "GD&T Basics",
     title: "Angularity",
     url: "https://app.gdandtbasics.com/symbol/angularity", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): pole nachylenia to dwie równoległe płaszczyzny pod zadanym kątem do bazy, nie ogranicza kąta w stopniach; część ustawia się na liniale sinusowym, żeby powierzchnia była równoległa do płyty; tolerancje kierunku obejmują płaskość.",
   },
   "filipowski-wmp": {
@@ -2594,6 +2754,7 @@ export const sources: Record<string, Source> = {
     id: "mitutoyo-y145-2018", short: "Mitutoyo — zmiany w ASME Y14.5-2018", author: "J. Salsbury, Mitutoyo America",
     title: "ASME Y14.5-2018", edition: "2019",
     url: "https://www.mitutoyo.com/webfoo/wp-content/uploads/ASME_Y14.5-2018_Salsbury.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): z ASME Y14.5-2018 usunięto współśrodkowość i symetrię (termin, znak i pojęcie).",
   },
   "zeiss-krotka-baza": {
@@ -2618,6 +2779,7 @@ export const sources: Record<string, Source> = {
     id: "mms-cosinus", short: "Modern Machine Shop — błąd kąta czujnika dźwigniowego", author: "Modern Machine Shop",
     title: "Dimensional Collateral: Do Two Sines Equal a Cosine?",
     url: "https://mmsonline.com/columns/dimensional-collateral-do-two-sines-equal-a-cosine", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): tabela mnożników odczytu czujnika dźwigniowego — 10° 0,985, 20° 0,940, 30° 0,866; błąd typowy przy pomiarze bicia.",
   },
   "hexagon-profil": {
@@ -2630,6 +2792,7 @@ export const sources: Record<string, Source> = {
     id: "zeiss-profil-wynik", short: "ZEISS Quality Forum — dlaczego wynik profilu się podwaja", author: "ZEISS Quality Forum (wątek użytkowników)",
     title: "Default profile evaluation doubles my results — why?",
     url: "https://qualityforum.zeiss.com/topic/19722-default-profile-evaluation-doubles-my-results-why/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): programy podają największe odchylenie razy dwa albo min/max; różnica max − min to tylko kształt. Źródło forumowe, zgodne z dokumentacją Hexagon.",
   },
   "humienny-zdrojewski-2023": {
@@ -2642,6 +2805,7 @@ export const sources: Record<string, Source> = {
     id: "iso1660", short: "ISO 1660:2017", author: "ISO",
     title: "Geometrical product specifications (GPS) — Geometrical tolerancing — Profile tolerancing", edition: "2017",
     url: "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+1660-2017.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Istnienie i zakres normy potwierdzone wynikiem wyszukiwarki (12/2026); pole profilu jako obwiednia okręgów albo kul o średnicy t — ISO 1101:2012 pkt 18.5–18.8 (podgląd slideshare) i GlobalSpec, rozdz. 4.",
   },
   "mitutoyo-chropowatosc": {
@@ -2685,6 +2849,7 @@ export const sources: Record<string, Source> = {
     id: "nist-filtr-gaussa", short: "NIST — filtr Gaussa", author: "NIST",
     title: "Gaussian Filter (Internet Based Surface Metrology Algorithm Testing System)",
     url: "https://physics.nist.gov/VSC/Help/Filters/Gaussian.jsp", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): średnia ruchoma z wagą Gaussa, α = √(ln 2/π) = 0,4697, przenoszenie 50% dla długości granicznej.",
   },
   "ore-chropowatosc": {
@@ -2698,6 +2863,7 @@ export const sources: Record<string, Source> = {
     id: "purdue-chropowatosc", short: "Purdue — Surface Roughness", author: "Purdue University, ME 556",
     title: "Surface Roughness (materiały do wykładu)",
     url: "https://engineering.purdue.edu/ME556/Documents/Surface%20Roughness.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): ujemne Rsk — powierzchnia z wgłębień, dobra do smarowania; dodatnie — szczyty; Rku — miara ostrości profilu.",
   },
   "matuszewski-nosnosc": {
@@ -2846,6 +3012,7 @@ export const sources: Record<string, Source> = {
   "kistler-sily-toczenie": {
     id: "kistler-sily-toczenie", short: "Kistler — siły przy toczeniu", author: "Kistler",
     title: "Cutting forces in turning operations (strona producenta siłomierzy)", url: "https://www.kistler.com/NL/de/zerspankraefte-beim-drehen/C00000103", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wyszukiwarką (19.12.2026): Fc styczna i zwykle największa, poza toczeniem na twardo; Fc, Ff i Fp mierzy się bezpośrednio, wypadkowa to suma wektorowa.",
   },
   "cte-sily-4140": {
@@ -2909,6 +3076,7 @@ export const sources: Record<string, Source> = {
     id: "ornl-cieplo-toczenie", short: "Smith i in. — temperatura przy toczeniu przerywanym (2009)", author: "Scott Smith, Bethany A. Woody, David A. Tursky, William E. Barkman",
     title: "Measurement of Tool Temperature Using Thermal Imaging in Interrupted Cut Turning", edition: "ASME MSEC2009-84243, 2009",
     url: "https://impact.ornl.gov/en/publications/measurement-of-tool-temperature-using-thermal-imaging-in-interrup/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (19.12.2026): w toczeniu ciągłym temperatura rośnie i utrzymuje się.",
   },
   "cichosz-pomiar-temperatury": {
@@ -2921,6 +3089,7 @@ export const sources: Record<string, Source> = {
     id: "nist-termografia-styku", short: "Menon, Madhavan — termografia styku wióra z narzędziem (NIST)", author: "Thejas T. Menon, Viswanathan Madhavan",
     title: "Infrared Thermography of the Chip-Tool Interface through Transparent Cutting Tools",
     url: "https://www.nist.gov/publications/infrared-thermography-chip-tool-interface-through-transparent-cutting-tools", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (19.12.2026): obserwacja styku podczas skrawania Ti-6Al-4V przez przezroczyste ostrze z YAG, kamera na światło widzialne i bliską podczerwień.",
   },
   "iso-1": {
@@ -2977,6 +3146,7 @@ export const sources: Record<string, Source> = {
     id: "song-narost", short: "Song, He, Ihara — powstawanie i odrywanie narostu (2016)", author: "Xiaoqi Song, Weiming He, Tohru Ihara",
     title: "Predicting periodic evolution of BUE formation mechanisms during machining ductile material using damage mechanics", edition: "Mechanical Engineering Journal 3(6), 15-00534, 2016",
     url: "https://www.jstage.jst.go.jp/article/mej/3/6/3_15-00534/_article/-char/en", accessed: "12/2026",
+    poznane: "opis",
     internal: "Potwierdzony abstrakt (19.12.2026): A6063 i stal STKM11A — narost tylko w wąskim zakresie małych prędkości, zanika ze wzrostem prędkości, cykl okresowy.",
   },
   "carrilero-bue-bul": {
@@ -2989,6 +3159,7 @@ export const sources: Record<string, Source> = {
     id: "sandvik-gwint-problemy", short: "Sandvik Coromant — problemy przy toczeniu gwintów", author: "Sandvik Coromant",
     title: "Troubleshooting for thread turning (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/threading/thread-turning/troubleshooting-thread-turning", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wskazał Łukasz (wersja fi-fi). Strona renderowana skryptem; potwierdzone wyszukiwarką (19.12.2026): narost (A) i wykruszenie krawędzi (B) często razem. O kolejności oględzin nie mówi: to dobra praktyka zatwierdzona przez Łukasza.",
   },
   "bloul-narost": {
@@ -3000,6 +3171,7 @@ export const sources: Record<string, Source> = {
   "boothroyd-knight": {
     id: "boothroyd-knight", short: "Boothroyd, Knight — Fundamentals of Machining and Machine Tools (1989)", author: "Geoffrey Boothroyd, Winston A. Knight",
     title: "Fundamentals of Machining and Machine Tools", edition: "2, Marcel Dekker, 1989",
+    poznane: "opis",
     internal: "Wskazał Łukasz (s. 152 pliku PDF). Z pliku odczytano tylko kartę tytułową i indeks (19.12.2026): wpływ narostu na trwałość i zużycie s. 136, na chropowatość s. 168. Koszt krawędzi: s. 185, równanie 6.27, odczytał Łukasz (20.12.2026). Bez odnośnika: kopia w sieci nie pochodzi od wydawcy.",
   },
   "seco-adhezja": {
@@ -3018,6 +3190,7 @@ export const sources: Record<string, Source> = {
     id: "seco-iso-n", short: "Seco — obróbka materiałów ISO N", author: "Seco Tools",
     title: "What is N material group? (strona producenta)",
     url: "https://secotools.com/article/118885", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (19.12.2026): aluminium: duża prędkość przeciw narostowi, ostra geometria, zalecana emulsja.",
   },
   "ozlu-tarcie": {
@@ -3042,22 +3215,26 @@ export const sources: Record<string, Source> = {
   "etb-belka-kiel": {
     id: "etb-belka-kiel", short: "Engineering ToolBox — belka utwierdzona i podparta", author: "Engineering ToolBox",
     title: "Beams — Fixed at One End and Supported at the Other", url: "https://www.engineeringtoolbox.com/beams-fixed-end-d_560.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wzór (1c) potwierdzony wyszukiwarką (19.12.2026): δF = F a³ b² (3L + b) / (12 L³ E I). Zgodny z wyprowadzeniem z warunku zerowego ugięcia w podporze (tests/ugiecie.test.ts).",
   },
   "kennametal-wytaczak": {
     id: "kennametal-wytaczak", short: "Kennametal — ugięcie wytaczaka", author: "Kennametal",
     title: "Boring Bar Deflection Calculator", url: "https://www.kennametal.com/en/resources/engineering-calculators/turning-calculators/boring-bar-deflection.html", accessed: "12/2026",
     note: "Moduły Younga dotyczą wytaczaków Kennametal.",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): y = F L³ / (3 E I); E stal 206 843, metal ciężki 330 948, węglik 551 581 N/mm².",
   },
   "cte-wytaczak": {
     id: "cte-wytaczak", short: "Cutting Tool Engineering — siły na wytaczaku", author: "Cutting Tool Engineering",
     title: "Boring: calculating deflection (06/2006)", url: "https://www.ctemag.com/sites/www.ctemag.com/files/archive_pdf/0606-Boring.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): wytaczak uginają tylko siły styczna i promieniowa; promieniowa odpycha go od ścianki otworu; posuwowa działa wzdłuż osi.",
   },
   "ijamt-frez-ugiecie": {
     id: "ijamt-frez-ugiecie", short: "Model ugięcia freza (IJAMT 2014)", author: "The International Journal of Advanced Manufacturing Technology",
     title: "A new CAD/CAM/CAE integration approach to predicting tool deflection of end mills", edition: "2014", url: "https://link.springer.com/article/10.1007/s00170-014-5760-4", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Abstrakt potwierdzony wyszukiwarką (19.12.2026): walec o 80% promienia narzędzia to zwykle stosowane, zgrubne przybliżenie ugięcia.",
   },
   "iso-14253-1": {
@@ -3070,30 +3247,35 @@ export const sources: Record<string, Source> = {
     id: "sandvik-wiercenie-chlodziwo", short: "Sandvik Coromant — chłodziwo przy wierceniu", author: "Sandvik Coromant",
     title: "Drilling tips (strona producenta)",
     url: "https://www.sandvik.coromant.com/en-gb/knowledge/drilling/drilling-tips", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): doprowadzenie wewnętrzne preferowane przy materiałach długowiórowych i otworach > 3 × DC; zewnętrzne przy dobrym wiórze i płytkim otworze; wiercenie na sucho zwykle niezalecane, nigdy przy ISO M i S; HPC ok. 70 bar.",
   },
   "iscar-wiercenie-chlodziwo": {
     id: "iscar-wiercenie-chlodziwo", short: "ISCAR — chłodziwo przy wierceniu", author: "ISCAR",
     title: "General Drilling Handbook, s. 36",
     url: "https://www.iscar.com/Catalogs/Publication/english_1/Drilling_Handbook/Drilling_Handbook_flipview/files/basic-html/page38.html", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): doprowadzenie wewnętrzne zwykle lepsze; kanał centralny albo skręcone; emulsja, olej, MQL.",
   },
   "cryo-review-2022": {
     id: "cryo-review-2022", short: "Proud, Tapoglou, Slatter — chłodzenie CO₂ (2022)", author: "Leon Proud, Nikolaos Tapoglou, Tom Slatter",
     title: "A Review of CO2 Coolants for Sustainable Machining", edition: "Metals 12(2), 283, 2022",
     url: "https://eprints.whiterose.ac.uk/183324/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): przegląd chłodzenia CO2, także z MQL i smarowaniem aerozolowym.",
   },
   "tapoglou-cryo": {
     id: "tapoglou-cryo", short: "Tapoglou i in. — CO₂, MQL i emulsja przy Ti-6Al-4V (2017)", author: "Nikolaos Tapoglou, Maureen I. Aceves Lopez, Ian Cook, Christopher M. Taylor",
     title: "Investigation of the influence of CO2 cryogenic coolant application on tool wear", edition: "Procedia CIRP 63, 745–749, 2017",
     url: "https://eprints.whiterose.ac.uk/id/eprint/121344/1/1-s2.0-S2212827117306650-main.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): azot wrze w −197 °C, CO2 w −78 °C; różny mechanizm chłodzenia; oba nietoksyczne, ale wymagają środków bezpieczeństwa.",
   },
   "stfc-kriogenika": {
     id: "stfc-kriogenika", short: "STFC — bezpieczeństwo substancji kriogenicznych", author: "Science and Technology Facilities Council (UK)",
     title: "SC03: cryogenic materials, Appendix 2",
     url: "https://www.she.stfc.ac.uk/Pages/SC03-Appendix-2.aspx", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): ocena ryzyka, wentylacja, czujniki niedoboru tlenu z alarmem; zimny azot gromadzi się przy podłodze. UCL i York: niedobór tlenu, oparzenia zimnem.",
   },
   "hse-zdrowie": {
@@ -3101,6 +3283,7 @@ export const sources: Record<string, Source> = {
     title: "About metalworking fluids: health risks",
     url: "https://www.hse.gov.uk/metalworking/about.htm", accessed: "12/2026",
     note: "Urząd brytyjski. W Polsce obowiązują przepisy krajowe i procedury zakładu.",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): zapalenie skóry, astma zawodowa, alergiczne zapalenie pęcherzyków płucnych; osłony, odciąg, nadzór zdrowotny.",
   },
   "hse-bakterie": {
@@ -3145,18 +3328,21 @@ export const sources: Record<string, Source> = {
     id: "msc-ciecze", short: "MSC / Master Fluid Solutions — praktyka z cieczami", author: "MSC Industrial Supply",
     title: "19 Hacks to Optimize Metalworking Fluids",
     url: "https://www.mscdirect.com/knowledge-center/articles/hacks-to-optimize-metalworking-fluids", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Potwierdzone wyszukiwarką (19.12.2026): przy aluminium więcej cieczy wynoszą wióry, więc dolewka mocniejsza; współczynnik refraktometru konieczny.",
   },
   "cte-ciecze": {
     id: "cte-ciecze", short: "Cutting Tool Engineering — woda do cieczy obróbkowych (2003)", author: "Greg Foltz, Milacron Inc.",
     title: "Uzdatnianie wody do cieczy obróbkowych (tytuł opisowy)", edition: "Cutting Tool Engineering, 10/2003",
     url: "https://www.ctemag.com/sites/www.ctemag.com/files/archive_pdf/0310-treatmfws.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 19.12.2026: twardość poniżej 75 ppm — ciecz może się pienić; twarda woda — nierozpuszczalne mydła; sole — korozja i osad.",
   },
   "sandvik-qd": {
     id: "sandvik-qd", short: "Sandvik Coromant — frezowanie rowków, CoroMill QD", author: "Sandvik Coromant",
     title: "CoroMill QD: High-security groove milling (C-1040:107)",
     url: "https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/b951222c-41db-410d-b249-e6aa80b7a70e/c-1040-107.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 20.12.2026: w głębokich i wąskich rowkach główną trudnością jest odprowadzanie wiórów; ciecz doprowadzona przez frez wypłukuje wióry.",
   },
   "masterfluids-032": {
@@ -3187,12 +3373,14 @@ export const sources: Record<string, Source> = {
     id: "fuchs-piana", short: "FUCHS — piana w cieczach obróbkowych", author: "FUCHS",
     title: "Understanding and Managing Foam in Metalworking Fluids (MWF)",
     url: "https://www.fuchs.com/us/en/understanding-and-managing-foam-in-metalworking-fluids-mwf/", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 19.12.2026: zassane powietrze, nieszczelność ssania, kawitacja, poziom w zbiorniku, wysokie ciśnienie i przepływ, woda za miękka albo za twarda.",
   },
   "castrol-problemy-cieczy": {
     id: "castrol-problemy-cieczy", short: "Castrol, MSC — typowe problemy z cieczami", author: "Castrol, publikacja MSC Industrial Supply",
     title: "White paper: troubleshooting the most common problems with metalworking fluids",
     url: "https://www.mscdirect.com/knowledge-center/articles/white-paper-troubleshooting-most-common-problems-metalworking-fluids", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Wyszukiwarka, 19.12.2026: miękka woda i stężenie powyżej ok. 10% sprzyjają pianie; wysokie ciśnienie wylotu; korozja, osady, zapach.",
   },
   // SEO-09: kalkulator wiertła pod gwint
@@ -3514,30 +3702,35 @@ export const sources: Record<string, Source> = {
     id: "pollub-otwor-cw4", short: "Politechnika Lubelska — pomiar średnicy otworu, protokół", author: "Politechnika Lubelska, laboratorium metrologii",
     title: "Protokół ćwiczenia 4: pomiary wałka i otworu metodą różnicową (PDF)",
     url: "https://e-kosicka.pollub.pl/download/xPRE9FhwKMRsKEFpSUAZWB3x2V3kXATFWV0QQDj4RYwl0Z2QfcgMKDDohAAAnARYXWxV_eVd5FwM1Ul1pHTV1T2MFbmFkH3IeFwc1KEFOWi4bWQRxIi0QdxlRJFRKUxolCBwlEWxzdRF8UQsGIjIKFx1KSBcHRSQvAXcZUSRUTF5Wa3UTKF8zIhocIAEXCTUnFwckR0YNPRg7LSl6Uxo4UGQZQmlnKW4ACn53b39RVEE2LQ8RWlJQTwheO2wFJ1oHO15XWlkyICp1HSY1IBF8URQCPiNBTloYHhcc/ziip-protokol-cw_4.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), wyszukiwarka 26.12.2026: pkt 6: otwór mierzy się średnicówką czujnikową dwustykową co najmniej w sześciu miejscach, tak żeby wyznaczyć błąd kołowości i walcowości.",
   },
   "zut-przyrzady-2021": {
     id: "zut-przyrzady-2021", short: "ZUT — wzorce i przyrządy pomiarowe", author: "P. Majda, Zachodniopomorski Uniwersytet Technologiczny",
     title: "Wzorce i przyrządy pomiarowe, instrukcja do ćwiczeń (PDF)",
     url: "https://pmajda.zut.edu.pl/fileadmin/insrtukcje_dyd/2021_Wzorce_i_przyrzady_pomiarowe_.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), wyszukiwarka 26.12.2026: pomiar średnicówką czujnikową jako przykład metody różnicowej; sprawdzian stwierdza, czy wymiar leży między granicami, i nie podaje wartości.",
   },
   "filipowski-walcowosc-2021": {
     id: "filipowski-walcowosc-2021", short: "Filipowski, Zawora — odchyłka walcowości, Obróbka Metalu 2/2021", author: "R. Filipowski, J. Zawora",
     title: "Pomiary odchyłki walcowości, Obróbka Metalu 2/2021 (PDF)",
     url: "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-ca28069e-9309-4dcd-ac07-261bfbe90239/c/13-19_FILIPOWSKI_ZAWORA_art.nauk.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Przyrządy pomiarowe (audyt, paczka 5b), wyszukiwarka 26.12.2026: szczególne przypadki odchyłki walcowości: baryłkowatość, siodłowość, wygięcie, stożkowość; stożkowość z różnicy średnic na długości L.",
   },
   "iso-286-1": {
     id: "iso-286-1", short: "ISO 286-1:2010 — tolerancje i pasowania", author: "ISO (w Polsce: PN-EN ISO 286-1:2011)",
     title: "Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits",
     url: "https://www.iso.org/standard/45975.html", accessed: "12/2026",
+    poznane: "opis",
     internal: "Audyt, paczka 6b, 27.12.2026: strona normy (status: opublikowana, potwierdzona w 2026). Treść tablic 1–5 przez opracowania uczelni (ZUT 2025) i porównanie z tablicami JIS B 0401, Elesa+Ganter, Mitsubishi; reguła Δ, wyjątek M6 dla 250–315 mm i wzór na i z IS 919-1:1993 (identyczna z ISO 286-1:1988). PN-EN 20286-1:1996 i PN-ISO 1829 wycofane, zastąpione przez PN-EN ISO 286-1:2011.",
   },
   "iso-286-2": {
     id: "iso-286-2", short: "ISO 286-2:2010 — tablice odchyłek", author: "ISO (próbka: iTeh)",
     title: "ISO code system for tolerances on linear sizes — Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts",
     url: "https://standards.iteh.ai/catalog/standards/iso/ea02e880-259a-40c5-9a58-022dc3cb4694/iso-286-2-2010", accessed: "12/2026",
+    poznane: "opis",
     internal: "Audyt, paczka 6b, 27.12.2026: odchyłki graniczne stosowanych oznaczeń policzone z tablic ISO 286-1; dotyczy walców i pary równoległych płaszczyzn.",
   },
   "zut-pasowania-2025": {
@@ -3550,6 +3743,7 @@ export const sources: Record<string, Source> = {
     id: "prz-waly", short: "Politechnika Rzeszowska — zalecenia do wałów", author: "Paweł Fudali, Politechnika Rzeszowska",
     title: "Zalecenia do konstruowania wałów, pkt 1: pasowania (PDF)",
     url: "https://pfudali.v.prz.edu.pl/download/hxFVUFNQB2bB53fxQkJ0IQLFMDDyEDEBwBAywfTgECRC0XQQ,QcN2wkHCUkDXcIaCMJLiIsYj9ybgoScDk5NxJ8MmVqfVBgKg/waly_maszynowe.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
     internal: "Audyt, paczka 6b, wyszukiwarka 27.12.2026 (plik waly_maszynowe.pdf, w WebFetch bez tekstu): koła zębate H7/p6 (d < 120), H7/r6 (d ≥ 120), przy częstym demontażu H7/k6, H7/n6; półsprzęgła H7/k6, H7/n6; tuleje dystansowe H7/h6, H8/h7.",
   },
   "misumi-pasowania": {

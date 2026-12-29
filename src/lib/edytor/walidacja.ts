@@ -3,7 +3,7 @@ import { liveSources } from "@/lib/mdx/live";
 import { componentNames, diagramIds } from "@/lib/mdx/names";
 import { ContentError, MARKER_RE, type GcatMeta } from "@/lib/mdx/remark";
 import { knownCodes, resolveKey, selfCodes } from "@/lib/mdx/resolve";
-import { artykulSchema, hasloSchema, kodSchema, opisySchema, rysunekSchema, type Artykul, type Kod } from "@/lib/mdx/schema";
+import { artykulSchema, hasloSchema, kodSchema, opisySchema, rysunekSchema, wpisLabsSchema, type Artykul, type Kod } from "@/lib/mdx/schema";
 import { glossary } from "@/lib/content";
 import { sources as SOURCES } from "@/content/nauka/sources";
 import { artykuly, dzialy, lekcje } from "@/lib/technologia";
@@ -19,7 +19,7 @@ import { bledyOpisow } from "@/lib/opisy-reguly";
 */
 
 export interface Problem { where: string; message: string; line?: number }
-export type Rodzaj = "kod" | "haslo" | "rysunek" | "obraz" | "artykul" | "opisy";
+export type Rodzaj = "kod" | "haslo" | "rysunek" | "obraz" | "artykul" | "opisy" | "wpis" | "otwarte";
 export const SCIEZKI: { re: RegExp; kind: Rodzaj }[] = [
   { re: /^content\/kody\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/, kind: "kod" },
   { re: /^content\/slownik\/([\p{Ll}\p{N}-]+)\.yaml$/u, kind: "haslo" },
@@ -29,6 +29,10 @@ export const SCIEZKI: { re: RegExp; kind: Rodzaj }[] = [
   { re: /^content\/technologia\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/, kind: "artykul" },
   /** opisy rysunku z kodu: content/opisy/<id rysunku>.yaml */
   { re: /^content\/opisy\/([a-z0-9]+(?:-[a-z0-9]+)*)\.yaml$/, kind: "opisy" },
+  /** wpis Labs: na razie tylko data sprawdzenia (przycisk na stronie wpisu) */
+  { re: /^content\/labs\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mdx$/, kind: "wpis" },
+  /** źródła otwarte i potwierdzone przez redakcję (bibliografia, „Do otwarcia”) */
+  { re: /^content\/zrodla-otwarte\.yaml$/, kind: "otwarte" },
 ];
 export const ARTYKUL_RE = SCIEZKI[4].re;
 export const rodzaj = (path: string) => SCIEZKI.find((s) => s.re.test(path));
@@ -81,20 +85,49 @@ export async function sprawdzArtykul(path: string, text: string, o: Pick<Compile
   }
   if (data) {
     if (!dzialy.some((d) => d.slug === data.dzial)) problems.push({ where: "dzial", message: `nie ma działu „${data.dzial}” w content/technologia/dzialy.yaml` });
-    const p = data.powiazane, self = `${data.dzial}/${data.slug}`;
-    for (const k of p.kody) if (!liveSources.gcodes.some((g) => g.slug === k)) problems.push({ where: "powiązane kody", message: `nie ma karty „${k}”` });
-    for (const h of p.hasla) if (!glossary.some((g) => g.anchor === h)) problems.push({ where: "powiązane hasła", message: `nie ma hasła „${h}”` });
-    for (const l of p.lekcje) if (!lekcje.some((x) => x.id === l)) problems.push({ where: "powiązane lekcje", message: `nie ma gotowej lekcji „${l}”` });
-    for (const x of p.artykuly) if (x === self || !artykuly.some((a) => a.key === x)) problems.push({ where: "powiązane artykuły", message: x === self ? "artykuł wskazuje sam siebie" : `nie ma artykułu „${x}”` });
-    data.sources.forEach((s, i) => { if (!SOURCES[s.id]) problems.push({ where: `źródło ${i + 1}`, message: `nie ma źródła „${s.id}” w rejestrze (src/content/nauka/sources.ts)` }); });
-    markers(data, problems);
+    problems.push(...odwolania(data, `${data.dzial}/${data.slug}`));
   }
+  const meta = await tresc(path, f.body, problems, o);
+  return { problems, data, meta };
+}
+
+/** Wpis Labs: content/labs/<slug>.mdx (te same reguły co loader). */
+export async function sprawdzWpis(path: string, text: string, o: Pick<CompileOptions, "publicFile" | "rysIds"> = {}): Promise<{ problems: Problem[] }> {
+  const f = splitFile(text), r = wpisLabsSchema.safeParse(f.data);
+  const problems: Problem[] = r.success ? odwolania(r.data, "") : zodProblems(r.error.issues);
+  if (r.success && path !== `content/labs/${r.data.slug}.mdx`) problems.push({ where: "slug", message: `slug „${r.data.slug}” ≠ nazwa pliku` });
+  await tresc(path, f.body, problems, o);
+  return { problems };
+}
+
+/** Źródła otwarte przez redakcję: id z rejestru → data. */
+export function sprawdzOtwarte(text: string): Problem[] {
+  const problems: Problem[] = [];
+  for (const [id, d] of Object.entries(splitFile(text, "yaml").data)) {
+    if (!SOURCES[id]) problems.push({ where: id, message: "nie ma takiego źródła w rejestrze" });
+    if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) problems.push({ where: id, message: "data: RRRR-MM-DD" });
+  }
+  return problems;
+}
+
+/** Powiązania, źródła i markery wspólne dla artykułu i wpisu Labs. */
+function odwolania(data: Pick<Artykul, "powiazane" | "sources">, self: string): Problem[] {
+  const problems: Problem[] = [], p = data.powiazane;
+  for (const k of p.kody) if (!liveSources.gcodes.some((g) => g.slug === k)) problems.push({ where: "powiązane kody", message: `nie ma karty „${k}”` });
+  for (const h of p.hasla) if (!glossary.some((g) => g.anchor === h)) problems.push({ where: "powiązane hasła", message: `nie ma hasła „${h}”` });
+  for (const l of p.lekcje) if (!lekcje.some((x) => x.id === l)) problems.push({ where: "powiązane lekcje", message: `nie ma gotowej lekcji „${l}”` });
+  for (const x of p.artykuly) if (x === self || !artykuly.some((a) => a.key === x)) problems.push({ where: "powiązane artykuły", message: x === self ? "artykuł wskazuje sam siebie" : `nie ma artykułu „${x}”` });
+  data.sources.forEach((s, i) => { if (!SOURCES[s.id]) problems.push({ where: `źródło ${i + 1}`, message: `nie ma źródła „${s.id}” w rejestrze (src/content/nauka/sources.ts)` }); });
+  markers(data, problems);
+  return problems;
+}
+async function tresc(path: string, body: string, problems: Problem[], o: Pick<CompileOptions, "publicFile" | "rysIds">): Promise<GcatMeta | undefined> {
   let meta: GcatMeta | undefined;
-  try { ({ meta } = await compileContentMeta(f.body, { file: path, sources: liveSources, components: componentNames, diagramIds, ...o })); } catch (e) {
+  try { ({ meta } = await compileContentMeta(body, { file: path, sources: liveSources, components: componentNames, diagramIds, ...o })); } catch (e) {
     if (e instanceof ContentError) for (const i of e.issues) problems.push({ where: "treść", message: i.message, line: i.line });
     else problems.push({ where: "treść", message: e instanceof Error ? e.message : String(e) });
   }
-  return { problems, data, meta };
+  return meta;
 }
 
 /** Markery [[…]] we wszystkich polach tekstowych (jak checkMarkers w loaderze). */

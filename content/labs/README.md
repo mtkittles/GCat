@@ -9,7 +9,7 @@
 
 **Pola** (`wpisLabsSchema` w `src/lib/mdx/schema.ts`): `title`, `slug` (= nazwa pliku, nie zmieniać), `kategoria`
 (`studium` | `porownanie` | `dobor`), `rodzaj` (`obliczeniowe` — dane przyjęte do rachunku ze źródeł; `produkcja` —
-obserwacje z obróbki), `data` (RRRR-MM-DD), `autor`, `short`, `obrobka`, `poziom`, `stan`, `sources`, `powiazane`.
+obserwacje z obróbki), `data` (RRRR-MM-DD), `autor`, `short`, `obrobka`, `poziom`, `sources`, `powiazane`.
 
 Doświadczenia interaktywne (np. `/labs/r10`) to strony w kodzie — lista w `src/lib/labs.ts` (`DOSWIADCZENIA`);
 ich adresy są zajęte (`LABS_ZAJETE` w schemacie).

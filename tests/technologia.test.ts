@@ -59,9 +59,9 @@ describe("Technologia: treść", () => {
     expect(c.technologia.artykuly.length).toBe(PLIKI.length);
   }, 30000); // pełne wczytanie treści (wszystkie MDX) trwa na CI ok. 5 s — jak w edytor.test.ts
 
-  it("po jednym artykule pilotażowym na szablon, każdy ze źródłami i oznaczony do weryfikacji", () => {
+  it("po jednym artykule na szablon, każdy ze źródłami; sprawdzony ma datę, szkic jej nie ma", () => {
     expect([...new Set(artykuly.map((a) => a.typ))].sort()).toEqual([...ARTYKUL_TYPY].sort());
-    for (const a of artykuly) { expect(a.sources.length, a.key).toBeGreaterThan(0); expect(a.stan, a.key).toBe("szkic"); }
+    for (const a of artykuly) { expect(a.sources.length, a.key).toBeGreaterThan(0); expect(a.stan === "sprawdzony", a.key).toBe(!!a.sprawdzono); }
   });
 
   it.each(PLIKI)("%s: format zapisu edytora (zapis od zera = plik)", (f) => {
