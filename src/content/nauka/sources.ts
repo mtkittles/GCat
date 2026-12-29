@@ -1054,6 +1054,18 @@ export const sources: Record<string, Source> = {
     url: "https://citt.pollub.pl/fcp/BPREgARcJNScXKxEMUA9DAGltVyVUFDFqUVJWazkALV96cypSPhRaWXI0D1ZUShtGPlY7MRk8VhIgXFdYVmsjBzRWenMzQDUBJwo0ZllWTllBB1kVNg/_users/code_uMh07BgoCIwQTGxQEB1dPRyc/prezentaje_rid/drgania_w_procesie_skrawania-1.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): grubość dynamiczna wióra h_dyn = x(t − τ) − x(t), τ — opóźnienie między przejściami ostrzy; wykres z obszarem stabilnym i niestabilnym; wpływ szerokości skrawania i liczby ostrzy (2, 4, 6; a/D 0,25 i 0,75); metody aktywne: sterowanie położeniem narzędzia, skrawanie wibracyjne, aktywne tłumienie, modulacja prędkości obrotowej; bierne: zmiana struktury obrabiarki, selektywny dobór parametrów, wyłączenie posuwu przy drganiach, narzędzia niesymetryczne.",
   },
+  "mms-noz-prawy-lewy": {
+    id: "mms-noz-prawy-lewy", short: "MMS — noże prawe i lewe na tokarce", author: "Modern Machine Shop (felieton)",
+    title: "Right-Hand Or Left-Hand Tools For Turning?",
+    url: "https://mmsonline.com/columns/right-hand-or-left-hand-tools-for-turning", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (29.12.2026): przy obróbce w stronę uchwytu (Z−) nóż prawy wymaga M03, nóż lewy M04; nóż lewy kieruje siłę w łoże (obróbka bardzo stabilna), nóż prawy odciąga głowicę od łoża.",
+  },
+  "dmg-obroty-tokarka": {
+    id: "dmg-obroty-tokarka", short: "DMG MORI — obroty normalne i wsteczne na tokarce", author: "DMG MORI",
+    title: "Tips on machining vol. 15: How to utilize normal and reverse rotations on a turning center",
+    url: "https://www.dmgmori.co.jp/en/trend/detail/MT_solution_v15.html", accessed: "12/2026",
+    internal: "Treść potwierdzona WebFetch (29.12.2026), tekst z 8.12.2017: nóż prawy natarciem w dół i obroty normalne; nóż lewy natarciem w górę i obroty wsteczne; przy obrotach normalnych siła unosi głowicę, przy wstecznych dociska ją do prowadnic.",
+  },
   "mms-tap-test": {
     id: "mms-tap-test", short: "MMS — test młotkowy i mapa stabilności", author: "Modern Machine Shop (rysunki: Tony Schmitz)",
     title: "How to Stabilize Machining With Tap Testing",

@@ -37,13 +37,13 @@ export function materialPolfabrykatu(par: THREE.MeshStandardMaterialParameters):
   return mat;
 }
 
-/** Oprawka gaśnie ku górze, jak trzon freza na stronie głównej: widać, co trzyma narzędzie, a detal nie jest zasłonięty. x, y — początek i koniec gaśnięcia, z — dokąd sięga sama głębia. */
-export interface Znika { value: THREE.Vector3 }
+/** Oprawka gaśnie ku górze, jak trzon freza na stronie głównej: widać, co trzyma narzędzie, a detal nie jest zasłonięty. x, y — początek i koniec gaśnięcia, z — dokąd sięga sama głębia, `os` — oś narzędzia. */
+export interface Znika { value: THREE.Vector3; os: { value: THREE.Vector3 } }
 export function materialZnikajacy(par: THREE.MeshStandardMaterialParameters, zn: Znika, glebia = false): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ ...par, transparent: true });
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uZn = zn;
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vWys;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWys = position.y;");
+    sh.uniforms.uZn = zn; sh.uniforms.uOs = zn.os;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vWys; uniform vec3 uOs;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWys = dot(position, uOs);");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vWys; uniform vec3 uZn;").replace("#include <opaque_fragment>", `${glebia ? "if (vWys > uZn.z) discard;" : "diffuseColor.a *= 1. - smoothstep(uZn.x, uZn.y, vWys); if (diffuseColor.a < .01) discard;"}\n#include <opaque_fragment>`);
   };
   return mat;

@@ -5,7 +5,6 @@ import { ink, isLight } from "./simTheme";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { initLatheProfile, latheProfileCached, type LatheCache, latheChuck } from "./latheStock";
-import { latheOutline } from "./latheInsert";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { circleOf, distOf, m3Text, snapAxis, v3, type M3, type P3, type Pick3, type Tool3 } from "./measure3d";
 import { STLExporter } from "three/examples/jsm/exporters/STLExporter.js";
@@ -24,14 +23,21 @@ import type { SimMode } from "./Simulator";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { threadHoles, type ThreadHole } from "./gwint3d";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
-import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, type MaterialPolf } from "./wyglad3d";
-import { frezGeometria, oprawkaER } from "@/components/narzedzie3d/geometria-frez";
-import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
-import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
-import { nozGwint, przecinak, wytaczak } from "@/components/narzedzie3d/noze";
+import { dotyk, ILE_WIOROW, parametryJakosci, useEfekt3d, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, WYGLAD_WGLEBIENIE, type MaterialPolf } from "./wyglad3d";
+import { narzedzie3d, safe, type Bryla3 } from "./narzedzia3d";
+import { kierunkiNarzedzi, Naped, obrotPrzy, tempo, type Obrot } from "./wrzeciono3d";
+import { ksztaltWiora, wielkoscWiora, Wiory, type Miejsce3 } from "./wiory3d";
+import { Chlodziwo, dysze } from "./chlodziwo3d";
+import { PrzelacznikZnak } from "@/components/Przelacznik";
+import { useRuch } from "@/lib/ui/prefs";
+
+/** Stan ruchu dla pętli klatek (bez Reacta): co się kręci, skąd lecą wióry, kiedy ostatnio ubyło materiału. */
+interface Ruch3 { gra: boolean; obrot: Obrot; wiory: boolean; ciecz: boolean; m08: boolean; /** posuw w płaszczyźnie poziomej sceny */ kier: [number, number]; /** wysokość materiału przy narzędziu; tokarka: x czoła */ gora: number; ostatnie: number; rodzaj: Tool["kind"]; poprz: Vec3 | null; droga: number; pole: number }
+const OTWOROWE: Tool["kind"][] = ["drill", "spotdrill", "reamer", "tap"];
+const wezNarzedzie = (m: Map<string, Bryla3>, t: Tool, k: "cw" | "ccw", mode: SimMode) => { const kl = JSON.stringify([mode, k, t.kind, t.d, t.flutes, t.angle, t.corner, t.len, t.tip, t.shape]); return m.get(kl) ?? (m.set(kl, narzedzie3d(t, mode, k)), m.get(kl)!); };
 
 export interface Sim3DApi { exportStl: () => Blob | null }
-interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy; /** start z materiałem przezroczystym (pokaz wiercenia: widać otwór i tor w środku) */ ghostStart?: boolean; /** podpis „Obracaj palcem…” pod widokiem (w pokazie bez niego) */ hint?: boolean }
+interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędzi półfabrykatu, gęstsze piksele */ jakosc?: "pelna" | "lekka"; /** materiał półfabrykatu — kolor i połysk */ material?: MaterialPolf; source: string; mode: SimMode; progress: number; setup: Setup; segments?: Segment[]; fill?: boolean; ticks?: boolean; /** Zero aktywnego układu programu w maszynie — mały układ osi z etykietą; null = brak. */ zeroMark?: Vec3 | null; onApi?: (api: Sim3DApi | null) => void; /** Półfabrykat widoczny (false = sam tor i narzędzie). */ showStock?: boolean; /** Kinematyka stołu 4/5 osi — do widoku ruchu stołu. */ kin?: Kin; /** Tor narzędzia widoczny. */ showPath?: boolean; onTogglePath?: () => void; /** Zakres toru, G00, kolor (warstwy jak w 2D); domyślnie cały tor. */ pathMode?: PathMode; rapid?: boolean; colorBy?: ColorBy; /** start z materiałem przezroczystym (pokaz wiercenia: widać otwór i tor w środku) */ ghostStart?: boolean; /** podpis „Obracaj palcem…” pod widokiem (w pokazie bez niego) */ hint?: boolean; /** odtwarzanie trwa: kręci się wrzeciono, lecą wióry i chłodziwo; po zatrzymaniu wszystko staje (decyzja Łukasza 2026-12-29) */ gra?: boolean }
 
 
 /**
@@ -45,7 +51,7 @@ function gridMax() {
   return mem < 4 ? 240 : 340;
 }
 
-export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true }: Props) {
+export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true, gra = false }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const showStockRef = useRef(showStock);
   const showPathRef = useRef(showPath);
@@ -70,7 +76,13 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     return no;
   }, [program, lengths, progress]);
   const tool: Tool = toolOf(setup, activeToolNo, mode);
-  const toolD = cuttingRadius(tool) * 2;
+  // na tokarce płytka patrzy w dół przy M03 i do patrzącego przy M04 (narzedzia3d.ts)
+  const kierunki = useMemo(() => kierunkiNarzedzi(program), [program]);
+  const kierN = kierunki.get(activeToolNo) ?? "cw";
+  const ruchOn = useRuch(), [wioryOn, setWioryOn] = useEfekt3d("wiory", true), [cieczOn, setCieczOn] = useEfekt3d("chlodziwo", false);
+  const maCiecz = useMemo(() => program.lines.some((l) => l.state.coolant), [program]);
+  const ruch = useRef<Ruch3>({ gra: false, obrot: { znak: 0, n: 0 }, wiory: true, ciecz: false, m08: false, kier: [1, 0], gora: 0, ostatnie: -1e9, rodzaj: "endmill", poprz: null, droga: 0, pole: 0 });
+  const brylyN = useRef(new Map<string, Bryla3>());
 
   // scena
   const [failed, setFailed] = useState<null | "no-webgl" | "error">(null);
@@ -89,7 +101,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const lastMeshT = useRef(0);
   /** palec albo mysz obraca widok — obraz w niższej gęstości pikseli */
   const ruchKamery = useRef(false);
-  const znika = useRef({ value: new THREE.Vector3(40, 70, 1e6) });
+  const znika = useRef({ value: new THREE.Vector3(40, 70, 1e6), os: { value: new THREE.Vector3(0, 1, 0) } });
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
   const threadKey = useRef("");
@@ -130,7 +142,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const toolRef = useRef<Tool>(tool);
   const programRef = useRef(program);
   useEffect(() => { toolRef.current = tool; programRef.current = program; }, [tool, program]);
-  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: Tor3D | null; tool: THREE.Mesh; render: () => void; stockMat: THREE.MeshStandardMaterial; spodMat: THREE.MeshStandardMaterial } | null>(null);
+  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: Tor3D | null; tool: THREE.Group; zaloz: (b: Bryla3, wjazd: boolean) => void; wiory: Wiory; naped: Naped; podlogaY: number; wysokosc: ((x: number, z: number) => number) | null; render: () => void; stockMat: THREE.MeshStandardMaterial; spodMat: THREE.MeshStandardMaterial } | null>(null);
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
     if (!webglAvailable()) { queueMicrotask(() => setFailed("no-webgl")); return; }
@@ -163,30 +175,31 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const om = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xF97316 }));
     part.add(om);
 
-    // narzędzie
-    const toolLen = 30;
-    let toolGeo: THREE.BufferGeometry;
-    try {
-      toolGeo = buildToolGeometry(tool, toolD, toolLen, mode);
-      const arr = toolGeo.getAttribute("position")?.array as Float32Array | undefined;
-      if (!arr || !arr.length || !Number.isFinite(arr[0])) throw new Error("zła geometria narzędzia");
-    } catch {
-      toolGeo = new THREE.CylinderGeometry(toolD / 2 || 3, toolD / 2 || 3, toolLen, 20);
-      toolGeo.translate(0, toolLen / 2, 0);
-    }
-    // materiały narzędzia: 0 — ostrze (węglik, stal szybkotnąca), 1 — oprawka, 2 — płytka wymienna (ciemny węglik)
-    const toolMesh = new THREE.Mesh(toolGeo, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }), materialZnikajacy(WYGLAD_OPRAWKA, znika.current), new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA })]);
-    znika.current.value.copy(gdzieZnika(toolGeo, mode));
-    const nic = new THREE.MeshBasicMaterial({ visible: false }), glebia = new THREE.Mesh(toolGeo, [nic, glebiaOprawki(znika.current), nic]); glebia.renderOrder = 4; glebia.raycast = () => {}; toolMesh.add(glebia); toolMesh.renderOrder = 5;
+    // narzędzie: grupa niesie położenie i pochylenie, siatka w środku obraca się z wrzecionem
+    const uchwytN = new THREE.Group(), pusta = new THREE.BufferGeometry();
+    const oprN = materialZnikajacy(WYGLAD_OPRAWKA, znika.current), wglN = materialZnikajacy(WYGLAD_WGLEBIENIE, znika.current);
+    // na frezarce ostrze i korpus głowicy rysują się po głębi oprawki, inaczej ich górne końce prześwitywałyby przez gasnący trzpień
+    const frezarka = mode === "mill";
+    // materiały (oprawki3d.ts): 0 — ostrze (węglik, stal szybkotnąca), 1 — oprawka, 2 — płytka wymienna, 3 — zagłębienia oprawki, 4 — korpus głowicy
+    const toolMesh = new THREE.Mesh(pusta, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE, transparent: frezarka }), oprN, new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA }), wglN, new THREE.MeshStandardMaterial({ ...WYGLAD_OPRAWKA, transparent: frezarka })]);
+    const nic = new THREE.MeshBasicMaterial({ visible: false }), glM = glebiaOprawki(znika.current), glebia = new THREE.Mesh(pusta, [nic, glM, nic, glM, nic]); glebia.renderOrder = 4; glebia.raycast = () => {}; toolMesh.add(glebia); toolMesh.renderOrder = 5;
     toolMesh.castShadow = true; toolMesh.receiveShadow = true;
     // cień rzuca samo narzędzie; oprawka zakryłaby nim pół detalu (korpus głowicy frezowej to narzędzie, nie oprawka)
-    toolMesh.onBeforeShadow = (_r, _o, _c, _s, _g, glebia, grupa) => { glebia.depthWrite = (grupa as unknown as { materialIndex?: number } | null)?.materialIndex !== 1 || (mode === "mill" && znika.current.value.z > 1e5); };
+    toolMesh.onBeforeShadow = (_r, _o, _c, _s, _g, glebia, grupa) => { glebia.depthWrite = ((grupa as unknown as { materialIndex?: number } | null)?.materialIndex ?? 0) % 2 === 0; };
     toolMesh.onAfterShadow = (_r, _o, _c, _s, _g, glebia) => { glebia.depthWrite = true; };
+    uchwytN.add(toolMesh); let brylaN: Bryla3 | null = null, wjazd = 0;
+    const zaloz = (b: Bryla3, wj: boolean) => {
+      if (b === brylaN) return;
+      wj &&= !!brylaN; brylaN = b; toolMesh.geometry = b.geo; glebia.geometry = b.geo; znika.current.value.copy(b.znika); znika.current.os.value.copy(b.os); oprN.opacity = wglN.opacity = b.krycie < 1 && !jasny ? 0.5 : b.krycie; // na ciemnym tle ciemna oprawka potrzebuje więcej krycia
+      wjazd = wj ? 1 : 0;
+      if (mode === "lathe") toolMesh.rotation.y = 0;
+    };
     if (mode === "mill") {
-      toolMesh.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
-      toolMesh.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
+      uchwytN.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
+      uchwytN.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
     }
-    scene.add(toolMesh);
+    scene.add(uchwytN);
+    const pamiec = brylyN.current, naped = new Naped(), wiory = new Wiory(ILE_WIOROW[jakosc], material), ciecz = new Chlodziwo(mode === "lathe"); scene.add(wiory.siatka, ciecz.grupa);
 
     const stockMat = materialPolfabrykatu(WYGLAD[material]), spodMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material] }); // spód płytki, widoczny tylko od dołu
     // materiał przezroczysty od startu (ghostStart) i po przebudowie sceny — jak przełącznik „Materiał przezroczysty”
@@ -195,7 +208,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     // Renderowanie na żądanie: klatka powstaje tylko po zmianie (ruch kamery, postęp, widok).
     // Bezczynna scena nie obciąża karty graficznej ani wątku strony.
     let dirty = true;
-    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as Tor3D | null, tool: toolMesh, render: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, stockMat, spodMat };
+    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as Tor3D | null, tool: uchwytN, zaloz, wiory, naped, podlogaY: -40, wysokosc: null as ((x: number, z: number) => number) | null, render: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, stockMat, spodMat };
     sceneRef.current = st;
 
     // Kadr: półfabrykat, uchwyt i miejsce na narzędzie nad nim, z marginesem na przyciski leżące na widoku.
@@ -263,7 +276,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const zapisz = () => zapamietaj({ program: zrodlo.current, tryb: mode, poz: camera.position.toArray(), cel: controls.target.toArray() });
     let osieGr: THREE.Group | null = null;
     frameRef.current = (bb, y, pkt) => {
-      lampa.ustaw(bb); ziemia.ustaw(bb, y);
+      lampa.ustaw(bb); ziemia.ustaw(bb, y); st.podlogaY = y;
       punkty = pkt ?? naroza(bb);
       const dl = Math.min(70, Math.max(16, bb.getSize(new THREE.Vector3()).length() * 0.2));
       if (osieGr) { scene.remove(osieGr); osieGr.traverse((o) => { const m = (o as THREE.Sprite).material as THREE.SpriteMaterial | undefined; m?.map?.dispose(); m?.dispose(); }); }
@@ -279,9 +292,35 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
 
     let raf = 0, klatka = 0;
     let koniecRuchu = false;
+    const celC = new THREE.Vector3();
+    /** Jedna klatka ruchu poza torem: wrzeciono, wjazd nowego narzędzia, wióry i chłodziwo. true — jest co rysować. */
+    const krokRuchu = (dt: number) => {
+      const r = ruch.current, tip = uchwytN.position, kreci = r.gra && r.obrot.znak !== 0; let zmiana = false;
+      if (naped.krok(dt, kreci ? r.obrot.znak * tempo(r.obrot.n, mode === "mill" ? brylaN?.z : 1) * Math.PI * 2 : 0)) {
+        // M03 w prawo, patrząc od wrzeciona na przedmiot: frezarka wokół −Y sceny, uchwyt tokarki wokół +X (oś Z programu)
+        if (mode === "mill") toolMesh.rotation.y = -naped.kat; else { const u = scene.getObjectByName("chuck"); if (u) u.rotation.x = naped.kat; }
+        zmiana = true;
+      }
+      if (wjazd > 0) { wjazd = Math.max(0, wjazd - dt / 0.26); toolMesh.position.set(0, 0, 0).addScaledVector(znika.current.os.value, 24 * wjazd * wjazd); zmiana = true; }
+      const d = brylaN?.r ?? 4;
+      if (r.wiory && kreci && performance.now() - r.ostatnie < 140) {
+        const m: Miejsce3 = { mode, rodzaj: r.rodzaj, tip: [tip.x, tip.y, tip.z], r: d, kier: r.kier, znak: r.obrot.znak as 1 | -1, gora: r.gora };
+        wiory.emituj(dt, ILE_WIOROW[jakosc] * (OTWOROWE.includes(r.rodzaj) ? 0.36 : 0.55), m, wielkoscWiora(r.rodzaj, d));
+        zmiana = wiory.krok(dt, (x, z) => st.wysokosc?.(x, z) ?? st.podlogaY) || zmiana;
+      } else if (wiory.zywe) zmiana = wiory.krok(dt, (x, z) => st.wysokosc?.(x, z) ?? st.podlogaY) || zmiana;
+      const lej = r.gra && r.ciecz && r.m08, wOsi = mode === "lathe" && r.rodzaj === "drill";
+      if (lej || ciecz.moc) {
+        // strugi biją w ostrze, a gdy narzędzie jest głęboko w otworze, w jego wlot
+        if (mode === "mill") celC.set(tip.x, Math.max(tip.y + 1.5, Math.min(r.gora, tip.y + 60) + 0.5), tip.z); else celC.set(wOsi ? Math.max(tip.x, r.gora) + 0.5 : tip.x + 0.6, tip.y + (wOsi ? d : 0.6), tip.z);
+        zmiana = ciecz.krok(dt, lej, tip, celC, dysze(mode, wOsi, d, brylaN?.wys ?? 40, (r.obrot.znak || 1) as 1 | -1)) || zmiana;
+      }
+      return zmiana;
+    };
     const loop = (t = 0) => {
       try {
-        controls.dampingFactor = tlumienie(klatka ? (t - klatka) / 1000 : 1 / 60); klatka = t;
+        const dt = klatka ? Math.min(0.05, (t - klatka) / 1000) : 1 / 60;
+        controls.dampingFactor = tlumienie(dt); klatka = t;
+        if (krokRuchu(dt)) st.render();
         // koniec dojazdu: reszta bezwładności znika i od tej chwili nic już nie rusza kamery
         if (puszczona && performance.now() - puszczona > DOJAZD) { puszczona = 0; controls.enableDamping = false; controls.update(); zapisz(); dirty = true; }
         const moved = controls.update();
@@ -311,7 +350,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       renderer.domElement.removeEventListener("pointerup", onUp);
       ro?.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
-      envTex.dispose(); lampaCien(scene);
+      envTex.dispose(); lampaCien(scene); wiory.zwolnij(); ciecz.zwolnij();
+      for (const b of pamiec.values()) b.geo.dispose(); pamiec.clear();
       renderer.dispose();
       el.innerHTML = "";
       sceneRef.current = null;
@@ -322,19 +362,29 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   // Inny program kadruje się od nowa; poprawka w kodzie i wymiana narzędzia zostawiają kamerę w spokoju. (Przed efektami, które kadrują.)
   useEffect(() => { if (innyProgram(zrodlo.current, source)) innyRef.current?.(); zrodlo.current = source; }, [source]);
 
-  // Wymiana bryły narzędzia — bez dotykania renderera i kontekstu WebGL.
+  // Wymiana bryły narzędzia, bez dotykania renderera. Bryły zostają w pamięci, a kolejne narzędzia programu liczą się w wolnej chwili,
+  // więc wymiana w czasie odtwarzania nie zatrzymuje obrazu.
   useEffect(() => {
     const st = sceneRef.current; if (!st || failed) return;
     try {
-      const geo = buildToolGeometry(tool, cuttingRadius(tool) * 2, 30, mode);
-      st.tool.geometry.dispose();
-      st.tool.geometry = geo; (st.tool.children[0] as THREE.Mesh).geometry = geo; znika.current.value.copy(gdzieZnika(geo, mode));
+      st.zaloz(wezNarzedzie(brylyN.current, tool, kierN, mode), ruch.current.gra); ruch.current.rodzaj = tool.kind; st.wiory.ustawKsztalt(ksztaltWiora(tool.kind, material));
       if (mode === "mill") {
         st.tool.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
         st.tool.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
       }
+      st.render();
     } catch { /* wadliwa geometria nie może gasić podglądu */ }
-  }, [tool, mode, failed, jakosc]);
+  }, [tool, kierN, material, mode, failed, jakosc]);
+  useEffect(() => {
+    if (failed) return;
+    const czekaja = [...new Set(program.segments.map((sg) => stateOf(program, sg)?.tool ?? null))].map((n) => [toolOf(setup, n, mode), kierunki.get(n) ?? "cw"] as const);
+    const wolna = typeof requestIdleCallback === "function" ? requestIdleCallback : (f: () => void) => window.setTimeout(f, 60) as unknown as number, stop = typeof cancelIdleCallback === "function" ? cancelIdleCallback : clearTimeout;
+    let id = 0; const dalej = () => { const n = czekaja.pop(); if (!n) return; try { wezNarzedzie(brylyN.current, ...n, mode); } catch { /* jak wyżej */ } id = wolna(dalej); }; id = wolna(dalej);
+    return () => stop(id);
+  }, [kierunki, program, setup, mode, failed]);
+
+  // Odtwarzanie i przełączniki efektów trafiają do pętli klatek bez przebudowy sceny.
+  useEffect(() => { const r = ruch.current; r.gra = gra && ruchOn; r.wiory = wioryOn; r.ciecz = cieczOn; if (!wioryOn) sceneRef.current?.wiory.czysc(); sceneRef.current?.render(); }, [gra, ruchOn, wioryOn, cieczOn]);
 
   // Przebudowa toru narzędzia po zmianie programu, G00 albo kolorów. Każdy kawałek toru zna swoje
   // położenie na drodze programu (pathAt) — zakres widoczny (wykonany, ślad, narzędzie) to zakres rysowania.
@@ -432,6 +482,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       st.tool.position.copy(toW(pos, mode));
     }
 
+    // stan dla pętli klatek: obroty, chłodziwo i kierunek posuwu w tym miejscu programu
+    const rch = ruch.current, stN = curSeg ? stateOf(program, curSeg) : undefined, wstecz = progress < rch.droga - 1e-6;
+    if (wstecz || progress > rch.droga + 80) st.wiory.czysc(); // skok suwakiem, nie odtwarzanie
+    rch.droga = progress; rch.obrot = progress >= total3d ? { znak: 0, n: 0 } : obrotPrzy(program, curSeg, pos.x); rch.m08 = !!stN?.coolant && progress < total3d;
+    if (rch.poprz) { const dx = pos.x - rch.poprz.x, dy = pos.y - rch.poprz.y, l = Math.hypot(dx, dy); if (l > 1e-3) rch.kier = [dx / l, -dy / l]; }
+    rch.poprz = pos; const skrawa = !!curSeg && curSeg.kind !== "rapid" && curSeg.kind !== "dwell";
+    if (mode === "mill") rch.gora = st.tool.position.y + 1; if (mode === "lathe" || multi || isCyl(setup, mode)) st.wysokosc = null;
+
     // Dławienie: walec na 4. osi i bryła 4/5 osi odświeżają się co ~70 ms (pozycja narzędzia — co klatkę); płytka i wałek w każdej klatce.
     // Ostatni stan zawsze się dorysuje (zegar końcowy), więc po pauzie widok jest aktualny.
     const now = performance.now();
@@ -453,7 +511,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const meta = cylMeta(setup, gridMax());
         c = { key, h: cylInit(meta), meta, progress: 0, geo: null, group: null };
       }
-      if (progress > c.progress) { carveCyl(c.h, c.meta, program, lengths, setup, c.progress, progress); c.progress = progress; }
+      if (progress > c.progress) { if (skrawa) rch.ostatnie = now; carveCyl(c.h, c.meta, program, lengths, setup, c.progress, progress); c.progress = progress; }
       cylRef.current = c;
       if (c.geo && c.group && st.stock && c.group.parent === st.stock) {
         const attr = c.geo.getAttribute("position") as THREE.BufferAttribute;
@@ -524,6 +582,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       const carving = v.progress < progress;
       if (carving && v.meshes.size && performance.now() - voxMeshT.current < 200) { voxRef.current = v; st.render(); return; }
       voxMeshT.current = performance.now();
+      if (skrawa && v.dirty.size && !fresh) rch.ostatnie = now;
       for (const k of v.dirty) {
         const old = v.meshes.get(k);
         if (old) { v.group!.remove(old); old.geometry.dispose(); v.meshes.delete(k); }
@@ -564,11 +623,16 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           buf.progress = reach;
           if (reach < progress && !trailT.current) trailT.current = setTimeout(() => { trailT.current = null; lastMeshT.current = 0; setMeshTick((t) => t + 1); }, 0);
         }
-        buf.parts.forEach((p) => p.aktualizuj());
+        const ubylo = buf.parts.map((p) => p.aktualizuj()).some(Boolean), parts = buf.parts; if (ubylo && skrawa) rch.ostatnie = performance.now();
         hmRef.current = buf;
+        // od czego odbijają się wióry i gdzie jest wlot otworu: wysokość detalu z tej samej mapy
+        st.wysokosc = (x, z) => { for (const { m, h } of parts) if (x >= m.minX && x <= m.maxX && -z >= m.minY && -z <= m.maxY) return h[Math.round((-z - m.minY) / m.cy) * (m.nx + 1) + Math.round((x - m.minX) / m.cx)]; return st.podlogaY; };
+        const R = cuttingRadius(tool) + 1.2; let g = -Infinity; for (let i = 0; i < 8; i++) g = Math.max(g, st.wysokosc(pos.x + R * Math.cos((i * Math.PI) / 4), -pos.y + R * Math.sin((i * Math.PI) / 4)));
+        rch.gora = Math.max(pos.z, Math.min(g, parts[0]?.m.top ?? g));
       }
     } else {
       const pr = latheProfileCached(latheRef, program, program.segments, lengths, progress, setup), petle = pr ? zarysWalka(pr) : [];
+      if (pr) { let pole = 0, czolo = -1e9; for (let k = 0; k < pr.rout.length; k++) { const g = pr.rout[k] - pr.rin[k]; if (g > 0.02) { pole += g; czolo = pr.z0 + k * pr.dz; } } if (skrawa && pole < rch.pole - 1e-3) rch.ostatnie = performance.now(); rch.pole = pole; rch.gora = czolo; }
       const w = (walekRef.current ??= new WalekProfilu(window.innerWidth < 900 ? 96 : 144));
       if (w.aktualizuj(petle)) {
         if (st.stock?.userData.walek === w) fresh = false;
@@ -597,7 +661,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     st.render();
     } catch { broke = true; }
     if (broke) queueMicrotask(() => setFailed("error"));
-  }, [program, lengths, progress, mode, toolD, setup, tool, failed, source, meshTick, multi, machineView, kin]);
+  }, [program, lengths, progress, mode, setup, tool, failed, source, meshTick, multi, machineView, kin, total3d]);
   useEffect(() => () => { if (trailT.current) clearTimeout(trailT.current); }, []);
 
   // Materiał półfabrykatu (ustawienie albo komentarz programu) — kolor i połysk bez przebudowy sceny.
@@ -687,7 +751,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       const pr = initLatheProfile(program, program.segments, setup);
       if (pr) {
         const ch = latheChuck(pr, program.segments, setup.stock.auto), dlK = 26, x0 = ch.zFace - ch.jawLen;
-        const g = uchwyt3d({ x: ch.zFace, chwyt: ch.jawLen, R: ch.R0, jawR: ch.jawR, bodyR: ch.bodyR, bodyLen: dlK }); g.name = "chuck";
+        const g = uchwyt3d({ x: ch.zFace, chwyt: ch.jawLen, R: ch.R0, jawR: ch.jawR, bodyR: ch.bodyR, bodyLen: dlK }); g.name = "chuck"; g.rotation.x = st.naped.kat;
         // pręt od końca liczonego profilu przez szczęki do otworu uchwytu
         const pret = new THREE.CylinderGeometry(ch.R0, ch.R0, pr.z0 - x0 + 14, 96, 1, true); pret.rotateZ(Math.PI / 2); pret.translate((pr.z0 + x0 - 14) / 2, 0, 0);
         g.add(new THREE.Mesh(pret, st.stockMat));
@@ -809,6 +873,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
             <button onClick={toggleGhost} aria-pressed={ghost}>{ghost ? "Materiał pełny" : "Materiał przezroczysty"}</button>
             {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView}>{machineView ? "Detal nieruchomy, narzędzie pochylone" : "Ruch stołu (jak na maszynie)"}</button>}
             {onTogglePath && <button onClick={onTogglePath} aria-pressed={!showPath}>{showPath ? "Ukryj tor narzędzia" : "Pokaż tor narzędzia"}</button>}
+            <button className="view3d-sw" role="switch" aria-checked={wioryOn} onClick={() => setWioryOn(!wioryOn)}>Wióry<PrzelacznikZnak on={wioryOn} maly /></button>
+            {maCiecz && <button className="view3d-sw" role="switch" aria-checked={cieczOn} onClick={() => setCieczOn(!cieczOn)}>Chłodziwo (M08)<PrzelacznikZnak on={cieczOn} maly /></button>}
             <button onClick={(e) => { setMeasure((v) => !v); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }} aria-pressed={measure}>{measure ? "Zakończ pomiar" : "Pomiar (odległość, kąt, ⌀)"}</button>
           </div>
         </details>
@@ -822,6 +888,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           </button>
           {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView} title="Widok maszyny stół–stół: obraca się detal, wrzeciono stoi pionowo">Stół</button>}
           {onTogglePath && <button onClick={onTogglePath} aria-pressed={showPath} title="Tor narzędzia na podglądzie">Tor</button>}
+          <button onClick={() => setWioryOn(!wioryOn)} aria-pressed={wioryOn} title="Wióry podczas odtwarzania. Kształt zależy od zabiegu i materiału, wielkość, lot i obroty na podglądzie są poglądowe">Wióry</button>
+          {maCiecz && <button onClick={() => setCieczOn(!cieczOn)} aria-pressed={cieczOn} title="Strugi chłodziwa w blokach z włączonym M08">Chłodziwo</button>}
           <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">Miara</button>
         </div>
         {(measure || meas.length > 0) && (
@@ -867,16 +935,6 @@ const OSIE: Record<SimMode, { n: string; kier: [number, number, number]; kolor: 
   lathe: [{ n: "Z", kier: [1, 0, 0], kolor: "#38BDF8" }, { n: "X", kier: [0, 1, 0], kolor: "#EF4444" }],
 };
 const naroza = (b: THREE.Box3) => [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].flatMap((y) => [b.min.z, b.max.z].map((z) => new THREE.Vector3(x, y, z))));
-/** Od jakiej wysokości oprawka (grupa 1) zaczyna gasnąć i gdzie znika; chwyt narzędzia pod oprawką ER (104,8 mm) zostaje cały. */
-function gdzieZnika(g: THREE.BufferGeometry, mode: SimMode): THREE.Vector3 {
-  const y = g.getAttribute("position"); let a = Infinity, b = -Infinity;
-  for (const q of g.groups) if (q.materialIndex === 1) for (let i = q.start; i < q.start + q.count; i++) { const v = y.getY(i); if (v < a) a = v; if (v > b) b = v; }
-  if (b <= a) return new THREE.Vector3(1e5, 1e6, 1e6);
-  a = Math.max(a, b - 104.8); const er = b - a > 104;
-  if (!er && mode === "mill") return new THREE.Vector3(b - 30, b - 3, 1e6); // głowica: korpus cały, gaśnie tylko trzpień
-  // głębia oprawki ER kończy się pod kołnierzem (48,8 mm)
-  return new THREE.Vector3(a + Math.min(20, (b - a) * 0.35), a + Math.min(46, (b - a) * 0.9), er ? a + 48.81 : 1e6);
-}
 /** Mapa cieni zajmuje pamięć karty graficznej także po usunięciu sceny. */
 const lampaCien = (s: THREE.Scene) => s.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight) l.shadow.dispose(); });
 /** Bryły bez rozróżnienia powierzchni surowej i obrobionej: cała powierzchnia jak obrobiona. */
@@ -895,136 +953,6 @@ function makeLabel(text: string, pos: THREE.Vector3, color: string, size = 1) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: napis(cv), transparent: true, depthTest: false }));
   sp.position.copy(pos); sp.scale.set(9 * size * (w / 64), 9 * size, 1);
   return sp;
-}
-
-/** Zabezpiecza wartość liczbową przed NaN i wartościami spoza sensownego zakresu —
-    wadliwa geometria potrafi wywrócić sterownik GPU. */
-function safe(v: number, fallback: number, min = 0.01, max = 1e4) {
-  return Number.isFinite(v) && v >= min && v <= max ? v : fallback;
-}
-
-/** Bryły narzędzi odwzorowujące rzeczywistą geometrię. */
-function buildToolGeometry(tool: Tool, toolD: number, defLen: number, mode: SimMode): THREE.BufferGeometry {
-  const g = buildToolGeometryRaw(tool, toolD, defLen, mode);
-  // każda bryła ma grupy materiałów (0 — ostrze, 1 — oprawka, 2 — płytka): siatka narzędzia ma tablicę materiałów
-  if (!g.groups.length) g.addGroup(0, g.index ? g.index.count : g.getAttribute("position").count, 0);
-  return g;
-}
-
-/** Bryły z przypisanym materiałem → jedna siatka nieindeksowana z grupami (normalne zachowane). */
-function zGrupami(czesci: [THREE.BufferGeometry, number][]): THREE.BufferGeometry {
-  const ng = czesci.map(([g, m]) => { const n = g.index ? g.toNonIndexed() : g; if (!n.getAttribute("normal")) n.computeVertexNormals(); return [n, m] as const; });
-  let cnt = 0; for (const [g] of ng) cnt += g.getAttribute("position").count;
-  const pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3);
-  const out = new THREE.BufferGeometry();
-  let o = 0;
-  for (const [g, m] of ng) {
-    const c = g.getAttribute("position").count;
-    pos.set(g.getAttribute("position").array as Float32Array, o * 3);
-    nor.set(g.getAttribute("normal").array as Float32Array, o * 3);
-    out.addGroup(o, c, m);
-    o += c;
-  }
-  out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
-  return out;
-}
-
-function buildToolGeometryRaw(tool: Tool, toolD: number, defLen: number, mode: SimMode): THREE.BufferGeometry {
-  if (mode === "lathe") return latheToolGeo(tool);
-  const r = Math.max(0.15, safe(toolD, 10) / 2);
-  const cut = Math.max(2, safe(tool.len, 30, 1, 400));
-  const k = tool.kind;
-
-  // frezy trzpieniowe (S2): bryła z rowkami wiórowymi wspólna z modelem w artykule, w oprawce ER (poglądowej)
-  if (k === "endmill" || k === "ballnose" || k === "bullnose") {
-    const fr = frezGeometria({
-      d: r * 2, z: Math.max(1, Math.min(8, Math.round(safe(tool.flutes, 3, 1, 8)))), beta: 30,
-      czolo: k === "ballnose" ? "kuliste" : k === "bullnose" ? "naroze" : "plaskie",
-      re: safe(tool.corner, 1, 0.01, 50), lc: cut, szyjka: 0, chwyt: Math.max(8, r * 1.6),
-    });
-    const op = oprawkaER(r * 2);
-    op.geometria.translate(0, fr.wysokosc, 0);
-    return zGrupami([[fr.geometria, 0], [op.geometria, 1]]);
-  }
-  // pozostałe narzędzia frezarki (S3a): bryły z bryly.ts — te same co w artykułach
-  const d = r * 2, z = (lo: number, hi: number, def: number) => Math.max(lo, Math.min(hi, Math.round(safe(tool.flutes, def, lo, hi))));
-  const kat = (def: number) => Math.min(170, Math.max(30, safe(tool.angle, def, 30, 179)));
-  let b: Bryla;
-  switch (k) {
-    case "chamfer": b = fazowy({ d, kat: kat(90), z: z(1, 4, 2) }); break;
-    case "vbit": b = fazowy({ d, kat: kat(60), z: z(1, 4, 2), ostry: true }); break;
-    case "facemill": b = glowica({ d: Math.max(20, d), z: z(2, 10, 5), kr: 45 }); break;
-    case "tslot": b = tarczowy({ rodzaj: "teowy", d, b: Math.max(1, safe(tool.len, 6, 0.5, 60)), z: z(4, 12, 6) }); break;
-    case "drill": b = wiertlo({ d, kat: kat(118), lc: cut }); break;
-    case "spotdrill": b = nawiertak({ rodzaj: "nc", d, kat: kat(90) }); break;
-    case "reamer": b = rozwiertak({ d, z: z(3, 8, 6), lc: cut }); break;
-    case "tap": b = gwint({ rodzaj: "gwintownik", d, skok: Math.max(0.2, safe(tool.flutes, 1.5, 0.2, 12)), lc: cut, rowki: "srubowe" }); break;
-    case "threadmill": b = gwint({ rodzaj: "frez", d, skok: Math.max(0.2, safe(tool.flutes, 1.5, 0.2, 12)), lc: cut }); break;
-    default: b = frez({ d, z: z(1, 8, 4), beta: 30, czolo: "plaskie", lc: cut });
-  }
-  const MAT_IDX = { ostrze: 0, korpus: 1, plytka: 2 } as const;
-  const czesci: [THREE.BufferGeometry, number][] = b.czesci.map(([g, m]) => [g, MAT_IDX[m]]);
-  if (k === "facemill") {
-    // trzpień frezarski nad korpusem głowicy (poglądowo)
-    const t = new THREE.CylinderGeometry(r * 0.3, r * 0.3, 40, 32); t.translate(0, b.wysokosc + 20, 0);
-    czesci.push([t, 1]);
-  } else if (b.dChwytu) {
-    const op = oprawkaER(b.dChwytu);
-    op.geometria.translate(0, b.wysokosc, 0);
-    czesci.push([op.geometria, 1]);
-  }
-  return zGrupami(czesci);
-}
-
-/** Nóż tokarski: płytka o kształcie ISO z oprawką, w płaszczyźnie ZX (three X = Z, three Y = X). */
-function latheToolGeo(tool: Tool): THREE.BufferGeometry {
-  const o = latheOutline(tool);
-  const extrude = (pts: [number, number][], depth: number) => {
-    const sh = new THREE.Shape();
-    pts.forEach(([z, x], k) => (k ? sh.lineTo(z, x) : sh.moveTo(z, x)));
-    sh.closePath();
-    const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false });
-    g.translate(0, 0, -depth / 2);
-    return g;
-  };
-  if (tool.kind === "turning" && o.holder) {
-    // S2: nóż zewnętrzny jak model z artykułu — płytka z otworem (powierzchnia natarcia w z = 0), podkładka, dźwignia w otworze,
-    // łeb oprawki pod gniazdem i trzonek 25 mm w głąb (pod osią, poza przedmiotem). Wymiary poza płytką poglądowe.
-    const s = 4.76, t = 3.2;
-    const naroza = o.insert.length > 6 ? o.insert.slice(-3) : o.insert;
-    const ctr: [number, number] = [0, 0];
-    for (const p of [o.insert[4] ?? o.insert[0], ...naroza]) { ctr[0] += p[0] / (naroza.length + 1); ctr[1] += p[1] / (naroza.length + 1); }
-    const otw = 2.4;
-    const bryla = (pts: [number, number][], z0: number, z1: number, hole?: number) => {
-      const sh = new THREE.Shape(pts.map(([zz, xx]) => new THREE.Vector2(zz, xx)));
-      if (hole) { const h = new THREE.Path(); h.absarc(ctr[0], ctr[1], hole, 0, Math.PI * 2, true); sh.holes.push(h); }
-      const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false, curveSegments: 20 });
-      g.translate(0, 0, z0);
-      return g;
-    };
-    const plytka = bryla(o.insert, -s, 0, otw);
-    const podkl = bryla(odsun(o.insert, -0.6), -s - t, -s, otw * 0.8);
-    const pin = new THREE.CylinderGeometry(otw * 0.72, otw * 0.72, s + t - 0.6, 20); pin.rotateX(Math.PI / 2); pin.translate(ctr[0], ctr[1], -(s + t) / 2 - 0.3);
-    const [h0, h1, h2, h3] = o.holder;
-    const leb = bryla(otoczka([...odsun(o.insert, -1), ...(o.head ?? [h0, h1])]), -25, -s - t - 0.4);
-    const trzonek = bryla([h0, h1, h2, h3], -25, 0);
-    return zGrupami([[plytka, 2], [podkl, 1], [pin, 0], [leb, 1], [trzonek, 1]]);
-  }
-  // C1: wytaczak, przecinak i nóż do gwintów — bryły z modeli artykułów (noze.ts); obrys płytki wytaczaka z latheOutline
-  const MAT_IDX = { ostrze: 0, korpus: 1, plytka: 2 } as const;
-  const ksz = tool.shape ?? "D";
-  const bryla = tool.kind === "boring" && (ksz === "C" || ksz === "D") ? wytaczak({ ksztalt: ksz, re: Math.max(0.05, tool.d), kr: tool.angle || 93, D: 12, L: 36 })
-    : tool.kind === "grooving" ? przecinak({ w: tool.d > 0 ? tool.d : 3 })
-      : tool.kind === "threading" ? nozGwint({ wewn: tool.tip === 6, kat: tool.angle || 60, pelny: false, P: 1.5, hV: 3 })
-        : null;
-  if (bryla) return zGrupami(bryla.czesci.map(([g, m]) => [g, MAT_IDX[m]]));
-  // Płytka na przedzie, oprawka (trzonek albo wytaczak) cofnięta za płytkę — nie zasłania jej kształtu.
-  const ins = extrude(o.insert, 4.8);
-  if (!o.holder) return ins;
-  const hold = extrude(o.holder, 7);
-  hold.translate(0, 0, -6);
-  return zGrupami([[ins, 2], [hold, 1]]);
 }
 
 /** Obrót stołu (macierz w osiach maszyny) jako kwaternion sceny: świat = T·R·Tᵀ, T: (x, y, z) → (x, z, −y). */

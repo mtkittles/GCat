@@ -40,6 +40,10 @@ sources:
     where: funkcja S, M03, M04, M05
   - id: sinumerik
     where: S, M3, M4, M5, adresowanie wrzecion
+  - id: mms-noz-prawy-lewy
+    where: nóż prawy z M03, nóż lewy z M04
+  - id: dmg-obroty-tokarka
+    where: położenie natarcia i stabilność obróbki
 example:
   src: |-
     G21 G90 G94 G17
@@ -71,6 +75,8 @@ Kierunek określa się, **patrząc od strony wrzeciona w stronę narzędzia**. M
 
 * M04 na frezarce: gwintowniki lewe, frezy lewotnące, wykręcanie gwintownika w cyklu G84.
 * M04 na tokarce: noże lewe, obróbka od strony wrzeciona, narzędzia napędzane w konfiguracji odwrotnej.
+
+Na tokarce z głowicą za osią nóż prawy, toczący w stronę uchwytu, pracuje na M03 z powierzchnią natarcia zwróconą w dół. Nóż lewy pracuje na M04 z natarciem do góry. Siła skrawania dociska wtedy głowicę do łoża, więc cięższa obróbka jest stabilniejsza. Podgląd 3D w symulatorze ustawia płytkę według M03 albo M04 z programu. Gdy oprawka zasłania ostrze, jest przezroczysta.
 
 <Note kind="warn">
   Zły kierunek obrotów oznacza, że ostrze pracuje powierzchnią przyłożenia zamiast natarcia. Narzędzie nie skrawa, tylko trze grzbietem: grzeje się, szybko tępi i może się wykruszyć albo pęknąć (lekcja F2.2).

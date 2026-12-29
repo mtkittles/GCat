@@ -27,12 +27,15 @@ export const WYGLAD: Record<MaterialPolf, { color: number; metalness: number; ro
   tytan: { color: 0xaba69f, metalness: 0.6, roughness: 0.42 },
 };
 /** ostrze narzędzia (węglik, stal szybkotnąca) i oprzyrządowanie (uchwyt, szczęki, stół) */
-export const WYGLAD_OSTRZE = { color: 0xd4d9df, metalness: 0.85, roughness: 0.2 };
+export const WYGLAD_OSTRZE = { color: 0xd6dbe1, metalness: 0.62, roughness: 0.24 };
 export const WYGLAD_OPRZYRZAD = { color: 0x5b6067, metalness: 0.7, roughness: 0.42 };
 export const WYGLAD_SZCZEKI = { color: 0x7d838b, metalness: 0.7, roughness: 0.38 };
 /** oprawka narzędzia (stal, jaśniejsza od stołu i uchwytu) i płytka wymienna (węglik, jasny jak na rysunkach) */
 export const WYGLAD_OPRAWKA = { color: 0x868c95, metalness: 0.75, roughness: 0.34 };
 export const WYGLAD_PLYTKA = { color: 0xd9dde2, metalness: 0.55, roughness: 0.34 };
+
+/** Zagłębienia oprawki: rowki pod klucz, gniazda śrub. */
+export const WYGLAD_WGLEBIENIE = { color: 0x2b2f35, metalness: 0.4, roughness: 0.7 };
 
 /** Słowa kluczowe w komentarzu z materiałem (kolejność: najpierw nazwy szczegółowe). */
 const SLOWA: [MaterialPolf, RegExp][] = [
@@ -89,3 +92,13 @@ export function useJakosc3d(): [Jakosc, (j: Jakosc) => void] {
   const ustaw = (v: Jakosc) => { try { localStorage.setItem(KLUCZ, v); } catch { /* tryb prywatny */ } window.dispatchEvent(new Event(ZDARZENIE)); };
   return [j, ustaw];
 }
+
+/** Efekty w scenie 3D włączane przez użytkownika, zapisane w przeglądarce. null — jeszcze nie wybrał, decyduje ustawienie domyślne. */
+export type Efekt = "wiory" | "chlodziwo";
+const kluczE = (e: Efekt) => `gcat-3d-${e}`, czytajE = (e: Efekt) => { try { const v = localStorage.getItem(kluczE(e)); return v === "1" ? true : v === "0" ? false : null; } catch { return null; } };
+export function useEfekt3d(e: Efekt, domyslnie: boolean): [boolean, (v: boolean) => void] {
+  const v = useSyncExternalStore(subskrybuj, () => czytajE(e), () => null);
+  return [v ?? domyslnie, (n) => { try { localStorage.setItem(kluczE(e), n ? "1" : "0"); } catch { /* tryb prywatny */ } window.dispatchEvent(new Event(ZDARZENIE)); }];
+}
+/** Ile wiórów naraz w powietrzu. */
+export const ILE_WIOROW = { pelna: 72, lekka: 36 } as const;

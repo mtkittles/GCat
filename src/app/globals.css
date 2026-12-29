@@ -2308,6 +2308,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .view3d-pop { margin-top: 6px; display: grid; gap: 2px; padding: 4px; min-width: 190px; border-radius: var(--radius-lg); background: rgba(16,17,19,.94); border: 1px solid rgba(148,163,184,.28); }
   .view3d-pop button { text-align: left; padding: .55rem .7rem; border-radius: var(--radius-sm); background: transparent; border: none; color: #E2E8F0; font-size: var(--fs-aux); }
   .view3d-pop button[aria-pressed="true"] { color: var(--accent-ink); }
+  .view3d-pop .view3d-sw { display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
   /* bez dolnego paska stanu; kody modalne w pasku pozycji */
   .is-app > .wb-main > .sim-state { display: none; }
   .is-app .m-hud .fs-mod { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; font-family: var(--font-mono); font-size: var(--fs-label); }
