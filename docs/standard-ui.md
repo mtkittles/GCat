@@ -126,19 +126,20 @@ Lekcja, karta kodu, artykuł Technologii, kalkulator, zadanie, program i symulat
 
 ## Jasny motyw — papier techniczny (UI-9)
 
-W jasnym motywie rysunki i podglądy symulatora leżą na **papierze technicznym** (`--paper` #F4EFE4, siatka
+W jasnym motywie rysunki leżą na **papierze technicznym** (`--paper` #F4EFE4, siatka
 `--paper-grid`, linie `--paper-ink`); w ciemnym te tokeny równają się `--panel`, więc nic się nie zmienia.
 
 - Na papierze: rysunki lekcji i kart (`.fig`), podglądy detali (`ProgramPreview`), przekroje kalkulatora,
-  miniatury Technologii, okna podglądu na kafelkach obszarów, okno programu i makieta symulatora na stronie głównej,
-  kanwa 2D i scena 3D symulatora, pokaz symulacji w lekcjach (kanwa, kod, pulpit — w barwach jasnego motywu).
-- Barwy linii na papierze są ciemniejsze (kontrast ≥ 3:1): G00 #B45309, G01 #15803D, G02/G03 #0369A1,
+  miniatury Technologii, okna podglądu na kafelkach obszarów.
+- Symulator (kanwa 2D, scena 3D, pokaz w lekcjach, pełny ekran) ma od 2026-12-29 neutralne tło `--sim-tlo`, to samo co modele
+  strony głównej: siatka blednie ku brzegom, metal jest jasny, detal rzuca cień.
+- Barwy linii na papierze i na jasnym tle symulatora są ciemniejsze (kontrast ≥ 3:1): G00 #B45309, G01 #15803D, G02/G03 #0369A1,
   akcent #C2410C, błąd #B91C1C; kolory narzędzi `TOOL_COLORS_LIGHT`; pastelowe opisy osi 3D przez `ink()`.
 - Kanwy czytają motyw w chwili rysowania (`simTheme.ts`): 2D przerysowuje się po zmianie motywu, scena 3D
   buduje się od nowa. Palety kanwy 2D: `simPalette.ts` (`SIM_DARK`, `SIM_LIGHT` — te same role).
 - Bloki kodu zostają ciemną wyspą w obu motywach (jak w edytorach).
-- Sterowanie symulatora też jest jasne: przyciski na podglądzie, menu „Widok”, powiększenie, pasek pozycji na telefonie, cały pełny ekran (pasek, stan, pulpit). `--panel` jest w jasnym motywie ciemny (bloki kodu), więc w symulatorze go nie używamy — tła to `--paper`, `--surface`, `--bg`.
-- Pilnuje tego `tests/sim-theme.test.ts` (kontrast linii i opisów do papieru, zgodność palet).
+- Sterowanie symulatora też jest jasne: przyciski na podglądzie, menu „Widok”, powiększenie, pasek pozycji na telefonie, cały pełny ekran (pasek, stan, pulpit). `--panel` jest w jasnym motywie ciemny (bloki kodu), więc w symulatorze go nie używamy — tła to `--sim-tlo`, `--surface`, `--bg`.
+- Pilnuje tego `tests/sim-theme.test.ts` (kontrast linii i opisów do tła, zgodność palet).
 
 ## Telefon
 

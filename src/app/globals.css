@@ -924,16 +924,16 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 .view3d-bar button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 /* pomiar 3D: lista wymiarów w lewym dolnym rogu sceny */
-.m3d { position: absolute; z-index: 3; left: .5rem; bottom: .5rem; display: grid; gap: .2rem; max-width: min(420px, calc(100% - 1rem)); padding: .45rem .6rem; border-radius: var(--radius-sm); background: rgba(8,10,13,.85); border: 1px solid rgba(250,204,21,.45); font: 500 var(--fs-label)/1.4 var(--font-mono); color: #CBD5E1; backdrop-filter: blur(3px); }
-.m3d-row b { color: #94A3B8; font-weight: 700; }
+.m3d { position: absolute; z-index: 3; left: .5rem; bottom: .5rem; display: grid; gap: .2rem; max-width: min(420px, calc(100% - 1rem)); padding: .45rem .6rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line-strong); font: 500 var(--fs-label)/1.4 var(--font-mono); color: var(--ink-2); }
+.m3d-row b { color: var(--muted); font-weight: 700; }
 .m3d-tools { display: flex; gap: .25rem; flex-wrap: wrap; }
-.m3d-tools button { padding: .2rem .5rem; border-radius: 5px; border: 1px solid rgba(148,163,184,.3); background: transparent; color: #CBD5E1; font: 600 var(--fs-label)/1.2 var(--font-mono); }
+.m3d-tools button { padding: .2rem .5rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); font: 600 var(--fs-label)/1.2 var(--font-mono); }
 .m3d-tools button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.m3d-hint { color: #FACC15; }
+.m3d-hint { color: var(--muted); }
 @media (pointer: coarse) { .m3d-tools button { min-height: 34px; } }
-.m3d-l { color: #FACC15; font-weight: 700; }
+.m3d-l { color: var(--amber-ink); font-weight: 700; }
 .m3d-act { display: flex; gap: .3rem; justify-content: flex-end; }
-.m3d-act button { padding: .2rem .55rem; border-radius: 5px; border: 1px solid rgba(148,163,184,.3); background: transparent; color: #E2E8F0; font: 600 var(--fs-label)/1.2 var(--font-mono); }
+.m3d-act button { padding: .2rem .55rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 600 var(--fs-label)/1.2 var(--font-mono); }
 .m3d-act button:hover { background: rgba(249,115,22,.22); }
 @media (pointer: coarse) { .m3d-act button { min-height: 36px; } }
 

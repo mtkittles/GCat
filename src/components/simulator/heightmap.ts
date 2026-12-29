@@ -50,6 +50,8 @@ export function ostre(m: MillMeta): Ostre {
   return { s: f(Infinity), ix: f(), iy: f(), iz: f(), o: f(-Infinity), ox: f(), oy: f(), oz: f(), gx: f(), gy: f(), brudne: null };
 }
 const EPS = 1e-3, SKOK = 0.15;
+/** Węzeł leżący dokładnie na brzegu śladu zawsze należy do śladu (błąd zaokrąglenia nie może decydować), a pas dosuwania obejmuje pełne oczko. */
+const NA_BRZEGU = 1e-6, OCZKO = 1.0001;
 
 /**
  * Położenie węzła na rysowanej bryle: `p` = x, y, z (mm). Zwraca rodzaj: 0 — płaszczyzna albo powierzchnia z pochyleniem,
@@ -147,7 +149,7 @@ function odcisk(h: Float32Array, m: MillMeta, os: Ostre | undefined, r: number, 
     const dx = x - q[0], dy = y - q[1], d2 = dx * dx + dy * dy;
     if (d2 > R * R) continue;
     const k = j * W + i;
-    if (d2 <= r * r) {
+    if (d2 <= (r + NA_BRZEGU) ** 2) {
       const zt = Math.max(prof ? z + prof(Math.sqrt(d2)) : z, m.bottom);
       if (zt < h[k] || (os && zt <= h[k] + EPS)) {
         if (os) skrawany(os, k, h[k] - zt, dx, dy, d2, r, zt, z, prof, m);
@@ -172,7 +174,7 @@ function skrawany(os: Ostre, k: number, spadek: number, dx: number, dy: number, 
   if (d < 1e-9) return;
   const ux = dx / d, uy = dy / d, zk = Math.max(m.bottom, prof ? tip + prof(r) : tip);
   // ściana jest tylko wtedy, gdy narzędzie na pełnym promieniu wchodzi pod wierzch materiału
-  if (s < Math.abs(ux) * m.cx + Math.abs(uy) * m.cy && zk < m.top - EPS) { os.ix[k] = ux * s; os.iy[k] = uy * s; os.iz[k] = zk - z; }
+  if (s < (Math.abs(ux) * m.cx + Math.abs(uy) * m.cy) * OCZKO && zk < m.top - EPS) { os.ix[k] = ux * s; os.iy[k] = uy * s; os.iz[k] = zk - z; }
 }
 
 /**
@@ -193,6 +195,6 @@ function obok(os: Ostre, k: number, hk: number, dx: number, dy: number, d2: numb
     if ((ax * n * ux + ay * n * uy + 1) / Math.sqrt((ax * ax + ay * ay + 1) * (n * n + 1)) > 0.966) return;
     s = -b;
   }
-  if (s > 0 || s <= os.o[k] || -s >= pas) return;
+  if (s > 0 || s <= os.o[k] || -s >= pas * OCZKO) return;
   os.o[k] = s; os.ox[k] = ux * s; os.oy[k] = uy * s; os.oz[k] = Math.max(tip, m.bottom);
 }

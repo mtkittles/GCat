@@ -37,20 +37,20 @@ export function materialPolfabrykatu(par: THREE.MeshStandardMaterialParameters):
   return mat;
 }
 
-/** Oprawka gaśnie ku górze, jak trzon freza na stronie głównej: widać, co trzyma narzędzie, a detal nie jest zasłonięty. */
-export interface Znika { value: THREE.Vector2 }
-export function materialZnikajacy(par: THREE.MeshStandardMaterialParameters, zn: Znika): THREE.MeshStandardMaterial {
+/** Oprawka gaśnie ku górze, jak trzon freza na stronie głównej: widać, co trzyma narzędzie, a detal nie jest zasłonięty. x, y — początek i koniec gaśnięcia, z — dokąd sięga sama głębia. */
+export interface Znika { value: THREE.Vector3 }
+export function materialZnikajacy(par: THREE.MeshStandardMaterialParameters, zn: Znika, glebia = false): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ ...par, transparent: true });
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uZn = zn;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vWys;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWys = position.y;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vWys; uniform vec2 uZn;").replace("#include <opaque_fragment>", "diffuseColor.a *= 1. - smoothstep(uZn.x, uZn.y, vWys);\nif (diffuseColor.a < .01) discard;\n#include <opaque_fragment>");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vWys; uniform vec3 uZn;").replace("#include <opaque_fragment>", `${glebia ? "if (vWys > uZn.z) discard;" : "diffuseColor.a *= 1. - smoothstep(uZn.x, uZn.y, vWys); if (diffuseColor.a < .01) discard;"}\n#include <opaque_fragment>`);
   };
   return mat;
 }
 
-/** Sama głębia oprawki, rysowana przed nią: przez gasnącą część nie widać jej własnego wnętrza. */
-export function glebiaOprawki(zn: Znika): THREE.MeshStandardMaterial { const m = materialZnikajacy({}, zn); m.colorWrite = false; return m; }
+/** Sama głębia oprawki, rysowana przed nią: przez gasnącą i niewidoczną część nie widać jej własnego wnętrza. */
+export function glebiaOprawki(zn: Znika): THREE.MeshStandardMaterial { const m = materialZnikajacy({}, zn, true); m.customProgramCacheKey = () => "glebia-oprawki"; m.colorWrite = false; return m; }
 
 /* ───────────── płytka z mapy wysokości ───────────── */
 

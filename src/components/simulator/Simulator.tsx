@@ -601,7 +601,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
       // telefon: w lewym górnym rogu leży skala głębokości
       const odY = W < 600 && mode === "mill" && showStock && pv.depth ? 48 : 0;
       for (let v = Math.floor(vis.h0 / step) * step; v <= vis.h1 + step; v += step) ctx.fillText(String(round(v)), P({ x: 0, y: 0, z: 0, [ha]: v } as Vec3)[0] + 2, H - 4);
-      for (let v = Math.floor(vis.v0 / step) * step; v <= vis.v1 + step; v += step) { const y = P({ x: 0, y: 0, z: 0, [va]: v } as Vec3)[1] - 2; if (y > odY) ctx.fillText(String(round(v)), 4, y); }
+      for (let v = Math.floor(vis.v0 / step) * step; v <= vis.v1 + step; v += step) { const y = P({ x: 0, y: 0, z: 0, [va]: v } as Vec3)[1] - 2; if (y > odY && y < H - 16) ctx.fillText(String(round(v)), 4, y); }
     }
     // osie zerowe
     ctx.strokeStyle = COLORS.axis;

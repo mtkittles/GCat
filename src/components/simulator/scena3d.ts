@@ -14,7 +14,8 @@ export function otoczenie(renderer: THREE.WebGLRenderer, jasny: boolean): THREE.
   }));
   s.add(pokoj);
   const lampa = (w: number, h: number, moc: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(moc, moc, moc * 1.02), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  lampa(9, 5, jasny ? 3.4 : 3.8, -2, 8, 3); lampa(2.2, 9, jasny ? 2.4 : 2.8, -8, 2.5, 3.5); lampa(1.4, 8, 1.6, 7.5, 3, -4);
+  lampa(8, 4, jasny ? 3.2 : 3.6, -3.4, 6.6, 4.4); // poza zenitem, żeby wierzch detalu widziany z góry nie był białą plamą
+  lampa(2.2, 9, jasny ? 2.4 : 2.8, -8, 2.5, 3.5); lampa(1.4, 8, 1.6, 7.5, 3, -4);
   const pm = new THREE.PMREMGenerator(renderer), t = pm.fromScene(s, 0.035).texture;
   pm.dispose(); s.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
   return t;

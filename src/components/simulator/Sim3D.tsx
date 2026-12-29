@@ -2,9 +2,9 @@
 
 import { mono } from "./canvasFont";
 import { ink, isLight } from "./simTheme";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { initLatheProfile, latheProfileCached, type LatheCache, type LatheProfile, latheChuck } from "./latheStock";
+import { initLatheProfile, latheProfileCached, type LatheCache, latheChuck } from "./latheStock";
 import { latheOutline } from "./latheInsert";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { circleOf, distOf, m3Text, snapAxis, v3, type M3, type P3, type Pick3, type Tool3 } from "./measure3d";
@@ -88,13 +88,15 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const lastMeshT = useRef(0);
   /** palec albo mysz obraca widok — obraz w niższej gęstości pikseli */
   const ruchKamery = useRef(false);
-  const znika = useRef({ value: new THREE.Vector2(40, 70) });
+  const znika = useRef({ value: new THREE.Vector3(40, 70, 1e6) });
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
   const threadKey = useRef("");
   /** podłoga, światło i kadr dopasowane do tego, co stoi na scenie: `calosc` z uchwytem albo stołem, `y` — poziom podłogi */
   const frameRef = useRef<((calosc: THREE.Box3, y: number, punkty?: THREE.Vector3[]) => void) | null>(null);
-  const lastFrameKey = useRef("");
+  const lastFrameKey = useRef<string | null>(null);
+  /** scena, do której należą policzone bryły */
+  const brylyDla = useRef<object | null>(null);
   const voxMeshT = useRef(0);
   const viewApi = useRef<((v: "iso" | "top" | "front" | "side" | "fit") => void) | null>(null);
   // pomiar w 3D: kliknięcia na powierzchni detalu (współrzędne w grupie detalu — obracają się razem ze stołem)
@@ -170,7 +172,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     }
     // materiały narzędzia: 0 — ostrze (węglik, stal szybkotnąca), 1 — oprawka, 2 — płytka wymienna (ciemny węglik)
     const toolMesh = new THREE.Mesh(toolGeo, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }), materialZnikajacy(WYGLAD_OPRAWKA, znika.current), new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA })]);
-    znika.current.value.copy(gdzieZnika(toolGeo));
+    znika.current.value.copy(gdzieZnika(toolGeo, mode));
     const nic = new THREE.MeshBasicMaterial({ visible: false }), glebia = new THREE.Mesh(toolGeo, [nic, glebiaOprawki(znika.current), nic]); glebia.renderOrder = 4; glebia.raycast = () => {}; toolMesh.add(glebia); toolMesh.renderOrder = 5;
     toolMesh.castShadow = true; toolMesh.receiveShadow = true;
     // cień rzuca samo narzędzie; oprawka zakryłaby nim pół detalu
@@ -201,7 +203,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       const dir = v === "top" ? new THREE.Vector3(0, 1, 0.001) : v === "front" ? new THREE.Vector3(0, 0.15, 1) : v === "side" ? new THREE.Vector3(1, 0.15, 0)
         : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
       const k = kadr(punkty, dir, camera.fov, camera.aspect, [Math.min(0.2, 54 / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
-      camera.position.copy(k.poz); controls.target.copy(k.cel); controls.update();
+      camera.position.copy(k.poz); controls.target.copy(k.cel); controls.update(); dirty = true;
     };
     // pomiar: stuknięcie/kliknięcie bez przeciągania — punkt na powierzchni półfabrykatu
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -295,8 +297,6 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       ro?.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
       envTex.dispose(); lampaCien(scene);
-      // bryły należały do tej sceny: następna (inny tryb, motyw, jakość) liczy je i kadr od nowa
-      hmRef.current = null; walekRef.current = null; voxRef.current = null; cylRef.current = null; lastFrameKey.current = "";
       renderer.dispose();
       el.innerHTML = "";
       sceneRef.current = null;
@@ -310,7 +310,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     try {
       const geo = buildToolGeometry(tool, cuttingRadius(tool) * 2, 30, mode);
       st.tool.geometry.dispose();
-      st.tool.geometry = geo; (st.tool.children[0] as THREE.Mesh).geometry = geo; znika.current.value.copy(gdzieZnika(geo));
+      st.tool.geometry = geo; (st.tool.children[0] as THREE.Mesh).geometry = geo; znika.current.value.copy(gdzieZnika(geo, mode));
       if (mode === "mill") {
         st.tool.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
         st.tool.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
@@ -381,6 +381,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const st = sceneRef.current; if (!st || failed) return;
     let broke = false;
     try {
+    // nowa scena (inny tryb, motyw, jakość): bryły i kadr liczą się od nowa
+    if (brylyDla.current !== st) { brylyDla.current = st; hmRef.current = null; walekRef.current = null; voxRef.current = null; cylRef.current = null; lastFrameKey.current = null; }
     const cut = program.segments.filter((s) => s.kind !== "rapid" && s.kind !== "dwell");
     // pozycja
     let acc = 0; let pos: Vec3 = program.segments[0]?.from ?? { x: 0, y: 0, z: 0 };
@@ -533,7 +535,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           if (nowe && parts.length) {
             const bb = new THREE.Box3(); parts.forEach((p) => bb.union(p.geo.boundingBox!));
             // miejsce na narzędzie: słupek nad środkiem detalu
-            const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3()), t = Math.min(75, Math.max(26, Math.max(sz.x, sz.z) * 0.5));
+            const c = bb.getCenter(new THREE.Vector3()), t = Math.min(64, Math.max(26, program.bounds.max.z - bb.max.y + 12)); // wierzchołek narzędzia widać też na wysokości bezpiecznej
             frameRef.current?.(bb, bb.min.y - 0.05, [...naroza(bb), new THREE.Vector3(c.x - 10, bb.max.y + t, c.z), new THREE.Vector3(c.x + 10, bb.max.y + t, c.z)]);
           }
         } else fresh = false;
@@ -848,16 +850,22 @@ const OSIE: Record<SimMode, { n: string; kier: [number, number, number]; kolor: 
 };
 const naroza = (b: THREE.Box3) => [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].flatMap((y) => [b.min.z, b.max.z].map((z) => new THREE.Vector3(x, y, z))));
 /** Od jakiej wysokości oprawka (grupa 1) zaczyna gasnąć i gdzie znika; chwyt narzędzia pod oprawką ER (104,8 mm) zostaje cały. */
-function gdzieZnika(g: THREE.BufferGeometry): THREE.Vector2 {
+function gdzieZnika(g: THREE.BufferGeometry, mode: SimMode): THREE.Vector3 {
   const y = g.getAttribute("position"); let a = Infinity, b = -Infinity;
   for (const q of g.groups) if (q.materialIndex === 1) for (let i = q.start; i < q.start + q.count; i++) { const v = y.getY(i); if (v < a) a = v; if (v > b) b = v; }
-  if (b <= a) return new THREE.Vector2(1e5, 1e6);
-  a = Math.max(a, b - 104.8); return new THREE.Vector2(a + Math.min(20, (b - a) * 0.35), a + Math.min(46, (b - a) * 0.9));
+  if (b <= a) return new THREE.Vector3(1e5, 1e6, 1e6);
+  a = Math.max(a, b - 104.8); const er = b - a > 104;
+  if (!er && mode === "mill") return new THREE.Vector3(b - 30, b - 3, 1e6); // głowica: korpus cały, gaśnie tylko trzpień
+  // głębia oprawki ER kończy się pod kołnierzem (48,8 mm)
+  return new THREE.Vector3(a + Math.min(20, (b - a) * 0.35), a + Math.min(46, (b - a) * 0.9), er ? a + 48.81 : 1e6);
 }
 /** Mapa cieni zajmuje pamięć karty graficznej także po usunięciu sceny. */
 const lampaCien = (s: THREE.Scene) => s.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight) l.shadow.dispose(); });
 /** Bryły bez rozróżnienia powierzchni surowej i obrobionej: cała powierzchnia jak obrobiona. */
 const obrobiona = (g: THREE.BufferGeometry) => { const n = g.getAttribute("position").count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) a[i * 2] = 1; g.setAttribute("aS", new THREE.BufferAttribute(a, 2)); return g; };
+
+/** Napis z płótna w kolorach takich, jak narysowane (bez tego wychodzą wyblakłe). */
+const napis = (cv: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
 
 function makeLabel(text: string, pos: THREE.Vector3, color: string, size = 1) {
   // płótno dopasowane do długości tekstu — liczby podziałki mają po kilka znaków
@@ -866,7 +874,7 @@ function makeLabel(text: string, pos: THREE.Vector3, color: string, size = 1) {
   const c = cv.getContext("2d")!;
   c.fillStyle = ink(color); c.font = mono(44, "bold"); c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(text, w / 2, 32);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false }));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: napis(cv), transparent: true, depthTest: false }));
   sp.position.copy(pos); sp.scale.set(9 * size * (w / 64), 9 * size, 1);
   return sp;
 }
@@ -1160,8 +1168,8 @@ function screenLabel(text: string, pos: THREE.Vector3) {
   c.strokeStyle = light ? "rgba(161,98,7,0.7)" : "rgba(250,204,21,0.8)"; c.lineWidth = 3; c.strokeRect(1.5, 1.5, w - 3, 61);
   c.fillStyle = ink("#FACC15", light); c.font = mono(40, 600); c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(text, w / 2, 33);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false, sizeAttenuation: false }));
-  const h = 0.042;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: napis(cv), transparent: true, depthTest: false, sizeAttenuation: false }));
+  const h = 0.03;
   sp.position.copy(pos); sp.scale.set(h * (w / 64), h, 1); sp.center.set(0.5, -0.25);
   sp.renderOrder = 1001;
   return sp;

@@ -42,6 +42,20 @@ describe("dokładne krawędzie frezowania", () => {
     const sa = sciany(a.h, a.os, a.m), sb = sciany(b.h, b.os, b.m); expect(sb.length).toBe(sa.length);
     sa.forEach((q, i) => { expect(Math.hypot(q.x - sb[i].x, q.y - sb[i].y)).toBeLessThan(0.01); });
   });
+  it("krawędź trafiająca dokładnie w oczka siatki: ściana pionowa na całej długości, bez grzebienia", () => {
+    // siatka co 0,5 mm (160 × 120), frez ⌀10: brzegi rowka wypadają na węzłach, a położenie Y ma błąd zaokrąglenia
+    for (const y of [20, 20.1 + 9.9, 0.1 + 0.2 + 24.7]) {
+      const { h, os, m } = obrob(`G00 X10 Y${y}\nG01 Z-4 F100\nG01 X70 F300`, narz("endmill", 10), 139), p = [0, 0, 0, 0, 0], W = m.nx + 1;
+      for (let i = Math.ceil(12 / m.cx); i <= Math.floor(68 / m.cx); i++) for (let j = 0; j < m.ny; j++) {
+        if (Math.abs(h[j * W + i] - h[(j + 1) * W + i]) < 1) continue;
+        wezel(h, os, m, i, j, p); const a = p[1]; wezel(h, os, m, i, j + 1, p); expect(Math.abs(p[1] - a), `x${i} y${j}`).toBeLessThan(1e-4); expect(Math.abs(Math.abs(a - y) - 5)).toBeLessThan(1e-4);
+      }
+    }
+  });
+  it("dwa przejścia stykające się brzegami nie zostawiają płetwy między sobą", () => {
+    const { h, m } = obrob("G00 X10 Y20\nG01 Z-4 F100\nG01 X70 F300\nG01 Y30\nG01 X10", narz("endmill", 10)), W = m.nx + 1;
+    for (let j = Math.ceil(15.5 / m.cy); j <= Math.floor(34.5 / m.cy); j++) for (let i = Math.ceil(12 / m.cx); i <= Math.floor(68 / m.cx); i++) expect(h[j * W + i]).toBe(-4);
+  });
   it("ruch na stałej wysokości liczony naraz daje to samo co gęste kroki", () => {
     const { h, m, pr } = obrob("G00 X15 Y15\nG01 Z-5 F100\nG01 X60 Y22 F300\nG02 X40 Y45 R25", narz("ballnose", 8)), sg = pr.segments.filter((s) => s.kind !== "rapid");
     for (let j = 0; j <= m.ny; j += 7) for (let i = 0; i <= m.nx; i += 7) {
