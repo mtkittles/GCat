@@ -410,7 +410,7 @@ export const programSchema = z.strictObject({
   /** klucz = numer narzędzia T */
   tools: z.record(z.string().regex(/^\d+$/, "klucz narzędzia = numer T"), libTool),
   /** karta technologiczna */
-  ops: z.array(z.strictObject({ t: z.number().int().positive(), op: text, how: text })).default([]),
+  ops: z.array(z.strictObject({ t: z.number().int().positive(), op: text, how: text, od: text.optional() })).default([]),
   /** id lekcji, np. F7.1 (link liczony z planu kursu) */
   lesson: z.string().regex(/^[FT]\d+\.\d+$/).optional(),
   /** G-kod w pliku obok: ./<slug>.nc … */

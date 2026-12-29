@@ -34,10 +34,6 @@ export function miejsce(segments: readonly Segment[], lengths: readonly number[]
   return m;
 }
 
-/** Krok suwaka [mm drogi]. Suwak nie trafia dokładnie w koniec programu, gdy droga nie jest wielokrotnością kroku. */
-export const KROK_SUWAKA = 0.1;
-export const zSuwaka = (v: number, total: number) => (v >= total - KROK_SUWAKA ? total : v);
-
 /** X na tokarce: średnica jak w programie i promień; frezarka: sama współrzędna. */
 export const opisX = (x: number, mode: "mill" | "lathe") => (mode === "lathe" ? `X ⌀${f2(x * 2)} · R ${f2(x)}` : `X ${f2(x)}`);
 

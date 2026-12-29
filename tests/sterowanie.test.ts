@@ -21,7 +21,7 @@ const guzik = (b: HTMLElement, t: string) => [...b.querySelectorAll("button")].f
 
 describe("jeden zestaw w kodzie", () => {
   it("suwak jest jeden; osobno tylko pasek postępu symulatora", () => {
-    expect(gdzie(/type="range"/)).toEqual(["src/components/simulator/Simulator.tsx", "src/components/sterowanie.tsx"]);
+    expect(gdzie(/type="range"/)).toEqual(["src/components/simulator/OsCzasu.tsx", "src/components/sterowanie.tsx"]);
   });
   it("przyciski mają jedną nazwę", () => {
     expect(gdzie(/>\s*(Wróć do przykładu|Od początku|Od nowa|Ustaw widok|Reset|Pauza|Odtwórz ruch|Zatrzymaj ruch)\s*</)).toEqual([]);

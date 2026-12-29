@@ -24,8 +24,8 @@ export interface LibProgram {
   stock?: Partial<Omit<Stock, "auto">>;
   /** tabela narzędzi przypisywana przy otwarciu programu */
   tools: Record<number, LibTool>;
-  /** karta technologiczna: kolejne zabiegi — numer narzędzia (klucz w `tools`), zabieg, kody i parametry */
-  ops?: { t: number; op: string; how: string }[];
+  /** karta technologiczna: kolejne zabiegi — numer narzędzia (klucz w `tools`), zabieg, kody i parametry; `od` — fragment bloku, od którego zaczyna się zabieg na osi czasu, gdy w programie nie ma tam komentarza (zabiegi.ts) */
+  ops?: { t: number; op: string; how: string; od?: string }[];
   /** powiązana lekcja */
   lesson?: { href: string; label: string };
   src: string;

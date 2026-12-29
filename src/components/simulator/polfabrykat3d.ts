@@ -10,16 +10,37 @@ import type { LatheProfile } from "./latheStock";
 /** Ile ciemniejsza i bardziej matowa jest powierzchnia surowa od obrobionej. */
 const SUROWA = { kolor: 0.7, matowa: 0.2 };
 
+/** Ile śladów kolizji naraz widać na detalu (ostatnie). */
+export const ILE_SLADOW = 6;
+/** Uniformy śladów: `uKa` początek i promień, `uKb` koniec i siła (1 błąd), `uKs` kształt. Współrzędne w układzie bryły detalu. */
+export const sladyKolizji = () => ({ uKa: { value: Array.from({ length: ILE_SLADOW }, () => new THREE.Vector4()) }, uKb: { value: Array.from({ length: ILE_SLADOW }, () => new THREE.Vector4()) }, uKn: { value: 0 }, uKs: { value: 0 } });
+export type SladyKolizji = ReturnType<typeof sladyKolizji>;
+
 /**
   Materiał półfabrykatu: ściany i płaszczyzny z ostrym załamaniem światła bez powielania wierzchołków. Normalna z siatki
   obowiązuje tam, gdzie zgadza się ze ścianą, w innym miejscu liczy się z samej ściany. `aS.x`: 0 surowa, 1 obrobiona,
   2 otwór na wylot (dna nie widać); `aS.y`: węzeł na krawędzi ściany po narzędziu.
 */
-export function materialPolfabrykatu(par: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
+export function materialPolfabrykatu(par: THREE.MeshStandardMaterialParameters, kol: SladyKolizji = sladyKolizji()): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ ...par, side: THREE.DoubleSide });
   mat.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 aS; varying vec2 vS;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvS = aS;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vS;").replace("#include <normal_fragment_begin>", `#include <normal_fragment_begin>
+    Object.assign(sh.uniforms, kol);
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 aS; varying vec2 vS; varying vec3 vPd;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvS = aS; vPd = position;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec2 vS; varying vec3 vPd; uniform vec4 uKa[${ILE_SLADOW}], uKb[${ILE_SLADOW}]; uniform int uKn, uKs;
+      // czerwony ślad kolizji: 0 — walec narzędzia nad torem, 1 — pierścień na wałku, 2 — kula wokół ostrza (5 osi)
+      float slad() {
+        float w = 0.;
+        for (int i = 0; i < ${ILE_SLADOW}; i++) {
+          if (i >= uKn) break;
+          vec3 a = uKa[i].xyz, b = uKb[i].xyz, k = b - a; float r = uKa[i].w, d;
+          if (uKs == 0) { float t = clamp(dot(vPd.xz - a.xz, k.xz) / max(dot(k.xz, k.xz), 1e-6), 0., 1.); d = max(distance(vPd.xz, a.xz + k.xz * t) - r, a.y + k.y * t - vPd.y - .3); }
+          else if (uKs == 1) d = max(max(min(a.x, b.x) - r - vPd.x, vPd.x - max(a.x, b.x) - r), min(a.y, b.y) - .3 - length(vPd.yz));
+          else { float t = clamp(dot(vPd - a, k) / max(dot(k, k), 1e-6), 0., 1.); d = distance(vPd, a + k * t) - r; }
+          w = max(w, (1. - smoothstep(-.1, .35, d)) * uKb[i].w);
+        }
+        return w;
+      }`).replace("#include <normal_fragment_begin>", `#include <normal_fragment_begin>
       {
         vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
         vec3 sN = dot(vNormal, vNormal) > .25 ? normalize(vNormal) : fN;
@@ -32,6 +53,8 @@ export function materialPolfabrykatu(par: THREE.MeshStandardMaterialParameters):
         float obr = max(smoothstep(.0, .6, vS.x), step(.5, vS.y) * step(poziom, .8));
         diffuseColor.rgb *= mix(${SUROWA.kolor.toFixed(2)}, 1., obr);
         roughnessFactor = min(1., roughnessFactor + ${SUROWA.matowa.toFixed(2)} * (1. - obr));
+        float kol = uKn > 0 ? slad() : 0.;
+        if (kol > 0.) { diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.78, .05, .04), kol * .85); metalnessFactor *= 1. - .7 * kol; roughnessFactor = mix(roughnessFactor, .55, kol); }
       }`);
   };
   return mat;
@@ -171,9 +194,11 @@ export class WalekProfilu {
   readonly geo = new THREE.BufferGeometry();
   private poj = 0;
   constructor(private podzial: number) {}
-  aktualizuj(petle: P2[][]) {
+  /** `wUchwycie` — za początkiem profilu biegnie dalej pręt, więc pełnego czoła w tym miejscu nie ma (przy przekroju prześwitywało cienką kreską). */
+  aktualizuj(petle: P2[][], wUchwycie = false) {
     const S = this.podzial, odc: [P2, P2, number, number, number, number, number][] = [];
-    for (const p of petle) {
+    for (const cala of petle) {
+      const k = cala.length, p = wUchwycie && !cala[k - 1][2] && cala[k - 2][1] < 0.01 ? cala.slice(0, -1) : cala;
       const o = p.slice(1).flatMap((b, i) => { const a = p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return l > 1e-6 ? [{ a, b, l, n: [-(b[1] - a[1]) / l, (b[0] - a[0]) / l] as [number, number] }] : []; });
       o.forEach((q, i) => {
         // wspólna normalna w punkcie styku, gdy zarys skręca łagodnie; dłuższy odcinek waży więcej, więc walec zostaje walcem
