@@ -151,9 +151,9 @@ export function heroDetale(): HDetal[] {
     build({
       key: "plytka", name: "Płytka 90 × 60 ze stopniem", sub: "frezowanie · 2 narzędzia", mode: "mill",
       fanuc: HOME_DEMO, ops: HOME_DEMO_OPS,
-      opNames: ["Kontur R10", "Kieszeń ⌀30", "Rowki", "Otwory G81"], opTools: ["frez ⌀10", "frez ⌀10", "frez ⌀10", "wiertło ⌀6"],
+      opNames: ["Kontur R6", "Kieszeń ⌀30", "Rowki", "Otwory G81"], opTools: ["frez ⌀10", "frez ⌀10", "frez ⌀10", "wiertło ⌀6"],
       stock: { x0: -5, y0: -5, x1: 85, y1: 55 },
-      part: { x0: 0, y0: 0, x1: 80, y1: 50, r: 10 },
+      part: { x0: 0, y0: 0, x1: 80, y1: 50, r: 6 },
       sym: { x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 },
     }),
     build({

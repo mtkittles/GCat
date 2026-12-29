@@ -47,10 +47,10 @@
   --cm-ijk: #0E7490;
   --cm-fs: #15803D;
   --cm-t: #BE185D;
-  --font-sans: var(--font-znaki), var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-znaki), var(--font-sora), Sora, Inter, system-ui, sans-serif;
+  --font-sans: var(--font-znaki), var(--font-greka), var(--font-tekst), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-znaki), var(--font-greka), var(--font-sora), Sora, system-ui, sans-serif;
   --font-mono: var(--font-znaki), var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --font-weights-sans: 400 600;
+  --font-weights-sans: 400 700;
   --font-weights-display: 600 800;
   --font-weights-mono: 400 700;
   --fs-display: clamp(2.125rem, 1.45rem + 2.1vw, 3.35rem);

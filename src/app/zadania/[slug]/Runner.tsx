@@ -8,6 +8,7 @@ import { checkExercise, type CheckResult } from "@/lib/checker";
 import type { Exercise } from "@/lib/content";
 import { exerciseTools } from "@/lib/programLibrary";
 import { markExerciseDone } from "@/lib/exercisesDone";
+import Kroki, { GlowaKarty, ListaKrokow, OsKrokow } from "@/components/Kroki";
 import Protokol from "@/components/zadania/Protokol";
 import { zapisz } from "@/lib/zdarzenia";
 
@@ -15,13 +16,15 @@ import { zapisz } from "@/lib/zdarzenia";
   Strona zadania: po lewej treść zadania (z serwera, jako children), przyciski, podpowiedzi i wynik,
   po prawej warsztat. Na komputerze całość mieści się w wysokości okna (.task-grid w globals.css).
 */
-export default function Runner({ ex, children }: { ex: Exercise; children?: ReactNode }) {
+export default function Runner({ ex, children, dane }: { ex: Exercise; children?: ReactNode; dane?: ReactNode }) {
   const [src, setSrc] = useState(ex.starter);
   // narzędzia dobrane do zadania (np. gwintownik w zadaniu z gwintami) — stała tabela dla całej sesji zadania
   const [tools] = useState(() => exerciseTools(ex.tools));
   const [res, setRes] = useState<CheckResult | null>(null);
   const [showRef, setShowRef] = useState(false);
   const [hintsShown, setHintsShown] = useState(0);
+  // kroki odhacza czytający; po zaliczeniu są zrobione wszystkie
+  const [odhaczone, setOdhaczone] = useState<number[]>([]);
   // anonimowy dziennik kroków (lib/zdarzenia.ts): otwarcie zadania, każda próba sprawdzenia, podpowiedź, rozwiązanie
   const proba = useRef(0);
   useEffect(() => { zapisz({ typ: "zadanie_start", zadanie: ex.slug }); }, [ex.slug]);
@@ -47,6 +50,8 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
     setTab("brief");
   };
 
+  const kroki = ex.steps ?? [], zal = !!res?.passed, biezacy = kroki.findIndex((_, i) => !odhaczone.includes(i));
+  const warunki = (res?.checks ?? []).filter((c) => !/^(Tor roboczy nie wychodzi|Pokryto cały|Tor nie jest nadmiernie)/.test(c.label));
   return (
     <div className={`task-grid is-tab-${tab}`}>
       <div className="task-tabs">
@@ -55,28 +60,28 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
       </div>
       <aside className="task-brief" aria-label="Treść zadania">
         {children}
+        {kroki.length > 0 && (
+          <Kroki className="task-karta" label="Co zrobić" ton={zal ? "gotowe" : res ? "blad" : odhaczone.length ? "praca" : "czeka"}
+            tytul={zal ? "Zadanie zaliczone" : res ? "Jeszcze nie, popraw program" : "Do zrobienia"} opis={zal ? undefined : "Dotknij kroku, żeby go odhaczyć."}
+            kroki={kroki.map((t, i) => ({ t, stan: zal || odhaczone.includes(i) ? "zrobiony" : i === biezacy ? "teraz" : "dalej" }))} onKrok={(i) => setOdhaczone((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]))} />
+        )}
+        <div className="task-dane">{dane}</div>
         <div className="task-actions">
-          <button className="btn" onClick={run}>Sprawdź program</button>
-          {hintsShown < ex.hints.length && <button onClick={() => { setHintsShown((n) => n + 1); zapisz({ typ: "podpowiedz", zadanie: ex.slug }); }}>Podpowiedź {hintsShown + 1}/{ex.hints.length}</button>}
-          <button onClick={() => { if (!showRef) zapisz({ typ: "rozwiazanie", zadanie: ex.slug }); setShowRef((v) => !v); }}>{showRef ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
-          <button onClick={() => { setSrc(ex.starter); setRes(null); }}>Zacznij od nowa</button>
+          <button type="button" className="kk-b is-glowny" onClick={run}>Sprawdź program</button>
+          {hintsShown < ex.hints.length && <button type="button" className="kk-c" onClick={() => { setHintsShown((n) => n + 1); zapisz({ typ: "podpowiedz", zadanie: ex.slug }); }}>Podpowiedź {hintsShown + 1}/{ex.hints.length}</button>}
+          <button type="button" className="kk-c" onClick={() => { if (!showRef) zapisz({ typ: "rozwiazanie", zadanie: ex.slug }); setShowRef((v) => !v); }}>{showRef ? "Ukryj rozwiązanie" : "Rozwiązanie"}</button>
+          <button type="button" className="kk-c" onClick={() => { setSrc(ex.starter); setRes(null); setOdhaczone([]); }}>Zacznij od nowa</button>
         </div>
 
         <div ref={tail} className="task-tail">
         {res && (
-          <div className={`result ${res.passed ? "ok" : "bad"}`} role="status">
-            <div className="result-head"><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : noCut ? "Jeszcze nie — brak ruchu roboczego" : `Jeszcze nie — ${res.score}%`}</div>
-            {noCut && <p className="prot-hint">Program nie ma jeszcze ruchu roboczego. Następny krok: dosuń narzędzie na głębokość (<code>G01 Z…</code>) i dopisz pierwszy ruch <code>G01</code> wzdłuż toru z rysunku.</p>}
+          <section className="kk task-wynik" aria-label="Wynik sprawdzenia">
+            <GlowaKarty zywa ton={res.passed ? "gotowe" : "blad"} tytul={res.passed ? "Zaliczone" : noCut ? "Brak ruchu roboczego" : `Tor zgodny w ${res.score}%`}
+              opis={res.passed ? "Tor narzędzia zgadza się z rysunkiem." : noCut ? <>Dosuń narzędzie na głębokość (<code>G01 Z…</code>) i dopisz pierwszy ruch <code>G01</code> wzdłuż toru z rysunku.</> : "Liczy się geometria toru, nie identyczny zapis. Do celu możesz dojść własną drogą."} />
+            {!noCut && <OsKrokow n={10} p={res.passed ? 1 : res.score / 100} ton={res.passed ? "gotowe" : "blad"} />}
             <Protokol res={res} source={src} />
-            <ul>
-              {res.checks.filter((c) => !/^(Tor roboczy nie wychodzi|Pokryto cały|Tor nie jest nadmiernie)/.test(c.label)).map((c, i) => (
-                <li key={i} className={c.ok ? "ok" : "bad"}>
-                  <span aria-hidden>{c.ok ? "✓" : "✗"}</span> {c.label}{c.detail ? ` — ${c.detail}` : ""}
-                </li>
-              ))}
-            </ul>
-            {!res.passed && <p className="text-sm text-muted">Porównywany jest sam tor roboczy, więc możesz dojść do celu własną drogą. Liczy się geometria, nie identyczny zapis.</p>}
-          </div>
+            {warunki.length > 0 && <ListaKrokow label="Warunki" kroki={warunki.map((c) => ({ t: c.label, stan: c.ok ? "zrobiony" : "blad", uwaga: c.detail }))} />}
+          </section>
         )}
 
         {hintsShown > 0 && (
@@ -87,14 +92,14 @@ export default function Runner({ ex, children }: { ex: Exercise; children?: Reac
           <div className="grid gap-2">
             <h2 className="task-h">Rozwiązanie wzorcowe</h2>
             <pre tabIndex={0} className="syntax">{ex.reference}</pre>
-            <button className="btn ghost w-fit" onClick={() => { setSrc(ex.reference); setRes(null); }}>Wczytaj do edytora</button>
+            <button type="button" className="kk-b w-fit" onClick={() => { setSrc(ex.reference); setRes(null); }}>Wczytaj do edytora</button>
           </div>
         )}
         </div>
       </aside>
       <div className="task-shop">
         {/* telefon / tablet: sprawdzenie bez przechodzenia do zakładki z treścią */}
-        <div className="task-shop-check"><button className="btn" onClick={run}>Sprawdź program</button>{res && <span className={`zx-state${res.passed ? " is-ok" : ""}`}><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : `${res.score}%`}</span>}</div>
+        <div className="task-shop-check"><button type="button" className="kk-b is-glowny" onClick={run}>Sprawdź program</button>{res && <span className={`zx-state${res.passed ? " is-ok" : ""}`}><StatusLed state={res.passed ? "ready" : "warning"} pulse={false} />{res.passed ? "Zaliczone" : `${res.score}%`}</span>}</div>
         <SplitHandle scope=".task-grid" first=":scope > .task-brief" cssVar="--brief-w" storageKey="gcat:task:briefw" min={260} maxFrac={0.5} label="Szerokość kolumny z treścią zadania" />
         <Simulator lesson source={src} onSourceChange={(v) => { setSrc(v); setRes(null); }} mode={ex.mode} stock={ex.stock} tools={tools} reference={ex.reference} deviation={deviation} />
       </div>

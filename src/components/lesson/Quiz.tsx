@@ -3,6 +3,7 @@ import { useEffect, useId, useState, type ReactNode } from "react";
 import { recordQuiz } from "@/lib/progress";
 import type { Question } from "@/lib/lesson";
 import { rich } from "@/components/RichKlient";
+import { GlowaKarty, OsKrokow } from "@/components/Kroki";
 import { PointGrid } from "./PointGrid";
 import { optionOrder } from "@/lib/quizOrder";
 
@@ -74,8 +75,8 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
         {drill ? <p className="quiz-drill-done">Zadania zakończone: {score} z {total} za pierwszym razem.</p> : <p className="quiz-score"><b>{score}</b> / {total}</p>}
         {!drill && <p>{score === total ? "Komplet. Możesz przejść dalej." : "Wróć do teorii przy pytaniach, które poszły źle, i spróbuj jeszcze raz."}</p>}
         <div className="quiz-actions">
-          {wrong.length > 0 && <button type="button" className="btn" onClick={() => restart(wrong)}>Powtórz błędne ({wrong.length})</button>}
-          <button type="button" className="btn ghost" onClick={() => restart(questions.map((_, i) => i))}>Cały test od nowa</button>
+          {wrong.length > 0 && <button type="button" className="kk-b is-glowny" onClick={() => restart(wrong)}>Powtórz błędne ({wrong.length})</button>}
+          <button type="button" className="kk-c" onClick={() => restart(questions.map((_, i) => i))}>Cały test od nowa</button>
         </div>
       </div>
     );
@@ -92,11 +93,10 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
 
   return (
     <div className="quiz">
-      <div className="quiz-head">
-        <span className="quiz-n">{drill ? "Zadanie" : "Pytanie"} {pos + 1} z {order.length}</span>
-        {q.review && <span className="chip">powtórka z {q.review}</span>}
+      <div className="quiz-gora">
+        <GlowaKarty ton={!checked ? "praca" : ok ? "gotowe" : "blad"} tytul={<>{drill ? "Zadanie" : "Pytanie"} {pos + 1} z {order.length}{q.review && <span className="chip">powtórka z {q.review}</span>}</>} />
+        {order.length > 1 && <OsKrokow mala n={order.length} p={(pos + (checked ? 1 : 0)) / order.length} />}
       </div>
-      <div className="quiz-bar" aria-hidden><i style={{ width: `${(pos / order.length) * 100}%` }} /></div>
       <p className="quiz-q">{rich(q.q)}</p>
       {(q.kind === "choice" || q.kind === "gap") && q.code && <pre tabIndex={0} className="syntax quiz-code">{q.code}</pre>}
       {q.kind === "choice" && q.fig && figs[q.fig]}
@@ -161,7 +161,7 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
       )}
 
       {checked && (
-        <div className={`fb ${ok ? "is-ok" : "is-bad"}`}>
+        <div role="status" className={`fb ${ok ? "is-ok" : "is-bad"}`}>
           <b>{ok ? "Dobrze." : "Nie tym razem."}</b>{" "}
           {!ok && q.kind === "order" && <>Poprawnie: {q.answer.map((i) => q.items[i]).join(" → ")}. </>}
           {!ok && q.kind === "gap" && <>Poprawnie: <code className="inline-code">{q.template.replace(/\{(\d+)\}/g, (_, k) => q.answers[+k][0])}</code>. </>}
@@ -170,8 +170,8 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
       )}
       <div className="quiz-actions">
         {!checked
-          ? <button type="button" className="btn" disabled={!ready} onClick={check}>Sprawdź</button>
-          : <button type="button" className="btn" onClick={next}>{pos + 1 < order.length ? (drill ? "Następne zadanie" : "Następne pytanie") : (drill ? "Zakończ" : "Zobacz wynik")}</button>}
+          ? <button type="button" className="kk-b is-glowny" disabled={!ready} onClick={check}>Sprawdź</button>
+          : <button type="button" className="kk-b is-glowny" onClick={next}>{pos + 1 < order.length ? (drill ? "Następne zadanie" : "Następne pytanie") : (drill ? "Zakończ" : "Zobacz wynik")}</button>}
       </div>
     </div>
   );

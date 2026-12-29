@@ -357,25 +357,25 @@
     "kroje": {
       "font-sans": {
         "$type": "other",
-        "$value": "var(--font-inter), Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
-        "$description": "interfejs i tekst (Inter)"
+        "$value": "var(--font-znaki), var(--font-greka), var(--font-tekst), system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "$description": "interfejs i tekst (Atkinson Hyperlegible Next); w SVG Inter"
       },
       "font-display": {
         "$type": "other",
-        "$value": "var(--font-sora), Sora, Inter, system-ui, sans-serif",
+        "$value": "var(--font-znaki), var(--font-greka), var(--font-sora), Sora, system-ui, sans-serif",
         "$description": "nagłówki h1–h3, tytuły rysunków (Sora)"
       },
       "font-mono": {
         "$type": "other",
-        "$value": "var(--font-jetbrains), \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace",
+        "$value": "var(--font-znaki), var(--font-jetbrains), \"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace",
         "$description": "G-kod, kod inline, liczby w rysunkach (JetBrains Mono)"
       }
     },
     "wagi": {
       "font-weights-sans": {
         "$type": "other",
-        "$value": "400 600",
-        "$description": "Inter"
+        "$value": "400 700",
+        "$description": "Atkinson Hyperlegible Next"
       },
       "font-weights-display": {
         "$type": "other",

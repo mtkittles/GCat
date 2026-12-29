@@ -26,9 +26,13 @@ describe("droga detalu", () => {
     const h = d.segs.filter((s) => s.op === 3 && s.hole); expect(h.map((s) => s.hole!.slice(0, 2))).toEqual(OTWORY.xy.map((p) => [...p])); expect(h.every((s) => s.pts.at(-1)![2] < -PODST.g)).toBe(true);
     expect(TEO).toEqual({ x: 17, dx: 56, y: 15, dy: 30 }); expect(readSimLink(d.simHref.split("?")[1])!.stock).toEqual({ x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 });
   });
+  it("frez zbiera całą półkę wokół stopnia: w narożach podstawy nic nie zostaje", () => {
+    const [d] = heroDetale(), k = d.segs.filter((s) => s.op === 0 && s.cut), odl = (x: number, y: number) => Math.min(...k.flatMap((s) => s.pts.slice(1).map((b, i) => { const a = s.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy); })));
+    for (const [x, y] of [[-5, -5], [85, -5], [85, 55], [-5, 55]]) expect(odl(x, y), `${x} ${y}`).toBeLessThanOrEqual(SKRAWANIE.d / 2);
+  });
   it("sceny: wymiary i bazy na rysunku, frez z biblioteki, napisy w polu 480 × 350", () => {
     const tor = torIso(heroDetale()[0]), h = [0, 1, 2, 3, 4].map((e) => renderToStaticMarkup(createElement("svg", null, scena(e, 1, 0, tor)))), t = (i: number) => [...h[i].matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
-    expect(t(0)).toEqual(expect.arrayContaining(["80", "90", "60", "12", "3", "17", "56", "15", "30", "4× ⌀6", "⌀30", "2× 20 × 10", "R10", "A", "B", "C", "⌀0,2"])); expect(h[0].match(/dd-teo/g)).toHaveLength(4);
+    expect(t(0)).toEqual(expect.arrayContaining(["80", "90", "60", "12", "3", "17", "56", "15", "30", "4× ⌀6", "⌀30", "2× 20 × 10", "R6", "A", "B", "C", "⌀0,2"])); expect(h[0].match(/dd-teo/g)).toHaveLength(4);
     expect(h[1]).toContain("nt-rowek"); expect(h[4].match(/dd-wyn/g)).toHaveLength(4);
     // szerokość napisu na telefonie: 15 jednostek, około 9 na znak pisma stałego
     for (const [i, x] of h.entries()) for (const m of x.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)"(?: text-anchor="(\w+)")?[^>]*>([^<]*)</g)) { const w = m[4].length * 9, a = Number(m[1]) - (m[3] === "end" ? w : m[3] === "middle" ? w / 2 : 0); expect(a, `${i}: ${m[4]}`).toBeGreaterThanOrEqual(0); expect(Number(m[2]), m[4]).toBeLessThan(345); expect(Number(m[2]), m[4]).toBeGreaterThan(12); }

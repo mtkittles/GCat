@@ -1,29 +1,30 @@
 /*
-  Program pokazowy strony głównej: płytka 90 × 60 × 12 ze stopniem 80 × 50 × 3 o narożach R10, dwa narzędzia, cztery operacje.
+  Program pokazowy strony głównej: płytka 90 × 60 × 12 ze stopniem 80 × 50 × 3 o narożach R6, dwa narzędzia, cztery operacje.
   Boki i spód 90 × 60 są gotowe przed tym zamocowaniem (bazy A, B, C), a kontur stopnia powstaje na głębokości 3 mm (paczka 7).
   Kontur bez kompensacji (G40): współrzędne to tor środka freza ⌀10, odsunięty od krawędzi stopnia o 5 mm —
-  proste w X−5 / X85 / Y−5 / Y55, naroża R10 + 5 = R15. Ten sam tor i kierunek (G02, współbieżnie) co w lekcji F3.3.
+  proste w X−5 / X85 / Y−5 / Y55, naroża R6 + 5 = R11. Kierunek jak w lekcji F3.3 (G02, współbieżnie).
+  Naroże R6, nie R10: przy naddatku 5 mm frez ⌀10 sięga wtedy naroży podstawy (√2 · 11 ≤ 6 + 10). Przy R10 zostawałyby tam słupki (2026-12-29).
   Przedmiot w oknie strony głównej: 90 × 60 (frez zbiera 5 mm wokół stopnia, heroData.ts).
   Wymiary w zapisie Fanuc mają kropkę: bez niej znaczenie liczby zależy od parametru 3401#0 DPI (test strona-glowna).
 */
 export const HOME_DEMO = `(PLYTKA 90 x 60 x 12 ZE STOPNIEM)
-(STOPIEN 80 x 50 x 3 R10, ZERO W JEGO LEWYM DOLNYM NAROZU)
+(STOPIEN 80 x 50 x 3 R6, ZERO W JEGO LEWYM DOLNYM NAROZU)
 G21 G90 G94 G17 G54 G40 G80
 T01 M06 (FREZ FI10)
 G00 G43 H01 Z50.
 S2400 M03
-(KONTUR 80 x 50 R10 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM)
-G00 X-20. Y10. Z5.
+(KONTUR 80 x 50 R6 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM)
+G00 X-20. Y6. Z5.
 G01 Z-3. F120
 G01 X-5. F400
-G01 Y40.
-G02 X10. Y55. R15.
-G01 X70.
-G02 X85. Y40. R15.
-G01 Y10.
-G02 X70. Y-5. R15.
-G01 X10.
-G02 X-5. Y10. R15.
+G01 Y44.
+G02 X6. Y55. R11.
+G01 X74.
+G02 X85. Y44. R11.
+G01 Y6.
+G02 X74. Y-5. R11.
+G01 X6.
+G02 X-5. Y6. R11.
 G00 Z5.
 (KIESZEN OKRAGLA FI30 W SRODKU - DWA PRZEJSCIA WOKOL X40 Y25)
 G00 X40. Y25.
@@ -67,24 +68,24 @@ export const HOME_DEMO_OPS = ["(KONTUR", "(KIESZEN", "(DWA ROWKI", "(CZTERY OTWO
   Tylko do pokazu: symulator czyta zapis ISO (Fanuc), więc „Otwórz w symulatorze” wysyła HOME_DEMO.
 */
 export const HOME_DEMO_SINUMERIK = `; PLYTKA 90 x 60 x 12 ZE STOPNIEM
-; STOPIEN 80 x 50 x 3 R10, ZERO W JEGO LEWYM DOLNYM NAROZU
+; STOPIEN 80 x 50 x 3 R6, ZERO W JEGO LEWYM DOLNYM NAROZU
 G17 G90 G94 G54 G40 G71
 T1 D1 ; FREZ FI10
 M6
 G0 Z50
 S2400 M3
-; KONTUR 80 x 50 R10 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM
-G0 X-20 Y10 Z5
+; KONTUR 80 x 50 R6 - TOR SRODKA FREZA FI10 ODSUNIETY O 5 MM
+G0 X-20 Y6 Z5
 G1 Z-3 F120
 G1 X-5 F400
-G1 Y40
-G2 X10 Y55 CR=15
-G1 X70
-G2 X85 Y40 CR=15
-G1 Y10
-G2 X70 Y-5 CR=15
-G1 X10
-G2 X-5 Y10 CR=15
+G1 Y44
+G2 X6 Y55 CR=11
+G1 X74
+G2 X85 Y44 CR=11
+G1 Y6
+G2 X74 Y-5 CR=11
+G1 X6
+G2 X-5 Y6 CR=11
 G0 Z5
 ; KIESZEN OKRAGLA FI30 W SRODKU - DWA PRZEJSCIA WOKOL X40 Y25
 G0 X40 Y25

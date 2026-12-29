@@ -9,6 +9,7 @@ import Zgoda, { ZgodaLink } from "@/components/zgoda/Zgoda";
 import { SITE_URL } from "@/lib/site";
 import AppToaster from "@/components/shell/AppToaster";
 import SmoothScroll from "@/components/shell/SmoothScroll";
+import Ruch from "@/components/shell/Ruch";
 import ShortcutsHelp from "@/components/shell/ShortcutsHelp";
 import AppSidebar from "@/components/shell/AppSidebar";
 import AppTopbar from "@/components/shell/AppTopbar";
@@ -33,10 +34,18 @@ import { ROZWINIECIE } from "@/lib/jsonld";
 import "./narzedzie3d.css";
 import "./obszary.css";
 import "./pulpit.css";
+import "./kroki.css";
+import "./ruch.css";
 
 // Czcionki z repozytorium (src/app/fonts, licencja OFL): build nie pobiera nic z Google Fonts.
 // Pliki zmienne (oś wght), podzbiór latin + latin-ext; zakres wag jak w nazwach poniżej. Nazwy zmiennych jak w globals.css.
-const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 600", variable: "--font-inter", display: "swap" });
+// Tekst: Atkinson Hyperlegible Next z zerem bez kreski (scripts/kroj-tekst.py). size-adjust 106% wyrównuje niższą wysokość x, więc rozmiary
+// --fs-* znaczą to samo co przy Inter, a wiersze mają tę samą szerokość. Inter zostaje w rysunkach SVG i pobiera się dopiero z nimi.
+const tekst = localFont({ src: "./fonts/tekst.woff2", weight: "400 700", variable: "--font-tekst", display: "swap", declarations: [{ prop: "size-adjust", value: "106%" }] });
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 600", variable: "--font-inter", display: "swap", preload: false });
+// Greka, strzałki i znaki, których nie ma w kroju tekstu: mały wycinek Inter, pobierany tylko z tymi znakami (zakres GREKA w skrypcie).
+const greka = localFont({ src: "./fonts/inter-greka.woff2", weight: "400 600", variable: "--font-greka", display: "swap", preload: false, adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+B5, U+391-3C9, U+1D63, U+2011, U+2032, U+2033, U+2190-2199, U+21B5, U+21BA, U+2318, U+25A1, U+25B2, U+25B6, U+25BC, U+25CF" }] });
 const sora = localFont({ src: "./fonts/sora.woff2", weight: "600 800", variable: "--font-sora", display: "swap" });
 // Znaki, których nie ma w trzech krojach: ⌀, Ⓔ Ⓜ Ⓛ Ⓟ, indeksy dolne, Σ (scripts/kroj-znaki.py). Stoi na początku stosu, ale przez
 // unicode-range działa tylko dla tych znaków i pobiera się dopiero, gdy któryś jest na stronie.
@@ -83,7 +92,7 @@ const PALETTE_PROGRAMS: PaletteProgram[] = PROGRAMS.map((p) => ({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" data-theme="dark" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable} ${mono.variable} ${znaki.variable}`} suppressHydrationWarning>
+    <html lang="pl" data-theme="dark" data-scroll-behavior="smooth" className={`${tekst.variable} ${inter.variable} ${greka.variable} ${sora.variable} ${mono.variable} ${znaki.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">
         {/* Motyw, panel boczny i dźwięk pulpitu ustawiamy przed malowaniem treści (src/lib/ui/prefs.ts). Domyślnie ciemny. */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
@@ -122,6 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette programs={PALETTE_PROGRAMS} />
         <AppToaster />
         <SmoothScroll />
+        <Ruch />
         <ShortcutsHelp />
         {/* Statystyki odwiedzin Vercel Web Analytics (bez ciasteczek) — w buildzie produkcyjnym (też podgląd Vercel); trzeba je włączyć w panelu Vercel. */}
         <Odslony />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useWidok } from "@/components/obszary/live";
-import { useMedia } from "@/lib/ui/prefs";
+import { useRuch } from "@/lib/ui/prefs";
 import { obrotyG96 } from "@/lib/parser/wrzeciono";
 import type { HDetal, HSeg } from "./heroData";
 
@@ -12,9 +12,11 @@ import type { HDetal, HSeg } from "./heroData";
   wykonuje się płynnie, narzędzie zbiera materiał (ślad o szerokości freza, przy toczeniu — zebrany obszar przekroju),
   bieżąca linia kodu podświetla się, na żywo X/Y/Z, numer linii z aktywną funkcją G, S i F (SG-14).
   Kod w zapisie Fanuc (ISO); najechanie na linię podświetla jej ruch. Zapis Sinumerik — w nauce, nie na stronie głównej.
-  Widać gotowy detal; program rusza po ▶, wykonuje się raz i zostaje na końcu (paczka 7: ruch tylko po „Odtwórz”).
+  Ruch tylko na ekranie; po programie okno przenika do następnego detalu. Przy „ogranicz ruch” i wyłączonym „Ruch” widać
+  gotowy detal, a program rusza po ▶.
 */
 const DUR = 11; // s na program
+const HOLD = 1.8; // s pauzy po programie
 const COL = { rapid: "var(--pv-g0)", linear: "var(--pv-g1)", arc: "var(--pv-g2)" } as const;
 
 function timeline(segs: HSeg[]) {
@@ -42,9 +44,10 @@ function partial(pts: HSeg["pts"], f: number): HSeg["pts"] {
 
 export default function HeroWindow({ detale }: { detale: HDetal[] }) {
   const [ref, inView] = useWidok<HTMLDivElement>();
-  const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  const ruch = useRuch();
   const [di, setDi] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [recznie, setRecznie] = useState(false); // odtworzone przyciskiem: gra też przy wyłączonym ruchu
   const [t, setT] = useState<number | null>(null); // s od startu programu; null = gotowy detal
   const [fade, setFade] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
@@ -52,18 +55,21 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
 
   const d = detale[di];
   const tl = useMemo(() => timeline(d.segs), [d]);
-  const run = inView && playing;
+  const gra = playing && (ruch || recznie), run = inView && gra;
 
-  // pętla odtwarzania (requestAnimationFrame): jeden przebieg programu
+  // pętla odtwarzania (requestAnimationFrame); zmiana detalu z przenikaniem
   useEffect(() => {
     if (!run) return;
-    let raf = 0, last = performance.now(), cur = t ?? 0;
+    let raf = 0, last = performance.now(), cur = t ?? 0, zmiana = false;
     const step = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!document.hidden) {
+      if (!document.hidden && !zmiana) {
         cur += dt;
-        if (cur >= DUR) { setT(null); setPlaying(false); return; }
-        setT(cur);
+        if (cur >= DUR + HOLD) {
+          zmiana = true;
+          setFade(true);
+          window.setTimeout(() => { setDi((x) => (x + 1) % detale.length); setT(0); setFade(false); }, 380);
+        } else setT(cur);
       }
       raf = requestAnimationFrame(step);
     };
@@ -87,8 +93,8 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
     const ol = codeRef.current, li = ol?.children[line] as HTMLElement | undefined;
     if (!ol || !li) return;
     const top = li.offsetTop - ol.clientHeight / 2 + li.clientHeight / 2;
-    ol.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-  }, [line, di, reduce]);
+    ol.scrollTo({ top, behavior: ruch ? "smooth" : "auto" });
+  }, [line, di, ruch]);
 
   // geometria widoku
   const lathe = d.mode === "lathe";
@@ -113,11 +119,11 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
     ["F", curSeg.f ? `${curSeg.f.v}` : "szybki", curSeg.f ? (curSeg.f.obr ? "mm/obr" : "mm/min") : ""]];
   const code = d.code;
 
-  const pick = (k: number) => { if (k === di) return; setPlaying(false); setFade(true); window.setTimeout(() => { setDi(k); setT(null); setFade(false); }, 260); };
+  const pick = (k: number) => { if (k === di) return; setFade(true); window.setTimeout(() => { setDi(k); setT(gra ? 0 : null); setFade(false); }, 300); };
   const toggle = () => {
-    if (playing) { setPlaying(false); return; }
-    if (t === null) setT(0);
-    setPlaying(true);
+    if (gra) { setPlaying(false); return; }
+    if (t === null || t >= DUR) setT(0);
+    setRecznie(true); setPlaying(true);
   };
 
   return (
@@ -131,8 +137,8 @@ export default function HeroWindow({ detale }: { detale: HDetal[] }) {
               <button key={x.key} type="button" aria-pressed={k === di} onClick={() => pick(k)}>{x.name.split(" ")[0]}</button>
             ))}
           </div>
-          <button type="button" className="hw-play" onClick={toggle} aria-label={playing ? "Zatrzymaj" : "Odtwórz"} title={playing ? "Zatrzymaj" : "Odtwórz"}>
-            {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
+          <button type="button" className="hw-play" onClick={toggle} aria-label={gra ? "Zatrzymaj" : "Odtwórz"} title={gra ? "Zatrzymaj" : "Odtwórz"}>
+            {gra ? <Pause aria-hidden /> : <Play aria-hidden />}
           </button>
         </header>
 

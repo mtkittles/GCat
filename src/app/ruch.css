@@ -1,0 +1,96 @@
+/*
+  Płynność i lekkość (2026-12-29). Ostatni arkusz: wspólne krzywe ruchu, półprzezroczyste paski, przejścia między stronami,
+  rozwijane bloki. Wtapianie treści przy przewijaniu robi components/shell/Ruch.tsx.
+  Zasady: animuje się tylko przezroczystość i położenie, jedna krzywa --ruch, sprężyna --sprezyna tylko dla małych elementów
+  sterowania; wyłączone „Ruch” (html[data-ruch="0"]) albo „ogranicz ruch” zostawia wszystko w stanie końcowym.
+*/
+:root {
+  --ruch: cubic-bezier(.2, .8, .2, 1);
+  /* tłumiona sprężyna z jednym małym przestrzałem (1 − e^(−7t) · (cos 7,5t + 0,93 sin 7,5t), 520 ms) */
+  --sprezyna: cubic-bezier(.3, 1.35, .5, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --sprezyna: linear(0, 0.104 5%, 0.322 10%, 0.555 15%, 0.754 20%, 0.898 25%, 0.988 30%, 1.035 35%, 1.052 40%, 1.051 45%, 1.041 50%, 1.028 55%, 1.017 60%, 1.008 65%, 1.002 70%, 0.999 75%, 0.997 80%, 0.997 85%, 0.998 90%, 0.998 95%, 1); }
+}
+
+/* ---------- czytanie: spokojniejsza interlinia pod krój tekstu (Atkinson ma niższe litery i więcej światła niż Inter) ---------- */
+:root { --lh-text: 1.56; }
+.article :where(p), .article :where(ul:not([class]), ol:not([class])) { line-height: var(--lh-text); }
+.article :where(ul:not([class]), ol:not([class])) { gap: .5rem; }
+
+/* ---------- pasek u góry: przezroczysty, po przewinięciu treść rozpływa się pod nim ---------- */
+.site-header.topbar { background: transparent; border-bottom-color: transparent; isolation: isolate; }
+.site-header.topbar::after { content: none; }
+.site-header.topbar::before {
+  content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 52%, transparent) 52%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  -webkit-mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, .55) 72%, transparent); mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, .55) 72%, transparent);
+  transition: opacity .4s var(--ruch);
+}
+html[data-gora] .site-header.topbar::before { opacity: 0; }
+.topbar-search, .topbar-slot :is(.lsh-btn, .toc-handle) { background: color-mix(in srgb, var(--card) 62%, transparent); border-color: color-mix(in srgb, var(--ink) 11%, transparent); }
+.topbar-brand { transform-origin: 0 50%; transition: transform .45s var(--ruch); }
+html:not([data-gora]) .topbar-brand { transform: scale(.9); }
+#postep-strony { position: absolute; inset: env(safe-area-inset-top, 0px) 0 auto; height: 2px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, transparent, var(--accent) 60%); pointer-events: none; opacity: .9; }
+html[data-gora] #postep-strony { opacity: 0; }
+
+/* ---------- pasek na dole (telefon): lżejsze szkło, wskaźnik przesuwa się między działami ---------- */
+@media (max-width: 767px) {
+  .bottom-nav.dock, .workbench.is-app .m-simtabs {
+    border-color: color-mix(in srgb, var(--ink) 13%, transparent); background: color-mix(in srgb, var(--surface) 60%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent), 0 10px 30px rgba(0, 0, 0, .38);
+  }
+  [data-theme="light"] :is(.bottom-nav.dock, .workbench.is-app .m-simtabs) { background: color-mix(in srgb, var(--surface) 68%, transparent); box-shadow: inset 0 1px 0 #fff, 0 8px 26px rgba(28, 25, 23, .13); }
+  .bottom-nav.dock { transition: transform .5s var(--ruch), opacity .35s ease; }
+  .bottom-nav.dock[data-hidden] { transition: transform .38s cubic-bezier(.4, 0, .6, 1), opacity .28s ease; }
+  .bottom-nav.dock .dock-key[aria-current="page"], .bottom-nav.dock .dock-key.is-active { background: transparent; }
+  /* spokojny pasek: kolor ma tylko aktywny dział */
+  .bottom-nav.dock .dock-key { z-index: 1; color: var(--muted); font-weight: 500; }
+  .bottom-nav.dock .dock-key[aria-current="page"], .bottom-nav.dock .dock-key.is-active { color: var(--ink); font-weight: 600; }
+  .bottom-nav.dock .dock-key.is-active svg { color: var(--accent-ink); }
+  .dock-wsk { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 5); border-radius: 13px; background: color-mix(in srgb, var(--ink) 11%, transparent); transform: translateX(calc(var(--i) * (100% + 2px))); transition: transform .52s var(--sprezyna), opacity .25s ease; }
+  .dock-wsk[data-brak] { opacity: 0; }
+  .bottom-nav.dock .dock-key svg { transition: transform .3s var(--sprezyna), color .25s ease; }
+  .bottom-nav.dock .dock-key:active svg { transform: scale(.86); }
+  /* treść gaśnie łagodnie nad paskiem przeglądarki, bez wyraźnej krawędzi */
+  @supports not (-webkit-touch-callout: none) {
+    body::after { height: calc(var(--dock-space) + 12px); background: linear-gradient(to top, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 46%, transparent) 42%, color-mix(in srgb, var(--bg) 14%, transparent) 74%, transparent); }
+  }
+}
+
+/* ---------- przejścia między stronami ---------- */
+::view-transition-old(.page-out) { animation: 160ms cubic-bezier(.4, 0, 1, 1) both vt-fade-out; }
+::view-transition-new(.page-in) { animation: 460ms var(--ruch) 60ms both vt-fade-in; }
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ruch); }
+@keyframes vt-fade-out { to { opacity: 0; translate: 0 -6px; } }
+@keyframes vt-fade-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- drobne elementy: ta sama krzywa, delikatne wciśnięcie ---------- */
+button, a, select, summary { transition: background-color .22s ease, border-color .22s ease, color .18s ease, opacity .22s ease, transform .26s var(--ruch), filter .2s ease; }
+.pill-btn, .btn { transition: background-color .22s ease, border-color .22s ease, color .18s ease, box-shadow .3s var(--ruch), transform .3s var(--ruch); }
+:is(.pill-btn, .btn):active { transform: scale(.97); }
+
+/* rozwijane bloki otwierają się płynnie tam, gdzie przeglądarka to potrafi */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details:not(.workbench *)::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .42s var(--ruch), opacity .3s ease, content-visibility .42s allow-discrete; }
+  details[open]:not(.workbench *)::details-content { block-size: auto; opacity: 1; }
+}
+
+/* ---------- strona główna: pierwszy ekran wchodzi po kolei, sceny przenikają się ---------- */
+@keyframes wejscie { from { opacity: 0; translate: 0 18px; } }
+@keyframes wtop { from { opacity: 0; } }
+.h3 > * { animation: wejscie .7s var(--ruch) backwards; }
+.h3 > :nth-child(1) { animation-delay: 0s; } .h3 > :nth-child(2) { animation-delay: .06s; } .h3 > :nth-child(3) { animation-delay: .13s; } .h3 > :nth-child(n + 4) { animation-delay: .2s; }
+.ob3 > li { animation: wejscie .8s var(--ruch) .28s backwards; } .ob3 > li:nth-child(2) { animation-delay: .36s; } .ob3 > li:nth-child(3) { animation-delay: .44s; }
+
+/* wyłączony ruch: stan końcowy od razu */
+html[data-ruch="0"] :is(*, *::before, *::after) { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+html[data-ruch="0"]::view-transition-group(*), html[data-ruch="0"]::view-transition-old(*), html[data-ruch="0"]::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .h3 > *, .ob3 > li, .dd-wchodzi, .dd-schodzi, .dd-panel > * { animation: none !important; }
+  .topbar-brand, .site-header.topbar::before, .dock-wsk { transition: none; }
+  ::details-content { transition: none !important; }
+}

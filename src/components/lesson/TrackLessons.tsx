@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import NumberFlow from "@number-flow/react";
 import { ArrowRight, Box, ListChecks } from "lucide-react";
+import { ZnakKroku } from "@/components/Kroki";
 import StatusLed from "@/components/tactile/StatusLed";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
 import { isFinished, isPassed, isRead, progressKey, resetTrack, restoreProgress, useProgress } from "@/lib/progress";
@@ -77,7 +78,7 @@ export default function TrackLessons({ tracks, initial, nav = false, aside }: {
                     const state = isPassed(p) ? "zaliczona testem" : isRead(p) ? "przeczytana" : isNext ? "następna" : undefined;
                     const body = (
                       <>
-                        <StatusLed state={isPassed(p) ? "ready" : isRead(p) ? "ready" : isNext ? "on" : "idle"} pulse={isNext} className={isRead(p) ? "is-dim" : undefined} />
+                        <ZnakKroku stan={isFinished(p) ? "zrobiony" : isNext ? "teraz" : "dalej"} />
                         <Shared name={vtName("lek", l.id)}><code className="tl-id">{l.id}</code></Shared>
                         <span className="tl-t">{l.title}</span>
                         <span className="tl-tags">

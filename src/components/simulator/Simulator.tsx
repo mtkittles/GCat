@@ -1,5 +1,6 @@
 "use client";
 
+import { PrzelacznikZnak } from "@/components/Przelacznik";
 import { jakoscDla, materialZProgramu, urzadzenie, useJakosc3d } from "./wyglad3d";
 import { mono } from "./canvasFont";
 import { useLightTheme } from "./simTheme";
@@ -1312,7 +1313,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         </fieldset>
         <fieldset className="lay-set">
           <legend>Panel „Stan sterowania”</legend>
-          <label><input type="checkbox" checked={layout.hud} onChange={togglePanel} />Pokaż panel (P)</label>
+          <label><input type="checkbox" role="switch" className="prz prz-m" checked={layout.hud} onChange={togglePanel} />Pokaż panel (P)</label>
           <label className={layout.hud ? undefined : "is-off"}><input type="radio" name="lay-panel" disabled={!layout.hud} checked={layout.panel === "right"} onChange={() => setLayout({ panel: "right" })} />Z prawej, obok podglądu</label>
           <label className={layout.hud ? undefined : "is-off"}><input type="radio" name="lay-panel" disabled={!layout.hud} checked={layout.panel === "over"} onChange={() => setLayout({ panel: "over" })} />Na podglądzie, półprzezroczysty</label>
           {layout.hud && layout.panel === "over" && (
@@ -1324,9 +1325,9 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           )}
         </fieldset>
         {([["ticks", "Podziałka współrzędnych w 3D"], ["follow", "Konsola śledzi wykonywaną linię"], ["lines", "Opisy linii pod konsolą"], ["zero", "Znacznik zera aktywnego układu"]] as const).map(([k, l]) => (
-          <label key={k}><input type="checkbox" checked={layout[k]} onChange={(e) => setLayout({ [k]: e.target.checked })} />{l}</label>
+          <label key={k}><input type="checkbox" role="switch" className="prz prz-m" checked={layout[k]} onChange={(e) => setLayout({ [k]: e.target.checked })} />{l}</label>
         ))}
-                <label><input type="checkbox" checked={layout.jump} onChange={(e) => setLayout({ jump: e.target.checked })} />Klik w linię programu ustawia narzędzie</label>
+                <label><input type="checkbox" role="switch" className="prz prz-m" checked={layout.jump} onChange={(e) => setLayout({ jump: e.target.checked })} />Klik w linię programu ustawia narzędzie</label>
         <label className="lay-units"><span>Jednostki</span>
           <select value={units} onChange={(e) => setUnits(e.target.value as "auto" | "mm" | "inch")}>
             <option value="auto">auto (G20/G21)</option><option value="mm">milimetry</option><option value="inch">cale</option>
@@ -1564,9 +1565,9 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             <label key={m.value} title={m.hint}><input type="radio" name="pv-path" checked={pv.path === m.value} onChange={() => setPv({ path: m.value })} /><span>{m.label}<small>{m.hint}</small></span></label>
           ))}
         </fieldset>
-        <label><input type="checkbox" checked={pv.rapid} onChange={(e) => setPv({ rapid: e.target.checked })} />Ruchy szybkie G00</label>
-        <label><input type="checkbox" checked={pv.color === "tool"} onChange={(e) => setPv({ color: e.target.checked ? "tool" : "move" })} />Kolor toru wg narzędzia</label>
-        <label className={pv.stock ? undefined : "is-off"}><input type="checkbox" checked={pv.depth} disabled={!pv.stock} onChange={(e) => setPv({ depth: e.target.checked })} />Cieniowanie głębokości (2D)</label>
+        <label><input type="checkbox" role="switch" className="prz prz-m" checked={pv.rapid} onChange={(e) => setPv({ rapid: e.target.checked })} />Ruchy szybkie G00</label>
+        <label><input type="checkbox" role="switch" className="prz prz-m" checked={pv.color === "tool"} onChange={(e) => setPv({ color: e.target.checked ? "tool" : "move" })} />Kolor toru wg narzędzia</label>
+        <label className={pv.stock ? undefined : "is-off"}><input type="checkbox" role="switch" className="prz prz-m" checked={pv.depth} disabled={!pv.stock} onChange={(e) => setPv({ depth: e.target.checked })} />Cieniowanie głębokości (2D)</label>
         <div className="pv-acts">
           <button type="button" className="key" onClick={() => setPv({ ...VIEW_CLEAN, color: pv.color, depth: pv.depth })}>Czysty widok</button>
           <button type="button" className="key" onClick={() => setPv(pv.stock ? VIEW_MATERIAL : VIEW_BACKPLOT)}>Domyślne</button>
@@ -1648,16 +1649,16 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             <label key={m.value} title={m.hint}><input type="radio" name="bar-pv-path" checked={pv.path === m.value} onChange={() => setPv({ path: m.value })} /><span>{m.label}<small>{m.hint}</small></span></label>
           ))}
         </fieldset>
-        <label><input type="checkbox" checked={pv.rapid} onChange={(e) => setPv({ rapid: e.target.checked })} />Ruchy szybkie G00</label>
-        <label><input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} />Siatka współrzędnych (2D)</label>
-        <label><input type="checkbox" checked={pv.color === "tool"} onChange={(e) => setPv({ color: e.target.checked ? "tool" : "move" })} />Kolor toru wg narzędzia</label>
-        <label className={pv.stock ? undefined : "is-off"}><input type="checkbox" checked={pv.depth} disabled={!pv.stock} onChange={(e) => setPv({ depth: e.target.checked })} />Cieniowanie głębokości (2D)</label>
+        <label><input type="checkbox" role="switch" className="prz prz-m" checked={pv.rapid} onChange={(e) => setPv({ rapid: e.target.checked })} />Ruchy szybkie G00</label>
+        <label><input type="checkbox" role="switch" className="prz prz-m" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} />Siatka współrzędnych (2D)</label>
+        <label><input type="checkbox" role="switch" className="prz prz-m" checked={pv.color === "tool"} onChange={(e) => setPv({ color: e.target.checked ? "tool" : "move" })} />Kolor toru wg narzędzia</label>
+        <label className={pv.stock ? undefined : "is-off"}><input type="checkbox" role="switch" className="prz prz-m" checked={pv.depth} disabled={!pv.stock} onChange={(e) => setPv({ depth: e.target.checked })} />Cieniowanie głębokości (2D)</label>
         {comp.active
-          ? <label><input type="checkbox" checked={showComp} onChange={(e) => setShowComp(e.target.checked)} />{compLabel}</label>
+          ? <label><input type="checkbox" role="switch" className="prz prz-m" checked={showComp} onChange={(e) => setShowComp(e.target.checked)} />{compLabel}</label>
           : <p className="bar-note">{mode === "lathe"
             ? "G40 — program prowadzi punkt P ostrza; na fazach i łukach naroże zostawia materiał (pomarańczowy ślad)."
             : "G40 — współrzędne opisują tor środka narzędzia, nie kontur detalu."}</p>}
-        {refSegments && refSegments.length > 0 && <label><input type="checkbox" checked={showRef} onChange={(e) => setShowRef(e.target.checked)} />Tor wzorcowy (przerywana linia)</label>}
+        {refSegments && refSegments.length > 0 && <label><input type="checkbox" role="switch" className="prz prz-m" checked={showRef} onChange={(e) => setShowRef(e.target.checked)} />Tor wzorcowy (przerywana linia)</label>}
         <div className="pv-acts">
           <button type="button" className="key" onClick={() => setPv({ ...VIEW_CLEAN, color: pv.color, depth: pv.depth })}>Czysty widok</button>
           <button type="button" className="key" onClick={() => setPv(pv.stock ? VIEW_MATERIAL : VIEW_BACKPLOT)}>Domyślne</button>
@@ -1717,7 +1718,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
               {!lesson && <div className="editor-status">
                 <span className="caret-pos">kursor: <b>linia {caret?.line ?? 1}</b> · kol. {caret?.col ?? 1}</span>
                 <label className="jump-opt" title="Kliknięcie w linię programu przestawia symulację na koniec tej linii: położenie narzędzia, stan maszyny, ubytek materiału">
-                  <input type="checkbox" checked={jumpOn} onChange={(e) => setJump(e.target.checked)} />klik → narzędzie
+                  <input type="checkbox" role="switch" className="prz prz-m" checked={jumpOn} onChange={(e) => setJump(e.target.checked)} />klik → narzędzie
                 </label>
                 <form className="goto" onSubmit={(e) => {
                   e.preventDefault();
@@ -1874,32 +1875,32 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             </div>
             <div className="m-set-row">
               <span>Ruchy szybkie G00</span>
-              <button type="button" className="m-toggle" aria-label="Ruchy szybkie G00" aria-pressed={pv.rapid} onClick={() => setPv({ rapid: !pv.rapid })}><i /></button>
+              <button type="button" className="m-toggle" role="switch" aria-label="Ruchy szybkie G00" aria-checked={pv.rapid} onClick={() => setPv({ rapid: !pv.rapid })}><PrzelacznikZnak on={pv.rapid} /></button>
             </div>
             <div className="m-set-row">
               <span>Kolor toru wg narzędzia</span>
-              <button type="button" className="m-toggle" aria-label="Kolor toru wg narzędzia" aria-pressed={pv.color === "tool"} onClick={() => setPv({ color: pv.color === "tool" ? "move" : "tool" })}><i /></button>
+              <button type="button" className="m-toggle" role="switch" aria-label="Kolor toru wg narzędzia" aria-checked={pv.color === "tool"} onClick={() => setPv({ color: pv.color === "tool" ? "move" : "tool" })}><PrzelacznikZnak on={pv.color === "tool"} /></button>
             </div>
             {pv.stock && (
               <div className="m-set-row">
                 <span>Cieniowanie głębokości</span>
-                <button type="button" className="m-toggle" aria-label="Cieniowanie głębokości" aria-pressed={pv.depth} onClick={() => setPv({ depth: !pv.depth })}><i /></button>
+                <button type="button" className="m-toggle" role="switch" aria-label="Cieniowanie głębokości" aria-checked={pv.depth} onClick={() => setPv({ depth: !pv.depth })}><PrzelacznikZnak on={pv.depth} /></button>
               </div>
             )}
             <div className="m-set-row">
               <span>Klik w linię programu ustawia narzędzie</span>
-              <button type="button" className="m-toggle" aria-label="Klik w linię programu ustawia narzędzie" aria-pressed={jumpOn} onClick={() => setJump(!jumpOn)}><i /></button>
+              <button type="button" className="m-toggle" role="switch" aria-label="Klik w linię programu ustawia narzędzie" aria-checked={jumpOn} onClick={() => setJump(!jumpOn)}><PrzelacznikZnak on={jumpOn} /></button>
             </div>
             {comp.active && (
               <div className="m-set-row">
                 <span>{mode === "lathe" ? "Tor ostrza P (G41/G42)" : "Tor z korekcją G41/G42"}</span>
-                <button type="button" className="m-toggle" aria-label="Tor z korekcją promienia" aria-pressed={showComp} onClick={() => setShowComp((v) => !v)}><i /></button>
+                <button type="button" className="m-toggle" role="switch" aria-label="Tor z korekcją promienia" aria-checked={showComp} onClick={() => setShowComp((v) => !v)}><PrzelacznikZnak on={showComp} /></button>
               </div>
             )}
             {refSegments && refSegments.length > 0 && (
               <div className="m-set-row">
                 <span>Tor wzorcowy</span>
-                <button type="button" className="m-toggle" aria-label="Tor wzorcowy" aria-pressed={showRef} onClick={() => setShowRef((v) => !v)}><i /></button>
+                <button type="button" className="m-toggle" role="switch" aria-label="Tor wzorcowy" aria-checked={showRef} onClick={() => setShowRef((v) => !v)}><PrzelacznikZnak on={showRef} /></button>
               </div>
             )}
             <div className="m-set-row m-set-mode">

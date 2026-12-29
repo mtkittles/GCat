@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ResumeLesson } from "@/components/pulpit/types";
 import HeroCta from "@/components/pulpit/HeroCta";
+import Pokaz from "@/components/pulpit/Pokaz";
 import HeroWindow from "@/components/pulpit/HeroWindow";
 import ModeleZywe from "@/components/pulpit/ModeleZywe";
 import Obszary3, { type ObszarKarta } from "@/components/pulpit/Obszary3";
@@ -16,7 +17,6 @@ import { wpisy } from "@/lib/labs";
 import DrogaDetalu from "@/components/pulpit/DrogaDetalu";
 import { torIso } from "@/components/pulpit/drogaData";
 import Start from "@/components/pulpit/Start";
-import Reveal from "@/components/pulpit/Reveal";
 import { heroDetale } from "@/components/pulpit/heroData";
 import { najmocniejsi } from "@/components/pulpit/wydawcy";
 import { lessonHref, readyLessons } from "@/lib/course";
@@ -86,12 +86,12 @@ export default function Home() {
     <div className="pulpit pv3">
       {/* dane marki dla wyszukiwarek (WebSite + Organization) — src/lib/jsonld.ts */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(jsonLdMarka()) }} />
-      <Reveal />
       <div className="st">
         <section className="h3 st-h" aria-labelledby="pw-title">
           {/* rozwinięcie nazwy marki (MARKA.rozwiniecie w src/lib/jsonld.ts) — nad hasłem, hasło zostaje H1 */}
           <p className="h3-eyebrow"><span lang="en">{ROZWINIECIE.en}</span><span className="brand-sep" aria-hidden> · </span><span className="h3-eyebrow-pl">{ROZWINIECIE.pl}</span></p>
           <h1 id="pw-title" className="h3-title">Nauka, symulacja i technologia obróbki CNC.</h1>
+          <Pokaz d={DETALE[0]} />
           <div className="st-p">
             <p className="h3-lead">Naucz się programować obrabiarki CNC, dobierać narzędzia i parametry skrawania oraz sprawdzać dokładność wykonania części. Korzystaj z interaktywnych modeli, kalkulatorów i symulatora G-kodu.</p>
             <HeroCta lessons={LESSONS} />
@@ -102,7 +102,7 @@ export default function Home() {
 
       <Zrodla nazwy={AUTHORS} n={Object.keys(sources).length} />
 
-      <section className="pz" aria-labelledby="pz-droga" data-rv>
+      <section className="pz" aria-labelledby="pz-droga">
         <header className="pz-head">
           <h2 id="pz-droga" className="pz-title">Jeden detal, od rysunku do pomiaru</h2>
           <p className="pz-lead">Ta sama płytka przechodzi przez wszystkie trzy działy.</p>
@@ -110,7 +110,7 @@ export default function Home() {
         <DrogaDetalu tor={torIso(DETALE[0])} code={DETALE[0].code} simHref={DETALE[0].simHref} />
       </section>
 
-      <section className="pz" aria-labelledby="pz-modele" data-rv>
+      <section className="pz" aria-labelledby="pz-modele">
         <header className="pz-head">
           <h2 id="pz-modele" className="pz-title">Modele z artykułów</h2>
           <p className="pz-lead">Dwa z modeli 3D, które w artykułach obracasz i zmieniasz sam.</p>
@@ -118,7 +118,7 @@ export default function Home() {
         <ModeleZywe />
       </section>
 
-      <section className="pz" aria-labelledby="pz-policz" data-rv>
+      <section className="pz" aria-labelledby="pz-policz">
         <header className="pz-head">
           <h2 id="pz-policz" className="pz-title">Policz i sprawdź od razu</h2>
           <p className="pz-lead">Po jednym narzędziu z każdego działu. Działają na telefonie przy maszynie.</p>
@@ -126,16 +126,16 @@ export default function Home() {
         <Policz kody={KODY} />
       </section>
 
-      <section className="pz" aria-labelledby="pz-sym" data-rv>
+      <section className="pz" aria-labelledby="pz-sym">
         <header className="pz-head">
           <h2 id="pz-sym" className="pz-title">Sprawdź program w symulatorze</h2>
-          <p className="pz-lead">Symulator pokazuje tor narzędzia, zebrany materiał i błędy w kodzie. Wybierz płytkę, wałek albo korpus.</p>
+          <p className="pz-lead">Symulator pokazuje tor narzędzia, zebrany materiał i błędy w kodzie. Wybierz wałek albo korpus.</p>
         </header>
-        <HeroWindow detale={DETALE} />
+        <HeroWindow detale={DETALE.slice(1)} />
         <p className="pl-uw">Na Fanucu wymiary mają tu kropkę. Bez niej liczba może oznaczać tysięczne części milimetra, zależnie od parametru 3401#0. Wyjaśnia to <Link href={DPI}>lekcja o budowie programu</Link>.</p>
       </section>
 
-      <section className="pz" aria-labelledby="pz-nowe" data-rv>
+      <section className="pz" aria-labelledby="pz-nowe">
         <header className="pz-head">
           <h2 id="pz-nowe" className="pz-title">Nowe artykuły</h2>
           <p className="pz-lead">Razem jest ich {publicArts.length}. Wszystkie znajdziesz w działach <Link href="/technologia">Technologia</Link> oraz <Link href="/pomiar">Pomiar i jakość</Link>.</p>
@@ -150,7 +150,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="pz" aria-labelledby="pz-start" data-rv>
+      <section className="pz" aria-labelledby="pz-start">
         <header className="pz-head"><h2 id="pz-start" className="pz-title">Od czego zacząć</h2></header>
         <Start drogi={START} />
         <ul className="rs" aria-label="Pozostałe części serwisu">

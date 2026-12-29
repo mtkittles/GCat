@@ -7,6 +7,7 @@ import { isObszar, type ObszarKey } from "@/lib/obszary";
   - data-sb: "e" panel boczny rozwinięty / "c" zwinięty (skrót Ctrl+B),
   - data-sound: "1" dźwięk pulpitu włączony (domyślnie wyłączony),
   - data-haptic: "0" wibracje przycisków wyłączone (domyślnie włączone; działają tylko na ekranie dotykowym),
+  - data-ruch: "0" ruch interfejsu wyłączony (domyślnie włączony; „ogranicz ruch” w systemie działa niezależnie),
   - data-obszar: wybrany obszar nauki "cnc" / "tech" / "pomiar" (src/lib/obszary.ts) — drzewo w panelu i rozwinięty kafel na pulpicie.
   Atrybuty ustawia skrypt przed malowaniem (layout.tsx), więc szerokość panelu
   nie skacze przy wczytaniu. React czyta je przez MutationObserver — bez stanu w komponentach.
@@ -15,7 +16,7 @@ import { isObszar, type ObszarKey } from "@/lib/obszary";
   z layoutu), ustawienia wracają od razu, bez czekania na zapis w localStorage.
 */
 
-type PrefKey = "theme" | "sb" | "sound" | "haptic" | "obszar";
+type PrefKey = "theme" | "sb" | "sound" | "haptic" | "ruch" | "obszar";
 declare global { interface Window { __gcatPrefs?: Partial<Record<PrefKey, string>> } }
 
 /** Ustawia atrybut na <html> i zapamiętuje wybór dla strażnika ze skryptu PREFS_SCRIPT. */
@@ -34,6 +35,7 @@ const subSb = observe("data-sb");
 const subSound = observe("data-sound");
 const subTheme = observe("data-theme");
 const subHaptic = observe("data-haptic");
+const subRuch = observe("data-ruch");
 const subObszar = observe("data-obszar");
 
 function save(key: string, v: string) { try { localStorage.setItem(key, v); } catch { /* tryb prywatny */ } }
@@ -61,6 +63,20 @@ export function useHapticOn(): boolean {
 export function setHapticOn(on: boolean) {
   put("haptic", on ? "1" : "0");
   save("gcat:haptic", on ? "1" : "0");
+}
+
+/** Przełącznik „Ruch” w ustawieniach pulpitu. Na serwerze i przy hydratacji włączony. */
+export function useRuchOn(): boolean {
+  return useSyncExternalStore(subRuch, () => document.documentElement.dataset.ruch !== "0", () => true);
+}
+export function setRuchOn(on: boolean) {
+  put("ruch", on ? "1" : "0");
+  save("gcat:ruch", on ? "1" : "0");
+}
+/** Czy coś może ruszać samo: przełącznik „Ruch” włączony i system nie prosi o ograniczenie ruchu. */
+export function useRuch(): boolean {
+  const on = useRuchOn(), reduce = useMedia("(prefers-reduced-motion: reduce)");
+  return on && !reduce;
 }
 
 /** Wybrany obszar nauki (zapamiętany). Na serwerze i przy hydratacji — "cnc"; widok bez mignięcia daje CSS z html[data-obszar]. */
@@ -93,13 +109,13 @@ export const PREFS_SCRIPT = [
   'try{var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},',
   't=g("theme"),b=g("gcat:sb"),o,',
   'p=window.__gcatPrefs={theme:t==="light"?"light":"dark",sb:b==="c"||b==="e"?b:(innerWidth<1440?"c":"e"),',
-  'sound:g("gcat:sound")==="1"?"1":"0",haptic:g("gcat:haptic")==="0"?"0":"1",',
+  'sound:g("gcat:sound")==="1"?"1":"0",haptic:g("gcat:haptic")==="0"?"0":"1",ruch:g("gcat:ruch")==="0"?"0":"1",',
   'obszar:(o=g("gcat:obszar"))==="tech"||o==="pomiar"?o:"cnc"},',
   'tc=function(q){var m=document.querySelector(\'meta[name="theme-color"]\');',
   'if(!m){m=document.createElement("meta");m.setAttribute("name","theme-color");document.head.appendChild(m)}',
   `var c=q.theme==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}";if(m.getAttribute("content")!==c)m.setAttribute("content",c)},`,
   'ap=function(){var q=window.__gcatPrefs||p;for(var k in q)if(q[k]&&d.dataset[k]!==q[k])d.dataset[k]=q[k];tc(q)};',
-  'ap();new MutationObserver(ap).observe(d,{attributes:true,attributeFilter:["data-theme","data-sb","data-sound","data-haptic","data-obszar"]})}catch(e){}',
+  'ap();new MutationObserver(ap).observe(d,{attributes:true,attributeFilter:["data-theme","data-sb","data-sound","data-haptic","data-ruch","data-obszar"]})}catch(e){}',
 ].join("");
 
 /** Zapytanie media (np. "(min-width: 768px)"); na serwerze i przy hydratacji — `fallback`. */

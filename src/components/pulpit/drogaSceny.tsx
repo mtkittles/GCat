@@ -72,7 +72,7 @@ function Wym({ a, b, na, pion, t, teo }: { a: number; b: number; na: number; pio
 const R = widok(3, 80, 280);
 export function Rysunek({ t }: { t: number }) {
   const { X, Y, k } = R, w = seg(t, 0.5, 0.68), f = seg(t, 0.7, 0.85), g = PODST.g, S = STOP;
-  const zy = (z: number) => r1(76 - z * k);
+  const zy = (z: number) => r1(76 - z * k), nq = S.r * k * Math.SQRT1_2, nx = r1(X(S.x + S.w - S.r) + nq), ny = r1(Y(S.y + S.r) + nq);
   const [hx, hy] = OTWORY.xy[2], hX = X(hx + S.x), hY = Y(hy + S.y), kx = X(KIESZEN.x + S.x), ky = Y(KIESZEN.y + S.y);
   const rowek = (x0: number): [number, number][] => [[x0, g], [x0, g - ROWKI.g], [x0 + ROWKI.w, g - ROWKI.g], [x0 + ROWKI.w, g]];
   const kz = KIESZEN.x - KIESZEN.d / 2, prof: [number, number][] = [[-S.x, 0], [-S.x, g - S.g], [0, g - S.g], [0, g], ...rowek(ROWKI.xy[0][0]), [kz, g], [kz, g - KIESZEN.g], [kz + KIESZEN.d, g - KIESZEN.g], [kz + KIESZEN.d, g], ...rowek(ROWKI.xy[1][0]), [S.w, g], [S.w, g - S.g], [S.w + S.x, g - S.g], [S.w + S.x, 0]];
@@ -94,11 +94,11 @@ export function Rysunek({ t }: { t: number }) {
         <path d={`M${X(0)} ${Y(0) + 3}V340M${X(90)} ${Y(0) + 3}V340M${X(0) - 3} ${Y(0)}H21M${X(0) - 3} ${Y(60)}H21`} className="dd-pom" />
         <Wym a={X(0)} b={X(90)} na={336} t="90" /><Wym a={Y(60)} b={Y(0)} na={25} pion t="60" />
         {/* kieszeń, rowki, naroża: strzałka i półka z opisem */}
-        <path d={`M${kx + 37.4} ${ky + 25}L${kx + 43} ${ky + 28.7}H476M${X(ROWKI.xy[1][0] + ROWKI.w + S.x)} ${ky}H476M${X(75) + 21.2} ${Y(15) + 21.2}L${X(75) + 35} ${Y(15) + 35}H392`} className="dd-l" />
-        <path d={`${grot(X(ROWKI.xy[1][0] + ROWKI.w + S.x), ky, 1, 0)}${grot(r1(kx + 37.4), ky + 25, 0.83, 0.56)}${grot(r1(X(75) + 21.2), r1(Y(15) + 21.2), 0.71, 0.71)}`} className="dd-f" />
+        <path d={`M${kx + 37.4} ${ky + 25}L${kx + 43} ${ky + 28.7}H476M${X(ROWKI.xy[1][0] + ROWKI.w + S.x)} ${ky}H476M${nx} ${ny}L${nx + 10.3} ${r1(ny + 10.3)}H392`} className="dd-l" />
+        <path d={`${grot(X(ROWKI.xy[1][0] + ROWKI.w + S.x), ky, 1, 0)}${grot(r1(kx + 37.4), ky + 25, 0.83, 0.56)}${grot(nx, ny, 0.71, 0.71)}`} className="dd-f" />
         <text x={358} y={ky - 5} className="dd-mono">2× 20 × 10</text><text x={358} y={ky + 15} className="dd-op">głęb. 2</text>
         <text x={358} y={ky + 43} className="dd-mono">⌀30</text><text x={390} y={ky + 43} className="dd-op">głęb. 2</text>
-        <text x={358} y={Y(15) + 30} className="dd-mono">R10</text>
+        <text x={358} y={r1(ny + 5.3)} className="dd-mono">R{S.r}</text>
       </g>
       <g opacity={f}>
         {/* wymiary teoretyczne od baz */}

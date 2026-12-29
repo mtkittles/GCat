@@ -104,7 +104,7 @@ export default function SetupPanel({ mode, setup, onChange, activeTool, defaultO
         <fieldset><legend>Półfabrykat i zero detalu</legend>
           {!(mode === "mill" && stock.shape === "cylX") && (
             <label className="setup-field setup-check"><span>Dobierz półfabrykat automatycznie</span>
-              <input type="checkbox" checked={stock.auto} onChange={(e) => s({ auto: e.target.checked })} /></label>
+              <input type="checkbox" role="switch" className="prz" checked={stock.auto} onChange={(e) => s({ auto: e.target.checked })} /></label>
           )}
           {mode === "mill" && (
             <label className="setup-field"><span>Kształt</span>
@@ -126,7 +126,7 @@ export default function SetupPanel({ mode, setup, onChange, activeTool, defaultO
               </div>
               <Num l="Długość w szczękach" v={stock.grip ?? 10} on={(grip) => s({ grip })} min={0} suffix="mm" />
               <label className="setup-field setup-check"><span>Kieł konika na prawym czole</span>
-                <input type="checkbox" checked={!!stock.tailstock} onChange={(e) => s({ tailstock: e.target.checked })} /></label>
+                <input type="checkbox" role="switch" className="prz" checked={!!stock.tailstock} onChange={(e) => s({ tailstock: e.target.checked })} /></label>
               <p className="setup-hint">Walec w uchwycie 4. osi: oś obrotu A wzdłuż X, Y0 na osi. Program obraca detal słowem A (G90 — kąt bezwzględny, G91 — przyrost); ruch jednoczesny X/A grawerowanie po linii śrubowej. Frez pracuje z góry.</p>
             </>
           ) : mode === "mill" ? (
@@ -143,7 +143,7 @@ export default function SetupPanel({ mode, setup, onChange, activeTool, defaultO
                 <button onClick={() => s({ ox: stock.x / 2, oy: stock.y / 2, oz: stock.z })}>Środek, Z na górze</button>
               </div>
               <label className="setup-field setup-check"><span>Osobny detal w każdym układzie (G54, G55…, TRANS)</span>
-                <input type="checkbox" checked={stock.perWcs !== false} onChange={(e) => s({ perWcs: e.target.checked })} /></label>
+                <input type="checkbox" role="switch" className="prz" checked={stock.perWcs !== false} onChange={(e) => s({ perWcs: e.target.checked })} /></label>
               <p className="setup-hint">Program z G55 albo G54.1 P_ obrabia kolejną sztukę — dostaje własny półfabrykat w zerze tego układu. Wyłącz, by wszystko działo się na jednej bryle.</p>
             </>
           ) : (

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import KodRys, { KODY_Z_RYSUNKIEM } from "@/components/pulpit/KodRys";
-import { PodgladCnc, PodgladPomiar, PodgladTech } from "@/components/pulpit/podglady";
+import { KONTUR, PodgladCnc, PodgladPomiar, PodgladTech } from "@/components/pulpit/podglady";
 import { liczba, obrotyPosuw, pozycja, szukajKodu, zapisKodu } from "@/components/pulpit/rachunki";
 import { najmocniejsi, pasWydawcow, wydawca } from "@/components/pulpit/wydawcy";
 import { sources } from "@/content/nauka/sources";
@@ -66,17 +66,21 @@ describe("strona główna — uwagi raportu 01", () => {
 
 describe("strona główna — paczka 7 audytu", () => {
   const strona = readFileSync("src/app/page.tsx", "utf8"), plik = (n: string) => readFileSync(`src/components/pulpit/${n}`, "utf8");
-  it("nic nie rusza samo: odtwarzanie startuje wyłączone i kończy się po jednym przebiegu", () => {
-    expect(plik("DrogaDetalu.tsx")).toContain("[gra, setGra] = useState(false)"); expect(plik("HeroWindow.tsx")).toContain("[playing, setPlaying] = useState(false)");
-    for (const n of ["DrogaDetalu.tsx", "HeroWindow.tsx", "Obszary3.tsx", "podglady.tsx", "KodRys.tsx", "Zrodla.tsx"]) expect(plik(n), n).not.toMatch(/useLive|data-live|useTicker|animate/);
-    expect(strona).not.toMatch(/obszary\/previews|Marquee/);
+  it("ruch sam gra tylko na ekranie, da się go zatrzymać i wyłączyć (decyzja Łukasza 2026-12-29)", () => {
+    for (const n of ["DrogaDetalu.tsx", "HeroWindow.tsx"]) { expect(plik(n), n).toContain("inView && gra"); expect(plik(n), n).toContain("ruch || recznie"); expect(plik(n), n).toMatch(/"Zatrzymaj" : "Odtwórz"/); }
+    expect(plik("podglady.tsx").match(/useLive<SVGSVGElement>\(\)/g)).toHaveLength(3); expect(plik("podglady.tsx")).not.toMatch(/setInterval|<animate/);
+    expect(strona).not.toMatch(/obszary\/previews|Marquee|Reveal/);
+  });
+  it("karta Programowanie CNC: bloki konturu zgodne z programem pokazowym", () => {
+    const linie = HOME_DEMO.split("\n"), od = linie.indexOf(KONTUR[0].kod); expect(od).toBeGreaterThan(0);
+    expect(KONTUR.map((o) => o.kod)).toEqual(linie.slice(od, od + 8)); KONTUR.forEach((o, i) => { expect(o.b, o.kod).toEqual(KONTUR[(i + 1) % 8].a); if (o.s) expect(Math.hypot(o.a[0] - o.s[0], o.a[1] - o.s[1])).toBe(11); });
   });
   it("karty działów nie powtarzają skrótów z „Od czego zacząć”", () => { expect(strona).not.toContain("skroty"); expect(strona.match(/\/symulator"/g) ?? []).toHaveLength(0); });
   it("rysunki kart: napisy co najmniej 14 jednostek (16 z klasy pg-kod), bez rozmiarów wpisanych ręcznie", () => {
     for (const C of [PodgladCnc, PodgladTech, PodgladPomiar]) {
-      const h = renderToStaticMarkup(createElement(C)); expect(h).not.toMatch(/font-size/); const bez = h.replace(/<g class="pv-code pg-kod[^"]*">.*?<\/g>/g, ""); expect(bez).not.toContain("<text");
+      const h = renderToStaticMarkup(createElement(C)); expect(h).not.toMatch(/font-size/); for (const m of h.matchAll(/<text/g)) expect(h.lastIndexOf('class="pv-code pg-kod', m.index)).toBeGreaterThan(0);
     }
-    expect(renderToStaticMarkup(createElement(PodgladTech))).toContain("nt-rowek"); expect(readFileSync("src/app/pulpit.css", "utf8")).toMatch(/\.pg-kod text \{ font-size: 16px/);
+    expect(renderToStaticMarkup(createElement(PodgladTech))).toContain("nt-rowek"); const css = readFileSync("src/app/pulpit.css", "utf8"); expect(css).toMatch(/\.pg-kod text \{ font-size: 16px/); expect(css).toMatch(/\.pg-bloki text \{ font-size: 14\.5px/);
   });
   it("źródła: najwyżej 12 najczęściej cytowanych wydawców, bez czasopism", () => {
     const n = najmocniejsi(Object.values(sources).map((s) => s.author)); expect(n.length).toBeLessThanOrEqual(12); expect(n.slice(0, 3)).toEqual(["Sandvik Coromant", "Mitsubishi Materials", "ISCAR"]);

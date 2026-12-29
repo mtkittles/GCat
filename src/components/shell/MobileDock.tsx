@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Drawer } from "vaul";
 import { ChevronRight, Ellipsis } from "lucide-react";
 import StatusLed from "@/components/tactile/StatusLed";
@@ -49,6 +49,8 @@ export default function MobileDock({ tech }: { tech: TechData }) {
   const nodes = useMemo(() => treeOf(obszar, tech), [obszar, tech]);
   const moreOn = MORE.some((m) => isActive(path, m.href)) || isActive(path, "/konto");
 
+  // wskaźnik pod zakładką: otwarty arkusz albo dział spoza doku stoi przy „Więcej”
+  const dock = DOCK.findIndex((t) => isActive(path, t.href)), akt = open ? DOCK.length : dock >= 0 ? dock : moreOn ? DOCK.length : -1;
   const [hidden, setHidden] = useHideOnScroll();
   const [prev, setPrev] = useState(path);
   if (prev !== path) { setPrev(path); if (open) setOpen(false); if (hidden) setHidden(false); }
@@ -63,6 +65,7 @@ export default function MobileDock({ tech }: { tech: TechData }) {
     <Drawer.Root noBodyStyles open={open} onOpenChange={setOpen}>
       <nav className="bottom-nav dock" data-hidden={hidden && !open ? "" : undefined} aria-label="Nawigacja mobilna"
         onFocusCapture={() => setHidden(false)}>
+        <i aria-hidden className="dock-wsk" style={{ "--i": Math.max(0, akt) } as CSSProperties} data-brak={akt < 0 ? "" : undefined} />
         {DOCK.map((t) => {
           const on = isActive(path, t.href);
           const Icon = t.icon;
@@ -70,14 +73,12 @@ export default function MobileDock({ tech }: { tech: TechData }) {
             <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className="dock-key" onClick={() => feedback(0.7)}>
               <Icon aria-hidden />
               <span>{t.short ?? t.label}</span>
-              {on && <StatusLed state="on" pulse={false} className="dock-led" />}
             </Link>
           );
         })}
         <Drawer.Trigger className={`dock-key${moreOn || open ? " is-active" : ""}`} onClick={() => feedback(0.7)}>
           <Ellipsis aria-hidden />
           <span>Więcej</span>
-          {moreOn && <StatusLed state="on" pulse={false} className="dock-led" />}
         </Drawer.Trigger>
       </nav>
 
