@@ -1529,7 +1529,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           {/* widok 3D w pokazie (<Sim widok="3d">, przełącznik 2D/3D); kanwa 2D zostaje w drzewie, ukryta — wraca bez przebudowy */}
           {allow3d && show3d && (
             <div className="showcase-3d">
-              <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} zeroMark={zeroMark} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} ghostStart hint={false} /></Sim3DBoundary>
+              <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} zeroMark={zeroMark} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} ghostStart hint={false} /></Sim3DBoundary>
             </div>
           )}
           <canvas ref={canvasRef} className="sim-canvas showcase-canvas" hidden={allow3d && show3d} />
@@ -1830,7 +1830,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             <canvas ref={canvasRef} className={`sim-canvas sim-canvas-2d${measure ? " is-measure" : ""}`} style={{ height: compact ? 220 : tall ? "62vh" : 380, touchAction: "none" }} {...canvasEvents} />
             {view !== "3d" && zoomTools}
           </div>
-          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary></div>}
+          {!compact && allow3d && show3d && <div className="sim3d-wrap m-sim"><Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill={appLayout} ticks={appLayout && layout.ticks} zeroMark={!appLayout || layout.zero ? zeroMark : null} onApi={onApi3d} showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} /></Sim3DBoundary></div>}
           {asideOver && stateAside}
         </div>
         {asideRight && stateAside}
@@ -1937,7 +1937,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
             title={mode === "lathe" ? "Toczenie" : "Frezowanie"}
             toolbar={viewSwitch}
             view={show3d
-              ? <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} /></Sim3DBoundary>
+              ? <Sim3DBoundary><Sim3D key={`${light ? "paper" : "dark"}-${jakosc3d}`} jakosc={jakosc3d} material={material3d} source={source} mode={mode} progress={progress} setup={setup} segments={segments} fill showStock={showStock} kin={kin} showPath={showPath} onTogglePath={togglePath} pathMode={pv.path} rapid={pv.rapid} colorBy={pv.color} gra={playing} /></Sim3DBoundary>
               : <div className="c2d c2d-fs"><canvas ref={fsCanvasRef} className={`fs-canvas${measure ? " is-measure" : ""}`} style={{ touchAction: "none" }} {...canvasEvents} />{zoomTools}</div>}
             status={statusStrip}
             transport={transportBar}

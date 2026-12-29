@@ -760,7 +760,8 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 /* ---------- ustawienia widoku 3D ---------- */
 .view3d { position: relative; }
-.view3d-bar { position: absolute; top: .55rem; right: .55rem; display: flex; gap: .15rem; background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: var(--radius); padding: .2rem; backdrop-filter: blur(10px) saturate(1.4); max-width: calc(100% - 1.1rem); overflow-x: auto; scrollbar-width: none; }
+.view3d-bar { position: absolute; top: .55rem; right: .55rem; display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; max-width: calc(100% - 1.1rem); pointer-events: none; }
+.view3d-bar > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(10px) saturate(1.4); pointer-events: auto; }
 .view3d-bar button { padding: .34rem .48rem; border-radius: var(--radius-sm); background: transparent; border: none; color: var(--ink-2); font-size: var(--fs-label); font-weight: 600; white-space: nowrap; }
 .view3d-bar button:hover { background: var(--surface-2); color: var(--ink); }
 @media (max-width: 480px) { .view3d-bar button { padding: .26rem .3rem; font-size: var(--fs-label); } }
@@ -1982,7 +1983,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .is-app .stage-view > .sim3d-wrap { height: 100%; min-height: 0; }
   .is-app .stage-view .view3d, .is-app .stage-view .sim-canvas-3d { height: 100% !important; }
   .is-app .stage-view.v-split { grid-template-rows: 1fr 1fr; }
-  .is-app .view3d-bar { top: .4rem; right: .4rem; left: .4rem; justify-content: flex-end; overflow-x: auto; }
+  .is-app .view3d-bar { top: .4rem; right: .4rem; left: auto; }
 }
 
 /* ===== Tekst pomocniczy o zmierzonym kontraście (nowy token — nie zmienia --muted używanego przez symulator) =====
@@ -2308,6 +2309,7 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .view3d-pop { margin-top: 6px; display: grid; gap: 2px; padding: 4px; min-width: 190px; border-radius: var(--radius-lg); background: rgba(16,17,19,.94); border: 1px solid rgba(148,163,184,.28); }
   .view3d-pop button { text-align: left; padding: .55rem .7rem; border-radius: var(--radius-sm); background: transparent; border: none; color: #E2E8F0; font-size: var(--fs-aux); }
   .view3d-pop button[aria-pressed="true"] { color: var(--accent-ink); }
+  .view3d-pop .view3d-sw { display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
   /* bez dolnego paska stanu; kody modalne w pasku pozycji */
   .is-app > .wb-main > .sim-state { display: none; }
   .is-app .m-hud .fs-mod { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; font-family: var(--font-mono); font-size: var(--fs-label); }

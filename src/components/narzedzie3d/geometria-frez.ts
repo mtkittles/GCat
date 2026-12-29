@@ -6,10 +6,11 @@
   skręcany wzdłuż osi o kąt linii śrubowej β: obrót przekroju φ(y) = y · tg β / R (rozwinięcie linii śrubowej).
   Czoło: przekrój przycinany do promienia czoła na danej wysokości — płaskie (R), kuliste √(R² − (R − y)²),
   z promieniem naroża (R − rε) + √(rε² − (rε − y)²). Za częścią roboczą wybieg rowków, szyjka i chwyt.
-  Wymiary rdzenia, łysinki, szyjki i oprawki są poglądowe (model, nie rysunek wykonawczy).
+  Wymiary rdzenia, łysinki i szyjki są poglądowe (model, nie rysunek wykonawczy).
 */
 import * as THREE from "three";
 import { czoloBiegunowe, czoloFreza } from "./czolo";
+import { lustro, odbij } from "./prawe";
 
 export type Czolo = "plaskie" | "kuliste" | "naroze";
 export interface FrezParam {
@@ -67,7 +68,9 @@ function wysokosci(p: FrezParam) {
   Bryła freza: indeksowana siatka (gładkie powierzchnie rowków, ostre krawędzie widać w obrysie).
   Zwraca też punkty dla numerów części w modelu z artykułu.
 */
-export function frezGeometria(p: FrezParam) {
+export function frezGeometria(p: FrezParam) { const f = frezPrzekroje(p); return { ...f, geometria: odbij(f.geometria), punkty: Object.fromEntries(Object.entries(f.punkty).map(([k, v]) => [k, v.map(lustro)])) as typeof f.punkty }; }
+/** Bryła przed odbiciem (patrz prawe.ts); do modelu w artykule, gdzie odbijają się też punkty numerów. */
+export function frezPrzekroje(p: FrezParam) {
   const R = p.d / 2, z = Math.max(1, Math.round(p.z));
   const N = z * PKT_NA_OSTRZE;
   const tgb = Math.tan((p.beta * Math.PI) / 180);
@@ -139,38 +142,4 @@ export function frezGeometria(p: FrezParam) {
     linia: naOstrzach(p.lc * 0.9, 0),
   };
   return { geometria: g, wysokosc: yC + p.chwyt, punkty };
-}
-
-/** Oprawka z tulejką ER (poglądowo): nakrętka, korpus z kołnierzem, stożek. Wielkość tulejki z średnicy chwytu. */
-export function oprawkaER(dChwytu: number) {
-  const er = dChwytu <= 10 ? 16 : dChwytu <= 16 ? 25 : dChwytu <= 20 ? 32 : 40;
-  const nakretka = { 16: 32, 25: 42, 32: 50, 40: 63 }[er]!;
-  const parts: THREE.BufferGeometry[] = [];
-  const walec = (r0: number, r1: number, h: number, y: number, seg = 48) => { const c = new THREE.CylinderGeometry(r1, r0, h, seg); c.translate(0, y + h / 2, 0); parts.push(c); };
-  const Rn = nakretka / 2;
-  walec(Math.max(dChwytu / 2 + 1, Rn * 0.62), Rn * 0.9, 4, 0);     // stożkowy przód tulejki/nakrętki
-  walec(Rn * 0.9, Rn * 0.9, 0.8, 4);
-  walec(Rn, Rn, 18, 4.8, 8);                                       // nakrętka (8 ścian pod klucz — poglądowo)
-  walec(Rn * 0.86, Rn * 0.86, 26, 22.8);                           // korpus
-  walec(32, 32, 16, 48.8);                                         // kołnierz z rowkiem pod chwytak
-  walec(22, 15, 40, 64.8);                                         // stożek
-  const g = mergeAll(parts);
-  return { geometria: g, wysokosc: 104.8, er };
-}
-
-function mergeAll(gs: THREE.BufferGeometry[]) {
-  const ng = gs.map((g) => (g.index ? g.toNonIndexed() : g));
-  let n = 0; for (const g of ng) n += g.getAttribute("position").count;
-  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
-  let o = 0;
-  for (const g of ng) {
-    if (!g.getAttribute("normal")) g.computeVertexNormals();
-    pos.set(g.getAttribute("position").array as Float32Array, o * 3);
-    nor.set(g.getAttribute("normal").array as Float32Array, o * 3);
-    o += g.getAttribute("position").count;
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
-  return out;
 }

@@ -28,7 +28,7 @@ export interface WiertloPlytkoweP { d: number; ld: number }
 export function wiertloPlytkowe(p: WiertloPlytkoweP): Bryla {
   const R = p.d / 2, a = 0.6 * R, c = 0.08 * a, s = 0.32 * a, re = Math.max(0.2, 0.06 * a);
   const lc = p.ld * p.d, yb = 0.7 * a, rb = 0.95 * R, rc = 0.3 * R, okno = rad(80), tgB = Math.tan(rad(8));
-  const obr = (y: number) => (Math.max(0, y - yb) * tgB) / R;
+  const obr = (y: number) => (-Math.max(0, y - yb) * tgB) / R;   // linia śrubowa prawa: wyżej rowek jest opóźniony względem M03
   // przekrój korpusu: rowek wiórowy przed natarciem każdej płytki (od 0 i od π), ściana rowka = płaszczyzna natarcia
   const prof = (th: number) => {
     for (const od of [0, Math.PI]) if (wOknie(th, od, okno)) {
@@ -56,7 +56,7 @@ export function wiertloPlytkowe(p: WiertloPlytkoweP): Bryla {
   const czesci: [THREE.BufferGeometry, Mat][] = [[korpus, "korpus"], [kolnierz, "korpus"], [ch, "korpus"], [obw, "plytka"], [srod, "plytka"], [wk1, "ostrze"], [wk2, "ostrze"], [wylot(thW[0]), "ostrze"], [wylot(thW[1]), "ostrze"]];
   const naRowku = (y: number, od: number) => { const th = od + okno * 0.5 + obr(y); const r = prof(od + okno * 0.5) + 0.05; return new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r); };
   return {
-    czesci, wysokosc: yK + hK + lCh, dChwytu: 2 * rCh,
+    czesci, wysokosc: yK + hK + lCh, dChwytu: 2 * rCh, izo: [0.35, -0.5, -0.8],   // z tej strony widać rowek i obie płytki
     strefy: {
       1: (_, i) => i === 4,
       2: (_, i) => i === 3,

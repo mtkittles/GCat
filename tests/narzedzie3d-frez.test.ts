@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { frezGeometria, oprawkaER, profil, promienCzola, rdzen, skok, type Czolo, type FrezParam } from "@/components/narzedzie3d/geometria-frez";
+import { frezGeometria, profil, promienCzola, rdzen, skok, type Czolo, type FrezParam } from "@/components/narzedzie3d/geometria-frez";
 import { compileContent, renderContent } from "@/lib/mdx/compile";
 import { componentNames, diagramIds, mdxComponents } from "@/lib/mdx/components";
 import { liveSources } from "@/lib/mdx/live";
@@ -52,20 +52,13 @@ describe("bryła freza", () => {
     const { punkty } = frezGeometria(p);
     for (const pt of punkty.obwodowe) {
       const k = punkty.obwodowe.indexOf(pt);
-      const oczekiwany = (k * 2 * Math.PI) / 3 + (pt.y * Math.tan(Math.PI / 6)) / 5;
+      const oczekiwany = -((k * 2 * Math.PI) / 3 + (pt.y * Math.tan(Math.PI / 6)) / 5); // helisa prawa: kąt atan2(z, x) maleje z wysokością (prawe.ts)
       const kat = Math.atan2(pt.z, pt.x);
       expect(Math.cos(kat - oczekiwany)).toBeCloseTo(1, 6);
       expect(Math.hypot(pt.x, pt.z)).toBeCloseTo(5, 6);
     }
   });
-  it("oprawka ER dobrana do średnicy chwytu", () => {
-    expect([6, 10, 12, 16, 20, 25].map((d) => oprawkaER(d).er)).toEqual([16, 16, 25, 25, 32, 40]);
-  });
-  it("symulator buduje frezy z tej bryły i z oprawką ER", () => {
-    const sim = readFileSync("src/components/simulator/Sim3D.tsx", "utf8");
-    expect(sim).toContain("frezGeometria({");
-    expect(sim).toContain("oprawkaER(r * 2)");
-  });
+  it("symulator buduje frezy z tej bryły", () => { expect(readFileSync("src/components/simulator/narzedzia3d.ts", "utf8")).toContain("frezGeometria({"); });
 });
 
 describe("<Narzedzie3D> — modele frezów w artykułach", () => {

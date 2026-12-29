@@ -7,7 +7,8 @@
   i proporcje są poglądowe; kąty wierzchołkowe, nakrój 45°, stożek 60°, kąty przystawienia — z parametrów narzędzia.
 */
 import * as THREE from "three";
-import { frezGeometria, oprawkaER, type Czolo } from "./geometria-frez";
+import { frezPrzekroje, type Czolo } from "./geometria-frez";
+import { prawe } from "./prawe";
 import { czoloBiegunowe, wOstrzu, type CzoloP } from "./czolo";
 
 export type Mat = "ostrze" | "korpus" | "plytka";
@@ -123,7 +124,8 @@ const uPunktu = (p: THREE.Vector3, z: number, obrot = 0) => wOstrzu(Math.atan2(p
 /* ───────────── wiertło kręte ───────────── */
 export interface WiertloP { d: number; kat: number; lc?: number; beta?: number }
 /** Wiertło kręte: dwa rowki śrubowe, łysinki, rdzeń, ostrze stożkowe o kącie wierzchołkowym φ z przyłożeniem i ścinem. */
-export function wiertlo(p: WiertloP): Bryla {
+export const wiertlo = (p: WiertloP): Bryla => prawe(wiertloObrys(p));
+function wiertloObrys(p: WiertloP): Bryla {
   const R = p.d / 2, lc = p.lc ?? 4 * p.d, tg = Math.tan(rad(p.beta ?? 30)), rw = 0.18;
   // przekrój na pół obrotu (dwa ostrza): łysinka, grzbiet za łysinką, rowek do rdzenia, powierzchnia natarcia
   const profil = (th: number) => { const u = wOstrzu(th, 2);
@@ -171,7 +173,8 @@ export function wiertlo(p: WiertloP): Bryla {
 /* ───────────── nawiertak ───────────── */
 export interface NawiertakP { rodzaj: "nc" | "nakielek"; d: number; kat?: number }
 /** NC: krótki, dwa ostrza, stożek o kącie φn. Do nakiełków (DIN 333 forma A): część prowadząca, stożek 60°, chwyt. */
-export function nawiertak(p: NawiertakP): Bryla {
+export const nawiertak = (p: NawiertakP): Bryla => prawe(nawiertakObrys(p));
+function nawiertakObrys(p: NawiertakP): Bryla {
   const R = p.d / 2;
   if (p.rodzaj === "nc") return wiertloKrotkie(p.d, p.kat ?? 90);
   const rp = R * 0.4, lp = rp * 2.2, hc = (R - rp) / Math.tan(rad(30)); // część prowadząca z ostrzem 118°, stożek 60°
@@ -217,7 +220,8 @@ function wiertloKrotkie(d: number, kat: number): Bryla {
 /* ───────────── rozwiertak ───────────── */
 export interface RozwiertakP { d: number; z: number; lc?: number }
 /** Rozwiertak maszynowy: z ostrzy prostych z łysinkami, nakrój 45° na czole, duży rdzeń, nakiełek w czole. */
-export function rozwiertak(p: RozwiertakP): Bryla {
+export const rozwiertak = (p: RozwiertakP): Bryla => prawe(rozwiertakObrys(p));
+function rozwiertakObrys(p: RozwiertakP): Bryla {
   const R = p.d / 2, lc = p.lc ?? 3 * p.d, ch = Math.max(0.3, 0.06 * p.d);
   const prof = (th: number) => rowki(th, p.z, 0.72, 0.1, 0.985, 0.85);
   const ys = [...zakres(0, ch, 6), ...zakres(ch, lc, Math.min(200, Math.max(24, Math.ceil(lc / p.d * 6)))).slice(1), ...zakres(lc, lc + 0.5 * p.d, 6).slice(1)];
@@ -242,7 +246,8 @@ export interface GwintP { d: number; skok: number; rodzaj: "gwintownik" | "frez"
   Gwintownik: zwoje śrubowe (zarys 60°: wysokość ≈ 0,54 · P), nakrój stożkowy na 3 zwojach, rowki proste albo śrubowe.
   Frez do gwintów: zwoje pierścieniowe (bez skoku linii śrubowej) — gwint powstaje z interpolacji śrubowej G02/G03.
 */
-export function gwint(p: GwintP): Bryla {
+export const gwint = (p: GwintP): Bryla => prawe(gwintObrys(p));
+function gwintObrys(p: GwintP): Bryla {
   const R = p.d / 2, P = p.skok, h = 0.54 * P, rm = R - h, z = p.z ?? 3;
   const lc = p.lc ?? (p.rodzaj === "frez" ? 2 * p.d : 2.2 * p.d), nakroj = p.rodzaj === "gwintownik" ? 3 * P : 0;
   const tg = p.rowki === "srubowe" ? Math.tan(rad(40)) : p.rodzaj === "frez" ? Math.tan(rad(10)) : 0;
@@ -285,7 +290,8 @@ export interface FazowyP { d: number; kat: number; z: number; ostry?: boolean }
   Frez fazowy: proste ostrza na stożku o kącie α z przyłożeniem, głębokie rowki prowadzące wiór w górę i wybiegające
   w chwyt; czubek ścięty (rt) albo ostry (frez grawerski V).
 */
-export function fazowy(p: FazowyP): Bryla {
+export const fazowy = (p: FazowyP): Bryla => prawe(fazowyObrys(p));
+function fazowyObrys(p: FazowyP): Bryla {
   const R = p.d / 2, rt = p.ostry ? 0 : 0.12 * R;
   const prof = (th: number) => rowki(th, p.z, p.z <= 2 ? 0.32 : 0.45, 0.06, 0.96, 0.7);
   const rim = (th: number) => prof(th) * R;
@@ -316,7 +322,8 @@ export function fazowy(p: FazowyP): Bryla {
 /* ───────────── frez tarczowy i teowy ───────────── */
 export interface TarczowyP { rodzaj: "teowy" | "tarczowy"; d: number; b: number; z?: number }
 /** Teowy: tarcza na szyjce i chwycie. Tarczowy: tarcza z otworem na trzpieniu frezarskim. Ostrza na obwodzie i po bokach. */
-export function tarczowy(p: TarczowyP): Bryla {
+export const tarczowy = (p: TarczowyP): Bryla => prawe(tarczowyObrys(p));
+function tarczowyObrys(p: TarczowyP): Bryla {
   const R = p.d / 2, b = p.b, z = p.z ?? (p.rodzaj === "teowy" ? 8 : 16);
   const tarcza = obrotowa({ ys: zakres(0, b, 6), N: z * 24, dol: "plaskie", r: (th) => rowki(th, z, 0.84, 0.04, 0.985, 0.9) * R });
   // ostrza boczne: naprzemiennie ząbki wystające z obu stron tarczy (poglądowo — krótkie żebra)
@@ -617,8 +624,10 @@ export function glowica(p: GlowicaP): Bryla {
 }
 
 /* ───────────── frez trzpieniowy (S2) w tym samym formacie ───────────── */
-export function frez(p: { d: number; z: number; beta: number; czolo: Czolo; re?: number; lc?: number }): Bryla {
-  const f = frezGeometria({ d: p.d, z: p.z, beta: p.beta, czolo: p.czolo, re: p.re ?? Math.max(0.5, Math.round(p.d * 0.1 * 2) / 2), lc: p.lc ?? 2 * p.d, szyjka: 0.5 * p.d, chwyt: 2.5 * p.d });
+type FrezP = { d: number; z: number; beta: number; czolo: Czolo; re?: number; lc?: number };
+export const frez = (p: FrezP): Bryla => prawe(frezObrys(p));
+function frezObrys(p: FrezP): Bryla {
+  const f = frezPrzekroje({ d: p.d, z: p.z, beta: p.beta, czolo: p.czolo, re: p.re ?? Math.max(0.5, Math.round(p.d * 0.1 * 2) / 2), lc: p.lc ?? 2 * p.d, szyjka: 0.5 * p.d, chwyt: 2.5 * p.d });
   const k = f.punkty;
   const R = p.d / 2, lc = p.lc ?? 2 * p.d, yW = lc + 0.45 * p.d, yC = yW + 0.5 * p.d, tgb = Math.tan(rad(p.beta)), s = (Math.PI * 2) / p.z;
   const kulisty = p.czolo === "kuliste";
@@ -638,6 +647,5 @@ export function frez(p: { d: number; z: number; beta: number; czolo: Czolo; re?:
   };
 }
 
-export { oprawkaER };
 /** pomocnicze dla brył w innych plikach (plytkowe.ts) */
 export { chwyt, gladko, liczba, naObwodzie, plytkaPryzma, pole, rXZ, srednica, wzdluz, zakres, zaokraglij };

@@ -91,18 +91,23 @@ export class Walek3D implements Model3D {
     }
   }
 
-  /** Nóż w płaszczyźnie osi: grubość trzonka układa się plastrami w głąb, powierzchnia natarcia jest od patrzącego. */
+  /**
+    Nóż w płaszczyźnie osi, jak przy M03 i głowicy za osią: natarcie płytki zwrócone od patrzącego, oprawka przed nią, dlatego
+    przezroczysta (ten sam układ co w symulatorze, simulator/narzedzia3d.ts).
+  */
   private nozNa(c: CanvasRenderingContext2D, P: (z: number, x: number, y?: number) => [number, number], s: number, z: number, x: number, st: Klatka3D["st"], kol: Klatka3D["kol"], jas: (v: number) => string) {
     const { plytka, oprawka, krawedz, otwor } = this.noz, obrys = (p: Pkt[], y: number) => { linia(c, p.map(([a, b]) => P(z + a, x + b, y))); };
     c.save(); c.globalAlpha = st.narzedzie;
-    const krok = Math.max(0.5, 0.9 / s);
-    for (let y = 14; y > 0; y -= krok) { c.fillStyle = jas(46 + 10 * (1 - y / 14)); obrys(oprawka, y); c.closePath(); c.fill(); }
-    const [xa, ya] = P(z, x + 6), [xb, yb] = P(z + 32, x + 40), g = c.createLinearGradient(xa, ya, xb, yb); g.addColorStop(0, jas(120)); g.addColorStop(1, jas(74));
-    c.fillStyle = g; obrys(oprawka, 0); c.closePath(); c.fill(); c.strokeStyle = jas(150); c.lineWidth = 0.8; c.stroke();
-    c.fillStyle = jas(216); obrys(plytka, -0.6); c.closePath(); c.fill(); c.strokeStyle = jas(60); c.lineWidth = 0.8; c.stroke();
-    if (otwor) { c.fillStyle = jas(92); c.beginPath(); for (let k = 0; k <= 20; k++) { const a = (k / 20) * TAU, [u, v] = P(z + otwor.c[0] + otwor.r * Math.cos(a), x + otwor.c[1] + otwor.r * Math.sin(a), -0.6); if (k) c.lineTo(u, v); else c.moveTo(u, v); } c.fill(); }
+    const krok = Math.max(0.5, 0.9 / s), G = 4.7; // grubość płytki w głąb
+    c.fillStyle = jas(92); for (let y = G; y > 0; y -= krok) { obrys(plytka, y); c.closePath(); c.fill(); }
+    c.fillStyle = jas(204); obrys(plytka, 0); c.closePath(); c.fill(); c.strokeStyle = jas(60); c.lineWidth = 0.8; c.stroke();
+    if (otwor) { c.fillStyle = jas(92); c.beginPath(); for (let k = 0; k <= 20; k++) { const a = (k / 20) * TAU, [u, v] = P(z + otwor.c[0] + otwor.r * Math.cos(a), x + otwor.c[1] + otwor.r * Math.sin(a)); if (k) c.lineTo(u, v); else c.moveTo(u, v); } c.fill(); }
     // pracuje tylko krawędź przy narożu, na długości około głębokości skrawania
-    if (st.skrawa) { const [a, b] = krawedz, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(1, 4 / L); c.strokeStyle = kol.akcent; c.lineWidth = 2.6; c.lineCap = "round"; linia(c, [P(z, x, -0.6), P(z + a[0], x + a[1], -0.6), P(z + a[0] + (b[0] - a[0]) * t, x + a[1] + (b[1] - a[1]) * t, -0.6)]); c.stroke(); }
+    if (st.skrawa) { const [a, b] = krawedz, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(1, 4 / L); c.strokeStyle = kol.akcent; c.lineWidth = 2.6; c.lineCap = "round"; linia(c, [P(z, x), P(z + a[0], x + a[1]), P(z + a[0] + (b[0] - a[0]) * t, x + a[1] + (b[1] - a[1]) * t)]); c.stroke(); }
+    // oprawka od strony patrzącego: wszystkie plastry w jednej ścieżce, więc krycie się nie sumuje
+    const pelna = c.globalAlpha; c.globalAlpha = pelna * (kol.jasny ? 0.5 : 0.56); c.fillStyle = jas(96); c.beginPath();
+    for (let y = 0; y >= -14; y -= krok) { oprawka.forEach(([a, b], i) => { const q = P(z + a, x + b, y); if (i) c.lineTo(...q); else c.moveTo(...q); }); c.closePath(); }
+    c.fill(); c.globalAlpha = pelna * 0.55; obrys(oprawka, -14); c.closePath(); c.strokeStyle = jas(120); c.lineWidth = 0.9; c.stroke();
     c.restore();
   }
 }
