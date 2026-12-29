@@ -39,7 +39,7 @@ export type CytatBib = [miejsce: number, co: string, gdzie?: string];
 export type Kolejnosc = "cytowania" | "nazwa";
 export interface FiltrBib { q: string; rodzaj: RodzajZrodla | ""; miejsce: RodzajMiejsca | ""; kolejnosc: Kolejnosc }
 
-/** Do porównań: małe litery, bez znaków diakrytycznych (Ł osobno, NFD go nie rozkłada), Ø jak ⌀. */
+/** Do porównań: małe litery, bez znaków diakrytycznych (Ł osobno, NFD go nie rozkłada), przekreślone o z klawiatury jak ⌀. */
 export const szukBib = (t: string) => t.toLocaleLowerCase("pl").replace(/ł/g, "l").replace(/ø/g, "⌀").normalize("NFD").replace(/\p{M}/gu, "");
 
 /** Każde słowo zapytania musi wystąpić w opisie źródła albo w tytule strony, która je cytuje. */

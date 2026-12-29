@@ -48,6 +48,15 @@ export async function serwis<T extends { url: string }>(lista: T[], pytaj: (url:
   return out;
 }
 
+/** Kopia strony w Internet Archive: adres zastępczy, gdy dokument zniknął. */
+export async function kopia(url: string, pobierz: typeof fetch = fetch): Promise<string | null> {
+  try {
+    const r = await pobierz(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(CZAS), headers: { "User-Agent": AGENT } });
+    const k = ((await r.json()) as { archived_snapshots?: { closest?: { available: boolean; status: string; url: string } } }).archived_snapshots?.closest;
+    return k?.available && k.status === "200" ? k.url.replace(/^http:/, "https:") : null;
+  } catch { return null; }
+}
+
 export interface Odnosnik { url: string; id: string; skrot: string; strony: string[] }
 /** Adresy bez powtórzeń, z nazwą źródła i stronami serwisu, które go używają. */
 export function odnosniki(): Odnosnik[] {
@@ -57,8 +66,8 @@ export function odnosniki(): Odnosnik[] {
   return [...out.values()];
 }
 
-export function raport(wyniki: { o: Odnosnik; w: Wynik }[], dzien: string): { tekst: string; martwe: number; niepewne: number } {
-  const wiersz = ({ o, w }: { o: Odnosnik; w: Wynik }) => `- [ ] \`${o.id}\` ${o.skrot}: ${w.stan === "ok" ? "" : w.powod}\n  ${o.url}\n  cytuje: ${o.strony.slice(0, 5).map((s) => `[${s}](https://gcat.pl${s})`).join(", ")}${o.strony.length > 5 ? ` i ${o.strony.length - 5} innych` : ""}`;
+export function raport(wyniki: { o: Odnosnik; w: Wynik; k?: string | null }[], dzien: string): { tekst: string; martwe: number; niepewne: number } {
+  const wiersz = ({ o, w, k }: { o: Odnosnik; w: Wynik; k?: string | null }) => `- [ ] \`${o.id}\` ${o.skrot}: ${w.stan === "ok" ? "" : w.powod}\n  ${o.url}\n  kopia w Internet Archive: ${k ?? "brak"}\n  cytuje: ${o.strony.slice(0, 5).map((s) => `[${s}](https://gcat.pl${s})`).join(", ")}${o.strony.length > 5 ? ` i ${o.strony.length - 5} innych` : ""}`;
   // zgłoszenie na GitHubie mieści 65 tys. znaków, więc długa lista jest krótka w zapisie
   const krotko = ({ o, w }: { o: Odnosnik; w: Wynik }) => `- \`${o.id}\` ${w.stan === "ok" ? "" : w.powod}: ${o.url}`;
   const m = wyniki.filter((x) => x.w.stan === "martwy"), n = wyniki.filter((x) => x.w.stan === "niepewny");
@@ -71,7 +80,7 @@ export function raport(wyniki: { o: Odnosnik; w: Wynik }[], dzien: string): { te
 }
 
 async function main() {
-  const lista = odnosniki(), wedlug = new Map<string, Odnosnik[]>(), wyniki: { o: Odnosnik; w: Wynik }[] = [];
+  const lista = odnosniki(), wedlug = new Map<string, Odnosnik[]>(), wyniki: { o: Odnosnik; w: Wynik; k?: string | null }[] = [];
   for (const o of lista) { const h = new URL(o.url).host; wedlug.set(h, [...(wedlug.get(h) ?? []), o]); }
   const serwisy = [...wedlug.values()].sort((a, b) => b.length - a.length);
   await Promise.all(Array.from({ length: NARAZ }, async () => {
@@ -79,7 +88,7 @@ async function main() {
   }));
   // druga próba po przerwie: chwilowa awaria nie trafia na listę
   await spij(20_000);
-  for (const x of wyniki.filter((y) => y.w.stan === "martwy")) { x.w = await sprawdz(x.o.url); await spij(PRZERWA); }
+  for (const x of wyniki.filter((y) => y.w.stan === "martwy")) { x.w = await sprawdz(x.o.url); if (x.w.stan === "martwy") x.k = await kopia(x.o.url); await spij(PRZERWA); }
   wyniki.sort((a, b) => a.o.id.localeCompare(b.o.id));
   const r = raport(wyniki, new Date().toISOString().slice(0, 10));
   writeFileSync("odnosniki.md", r.tekst);
