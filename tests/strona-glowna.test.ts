@@ -80,7 +80,7 @@ describe("strona główna — paczka 7 audytu", () => {
     for (const C of [PodgladCnc, PodgladTech, PodgladPomiar]) {
       const h = renderToStaticMarkup(createElement(C)); expect(h).not.toMatch(/font-size/); for (const m of h.matchAll(/<text/g)) expect(h.lastIndexOf('class="pv-code pg-kod', m.index)).toBeGreaterThan(0);
     }
-    expect(renderToStaticMarkup(createElement(PodgladTech))).toContain("nt-rowek"); const css = readFileSync("src/app/pulpit.css", "utf8"); expect(css).toMatch(/\.pg-kod text \{ font-size: 16px/); expect(css).toMatch(/\.pg-bloki text \{ font-size: 14\.5px/);
+    expect(renderToStaticMarkup(createElement(PodgladTech))).toContain("nt-rowek"); const css = readFileSync("src/app/pulpit.css", "utf8"); expect(css).toMatch(/\.pg-kod text \{ font-size: 16px/); expect(css).toMatch(/\.pg-bloki text \{ font-size: 15\.2px/);
   });
   it("źródła: najwyżej 12 najczęściej cytowanych wydawców, bez czasopism", () => {
     const n = najmocniejsi(Object.values(sources).map((s) => s.author)); expect(n.length).toBeLessThanOrEqual(12); expect(n.slice(0, 3)).toEqual(["Sandvik Coromant", "Mitsubishi Materials", "ISCAR"]);
