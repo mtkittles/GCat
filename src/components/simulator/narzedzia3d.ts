@@ -17,8 +17,8 @@ export interface Bryla3 {
   geo: THREE.BufferGeometry;
   /** gaśnięcie oprawki wzdłuż `os`: x — od, y — do, z — koniec zapisu głębi */
   znika: THREE.Vector3; os: THREE.Vector3;
-  /** krycie oprawki; na tokarce przy M03 leży między patrzącym a ostrzem, dlatego jest przezroczysta */
-  krycie: number;
+  /** nóż tokarski: po której stronie płytki (oś z sceny) leży oprawka; z tej strony zasłania ostrze i prześwituje (`krycieOprawki`). 0 — nie zasłania */
+  strona: -1 | 0 | 1;
   /** liczba ostrzy (tempo obrotu na podglądzie), promień, wysokość czoła oprawki nad wierzchołkiem */
   z: number; r: number; wys: number;
 }
@@ -109,6 +109,14 @@ function noz(tool: Tool): Czesc[] {
   return cz;
 }
 
+/** Najmniejsze krycie oprawki noża: ma wyglądać jak metal, a ostrze i miejsce skrawania mają być pod nią widoczne (Łukasz, 2026-12-29). */
+export const KRYCIE = { jasny: 0.55, ciemny: 0.62 } as const;
+/** Krycie oprawki dla kierunku patrzenia: `kz` — składowa z kierunku od noża do kamery (−1…1). Od strony ostrza oprawka jest pełna. */
+export function krycieOprawki(strona: -1 | 0 | 1, kz: number, jasny: boolean): number {
+  if (!strona) return 1;
+  const t = Math.min(1, Math.max(0, (kz * strona + 0.1) / 0.3)); return 1 - (1 - KRYCIE[jasny ? "jasny" : "ciemny"]) * t * t * (3 - 2 * t);
+}
+
 const zakresOprawki = (g: THREE.BufferGeometry, k: "x" | "y") => {
   const p = g.getAttribute("position") as THREE.BufferAttribute; let a = Infinity, b = -Infinity;
   for (const q of g.groups) if (q.materialIndex === 1) for (let i = q.start; i < q.start + q.count; i++) { const v = k === "x" ? p.getX(i) : p.getY(i); if (v < a) a = v; if (v > b) b = v; }
@@ -124,9 +132,9 @@ export function narzedzie3d(tool: Tool, mode: SimMode, kier: "cw" | "ccw" = "cw"
     const czesci = noz(tool), dol = kier === "cw"; if (dol) for (const g of new Set(czesci.map(([g]) => g))) odbij(g);
     const geo = zGrupami(czesci), wzdluz = tool.kind === "boring" || (tool.kind === "threading" && tool.tip === 6), [a, b] = zakresOprawki(geo, wzdluz ? "x" : "y");
     const jest = b > a, h = b - a;
-    return { geo, os: wzdluz ? OX : OY, znika: !jest ? BEZ.clone() : wzdluz ? new THREE.Vector3(b - 16, b - 1, 1e6) : new THREE.Vector3(a + Math.min(20, h * 0.35), a + Math.min(46, h * 0.9), 1e6), krycie: dol && jest && !wzdluz ? 0.3 : 1, z: 1, r: 1, wys: 0 };
+    return { geo, os: wzdluz ? OX : OY, znika: !jest ? BEZ.clone() : wzdluz ? new THREE.Vector3(b - 16, b - 1, 1e6) : new THREE.Vector3(a + Math.min(20, h * 0.35), a + Math.min(46, h * 0.9), 1e6), strona: !jest || wzdluz ? 0 : dol ? 1 : -1, z: 1, r: 1, wys: 0 };
   }
   const n = obrotowe(tool), geo = zGrupami(zOprawka(n)), zn = n.op?.znika, v = zn ? new THREE.Vector3(n.wys + zn.od, n.wys + zn.do, n.wys + zn.glebia) : BEZ.clone();
-  if (mode === "lathe") { geo.rotateZ(-Math.PI / 2); return { geo, os: OX, znika: v, krycie: 1, z: n.z, r: n.r, wys: n.wys }; } // wiertło w osi wałka, wierzchołkiem ku uchwytowi
-  return { geo, os: OY, znika: v, krycie: 1, z: n.z, r: n.r, wys: n.wys };
+  if (mode === "lathe") { geo.rotateZ(-Math.PI / 2); return { geo, os: OX, znika: v, strona: 0, z: n.z, r: n.r, wys: n.wys }; } // wiertło w osi wałka, wierzchołkiem ku uchwytowi
+  return { geo, os: OY, znika: v, strona: 0, z: n.z, r: n.r, wys: n.wys };
 }

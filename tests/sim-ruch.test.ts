@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { parseProgram } from "@/lib/parser";
 import { kierunkiNarzedzi, Naped, obrotPrzy, tempo } from "@/components/simulator/wrzeciono3d";
-import { narzedzie3d } from "@/components/simulator/narzedzia3d";
+import { KRYCIE, krycieOprawki, narzedzie3d } from "@/components/simulator/narzedzia3d";
 import { ER, oprawkaER, oprawkaWeldon, srednicaWeldon, wielkoscER } from "@/components/simulator/oprawki3d";
 import { ksztaltWiora, Wiory, zrodloWiora, type Miejsce3 } from "@/components/simulator/wiory3d";
 import { Chlodziwo, dysze } from "@/components/simulator/chlodziwo3d";
@@ -51,7 +51,11 @@ describe("nóż na tokarce z głowicą za osią", () => {
   for (const k of ["turning", "grooving", "boring", "threading"] as const) it(`${k}: przy M03 płytka od patrzącego, przy M04 do patrzącego, obrys ten sam`, () => {
     const a = narzedzie3d(makeTool(k), "lathe", "cw"), b = narzedzie3d(makeTool(k), "lathe", "ccw"), A = bb(a.geo), B = bb(b.geo);
     expect(A.min.z).toBeCloseTo(-B.max.z, 5); expect(A.max.z).toBeCloseTo(-B.min.z, 5); expect([A.min.x, A.max.y]).toEqual([B.min.x, B.max.y]);
-    if (k === "turning") { expect(grupa(b.geo, 2, "z")[1]).toBeCloseTo(0, 5); expect(grupa(a.geo, 2, "z")[0]).toBeCloseTo(0, 5); expect(a.krycie).toBeLessThan(0.5); expect(b.krycie).toBe(1); }
+    if (k === "turning") { expect(grupa(b.geo, 2, "z")[1]).toBeCloseTo(0, 5); expect(grupa(a.geo, 2, "z")[0]).toBeCloseTo(0, 5); expect([a.strona, b.strona]).toEqual([1, -1]); }
+  });
+  it("oprawka prześwituje tylko z tej strony, z której zasłania ostrze, i nigdy nie znika", () => {
+    for (const j of [true, false]) { expect(krycieOprawki(1, 0.8, j)).toBeCloseTo(KRYCIE[j ? "jasny" : "ciemny"], 6); expect(krycieOprawki(1, -0.8, j)).toBe(1); expect(krycieOprawki(-1, 0.8, j)).toBe(1); expect(krycieOprawki(-1, -0.8, j)).toBeLessThan(0.7); expect(krycieOprawki(0, 0.8, j)).toBe(1); }
+    expect(KRYCIE.jasny).toBeGreaterThanOrEqual(0.5); for (let k = -1; k < 1; k += 0.05) expect(krycieOprawki(1, k + 0.05, true)).toBeLessThanOrEqual(krycieOprawki(1, k, true) + 1e-9);
   });
   it("wiertło jest bryłą w osi wałka, wierzchołkiem w punkcie programu", () => {
     const b = bb(narzedzie3d({ ...makeTool("drill"), d: 12, len: 45 }, "lathe").geo); expect(b.min.x).toBeCloseTo(0, 3); expect(b.max.x).toBeGreaterThan(60); expect(b.max.z).toBeGreaterThan(5.9); expect(b.min.y).toBeCloseTo(-b.max.y, 0);

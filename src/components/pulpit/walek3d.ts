@@ -105,7 +105,7 @@ export class Walek3D implements Model3D {
     // pracuje tylko krawędź przy narożu, na długości około głębokości skrawania
     if (st.skrawa) { const [a, b] = krawedz, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(1, 4 / L); c.strokeStyle = kol.akcent; c.lineWidth = 2.6; c.lineCap = "round"; linia(c, [P(z, x), P(z + a[0], x + a[1]), P(z + a[0] + (b[0] - a[0]) * t, x + a[1] + (b[1] - a[1]) * t)]); c.stroke(); }
     // oprawka od strony patrzącego: wszystkie plastry w jednej ścieżce, więc krycie się nie sumuje
-    const pelna = c.globalAlpha; c.globalAlpha = pelna * (kol.jasny ? 0.26 : 0.4); c.fillStyle = jas(96); c.beginPath();
+    const pelna = c.globalAlpha; c.globalAlpha = pelna * (kol.jasny ? 0.5 : 0.56); c.fillStyle = jas(96); c.beginPath();
     for (let y = 0; y >= -14; y -= krok) { oprawka.forEach(([a, b], i) => { const q = P(z + a, x + b, y); if (i) c.lineTo(...q); else c.moveTo(...q); }); c.closePath(); }
     c.fill(); c.globalAlpha = pelna * 0.55; obrys(oprawka, -14); c.closePath(); c.strokeStyle = jas(120); c.lineWidth = 0.9; c.stroke();
     c.restore();

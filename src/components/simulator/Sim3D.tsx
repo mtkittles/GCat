@@ -24,7 +24,7 @@ import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { threadHoles, type ThreadHole } from "./gwint3d";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
 import { dotyk, ILE_WIOROW, parametryJakosci, useEfekt3d, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, WYGLAD_WGLEBIENIE, type MaterialPolf } from "./wyglad3d";
-import { narzedzie3d, safe, type Bryla3 } from "./narzedzia3d";
+import { krycieOprawki, narzedzie3d, safe, type Bryla3 } from "./narzedzia3d";
 import { kierunkiNarzedzi, Naped, obrotPrzy, tempo, type Obrot } from "./wrzeciono3d";
 import { ksztaltWiora, wielkoscWiora, Wiory, type Miejsce3 } from "./wiory3d";
 import { Chlodziwo, dysze } from "./chlodziwo3d";
@@ -114,7 +114,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   /** scena, do której należą policzone bryły */
   const brylyDla = useRef<object | null>(null);
   const voxMeshT = useRef(0);
-  const viewApi = useRef<((v: "iso" | "top" | "front" | "side" | "fit") => void) | null>(null);
+  const viewApi = useRef<((v: Widok3) => void) | null>(null);
   // pomiar w 3D: kliknięcia na powierzchni detalu (współrzędne w grupie detalu — obracają się razem ze stołem)
   const [measure, setMeasure] = useState(false);
   const [tool3, setTool3] = useState<Tool3>("dist");
@@ -190,8 +190,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     uchwytN.add(toolMesh); let brylaN: Bryla3 | null = null, wjazd = 0;
     const zaloz = (b: Bryla3, wj: boolean) => {
       if (b === brylaN) return;
-      wj &&= !!brylaN; brylaN = b; toolMesh.geometry = b.geo; glebia.geometry = b.geo; znika.current.value.copy(b.znika); znika.current.os.value.copy(b.os); oprN.opacity = wglN.opacity = b.krycie < 1 && !jasny ? 0.5 : b.krycie; // na ciemnym tle ciemna oprawka potrzebuje więcej krycia
-      wjazd = wj ? 1 : 0;
+      wj &&= !!brylaN; brylaN = b; toolMesh.geometry = b.geo; glebia.geometry = b.geo; znika.current.value.copy(b.znika); znika.current.os.value.copy(b.os);  wjazd = wj ? 1 : 0;
       if (mode === "lathe") toolMesh.rotation.y = 0;
     };
     if (mode === "mill") {
@@ -217,9 +216,10 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const apply = (v: Widok3) => {
       lastView = v;
       const w = el.clientWidth || W, h = el.clientHeight || H, waski = w < 560, tok = mode === "lathe";
-      const dir = v === "top" ? new THREE.Vector3(0, 1, 0.001) : v === "front" ? new THREE.Vector3(0, 0.15, 1) : v === "side" ? new THREE.Vector3(1, 0.15, 0)
-        : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
-      const k = kadr(punkty, dir, camera.fov, camera.aspect, [Math.min(0.2, 54 / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
+      // „Dopasuj” zostawia kierunek patrzenia i zmienia tylko odległość
+      const dir = v === "fit" ? camera.position.clone().sub(controls.target).normalize() : v === "top" ? new THREE.Vector3(0, 1, 0.001) : v === "front" ? new THREE.Vector3(0, 0.15, 1) : v === "side" ? new THREE.Vector3(1, 0.15, 0)
+        : v === "ostrze" ? new THREE.Vector3(0.5, 0.36, -0.8 * (brylaN?.strona || 1)) : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
+      const k = kadr(punkty, dir, camera.fov, camera.aspect, [Math.min(0.24, Math.max(54, (el.parentElement?.querySelector<HTMLElement>(".view3d-bar")?.offsetHeight ?? 0) + 18) / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
       camera.position.copy(k.poz); controls.target.copy(k.cel); controls.update(); dirty = true;
     };
     // pomiar: stuknięcie/kliknięcie bez przeciągania — punkt na powierzchni półfabrykatu
@@ -316,6 +316,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       }
       return zmiana;
     };
+    /** Oprawka noża prześwituje tylko wtedy, gdy stoi między kamerą a ostrzem; po obróceniu modelu na drugą stronę jest pełna. */
+    const ustawKrycie = () => { const d = camera.position.clone().sub(uchwytN.position); oprN.opacity = wglN.opacity = krycieOprawki(brylaN?.strona ?? 0, d.z / (d.length() || 1), jasny); };
     const loop = (t = 0) => {
       try {
         const dt = klatka ? Math.min(0.05, (t - klatka) / 1000) : 1 / 60;
@@ -326,7 +328,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const moved = controls.update();
         // po puszczeniu i wygaszeniu bezwładności — z powrotem pełna gęstość pikseli, jedna ostra klatka
         if (koniecRuchu && !moved && !ruchKamery.current) { koniecRuchu = false; if (renderer.getPixelRatio() !== pikseleSpoczynek) { renderer.setPixelRatio(pikseleSpoczynek); dirty = true; } }
-        if (dirty || moved) { dirty = false; renderer.render(scene, camera); }
+        if (dirty || moved) { dirty = false; ustawKrycie(); renderer.render(scene, camera); }
       } catch { queueMicrotask(() => setFailed("error")); return; }
       raf = requestAnimationFrame(loop);
     };
@@ -337,7 +339,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       renderer.setSize(w, h); okno = poZmianieOkna(camera, okno, w, h, touched);
       if (!touched) apply(lastView);
       // zmiana rozmiaru czyści płótno, więc obraz od razu, bez pustej klatki
-      dirty = false; renderer.render(scene, camera);
+      dirty = false; ustawKrycie(); renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
@@ -714,7 +716,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     st.render();
   };
 
-  const setView = (v: "iso" | "top" | "front" | "side" | "fit") => {
+  const setView = (v: Widok3) => {
     const api = viewApi.current; if (api) api(v);
   };
 
@@ -867,7 +869,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         <details className="view3d-menu">
           <summary aria-label="Widok 3D">Widok ▾</summary>
           <div className="view3d-pop">
-            {([["iso", "Izometria"], ["top", "Z góry"], ["front", "Z przodu"], ["side", "Z boku"], ["fit", "Dopasuj"]] as const).map(([k, l]) => (
+            {([["iso", "Izometria"], ["top", "Z góry"], ["front", "Z przodu"], ["side", "Z boku"], ...(mode === "lathe" ? [["ostrze", "Od strony ostrza"] as const] : []), ["fit", "Dopasuj"]] as const).map(([k, l]) => (
               <button key={k} onClick={(e) => { setView(k); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}>{l}</button>
             ))}
             <button onClick={toggleGhost} aria-pressed={ghost}>{ghost ? "Materiał pełny" : "Materiał przezroczysty"}</button>
@@ -878,11 +880,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
             <button onClick={(e) => { setMeasure((v) => !v); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }} aria-pressed={measure}>{measure ? "Zakończ pomiar" : "Pomiar (odległość, kąt, ⌀)"}</button>
           </div>
         </details>
-        <div className="view3d-bar">
+        {/* dwie grupy: widoki i to, co widać; gdy pasek się nie mieści, druga schodzi do drugiego rzędu */}
+        <div className="view3d-bar"><div>
           {([["iso", "Izo"], ["top", "Góra"], ["front", "Przód"], ["side", "Bok"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setView(k)}>{l}</button>
           ))}
-          <button onClick={() => setView("fit")} title="Dopasuj widok">Dopasuj</button>
+          {mode === "lathe" && <button onClick={() => setView("ostrze")} title="Kamera po stronie natarcia płytki: widać ostrze i spływający wiór">Od ostrza</button>}
+          <button onClick={() => setView("fit")} title="Cały detal w kadrze, z tej samej strony">Dopasuj</button>
+          </div><div>
           <button onClick={toggleGhost} aria-pressed={ghost} title="Półfabrykat półprzezroczysty — widać gotowy detal w jego wnętrzu">
             Przezroczysty
           </button>
@@ -891,7 +896,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           <button onClick={() => setWioryOn(!wioryOn)} aria-pressed={wioryOn} title="Wióry podczas odtwarzania. Kształt zależy od zabiegu i materiału, wielkość, lot i obroty na podglądzie są poglądowe">Wióry</button>
           {maCiecz && <button onClick={() => setCieczOn(!cieczOn)} aria-pressed={cieczOn} title="Strugi chłodziwa w blokach z włączonym M08">Chłodziwo</button>}
           <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">Miara</button>
-        </div>
+        </div></div>
         {(measure || meas.length > 0) && (
           <div className="m3d" aria-live="polite">
             {measure && (
@@ -928,7 +933,7 @@ function webglAvailable() {
   } catch { return false; }
 }
 
-type Widok3 = "iso" | "top" | "front" | "side" | "fit";
+type Widok3 = "iso" | "top" | "front" | "side" | "ostrze" | "fit";
 /** Osie układu programu w scenie (three: Y w górę): frezarka X, Y od patrzącego, Z w górę; tokarka Z wzdłuż wałka, X w górę. */
 const OSIE: Record<SimMode, { n: string; kier: [number, number, number]; kolor: string }[]> = {
   mill: [{ n: "X", kier: [1, 0, 0], kolor: "#EF4444" }, { n: "Y", kier: [0, 0, -1], kolor: "#22C55E" }, { n: "Z", kier: [0, 1, 0], kolor: "#38BDF8" }],
