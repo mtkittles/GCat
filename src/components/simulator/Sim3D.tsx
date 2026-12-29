@@ -17,6 +17,7 @@ import { carve, millMeta, ostre } from "./heightmap";
 import { glebiaOprawki, materialPolfabrykatu, materialZnikajacy, PlytkaMapy, WalekProfilu, zarysWalka } from "./polfabrykat3d";
 import { kadr, osie, otoczenie, podloga, swiatlo } from "./scena3d";
 import { tor3d, type Tor3D } from "./tor3d";
+import { DOJAZD, innyProgram, poZmianieOkna, tlumienie, zapamietaj, zapamietana, type Okno } from "./kamera3d";
 import { uchwyt3d } from "./uchwyt3d";
 import { angleAt, carveCyl, cylInit, cylMesh, cylMeta, cylUpdate, fixtureOf, isCyl, type CylMeta } from "./cylinder";
 import type { SimMode } from "./Simulator";
@@ -92,6 +93,9 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
   const threadKey = useRef("");
+  /** inny program: widok ustawiony przez użytkownika przestaje obowiązywać */
+  const innyRef = useRef<(() => void) | null>(null);
+  const zrodlo = useRef(source);
   /** podłoga, światło i kadr dopasowane do tego, co stoi na scenie: `calosc` z uchwytem albo stołem, `y` — poziom podłogi */
   const frameRef = useRef<((calosc: THREE.Box3, y: number, punkty?: THREE.Vector3[]) => void) | null>(null);
   const lastFrameKey = useRef<string | null>(null);
@@ -149,7 +153,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, W / H, 1, 8000);
-    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+    const controls = new OrbitControls(camera, renderer.domElement);
     const envTex = otoczenie(renderer, jasny);
     scene.environment = envTex; scene.environmentIntensity = jasny ? 0.92 : 0.95;
     const lampa = swiatlo(scene, jasny, cienie), ziemia = podloga(scene, jasny, cienie);
@@ -175,8 +179,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     znika.current.value.copy(gdzieZnika(toolGeo, mode));
     const nic = new THREE.MeshBasicMaterial({ visible: false }), glebia = new THREE.Mesh(toolGeo, [nic, glebiaOprawki(znika.current), nic]); glebia.renderOrder = 4; glebia.raycast = () => {}; toolMesh.add(glebia); toolMesh.renderOrder = 5;
     toolMesh.castShadow = true; toolMesh.receiveShadow = true;
-    // cień rzuca samo narzędzie; oprawka zakryłaby nim pół detalu
-    toolMesh.onBeforeShadow = (_r, _o, _c, _s, _g, glebia, grupa) => { glebia.depthWrite = (grupa as unknown as { materialIndex?: number } | null)?.materialIndex !== 1; };
+    // cień rzuca samo narzędzie; oprawka zakryłaby nim pół detalu (korpus głowicy frezowej to narzędzie, nie oprawka)
+    toolMesh.onBeforeShadow = (_r, _o, _c, _s, _g, glebia, grupa) => { glebia.depthWrite = (grupa as unknown as { materialIndex?: number } | null)?.materialIndex !== 1 || (mode === "mill" && znika.current.value.z > 1e5); };
     toolMesh.onAfterShadow = (_r, _o, _c, _s, _g, glebia) => { glebia.depthWrite = true; };
     if (mode === "mill") {
       toolMesh.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
@@ -245,14 +249,18 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     };
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
-    // dopóki użytkownik nie obrócił widoku, zmiana proporcji okna kadruje detal od nowa
-    let touched = false;
+    // Dopóki użytkownik nie ustawił widoku, zmiana okna i detalu kadruje od nowa. Potem kamera stoi (kamera3d.ts):
+    // nowy kadr daje tylko przycisk widoku albo inny program.
+    let touched = false, okno: Okno = { w: W, h: H }, puszczona = 0;
     controls.addEventListener("start", () => {
-      touched = true; ruchKamery.current = true;
-      if (renderer.getPixelRatio() !== pikseleRuch) renderer.setPixelRatio(pikseleRuch);
+      touched = true; ruchKamery.current = true; puszczona = 0; controls.enableDamping = true;
+      if (renderer.getPixelRatio() !== pikseleRuch) { renderer.setPixelRatio(pikseleRuch); dirty = true; } // zmiana gęstości czyści płótno
     });
-    controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; });
-    viewApi.current = (v) => { touched = false; apply(v); };
+    controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; puszczona = performance.now(); });
+    const odNowa = () => { touched = false; zapamietaj(null); okno = poZmianieOkna(camera, okno, el.clientWidth || W, el.clientHeight || H, false); };
+    viewApi.current = (v) => { odNowa(); apply(v); };
+    innyRef.current = odNowa;
+    const zapisz = () => zapamietaj({ program: zrodlo.current, tryb: mode, poz: camera.position.toArray(), cel: controls.target.toArray() });
     let osieGr: THREE.Group | null = null;
     frameRef.current = (bb, y, pkt) => {
       lampa.ustaw(bb); ziemia.ustaw(bb, y);
@@ -266,11 +274,16 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       st.render();
     };
     apply("iso");
+    const wraca = zapamietana(zrodlo.current, mode);
+    if (wraca) { touched = true; camera.position.fromArray(wraca.poz); controls.target.fromArray(wraca.cel); controls.update(); }
 
-    let raf = 0;
+    let raf = 0, klatka = 0;
     let koniecRuchu = false;
-    const loop = () => {
+    const loop = (t = 0) => {
       try {
+        controls.dampingFactor = tlumienie(klatka ? (t - klatka) / 1000 : 1 / 60); klatka = t;
+        // koniec dojazdu: reszta bezwładności znika i od tej chwili nic już nie rusza kamery
+        if (puszczona && performance.now() - puszczona > DOJAZD) { puszczona = 0; controls.enableDamping = false; controls.update(); zapisz(); dirty = true; }
         const moved = controls.update();
         // po puszczeniu i wygaszeniu bezwładności — z powrotem pełna gęstość pikseli, jedna ostra klatka
         if (koniecRuchu && !moved && !ruchKamery.current) { koniecRuchu = false; if (renderer.getPixelRatio() !== pikseleSpoczynek) { renderer.setPixelRatio(pikseleSpoczynek); dirty = true; } }
@@ -282,14 +295,16 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const onResize = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (w < 8 || h < 8) return;
-      renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h); okno = poZmianieOkna(camera, okno, w, h, touched);
       if (!touched) apply(lastView);
-      st.render();
+      // zmiana rozmiaru czyści płótno, więc obraz od razu, bez pustej klatki
+      dirty = false; renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
     ro?.observe(el);
     return () => {
+      if (touched) zapisz();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       renderer.domElement.removeEventListener("pointerdown", onDown);
@@ -303,6 +318,9 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
+
+  // Inny program kadruje się od nowa; poprawka w kodzie i wymiana narzędzia zostawiają kamerę w spokoju. (Przed efektami, które kadrują.)
+  useEffect(() => { if (innyProgram(zrodlo.current, source)) innyRef.current?.(); zrodlo.current = source; }, [source]);
 
   // Wymiana bryły narzędzia — bez dotykania renderera i kontekstu WebGL.
   useEffect(() => {

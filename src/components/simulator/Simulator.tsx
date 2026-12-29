@@ -1512,7 +1512,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         {sTekst.map((x) => <span key={x[0]}>{x}</span>)}
         <span className="is-tool">{tSlowo}</span>
       </div>
-      {st && (
+      {/* wiersz jest zawsze: gdy znikał, okno podglądu zmieniało wysokość i model w 3D skakał */}
+      {!st ? <div className="fs-mod" aria-hidden><span>G --</span></div> : (
         <div className="fs-mod" aria-label="Kody modalne">
           <span>G{st.motion ?? "--"}</span><span>G{st.plane}</span><span>{st.absolute ? "G90" : "G91"}</span><span>{wcsLabel(st)}</span><span>G{st.comp}</span>
           <span>{st.spindleOn === "off" ? "M05" : st.spindleOn === "cw" ? "M03" : "M04"}</span><span>{st.coolant ? "M08" : "M09"}</span>
