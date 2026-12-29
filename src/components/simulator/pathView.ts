@@ -115,11 +115,14 @@ export function toolColor(tool: number | null, light = false): string {
   return pal[((Math.round(tool) - 1) % pal.length + pal.length) % pal.length];
 }
 
-/** Barwa powierzchni nieobrobionej i najgłębszej (szarości łupka; im głębiej, tym ciemniej). */
-/* Wierzch półfabrykatu w ciemnym, chłodnym tonie stali (V5): jasnoszary #B0BDCE był najjaśniejszą plamą ekranu
-   i zagłuszał tor. Dno wybrań ciemnieje z głębokością jak dotąd (legenda „Głębokość”). */
+/**
+ * Barwa wierzchu półfabrykatu i najgłębszego dna (im głębiej, tym ciemniej). Ciemny motyw: chłodna stal, bo jasna płyta była
+ * najjaśniejszą plamą ekranu i zagłuszała tor (V5). Jasny motyw: jasny metal jak w modelu 3D i na stronie głównej.
+ */
 export const DEPTH_TOP = [92, 101, 115] as const;
 export const DEPTH_DEEP = [30, 35, 45] as const;
+export const DEPTH_TOP_LIGHT = [208, 213, 221] as const;
+export const DEPTH_DEEP_LIGHT = [138, 146, 158] as const;
 
 /**
  * Cieniowanie głębokości: barwa dna wybrania na wysokości `z` dla półfabrykatu `top…bottom`.
@@ -128,13 +131,13 @@ export const DEPTH_DEEP = [30, 35, 45] as const;
  * null — ruch nad materiałem (nic nie zbiera); "through" — przejście na wylot.
  * Kanały maleją razem z z, więc nakładanie trybem „darken” zostawia najgłębszy ślad.
  */
-export function depthShade(z: number, top: number, bottom: number, deep: number = bottom): string | "through" | null {
+export function depthShade(z: number, top: number, bottom: number, deep: number = bottom, light = false): string | "through" | null {
   const eps = 1e-6;
   if (!(top > bottom) || z >= top - eps) return null;
   if (z <= bottom + eps) return "through";
   const lo = Math.min(top - eps, Math.max(bottom, deep));
   const t = Math.min(1, (top - z) / (top - lo));
-  const c = DEPTH_TOP.map((v, i) => Math.round(v + (DEPTH_DEEP[i] - v) * t));
+  const dno = light ? DEPTH_DEEP_LIGHT : DEPTH_DEEP, c = (light ? DEPTH_TOP_LIGHT : DEPTH_TOP).map((v, i) => Math.round(v + (dno[i] - v) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 

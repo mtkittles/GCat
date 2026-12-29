@@ -48,9 +48,9 @@ describe("jakość grafiki 3D", () => {
     expect(jakoscDla("lekka", { szerokosc: 1440 })).toBe("lekka");
     expect(JAKOSCI.map((j) => j.k)).toEqual(["auto", "pelna", "lekka"]);
   });
-  it("lekka bez obrysów półfabrykatu i z mniejszą gęstością pikseli", () => {
-    expect(parametryJakosci("pelna").obrysPolf).toBe(true);
-    expect(parametryJakosci("lekka").obrysPolf).toBe(false);
+  it("lekka bez cieni i z mniejszą gęstością pikseli", () => {
+    expect(parametryJakosci("pelna").cienie).toBe(true);
+    expect(parametryJakosci("lekka").cienie).toBe(false);
     expect(parametryJakosci("lekka").pikseleMax).toBeLessThan(parametryJakosci("pelna").pikseleMax);
   });
   it("każdy materiał ma wygląd, a schemat programów zna te same materiały", () => {

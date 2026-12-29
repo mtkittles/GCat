@@ -206,7 +206,9 @@ button:active { transform: scale(.985); }
 .surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 
 /* ---------- symulator ---------- */
-.sim-canvas { width: 100%; background: var(--paper); border-radius: var(--radius); display: block; border: 1px solid var(--line); }
+/* tło symulatora 2D i 3D: to samo co przy modelach strony głównej (pulpit.css, .hw-view) */
+:root { --sim-tlo: radial-gradient(75% 65% at 50% 55%, color-mix(in srgb, var(--ink) 7%, var(--card)), var(--card)); }
+.sim-canvas { width: 100%; background: var(--sim-tlo); border-radius: var(--radius); display: block; border: 1px solid var(--line); }
 .sim-lines { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); max-height: 260px; overflow: auto; font-size: var(--fs-small); }
 .sim-lines li { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: .5rem; padding: .35rem .6rem; border-left: 3px solid transparent; }
 .sim-lines li + li { border-top: 1px solid var(--line); }
@@ -758,9 +760,9 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 /* ---------- ustawienia widoku 3D ---------- */
 .view3d { position: relative; }
-.view3d-bar { position: absolute; top: .55rem; right: .55rem; display: flex; gap: .25rem; background: rgba(16,17,19,.72); border: 1px solid rgba(148,163,184,.22); border-radius: var(--radius-sm); padding: .2rem; backdrop-filter: blur(4px); max-width: calc(100% - 1.1rem); overflow-x: auto; scrollbar-width: none; }
-.view3d-bar button { padding: .28rem .5rem; border-radius: 5px; background: transparent; border: none; color: #CBD5E1; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .04em; font-weight: 600; }
-.view3d-bar button:hover { background: rgba(249,115,22,.22); color: #fff; }
+.view3d-bar { position: absolute; top: .55rem; right: .55rem; display: flex; gap: .15rem; background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: var(--radius); padding: .2rem; backdrop-filter: blur(10px) saturate(1.4); max-width: calc(100% - 1.1rem); overflow-x: auto; scrollbar-width: none; }
+.view3d-bar button { padding: .34rem .48rem; border-radius: var(--radius-sm); background: transparent; border: none; color: var(--ink-2); font-size: var(--fs-label); font-weight: 600; white-space: nowrap; }
+.view3d-bar button:hover { background: var(--surface-2); color: var(--ink); }
 @media (max-width: 480px) { .view3d-bar button { padding: .26rem .3rem; font-size: var(--fs-label); } }
 
 /* ---------- zakładki programów ---------- */
@@ -790,7 +792,7 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 .fs-view { position: relative; min-height: 0; overflow: hidden; }
 .fs-view > * { height: 100%; }
-.fs-canvas { width: 100%; height: 100%; display: block; background: var(--panel); }
+.fs-canvas { width: 100%; height: 100%; display: block; background: var(--sim-tlo); }
 .view3d.is-fill { height: 100%; }
 .view3d.is-fill .sim-canvas-3d { border: none; border-radius: 0; }
 /* płótno 3D nie wyznacza wysokości pojemnika: renderer wpisuje rozmiar w px, a pojemnik bez tego
@@ -922,16 +924,16 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 
 .view3d-bar button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 /* pomiar 3D: lista wymiarów w lewym dolnym rogu sceny */
-.m3d { position: absolute; z-index: 3; left: .5rem; bottom: .5rem; display: grid; gap: .2rem; max-width: min(420px, calc(100% - 1rem)); padding: .45rem .6rem; border-radius: var(--radius-sm); background: rgba(8,10,13,.85); border: 1px solid rgba(250,204,21,.45); font: 500 var(--fs-label)/1.4 var(--font-mono); color: #CBD5E1; backdrop-filter: blur(3px); }
-.m3d-row b { color: #94A3B8; font-weight: 700; }
+.m3d { position: absolute; z-index: 3; left: .5rem; bottom: .5rem; display: grid; gap: .2rem; max-width: min(420px, calc(100% - 1rem)); padding: .45rem .6rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line-strong); font: 500 var(--fs-label)/1.4 var(--font-mono); color: var(--ink-2); }
+.m3d-row b { color: var(--muted); font-weight: 700; }
 .m3d-tools { display: flex; gap: .25rem; flex-wrap: wrap; }
-.m3d-tools button { padding: .2rem .5rem; border-radius: 5px; border: 1px solid rgba(148,163,184,.3); background: transparent; color: #CBD5E1; font: 600 var(--fs-label)/1.2 var(--font-mono); }
+.m3d-tools button { padding: .2rem .5rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); font: 600 var(--fs-label)/1.2 var(--font-mono); }
 .m3d-tools button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.m3d-hint { color: #FACC15; }
+.m3d-hint { color: var(--muted); }
 @media (pointer: coarse) { .m3d-tools button { min-height: 34px; } }
-.m3d-l { color: #FACC15; font-weight: 700; }
+.m3d-l { color: var(--amber-ink); font-weight: 700; }
 .m3d-act { display: flex; gap: .3rem; justify-content: flex-end; }
-.m3d-act button { padding: .2rem .55rem; border-radius: 5px; border: 1px solid rgba(148,163,184,.3); background: transparent; color: #E2E8F0; font: 600 var(--fs-label)/1.2 var(--font-mono); }
+.m3d-act button { padding: .2rem .55rem; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 600 var(--fs-label)/1.2 var(--font-mono); }
 .m3d-act button:hover { background: rgba(249,115,22,.22); }
 @media (pointer: coarse) { .m3d-act button { min-height: 36px; } }
 
@@ -2342,8 +2344,8 @@ pre.syntax { max-width: 100%; overflow-x: auto; }
   .is-app .m-hud .fs-coords { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .is-app .m-hud .fs-coords::-webkit-scrollbar { display: none; }
   .is-app .m-hud .fs-coords span { flex: none; }
-  /* tokarka: prędkość skrawania i obroty muszą być widoczne bez przewijania */
-  .is-app .m-hud .fs-coords.is-lathe { flex-wrap: wrap; }
+  /* tokarka: prędkość skrawania i obroty muszą być widoczne bez przewijania; zawsze dwa rzędy, żeby okno podglądu nie zmieniało wysokości */
+  .is-app .m-hud .fs-coords.is-lathe { flex-wrap: wrap; align-content: flex-start; height: 3.5rem; height: calc(2 * (1lh + .24rem) + .3rem); overflow: hidden auto; }
 
   /* odtwarzacz niższy */
   .is-app > .wb-main > .sim-controls { padding: .45rem .5rem .3rem; gap: .4rem; }
@@ -3438,12 +3440,11 @@ a.rys-btn { text-decoration: none; }
 .fig-edit { margin: .45rem 0 0; }
 [data-theme="light"] .pp image { filter: brightness(2.1) contrast(.85) saturate(.7); }
 
-/* ===== Jasny motyw: sterowanie symulatora na papierze (UI-9b) =====
-   Kanwa i scena 3D leżą na papierze (--paper), więc przyciski na podglądzie, pasek pozycji na telefonie
+/* ===== Jasny motyw: sterowanie symulatora (UI-9b) =====
+   Kanwa i scena 3D mają jasne tło (--sim-tlo), więc przyciski na podglądzie, pasek pozycji na telefonie
    i powłoka pełnego ekranu też są jasne: powierzchnia --surface, linia --line-strong, tekst --ink.
    Uwaga: --panel w jasnym motywie jest ciemny (bloki kodu) — w symulatorze go nie używamy. */
 [data-theme="light"] .fs-sim { background: var(--bg); color: var(--ink); }
-[data-theme="light"] .fs-canvas { background: var(--paper); }
 [data-theme="light"] :is(.fs-bar, .fs-status, .fs-transport) { border-color: var(--line); }
 [data-theme="light"] .fs-status { background: var(--surface); }
 [data-theme="light"] .fs-line code { color: var(--ink); }

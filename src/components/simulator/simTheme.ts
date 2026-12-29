@@ -1,14 +1,14 @@
 "use client";
 /*
-  Motyw podglądów symulatora (UI-9). W ciemnym motywie kanwa 2D i scena 3D są ciemne jak dotąd; w jasnym —
-  „papier techniczny” (ciepła kremowa kartka z siatką), a linie, opisy i kolory ruchu przechodzą na ciemniejsze
-  odcienie, żeby nie zlewały się z tłem (kontrast linii ≥ 3:1 do papieru).
+  Motyw podglądów symulatora. Od 2026-12-29 widok 2D i scena 3D stoją na tym samym neutralnym tle co modele strony głównej
+  (--sim-tlo w globals.css); rysunki w treści zostają na papierze. W jasnym motywie linie, opisy i kolory ruchu przechodzą
+  na ciemniejsze odcienie, żeby nie zlewały się z tłem (kontrast linii ≥ 3:1).
   Motyw strony to atrybut data-theme na <html> (lib/ui/prefs.ts); kanwy czytają go w chwili rysowania.
 */
 import { useEffect, useState } from "react";
 
-/** Papier techniczny jasnego motywu — ta sama wartość co --paper w globals.css. */
-export const PAPER = "#F4EFE4";
+/** Najciemniejsze miejsce jasnego tła symulatora (środek --sim-tlo: 7% --ink na --card); do kontroli kontrastu. */
+export const TLO_JASNE = "#EFEFEF";
 
 export function isLight(): boolean {
   return typeof document !== "undefined" && document.documentElement.dataset.theme === "light";
@@ -28,15 +28,15 @@ export function useLightTheme(): boolean {
 }
 
 /**
- * Kolor opisu albo linii na papierze: jasne odcienie z ciemnej sceny (pastelowe osie, żółty pomiar)
+ * Kolor opisu albo linii na jasnym tle: jasne odcienie z ciemnej sceny (pastelowe osie, żółty pomiar)
  * zamienione na ciemniejsze tej samej barwy. W ciemnym motywie bez zmian.
  */
-const ON_PAPER: Record<string, string> = {
+const NA_JASNYM: Record<string, string> = {
   "#F59E0B": "#B45309", "#22C55E": "#15803D", "#38BDF8": "#0369A1", "#F97316": "#C2410C",
   "#EF4444": "#B91C1C", "#FCA5A5": "#B91C1C", "#86EFAC": "#15803D", "#7DD3FC": "#0369A1",
   "#FBBF24": "#A16207", "#FACC15": "#A16207", "#A78BFA": "#6D28D9", "#F9A8D4": "#BE185D",
-  "#67E8F9": "#0E7490", "#5AA9F0": "#1D4ED8", "#94A3B8": "#57534E",
+  "#67E8F9": "#0E7490", "#5AA9F0": "#1D4ED8", "#94A3B8": "#575B63",
 };
 export function ink(hex: string, light = isLight()): string {
-  return light ? ON_PAPER[hex.toUpperCase()] ?? hex : hex;
+  return light ? NA_JASNYM[hex.toUpperCase()] ?? hex : hex;
 }

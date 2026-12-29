@@ -2,9 +2,9 @@
 
 import { mono } from "./canvasFont";
 import { ink, isLight } from "./simTheme";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { initLatheProfile, latheProfileCached, type LatheCache, type LatheProfile, latheChuck } from "./latheStock";
+import { initLatheProfile, latheProfileCached, type LatheCache, latheChuck } from "./latheStock";
 import { latheOutline } from "./latheInsert";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { circleOf, distOf, m3Text, snapAxis, v3, type M3, type P3, type Pick3, type Tool3 } from "./measure3d";
@@ -13,14 +13,17 @@ import { parseProgram, playLength, pointAt, tableMat, type Kin, type Rot3, type 
 import { axisAt, rotAt, type PartSeg } from "./multiaxis";
 import { allChunks, voxCarve, voxChunkMesh, voxInit, voxMeta, type VoxMeta } from "./voxel";
 import { stockBoxes } from "./pieces";
-import { carve, millMeta, type MillMeta } from "./heightmap";
+import { carve, millMeta, ostre } from "./heightmap";
+import { glebiaOprawki, materialPolfabrykatu, materialZnikajacy, PlytkaMapy, WalekProfilu, zarysWalka } from "./polfabrykat3d";
+import { kadr, osie, otoczenie, podloga, swiatlo } from "./scena3d";
+import { tor3d, type Tor3D } from "./tor3d";
+import { DOJAZD, innyProgram, poZmianieOkna, tlumienie, zapamietaj, zapamietana, type Okno } from "./kamera3d";
+import { uchwyt3d } from "./uchwyt3d";
 import { angleAt, carveCyl, cylInit, cylMesh, cylMeta, cylUpdate, fixtureOf, isCyl, type CylMeta } from "./cylinder";
 import type { SimMode } from "./Simulator";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 import { threadHoles, type ThreadHole } from "./gwint3d";
 import { pathWindow, toolColor, toolSpanAt, type ColorBy, type PathMode } from "./pathView";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { krawedzie } from "./obrysy";
 import { dotyk, parametryJakosci, WYGLAD, WYGLAD_OPRAWKA, WYGLAD_OPRZYRZAD, WYGLAD_OSTRZE, WYGLAD_PLYTKA, type MaterialPolf } from "./wyglad3d";
 import { frezGeometria, oprawkaER } from "@/components/narzedzie3d/geometria-frez";
 import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
@@ -32,20 +35,15 @@ interface Props { /** jakość grafiki (wyglad3d.ts): pełna — obrysy krawędz
 
 
 /**
- * Górny limit rozdzielczości mapy wysokości. Siatka 420 × 420 to ponad 170 tys.
- * punktów i model o milionie wierzchołków — na telefonie kończy się to
- * wyczerpaniem pamięci i zabiciem karty przez przeglądarkę.
+ * Górny limit rozdzielczości mapy wysokości (punkty na bok). Krawędzie są dokładne przy każdej siatce (heightmap.ts, `Ostre`),
+ * więc gęstość decyduje tylko o powierzchniach kulistych i o czasie liczenia; telefon ma mniej pamięci.
  */
 function gridMax() {
-  if (typeof window === "undefined") return 260;
-  const narrow = window.innerWidth < 900;
+  if (typeof window === "undefined") return 240;
   const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-  // Telefon: oszczędnie. Komputer: gęsta siatka — łuki bez widocznych schodków.
-  if (narrow) return mem <= 4 ? 190 : 240;
-  if (mem < 4) return 280;
-  if (mem < 8) return 340;
-  return 400;
-} // rozdzielczość mapy wysokości (frezowanie) / profilu (toczenie)
+  if (window.innerWidth < 900) return mem <= 4 ? 170 : 220;
+  return mem < 4 ? 240 : 340;
+}
 
 export default function Sim3D({ jakosc = "pelna", material = "stal", source, mode, progress, setup, segments: segs, fill, ticks = false, zeroMark = null, onApi, showStock = true, kin = "AC", showPath = true, onTogglePath, pathMode = "all", rapid = true, colorBy = "move", ghostStart = false, hint = true }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -83,50 +81,26 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   // cały program przy każdej klatce.
   const latheRef = useRef<LatheCache | null>(null);
   // Jeden bufor na detal (G54, G55… mają własne półfabrykaty).
-  const hmRef = useRef<{ key: string; parts: { h: Float32Array; meta: MillMeta }[]; progress: number } | null>(null);
-  // siatka półfabrykatu frezarki używana ponownie między klatkami + dławienie odświeżania w trakcie animacji
-  const meshRef = useRef<{ parts: { h: Float32Array; meta: MillMeta }[]; geos: THREE.BufferGeometry[] } | null>(null);
+  const hmRef = useRef<{ key: string; parts: PlytkaMapy[]; progress: number } | null>(null);
+  const walekRef = useRef<WalekProfilu | null>(null);
   // Walec na 4. osi: mapa promienia i siatka (grupa obracana o kąt A).
   const voxRef = useRef<{ key: string; f: Float32Array; meta: VoxMeta; progress: number; dirty: Set<number>; meshes: Map<number, THREE.Mesh>; group: THREE.Group | null; fx: Trunnion | null } | null>(null);
   const cylRef = useRef<{ key: string; h: Float32Array; meta: CylMeta; progress: number; geo: THREE.BufferGeometry | null; group: THREE.Group | null } | null>(null);
   const lastMeshT = useRef(0);
-  // obrysy krawędzi półfabrykatu: liczone po zatrzymaniu zmian bryły (gęsta siatka — nie w każdej klatce animacji)
-  const obrysT = useRef<ReturnType<typeof setTimeout> | null>(null);
-  /** palec albo mysz obraca widok — obrysy półfabrykatu czekają, żeby nie blokować ruchu */
+  /** palec albo mysz obraca widok — obraz w niższej gęstości pikseli */
   const ruchKamery = useRef(false);
-  const planujObrys = useCallback((st: { stock: THREE.Object3D | null; stockMat: THREE.Material; obrysMat: THREE.LineBasicMaterial; render: () => void }, wokselki: boolean) => {
-    const p = parametryJakosci(jakosc);
-    if (!st.stock) return;
-    const doLiczenia: THREE.Mesh[] = [];
-    st.stock.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (!m.isMesh) return;
-      if (m.material !== st.stockMat) { if (!m.userData.obrys) obrysuj(m, st.obrysMat, 30); return; }
-      if (!p.obrysPolf || wokselki) return; // lekka jakość i bryła z wokseli (4/5 osi, schodkowa) — bez obrysu półfabrykatu
-      const pos = m.geometry.getAttribute("position");
-      const ver = `${m.geometry.uuid}:${(pos as THREE.BufferAttribute | undefined)?.version ?? 0}`;
-      if (m.userData.obrysVer === ver) return;
-      m.userData.obrysVer = ver;
-      const stary = m.userData.obrys as THREE.LineSegments | undefined;
-      if (stary) stary.visible = false;
-      doLiczenia.push(m);
-    });
-    if (!doLiczenia.length) return;
-    if (obrysT.current) clearTimeout(obrysT.current);
-    const licz = () => {
-      if (ruchKamery.current) { obrysT.current = setTimeout(licz, 300); return; }
-      obrysT.current = null;
-      for (const m of doLiczenia) if (m.parent) obrysuj(m, st.obrysMat, p.katObrysu);
-      st.render();
-    };
-    obrysT.current = setTimeout(licz, 350);
-  }, [jakosc]);
+  const znika = useRef({ value: new THREE.Vector3(40, 70, 1e6) });
   const trailT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [meshTick, setMeshTick] = useState(0);
   const threadKey = useRef("");
-  const gridRef = useRef<THREE.GridHelper | null>(null);
-  const frameRef = useRef<((bb: THREE.Box3) => void) | null>(null);
-  const lastFrameKey = useRef("");
+  /** inny program: widok ustawiony przez użytkownika przestaje obowiązywać */
+  const innyRef = useRef<(() => void) | null>(null);
+  const zrodlo = useRef(source);
+  /** podłoga, światło i kadr dopasowane do tego, co stoi na scenie: `calosc` z uchwytem albo stołem, `y` — poziom podłogi */
+  const frameRef = useRef<((calosc: THREE.Box3, y: number, punkty?: THREE.Vector3[]) => void) | null>(null);
+  const lastFrameKey = useRef<string | null>(null);
+  /** scena, do której należą policzone bryły */
+  const brylyDla = useRef<object | null>(null);
   const voxMeshT = useRef(0);
   const viewApi = useRef<((v: "iso" | "top" | "front" | "side" | "fit") => void) | null>(null);
   // pomiar w 3D: kliknięcia na powierzchni detalu (współrzędne w grupie detalu — obracają się razem ze stołem)
@@ -156,14 +130,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const toolRef = useRef<Tool>(tool);
   const programRef = useRef(program);
   useEffect(() => { toolRef.current = tool; programRef.current = program; }, [tool, program]);
-  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: THREE.LineSegments | null; tool: THREE.Mesh; render: () => void; stockMat: THREE.MeshStandardMaterial; obrysMat: THREE.LineBasicMaterial } | null>(null);
+  const sceneRef = useRef<{ scene: THREE.Scene; part: THREE.Group; stock: THREE.Object3D | null; threads: THREE.Group | null; path: Tor3D | null; tool: THREE.Mesh; render: () => void; stockMat: THREE.MeshStandardMaterial; spodMat: THREE.MeshStandardMaterial } | null>(null);
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
     if (!webglAvailable()) { queueMicrotask(() => setFailed("no-webgl")); return; }
     const W = el.clientWidth, H = el.clientHeight;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: false });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "default", failIfMajorPerformanceCaveat: false });
     } catch {
       queueMicrotask(() => setFailed("no-webgl"));
       return;
@@ -173,29 +147,20 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     // gęstość pikseli: pełna w spoczynku, niższa podczas obracania i przybliżania (telefon liczy wtedy kilka razy mniej pikseli)
     const pikseleSpoczynek = Math.min(parametryJakosci(jakosc).pikseleMax, window.devicePixelRatio);
     const pikseleRuch = Math.min(pikseleSpoczynek, dotyk() ? 1 : 1.25);
-    renderer.setPixelRatio(pikseleSpoczynek); renderer.setSize(W, H); renderer.setClearColor(isLight() ? 0xF4EFE4 : 0x12161c); // jasny motyw: papier techniczny (UI-9)
+    renderer.setPixelRatio(pikseleSpoczynek); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0); // tło daje CSS (.sim-canvas-3d), to samo co przy modelach strony głównej
+    const jasny = isLight(), { cienie } = parametryJakosci(jakosc);
+    renderer.shadowMap.enabled = cienie; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 5000);
-    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
-    // odbicia: mapa otoczenia z „pokoju” (RoomEnvironment) — metal półfabrykatu i narzędzia odbija światło jak w modelu noża
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
-    scene.environment = envTex; scene.environmentIntensity = 0.9;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.35));
-    const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(60, 120, 80); scene.add(dl);
-    // obrysy krawędzi brył (rysunek techniczny) — wspólny materiał linii
-    const obrysMat = new THREE.LineBasicMaterial({ color: isLight() ? 0x2a2e34 : 0x000000, transparent: true, opacity: isLight() ? 0.55 : 0.7 });
-    const grid = isLight() ? new THREE.GridHelper(400, 40, 0xB9AD95, 0xDDD3C0) : new THREE.GridHelper(400, 40, 0x3a4454, 0x232a35);
-    scene.add(grid);
-    gridRef.current = grid;
-    scene.add(new THREE.AxesHelper(30));
-    for (const [label, pos, color] of axisLabels(mode)) scene.add(makeLabel(label, pos, color));
+    const camera = new THREE.PerspectiveCamera(30, W / H, 1, 8000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    const envTex = otoczenie(renderer, jasny);
+    scene.environment = envTex; scene.environmentIntensity = jasny ? 0.92 : 0.95;
+    const lampa = swiatlo(scene, jasny, cienie), ziemia = podloga(scene, jasny, cienie);
     // znacznik zera detalu
     // detal (półfabrykat, tor, znacznik zera) w jednej grupie — w widoku maszyny 5-osiowej obraca się ze stołem
     const part = new THREE.Group(); scene.add(part);
-    const om = new THREE.Mesh(new THREE.SphereGeometry(1.6, 16, 12), new THREE.MeshBasicMaterial({ color: 0xF97316 }));
+    const om = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xF97316 }));
     part.add(om);
 
     // narzędzie
@@ -210,52 +175,39 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       toolGeo.translate(0, toolLen / 2, 0);
     }
     // materiały narzędzia: 0 — ostrze (węglik, stal szybkotnąca), 1 — oprawka, 2 — płytka wymienna (ciemny węglik)
-    const toolMesh = new THREE.Mesh(toolGeo, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }), new THREE.MeshStandardMaterial({ ...WYGLAD_OPRAWKA }), new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA })]);
-    obrysuj(toolMesh, obrysMat, parametryJakosci(jakosc).katObrysu + 10);
+    const toolMesh = new THREE.Mesh(toolGeo, [new THREE.MeshStandardMaterial({ ...WYGLAD_OSTRZE }), materialZnikajacy(WYGLAD_OPRAWKA, znika.current), new THREE.MeshStandardMaterial({ ...WYGLAD_PLYTKA })]);
+    znika.current.value.copy(gdzieZnika(toolGeo, mode));
+    const nic = new THREE.MeshBasicMaterial({ visible: false }), glebia = new THREE.Mesh(toolGeo, [nic, glebiaOprawki(znika.current), nic]); glebia.renderOrder = 4; glebia.raycast = () => {}; toolMesh.add(glebia); toolMesh.renderOrder = 5;
+    toolMesh.castShadow = true; toolMesh.receiveShadow = true;
+    // cień rzuca samo narzędzie; oprawka zakryłaby nim pół detalu (korpus głowicy frezowej to narzędzie, nie oprawka)
+    toolMesh.onBeforeShadow = (_r, _o, _c, _s, _g, glebia, grupa) => { glebia.depthWrite = (grupa as unknown as { materialIndex?: number } | null)?.materialIndex !== 1 || (mode === "mill" && znika.current.value.z > 1e5); };
+    toolMesh.onAfterShadow = (_r, _o, _c, _s, _g, glebia) => { glebia.depthWrite = true; };
     if (mode === "mill") {
       toolMesh.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
       toolMesh.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
     }
     scene.add(toolMesh);
 
-    const stockMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material], side: THREE.DoubleSide });
+    const stockMat = materialPolfabrykatu(WYGLAD[material]), spodMat = new THREE.MeshStandardMaterial({ ...WYGLAD[material] }); // spód płytki, widoczny tylko od dołu
     // materiał przezroczysty od startu (ghostStart) i po przebudowie sceny — jak przełącznik „Materiał przezroczysty”
     if (ghostRef.current) { stockMat.transparent = true; stockMat.opacity = 0.28; stockMat.depthWrite = false; }
-    stockMat.visible = showStockRef.current;
+    stockMat.visible = spodMat.visible = showStockRef.current;
     // Renderowanie na żądanie: klatka powstaje tylko po zmianie (ruch kamery, postęp, widok).
     // Bezczynna scena nie obciąża karty graficznej ani wątku strony.
     let dirty = true;
-    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as THREE.LineSegments | null, tool: toolMesh, render: () => { dirty = true; }, stockMat, obrysMat };
+    const st = { scene, part, stock: null as THREE.Object3D | null, threads: null as THREE.Group | null, path: null as Tor3D | null, tool: toolMesh, render: () => { dirty = true; renderer.shadowMap.needsUpdate = true; }, stockMat, spodMat };
     sceneRef.current = st;
 
-    // kamera na obszar + gotowe ustawienia widoku
-    // Kadr obejmuje tor i — na tokarce — cały pręt (półfabrykat bywa dłuższy niż tor narzędzia).
-    const b0 = programRef.current.bounds;
-    const b = { min: { ...b0.min }, max: { ...b0.max } };
-    if (mode === "lathe") {
-      const pr = initLatheProfile(programRef.current, programRef.current.segments, setup);
-      // …i szczęki uchwytu za końcem wysięgu, żeby było widać, czym pręt jest trzymany
-      if (pr) { const ch = latheChuck(pr, programRef.current.segments, setup.stock.auto); b.min.z = Math.min(b.min.z, ch.zFace - ch.jawLen); b.max.z = Math.max(b.max.z, pr.z1); b.max.x = Math.max(b.max.x, ch.jawR); b.min.x = Math.min(b.min.x, -ch.jawR); }
-    }
-    let ctr = toW({ x: (b.min.x + b.max.x) / 2, y: (b.min.y + b.max.y) / 2, z: (b.min.z + b.max.z) / 2 }, mode);
-    let span = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z, 40);
-    // Odległość kamery liczona z węższego kąta widzenia — na pionowym ekranie telefonu
-    // detal mieści się w kadrze tak samo jak na szerokim monitorze.
-    let lastView: "iso" | "top" | "front" | "side" | "fit" = "iso";
-    const apply = (v: "iso" | "top" | "front" | "side" | "fit") => {
+    // Kadr: półfabrykat, uchwyt i miejsce na narzędzie nad nim, z marginesem na przyciski leżące na widoku.
+    let punkty: THREE.Vector3[] = [new THREE.Vector3(-25, -10, -25), new THREE.Vector3(25, 30, 25)];
+    let lastView: Widok3 = "iso";
+    const apply = (v: Widok3) => {
       lastView = v;
-      const vf = (camera.fov * Math.PI) / 180;
-      const hf = 2 * Math.atan(Math.tan(vf / 2) * Math.max(0.2, camera.aspect));
-      const R = span * 0.62;
-      const d = (R / Math.sin(Math.min(vf, hf) / 2)) * 1.05;
-      const dir = v === "top" ? new THREE.Vector3(0, 1, 0.001)
-        : v === "front" ? new THREE.Vector3(0, 0.15, 1)
-        : v === "side" ? new THREE.Vector3(1, 0.15, 0)
-        : new THREE.Vector3(0.9, 0.8, 1.1);
-      dir.normalize().multiplyScalar(d);
-      camera.position.set(ctr.x + dir.x, ctr.y + dir.y, ctr.z + dir.z);
-      controls.target.copy(ctr);
-      controls.update();
+      const w = el.clientWidth || W, h = el.clientHeight || H, waski = w < 560, tok = mode === "lathe";
+      const dir = v === "top" ? new THREE.Vector3(0, 1, 0.001) : v === "front" ? new THREE.Vector3(0, 0.15, 1) : v === "side" ? new THREE.Vector3(1, 0.15, 0)
+        : tok ? new THREE.Vector3(0.46, 0.34, 0.84) : new THREE.Vector3(0.374, 0.659, 0.653); // te same kierunki co modele strony głównej
+      const k = kadr(punkty, dir, camera.fov, camera.aspect, [Math.min(0.2, 54 / h), waski ? Math.min(0.17, 58 / w) : 0.05, 0.05, 0.05]);
+      camera.position.copy(k.poz); controls.target.copy(k.cel); controls.update(); dirty = true;
     };
     // pomiar: stuknięcie/kliknięcie bez przeciągania — punkt na powierzchni półfabrykatu
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -297,26 +249,41 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     };
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
-    // dopóki użytkownik nie obrócił widoku, zmiana proporcji okna kadruje detal od nowa
-    let touched = false;
+    // Dopóki użytkownik nie ustawił widoku, zmiana okna i detalu kadruje od nowa. Potem kamera stoi (kamera3d.ts):
+    // nowy kadr daje tylko przycisk widoku albo inny program.
+    let touched = false, okno: Okno = { w: W, h: H }, puszczona = 0;
     controls.addEventListener("start", () => {
-      touched = true; ruchKamery.current = true;
-      if (renderer.getPixelRatio() !== pikseleRuch) renderer.setPixelRatio(pikseleRuch);
+      touched = true; ruchKamery.current = true; puszczona = 0; controls.enableDamping = true;
+      if (renderer.getPixelRatio() !== pikseleRuch) { renderer.setPixelRatio(pikseleRuch); dirty = true; } // zmiana gęstości czyści płótno
     });
-    controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; });
-    viewApi.current = (v) => { touched = false; apply(v); };
-    // 4/5 osi: kadr obejmuje cały stół uchylny, nie tylko tor
-    frameRef.current = (bb: THREE.Box3) => {
-      const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
-      ctr = c; span = Math.max(sz.x, sz.y, sz.z, 40) * 0.85;
+    controls.addEventListener("end", () => { ruchKamery.current = false; koniecRuchu = true; puszczona = performance.now(); });
+    const odNowa = () => { touched = false; zapamietaj(null); okno = poZmianieOkna(camera, okno, el.clientWidth || W, el.clientHeight || H, false); };
+    viewApi.current = (v) => { odNowa(); apply(v); };
+    innyRef.current = odNowa;
+    const zapisz = () => zapamietaj({ program: zrodlo.current, tryb: mode, poz: camera.position.toArray(), cel: controls.target.toArray() });
+    let osieGr: THREE.Group | null = null;
+    frameRef.current = (bb, y, pkt) => {
+      lampa.ustaw(bb); ziemia.ustaw(bb, y);
+      punkty = pkt ?? naroza(bb);
+      const dl = Math.min(70, Math.max(16, bb.getSize(new THREE.Vector3()).length() * 0.2));
+      if (osieGr) { scene.remove(osieGr); osieGr.traverse((o) => { const m = (o as THREE.Sprite).material as THREE.SpriteMaterial | undefined; m?.map?.dispose(); m?.dispose(); }); }
+      osieGr = osie(OSIE[mode].map(({ kier, kolor }) => ({ kier, kolor: parseInt(ink(kolor, jasny).slice(1), 16) })), dl); om.scale.setScalar(dl * 0.036);
+      for (const { n, kier, kolor } of OSIE[mode]) osieGr.add(makeLabel(n, new THREE.Vector3(...kier).multiplyScalar(dl * 1.18), kolor, dl / 32));
+      scene.add(osieGr);
       if (!touched) apply(lastView);
+      st.render();
     };
     apply("iso");
+    const wraca = zapamietana(zrodlo.current, mode);
+    if (wraca) { touched = true; camera.position.fromArray(wraca.poz); controls.target.fromArray(wraca.cel); controls.update(); }
 
-    let raf = 0;
+    let raf = 0, klatka = 0;
     let koniecRuchu = false;
-    const loop = () => {
+    const loop = (t = 0) => {
       try {
+        controls.dampingFactor = tlumienie(klatka ? (t - klatka) / 1000 : 1 / 60); klatka = t;
+        // koniec dojazdu: reszta bezwładności znika i od tej chwili nic już nie rusza kamery
+        if (puszczona && performance.now() - puszczona > DOJAZD) { puszczona = 0; controls.enableDamping = false; controls.update(); zapisz(); dirty = true; }
         const moved = controls.update();
         // po puszczeniu i wygaszeniu bezwładności — z powrotem pełna gęstość pikseli, jedna ostra klatka
         if (koniecRuchu && !moved && !ruchKamery.current) { koniecRuchu = false; if (renderer.getPixelRatio() !== pikseleSpoczynek) { renderer.setPixelRatio(pikseleSpoczynek); dirty = true; } }
@@ -328,22 +295,23 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const onResize = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (w < 8 || h < 8) return;
-      renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h); okno = poZmianieOkna(camera, okno, w, h, touched);
       if (!touched) apply(lastView);
-      st.render();
+      // zmiana rozmiaru czyści płótno, więc obraz od razu, bez pustej klatki
+      dirty = false; renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
     ro?.observe(el);
     return () => {
+      if (touched) zapisz();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       renderer.domElement.removeEventListener("pointerdown", onDown);
       renderer.domElement.removeEventListener("pointerup", onUp);
       ro?.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) m.geometry.dispose(); });
-      envTex.dispose(); obrysMat.dispose();
-      if (obrysT.current) clearTimeout(obrysT.current);
+      envTex.dispose(); lampaCien(scene);
       renderer.dispose();
       el.innerHTML = "";
       sceneRef.current = null;
@@ -351,14 +319,16 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
+  // Inny program kadruje się od nowa; poprawka w kodzie i wymiana narzędzia zostawiają kamerę w spokoju. (Przed efektami, które kadrują.)
+  useEffect(() => { if (innyProgram(zrodlo.current, source)) innyRef.current?.(); zrodlo.current = source; }, [source]);
+
   // Wymiana bryły narzędzia — bez dotykania renderera i kontekstu WebGL.
   useEffect(() => {
     const st = sceneRef.current; if (!st || failed) return;
     try {
       const geo = buildToolGeometry(tool, cuttingRadius(tool) * 2, 30, mode);
       st.tool.geometry.dispose();
-      st.tool.geometry = geo;
-      obrysuj(st.tool, st.obrysMat, parametryJakosci(jakosc).katObrysu + 10);
+      st.tool.geometry = geo; (st.tool.children[0] as THREE.Mesh).geometry = geo; znika.current.value.copy(gdzieZnika(geo, mode));
       if (mode === "mill") {
         st.tool.rotation.z = -(safe(tool.tiltB, 0, -90, 90) * Math.PI) / 180;
         st.tool.rotation.x = (safe(tool.tiltA, 0, -90, 90) * Math.PI) / 180;
@@ -371,9 +341,9 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   const pathAt = useRef<{ s: Float32Array; e: Float32Array } | null>(null);
   useEffect(() => {
     const st = sceneRef.current; if (!st || failed) return;
-    if (st.path) { st.part.remove(st.path); st.path.geometry.dispose(); st.path = null; }
+    if (st.path) { st.part.remove(st.path.obj); st.path.zwolnij(); st.path = null; }
     pathAt.current = null;
-    const pts: THREE.Vector3[] = []; const cols: number[] = []; const ps: number[] = []; const pe: number[] = [];
+    const pts: number[] = []; const cols: number[] = []; const ps: number[] = []; const pe: number[] = [];
     const c = { rapid: new THREE.Color(ink("#F59E0B")), linear: new THREE.Color(ink("#22C55E")), arc: new THREE.Color(ink("#38BDF8")) };
     const tc = new Map<string, THREE.Color>();
     let acc = 0;
@@ -390,20 +360,18 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       const n = sg.kind === "arc" ? 32 : Math.min(64, Math.max(1, Math.ceil(len / 2)));
       for (let i = 0; i < n; i++) {
         const a = pointAt(sg, i / n), b = pointAt(sg, (i + 1) / n);
-        pts.push(toW(a, mode), toW(b, mode));
+        pts.push(...toW(a, mode).toArray(), ...toW(b, mode).toArray());
         cols.push(...col.toArray(), ...col.toArray());
         ps.push(s0 + (len * i) / n); pe.push(s0 + (len * (i + 1)) / n);
       }
     });
     if (!pts.length) return;
-    const lg = new THREE.BufferGeometry().setFromPoints(pts);
-    lg.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
     // gęsty program z CAM: tor przygaszony, żeby było widać powierzchnię detalu
-    const line = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: program.segments.length > 2500 ? 0.22 : 0.6 }));
-    line.visible = showPathRef.current;
+    const tor = tor3d(Float32Array.from(pts), Float32Array.from(cols), program.segments.length > 2500 ? 0.3 : 0.9);
+    tor.obj.visible = showPathRef.current;
     pathAt.current = { s: Float32Array.from(ps), e: Float32Array.from(pe) };
-    st.path = line;
-    st.part.add(line);
+    st.path = tor;
+    st.part.add(tor.obj);
     st.render();
   }, [program, mode, failed, lengths, rapid, colorBy]);
 
@@ -422,7 +390,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       b = a - 1;
       while (b + 1 < n && at.s[b + 1] < r[1]) b++;
     }
-    st.path.geometry.setDrawRange(2 * a, Math.max(0, 2 * (b - a + 1)));
+    st.path.okno(a, Math.max(0, b - a + 1));
     st.render();
   }, [pathMode, progress, total3d, toolSpan, program, mode, failed, lengths, rapid, colorBy]);
 
@@ -431,6 +399,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     const st = sceneRef.current; if (!st || failed) return;
     let broke = false;
     try {
+    // nowa scena (inny tryb, motyw, jakość): bryły i kadr liczą się od nowa
+    if (brylyDla.current !== st) { brylyDla.current = st; hmRef.current = null; walekRef.current = null; voxRef.current = null; cylRef.current = null; lastFrameKey.current = null; }
     const cut = program.segments.filter((s) => s.kind !== "rapid" && s.kind !== "dwell");
     // pozycja
     let acc = 0; let pos: Vec3 = program.segments[0]?.from ?? { x: 0, y: 0, z: 0 };
@@ -462,10 +432,10 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
       st.tool.position.copy(toW(pos, mode));
     }
 
-    // Dławienie: w trakcie animacji bryła odświeża się co ~70 ms (pozycja narzędzia — co klatkę).
+    // Dławienie: walec na 4. osi i bryła 4/5 osi odświeżają się co ~70 ms (pozycja narzędzia — co klatkę); płytka i wałek w każdej klatce.
     // Ostatni stan zawsze się dorysuje (zegar końcowy), więc po pauzie widok jest aktualny.
     const now = performance.now();
-    const sameRun = multi ? voxRef.current && progress >= voxRef.current.progress : hmRef.current && progress >= hmRef.current.progress;
+    const sameRun = multi ? voxRef.current && progress >= voxRef.current.progress : isCyl(setup, mode) && cylRef.current && progress >= cylRef.current.progress;
     if (sameRun && now - lastMeshT.current < 70) {
       if (!trailT.current) trailT.current = setTimeout(() => { trailT.current = null; lastMeshT.current = 0; setMeshTick((t) => t + 1); }, 80);
       st.render();
@@ -494,19 +464,12 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const mg = cylMesh(c.h, c.meta);
         const geo = new THREE.BufferGeometry();
         const attr = new THREE.BufferAttribute(mg.pos, 3); attr.setUsage(THREE.DynamicDrawUsage);
-        geo.setAttribute("position", attr); geo.setIndex(mg.idx); geo.computeVertexNormals(); geo.userData.map = mg.map;
-        const g = new THREE.Group(); g.add(new THREE.Mesh(geo, st.stockMat));
-        // uchwyt: korpus i trzy szczęki obracają się razem z detalem
-        const fx = fixtureOf(setup), chuckMat = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD });
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(fx.jawR + 13, fx.jawR + 13, fx.x0 - fx.bodyX0, 48), chuckMat);
-        body.rotation.z = Math.PI / 2; body.position.x = (fx.bodyX0 + fx.x0) / 2; g.add(body);
-        if (fx.grip > 0) for (let k = 0; k < 3; k++) {
-          const jaw = new THREE.Mesh(new THREE.BoxGeometry(fx.grip, fx.jawR - fx.R, 10), chuckMat);
-          const ang = Math.PI / 2 + (k * 2 * Math.PI) / 3, rr = (fx.R + fx.jawR) / 2;
-          jaw.position.set(fx.x0 + fx.grip / 2, rr * Math.sin(ang), -rr * Math.cos(ang));
-          jaw.rotation.x = ang - Math.PI / 2;
-          g.add(jaw);
-        }
+        geo.setAttribute("position", attr); geo.setIndex(mg.idx); geo.computeVertexNormals(); geo.userData.map = mg.map; obrobiona(geo);
+        const g = new THREE.Group(), walec = new THREE.Mesh(geo, st.stockMat); walec.castShadow = walec.receiveShadow = true; g.add(walec);
+        // uchwyt obraca się razem z detalem
+        const fx = fixtureOf(setup), dlK = 26, chwyt = Math.max(6, fx.grip);
+        const uch = uchwyt3d({ x: fx.x0 + fx.grip, chwyt, R: fx.R, jawR: fx.jawR, bodyR: fx.jawR + 13, bodyLen: dlK });
+        uch.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = o.receiveShadow = true; }); g.add(uch);
         // oś walca leży na wysokości axisZ — grupa stoi na osi, więc obrót stołu to obrót grupy wokół X
         g.position.y = c.meta.axisZ;
         // kieł konika nie obraca się ze stołem — osobny obiekt w grupie zewnętrznej
@@ -519,6 +482,11 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           quill.rotation.z = Math.PI / 2; quill.position.set((fx.tail.x0 + 14 + fx.tail.x1) / 2, c.meta.axisZ, 0); outer.add(quill);
         }
         c.geo = geo; c.group = g; obj = outer;
+        if (key !== lastFrameKey.current) {
+          lastFrameKey.current = key;
+          const Rk = fx.jawR + 13, xk = fx.x0 + fx.grip - chwyt - dlK, xp = fx.tail ? fx.tail.x1 : fx.x1, y = c.meta.axisZ;
+          frameRef.current?.(new THREE.Box3(new THREE.Vector3(xk, y - Rk, -Rk), new THREE.Vector3(xp, y + Rk, Rk)), y - Rk - 3);
+        }
       }
       // obrót stołu A (prawoskrętnie wokół +X maszyny = wokół +X świata)
       const grp = c.group; if (grp) grp.rotation.x = (angleAt(program, lengths, progress) * Math.PI) / 180;
@@ -542,7 +510,8 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         v.fx = fx;
         if (v.key !== lastFrameKey.current) {
           lastFrameKey.current = v.key;
-          frameRef.current?.(new THREE.Box3().setFromObject(fx.fixed).expandByObject(fx.cradle ?? fx.fixed));
+          const bb = new THREE.Box3().setFromObject(fx.fixed).expandByObject(fx.cradle ?? fx.fixed); bb.max.y = Math.max(bb.max.y, box.top + 40);
+          frameRef.current?.(bb, fx.floorY - 0.5);
         }
         v.group = g; obj = g;
       } else fresh = false;
@@ -564,7 +533,7 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         geo.setAttribute("position", new THREE.BufferAttribute(cm.pos, 3));
         geo.setAttribute("normal", new THREE.BufferAttribute(cm.nrm, 3));
         geo.setIndex(new THREE.BufferAttribute(cm.idx, 1));
-        const mesh = new THREE.Mesh(geo, st.stockMat);
+        const mesh = new THREE.Mesh(obrobiona(geo), st.stockMat); mesh.castShadow = mesh.receiveShadow = true;
         v.group!.add(mesh); v.meshes.set(k, mesh);
       }
       v.dirty.clear();
@@ -574,48 +543,45 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         const key = JSON.stringify([source, setup.stock, Object.entries(setup.tools).map(([n, t]) => [n, t.kind, t.d, t.corner])]);
         let buf = hmRef.current;
         if (!buf || buf.key !== key || progress < buf.progress) {
-          const boxes = stockBoxes(program, cut, setup);
-          const parts = boxes.map((b) => { const meta = millMeta(b, boxes.length, gridMax()); return { h: new Float32Array((meta.nx + 1) * (meta.ny + 1)).fill(meta.top), meta }; });
+          const boxes = stockBoxes(program, cut, setup), nowe = !buf || buf.key !== key;
+          buf?.parts.forEach((p) => p.zwolnij());
+          const parts = boxes.map((b) => { const m = millMeta(b, boxes.length, gridMax()); return new PlytkaMapy(new Float32Array((m.nx + 1) * (m.ny + 1)).fill(m.top), ostre(m), m); });
           buf = { key, parts, progress: 0 };
-        }
+          const g = new THREE.Group();
+          for (const p of parts) { const q = new THREE.Mesh(p.geo, st.stockMat); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; g.add(q, new THREE.Mesh(p.spod, st.spodMat)); }
+          obj = g;
+          if (nowe && parts.length) {
+            const bb = new THREE.Box3(); parts.forEach((p) => bb.union(p.geo.boundingBox!));
+            // miejsce na narzędzie: słupek nad środkiem detalu
+            const c = bb.getCenter(new THREE.Vector3()), t = Math.min(64, Math.max(26, program.bounds.max.z - bb.max.y + 12)); // wierzchołek narzędzia widać też na wysokości bezpiecznej
+            frameRef.current?.(bb, bb.min.y - 0.05, [...naroza(bb), new THREE.Vector3(c.x - 10, bb.max.y + t, c.z), new THREE.Vector3(c.x + 10, bb.max.y + t, c.z)]);
+          }
+        } else fresh = false;
         if (progress > buf.progress) {
           // porcja ~25 ms na klatkę (pierwszy detal wyznacza, dokąd doszło; reszta dociąga do tego miejsca)
           let reach = progress;
-          buf.parts.forEach((p, k) => { reach = carve(p.h, p.meta, program, lengths, setup, mode, buf!.progress, reach, k === 0 ? performance.now() + 25 : Infinity); });
+          buf.parts.forEach((p, k) => { reach = carve(p.h, p.m, program, lengths, setup, mode, buf!.progress, reach, k === 0 ? performance.now() + 25 : Infinity, p.os); });
           buf.progress = reach;
           if (reach < progress && !trailT.current) trailT.current = setTimeout(() => { trailT.current = null; lastMeshT.current = 0; setMeshTick((t) => t + 1); }, 0);
         }
+        buf.parts.forEach((p) => p.aktualizuj());
         hmRef.current = buf;
-        const mr = meshRef.current;
-        if (mr && mr.parts === buf.parts && st.stock) {
-          buf.parts.forEach((p, i) => updateHeightmapMesh(mr.geos[i], p.h));
-          fresh = false;
-        } else {
-          const geos = buf.parts.map((p) => meshFromHeightmap(p.h, p.meta));
-          meshRef.current = { parts: buf.parts, geos };
-          const g = new THREE.Group();
-          for (const geo of geos) g.add(new THREE.Mesh(geo, st.stockMat));
-          obj = g;
-        }
       }
     } else {
-      const geo = latheGeometryFrom(latheProfileCached(latheRef, program, program.segments, lengths, progress, setup));
-      obj = geo ? new THREE.Mesh(geo, st.stockMat) : null;
+      const pr = latheProfileCached(latheRef, program, program.segments, lengths, progress, setup), petle = pr ? zarysWalka(pr) : [];
+      const w = (walekRef.current ??= new WalekProfilu(window.innerWidth < 900 ? 96 : 144));
+      if (w.aktualizuj(petle)) {
+        if (st.stock?.userData.walek === w) fresh = false;
+        else { const q = new THREE.Mesh(w.geo, st.stockMat); q.userData.walek = w; q.castShadow = q.receiveShadow = true; q.frustumCulled = false; obj = q; }
+      }
     }
     if (fresh) {
       if (st.stock) { st.part.remove(st.stock); disposeTree(st.stock); st.stock = null; }
       if (obj) {
         st.stock = obj;
         st.part.add(obj);
-        // siatka zawsze pod detalem — czytelne odniesienie do podłoża
-        if (gridRef.current) {
-          const bb = new THREE.Box3().setFromObject(obj);
-          if (!bb.isEmpty()) gridRef.current.position.y = bb.min.y - 0.5;
-        }
       }
     }
-
-    if (multi && voxRef.current?.fx && gridRef.current) gridRef.current.position.y = voxRef.current.fx.floorY - 0.5;
 
     // zarys gwintu w otworach — przebudowa tylko, gdy zmienił się zestaw lub głębokość otworów
     if (mode === "mill" && !multi) {
@@ -628,11 +594,10 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
         if (tg) { st.threads = tg; st.part.add(tg); }
       }
     } else if (st.threads) { st.part.remove(st.threads); disposeTree(st.threads); st.threads = null; threadKey.current = ""; }
-    planujObrys(st, multi);
     st.render();
     } catch { broke = true; }
     if (broke) queueMicrotask(() => setFailed("error"));
-  }, [program, lengths, progress, mode, toolD, setup, tool, failed, source, meshTick, multi, machineView, kin, planujObrys]);
+  }, [program, lengths, progress, mode, toolD, setup, tool, failed, source, meshTick, multi, machineView, kin]);
   useEffect(() => () => { if (trailT.current) clearTimeout(trailT.current); }, []);
 
   // Materiał półfabrykatu (ustawienie albo komentarz programu) — kolor i połysk bez przebudowy sceny.
@@ -663,14 +628,14 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
   useEffect(() => {
     showStockRef.current = showStock;
     const st = sceneRef.current; if (!st) return;
-    st.stockMat.visible = showStock;
+    st.stockMat.visible = st.spodMat.visible = showStock;
     st.render();
   }, [showStock]);
 
   useEffect(() => {
     showPathRef.current = showPath;
     const st = sceneRef.current; if (!st) return;
-    if (st.path) st.path.visible = showPath;
+    if (st.path) st.path.obj.visible = showPath;
     st.render();
   }, [showPath]);
 
@@ -721,19 +686,17 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
     if (mode === "lathe") {
       const pr = initLatheProfile(program, program.segments, setup);
       if (pr) {
-        const ch = latheChuck(pr, program.segments, setup.stock.auto), g = new THREE.Group(); g.name = "chuck";
-        const mat = new THREE.MeshStandardMaterial({ ...WYGLAD_OPRZYRZAD });
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(ch.bodyR, ch.bodyR, ch.bodyLen, 48), mat);
-        body.rotation.z = Math.PI / 2; body.position.x = ch.zFace - ch.jawLen - ch.bodyLen / 2; g.add(body);
-        for (let k = 0; k < 3; k++) {
-          const ang = (k * 2 * Math.PI) / 3 + Math.PI / 2, rr = (ch.R0 + ch.jawR) / 2;
-          const jaw = new THREE.Mesh(new THREE.BoxGeometry(ch.jawLen, ch.jawR - ch.R0, 12), mat);
-          jaw.position.set(ch.zFace - ch.jawLen / 2, rr * Math.sin(ang), rr * Math.cos(ang));
-          jaw.rotation.x = -(ang - Math.PI / 2);
-          g.add(jaw);
-        }
-        g.traverse((o) => { if ((o as THREE.Mesh).isMesh) obrysuj(o as THREE.Mesh, st.obrysMat, 30); });
+        const ch = latheChuck(pr, program.segments, setup.stock.auto), dlK = 26, x0 = ch.zFace - ch.jawLen;
+        const g = uchwyt3d({ x: ch.zFace, chwyt: ch.jawLen, R: ch.R0, jawR: ch.jawR, bodyR: ch.bodyR, bodyLen: dlK }); g.name = "chuck";
+        // pręt od końca liczonego profilu przez szczęki do otworu uchwytu
+        const pret = new THREE.CylinderGeometry(ch.R0, ch.R0, pr.z0 - x0 + 14, 96, 1, true); pret.rotateZ(Math.PI / 2); pret.translate((pr.z0 + x0 - 14) / 2, 0, 0);
+        g.add(new THREE.Mesh(pret, st.stockMat));
+        g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = o.receiveShadow = true; } });
         st.scene.add(g);
+        const bb = new THREE.Box3(new THREE.Vector3(x0 - dlK, -ch.bodyR, -ch.bodyR), new THREE.Vector3(Math.max(pr.z1, 0) + 2, ch.bodyR, ch.bodyR)), koniec = Math.max(pr.z1, 0);
+        const okr = (x: number, r: number) => Array.from({ length: 12 }, (_, i) => new THREE.Vector3(x, r * Math.cos((i * Math.PI) / 6), r * Math.sin((i * Math.PI) / 6)));
+        // miejsce na nóż: nad czołem i kawałek za nim
+        frameRef.current?.(bb, -ch.bodyR - 3, [...okr(x0 - dlK, ch.bodyR), ...okr(x0, ch.bodyR), ...okr(koniec, ch.R0), new THREE.Vector3(koniec + 18, ch.R0 + 26, 0), new THREE.Vector3(koniec + Math.min(84, bb.getSize(new THREE.Vector3()).length() * 0.25), 0, 0)]);
       }
     }
     st.render();
@@ -850,16 +813,16 @@ export default function Sim3D({ jakosc = "pelna", material = "stal", source, mod
           </div>
         </details>
         <div className="view3d-bar">
-          {([["iso", "IZO"], ["top", "GÓRA"], ["front", "PRZÓD"], ["side", "BOK"]] as const).map(([k, l]) => (
+          {([["iso", "Izo"], ["top", "Góra"], ["front", "Przód"], ["side", "Bok"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setView(k)}>{l}</button>
           ))}
-          <button onClick={() => setView("fit")} title="Dopasuj widok">DOPASUJ</button>
+          <button onClick={() => setView("fit")} title="Dopasuj widok">Dopasuj</button>
           <button onClick={toggleGhost} aria-pressed={ghost} title="Półfabrykat półprzezroczysty — widać gotowy detal w jego wnętrzu">
-            {ghost ? "PEŁNY" : "PRZEZR."}
+            Przezroczysty
           </button>
-          {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView} title="Widok maszyny stół–stół: obraca się detal, wrzeciono stoi pionowo">STÓŁ</button>}
-          {onTogglePath && <button onClick={onTogglePath} aria-pressed={showPath} title="Tor narzędzia na podglądzie">TOR</button>}
-          <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">MIARA</button>
+          {multi && <button onClick={() => setMachineView((v) => !v)} aria-pressed={machineView} title="Widok maszyny stół–stół: obraca się detal, wrzeciono stoi pionowo">Stół</button>}
+          {onTogglePath && <button onClick={onTogglePath} aria-pressed={showPath} title="Tor narzędzia na podglądzie">Tor</button>}
+          <button onClick={() => setMeasure((v) => !v)} aria-pressed={measure} title="Pomiar jak w CAD: odległość ścian (prostopadle), kąt między ścianami, średnica z 3 punktów; obracanie widoku działa dalej">Miara</button>
         </div>
         {(measure || meas.length > 0) && (
           <div className="m3d" aria-live="polite">
@@ -897,12 +860,30 @@ function webglAvailable() {
   } catch { return false; }
 }
 
-/** Etykiety osi w układzie G-kodu (three: Y jest pionem). */
-function axisLabels(mode: SimMode): [string, THREE.Vector3, string][] {
-  return mode === "mill"
-    ? [["X", new THREE.Vector3(36, 0, 0), "#EF4444"], ["Y", new THREE.Vector3(0, 0, -36), "#22C55E"], ["Z", new THREE.Vector3(0, 36, 0), "#38BDF8"]]
-    : [["Z", new THREE.Vector3(36, 0, 0), "#38BDF8"], ["X", new THREE.Vector3(0, 36, 0), "#EF4444"]];
+type Widok3 = "iso" | "top" | "front" | "side" | "fit";
+/** Osie układu programu w scenie (three: Y w górę): frezarka X, Y od patrzącego, Z w górę; tokarka Z wzdłuż wałka, X w górę. */
+const OSIE: Record<SimMode, { n: string; kier: [number, number, number]; kolor: string }[]> = {
+  mill: [{ n: "X", kier: [1, 0, 0], kolor: "#EF4444" }, { n: "Y", kier: [0, 0, -1], kolor: "#22C55E" }, { n: "Z", kier: [0, 1, 0], kolor: "#38BDF8" }],
+  lathe: [{ n: "Z", kier: [1, 0, 0], kolor: "#38BDF8" }, { n: "X", kier: [0, 1, 0], kolor: "#EF4444" }],
+};
+const naroza = (b: THREE.Box3) => [b.min.x, b.max.x].flatMap((x) => [b.min.y, b.max.y].flatMap((y) => [b.min.z, b.max.z].map((z) => new THREE.Vector3(x, y, z))));
+/** Od jakiej wysokości oprawka (grupa 1) zaczyna gasnąć i gdzie znika; chwyt narzędzia pod oprawką ER (104,8 mm) zostaje cały. */
+function gdzieZnika(g: THREE.BufferGeometry, mode: SimMode): THREE.Vector3 {
+  const y = g.getAttribute("position"); let a = Infinity, b = -Infinity;
+  for (const q of g.groups) if (q.materialIndex === 1) for (let i = q.start; i < q.start + q.count; i++) { const v = y.getY(i); if (v < a) a = v; if (v > b) b = v; }
+  if (b <= a) return new THREE.Vector3(1e5, 1e6, 1e6);
+  a = Math.max(a, b - 104.8); const er = b - a > 104;
+  if (!er && mode === "mill") return new THREE.Vector3(b - 30, b - 3, 1e6); // głowica: korpus cały, gaśnie tylko trzpień
+  // głębia oprawki ER kończy się pod kołnierzem (48,8 mm)
+  return new THREE.Vector3(a + Math.min(20, (b - a) * 0.35), a + Math.min(46, (b - a) * 0.9), er ? a + 48.81 : 1e6);
 }
+/** Mapa cieni zajmuje pamięć karty graficznej także po usunięciu sceny. */
+const lampaCien = (s: THREE.Scene) => s.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight) l.shadow.dispose(); });
+/** Bryły bez rozróżnienia powierzchni surowej i obrobionej: cała powierzchnia jak obrobiona. */
+const obrobiona = (g: THREE.BufferGeometry) => { const n = g.getAttribute("position").count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) a[i * 2] = 1; g.setAttribute("aS", new THREE.BufferAttribute(a, 2)); return g; };
+
+/** Napis z płótna w kolorach takich, jak narysowane (bez tego wychodzą wyblakłe). */
+const napis = (cv: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
 
 function makeLabel(text: string, pos: THREE.Vector3, color: string, size = 1) {
   // płótno dopasowane do długości tekstu — liczby podziałki mają po kilka znaków
@@ -911,7 +892,7 @@ function makeLabel(text: string, pos: THREE.Vector3, color: string, size = 1) {
   const c = cv.getContext("2d")!;
   c.fillStyle = ink(color); c.font = mono(44, "bold"); c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(text, w / 2, 32);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false }));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: napis(cv), transparent: true, depthTest: false }));
   sp.position.copy(pos); sp.scale.set(9 * size * (w / 64), 9 * size, 1);
   return sp;
 }
@@ -994,26 +975,6 @@ function buildToolGeometryRaw(tool: Tool, toolD: number, defLen: number, mode: S
     czesci.push([op.geometria, 1]);
   }
   return zGrupami(czesci);
-}
-
-function mergeGeo(a: THREE.BufferGeometry, b: THREE.BufferGeometry): THREE.BufferGeometry {
-  // Ujednolicamy do postaci nieindeksowanej — mieszanie indeksowanych i nie
-  // dawało uszkodzoną siatkę, co potrafi wywrócić sterownik GPU.
-  const na = a.index ? a.toNonIndexed() : a;
-  const nb = b.index ? b.toNonIndexed() : b;
-  const pa = na.getAttribute("position");
-  const pb = nb.getAttribute("position");
-  if (!pa || !pb) return na;
-  const pos = new Float32Array(pa.count * 3 + pb.count * 3);
-  pos.set(pa.array as ArrayLike<number>, 0);
-  pos.set(pb.array as ArrayLike<number>, pa.count * 3);
-  if (na !== a) na.dispose();
-  if (nb !== b) nb.dispose();
-  a.dispose(); b.dispose();
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  return g;
 }
 
 /** Nóż tokarski: płytka o kształcie ISO z oprawką, w płaszczyźnie ZX (three X = Z, three Y = X). */
@@ -1215,125 +1176,19 @@ function threadGroup(holes: ThreadHole[]) {
   return group;
 }
 
-/**
- * Siatka półfabrykatu z mapy wysokości. Budowana raz dla danego układu siatki;
- * kolejne klatki tylko przepisują wysokości (updateHeightmapMesh) — bez nowych tablic,
- * bez sprzątania pamięci w trakcie animacji.
- */
-function meshFromHeightmap(h: Float32Array, m: MillMeta) {
-  const G = (m.nx + 1) * (m.ny + 1);
-  const wallPts = 2 * (m.nx + 1) + 2 * (m.ny + 1);
-  const wallVerts = (wallPts - 4) * 4;
-  const N = G + wallVerts + 4;
-  const pos = new Float32Array(N * 3);
-  const map = new Int32Array(N).fill(-1); // indeks w mapie wysokości (−1: wierzchołek dna)
-  const idx: number[] = [];
-  let n = 0;
-  const V = (x: number, y: number, z: number, hi: number) => { pos[n * 3] = x; pos[n * 3 + 1] = z; pos[n * 3 + 2] = -y; map[n] = hi; return n++; };
-  const gx = (i: number) => m.minX + i * m.cx;
-  const gy = (j: number) => m.minY + j * m.cy;
-  const gi = (i: number, j: number) => j * (m.nx + 1) + i;
-
-  // powierzchnia górna z mapy wysokości
-  for (let j = 0; j <= m.ny; j++) for (let i = 0; i <= m.nx; i++) V(gx(i), gy(j), h[gi(i, j)], gi(i, j));
-  for (let j = 0; j < m.ny; j++) for (let i = 0; i < m.nx; i++) {
-    const a = j * (m.nx + 1) + i, b = a + 1, c = a + m.nx + 1, d = c + 1;
-    idx.push(a, c, b, b, c, d);
-  }
-
-  // Ściany boczne z rzeczywistych wysokości brzegowych — materiał zebrany przy krawędzi znika też ze ściany.
-  const wallStrip = (pts: { x: number; y: number; k: number }[]) => {
-    for (let k = 0; k < pts.length - 1; k++) {
-      const p = pts[k], q = pts[k + 1];
-      const a = V(p.x, p.y, h[p.k], p.k), b = V(q.x, q.y, h[q.k], q.k);
-      const c = V(p.x, p.y, m.bottom, -1), d = V(q.x, q.y, m.bottom, -1);
-      idx.push(a, b, c, b, d, c);
-    }
-  };
-  const south: { x: number; y: number; k: number }[] = [], north: typeof south = [], west: typeof south = [], east: typeof south = [];
-  for (let i = 0; i <= m.nx; i++) { south.push({ x: gx(i), y: gy(0), k: gi(i, 0) }); north.push({ x: gx(i), y: gy(m.ny), k: gi(i, m.ny) }); }
-  for (let j = 0; j <= m.ny; j++) { west.push({ x: gx(0), y: gy(j), k: gi(0, j) }); east.push({ x: gx(m.nx), y: gy(j), k: gi(m.nx, j) }); }
-  wallStrip(south); wallStrip([...north].reverse()); wallStrip([...west].reverse()); wallStrip(east);
-
-  // dno
-  const b0 = V(m.minX, m.minY, m.bottom, -1), b1 = V(m.maxX, m.minY, m.bottom, -1);
-  const b2 = V(m.maxX, m.maxY, m.bottom, -1), b3 = V(m.minX, m.maxY, m.bottom, -1);
-  idx.push(b0, b1, b2, b0, b2, b3);
-
-  const g = new THREE.BufferGeometry();
-  const attr = new THREE.BufferAttribute(pos.subarray(0, n * 3), 3);
-  attr.setUsage(THREE.DynamicDrawUsage);
-  g.setAttribute("position", attr);
-  g.setIndex(idx); g.computeVertexNormals();
-  g.computeBoundingBox();
-  g.userData.map = map.subarray(0, n);
-  return g;
-}
-
-/** Przepisanie wysokości w istniejącej siatce (bez alokacji). */
-function updateHeightmapMesh(g: THREE.BufferGeometry, h: Float32Array) {
-  const attr = g.getAttribute("position") as THREE.BufferAttribute;
-  const pos = attr.array as Float32Array;
-  const map = g.userData.map as Int32Array;
-  for (let v = 0; v < map.length; v++) { const k = map[v]; if (k >= 0) pos[v * 3 + 1] = h[k]; }
-  attr.needsUpdate = true;
-  g.computeVertexNormals();
-}
-
-/** Bryła pręta z profilu (zewnętrznego i otworu) — obrót wokół osi Z tokarki. */
-function latheGeometryFrom(pr: LatheProfile | null) {
-  if (!pr) return null;
-  // Bryła tylko tam, gdzie zostaje materiał (promień zewnętrzny > otwór). Kolumny zdjęte do zera
-  // (splanowane czoło, odcięcie) nie mogą zamknąć się tarczą — inaczej zasłaniały otwór w czole.
-  const n = pr.rout.length - 1, every = Math.max(1, Math.floor(n / 500));
-  const has = (k: number) => pr.rout[k] - pr.rin[k] > 0.02;
-  const zk = (k: number) => pr.z0 + k * pr.dz;
-  const parts: THREE.BufferGeometry[] = [];
-  for (let k = 0; k <= n; k++) {
-    if (!has(k)) continue;
-    let e = k; while (e + 1 <= n && has(e + 1)) e++;
-    if (e > k) {
-      const ks: number[] = []; for (let q = k; q <= e; q += every) ks.push(q); if (ks[ks.length - 1] !== e) ks.push(e);
-      const pts: THREE.Vector2[] = [new THREE.Vector2(pr.rin[k], zk(k))];
-      for (const q of ks) pts.push(new THREE.Vector2(Math.max(0.05, pr.rout[q]), zk(q)));
-      pts.push(new THREE.Vector2(pr.rin[e], zk(e)));
-      for (let q = ks.length - 1; q >= 0; q--) pts.push(new THREE.Vector2(pr.rin[ks[q]], zk(ks[q])));
-      const g = new THREE.LatheGeometry(pts, 72); // obrót wokół Y; Y = Z tokarki
-      g.rotateZ(-Math.PI / 2); // Y → X (three X = Z tokarki)
-      parts.push(g);
-    }
-    k = e;
-  }
-  if (!parts.length) return null;
-  return parts.reduce((a, b) => mergeGeo(a, b));
-}
-
 /** Napis o stałym rozmiarze na ekranie (nie maleje przy oddalaniu), zawsze na wierzchu. */
 function screenLabel(text: string, pos: THREE.Vector3) {
   const w = Math.max(96, 26 * text.length + 28);
   const cv = document.createElement("canvas"); cv.width = w; cv.height = 64;
   const c = cv.getContext("2d")!;
   const light = isLight();
-  c.fillStyle = light ? "rgba(255,252,245,0.94)" : "rgba(5,7,10,0.88)"; c.fillRect(0, 0, w, 64);
+  c.fillStyle = light ? "rgba(255,255,255,0.94)" : "rgba(5,7,10,0.88)"; c.fillRect(0, 0, w, 64);
   c.strokeStyle = light ? "rgba(161,98,7,0.7)" : "rgba(250,204,21,0.8)"; c.lineWidth = 3; c.strokeRect(1.5, 1.5, w - 3, 61);
   c.fillStyle = ink("#FACC15", light); c.font = mono(40, 600); c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(text, w / 2, 33);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false, sizeAttenuation: false }));
-  const h = 0.042;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: napis(cv), transparent: true, depthTest: false, sizeAttenuation: false }));
+  const h = 0.03;
   sp.position.copy(pos); sp.scale.set(h * (w / 64), h, 1); sp.center.set(0.5, -0.25);
   sp.renderOrder = 1001;
   return sp;
-}
-
-/** Obrys krawędzi bryły (krawędzie, przy których ściany schodzą się pod kątem ≥ `kat`) jako linie w dziecku siatki. */
-function obrysuj(mesh: THREE.Mesh, mat: THREE.LineBasicMaterial, kat: number) {
-  const stary = mesh.userData.obrys as THREE.LineSegments | undefined;
-  if (stary) { mesh.remove(stary); stary.geometry.dispose(); }
-  try {
-    const lines = new THREE.LineSegments(krawedzie(mesh.geometry, kat), mat);
-    lines.raycast = () => {}; // pomiar 3D trafia w bryłę, nie w obrys
-    lines.renderOrder = 1;
-    mesh.add(lines);
-    mesh.userData.obrys = lines;
-  } catch { mesh.userData.obrys = undefined; }
 }

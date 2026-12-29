@@ -48,6 +48,8 @@ function insertEnvelope(poly: [number, number][], dz: number, lower: boolean): {
     }
     v[k - k0] = best;
   }
+  // wierzchołki leżące między kolumnami: bez nich najniższy punkt naroża wypadałby obok kolumny
+  for (const [z, x] of poly) { const i = Math.round(z / dz) - k0; if (Number.isNaN(v[i]) || (lower ? x < v[i] : x > v[i])) v[i] = x; }
   return { k0, v };
 }
 
@@ -68,8 +70,8 @@ export function initLatheProfile(program: Program, segments: Segment[], setup: S
 
 /**
  * Zdejmuje materiał odcinkami toru od drogi `from` do `to` (mm po torze).
- * Odcinek zaczęty wcześniej jest liczony od początku — operacje są idempotentne,
- * więc można dokładać kolejne klatki animacji bez liczenia całości.
+ * Operacje są idempotentne, więc można dokładać kolejne klatki animacji bez liczenia całości
+ * (gwint i wiertło liczą swój odcinek od początku).
  */
 export function carveLathe(pr: LatheProfile, program: Program, segments: Segment[], lengths: number[], from: number, to: number, setup: Setup) {
   const { z0, dz, rout, rin } = pr;
@@ -120,12 +122,13 @@ export function carveLathe(pr: LatheProfile, program: Program, segments: Segment
       return;
     }
 
-    const step = Math.max(dz, 0.15);
-    const steps = Math.max(1, Math.ceil((len * done) / step));
+    // krok równy kolumnie profilu: przy rzadszym zostawał na walcu grzebień 0,01 mm, widoczny w 3D jako prążki.
+    // Punkty leżą na stałej podziałce odcinka, a liczą się tylko te od poprzedniej klatki, więc koszt nie rośnie z długością ruchu.
+    const podz = Math.max(1, Math.ceil(len / dz)), j0 = Math.max(0, Math.floor(((from - start) / (len || 1)) * podz) - 1), j1 = Math.floor(done * podz);
+    const punkty = function* () { for (let j = j0; j <= j1; j++) yield pointAt(sg, j / podz); yield pointAt(sg, done); };
     if (tool.kind === "grooving") {
       const w = tool.d > 0 ? tool.d : 3;
-      for (let j = 0; j <= steps; j++) {
-        const p = pointAt(sg, (j / steps) * done);
+      for (const p of punkty()) {
         for (let k = Math.max(0, col(p.z)); k <= Math.min(n, col(p.z + w)); k++) cutOut(k, p.x);
       }
       return;
@@ -134,8 +137,7 @@ export function carveLathe(pr: LatheProfile, program: Program, segments: Segment
     const inside = tool.kind === "boring";
     const env = (tool.kind === "turning" || tool.kind === "boring") ? insertEnvelope(latheOutline(tool).insert, dz, !inside) : null;
     if (env) {
-      for (let j = 0; j <= steps; j++) {
-        const p = pointAt(sg, (j / steps) * done);
+      for (const p of punkty()) {
         const kp = col(p.z);
         for (let m = 0; m < env.v.length; m++) {
           const y = env.v[m];
@@ -149,8 +151,7 @@ export function carveLathe(pr: LatheProfile, program: Program, segments: Segment
     // narzędzie bez obrysu: okrąg naroża
     const nose = noseOf(tool);
     const r = nose?.r ?? 0.2, tz = nose?.tz ?? 0, tx = nose?.tx ?? 0;
-    for (let j = 0; j <= steps; j++) {
-      const p = pointAt(sg, (j / steps) * done);
+    for (const p of punkty()) {
       const cz = p.z - tz, cx = p.x - tx;
       for (let k = Math.max(0, col(cz - r)); k <= Math.min(n, col(cz + r)); k++) {
         const d = z0 + k * dz - cz;
