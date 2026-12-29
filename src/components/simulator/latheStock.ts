@@ -200,21 +200,23 @@ export function latheChuck(pr: Pick<LatheProfile, "z0" | "R0">, segments: Segmen
   return { zFace, R0: pr.R0, jawR: pr.R0 + 12, jawLen: 18, bodyR: pr.R0 + 30, bodyLen: 40 };
 }
 
+/** Uderzenie w uchwyt albo konik: odcinek toru i ułamek jego długości, w którym się zaczyna. */
+export interface ZOsprzetem { line: number; seg: number; t: number; level: "error"; msg: string }
 /** Kolizja punktu P noża (także szybkim ruchem) ze szczękami: Z na czole szczęk lub dalej, X poniżej ich zewnętrznej średnicy. */
-export function latheCollisions(program: Program, segments: Segment[], setup: Setup): { line: number; level: "error"; msg: string }[] {
+export function latheCollisions(program: Program, segments: Segment[], setup: Setup): ZOsprzetem[] {
   // Kolizję da się ocenić tylko przy znanym wysięgu (półfabrykat ustawiony ręcznie).
   if (setup.stock.auto) return [];
   const pr = initLatheProfile(program, segments, setup);
   if (!pr) return [];
-  const ch = latheChuck(pr), out: { line: number; level: "error"; msg: string }[] = [], seen = new Set<number>();
+  const ch = latheChuck(pr), out: ZOsprzetem[] = [], seen = new Set<number>();
   const f = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
-  for (const sg of segments) {
+  for (const [seg, sg] of segments.entries()) {
     if (sg.kind === "dwell" || seen.has(sg.line)) continue;
     for (let k = 0; k <= 16; k++) {
       const p = pointAt(sg, k / 16);
       if (p.z <= ch.zFace + 0.2 && p.x < ch.jawR) {
         seen.add(sg.line);
-        out.push({ line: sg.line, level: "error", msg: `Kolizja ze szczękami uchwytu (X${f(p.x * 2)} Z${f(p.z)}) — czoło szczęk w Z${f(ch.zFace)}, szczęki do ⌀${f(ch.jawR * 2)}. Skróć ruch w Z albo zwiększ wysięg pręta.` });
+        out.push({ line: sg.line, seg, t: k / 16, level: "error", msg: `Kolizja ze szczękami uchwytu (X${f(p.x * 2)} Z${f(p.z)}) — czoło szczęk w Z${f(ch.zFace)}, szczęki do ⌀${f(ch.jawR * 2)}. Skróć ruch w Z albo zwiększ wysięg pręta.` });
         break;
       }
     }

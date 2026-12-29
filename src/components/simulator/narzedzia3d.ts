@@ -11,6 +11,7 @@ import { nozGwint, przecinak, wytaczak } from "@/components/narzedzie3d/noze";
 import { latheOutline } from "./latheInsert";
 import { oprawkaER, oprawkaGwintownika, oprawkaWeldon, trzpienFrezarski, type Czesc, type Oprawka } from "./oprawki3d";
 import { cuttingRadius, type Tool } from "./setup";
+import { wWeldonie, WYTACZAK } from "./wysieg";
 import type { SimMode } from "./Simulator";
 
 export interface Bryla3 {
@@ -55,7 +56,7 @@ function obrotowe(tool: Tool): { czesci: Czesc[]; op: Oprawka | null; wys: numbe
   const z = (lo: number, hi: number, def: number) => Math.max(lo, Math.min(hi, Math.round(safe(tool.flutes, def, lo, hi)))), kat = (def: number) => Math.min(170, Math.max(30, safe(tool.angle, def, 30, 179)));
   if (k === "endmill" || k === "ballnose" || k === "bullnose") {
     const zz = z(1, 8, 3), fr = frezGeometria({ d, z: zz, beta: 30, czolo: k === "ballnose" ? "kuliste" : k === "bullnose" ? "naroze" : "plaskie", re: safe(tool.corner, 1, 0.01, 50), lc: cut, szyjka: 0, chwyt: Math.max(8, r * 1.6) });
-    return { czesci: [[fr.geometria, 0]], op: k === "endmill" && d >= 12 ? oprawkaWeldon(d) : oprawkaER(d), wys: fr.wysokosc, z: zz, r };
+    return { czesci: [[fr.geometria, 0]], op: wWeldonie({ kind: k, d }) ? oprawkaWeldon(d) : oprawkaER(d), wys: fr.wysokosc, z: zz, r };
   }
   let b: Bryla, zz = 2;
   switch (k) {
@@ -99,7 +100,7 @@ function noz(tool: Tool): Czesc[] {
   }
   // wytaczak, przecinak i nóż do gwintów: bryły z modeli artykułów (noze.ts); obrys płytki wytaczaka z latheOutline
   const MAT = { ostrze: 0, korpus: 1, plytka: 2 } as const, ksz = tool.shape ?? "D";
-  const b = tool.kind === "boring" && (ksz === "C" || ksz === "D") ? wytaczak({ ksztalt: ksz, re: Math.max(0.05, tool.d), kr: tool.angle || 93, D: 12, L: 36 })
+  const b = tool.kind === "boring" && (ksz === "C" || ksz === "D") ? wytaczak({ ksztalt: ksz, re: Math.max(0.05, tool.d), kr: tool.angle || 93, D: WYTACZAK.D, L: WYTACZAK.L })
     : tool.kind === "grooving" ? przecinak({ w: tool.d > 0 ? tool.d : 3 })
       : tool.kind === "threading" ? nozGwint({ wewn: tool.tip === 6, kat: tool.angle || 60, pelny: false, P: 1.5, hV: 3 }) : null;
   if (b) return b.czesci.map(([g, m]) => [g, MAT[m]]);

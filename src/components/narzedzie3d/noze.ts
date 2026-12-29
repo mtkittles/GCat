@@ -16,6 +16,7 @@
 import * as THREE from "three";
 import { latheOutline } from "@/components/simulator/latheInsert";
 import type { Tool } from "@/components/simulator/setup";
+import { fWytaczaka } from "@/components/simulator/wysieg";
 import { GRUBOSCI, PRZYLOZENIA } from "@/lib/iso1832";
 import { dlugoscKrawedzi, kontur, odsun, pole, type Pt } from "@/lib/narzedzie3d/noz";
 import type { Bryla, Mat, Strefa, Wymiar } from "./bryly";
@@ -117,8 +118,6 @@ export function kodWytaczaka(k: KsztaltWyt, D: number, re: number) {
   const ic = icWytaczaka(D, k), l = dlugoscKrawedzi(k, ic);
   return `${k}CMT ${String(Math.floor(l)).padStart(2, "0")}${symbolGrubosci(ic)}${String(Math.round(re * 10)).padStart(2, "0")}`;
 }
-/** odległość wierzchołka od osi trzonka (poglądowo: D/2 plus zapas na płytkę) */
-export const fWytaczaka = (D: number) => D / 2 + Math.max(1.5, 0.2 * D);
 
 export interface WytaczakP {
   ksztalt: KsztaltWyt; re: number;

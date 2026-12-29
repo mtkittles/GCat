@@ -12,17 +12,20 @@ import { flat, type Track } from "@/lib/course";
 import { flatBlocks } from "@/lib/article";
 import { mdxPrograms } from "@/lib/mdx/programs";
 import { PROGRAMS } from "@/content/programy";
+import { exerciseTools, simTools } from "@/lib/programLibrary";
+import { kontrola } from "./lib/kontrola-kolizji";
+import type { Stock, Tool } from "@/components/simulator/setup";
 import { simGaps } from "@/lib/simGaps";
 import { programyKart } from "./lib/programy-kart";
 import { profil, textLine } from "./lib/profil-kursu";
 
 type Mode = "mill" | "lathe";
-type Item = { where: string; src: string; mode: Mode; starter?: boolean; dialect?: "fanuc" | "sinumerik" };
+type Item = { where: string; src: string; mode: Mode; starter?: boolean; dialect?: "fanuc" | "sinumerik"; stock?: Partial<Stock>; tools?: Record<number, Tool> };
 const items: Item[] = [];
 const add = (where: string, src: string | undefined, mode: Mode = "mill", starter = false) => { if (src) items.push({ where, src, mode, starter }); };
 
 for (const g of gcodes) if (g.simulate !== false) items.push({ where: `kody/${g.slug}`, src: g.example, mode: g.exampleMode ?? (g.turning && !g.milling ? "lathe" : "mill"), dialect: g.exampleDialect });
-for (const e of exercises) { add(`zadania/${e.slug} starter`, e.starter, e.mode, true); add(`zadania/${e.slug} wzorzec`, e.reference, e.mode); }
+for (const e of exercises) { add(`zadania/${e.slug} starter`, e.starter, e.mode, true); items.push({ where: `zadania/${e.slug} wzorzec`, src: e.reference, mode: e.mode, stock: e.stock, tools: exerciseTools(e.tools) }); }
 for (const f of readdirSync("content/kody").filter((x) => x.endsWith(".mdx")).sort()) mdxPrograms(readFileSync(`content/kody/${f}`, "utf8")).forEach((p, i) => add(`artykuł ${f.slice(0, -4)} program ${i}`, p.src, p.mode));
 for (const t of ["frezowanie", "toczenie"] as Track[]) for (const l of flat(t)) {
   const d = l.doc; if (!d) continue; const mode: Mode = t === "frezowanie" ? "mill" : "lathe";
@@ -33,7 +36,7 @@ for (const t of ["frezowanie", "toczenie"] as Track[]) for (const l of flat(t)) 
     if (p.kind === "state") add(`${d.id} stan ${i}`, p.program, mode);
   });
 }
-for (const p of PROGRAMS) items.push({ where: `programy/${p.slug}`, src: p.src, mode: p.mode, dialect: p.dialect });
+for (const p of PROGRAMS) items.push({ where: `programy/${p.slug}`, src: p.src, mode: p.mode, dialect: p.dialect, stock: p.stock, tools: simTools(p) });
 // Technologia (V3.0): programy z <Sim>/<Demo> w artykułach content/technologia/<dział>/<slug>.mdx
 const techProgs = existsSync("content/technologia") ? readdirSync("content/technologia").filter((d) => statSync(`content/technologia/${d}`).isDirectory())
   .flatMap((d) => readdirSync(`content/technologia/${d}`).filter((f) => f.endsWith(".mdx")).sort()
@@ -48,7 +51,8 @@ if (home) add("strona główna DEMO", home[1], "mill");
 let errors = 0, warned = 0, warnTotal = 0;
 for (const it of items) {
   const prog = parseProgram(it.src, { diameterX: it.mode === "lathe" });
-  const issues = validate(prog, it.dialect ?? "fanuc");
+  // kolizje jak w symulatorze: na bieżącym materiale, z oprawką i długością ostrza (przykłady do poprawiania mają prawo je mieć)
+  const issues = [...validate(prog, it.dialect ?? "fanuc"), ...(it.starter ? [] : kontrola(prog, it))];
   const errs = [...prog.lines.flatMap((l) => l.errors.map((e) => `L${l.index + 1}: ${e}`)), ...issues.filter((i) => i.level === "error").map((i) => `L${i.line + 1}: ${i.msg}`)];
   const warns = issues.filter((i) => i.level === "warn");
   if (errs.length && !it.starter) { errors++; console.log(`✗ ${it.where}`); [...new Set(errs)].forEach((e) => console.log("   " + e)); }

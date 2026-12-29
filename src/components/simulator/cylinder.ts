@@ -1,5 +1,5 @@
 import { pointAt, type Program, stateOf } from "@/lib/parser";
-import type { Issue } from "@/lib/parser/validate";
+import type { ZOsprzetem } from "./latheStock";
 import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
 
 /*
@@ -239,9 +239,9 @@ function hitsAxisCylinder(p: { x: number; y: number; z: number }, rt: number, f:
  * Kolizje narzędzia z uchwytem (szczęki na długości `grip` od lewego czoła i korpus uchwytu)
  * oraz z kłem konika. Sprawdzamy wszystkie ruchy, także szybkie — po jednym komunikacie na linię.
  */
-export function cylCollisions(program: Program, setup: Setup): Issue[] {
-  const f = fixtureOf(setup), out: Issue[] = [], seen = new Set<string>();
-  for (const sg of program.segments) {
+export function cylCollisions(program: Program, setup: Setup): ZOsprzetem[] {
+  const f = fixtureOf(setup), out: ZOsprzetem[] = [], seen = new Set<string>();
+  for (const [seg, sg] of program.segments.entries()) {
     if (sg.kind === "dwell") continue;
     const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), rt = cuttingRadius(tl);
     for (let k = 0; k <= 16; k++) {
@@ -255,7 +255,7 @@ export function cylCollisions(program: Program, setup: Setup): Issue[] {
       if (!seen.has(key)) {
         seen.add(key);
         const where = jaw ? ` — szczęki trzymają materiał od X${fmt(f.x0)} do X${fmt(f.x0 + f.grip)}` : tail ? ` — kieł konika od X${fmt(f.tail!.x0)}` : "";
-        out.push({ line: sg.line, level: "error", msg: `Kolizja ${what} 4. osi (X${fmt(p.x)} Z${fmt(p.z)})${where}. Odsuń narzędzie albo zmień długość w szczękach.` });
+        out.push({ line: sg.line, seg, t: k / 16, level: "error", msg: `Kolizja ${what} 4. osi (X${fmt(p.x)} Z${fmt(p.z)})${where}. Odsuń narzędzie albo zmień długość w szczękach.` });
       }
       break;
     }

@@ -2,23 +2,15 @@
   Oprawki narzędzi w scenie 3D (paczka 2 symulatora, decyzja Łukasza z 2026-12-29: oprawka dobrana do narzędzia, gasnąca ku górze).
   Oś wzdłuż +y, czoło oprawki w y = 0. Dobór jak w lekcji 08.06: ER do wiercenia i lekkiego frezowania, Weldon do frezowania zgrubnego
   i frezów z dużą tarczą, trzpień frezarski do głowicy, oprawka z kompensacją długości do gwintownika.
-  Wymiary: nakrętki ER25 ⌀42 × 21, ER32 ⌀50 × 23, ER40 ⌀63 × 26 (karty Hoffmann Group 309580, 309612, DIN 6499 D), ER16 poglądowo;
-  korpus Weldon ⌀25, ⌀35 i ⌀48 dla chwytów 6, 10 i 16 (karty HAIMER 40.300 i 40.301), pozostałe średnice poglądowo;
-  kołnierz SK40 ⌀63,55 (te same karty). Szczegóły kształtu (rowki pod klucz, śruby, fazy) poglądowe.
+  Wymiary i ich źródła: wysieg.ts (wspólne z kontrolą kolizji). Szczegóły kształtu (rowki pod klucz, śruby, fazy) poglądowe.
 */
 import * as THREE from "three";
+import { dlugoscWeldon, ER, KOLNIERZ, srednicaWeldon, wielkoscER, ZA_NAKRETKA } from "./wysieg";
 
 /** Materiały siatki narzędzia: 0 — ostrze, 1 — oprawka, 2 — płytka, 3 — zagłębienia (rowki, gniazda śrub), 4 — korpus głowicy frezowej. */
 export type Czesc = [THREE.BufferGeometry, number];
 /** Gaśnięcie wzdłuż osi [mm od czoła oprawki]: `od` pełna, `do` niewidoczna, `glebia` — koniec zapisu głębi. */
 export interface Oprawka { typ: "er" | "weldon" | "trzpien" | "gwint"; czesci: Czesc[]; znika: { od: number; do: number; glebia: number } }
-
-const KOLNIERZ = 63.55 / 2;
-export const ER = { 16: { D: 32, h: 17.5 }, 25: { D: 42, h: 21 }, 32: { D: 50, h: 23 }, 40: { D: 63, h: 26 } } as const;
-/** Wielkość tulejki: górny kraniec zakresu ER16 to 10 mm, ER25 16, ER32 20, dalej ER40 (DIN 6499). */
-export const wielkoscER = (dCh: number): keyof typeof ER => (dCh <= 10 ? 16 : dCh <= 16 ? 25 : dCh <= 20 ? 32 : 40);
-const WELDON: [number, number][] = [[6, 25], [8, 28], [10, 35], [12, 42], [14, 44], [16, 48], [18, 50], [20, 52], [25, 65], [32, 72], [40, 80]];
-export const srednicaWeldon = (dCh: number) => (WELDON.find(([d]) => d >= dCh - 1e-6) ?? WELDON[WELDON.length - 1])[1];
 
 /** Bryła obrotowa z łamanej [y, r]; każdy odcinek osobno, więc krawędzie zostają ostre. */
 export function toczona(p: [number, number][], n = 64): THREE.BufferGeometry[] {
@@ -49,7 +41,7 @@ function nakretka(D: number, h: number, dCh: number): Czesc[] {
 
 export function oprawkaER(dCh: number): Oprawka {
   const n = ER[wielkoscER(dCh)], r = n.D * 0.44;
-  return { typ: "er", czesci: [...nakretka(n.D, n.h, dCh), ...mat(toczona([[n.h, r], [n.h + 27, r], [n.h + 27, KOLNIERZ]]), 1)], znika: { od: n.h + 1, do: n.h + 25, glebia: n.h + 26 } };
+  return { typ: "er", czesci: [...nakretka(n.D, n.h, dCh), ...mat(toczona([[n.h, r], [n.h + ZA_NAKRETKA, r], [n.h + ZA_NAKRETKA, KOLNIERZ]]), 1)], znika: { od: n.h + 1, do: n.h + 25, glebia: n.h + 26 } };
 }
 /** Krążek (albo sześciokąt, n = 6) ułożony na walcu o promieniu R, po stronie +x: gniazdo śruby bez wycinania korpusu. */
 function naWalcu(r: number, n: number, R: number, y: number): THREE.BufferGeometry {
@@ -59,7 +51,7 @@ function naWalcu(r: number, n: number, R: number, y: number): THREE.BufferGeomet
 }
 /** Weldon: korpus walcowy z fazą i śrubą dociskającą spłaszczenie chwytu (od ⌀25 dwie śruby). */
 export function oprawkaWeldon(dCh: number): Oprawka {
-  const R = srednicaWeldon(dCh) / 2, rs = Math.min(8, Math.max(3, dCh * 0.36)), h = Math.max(31, dCh * 2.6), cz: Czesc[] = mat(toczona([[0, dCh / 2 - 0.05], [0, R - 2], [2, R], [h, R], [h, KOLNIERZ]]), 1);
+  const R = srednicaWeldon(dCh) / 2, rs = Math.min(8, Math.max(3, dCh * 0.36)), h = dlugoscWeldon(dCh), cz: Czesc[] = mat(toczona([[0, dCh / 2 - 0.05], [0, R - 2], [2, R], [h, R], [h, KOLNIERZ]]), 1);
   for (const y of dCh >= 25 ? [h * 0.36, h * 0.36 + rs * 3] : [h * 0.42]) {
     cz.push([naWalcu(rs, 32, R + 0.04, y), 3], [naWalcu(rs * 0.82, 32, R + 0.08, y), 1], [naWalcu(rs * 0.46, 6, R + 0.12, y), 3]);
   }
