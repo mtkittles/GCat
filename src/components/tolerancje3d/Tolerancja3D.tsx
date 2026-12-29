@@ -11,8 +11,9 @@ import { gdtLayout } from "@/lib/rys/symbols";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przyciski, Przywroc, Suwak, WidokPoczatkowy } from "@/components/sterowanie";
 import { ramka } from "@/components/technologia/interaktywne-pomiar";
-import { droga, granicePrzejazdow, ksztalt, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
+import { droga, ksztalt, zakresyPrzejazdow, zBoku, KSZTALTY, zgodna, type Element, type Rodzaj } from "./logika";
 import type { ScenaT } from "./scena-tolerancje";
+import WykresBok from "./WykresBok";
 import { zOpisami } from "@/lib/opisy";
 
 const um = (v: number) => `${(v / 1000).toFixed(v % 10 ? 3 : 2).replace(".", ",")} mm`;
@@ -37,17 +38,18 @@ function Zapis({ r, t, el }: { r: Rodzaj; t: string; el: Element }) {
   );
 }
 
-/** Wykres odchylenia wzdłuż drogi końcówki; pas = pole tolerancji. */
+/** Wykres odchylenia wzdłuż drogi końcówki; pas = pole tolerancji. Płaskość ma przejazdy nałożone na siebie (WykresBok). */
 function Wykres({ r, ksz, e, t, prz, s }: { r: Rodzaj; ksz: string; e: number; t: number; prz: number; s: number | null }) {
   const f = ksztalt(r, ksz).f, N = 320, Y = (v: number) => Math.round((45 - v * 0.62) * 10) / 10, X = (q: number) => 10 + 340 * q;
   const v = Array.from({ length: N + 1 }, (_, i) => f(...droga(r, i / N, prz)) * e), q = s ?? 1;
+  const opis = r === "okraglosc" ? ["0°", "360°"] : r === "walcowosc" ? ["początek wałka", "koniec, 5 obrotów"] : null;
   const P = v.map((y, i) => [X(i / N), Y(y)] as const), do_ = Math.max(1, Math.round(q * N));
   const d = P.slice(0, do_ + 1).map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""), zle = v.slice(0, do_ + 1).some((y) => Math.abs(y) > t / 2 + 1e-6);
   return (
-    <svg viewBox="0 0 360 90" className="t3d-wyk" role="img" aria-label={`Wykres odchylenia wzdłuż drogi pomiaru; rozstęp ${um(e)}, szerokość pola ${um(t)}.`}>
+    <svg viewBox={`0 0 360 ${opis ? 106 : 90}`} className="t3d-wyk" role="img" aria-label={`Wykres odchylenia wzdłuż drogi pomiaru; rozstęp ${um(e)}, szerokość pola ${um(t)}.`}>
       <rect x="10" y={Y(t / 2)} width="340" height={t * 0.62} className="t3d-pas" /><path d={`M10 ${Y(t / 2)}H350M10 ${Y(-t / 2)}H350`} className="t3d-gr" />
-      {r === "plaskosc" && <path d={granicePrzejazdow().map((g) => `M${Math.round(X(g) * 10) / 10} ${Y(t / 2)}V${Y(-t / 2)}`).join("")} className="t3d-podz" />}
       <path d={d} className={zle ? "t3d-lin is-zle" : "t3d-lin"} /><circle cx={P[do_][0]} cy={P[do_][1]} r="4" className="t3d-pkt" />
+      {opis && <><text x="10" y="102">{opis[0]}</text><text x="350" y="102" textAnchor="end">{opis[1]}</text></>}
     </svg>
   );
 }
@@ -108,7 +110,8 @@ function Tolerancja3D({ rodzaj: r }: { rodzaj: Rodzaj }) {
         {r === "okraglosc" && <Suwak id={`${id}p`} n="Położenie przekroju" min={-60} max={90} step={5} v={Math.round(prz * 100)} set={(x) => setPrz(x / 100)} txt={`${Math.round((prz + 1) * 50)}%`} />}
         {r === "plaskosc" && <Suwak id={`${id}n`} n="Pochylenie części" min={-12} max={12} step={1} v={pochyl} set={setPochyl} txt={`${String(pochyl).replace("-", "−")}°`} />}
       </div>
-      <Wykres r={r} ksz={ksz} e={e} t={t} prz={prz} s={s} />
+      {r === "plaskosc" ? <WykresBok w={zBoku(zakresyPrzejazdow(), (q) => { const [a, y] = droga(r, q); return [a, ksztalt(r, ksz).f(a, y) * e]; }, s)} t={t} k={0.62} opis="widok z boku" podpis="pięć przejazdów" label={`Wskazania czujnika w pięciu przejazdach, widok z boku; rozstęp ${um(e)}, szerokość pola ${um(t)}.`} />
+        : <Wykres r={r} ksz={ksz} e={e} t={t} prz={prz} s={s} />}
       <div className="ia-akcje">
         <Odtworz play={mierzy} set={(v) => { setMierzy(v); if (!v) setS(null); }} />
         <Przywroc zmienione={ksz !== O.ksz || e !== 40 || t !== 50 || prz !== 0.3 || pochyl !== 0} onClick={() => { setKsz(O.ksz); setE(40); setT(50); setPrz(0.3); setPochyl(0); }} />

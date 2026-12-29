@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { droga, KSZTALTY, mikrometr, naStole, poza, wPryzmie, zarys, zgodna, type Rodzaj } from "@/components/tolerancje3d/logika";
+import { droga, KSZTALTY, mikrometr, naStole, poza, PRZEJAZDY, wPryzmie, zakresyPrzejazdow, zarys, zBoku, zgodna, type Rodzaj } from "@/components/tolerancje3d/logika";
 
 const siatka = (n: number, lo: number, hi: number) => Array.from({ length: n + 1 }, (_, i) => lo + ((hi - lo) * i) / n);
 const rozstep = (v: number[]) => Math.max(...v) - Math.min(...v);
@@ -24,6 +24,23 @@ describe("kształty błędu", () => {
   it("ocena: granica należy do pola", () => { expect([zgodna(50, 50), zgodna(55, 50), poza(25, 50), poza(26, 50)]).toEqual([true, false, false, true]); });
   it("droga końcówki nie wychodzi poza element", () => {
     for (const r of Object.keys(KSZTALTY) as Rodzaj[]) for (const s of siatka(50, 0, 1)) { const [a, b] = droga(r, s); expect(Math.abs(a)).toBeLessThanOrEqual(1); expect(Math.abs(b)).toBeLessThanOrEqual(1); }
+  });
+});
+
+describe("wykres płaskości z boku", () => {
+  const w = (id: string, s: number | null) => { const f = KSZTALTY.plaskosc.find((k) => k.id === id)!.f; return zBoku(zakresyPrzejazdow(), (q) => { const [a, b] = droga("plaskosc", q); return [a, f(a, b)]; }, s); };
+  /** Ile razy wskazanie zmienia kierunek wzdłuż jednego przejazdu. */
+  const zwroty = (l: [number, number][]) => { const d = [...l].sort((p, q) => p[0] - q[0]).map((p) => p[1]), z = d.slice(1).map((y, i) => y - d[i]).filter((x) => Math.abs(x) > 1e-6).map(Math.sign); return z.filter((x, i) => i > 0 && x !== z[i - 1]).length; };
+  it("każdy przejazd idzie przez całą długość części, na wspólnej osi", () => {
+    for (const k of KSZTALTY.plaskosc) { const o = w(k.id, null); expect(o.linie).toHaveLength(PRZEJAZDY); expect(o.akt).toBeNull(); for (const l of o.linie) { expect(Math.min(...l.map((p) => p[0]))).toBeCloseTo(-0.94, 6); expect(Math.max(...l.map((p) => p[0]))).toBeCloseTo(0.94, 6); } }
+  });
+  it("kształt jak na modelu: wypukła ma jeden garb, wklęsła jeden dołek, skręcona proste, falista dwa garby", () => {
+    expect(w("wypukla", null).linie.map(zwroty)).toEqual([1, 1, 1, 1, 1]); expect(w("wklesla", null).linie.map(zwroty)).toEqual([1, 1, 1, 1, 1]);
+    expect(w("skrecona", null).linie.map(zwroty)).toEqual([0, 0, 0, 0, 0]); expect(w("fala", null).linie.map(zwroty)).toEqual([3, 3, 3, 3, 3]);
+    const sr = w("wypukla", null).linie[2]; expect(Math.abs(sr.reduce((m, p) => (p[1] > m[1] ? p : m))[0])).toBeLessThan(0.05);
+  });
+  it("w trakcie pomiaru widać tylko zmierzone przejazdy, a kulka stoi na końcu bieżącego", () => {
+    const o = w("wypukla", 0.3); expect(o.linie.length).toBe(o.akt! + 1); expect(o.linie.length).toBeLessThan(PRZEJAZDY); expect(o.linie.at(-1)!.at(-1)![0]).toBeCloseTo(o.pkt![0], 6); expect(w("wypukla", 0).linie).toHaveLength(1);
   });
 });
 
