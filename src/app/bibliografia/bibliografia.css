@@ -4,7 +4,6 @@
 .bib-rodzaje { display: flex; gap: .4rem; flex-wrap: wrap; }
 .bib-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .bib-poz { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.25rem; padding: .95rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 11rem; }
-.bib-poz[hidden] { display: none; }
 .bib-poz > * { grid-column: 1 / -1; margin: 0; }
 .bib-poz:target { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); box-shadow: -.6rem 0 0 var(--accent-soft); }
 .bib-naz { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; }

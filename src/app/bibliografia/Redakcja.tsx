@@ -15,7 +15,7 @@ import { pl } from "@/lib/plural";
 */
 const PLIK = "content/zrodla-otwarte.yaml";
 const POWOD: Record<DoOtwarcia["powod"], string> = {
-  fragmenty: "Znane z fragmentów w wyszukiwarce", opis: "Czytany tylko opis albo streszczenie", brak: "Brak notatki, skąd znamy treść",
+  zniklo: "Strona zniknęła", fragmenty: "Znane z fragmentów w wyszukiwarce", opis: "Czytany tylko opis albo streszczenie", brak: "Brak notatki, skąd znamy treść",
 };
 type Stan = { k: "czeka" } | { k: "zapis" } | { k: "info"; t: string } | { k: "blad"; t: string; login?: boolean };
 
@@ -55,7 +55,7 @@ export default function Redakcja({ dane, filtr }: { dane: DaneBib; filtr: FiltrB
       <p className="bib-red-op">Otwórz dokument i sprawdź, czy potwierdza zdania ze stron, które go cytują. Zaznacz te, które się zgadzają. Listę widzisz tylko Ty.</p>
       {lista && (
         <div className="bib-rodzaje" role="group" aria-label="Powód">
-          {(["", "fragmenty", "opis", "brak"] as const).map((p) => <button key={p} type="button" className="pill-f" aria-pressed={powod === p} onClick={() => setPowod(p)}>{p ? POWOD[p] : "Wszystkie"} <small>{p ? ile(p) : zostalo.size}</small></button>)}
+          {(["", "zniklo", "fragmenty", "opis", "brak"] as const).map((p) => <button key={p} type="button" className="pill-f" aria-pressed={powod === p} onClick={() => setPowod(p)}>{p ? POWOD[p] : "Wszystkie"} <small>{p ? ile(p) : zostalo.size}</small></button>)}
         </div>
       )}
       <p role="status" className={stan.k === "blad" ? "spr-blad" : "spr-info"}>{!lista && stan.k === "czeka" ? "Wczytuję listę…" : stan.k === "info" || stan.k === "blad" ? stan.t : ""}</p>
@@ -65,11 +65,12 @@ export default function Redakcja({ dane, filtr }: { dane: DaneBib; filtr: FiltrB
           <li key={z.id} className="bib-poz">
             <p className="bib-naz"><b>{z.s}</b><span className="bib-rodz">{POWOD[x.powod]}</span></p>
             <p className="bib-dok">{z.d}</p>
+            {x.dawnyAdres && <p className="bib-uw">Dawny adres: {x.dawnyAdres}. Znajdź nowy albo inne źródło.</p>}
             {x.notatka && <p className="bib-uw">{x.notatka}</p>}
             <p className="bib-uw">Cytuje: {z.m.map((i, n) => <span key={i}>{n > 0 && ", "}<Link href={dane.miejsca[i].href} prefetch={false}>{dane.miejsca[i].t}</Link></span>)}</p>
             <div className="bib-red-ak">
-              <a className="btn ghost" href={z.u} target="_blank" rel="noopener noreferrer">Otwórz ↗</a>
-              <label><input type="checkbox" checked={zazn.has(z.id)} onChange={() => przelacz(z.id)} /> Otwarte, zgadza się</label>
+              {z.u && <a className="btn ghost" href={z.u} target="_blank" rel="noopener noreferrer">Otwórz ↗</a>}
+              {z.u && <label><input type="checkbox" checked={zazn.has(z.id)} onChange={() => przelacz(z.id)} /> Otwarte, zgadza się</label>}
             </div>
           </li>
         ); })}

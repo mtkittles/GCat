@@ -27,7 +27,8 @@ describe("bibliografia", () => {
   it("czytelnik nie dostaje notatek redakcji", async () => {
     const wszystko = JSON.stringify(dane) + JSON.stringify(await GET().json());
     for (const s of Object.values(sources)) if (s.internal && s.internal.length > 40) expect(wszystko.includes(JSON.stringify(s.internal).slice(1, -1)), s.id).toBe(false);
-    expect(doOtwarcia().every((x) => sources[x.id].url && (x.powod === "brak") === !sources[x.id].poznane)).toBe(true);
+    for (const x of doOtwarcia()) { const s = sources[x.id]; expect(x.powod, x.id).toBe(s.dawnyAdres ? "zniklo" : s.poznane ?? "brak"); expect(!!s.url, x.id).toBe(!s.dawnyAdres); }
+    for (const s of Object.values(sources)) if (s.dawnyAdres) expect(wszystko.includes(s.dawnyAdres), s.id).toBe(false);
   });
   it("rodzaj źródła", () => {
     const r = (x: string) => rodzajZrodla(sources[x]);
@@ -62,6 +63,8 @@ describe("sprawdzanie odnośników", () => {
     const siec2 = (krotkie: unknown, spis: unknown) => (async (u: string) => Response.json(u.includes("/wayback/available") ? krotkie : spis)) as unknown as typeof fetch;
     expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: { closest: { available: true, status: "200", url: "http://web.archive.org/web/1/https://a.pl/x" } } }, []))).toBe("https://web.archive.org/web/1/https://a.pl/x");
     expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: {} }, [["timestamp", "original"], ["2025", "https://a.pl/x"]]))).toBe("https://web.archive.org/web/2025/https://a.pl/x");
+    expect((await sprawdz("https://web.archive.org/web/2025/https://a.pl/x", siec2({ archived_snapshots: {} }, [["t", "o"], ["2025", "https://a.pl/x"]]))).stan).toBe("ok");
+    expect((await sprawdz("https://web.archive.org/web/2025/https://a.pl/x", siec2({ archived_snapshots: {} }, []))).stan).toBe("niepewny");
     expect(await kopia("https://a.pl/x", siec2({ archived_snapshots: {} }, []))).toBeNull();
   });
   it("po czterech odmowach z rzędu nie pyta tego serwisu dalej", async () => {

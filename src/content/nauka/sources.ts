@@ -23,6 +23,8 @@ export interface Source {
   /** sterowanie i język, których dotyczy źródło */
   control?: string;
   url?: string;
+  /** adres, który przestał działać (404) i nie ma kopii w Internet Archive; czytelnik dostaje sam opis dokumentu, redakcja szuka nowego */
+  dawnyAdres?: string;
   /** data dostępu do źródła internetowego */
   accessed?: string;
   /** zastrzeżenie dla czytelnika — jedno krótkie zdanie, pokazywane przy każdym odwołaniu */
@@ -270,7 +272,7 @@ export const sources: Record<string, Source> = {
   "iscar-obliczenia": {
     id: "iscar-obliczenia", short: "ISCAR — obliczenia skrawania (Q, siła, moc)", author: "ISCAR",
     title: "Machining Calculations — wydajność Q przy toczeniu, frezowaniu i wierceniu, siła styczna, kc z korektą kąta natarcia, moc (ISCAR Learning Center)",
-    url: "https://www.iscar.com/lms/?p=25405", accessed: "11/2026",
+    dawnyAdres: "https://www.iscar.com/lms/?p=25405",
     internal: "Strona bez autora i daty. Przykład siły stycznej (142 kN) pominięty — wynik nie pasuje do przekroju wióra; użyte: wzory (1)–(3a), (6), (7), (10a), przykłady Q frezowania i mocy frezowania.",
   },
   "sandvik-rampa": {
@@ -654,7 +656,7 @@ export const sources: Record<string, Source> = {
   "ctemag-oporka": {
     id: "ctemag-oporka", short: "CTE — opór w uchwycie tokarskim", author: "B. Taylor, Cutting Tool Engineering",
     title: "The chuck stops here", edition: "2020-05-18",
-    url: "https://ctemag.com/node/35454", accessed: "12/2026",
+    dawnyAdres: "https://ctemag.com/node/35454",
     poznane: "fragmenty",
     internal: "Potwierdzone wynikiem wyszukiwarki (12/2026): opór w uchwycie służy do powtarzalnego położenia części w Z i zamocowania prosto w szczękach; ustawianie bazy Z przy pracy z uchwytu.",
   },
@@ -1813,7 +1815,7 @@ export const sources: Record<string, Source> = {
   "seco-przecinak-karta": {
     id: "seco-przecinak-karta", short: "Seco Tools — nóż do rowków i przecinania (karta)", author: "Seco Tools",
     title: "Groove and cut-off tool — karta informacyjna: wysokość osi, posuw przy końcu przecinania, chłodziwo",
-    url: "https://storage.googleapis.com/ma-static/pdf/1679887-faktablad_c145en_english.pdf", accessed: "11/2026",
+    dawnyAdres: "https://storage.googleapis.com/ma-static/pdf/1679887-faktablad_c145en_english.pdf",
     internal: "Karta opisuje „Seco's cut-off tool”; plik na serwerze zewnętrznym, wydawcy (Seco czy dystrybutor) i daty wydania nie potwierdzono.",
   },
   "sandvik-dosuw-gwint": {
@@ -2177,7 +2179,7 @@ export const sources: Record<string, Source> = {
   "iscar-cbn-hartowane": {
     id: "iscar-cbn-hartowane", short: "ISCAR — płytki CBN do stali hartowanej", author: "ISCAR",
     title: "ISCAR PCBN Grades — zalecane warunki skrawania stali hartowanej 50–65 HRC (artykuł ISCAR)",
-    url: "https://www.iscar.com/newarticles.aspx/countryid/5/newarticleid/2358", accessed: "11/2026",
+    dawnyAdres: "https://www.iscar.com/newarticles.aspx/countryid/5/newarticleid/2358",
     poznane: "fragmenty",
     internal: "Tabela renderowana skryptem; WebFetch widzi tylko menu. Wartości (IB05H 100–300 m/min cięcie ciągłe, f 0,03–0,18, ap 0,05–0,30; IB90 30–120 m/min cięcie mocno przerywane) z wyników wyszukiwarki tej strony.",
   },
@@ -2677,7 +2679,7 @@ export const sources: Record<string, Source> = {
   "agh-krawedzie": {
     id: "agh-krawedzie", short: "AGH — ćwiczenia z rzutowania", author: "Akademia Górniczo-Hutnicza, Wydział Energetyki i Paliw",
     title: "Grafika inżynierska wspomagana komputerowo — zestaw 7",
-    url: "https://home.agh.edu.pl/~tadziok/wp-content/uploads/2023/10/Grafika_TCh_zestaw_7.pdf", accessed: "12/2026",
+    dawnyAdres: "https://home.agh.edu.pl/~tadziok/wp-content/uploads/2023/10/Grafika_TCh_zestaw_7.pdf",
     poznane: "fragmenty",
     internal: "Treść potwierdzona wynikiem wyszukiwarki (12/2026): krawędzie niewidoczne przedstawia się linią kreskową; trzy rzutnie wzajemnie prostopadłe.",
   },
@@ -2734,7 +2736,7 @@ export const sources: Record<string, Source> = {
   "plakat-iso1101": {
     id: "plakat-iso1101", short: "Plakat ISO 1101 — pola tolerancji geometrycznych", author: "Plakat GD&T według DIN EN ISO 1101 (kopia HCMUTE)",
     title: "Geometrical tolerances — tolerance zones", edition: "2022",
-    url: "https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf", accessed: "12/2026",
+    dawnyAdres: "https://fme.hcmute.edu.vn/Resources/Docs/SubDomain/fme/DIGI_LIB/poster_gd-t_2022_dina0_en.pdf",
     internal: "Treść potwierdzona WebFetch (12/2026): równoległość osi do osi A — walec ⌀0,03 równoległy do A; prostopadłość osi do płaszczyzny — walec ⌀0,01; nachylenie — walec pod kątem teoretycznym 60°; pozycja — walec prostopadły do A w odległościach teoretycznych od B i C; współosiowość — walec współosiowy z osią wspólną A-B; symetria — dwie płaszczyzny symetryczne do płaszczyzny środkowej A. Grafika własna.",
   },
   "gdtbasics-nachylenie": {
@@ -3139,7 +3141,7 @@ export const sources: Record<string, Source> = {
   "lucefin-100cr6": {
     id: "lucefin-100cr6", short: "Lucefin — karta stali 100Cr6", author: "Lucefin Group",
     title: "100Cr6 (1.3505) — technical card",
-    url: "https://lucefin.com/oaleekso/files_mf/1523536908100Cr6.pdf", accessed: "12/2026",
+    dawnyAdres: "https://lucefin.com/oaleekso/files_mf/1523536908100Cr6.pdf",
     internal: "Treść potwierdzona WebFetch (19.12.2026): ρ 7,81; λ 46,6; cp 475; α 11,4 (20–100 °C). Karta nie podaje stanu cieplnego tych wartości.",
   },
   "song-narost": {
@@ -3556,7 +3558,7 @@ export const sources: Record<string, Source> = {
   "agh-przyrzady-2021": {
     id: "agh-przyrzady-2021", short: "Grabowski — podstawowe przyrządy pomiarowe", author: "Grzegorz Grabowski, AGH",
     title: "Laboratorium z Nauki o Materiałach, ćwiczenie 0: podstawowe przyrządy pomiarowe", edition: "02/2021",
-    url: "https://home.agh.edu.pl/~grabowsk/nom/NOM-L-instrukcja-zero.pdf", accessed: "12/2026",
+    dawnyAdres: "https://home.agh.edu.pl/~grabowsk/nom/NOM-L-instrukcja-zero.pdf",
     internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: s. 1–2: części i odczyt suwmiarki, 20 i 50 działek; s. 3–5: części śruby mikrometrycznej, skok 0,5 mm, błąd półmilimetrowy, sprzęgiełko, zero.",
   },
   "pollub-przyrzady": {
@@ -3568,7 +3570,7 @@ export const sources: Record<string, Source> = {
   "iso-13385-1-is": {
     id: "iso-13385-1-is", short: "ISO 13385-1:2019 — suwmiarki", author: "ISO; wydanie identyczne BIS: IS 16491 (Part 1)",
     title: "Geometrical product specifications — Design and metrological characteristics of callipers", edition: "2024",
-    url: "https://services.bis.gov.in/tmp/1734847724.pdf", accessed: "12/2026",
+    dawnyAdres: "https://services.bis.gov.in/tmp/1734847724.pdf",
     internal: "Przyrządy pomiarowe (audyt, paczka 5a), WebFetch i wyszukiwarka 26.12.2026: tabl. B.1: domyślne MPE, działka 0,05: E ±50 µm do 100 mm i ±100 µm do 500 mm; działka 0,02: ±20 µm do 50 mm i ±40 µm do 400 mm; pkt 5.5: punkty blisko prowadnicy i przy końcach szczęk; pkt 5.2: 20 °C.",
   },
   "iwasinska-dobor-2014": {

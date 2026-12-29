@@ -11,8 +11,8 @@ import { pl } from "@/lib/plural";
 
 /*
   Bibliografia (audyt, paczka 7b): wyszukiwarka, rodzaj źródła i dział, który je cytuje. Filtry żyją w adresie (?q=&rodzaj=&dzial=&sort=),
-  pozycja ma kotwicę #id, do której prowadzą listy źródeł pod artykułami. Wszystkie pozycje są w HTML; od PORCJA w górę ukryte do
-  „Pokaż więcej”, bo 581 wierszy naraz to na telefonie kilkadziesiąt ekranów.
+  pozycja ma kotwicę #id, do której prowadzą listy źródeł pod artykułami. Lista rośnie po PORCJA pozycji: wszystkie naraz to na telefonie
+  kilkadziesiąt ekranów i dwa razy cięższy HTML.
 */
 const PORCJA = 40;
 const Redakcja = dynamic(() => import("./Redakcja"), { ssr: false });
@@ -33,18 +33,17 @@ const wezCytaty = () => (cytaty ??= fetch("/bibliografia/cytowania").then((r) =>
 
 const strony = (n: number) => pl(n, "strona", "strony", "stron");
 
-function Pozycja({ z, miejsca, ukryta, otwarta }: { z: PozycjaBib; miejsca: DaneBib["miejsca"]; ukryta: boolean; otwarta: boolean }) {
+function Pozycja({ z, miejsca, otwarta }: { z: PozycjaBib; miejsca: DaneBib["miejsca"]; otwarta: boolean }) {
   const [co, setCo] = useState<CytatBib[] | null>(null);
   const wczytaj = (e: React.SyntheticEvent<HTMLDetailsElement>) => { if (e.currentTarget.open && !co) wezCytaty().then((c) => setCo(c[z.id] ?? []), () => {}); };
   return (
-    <li id={z.id} className="bib-poz" hidden={ukryta}>
+    <li id={z.id} className="bib-poz">
       <p className="bib-naz"><b>{z.s}</b><span className="bib-rodz">{RODZAJ_NAZWA[z.r]}</span></p>
       <p className="bib-dok">{z.d}</p>
       {(z.c || z.n) && <p className="bib-uw">{[z.c, z.n].filter(Boolean).join(". ").replace("..", ".")}</p>}
       <details className="bib-cyt" onToggle={wczytaj} open={otwarta || undefined}>
         <summary><span>Cytuje {strony(z.m.length)}</span><ChevronDown aria-hidden /></summary>
-        {/* spis stron ukrytych pozycji powstaje dopiero po ich pokazaniu: bez tego HTML jest o połowę cięższy */}
-        {!ukryta && <div className="bib-miejsca">
+        <div className="bib-miejsca">
           {MIEJSCA.map((k) => { const l = z.m.filter((i) => miejsca[i].k === k); return l.length > 0 && (
             <div key={k} className="bib-dzial">
               <span className="bib-gdzie">{MIEJSCE_NAZWA[k]}</span>
@@ -58,7 +57,7 @@ function Pozycja({ z, miejsca, ukryta, otwarta }: { z: PozycjaBib; miejsca: Dane
               </ul>
             </div>
           ); })}
-        </div>}
+        </div>
       </details>
       {z.u && <a className="bib-otw" href={z.u} target="_blank" rel="noopener noreferrer">{czyKopia(z.u) ? "Kopia w Internet Archive ↗" : "Otwórz źródło ↗"}{z.w && <small> dostęp {z.w}</small>}</a>}
     </li>
@@ -96,7 +95,6 @@ export default function Bibliografia({ dane }: { dane: DaneBib }) {
 
   return (
     <>
-      <noscript><style>{".bib-poz[hidden]{display:grid!important}.bib-pasek,.bib-wiecej{display:none!important}"}</style></noscript>
       <div className="bib-pasek">
         <label className="kc-search">
           <Search aria-hidden />
@@ -128,7 +126,7 @@ export default function Bibliografia({ dane }: { dane: DaneBib }) {
           </div>
           {wynik.length === 0
             ? <EmptyState title="Nie ma takiego źródła">Spróbuj nazwiska autora, numeru normy albo tematu, na przykład „gwint”.</EmptyState>
-            : <ul className="bib-lista" ref={lista}>{wynik.map((z, i) => <Pozycja key={z.id} z={z} miejsca={dane.miejsca} ukryta={i >= ile && z.id !== cel} otwarta={z.id === cel} />)}</ul>}
+            : <ul className="bib-lista" ref={lista}>{wynik.filter((z, i) => i < ile || z.id === cel).map((z) => <Pozycja key={z.id} z={z} miejsca={dane.miejsca} otwarta={z.id === cel} />)}</ul>}
           {ile < wynik.length && <button type="button" className="btn ghost bib-wiecej" onClick={wiecej}>Pokaż więcej ({wynik.length - ile})</button>}
         </>
       )}

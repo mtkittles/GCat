@@ -8,6 +8,7 @@
 import { writeFileSync } from "node:fs";
 import { sources } from "@/content/nauka/sources";
 import { bibliografia } from "@/lib/bibliografia";
+import { czyKopia } from "@/lib/bibliografia-typy";
 
 export type Wynik = { stan: "ok" } | { stan: "martwy" | "niepewny"; powod: string };
 const CZAS = 20_000, PRZERWA = 1_200, NARAZ = 12;
@@ -21,6 +22,8 @@ export function ocen(kod: number): Wynik {
 }
 
 export async function sprawdz(url: string, pobierz: typeof fetch = fetch, czas = CZAS): Promise<Wynik> {
+  // samo archiwum ogranicza automaty, więc zamiast otwierać kopię pytamy jego spis, czy ją ma
+  if (czyKopia(url)) return (await kopia(url.replace(/^https:\/\/web\.archive\.org\/web\/\d+\//, ""), pobierz)) ? { stan: "ok" } : { stan: "niepewny", powod: "archiwum nie potwierdza kopii" };
   let w: Wynik = { stan: "niepewny", powod: "brak odpowiedzi" };
   // najpierw HEAD; serwis, który go nie obsługuje albo odpowiada błędem, dostaje zwykłe GET bez czytania treści
   for (const method of ["HEAD", "GET"] as const) {
