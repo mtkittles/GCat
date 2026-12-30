@@ -60,6 +60,11 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | linia idzie | linia przebiega |
 | narzędzie łapie drgania | narzędzie wpada w drgania |
 | nawiertak (o wiertle NC) | wiertło do punktowania (nawiertak NC), osobno nawiertak do nakiełków |
+| cel ruchu | położenie docelowe, współrzędna docelowa |
+| kasuje korekcję, kasuje cykl | wyłącza korekcję, wyłącza cykl |
+| frez prawoskrętny (o kierunku obrotów) | frez prawotnący; prawoskrętna jest linia śrubowa rowka |
+| chłodziwo zalewowe | chłodzenie zalewowe; chłodziwo to potoczna nazwa cieczy chłodząco-smarującej |
+| frez VHM | frez z węglika (VHM to skrót z katalogów) |
 
 ## Liczby i zapis
 

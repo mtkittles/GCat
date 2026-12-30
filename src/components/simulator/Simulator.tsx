@@ -1701,8 +1701,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         {comp.active
           ? <label><input type="checkbox" role="switch" className="prz prz-m" checked={showComp} onChange={(e) => setShowComp(e.target.checked)} />{compLabel}</label>
           : <p className="bar-note">{mode === "lathe"
-            ? "G40 — program prowadzi punkt P ostrza; na fazach i łukach naroże zostawia materiał (pomarańczowy ślad)."
-            : "G40 — współrzędne opisują tor środka narzędzia, nie kontur detalu."}</p>}
+            ? "G40: program określa położenie punktu P ostrza. Na fazach i łukach naroże zostawia materiał (pomarańczowy ślad)."
+            : "G40: współrzędne opisują tor środka narzędzia, a nie kontur przedmiotu."}</p>}
         {refSegments && refSegments.length > 0 && <label><input type="checkbox" role="switch" className="prz prz-m" checked={showRef} onChange={(e) => setShowRef(e.target.checked)} />Tor wzorcowy (przerywana linia)</label>}
         <div className="pv-acts">
           <button type="button" className="key" onClick={() => setPv({ ...VIEW_CLEAN, color: pv.color, depth: pv.depth })}>Czysty widok</button>
@@ -1850,8 +1850,8 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
                 <span className="lbl-short">{showComp ? "G41/42" : "Tor prog."}</span></button>}
               {!comp.active && program.lines.some((l) => l.segments.some((sg) => sg.kind !== "rapid")) && (
                 <span className="comp-note">{mode === "lathe"
-                  ? "G40 — program prowadzi punkt P ostrza; na fazach i łukach naroże zostawia materiał (pomarańczowy ślad)"
-                  : "G40 — współrzędne opisują tor środka narzędzia, nie kontur detalu"}</span>
+                  ? "G40: program określa położenie punktu P ostrza. Na fazach i łukach naroże zostawia materiał (pomarańczowy ślad)"
+                  : "G40: współrzędne opisują tor środka narzędzia, a nie kontur przedmiotu"}</span>
               )}
             </div>
         )}

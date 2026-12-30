@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <AdminFooterLink />
               </nav>
               <div className="wrap pb-6 text-sm text-muted max-w-prose">
-                Materiał edukacyjny. Program zawsze sprawdź na swoim sterowaniu — Fanuc i Sinumerik różnią się w szczegółach.
+                Materiał edukacyjny. Przed użyciem sprawdź program na swoim sterowaniu, bo Fanuc i SINUMERIK różnią się w szczegółach.
               </div>
             </footer>
             <UwagiHost wersja={process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null} />

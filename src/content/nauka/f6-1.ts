@@ -6,10 +6,10 @@ G40 G49 G80
 G54
 T5 M06 (GLOWICA FI63 5Z 45ST)
 G00 G43 H5 Z50.
-S1000 M03
+S500 M03
 M08
 (DOPISZ: NAJAZD NAD X-40 Y25, ZEJSCIE NA Z0 OBOK DETALU)
-(JEDNO PRZEJSCIE DO X120 Z F800, ODJAZD NA Z50)
+(JEDNO PRZEJSCIE DO X120 Z F400, ODJAZD NA Z50)
 
 M09
 M05
@@ -18,10 +18,10 @@ M30`;
 const pass = `G00 X-40. Y25.
 G00 Z5.
 G01 Z0. F200
-G01 X120. F800
+G01 X120. F400
 G00 Z50.`;
 
-const solution = starter.replace("(DOPISZ: NAJAZD NAD X-40 Y25, ZEJSCIE NA Z0 OBOK DETALU)\n(JEDNO PRZEJSCIE DO X120 Z F800, ODJAZD NA Z50)\n", pass);
+const solution = starter.replace("(DOPISZ: NAJAZD NAD X-40 Y25, ZEJSCIE NA Z0 OBOK DETALU)\n(JEDNO PRZEJSCIE DO X120 Z F400, ODJAZD NA Z50)\n", pass);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
@@ -45,7 +45,7 @@ export const f6_1: LessonDoc = {
 
     { t: "h", x: "Kąt przystawienia i posuw", id: "posuw" },
     { t: "p", x: "Głowice do planowania mają zwykle płytki o [[kąt przystawienia|kącie przystawienia]] 45°. Wiór jest wtedy cieńszy niż posuw na ostrze — grubość wióra to fz · sin 45° ≈ 0,7 · fz. Katalog podaje więc dla takich głowic wyższe fz niż dla frezów 90°." },
-    { t: "wzor", f: "S = \\frac{1000 \\cdot 198}{\\pi \\cdot 63} \\approx 1000\\ \\text{obr/min} \\\\ F = 0,16 \\cdot 5 \\cdot 1000 = 800\\ \\text{mm/min} \\\\ h_{ex} = 0,16 \\cdot 0,71 \\approx 0,11\\ \\text{mm}", caption: "Obroty; Posuw; Grubość wióra przy 45°", kind: "obliczenie" },
+    { t: "wzor", f: "n = \\frac{1000 \\cdot 100}{\\pi \\cdot 63} \\approx 505\\ \\text{obr/min} \\\\ v_f = 0,16 \\cdot 5 \\cdot 500 = 400\\ \\text{mm/min} \\\\ h_{ex} = 0,16 \\cdot 0,71 \\approx 0,11\\ \\text{mm}", caption: "Obroty; Posuw; Grubość wióra przy 45°", kind: "obliczenie" },
     { t: "p", x: "Wydajność, czyli objętość zdejmowanego materiału na minutę:" },
     { t: "wzor", f: "Q = \\frac{a_p \\cdot a_e \\cdot v_f}{1000}", legend: "Q — wydajność skrawania [cm³/min]; a_p — głębokość skrawania [mm]; a_e — szerokość skrawania [mm]; v_f — posuw minutowy [mm/min]", caption: "Wydajność skrawania" },
     { t: "wzor", f: "Q = \\frac{1 \\cdot 50 \\cdot 800}{1000} = 40\\ \\text{cm}^3\\text{/min}", kind: "obliczenie" },
@@ -57,15 +57,15 @@ export const f6_1: LessonDoc = {
 
   worked: {
     title: "Planowanie płytki",
-    intro: "Sytuacja: górna powierzchnia płytki 80 × 50 ma 1 mm naddatku i trzeba ją zebrać jednym przejściem. Głowica ⌀63 z 5 płytkami 45°, vc = 200 m/min, fz = 0,16. Gdzie ustawić oś głowicy, skąd zacząć i dokąd jechać? Rysunek pokazuje płytkę z góry i oba położenia głowicy.",
+    intro: "Sytuacja: górna powierzchnia płytki 80 × 50 ma 1 mm naddatku i trzeba ją zebrać jednym przejściem. Głowica ⌀63 z 5 płytkami 45°, vc = 100 m/min (stal nierdzewna 1.4301), fz = 0,16 mm. Gdzie ustawić oś głowicy, skąd zacząć i dokąd jechać? Rysunek pokazuje płytkę z góry i oba położenia głowicy.",
     fig: "f61-face",
     steps: [
       { x: "Oś na środku płytki: Y25, ae = 50 mm.", code: "Y25.", line: 9 },
       { x: "Start poza detalem (lewy okrąg na rysunku): promień 31,5 + zapas — krawędź głowicy w X−8,5.", code: "X-40.", line: 9 },
-      { x: "Obroty i posuw: \\(S = \\frac{1000 \\cdot 200}{\\pi \\cdot 63} \\approx 1010\\), \\(F = 0,16 \\cdot 5 \\cdot 1000\\).", code: "S1000 F800" },
-      { x: "Jedno przejście na Z0 do punktu za detalem.", code: "G01 X120. F800", line: 12 },
+      { x: "Obroty i posuw: \\(n = \\frac{1000 \\cdot 100}{\\pi \\cdot 63} \\approx 505\\) obr/min, po zaokrągleniu 500. Posuw: \\(v_f = 0,16 \\cdot 5 \\cdot 500 = 400\\) mm/min.", code: "S500 F400" },
+      { x: "Jedno przejście na Z0 do punktu za detalem.", code: "G01 X120. F400", line: 12 },
     ],
-    result: "`G00 X-40. Y25.` → `G00 Z5.` → `G01 Z0. F200` → `G01 X120. F800` → `G00 Z50.`. Ta operacja otwiera teraz program płytki.",
+    result: "`G00 X-40. Y25.` → `G00 Z5.` → `G01 Z0. F200` → `G01 X120. F400` → `G00 Z50.`. Ta operacja otwiera teraz program płytki.",
     story: { program: story, from: 8, part: { x: [0, 80], y: [0, 50] }, tool: 63 },
   },
 
@@ -79,7 +79,7 @@ export const f6_1: LessonDoc = {
         { t: "cut", reference: `G90\nG00 Z50.\n${pass}`, tolerance: 0.05 },
         { t: "end", x: 120, y: 25, z: 50, label: "Głowica kończy za detalem na Z50" },
       ],
-      hints: ["G00 X-40. Y25., potem G00 Z5.", "G01 Z0. F200, G01 X120. F800, G00 Z50."],
+      hints: ["G00 X-40. Y25., potem G00 Z5.", "G01 Z0. F200, G01 X120. F400, G00 Z50."],
       solution,
     },
     {

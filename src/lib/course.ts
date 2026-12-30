@@ -87,23 +87,23 @@ export const tracks: Record<Track, TrackDef> = {
     banner: "/img/banner-mill.jpg",
     modules: [
       { id: "P", title: "Podstawy", skill: "Rozpoznasz ruchy obrabiarki, nazwiesz elementy zespołu narzędziowego i wymienisz czynności przed pierwszym uruchomieniem programu.", lessons: podstawy("F").map((d) => L(d.id, d.title, d)) },
-      { id: "F0", title: "Maszyna", skill: "Wskażesz osie frezarki i ustawisz zero detalu w przesunięciu G54.", lessons: [
+      { id: "F0", title: "Maszyna", skill: "Wskażesz osie frezarki, wyznaczysz punkt zerowy przedmiotu i zapiszesz go w rejestrze G54.", lessons: [
         L("F0.1", "Układ współrzędnych frezarki", f0_1),
-        L("F0.2", "Punkty zerowe M, R i W", f0_2),
-        L("F0.3", "Przesunięcia G54–G59", f0_3),
+        L("F0.2", "Punkty charakterystyczne: M, R i W", f0_2),
+        L("F0.3", "G54–G59: przesunięcie punktu zerowego", f0_3),
       ] },
-      { id: "F1", title: "Struktura programu", skill: "Odczytasz blok i stan modalny, napiszesz blok startowy i zakończenie programu.", lessons: [
+      { id: "F1", title: "Struktura programu", skill: "Odczytasz blok i określisz, które funkcje są aktywne. Napiszesz blok startowy i zakończenie programu.", lessons: [
         L("F1.1", "Blok, słowo i adres", f1_1),
         L("F1.2", "Modalność", f1_2),
-        L("F1.3", "G90 i G91", f1_3),
-        L("F1.4", "Jednostki i płaszczyzny: G21, G17", f1_4),
+        L("F1.3", "G90, G91: wymiary absolutne i przyrostowe", f1_3),
+        L("F1.4", "G21, G17: jednostki i płaszczyzna pracy", f1_4),
         L("F1.5", "Blok startowy i koniec programu", f1_5),
       ] },
-      { id: "F2", title: "Wrzeciono i narzędzie", skill: "Wywołasz narzędzie, włączysz obroty, posuw i chłodziwo z wartościami policzonymi z parametrów skrawania.", lessons: [
-        L("F2.1", "Wymiana narzędzia: T i M06", f2_1),
-        L("F2.2", "Obroty: S i M03/M04/M05", f2_2),
-        L("F2.3", "Posuw F i G94", f2_3),
-        L("F2.4", "Chłodziwo: M08 i M09", f2_4),
+      { id: "F2", title: "Wrzeciono i narzędzie", skill: "Zapiszesz wymianę narzędzia, obroty, posuw i chłodziwo. Obliczysz S i F z parametrów skrawania.", lessons: [
+        L("F2.1", "T, M06: wymiana narzędzia", f2_1),
+        L("F2.2", "S, M03, M04, M05: obroty wrzeciona", f2_2),
+        L("F2.3", "F, G94: posuw", f2_3),
+        L("F2.4", "M08, M09: chłodziwo", f2_4),
       ] },
       { id: "F3", title: "Ruchy", skill: "Zaprogramujesz kontur z odcinków i łuków (R albo I, J) oraz postój G04.", lessons: [
         L("F3.1", "G00 — ruch szybki", f3_1),

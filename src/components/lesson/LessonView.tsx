@@ -75,7 +75,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
     { id: "przyklad", label: "Przykład" },
     { id: "sprobuj", label: "Spróbuj sam" },
     { id: "bledy", label: "Typowe błędy" },
-    ...(doc.controllers ? [{ id: "sterowania", label: "Fanuc i Sinumerik" }] : []),
+    ...(doc.controllers ? [{ id: "sterowania", label: "Fanuc i SINUMERIK" }] : []),
     { id: "test", label: "Test" },
     ...(hasProgram ? [{ id: "program", label: doc.programArchive ? "Wcześniejszy projekt" : "Program detalu" }] : []),
     { id: "podsumowanie", label: "Podsumowanie" },
@@ -107,8 +107,8 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
         <h2 id="cel">Cel lekcji</h2>
         <p>{rich(doc.goal)}</p>
         <p className="ls-profile">{native
-          ? "Przykłady w tej lekcji są zapisane w natywnym języku SINUMERIK (Programming Manual Fundamentals, wyd. 10/2015). Odpowiedniki Fanuc (ISO) są w sekcji „Fanuc i Sinumerik”."
-          : <>{T.profile}{doc.controllers && " Zapis SINUMERIK znajdziesz w sekcji „Fanuc i Sinumerik”."}</>}</p>
+          ? "Przykłady w tej lekcji są zapisane w natywnym języku SINUMERIK (Programming Manual Fundamentals, wyd. 10/2015). Odpowiedniki Fanuc (ISO) są w sekcji „Fanuc i SINUMERIK”."
+          : <>{T.profile}{doc.controllers && " Zapis SINUMERIK znajdziesz w sekcji „Fanuc i SINUMERIK”."}</>}</p>
       </section>
 
       <Sec id="teoria" n={++n} title="Teoria"><Article blocks={doc.theory} mode={T.mode} dialect={native ? "sinumerik" : "fanuc"} /></Sec>
@@ -166,7 +166,7 @@ export default function LessonView({ track, slug }: { track: Track; slug: string
       </Sec>
 
       {doc.controllers && (
-        <Sec id="sterowania" n={++n} title="Fanuc i Sinumerik">
+        <Sec id="sterowania" n={++n} title="Fanuc i SINUMERIK">
           <p className="ls-p">{native
             ? "Ta lekcja uczy natywnego języka Siemensa. Tabela porównuje go z zapisem Fanuc (ISO), którego używają pozostałe lekcje. SINUMERIK z włączonym trybem ISO przyjmuje też zapis z kolumny Fanuc. Zależy to od wersji i opcji sterowania."
             : "Przykłady w lekcji są zapisane w języku Fanuc (ISO). SINUMERIK z włączonym trybem ISO przyjmuje wiele z tych kodów, zależnie od wersji i opcji sterowania. Wtedy obowiązuje kolumna Fanuc. Panel niżej pokazuje natywny język Siemensa."}</p>

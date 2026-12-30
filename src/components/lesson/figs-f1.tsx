@@ -27,7 +27,7 @@ export function BlockAnatomy() {
   const X = box[2];
   return (
     <Fig id="f11blk" code="N G X F M" title="Jeden blok, sześć słów" h={186}
-      caption={<>Każde słowo to <b>adres</b> (litera) i <b>wartość</b> (liczba). Wymiary zapisane z kropką, jak w programach kursu.</>}>
+      caption={<>Każde słowo składa się z <b>adresu</b> (litery) i <b>wartości</b> (liczby). Wymiary są zapisane z kropką, tak jak w programach kursu.</>}>
       {() => (
         <g>
           <T x={X.x + 12} y={22} anchor="end" cls="t-acc t-sm t-b">adres</T>
@@ -72,7 +72,7 @@ export function ModalCarry() {
   );
   return (
     <Fig id="f12car" code="modal" title="Co obowiązuje w każdej linii" h={222} legend={["rap", "cut"]}
-      caption={<>Linie 2, 3 i 5 nie mają G ani F, a mimo to frez jedzie odpowiednio ruchem G01 z F200 i ruchem G00. Słowa modalne działają, dopóki inne słowo z tej samej grupy ich nie zmieni.</>}>
+      caption={<>Linie 2, 3 i 5 nie zawierają kodu ruchu ani posuwu. W liniach 2 i 3 nadal działa G01 z posuwem F200, a w linii 5 ruch szybki G00.</>}>
       {() => (
         <g>
           <T x={228} y={24} anchor="middle" cls="t-mut">ruch</T>
@@ -105,9 +105,9 @@ export function AbsIncPlate() {
   const P = [[0, 0], [80, 0], [80, 50], [0, 50]] as const;
   const inc = ["X80", "Y50", "X−80", "Y−50"];
   return (
-    <Fig id="f13ai" code="G90 G91" title="Obieg płytki: absolutnie i przyrostowo" h={250} legend={["cut", "acc"]}
+    <Fig id="f13ai" code="G90 G91" title="Obrys płytki w trybach G90 i G91" h={250} legend={["cut", "acc"]}
       notes={<><Code k="con">G90: X80 → Y50 → X0 → Y0</Code><Code k="acc">G91: X80 → Y50 → X−80 → Y−50</Code></>}
-      caption={<>Przy narożach biała współrzędna od zera W (G90), na krawędziach pomarańczowy ruch od bieżącego punktu (G91). Tor jest ten sam.</>}>
+      caption={<>Przy narożach są współrzędne względem punktu W (G90), a przy krawędziach pomarańczowe przyrosty od poprzedniego punktu (G91). Tor jest ten sam.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
@@ -137,10 +137,10 @@ export function BlockRead() {
   const m = mapper(R, [10, 8, 340, 186]);
   const r = 5;
   return (
-    <Fig id="f11rd" code="N90" title="N90 G01 X-5. F400 — co zrobi frez" h={206} legend={["cut", "plyta", "allow"]}
+    <Fig id="f11rd" code="N90" title="Ruch freza w bloku N90" h={206} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">N90 G01 X-5. F400</Code></>}
-      caption={<>Widok z góry: frez ⌀10 stoi przed blokiem w X−20 Y10 na Z−5, a na ostatnich 2 mm drogi (półfabrykat od X−2) przechodzi przez naddatek i staje na konturze X0.</>}
-      marks={[<>N90 to tylko etykieta</>, <>G01: ruch roboczy po prostej</>, <>X−5: cel w osi X; Y10 i Z−5 zostają, bo blok ich nie podaje</>, <>F400: prędkość ruchu 400 mm/min</>]}>
+      caption={<>Widok z góry, frez ⌀10 na głębokości Z−5. Na ostatnich 2 mm drogi krawędź freza przechodzi przez naddatek i kończy ruch na konturze gotowym X0.</>}
+      marks={[<>N90 jest etykietą bloku</>, <>G01 oznacza ruch roboczy po linii prostej</>, <>X−5 to współrzędna docelowa, a Y10 i Z−5 się nie zmieniają</>, <>F400 to posuw 400 mm/min</>]}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(30)} width={32 * m.u} height={32 * m.u} className="allow" />
@@ -172,10 +172,10 @@ export function ModalRun() {
   const R: [number, number, number, number] = [-34, 22, -12, 56];
   const m = mapper(R, [10, 8, 340, 336]);
   return (
-    <Fig id="f12rn" code="modal" title="Linie 2–5 — widok z przodu" h={352} legend={["rap", "cut", "plyta", "allow"]}
+    <Fig id="f12rn" code="modal" title="Linie 2–5 programu, widok z przodu" h={352} legend={["rap", "cut", "plyta", "allow"]}
       notes={<><Code k="rap">2  G00 X-20. Y10.</Code><Code k="rap">3  Z5.</Code><Code k="cut">4  G01 Z-5. F150</Code><Code k="cut">5  X-5. F400</Code></>}
-      caption={<>Rzut XZ (widok z przodu): narzędzie zaczyna nad W (X0 Y0) na Z50 po <code>G00 G43 H1 Z50.</code>, a od linii 2 Y10 się nie zmienia.</>}
-      marks={[<>G00 nad punkt X−20 (w tym rzucie nie widać ruchu w Y)</>, <>linia bez kodu ruchu: działa G00 z linii 2</>, <>G01 i F150 zmieniają stan</>, <>znów bez kodu ruchu: działa G01 z linii 4, a F400 zastępuje F150</>]} marksFrom={2}>
+      caption={<>Ruch zaczyna się nad punktem W, na wysokości Z50. W tym widoku nie widać przemieszczenia w osi Y do Y10 w linii 2.</>}
+      marks={[<>ruch szybki G00 do X−20 Y10</>, <>brak kodu ruchu, nadal działa G00 z linii 2</>, <>G01 zastępuje G00, a F150 ustawia posuw</>, <>brak kodu ruchu, nadal działa G01, a F400 zastępuje F150</>]} marksFrom={2}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(0)} width={2 * m.u} height={12 * m.u} className="allow" />
@@ -211,9 +211,9 @@ export function IncContour() {
   const inc = ["X20.", "Y30.", "X30.", "Y-30."];
   const lab: [number, number, "start" | "end" | "middle"][] = [[10, -6, "middle"], [17, 15, "end"], [35, 36, "middle"], [53, 15, "start"]];
   return (
-    <Fig id="f13rn" code="G91" title="Kontur: cel z G90, przyrost do G91" h={232} legend={["cut", "acc"]}
+    <Fig id="f13rn" code="G91" title="Ten sam kontur w trybach G90 i G91" h={232} legend={["cut", "acc"]}
       notes={<><Code k="con">G90: X20. Y0. → X20. Y30. → X50. Y30. → X50. Y0.</Code><Code k="acc">G91: X20. → Y30. → X30. → Y-30.</Code></>}
-      caption={<>Biała współrzędna przy punkcie to cel w G90, pomarańczowy napis przy odcinku — przyrost w G91 (cel minus punkt, w którym frez stoi). Numery to kroki przykładu.</>}>
+      caption={<>Przy punktach są położenia docelowe dla G90, a przy odcinkach pomarańczowe przyrosty dla G91. Numery odpowiadają krokom przykładu.</>}>
       {(c) => (
         <g>
           {P.slice(0, -1).map((p, i) => {
@@ -238,9 +238,9 @@ export function InchHole() {
   const R: [number, number, number, number] = [-16, 64, -14, 34];
   const m = mapper(R, [10, 8, 340, 196]);
   return (
-    <Fig id="f14ih" code="G20 G21" title="Otwór z rysunku calowego (wymiary: cale = mm)" h={214} legend={["dim", "plyta"]}
+    <Fig id="f14ih" code="G20 G21" title="Położenie otworu w calach i w milimetrach" h={214} legend={["dim", "plyta"]}
       notes={<><Code k="acc">G20 … X1.5 Y0.75</Code><Code k="cut">G21 … X38.1 Y19.05</Code></>}
-      caption={<>Ten sam punkt w dwóch zapisach: wymiar z rysunku w calach i po przeliczeniu × 25,4 na milimetry.</>}>
+      caption={<>Każdy wymiar jest podany w calach, jak na rysunku, i po przeliczeniu na milimetry (× 25,4).</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(30)} width={60 * m.u} height={30 * m.u} className="p-con plyta" />
@@ -265,7 +265,7 @@ export function UnitsCompare() {
   return (
     <Fig id="f14un" code="G20 G21" title="Ten sam blok X2. w milimetrach i w calach" h={212} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="cut">G21 X2. → 2 mm</Code><Code k="acc">G20 X2. → 2 × 25,4 = 50,8 mm</Code></>}
-      caption={<>Sterowanie nie wie, w jakich jednostkach zwymiarowano rysunek. Liczy tak, jak każe aktywny kod G20 albo G21.</>}>
+      caption={<>Sterowanie nie zna jednostek rysunku. Odczytuje wartość zgodnie z aktywnym kodem G20 albo G21.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(30)} width={80 * m.u} height={30 * m.u} className="p-con plyta" />
@@ -284,18 +284,18 @@ export function UnitsCompare() {
 /* ================= F1.5: szkielet programu ================= */
 export function ProgramSkeleton() {
   const secs: { t: string; d: string; lines: string[]; col: string }[] = [
-    { t: "Nagłówek", d: "numer, nazwa, zero", lines: ["O1000 (PLYTKA 80X50X20)", "(ZERO W: LEWY DOLNY)"], col: "var(--muted)" },
-    { t: "Bezpieczny start", d: "jednostki, tryby, kasowanie", lines: ["G21 G90 G94 G17", "G40 G49 G80"], col: "var(--accent)" },
-    { t: "Układ detalu", d: "zero W", lines: ["G54"], col: "var(--accent)" },
+    { t: "Nagłówek", d: "numer, nazwa, punkt W", lines: ["O1000 (PLYTKA 80X50X20)", "(W: LEWY PRZEDNI)"], col: "var(--muted)" },
+    { t: "Blok startowy", d: "jednostki, tryby, wyłączenia", lines: ["G21 G90 G94 G17", "G40 G49 G80"], col: "var(--accent)" },
+    { t: "Układ przedmiotu", d: "punkt zerowy W", lines: ["G54"], col: "var(--accent)" },
     { t: "Narzędzie i wrzeciono", d: "wymiana, korekcja, obroty", lines: ["T1 M06", "G00 G43 H1 Z50.", "S2500 M03"], col: "var(--cm-t)" },
     { t: "Obróbka", d: "ruchy", lines: ["G00 X-20. Y10.", "…"], col: "var(--green)" },
-    { t: "Zakończenie", d: "odjazd, stop, koniec", lines: ["G00 Z5.", "M05", "G91 G28 Z0.", "G90", "M30"], col: "var(--cm-m)" },
+    { t: "Zakończenie", d: "odjazd, stop, koniec", lines: ["G00 Z50.", "M05", "G91 G28 Z0.", "G90", "M30"], col: "var(--cm-m)" },
   ];
   let y = 10;
   const boxes = secs.map((s) => { const h = 22 + s.lines.length * 15; const b = { ...s, y, h }; y += h + 6; return b; });
   return (
-    <Fig id="f15sk" code="O…M30" title="Szkielet programu w kursie" h={y + 4}
-      caption={<>Uproszczony szkielet przyjęty w kursie — nie zastępuje procedury ustawienia maszyny. Kolejność sekcji jest stała; narzędzie, rejestr H, baza i wysokości dobiera się do operacji, a początek i koniec zostają podobne.</>}>
+    <Fig id="f15sk" code="O…M30" znak="przykład" znakOpis="Układ przyjęty w kursie. Producent obrabiarki może wymagać innych kodów albo innej kolejności." title="Kolejność sekcji programu" h={y + 4}
+      caption={<>Początek i koniec są podobne w wielu programach. Narzędzie, rejestr H, punkt zerowy i wysokości dobierasz do konkretnej obróbki.</>}>
       {() => (
         <g>
           {boxes.map((b) => (
