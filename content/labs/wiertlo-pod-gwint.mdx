@@ -22,6 +22,9 @@ sources:
   - id: iso724
     where: średnica wewnętrzna gwintu wewnętrznego D1 = D − 1,082532·P
     loc: rozdz. 5
+  - id: iso965-1
+    where: 'oznaczenie gwintu wewnętrznego bez klasy tolerancji, od M1,6: klasa 6H'
+    loc: rozdz. 5.2
   - id: iso965-2
     where: >-
       granice średnicy wewnętrznej D1 dla 6H: M8×1 6,917–7,153; M10×1
@@ -51,7 +54,7 @@ powiazane:
     - narzedzia/wiertlo-krete
   kalkulator: false
 ---
-Na rysunku stoi „M8”, czyli gwint metryczny zwykły M8 × 1,25 w klasie tolerancji 6H. Operator sięga po wiertło ⌀6,8 mm, bo „tak się wierci pod M8”. Sprawdzamy, skąd bierze się ta liczba i ile ma zapasu.
+Na rysunku jest gwint wewnętrzny „M8”, czyli metryczny zwykły M8 × 1,25. Oznaczenie bez klasy tolerancji wskazuje tu klasę 6H (ISO 965-1). Operator sięga po wiertło ⌀6,8 mm, bo „tak się wierci pod M8”. Sprawdzamy, skąd bierze się ta liczba i ile ma zapasu.
 
 ## Problem \{#problem}
 
@@ -63,7 +66,7 @@ Pytania są dwa. Czy otwór ⌀6,8 mieści się w wymaganiach rysunku? Ile możn
 
 ## Analiza \{#analiza}
 
-Otwór wiercony pod gwint wyznacza średnicę wewnętrzną gwintu D₁. Gwintownik skrawający nacina zwoje powyżej niej i nie zmienia jej, jeśli otwór nie jest za mały. Dla klasy 6H norma ISO 965 dopuszcza D₁ w przedziale od D₁ min do D₁ max.
+Średnica wewnętrzna gwintu D₁ zależy od rzeczywistego otworu, a ten różni się od nominalnej średnicy wiertła. Zależy też od materiału, bo gwintowanie może ją zmniejszyć. Dlatego poniżej sprawdzamy tylko, gdzie średnica wiertła leży w granicach D₁. Gotowy gwint ocenia się pomiarem. Dla klasy 6H norma ISO 965 dopuszcza D₁ w przedziale od D₁ min do D₁ max.
 
 <Wzor f="D_{1\,min} = D - 1,082532 \cdot P \\ D_{1\,max} = D_{1\,min} + T_{D1}" legend="D_{1\,min} — najmniejsza średnica wewnętrzna (wymiar nominalny z ISO 724) [mm]; T_{D1} — tolerancja średnicy wewnętrznej, w klasie 6H zależna od skoku [mm]" caption="Dolna granica; Górna granica" />
 
@@ -93,7 +96,7 @@ Tabela zestawia wiertło z reguły, zaokrąglone do 0,1 mm, z granicami D₁ dla
   | M20   | 2,5     | 17,5        | 17,5          | 17,294       | 17,744       | 46%       |
 </Table>
 
-Każde wiertło z tabeli mieści się w tolerancji 6H, w jej dolnej połowie albo blisko środka. Przy M12 reguła daje 10,25 mm. Wiertło 10,2 leży na 28% tolerancji, a 10,3 na 58%, więc oba się mieszczą.
+Średnica każdego wiertła z tabeli mieści się w granicach 6H, w ich dolnej połowie albo blisko środka. Przy M12 reguła daje 10,25 mm. Wiertło 10,2 leży na 28% tolerancji, a 10,3 na 58%, więc oba się mieszczą.
 
 ### Gwinty drobnozwojne \{#gwinty-drobnozwojne}
 
