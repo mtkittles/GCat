@@ -47,7 +47,7 @@
 }
 [data-theme="light"] .tech-thumb { background: var(--paper); } /* UI-9: papier techniczny */
 .tech-thumb .fig { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; width: 100%; }
-.tech-thumb .fig-head, .tech-thumb .fig-legend, .tech-thumb .fig-cap, .tech-thumb .fig-notes, .tech-thumb .ster { display: none; }
+.tech-thumb .fig-head, .tech-thumb .fig-znak-x, .tech-thumb .fig-legend, .tech-thumb .fig-cap, .tech-thumb .fig-notes, .tech-thumb .ster { display: none; }
 .tech-thumb svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; } /* cały rysunek, także wyższy niż okno */
 .tech-thumb .step-l { display: none; } /* numery z odnośnikami w grupie .step-l: bez legendy nic nie mówią */
 /* model 3D jako miniatura: sam podgląd, bez paska, suwaków i opisu */

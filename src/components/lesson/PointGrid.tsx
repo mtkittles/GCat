@@ -84,7 +84,7 @@ export function PointDrill({ tasks }: { tasks: PointTask[] }) {
       </div>
       {checked && (
         <p className={`fb ${ok ? "is-ok" : "is-bad"}`}>
-          {ok ? "Dobrze." : `To jest ${fmtP(picked!)}. Szukany punkt ${fmtP(t.target)} zaznaczono na zielono — popraw i sprawdź jeszcze raz.`}
+          {ok ? "Dobrze." : `To jest ${fmtP(picked!)}. Szukany punkt ${fmtP(t.target)} jest zaznaczony na zielono. Popraw i sprawdź jeszcze raz.`}
         </p>
       )}
     </div>

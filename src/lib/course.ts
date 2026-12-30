@@ -83,7 +83,7 @@ export const tracks: Record<Track, TrackDef> = {
     key: "frezowanie", mode: "mill", title: "Frezowanie",
     blurb: "Od osi XYZ do kieszeni, cykli wiercenia i podprogramów.",
     part: "Płytka 80 × 50 z zaokrąglonymi narożami",
-    profile: "Zapis przykładów: Fanuc (ISO) · frezarka pionowa, 3 osie · milimetry, posuw na minutę (G94). SINUMERIK — w panelu „Fanuc i Sinumerik”.",
+    profile: "Przykłady są zapisane w języku Fanuc (ISO) dla trzyosiowej frezarki pionowej: milimetry, posuw na minutę (G94).",
     banner: "/img/banner-mill.jpg",
     modules: [
       { id: "P", title: "Podstawy", skill: "Wskażesz, co na maszynie się obraca i przesuwa, z czego składa się zespół narzędziowy i co ustalić przed pierwszym ruchem.", lessons: podstawy("F").map((d) => L(d.id, d.title, d)) },
@@ -141,7 +141,7 @@ export const tracks: Record<Track, TrackDef> = {
     key: "toczenie", mode: "lathe", title: "Toczenie",
     blurb: "Od osi X i Z do cykli zgrubnych, rowków i gwintów.",
     part: "Wałek stopniowany z fazą, rowkiem i gwintem",
-    profile: "Zapis przykładów: Fanuc, system A · tokarka dwuosiowa, X w średnicy · milimetry, posuw na obrót (G99). SINUMERIK — w panelu „Fanuc i Sinumerik”.",
+    profile: "Przykłady są zapisane w języku Fanuc (system A) dla tokarki dwuosiowej: X w średnicy, milimetry, posuw na obrót (G99).",
     banner: "/img/banner-turn.jpg",
     modules: [
       { id: "P", title: "Podstawy", skill: "Wskażesz, co na maszynie się obraca i przesuwa, z czego składa się zespół narzędziowy i co ustalić przed pierwszym ruchem.", lessons: podstawy("T").map((d) => L(d.id, d.title, d)) },
