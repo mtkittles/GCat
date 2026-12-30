@@ -93,11 +93,11 @@ export function RectPocket() {
 export function RampEntry() {
   const R: [number, number, number, number] = [14, 46, -7, 5];
   const m = mapper(R, [12, 6, 336, 176]);
-  const pts = [[23, 0], [37, -1], [23, -2], [37, -3], [23, -4], [37, -4]];
+  const pts = [...Array.from({ length: 9 }, (_, i) => [i % 2 ? 37 : 23, -i / 2]), [37, -4]];
   return (
     <Fig id="f62ra" code="rampa" title="Wejście po rampie, przekrój wzdłuż osi kieszeni" h={200} legend={[["cut", "rampa G01"], ["bad", "wejście pionowe"], "stock"]}
-      notes={<><Code k="cut">G01 X37. Z-1. → X23. Z-2. → …</Code></>}
-      caption={<>Środek freza schodzi o 1 mm na każde 14 mm drogi, czyli pod kątem ok. 4°. Podczas wejścia pionowego skrawałoby samo czoło.</>}>
+      notes={<><Code k="cut">G01 X37. Z-0.5 → X23. Z-1. → …</Code></>}
+      caption={<>Środek freza schodzi o 0,5 mm na każde 14 mm drogi, czyli pod kątem ok. 2°. Podczas wejścia pionowego skrawałoby samo czoło.</>}>
       {(c) => (
         <g>
           <rect x={m.X(14)} y={m.Y(0)} width={32 * m.u} height={7 * m.u} fill={c.hatch} className="p-con" />
@@ -105,7 +105,7 @@ export function RampEntry() {
           <polyline points={pts.map(([x, z]) => `${m.X(x)},${m.Y(z)}`).join(" ")} className="p-cut thick" />
           <line x1={m.X(20)} y1={m.Y(4)} x2={m.X(20)} y2={m.Y(-4) + 3} className="p-bad" markerEnd={c.a("bad")} />
           <T x={m.X(19.4)} y={m.Y(3.2)} anchor="end" cls="t-bad">pionowo</T>
-          <T x={m.X(38)} y={m.Y(-1) + 4} cls="t-cut t-b">≈ 4°</T>
+          <T x={m.X(38)} y={m.Y(-1) + 4} cls="t-cut t-b">≈ 2°</T>
           <T x={m.X(45)} y={m.Y(-4) + 4} anchor="end" cls="t-mono">Z−4</T>
         </g>
       )}

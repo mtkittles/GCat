@@ -26,7 +26,7 @@ export const PROGRAMS: LibProgram[] = [
     ops: [
       { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica ⌀63, jedno przejście na Z0, oś głowicy na Y28" },
       { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03; współrzędne to kontur detalu (R10), środek freza odsuwa sterowanie. Pokaz na stronie głównej zapisuje ten sam kontur bez korekcji: torem środka, z łukami R15" },
-      { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa w obu kierunkach, obwód zgrubny z naddatkiem 1 mm, ściany z G41" },
+      { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa 2° w obu kierunkach, obwód zgrubny z naddatkiem 1 mm, ściany z G41" },
       { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "spirala z podprogramu O2000 (M98 P2000 L4), ściana z G41" },
       { t: 2, op: "Nawiercanie otworów", how: "G82 z postojem" },
       { t: 3, op: "Wiercenie ⌀5 pod gwint M6", how: "G83 Q4" },
@@ -80,9 +80,13 @@ G00 Z5.
 (KIESZEN 26X20 R6 GL.4, SRODEK X30 Y25)
 G00 X23. Y25.
 G01 Z0. F200
-G01 X37. Z-1.
+G01 X37. Z-0.5
+X23. Z-1.
+X37. Z-1.5
 X23. Z-2.
-X37. Z-3.
+X37. Z-2.5
+X23. Z-3.
+X37. Z-3.5
 X23. Z-4.
 X37. F400
 Y29.

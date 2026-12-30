@@ -27,9 +27,16 @@ describe("program płytki: lekcje, program narastający i galeria mają te same 
     expect(rozwiazanie(f6_1)).toContain(b); expect(galeria).toContain(b);
   });
   it("kieszeń prostokątna (F6.2)", () => {
-    const i = linie.indexOf("G01 X37. Z-1."), b = linie.slice(i, linie.indexOf("G40 G01 X30. Y25.") + 1).join("\n");
-    expect(rozwiazanie(f6_2)).toContain(b.split("\n").slice(0, 9).join("\n")); expect(galeria).toContain(b);
-    expect(rozwiazanie(f6_2)).toContain(b.split("\n").slice(10).join("\n"));
+    const i = linie.indexOf("G01 X37. Z-0.5"), b = linie.slice(i, linie.indexOf("G40 G01 X30. Y25.") + 1).join("\n");
+    expect(rozwiazanie(f6_2)).toContain(b.split("\n").slice(0, 13).join("\n")); expect(galeria).toContain(b);
+    expect(rozwiazanie(f6_2)).toContain(b.split("\n").slice(14).join("\n"));
+  });
+  it("rampa w kieszeni (F6.2) mieści się w zaleceniu 1–3° dla stali", () => {
+    const i = linie.indexOf("G01 X37. Z-0.5"), z = linie.slice(i, i + 8).map((l) => Number(l.match(/Z-([\d.]+)/)![1]));
+    expect(z).toEqual([0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]);
+    const kat = (Math.atan(z[0] / (37 - 23)) * 180) / Math.PI;
+    expect(kat).toBeCloseTo(2.05, 2); expect(kat).toBeGreaterThan(1); expect(kat).toBeLessThan(3);
+    expect(tekst(f6_2.theory)).toContain("frac{0,5}{14}"); expect(Math.round((Math.atan(1 / 14) * 1800) / Math.PI) / 10).toBe(4.1);
   });
   it("kieszeń okrągła (F6.3 i F7.1): spirala R4, naddatek 1 mm", () => {
     const b = od("G03 I-4. F400", 6).join("\n");
