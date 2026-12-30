@@ -187,4 +187,5 @@ export const MalyOtwor = dynamic(() => import("./technologia/interaktywne-przyrz
 export const MikrometrOdczyt = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.MikrometrOdczyt));
 export const SuwmiarkaAbbe = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.SuwmiarkaAbbe));
 export const SuwmiarkaOdczyt = dynamic(() => import("./technologia/interaktywne-przyrzady").then((m) => m.SuwmiarkaOdczyt));
+export const SzczekaGlebokosc = dynamic(() => import("./lesson/SzczekaGlebokosc"));
 export const SprawdzianDecyzja = dynamic(() => import("./technologia/interaktywne-sprawdziany").then((m) => m.SprawdzianDecyzja));

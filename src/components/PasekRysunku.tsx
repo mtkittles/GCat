@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useId, useRef, useState } from "react";
 import { SKALE, useLepkiRysunek, useOknoRysunku } from "@/components/okno-rysunku";
 import { EdytujOpisy } from "@/components/edycja/EditMode";
 import { zglosUwage } from "@/lib/uwagi";
@@ -8,14 +8,19 @@ import { zglosUwage } from "@/lib/uwagi";
   Pasek z tytułem i przyciskami: jeden dla rysunków, grafik ze sterowaniem i modeli 3D (audyt, paczka 2).
   „Powiększ” otwiera na cały ekran rysunek razem ze sterowaniem. Rysunek płaski ma wtedy skalę 1×–3×,
   model 3D przybliża się kółkiem albo dwoma palcami (`skala={false}`).
+  Znacznik „przykład”, „bez skali” albo „uproszczony” zastępuje zastrzeżenia w podpisach (paczka 8): po dotknięciu
+  mówi pod paskiem, które wartości są przyjęte albo co jest uproszczone.
 */
-export default function PasekRysunku({ code, title, skala = true }: { code?: string; title: string; skala?: boolean }) {
+export type ZnakRysunku = "przykład" | "bez skali" | "uproszczony";
+
+export default function PasekRysunku({ code, title, skala = true, znak, znakOpis }: { code?: string; title: string; skala?: boolean; znak?: ZnakRysunku; znakOpis?: string }) {
+  const [opis, setOpis] = useState(false), idOpisu = useId();
   const ref = useRef<HTMLDivElement>(null);
   const o = useOknoRysunku(ref);
   useLepkiRysunek(ref);
-  return (
+  return (<>
     <div className="fig-head" ref={ref}>
-      {code && <span className="fig-code">{code}</span>}<span className="fig-tyt">{title}</span>
+      {code && <span className="fig-code">{code}</span>}<span className="fig-tyt"><span>{title}</span>{znak && znakOpis && <>{" "}<button type="button" className="fig-znak" aria-expanded={opis} aria-controls={idOpisu} onClick={() => setOpis(!opis)}>{znak}</button></>}</span>
       <div className="fig-narz">
         {o.pelny && skala && <>
           <button type="button" className="fig-nb" aria-label="Pomniejsz" aria-disabled={o.k === 0} onClick={() => o.skala(o.k - 1)}>−</button>
@@ -31,5 +36,6 @@ export default function PasekRysunku({ code, title, skala = true }: { code?: str
         </button>
       </div>
     </div>
-  );
+    {znak && znakOpis && <p id={idOpisu} className="fig-znak-x" hidden={!opis}>{znakOpis}</p>}
+  </>);
 }

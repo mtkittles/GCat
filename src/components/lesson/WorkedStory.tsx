@@ -30,8 +30,8 @@ function Scrub({ letter, value, step, changed, onChange }: { letter: string; val
     set(value + d * step * (e.shiftKey ? 10 : 1));
   };
   return (
-    <span role="slider" tabIndex={0} className={`ws-scrub${changed ? " is-changed" : ""}`} aria-label={`${letter} — przeciągnij w poziomie albo strzałki`} aria-valuenow={value} aria-valuetext={`${letter}${fmtWord(value)}`}
-      title="Przeciągnij w lewo lub w prawo — tor zmieni się na żywo" onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onKeyDown={key}>
+    <span role="slider" tabIndex={0} className={`ws-scrub${changed ? " is-changed" : ""}`} aria-label={`${letter}: przeciągnij w poziomie albo użyj strzałek`} aria-valuenow={value} aria-valuetext={`${letter}${fmtWord(value)}`}
+      title="Przeciągnij w lewo lub w prawo, a tor zmieni się na żywo" onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onKeyDown={key}>
       {letter}{fmtWord(value)}
     </span>
   );
@@ -199,7 +199,7 @@ export default function WorkedStory({ story, steps, mode = "mill" }: {
         </ol>
         {(edited || canScrub) && (
           <div className={`ws-try${issues.some((i) => i.level === "error") ? " is-error" : issues.length ? " is-warn" : ""}`} role="status">
-            {!edited ? <span>Przeciągnij liczbę w podświetlonej linii — tor zmieni się na żywo.</span>
+            {!edited ? <span>Przeciągnij liczbę w podświetlonej linii, a tor zmieni się na żywo.</span>
               : issues.length ? <span><b>L{issues[0].line + 1}:</b> {issues[0].msg}{issues.length > 1 ? ` (+${issues.length - 1})` : ""}</span>
               : <span>Zmieniony program przechodzi walidator.</span>}
             {edited && <button type="button" onClick={() => setEdits({})}>Przywróć</button>}

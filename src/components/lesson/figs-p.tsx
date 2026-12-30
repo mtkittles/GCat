@@ -1,6 +1,7 @@
 import { Code, Dim, Fig, T } from "@/components/fig";
 import { FrezPion, Zespol } from "@/components/fig-narzedzia";
 import { Urwanie } from "@/components/fig-tokarka";
+import { SzczekaGlebokosc } from "@/components/figs-lazy";
 
 /* Rysunki lekcji wstępnych (moduł P, issue #31 §6): budowa frezarki, zespół narzędziowy, ustawienie. */
 
@@ -43,7 +44,7 @@ function Przestrzen({ y0, b, c }: { y0: number; b?: boolean; c: { a: (k: "acc") 
         {os(X(150), yS + 17)}<T x={X(150) - 10} y={yS + 21} anchor="end" cls="t-acc t-b">X</T>
       </>}
       {/* nazwy */}
-      <T x={16} y={y0 + 14} cls="t-b">{b ? "B — ruchomy stojak" : "A — stół krzyżowy"}</T>
+      <T x={16} y={y0 + 14} cls="t-b">{b ? "B: ruchomy stojak" : "A: stół krzyżowy"}</T>
       <T x={X(230)} y={y0 + 46} anchor="middle" cls="t-sm">wrzeciennik</T>
       <T x={xs + 60} y={yN + 30} anchor="middle" cls="t-sm">stojak</T>
       <T x={X(150)} y={yN + 24} cls="t-sm">oprawka i frez</T>
@@ -57,9 +58,10 @@ function Przestrzen({ y0, b, c }: { y0: number; b?: boolean; c: { a: (k: "acc") 
 
 export function MillMachine() {
   return (
-    <Fig id="p1mill" code="XYZ" title="Frezarka pionowa z boku — dwie budowy, ten sam tor" h={476} legend={["acc", "plyta"]}
-      notes={<><Code k="con">ruch główny: obrót wrzeciona z narzędziem</Code><Code k="acc">A: stół — X, suport — Y, wrzeciennik — Z</Code><Code k="acc">B: stół stoi, stojak — X i Y, wrzeciennik — Z</Code></>}
-      caption={<><b>A</b>: suport przesuwa się w Y, stół na nim w X, a wrzeciennik w Z; <b>B</b>: stół stoi, stojak jedzie w X i Y, a wrzeciennik w Z. Oś X jest prostopadła do rysunku, proporcje przestrzeni roboczej pochodzą z kart dwóch maszyn, korpusy i imadło są uproszczone.</>}>
+    <Fig id="p1mill" code="XYZ" title="Frezarka pionowa z boku: dwie budowy, ten sam tor" h={476} legend={["acc", "plyta"]}
+      notes={<><Code k="con">ruch główny: obrót wrzeciona z narzędziem</Code><Code k="acc">A: stół w X, suport w Y, wrzeciennik w Z</Code><Code k="acc">B: stojak w X i Y, wrzeciennik w Z</Code></>}
+      caption={<>W maszynie <b>A</b> przesuwa się stół z płytką, a w maszynie <b>B</b> stojak z frezem, ale ruch freza względem płytki jest taki sam. Oś X jest prostopadła do rysunku, a X+ jest skierowana w stronę patrzącego.</>}
+      znak="uproszczony" znakOpis="Proporcje przestrzeni roboczej pochodzą z kart dwóch maszyn. Korpusy i imadło są uproszczone.">
       {(c) => <g><Przestrzen y0={4} c={c} /><line x1={12} y1={237} x2={348} y2={237} className="p-cons" /><Przestrzen y0={242} b c={c} /></g>}
     </Fig>
   );
@@ -69,9 +71,10 @@ export function MillMachine() {
 export function ToolAssembly() {
   const s = 1.5, x = 170, yN = 58, L = 102, yT = yN + L * s, yO = yN + 70 * s;   // oprawka ER32 na stożku 40, frez ⌀10 z chwytem wsuniętym 40 mm
   return (
-    <Fig id="p2asm" code="L ⌀" title="Zespół narzędziowy — wymiary i punkt programowany" h={262} legend={["acc", "dim", "cons"]}
-      notes={<><Code k="acc">punkt programowany: oś freza, płaszczyzna czoła</Code><Code k="dim">L — od płaszczyzny odniesienia N</Code><Code k="dim">wysięg — od czoła oprawki</Code></>}
-      caption={<>Długość narzędzia <b>L</b> mierzy się od płaszczyzny odniesienia <b>N</b> (w kursie czoło wrzeciona), wysięg — od czoła oprawki. Program opisuje tylko punkt programowany na osi freza, a o odstępie od docisku czy imadła decyduje cały zespół.</>}>
+    <Fig id="p2asm" code="L ⌀" title="Zespół narzędziowy we wrzecionie: długość L i wysięg" h={262} legend={["acc", "dim", "cons"]}
+      notes={<><Code k="acc">punkt programowany: oś freza, płaszczyzna czoła</Code><Code k="dim">L: od płaszczyzny odniesienia N</Code><Code k="dim">wysięg: od czoła oprawki</Code></>}
+      caption={<>Współrzędne w programie określają położenie pomarańczowego punktu na osi freza. Przeszkody musi minąć cały zespół, także oprawka szersza od freza.</>}
+      znak="uproszczony" znakOpis="W kursie płaszczyzna odniesienia N leży na czole wrzeciona. Pominięto szczelinę, która przy stożku 7:24 zostaje między czołem wrzeciona a kołnierzem oprawki.">
       {(c) => (
         <g>
           <Zespol x={x} yN={yN} s={s} L={L} opr="er" wrz={46} />
@@ -104,9 +107,9 @@ export function SetupSide() {
   const k = 2.6, X = (x: number) => 74 + x * k, Y = (z: number) => 18 + (46 - z) * k;
   const jaw = (x0: number) => <rect x={X(x0)} y={Y(-6)} width={12 * k} height={22 * k} className="clamp" />;
   return (
-    <Fig id="p3set" code="W" title="Płytka w imadle — zero, szczęki i głębokość (rzut XZ, widok z przodu)" h={236} legend={["acc", "dim", "plyta", "bad"]}
-      notes={<><Code k="acc">W — lewy przedni narożnik górnej powierzchni</Code><Code k="dim">szczęki od Z−6 w dół</Code><Code k="bad">kontur na Z−8 przecina szczękę</Code></>}
-      caption={<>Płytka 80 × 50 × 20 leży na podkładkach, a szczęki imadła kończą się na Z−6. Frez ⌀12 na Z−5 mija szczękę o 1 mm (po lewej), ten sam kontur na Z−8 ją przecina (po prawej).</>}>
+    <Fig id="p3set" code="W" title="Płytka w imadle: zero, szczęki i głębokość (rzut XZ, widok z przodu)" h={236} legend={["acc", "dim", "plyta", "bad"]}
+      notes={<><Code k="acc">W: lewy przedni narożnik górnej powierzchni</Code><Code k="dim">górna powierzchnia szczęk: Z−6</Code><Code k="bad">Z−8: kolizja ze szczęką</Code></>}
+      caption={<>Szczęki obejmują dolne 14 mm płytki 80 × 50 × 20 mm. Po lewej frez ⌀12 na Z−5 przechodzi 1 mm nad szczęką, a po prawej na Z−8 zderza się z nią.</>}>
       {(c) => (
         <g>
           <rect x={X(-12)} y={Y(-28)} width={104 * k} height={4 * k} className="clamp" />
@@ -144,4 +147,5 @@ export const pFigs = {
   "p1-mill": () => <MillMachine />,
   "p2-assembly": () => <ToolAssembly />,
   "p3-setup": () => <SetupSide />,
+  "p3-glebokosc": () => <SzczekaGlebokosc />,
 };

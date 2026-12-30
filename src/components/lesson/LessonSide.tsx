@@ -74,7 +74,7 @@ export function LessonStatus({ track, id, inline = false }: { track: string; id:
     <div className={`ls-status${isPassed(p) ? " is-done" : isRead(p) ? " is-read" : ""}${inline ? " ls-status-inline" : ""}`}>
       <p className="ls-status-h">{isPassed(p) ? "Zaliczona testem" : isRead(p) ? "Przeczytana" : "Postęp"}</p>
       <p className="ls-status-q">
-        {p?.quiz ? <>Najlepszy wynik testu: <b>{p.quiz.score} / {p.quiz.total}</b>{isPassed(p) ? "" : " — test zalicza wynik od 80%."}</> : "Test jeszcze nierozwiązany. Wynik od 80% zalicza lekcję testem."}
+        {p?.quiz ? <>Najlepszy wynik testu: <b>{p.quiz.score} / {p.quiz.total}</b>{isPassed(p) ? "" : ". Test zalicza wynik od 80%."}</> : "Test jeszcze nierozwiązany. Wynik od 80% zalicza lekcję testem."}
       </p>
       {!isPassed(p) && (
         <button type="button" className={isRead(p) ? "btn plain" : "btn ghost"} onClick={() => setRead(key, !isRead(p))}>

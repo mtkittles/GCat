@@ -26,8 +26,8 @@ export default function Buildup({ title, lines, lessonId, mode }: { title: strin
         {fresh > 0 && <span className="chip chip-accent">+{fresh} {fresh === 1 ? "linia" : fresh < 5 ? "linie" : "linii"} w {lessonId}</span>}
       </div>
       {partial && <p className="bu-stage">{future
-        ? <>Cały program docelowy. Wyszarzone linie dojdą w kolejnych lekcjach — wybierz linię, żeby zobaczyć w której.</>
-        : <>Fragment programu na etapie lekcji {lessonId}. Operacji z kolejnych lekcji jeszcze w nim nie ma — to nie jest gotowy program detalu.</>}</p>}
+        ? <>Cały program docelowy. Wyszarzone linie dojdą w kolejnych lekcjach. Wybierz linię, żeby zobaczyć w której.</>
+        : <>Fragment programu na etapie lekcji {lessonId}. To nie jest gotowy program detalu, bo operacje z kolejnych lekcji dopiero do niego dojdą.</>}</p>}
       <ol className="bu-code">
         {shown.map((l, i) => (
           <li key={i} className={`bu-line is-${l.state}${open === i ? " is-open" : ""}`}>

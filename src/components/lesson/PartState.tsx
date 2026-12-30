@@ -42,9 +42,9 @@ function MillState({ lessonId }: { lessonId: string }) {
     return `M ${p(0)} A ${r * m.u} ${r * m.u} 0 1 0 ${p(-Math.PI / 2)}`;
   };
   return (
-    <Fig bezOpisow id={`ps-${lessonId}`} code="XY" title={`Stan płytki po lekcji ${lessonId} — widok z góry`} h={224}
+    <Fig bezOpisow id={`ps-${lessonId}`} code="XY" title={`Stan płytki po lekcji ${lessonId}, widok z góry`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
-      caption={<>Pomarańczowo — to, co program obrabia od tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
+      caption={<>Na pomarańczowo jest to, co program obrabia od tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
       {(c) => (
         <g>
           {has("contour")
@@ -93,7 +93,7 @@ function LatheState({ lessonId }: { lessonId: string }) {
   const otw = (s: number) => ([[-12.6, 4], [0, 4]] as [number, number][]).map(([z, r]) => `${m.X(z)} ${m.Y(s * r)}`);
   const fresh = ["rough", "steps", "radii", "groove", "hole", "face"].some(isNew);
   return (
-    <Fig bezOpisow id={`ps-${lessonId}`} code="⌀" title={`Stan wałka po lekcji ${lessonId} — widok z boku`} h={224}
+    <Fig bezOpisow id={`ps-${lessonId}`} code="⌀" title={`Stan wałka po lekcji ${lessonId}, widok z boku`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
       caption={<>{has("hole") ? "Wałek w widoku, przy otworze przekrój cząstkowy. " : "Wałek w widoku. "}Linia przerywana to pręt ⌀40, pomarańczowa to kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
       {(c) => (

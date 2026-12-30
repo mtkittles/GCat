@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import PasekRysunku from "@/components/PasekRysunku";
+import PasekRysunku, { type ZnakRysunku } from "@/components/PasekRysunku";
 import { opisane } from "@/lib/opisy";
 
 /*
@@ -15,7 +15,7 @@ import { opisane } from "@/lib/opisy";
 export type Kind = "rap" | "cut" | "arc" | "con" | "bad" | "dim" | "acc" | "cons" | "s2" | "s3";
 
 const LEGEND: Record<string, string> = {
-  rap: "G00 — ruch szybki", cut: "G01 — ruch roboczy", arc: "G02/G03 — łuk", con: "kontur detalu",
+  rap: "G00: ruch szybki", cut: "G01: ruch roboczy", arc: "G02/G03: łuk", con: "kontur detalu",
   bad: "błąd / kolizja", dim: "wymiar", acc: "parametr", stock: "materiał", cons: "linia pomocnicza",
   tool: "narzędzie", allow: "naddatek (półfabrykat)", alt: "drugi łuk (R ujemne)", walek: "wałek (widok)", noz: "nóż", plyta: "przedmiot (widok)", frez: "narzędzie",
 };
@@ -46,15 +46,17 @@ interface FigPola {
   marksFrom?: number | string[];
   /** rysunek z rysownika albo składany z danych lekcji: opisów nie zmienia się w edytorze opisów */
   bezOpisow?: boolean;
+  /** zastrzeżenie w pasku tytułu zamiast w podpisie (audyt, paczka 8); `znakOpis` mówi, co jest uproszczone albo przyjęte */
+  znak?: ZnakRysunku; znakOpis?: string;
 }
 
 /** Rysunek w ramce serwisu. Teksty zmienione w edytorze opisów (content/opisy) wchodzą tu na miejsce tekstów z kodu. */
 export function Fig(p: FigPola) { return p.bezOpisow ? <FigRys {...p} /> : opisane(p.id, FigRys(p)); }
 
-function FigRys({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, tel, bezOpisow, children }: FigPola) {
+function FigRys({ id, code, title, caption, legend, notes, marks, marksFrom = 1, w = 360, h = 250, tel, bezOpisow, znak, znakOpis, children }: FigPola) {
   return (
     <figure className={`fig${tel ? " fig-tel" : ""}${w > 400 ? " fig-szer" : ""}`} data-opisy={bezOpisow ? undefined : id} style={tel ? { "--tel": tel } as CSSProperties : undefined}>
-      <PasekRysunku code={code} title={title} />
+      <PasekRysunku code={code} title={title} znak={znak} znakOpis={znakOpis} />
       <div className="fz">
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={title}>
         <FigDefs id={id} />

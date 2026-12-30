@@ -4,6 +4,9 @@
 /* ── pasek: tytuł i przyciski w jednym rzędzie ── */
 .fig-head { min-height: 2.25rem; }
 .fig-tyt { flex: 1 1 auto; min-width: 0; }
+.fig-znak { display: inline-flex; align-items: center; min-height: 1.5rem; margin: -.15rem 0 -.15rem .15rem; padding: 0 .5rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font: 500 var(--fs-label)/1 var(--font-sans); cursor: pointer; vertical-align: baseline; }
+.fig-znak:hover, .fig-znak[aria-expanded="true"] { color: var(--ink); border-color: var(--ink-2); }
+.fig-znak-x { margin: .35rem 0 .1rem; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
 .fig-narz { display: flex; align-items: center; gap: .35rem; flex: none; margin-left: auto; }
 .fig-nb { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); font: 600 var(--fs-text)/1 var(--font-sans); cursor: pointer; }
 .fig-nb:hover { color: var(--ink); border-color: var(--line-strong); }

@@ -109,8 +109,8 @@ function przejdz(n: ReactNode, id: string, wBloku = false): ReactNode {
   const dzieci = przejdz(props.children, id, blok || (fragment && wBloku));
   return Array.isArray(props.children) ? cloneElement(n, atr, ...(dzieci as ReactNode[])) : cloneElement(n, atr, dzieci);
 }
-/** Pola tekstowe podmieniane wprost: tytuł i kod paska, etykieta dla czytnika ekranu. */
-function naWprost(props: Record<string, unknown>, k: Kontekst, pola = ["title", "code"]): Record<string, unknown> {
+/** Pola tekstowe podmieniane wprost: tytuł, kod i zastrzeżenie paska, etykieta dla czytnika ekranu. */
+function naWprost(props: Record<string, unknown>, k: Kontekst, pola = ["title", "code", "znakOpis"]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const p of pola) { const v = props[p]; if (typeof v !== "string") continue; const jest = k.mapa.get(klucz(v)); if (jest !== undefined) out[p] = zloz(jest, v, [], []).map((x) => (typeof x === "string" ? x : czysty((x as El).props.children) ?? "")).join(""); }
   return out;

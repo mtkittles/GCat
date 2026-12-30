@@ -83,10 +83,10 @@ export const tracks: Record<Track, TrackDef> = {
     key: "frezowanie", mode: "mill", title: "Frezowanie",
     blurb: "Od osi XYZ do kieszeni, cykli wiercenia i podprogramów.",
     part: "Płytka 80 × 50 z zaokrąglonymi narożami",
-    profile: "Zapis przykładów: Fanuc (ISO) · frezarka pionowa, 3 osie · milimetry, posuw na minutę (G94). SINUMERIK — w panelu „Fanuc i Sinumerik”.",
+    profile: "Przykłady są zapisane w języku Fanuc (ISO) dla trzyosiowej frezarki pionowej: milimetry, posuw na minutę (G94).",
     banner: "/img/banner-mill.jpg",
     modules: [
-      { id: "P", title: "Podstawy", skill: "Wskażesz, co na maszynie się obraca i przesuwa, z czego składa się zespół narzędziowy i co ustalić przed pierwszym ruchem.", lessons: podstawy("F").map((d) => L(d.id, d.title, d)) },
+      { id: "P", title: "Podstawy", skill: "Rozpoznasz ruchy obrabiarki, nazwiesz elementy zespołu narzędziowego i wymienisz czynności przed pierwszym uruchomieniem programu.", lessons: podstawy("F").map((d) => L(d.id, d.title, d)) },
       { id: "F0", title: "Maszyna", skill: "Wskażesz osie frezarki i ustawisz zero detalu w przesunięciu G54.", lessons: [
         L("F0.1", "Układ współrzędnych frezarki", f0_1),
         L("F0.2", "Punkty zerowe M, R i W", f0_2),
@@ -141,10 +141,10 @@ export const tracks: Record<Track, TrackDef> = {
     key: "toczenie", mode: "lathe", title: "Toczenie",
     blurb: "Od osi X i Z do cykli zgrubnych, rowków i gwintów.",
     part: "Wałek stopniowany z fazą, rowkiem i gwintem",
-    profile: "Zapis przykładów: Fanuc, system A · tokarka dwuosiowa, X w średnicy · milimetry, posuw na obrót (G99). SINUMERIK — w panelu „Fanuc i Sinumerik”.",
+    profile: "Przykłady są zapisane w języku Fanuc (system A) dla tokarki dwuosiowej: X w średnicy, milimetry, posuw na obrót (G99).",
     banner: "/img/banner-turn.jpg",
     modules: [
-      { id: "P", title: "Podstawy", skill: "Wskażesz, co na maszynie się obraca i przesuwa, z czego składa się zespół narzędziowy i co ustalić przed pierwszym ruchem.", lessons: podstawy("T").map((d) => L(d.id, d.title, d)) },
+      { id: "P", title: "Podstawy", skill: "Rozpoznasz ruchy obrabiarki, nazwiesz elementy zespołu narzędziowego i wymienisz czynności przed pierwszym uruchomieniem programu.", lessons: podstawy("T").map((d) => L(d.id, d.title, d)) },
       { id: "T0", title: "Maszyna", skill: "Odczytasz X jako średnicę i ustawisz zero Z na splanowanym czole.", lessons: [
         L("T0.1", "Układ współrzędnych tokarki", t0_1),
         L("T0.2", "Programowanie średnicowe", t0_2),

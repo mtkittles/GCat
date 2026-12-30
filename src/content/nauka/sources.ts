@@ -43,6 +43,9 @@ export const sources: Record<string, Source> = {
     id: "iso841", short: "ISO 841", author: "ISO",
     title: "ISO 841 — Industrial automation systems and integration. Numerical control of machines. Coordinate system and motion nomenclature",
     edition: "2001",
+    url: "https://www.iso.org/standard/23949.html", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Potwierdzone 30.12.2026: karta normy (zakres: współrzędne poruszającego się narzędzia względem nieruchomego przedmiotu; wydanie 2001 aktualne, przegląd 2023). Zwrot osi X przeczytany tylko w próbce wydania 1974 (iTeh): p. 4.4.2 przy pionowej osi Z X+ w prawo, patrząc od wrzeciona w stronę stojaka; p. 4.3 na tokarce X promieniowo, X+ od osi obrotu. Próbka wydania 2001 pokazuje same tytuły tych punktów.",
   },
   fanuc: {
     id: "fanuc", short: "FANUC — instrukcja obsługi", author: "FANUC",
@@ -164,7 +167,7 @@ export const sources: Record<string, Source> = {
     url: "https://cache.industry.siemens.com/dl/files/169/65711169/att_76738/v1/PGM_0212_fr_fr-FR.pdf",
     accessed: "10/2026",
     note: "Link prowadzi do wersji francuskiej.",
-    internal: "W audycie sprawdzono spis treści (istnienie funkcji), nie treść rozdziałów.",
+    internal: "W audycie sprawdzono spis treści (istnienie funkcji), nie treść rozdziałów. Rozdz. 3.4.1–3.4.2 (w trybie Siemensa T i D, w trybie ISO długość pod H i promień pod D, G43, G44, G49) przeczytane 30.12.2026 w wydaniu 06/09, 6FC5398-7BP10-1BA0 (ManualsLib, s. 54).",
   },
   "sinumerik-cycles-2006": {
     id: "sinumerik-cycles-2006", short: "SINUMERIK — Cykle (2006)", author: "Siemens",
@@ -185,6 +188,21 @@ export const sources: Record<string, Source> = {
     title: "Basic Mill Operator Hand Out, ver. C — materiały szkoleniowe operatora frezarki",
     control: "sterowanie Haas — nazwy pól i układ ekranów innych sterowań mogą się różnić",
     url: "https://www.haascnc.com/content/dam/haascnc/hfo-microsite/hfo-allendale/training-documents/Basic_Mill_Operator_Hand_Out_verC.pdf", accessed: "10/2026",
+  },
+  "wpi-haas": {
+    id: "wpi-haas", short: "WPI — skrócona instrukcja Haas", author: "Worcester Polytechnic Institute, Haas Technical Education Center",
+    title: "HAAS Machine WPI Quick Guide — obsługa frezarki i tokarki Haas, przygotowanie i pierwsze uruchomienie programu",
+    edition: "06/2012",
+    control: "maszyny Haas — nazwy przycisków i funkcji innych sterowań mogą się różnić",
+    url: "https://vjmedia.wpi.edu/images/9/9a/CNC_Quick_Guide_2012.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (30.12.2026): symulacja w trybie Graphics s. 17, przy pierwszym uruchomieniu ruch szybki 5% albo najwyżej 25% s. 18, kontrola pozostałej drogi (Distance to Go) s. 20. Pracy blok po bloku nie opisuje.",
+  },
+  "haas-trident-pulpit": {
+    id: "haas-trident-pulpit", short: "Haas — pulpit sterowania, omówienie", author: "Haas Automation (Haas Factory Outlet, Trident)",
+    title: "Haas Control Overview — tryby pracy, Single Block, Graphics, regulacja posuwu, obrotów i ruchu szybkiego",
+    control: "sterowanie Haas — nazwy funkcji innych sterowań mogą się różnić",
+    url: "https://www.haascnc.com/content/dam/haascnc/hfo-microsite/hfo-morris-trident/Morris_Trident_TMT-Haas-Control.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (30.12.2026): Single Block wykonuje program po jednym bloku, Graphics służy często do sprawdzania programu, ruch szybki 5, 25, 50 albo 100%, regulacja posuwu. Slajdy bez numerów.",
   },
   "haas-workbook": {
     id: "haas-workbook", short: "Haas — Mill Programming Workbook", author: "Haas Automation",
