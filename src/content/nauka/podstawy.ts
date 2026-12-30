@@ -164,7 +164,7 @@ const p2 = (k: P): LessonDoc => ({
     { t: "h", x: "Podstawowe narzędzia", id: "rodzaje" },
     { t: "ul", items: [
       "**Frez walcowo-czołowy** ma ostrza na obwodzie i na czole. Służy do frezowania konturów, kieszeni i płaszczyzn.",
-      "**Frez kulowy**, w katalogach nazywany też kulistym, ma część roboczą zakończoną półkulą. Służy do obróbki powierzchni krzywoliniowych.",
+      "**Frez kulisty** ma część roboczą zakończoną półkulą. Służy do obróbki powierzchni krzywoliniowych.",
       "**Wiertło do punktowania**, nazywane też nawiertakiem NC, wykonuje płytkie nawiercenie. Ułatwia ono rozpoczęcie wiercenia we właściwym miejscu. Kąt wierzchołkowy dobierasz według zaleceń producenta narzędzi.",
       "**Nawiertak do nakiełków** wykonuje nakiełek, czyli gniazdo, w którym opiera się kieł tokarki. To inne zastosowanie niż punktowanie.",
       "**Wiertło kręte** służy do wiercenia otworów.",
@@ -295,13 +295,14 @@ const p3 = (k: P): LessonDoc => ({
 
   worked: {
     title: "Głębokość obróbki a wysokość szczęk imadła",
-    intro: `${wg(k, "", "Przykład z frezarki. ")}Płytka o wymiarach 80 × 50 × 20 mm leży w imadle na podkładkach. Szczęki obejmują jej dolne 14 mm. Kontur zewnętrzny należy obrobić frezem ⌀12 mm na głębokość 5 mm. Na części toru frez przechodzi nad szczęką. Rysunek w tej lekcji pokazuje płytkę z przodu, w rzucie XZ.`,
+    intro: `${wg(k, "", "Przykład z frezarki. ")}Płytka o wymiarach 80 × 50 × 20 mm leży w imadle na podkładkach. Szczęki obejmują jej dolne 14 mm. Kontur zewnętrzny należy obrobić frezem ⌀12 mm na głębokość 5 mm. Na części toru frez przechodzi nad szczęką. Zmień głębokość na rysunku i sprawdź, kiedy dojdzie do kolizji.`,
     data: [
       ["Przedmiot", "płytka 80 × 50 × 20 mm, szczęki obejmują dolne 14 mm"],
       ["Punkt zerowy W", "lewy przedni narożnik górnej powierzchni, na której leży Z0"],
       ["Narzędzie", "frez ⌀12 mm prowadzony tuż obok płytki"],
       ["Założenie", "porównujesz tylko czoło freza i górną powierzchnię szczęk"],
     ],
+    fig: "p3-glebokosc",
     steps: [
       { x: "Płytka wystaje ponad szczęki o 20 − 14 = 6 mm. Górna powierzchnia szczęk ma więc współrzędną Z−6." },
       { x: "Przy obróbce na Z−5 między czołem freza a szczęką pozostaje geometryczny odstęp 1 mm.", code: "G01 Z-5." },

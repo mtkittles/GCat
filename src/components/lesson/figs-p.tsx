@@ -1,6 +1,7 @@
 import { Code, Dim, Fig, T } from "@/components/fig";
 import { FrezPion, Zespol } from "@/components/fig-narzedzia";
 import { Urwanie } from "@/components/fig-tokarka";
+import { SzczekaGlebokosc } from "@/components/figs-lazy";
 
 /* Rysunki lekcji wstępnych (moduł P, issue #31 §6): budowa frezarki, zespół narzędziowy, ustawienie. */
 
@@ -146,4 +147,5 @@ export const pFigs = {
   "p1-mill": () => <MillMachine />,
   "p2-assembly": () => <ToolAssembly />,
   "p3-setup": () => <SetupSide />,
+  "p3-glebokosc": () => <SzczekaGlebokosc />,
 };

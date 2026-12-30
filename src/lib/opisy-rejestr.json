@@ -185,6 +185,7 @@
 "p1mill": {"k":"p1-mill","t":"Frezarka pionowa z boku: dwie budowy, ten sam tor uproszczony"},
 "p2asm": {"k":"p2-assembly","t":"Zespół narzędziowy we wrzecionie: długość L i wysięg uproszczony"},
 "p3set": {"k":"p3-setup","t":"Płytka w imadle: zero, szczęki i głębokość (rzut XZ, widok z przodu)"},
+"p3szcz": {"k":"p3-glebokosc","t":"Kiedy frez zderzy się ze szczęką uproszczony"},
 "pab": {"k":"tech-prz-suw-abbe","t":"Im dalej od prowadnicy, tym większy błąd"},
 "pao": {"k":"tech-prz-abbe","t":"Podziałka obok wymiaru i na jego osi"},
 "pas-cw": {"k":"tech-odchylki-cwiczenie","t":"Ćwiczenie: z tablicy do wymiarów granicznych"},

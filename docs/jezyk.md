@@ -47,7 +47,7 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | stoi | pozostaje nieruchomy |
 | siedzi w oprawce | jest zamocowany w oprawce |
 | czubek wiertła | wierzchołek wiertła |
-| frez kulisty | frez kulowy (przy pierwszym użyciu dopisek, że w katalogach „kulisty”) |
+| frez kulowy | frez kulisty (decyzja z 2026-12-30: tak piszą polskie katalogi Hoffmann, Sandvik Coromant i Mitsubishi) |
 | zero detalu | punkt zerowy przedmiotu |
 | detal | przedmiot obrabiany, przedmiot |
 | obroty | prędkość obrotowa |
