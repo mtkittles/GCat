@@ -3,9 +3,13 @@ import type { LessonDoc } from "@/lib/lesson";
 const rough = `G00 X23. Y25.
 G00 Z5.
 G01 Z0. F200
-G01 X37. Z-1.
+G01 X37. Z-0.5
+X23. Z-1.
+X37. Z-1.5
 X23. Z-2.
-X37. Z-3.
+X37. Z-2.5
+X23. Z-3.
+X37. Z-3.5
 X23. Z-4.
 X37. F400
 Y29.
@@ -70,10 +74,10 @@ export const f6_2: LessonDoc = {
     { t: "h", x: "Wejście po rampie", id: "rampa" },
     { t: "p", x: "[[Wejście po rampie|Rampa]] to ruch, w którym frez przesuwa się w bok i jednocześnie schodzi w osi Z. Pracują wtedy ostrza na obwodzie, a czoło freza jest mniej obciążone niż podczas wejścia pionowego. Kąt rampy obliczasz z głębokości i długości jednego odcinka:" },
     { t: "wzor", f: "\\alpha = \\arctan\\frac{h}{L}", legend: "\\alpha — kąt rampy; h — zejście w osi Z na jednym odcinku [mm]; L — długość odcinka w płaszczyźnie XY [mm]", caption: "Kąt rampy" },
-    { t: "wzor", f: "\\alpha = \\arctan\\frac{1}{14} \\approx 4,1^{\\circ}", caption: "Kieszeń płytki", kind: "obliczenie" },
-    { t: "p", x: "W kieszeni płytki frez schodzi o 1 mm na każde 14 mm drogi. Porusza się wzdłuż osi kieszeni raz w jedną, raz w drugą stronę." },
+    { t: "wzor", f: "\\alpha = \\arctan\\frac{0,5}{14} \\approx 2,0^{\\circ}", caption: "Kieszeń płytki", kind: "obliczenie" },
+    { t: "p", x: "W kieszeni płytki frez schodzi o 0,5 mm na każde 14 mm drogi. Porusza się wzdłuż osi kieszeni raz w jedną, raz w drugą stronę, dlatego głębokość 4 mm osiąga po ośmiu odcinkach. Przy zejściu o 1 mm wystarczyłyby cztery odcinki, ale kąt wzrósłby do 4,1°." },
     { t: "diagram", id: "f62-ramp" },
-    { t: "note", kind: "warn", x: "Dopuszczalny kąt rampy podaje katalog freza. Helical Solutions zaleca dla stali 1–3° na początek, a rampa w tym programie jest bardziej stroma. Zanim użyjesz takiego kąta na maszynie, sprawdź dane swojego narzędzia." },
+    { t: "note", kind: "warn", x: "Dopuszczalny kąt rampy podaje katalog freza. Helical Solutions zaleca dla stali 1–3° na początek i rampa w tym programie mieści się w tym zakresie. Przed obróbką na maszynie sprawdź dane swojego narzędzia." },
 
     { t: "h", x: "Obróbka zgrubna i wykańczająca", id: "kolejnosc" },
     { t: "p", x: "Obróbka zgrubna usuwa materiał z wnętrza kieszeni i zostawia na ścianach [[naddatek]]. W tej lekcji naddatek wynosi 1 mm. Obróbka wykańczająca usuwa go jednym przejściem z korekcją promienia. Warstwa ma wtedy stałą grubość, więc frez ugina się podobnie na całej długości ściany." },
@@ -102,10 +106,10 @@ export const f6_2: LessonDoc = {
       { x: "Oblicz odległość środka freza od ściany. To promień freza i naddatek: 5 + 1 = 6 mm.", code: "6 mm" },
       { x: "Wyznacz zakres w osi X: 17 + 6 = 23 i 43 − 6 = 37.", code: "X23. X37." },
       { x: "Wyznacz zakres w osi Y: 15 + 6 = 21 i 35 − 6 = 29.", code: "Y21. Y29." },
-      { x: "Zapisz obwód przeciwnie do ruchu wskazówek zegara, zaczynając od osi kieszeni.", code: "Y29. X23. Y21. X37. Y25.", line: 17, lineTo: 21 },
+      { x: "Zapisz obwód przeciwnie do ruchu wskazówek zegara, zaczynając od osi kieszeni.", code: "Y29. X23. Y21. X37. Y25.", line: 21, lineTo: 25 },
     ],
     result: "Tor biegnie 4 mm od osi kieszeni, a frez ma promień 5 mm. Przejście po obwodzie obejmuje więc całe wnętrze. Na ścianach zostaje 1 mm dla przejścia wykańczającego.",
-    story: { program: story, from: 16, part: { x: [17, 43], y: [15, 35], r: 6 }, tool: 10 },
+    story: { program: story, from: 20, part: { x: [17, 43], y: [15, 35], r: 6 }, tool: 10 },
   },
 
   practice: [
