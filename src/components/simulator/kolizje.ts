@@ -12,7 +12,7 @@ import { latheOutline } from "./latheInsert";
 import { carveLathe, initLatheProfile, latheCollisions, type ZOsprzetem } from "./latheStock";
 import type { PartSeg } from "./multiaxis";
 import { millStockFromComments, stockBoxes, type PieceBox } from "./pieces";
-import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
+import { zasiegOstrza, toolOf, type Setup, type Tool } from "./setup";
 import { unionBox, voxCarve, voxInit, voxMeta } from "./voxel";
 import { fWytaczaka, oprawkaNarzedzia, WYTACZAK } from "./wysieg";
 
@@ -102,7 +102,7 @@ function* frezarka(d: DoKontroli, z: Zbior): Generator<void, void> {
   const { program, segments, lengths, setup } = d, cut = segments.filter(skrawa), boxes = stockBoxes(program, cut, setup);
   if (!boxes.length) return;
   // półfabrykat zgadywany z toru jest szerszy od detalu, więc przy brzegu nie rozstrzygamy
-  const zgadywany = setup.stock.auto && !millStockFromComments(program), rMax = Math.max(3, ...Object.values(setup.tools).map(cuttingRadius)), brzeg = zgadywany ? 2 * rMax : 0;
+  const zgadywany = setup.stock.auto && !millStockFromComments(program), rMax = Math.max(3, ...Object.values(setup.tools).map(zasiegOstrza)), brzeg = zgadywany ? 2 * rMax : 0;
   const siatka = segments.length > 3000 ? 110 : 180, mapy = boxes.map((b) => { const m = millMeta(b, boxes.length, siatka, true); return { m, h: new Float32Array((m.nx + 1) * (m.ny + 1)).fill(m.top) }; });
   const gora = Math.max(...boxes.map((b) => b.top)), znane = znaneOsie(program, ["x", "y", "z"]);
   /** Czy w kole o promieniu `r` wokół (x, y) jest materiał powyżej `dno(odległość)`; zwraca jego wysokość. */
@@ -124,7 +124,7 @@ function* frezarka(d: DoKontroli, z: Zbior): Generator<void, void> {
     const sg = segments[i], len = lengths[i], start = acc; acc += len;
     if (sg.kind === "dwell") continue;
     const wiadomo = znane(sg); if (!(len > 0)) continue;
-    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), r = cuttingRadius(tl), nizej = Math.min(sg.from.z, sg.to.z); let uderzyl = false;
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), r = zasiegOstrza(tl), nizej = Math.min(sg.from.z, sg.to.z); let uderzyl = false;
     if (nizej < gora && (wiadomo || skrawa(sg))) {
       const prof = toolProfile(tl), op = oprawkaNarzedzia(tl), T = naT(program, sg, "mill");
       const n = Math.max(1, Math.min(400, Math.ceil(len / Math.max(0.5, Math.min(2, r / 3))))), proba = (ok: (p: Vec3) => boolean) => styk(sg, n, ok);
@@ -228,7 +228,7 @@ function* walecA(d: DoKontroli, z: Zbior): Generator<void, void> {
     const sg = segments[i], len = lengths[i], start = acc; acc += len;
     if (sg.kind === "dwell") continue;
     const wiadomo = znane(sg); if (!(len > 0)) continue;
-    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), rt = cuttingRadius(tl);
+    const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"), rt = zasiegOstrza(tl);
     if (sg.kind === "rapid") {
       if (wiadomo && Math.min(sg.from.z, sg.to.z) - m.axisZ < m.R) {
         const t: number[] = [], prof = toolProfile(tl), a0 = angleAt(pr, lengths, start + 1e-6), a1 = sg.a?.to ?? a0;
@@ -253,7 +253,7 @@ function* piecOsi(d: DoKontroli, z: Zbior): Generator<void, void> {
     const sg = segments[i] as PartSeg, len = lengths[i], start = acc; acc += len;
     if (sg.kind === "dwell") continue;
     const wiadomo = znane(sg); if (!(len > 0)) continue;
-    const rt = cuttingRadius(toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"));
+    const rt = zasiegOstrza(toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill"));
     if (sg.kind === "rapid") {
       if (!wiadomo) continue;
       const pas = rt + 1, wBok = (q: "x" | "y" | "z", lo: number, hi: number) => Math.max(sg.from[q], sg.to[q]) > lo - pas && Math.min(sg.from[q], sg.to[q]) < hi + pas;

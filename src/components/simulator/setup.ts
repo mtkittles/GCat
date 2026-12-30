@@ -1,3 +1,4 @@
+import { najwiekszaSrednica, typowaLiczbaPlytek, type Kr } from "@/lib/glowice";
 import type { MaterialPolf } from "./wyglad3d";
 
 export type ToolKind =
@@ -69,7 +70,7 @@ export const TOOL_FIELDS: Record<ToolKind, ("d" | "flutes" | "angle" | "corner" 
   bullnose: ["d", "corner", "flutes", "len"],
   chamfer: ["d", "angle", "flutes"],
   vbit: ["d", "angle", "flutes"],
-  facemill: ["d", "flutes"],
+  facemill: ["d", "flutes", "angle"],
   tslot: ["d", "len", "flutes"],
   drill: ["d", "angle", "len"],
   spotdrill: ["d", "angle"],
@@ -102,7 +103,7 @@ const PRESETS: Partial<Record<ToolKind, Partial<Tool>>> = {
   bullnose: { d: 12, corner: 1.5, flutes: 4 },
   chamfer: { d: 10, angle: 90, flutes: 2 },
   vbit: { d: 6, angle: 60, flutes: 1 },
-  facemill: { d: 50, flutes: 5 },
+  facemill: { d: 50, flutes: 5, angle: 45 },
   tslot: { d: 20, len: 6, flutes: 4 },
   drill: { d: 8, angle: 118, len: 60 },
   spotdrill: { d: 10, angle: 90 },
@@ -158,7 +159,8 @@ export function inferTool(comment: string | undefined, mode: "mill" | "lathe"): 
   if (/ROZWIERT|REAMER/.test(c)) return { ...makeTool("reamer"), d: fi ?? 8 };
   if (/NAWIERT|SPOT/.test(c)) return { ...makeTool("spotdrill"), d: fi ?? 10, angle: deg ?? 90 };
   if (/WIERT|DRILL/.test(c)) return { ...makeTool("drill"), d: fi ?? 8, angle: deg ?? 118 };
-  if (/GLOWIC|GŁOWIC|FACE/.test(c)) return { ...makeTool("facemill"), d: fi ?? 50 };
+  // głowica: GLOWICA FI63 5Z 45ST (liczba płytek i kąt przystawienia 45° albo 90°); bez nich typowa dla średnicy
+  if (/GLOWIC|GŁOWIC|FACE/.test(c)) { const d = fi ?? 50, angle = deg === 90 ? 90 : 45; return { ...makeTool("facemill"), d, angle, flutes: num(/\b(\d+)\s*Z\b/) ?? typowaLiczbaPlytek(d, angle) }; }
   if (/KULIST|BALL/.test(c)) return { ...makeTool("ballnose"), d: fi ?? 10 };
   // V3.1a: frez fazowy (FAZOWNIK, FREZ FAZOWY FI10 90ST), teowy i tarczowy (szerokość: SZER6), z promieniem naroża (FREZ FI12 R1.5)
   if (/FAZ|CHAMFER/.test(c)) return { ...makeTool("chamfer"), d: fi ?? 10, angle: deg ?? 90 };
@@ -189,3 +191,7 @@ export const isLatheTool = (k: ToolKind) => k === "turning" || k === "grooving" 
 
 /** Efektywny promień skrawania używany do ubytku materiału. */
 export const cuttingRadius = (t: Tool) => (isLatheTool(t.kind) ? 3 : t.d / 2);
+/** Kąt przystawienia głowicy frezowej. Starsze zapisy tabeli narzędzi mają w tym polu 118° (domyślne wiertła), czyli 45°. */
+export const krGlowicy = (t: Pick<Tool, "angle">): Kr => (t.angle === 90 ? 90 : 45);
+/** Najdalszy punkt ostrza od osi. Różni się od `cuttingRadius` tylko w głowicy 45°: średnicę mierzy się przy spodzie, a krawędź biegnie wyżej na zewnątrz. */
+export const zasiegOstrza = (t: Tool) => (t.kind === "facemill" ? najwiekszaSrednica(t.d, t.flutes, krGlowicy(t)) / 2 : cuttingRadius(t));

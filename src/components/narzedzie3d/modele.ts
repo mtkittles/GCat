@@ -3,8 +3,10 @@
   (bryly.ts — ta sama co w symulatorze), nazwy numerów części (jak w liście oznaczeń artykułu) i wiersze pod modelem.
   Nowy model: wpis tutaj + id w MODELE (Narzedzie3D.tsx) i w remark ENUMS. Proporcje brył są poglądowe.
 */
-import { fazowy, frez, glowica, GLOWICA_PLYTKI, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "./bryly";
+import { glowica, GLOWICA_PLYTKI, katPromieniowy } from "./glowica";
+import { fazowy, frez, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "./bryly";
 import { skok } from "./geometria-frez";
+import { nazwaGlowicy, wymiaryGlowicy, type Kr } from "@/lib/glowice";
 import { dlugoscBoku, katyNaroza, kodModelu, okragWpisany, plytka, type KsztaltP, type PlytkaP } from "./plytka";
 import { PRZYLOZENIA } from "@/lib/iso1832";
 import { dlugoscKrawedzi } from "@/lib/narzedzie3d/noz";
@@ -40,6 +42,10 @@ const phiGw = (p: Record<string, Wartosc>) => {
 };
 const GWINTY = [{ v: "M6", label: "M6×1", d: 6, P: 1 }, { v: "M10", label: "M10×1,5", d: 10, P: 1.5 }, { v: "M16", label: "M16×2", d: 16, P: 2 }];
 const gw = (v: Wartosc) => GWINTY.find((g) => g.v === v) ?? GWINTY[1];
+
+/** głowica: kąt przystawienia i liczba płytek z podziałki (lib/glowice.ts) */
+const krGl = (p: Record<string, Wartosc>): Kr => (Number(p.kr) === 45 ? 45 : 90);
+const liczbaPlytek = (p: Record<string, Wartosc>) => { const z = wymiaryGlowicy(Number(p.d), krGl(p)).z; return z[Math.min(z.length - 1, Math.max(0, ["rzadka", "normalna", "gęsta"].indexOf(String(p.podz))))]; };
 
 const fmt3 = (v: number) => String(v).replace(".", ",");
 /** promień naroża z proporcji rε/D, zaokrąglony do 0,1 mm, nie mniej niż 0,5 mm */
@@ -164,15 +170,16 @@ export const MODELE_CFG: Record<string, ModelCfg> = {
     nazwa: "Głowica frezowa",
     parametry: [
       { k: "d", label: "D", opis: "Średnica głowicy", opcje: D([50, 63, 80]) },
-      { k: "z", label: "z", opis: "Liczba płytek", opcje: [4, 5, 6].map((v) => ({ v, label: String(v), aria: `${v} płytek` })) },
       { k: "kr", label: "κr", opis: "Kąt przystawienia", opcje: [45, 90].map((v) => ({ v, label: `${v}°`, aria: `Kąt przystawienia ${v}°` })) },
+      // liczba płytek wynika z podziałki i średnicy, jak w katalogu; APX3000 ma w tabeli jedno wykonanie na średnicę
+      { k: "podz", label: "Podziałka", opis: "Podziałka płytek", opcje: ["rzadka", "normalna", "gęsta"].map((v) => ({ v, label: v })), gdy: (p) => num(p, "kr") === 45 },
     ],
-    start: { d: 63, z: 5, kr: 45 },
-    buduj: (p) => glowica({ d: num(p, "d"), z: num(p, "z"), kr: num(p, "kr") as 45 }),
+    start: { d: 63, kr: 45, podz: "normalna" },
+    buduj: (p) => glowica({ d: num(p, "d"), z: liczbaPlytek(p), kr: krGl(p) }),
     lista: "glowica-frezowa",
     info: (p) => {
-      const pl = GLOWICA_PLYTKI[num(p, "kr") === 45 ? 45 : 90], zn = (v: number) => (v > 0 ? `+${v}°` : `−${-v}°`);
-      return [["D · z · κr", `⌀${p.d} · ${p.z} · ${p.kr}°`], ["Płytka", pl.nazwa], ["A.R. · R.R.", `${zn(pl.ar)} · ${zn(pl.rr)}`]];
+      const kr = krGl(p), z = liczbaPlytek(p), pl = GLOWICA_PLYTKI[kr], zn = (v: number) => (v > 0 ? `+${v}°` : `−${-v}°`);
+      return [["D · z · κr", `⌀${p.d} · ${z} · ${p.kr}°`], ...(kr === 45 ? [["DCX", `⌀${fmt(wymiaryGlowicy(num(p, "d"), kr).dcx)} mm`] as [string, string]] : []), ["Głowica", nazwaGlowicy(num(p, "d"), z, kr) ?? "—"], ["Płytka", pl.nazwa], ["A.R. · R.R.", `${zn(pl.ar)} · ${zn(katPromieniowy(num(p, "d"), kr))}`]];
     },
   },
   "wiertlo-z-plytkami": {

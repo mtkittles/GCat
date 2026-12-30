@@ -201,7 +201,7 @@ export const OPISY: Record<string, OpisCzesci[]> = {
     },
     {
       "nazwa": "Gniazdo",
-      "opis": "miejsce w korpusie, do którego przykręca się płytkę. Kształt płytki i gniazda wyznacza kąt przystawienia κr."
+      "opis": "miejsce w korpusie, do którego przykręca się płytkę. W głowicy ASX445 pod płytką leży podkładka z węglika. Kształt płytki i gniazda wyznacza kąt przystawienia κr."
     },
     {
       "nazwa": "Płytka wymienna",

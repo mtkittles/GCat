@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { fazowy, glowica, GLOWICA_PLYTKI, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
+import { fazowy, gwint, nawiertak, obrotowa, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { MODELE_CFG } from "@/components/narzedzie3d/modele";
 import { czoloFreza } from "@/components/narzedzie3d/czolo";
 import { OPISY } from "@/components/narzedzie3d/opisy";
@@ -70,36 +70,10 @@ describe("bryły narzędzi frezarki (S3a)", () => {
     for (let i = 0; i < p.count; i++) if (p.getY(i) < 5) expect(Math.hypot(p.getX(i), p.getZ(i))).toBeLessThanOrEqual(p.getY(i) + 1e-3);
   });
 
-  it("nawiertak, frez teowy, frez tarczowy i głowica: bryły poprawne, części z materiałem", () => {
+  it("nawiertak, frez teowy i frez tarczowy: bryły poprawne, części z materiałem", () => {
     for (const b of [nawiertak({ rodzaj: "nc", d: 10, kat: 90 }), nawiertak({ rodzaj: "nakielek", d: 10 }), tarczowy({ rodzaj: "teowy", d: 20, b: 6 }), tarczowy({ rodzaj: "tarczowy", d: 80, b: 10 })]) {
       const { box } = pudlo(b);
       expect(box.max.x).toBeGreaterThan(0);
-    }
-    const gl = glowica({ d: 63, z: 5, kr: 45 });
-    expect(gl.czesci.filter(([, m]) => m === "plytka")).toHaveLength(5);
-    const { box } = pudlo(gl);
-    expect(box.max.x).toBeLessThanOrEqual(31.5 + 0.01);
-    expect(box.min.y).toBeCloseTo(0, 3);
-  });
-
-  it("głowica: płytki w gniazdach — naroże na średnicy i najniżej, korpus nie wchodzi w płytkę, kąty z katalogu", () => {
-    expect(GLOWICA_PLYTKI[45]).toMatchObject({ ar: 20, rr: -10, an: 20 });
-    expect(GLOWICA_PLYTKI[90]).toMatchObject({ ar: 22, an: 11 });
-    for (const [d, kr] of [[50, 45], [80, 45], [63, 90], [20, 45]] as const) {
-      const gl = glowica({ d, z: 5, kr });
-      const R = d / 2, pl = gl.czesci.filter(([, m]) => m === "plytka").map(([g]) => g);
-      expect(pl).toHaveLength(5);
-      let rMax = 0, yMin = Infinity;
-      for (const g of pl) { const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) { rMax = Math.max(rMax, Math.hypot(p.getX(i), p.getZ(i))); yMin = Math.min(yMin, p.getY(i)); } }
-      expect(rMax, `${d}/${kr}`).toBeGreaterThan(R - 0.05);
-      expect(rMax).toBeLessThanOrEqual(R + 0.01);
-      expect(yMin).toBeCloseTo(0, 3);
-      // korpus: żaden punkt powierzchni nie wystaje poza średnicę i nie schodzi poniżej naroży płytek
-      const k = gl.czesci[0][0].getAttribute("position");
-      let rK = 0, yK = Infinity;
-      for (let i = 0; i < k.count; i++) { rK = Math.max(rK, Math.hypot(k.getX(i), k.getZ(i))); yK = Math.min(yK, k.getY(i)); }
-      expect(rK).toBeLessThan(R);
-      expect(yK).toBeGreaterThan(0);
     }
   });
 

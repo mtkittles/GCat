@@ -1305,7 +1305,13 @@ export const sources: Record<string, Source> = {
     id: "mmc-asx445", short: "Mitsubishi Materials — głowica ASX445", author: "Mitsubishi Materials",
     title: "ASX445 — głowica frezowa 45° na płytki SEMT13T3: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
     url: "https://mmusec.mmc-carbide.com/products/156283", accessed: "12/2026",
-    internal: "ASX445R0405E: KAPR 45, GAMP 20, GAMF −10; mniejsze średnice GAMF −13, większe GAMP 23 (karty 408356, 156241). Proporcje korpusu w modelu: tabela ASX445-063A05R (DC 63, LF 40, DCON 22, CBDP 20, DAH 11, DCSFMS 50, KWW 10,4, L8 6,3) z katalogu MISUMI s. 1352, jp.c.misumi-ec.com/book/MME1_T02/pdf/1352.pdf.",
+    internal: "ASX445R0405E: KAPR 45, GAMP 20, GAMF −10; mniejsze średnice GAMF −13, większe GAMP 23 (karty 408356, 156241). Wymiary korpusu dla każdej średnicy: mmc-asx445-wymiary i src/lib/glowice.ts.",
+  },
+  "mmc-asx445-wymiary": {
+    id: "mmc-asx445-wymiary", short: "Mitsubishi Materials — ASX445, wymiary i podkładka", author: "Mitsubishi Materials",
+    title: "ASX445: Stable face milling under high-load conditions — wymiary głowic ⌀50–⌀160, liczba płytek w trzech podziałkach, podkładka z węglika, zakres kątów natarcia (Tools News, PDF)", edition: "B017G, 12/2013",
+    url: "https://data.mmc-carbide.com/2916/5823/2021/b017g.pdf", accessed: "12/2026",
+    internal: "Tabela metryczna ze s. 4: D1 = DC, D2 = DCX, L1 = LF, D9 = DCON, L7 = CBDP, D8 = DAH (od ⌀125 wybranie DCCB), D12 = DCSFMS, W1 = KWW, L8. ⌀50: 63, 40, 22, 20, 11, 45, 10,4, 6,3, z 3/4/5. A.R. +20…+23°, R.R. −13…−10°, T +4°49′…+9°53′, I +22°55′…+23°02′. DCCB i LCCB ⌀63–100 z kart produktu mitsubishicarbide.net; DCCB ⌀50 (17) z karty 30017767. LCCB ⌀50, DAH i LCCB od ⌀125 przyjęte.",
   },
   "mmc-semt13t3": {
     id: "mmc-semt13t3", short: "Mitsubishi Materials — płytka SEMT13T3", author: "Mitsubishi Materials",
@@ -1317,7 +1323,25 @@ export const sources: Record<string, Source> = {
     id: "mmc-apx3000", short: "Mitsubishi Materials — frez APX3000", author: "Mitsubishi Materials",
     title: "APX3000 — frez 90° na płytki AOMT1236: kąt przystawienia, osiowy (GAMP) i promieniowy (GAMF) kąt natarcia (karta produktu, ISO 13399)",
     url: "https://mmusec.mmc-carbide.com/products/351548", accessed: "12/2026",
-    internal: "APX3000R2506B: KAPR 90, GAMP 22, GAMF 27 — bez znaku (ASX445 na tej samej stronie ma znak minus). W modelu R.R. −27° (decyzja Łukasza 2026-12-06): przy +27° obwód płytki o AN 11° nie miałby przyłożenia. Proporcje korpusu: APX3000R08009CA (DC 80, LF 50, DCON 25,4, CBDP 26, DAH 13, KWW 9,5, L8 6, DHUB 70), mmc-carbide.com/us/webcatalog/product/20065911.",
+    internal: "APX3000R2506B: KAPR 90, GAMP 22, GAMF 27. Karta APX3000R2506A na mitsubishicarbide.net podaje znak wprost: GAMP +22°, GAMF +27° (ASX445 w tym samym katalogu ma GAMF −10°). Kąty liczone z ukształtowaną powierzchnią natarcia płytki: przy samym gnieździe pochylonym o +27° płytka z α 11° nie miałaby przyłożenia. Od 2026-12-30 tabliczka modelu pokazuje +27° (wcześniej −27°), a gniazdo w modelu stoi pod +10° i −6° (przyjęte).",
+  },
+  "mmc-apx3000-wymiary": {
+    id: "mmc-apx3000-wymiary", short: "Mitsubishi Materials — APX3000, wymiary", author: "Mitsubishi Materials",
+    title: "APX3000 — wymiary frezów nasadzanych ⌀32–⌀100, liczba płytek, płytki AOMT12 (Tools News, PDF)", edition: "B055B",
+    url: "https://data.mmc-carbide.com/7616/8068/3726/apx_055b.pdf", accessed: "12/2026",
+    internal: "Wykonania A…RA: ⌀50 z 7, LF 40, DCON 22, CBDP 20, DAH 11, DCCB 17, LCCB 12,35, DCSFMS 45, KWW 10,4, L8 6,3; ⌀80 z 9, LF 50, DCON 27, DCSFMS 70. Całość w src/lib/glowice.ts.",
+  },
+  "sandvik-345-040": {
+    id: "sandvik-345-040", short: "Sandvik Coromant — CoroMill 345-040Q22-13L", author: "Sandvik Coromant",
+    title: "345-040Q22-13L — głowica 45° ⌀40 z trzema płytkami: DC, DCX, LF, otwór trzpienia (karta produktu)",
+    url: "https://www.sandvik.coromant.com/en-gb/product-details?c=345-040Q22-13L", accessed: "12/2026", poznane: "fragmenty",
+    internal: "DC 40, DCX 54,08, LF 45, DCON 22, z 3. Strona ładuje dane skryptem, liczby z wyniku wyszukiwania. Piasta, wybranie i rowek w modelu przyjęte jak dla trzpienia ⌀22.",
+  },
+  "haimer-trzpien-40350": {
+    id: "haimer-trzpien-40350", short: "HAIMER — trzpień frezarski SK40", author: "HAIMER",
+    title: "40.350.22.KKB — trzpień do głowic frezowych według DIN 6357, SK40 (DIN ISO 7388-1), wykonanie krótkie (karta produktu)",
+    url: "https://shop.haimer.com/en/Face-Mill-Arbor-DIN-ISO-7388-1-SK40/40.350.22.KKB", accessed: "12/2026",
+    internal: "D1 / D2 / A: 16 / 36 / 35, 22 / 48 / 35, 27 / 48 / 35, 32 / 78 / 50, 40 / 87 / 50 mm. Trzpień w symulatorze (oprawki3d.ts).",
   },
   "mmc-aomt1236": {
     id: "mmc-aomt1236", short: "Mitsubishi Materials — płytka AOMT1236", author: "Mitsubishi Materials",

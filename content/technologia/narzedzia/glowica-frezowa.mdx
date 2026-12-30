@@ -52,21 +52,30 @@ sources:
       o ostrości, kąt przystawienia o grubości wióra, kąt pochylenia o kierunku
       odprowadzania wióra
   - id: mmc-asx445
+    where: "model 3D, κr 45°: osiowy kąt natarcia +20°, promieniowy −10° (⌀50: −13°)"
+  - id: mmc-asx445-wymiary
     where: >-
-      model 3D, κr 45°: osiowy kąt natarcia +20°, promieniowy −10°; proporcje
-      korpusu wg ASX445-063A05R (wysokość, otwór trzpienia, rowek zabieraka)
+      wymiary głowic ⌀50, ⌀63 i ⌀80 (DC, DCX, wysokość, otwór, piasta, rowek
+      zabieraka), liczba płytek w trzech podziałkach, podkładka z węglika pod
+      płytką
   - id: mmc-semt13t3
     where: >-
       model 3D, κr 45°: płytka SEMT13T3 — 13,4 mm, grubość 3,97 mm, kąt
       przyłożenia 20°, ścinek wygładzający 1,9 mm, rε 1,5 mm
   - id: mmc-apx3000
     where: >-
-      model 3D, κr 90°: osiowy kąt natarcia +22°, promieniowy 27° (bez znaku w
-      katalogu, w modelu −27°); proporcje korpusu wg APX3000R08009CA
+      model 3D, κr 90°: osiowy kąt natarcia +22°, promieniowy +27°, razem z
+      ukształtowaną powierzchnią natarcia płytki
+  - id: mmc-apx3000-wymiary
+    where: "model 3D, κr 90°: wymiary i liczba płytek głowic ⌀50, ⌀63 i ⌀80"
   - id: mmc-aomt1236
     where: >-
       model 3D, κr 90°: płytka AOMT1236 — 12 × 6,6 mm, grubość 3,6 mm, kąt
       przyłożenia 11°, rε 0,8 mm
+  - id: sandvik-345-040
+    where: głowica ⌀40 w symulatorze (DC, DCX, wysokość, trzy płytki)
+  - id: haimer-trzpien-40350
+    where: trzpień frezarski w symulatorze (średnica kołnierza i wysięg)
   - id: sandvik-wzory-frezowanie
     where: n = vc · 1000 / (π · Dcap), vf = fz · n · zc
 powiazane:
@@ -110,7 +119,7 @@ Dla płyty 60 mm i głowicy ⌀80 mm oś można przesunąć najwyżej o 10 mm. D
 <Diagram id="tech-glowica-budowa" />
 
 * **(1) Korpus:** nośnik płytek. Mocuje się go na trzpieniu frezarskim albo w złączu modułowym oprawki.
-* **(2) Gniazdo:** miejsce w korpusie, do którego przykręca się płytkę. Kształt płytki i gniazda wyznacza kąt przystawienia \[\[kąt przystawienia|κr]].
+* **(2) Gniazdo:** miejsce w korpusie, do którego przykręca się płytkę. W głowicy ASX445 pod płytką leży podkładka z węglika. Kształt płytki i gniazda wyznacza kąt przystawienia \[\[kąt przystawienia|κr]].
 * **(3) Płytka wymienna:** przykręcana do gniazda korpusu.
 * **(4) Śruba:** mocuje płytkę w gnieździe.
 
@@ -118,7 +127,9 @@ Dla płyty 60 mm i głowicy ⌀80 mm oś można przesunąć najwyżej o 10 mm. D
 
 Osiowy kąt natarcia wpływa na kierunek spływu wióra, a promieniowy na ostrość skrawania. Wynik zależy też od geometrii samej płytki. Definicje kątów: [Geometria ostrza](/technologia/narzedzia/geometria-ostrza).
 
-<Narzedzie3D id="glowica-frezowa" caption="Płytki, kąty natarcia i proporcje korpusu z katalogu Mitsubishi (ASX445 i APX3000); kieszenie wiórowe poglądowe." />
+<Narzedzie3D id="glowica-frezowa" caption="Wymiary korpusu i płytek z katalogu Mitsubishi (ASX445 i APX3000), osobne dla każdej średnicy. Kieszenie wiórowe i podkładki poglądowe." />
+
+Głowica 45° ma dwie średnice. DC mierzy się przy najniższym punkcie krawędzi, a DCX to największa średnica ostrzy. ASX445 o DC 50 mm ma DCX 63 mm. Gdy tor biegnie obok ścianki albo szczęk, licz odstęp od tej większej.
 
 ## Rodzaje \{#rodzaje}
 
