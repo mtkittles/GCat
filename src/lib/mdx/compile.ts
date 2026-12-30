@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import * as runtime from "react/jsx-runtime";
+import * as runtime from "@/lib/jsx/jsx-runtime";
 import type { ReactElement } from "react";
 import remarkGfm from "remark-gfm";
 import { ContentError, prepareSource, remarkGcat, type GcatMeta, type GcatRemarkOptions } from "./remark";

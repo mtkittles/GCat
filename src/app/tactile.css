@@ -898,7 +898,7 @@ html.lenis { scroll-behavior: auto !important; }
 .gl-letters button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); border-color: var(--line-strong); }
 [data-theme="light"] .gl-letters button[aria-pressed="true"] { background: var(--surface); }
 .gl-peek { display: inline-flex; }
-.gl-peek .term { padding: .2rem .45rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); font: 600 var(--fs-label)/1.2 var(--font-mono); color: var(--ink); text-decoration: none; cursor: pointer; }
+.gl-peek .term { display: inline-block; padding: .2rem .45rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); font: 600 var(--fs-label)/1.2 var(--font-mono); color: var(--ink); text-decoration: none; cursor: pointer; }
 .gl-peek .term:hover, .gl-peek .term[aria-expanded="true"] { border-color: var(--ink-2); }
 /* pod paskiem strony i przyklejonym paskiem słownika (szukanie + litery) */
 .gl-page .gl-list, .gl-page .gl-card { scroll-margin-top: 168px; }

@@ -64,7 +64,7 @@ describe("podmiana opisów", () => {
     const d = dom(html(createElement(Przyklad)));
     expect(d.querySelector(".fig-tyt")!.textContent).toBe("Posuw freza"); expect(d.querySelector(".fz svg")!.getAttribute("aria-label")).toBe("Posuw freza");
     expect(d.querySelector("svg text")!.textContent).toBe("przesuw 0.2 mm"); expect(d.querySelector(".fig-legend")!.textContent).toContain("ostrze");
-    expect(d.querySelector(".fig-cap")!.innerHTML).toBe('Ruch <code class="fig-code-line cl-cut">G01</code> przy <b>fz</b> = 0,1 mm trwa dłużej.');
+    expect(d.querySelector(".fig-cap")!.innerHTML).toBe('Ruch <code class="fig-code-line cl-cut">G01</code> przy <b>fz</b> = 0,1&nbsp;mm trwa dłużej.');
   });
   it("w całym rejestrze zmieniony tekst trafia na rysunek", () => {
     const zle: string[] = [];

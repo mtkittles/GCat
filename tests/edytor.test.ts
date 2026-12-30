@@ -117,7 +117,7 @@ describe("edytor: blok zwinięty <Rozwin>", () => {
   });
   it("strona: natywne <details> zamknięte na starcie, treść jest w HTML", async () => {
     const s = await html('<Rozwin tytul="Dla zaawansowanych">\n  Zdanie o modelu.\n</Rozwin>\n');
-    expect(s).toMatch(/<details class="rozwin"><summary>Dla zaawansowanych<\/summary>.*Zdanie o modelu/);
+    expect(s).toMatch(/<details class="rozwin"><summary>Dla zaawansowanych<\/summary>.*Zdanie o\smodelu/);
     expect(s).not.toContain("open");
   });
   it.each([

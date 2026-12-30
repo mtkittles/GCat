@@ -1,5 +1,6 @@
 import { cloneElement, createElement, Fragment, isValidElement, type FunctionComponent, type ReactElement, type ReactNode } from "react";
 import dane from "../../content/.generated/opisy.json";
+import { zlamane } from "@/lib/jsx/akapit";
 import { klucz, rowny, zLiczbami, type Wpis } from "@/lib/opisy-zapis";
 
 /*
@@ -103,7 +104,8 @@ function przejdz(n: ReactNode, id: string, wBloku = false): ReactNode {
   if (blok) {
     const [przed, srodek, po] = brzegi(ch), { tekst, czesci } = zapisz(srodek), jest = k.mapa.get(klucz(tekst));
     if (k.zbieraj) Object.assign(atr, { "data-opis": klucz(tekst), "data-opis-bylo": rowny(tekst), "data-opis-czesci": JSON.stringify(czesci.map(nazwaCzesci)) });
-    if (jest !== undefined) return cloneElement(n, atr, ...przed, ...zloz(jest, tekst, srodek, czesci.map((x) => przejdz(x, id))), ...po);
+    // nowe dzieci nie przechodzą przez `jsx()`, więc łamanie wierszy dostają tutaj
+    if (jest !== undefined) return cloneElement(n, atr, ...zlamane(type as "p", { children: [...przed, ...zloz(jest, tekst, srodek, czesci.map((x) => przejdz(x, id))), ...po] }).children);
   }
   if (props.children === undefined) return Object.keys(atr).length ? cloneElement(n, atr) : n;
   const dzieci = przejdz(props.children, id, blok || (fragment && wBloku));

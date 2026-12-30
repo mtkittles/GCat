@@ -9,6 +9,8 @@ import type { Found } from "./Term";
   Pojęcie z podpowiedzią. Kliknięcie odsłania krótkie wyjaśnienie
   bez opuszczania artykułu, a odnośnik prowadzi do pełnego hasła
   w słowniku albo do karty kodu.
+  `span` z rolą przycisku, a nie `button`: przycisk jest dla przeglądarki jednym klockiem, więc wiersz łamał się tuż przy
+  nim mimo twardej spacji („Kod | G42”), a dłuższe hasło przechodziło w całości do następnego wiersza.
 */
 
 export default function TermPop({ found, children }: { found: Found; children: React.ReactNode }) {
@@ -38,9 +40,10 @@ export default function TermPop({ found, children }: { found: Found; children: R
 
   return (
     <span className="term-wrap" ref={box}>
-      <button type="button" className="term" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+      <span role="button" tabIndex={0} className="term" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen((v) => !v); } }}>
         {children}
-      </button>
+      </span>
       {open && (
         <span className="term-pop" id={id} role="tooltip" ref={pop}>
           <span className="term-kind">{found.kind}</span>
