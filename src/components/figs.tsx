@@ -15,9 +15,9 @@ export function ArcIJ({ dir }: { dir: 2 | 3 }) {
   const g = dir === 2 ? "G02" : "G03";
   const ij = dir === 2 ? "I30. J0." : "I0. J30.";
   return (
-    <Fig id={`arc${dir}`} code={g} title="Łuk: środek I/J albo promień R" h={276} legend={["arc", "alt", "acc"]}
+    <Fig id={`arc${dir}`} code={g} title="Łuk ze środkiem I, J albo z promieniem R" h={276} legend={["arc", "alt", "acc"]}
       notes={<><Code k="arc">{g} X50. Y50. {ij}</Code><Code k="arc">{g} X50. Y50. R30.</Code><Code k="alt">{g} X50. Y50. R-30.</Code></>}
-      caption={<>I i J to odległość od <b>punktu startu</b> A do środka S. Dodatnie R wybiera łuk do 180°, ujemne R — dłuższy.</>}>
+      caption={<>I oraz J podają odległość od punktu początkowego A do środka S. Dodatnia wartość R wybiera łuk do 180°, a ujemna dłuższy.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} />
@@ -47,24 +47,24 @@ export function Comp() {
   const m = mapper(R, [26, 10, 322, 236]);
   const r = 8;
   return (
-    <Fig id="comp" code="G41 G42" title="Po której stronie konturu jedzie frez" h={262} legend={["cut", "con", "plyta", "dim"]}
-      caption={<>Patrząc w kierunku ruchu: <b>G41</b> — frez po lewej stronie konturu, <b>G42</b> — po prawej. Tor środka jest odsunięty o promień <b>r</b> z rejestru D.</>}>
+    <Fig id="comp" code="G41 G42" title="Po której stronie konturu znajduje się frez" h={262} legend={["cut", "con", "plyta", "dim"]}
+      caption={<>Stronę oceniasz, patrząc w kierunku ruchu. Środek freza jest odsunięty od konturu o promień z rejestru D.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
           <rect x={m.X(0)} y={m.Y(40)} width={60 * m.u} height={40 * m.u} className="p-con plyta" />
-          <T x={m.X(30)} y={m.Y(20) + 4} anchor="middle" cls="t-b">detal</T>
+          <T x={m.X(30)} y={m.Y(20) + 4} anchor="middle" cls="t-b">przedmiot</T>
           {/* G41 — górna krawędź, ruch w +X, frez nad konturem */}
           <line x1={m.X(-6)} y1={m.Y(40 + r)} x2={m.X(66)} y2={m.Y(40 + r)} className="p-cut thick" markerEnd={c.a("cut")} />
           <circle cx={m.X(18)} cy={m.Y(40 + r)} r={r * m.u} className="tool" />
           <circle cx={m.X(18)} cy={m.Y(40 + r)} r={1.8} className="pt" />
-          <T x={m.X(-10)} y={m.Y(58)} cls="t-cut t-b">G41 — frez po lewej</T>
+          <T x={m.X(-10)} y={m.Y(58)} cls="t-cut t-b">G41: frez po lewej</T>
           <Dim x1={m.X(44)} y1={m.Y(40)} x2={m.X(44)} y2={m.Y(40 + r)} label="r" c={c} lside={1} cls="t-mono t-acc t-b" />
           {/* G42 — dolna krawędź, ruch w +X, frez pod konturem */}
           <line x1={m.X(-6)} y1={m.Y(-r)} x2={m.X(66)} y2={m.Y(-r)} className="p-cut thick" markerEnd={c.a("cut")} />
           <circle cx={m.X(18)} cy={m.Y(-r)} r={r * m.u} className="tool" />
           <circle cx={m.X(18)} cy={m.Y(-r)} r={1.8} className="pt" />
-          <T x={m.X(-10)} y={m.Y(-21)} cls="t-cut t-b">G42 — frez po prawej</T>
+          <T x={m.X(-10)} y={m.Y(-21)} cls="t-cut t-b">G42: frez po prawej</T>
           <T x={m.X(70)} y={m.Y(40 + r) + 4} cls="t-mut">ruch</T>
           <T x={m.X(70)} y={m.Y(-r) + 4} cls="t-mut">ruch</T>
         </g>

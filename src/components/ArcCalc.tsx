@@ -61,7 +61,7 @@ export function arcGeometry(x1: number, y1: number, x2: number, y2: number, R: n
   // Łuk większy niż 180°: zaznaczony przełącznik albo wpisane ujemne R.
   const long = longArc || R < 0;
   const Rs = long ? -Math.abs(R) : Math.abs(R);
-  if (d < 1e-9) return { ok: false, reason: "Punkt końcowy pokrywa się z początkowym — pełne koło zapisz przez I/J." };
+  if (d < 1e-9) return { ok: false, reason: "Punkt końcowy pokrywa się z początkowym. Pełny okrąg zapisz z adresami I oraz J." };
   if (Math.abs(R) < d / 2 - 1e-9) return { ok: false, reason: `Promień |R| = ${n2(Math.abs(R))} jest mniejszy niż połowa cięciwy (${n2(d / 2)} mm). Taki łuk nie istnieje.` };
 
   const h = Math.sqrt(Math.max(0, R * R - (d / 2) ** 2));
@@ -133,11 +133,11 @@ export default function ArcCalc() {
     <div className="arc-calc">
       <div className="arc-cols">
         <div className="arc-panel">
-          <h3>Z promienia R na wektor I, J</h3>
+          <h3>Z promienia R na I oraz J</h3>
 
           <div className="segmented" role="tablist" aria-label="Kierunek łuku">
-            <button role="tab" aria-selected={dir === "cw"} onClick={() => setDir("cw")}>G02 — zgodnie z zegarem</button>
-            <button role="tab" aria-selected={dir === "ccw"} onClick={() => setDir("ccw")}>G03 — przeciwnie</button>
+            <button role="tab" aria-selected={dir === "cw"} onClick={() => setDir("cw")}>G02, zgodnie z zegarem</button>
+            <button role="tab" aria-selected={dir === "ccw"} onClick={() => setDir("ccw")}>G03, przeciwnie</button>
           </div>
 
           <div className="arc-grid">
@@ -203,7 +203,7 @@ export default function ArcCalc() {
             <p className="setup-hint">Popraw dane, żeby zobaczyć podgląd.</p>
           )}
 
-          <h3 className="mt">Z wektora I, J na promień R</h3>
+          <h3 className="mt">Z I oraz J na promień R</h3>
           <div className="arc-grid two">
             <Num label="I" unit="mm" value={i} onChange={setI} />
             <Num label="J" unit="mm" value={j} onChange={setJ} />

@@ -1534,6 +1534,34 @@ export const sources: Record<string, Source> = {
     title: "Technical information — oznaczenia geometrii gwintowników (formy nakroju)",
     url: "https://www.vergnano.com", accessed: "10/2026",
   },
+  // Lekcje F5.1 i F5.2 (paczka 8, 2026-12-30)
+  "iscar-nawiercanie": {
+    id: "iscar-nawiercanie", short: "ISCAR — nawiercanie przed wierceniem", author: "ISCAR",
+    title: "Drilling Handbook, s. 188 — kąt nawiertaka a kąt wiertła (rys. 4.1), fazowanie nawiertakiem (rys. 4.2)",
+    url: "https://www.iscar.com/Catalogs/Publication/english_1/Drilling_Handbook/Drilling_Handbook_flipview/files/basic-html/page188.html", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Wyszukiwarka, 30.12.2026: kąt nawiertaka nieco większy od kąta wiertła; równy dopuszczalny; mniejszy: zewnętrzna część krawędzi dotyka materiału przed ścinem i wiertło może się uszkodzić.",
+  },
+  "cte-nawiercanie": {
+    id: "cte-nawiercanie", short: "Cutting Tool Engineering — nawiercanie", author: "Cutting Tool Engineering",
+    title: "Starter kit — dobór kąta nawiertaka do wiertła (artykuł branżowy z wypowiedziami producentów)",
+    url: "https://ctemag.com/articles/starter-kit", accessed: "12/2026",
+    internal: "WebFetch, 30.12.2026: B. Hellinger (Guhring): zasada większego kąta nawiertaka dotyczy wierteł z węglika; przy HSS i wiertłach kobaltowych krawędzie mają wejść w materiał przed ścinem. S. Valenti (Ingersoll): nawiertak wykonuje też fazkę przed gwintowaniem albo rozwiercaniem.",
+  },
+  "mitsubishi-va-pdm-sus": {
+    id: "mitsubishi-va-pdm-sus", short: "Mitsubishi Materials — wiertła VA-PDM-SUS", author: "Mitsubishi Materials",
+    title: "Violet Drills VAPDMSUS — zalecane parametry wiercenia stali nierdzewnych (karta producenta, PDF)",
+    url: "https://www.mitsubishicarbide.net/contents/mht/enuk/manual/drilling_VAPDMSUS.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "WebFetch, 30.12.2026: ⌀5 mm — 950 obr/min i 0,12 mm/obr (pierwsza para kolumn); ⌀6 mm — 800 i 0,14; uwaga 5: powyżej 4 × D posuw przerywany. Że pierwsza para to stal austenityczna, potwierdza przykład producenta w katalogu Misumi: VA-PDM-SUS ⌀5,0, SUS304, 950 obr/min (15 m/min), 0,12 mm/obr, otwór nieprzelotowy 15 mm.",
+  },
+  "hss-co-135": {
+    id: "hss-co-135", short: "Metabo — wiertło HSS-Co ⌀5, DIN 338", author: "Metabo",
+    title: "HSS-Co-Bohrer 5,0 × 86 mm (627444000) — DIN 338, szlif krzyżowy 135° według DIN 1412 C (karta produktu, PDF)",
+    url: "https://cdn.hoffmann-group.com/derivatives/3897751/originalpdf/627444000__4007430068873.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Wyszukiwarka, 30.12.2026: typ N, wzmocniony rdzeń, 135° od ⌀2 mm, tolerancja h8. Długości 86/52 mm: DIN 338.",
+  },
   // V3.1b Otwory (2026-11-28)
   "mmc-wiercenie": {
     id: "mmc-wiercenie", short: "Mitsubishi Materials — kurs wiercenia", author: "Mitsubishi Materials",

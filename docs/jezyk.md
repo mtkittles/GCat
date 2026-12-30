@@ -65,10 +65,17 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | frez prawoskrętny (o kierunku obrotów) | frez prawotnący; prawoskrętna jest linia śrubowa rowka |
 | chłodziwo zalewowe | chłodzenie zalewowe; chłodziwo to potoczna nazwa cieczy chłodząco-smarującej |
 | frez VHM | frez z węglika (VHM to skrót z katalogów) |
+| czubek narzędzia (o korekcji długości) | punkt programowany; w opisie rysunku „koniec narzędzia” |
+| środek w powietrzu, odcinek w powietrzu | ruch poza materiałem |
+| punkt startu łuku | punkt początkowy łuku |
+| górna, dolna krawędź (w widoku z góry) | tylna, przednia krawędź |
+| góra, dół w płaszczyźnie XY | kierunek Y+, Y− |
+| detal wychodzi mniejszy | przedmiot jest o 10 mm mniejszy |
+| pole tolerancji (przy wymiarze) | przedział tolerancji |
 
 ## Liczby i zapis
 
-- W tekście przecinek dziesiętny i jednostka: 85,2 mm, 2000 obr./min, 150 m/min, 0,1 mm/ostrze, 80 × 50 × 20 mm, ⌀12 mm.
+- W tekście przecinek dziesiętny i jednostka: 85,2 mm, 2000 obr/min, 150 m/min, 0,1 mm/ostrze, 80 × 50 × 20 mm, ⌀12 mm.
 - W kodzie zapis wymagany przez sterowanie: `G01 Z-5.`, `85.2`. Minus typograficzny (Z−5) tylko w zdaniach.
 
 ## Ćwiczenia i pytania

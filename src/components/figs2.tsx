@@ -8,9 +8,9 @@ export function RapidPath() {
   const R: [number, number, number, number] = [-5, 95, -5, 62];
   const m = mapper(R, [28, 10, 322, 226]);
   return (
-    <Fig id="rpath" code="G00" title="Dlaczego G00 nie musi jechać po prostej" h={250} legend={["rap", "cons"]}
+    <Fig id="rpath" code="G00" title="Ruch szybki po linii łamanej" h={250} legend={["rap", "cons"]}
       notes={<Code k="rap">G00 X80. Y50.</Code>}
-      caption={<>Każda oś rusza ze swoją prędkością ruchu szybkiego, więc krótsza droga kończy się pierwsza i dalej jedzie jedna oś. Część sterowań ma parametr wymuszający G00 po prostej — <b>nie zakładaj tego bez sprawdzenia</b>.</>}>
+      caption={<>Każda oś porusza się ze swoją prędkością, więc oś Y kończy ruch wcześniej, a dalej porusza się tylko oś X. Część sterowań ma parametr, który ustawia ruch szybki po prostej.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} />
@@ -63,7 +63,7 @@ export function Linear() {
   return (
     <Fig id="lin" code="G01" title="Ruch po prostej z posuwem F" h={242} legend={["cut", "dim", "acc"]}
       notes={<><Code>G01 X70. Y40. F400</Code><Code k="acc">X: 358 mm/min</Code><Code k="acc">Y: 179 mm/min</Code></>}
-      caption={<>F to prędkość <b>wzdłuż toru</b>. Sterowanie dzieli ją między osie proporcjonalnie do drogi, więc obie kończą ruch w tej samej chwili, a tor jest prosty.</>}>
+      caption={<>Wartość F podaje prędkość wzdłuż toru. Sterowanie dzieli ją między osie proporcjonalnie do drogi, więc obie kończą ruch w tej samej chwili.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} />
@@ -71,7 +71,7 @@ export function Linear() {
           <Dim x1={m.X(A.x)} y1={m.Y(A.y)} x2={m.X(B.x)} y2={m.Y(A.y)} off={-16} label="ΔX = 60" c={c} lside={1} />
           <Dim x1={m.X(B.x)} y1={m.Y(A.y)} x2={m.X(B.x)} y2={m.Y(B.y)} off={12} label="ΔY = 30" c={c} lside={1} />
           <T x={m.X(36)} y={m.Y(30)} anchor="middle" cls="t-mono t-acc t-b">F400 wzdłuż toru</T>
-          <Pt x={m.X(A.x)} y={m.Y(A.y)} label="start" pos="nw" />
+          <Pt x={m.X(A.x)} y={m.Y(A.y)} label="początek" pos="nw" />
           <Pt x={m.X(B.x)} y={m.Y(B.y)} label="X70 Y40" pos="nw" cls="t-mono t-b" />
         </g>
       )}
@@ -371,9 +371,9 @@ export function CompEntry() {
   const m = mapper(R, [22, 8, 330, 232]);
   const r = 8;
   return (
-    <Fig id="compin" code="G41 G40" title="Korekcja promienia: dojazd, kontur, odjazd" h={256} legend={["cut", "con", "plyta", "dim"]}
+    <Fig id="compin" code="G41 G40" title="Najazd prostopadły z korekcją promienia" h={256} legend={["cut", "con", "plyta", "dim"]}
       notes={<><Code>G41 D1 X0. Y0.</Code><Code>… kontur …</Code><Code>G40 X-25. Y-25.</Code></>}
-      caption={<>Korekcję promienia włącza blok dojazdowy, a wyłącza odjazdowy — oba muszą być ruchami liniowymi dłuższymi niż promień narzędzia. Na końcu dojazdu środek freza stoi już <b>r</b> od konturu.</>}>
+      caption={<>Frez dojeżdża do naroża, zmienia kierunek i obchodzi kontur. Na końcu ruchu włączającego jego środek jest już odsunięty od konturu o promień r.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
@@ -591,9 +591,10 @@ export function Dwell() {
   // postój 0,3 s — w jednej skali postoju nie byłoby widać, więc pasek wcięcia jest przerwany.
   const b0 = 30, b1 = 120, b2 = 150, b3 = 205, b4 = 285, b5 = 330;
   return (
-    <Fig id="g04" code="G04" title="Postój na dnie rowka: osie stoją, wrzeciono się kręci" h={250} legend={["cut", "rap", "acc", "walek", "noz"]}
+    <Fig id="g04" code="G04" title="Postój noża na dnie rowka" h={250} legend={["cut", "rap", "acc", "walek", "noz"]}
       notes={<><Code>G01 X30. F0.05</Code><Code k="acc">G04 X0.3</Code><Code k="rap">G00 X44.</Code></>}
-      caption={<>Nóż dochodzi do średnicy dna i stoi <b>0,3 s</b> — przy 600 obr/min to <b>trzy obroty</b>, w których ostrze wyrównuje dno. Pasek czasu nie jest w skali: samo wcięcie trwa 14 s.</>}>
+      znak="bez skali" znakOpis="Pasek czasu jest skrócony. Wcięcie trwa 14 s, a postój 0,3 s, więc w jednej skali postoju nie byłoby widać."
+      caption={<>Nóż pozostaje na średnicy dna przez 0,3 s. Przy 600 obr/min wałek wykonuje w tym czasie trzy obroty, a ostrze wyrównuje dno rowka.</>}>
       {(c) => (
         <g>
           <Walek m={{ X: zx, Y: xx }} pts={[[16, 22], [1.5, 22], [1.5, 15], [-1.5, 15], [-1.5, 22], [-16, 22]]} polowa od={14.4} urwany />
@@ -617,7 +618,6 @@ export function Dwell() {
           <T x={(b4 + b5) / 2} y={182} anchor="middle" cls="t-rap">G00</T>
           <line x1={b0} y1={216} x2={b5 + 6} y2={216} className="ax" markerEnd={c.a("dim")} />
           <T x={b5 + 6} y={234} anchor="end" cls="t-ax">czas</T>
-          <T x={b0} y={234} cls="t-mut t-sm">skala skrócona</T>
         </g>
       )}
     </Fig>

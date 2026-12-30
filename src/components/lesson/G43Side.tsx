@@ -3,9 +3,9 @@ import { useMemo } from "react";
 
 /*
   Przekrój z boku do zadania G43 (F4.1): wrzeciono, oprawka, narzędzie i płytka w osi Z.
-  Liczy z programu w edytorze, gdzie stanie czubek przy dojeździe i w najniższym ruchu.
+  Liczy z programu w edytorze położenie punktu programowanego przy dojeździe i w najniższym ruchu.
   Dane jak w przykładzie lekcji: G54 Z −400, rejestr H1 = 85,2 (frez T1), H2 = 102,7.
-  Czubek = Z programu + wartość z rejestru H − rzeczywista długość narzędzia we wrzecionie
+  Punkt programowany = Z programu + wartość z rejestru H − rzeczywista długość narzędzia we wrzecionie
   (bez G43: Z programu − długość, bo sterowanie ustawia na Z czoło wrzeciona).
 */
 
@@ -58,12 +58,12 @@ export default function G43Side({ src }: { src: string }) {
 
   return (
     <figure className="g43s">
-      <svg viewBox="0 0 360 330" role="img" aria-label="Przekrój z boku: położenie czubka narzędzia w osi Z">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Przekrój z boku: położenie końca narzędzia w osi Z">
         <rect x={20} y={Y(0)} width={320} height={Y(-PART) - Y(0)} className="g43s-part" />
         <rect x={10} y={Y(-PART)} width={340} height={Y(Z0) - Y(-PART)} className="g43s-table" />
         <line x1={10} y1={Y(0)} x2={350} y2={Y(0)} className="g43s-z0" />
-        <text x={346} y={Y(0) - 4} textAnchor="end" className="g43s-lab is-acc">Z0 detalu</text>
-        <text x={346} y={Y(-PART) + 14} textAnchor="end" className="g43s-lab">stół / imadło</text>
+        <text x={346} y={Y(0) - 4} textAnchor="end" className="g43s-lab is-acc">Z0 przedmiotu</text>
+        <text x={346} y={Y(-PART) + 14} textAnchor="end" className="g43s-lab">stół lub imadło</text>
         {cases.map((c, i) => {
           const { tip, nose } = tipOf(c.r, L);
           const x = colX[i];
@@ -86,20 +86,20 @@ export default function G43Side({ src }: { src: string }) {
       </svg>
       <figcaption className="g43s-cap">
         <span className="g43s-reg"><b>G54</b> Z {f1(G54Z)}</span>
-        <span className="g43s-reg"><b>T{tool ?? 1}</b> we wrzecionie — długość {f1(L)} mm</span>
-        <span className="g43s-reg"><b>rejestr H1</b> = 85,2 · <b>H2</b> = 102,7</span>
+        <span className="g43s-reg"><b>T{tool ?? 1}</b> we wrzecionie, długość {f1(L)} mm</span>
+        <span className="g43s-reg"><b>rejestr H1</b> = 85,2, <b>H2</b> = 102,7</span>
         {cases.length === 0 && <span>Brak ruchu w Z po wymianie narzędzia.</span>}
         {cases.map((c) => {
           const { tip, nose, add } = tipOf(c.r, L);
           const how = c.r.comp && c.r.h != null ? `G43 H${c.r.h}` : c.r.comp ? "G43 bez H" : "bez G43";
           const off = tip - c.r.z;
           const ok = Math.abs(off) <= 0.01;
-          const where = tip < -PART ? "pod detalem — w stole albo imadle" : tip < 0 ? "w materiale" : "nad detalem";
-          const verdict = ok ? (tip < 0 ? `tam, gdzie mówi program — skrawa na głębokości ${f1(tip)}` : "tam, gdzie mówi program")
+          const where = tip < -PART ? "pod przedmiotem, w stole albo imadle" : tip < 0 ? "w materiale" : "nad przedmiotem";
+          const verdict = ok ? (tip < 0 ? `zgodnie z programem, frez skrawa na głębokości ${f1(Math.abs(tip))} mm` : "zgodnie z programem")
             : `${f1(Math.abs(off))} mm ${off < 0 ? "niżej" : "wyżej"} niż w programie, ${where}`;
           return (
             <span key={c.key} className={ok ? "g43s-row" : "g43s-row is-bad"}>
-              <b>{c.key}</b> ({how}, Z{f1(c.r.z)}): czoło N maszynowo {f1(G54Z)} + {f1(c.r.z)}{add ? ` + ${f1(add)}` : ""} = {f1(G54Z + nose)}; czubek Z{f1(tip)} — {verdict}.
+              <b>{c.key}</b> ({how}, Z{f1(c.r.z)}): czoło N maszynowo {f1(G54Z)} + {f1(c.r.z)}{add ? ` + ${f1(add)}` : ""} = {f1(G54Z + nose)}; koniec narzędzia Z{f1(tip)}: {verdict}.
             </span>
           );
         })}

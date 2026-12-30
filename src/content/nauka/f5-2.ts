@@ -4,133 +4,146 @@ const starter = `O1004 (OTWORY POD M6)
 G21 G90 G94 G17
 G40 G49 G80
 G54
-T3 M06 (WIERTLO FI5 VHM 140ST)
+T3 M06 (WIERTLO FI5 HSS-CO 135ST)
 G00 G43 H3 Z50.
-S3800 M03
+S900 M03
 M08
 (DOPISZ: G83 DLA CZTERECH OTWOROW)
-(Z-18. R2. Q4. F380, NA KONIEC G80)
+(Z-18. R2. Q4. F90, NA KONIEC G80)
 
 M09
 M05
 M30`;
 
-const cycle = `G83 X10. Y10. Z-18. R2. Q4. F380
+const cycle = `G83 X10. Y10. Z-18. R2. Q4. F90
 X70.
 Y40.
 X10.
 G80`;
 
-const solution = starter.replace("(DOPISZ: G83 DLA CZTERECH OTWOROW)\n(Z-18. R2. Q4. F380, NA KONIEC G80)\n", cycle);
+const solution = starter.replace("(DOPISZ: G83 DLA CZTERECH OTWOROW)\n(Z-18. R2. Q4. F90, NA KONIEC G80)\n", cycle);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
 
 export const f5_2: LessonDoc = {
   id: "F5.2",
+  seoOpis: "Cykle G83 i G73: wiercenie z wycofaniem, dobór Q, liczba zagłębień od płaszczyzny R i długość stożka wiertła w głębokości otworu pod gwint.",
   slug: "f5-2-g83-g73",
-  title: "G83 i G73 — wiercenie z wycofaniem",
+  title: "G83, G73: wiercenie z wycofaniem",
   minutes: 15,
-  goal: "Dobierzesz cykl do głębokości otworu, ustalisz Q i policzysz Z tak, żeby pełna średnica sięgała tam, gdzie trzeba.",
+  goal: "Dobierzesz cykl do głębokości otworu i obliczysz kolejne zagłębienia. Wyznaczysz położenie wierzchołka wiertła dla wymaganej głębokości.",
 
   theory: [
     { t: "h", x: "Wiór w głębokim otworze", id: "wior" },
-    { t: "p", x: "Do głębokości około trzech średnic wiór wychodzi rowkami wiertła sam. Głębiej zaczyna się pakować: rośnie moment, temperatura i ryzyko złamania wiertła. Cykle z wycofaniem dzielą otwór na odcinki o długości **Q**." },
-    { t: "table", head: ["Cykl", "Po każdym Q", "Kiedy"], rows: [
-      ["[[G83]]", "wycofanie do R i szybki powrót tuż nad poprzednie dno", "głębokie otwory, wiór trzeba wyprowadzić z otworu"],
-      ["[[G73]]", "cofnięcie o ułamek milimetra", "łamanie długiego wióra w otworach średniej głębokości"],
-      ["`G81`", "brak", "otwory płytkie, wiertła VHM z chłodzeniem przez wrzeciono"],
+    { t: "p", x: "W płytkim otworze wiór wychodzi na zewnątrz rowkami wiertła. W głębszym może się zakleszczać. Rośnie wtedy moment skrawania i temperatura, a wiertło może się złamać." },
+    { t: "p", x: "Głębokość, od której potrzebne są wycofania, zależy od wiertła, materiału i chłodzenia. Podaje ją katalog. Dla swoich wierteł ze stali szybkotnącej do stali nierdzewnych Mitsubishi Materials zaleca wycofania powyżej czterech średnic." },
+    { t: "p", x: "Cykle z wycofaniem dzielą otwór na odcinki o długości **Q**:" },
+    { t: "table", head: ["Cykl", "Ruch po każdym zagłębieniu", "Zastosowanie"], rows: [
+      ["[[G83]]", "wyjazd do płaszczyzny R i powrót nad poprzednie dno", "głębsze otwory, z których trzeba wyprowadzić wiór"],
+      ["[[G73]]", "krótkie cofnięcie, którego długość ustawia parametr", "łamanie długiego wióra bez wyjazdu z otworu"],
+      ["`G81`", "bez wycofania", "płytkie otwory i wiertła z węglika z chłodzeniem przez wrzeciono"],
     ] },
-    { t: "p", x: "Zagłębienia liczy się od płaszczyzny **R**, nie od Z0: z R2 do Z−18 jest 20 mm, więc Q4 daje pięć wejść z dnami w Z−2, −6, −10, −14 i −18. Pierwsze zaczyna się 2 mm nad materiałem, więc w materiale zbiera tylko 2 mm. Jeśli droga nie dzieli się przez Q, ostatnie zagłębienie jest krótsze. Ten model stosuje symulator GCat i opis G83 w dokumentacji Haas; odstęp ponownego najazdu nad poprzednie dno ustawia parametr sterowania." },
+    { t: "p", x: "Zagłębienia liczy się od płaszczyzny **R**, a nie od powierzchni Z0. Od R2 do Z−18 jest 20 mm, więc Q4 daje pięć zagłębień. Ich dna leżą na Z−2, Z−6, Z−10, Z−14 i Z−18. Pierwsze zagłębienie zaczyna się 2 mm nad materiałem, dlatego wierci tylko 2 mm." },
+    { t: "p", x: "Jeżeli droga nie dzieli się przez Q, ostatnie zagłębienie jest krótsze. Wysokość, na której wiertło po powrocie znów zaczyna skrawać, ustawia parametr sterowania." },
     { t: "diagram", id: "f52-peck" },
-    { t: "p", x: "Q podaje się jako dodatnią długość jednego zagłębienia. Obowiązuje ta sama zasada kropki co przy wymiarach: `Q4.` to 4 mm. Na Fanucu zapis bez kropki `Q4000` może oznaczać 4 mm podane w mikrometrach — zależnie od parametru (lekcja F1.1)." },
-    { t: "note", kind: "info", x: "Wiertła VHM z kanałami chłodzącymi często wierci się bez wycofania, nawet na 5–8 średnic — ciśnienie chłodziwa wypłukuje wiór. Każde ponowne wejście to dla węglika uderzenie w dno. Wycofanie ma sens przy wiertłach HSS i bez chłodzenia przez wrzeciono." },
+    { t: "p", x: "Wartość Q jest dodatnia i zapisujesz ją z kropką: `Q4.` oznacza 4 mm. Zapis bez kropki może oznaczać tysięczne części milimetra, zależnie od parametru (lekcja F1.1)." },
+    { t: "note", kind: "info", x: "Wiertła z węglika z kanałami chłodzącymi pracują zwykle bez wycofań, bo ciecz pod ciśnieniem wypłukuje wióry. Każde ponowne wejście jest dla kruchego ostrza uderzeniem. W stali nierdzewnej austenitycznej unikaj też bardzo małego Q, bo dno utwardza się podczas skrawania." },
 
-    { t: "h", x: "Z to czubek wiertła", id: "czubek" },
-    { t: "p", x: "Z w cyklu opisuje położenie czubka. Pełna średnica kończy się wyżej — o długość stożka. Przy otworze pod gwint liczy się głębokość pełnej średnicy, a ta zależy od gwintownika (lekcja F5.3)." },
+    { t: "h", x: "Współrzędna Z określa wierzchołek wiertła", id: "czubek" },
+    { t: "p", x: "Wartość Z w cyklu podaje położenie wierzchołka wiertła. Otwór ma pełną średnicę dopiero wyżej, o długość stożka. W otworze pod gwint liczy się właśnie głębokość pełnej średnicy (lekcja F5.3)." },
     { t: "diagram", id: "f52-tip" },
-    { t: "p", x: "Skąd długość stożka? Przekrój czubka to dwa trójkąty prostokątne. Przyprostokątna pozioma to promień wiertła D/2, kąt przy wierzchołku to połowa kąta wiertła. Wysokość trójkąta, czyli długość stożka, to D/2 podzielone przez tangens tej połowy." },
+    { t: "p", x: "Stożek w przekroju składa się z dwóch trójkątów prostokątnych. Jedna przyprostokątna to promień wiertła, a kąt przy wierzchołku to połowa kąta wiertła. Długość stożka obliczasz więc tak:" },
     { t: "wzor", f: "l = \\frac{D / 2}{\\tan(\\varphi / 2)}", legend: "l — długość stożka na końcu wiertła [mm]; D — średnica wiertła [mm]; \\varphi — kąt wierzchołkowy wiertła", caption: "Długość stożka wiertła" },
-    { t: "wzor", f: "l = \\frac{D/2}{\\tan 59^{\\circ}} \\approx \\frac{D/2}{1,66} \\approx 0,30 \\cdot D \\\\ l = \\frac{D/2}{\\tan 70^{\\circ}} \\approx \\frac{D/2}{2,75} \\approx 0,18 \\cdot D \\\\ l = \\frac{2,5}{2,75} \\approx 0,9\\ \\text{mm}", caption: "Wiertło 118°; Wiertło 140°; ⌀5, 140°", kind: "obliczenie" },
-    { t: "p", x: "Współczynniki 0,30 i 0,18 to tylko skróty tego samego wzoru dla dwóch najczęstszych kątów. Przy innym kącie wiertła licz z wzoru." },
+    { t: "wzor", f: "l = \\frac{D/2}{\\tan 59^{\\circ}} \\approx \\frac{D/2}{1,66} \\approx 0,30 \\cdot D \\\\ l = \\frac{D/2}{\\tan 67,5^{\\circ}} \\approx \\frac{D/2}{2,41} \\approx 0,21 \\cdot D \\\\ l = \\frac{D/2}{\\tan 70^{\\circ}} \\approx \\frac{D/2}{2,75} \\approx 0,18 \\cdot D", caption: "Wiertło 118°; Wiertło 135°; Wiertło 140°", kind: "obliczenie" },
+    { t: "p", x: "Współczynniki 0,30, 0,21 i 0,18 są skrótami tego samego wzoru dla trzech często spotykanych kątów. Dla innego kąta użyj wzoru." },
   ],
 
   worked: {
-    title: "Otwór pod gwint M6 — 12 mm pełnego gwintu",
-    intro: "Sytuacja: w płytce grubości 20 mm ma powstać gwint M6×1 w otworze nieprzelotowym — 12 mm pełnego zarysu od powierzchni. Gwintownik ma nakrój formy C; w tym przykładzie przyjmujemy 3 zwoje, czyli 3 mm (dla innego gwintownika sprawdź katalog). Wiertło VHM ⌀5, kąt 140°. Jak głęboko wiercić i jakim cyklem? Rysunek pokazuje bilans głębokości i zagłębienia.",
+    title: "Otwór pod gwint M6 o długości 12 mm",
+    intro: "Płytka ma otrzymać gwint M6 × 1 w otworze nieprzelotowym, z pełnym zarysem do głębokości 12 mm. Oblicz położenie wierzchołka wiertła i wybierz cykl. Rysunek pokazuje kolejne głębokości i zagłębienia wiertła.",
+    data: [
+      ["Płytka", "grubość 20 mm, stal nierdzewna 1.4301, Z0 na górnej powierzchni"],
+      ["Gwintownik", "nakrój formy C, przyjęto 3 zwoje, czyli 3 mm"],
+      ["Zapas pod gwintownikiem", "2 mm na wióry i dokładność nawrotu, wartość przyjęta w przykładzie"],
+      ["Wiertło", "⌀5 mm, HSS-Co, kąt 135°, chłodzenie z zewnątrz"],
+    ],
     fig: "f52-plan",
     steps: [
-      { x: "Koniec gwintownika musi zejść o nakrój poniżej pełnego gwintu: 12 + 3 = 15 mm.", code: "15 mm" },
-      { x: "Pod końcem gwintownika zostawiamy zapas na wióry i bicie osiowe — w tym przykładzie 2 mm. Tyle dalej musi sięgać pełna średnica otworu.", code: "17 mm" },
-      { x: "Stożek wiertła 140°: (D/2) / tan 70° = 2,5 / 2,75 ≈ 0,9 mm. Czubek: 17 + 0,9 = 17,9 — zaokrąglasz do Z−18. Pełna średnica sięga wtedy Z−17,1.", code: "Z-18.", line: 9 },
-      { x: "18 / 5 = 3,6 średnicy — głęboko jak na wiertło bez chłodzenia przez wrzeciono, więc G83.", code: "G83", line: 9 },
-      { x: "Od R2 do Z−18 jest 20 mm: pięć zagłębień po 4 mm, dna w Z−2, −6, −10, −14, −18 (prawa część rysunku).", code: "Q4.", line: 9 },
+      { x: "Koniec gwintownika schodzi poniżej pełnego gwintu o długość nakroju: 12 + 3 = 15 mm.", code: "15 mm" },
+      { x: "Dodaj zapas na wióry: 15 + 2 = 17 mm. Do tej głębokości otwór ma mieć pełną średnicę.", code: "17 mm" },
+      { x: "Dodaj stożek wiertła: 2,5 / tan 67,5° to ok. 1,0 mm. Wierzchołek schodzi na głębokość 17 + 1 = 18 mm.", code: "Z-18.", line: 9 },
+      { x: "Wybierz cykl. Głębokość to 18 / 5, czyli 3,6 średnicy. Jest bliska granicy z katalogu, wiór z tej stali jest długi, a ciecz dopływa z zewnątrz. W przykładzie stosujemy wycofania.", code: "G83", line: 9 },
+      { x: "Podziel drogę od R2 do Z−18, czyli 20 mm, na pięć zagłębień po 4 mm.", code: "Q4.", line: 9 },
     ],
-    result: "`G83 X10. Y10. Z-18. R2. Q4. F380`. Pod czubkiem zostają 2 mm materiału płytki. Posuw 380 mm/min przy S3800 to 0,1 mm/obr — wartość przyjęta w tym przykładzie; zakres dla konkretnego wiertła podaje producent.",
+    result: "Blok cyklu to `G83 X10. Y10. Z-18. R2. Q4. F90`. Pod wierzchołkiem wiertła pozostaje 2 mm materiału. Przy S900 prędkość skrawania wynosi ok. 14 m/min, a posuw 0,1 mm/obr. Dla podobnego wiertła Mitsubishi Materials podaje 950 obr/min i 0,12 mm/obr. Wartości dla swojego wiertła sprawdź w katalogu.",
     story: { program: story, from: 8, stock: [-2, -2, 82, 52], part: { x: [0, 80], y: [0, 50], r: 10 }, tool: 5 },
   },
 
   practice: [
     {
       kind: "task",
-      intro: "Dopisz wiercenie czterech otworów cyklem G83. Sprawdzany jest tor roboczy i użycie G83 oraz G80 — możesz spróbować innego Q.",
+      intro: "Dopisz wiercenie czterech otworów cyklem G83. Program sprawdza tor roboczy oraz użycie kodów G83 i G80. Możesz wypróbować inną wartość Q.",
       starter,
       checks: [
         { t: "cut", reference: `G90\nG00 Z50.\n${cycle}`, tolerance: 0.05 },
         { t: "require", codes: ["G83", "G80"] },
       ],
-      hints: ["G83 X10. Y10. Z-18. R2. Q4. F380", "Potem X70., Y40., X10. i G80."],
+      hints: ["Pierwszy blok zawiera wszystkie dane cyklu: `G83 X10. Y10. Z-18. R2. Q4. F90`.", "Następne bloki to `X70.`, `Y40.`, `X10.` i `G80`."],
       solution,
     },
     {
       kind: "drill",
-      intro: "Głębokość i dobór cyklu.",
+      intro: "Oblicz głębokości i dobierz cykl.",
       questions: [
-        { kind: "gap", q: "Wiertło 118°, ⌀8. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["2.4", "2,4"]], why: "\\(l = \\frac{4}{\\tan 59^{\\circ}} = \\frac{4}{1,66} \\approx 2,4\\) mm. Skrót: \\(0,3 \\cdot D\\)." },
-        { kind: "gap", q: "Z−20, R2, Q5. Ile zagłębień wykona G83?", template: "{0}", answers: [["5"]], why: "Liczymy od R2: do Z−20 jest 22 mm. Cztery pełne zagłębienia po 5 mm (20 mm) i piąte, krótsze, na 2 mm." },
-        { kind: "choice", q: "W bloku z przykładu zmieniono `Q4.` na `Q6.` (R2, Z−18 bez zmian). Gdzie wypadną dna kolejnych zagłębień?", options: ["Z−4, −10, −16, −18 — cztery zagłębienia, ostatnie krótsze", "Z−6, −12, −18 — trzy równe", "Z−2, −8, −14, −18", "jedno zagłębienie do Z−18"], answer: 0, why: "G83 liczy zagłębienia od płaszczyzny R: 2 − 6 = −4, potem −10, −16, a ostatnie kończy się na Z−18, czyli krócej niż Q." },
-        { kind: "choice", q: "Stal długowiórowa, otwór 2,5 × D, wiór owija się wokół wiertła. Który cykl?", options: ["G73", "G83", "G82", "G84"], answer: 0, why: "G73 łamie wiór krótkim cofnięciem, bez straty czasu na wyjazd do R." },
+        { kind: "gap", q: "Wiertło ⌀8 mm ma kąt wierzchołkowy 118°. Oblicz długość stożka z dokładnością do 0,1 mm.", template: "{0} mm", answers: [["2.4", "2,4"]], why: "\\(l = \\frac{4}{\\tan 59^{\\circ}} \\approx \\frac{4}{1,66} \\approx 2,4\\) mm." },
+        { kind: "gap", q: "Cykl G83 zawiera Z−20, R2 i Q5. Ile zagłębień wykona wiertło?", template: "{0}", answers: [["5"]], why: "Od R2 do Z−20 jest 22 mm. Cztery zagłębienia mają po 5 mm, a piąte 2 mm." },
+        { kind: "choice", q: "W bloku z przykładu zmieniono `Q4.` na `Q6.`, a wartości R2 i Z−18 pozostały bez zmian. Gdzie wypadną dna kolejnych zagłębień?", options: ["Z−4, Z−10, Z−16, Z−18", "Z−6, Z−12, Z−18", "Z−2, Z−8, Z−14, Z−18", "Z−6, Z−12, Z−16, Z−18"], answer: 0, why: "Zagłębienia liczy się od R2, więc pierwsze dno leży na Z−4. Ostatnie zagłębienie jest krótsze i kończy się na Z−18." },
+        { kind: "choice", q: "Otwór ma głębokość 2,5 średnicy, a długi wiór owija się wokół wiertła. Który cykl łamie wiór bez wyjazdu z otworu?", options: ["G73", "G83", "G82", "G84"], answer: 0, why: "Cykl G73 po każdym zagłębieniu tylko krótko cofa wiertło. Nie traci czasu na wyjazd do płaszczyzny R." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Q ze znakiem minus albo bez kropki", x: "`Q-4.` daje alarm, a `Q4` na Fanucu ustawionym na najmniejszy przyrost to 0,004 mm — tysiące wycofań na jeden otwór." },
-    { title: "Z na czubku zamiast pełnej średnicy", danger: true, x: "Z−12 dla gwintu na 12 mm. Pełna średnica kończy się w Z−11,1, a gwintownik z nakrojem 3 mm musi zejść do Z−15. Gwintownik może dojść do dna i się złamać — bilans głębokości sprawdź przed wierceniem." },
-    { title: "Wycofanie przy wiertle VHM bez potrzeby", x: "Wiertło węglikowe z chłodzeniem przez wrzeciono wiercone G83 z małym Q. Każde wejście obija krawędzie na dnie — wiertło szybciej się wykrusza." },
+    { title: "Wartość Q bez kropki albo z minusem", x: "Zapis `Q4` może oznaczać 0,004 mm, zależnie od parametru. Wiertło wykona wtedy tysiące wycofań. Wartość Q zapisuj z kropką i bez znaku minus." },
+    { title: "Głębokość gwintu zapisana jako Z wiertła", danger: true, x: "Dla gwintu o długości 12 mm zapisano `Z-12.`. Otwór ma wtedy pełną średnicę tylko do ok. 11 mm. Gwintownik, który musi zejść na Z−15, uderza w dno i może się złamać." },
+    { title: "Zbędne wycofania wiertła z węglika", x: "Wiertło z węglika z chłodzeniem przez wrzeciono pracuje w cyklu G83 z małym Q. Każde wejście obciąża ostrze uderzeniem o dno i może wykruszyć krawędzie. Sprawdź zalecenia producenta." },
   ],
 
   controllers: {
     rows: [
-      ["Wiercenie z wycofaniem do R", "`G83 … Q`", "`CYCLE83(…, FDEP, …, DAM, …)` z usuwaniem wióra"],
-      ["Łamanie wióra", "`G73 … Q`, cofnięcie z parametru", "`CYCLE83` z wyborem łamania wióra"],
-      ["Głębokość zagłębienia", "Q — stała", "pierwsza głębokość, stopniowe zmniejszanie, minimum"],
+      ["Wycofanie do płaszczyzny R", "`G83 X Y Z R Q F`", "`CYCLE83` z usuwaniem wiórów"],
+      ["Łamanie wióra", "`G73 X Y Z R Q F`, cofnięcie z parametru", "`CYCLE83` z łamaniem wióra"],
+      ["Długość zagłębienia", "stała, podana adresem Q", "pierwsza głębokość, stopniowe zmniejszanie i wartość najmniejsza"],
     ],
-    note: "CYCLE83 na Sinumeriku łączy oba warianty i pozwala zmniejszać kolejne zagłębienia. Na Fanucu Q jest stałe.",
+    note: "W sterowaniu SINUMERIK cykl CYCLE83 obejmuje oba sposoby pracy i może zmniejszać kolejne zagłębienia. Na sterowaniu Fanuc wartość Q w cyklach G83 i G73 jest stała.",
   },
 
   quiz: [
-    { kind: "choice", review: "F5.1", q: "Co robi `G80`?", options: ["kasuje cykl wiercenia", "włącza wiercenie", "ustawia R", "wraca do G54"], answer: 0, why: "Bez G80 kolejny ruch wierci otwór." },
-    { kind: "choice", q: "Od jakiej głębokości zwykle warto wiercić z wycofaniem (wiertło bez chłodzenia przez wrzeciono)?", options: ["powyżej ok. 3 × D", "zawsze", "powyżej 10 × D", "nigdy"], answer: 0, why: "Głębiej wiór przestaje sam wychodzić." },
-    { kind: "choice", q: "Co robi G83 po każdym zagłębieniu Q?", options: ["wyjeżdża do R", "cofa się o ułamek mm", "zatrzymuje wrzeciono", "zmienia narzędzie"], answer: 0, why: "Pełne wyprowadzenie wióra." },
-    { kind: "gap", q: "Wiertło 140°, ⌀10. Jak długi jest stożek na końcu wiertła (mm, do 0,1)?", template: "{0} mm", answers: [["1.8", "1,8"]], why: "\\(l = \\frac{5}{\\tan 70^{\\circ}} = \\frac{5}{2,75} \\approx 1,8\\) mm. Skrót: \\(0,18 \\cdot D\\)." },
-    { kind: "gap", q: "Wiertło 118°, ⌀6. Pełna średnica ma sięgać 20 mm w głąb. Na jakie Z zaprogramujesz czubek (do 0,1)?", template: "Z{0}", answers: [["-21.8", "-21,8"]], why: "Stożek = 3 / tan 59° = 3 / 1,66 ≈ 1,8 mm. Czubek leży o stożek niżej niż koniec pełnej średnicy: 20 + 1,8 = 21,8, więc Z−21,8." },
-    { kind: "token", q: "Wskaż słowo, które podaje **długość jednego zagłębienia**.", block: "G83 X10. Y10. Z-18. R2. Q4. F380", answer: 5, why: "Q4. — 4 mm na jedno wejście." },
+    { kind: "choice", review: "F5.1", q: "Co robi kod `G80` zapisany po ostatnim otworze?", options: ["wyłącza cykl wiercenia", "powtarza ostatni otwór", "zmienia płaszczyznę R", "zatrzymuje wrzeciono"], answer: 0, why: "Bez kodu G80 następna współrzędna X albo Y wykona kolejny otwór." },
+    { kind: "choice", q: "Skąd wiadomo, od jakiej głębokości stosować wycofania dla konkretnego wiertła?", options: ["z zaleceń producenta wiertła", "z parametru sterowania", "ze średnicy nawiertaka", "z długości rejestru H"], answer: 0, why: "Granica zależy od budowy wiertła, materiału i sposobu chłodzenia, dlatego podaje ją katalog." },
+    { kind: "choice", q: "Co robi cykl G83 po każdym zagłębieniu o długości Q?", options: ["wyjeżdża wiertłem do płaszczyzny R", "cofa wiertło o ułamek milimetra", "zatrzymuje obroty wrzeciona", "zmienia kierunek obrotów"], answer: 0, why: "Pełny wyjazd usuwa wiór z otworu. Krótkie cofnięcie wykonuje cykl G73." },
+    { kind: "gap", q: "Wiertło ⌀10 mm ma kąt wierzchołkowy 140°. Oblicz długość stożka z dokładnością do 0,1 mm.", template: "{0} mm", answers: [["1.8", "1,8"]], why: "\\(l = \\frac{5}{\\tan 70^{\\circ}} \\approx \\frac{5}{2,75} \\approx 1,8\\) mm." },
+    { kind: "gap", q: "Wiertło ⌀6 mm ma kąt 118°. Otwór ma mieć pełną średnicę do głębokości 20 mm, a Z0 leży na powierzchni. Oblicz współrzędną Z wierzchołka z dokładnością do 0,1 mm.", template: "Z{0}", answers: [["-21.8", "-21,8"]], why: "Stożek ma długość 3 / tan 59°, czyli ok. 1,8 mm. Wierzchołek schodzi na głębokość 20 + 1,8 = 21,8 mm." },
+    { kind: "token", q: "Wskaż słowo, które podaje **długość jednego zagłębienia**.", block: "G83 X10. Y10. Z-18. R2. Q4. F90", answer: 5, why: "Słowo Q4. oznacza zagłębienie o długości 4 mm." },
   ],
 
   summary: [
-    "Głęboko (> ok. 3 × D) — G83 z wyprowadzeniem wióra. Długi wiór — G73.",
-    "Q to dodatnia długość jednego zagłębienia, z kropką. Zagłębienia liczy się od R.",
-    "Z to czubek. Pełna średnica kończy się wyżej o 0,3 · D (118°) albo 0,18 · D (140°).",
-    "Otwór pod gwint: pełny gwint + nakrój gwintownika + zapas; czubek wiertła jeszcze o stożek niżej.",
+    "Cykl G83 po każdym zagłębieniu wyjeżdża do płaszczyzny R i wyprowadza wiór. Cykl G73 tylko krótko cofa wiertło.",
+    "Potrzebę wycofań określa katalog wiertła, zależnie od głębokości, materiału i chłodzenia.",
+    "Zagłębienia liczy się od płaszczyzny R. Wartość Q jest dodatnia i zapisana z kropką.",
+    "Współrzędna Z określa wierzchołek wiertła. Pełna średnica kończy się wyżej o długość stożka.",
+    "Głębokość otworu pod gwint to pełny gwint, nakrój, zapas i stożek wiertła razem.",
   ],
 
   sources: [
     { id: "fanuc", where: "cykle G73 i G83, adres Q", loc: "rozdz. 3.1, tab. 3.1, s. 73; rozdz. 4, s. 89 (wspólny schemat cykli)" },
-    { id: "haas", where: "G83 — Q jako przyrost liczony od R" },
+    { id: "haas", where: "G83, wartość Q liczona od płaszczyzny R" },
     { id: "sinumerik", where: "CYCLE83" },
+    { id: "mitsubishi-va-pdm-sus", where: "wiertło do stali nierdzewnych ⌀5: 950 obr/min i 0,12 mm/obr, a wycofania powyżej 4 średnic" },
+    { id: "hss-co-135", where: "wiertło HSS-Co DIN 338 ⌀5: kąt wierzchołkowy 135°, długość 86 mm, rowki 52 mm" },
     { id: "sandvik", where: "wiercenie głębokie, usuwanie wióra, geometria wierteł" },
     { id: "jemielniak", where: "wiercenie, geometria wiertła krętego" },
-    { id: "din338", where: "proporcje wiertła na rysunkach, kąt wierzchołkowy 118°" },
+    { id: "mmc-grupy-materialow", where: "umacnianie stali nierdzewnej austenitycznej, długi wiór" },
   ],
 };

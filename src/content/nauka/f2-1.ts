@@ -38,7 +38,7 @@ export const f2_1: LessonDoc = {
     { t: "table", head: ["T", "Narzędzie", "⌀ [mm]", "Rejestr długości"], rows: [
       ["`T1`", "frez walcowo-czołowy z węglika, 4 ostrza", "10", "`H1`"],
       ["`T2`", "wiertło do punktowania (nawiertak NC) 90°", "10", "`H2`"],
-      ["`T3`", "wiertło z węglika 140°, otwór pod gwint M6", "5", "`H3`"],
+      ["`T3`", "wiertło HSS-Co 135°, otwór pod gwint M6", "5", "`H3`"],
       ["`T4`", "gwintownik maszynowy M6 × 1", "6", "`H4`"],
       ["`T5`", "głowica frezowa 45°, 5 płytek", "63", "`H5`"],
     ], caption: "Narzędzia do płytki, która powstaje w tej ścieżce. Wiertło T2 wykonuje punktowanie z fazką. Kąt takiego wiertła dobierasz według zaleceń producenta narzędzi." },

@@ -12,14 +12,16 @@ import type { LessonDoc } from "@/lib/lesson";
   Język lekcji (audyt 2026-12-25, paczka 8, zasady w docs/jezyk.md). Test pilnuje modułów już przepisanych;
   po przepisaniu kolejnego dopisuje się go do GOTOWE.
 */
-const GOTOWE = ["P", "F0", "F1", "F2"];
+const GOTOWE = ["P", "F0", "F1", "F2", "F3", "F4", "F5"];
 
 /** pola, które nie są zdaniami: adresy, programy, wzorce sprawdzania, identyfikatory, legenda wzoru („symbol — znaczenie; …”) */
 const POMIN = new Set(["id", "slug", "code", "src", "program", "starter", "solution", "checks", "template", "answers", "answer", "kind", "t", "review", "loc", "url", "f", "fig", "mode", "story", "line", "stock", "legend"]);
 function teksty(x: unknown, sciezka = ""): [string, string][] {
   if (typeof x === "string") return [[sciezka, x]];
   if (Array.isArray(x)) return x.flatMap((v, i) => teksty(v, `${sciezka}[${i}]`));
-  if (x && typeof x === "object") return Object.entries(x).flatMap(([k, v]) => (POMIN.has(k) ? [] : teksty(v, `${sciezka}.${k}`)));
+  // podpis zestawu wzorów ma średniki jako separatory: „Wiertło 118°; Wiertło 135°”
+  const wzor = (x as { t?: string } | null)?.t === "wzor";
+  if (x && typeof x === "object") return Object.entries(x).flatMap(([k, v]) => (POMIN.has(k) || (wzor && k === "caption") ? [] : teksty(v, `${sciezka}.${k}`)));
   return [];
 }
 const czysto = (s: string) => s.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/`[^`]*`/g, "KOD").replace(/\*\*/g, "");
@@ -39,7 +41,7 @@ const liczba = (s: string) => Number(s.replace(",", ".").replace("−", "-"));
 const pytania = lekcje.flatMap((d) => [...d.quiz, ...d.practice.flatMap((p) => (p.kind === "drill" ? p.questions : []))].map((q) => ({ id: d.id, q })));
 
 describe("język przepisanych modułów", () => {
-  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(18); });
+  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(30); });
   it.each(ZLE)("lekcje: bez błędu „%s”", (_, re) => {
     expect(lekcje.flatMap((d) => teksty(d).filter(([, s]) => re.test(czysto(s))).map(([k, s]) => `${d.id}${k}: ${s}`))).toEqual([]);
   });

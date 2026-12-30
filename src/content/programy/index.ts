@@ -35,7 +35,7 @@ export const PROGRAMS: LibProgram[] = [
     tools: {
     1: { kind: "endmill", name: "Frez walcowo-czołowy ⌀10", d: 10, flutes: 4 },
     2: { kind: "spotdrill", name: "Nawiertak ⌀10 90°", d: 10, angle: 90 },
-    3: { kind: "drill", name: "Wiertło VHM ⌀5 140°", d: 5, angle: 140 },
+    3: { kind: "drill", name: "Wiertło HSS-Co ⌀5 135°", d: 5, angle: 135 },
     4: { kind: "tap", name: "Gwintownik M6×1", d: 6, flutes: 1 },
     5: { kind: "facemill", name: "Głowica ⌀63", d: 63, flutes: 5 }
     },
@@ -119,20 +119,20 @@ M09
 M05
 T2 M06 (NAWIERTAK FI10 90ST)
 G00 G43 H2 Z50.
-S1900 M03
+S600 M03
 M08
-G99 G82 X10. Y10. Z-3. R2. P200 F150
+G99 G82 X10. Y10. Z-3. R2. P300 F36
 X70.
 Y40.
 X10.
 G80
 M09
 M05
-T3 M06 (WIERTLO FI5 VHM 140ST)
+T3 M06 (WIERTLO FI5 HSS-CO 135ST)
 G00 G43 H3 Z50.
-S3800 M03
+S900 M03
 M08
-G99 G83 X10. Y10. Z-18. R2. Q4. F380
+G99 G83 X10. Y10. Z-18. R2. Q4. F90
 X70.
 Y40.
 X10.
