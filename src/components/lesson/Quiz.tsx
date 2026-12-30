@@ -6,6 +6,7 @@ import { rich } from "@/components/RichKlient";
 import { GlowaKarty, OsKrokow } from "@/components/Kroki";
 import { PointGrid } from "./PointGrid";
 import { optionOrder } from "@/lib/quizOrder";
+import { podzielPytanie } from "@/lib/pytanie";
 
 /*
   Test na koniec lekcji: jedno pytanie na ekranie, ocena od razu z wyjaśnieniem,
@@ -82,6 +83,7 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
     );
   }
 
+  const [opis, pytanie] = podzielPytanie(q.q);
   const ok = checked && grade(q, ans);
   const ready = q.kind === "order" ? Array.isArray(ans) && (ans as number[]).length === q.items.length : q.kind === "gap" ? Array.isArray(ans) && (ans as string[]).filter((v) => v?.trim()).length === q.answers.length : ans !== null;
 
@@ -97,7 +99,7 @@ export default function Quiz({ questions, figs = {}, drill = false, progressKey 
         <GlowaKarty ton={!checked ? "praca" : ok ? "gotowe" : "blad"} tytul={<>{drill ? "Zadanie" : "Pytanie"} {pos + 1} z {order.length}{q.review && <span className="chip">powtórka z {q.review}</span>}</>} />
         {order.length > 1 && <OsKrokow mala n={order.length} p={(pos + (checked ? 1 : 0)) / order.length} />}
       </div>
-      <p className="quiz-q">{rich(q.q)}</p>
+      <p className="quiz-q">{opis && <>{rich(opis)}{" "}</>}<span className={opis ? "quiz-pyt" : undefined}>{rich(pytanie)}</span></p>
       {(q.kind === "choice" || q.kind === "gap") && q.code && <pre tabIndex={0} className="syntax quiz-code">{q.code}</pre>}
       {q.kind === "choice" && q.fig && figs[q.fig]}
       {q.kind === "bughunt" && (

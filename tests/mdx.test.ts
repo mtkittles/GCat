@@ -24,8 +24,8 @@ import { knownCodes, resolveKey, selfCodes } from "@/lib/mdx/resolve";
 
 const FIX = "tests/fixtures/tresci";
 const CARD = `${FIX}/kody/g17-g19.mdx`;
-/** id z useId() (aria-controls) zależy od kolejności renderu — pomijany w porównaniach */
-const N = (s: string) => s.replace(/ aria-controls="[^"]*"/g, "");
+/** id z useId() (aria-controls) zależy od kolejności renderu — pomijany w porównaniach; łamanie wierszy (lib/lamanie.ts) sprawdza osobny test */
+const N = (s: string) => s.replace(/ aria-controls="[^"]*"/g, "").replace(/\u00a0/g, " ").replace(/\u2060/g, "");
 const html = async (code: string, components = {}) => N(renderToStaticMarkup(await renderContent(code, { ...mdxComponents, ...components })));
 // kontrola plików <Obraz> jak w loaderze (npm run tresci); kompilacja w edytorze działa bez dysku
 const publicFile = (src: string) => existsSync(path.join(process.cwd(), "public", src));
@@ -73,7 +73,7 @@ describe("loader: fixture content/", () => {
     }
     expect(out).not.toMatch(/\[\[|\]\]/);
     // marker w komórce tabeli z | nie dzieli komórki
-    expect(out).toMatch(/<td data-label="Uwagi">łuki z <span class="term-wrap">.*?G02\/G03<\/button><\/span> i I, J<\/td>/);
+    expect(out).toMatch(/<td data-label="Uwagi">łuki z <span class="term-wrap">.*?G02\/G03<\/span><\/span> i I, J<\/td>/);
     // 3 kolumny z krótkimi wartościami → para wartości pod etykietą wiersza (Z a)
     expect(out).toContain('<figure class="grid gap-1"><div class="overflow-x-auto"><table class="code-table tbl-pair"><thead><tr><th>Płaszczyzna</th>');
     // <Diagram> = ten sam rysunek co blok `diagram` w Article.tsx
