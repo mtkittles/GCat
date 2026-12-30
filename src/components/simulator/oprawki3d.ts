@@ -5,6 +5,7 @@
   Wymiary i ich źródła: wysieg.ts (wspólne z kontrolą kolizji). Szczegóły kształtu (rowki pod klucz, śruby, fazy) poglądowe.
 */
 import * as THREE from "three";
+import { trzpienGlowicy, type WymiaryGlowicy } from "@/lib/glowice";
 import { dlugoscWeldon, ER, KOLNIERZ, srednicaWeldon, wielkoscER, ZA_NAKRETKA } from "./wysieg";
 
 /** Materiały siatki narzędzia: 0 — ostrze, 1 — oprawka, 2 — płytka, 3 — zagłębienia (rowki, gniazda śrub), 4 — korpus głowicy frezowej. */
@@ -62,10 +63,17 @@ export function oprawkaGwintownika(dCh: number): Oprawka {
   const n = ER[wielkoscER(dCh)], R = n.D / 2, h = n.h;
   return { typ: "gwint", czesci: [...nakretka(n.D, h, dCh), ...mat(toczona([[h, R * 0.72], [h + 5, R * 0.72]]), 3), ...mat(toczona([[h + 5, R * 0.72], [h + 5, R * 1.08 - 1], [h + 6, R * 1.08], [h + 34, R * 1.08]]), 1)], znika: { od: h + 10, do: h + 32, glebia: h + 34 } };
 }
-/** Trzpień frezarski z zabierakami do głowicy: kołnierz na piaście i dwa zabieraki w rowku (oś rowka wzdłuż x). */
-export function trzpienFrezarski(g: { piasta: number; otwor: number; rowek: number; glRowka: number }): Oprawka {
-  const R = g.piasta, cz: Czesc[] = mat(toczona([[0, g.otwor], [0, R - 1], [1, R], [13, R], [14.5, R - 1.5], [14.5, R * 0.86], [44, R * 0.86]]), 1);
-  cz.push(...mat(toczona([[-g.glRowka - 1, g.otwor * 0.98], [0, g.otwor * 0.98]]), 1));
-  for (const s of [-1, 1]) { const dl = (R - g.otwor) * 0.92, z = new THREE.BoxGeometry(dl, g.glRowka * 0.94, g.rowek * 0.94); z.translate(s * (g.otwor + dl / 2 + 0.3), (-g.glRowka * 0.94) / 2, 0); cz.push([z, 1]); }
-  return { typ: "trzpien", czesci: cz, znika: { od: 15, do: 40, glebia: 43 } };
+/**
+  Trzpień frezarski SK40 do głowicy (wymiary `trzpienGlowicy`): kołnierz oporowy na czole piasty, czop w otworze, dwa zabieraki
+  w rowku piasty (wzdłuż x) i śruba w wybraniu od spodu głowicy. Czoło kołnierza w y = 0, głowica sięga do −LF.
+*/
+export function trzpienFrezarski(w: WymiaryGlowicy): Oprawka {
+  const t = trzpienGlowicy(w.dcon), R = t.d2 / 2, rc = w.dcon / 2, f = Math.min(1, R * 0.05), cz: Czesc[] = mat(toczona([[0, rc], [0, R - f], [f, R], [t.a, R], [t.a, KOLNIERZ]]), 1);
+  cz.push(...mat(toczona([[0.9 - w.cbdp, 0.01], [0.9 - w.cbdp, rc * 0.995], [0, rc * 0.995]]), 1));
+  const x0 = rc + 0.2, x1 = Math.sqrt(Math.max(0, Math.min(R, w.dcsfms / 2) ** 2 - (w.kww / 2) ** 2)) - 0.4;
+  if (x1 > x0) for (const s of [-1, 1]) { const z = new THREE.BoxGeometry(x1 - x0, w.l8 * 0.9, w.kww * 0.96); z.translate((s * (x0 + x1)) / 2, -w.l8 * 0.45, 0); cz.push([z, 1]); }
+  const { leb, k, klucz } = t.sruba, r = Math.min(leb, w.dccb * 0.96) / 2, yg = w.lccb - w.lf, y = yg - Math.min(k, w.lccb * 0.86), szesc = new THREE.CircleGeometry(klucz / Math.sqrt(3), 6);
+  szesc.rotateX(Math.PI / 2); szesc.translate(0, y - 0.03, 0);
+  cz.push(...mat(toczona([[y, 0.01], [y, r * 0.92], [y + r * 0.08, r], [yg, r]], 40), 1), [szesc, 3]);
+  return { typ: "trzpien", czesci: cz, znika: { od: t.a * 0.4, do: t.a - 1, glebia: t.a } };
 }

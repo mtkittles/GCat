@@ -4,13 +4,15 @@
 */
 import * as THREE from "three";
 import { frezGeometria } from "@/components/narzedzie3d/geometria-frez";
-import { fazowy, frez, glowica, GLOWICA_KORPUS, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
+import { glowica } from "@/components/narzedzie3d/glowica";
+import { fazowy, frez, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { odbij } from "@/components/narzedzie3d/prawe";
 import { odsun, otoczka } from "@/lib/narzedzie3d/noz";
 import { nozGwint, przecinak, wytaczak } from "@/components/narzedzie3d/noze";
 import { latheOutline } from "./latheInsert";
 import { oprawkaER, oprawkaGwintownika, oprawkaWeldon, trzpienFrezarski, type Czesc, type Oprawka } from "./oprawki3d";
-import { cuttingRadius, type Tool } from "./setup";
+import { cuttingRadius, krGlowicy, type Tool } from "./setup";
+import { wymiaryGlowicy } from "@/lib/glowice";
 import { wWeldonie, WYTACZAK } from "./wysieg";
 import type { SimMode } from "./Simulator";
 
@@ -62,7 +64,7 @@ function obrotowe(tool: Tool): { czesci: Czesc[]; op: Oprawka | null; wys: numbe
   switch (k) {
     case "chamfer": b = fazowy({ d, kat: kat(90), z: (zz = z(1, 4, 2)) }); break;
     case "vbit": b = fazowy({ d, kat: kat(60), z: (zz = z(1, 4, 2)), ostry: true }); break;
-    case "facemill": b = glowica({ d: Math.max(20, d), z: (zz = z(2, 10, 5)), kr: 45 }); break;
+    case "facemill": b = glowica({ d, z: (zz = z(2, 24, 5)), kr: krGlowicy(tool) }); break;
     case "tslot": b = tarczowy({ rodzaj: "teowy", d, b: Math.max(1, safe(tool.len, 6, 0.5, 60)), z: (zz = z(4, 12, 6)) }); break;
     case "drill": b = wiertlo({ d, kat: kat(118), lc: cut }); break;
     case "spotdrill": b = nawiertak({ rodzaj: "nc", d, kat: kat(90) }); break;
@@ -74,8 +76,7 @@ function obrotowe(tool: Tool): { czesci: Czesc[]; op: Oprawka | null; wys: numbe
   const MAT = { ostrze: 0, korpus: 4, plytka: 2 } as const;
   // chwyt narzędzia monolitycznego jest z tego samego materiału co ostrze i nie gaśnie z oprawką; korpus głowicy (4) to stal oprawki, też bez gaśnięcia
   const czesci: Czesc[] = b.czesci.map(([g, m]) => [g, k !== "facemill" && m === "korpus" ? 0 : MAT[m]]);
-  const kp = GLOWICA_KORPUS[45], D = Math.max(20, d);
-  const op = k === "facemill" ? trzpienFrezarski({ piasta: (kp.piasta * D) / 2, otwor: (kp.dcon * D) / 2, rowek: kp.kww * D, glRowka: kp.l8 * D })
+  const op = k === "facemill" ? trzpienFrezarski(wymiaryGlowicy(d, krGlowicy(tool)))
     : !b.dChwytu ? null : k === "tap" ? oprawkaGwintownika(b.dChwytu) : k === "tslot" ? oprawkaWeldon(b.dChwytu) : oprawkaER(b.dChwytu);
   return { czesci, op, wys: b.wysokosc, z: zz, r };
 }

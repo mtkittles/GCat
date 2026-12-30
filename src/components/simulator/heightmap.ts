@@ -1,7 +1,7 @@
 import { arcParams, pointAt, type Program, stateOf } from "@/lib/parser";
 import { toolProfile } from "./cylinder";
 import type { PieceBox } from "./pieces";
-import { cuttingRadius, toolOf, type Setup } from "./setup";
+import { toolOf, zasiegOstrza, type Setup } from "./setup";
 
 /*
   Mapa wysokości półfabrykatu frezarki (widok z góry): wspólna dla bryły 3D
@@ -105,7 +105,7 @@ export function carve(h: Float32Array, m: MillMeta, program: Program, lengths: n
     const t1 = Math.min(1, (to - segStart) / (len || 1));
     if (t1 <= t0) continue;
     const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, mode);
-    const r = cuttingRadius(tl), prof = toolProfile(tl);
+    const r = zasiegOstrza(tl), prof = toolProfile(tl);
     const p0 = pointAt(sg, t0), p1 = pointAt(sg, t1), poziomo = Math.abs(p1.z - p0.z) < 1e-6;
     // Ruch na stałej wysokości i zagłębianie w osi: każdy węzeł liczony raz, z najbliższego punktu toru. Ślad jest wtedy dokładny,
     // a praca nie rośnie z długością ruchu. Zjazd po skosie i linia śrubowa idą krokami.

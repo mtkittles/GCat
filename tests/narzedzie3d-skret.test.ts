@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { frezGeometria } from "@/components/narzedzie3d/geometria-frez";
-import { fazowy, frez, glowica, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
+import { glowica } from "@/components/narzedzie3d/glowica";
+import { fazowy, frez, gwint, nawiertak, rozwiertak, tarczowy, wiertlo, type Bryla } from "@/components/narzedzie3d/bryly";
 import { wiertloPlytkowe } from "@/components/narzedzie3d/plytkowe";
 
 /*
@@ -49,8 +50,11 @@ describe("narzędzia prawotnące: przy M03 krawędź idzie przodem", () => {
   ];
   for (const [n, g, z, y] of przypadki) it(n, () => { const { przod, grzbiet } = przodAGrzbiet(przekroj(g, y), z); expect(przod).toBeLessThan(grzbiet - 0.01); });
   it("głowica: przed natarciem płytki jest kieszeń wiórowa, za płytką pełny korpus", () => {
-    const r = przekroj(glowica({ d: 50, z: 4, kr: 45 }).czesci[0][0], 8), k = (deg: number) => r[((Math.round(deg * 2) % 720) + 720) % 720];
-    for (const pl of [0, 90, 180, 270]) expect(k(pl + 10)).toBeLessThan(k(pl - 34) - 3);
+    // korpus i wycięcia to osobne części; w przekroju kieszeni liczy się powierzchnia, która jest bliżej osi niż korpus
+    for (const kr of [45, 90] as const) {
+      const b = glowica({ d: 50, z: 4, kr }), [a, c] = [0, 1].map((i) => przekroj(b.czesci[i][0], 8)), k = (deg: number) => { const i = ((Math.round(deg * 2) % 720) + 720) % 720; return Math.max(a[i], c[i]); };
+      for (const pl of [0, 90, 180, 270]) expect(k(pl + 10), `${kr}`).toBeLessThan(k(pl - 25) - 3);
+    }
   });
 });
 

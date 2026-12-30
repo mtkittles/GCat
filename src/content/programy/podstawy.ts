@@ -91,7 +91,7 @@ export const PODSTAWY_FREZOWANIE: LibProgram[] = [
   frezarka({
     nr: 3201, slug: "frezowanie-czolowe", title: "Frezowanie czołowe", op: "FREZOWANIE CZOLOWE",
     summary: "Głowica ⌀40 w dwóch przejściach zbiera 0,5 mm z całej góry płyty. Powierzchnia powstaje pod czołem freza.",
-    features: ["G01", "głowica"], tools: { 1: { kind: "facemill", name: "Głowica ⌀40", d: 40 } }, ops: [{ t: 1, op: "Planowanie góry płyty, 0,5 mm", how: "G01, przejścia Y12 i Y38" }],
+    features: ["G01", "głowica"], tools: { 1: { kind: "facemill", name: "Głowica ⌀40", d: 40, flutes: 3 } }, ops: [{ t: 1, op: "Planowanie góry płyty, 0,5 mm", how: "G01, przejścia Y12 i Y38" }],
     kod: `${start("GLOWICA FI40")}G00 X-24. Y12.\nG00 Z2.\nG01 Z-0.5 F100.\nG01 X104. F320.\nG01 Y38.\nG01 X-24.`,
   }),
   frezarka({

@@ -1,6 +1,6 @@
 import { pointAt, type Program, stateOf } from "@/lib/parser";
 import type { ZOsprzetem } from "./latheStock";
-import { cuttingRadius, toolOf, type Setup, type Tool } from "./setup";
+import { cuttingRadius, krGlowicy, toolOf, zasiegOstrza, type Setup, type Tool } from "./setup";
 
 /*
   4. oś, etap 1: półfabrykat walcowy w osi X (uchwyt na stole obrotowym A).
@@ -104,6 +104,8 @@ export function toolProfile(t: Tool): Profile | null {
     }
     case "vbit": case "chamfer": case "spotdrill": case "drill":
       return (d) => d / tanHalf;
+    // głowica 45°: dno płaskie do średnicy skrawania, dalej krawędź pod kątem 45°
+    case "facemill": return krGlowicy(t) === 90 ? null : (d) => Math.max(0, d - r);
     default: return null;
   }
 }
@@ -155,7 +157,7 @@ export function carveCyl(h: Float32Array, m: CylMeta, program: Program, lengths:
     const t0 = Math.max(0, (from - segStart) / (len || 1)), t1 = Math.min(1, (to - segStart) / (len || 1));
     if (t1 <= t0) return;
     const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill");
-    const rt = cuttingRadius(tl), prof = toolProfile(tl);
+    const rt = zasiegOstrza(tl), prof = toolProfile(tl);
     const a0 = sg.a?.from ?? stateOf(program, sg)?.rotary?.a ?? 0, a1 = sg.a?.to ?? a0;
     // krok: oczko siatki wzdłuż X i po obwodzie (obrót o dA przesuwa powierzchnię o R·dA)
     const arcLen = (Math.abs(a1 - a0) * Math.PI / 180) * m.R;

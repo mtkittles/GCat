@@ -2,7 +2,7 @@ import { pointAt, type Program, stateOf } from "@/lib/parser";
 import { toolProfile } from "./cylinder";
 import { axisAt, type PartSeg } from "./multiaxis";
 import type { PieceBox } from "./pieces";
-import { cuttingRadius, toolOf, type Setup } from "./setup";
+import { toolOf, zasiegOstrza, type Setup } from "./setup";
 
 /*
   Ubytek materiału dla frezowania 4/5-osiowego: narzędzie może wchodzić z boku i pod kątem,
@@ -103,7 +103,7 @@ export function voxCarve(f: Float32Array, m: VoxMeta, segs: PartSeg[], lengths: 
     const t0 = Math.max(0, (from - s0) / (len || 1)), t1 = Math.min(1, (to - s0) / (len || 1));
     if (t1 < t0) continue;
     const tl = toolOf(setup, stateOf(program, sg)?.tool ?? null, "mill");
-    const r = cuttingRadius(tl), prof = toolProfile(tl);
+    const r = zasiegOstrza(tl), prof = toolProfile(tl);
     const L = Math.max(tl.len || 0, 3 * r, 20);
     const a0 = axisAt(sg, t0), a1 = axisAt(sg, t1);
     const turn = Math.acos(Math.max(-1, Math.min(1, a0.x * a1.x + a0.y * a1.y + a0.z * a1.z)));
