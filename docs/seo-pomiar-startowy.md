@@ -114,4 +114,4 @@ Rezerwa: arkusze stylów ok. 123 KiB na każdej stronie, z czego strona główna
 - Pozycja ok. 80 przy zapytaniach `jaki otwór pod gwint m8`, `m6 jakie wiertło`, `kalkulator posuwu`, `tolerancja kształtu`.
 - Zapytania bez własnej strony: oznaczenia i symbole chropowatości na rysunku (14 wyświetleń, pozycja 3–7), wiercenie głębokich otworów (ok. 20, pozycja 8–10; trafia na zadanie), tablica pasowań.
 
-Zmiana z 2026-12-30: 35 tytułów i 11 opisów kart, 6 tytułów artykułów, tytuły z `TYTULY` w `src/content/seo-opisy.ts`, blok „Jakie wiertło pod gwint?”. Porównać z tym samym zestawem po 28 dniach (koniec stycznia 2027).
+Zmiana z 2026-12-30: 35 tytułów i 10 opisów kart, 6 tytułów artykułów, tytuły z `TYTULY` w `src/content/seo-opisy.ts`, blok „Jakie wiertło pod gwint?”. Porównać z tym samym zestawem po 28 dniach (koniec stycznia 2027).
