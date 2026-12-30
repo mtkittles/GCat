@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 587 |
+| Źródła w rejestrze | 591 |
 
 ## Drzewko
 
@@ -572,7 +572,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 15 | podstawy | szkic |
 | [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 7 | podstawy | szkic |
 | [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 6 | średni | szkic |
-| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
+| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 816 | 4 | 1 | 0 | 11 | średni | szkic |
 | [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 880 | 3 | 0 | 0 | 5 | średni | szkic |
 | [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 898 | 3 | 1 | 0 | 4 | podstawy | szkic |
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 4 | podstawy | szkic |
