@@ -27,8 +27,10 @@ describe("materiał półfabrykatu z komentarza programu", () => {
     expect(mat("(T1 FREZ FI10 - KIESZEN)\nG0 X0")).toBeNull();
   });
   it("żaden gotowy program ani program z treści nie dostaje materiału przypadkiem", () => {
+    // programy, w których materiał podano celowo (decyzja o materiale detalu z kursu)
+    const celowo: Record<string, string> = { "walek-gcat": "stal" };
     const zle: string[] = [];
-    for (const p of PROGRAMS) { const m = materialZProgramu(parseProgram(p.src, { diameterX: p.mode === "lathe" })); if (m) zle.push(`${p.slug}: ${m}`); }
+    for (const p of PROGRAMS) { const m = materialZProgramu(parseProgram(p.src, { diameterX: p.mode === "lathe" })); if (m !== (celowo[p.slug] ?? null)) zle.push(`${p.slug}: ${m}`); }
     const pliki = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? pliki(join(d, e.name)) : e.name.endsWith(".mdx") ? [join(d, e.name)] : []);
     for (const f of pliki("content")) for (const pr of mdxPrograms(readFileSync(f, "utf8"))) {
       const m = materialZProgramu(parseProgram(pr.src, { diameterX: pr.mode === "lathe" }));

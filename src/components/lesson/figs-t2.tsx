@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { SladNoza } from "@/components/figs-lazy";
 import { Noz, Walek } from "@/components/fig-narzedzia";
 import { Glowica } from "@/components/fig-tokarka";
 
@@ -9,8 +10,8 @@ export function TurretT() {
   // tarcza ośmiopozycyjna w widoku od czoła: rozwartość 350 mm, trzonki 25 mm, wysięg noża 45 mm — w jednej skali
   const cx = 108, cy = 118, u = 0.34, r = 175 * u, naroz = (i: number, R: number) => { const a = (Math.PI / 8) * (2 * i + 1); return `${(cx + (R / Math.cos(Math.PI / 8)) * Math.cos(a)).toFixed(1)},${(cy + (R / Math.cos(Math.PI / 8)) * Math.sin(a)).toFixed(1)}`; };
   return (
-    <Fig id="t21tu" code="T0101" title="Głowica rewolwerowa i słowo T" h={236} legend={["acc", "noz"]}
-      caption={<>Dwie pierwsze cyfry wybierają pozycję w głowicy (obraca się od razu, bez M06), dwie ostatnie — rejestr korekcji: geometrię i zużycie tego noża. T0100 wyłącza korekcję.</>}>
+    <Fig id="t21tu" code="T0101" title="Głowica rewolwerowa i słowo T0101" h={236} legend={[["acc", "nóż w pozycji pracy"], "noz"]}
+      caption={<>Dwie pierwsze cyfry wybierają pozycję w głowicy, a dwie ostatnie rejestr korekcji. Nóż z pozycji 1 jest ustawiony do pracy.</>}>
       {() => (
         <g>
           <polygon points={Array.from({ length: 8 }, (_, i) => naroz(i, r)).join(" ")} className="uchwyt" />
@@ -51,9 +52,9 @@ export function TurretT() {
 export function ToolOffsets() {
   const m = mapper([-26, 104, -8, 88], [8, 8, 344, 236]);
   return (
-    <Fig id="t21of" code="X Z" title="Korekcja geometrii: od punktu bazowego głowicy do ostrza" h={252} legend={["acc", "dim", "noz"]}
-      notes={<><Code k="acc">geometria X, Z — z pomiaru</Code><Code k="con">zużycie X, Z — drobne poprawki</Code></>}
-      caption={<>Sterowanie zna położenie punktu bazowego głowicy. Korekcja mówi, jak daleko od niego leży ostrze danego noża — dzięki temu każdy nóż trafia w ten sam wymiar z programu.</>}>
+    <Fig id="t21of" code="X Z" title="Korekcja geometrii noża" h={252} legend={[["acc", "korekcja X i Z"], "dim", "noz"]}
+      notes={<><Code k="acc">geometria: z pomiaru noża</Code><Code k="con">zużycie: z pomiaru przedmiotu</Code></>}
+      caption={<>Korekcja podaje położenie ostrza względem punktu bazowego głowicy. Każdy nóż ma własne wartości.</>}>
       {(c) => (
         <g>
           <Glowica m={m} z0={4} z1={76} r={58} rMax={86} />
@@ -80,9 +81,10 @@ export function ToolChange() {
   const m = mapper([-70, 112, -4, 112], [8, 8, 344, 222]);
   const tc = { z: 72, r: 62 };
   return (
-    <Fig id="t21ch" code="T0202" title="Zmiana noża: odjazd, obrót głowicy, powrót" h={240} legend={["rap", "walek", "noz"]}
+    <Fig id="t21ch" code="T0202" title="Zmiana noża: odjazd, obrót głowicy, dojazd" h={240} legend={["rap", "walek", "noz"]}
+      znak="uproszczony" znakOpis="Tor ruchu szybkiego w dwóch osiach zależy od ustawień maszyny. Położenie punktu referencyjnego jest umowne."
       notes={<><Code k="rap">1  G28 U0. → G28 W0.</Code><Code k="con">2  T0202 · 3  G96 S250 M03</Code><Code k="rap">4  G00 X44. Z2.</Code></>}
-      caption={<>Nóż T0101 kończy pracę w X42 Z2, a głowica obraca się dopiero daleko od detalu i konika. Tor ruchu szybkiego do punktu 4 jest uproszczony — zależy od sterowania.</>}>
+      caption={<>Głowica obraca się w punkcie referencyjnym, z dala od przedmiotu. Dopiero potem nóż wykańczający dojeżdża przed czoło.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 18.2], [-54.8, 18.2], [-54.8, 20], [-70, 20]]} polowa urwany />
@@ -94,7 +96,7 @@ export function ToolChange() {
           <Step x={m.X(-6)} y={m.Y(46)} n={1} />
           <path d={`M ${m.X(tc.z - 6)} ${m.Y(tc.r + 46)} A ${9 * m.u} ${17 * m.u} 0 0 0 ${m.X(tc.z - 6)} ${m.Y(tc.r + 14)}`} className="p-acc" fill="none" markerEnd={c.a("acc")} />
           <Step x={m.X(tc.z - 22)} y={m.Y(tc.r + 37)} n={2} />
-          <T x={m.X(tc.z - 27)} y={m.Y(tc.r + 37) + 4} anchor="end" cls="t-mono t-acc t-b t-sm">T0202</T>
+          <T x={m.X(tc.z - 27) - 4} y={m.Y(tc.r + 37) + 4} anchor="end" cls="t-mono t-acc t-b t-sm">T0202</T>
           <Step x={m.X(52)} y={m.Y(24)} n={3} />
           <T x={m.X(58)} y={m.Y(24) + 4} cls="t-mono t-sm">G96 S250 M03</T>
           <line x1={m.X(tc.z) - 3} y1={m.Y(tc.r) + 3} x2={m.X(2) + 4} y2={m.Y(22) - 2} className="p-rap" strokeDasharray="6 4" markerEnd={c.a("rap")} />
@@ -114,9 +116,9 @@ export function CssChart() {
   const curve = (lim: number) => Array.from({ length: 90 }, (_, i) => { const d = 1 + (i / 89) * (DM - 1); return `${X(d)},${Y(Math.min(lim, (1000 * 200) / (Math.PI * d)))}`; }).join(" ");
   const dL = (1000 * 200) / (Math.PI * 3000);
   return (
-    <Fig id="t22cs" code="G96" title="vc = 200 m/min: obroty w funkcji średnicy" h={214} legend={["acc", "bad"]}
-      notes={<><Code k="acc">n = 1000 · vc / (π · D)</Code><Code k="bad">G50 S3000 — od ⌀21,2 w dół</Code></>}
-      caption={<>Im mniejsza średnica, tym szybciej musi się kręcić wrzeciono, żeby ostrze miało tę samą prędkość. Przy osi obroty rosłyby bez końca — G50 ogranicza je do bezpiecznej wartości.</>}>
+    <Fig id="t22cs" code="G96" title="Prędkość obrotowa a średnica przy G96 S200" h={214} legend={[["acc", "prędkość obrotowa"], ["bad", "ograniczenie G50"]]}
+      notes={<><Code k="acc">n = 1000 · vc / (π · D)</Code><Code k="bad">G50 S3000, działa poniżej ⌀21,2</Code></>}
+      caption={<>Mniejsza średnica wymaga większej prędkości obrotowej, aby prędkość skrawania pozostała taka sama. Blok G50 zatrzymuje jej wzrost na 3000 obr/min.</>}>
       {() => (
         <g>
           <line x1={L} y1={B} x2={Rr} y2={B} className="ax" /><line x1={L} y1={B} x2={L} y2={Tt} className="ax" />
@@ -146,9 +148,9 @@ export function FaceRpm() {
   const curve = Array.from({ length: 80 }, (_, i) => { const d = dL + (i / 79) * (44 - dL); return `${X(d)},${Y(n(d))}`; }).join(" ");
   const ghost = Array.from({ length: 40 }, (_, i) => { const d = 15 + (i / 39) * (dL - 15); return `${X(d)},${Y(n(d))}`; }).join(" ");
   return (
-    <Fig id="t22fr" code="G50" title="Planowanie od ⌀44 do osi: G96 S200, G50 S3000" h={222} legend={["acc", "bad"]}
-      notes={<><Code k="acc">⌀44 → ⌀21,2: obroty rosną, vc = 200 m/min</Code><Code k="bad">⌀21,2 → oś: 3000 obr/min, vc spada do zera</Code></>}
-      caption={<>Nóż jedzie od prawej do lewej strony wykresu: do ⌀21,2 sterowanie podnosi obroty, żeby utrzymać vc, dalej trzyma limit. W czerwonym polu prędkość skrawania nie jest już stała.</>}>
+    <Fig id="t22fr" code="G50" title="Prędkość obrotowa podczas planowania czoła" h={222} legend={[["acc", "stała prędkość skrawania"], ["bad", "ograniczenie G50"]]}
+      notes={<><Code k="acc">⌀44 → ⌀21,2: vc = 200 m/min</Code><Code k="bad">⌀21,2 → oś: 3000 obr/min, vc maleje</Code></>}
+      caption={<>Nóż przesuwa się od prawej do lewej strony wykresu. W zaznaczonym polu działa ograniczenie, więc prędkość skrawania maleje.</>}>
       {() => (
         <g>
           <rect x={L} y={Tt} width={X(dL) - L} height={B - Tt} className="p-fill-bad" opacity={0.18} />
@@ -160,7 +162,8 @@ export function FaceRpm() {
           <polyline points={ghost} className="p-cons" style={{ fill: "none" }} />
           <polyline points={curve} className="p-acc thick" style={{ fill: "none" }} />
           <line x1={L} y1={Y(3000)} x2={X(dL)} y2={Y(3000)} className="p-bad thick" style={{ strokeDasharray: "none" }} />
-          <Pt x={X(44)} y={Y(n(44))} label="⌀44: 1447" pos="n" cls="t-mono t-acc t-sm" />
+          <Pt x={X(44)} y={Y(n(44))} dot="pt-acc" />
+          <T x={X(44) - 12} y={Y(n(44)) - 14} cls="t-mono t-acc t-sm">⌀44: 1447</T>
           <Step x={X(44)} y={Y(n(44)) + 18} n={1} />
           <Pt x={X(dL)} y={Y(3000)} label="⌀21,2" pos="ne" cls="t-mono t-sm t-b" />
           <Step x={X(dL) + 14} y={Y(3000) + 22} n={2} />
@@ -182,9 +185,10 @@ export function Roughness() {
     return `M ${cx - f / 2} ${y0 - h} A ${re} ${re} 0 0 0 ${cx + f / 2} ${y0 - h}`;
   });
   return (
-    <Fig id="t23rt" code="Rt" title="Posuw zostawia ślad promienia naroża" h={206} legend={["acc", "dim", "walek"]}
-      notes={<><Code k="acc">Rt ≈ f² / (8 · rε) · 1000 [µm]</Code><Code k="con">f 0,2, rε 0,8 → Rt ≈ 6,3 µm (Ra ≈ 1,6 — przybliżenie)</Code></>}
-      caption={<>Naroże o promieniu rε zostawia na każdym posuwie f łuk, a wysokość grzbietów między łukami to teoretyczna chropowatość Rt. Skala przesadzona.</>}>
+    <Fig id="t23rt" code="Rt" title="Ślad naroża przy posuwie na obrót" h={206} legend={[["acc", "posuw i wysokość nierówności"], "walek"]}
+      znak="bez skali" znakOpis="Wysokość nierówności jest znacznie powiększona w stosunku do posuwu."
+      notes={<><Code k="acc">Rt ≈ f² / (8 · rε) · 1000 [µm]</Code><Code k="con">f 0,2, rε 0,8: Rt ≈ 6,3 µm, Ra ≈ 1,6 µm</Code></>}
+      caption={<>Po każdym obrocie naroże zostawia rowek o szerokości f. Wysokość grzbietów między rowkami to teoretyczna wartość Rt.</>}>
       {(c) => (
         <g>
           <path d={`M ${x0 - f / 2} ${y0 - h} ${arcs.map((a) => a.replace(/^M [^A]+/, "")).join(" ")} L ${x0 + (n - 0.5) * f} 186 L ${x0 - f / 2} 186 Z`} className="p-con walek-kon" />
@@ -207,7 +211,7 @@ export function FacePass() {
   return (
     <Fig id="t23fp" code="G01" title="Planowanie czoła wałka" h={252} legend={["rap", "cut", "allow", "walek", "noz"]}
       notes={<><Code k="rap">1  G00 X44. Z0.</Code><Code k="cut">2  G01 X-1.6 F0.15</Code><Code k="rap">3  G00 Z2.</Code></>}
-      caption={<>Nóż z narożem R0,8 (kierunek ostrza 3), bez korekcji promienia: tor punktu P kończy się 0,8 mm za osią, w X−1,6, i dopiero wtedy naroże dochodzi do środka. Numery to kroki przykładu.</>}>
+      caption={<>Tor punktu P kończy się 0,8 mm za osią obrotu, na X−1,6. Naroże obrabia wtedy także środek czoła.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 20], [-26, 20]]} polowa od={-5} urwany />
@@ -224,7 +228,7 @@ export function FacePass() {
           <Pt x={m.X(0)} y={m.Y(22)} label="X44 Z0" pos="nw" cls="t-mono t-sm" />
           <Pt x={m.X(0)} y={m.Y(-0.8)} label="X−1,6" pos="sw" cls="t-mono t-cut t-b t-sm" />
           <T x={m.X(-14)} y={m.Y(10) + 4} anchor="middle" cls="t-mut t-sm">pręt ⌀40</T>
-          <T x={m.X(3)} y={m.Y(16) + 4} cls="t-mut t-sm">zbiera ok. 0,5</T>
+          <T x={m.X(3)} y={m.Y(16) + 4} cls="t-mut t-sm">naddatek 0,5</T>
         </g>
       )}
     </Fig>
@@ -236,9 +240,9 @@ export function FaceCenter() {
   const m = mapper([-7, 5, -3, 5], [8, 8, 344, 212]);
   const re = 0.8;
   return (
-    <Fig id="t23fc" code="X−1.6" title="Planowanie czoła przez oś" h={228} legend={["cut", "bad", "walek", "noz"]}
-      notes={<><Code k="cut">G01 X-1.6 F0.15</Code><Code k="bad">G01 X0. — w środku zostaje czop</Code></>}
-      caption={<>Program prowadzi teoretyczny wierzchołek ostrza, a naroże R0,8 kończy się przed nim, więc przy X0 w środku zostaje czop. Wyjazd za oś na X = −2 · rε = −1,6 zbiera go do końca.</>}>
+    <Fig id="t23fc" code="oś" title="Koniec planowania na X−1,6 i na X0" h={228} legend={["cut", ["bad", "naroże, gdy ruch kończy się na X0"], "walek", "noz"]}
+      notes={<><Code k="cut">G01 X-1.6 F0.15</Code><Code k="bad">G01 X0.: na środku zostaje czop</Code></>}
+      caption={<>Na X0 naroże R0,8 nie sięga jeszcze środka czoła. Na X−1,6 styka się z czołem dokładnie na osi obrotu.</>}>
       {(c) => (
         <g>
           <defs><clipPath id="t23fc-c"><rect x={m.X(-7)} y={m.Y(5)} width={12 * m.u} height={8 * m.u} /></clipPath></defs>
@@ -265,6 +269,7 @@ export const t2Figs = {
   "t22-css": () => <CssChart />,
   "t22-face": () => <FaceRpm />,
   "t23-rt": () => <Roughness />,
+  "t23-slad": () => <SladNoza />,
   "t23-face": () => <FaceCenter />,
   "t23-pass": () => <FacePass />,
 };

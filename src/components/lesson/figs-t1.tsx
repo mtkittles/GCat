@@ -25,15 +25,15 @@ const COL: Record<string, string> = { N: "var(--muted)", G: "var(--cm-g)", X: "v
 
 /* ================= T1.1: blok tokarski ================= */
 export function LatheBlock() {
-  const words = [["N30", "numer", "adres N"], ["G01", "funkcja G", "ruch roboczy"], ["X30.", "średnica", "adres X"], ["Z-20.", "długość", "adres Z"], ["F0.2", "posuw", "mm/obr"]];
+  const words = [["N30", "numer", "adres N"], ["G01", "funkcja G", "ruch roboczy"], ["X30.", "średnica", "adres X"], ["Z-20.", "położenie", "adres Z"], ["F0.2", "posuw", "mm/obr"]];
   const cw = 9.3, pad = 12, gap = 6, y = 58, h = 30;
   const widths = words.map(([w]) => w.length * cw + pad);
   const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   let x0 = (360 - total) / 2;
   const box = words.map(([w, a, b], i) => { const r = { w, a, b, x: x0, width: widths[i], cx: x0 + widths[i] / 2 }; x0 += widths[i] + gap; return r; });
   return (
-    <Fig id="t11bl" code="N G X Z F" title="Blok tokarski: pięć słów" h={172}
-      caption={<>Budowa bloku jest taka sama jak na frezarce. Różnią się znaczenia: X to średnica, a F przy G99 to posuw na obrót — 0,2 mm na każdy obrót wrzeciona.</>}>
+    <Fig id="t11bl" code="N G X Z F" title="Pięć słów jednego bloku" h={172}
+      caption={<>Adres X podaje średnicę, a F posuw. Przy aktywnym G99 jest to posuw na jeden obrót wrzeciona.</>}>
       {() => (
         <g>
           {box.map((b, i) => (
@@ -56,9 +56,10 @@ export function LatheBlock() {
 export function LatheModalRun() {
   const m = amap(-70, 14, 13, 25, [10, 8, 340, 196]);
   return (
-    <Fig id="t11rn" code="modal" title="Linie 1–5 — widok z boku" h={214} legend={["rap", "cut", "allow", "walek"]}
+    <Fig id="t11rn" code="modal" title="Ruchy z linii 1–5, widok z boku" h={214} legend={["rap", "cut", "allow", "walek"]}
+      znak="bez skali" znakOpis="Skala promieniowa jest powiększona, aby było widać odstęp noża od powierzchni pręta."
       notes={<><Code k="rap">1  G00 X44. Z2.</Code><Code k="cut">2  G01 X36. F0.2</Code><Code k="cut">3  Z-55.</Code><Code k="cut">4  X42.</Code><Code k="rap">5  G00 Z2.</Code></>}
-      caption={<>Numery to linie programu: 3 i 4 nie mają kodu G ani F, więc działa G01 z F0.2 z linii 2, a linia 5 zmienia ruch na szybki. Pas nad torem to materiał zebrany z ⌀40 na ⌀36, skala promieniowa powiększona.</>}>
+      caption={<>Linie 3 i 4 nie zawierają kodu ruchu, więc działa w nich G01 z linii 2. Linia 5 włącza ruch szybki.</>}>
       {(c) => (
         <g>
           <Bar m={m} />
@@ -72,7 +73,7 @@ export function LatheModalRun() {
           <Step x={m.X(-59.5)} y={m.Y(19.5)} n={4} />
           <line x1={m.X(-55)} y1={m.Y(21)} x2={m.X(2) - 3} y2={m.Y(21)} className="p-rap thick" markerEnd={c.a("rap")} />
           <Step x={m.X(-26)} y={m.Y(22.4)} n={5} />
-          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" />
+          <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="nw" cls="t-mono t-sm" />
           <Pt x={m.X(-55)} y={m.Y(18)} label="X36 Z−55" pos="sw" cls="t-mono t-sm" />
           <Pt x={m.X(2)} y={m.Y(21)} label="X42 Z2" pos="e" cls="t-mono t-sm" />
           <T x={m.X(-30)} y={m.Y(15) + 4} anchor="middle" cls="t-mut t-sm">pręt ⌀40</T>
@@ -90,9 +91,9 @@ export function LatheAbsInc() {
   const inc = ["U−10.", "W−22.", "U6.", "W−20."];
   const abs = ["X30.", "Z−20.", "X36.", "Z−40."];
   return (
-    <Fig id="t12uw" code="X U" title="Ten sam tor: X/Z absolutnie, U/W przyrostowo" h={220} legend={["cut", "acc", "walek"]}
+    <Fig id="t12uw" code="X U" title="Ten sam tor zapisany dwoma sposobami" h={220} legend={["cut", ["acc", "przyrosty U i W"], "walek"]}
       notes={<><Code k="con">X30. → Z-20. → X36. → Z-40.</Code><Code k="acc">U-10. → W-22. → U6. → W-20.</Code></>}
-      caption={<>Start w X40 Z2: X i Z podają cel względem zera W, U i W — przesunięcie od bieżącego punktu. U jest w średnicy: U−10 to 5 mm bliżej osi.</>}>
+      caption={<>Współrzędne X i Z odnoszą się do punktu W, a przyrosty U i W do bieżącego położenia. Przyrost U−10 zmniejsza średnicę o 10 mm.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 20], [-48, 20]]} polowa urwany />
@@ -104,11 +105,11 @@ export function LatheAbsInc() {
               <g key={i}>
                 <line x1={m.X(z0)} y1={m.Y(r0)} x2={m.X(z)} y2={m.Y(r)} className="p-cut thick" markerEnd={c.a("cut")} />
                 <T x={horiz ? (m.X(z0) + m.X(z)) / 2 : m.X(z) + 5} y={horiz ? m.Y(r) + 15 : (m.Y(r0) + m.Y(r)) / 2 + 4} anchor={horiz ? "middle" : "start"} cls="t-acc t-b t-mono">{inc[i]}</T>
-                <T x={horiz ? (m.X(z0) + m.X(z)) / 2 : m.X(z) - 6} y={horiz ? m.Y(r) - 8 : (m.Y(r0) + m.Y(r)) / 2 + 4} anchor={horiz ? "middle" : "end"} cls="t-mono">{abs[i]}</T>
+                <T x={horiz ? (m.X(z0) + m.X(z)) / 2 : m.X(z) - 6} y={horiz ? (i === 3 ? m.Y(r) + 29 : m.Y(r) - 8) : (m.Y(r0) + m.Y(r)) / 2 + 4} anchor={horiz ? "middle" : "end"} cls="t-mono">{abs[i]}</T>
               </g>
             );
           })}
-          <Pt x={m.X(2)} y={m.Y(20)} label="X40 Z2" pos="ne" cls="t-mono t-b" />
+          <Pt x={m.X(2)} y={m.Y(20)} label="X40 Z2" pos="n" cls="t-mono t-b" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="se" cls="t-acc t-b" />
         </g>
       )}
@@ -121,9 +122,10 @@ export function LatheAbsInc() {
 export function LatheIncRun() {
   const m = amap(-70, 14, 13, 25, [10, 8, 340, 196]);
   return (
-    <Fig id="t12rn" code="U W" title="Przejście na ⌀36 adresami U i W" h={214} legend={["rap", "cut", "acc", "allow", "walek"]}
-      notes={<><Code k="acc">1 U-8. · 2 W-57. · 3 U4. · 4 G00 W57.</Code><Code k="con">absolutnie: X36. · Z-55. · X40. · Z2.</Code></>}
-      caption={<>Start w X44 Z2: kolorem zapisano przyrost z bloku, a przy kropce punkt, w którym nóż się zatrzyma. Skala promieniowa powiększona, numery to kroki przykładu.</>}>
+    <Fig id="t12rn" code="U W" title="Przejście na ⌀36 zapisane adresami U i W" h={214} legend={["rap", "cut", ["acc", "przyrosty z programu"], "allow", "walek"]}
+      znak="bez skali" znakOpis="Skala promieniowa jest powiększona, aby było widać odstęp noża od powierzchni pręta."
+      notes={<><Code k="acc">1 U-8. · 2 W-57. · 3 U6. · 4 G00 W57.</Code><Code k="con">absolutnie: X36. · Z-55. · X42. · Z2.</Code></>}
+      caption={<>Przy każdym ruchu zapisano przyrost, a przy kropkach położenie noża. Powrót odbywa się 1 mm nad powierzchnią pręta.</>}>
       {(c) => (
         <g>
           <Bar m={m} />
@@ -133,16 +135,16 @@ export function LatheIncRun() {
           <line x1={m.X(2)} y1={m.Y(18)} x2={m.X(-55) + 3} y2={m.Y(18)} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(-30)} y={m.Y(16.6)} n={2} />
           <T x={m.X(-27.5)} y={m.Y(16.6) + 4} cls="t-mono t-acc t-b t-sm">W−57.</T>
-          <line x1={m.X(-55)} y1={m.Y(18)} x2={m.X(-55)} y2={m.Y(20) + 3} className="p-cut thick" markerEnd={c.a("cut")} />
+          <line x1={m.X(-55)} y1={m.Y(18)} x2={m.X(-55)} y2={m.Y(21) + 3} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(-51)} y={m.Y(19)} n={3} />
-          <T x={m.X(-48.5)} y={m.Y(19) + 4} cls="t-mono t-acc t-b t-sm">U4.</T>
-          <line x1={m.X(-55)} y1={m.Y(20)} x2={m.X(2) - 3} y2={m.Y(20)} className="p-rap thick" markerEnd={c.a("rap")} />
-          <Step x={m.X(-30)} y={m.Y(21.4)} n={4} />
-          <T x={m.X(-27.5)} y={m.Y(21.4) + 4} cls="t-mono t-acc t-b t-sm">G00 W57.</T>
+          <T x={m.X(-48.5)} y={m.Y(19) + 4} cls="t-mono t-acc t-b t-sm">U6.</T>
+          <line x1={m.X(-55)} y1={m.Y(21)} x2={m.X(2) - 3} y2={m.Y(21)} className="p-rap thick" markerEnd={c.a("rap")} />
+          <Step x={m.X(-30)} y={m.Y(22.4)} n={4} />
+          <T x={m.X(-27.5)} y={m.Y(22.4) + 4} cls="t-mono t-acc t-b t-sm">G00 W57.</T>
           <Pt x={m.X(2)} y={m.Y(22)} label="X44 Z2" pos="n" cls="t-mono t-sm" />
           <Pt x={m.X(2)} y={m.Y(18)} label="X36 Z2" pos="e" cls="t-mono t-sm" />
           <Pt x={m.X(-55)} y={m.Y(18)} label="X36 Z−55" pos="sw" cls="t-mono t-sm" />
-          <Pt x={m.X(-55)} y={m.Y(20)} label="X40 Z−55" pos="n" cls="t-mono t-sm" />
+          <Pt x={m.X(-55)} y={m.Y(21)} label="X42 Z−55" pos="n" cls="t-mono t-sm" />
           <T x={m.X(-30)} y={m.Y(15) + 4} anchor="middle" cls="t-mut t-sm">pręt ⌀40</T>
         </g>
       )}
@@ -153,18 +155,18 @@ export function LatheIncRun() {
 /* ================= T1.3: szkielet programu tokarskiego ================= */
 export function LatheSkeleton() {
   const secs: { t: string; d: string; lines: string[]; col: string }[] = [
-    { t: "Nagłówek", d: "numer, nazwa, zero, surówka", lines: ["O2001 (WALEK)", "(ZERO W: OS, CZOLO)"], col: "var(--muted)" },
-    { t: "Bezpieczny start", d: "płaszczyzna, jednostki, kasowanie", lines: ["G18 G21 G40 G80 G99"], col: "var(--accent)" },
-    { t: "Układ detalu", d: "zero W", lines: ["G54"], col: "var(--accent)" },
-    { t: "Narzędzie i wrzeciono", d: "moduł T2", lines: ["T0101", "G96 S200 M03"], col: "var(--cm-t)" },
-    { t: "Obróbka", d: "najazd, skrawanie", lines: ["G00 X44. Z2.", "…"], col: "var(--green)" },
-    { t: "Zakończenie", d: "najpierw X, potem Z", lines: ["G28 U0.", "G28 W0.", "M30"], col: "var(--cm-m)" },
+    { t: "Nagłówek", d: "numer, nazwa, punkt W", lines: ["O2001 (WALEK)", "(W: OS OBROTU, CZOLO)"], col: "var(--muted)" },
+    { t: "Blok startowy", d: "tryby, jednostki", lines: ["G18 G21 G40 G80 G99"], col: "var(--accent)" },
+    { t: "Punkt zerowy", d: "układ przedmiotu", lines: ["G54"], col: "var(--accent)" },
+    { t: "Nóż i wrzeciono", d: "omawia moduł T2", lines: ["T0101", "G50 S3000", "G96 S200 M03", "M08"], col: "var(--cm-t)" },
+    { t: "Obróbka", d: "dojazd i skrawanie", lines: ["G00 X44. Z2.", "…"], col: "var(--green)" },
+    { t: "Zakończenie", d: "odjazd: X, potem Z", lines: ["M09, potem M05", "G28 U0.", "G28 W0.", "M30"], col: "var(--cm-m)" },
   ];
   let y = 10;
   const boxes = secs.map((s) => { const h = 22 + s.lines.length * 15; const b = { ...s, y, h }; y += h + 6; return b; });
   return (
-    <Fig id="t13sk" code="O…M30" title="Szkielet programu tokarskiego" h={y + 4}
-      caption={<>Kolejność sekcji jest taka sama jak na frezarce. Różnice: G18 zamiast G17, posuw na obrót G99, narzędzie T0101 bez M06 i odjazd na końcu najpierw w X, potem w Z.</>}>
+    <Fig id="t13sk" code="O…M30" title="Układ programu tokarskiego" h={y + 4}
+      caption={<>Kolejność sekcji jest podobna jak na frezarce. Inne są płaszczyzna G18, posuw na obrót, wywołanie noża i odjazd.</>}>
       {() => (
         <g>
           {boxes.map((b) => (
@@ -187,10 +189,11 @@ export function LatheSkeleton() {
 export function LatheExit() {
   const m = amap(-70, 44, 13, 33, [10, 8, 340, 216]);
   return (
-    <Fig id="t13ex" code="G28" title="Zakończenie: najpierw X, potem Z" h={234} legend={["rap", "allow", "walek"]}
-      notes={<><Code k="con">M05 (już przed odjazdem)</Code><Code k="rap">3  G28 U0. → G28 W0.</Code><Code k="con">4  M30</Code></>}
-      caption={<>Po przejściu nóż stoi w X42 Z2; kroki 1–2 tylko ustawiają tryby i zero, a położenie punktu referencyjnego jest umowne (skala promieniowa powiększona).</>}
-      marks={[<>najpierw ruch promieniowy do punktu referencyjnego X, potem wzdłuż osi do punktu referencyjnego Z; wrzeciono stoi już po M05 z programu</>, <>koniec programu</>]} marksFrom={3}>
+    <Fig id="t13ex" code="G28" title="Odjazd: najpierw oś X, potem oś Z" h={234} legend={["rap", ["allow", "usunięty naddatek"], "walek"]}
+      znak="bez skali" znakOpis="Skala promieniowa jest powiększona, a położenie punktu referencyjnego umowne."
+      notes={<><Code k="con">M09 i M05 przed odjazdem</Code><Code k="rap">3  G28 U0. → G28 W0.</Code><Code k="con">4  M30</Code></>}
+      caption={<>Nóż zaczyna odjazd w położeniu X42 Z2, czyli przed czołem i ponad prętem.</>}
+      marks={[<>odjazd do punktu referencyjnego: oś X, potem oś Z</>, <>koniec programu</>]} marksFrom={3}>
       {(c) => (
         <g>
           <Bar m={m} />
@@ -200,9 +203,10 @@ export function LatheExit() {
           <T x={m.X(17)} y={m.Y(30) + 15} anchor="middle" cls="t-mono t-rap t-b t-sm">W0.</T>
           <Step x={m.X(-8)} y={m.Y(30)} n={3} />
           <Pt x={m.X(2)} y={m.Y(21)} label="X42 Z2" pos="e" cls="t-mono t-sm" />
-          <Pt x={m.X(32)} y={m.Y(30)} label="punkt referencyjny" pos="nw" cls="t-mut t-sm" />
+          <Pt x={m.X(32)} y={m.Y(30)} />
+          <T x={m.X(32)} y={m.Y(30) - 13} anchor="end" cls="t-mut t-sm">punkt referencyjny</T>
           <Step x={m.X(32)} y={m.Y(25.5)} n={4} />
-          <T x={m.X(29.5)} y={m.Y(25.5) + 4} anchor="end" cls="t-mono t-sm">M30</T>
+          <T x={m.X(27)} y={m.Y(25.5) + 4} anchor="end" cls="t-mono t-sm">M30</T>
           <T x={m.X(-30)} y={m.Y(15.5) + 4} anchor="middle" cls="t-mut t-sm">wałek po przejściu ⌀36</T>
         </g>
       )}
