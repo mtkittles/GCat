@@ -107,7 +107,7 @@ tagi:
   - noz
   - plytka
 ---
-Przy toczeniu gwintu ruch noża jest zsynchronizowany z obrotem wrzeciona. Dla gwintu jednokrotnego nóż przesuwa się wzdłuż osi o jedną podziałkę P na obrót. Przy z zaczynach przesunięcie wynosi L = z × P. Nóż przechodzi tę samą bruzdę kilka razy, za każdym razem głębiej. Sposób, w jaki wchodzi w głąb bruzdy, nazywa się dosuwem.
+Przy toczeniu gwintu ruch noża jest zsynchronizowany z obrotem wrzeciona. Na jeden obrót nóż przesuwa się wzdłuż osi o \[\[skok gwintu|skok gwintu]]. W gwincie jednokrotnym skok jest równy podziałce P. W gwincie wielokrotnym wynosi Ph = z · P, gdzie z to krotność gwintu. Nóż przechodzi tę samą bruzdę kilka razy, za każdym razem głębiej. Sposób, w jaki wchodzi w głąb bruzdy, nazywa się dosuwem.
 
 W tej karcie nóż toczy gwint M36 × 1,5 na wspólnej tulei. Gwint w otworze o małej średnicy wykonuje się [gwintownikiem](/technologia/narzedzia/gwintownik) albo [frezem do gwintów](/technologia/narzedzia/frez-do-gwintow).
 
@@ -120,15 +120,15 @@ W tej karcie nóż toczy gwint M36 × 1,5 na wspólnej tulei. Gwint w otworze o 
 * **(3) Podkładka:** nachyla płytkę wzdłuż osi o kąt wzniosu gwintu φ.
 * **(4) Docisk płytki:** śruba albo docisk od góry.
 
-Kąt wzniosu φ to kąt zwoju na średnicy podziałowej d2 (Sandvik Coromant). Na rozwinięciu zwoju jest to kąt trójkąta o podstawie π · d2 i wysokości L:
+Kąt wzniosu φ to kąt zwoju na średnicy podziałowej d2 (Sandvik Coromant). Na rozwinięciu zwoju jest to kąt trójkąta o podstawie π · d2 i wysokości równej skokowi:
 
-<Wzor f="\varphi = \arctan \frac{L}{\pi \cdot d_2}" legend="\varphi — kąt wzniosu gwintu [°]; L — przesunięcie na obrót, L = z · P [mm]; d_2 — średnica podziałowa [mm]" caption="Kąt wzniosu" />
+<Wzor f="\varphi = \arctan \frac{P_h}{\pi \cdot d_2}" legend="\varphi — kąt wzniosu gwintu [°]; P_h — skok gwintu, P_h = z · P [mm]; d_2 — średnica podziałowa [mm]" caption="Kąt wzniosu" />
 
 Dla M36 × 1,5 średnica podziałowa według ISO 68-1 wynosi d2 = 36 − 0,6495 · 1,5 = 35,026 mm:
 
 <Wzor f="\varphi = \arctan \frac{1,5}{\pi \cdot 35,026} = 0,78^\circ" caption="Kąt wzniosu gwintu tulei" kind="obliczenie" />
 
-Odrębny przykład ISCAR: d2 = 18,376 mm i L = 2,5 mm dają 2,48°. Podkładkę dobiera się z tabeli systemu, z uwzględnieniem kierunku linii śrubowej. Standardowa podkładka w wielu oprawkach ma 1°.
+Odrębny przykład ISCAR: d2 = 18,376 mm i skok 2,5 mm dają 2,48°. Podkładkę dobiera się z tabeli systemu, z uwzględnieniem kierunku linii śrubowej. Standardowa podkładka w wielu oprawkach ma 1°.
 
 <Narzedzie3D id="noz-do-gwintow" caption="Model poglądowy płytki leżącej na podkładce pochylonej o kąt wzniosu φ. Wysokość zarysu według ISO 68-1 (60°) i gwintu Whitwortha (55°); rysunek wyżej pokazuje przykład metryczny 60°. Numery części jak w liście wyżej." />
 
@@ -185,17 +185,17 @@ Ostatnie przejście nie może być za płytkie. Mitsubishi Materials podaje 0,02
   Prędkość skrawania, liczbę przejść i głębokość pierwszego przejścia podaje katalog producenta dla konkretnej płytki, skoku i materiału. Ten artykuł nie podaje wartości zalecanych.
 </Note>
 
-Gwint toczy się przy stałych obrotach G97. Dla gwintu walcowego posuw osi Z to obroty razy przesunięcie na obrót:
+Gwint toczy się przy stałych obrotach G97. Dla gwintu walcowego posuw osi Z to obroty razy skok:
 
-<Wzor f="v_f = n \cdot L" legend="v_f — posuw minutowy osi Z [mm/min]; n — obroty wrzeciona [obr/min]; L — przesunięcie na obrót, L = z · P [mm]" caption="Posuw minutowy przy gwintowaniu" />
+<Wzor f="v_f = n \cdot P_h" legend="v_f — posuw minutowy osi Z [mm/min]; n — obroty wrzeciona [obr/min]; P_h — skok gwintu, P_h = z · P [mm]" caption="Posuw minutowy przy gwintowaniu" />
 
 <Wzor f="v_f = 800 \cdot 1,5 = 1200\ \text{mm/min} \\ X_{dna} = 36 - 2 \cdot 0,94 = 34,12\ \text{mm}" caption="Posuw osi Z przy S800; Średnica dna bruzdy w programie" kind="obliczenie" />
 
-To 20 mm/s. Rozbieg 5 mm przed czołem to 3,33 obrotu. Dla dwóch zaczynów przy tym samym P = 1,5 i 800 obr/min posuw wyniósłby 2400 mm/min. Prędkość skrawania na ⌀36 przy S800 to 90,48 m/min (wartości przyjęte do rachunku). Czy rozbieg wystarcza na synchronizację, zależy od maszyny.
+To 20 mm/s. Rozbieg 5 mm przed czołem to 3,33 obrotu. Dla gwintu dwukrotnego przy tej samej podziałce P = 1,5 i 800 obr/min posuw wyniósłby 2400 mm/min. Prędkość skrawania na ⌀36 przy S800 to 90,48 m/min (wartości przyjęte do rachunku). Czy rozbieg wystarcza na synchronizację, zależy od maszyny.
 
 ## Na co uważać \{#na-co-uważać}
 
-* **G96 zamiast G97:** obroty zmieniają się ze średnicą i kolejne przejścia mogą nie trafić w ten sam zwój.
+* **G96 zamiast G97:** obroty zmieniają się ze średnicą, a instrukcja Fanuc wymaga tych samych obrotów we wszystkich przejściach. Inaczej skok jest niewłaściwy.
 * **Zmiana obrotów albo korekty w trakcie serii:** kolejne przejście może przesunąć się względem bruzdy (lekcja T7.1). Przy G97 utrzymaj tę samą prędkość w całej serii.
 * **Za krótki rozbieg:** pierwsze zwoje mogą mieć zły skok, bo oś Z nie zdążyła się rozpędzić.
 * **Zła podkładka:** jeden bok płytki ociera się o zwój. Kąt podkładki dobiera się z kąta wzniosu.

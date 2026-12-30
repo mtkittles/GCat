@@ -96,7 +96,7 @@ export const PosuwGwintowania = zPrzykladem(function PosuwGwintowania() {
   return (
     <Fig id="dgf" title="Posuw w G84 wynika ze skoku" h={210}
       legend={[["acc", "położenie gwintownika"], ["cons", "kolejne obroty"]]}
-      caption={<>Gwint jednochodowy M10 × 1,5. Dla gwintu wielochodowego przesunięcie na obrót to liczba zaczepów razy podziałka.</>}
+      caption={<>Gwint jednokrotny M10 × 1,5, więc skok jest równy podziałce. W gwincie wielokrotnym skok to krotność gwintu razy podziałka.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Tryb posuwu" radio v={tryb} set={(v) => setTryb(v as "G94" | "G95")} items={[["G94", "G94, mm/min"], ["G95", "G95, mm/obr"]]} />
         <div className="ws-rows"><Suwak id={`${id}-n`} n="Obroty" sym="n" min={200} max={800} step={50} v={n} set={setN} txt={`${n} obr/min`} /></div>

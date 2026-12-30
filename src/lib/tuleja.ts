@@ -60,7 +60,7 @@ export function przeswit(xTip: number, dOtw: number, Dtrz = 16, WF = 11) {
 /* ---------- E8b: rowek, gwint M36 × 1,5, przecinanie ---------- */
 /** Średnica podziałowa gwintu metrycznego ISO 68-1: d2 = d − 0,6495 · P */
 export const d2Metr = (d: number, P: number) => d - 0.649519 * P;
-/** Kąt wzniosu φ = arctan[L / (π · d2)] [°], L = z · P */
+/** Kąt wzniosu φ = arctan[Ph / (π · d2)] [°], skok Ph = z · P */
 export const katWzniosu = (L: number, d2: number) => (Math.atan(L / (Math.PI * d2)) * 180) / Math.PI;
 /** Głębokości po przejściach (Sandvik Coromant): Δap_x = ap / √(n − 1) · √Y, Y = 0,3; 1; 2; …; n − 1 */
 export function glebokosci(ap: number, n: number) {
