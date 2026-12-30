@@ -1,3 +1,4 @@
+import { programHref } from "@/lib/simLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,7 +64,7 @@ export function StronaDzialu({ obszar, slug }: { obszar: Obszar; slug: string })
               <ol>
                 {s.kroki.map((k) => { const a = artByKey(k.artykul); return a && <li key={k.artykul}>{k.lacznik && <span>{k.lacznik}</span>}<Link href={artHref(a)}>{a.title}</Link></li>; })}
               </ol>
-              {s.programy.length > 0 && <p className="tech-sc-p">W symulatorze: {s.programy.map((p, i) => <Fragment key={p.slug}>{i > 0 && ", "}<Link href={`/symulator?program=${p.slug}`}>{p.napis}</Link></Fragment>)}.</p>}
+              {s.programy.length > 0 && <p className="tech-sc-p">W symulatorze: {s.programy.map((p, i) => <Fragment key={p.slug}>{i > 0 && ", "}<Link href={programHref(p.slug)}>{p.napis}</Link></Fragment>)}.</p>}
             </section>
           ))}
         </nav>

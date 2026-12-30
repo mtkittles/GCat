@@ -1,6 +1,8 @@
 /*
   Program w adresie symulatora (paczka Z b, decyzja 7 audytu kart): karta kodu pokazuje animację `Demo`,
-  a przycisk „Otwórz w symulatorze” przenosi ten sam program do pełnego warsztatu: /symulator?kod=…
+  a przycisk „Otwórz w symulatorze” przenosi ten sam program do pełnego warsztatu: /symulator#kod=…
+  Program stoi po „#”, nie po „?” (2026-12-30): wyszukiwarka widzi jeden adres /symulator zamiast ponad 160 kopii tej samej strony,
+  a długi program nie przekracza limitu długości adresu na serwerze. Dawne linki ?kod= i ?program= działają dalej.
   `kod` = base64url(JSON { src, mode, stock?, dialect?, name? }). Odczyt sprawdza typy i długość,
   więc ręcznie zmieniony adres nie wywróci strony — zwraca null.
 */
@@ -34,14 +36,22 @@ export function simHref(p: SimLink): string {
   if (p.stock) o.stock = p.stock;
   if (p.dialect && p.dialect !== "fanuc") o.dialect = p.dialect;
   if (p.name) o.name = p.name;
-  return `/symulator?kod=${toB64url(JSON.stringify(o))}`;
+  return `/symulator#kod=${toB64url(JSON.stringify(o))}`;
 }
 
 const STOCK_KEYS = ["x", "y", "z", "ox", "oy", "oz"] as const;
 
-/** Program z parametru `kod` (np. `window.location.search`); null, gdy brak albo dane są nieprawidłowe. */
-export function readSimLink(search: string): SimLink | null {
-  const raw = new URLSearchParams(search).get("kod");
+/** Adres symulatora z programem z galerii. */
+export const programHref = (slug: string) => `/symulator#program=${slug}`;
+
+/** Parametr linku do symulatora: najpierw po „#”, potem w dawnym zapisie po „?”. */
+export function simParam(adres: { hash: string; search: string }, klucz: "kod" | "program"): string | null {
+  return new URLSearchParams(adres.hash.replace(/^#/, "")).get(klucz) ?? new URLSearchParams(adres.search).get(klucz);
+}
+
+/** Program z parametru `kod` (np. `window.location`); null, gdy brak albo dane są nieprawidłowe. */
+export function readSimLink(adres: { hash: string; search: string }): SimLink | null {
+  const raw = simParam(adres, "kod");
   if (!raw) return null;
   try {
     const o = JSON.parse(fromB64url(raw)) as Record<string, unknown>;

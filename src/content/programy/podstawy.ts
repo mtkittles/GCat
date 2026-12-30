@@ -2,7 +2,7 @@ import type { LibProgram, LibTool } from "@/lib/programLibrary";
 
 /*
   Krótkie programy do lekcji działu Podstawy (raport 01–09, F2c): jeden zabieg, jeden pomysł. Ten sam program otwiera
-  lekcja (`components/technologia/interaktywne-programy.tsx`), galeria i /symulator?program=<slug>.
+  lekcja (`components/technologia/interaktywne-programy.tsx`), galeria i /symulator#program=<slug>.
   Tokarka: pręt ⌀32, X w średnicy, Z0 na czole. Uproszczone tory bez korekcji promienia ostrza i doboru parametrów do maszyny.
   Frezarka: płyta 80 × 50 × 12, zero w lewym dolnym narożu górnej powierzchni, każdy program zaczyna od nowej płyty.
   Zmiany wobec raportu: surówka w komentarzu (inaczej symulator bierze średnicę z toru), w O3107 wiertło ⌀18 przed

@@ -6,7 +6,7 @@ import Simulator, { type Dialect, type SimMode } from "@/components/simulator/Si
 import { PROGRAM_REDIRECTS } from "@/content/programy/redirects";
 import { simTools, type LibProgram } from "@/lib/programLibrary";
 import type { Tool } from "@/components/simulator/setup";
-import { readSimLink, simHref, SIM_LINK_MAX } from "@/lib/simLink";
+import { readSimLink, simHref, SIM_LINK_MAX, simParam } from "@/lib/simLink";
 import { toast } from "sonner";
 import { Copy, Link2 } from "lucide-react";
 import TactileSegmentedControl from "@/components/tactile/TactileSegmentedControl";
@@ -45,28 +45,34 @@ export default function SimPage({ programs: PROGRAMS }: { programs: LibProgram[]
   const [active, setActive] = useState<string | null>(null);
 
   // Odtworzenie zapisanych programów przy pierwszym renderze po stronie klienta.
-  // Odtworzenie zapisanych programów i obsługa linku z galerii (?program=slug) — po hydratacji,
+  // Odtworzenie zapisanych programów i obsługa linku z galerii (#program=slug, dawniej ?program=) — po hydratacji,
   // żeby pierwszy render klienta zgadzał się z HTML-em z serwera.
   useEffect(() => {
-    const t = setTimeout(() => {
-      const list = loadPrograms();
-      const want = new URLSearchParams(window.location.search).get("program");
+    const zAdresu = () => {
+      const want = simParam(window.location, "program");
       const fromLink = want ? bySlugIn(PROGRAMS, want) : undefined;
-      // program z karty kodu (?kod=…, paczka Z b) — jak program z galerii: bez zapisu jako zakładka
-      const fromCard = fromLink ? null : readSimLink(window.location.search);
-      if (list.length) setTabs(list);
+      // program z karty kodu (#kod=…, paczka Z b) — jak program z galerii: bez zapisu jako zakładka
+      const fromCard = fromLink ? null : readSimLink(window.location);
       if (fromCard) {
         setLib(null); setActive(null); setName(fromCard.name ?? "Program z karty"); setSrc(fromCard.src); setMode(fromCard.mode);
         setStock(fromCard.stock); setTools(undefined); setDialect(fromCard.dialect ?? "fanuc");
       } else if (fromLink) {
-        setLib(fromLink.slug); setName(fromLink.title); setSrc(fromLink.src); setMode(fromLink.mode); setStock(fromLink.stock); setTools(simTools(fromLink)); setDialect(fromLink.dialect ?? "fanuc");
-      } else if (list.length) {
+        setLib(fromLink.slug); setName(fromLink.title); setSrc(fromLink.src); setMode(fromLink.mode); setStock(fromLink.stock); setTools(simTools(fromLink)); setActive(null); setDialect(fromLink.dialect ?? "fanuc");
+      }
+      return !!(fromCard || fromLink);
+    };
+    const t = setTimeout(() => {
+      const list = loadPrograms();
+      if (list.length) setTabs(list);
+      if (!zAdresu() && list.length) {
         const id = loadActiveId() ?? list[0].id;
         const cur = list.find((x) => x.id === id) ?? list[0];
         setActive(cur.id); setSrc(cur.src); setMode(cur.mode); setStock(undefined); setTools(undefined); setLib(null); setName(cur.name);
       }
     }, 0);
-    return () => clearTimeout(t);
+    // zmiana samego „#…” (link wklejony w otwartej karcie) nie wczytuje strony od nowa
+    window.addEventListener("hashchange", zAdresu);
+    return () => { clearTimeout(t); window.removeEventListener("hashchange", zAdresu); };
   }, [PROGRAMS]);
 
   // zapis bieżącego programu z opóźnieniem, żeby nie pisać przy każdym znaku
@@ -235,7 +241,7 @@ export default function SimPage({ programs: PROGRAMS }: { programs: LibProgram[]
         codeTop={<>{programTabs}</>}
         fileItems={<>
           <button type="button" onClick={() => copyText(src, "Skopiowano kod programu")}><Copy aria-hidden /> Kopiuj kod</button>
-          <button type="button" onClick={share} title="Link z programem w adresie (?kod=…)"><Link2 aria-hidden /> Udostępnij link</button>
+          <button type="button" onClick={share} title="Link z programem w adresie"><Link2 aria-hidden /> Udostępnij link</button>
         </>}
         settingsExtra={<>
           <div className="m-set-row"><span>Obróbka</span><div className="filters">{modeButtons}</div></div>

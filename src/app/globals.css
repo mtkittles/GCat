@@ -1195,12 +1195,12 @@ h2[id], section[id] { scroll-margin-top: 84px; }
   .is-app .m-simtabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
   .is-app .m-simtabs button:active { transform: scale(.94); }
 
-  /* wejście sekcji po przełączeniu */
-  .workbench[data-mtab] > .m-code,
-  .workbench[data-mtab] > .wb-main > .m-sim,
-  .workbench[data-mtab] > .wb-main > .sim-controls,
-  .workbench[data-mtab] > .wb-main > .m-tools,
-  .workbench[data-mtab] > .wb-main > .m-set { animation: page-in .28s cubic-bezier(.2,.8,.2,1) backwards; }
+  /* wejście sekcji po przełączeniu; przy wczytaniu strony panele są widoczne od razu (data-przelaczone w Simulator.tsx) */
+  .workbench[data-mtab][data-przelaczone] > .m-code,
+  .workbench[data-mtab][data-przelaczone] > .wb-main > .m-sim,
+  .workbench[data-mtab][data-przelaczone] > .wb-main > .sim-controls,
+  .workbench[data-mtab][data-przelaczone] > .wb-main > .m-tools,
+  .workbench[data-mtab][data-przelaczone] > .wb-main > .m-set { animation: page-in .28s cubic-bezier(.2,.8,.2,1) backwards; }
 }
 
 /* ================= rysunki techniczne (fig.tsx) — jeden styl ================= */

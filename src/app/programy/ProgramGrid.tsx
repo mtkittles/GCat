@@ -1,4 +1,5 @@
 "use client";
+import { programHref } from "@/lib/simLink";
 import { pl } from "@/lib/plural";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -14,7 +15,7 @@ import Shared, { vtName } from "@/components/ui/Shared";
 /*
   Siatka gotowych programów: karta z miniaturą detalu na siatce współrzędnych, plakietkami narzędzi
   (T01, T0101…), „Podgląd kodu i narzędzi” (panel Vaul: tabela narzędzi i pełny program z kopiowaniem)
-  i „Otwórz w symulatorze” (/symulator?program=… — symulator ustawia wtedy narzędzia i półfabrykat programu).
+  i „Otwórz w symulatorze” (/symulator#program=… — symulator ustawia wtedy narzędzia i półfabrykat programu).
 */
 export type GridTool = { t: string; name: string; kind: string };
 export type GridProgram = {
@@ -57,7 +58,7 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
                         </span>
                         <div className="pgx-acts">
                           <button type="button" className="cd-copy" onClick={() => { setSel(p); setOpen(true); }} aria-haspopup="dialog"><Code2 aria-hidden /> Kod i narzędzia</button>
-                          <Link href={`/symulator?program=${p.slug}`} className="btn ghost pgx-sim"><Play aria-hidden /> Symulator</Link>
+                          <Link href={programHref(p.slug)} className="btn ghost pgx-sim"><Play aria-hidden /> Symulator</Link>
                         </div>
                       </div>
                     </SpotlightCard>
@@ -104,7 +105,7 @@ export default function ProgramGrid({ groups, previews }: { groups: GridGroup[];
                   </section>
                 </div>
                 <footer className="cd-foot pgx-foot">
-                  <Link href={`/symulator?program=${sel.slug}`} className="btn"><Play aria-hidden /> Otwórz w symulatorze</Link>
+                  <Link href={programHref(sel.slug)} className="btn"><Play aria-hidden /> Otwórz w symulatorze</Link>
                   <Link href={`/programy/${sel.slug}`} className="btn ghost">Karta technologiczna <ArrowRight aria-hidden /></Link>
                 </footer>
               </>
