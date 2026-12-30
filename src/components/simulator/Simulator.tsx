@@ -59,7 +59,7 @@ import { useSimBarSlot } from "./simBarSlot";
 import { framed } from "./frame";
 import { miejsce, opisObrotow, opisRef, opisWrz, opisX, wierszeObrotow } from "./odczyt";
 import OsCzasu from "./OsCzasu";
-import { kolizjaTu, useKolizje } from "./useKolizje";
+import { GRANICE_KONTROLI, kolizjaTu, useKolizje } from "./useKolizje";
 import { osCzasu, zabiegi, type KartaZabieg } from "./zabiegi";
 import type { Kolizja } from "./kolizje";
 import { progressAfterLine, progressAtLine } from "./seek";
@@ -1877,6 +1877,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           </div>
         )}
         {transportBar}
+        {!compact && appLayout && <p className="setup-hint sim-granice m-sim">{GRANICE_KONTROLI}</p>}
         {!compact && !appLayout && learn && <div className="m-sim learn-wrap"><LearnPanel program={program} activeLine={activeLine} mode={mode} /></div>}
         {!compact && st && !asideOn && (
           <div className="sim-state m-sim" aria-label="Stan maszyny">

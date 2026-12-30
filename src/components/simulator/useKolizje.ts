@@ -4,6 +4,9 @@ import type { Program, Segment } from "@/lib/parser";
 import { kolizje, type Kolizja } from "./kolizje";
 import type { Setup } from "./setup";
 
+/** Granice tej kontroli, pokazane pod symulatorem na /symulator (raport o języku 2026-12-30, P0). */
+export const GRANICE_KONTROLI = "Symulator sprawdza tor na uproszczonym materiale, a uchwyt i oprawki mają przykładowe wymiary. Brak uwag nie potwierdza, że program jest bezpieczny na obrabiarce.";
+
 const BRAK: Kolizja[] = [];
 /** Najdłuższa porcja liczenia między klatkami [ms] i zwłoka po zmianie programu. */
 const PORCJA = 7, ZWLOKA = 160;
