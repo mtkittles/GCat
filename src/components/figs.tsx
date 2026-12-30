@@ -168,7 +168,7 @@ export function Planes() {
   ];
   return (
     <Fig id="pl" code="G17 G18 G19" title="Płaszczyzna łuków i korekcji promienia" h={186} legend={["arc"]}
-      caption={<>Kierunek G02 (zgodnie z zegarem) ocenia się, patrząc na płaszczyznę od strony dodatniej trzeciej osi. Frezarka startuje w <b>G17</b>, tokarka w <b>G18</b>.</>}>
+      caption={<>Łuk G02 jest zgodny z ruchem wskazówek zegara, gdy patrzysz od dodatniej strony trzeciej osi. Na frezarce pionowej pracujesz zwykle w płaszczyźnie <b>G17</b>, a na tokarce w <b>G18</b>.</>}>
       {(c) => (
         <g>
           {P.map((p) => (

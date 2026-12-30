@@ -15,7 +15,7 @@ export default function StatsPanel({ program, setup, mode }: { program: Program;
 
   return (
     <details className="panel stats">
-      <summary className="panel-head">Podsumowanie programu — {formatTime(s.seconds)}, {s.blocks} bloków</summary>
+      <summary className="panel-head">Podsumowanie programu: {formatTime(s.seconds)}, {s.blocks} bloków</summary>
       <div className="panel-body grid gap-3">
         <div className="stat-grid">
           <div><span>Czas cyklu</span><b>{formatTime(s.seconds)}</b></div>

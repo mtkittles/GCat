@@ -395,9 +395,9 @@ export function CompEntry() {
 /* ================= ap, ae ================= */
 export function ApAe() {
   return (
-    <Fig id="apae" title="ap i ae — głębokość i szerokość skrawania" h={236} legend={["acc", "plyta", "tool"]}
+    <Fig id="apae" title="Głębokość ap i szerokość ae skrawania" h={236} legend={["acc", "plyta", "tool"]}
       notes={<><Code k="acc">vf = n · z · fz</Code><Code k="acc">Q = ap · ae · vf / 1000</Code></>}
-      caption={<><b>ap</b> mierzy się wzdłuż osi narzędzia, <b>ae</b> — prostopadle do kierunku posuwu, w płaszczyźnie obróbki. <b>fz</b> to posuw na jedno ostrze.</>}>
+      caption={<>Głębokość <b>ap</b> mierzy się wzdłuż osi narzędzia, a szerokość <b>ae</b> prostopadle do kierunku posuwu. We wzorze na vf symbol <b>fz</b> oznacza posuw na ostrze.</>}>
       {(c) => (
         <g>
           <T x={88} y={20} anchor="middle" cls="t-b">z boku</T>
@@ -454,9 +454,9 @@ export function Thinning() {
 export function VcDiag() {
   const cx = 130, cy = 120, R = 86, r = 40;
   return (
-    <Fig id="vc" title="vc — prędkość skrawania na obwodzie" h={240} legend={[["s2", "vc na obwodzie"], ["s3", "vc bliżej osi"], "dim"]}
+    <Fig id="vc" title="Prędkość skrawania vc na obwodzie" h={240} legend={[["s2", "vc na obwodzie"], ["s3", "vc bliżej osi"], "dim"]}
       notes={<Code k="acc">vc = π · D · n / 1000</Code>}
-      caption={<>Przy tym samym n punkt na większej średnicy pokonuje dłuższą drogę, więc vc rośnie razem z D.</>}>
+      caption={<>Przy tej samej prędkości obrotowej punkt na większej średnicy pokonuje w jednym obrocie dłuższą drogę. Dlatego vc rośnie razem z D.</>}>
       {(c) => (
         <g>
           <circle cx={cx} cy={cy} r={R} className="p-con walek-kon" />

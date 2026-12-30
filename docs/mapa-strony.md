@@ -156,19 +156,19 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   │   └── FP.3 Ustawienie przedmiotu  →  /nauka/frezowanie/p-3-ustawienie-przedmiotu
 │   │   ├── F0. Maszyna
 │   │   │   ├── F0.1 Układ współrzędnych frezarki  →  /nauka/frezowanie/f0-1-uklad-wspolrzednych
-│   │   │   ├── F0.2 Punkty zerowe M, R i W  →  /nauka/frezowanie/f0-2-punkty-zerowe
-│   │   │   └── F0.3 Przesunięcia G54–G59  →  /nauka/frezowanie/f0-3-przesuniecia-g54-g59
+│   │   │   ├── F0.2 Punkty charakterystyczne: M, R i W  →  /nauka/frezowanie/f0-2-punkty-zerowe
+│   │   │   └── F0.3 G54–G59: przesunięcie punktu zerowego  →  /nauka/frezowanie/f0-3-przesuniecia-g54-g59
 │   │   ├── F1. Struktura programu
 │   │   │   ├── F1.1 Blok, słowo i adres  →  /nauka/frezowanie/f1-1-blok-slowo-adres
 │   │   │   ├── F1.2 Modalność  →  /nauka/frezowanie/f1-2-modalnosc
-│   │   │   ├── F1.3 G90 i G91  →  /nauka/frezowanie/f1-3-g90-g91
-│   │   │   ├── F1.4 Jednostki i płaszczyzny: G21, G17  →  /nauka/frezowanie/f1-4-jednostki-plaszczyzny
+│   │   │   ├── F1.3 G90, G91: wymiary absolutne i przyrostowe  →  /nauka/frezowanie/f1-3-g90-g91
+│   │   │   ├── F1.4 G21, G17: jednostki i płaszczyzna pracy  →  /nauka/frezowanie/f1-4-jednostki-plaszczyzny
 │   │   │   └── F1.5 Blok startowy i koniec programu  →  /nauka/frezowanie/f1-5-blok-startowy-koniec
 │   │   ├── F2. Wrzeciono i narzędzie
-│   │   │   ├── F2.1 Wymiana narzędzia: T i M06  →  /nauka/frezowanie/f2-1-wymiana-narzedzia
-│   │   │   ├── F2.2 Obroty: S i M03/M04/M05  →  /nauka/frezowanie/f2-2-obroty-s-m03
-│   │   │   ├── F2.3 Posuw F i G94  →  /nauka/frezowanie/f2-3-posuw-f-g94
-│   │   │   └── F2.4 Chłodziwo: M08 i M09  →  /nauka/frezowanie/f2-4-chlodziwo-m08-m09
+│   │   │   ├── F2.1 T, M06: wymiana narzędzia  →  /nauka/frezowanie/f2-1-wymiana-narzedzia
+│   │   │   ├── F2.2 S, M03, M04, M05: obroty wrzeciona  →  /nauka/frezowanie/f2-2-obroty-s-m03
+│   │   │   ├── F2.3 F, G94: posuw  →  /nauka/frezowanie/f2-3-posuw-f-g94
+│   │   │   └── F2.4 M08, M09: chłodziwo  →  /nauka/frezowanie/f2-4-chlodziwo-m08-m09
 │   │   ├── F3. Ruchy
 │   │   │   ├── F3.1 G00 — ruch szybki  →  /nauka/frezowanie/f3-1-g00-ruch-szybki
 │   │   │   ├── F3.2 G01 — interpolacja liniowa  →  /nauka/frezowanie/f3-2-g01-interpolacja-liniowa

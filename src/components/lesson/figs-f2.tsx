@@ -1,5 +1,6 @@
 import { Code, Fig, mapper, Step, T } from "@/components/fig";
 import { Ostrza, Zespol } from "@/components/fig-narzedzia";
+import { ObrotyFreza } from "@/components/figs-lazy";
 
 /* Rysunki modułu F2 — wrzeciono i narzędzie. Styl i kolory z fig.tsx. */
 
@@ -9,7 +10,7 @@ export function ToolChange() {
   const len = [0, 90, 82, 100, 86, 108], sr = [0, 10, 16, 8, 12, 10], typ = ["frez", "frez", "frez", "wiertlo", "gwintownik", "wiertlo"] as const;
   return (
     <Fig id="f21tc" code="T M06" title="Magazyn narzędzi i wymiana" h={236} legend={["acc", "cons"]}
-      caption={<><b>T2</b> każe magazynowi podać narzędzie nr 2 do pozycji wymiany, a dopiero <b>M06</b> zamienia je z narzędziem we wrzecionie. Gniazdo 1 jest puste, bo T1 pracuje.</>}>
+      caption={<>Po słowie <b>T2</b> magazyn ustawia narzędzie nr 2 w pozycji wymiany, a kod <b>M06</b> zamienia je z narzędziem we wrzecionie. Gniazdo 1 jest puste, bo T1 pracuje.</>}>
       {(c) => (
         <g>
           <T x={16} y={24} cls="t-mut">magazyn</T>
@@ -33,7 +34,7 @@ export function ToolChange() {
           <T x={304} y={128} cls="t-b t-mono">T1</T>
 
           <path d="M 70 158 C 120 205, 240 205, 290 146" className="p-acc thick" markerEnd={c.a("acc")} markerStart={c.a("acc")} />
-          <T x={180} y={216} anchor="middle" cls="t-acc t-b t-mono">M06 — zamiana T1 ↔ T2</T>
+          <T x={180} y={216} anchor="middle" cls="t-acc t-b t-mono">M06: zamiana T1 ↔ T2</T>
           <line x1={67} y1={100} x2={67} y2={150} className="p-cons" />
         </g>
       )}
@@ -51,15 +52,15 @@ function Rot({ cx, dir }: { cx: number; dir: 3 | 4 }) {
       <g transform={cw ? undefined : `translate(${2 * cx} 0) scale(-1 1)`}><Ostrza x={cx} y={cy} d={58} obrot={40} okrag={false} /></g>
       <path d={d} className={cw ? "p-s2 thick" : "p-s3 thick"} markerEnd={`url(#f22sp-a-${cw ? "s2" : "s3"})`} />
       <T x={cx} y={30} anchor="middle" cls={cw ? "t-s2 t-b t-big t-mono" : "t-s3 t-b t-big t-mono"}>{cw ? "M03" : "M04"}</T>
-      <T x={cx} y={196} anchor="middle" cls="t-b">{cw ? "w prawo (zgodnie z zegarem)" : "w lewo (przeciwnie)"}</T>
+      <T x={cx} y={196} anchor="middle" cls="t-b">{cw ? "frez prawotnący" : "frez lewotnący"}</T>
     </g>
   );
 }
 
 export function SpindleDir() {
   return (
-    <Fig id="f22sp" code="M03 M04" title="Kierunek obrotów — widok od strony wrzeciona" h={212} legend={[["s2", "M03 — w prawo"], ["s3", "M04 — w lewo"]]}
-      caption={<>Kierunek ocenia się, patrząc od strony wrzeciona w stronę detalu — na frezarce pionowej z góry. Zwykłe frezy i wiertła prawoskrętne pracują na <b>M03</b>.</>}>
+    <Fig id="f22sp" code="M03 M04" title="Kierunek obrotów, widok od strony wrzeciona" h={212} legend={[["s2", "M03, w prawo"], ["s3", "M04, w lewo"]]}
+      caption={<>Na frezarce pionowej jest to widok z góry. Frez prawotnący pracuje przy <b>M03</b>, a lewotnący przy <b>M04</b>.</>}>
       {() => (
         <g>
           <Rot cx={95} dir={3} />
@@ -87,9 +88,9 @@ export function ToothFeed() {
   const ix = c1.x + d / 2, iy = Math.sqrt(r * r - (d / 2) ** 2);
   const yAe = c2.y - r + 22;
   return (
-    <Fig id="f23fz" code="fz" title="fz to przesunięcie, h to grubość wióra" h={262} legend={["cut", "acc"]}
+    <Fig id="f23fz" code="fz" znak="bez skali" znakOpis="Posuw na ostrze jest powiększony, aby było widać różnicę. Tor ostrza jest uproszczony do okręgu." title="Posuw na ostrze fz i grubość wióra h" h={262} legend={["cut", "acc"]}
       notes={<Code k="acc">vf = fz · z · n</Code>}
-      caption={<>Model uproszczony w przesadzonej skali: punkty 1 i 2 to środek freza w chwili pracy dwóch kolejnych ostrzy, oddalone o <b>fz</b>. Ostrze 2 zbiera sierp materiału, którego grubość <b>h</b> maleje od fz w kierunku posuwu do zera przy boku freza.</>}>
+      caption={<>Punkty 1 i 2 to położenia środka freza podczas pracy dwóch kolejnych ostrzy, odległe o <b>fz</b>. Grubość wióra <b>h</b> jest równa fz w kierunku posuwu i maleje do zera przy boku freza.</>}>
       {(c) => (
         <g>
           <path d={`M ${ix} ${c1.y - iy} A ${r} ${r} 0 1 1 ${ix} ${c1.y + iy} A ${r} ${r} 0 0 0 ${ix} ${c1.y - iy} Z`} className="p-fill-acc" />
@@ -110,7 +111,7 @@ export function ToothFeed() {
           <T x={P2.x + 6} y={P2.y - 2} cls="t-acc t-b">h &lt; fz</T>
           {/* granica małego ae */}
           <line x1={c2.x - 30} y1={yAe} x2={c2.x + r + 70} y2={yAe} className="p-cons" strokeDasharray="5 4" />
-          <T x={c2.x + r + 70} y={yAe + 14} anchor="end" cls="t-mut t-sm">granica małego ae</T>
+          <T x={c2.x + r + 70} y={yAe + 14} anchor="end" cls="t-mut t-sm">mała szerokość ae</T>
           {/* kierunek posuwu */}
           <line x1={c2.x + r + 14} y1={c2.y + 60} x2={c2.x + r + 84} y2={c2.y + 60} className="p-cut thick" markerEnd={c.a("cut")} />
           <T x={c2.x + r + 49} y={c2.y + 52} anchor="middle" cls="t-cut t-b">posuw vf</T>
@@ -133,13 +134,13 @@ export function Coolant() {
         <path d={`M ${x0 + 8} 70 L ${x0 + 40} 88 L ${x0 + 46} 98`} className="cool-pipe" />
         {[0, 1, 2, 3].map((k) => <line key={k} x1={x0 + 48} y1={100 + k * 2} x2={x0 + 72} y2={128 + k * 5} className="cool-jet" />)}
       </>}
-      <T x={x0 + 85} y={206} anchor="middle" cls="t-b">{through ? "przez wrzeciono" : "zalewowe — M08"}</T>
+      <T x={x0 + 85} y={206} anchor="middle" cls="t-b">{through ? "przez wrzeciono" : "zalewowe, M08"}</T>
       <T x={x0 + 85} y={220} anchor="middle" cls="t-mut t-sm">{through ? "kod zależy od maszyny" : "dysza obok narzędzia"}</T>
     </g>
   );
   return (
-    <Fig id="f24cl" code="M08" title="Chłodziwo zalewowe i przez wrzeciono" h={232}
-      caption={<>Chłodziwo zalewowe podaje dysza z zewnątrz. Chłodziwo przez wrzeciono płynie kanałami w narzędziu prosto do ostrza — przydaje się przy głębokich otworach.</>}>
+    <Fig id="f24cl" code="M08" title="Chłodzenie zalewowe i przez wrzeciono" h={232}
+      caption={<>Przy chłodzeniu zalewowym strumień podaje dysza obok narzędzia. Przy chłodzeniu przez wrzeciono chłodziwo płynie kanałami w narzędziu do ostrzy, co pomaga na przykład w głębokich otworach.</>}>
       {() => <g>{panel(4, false)}{panel(184, true)}</g>}
     </Fig>
   );
@@ -154,10 +155,10 @@ export function PlateFeeds() {
   const m = mapper(R, [10, 8, 340, 214]);
   const r = 5;
   return (
-    <Fig id="f23pf" code="F" title="Gdzie który posuw — płytka z góry" h={240} legend={["cut", "plyta", "allow"]}
+    <Fig id="f23pf" code="F" title="Posuwy przy obróbce boku płytki, widok z góry" h={240} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">1  G01 Z-5. F150</Code><Code k="cut">2  G01 X-5. F400</Code><Code k="cut">3  G01 Y55.</Code></>}
-      caption={<>Półfabrykat 84 × 54 ma po 2 mm naddatku na każdy bok konturu gotowego 80 × 50, a zero W leży w jego lewym dolnym narożniku.</>}
-      marks={[<>frez ⌀10 schodzi na Z−5 w X−20 Y10; krawędź freza jest 13 mm od półfabrykatu: ruch w powietrzu</>, <>dojazd do X−5: na ostatnich 2 mm krawędź freza wchodzi w naddatek i staje na konturze gotowym X0, dlatego F400 pada już w tym bloku</>, <>ruch wzdłuż Y zbiera obwodem pas naddatku szerokości 2 mm; F400 działa dalej, bo F jest modalne</>]}>
+      caption={<>Półfabrykat 84 × 54 mm ma po 2 mm naddatku na każdy bok konturu gotowego 80 × 50 mm. Punkt W leży w narożniku konturu gotowego.</>}
+      marks={[<>zejście na Z−5 obok półfabrykatu z posuwem F150, frez nie skrawa</>, <>dojazd do X−5 z posuwem F400, na ostatnich 2 mm krawędź freza wchodzi w naddatek</>, <>ruch wzdłuż osi Y usuwa pas naddatku o szerokości 2 mm, nadal z posuwem F400</>]}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
@@ -186,7 +187,7 @@ export function PlateFeeds() {
           <T x={m.X(-5) + 2} y={m.Y(55) - 6} cls="t-mono t-sm">Y55</T>
           {/* opis naddatku */}
           <line x1={m.X(-1)} y1={m.Y(44)} x2={m.X(5)} y2={m.Y(57)} className="p-cons" />
-          <T x={m.X(6)} y={m.Y(57) - 2} cls="t-sm">naddatek 2 mm — półfabrykat 84 × 54</T>
+          <T x={m.X(6)} y={m.Y(57) - 2} cls="t-sm">naddatek 2 mm na bok</T>
         </g>
       )}
     </Fig>
@@ -222,10 +223,10 @@ function Timeline({ rows, bars, ticks, steps }: { rows: string[]; bars: Bar[]; t
 /* ================= F2.1: przykład — dwa narzędzia, magazyn pracuje w tle ================= */
 export function ToolTimeline() {
   return (
-    <Fig id="f21tl" code="T M06" title="Wymiana i przygotowanie narzędzia w czasie" h={176}
-      notes={<><Code k="acc">T1 M06 → T2 → … M05 → M06</Code></>}
-      caption={<>Oś pozioma to kolejność bloków: <b>T2 przygotowuje</b> narzędzie (jeśli magazyn obsługuje preselekcję), <b>M06 wymienia</b>.</>}
-      marks={[<>wymiana na T1</>, <><code>T2</code> obraca magazyn i ustawia nawiertak w pozycji wymiany, podczas gdy frez T1 już skrawa</>, <>po obróbce odjazd i stop wrzeciona</>, <><code>M06</code> zamienia narzędzia od razu, bez czekania na magazyn</>]}>
+    <Fig id="f21tl" code="T M06" znak="uproszczony" znakOpis="Oś pozioma pokazuje kolejność bloków, a nie czas ich trwania." title="Przygotowanie i wymiana narzędzia" h={176}
+      notes={<><Code k="acc">T1 M06 → T2 → … M05 → T2 M06</Code></>}
+      caption={<>Górny pasek pokazuje, co dzieje się we wrzecionie, a dolny pracę magazynu z preselekcją.</>}
+      marks={[<>wymiana na frez T1</>, <>magazyn ustawia T2 w pozycji wymiany, a program przechodzi do pracy freza</>, <>po obróbce odjazd i zatrzymanie wrzeciona</>, <>wymiana na T2 bez czekania na magazyn</>]}>
       {() => (
         <Timeline rows={["wrzeciono", "magazyn"]}
           bars={[
@@ -245,49 +246,19 @@ export function ToolTimeline() {
 /* ================= F2.4: przykład — kiedy płynie chłodziwo ================= */
 export function CoolantTimeline() {
   return (
-    <Fig id="f24tl" code="M08 M09" title="Chłodziwo w programie płytki" h={222}
+    <Fig id="f24tl" code="M08 M09" znak="uproszczony" znakOpis="Oś pozioma pokazuje kolejność bloków, a nie czas ich trwania." title="Chłodziwo w programie płytki" h={222}
       notes={<><Code k="acc">S2500 M03 → M08 → … → G00 Z5. → M09 → M05</Code></>}
-      caption={<>Oś pozioma to kolejność bloków programu płytki.</>}
-      marks={[<>obroty</>, <>chłodziwo płynie, zanim frez dojedzie do materiału</>, <>po konturze odjazd w Z</>, <>najpierw M09, potem M05 — kolejność przyjęta w kursie na koniec operacji</>]}>
+      caption={<>Kolejne paski pokazują, kiedy obraca się wrzeciono, kiedy porusza się frez i kiedy płynie chłodziwo.</>}
+      marks={[<>włączenie obrotów</>, <>włączenie chłodziwa przed dojazdem do przedmiotu</>, <>odjazd w osi Z po obróbce konturu</>, <>wyłączenie chłodziwa, a potem zatrzymanie wrzeciona</>]}>
       {() => (
         <Timeline rows={["wrzeciono", "ruch", "chłodziwo"]}
           bars={[
             { row: 0, x0: 0, x1: 90, t: "obroty M03", cls: "p-fill-acc" },
-            { row: 1, x0: 28, x1: 62, t: "najazd i kontur", cls: "p-fill-s2" },
-            { row: 2, x0: 13, x1: 76, t: "M08 — ciecz płynie", cls: "p-fill-arc" },
+            { row: 1, x0: 28, x1: 62, t: "dojazd, kontur", cls: "p-fill-s2" },
+            { row: 2, x0: 13, x1: 76, t: "chłodziwo płynie", cls: "p-fill-arc" },
           ]}
-          ticks={[[0, "M03"], [13, "M08"], [28, "najazd"], [62, "Z5."], [76, "M09"], [90, "M05"]]}
+          ticks={[[0, "M03"], [13, "M08"], [28, "dojazd"], [62, "Z5."], [76, "M09"], [90, "M05"]]}
           steps={[[3, 0, 1], [13, 2, 2], [62, 1, 3], [76, 2, 4]]} />
-      )}
-    </Fig>
-  );
-}
-
-/* ================= F2.2: przykład — obroty wyliczone a limit maszyny ================= */
-export function SpindleLimit() {
-  const W = 230, max = 10000, X = (v: number) => 96 + (v / max) * W;
-  const rows: [string, number, string][] = [["stal C45", 2546, "S2500"], ["aluminium", 9549, "S8000"]];
-  return (
-    <Fig id="f22lm" code="S" title="Wyliczone S a maksimum wrzeciona" h={150}
-      notes={<><Code k="acc">stal: S2500 M03</Code><Code k="acc">aluminium: S8000 M03 → vc ≈ 251</Code></>}
-      caption={<>Słupek to obroty z wzoru dla freza ⌀10, pionowa kreska — przyjęty limit 8000 obr/min (wrzeciono, oprawka i frez). Część ponad limitem (czerwona) jest nieosiągalna, więc w programie stoi S8000, a skrawanie idzie z mniejszą vc.</>}>
-      {() => (
-        <g>
-          {rows.map(([n, v, s], i) => {
-            const y = 26 + i * 40, cut = Math.min(v, 8000);
-            return (
-              <g key={n}>
-                <T x={88} y={y + 15} anchor="end" cls="t-sm">{n}</T>
-                <rect x={X(0)} y={y} width={X(cut) - X(0)} height={22} rx={4} className="p-fill-acc" />
-                {v > 8000 && <rect x={X(8000)} y={y} width={X(v) - X(8000)} height={22} rx={4} className="p-fill-bad" />}
-                <T x={X(v) + 6} y={y + 15} cls="t-mono t-sm">{v}</T>
-                <T x={X(cut) - 6} y={y + 15} anchor="end" cls="t-acc t-b t-mono t-sm">{s}</T>
-              </g>
-            );
-          })}
-          <line x1={X(8000)} y1={14} x2={X(8000)} y2={112} className="p-bad" />
-          <T x={X(8000)} y={126} anchor="middle" cls="t-bad t-sm t-b">max 8000 obr/min</T>
-        </g>
       )}
     </Fig>
   );
@@ -300,6 +271,6 @@ export const f2Figs = {
   "f23-feeds": () => <PlateFeeds />,
   "f24-coolant": () => <Coolant />,
   "f21-time": () => <ToolTimeline />,
-  "f22-limit": () => <SpindleLimit />,
+  "f22-limit": () => <ObrotyFreza />,
   "f24-time": () => <CoolantTimeline />,
 };

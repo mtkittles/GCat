@@ -149,7 +149,7 @@ M30`;
 describe("raport #80 — kontrprzykłady R1–R6 są odrzucane", () => {
   it("R1 F2.1: brak drugiej wymiany — nawiercanie wykonuje T1", () => {
     const f = failed(f2_1, R1);
-    expect(f.some((l) => l.startsWith("Nawiercanie w X12 Y10"))).toBe(true);
+    expect(f.some((l) => l.startsWith("Otwór w X12 Y10"))).toBe(true);
   });
   it("R2 F3.1: błędny dojazd XYZ, poprawna para dopisana później", () => {
     const r = run(f3_1, R2);

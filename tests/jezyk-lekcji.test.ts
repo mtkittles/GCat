@@ -12,10 +12,10 @@ import type { LessonDoc } from "@/lib/lesson";
   Język lekcji (audyt 2026-12-25, paczka 8, zasady w docs/jezyk.md). Test pilnuje modułów już przepisanych;
   po przepisaniu kolejnego dopisuje się go do GOTOWE.
 */
-const GOTOWE = ["P"];
+const GOTOWE = ["P", "F0", "F1", "F2"];
 
-/** pola, które nie są zdaniami: adresy, programy, wzorce sprawdzania, identyfikatory */
-const POMIN = new Set(["id", "slug", "code", "src", "program", "starter", "solution", "checks", "template", "answers", "answer", "kind", "t", "review", "loc", "url", "f", "fig", "mode", "story", "line", "stock"]);
+/** pola, które nie są zdaniami: adresy, programy, wzorce sprawdzania, identyfikatory, legenda wzoru („symbol — znaczenie; …”) */
+const POMIN = new Set(["id", "slug", "code", "src", "program", "starter", "solution", "checks", "template", "answers", "answer", "kind", "t", "review", "loc", "url", "f", "fig", "mode", "story", "line", "stock", "legend"]);
 function teksty(x: unknown, sciezka = ""): [string, string][] {
   if (typeof x === "string") return [[sciezka, x]];
   if (Array.isArray(x)) return x.flatMap((v, i) => teksty(v, `${sciezka}[${i}]`));
@@ -39,7 +39,7 @@ const liczba = (s: string) => Number(s.replace(",", ".").replace("−", "-"));
 const pytania = lekcje.flatMap((d) => [...d.quiz, ...d.practice.flatMap((p) => (p.kind === "drill" ? p.questions : []))].map((q) => ({ id: d.id, q })));
 
 describe("język przepisanych modułów", () => {
-  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(6); });
+  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(18); });
   it.each(ZLE)("lekcje: bez błędu „%s”", (_, re) => {
     expect(lekcje.flatMap((d) => teksty(d).filter(([, s]) => re.test(czysto(s))).map(([k, s]) => `${d.id}${k}: ${s}`))).toEqual([]);
   });

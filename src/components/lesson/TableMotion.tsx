@@ -1,4 +1,5 @@
 "use client";
+import { Zespol } from "@/components/fig-narzedzia";
 import PasekRysunku from "@/components/PasekRysunku";
 import { Odtworz, Przywroc, Suwak } from "@/components/sterowanie";
 import { useEffect, useId, useRef, useState } from "react";
@@ -21,10 +22,9 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
   const partX = X0 - 20 * U; // W na lewej krawędzi detalu, narzędzie startuje 20 mm na prawo od W
   return (
     <svg viewBox="0 0 360 170" role="img"
-      aria-label={mode === "table" ? `Stół przesunięty o ${x} mm w lewo, narzędzie stoi` : `Narzędzie ${x} mm w prawo względem detalu`}>
+      aria-label={mode === "table" ? `Stół przesunięty o ${x} mm w lewo, wrzeciono nieruchome` : `Narzędzie ${x} mm w prawo względem przedmiotu`}>
       {/* wrzeciono z narzędziem: u góry stoi w miejscu, u dołu przesuwa się względem detalu */}
-      <rect x={toolX - 18} y={8} width={36} height={34} rx={3} className="tm-spindle" />
-      <rect x={toolX - 6} y={42} width={12} height={44} className="tm-tool" />
+      <Zespol id={`tm-${mode}`} x={toolX} yN={36} s={0.6} L={50 / 0.6} d={12} wrz={26} />
       <circle cx={toolX} cy={86} r={2.6} className="tm-tip" />
       <g transform={`translate(${tableShift} 0)`}>
         <rect x={10} y={118} width={450} height={18} className="tm-table" />
@@ -37,7 +37,7 @@ function Panel({ x, mode }: { x: number; mode: "table" | "tool" }) {
         <g className="tm-arrow">
           <line x1={250} y1={154} x2={250 - 34} y2={154} />
           <path d={`M ${250 - 40} 154 l 8 -4.5 v 9 z`} />
-          <text x={256} y={158}>stół jedzie w X−</text>
+          <text x={256} y={158}>ruch stołu w lewo</text>
         </g>
       ) : (
         <g className="tm-arrow">
@@ -74,14 +74,14 @@ function TableMotion() {
   const xr = Math.round(x);
   return (
     <figure className="fig tm">
-      <PasekRysunku code="X" title="Ten sam blok G01 X60. — dwa sposoby patrzenia" skala={false} />
+      <PasekRysunku code="X" title="Ruch stołu i ruch narzędzia w bloku G01 X60." skala={false} />
       <div className="fz tm-panels">
         <div>
-          <p className="tm-k">Na maszynie: jedzie stół, wrzeciono stoi</p>
+          <p className="tm-k">Na maszynie: przesuwa się stół, wrzeciono jest nieruchome</p>
           <Panel x={x} mode="table" />
         </div>
         <div>
-          <p className="tm-k">Względem detalu: jedzie narzędzie</p>
+          <p className="tm-k">Względem przedmiotu: przemieszcza się narzędzie</p>
           <Panel x={x} mode="tool" />
         </div>
       </div>
@@ -92,7 +92,7 @@ function TableMotion() {
           <Przywroc zmienione={x !== 0} onClick={() => { setPlaying(false); setX(0); }} />
         </div>
       </div></div>
-      <figcaption className="fig-cap">Program: narzędzie z X20 do X60 względem zera <b>W</b> na detalu. Na frezarce z ruchomym stołem silnik osi X przesuwa stół o 40 mm w lewo, a narzędzie stoi. Względem detalu to ruch narzędzia o 40 mm w prawo, czyli <b>X+</b>. Odczyt X jest w obu widokach ten sam, bo sterowanie pokazuje położenie narzędzia względem detalu.</figcaption>
+      <figcaption className="fig-cap">Narzędzie ma przejść z X20 do X60. Stół przesuwa się o 40 mm w lewo, co odpowiada ruchowi narzędzia względem przedmiotu o 40 mm w kierunku <b>X+</b>. Odczyt X jest w obu widokach taki sam.</figcaption>
     </figure>
   );
 }

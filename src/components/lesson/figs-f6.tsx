@@ -16,7 +16,7 @@ export function FacePass() {
   const r = 31.5;
   return (
     <Fig id="f61fp" code="⌀63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "plyta"]}
-      notes={<><Code k="acc">ae = 50 z 63 mm ≈ 79% D</Code><Code k="cut">G01 X120. F800</Code></>}
+      notes={<><Code k="acc">ae = 50 z 63 mm ≈ 79% D</Code><Code k="cut">G01 X120. F400</Code></>}
       caption={<>Głowica startuje i kończy poza detalem — w całości, z zapasem. Oś jedzie środkiem płytki, więc po obu stronach zostaje po 6,5 mm wystającej głowicy, a ostrza wchodzą w materiał na cienkim wiórze.</>}>
       {(c) => (
         <g>
