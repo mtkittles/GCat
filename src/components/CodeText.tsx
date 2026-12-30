@@ -1,6 +1,7 @@
 import Term from "./ui/Term";
 import { motionClass } from "@/lib/motionClass";
 import { gcodes } from "@/lib/gcodes";
+import { zlamWezel } from "@/lib/jsx/wezel";
 
 /*
   Jednolity tekst kart: **pogrubienie**, `kod`, [[pojęcie]] / [[klucz|tekst]]
@@ -42,5 +43,5 @@ export default function CodeText({ text, self = [] }: { text: string; self?: str
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(...codes(text.slice(last), selfSet, key));
-  return <>{out}</>;
+  return <>{zlamWezel(out)}</>; // akapit widzi tu sam komponent, więc łamanie wierszy dostaje własny tekst
 }

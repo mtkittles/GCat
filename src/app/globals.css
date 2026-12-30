@@ -1074,6 +1074,8 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .pager-label small { font: 500 var(--fs-small)/1.3 var(--font-sans); color: var(--muted); }
 .pager-pos { font: 600 var(--fs-label)/1 var(--font-mono); color: var(--muted); padding: 0 .2rem; }
 .pager-pos i { font-style: normal; opacity: .5; margin: 0 1px; }
+/* wąski telefon: długie słowo („charakterystyczne:”) nie zachodzi na strzałkę */
+@media (max-width: 420px) { .pager { gap: .2rem; } .pager-btn { gap: .15rem; padding-inline: .4rem; } .pager-btn svg { width: 14px; height: 14px; } .pager-pos { padding: 0; } }
 @media (max-width: 380px) { .pager-label { font-size: var(--fs-label); } }
 
 /* ---------- wyszukiwarka pełnoekranowa (mobile) ---------- */
@@ -1542,6 +1544,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 /* test */
 .quiz { display: grid; gap: .8rem; padding: 1rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); }
 .quiz-q { font-family: var(--font-sans); font-size: var(--fs-h3); font-weight: 600; line-height: 1.45; letter-spacing: -.005em; }
+.quiz-pyt { display: block; margin-top: .45em; } /* pytanie pod opisem sytuacji zaczyna się od nowego wiersza */
 .quiz-opts { display: grid; gap: .45rem; }
 .quiz-opt { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: .6rem; text-align: left; padding: .65rem .75rem; min-height: 48px; border-radius: var(--radius-lg); border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font-size: var(--fs-text); }
 .quiz-opt:not(:disabled):hover { border-color: var(--ink-2); }
