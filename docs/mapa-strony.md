@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 93, 228 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 599 |
+| Źródła w rejestrze | 602 |
 
 ## Drzewko
 
@@ -215,21 +215,21 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │       │   ├── T3.1 G00: ruch szybki na tokarce  →  /nauka/toczenie/t3-1-g00-ruch-szybki
 │       │   ├── T3.2 G01: przejścia zgrubne i kontur z fazami  →  /nauka/toczenie/t3-2-g01-fazy-promienie
 │       │   └── T3.3 G02, G03: łuki na tokarce  →  /nauka/toczenie/t3-3-g02-g03-glowica
-│       ├── T4. Korekcja promienia płytki
-│       │   ├── T4.1 G41 i G42 na tokarce  →  /nauka/toczenie/t4-1-g41-g42-tokarka
-│       │   └── T4.2 Kierunek ostrza  →  /nauka/toczenie/t4-2-kierunek-ostrza
+│       ├── T4. Korekcja promienia ostrza
+│       │   ├── T4.1 G41, G42, G40: korekcja promienia ostrza  →  /nauka/toczenie/t4-1-g41-g42-tokarka
+│       │   └── T4.2 Kierunek ostrza: R i T w tabeli korekcji  →  /nauka/toczenie/t4-2-kierunek-ostrza
 │       ├── T5. Cykle zgrubne
-│       │   ├── T5.1 G71 i G70  →  /nauka/toczenie/t5-1-g71-g70
-│       │   ├── T5.2 G72 — planowanie  →  /nauka/toczenie/t5-2-g72-planowanie
-│       │   └── T5.3 CYCLE95 w Sinumeriku  →  /nauka/toczenie/t5-3-cycle95-sinumerik
+│       │   ├── T5.1 G71, G70: cykl zgrubny i wykańczający  →  /nauka/toczenie/t5-1-g71-g70
+│       │   ├── T5.2 G72: przejścia poprzeczne  →  /nauka/toczenie/t5-2-g72-planowanie
+│       │   └── T5.3 CYCLE95: obróbka konturu na SINUMERIK  →  /nauka/toczenie/t5-3-cycle95-sinumerik
 │       ├── T6. Rowki i wiercenie osiowe
-│       │   ├── T6.1 G75 — rowki  →  /nauka/toczenie/t6-1-g75-rowki
-│       │   └── T6.2 G74 — wiercenie osiowe  →  /nauka/toczenie/t6-2-g74-wiercenie-osiowe
-│       ├── T7. Gwintowanie
-│       │   ├── T7.1 G76 — cykl gwintowania  →  /nauka/toczenie/t7-1-g76-gwintowanie
-│       │   └── T7.2 G32 i G33  →  /nauka/toczenie/t7-2-g32-g33
+│       │   ├── T6.1 G75: toczenie rowków  →  /nauka/toczenie/t6-1-g75-rowki
+│       │   └── T6.2 G74: wiercenie w osi  →  /nauka/toczenie/t6-2-g74-wiercenie-osiowe
+│       ├── T7. Toczenie gwintu
+│       │   ├── T7.1 G76: cykl toczenia gwintu  →  /nauka/toczenie/t7-1-g76-gwintowanie
+│       │   └── T7.2 G32, G33: jedno przejście gwintu  →  /nauka/toczenie/t7-2-g32-g33
 │       ├── T8. Podprogramy
-│       │   └── T8.1 Podprogramy na tokarce  →  /nauka/toczenie/t8-1-podprogramy-tokarka
+│       │   └── T8.1 M98, M99: podprogram na tokarce  →  /nauka/toczenie/t8-1-podprogramy-tokarka
 │       └── T9. Zadanie końcowe
 │           └── T9.1 Zadanie końcowe: nowy wałek  →  /nauka/toczenie/t9-1-zadanie-koncowe-walek
 ├── Kody G i M (55 kart)  →  /kody
@@ -700,7 +700,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Ramka tolerancji, bazy i pole tolerancji](https://gcat.pl/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy) | 589 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Tolerancje kształtu](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu) | 596 | 5 | 0 | 0 | 9 | średni | szkic |
-| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 545 | 4 | 0 | 0 | 6 | średni | szkic |
+| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 548 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 706 | 5 | 0 | 0 | 6 | średni | szkic |
 | [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 548 | 2 | 0 | 0 | 6 | średni | szkic |
 | [Profil linii i profil powierzchni](https://gcat.pl/pomiar/tolerancje-geometryczne/profil) | 555 | 2 | 0 | 0 | 5 | zaawansowany | szkic |
