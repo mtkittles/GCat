@@ -103,4 +103,4 @@ Kroje: Inter 103 → 42 KB, Sora 33 → 27 KB, JetBrains Mono 42 → 38 KB. Adre
 
 Search Console (stan danych 25.12): 408 zindeksowanych, 79 niezindeksowanych: 46 stron alternatywnych z kanonicznym (najpewniej warianty `/symulator?…`), 15 wykrytych i 15 zeskanowanych bez indeksu, 2 noindex, 1 przekierowanie.
 
-Rezerwa: arkusze stylów ok. 123 KiB na każdej stronie, z czego strona główna używa ok. jednej ósmej (podział według działów, wymaga porównania wyglądu wszystkich stron).
+Rezerwa: arkusze stylów ok. 123 KiB na każdej stronie, z czego strona główna używa na telefonie ok. 11% (podział według działów, wymaga porównania wyglądu wszystkich stron).
