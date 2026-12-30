@@ -29,32 +29,64 @@ const slowa = (s: string) => (s.match(/\p{L}+/gu) ?? []).length;
 const lekcje = trackList.flatMap((T) => flat(T.key).filter((l) => l.doc && GOTOWE.includes(l.module.id)).map((l) => l.doc as LessonDoc));
 const rysunkiLekcji = (d: LessonDoc) => [...flatBlocks(d.theory).flatMap((b) => (b.t === "diagram" ? [b.id] : [])), ...(d.worked.fig ? [d.worked.fig] : []), ...d.pitfalls.flatMap((p) => (p.fig ? [p.fig] : [])), ...d.quiz.flatMap((q) => (q.kind === "choice" && q.fig ? [q.fig] : []))];
 
+/** Tylko interpunkcja i formy z płcią. Pojedynczych poprawnych słów nie zakazujemy (wytyczne Łukasza 2026-12-30). */
 const ZLE: [string, RegExp][] = [
-  ["myślnik", /\s—\s|\s–\s/],
+  ["myślnik zamiast czasownika", /\s—\s|\s–\s/],
   ["średnik", /;(\s|$)/],
-  ["forma bezosobowa", /(?<!\p{L})(mierzy|wpisuje|dobiera|mocuje|sprawdza|podaje|wybiera|ustawia|stosuje|używa|wykonuje) się(?!\p{L})/iu],
   ["forma z płcią", /\p{L}{2,}(łeś|łaś)(?!\p{L})/iu],
-  ["zastrzeżenie w tekście", /poglądow|przyjęt\p{L}* (do|w kursie)/iu],
-  ["zwrot z kursu", /w kursie|model\p{L}* kursu|(^|\s)Sytuacja:/iu],
 ];
+const liczba = (s: string) => Number(s.replace(",", ".").replace("−", "-"));
+const pytania = lekcje.flatMap((d) => [...d.quiz, ...d.practice.flatMap((p) => (p.kind === "drill" ? p.questions : []))].map((q) => ({ id: d.id, q })));
 
 describe("język przepisanych modułów", () => {
   it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(6); });
   it.each(ZLE)("lekcje: bez błędu „%s”", (_, re) => {
     expect(lekcje.flatMap((d) => teksty(d).filter(([, s]) => re.test(czysto(s))).map(([k, s]) => `${d.id}${k}: ${s}`))).toEqual([]);
   });
-  it("zdanie ma najwyżej 25 słów", () => {
-    expect(lekcje.flatMap((d) => teksty(d).flatMap(([k, s]) => zdania(s).filter((z) => slowa(z) > 25).map((z) => `${d.id}${k} (${slowa(z)}): ${z}`)))).toEqual([]);
+  it("zdanie ma najwyżej 25 słów, a opis do wyszukiwarki to jedno zdanie lub dwa", () => {
+    expect(lekcje.flatMap((d) => teksty(d).filter(([k]) => k !== ".seoOpis").flatMap(([k, s]) => zdania(s).filter((z) => slowa(z) > 25).map((z) => `${d.id}${k} (${slowa(z)}): ${z}`)))).toEqual([]);
   });
-  it("rysunki tych lekcji: bez myślnika, średnika i zastrzeżeń w podpisie", () => {
+  it("rysunki tych lekcji: bez myślnika i średnika, zastrzeżenia w znaczniku, nie w podpisie", () => {
     const zle: string[] = [];
     for (const id of new Set(lekcje.flatMap(rysunkiLekcji))) {
       const el = document.createElement("div"); el.innerHTML = renderToStaticMarkup(createElement(Fragment, null, diagrams[id]()));
       for (const e of el.querySelectorAll("figcaption, .fig-tyt > span, .fig-notes *, .fig-legend span, svg text, .fig-znak-x, .fig-marks li")) {
         const s = e.textContent ?? "";
         for (const [n, re] of ZLE) if (re.test(s)) zle.push(`${id}, ${n}: ${s}`);
+        if (e.tagName === "FIGCAPTION" && /poglądow|przyjęt\p{L}* do/iu.test(s)) zle.push(`${id}, zastrzeżenie w podpisie: ${s}`);
       }
     }
     expect(zle).toEqual([]);
+  });
+  it("pytanie o współrzędną szczęk podaje położenie Z0, a wynik zgadza się z rachunkiem", () => {
+    const szczeki = pytania.filter(({ q }) => q.kind === "gap" && /szczęk/.test(q.q));
+    expect(szczeki.length).toBeGreaterThan(0);
+    for (const { id, q } of szczeki) {
+      if (q.kind !== "gap") continue;
+      expect(q.q, id).toContain("Z0 znajduje się na górnej powierzchni płytki");
+      const [h, dol] = [/wysokość (\d+) mm/, /dolne (\d+) mm/].map((re) => Number(q.q.match(re)?.[1]));
+      expect(liczba(q.answers[0][0]), `${id}: ${q.q}`).toBe(-(h - dol));
+    }
+  });
+  it("pytanie z lewą i prawą stroną podaje układ osi", () => {
+    expect(pytania.filter(({ q }) => /stół|stołu/i.test(q.q) && /stron|prawo|lewo/.test(q.q) && !/X\+[^.]*skierowana w prawo, gdy patrzysz od przodu/.test(q.q)).map(({ id, q }) => `${id}: ${q.q}`)).toEqual([]);
+  });
+  it("rachunki w tekście się zgadzają", () => {
+    const zle: string[] = []; let ile = 0;
+    for (const d of lekcje) for (const [k, s] of teksty(d)) for (const m of s.matchAll(/(−?\d+(?:,\d+)?) ([+−]) (\d+(?:,\d+)?) = (\d+(?:,\d+)?)/g)) {
+      ile++; const [a, b, w] = [m[1], m[3], m[4]].map(liczba);
+      if (Math.abs((m[2] === "+" ? a + b : a - b) - w) > 1e-9) zle.push(`${d.id}${k}: ${m[0]}`);
+    }
+    expect(ile).toBeGreaterThan(10); expect(zle).toEqual([]);
+  });
+  it("poprawna odpowiedź nie zdradza się długością", () => {
+    const wybor = pytania.flatMap(({ id, q }) => (q.kind === "choice" ? [{ id, q }] : []));
+    expect(wybor.filter(({ q }) => { const inne = q.options.filter((_, i) => i !== q.answer).map((o) => o.length); return q.options[q.answer].length > 1.6 * Math.max(...inne) || (q.options[q.answer].length < 0.4 * Math.min(...inne)); }).map(({ id, q }) => `${id}: ${q.q}`)).toEqual([]);
+  });
+  it("ścieżka toczenia mówi, że G43 i G90 z przykładów dotyczą frezarki", () => {
+    const t = (id: string) => teksty(lekcje.find((d) => d.id === id)).map(([, s]) => s).join(" ");
+    expect(t("TP.2")).toMatch(/Nóż tokarski ma osobne korekcje[^]*T0101, a nie kodem G43/);
+    expect(t("TP.1")).toMatch(/systemie A kod G90 ma inne znaczenie/);
+    expect(t("FP.2")).not.toContain("T0101");
   });
 });

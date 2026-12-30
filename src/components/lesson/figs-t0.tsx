@@ -16,7 +16,7 @@ export function LatheMachine() {
   return (
     <Fig id="t01mc" code="T" title="Tokarka: przestrzeń robocza (widok od operatora, głowica tylna)" h={252} legend={["walek", "noz"]}
       notes={<><Code k="con">ruch główny: wrzeciono, uchwyt i przedmiot</Code><Code k="acc">ruchy posuwowe X i Z: suport z głowicą</Code><Code k="dim">konik: wyposażenie opcjonalne</Code></>}
-      caption={<>Wrzeciono obraca uchwyt z prętem wokół osi Z, a głowica z nożem jedzie na suporcie w osiach X i Z. W lekcjach głowica stoi za osią obrotu, a na niektórych maszynach przed nią.</>}
+      caption={<>Wrzeciono obraca uchwyt z prętem wokół osi Z, a głowica z nożem przemieszcza się na suporcie w osiach X i Z. W kursie głowica znajduje się za osią obrotu, a na niektórych tokarkach przed nią.</>}
       znak="uproszczony" znakOpis="Proporcje są jak na tokarce z uchwytem ⌀210. Wrzeciennik, głowica i konik są uproszczone.">
       {() => (
         <g>
