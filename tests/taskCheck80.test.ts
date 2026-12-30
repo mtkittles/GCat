@@ -154,7 +154,7 @@ describe("raport #80 — kontrprzykłady R1–R6 są odrzucane", () => {
   it("R2 F3.1: błędny dojazd XYZ, poprawna para dopisana później", () => {
     const r = run(f3_1, R2);
     expect(r.passed).toBe(false);
-    const a = r.checks.find((c) => c.label.startsWith("Najpierw XY wysoko"));
+    const a = r.checks.find((c) => c.label.startsWith("Najpierw przejazd w X i Y"));
     expect(a?.ok).toBe(false);
     expect(a?.detail).toMatch(/łączy XY/);
   });
@@ -221,14 +221,14 @@ describe("raport #80 — inne błędy celu ćwiczenia", () => {
   it("F3.2: obieg przeciwnie do ruchu wskazówek zegara", () => {
     const ccw = "G01 Z-5. F150\nG01 X-5. Y10. F400\nG01 Y-5.\nG01 X85.\nG01 Y55.\nG01 X-5.\nG01 Y10.";
     const src = task(f3_2).starter.replace("(DOPISZ: ZEJSCIE NA Z-5, DOJAZD DO X-5 I OBIEG KONTURU)\n", ccw);
-    expect(failed(f3_2, src).some((l) => l.startsWith("Obieg zgodnie"))).toBe(true);
+    expect(failed(f3_2, src).some((l) => l.startsWith("Obieg zgodny"))).toBe(true);
   });
   it("F3.3: naroża przez I/J zamiast R", () => {
     const s = sub(task(f3_3).solution, "G02 X10. Y55. R15.", "G02 X10. Y55. I15. J0.");
-    expect(failed(f3_3, s)).toContain("Każdy łuk zapisany przez R");
+    expect(failed(f3_3, s)).toContain("Każdy łuk zapisany z promieniem R");
   });
   it("F3.4: okrąg z dwóch półokręgów R", () => {
     const s = sub(task(f3_4).solution, "G02 I-10. J0. F300", "G02 X30. Y25. R10. F300\nG02 X50. Y25. R10.");
-    expect(failed(f3_4, s)).toContain("Okrąg zapisany przez I/J (bez R)");
+    expect(failed(f3_4, s)).toContain("Okrąg zapisany z I oraz J, bez R");
   });
 });

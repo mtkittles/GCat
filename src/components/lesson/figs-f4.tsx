@@ -1,16 +1,17 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
 import { Zespol } from "@/components/fig-narzedzia";
+import { RejestrD } from "@/components/figs-lazy";
 
-/* Rysunki modułu F4 — korekcje. Styl i kolory z fig.tsx. */
+/* Rysunki modułu F4: korekcje. Styl i kolory z fig.tsx. */
 
 /* ================= F4.1: długość narzędzia ================= */
 export function ToolLength() {
   const top = 176;
   const tools = [{ x: 90, L: 85.2, n: 1, h: "85.200" }, { x: 250, L: 102.7, n: 2, h: "102.700" }];
   return (
-    <Fig id="f41tl" code="G43 H" title="Dwa narzędzia, ten sam cel Z5" h={246} legend={["acc", "dim", "plyta"]}
-      notes={<><Code k="acc">pozycja N = Z programu + wartość z rejestru H</Code><Code k="dim">H1 — numer rejestru, 85,2 mm — liczba w nim zapisana</Code></>}
-      caption={<>Program podaje tylko, gdzie ma być czubek (Z5); H1 to numer rejestru, z którego sterowanie bierze 85,2 mm. Dla dłuższego narzędzia czoło wrzeciona N staje wyżej.</>}>
+    <Fig id="f41tl" code="G43 H" title="Dwa narzędzia na wysokości Z5" h={246} legend={["acc", "dim", "plyta"]}
+      notes={<><Code k="acc">N = Z z programu + wartość z rejestru H</Code><Code k="dim">H1: numer rejestru, 85,2 mm: zapisana w nim długość</Code></>}
+      caption={<>Oba narzędzia kończą się na wysokości Z5. Czoło wrzeciona N znajduje się nad nią o długość narzędzia, którą sterowanie odczytuje z rejestru.</>}>
       {(c) => (
         <g>
           <rect x={20} y={top} width={320} height={40} className="p-con plyta" />
@@ -48,10 +49,10 @@ export function CompPath() {
   const R: [number, number, number, number] = [-24, 92, -10, 60];
   const m = mapper(R, [10, 6, 340, 220]);
   return (
-    <Fig id="f42cp" code="G41" title="Program opisuje detal, sterowanie odsuwa środek freza" h={244} legend={["cut", "acc", "plyta"]}
+    <Fig id="f42cp" code="G41" title="Kontur z programu i tor środka freza" h={244} legend={["cut", "acc", "plyta"]}
       notes={<><Code k="cut">program: X0…X80, R10</Code><Code k="acc">środek freza: X−5…X85, R15</Code></>}
-      caption={<>Z <b>G41 D1</b> program podaje wymiary z rysunku, a sterowanie prowadzi środek freza z lewej strony konturu (patrząc w kierunku ruchu), odsunięty o promień z D1.</>}
-      marks={[<>dojazd z korekcją</>, <>lewa krawędź</>, <>naroże R10</>, <>kolejne naroża</>]}>
+      caption={<>Program podaje kontur przedmiotu. Sterowanie odsuwa środek freza na lewą stronę konturu o promień zapisany w rejestrze D1.</>}
+      marks={[<>dojazd z włączeniem korekcji</>, <>lewa krawędź</>, <>naroże R10</>, <>pozostałe krawędzie i naroża</>]}>
       {(c) => (
         <g>
           <path d={rr(m, 0, 0, 80, 50, 10)} className="p-con plyta" />
@@ -74,16 +75,17 @@ export function CompPath() {
 }
 
 /* ================= F4.3: najazd i odjazd po łuku ================= */
-export function LeadInOut() {
+/* Lekcja: płytka z narożem R10, łuk naroża kończy się w punkcie wejścia. Karta G40–G42: prostokąt z ostrym narożem (audyt kart §5.2). */
+export function LeadInOut({ ostre = false }: { ostre?: boolean }) {
   const R: [number, number, number, number] = [-26, 22, -6, 32];
   const m = mapper(R, [10, 6, 340, 226]);
   const arc = (x0: number, y0: number, x1: number, y1: number, r: number, cw: boolean) => `M ${m.X(x0)} ${m.Y(y0)} A ${r * m.u} ${r * m.u} 0 0 ${cw ? 1 : 0} ${m.X(x1)} ${m.Y(y1)}`;
-  // naroże X0 Y0 płytki jest ostre — program go nie zaokrągla (audyt kart §5.2)
-  const part = `M ${m.X(0)} ${m.Y(32)} L ${m.X(0)} ${m.Y(0)} L ${m.X(22)} ${m.Y(0)} L ${m.X(22)} ${m.Y(32)} Z`;
+  const naroze = ostre ? `L ${m.X(0)} ${m.Y(0)}` : `L ${m.X(0)} ${m.Y(10)} A ${10 * m.u} ${10 * m.u} 0 0 0 ${m.X(10)} ${m.Y(0)}`;
+  const part = `M ${m.X(0)} ${m.Y(32)} ${naroze} L ${m.X(22)} ${m.Y(0)} L ${m.X(22)} ${m.Y(32)} Z`;
   return (
-    <Fig id="f43io" code="G41 G40" title="Najazd i odjazd styczny — lewy dolny róg płytki" h={250} legend={["cut", "arc", "rap", "plyta"]}
+    <Fig id={ostre ? "f43io" : "f43naj"} code="G41 G40" title="Najazd na kontur i odjazd po łukach" h={250} legend={["cut", "arc", "plyta"]}
       notes={<><Code k="cut">G41 D1 G01 X-10. Y0.</Code><Code k="arc">G03 X0. Y10. R10.</Code><Code k="arc">G03 X-10. Y20. R10.</Code><Code k="cut">G40 G01 X-20. Y10.</Code></>}
-      caption={<>Frez wchodzi na kontur po łuku stycznym i tak samo z niego schodzi, więc nie zostawia śladu w miejscu wejścia. Korekcję włącza i wyłącza odcinek w powietrzu.</>}>
+      caption={<>Rysunek pokazuje tor zapisany w programie. Oba łuki są styczne do lewej krawędzi w punkcie X0 Y10, a korekcję włączają i wyłączają odcinki proste.</>}>
       {(c) => (
         <g>
           <path d={part} className="p-con plyta" />
@@ -105,8 +107,7 @@ export function LeadInOut() {
 
 /* ================= F4.1: dwa narzędzia, ten sam Z5 =================
    Współrzędne maszynowe Z (pionowo). G54 Z = −400 (pozycja N, gdy czoło wrzeciona leżałoby
-   na górnej powierzchni detalu), H1 = 85,2 (frez), H2 = 102,7 (wiertło) — długości od N do czubka,
-   zmierzone na presetterze. Program: G43 Hn Z5. dla obu narzędzi. */
+   na górnej powierzchni przedmiotu), H1 = 85,2 (frez), H2 = 102,7 (wiertło): długości od N do punktu programowanego. Program: G43 Hn Z5. dla obu narzędzi. */
 export function TwoLengths() {
   const R: [number, number, number, number] = [0, 200, -418, -268];
   const m = mapper(R, [8, 8, 344, 250]);
@@ -117,9 +118,9 @@ export function TwoLengths() {
   ];
   const fmt = (v: number) => v.toFixed(1).replace(".", ",").replace("-", "−");
   return (
-    <Fig id="f41tw" code="G43" title="Ten sam Z5, różne pozycje wrzeciona" h={268} legend={["dim", "plyta"]}
-      notes={<><Code k="acc">N = G54 Z + Z programu + wartość H</Code><Code k="dim">H1 = 85,2 · H2 = 102,7</Code></>}
-      caption={<>Pionowo współrzędne maszynowe: oba czubki stoją na Z5 programu (−395), a czoło wrzeciona N wyżej o długość narzędzia — frez −309,8, wiertło −292,3. Różnica 17,5 mm to różnica rejestrów H1 i H2, a Z w G54 (−400) jest dla obu ta sama.</>}>
+    <Fig id="f41tw" code="G43" title="Ta sama wysokość Z5, dwa położenia wrzeciona" h={268} legend={["dim", "plyta"]}
+      notes={<><Code k="acc">N = Z z G54 + Z z programu + wartość H</Code><Code k="dim">H1 = 85,2 · H2 = 102,7</Code></>}
+      caption={<>W osi pionowej są współrzędne maszynowe. Czoło wrzeciona zajmuje dwa położenia, a różnica 17,5 mm jest równa różnicy długości narzędzi.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(g54)} width={200 * m.u} height={18 * m.u} className="p-con plyta" />
@@ -147,5 +148,7 @@ export const f4Figs = {
   "f41-length": () => <ToolLength />,
   "f41-two": () => <TwoLengths />,
   "f42-comp": () => <CompPath />,
-  "f43-leadin": () => <LeadInOut />,
+  "f42-rejestr": () => <RejestrD />,
+  "f43-najazd": () => <LeadInOut />,
+  "f43-leadin": () => <LeadInOut ostre />,
 };

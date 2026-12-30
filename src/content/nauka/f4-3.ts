@@ -37,93 +37,99 @@ const story = starter
 
 export const f4_3: LessonDoc = {
   id: "F4.3",
+  seoOpis: "Styczny najazd na kontur i odjazd po łuku z korekcją promienia G41: kolejność bloków, promień łuku i wybór punktu wejścia na kontur.",
   slug: "f4-3-najazd-odjazd",
   title: "Najazd i odjazd od konturu",
   minutes: 12,
-  goal: "Zaprogramujesz styczny najazd i odjazd z korekcją promienia, bez śladu w miejscu wejścia na kontur.",
+  goal: "Zaprogramujesz styczny najazd na kontur i odjazd z korekcją promienia, aby ograniczyć ślad w miejscu wejścia.",
 
   theory: [
     { t: "h", x: "Ślad w miejscu wejścia", id: "slad" },
-    { t: "p", x: "Przy najeździe prostopadłym frez dochodzi do ściany, na chwilę się zatrzymuje i zmienia kierunek o 90°. Obciążenie skacze, narzędzie ugina się inaczej niż na reszcie konturu i w miejscu wejścia zostaje widoczny ślad — często poza tolerancją chropowatości." },
+    { t: "p", x: "Podczas najazdu prostopadłego frez dochodzi do ściany i zmienia kierunek o 90°. W tym miejscu zwalnia, a siły skrawania gwałtownie się zmieniają. Narzędzie ugina się inaczej niż na reszcie konturu, dlatego na ścianie zostaje widoczny ślad." },
     { t: "diagram", id: "comp-entry" },
 
-    { t: "h", x: "Najazd po łuku", id: "luk" },
-    { t: "p", x: "Rozwiązanie: wejść na kontur po łuku stycznym. Frez zaczyna skrawać płynnie, bez zatrzymania, a kierunek ruchu na końcu łuku jest już zgodny z kierunkiem konturu. Odjazd robi się symetrycznie." },
+    { t: "h", x: "Najazd po łuku stycznym", id: "luk" },
+    { t: "p", x: "Ślad ograniczysz, gdy frez wejdzie na kontur po łuku stycznym. Kierunek ruchu na końcu łuku jest wtedy zgodny z kierunkiem konturu, więc frez nie musi gwałtownie skręcać. Odjazd wykonujesz w ten sam sposób." },
     { t: "ul", items: [
-      "Korekcja włącza się na odcinku **przed** łukiem, w powietrzu.",
-      "Promień łuku najazdu musi być większy niż promień freza — tu R10 przy frezie R5.",
-      "Kierunek łuku najazdu wynika z kierunku konturu: przy G41 i obiegu zgodnym z zegarem łuk wejściowy idzie przeciwnie, `G03`.",
-      "Wejście najlepiej na odcinku prostym, z dala od naroży wklęsłych.",
+      "Korekcję włączasz na odcinku prostym **przed** łukiem, poza materiałem.",
+      "Promień łuku jest większy niż promień freza. W przykładzie łuk ma promień 10 mm, a frez 5 mm.",
+      "Kierunek łuku wynika z kierunku konturu. Przy kodzie G41 i obiegu zgodnym z ruchem wskazówek zegara łuk najazdu ma kierunek przeciwny, czyli `G03`.",
     ] },
 
-    { t: "h", x: "Punkt wejścia", id: "punkt" },
-    { t: "p", x: "Na konturze zamkniętym punkt wejścia jest też punktem wyjścia. Najlepiej wybrać go na długim odcinku prostym albo w narożu wypukłym, gdzie ewentualny ślad nie przecina ważnej powierzchni. W płytce to lewa krawędź, 10 mm nad dolnym narożem." },
+    { t: "h", x: "Wybór punktu wejścia", id: "punkt" },
+    { t: "p", x: "Na konturze zamkniętym punkt wejścia jest zwykle także punktem wyjścia. Wybierz go tam, gdzie łuk najazdu ma dość miejsca, a ewentualny ślad nie przecina ważnej powierzchni. Dobrym miejscem jest odcinek prosty z dala od naroży wewnętrznych." },
+    { t: "p", x: "W programie płytki punktem wejścia jest X0 Y10. Kończy się tam łuk naroża, a zaczyna prosty odcinek lewej krawędzi." },
   ],
 
   worked: {
-    title: "Najazd i odjazd płytki",
-    intro: "Sytuacja: kontur płytki zaczyna się i kończy w X0 Y10 na lewej krawędzi, obieg zgodnie z zegarem z G41. Frez stoi na głębokości w X−20 Y10. Wejście i wyjście mają być styczne, żeby na ściance nie został ślad. Rysunek pokazuje lewy dolny róg płytki.",
-    fig: "f43-leadin",
-    steps: [
-      { x: "Najazd: odcinek w powietrzu z włączeniem korekcji — do początku łuku.", code: "G41 D1 G01 X-10. Y0. F400", line: 12 },
-      { x: "Łuk styczny do lewej krawędzi, środek X−10 Y10. Kierunek przeciwny do zegara.", code: "G03 X0. Y10. R10.", line: 13 },
-      { x: "Odjazd: po obiegu konturu łuk wyjścia, dalej w górę i w lewo od krawędzi.", code: "G03 X-10. Y20. R10.", line: 22 },
-      { x: "Odcinek w powietrzu z wyłączeniem korekcji.", code: "G40 G01 X-20. Y10.", line: 23 },
+    title: "Najazd na kontur płytki i odjazd",
+    intro: "Kontur płytki zaczyna się i kończy w położeniu X0 Y10, a obieg jest zgodny z ruchem wskazówek zegara. Frez znajduje się na głębokości Z−5 w położeniu X−20 Y10. Rysunek pokazuje lewy przedni narożnik płytki i tory zapisane w programie.",
+    data: [
+      ["Narzędzie", "frez ⌀10 mm, w rejestrze D1 promień 5,0 mm"],
+      ["Łuki najazdu i odjazdu", "promień 10 mm, wspólny środek X−10 Y10"],
+      ["Korekcja", "G41, frez po lewej stronie konturu"],
     ],
-    result: "Frez wchodzi i schodzi z konturu stycznie w tym samym punkcie X0 Y10. Program płytki ma teraz docelową postać — zobacz ją poniżej.",
+    fig: "f43-najazd",
+    steps: [
+      { x: "Włącz korekcję na odcinku prostym, który prowadzi do początku łuku.", code: "G41 D1 G01 X-10. Y0. F400", line: 12 },
+      { x: "Wejdź na kontur łukiem stycznym do lewej krawędzi. Kierunek łuku jest przeciwny do ruchu wskazówek zegara.", code: "G03 X0. Y10. R10.", line: 13 },
+      { x: "Po obejściu konturu odsuń frez łukiem o tym samym promieniu.", code: "G03 X-10. Y20. R10.", line: 22 },
+      { x: "Wyłącz korekcję na odcinku prostym, poza materiałem.", code: "G40 G01 X-20. Y10.", line: 23 },
+    ],
+    result: "Frez wchodzi na kontur i schodzi z niego stycznie w tym samym punkcie X0 Y10. Obróbka konturu płytki jest gotowa. Następne operacje to nawiercanie, wiercenie i gwintowanie.",
     story: { program: story, from: 11, stock: [-2, -2, 82, 52], part: { x: [0, 80], y: [0, 50], r: 10 }, tool: 10 },
   },
 
   practice: [
     {
       kind: "task",
-      intro: "Kontur jest gotowy. Dopisz najazd i odjazd po łukach w miejscach komentarzy.",
+      intro: "Kontur jest już zapisany. W miejscach komentarzy dopisz najazd i odjazd po łukach.",
       starter,
       checks: [
         { t: "cut", reference: `G90\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\n${lead.in}\n${body}\n${lead.out}\nG00 Z5.`, tolerance: 0.05 },
         { t: "require", codes: ["G41", "G40", "G03"] },
       ],
-      hints: ["Najazd: G41 D1 G01 X-10. Y0. F400, potem G03 X0. Y10. R10.", "Odjazd: G03 X-10. Y20. R10., potem G40 G01 X-20. Y10."],
+      hints: ["Najazd to dwa bloki: `G41 D1 G01 X-10. Y0. F400` i `G03 X0. Y10. R10.`.", "Odjazd to także dwa bloki: `G03 X-10. Y20. R10.` i `G40 G01 X-20. Y10.`."],
       solution: story, // ten sam program co w przykładzie przewijanym
     },
     {
       kind: "drill",
-      intro: "Warunki poprawnego najazdu.",
+      intro: "Sprawdź warunki poprawnego najazdu.",
       questions: [
-        { kind: "choice", q: "Frez ⌀16. Który łuk najazdu jest za mały?", options: ["R6", "R10", "R12", "R20"], answer: 0, why: "Promień łuku najazdu musi być większy niż promień freza (8)." },
-        { kind: "choice", q: "Ktoś usunął łuki z przykładu: `G41 D1 G01 X0. Y10.` prosto z X−20 Y10, a po obiegu `G40 G01 X-20.`. Co zobaczysz na lewej ściance przy Y10?", options: ["ślad w miejscu wejścia i wyjścia — frez zatrzymuje się na ścianie i zmienia kierunek", "nic, ścianka będzie gładka", "alarm — korekcja wymaga łuku", "podcięcie całej lewej ściany"], answer: 0, why: "Przy wejściu prostopadłym frez dociska do ściany, zatrzymuje się i skręca o 90°. Chwilowo większe obciążenie zostawia ślad. Łuk styczny wprowadza ostrze płynnie." },
-        { kind: "choice", q: "Gdzie najlepiej wejść na kontur?", options: ["na długim odcinku prostym", "w narożu wklęsłym", "na krótkim łuku", "w dowolnym miejscu"], answer: 0, why: "Tam styczne wejście ma miejsce, a ślad nie trafia w krytyczną powierzchnię." },
+        { kind: "choice", q: "Kontur jest obrabiany frezem ⌀16 mm z korekcją promienia. Który promień łuku najazdu jest za mały?", options: ["6 mm", "10 mm", "12 mm", "20 mm"], answer: 0, why: "Promień łuku musi być większy niż promień freza, który wynosi 8 mm." },
+        { kind: "choice", q: "Z programu usunięto łuki. Frez dojeżdża do ściany prostopadle blokiem `G41 D1 G01 X0. Y10.`. Co może być widoczne na lewej ścianie w okolicy Y10?", options: ["ślad w miejscu zmiany kierunku", "równomierne podcięcie całej ściany", "zaokrąglenie o promieniu freza", "naddatek o grubości promienia freza"], answer: 0, why: "Frez zwalnia przy ścianie i zmienia kierunek o 90°. Siły i ugięcie narzędzia są tam inne niż na reszcie konturu." },
+        { kind: "choice", q: "W którym miejscu konturu najlepiej zaplanować wejście freza?", options: ["na odcinku prostym", "w narożu wewnętrznym", "na krótkim łuku wewnętrznym", "tuż przed narożem wewnętrznym"], answer: 0, why: "Na odcinku prostym jest miejsce na łuk styczny, a frez nie zbliża się do sąsiedniej ściany." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Korekcja włączana na łuku", x: "`G41` w bloku `G03`. Sterowanie zgłosi alarm albo potraktuje łuk jak prosty ruch włączający. Najpierw odcinek z G41, dopiero potem łuk." },
-    { title: "Łuk najazdu mniejszy niż promień freza", x: "Przy G41 frez jedzie po wewnętrznej stronie łuku najazdu. Łuk R4 przy frezie R5 — środek freza nie ma gdzie się zmieścić, alarm." },
-    { title: "Wejście w narożu wklęsłym", x: "Łuk najazdu wchodzący w naroże wklęsłe tnie ścianę obok. Wybieraj punkt wejścia na prostej albo na narożu wypukłym." },
+    { title: "Korekcja włączana w bloku z łukiem", x: "Kod `G41` zapisano w bloku `G03`. Sterowanie Fanuc zgłasza alarm. Najpierw potrzebny jest odcinek prosty z kodem G41, a dopiero potem łuk." },
+    { title: "Łuk najazdu mniejszy od promienia freza", x: "Przy kodzie G41 środek freza porusza się po wewnętrznej stronie łuku najazdu. Gdy łuk ma promień 4 mm, a frez 5 mm, taki tor nie istnieje i sterowanie zgłasza alarm." },
+    { title: "Wejście w narożu wewnętrznym", danger: true, x: "Podczas najazdu frez może wciąć się w sąsiednią ścianę. Wybierz punkt wejścia na odcinku prostym, w odległości większej niż promień łuku od naroża." },
   ],
 
   controllers: {
     rows: [
-      ["Najazd styczny", "programowany ręcznie: odcinek + łuk", "ręcznie albo `G247`/`G347` z `DISR=`"],
-      ["Odjazd styczny", "programowany ręcznie", "ręcznie albo `G248`/`G348`"],
+      ["Najazd styczny", "programowany ręcznie: odcinek i łuk", "ręcznie albo `G247` i `G347` z `DISR=`"],
+      ["Odjazd styczny", "programowany ręcznie: łuk i odcinek", "ręcznie albo `G248` i `G348` z `DISR=`"],
     ],
-    note: "Sinumerik ma gotowe polecenia miękkiego najazdu i odjazdu. Na Fanucu programuje się je ręcznie, tak jak w tej lekcji.",
+    note: "SINUMERIK ma gotowe funkcje najazdu i odjazdu: G247 i G248 po ćwierci okręgu, G347 i G348 po półokręgu. Na sterowaniu Fanuc programujesz te ruchy tak jak w tej lekcji.",
   },
 
   quiz: [
-    { kind: "choice", review: "F4.2", q: "Płytka obiegana zgodnie z zegarem, M03. Który kod korekcji?", options: ["G41", "G42", "G40", "G43"], answer: 0, why: "Materiał po prawej, frez po lewej — współbieżnie." },
-    { kind: "choice", q: "Dlaczego najazd prostopadły zostawia ślad?", options: ["frez zatrzymuje się i zmienia kierunek na ścianie", "bo G01 jest wolniejsze", "przez chłodziwo", "nie zostawia"], answer: 0, why: "Zmiana obciążenia i ugięcia w jednym punkcie." },
-    { kind: "choice", q: "Czym włącza się korekcję przy najeździe po łuku?", options: ["odcinkiem przed łukiem", "samym łukiem", "blokiem G40", "G43"], answer: 0, why: "Korekcję włącza i wyłącza tylko ruch liniowy." },
-    { kind: "choice", q: "Frez ⌀10. Jaki jest najmniejszy sensowny promień łuku najazdu?", options: ["większy niż 5 mm", "dokładnie 5 mm", "2 mm", "dowolny"], answer: 0, why: "Środek freza musi zmieścić się po wewnętrznej stronie łuku." },
-    { kind: "order", q: "Ułóż wejście i wyjście z konturu.", items: ["G40 G01 X-20. Y10.", "G41 D1 G01 X-10. Y0. F400", "(KONTUR)", "G03 X0. Y10. R10.", "G03 X-10. Y20. R10."], answer: [1, 3, 2, 4, 0], why: "Włączenie korekcji, łuk najazdu, kontur, łuk odjazdu, wyłączenie korekcji." },
+    { kind: "choice", review: "F4.2", q: "Płytka jest obiegana zgodnie z ruchem wskazówek zegara, a frez ma być po lewej stronie konturu. Który kod zapiszesz?", options: ["G41", "G42", "G40", "G43"], answer: 0, why: "Kod G41 ustawia frez po lewej stronie konturu, patrząc w kierunku ruchu." },
+    { kind: "choice", q: "Dlaczego najazd prostopadły zostawia ślad na ścianie?", options: ["frez zwalnia i zmienia kierunek, więc zmienia się jego ugięcie", "kod G01 ma mniejszą dokładność niż łuk G03", "ciecz nie dopływa do ostrza podczas ruchu po prostej", "korekcja promienia wyłącza się przy zmianie kierunku"], answer: 0, why: "Siły skrawania w tym miejscu są inne niż na reszcie konturu." },
+    { kind: "choice", q: "W którym ruchu włączasz korekcję promienia podczas najazdu po łuku?", options: ["na odcinku prostym przed łukiem", "na łuku najazdu", "na pierwszym odcinku konturu", "podczas zejścia w osi Z"], answer: 0, why: "Korekcję włącza ruch po prostej. Łuk wykonuje się już z aktywną korekcją." },
+    { kind: "choice", q: "Frez ma średnicę 10 mm. Który promień łuku najazdu jest poprawny?", options: ["3 mm", "4 mm", "5 mm", "8 mm"], answer: 3, why: "Promień łuku musi być większy niż promień freza, który wynosi 5 mm." },
+    { kind: "order", q: "Ułóż najazd na kontur, obróbkę i odjazd.", items: ["G40 G01 X-20. Y10.", "G41 D1 G01 X-10. Y0. F400", "(KONTUR)", "G03 X0. Y10. R10.", "G03 X-10. Y20. R10."], answer: [1, 3, 2, 4, 0], why: "Najpierw odcinek z włączeniem korekcji i łuk najazdu. Po konturze łuk odjazdu i odcinek z wyłączeniem korekcji." },
   ],
 
   summary: [
-    "Najazd prostopadły zostawia ślad — wchodź po łuku stycznym.",
-    "Korekcję włącza i wyłącza odcinek w powietrzu, przed i po łuku.",
-    "Promień łuku najazdu > promień freza.",
-    "Punkt wejścia: długi odcinek prosty albo naroże wypukłe.",
+    "Najazd prostopadły zostawia ślad, bo frez zwalnia i zmienia kierunek przy ścianie. Łuk styczny go ogranicza.",
+    "Korekcję włączasz na odcinku prostym przed łukiem najazdu, a wyłączasz na odcinku po łuku odjazdu.",
+    "Promień łuku najazdu jest większy niż promień freza.",
+    "Punkt wejścia wybierasz na odcinku prostym, z dala od naroży wewnętrznych.",
   ],
 
   sources: [

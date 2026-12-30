@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 583 |
+| Źródła w rejestrze | 587 |
 
 ## Drzewko
 
@@ -170,20 +170,20 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   │   ├── F2.3 F, G94: posuw  →  /nauka/frezowanie/f2-3-posuw-f-g94
 │   │   │   └── F2.4 M08, M09: chłodziwo  →  /nauka/frezowanie/f2-4-chlodziwo-m08-m09
 │   │   ├── F3. Ruchy
-│   │   │   ├── F3.1 G00 — ruch szybki  →  /nauka/frezowanie/f3-1-g00-ruch-szybki
-│   │   │   ├── F3.2 G01 — interpolacja liniowa  →  /nauka/frezowanie/f3-2-g01-interpolacja-liniowa
-│   │   │   ├── F3.3 G02 i G03 z promieniem R  →  /nauka/frezowanie/f3-3-g02-g03-promien-r
-│   │   │   ├── F3.4 Łuki przez I i J  →  /nauka/frezowanie/f3-4-luki-i-j
-│   │   │   └── F3.5 G04 — postój  →  /nauka/frezowanie/f3-5-g04-postoj
+│   │   │   ├── F3.1 G00: ruch szybki  →  /nauka/frezowanie/f3-1-g00-ruch-szybki
+│   │   │   ├── F3.2 G01: interpolacja liniowa  →  /nauka/frezowanie/f3-2-g01-interpolacja-liniowa
+│   │   │   ├── F3.3 G02, G03: łuk z promieniem R  →  /nauka/frezowanie/f3-3-g02-g03-promien-r
+│   │   │   ├── F3.4 G02, G03: łuk ze środkiem I, J  →  /nauka/frezowanie/f3-4-luki-i-j
+│   │   │   └── F3.5 G04: postój  →  /nauka/frezowanie/f3-5-g04-postoj
 │   │   ├── F4. Korekcje
-│   │   │   ├── F4.1 G43 — korekcja długości  →  /nauka/frezowanie/f4-1-g43-korekcja-dlugosci
-│   │   │   ├── F4.2 G41, G42, G40 — korekcja promienia  →  /nauka/frezowanie/f4-2-g41-g42-korekcja-promienia
+│   │   │   ├── F4.1 G43: korekcja długości  →  /nauka/frezowanie/f4-1-g43-korekcja-dlugosci
+│   │   │   ├── F4.2 G41, G42, G40: korekcja promienia  →  /nauka/frezowanie/f4-2-g41-g42-korekcja-promienia
 │   │   │   └── F4.3 Najazd i odjazd od konturu  →  /nauka/frezowanie/f4-3-najazd-odjazd
 │   │   ├── F5. Cykle wiercenia
-│   │   │   ├── F5.1 G81 i G82  →  /nauka/frezowanie/f5-1-g81-g82
-│   │   │   ├── F5.2 G83 i G73 — wiercenie z wycofaniem  →  /nauka/frezowanie/f5-2-g83-g73
-│   │   │   ├── F5.3 G84 — gwintowanie  →  /nauka/frezowanie/f5-3-g84-gwintowanie
-│   │   │   └── F5.4 G98, G99 i G80  →  /nauka/frezowanie/f5-4-g98-g99-g80
+│   │   │   ├── F5.1 G81, G82: wiercenie i nawiercanie  →  /nauka/frezowanie/f5-1-g81-g82
+│   │   │   ├── F5.2 G83, G73: wiercenie z wycofaniem  →  /nauka/frezowanie/f5-2-g83-g73
+│   │   │   ├── F5.3 G84: gwintowanie  →  /nauka/frezowanie/f5-3-g84-gwintowanie
+│   │   │   └── F5.4 G98, G99, G80: powrót i koniec cyklu  →  /nauka/frezowanie/f5-4-g98-g99-g80
 │   │   ├── F6. Kieszenie i kontury
 │   │   │   ├── F6.1 Planowanie  →  /nauka/frezowanie/f6-1-planowanie
 │   │   │   ├── F6.2 Kieszeń prostokątna  →  /nauka/frezowanie/f6-2-kieszen-prostokatna

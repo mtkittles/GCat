@@ -51,7 +51,7 @@ export default function RijCalc() {
         <h3 className="font-bold">I, J → R</h3>
         <div className="grid grid-cols-2 gap-2"><F l="I" v={i} on={si} /><F l="J" v={j} on={sj} /></div>
         <p className="font-mono text-sm">R = {Rout}</p>
-        <p className="text-xs text-muted"><span dangerouslySetInnerHTML={{ __html: tex("R = \\sqrt{I^2 + J^2}", false) }} />. Zamiana działa tylko dla łuków do 180°; powyżej użyj I/J, bo R jest niejednoznaczne.</p>
+        <p className="text-xs text-muted"><span dangerouslySetInnerHTML={{ __html: tex("R = \\sqrt{I^2 + J^2}", false) }} />. Dodatnia wartość R opisuje łuk do 180°. Dla dłuższego łuku wpisz R ze znakiem minus albo pozostaw zapis z I oraz J.</p>
       </div>
     </div>
   );

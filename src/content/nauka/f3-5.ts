@@ -6,11 +6,11 @@ G40 G49 G80
 G54
 T2 M06 (NAWIERTAK 90ST)
 G00 G43 H2 Z50.
-S1500 M03
+S600 M03
 M08
 G00 X20. Y25.
 G00 Z5.
-(DOPISZ: G01 Z-2. F80, POSTOJ 0,5 S, ODJAZD G00 Z5.)
+(DOPISZ: G01 Z-2. F36, POSTOJ 3 OBROTY, ODJAZD G00 Z5.)
 
 M09
 M05
@@ -18,104 +18,110 @@ M30`;
 
 export const f3_5: LessonDoc = {
   id: "F3.5",
+  seoOpis: "Postój G04 na frezarce: zapis X w sekundach i P w milisekundach, obliczenie czasu z liczby obrotów i sytuacje, w których postój szkodzi.",
   slug: "f3-5-g04-postoj",
-  title: "G04 — postój",
+  title: "G04: postój",
   minutes: 8,
-  goal: "Zatrzymasz ruch osi na zadany czas i będziesz wiedzieć, gdzie postój pomaga, a gdzie szkodzi.",
+  goal: "Zatrzymasz ruch osi na obliczony czas. Rozpoznasz, kiedy postój pomaga, a kiedy szkodzi.",
 
   theory: [
-    { t: "h", x: "Czekanie w miejscu", id: "postoj" },
-    { t: "p", x: "[[G04]] zatrzymuje ruch osi na podany czas. Wrzeciono i chłodziwo pracują dalej. Kod jest jednorazowy — działa tylko w swoim bloku (lekcja F1.2)." },
-    { t: "code", x: "G04 X0.5    (0,5 s — X z kropką to sekundy)\nG04 P500    (500 ms — P bez kropki)", caption: "Na Fanucu X albo P. Przy X bez kropki wartość zależy od parametru, tak jak przy wymiarach (lekcja F1.1)." },
-    { t: "more", title: "Porównanie: postój na tokarce (rowek)", blocks: [{ t: "diagram", id: "g04" }] },
+    { t: "h", x: "Zatrzymanie ruchu osi", id: "postoj" },
+    { t: "p", x: "Kod [[G04]] zatrzymuje ruch osi na podany czas. Wrzeciono nadal się obraca, a ciecz nadal płynie. Kod działa tylko w swoim bloku (lekcja F1.2)." },
+    { t: "code", x: "G04 X0.5    (0,5 s, X z kropką oznacza sekundy)\nG04 P500    (500 ms, P zapisujesz bez kropki)", caption: "Na sterowaniu Fanuc czas podajesz adresem X albo P. Znaczenie X bez kropki zależy od parametru, tak jak przy wymiarach (lekcja F1.1)." },
+    { t: "more", title: "Porównanie: postój na dnie rowka na tokarce", blocks: [{ t: "diagram", id: "g04" }] },
 
-    { t: "h", x: "Do czego służy", id: "zastosowania" },
+    { t: "h", x: "Do czego służy postój", id: "zastosowania" },
     { t: "ul", items: [
-      "**Dno nawiercenia, pogłębienia, wytoczenia** — kilka obrotów w miejscu wyrównuje powierzchnię dna.",
-      "**Łamanie wióra** przy wierceniu bez cyklu — krótkie zatrzymanie może przerwać ciągły wiór; skuteczność zależy od materiału.",
-      "**Czekanie na maszynę** — na starszych obrabiarkach po M03 albo M08, żeby wrzeciono osiągnęło obroty, a chłodziwo doszło do ostrza.",
+      "**Wyrównanie dna** nawiercenia, pogłębienia albo wytoczenia. Narzędzie wykonuje kilka obrotów bez posuwu.",
+      "**Łamanie wióra** podczas wiercenia bez cyklu. Krótkie zatrzymanie posuwu może przerwać ciągły wiór, a skuteczność zależy od materiału.",
+      "**Oczekiwanie na maszynę**, na przykład na osiągnięcie prędkości obrotowej po M03 albo na dopływ cieczy po M08. Dotyczy to głównie starszych obrabiarek.",
     ] },
-    { t: "demo", mode: "mill", title: "Nawiercenie z postojem na dnie", src: "G21 G90 G94 G17 G54\nG00 Z50.\nG00 X20. Y25.\nG00 Z5.\nG01 Z-2. F80\nG04 X0.5\nG00 Z5.\nM30", caption: "Symulator zaznacza postój pierścieniem i odlicza czas." },
+    { t: "demo", mode: "mill", title: "Nawiercenie z postojem na dnie", src: "G21 G90 G94 G17 G54\nS600 M03\nG00 Z50.\nG00 X20. Y25.\nG00 Z5.\nG01 Z-2. F36\nG04 X0.3\nG00 Z5.\nM30", caption: "Symulator zaznacza postój pierścieniem i odlicza jego czas." },
 
-    { t: "h", x: "Ile czekać", id: "ile" },
-    { t: "p", x: "Czas postoju dobiera się do operacji, narzędzia i wymagań powierzchni. W tym przykładzie wymagamy co najmniej trzech obrotów: przy S1500 jeden obrót trwa 60 / 1500 = 0,04 s, więc trzy obroty to około 0,12 s. Niepotrzebnie długi postój może zwiększać nagrzewanie i zostawiać ślady." },
-    { t: "note", kind: "warn", x: "Postój z narzędziem opartym o ścianę konturu może zostawić na niej ślad — przebarwienie albo wgłębienie. Na ścianach konturu G04 zwykle się nie stosuje." },
+    { t: "h", x: "Obliczenie czasu postoju", id: "ile" },
+    { t: "p", x: "Czas postoju obliczasz z liczby obrotów, które narzędzie ma wykonać na dnie:" },
+    { t: "wzor", f: "t = \\frac{60 \\cdot i}{n}", legend: "t — czas postoju [s]; i — liczba obrotów na dnie; n — prędkość obrotowa [obr/min]", caption: "Czas postoju" },
+    { t: "p", x: "W kursie przyjmujemy trzy obroty. Przy S600 jeden obrót trwa 0,1 s, więc postój wynosi 0,3 s. Gdy wynik nie jest okrągły, zaokrąglasz go w górę." },
+    { t: "p", x: "Zbyt długi postój szkodzi. Ostrze trze wtedy o dno, zamiast skrawać, i nagrzewa materiał. W stali nierdzewnej austenitycznej, z której jest płytka z kursu, tarcie może dodatkowo utwardzić powierzchnię." },
+    { t: "note", kind: "warn", x: "Nie programuj postoju, gdy frez dotyka ściany konturu. W tym miejscu może powstać widoczny ślad." },
   ],
 
   worked: {
     title: "Postój na trzy obroty",
-    intro: "Sytuacja: dno nawiercenia ma być gładkie, więc narzędzie ma na dnie wykonać co najmniej trzy pełne obroty bez posuwu. Rysunek pokazuje Z w czasie: wejście, postój i wyjście.",
+    intro: "Narzędzie ma po nawierceniu wykonać na dnie trzy pełne obroty bez posuwu. Oblicz czas postoju i zapisz go w programie. Rysunek pokazuje położenie Z w kolejnych chwilach.",
     data: [
-      ["Narzędzie", "nawiertak T2, S1500 M03"],
-      ["Otwór", "X20 Y25, dno Z−2, posuw F80"],
-      ["Wymaganie", "co najmniej 3 obroty na dnie (założenie przykładu)"],
-      ["Postój", "w sekundach, profil Fanuc z G94"],
+      ["Narzędzie", "nawiertak NC 90° (T2), S600 M03"],
+      ["Otwór", "X20 Y25, dno na Z−2, posuw F36"],
+      ["Wymaganie", "trzy obroty na dnie"],
+      ["Sterowanie", "typu Fanuc, aktywny kod G94"],
     ],
     fig: "f35-dwell",
     steps: [
-      { x: "Czas jednego obrotu: 60 s / 1500 obr.", code: "0,04 s" },
-      { x: "Trzy obroty: 3 · 0,04.", code: "0,12 s" },
-      { x: "Zaokrąglenie w górę do pełnej dziesiątej — na rysunku to 5 obrotów.", code: "G04 X0.2" },
-      { x: "Wersja w milisekundach.", code: "G04 P200" },
+      { x: "Oblicz czas jednego obrotu: 60 / 600.", code: "0,1 s" },
+      { x: "Oblicz czas trzech obrotów: 3 · 0,1.", code: "0,3 s" },
+      { x: "Zapisz postój w sekundach, z kropką dziesiętną.", code: "G04 X0.3" },
+      { x: "Ten sam czas możesz zapisać w milisekundach, bez kropki.", code: "G04 P300" },
     ],
-    result: "`G04 X0.2` po `G01 Z-2. F80`, potem odjazd `G00 Z5.`. W cyklach wiercenia ten sam postój podaje się adresem P w bloku cyklu (moduł F5).",
+    result: "Postój `G04 X0.3` zapisujesz po bloku `G01 Z-2. F36`, a przed odjazdem `G00 Z5.`. W cyklu wiercenia G82 ten sam czas podajesz adresem P (lekcja F5.1).",
   },
 
   practice: [
     {
       kind: "task",
-      intro: "Dopisz nawiercenie z postojem na dnie i odjazdem. Sprawdzany jest tor, postój co najmniej 0,5 s na dnie (Z−2) i położenie końcowe. 0,5 s to warunek tego zadania — dłużej niż minimum trzech obrotów z przykładu (0,12 s).",
+      intro: "Dopisz nawiercenie na Z−2, postój na trzy obroty i odjazd. Program sprawdza tor, czas postoju na dnie i położenie końcowe. Prędkość obrotowa wynosi 600 obr/min.",
       starter,
       checks: [
-        { t: "cut", reference: "G90\nG00 X20. Y25.\nG00 Z5.\nG01 Z-2. F80\nG00 Z5.", tolerance: 0.05 },
-        { t: "dwell", x: 20, y: 25, z: -2, min: 0.5, label: "Postój co najmniej 0,5 s na dnie, w X20 Y25 Z−2" },
-        { t: "end", x: 20, y: 25, z: 5, label: "Narzędzie kończy nad otworem na Z5" },
+        { t: "cut", reference: "G90\nG00 X20. Y25.\nG00 Z5.\nG01 Z-2. F36\nG00 Z5.", tolerance: 0.05 },
+        { t: "dwell", x: 20, y: 25, z: -2, min: 0.3, label: "Postój co najmniej 0,3 s na dnie, w położeniu X20 Y25 Z−2" },
+        { t: "end", x: 20, y: 25, z: 5, label: "Narzędzie kończy ruch nad otworem, na wysokości Z5" },
       ],
-      hints: ["Trzy bloki: G01 Z-2. F80, G04 X0.5, G00 Z5."],
-      solution: starter.replace("(DOPISZ: G01 Z-2. F80, POSTOJ 0,5 S, ODJAZD G00 Z5.)\n", "G01 Z-2. F80\nG04 X0.5\nG00 Z5."),
+      hints: ["Potrzebujesz trzech bloków: ruchu roboczego na dno, postoju i odjazdu.", "Kolejne bloki to `G01 Z-2. F36`, `G04 X0.3` i `G00 Z5.`."],
+      solution: starter.replace("(DOPISZ: G01 Z-2. F36, POSTOJ 3 OBROTY, ODJAZD G00 Z5.)\n", "G01 Z-2. F36\nG04 X0.3\nG00 Z5."),
     },
     {
       kind: "drill",
-      intro: "Przewidź skutek zmiany obrotów.",
+      intro: "Przelicz czas postoju na liczbę obrotów.",
       questions: [
-        { kind: "gap", q: "Ten sam program z `G04 X0.2` uruchomiono przy S3000 zamiast S1500. Ile pełnych obrotów wykona nawiertak na dnie?", template: "{0} obrotów", answers: [["10"]], why: "Jeden obrót przy S3000 trwa 60 / 3000 = 0,02 s, więc 0,2 s to 10 obrotów. Postój w sekundach nie zmienia się z obrotami — liczba obrotów tak." },
+        { kind: "gap", q: "Program z postojem `G04 X0.3` uruchomiono przy S1200 zamiast S600. Ile obrotów wykona narzędzie na dnie?", template: "{0}", answers: [["6"]], why: "Jeden obrót trwa 60 / 1200, czyli 0,05 s. W ciągu 0,3 s narzędzie wykona 6 obrotów. Czas postoju w sekundach nie zmienia się razem z prędkością obrotową." },
+        { kind: "gap", q: "Narzędzie ma wykonać na dnie 3 obroty przy S1500. Jaką wartość P zapiszesz w bloku G04?", template: "P{0}", answers: [["120"]], why: "Jeden obrót trwa 60 / 1500, czyli 0,04 s. Trzy obroty to 0,12 s, a w milisekundach 120." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "P z kropką albo X bez kropki", x: "`G04 P0.5` albo `G04 X500` na Fanucu z najmniejszym przyrostem wejściowym — czas zupełnie inny niż zamierzony. Zapamiętaj: X z kropką w sekundach, P bez kropki w milisekundach." },
-    { title: "Postój na konturze", x: "`G04` wpisane w narożu konturu, żeby „wyrównać” łuk. Frez oparty o ścianę może zostawić na niej przebarwienie albo wgłębienie." },
-    { title: "Za długo na dnie", x: "Długi postój w materiale skłonnym do umacniania się (np. w części stali nierdzewnych) może utwardzić powierzchnię dna — następne narzędzie wchodzi wtedy w twardszą warstwę." },
+    { title: "Adres P z kropką albo X bez kropki", x: "Zapis `G04 X5` oznacza 5 s albo 0,005 s, zależnie od parametru sterowania. Adres P na wielu sterowaniach nie przyjmuje kropki. Zapisuj więc X z kropką, a P bez niej." },
+    { title: "Postój na ścianie konturu", x: "Postój zapisano w narożu, aby poprawić dokładność przejścia między odcinkiem a łukiem. Frez dotyka wtedy ściany bez posuwu i może zostawić na niej ślad." },
+    { title: "Zbyt długi postój na dnie", x: "Podczas długiego postoju ostrze trze o dno. W stali nierdzewnej austenitycznej może powstać utwardzona warstwa, w którą wejdzie następne narzędzie." },
   ],
 
   controllers: {
     rows: [
       ["Postój w sekundach", "`G04 X0.5`", "`G4 F0.5`"],
-      ["Postój w milisekundach", "`G04 P500`", "—"],
-      ["Postój w obrotach wrzeciona", "możliwy przy G95, jeśli tak ustawiono parametr 3405#1 (DWL); kurs używa sekund", "`G4 S3`"],
+      ["Postój w milisekundach", "`G04 P500`", "niedostępny"],
+      ["Postój w obrotach wrzeciona", "możliwy przy G95, gdy pozwala na to parametr 3405#1 (DWL)", "`G4 S3`"],
     ],
-    note: "Uwaga na adres F w Sinumeriku: w bloku `G4` oznacza czas postoju, a nie posuw. Posuw modalny nie zmienia się.",
+    note: "W bloku `G4` sterowania SINUMERIK adres F oznacza czas postoju, a nie posuw. Zapisana wcześniej wartość posuwu pozostaje bez zmian.",
   },
 
   quiz: [
-    { kind: "gap", review: "F3.4", q: "Start X50 Y25, środek X40 Y25. Podaj I.", template: "I{0}", answers: [["-10"]], why: "40 − 50 = −10." },
-    { kind: "choice", q: "Co robi `G04 X1.`?", options: ["postój 1 s", "ruch do X1", "postój 1 obrót", "zmianę osi X"], answer: 0, why: "Z kropką X w bloku G04 to sekundy." },
-    { kind: "choice", q: "Czy `G04` jest modalne?", options: ["nie, działa tylko w swoim bloku", "tak, do G00", "tak, do końca programu", "zależy od P"], answer: 0, why: "Postój jest jednorazowy." },
-    { kind: "gap", q: "S2000. Ile sekund trwają 4 obroty?", template: "{0} s", answers: [["0.12", "0,12"]], why: "60 / 2000 = 0,03 s na obrót, razy 4." },
-    { kind: "choice", q: "Gdzie postój G04 szkodzi?", options: ["na ścianie konturu", "na dnie nawiercenia", "przy łamaniu wióra", "po M08 na starszej maszynie"], answer: 0, why: "Frez oparty o ścianę może zostawić na niej ślad." },
-    { kind: "token", q: "Wskaż zapis postoju **500 ms**.", block: "G04 X500 | G04 P500 | G04 X5.", answer: 1, why: "P bez kropki — milisekundy." },
+    { kind: "gap", review: "F3.4", q: "Łuk zaczyna się w położeniu X50 Y25, a jego środek to X40 Y25. Oblicz I.", template: "I{0}", answers: [["-10"]], why: "I to 40 − 50, czyli −10." },
+    { kind: "choice", q: "Co wykona sterowanie Fanuc po odczytaniu bloku `G04 X1.`?", options: ["postój trwający 1 s", "ruch do położenia X1", "postój przez 1 obrót", "ruch o 1 mm w osi X"], answer: 0, why: "W bloku G04 adres X z kropką podaje czas w sekundach." },
+    { kind: "choice", q: "Jak długo działa kod `G04`?", options: ["tylko w bloku, w którym go zapisano", "do następnego kodu ruchu G00 albo G01", "do końca programu albo kodu M30", "do zmiany prędkości obrotowej"], answer: 0, why: "Kod G04 nie jest modalny. Następny postój wymaga osobnego bloku." },
+    { kind: "gap", q: "Prędkość obrotowa wynosi 2000 obr/min. Ile sekund trwają 4 obroty?", template: "{0} s", answers: [["0.12", "0,12"]], why: "Jeden obrót trwa 60 / 2000, czyli 0,03 s. Cztery obroty trwają 0,12 s." },
+    { kind: "choice", q: "W którym miejscu postój może zostawić ślad na przedmiocie?", options: ["na ścianie frezowanego konturu", "na wysokości bezpiecznej Z50", "nad otworem, na wysokości Z5", "w pozycji wymiany narzędzia"], answer: 0, why: "Frez dotyka wtedy ściany bez posuwu. W pozostałych położeniach narzędzie nie ma kontaktu z materiałem." },
+    { kind: "token", q: "Wskaż blok, który zatrzyma osie na **500 ms**.", block: "G04 X5. | G04 P500 | G04 P5", answer: 1, why: "Adres P podaje czas w milisekundach. Zapis X5. oznacza 5 s, a P5 oznacza 5 ms." },
   ],
 
   summary: [
-    "G04 zatrzymuje osie, wrzeciono pracuje dalej. Działa tylko w swoim bloku.",
-    "Fanuc: X z kropką w sekundach, P w milisekundach.",
-    "Czas postoju dobiera się do operacji; w przykładzie — co najmniej 3 obroty na dnie.",
-    "Na ścianie konturu postój może zostawić ślad.",
+    "Kod G04 zatrzymuje osie, a wrzeciono nadal się obraca. Działa tylko w swoim bloku.",
+    "Na sterowaniu Fanuc X z kropką podaje sekundy, a P bez kropki milisekundy.",
+    "Czas postoju obliczasz z liczby obrotów i prędkości obrotowej. W kursie przyjmujemy trzy obroty.",
+    "Zbyt długi postój nagrzewa materiał, a w stali nierdzewnej może utwardzić powierzchnię.",
   ],
 
   sources: [
     { id: "fanuc", where: "G04, adresy X i P", loc: "rozdz. 3.1, tab. 3.1, s. 71; rozdz. 4, s. 79; parametr 3405#1 DWL — rozdz. 7.2.16, s. 201" },
     { id: "sinumerik", where: "G4 z F i S", loc: "rozdz. 15.7, s. 363" },
+    { id: "mmc-grupy-materialow", where: "umacnianie stali nierdzewnej austenitycznej podczas obróbki" },
   ],
 };
