@@ -7,7 +7,7 @@ import { Walek, type Profil } from "@/components/fig-narzedzia";
 const PROF: Profil = [[0, 11.5], [-1.5, 13], [-22, 13], [-22, 17], [-23, 18], [-38, 18], [-38, 22], [-39, 23], [-50, 23]];
 
 export function T91Part() {
-  const R: [number, number, number, number] = [-60, 8, -50, 28];
+  const R: [number, number, number, number] = [-60, 8, -43, 28];
   const m = mapper(R, [10, 6, 340, 236]);
   const vd = (z: number, r: number, label: string) => (
     <g key={label}>
@@ -16,9 +16,9 @@ export function T91Part() {
     </g>
   );
   return (
-    <Fig id="t91pt" code="⌀" title="Nowy wałek: pręt ⌀50, trzy średnice" h={256} legend={["acc", "dim", "walek"]}
+    <Fig id="t91pt" code="⌀" title="Nowy wałek z pręta ⌀50" h={256} legend={["dim", ["cons", "pręt ⌀50"], "walek"]}
       notes={<><Code k="con">⌀26 × 22, faza 1,5 × 45°</Code><Code k="con">⌀36, faza 1 × 45°</Code><Code k="con">⌀46, R1 na krawędzi</Code></>}
-      caption={<>Zero W na osi, na czole detalu — jak w kursie; linia przerywana to pręt ⌀50.</>}>
+      caption={<>Punkt zerowy W leży na osi obrotu i na czole gotowego wałka, tak jak w kursie.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-56)} y={m.Y(25)} width={56 * m.u} height={50 * m.u} className="stock-out" />
@@ -37,12 +37,11 @@ export function T91Part() {
 
 export function T91Contour() {
   const R: [number, number, number, number] = [-56, 6, -2, 27];
-  const m = mapper(R, [10, 8, 340, 232]);
+  const m = mapper(R, [10, 8, 340, 172]);
   const pts: [number, number][] = [[2, 9.5], [-1.5, 13], [-22, 13], [-22, 17], [-23, 18], [-38, 18], [-38, 22], [-39, 23], [-50, 23], [-50, 26]];
   return (
-    <Fig id="t91ct" code="P–Q" title="Kontur N10–N20 — górna połowa" h={256} legend={["rap", "cut", "arc", "con"]}
-      notes={<><Code k="rap">N10 G00 X19.</Code><Code k="cut">G01 X26. Z-1.5 F0.1</Code><Code k="arc">G03 X46. Z-39. R1.</Code><Code k="cut">N20 X52.</Code></>}
-      caption={<>Faza przy czole przedłużona do Z2, skąd startuje cykl: na 1,5 mm długości średnica rośnie o 3 mm, więc na Z2 wypada X19. Kontur jest monotoniczny w X i w Z — warunek G71 typu I.</>}>
+    <Fig id="t91ct" code="P Q" title="Kontur N10–N20 nowego wałka" h={190} legend={["rap", "cut", "arc", "walek"]}
+      caption={<>Górna połowa wałka. Faza przy czole jest przedłużona do Z2, czyli do współrzędnej punktu początkowego cyklu.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={PROF} polowa />

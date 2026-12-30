@@ -1,4 +1,4 @@
-import { Code, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Fig, mapper, Pt, Step, T } from "@/components/fig";
 import { Noz, Walek, type Profil } from "@/components/fig-narzedzia";
 
 /* Rysunki modułu T8 — podprogramy na tokarce. */
@@ -10,9 +10,8 @@ export function ThreeGrooves() {
   const m = mapper([-46, 8, 8.5, 29], [8, 8, 344, 134]);
   const zs = [-10, -20, -30];
   return (
-    <Fig id="t81gr" code="M98 L3" title="Trzy rowki: ten sam podprogram, przesunięcie W−10" h={150} legend={["cut", "rap", "walek", "noz"]}
-      notes={<><Code k="con">M98 P3000 L3</Code><Code k="cut">G01 X26. F0.05</Code><Code k="rap">G00 X34. → W-10.</Code></>}
-      caption={<>Podprogram wcina rowek w miejscu, w którym stoi nóż, wycofuje go i przesuwa o W−10 — przyrostowo, bez G91. Wywołany trzy razy z Z−10 robi rowki w Z−10, Z−20 i Z−30.</>}>
+    <Fig id="t81gr" code="M98 L3" title="Trzy rowki z jednego podprogramu" h={150} legend={["cut", "rap", "walek", "noz"]}
+      caption={<>Podprogram wykonuje rowek w bieżącym położeniu noża. Potem wycofuje nóż i przesuwa go o 10 mm w stronę uchwytu.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={ROWKI(-46)} polowa od={8} urwany />
@@ -34,15 +33,14 @@ export function ThreeGrooves() {
 }
 
 
-/* ================= T8.1: przykład — licznik przebiegów i pozycja końcowa ================= */
+/* ================= T8.1: przykład — licznik wykonań i pozycja końcowa ================= */
 export function GrooveCount() {
   const R: [number, number, number, number] = [-48, 4, 8, 21];
   const m = mapper(R, [10, 4, 340, 100]);
   const zs = [-10, -20, -30];
   return (
-    <Fig id="t81ct" code="L3" title="M98 P3000 L3: trzy przebiegi i gdzie zostaje nóż" h={112} legend={["cut", "rap", "acc", "walek"]}
-      notes={<><Code k="con">1  G00 X34. Z-10.</Code><Code k="cut">2  O3000: G01 X26. → G00 X34. → W-10.</Code><Code k="con">3  M99 · 4  M98 P3000 L3</Code></>}
-      caption={<>Nad każdym rowkiem — numer przebiegu podprogramu. Każdy przebieg kończy się przesunięciem W−10, więc po trzecim nóż stoi w Z−40, nad pełnym materiałem.</>}>
+    <Fig id="t81ct" code="L3" title="Położenie noża po trzech wykonaniach" h={112} legend={["cut", "rap", ["acc", "ostatnie przesunięcie"], "walek"]}
+      caption={<>Nad każdym rowkiem podano numer wykonania podprogramu. Ostatnie także kończy się przesunięciem, więc nóż zostaje na Z−40.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={ROWKI(-48)} polowa od={8} urwany />
