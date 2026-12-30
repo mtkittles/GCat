@@ -614,6 +614,11 @@ th[aria-sort="ascending"] .st-ico, th[aria-sort="descending"] .st-ico { color: v
 
 /* ── SEO-09: wiertło pod gwint ── */
 .ogw-ok { --nc: var(--green); }
+.ogw-szybko { display: grid; gap: .55rem; margin-bottom: 1rem; }
+.ogw-szybko ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.ogw-szybko button { display: grid; gap: .1rem; justify-items: center; width: 100%; min-height: 48px; padding: .35rem .3rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink-2); font: 500 var(--fs-small)/1.25 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ogw-szybko b { color: var(--ink); font-size: var(--fs-aux); } .ogw-szybko button:hover { border-color: var(--accent); }
+.ogw-szybko button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .kal .kal-fig { display: grid; gap: 1rem; min-width: 0; } .kal .kal-fig > * { min-width: 0; }
 .kal-kol { display: grid; gap: 1rem; align-content: start; min-width: 0; } .kal-kol > * { grid-area: auto; order: 0; min-width: 0; }
 .ogw-tab td b { color: var(--ink); }

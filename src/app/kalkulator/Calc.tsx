@@ -170,7 +170,7 @@ export default function Calc() {
   return (
     <div className="grid gap-5 calc-page">
       <header className="calc-head">
-        <PageHead title="Kalkulator skrawania" lead={BANNERS[tab].sub} />
+        <PageHead title="Kalkulator parametrów skrawania" lead={BANNERS[tab].sub} />
         <TactileSegmentedControl<Tab> label="Rodzaj obróbki" value={tab} onChange={setTab} className="calc-tabs"
           options={([["mill", "Frezowanie"], ["turn", "Toczenie"], ["drill", "Wiercenie"], ["thread", "Gwintowanie"]] as [Tab, string][]).map(([value, label]) => ({ value, label }))} />
       </header>
