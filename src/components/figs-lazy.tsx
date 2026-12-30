@@ -63,6 +63,7 @@ export const NarozePr = dynamic(() => import("./technologia/interaktywne-geometr
 export const PlaszczyznyPs = dynamic(() => import("./technologia/interaktywne-geometria").then((m) => m.PlaszczyznyPs));
 export const DrillExit = dynamic(() => import("./technologia/interaktywne-glowica").then((m) => m.DrillExit));
 export const FaceMillPosition = dynamic(() => import("./technologia/interaktywne-glowica").then((m) => m.FaceMillPosition));
+export const OsGlowicy = dynamic(() => import("./technologia/interaktywne-glowica").then((m) => m.OsGlowicy));
 export const PosuwGwintowania = dynamic(() => import("./technologia/interaktywne-gwinty").then((m) => m.PosuwGwintowania));
 export const PrzekrojGwintu = dynamic(() => import("./technologia/interaktywne-gwinty").then((m) => m.PrzekrojGwintu));
 export const RodzajeGwintownikow = dynamic(() => import("./technologia/interaktywne-gwinty").then((m) => m.RodzajeGwintownikow));
@@ -193,4 +194,5 @@ export const SzczekaGlebokosc = dynamic(() => import("./lesson/SzczekaGlebokosc"
 export const TorG00 = dynamic(() => import("./lesson/TorG00"));
 export const RejestrD = dynamic(() => import("./lesson/RejestrD"));
 export const GlebokoscGwintu = dynamic(() => import("./lesson/GlebokoscGwintu"));
+export const KatSpirali = dynamic(() => import("./lesson/KatSpirali"));
 export const SprawdzianDecyzja = dynamic(() => import("./technologia/interaktywne-sprawdziany").then((m) => m.SprawdzianDecyzja));
