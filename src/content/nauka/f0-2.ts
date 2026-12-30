@@ -31,7 +31,7 @@ export const f0_2: LessonDoc = {
     { t: "p", x: "W uproszczonym modelu dla osi X i Y położenie w układzie maszynowym jest sumą przesunięcia punktu zerowego i współrzędnej z programu. Model pomija dodatkowe przesunięcia oraz obrót układu. W osi Z dochodzi jeszcze korekcja długości narzędzia, którą omawia lekcja F4.1." },
     { t: "code", x: "maszynowe = przesunięcie + program\n  −260    =     −320     +   60", caption: "Obliczenie dla osi X. Przesunięcie to wektor od punktu M do punktu W. W kursie zapisujesz je w rejestrze G54, który omawia lekcja F0.3." },
     { t: "p", x: "Współrzędne w programie liczysz od punktu W. Dlatego ten sam program możesz zastosować do przedmiotu zamocowanego w innym miejscu stołu. Zmieniasz wtedy przesunięcie i ponownie sprawdzasz drogi przejazdów." },
-    { t: "p", x: "Niektóre ruchy nie zależą od punktu W. Należą do nich ruch w układzie maszynowym (G53) i przejazd do punktu referencyjnego (G28), które poznasz w dalszych lekcjach." },
+    { t: "p", x: "Niektóre ruchy mają cel niezależny od punktu W. W bloku z kodem `G53` podajesz współrzędne maszynowe. Przejazd `G28` kończy się w punkcie referencyjnym R, ale prowadzi przez **punkt pośredni** podany w bloku. W trybie G90 położenie punktu pośredniego liczysz od punktu W, więc ta część drogi zależy od przesunięcia. Oba kody poznasz w dalszych lekcjach." },
 
     { t: "h", x: "Wybór miejsca punktu W", id: "gdzie-w" },
     { t: "p", x: "Zwykle najwygodniej umieścić punkt W na przecięciu baz, od których zwymiarowano rysunek. Wymiary trafiają wtedy do programu bez przeliczania. Dobór baz obróbkowych i łańcuch wymiarowy wymagają osobnej analizy." },

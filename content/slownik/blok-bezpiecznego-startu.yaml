@@ -5,9 +5,11 @@ aliases:
   - safe start
   - bezpieczny start
 def: >-
-  Blok kasujący wszystkie funkcje modalne pozostawione przez poprzednią pracę:
-  G00 G90 G17 G54 G40 G49 G80. Powtarzany po każdej wymianie narzędzia. Bez
-  niego program dziedziczy stan, którego nie kontrolujesz.
+  Bloki na początku programu, które ustawiają potrzebne tryby i wyłączają
+  korekcje oraz cykl pozostałe po poprzedniej pracy. Zmieniają tylko te funkcje,
+  które wymieniają, a nie wszystkie modalne. Na frezarce w kursie to G21 G90 G94
+  G17, G40 G49 G80 i G54. Zestaw zależy od obrabiarki i sterowania. Sam blok nie
+  zastępuje sprawdzenia programu.
 formulas: []
 see:
   - g40-g42

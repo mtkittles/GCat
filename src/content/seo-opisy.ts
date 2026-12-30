@@ -16,7 +16,7 @@ export const OPISY: Record<string, string> = {
   // zadania
   "/zadania/walek-zaokraglenie": "Zadanie z toczenia: wałek z pręta ⌀50 z fazami i zaokrągleniem R5. Zgrubnie cyklem G71, na gotowo G70. Program sprawdzisz w symulatorze.",
   "/zadania/gwintowanie": "Zadanie z frezowania: cztery otwory ⌀6,8 cyklem G81 i gwint M8 cyklem G84 przy 500 obr/min. Program sprawdzisz w symulatorze.",
-  "/zadania/program-pelny": "Napisz kompletny program na dwa narzędzia: kontur 90 × 55 mm frezem i dwa otwory ⌀8 cyklem G81, z wymianą narzędzia i korekcją G43.",
+  "/zadania/program-pelny": "Napisz kompletny program na dwa narzędzia: obieg freza po prostokącie 90 × 55 mm i dwa otwory ⌀8 cyklem G81, z wymianą narzędzia i korekcją G43.",
   // gotowe programy
   "/programy/plyta-przylaczeniowa": "Program płyty 110 × 70 z surówki: planowanie, kontur z G41, kieszeń z podprogramu, rowki obracane G68, wiercenie, otwory H7 i gwinty M8.",
   "/programy/kolnierz-okragly": "Program okrągłego kołnierza ⌀90 z kwadratowej płyty: kontur pełnym łukiem, kieszeń ⌀40 z wejściem po spirali i sześć otworów na okręgu.",
@@ -53,6 +53,8 @@ export const OPISY: Record<string, string> = {
   "/slownik/faza": "Faza to ścięcie krawędzi pod kątem, zwykle 45°. Jak zaprogramować ją ruchem G01, adresem ,C (Fanuc) albo CHF= i CHR= (Sinumerik).",
   "/slownik/kat-przystawienia": "Kąt przystawienia leży między główną krawędzią skrawającą a kierunkiem posuwu. Od niego zależą przekrój wióra i kierunek siły.",
   "/slownik/kieszen": "Kieszeń to wgłębienie otoczone materiałem ze wszystkich stron. Frez wchodzi po spirali, po rampie albo w nawiercony otwór.",
+  "/slownik/punkt-referencyjny": "Punkt referencyjny R to stały punkt obrabiarki, ustalony przez producenta. Czym różni się od punktu zerowego maszyny M i jak prowadzi do niego G28.",
+  "/slownik/wybieg-gwintu": "Rozbieg i wybieg to odcinki przed gwintem i za nim, na których oś Z przyspiesza i hamuje. Dlaczego są potrzebne i od czego zależy ich długość.",
   "/slownik/limit-obrotow": "Limit obrotów ogranicza wrzeciono przy stałej prędkości skrawania G96. Fanuc: G50 S, Sinumerik: LIMS. Wzór i przykład.",
   "/slownik/numer-bloku": "Numer bloku N nie wpływa na wykonanie programu. Służy do szukania miejsca, wznawiania pracy i jako odniesienie P i Q w cyklach G71 i G70.",
   "/slownik/pocienianie-wiora": "Przy ae mniejszym niż połowa średnicy freza wiór jest cieńszy niż posuw na ostrze. Skąd się bierze pocienianie wióra i jak skorygować posuw.",

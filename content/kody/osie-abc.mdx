@@ -25,7 +25,9 @@ desc: >-
 
   **4. oś (indeksowanie):** detal na stole obrotowym A. Obrót o 90° wystawia
   narzędziu kolejną ścianę, a obróbka idzie jak na zwykłej frezarce 3-osiowej.
-  Przed każdym obrotem odjedź w Z, bo narożniki detalu zataczają okrąg.
+  Narożniki detalu i zamocowania zataczają przy tym okrąg. Przed każdym obrotem
+  odsuń narzędzie razem z oprawką poza ten okrąg. Sprawdź też miejsce dla stołu
+  i wrzeciennika.
 
 
   **5 osi stół–stół:** kołyska A (albo B) pochyla stół, stół C obraca detal. Bez
@@ -56,8 +58,10 @@ params:
     desc: Obrót wokół Z (stół) [°]
 pitfalls:
   - >-
-    Obrót stołu przy narzędziu blisko detalu: narożnik detalu zatoczy okrąg i
-    trafi w narzędzie. Najpierw odjazd w Z.
+    Obrót stołu przy narzędziu blisko detalu: narożnik detalu albo zamocowania
+    zatoczy okrąg i trafi w narzędzie lub oprawkę. Policz promień tego okręgu i
+    odjedź dalej. Sam odjazd w Z nie wystarcza, jeżeli jest za krótki albo na
+    drodze obrotu stoi inny zespół maszyny.
   - >-
     Bez TCP po obrocie stołu X Y Z dalej opisują położenie osi maszyny, nie
     punkt na detalu.

@@ -44,7 +44,12 @@ pitfalls:
     kąt.
   - >-
     Posuw osi przy gwintowaniu to obroty × skok (700 obr/min × 1,5 mm = 1050
-    mm/min). Gwint zaczynaj z rozbiegiem Z ≥ 2×skok.
+    mm/min). Rozbieg musi wystarczyć na osiągnięcie tej prędkości. Jego długość
+    zależy od skoku, obrotów i dynamiki osi.
+  - >-
+    Zapis w dwóch blokach dotyczy Fanuca. Haas ma G76 w jednym bloku i z innymi
+    adresami: K to wysokość zwoju, D pierwsze przejście, A kąt. Programu nie
+    przenosi się wprost.
   - Na frezarce G76 to cykl wytaczania dokładnego z orientacją wrzeciona.
 sources:
   - id: sinumerik-iso-t
@@ -55,6 +60,14 @@ sources:
     loc: >-
       rozdz. 3.2, tab. 3.2, s. 77 (w systemie C — G78); rozdz. 4, s. 90;
       parametry 5140–5143 — rozdz. 7.2.22, s. 238
+  - id: fanuc-0if-tokarka
+    where: >-
+      G32: te same obroty od pierwszego do ostatniego przejścia, niedokładny
+      skok na początku i na końcu, bez stałej prędkości skrawania podczas
+      gwintowania
+    loc: rozdz. 3.2, s. 24–27
+  - id: haas-g76-tokarka
+    where: G76 w jednym bloku z adresami K, D, F i A
 example:
   src: |-
     G18 G21 G40 G80 G99
@@ -98,7 +111,7 @@ Gdyby każde przejście schodziło o tyle samo, przekrój wióra rósłby z każ
 | **X, Z** (blok 2) | Średnica dna gwintu i koniec gwintu                                                                                                   |
 | **P** (blok 2)    | Wysokość gwintu w mikrometrach, promieniowo                                                                                           |
 | **Q** (blok 2)    | Głębokość pierwszego przejścia w mikrometrach                                                                                         |
-| **F**             | Skok gwintu                                                                                                                           |
+| **F**             | Skok gwintu; w gwincie wielokrotnym skok Ph, a nie podziałka P                                                                        |
 
 <Note kind="info">
   `P010060` to trzy parametry zapisane razem, po dwie cyfry: 01 przejście wykańczające, wybieg 0,0 skoku, kąt 60°.
@@ -110,7 +123,7 @@ Dla gwintu zewnętrznego o skoku p wysokość zarysu wynosi **h ≈ 0,613 × p**
 
 ## Rozbieg i wybieg \{#rozbieg-i-wybieg}
 
-Narzędzie musi osiągnąć synchronizację z wrzecionem, zanim dotknie materiału. Punkt startu w osi Z powinien leżeć **co najmniej dwa skoki przed początkiem gwintu**, a przy dużych skokach i wysokich obrotach nawet cztery. Wybieg na końcu (druga para cyfr w P) pozwala płynnie wyprowadzić ostrze bez uskoku.
+Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Potrzebna długość rozbiegu zależy też od dynamiki osi. W programach na tej stronie punkt początkowy leży co najmniej dwa skoki przed gwintem. To założenie przykładów, a nie reguła (karta \[\[G33]]). Wybieg na końcu (druga para cyfr w P) pozwala płynnie wyprowadzić ostrze bez uskoku.
 
 <Sim mode="lathe" caption="Gwint M24×1,5 cyklem G76: rdzeń ⌀22,16, wysokość zwoju 0,92 mm (P920), pierwsze wejście 0,3 mm (Q300). Symulator rozkłada wejścia według opisu G76 w instrukcji Fanuc; liczbę przejść na maszynie sprawdź w symulacji sterowania.">
   ```
@@ -128,7 +141,7 @@ Narzędzie musi osiągnąć synchronizację z wrzecionem, zanim dotknie materia�
 </Sim>
 
 <Note kind="warn">
-  Gwint toczy się przy stałych obrotach (**G97**). Przy G96 obroty zmieniałyby się wraz ze średnicą i kolejne przejścia nie trafiałyby w ten sam zwój.
+  Gwint toczy się przy stałych obrotach (**G97**). Przy G96 obroty zmieniałyby się ze średnicą, a instrukcja Fanuc wymaga tych samych obrotów we wszystkich przejściach. Inaczej skok jest niewłaściwy.
 </Note>
 
 ## Fanuc i Sinumerik \{#sinumerik}

@@ -6,12 +6,18 @@ aliases:
   - układ maszyny
   - MCS
 def: >-
-  Położenie osi liczone od zera maszyny (punktu referencyjnego), niezależne od
-  przesunięć G54–G59. Widać je na ekranie sterowania jako pozycję MACHINE; blok
-  G53 wykonuje ruch bezpośrednio w tym układzie.
+  Współrzędne osi w układzie maszynowym, liczone od punktu zerowego maszyny M.
+  Nie zależą od przesunięć G54–G59. Na ekranie Fanuca to pozycja MACHINE, a na
+  Sinumeriku MCS. Ruch w tym układzie wykonuje blok z kodem G53.
 formulas: []
 see:
   - g52-g53
   - g28
 diagram: ''
-sources: []
+sources:
+  - id: fanuc
+    where: ekran położenia MACHINE, G53
+    loc: rozdz. 1.3, s. 16–20; rozdz. 4, s. 87
+  - id: sinumerik
+    where: układ maszynowy MCS, G53
+    loc: rozdz. 13.10, s. 334

@@ -37,7 +37,7 @@ export const f5_3: LessonDoc = {
 
   theory: [
     { t: "h", x: "Posuw wynika ze skoku gwintu", id: "posuw" },
-    { t: "p", x: "W czasie jednego obrotu gwintownik przesuwa się w głąb o skok gwintu P. Posuw nie jest więc parametrem do wyboru. Obliczasz go z prędkości obrotowej i skoku:" },
+    { t: "p", x: "W czasie jednego obrotu gwintownik przesuwa się w głąb o [[skok gwintu]]. Gwinty w kursie są jednokrotne, więc skok jest równy podziałce P. Posuw nie jest parametrem do wyboru. Obliczasz go z prędkości obrotowej i skoku:" },
     { t: "wzor", f: "F = S \\cdot P", legend: "F — posuw przy G94 [mm/min]; S — prędkość obrotowa [obr/min]; P — skok gwintu [mm]", caption: "Posuw gwintowania (G94)" },
     { t: "wzor", f: "F = 500 \\cdot 1 = 500\\ \\text{mm/min} \\\\ F = 400 \\cdot 1,25 = 500\\ \\text{mm/min}", caption: "M6 × 1, S500; M8 × 1,25, S400", kind: "obliczenie" },
     { t: "diagram", id: "f53-tap" },

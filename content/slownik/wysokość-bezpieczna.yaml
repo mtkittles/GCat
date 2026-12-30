@@ -5,9 +5,11 @@ aliases:
   - płaszczyzna bezpieczna
   - safe Z
 def: >-
-  Poziom w osi Z, powyżej którego narzędzie może swobodnie przejeżdżać nad całym
-  stołem — ponad zaciskami, detalem i konikiem. Wszystkie szybkie przejazdy w
-  płaszczyźnie XY wykonuje się na tej wysokości.
+  Położenie w osi Z, na którym narzędzie przejeżdża ruchem szybkim nad
+  przedmiotem i zamocowaniem. Dobiera się je do konkretnego odcinka ruchu. Liczy
+  się najwyższa przeszkoda na trasie, długość i średnica narzędzia, oprawka oraz
+  zakres ruchu osi Z. Wartość odpowiednia w jednym programie może być za mała w
+  innym.
 formulas: []
 see:
   - g00

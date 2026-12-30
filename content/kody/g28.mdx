@@ -21,17 +21,21 @@ seoDescription: >-
   G28 Z0 i G90 G28 Z0, odpowiedniki G74 i G75 w Sinumeriku.
 desc: >-
   G28 to jednorazowy przejazd w dwóch etapach: ruchem szybkim do **punktu
-  pośredniego** z bloku, potem do **punktu referencyjnego** maszyny. Tylko osie
-  podane w bloku biorą udział w ruchu.
+  pośredniego** z bloku, potem do **punktu referencyjnego** R. Tylko osie podane
+  w bloku biorą udział w ruchu. Punkt R nie musi być punktem zerowym maszyny.
 
 
   Punkt pośredni zależy od trybu: w **G91** to przyrost od bieżącej pozycji (G91
   G28 Z0: bez ruchu w pierwszym etapie), w **G90** to współrzędna w układzie
-  detalu (G90 G28 Z0: najpierw do Z0 detalu).
+  detalu (G90 G28 Z0: najpierw do Z0 detalu). Na tokarce Fanuc w systemie A
+  przyrost podaje się adresami U i W: **G28 U0.** i **G28 W0.**
 syntax:
   fanuc: |-
     G91 G28 Z0.
     G28 X0. Y0.
+    (tokarka, system A)
+    G28 U0.
+    G28 W0.
   sinumerik: |-
     ; tryb ISO (dialekt Fanuc):
     ; G28 z punktem pośrednim
@@ -53,11 +57,16 @@ params:
     desc: >-
       Punkt pośredni: w G90 we współrzędnych detalu, w G91 jako przyrost od
       bieżącej pozycji
+  - key: U W
+    desc: Punkt pośredni jako przyrost, tokarka Fanuc w systemie A
 pitfalls:
   - >-
     G90 G28 Z0, gdy Z0 detalu leży poniżej narzędzia: pierwszy etap schodzi
     ruchem szybkim do Z0, czyli na powierzchnię detalu albo w zacisk. W G90
     podaj punkt pośredni nad przeszkodami albo użyj G91 G28 Z0.
+  - >-
+    Na tokarce w systemie A blok G28 X0. prowadzi najpierw na średnicę 0, czyli
+    w oś przedmiotu. Do odjazdu z bieżącego położenia służy G28 U0.
   - >-
     G91 bez powrotu do G90: kolejne bloki są liczone przyrostowo. Wpisz G90
     zaraz po G28.
@@ -104,7 +113,7 @@ example:
   stock:
     discriminant: false
 ---
-**G28** odsyła podane osie do **punktu referencyjnego maszyny**, czyli położenia wyznaczonego przy bazowaniu i zapisanego przez producenta w parametrach. Ruch odbywa się dwuetapowo, ruchem szybkim: najpierw do punktu pośredniego podanego w bloku, potem do punktu referencyjnego.
+**G28** odsyła podane osie do \[\[punkt referencyjny|punktu referencyjnego]] R, czyli położenia używanego przy bazowaniu i zapisanego przez producenta w parametrach. To nie musi być punkt zerowy maszyny M. Ruch odbywa się dwuetapowo, ruchem szybkim: najpierw do punktu pośredniego podanego w bloku, potem do punktu referencyjnego.
 
 ## Punkt pośredni w G90 i w G91 \{#punkt-pośredni-w-g90-i-w-g91}
 
@@ -113,6 +122,7 @@ Współrzędne w bloku G28 opisują **punkt pośredni**, a ich znaczenie zależy
 * `G91 G28 Z0`: przyrost 0 od bieżącej pozycji, więc pierwszy etap nie wykonuje ruchu i zostaje sam przejazd do punktu referencyjnego Z.
 * `G90 G28 Z0`: punkt pośredni to Z0 układu detalu. Jeżeli Z0 leży na powierzchni detalu, a narzędzie stoi tuż nad nią, pierwszy etap schodzi ruchem szybkim na detal.
 * `G90 G28 Z50`: punkt pośredni 50 mm nad zerem detalu. Bezpieczny tylko wtedy, gdy na tej wysokości nie ma przeszkód.
+* `G28 U0.` i `G28 W0.`: zapis dla tokarki Fanuc w systemie A. Przyrost 0 umieszcza punkt pośredni w bieżącym położeniu. O kolejności osi decyduje rodzaj obróbki (lekcja T1.3).
 
 <Diagram id="g28-path" />
 

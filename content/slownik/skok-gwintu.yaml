@@ -5,19 +5,28 @@ aliases:
   - skok
   - pitch
   - P
+  - podziałka gwintu
+  - lead
 def: >-
-  Odległość między sąsiednimi zwojami gwintu wzdłuż osi, np. 1,25 mm dla M8 i
-  1,5 mm dla M10. W cyklach gwintowania to zarazem posuw na obrót: na jeden
-  obrót narzędzie musi przesunąć się dokładnie o skok (G84 przy G95, G76 i G32
-  adresem F). Przy posuwie minutowym (G94) F to skok pomnożony przez obroty.
-  Skok decyduje też o otworze pod gwintownik skrawający: w przybliżeniu średnica
-  nominalna minus skok.
+  Droga wzdłuż osi na jeden obrót gwintu, np. 1,25 mm dla M8 i 1,5 mm dla M10. W
+  gwincie jednokrotnym skok jest równy podziałce P, czyli odległości między
+  sąsiednimi zwojami. W gwincie wielokrotnym skok Ph to podziałka pomnożona
+  przez krotność gwintu: M20 × Ph3P1,5 ma skok 3 mm i podziałkę 1,5 mm. Przy
+  gwintowaniu posuw na obrót jest równy skokowi. Fanuc podaje go adresem F (G32,
+  G76 i G84 przy G95), a Sinumerik w G33 adresem K dla gwintu wzdłuż osi Z.
 formulas:
+  - expr: P_h = z · P
+    where:
+      - P_h — skok gwintu wielokrotnego, mm
+      - z — krotność gwintu
+      - P — podziałka, mm
+    example: 'Gwint dwukrotny M20 × Ph3P1,5: 2 · 1,5 = 3 mm.'
   - expr: F = n · P
     where:
       - F — posuw gwintowania przy G94, mm/min
       - n — obroty wrzeciona, obr/min
-      - P — skok gwintu, mm
+      - P — skok gwintu jednokrotnego, mm
+      - W gwincie wielokrotnym zamiast podziałki P wstawia się skok Ph.
     example: >-
       M8 × 1,25 przy 500 obr/min: F = 500 · 1,25 = 625 mm/min. Przy G95 wpisuje
       się wprost F1.25.
@@ -25,7 +34,7 @@ formulas:
     where:
       - D_otw — średnica otworu pod gwintownik skrawający, mm
       - D — średnica nominalna gwintu, mm
-      - P — skok, mm
+      - P — podziałka, w gwincie jednokrotnym równa skokowi, mm
     example: >-
       M10 × 1,5: 10 − 1,5 = 8,5 mm. M8 × 1,25: 8 − 1,25 = 6,75, czyli wiertło
       ⌀6,8. Gwintownik wygniatający wymaga większego otworu.
@@ -35,6 +44,21 @@ see:
   - g33
 diagram: pitch
 sources:
+  - id: iso965-1
+    where: >-
+      oznaczenie gwintu wielokrotnego: Ph ze skokiem i P z podziałką, przykład
+      M16 × Ph3P1,5
+    loc: rozdz. 5.3
+  - id: zut-pomiary-gwintow
+    where: >-
+      Ph to skok, P to podziałka, przykład M20 × Ph3P1,5; w gwincie jednokrotnym
+      podziałka jest równa skokowi
+    loc: s. 4–5
+  - id: fanuc
+    where: G32 na tokarce, skok w adresie F
+    loc: rozdz. 4, s. 84
+  - id: sinumerik
+    where: G33, skok w adresie K dla gwintu wzdłuż osi Z
   - id: haas-ap602
     where: F = skok × obroty (G94) i F = skok (G95) w cyklu G84
   - id: sandvik-corotap

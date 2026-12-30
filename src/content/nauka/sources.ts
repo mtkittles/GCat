@@ -70,6 +70,28 @@ export const sources: Record<string, Source> = {
     poznane: "fragmenty",
     internal: "Strona z menu przed treścią; zdania potwierdzone wynikiem wyszukiwarki (18.12.2026): przy skrawaniu jednostronnym pracuje krawędź prowadząca (leading edge).",
   },
+  "haas-g43": {
+    id: "haas-g43", short: "Haas — G43, korekcja długości", author: "Haas Automation",
+    title: "G43 Tool Length Compensation + (Add) (Group 08) — opis kodu G",
+    control: "Haas NGC; zmiana działania od wersji oprogramowania 100.21.000.1100",
+    url: "https://haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G43.html", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Potwierdzone wynikiem wyszukiwarki (30.12.2026): korekcja jest stosowana zawsze, chyba że program poda G49 albo H00 (frezarka) lub Txx00 (tokarka); na frezarce po wymianie zmienia się na nowe narzędzie. To samo w podręczniku Haas Factory Outlet „Mill Programming” 2025 i 2026 (productivity.com). WebFetch strony się nie powiódł.",
+  },
+  "iso965-1": {
+    id: "iso965-1", short: "ISO 965-1", author: "ISO",
+    title: "ISO 965-1:1998 — ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data",
+    edition: "1998",
+    url: "https://cdn.standards.iteh.ai/samples/5393/bb7c10816efa4087b66e40d8375fb23b/ISO-965-1-1998.pdf", accessed: "12/2026",
+    note: "Wydanie z 1998 r. jest wycofane, dziś obowiązuje ISO 965-1:2026. Przy odbiorze sprawdzaj wydanie wskazane na rysunku.",
+    internal: "Czytano próbkę normy (iteh, 30.12.2026): p. 5.2 — brak klasy tolerancji w oznaczeniu oznacza jakość średnią, 6H i 6g dla M1,6 i większych (5H i 6h do M1,4); p. 5.3 — gwint wielokrotny: M, średnica, Ph ze skokiem, P z podziałką, przykład M16 × Ph3P1,5 – 6H. Wydanie 2026-04: spis treści na din.de.",
+  },
+  "zut-pomiary-gwintow": {
+    id: "zut-pomiary-gwintow", short: "ZUT — Pomiary gwintów", author: "Eliza Jarysz-Kamińska",
+    title: "Pomiary gwintów — instrukcja do ćwiczeń laboratoryjnych, Zachodniopomorski Uniwersytet Technologiczny w Szczecinie", edition: "2019",
+    url: "https://pmajda.zut.edu.pl/fileadmin/insrtukcje_dyd/Pomiary_gwintow_2019.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (30.12.2026): s. 4 — „literami Ph i wartością skoku, literą P i wartością podziałki”, przykład M20xPh3P1,5 (gwint dwuzwojny, skok 3, podziałka 1,5); s. 5 — podziałka P to odległość między wierzchołkami gwintu, dla gwintu jednokrotnego równa skokowi.",
+  },
   "patent-mns-wior": {
     id: "patent-mns-wior", short: "US 6 764 645 — wtrącenia MnS a łamanie wióra", author: "USPTO",
     title: "Steel for machine structural use having good machinability and chip-breakability (opis patentowy)",

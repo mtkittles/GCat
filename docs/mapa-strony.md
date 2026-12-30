@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 442 |
+| Strony publiczne w drzewku | 443 |
 | Lekcje | 33 frezowanie, 26 toczenie |
 | Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
 | Artykuły Pomiaru i jakości | 16 w 4 działach |
 | Artykuły ze stanem „szkic” | 92 z 92 |
 | Zadania, gotowe programy | 17, 42 |
-| Hasła słownika, fiszki | 92, 227 |
+| Hasła słownika, fiszki | 93, 228 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 596 |
+| Źródła w rejestrze | 599 |
 
 ## Drzewko
 
@@ -39,7 +39,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Kalkulator cieczy obróbkowej  →  /kalkulator/ciecz
 │   ├── Karta kontroli cieczy  →  /kalkulator/ciecz/karta
 │   └── Kalkulator trwałości ostrza  →  /kalkulator/trwalosc
-├── Słownik CNC (92 haseł)  →  /slownik
+├── Słownik CNC (93 haseł)  →  /slownik
 │   ├── 3+2 (obróbka pozycjonowana)  →  /slownik/3-2-obrobka-pozycjonowana
 │   ├── 4. oś  →  /slownik/4-os
 │   ├── Adres  →  /slownik/adres
@@ -99,6 +99,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Promień naroża płytki  →  /slownik/promien-naroza-plytki
 │   ├── Przejście  →  /slownik/przejscie
 │   ├── Punkt pośredni  →  /slownik/punkt-posredni
+│   ├── Punkt referencyjny  →  /slownik/punkt-referencyjny
 │   ├── Reguła prawej dłoni  →  /slownik/regula-prawej-dloni
 │   ├── Rejestr korekcji  →  /slownik/rejestr-korekcji
 │   ├── Chropowatość — Rt, Ra, Rz  →  /slownik/rz-chropowatosc
@@ -132,7 +133,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Kąt przyłożenia  →  /slownik/kat-przylozenia
 │   ├── Mc — moment skrawania  →  /slownik/mc-moment-skrawania
 │   └── De — średnica efektywna  →  /slownik/de-srednica-efektywna
-├── Fiszki (227 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
+├── Fiszki (228 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
 ├── Wyszukiwarka  →  /szukaj
 ├── GCat Labs  →  /labs
 │   ├── Toczenie stali nierdzewnej 1.4301: co się zmienia względem stali konstrukcyjnej  →  /labs/toczenie-stali-nierdzewnej
@@ -578,14 +579,14 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 4 | podstawy | szkic |
 | [Wiertło z płytkami](https://gcat.pl/technologia/narzedzia/wiertlo-z-plytkami) | 763 | 4 | 1 | 0 | 4 | średni | szkic |
 | [Nawiertak](https://gcat.pl/technologia/narzedzia/nawiertak) | 640 | 4 | 1 | 0 | 8 | podstawy | szkic |
-| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 889 | 4 | 1 | 0 | 7 | średni | szkic |
+| [Gwintownik](https://gcat.pl/technologia/narzedzia/gwintownik) | 886 | 4 | 1 | 0 | 7 | średni | szkic |
 | [Frez do gwintów](https://gcat.pl/technologia/narzedzia/frez-do-gwintow) | 1111 | 3 | 2 | 0 | 8 | zaawansowany | szkic |
 | [Rozwiertak](https://gcat.pl/technologia/narzedzia/rozwiertak) | 1070 | 6 | 1 | 0 | 13 | średni | szkic |
 | [Wytaczadło](https://gcat.pl/technologia/narzedzia/wytaczadlo) | 1071 | 6 | 0 | 0 | 12 | zaawansowany | szkic |
 | [Nóż tokarski zewnętrzny](https://gcat.pl/technologia/narzedzia/noz-tokarski-zewnetrzny) | 1209 | 4 | 1 | 0 | 13 | podstawy | szkic |
 | [Nóż tokarski wewnętrzny (wytaczak)](https://gcat.pl/technologia/narzedzia/noz-tokarski-wewnetrzny) | 1136 | 3 | 1 | 0 | 10 | średni | szkic |
 | [Przecinak i nóż do rowków](https://gcat.pl/technologia/narzedzia/przecinak) | 1184 | 4 | 1 | 0 | 7 | średni | szkic |
-| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1608 | 6 | 2 | 0 | 14 | zaawansowany | szkic |
+| [Nóż do gwintów](https://gcat.pl/technologia/narzedzia/noz-do-gwintow) | 1623 | 6 | 2 | 0 | 14 | zaawansowany | szkic |
 
 **Płytki ISO**
 
@@ -670,7 +671,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Dobór półfabrykatu](https://gcat.pl/technologia/proces-technologiczny/polfabrykat) | 826 | 4 | 0 | 0 | 5 | średni | szkic |
 | [Naddatki na obróbkę](https://gcat.pl/technologia/proces-technologiczny/naddatki-na-obrobke) | 810 | 4 | 0 | 0 | 5 | zaawansowany | szkic |
 | [Tolerancje i pasowania ISO 286](https://gcat.pl/technologia/proces-technologiczny/tolerancje-iso-286) | 727 | 6 | 0 | 0 | 7 | średni | szkic |
-| [Dokładność osiągalna w obróbce](https://gcat.pl/technologia/proces-technologiczny/dokladnosc-obrobki) | 835 | 3 | 0 | 0 | 10 | średni | szkic |
+| [Dokładność osiągalna w obróbce](https://gcat.pl/technologia/proces-technologiczny/dokladnosc-obrobki) | 848 | 3 | 0 | 0 | 10 | średni | szkic |
 | [Obróbka cieplna w procesie](https://gcat.pl/technologia/proces-technologiczny/obrobka-cieplna-w-procesie) | 826 | 5 | 0 | 0 | 9 | średni | szkic |
 | [Dokumentacja technologiczna](https://gcat.pl/technologia/proces-technologiczny/dokumentacja-technologiczna) | 793 | 4 | 0 | 0 | 7 | średni | szkic |
 | [Projektowanie procesu krok po kroku](https://gcat.pl/technologia/proces-technologiczny/projektowanie-procesu) | 857 | 3 | 0 | 0 | 14 | zaawansowany | szkic |
@@ -699,8 +700,8 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 |---|---|---|---|---|---|---|---|
 | [Ramka tolerancji, bazy i pole tolerancji](https://gcat.pl/pomiar/tolerancje-geometryczne/ramka-tolerancji-i-bazy) | 589 | 4 | 0 | 0 | 6 | średni | szkic |
 | [Tolerancje kształtu](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-ksztaltu) | 596 | 5 | 0 | 0 | 9 | średni | szkic |
-| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 526 | 4 | 0 | 0 | 6 | średni | szkic |
-| [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 666 | 5 | 0 | 0 | 6 | średni | szkic |
+| [Tolerancje kierunku](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-kierunku) | 545 | 4 | 0 | 0 | 6 | średni | szkic |
+| [Tolerancje położenia](https://gcat.pl/pomiar/tolerancje-geometryczne/tolerancje-polozenia) | 706 | 5 | 0 | 0 | 6 | średni | szkic |
 | [Bicie promieniowe, osiowe i całkowite](https://gcat.pl/pomiar/tolerancje-geometryczne/bicie) | 548 | 2 | 0 | 0 | 6 | średni | szkic |
 | [Profil linii i profil powierzchni](https://gcat.pl/pomiar/tolerancje-geometryczne/profil) | 555 | 2 | 0 | 0 | 5 | zaawansowany | szkic |
 
