@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OPISY } from "@/content/seo-opisy";
+import { OPISY, TYTULY } from "@/content/seo-opisy";
 
 /*
   Metadane strony (plan 90 dni, dni 31–60: canonical i opisy). Jeden zapis dla wszystkich stron publicznych:
@@ -19,12 +19,21 @@ export function tytul(...czesci: string[]): string {
   return c.join(" — ");
 }
 
+/** Koniec fragmentu, który nie jest końcem zdania: skrót z kropką albo otwarty nawias („… niż węglik (ok.”). */
+const NIE_KONIEC = /(?:^|[\s(„])(?:ok|np|m\.in|tzn|tj|tzw|wg|min|maks|nr|poz|rys|tab|śr|ang|zob|por|itd|itp|r|w)\.$/i;
+const otwarte = (t: string) => (t.match(/\(/g)?.length ?? 0) > (t.match(/\)/g)?.length ?? 0);
+
 /** Opis do limitu: całe zdania, a gdy pierwsze zdanie jest za długie — cięcie na granicy słowa z wielokropkiem. */
 export function opis(tekst: string | undefined, max = OPIS_MAX): string | undefined {
   if (!tekst) return undefined;
   const t = tekst.replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
-  const zdania = t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
+  // zdanie kończy kropka przed odstępem: „G54.4” i „0.5” zostają w całości
+  const zdania: string[] = [];
+  for (const cz of t.match(/.+?[.!?]+(?:\s+|$)/g) ?? []) {
+    const ost = zdania.at(-1);
+    if (ost && (NIE_KONIEC.test(ost.trim()) || otwarte(ost))) zdania[zdania.length - 1] = ost + cz; else zdania.push(cz);
+  }
   let wynik = "";
   for (const z of zdania) { if ((wynik + z).trim().length > max) break; wynik += z; }
   if (wynik.trim().length >= 70) return wynik.trim();
@@ -50,11 +59,12 @@ const ogTytul = (t: string) => t.replace(/ — GCat$/, "");
 
 /** Metadane strony publicznej: title, description, canonical, Open Graph i karta X/Twitter. */
 export function meta({ tytul: t, opis: o, sciezka, noindex, wlasnyObraz }: Strona): Metadata {
-  const obraz = wlasnyObraz ? { ...OBRAZ, url: `${sciezka}/opengraph-image`, alt: ogTytul(t) } : OBRAZ;
+  const obraz = wlasnyObraz ? { ...OBRAZ, url: `${sciezka}/opengraph-image`, alt: ogTytul(TYTULY[sciezka] ?? t) } : OBRAZ;
   const description = opis(OPISY[sciezka] ?? o);
-  const og = ogTytul(t);
+  const pelny = TYTULY[sciezka] ? `${TYTULY[sciezka]} — GCat` : t;
+  const og = ogTytul(pelny);
   return {
-    title: t,
+    title: pelny,
     ...(description ? { description } : {}),
     alternates: { canonical: sciezka },
     openGraph: { title: og, ...(description ? { description } : {}), url: sciezka, siteName: "GCat", locale: "pl_PL", type: "website", images: [obraz] },

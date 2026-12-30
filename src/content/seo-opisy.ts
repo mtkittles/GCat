@@ -4,6 +4,9 @@
   Po zmianie treści strony popraw też jej wpis. Pilnuje tego tests/seo-opisy.test.ts (żadna strona publiczna nie ma opisu uciętego).
 */
 export const OPISY: Record<string, string> = {
+  // działy Pomiaru
+  "/pomiar/tolerancje-geometryczne": "Tolerancje kształtu, kierunku, położenia i bicia według ISO 1101. Ramka tolerancji, bazy i pola tolerancji na modelach 3D, z przykładami obliczeń.",
+  "/pomiar/chropowatosc": "Chropowatość powierzchni od profilu i filtra po parametry Ra, Rz i Rsk, krzywą materiałową i dobór parametru do funkcji. Modele 3D próbek.",
   // działy Technologii
   "/technologia/podstawy": "Czym jest obróbka skrawaniem, jakie są metody obróbki ubytkowej i jak je rozpoznać na obrabiarce. Toczenie i frezowanie na prostych programach.",
   "/technologia/obliczenia": "Obroty, posuw, grubość wióra, czas przejścia, wydajność, moc i moment skrawania. Wzory z przykładami dla frezowania, toczenia i wiercenia.",
@@ -20,6 +23,8 @@ export const OPISY: Record<string, string> = {
   "/programy/tabliczka-grawer": "Program tabliczki 100 × 50: zagłębienie zygzakiem, napis grawerem V 60°, otwory z pogłębieniem stożkowym i faza obwodu z korekcją G41.",
   "/programy/walek-4-os": "Program wałka ⌀60 na stole obrotowym A: dwie płaszczyzny co 180°, rowek śrubowy ruchem X i A, rowek obwodowy i wiercenie z podprogramu.",
   "/programy/cycle800-sinumerik": "Program korpusu w języku Sinumerika: CYCLE800 ustawia skos 30° i ścianę przednią, otwory wierci G1 z wycofaniem, fazę wykonuje TRAORI.",
+  "/programy/plaszczyzna-g68-2": "Program korpusu na stole A/C: skos 30° w płaszczyźnie pochylonej G68.2, otwory, rowek na przedniej ścianie i faza ruchem 5-osiowym z TCP (G43.4).",
+  "/programy/cam-kopula-5osi": "Program kopuły z CAM: zgrubnie okręgami w trzech osiach, wykańczanie 5-osiowe po spirali z TCP (G43.4), osie A i C zmieniają się w każdym bloku.",
   "/programy/cam-forma": "Program z CAM dla kształtu z modelu 3D: warstwy frezem ⌀10, wykańczanie frezem kulistym ⌀6 co 1 mm, około 7 tysięcy bloków.",
   "/programy/walek-rowki-gwint": "Program wałka z pręta ⌀50 na pięć noży: G71 i G70, podcięcie G75, trzy rowki z podprogramu, gwint M24×2 cyklem G76 i odcięcie.",
   "/programy/walek-stozek": "Program wałka ze stożkiem zapisanym jednym blokiem G01: toczenie G71 i G70, otwór osiowy ⌀10 cyklem G74, rowek na ⌀36 i odcięcie.",
@@ -54,6 +59,21 @@ export const OPISY: Record<string, string> = {
   "/slownik/postoj": "Postój to zaprogramowana przerwa w ruchu osi przy pracującym wrzecionie. Na dnie rowka czy otworu wystarczą jeden–dwa obroty.",
   "/slownik/wior": "Wiór to materiał usunięty przez ostrze. Długi owija się wokół narzędzia, zakleszczony w otworze łamie wiertło, stąd cykle G83 i G73.",
   "/slownik/zaokraglenie-naroza": "Zaokrąglenie naroża to łuk łączący dwie krawędzie detalu. Programuje się je przez G02 lub G03 albo adresem ,R (Fanuc) i RND= (Sinumerik).",
+  "/slownik/rz-chropowatosc": "Chropowatość to miara nierówności powierzchni. Wzór na teoretyczne Rt z posuwu i promienia naroża płytki oraz co zmienia rzeczywiste Ra i Rz.",
+  "/slownik/hss-stal-szybkotnaca": "Stal szybkotnąca HSS to stal narzędziowa na wiertła, gwintowniki i frezy. Dobrze znosi uderzenia, ale ma niższą twardość niż węglik spiekany.",
+  "/slownik/weglik-spiekany": "Węglik spiekany to ziarna węglika wolframu w spoiwie kobaltowym. Jest twardszy od HSS i pozwala na wyższe prędkości skrawania.",
+  "/slownik/plytka-skrawajaca": "Wymienna płytka z węglika, ceramiki lub CBN. Co oznacza kod ISO, na przykład CNMG 120408: kształt, kąt przyłożenia, tolerancja i promień naroża.",
   "/slownik/wysieg-narzedzia": "Wysięg to odległość od czoła oprawki do końca narzędzia. Im dłuższy, tym większe ugięcie i skłonność do drgań.",
   "/slownik/de-srednica-efektywna": "Średnica efektywna De to ta, na której ostrze naprawdę skrawa. Przy frezie kulistym jest mniejsza od Dc, a obroty liczy się z De.",
+};
+
+/*
+  Tytuły w wynikach wyszukiwania dla stron, które nie mają własnego pola (karty kodów, artykuły, programy i wpisy Labs mają `seoTitle`
+  we frontmatterze). Do 53 znaków, „ — GCat” dopisuje meta(). Słowa z prawdziwych zapytań w Search Console, tylko to, co jest na stronie.
+*/
+export const TYTULY: Record<string, string> = {
+  "/pomiar/tolerancje-geometryczne": "Tolerancje geometryczne: kształt, kierunek, położenie",
+  "/slownik/rz-chropowatosc": "Chropowatość Ra, Rz i Rt: znaczenie i wzór",
+  "/slownik/hss-stal-szybkotnaca": "HSS, stal szybkotnąca: cechy i zastosowanie",
+  "/slownik/weglik-spiekany": "Węglik spiekany: budowa i zastosowanie",
 };
