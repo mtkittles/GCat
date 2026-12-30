@@ -104,3 +104,14 @@ Kroje: Inter 103 → 42 KB, Sora 33 → 27 KB, JetBrains Mono 42 → 38 KB. Adre
 Search Console (stan danych 25.12): 408 zindeksowanych, 79 niezindeksowanych: 46 stron alternatywnych z kanonicznym (najpewniej warianty `/symulator?…`), 15 wykrytych i 15 zeskanowanych bez indeksu, 2 noindex, 1 przekierowanie.
 
 Rezerwa: arkusze stylów ok. 123 KiB na każdej stronie, z czego strona główna używa na telefonie ok. 11% (podział według działów, wymaga porównania wyglądu wszystkich stron).
+
+## Search Console, 7–28.12.2026
+
+- 25 kliknięć, ok. 1500 wyświetleń (tydzień 1: 207, tydzień 2: 539, 21–28.12: 760), CTR 1,7%. Telefon: średnia pozycja 7,7, komputer 20,0.
+- Strony z mapy witryny: 292 zindeksowane, 15 czeka na pierwsze odwiedziny, żadna nie jest „zeskanowana bez indeksu”. Indeksowanie nie jest problemem.
+- Działy: karty kodów 489 wyświetleń na pozycji 6,1; Technologia 303 (9,7); Pomiar 288 (33,6); kalkulatory 63 (45,3).
+- Zapytania o kody mają zwykle numer i „fanuc”, „cnc” albo „gcode” (`g76 fanuc`, `m19 fanuc`, `gcode m5`), a tytuły kart tego nie miały.
+- Pozycja ok. 80 przy zapytaniach `jaki otwór pod gwint m8`, `m6 jakie wiertło`, `kalkulator posuwu`, `tolerancja kształtu`.
+- Zapytania bez własnej strony: oznaczenia i symbole chropowatości na rysunku (14 wyświetleń, pozycja 3–7), wiercenie głębokich otworów (ok. 20, pozycja 8–10; trafia na zadanie), tablica pasowań.
+
+Zmiana z 2026-12-30: 35 tytułów i 10 opisów kart, 6 tytułów artykułów, tytuły z `TYTULY` w `src/content/seo-opisy.ts`, blok „Jakie wiertło pod gwint?”. Porównać z tym samym zestawem po 28 dniach (koniec stycznia 2027).

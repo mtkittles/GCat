@@ -14,6 +14,8 @@ const st = (v: number, d = 3) => pl(Math.round(v * 10 ** d) / 10 ** d), minus = 
 /** Zwoje nakroju: górna wartość zakresu formy B, C i E (Walter, s. C 20). */
 const NAKROJ: Record<string, number> = { B: 5, C: 3, E: 2 };
 const START = { id: "M8", n: "skrawa" as Narzedzie, w: 6.8, przelot: true, h: 15, phi: 118, nak: "B", luz: 1.5, obr: 500 };
+/** Gwinty, o które pyta się najczęściej (Search Console, 2026-12-30): odpowiedź na początku strony. */
+const CZESTE = ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M16"];
 type Stan = typeof START;
 const poWyborze = (s: Stan): Stan => { const z = zakres(gwintPo(s.id), s.n); return { ...s, w: z?.w ?? gwintPo(s.id).w }; };
 
@@ -55,6 +57,11 @@ export default function OtworGwint({ children }: { children?: ReactNode }) {
   return (
     <div className="calc-page kal ogw">
       <PageHead title="Wiertło pod gwint" lead="Średnica otworu pod gwintownik i wygniatak dla gwintów M3–M39, granice 6H i głębokość wiercenia." crumbs={[{ href: "/", label: "Pulpit" }, { href: "/kalkulator", label: "Kalkulatory" }, { label: "Wiertło pod gwint" }]} />
+      <section className="ogw-szybko" aria-labelledby="ogw-szybko">
+        <h2 id="ogw-szybko" className="calc-h">Jakie wiertło pod gwint?</h2>
+        <ul>{CZESTE.map((id) => { const x = gwintPo(id); return <li key={id}><button type="button" aria-pressed={id === s.id} onClick={() => wybierz(id)}><b>{id}</b> <span>⌀{pl(zakres(x, s.n)?.w ?? x.w)} mm</span></button></li>; })}</ul>
+        <p className="calc-range">Wiertło pod {wyg ? "wygniatak" : "gwintownik skrawający"}, gwint metryczny zwykły. Dotknij gwintu, a kalkulator pokaże granice i głębokość. Pełna tabela jest niżej.</p>
+      </section>
       <div className="kal-uklad">
         <section className="calc-card kal-in"><h2 className="calc-h">Dane</h2>
           <Przyciski radio label="Narzędzie" v={s.n} set={(v) => noweWiertlo((x) => poWyborze({ ...x, n: v as Narzedzie, nak: v === "wygniata" ? "C" : x.przelot ? "B" : "C" }))} items={[["skrawa", "gwintownik skrawający"], ["wygniata", "wygniatak"]]} />
