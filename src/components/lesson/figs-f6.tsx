@@ -1,6 +1,7 @@
 import { Code, Dim, Fig, mapper, Pt, T } from "@/components/fig";
+import { KatSpirali, OsGlowicy } from "@/components/figs-lazy";
 
-/* Rysunki modułu F6 — kieszenie i planowanie. Styl i kolory z fig.tsx. */
+/* Rysunki modułu F6: planowanie i kieszenie. Styl i kolory z fig.tsx. Oś głowicy: OsGlowicy (interaktywne-glowica.tsx), spirala: KatSpirali.tsx. */
 
 type M = ReturnType<typeof mapper>;
 const rr = (m: M, x0: number, y0: number, x1: number, y1: number, r: number, ccw = false) => {
@@ -11,48 +12,25 @@ const rr = (m: M, x0: number, y0: number, x1: number, y1: number, r: number, ccw
 
 /* ================= F6.1: planowanie jednym przejściem ================= */
 export function FacePass() {
-  const R: [number, number, number, number] = [-76, 156, -14, 64];
+  const R: [number, number, number, number] = [-76, 156, -12, 66];
   const m = mapper(R, [8, 6, 344, 206]);
   const r = 31.5;
   return (
-    <Fig id="f61fp" code="⌀63" title="Planowanie płytki jednym przejściem głowicy" h={230} legend={["cut", "acc", "plyta"]}
-      notes={<><Code k="acc">ae = 50 z 63 mm ≈ 79% D</Code><Code k="cut">G01 X120. F400</Code></>}
-      caption={<>Głowica startuje i kończy poza detalem — w całości, z zapasem. Oś jedzie środkiem płytki, więc po obu stronach zostaje po 6,5 mm wystającej głowicy, a ostrza wchodzą w materiał na cienkim wiórze.</>}>
+    <Fig id="f61fp" code="⌀63" title="Planowanie płytki jednym przejściem" h={230} legend={["cut", ["acc", "szerokość skrawania ae"], "plyta", ["cons", "oś płytki"]]}
+      notes={<><Code k="rap">G00 X-40. Y28.</Code><Code k="cut">G01 X120. F400</Code></>}
+      caption={<>Głowica zaczyna i kończy przejście w całości poza płytką. Jej oś przebiega na Y28, czyli 3 mm od osi płytki w stronę wejścia ostrzy.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
-          {[-40, 40].map((x, i) => <circle key={x} cx={m.X(x)} cy={m.Y(25)} r={r * m.u} className={i === 1 ? "tool" : "p-cons"} />)}
-          <line x1={m.X(-40)} y1={m.Y(25)} x2={m.X(120) - 3} y2={m.Y(25)} className="p-cut thick" markerEnd={c.a("cut")} />
-          <Pt x={m.X(-40)} y={m.Y(25)} label="X−40" pos="n" cls="t-mono" />
-          <Pt x={m.X(120)} y={m.Y(25)} label="X120" pos="n" cls="t-mono" />
-          <Dim x1={m.X(88)} y1={m.Y(0)} x2={m.X(88)} y2={m.Y(50)} label="ae 50" c={c} lpos={0.88} lside={1} cls="t-acc t-b t-mono" />
+          {[-40, 40].map((x, i) => <circle key={x} cx={m.X(x)} cy={m.Y(28)} r={r * m.u} className={i === 1 ? "tool" : "p-cons"} />)}
+          <line x1={m.X(-6)} y1={m.Y(25)} x2={m.X(86)} y2={m.Y(25)} className="p-cons" />
+          <line x1={m.X(-40)} y1={m.Y(28)} x2={m.X(120) - 3} y2={m.Y(28)} className="p-cut thick" markerEnd={c.a("cut")} />
+          <Pt x={m.X(-40)} y={m.Y(28)} label="X−40" pos="n" cls="t-mono" />
+          <Pt x={m.X(120)} y={m.Y(28)} label="X120" pos="n" cls="t-mono" />
+          <Dim x1={m.X(88)} y1={m.Y(0)} x2={m.X(88)} y2={m.Y(50)} label="ae 50" c={c} lpos={0.2} lside={1} cls="t-acc t-b t-mono" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-b" />
         </g>
       )}
-    </Fig>
-  );
-}
-
-/* ================= F6.1: położenie głowicy ================= */
-function FacePos({ x0, good }: { x0: number; good: boolean }) {
-  const cx = x0 + 85, cy = 112, r = 56;
-  const top = good ? cy - 42 : cy, bot = good ? cy + 42 : cy + 70;
-  return (
-    <g>
-      <rect x={x0 + 8} y={top} width={154} height={bot - top} className="solid-hatch" />
-      <circle cx={cx} cy={cy} r={r} className={good ? "tool" : "p-fill-bad"} />
-      <circle cx={cx} cy={cy} r={2.5} className="pt" />
-      <line x1={cx - r - 14} y1={cy} x2={cx - r - 2} y2={cy} className="p-cut thick" markerEnd="url(#f61ps-a-cut)" />
-      <T x={x0 + 85} y={22} anchor="middle" cls={good ? "t-cut t-b" : "t-bad t-b"}>{good ? "ae ≈ 75% D" : "oś na krawędzi"}</T>
-      <T x={x0 + 85} y={198} anchor="middle" cls="t-mut">{good ? "cienki wiór na wejściu" : "gruby wiór na wejściu"}</T>
-    </g>
-  );
-}
-export function FacePosition() {
-  return (
-    <Fig id="f61ps" code="ae" title="Gdzie ustawić oś głowicy" h={210} legend={["cut", "bad"]}
-      caption={<>Oś głowicy na krawędzi detalu to najgorszy przypadek: ostrze wchodzi w materiał od razu na pełnej grubości wióra. Szerokość ae około 70–80% średnicy i oś nad detalem dają łagodne wejście i dłuższą trwałość płytek.</>}>
-      {() => <g><FacePos x0={2} good={false} /><FacePos x0={184} good /></g>}
     </Fig>
   );
 }
@@ -70,15 +48,15 @@ function Strat({ x0, zig }: { x0: number; zig: boolean }) {
       {ys.slice(0, -1).map((y, i) => zig
         ? <line key={`c${y}`} x1={i % 2 === 0 ? xb : xa} y1={y} x2={i % 2 === 0 ? xb : xa} y2={ys[i + 1] - 3} className="p-cut" markerEnd="url(#f61st-a-cut)" />
         : <polyline key={`c${y}`} points={`${xb},${y} ${xb},${y + 12} ${xa},${ys[i + 1] - 8} ${xa},${ys[i + 1] - 3}`} className="p-rap" />)}
-      <T x={x0 + 86} y={24} anchor="middle" cls="t-b">{zig ? "zygzak" : "w jednym kierunku"}</T>
-      <T x={x0 + 86} y={176} anchor="middle" cls="t-mut">{zig ? "krócej, kierunek mieszany" : "zawsze współbieżnie"}</T>
+      <T x={x0 + 86} y={24} anchor="middle" cls="t-b">{zig ? "zygzak" : "jeden kierunek"}</T>
+      <T x={x0 + 86} y={176} anchor="middle" cls="t-mut">{zig ? "krótsza droga" : "stały kierunek skrawania"}</T>
     </g>
   );
 }
 export function FaceStrategy() {
   return (
     <Fig id="f61st" code="G01" title="Powierzchnia szersza niż głowica" h={190} legend={["cut", "rap"]}
-      caption={<>Przy kilku przejściach wybierasz między ruchem w jednym kierunku z powrotem w powietrzu a zygzakiem. Jeden kierunek daje równą powierzchnię, zygzak skraca czas.</>}>
+      caption={<>Przejścia w jednym kierunku wymagają powrotu poza materiałem. Zygzak skraca drogę, ale co drugie przejście ma odwrotny kierunek skrawania.</>}>
       {() => <g><Strat x0={2} zig={false} /><Strat x0={184} zig /></g>}
     </Fig>
   );
@@ -89,9 +67,9 @@ export function RectPocket() {
   const R: [number, number, number, number] = [8, 52, 8, 42];
   const m = mapper(R, [10, 6, 340, 230]);
   return (
-    <Fig id="f62rp" code="26×20" title="Kieszeń 26 × 20, R6 — zgrubnie i na gotowo" h={252} legend={["cut", "arc", "plyta"]}
-      notes={<><Code k="cut">oś X23…X37 + pętla Y21…Y29</Code><Code k="arc">G41 D1: ściany z rysunku, R6</Code></>}
-      caption={<>Zgrubnie: przejście po osi i pętla 1 mm od ścian; na gotowo: ściany z korekcją promienia i najazdem po łuku R6. Obieg przeciwnie do zegara daje w kieszeni frezowanie współbieżne.</>}>
+    <Fig id="f62rp" code="26×20" title="Kieszeń 26 × 20 mm: przejście zgrubne i kontur" h={252} legend={[["cut", "tor zgrubny"], ["arc", "przejście wykańczające"], ["acc", "najazd z korekcją"], "plyta"]}
+      notes={<><Code k="cut">Y29. X23. Y21. X37. Y25.</Code><Code k="acc">G41 D1 G01 X24. Y21.</Code></>}
+      caption={<>Tor zgrubny pokazuje drogę środka freza, 6 mm od ścian. Przejście wykańczające to współrzędne z rysunku, bo promień freza uwzględnia korekcja G41.</>}>
       {(c) => (
         <g>
           <rect x={m.X(8)} y={m.Y(42)} width={44 * m.u} height={34 * m.u} className="p-con plyta" />
@@ -117,9 +95,9 @@ export function RampEntry() {
   const m = mapper(R, [12, 6, 336, 176]);
   const pts = [[23, 0], [37, -1], [23, -2], [37, -3], [23, -4], [37, -4]];
   return (
-    <Fig id="f62ra" code="rampa" title="Wejście po rampie — przekrój wzdłuż osi kieszeni" h={200} legend={[["cut", "rampa G01"], ["bad", "wejście pionowe"], "stock"]}
+    <Fig id="f62ra" code="rampa" title="Wejście po rampie, przekrój wzdłuż osi kieszeni" h={200} legend={[["cut", "rampa G01"], ["bad", "wejście pionowe"], "stock"]}
       notes={<><Code k="cut">G01 X37. Z-1. → X23. Z-2. → …</Code></>}
-      caption={<>Frez schodzi o 1 mm na każde 14 mm drogi — około 4° — i skrawa wtedy obwodem, a nie samym czołem.</>}>
+      caption={<>Środek freza schodzi o 1 mm na każde 14 mm drogi, czyli pod kątem ok. 4°. Podczas wejścia pionowego skrawałoby samo czoło.</>}>
       {(c) => (
         <g>
           <rect x={m.X(14)} y={m.Y(0)} width={32 * m.u} height={7 * m.u} fill={c.hatch} className="p-con" />
@@ -141,20 +119,21 @@ export function CirclePocket() {
   const m = mapper(R, [10, 6, 340, 226]);
   const C = { x: 60, y: 25 };
   return (
-    <Fig id="f63cp" code="⌀20" title="Kieszeń ⌀20: spirala, najazd, okrąg, odjazd" h={250} legend={["acc", "arc", "plyta"]}
-      notes={<><Code k="acc">G03 I-3. Z-1. … Z-4.</Code><Code k="arc">G41 → G03 R7. → G03 I-10. → G03 R7. → G40</Code></>}
-      caption={<>Spirala o promieniu 3 mm schodzi po 1 mm na obrót i od razu wybiera środek kieszeni. Ścianę wykańcza pełny okrąg z korekcją, z łukami najazdu i odjazdu R7 — większymi niż promień freza, mniejszymi niż promień kieszeni.</>}>
+    <Fig id="f63cp" code="⌀20" title="Kieszeń ⌀20: spirala i wykończenie ściany" h={250} legend={[["acc", "spirala i odcinek z G41"], ["arc", "ruch po łukach i ścianie"], "plyta"]}
+      notes={<><Code k="acc">G03 I-4. Z-1.</Code><Code k="arc">G03 X70. Y25. R7.</Code><Code k="arc">G03 I-10.</Code></>}
+      caption={<>Spirala pokazuje tor środka freza. Najazd, okrąg i odjazd to współrzędne z programu, które sterowanie odsuwa o promień freza.</>}>
       {(c) => (
         <g>
           <rect x={m.X(44)} y={m.Y(41)} width={32 * m.u} height={32 * m.u} className="p-con plyta" />
           <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={10 * m.u} className="panel-bg" />
           <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={10 * m.u} className="p-arc thick" style={{ fill: "none" }} />
-          <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={3 * m.u} className="p-acc thick" style={{ fill: "none" }} />
-          <line x1={m.X(63)} y1={m.Y(25)} x2={m.X(63)} y2={m.Y(18) + 3} className="p-acc dashed" markerEnd={c.a("acc")} />
+          <circle cx={m.X(C.x)} cy={m.Y(C.y)} r={4 * m.u} className="p-acc thick" style={{ fill: "none" }} />
+          <line x1={m.X(64)} y1={m.Y(25)} x2={m.X(63)} y2={m.Y(18) + 3} className="p-acc dashed" markerEnd={c.a("acc")} />
           <path d={`M ${m.X(63)} ${m.Y(18)} A ${7 * m.u} ${7 * m.u} 0 0 0 ${m.X(70)} ${m.Y(25)}`} className="p-arc" markerEnd={c.a("arc")} />
           <path d={`M ${m.X(70)} ${m.Y(25)} A ${7 * m.u} ${7 * m.u} 0 0 0 ${m.X(63)} ${m.Y(32)}`} className="p-arc dashed" markerEnd={c.a("arc")} />
-          <Pt x={m.X(C.x)} y={m.Y(C.y)} label="X60 Y25" pos="w" cls="t-mono" />
-          <Pt x={m.X(63)} y={m.Y(25)} label="start" pos="e" cls="t-mono t-acc" />
+          <Pt x={m.X(C.x)} y={m.Y(C.y)} />
+          <T x={m.X(57.2)} y={m.Y(18.6)} anchor="middle" cls="t-mono">X60 Y25</T>
+          <Pt x={m.X(64)} y={m.Y(25)} label="X64" pos="e" cls="t-mono t-acc" />
           <Pt x={m.X(70)} y={m.Y(25)} label="X70" pos="e" cls="t-mono t-b" />
           <T x={m.X(60)} y={m.Y(36.5)} anchor="middle" cls="t-arc t-b">⌀20</T>
         </g>
@@ -165,9 +144,10 @@ export function CirclePocket() {
 
 export const f6Figs = {
   "f61-face": () => <FacePass />,
-  "f61-pos": () => <FacePosition />,
+  "f61-os": () => <OsGlowicy />,
   "f61-strategy": () => <FaceStrategy />,
   "f62-pocket": () => <RectPocket />,
   "f62-ramp": () => <RampEntry />,
   "f63-circle": () => <CirclePocket />,
+  "f63-kat": () => <KatSpirali />,
 };

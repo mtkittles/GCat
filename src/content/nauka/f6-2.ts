@@ -37,124 +37,139 @@ G00 G43 H1 Z50.
 S2500 M03
 M08
 ${rough}
-(DOPISZ WYKANCZANIE SCIAN: G41, NAJAZD PO LUKU R6 NA SRODEK DOLNEJ SCIANY)
-(OBIEG PRZECIWNIE DO ZEGARA, ODJAZD PO LUKU, G40)
+(DOPISZ WYKANCZANIE SCIAN: G41, NAJAZD PO LUKU R6 NA PRZEDNIA SCIANE)
+(OBIEG PRZECIWNIE DO RUCHU WSKAZOWEK, ODJAZD PO LUKU, G40)
 
 G00 Z5.
 M09
 M05
 M30`;
 
-const solution = starter.replace("(DOPISZ WYKANCZANIE SCIAN: G41, NAJAZD PO LUKU R6 NA SRODEK DOLNEJ SCIANY)\n(OBIEG PRZECIWNIE DO ZEGARA, ODJAZD PO LUKU, G40)\n", finish);
+const solution = starter.replace("(DOPISZ WYKANCZANIE SCIAN: G41, NAJAZD PO LUKU R6 NA PRZEDNIA SCIANE)\n(OBIEG PRZECIWNIE DO RUCHU WSKAZOWEK, ODJAZD PO LUKU, G40)\n", finish);
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
 
 export const f6_2: LessonDoc = {
   id: "F6.2",
+  seoOpis: "Kieszeń prostokątna krok po kroku: wejście po rampie, obróbka zgrubna z naddatkiem, wykończenie ścian z korekcją G41 i dobór freza do promienia naroża.",
   slug: "f6-2-kieszen-prostokatna",
   title: "Kieszeń prostokątna",
   minutes: 18,
   goal: "Zaprogramujesz kieszeń: wejście po rampie, obróbkę zgrubną z naddatkiem i wykończenie ścian z korekcją promienia.",
 
   theory: [
-    { t: "h", x: "Co jest trudne w kieszeni", id: "trudnosci" },
+    { t: "h", x: "Czym kieszeń różni się od konturu", id: "trudnosci" },
+    { t: "p", x: "[[Kieszeń]] to zagłębienie otoczone ścianami. Frez nie może zejść na głębokość obok przedmiotu, jak przy konturze zewnętrznym. Przed napisaniem programu trzeba rozwiązać trzy zadania:" },
     { t: "ul", items: [
-      "**Wejście** — nie ma miejsca obok detalu, frez musi zejść w pełny materiał.",
-      "**Naroża** — frez nie zrobi naroża ostrzejszego niż jego promień. Naroże kieszeni musi mieć promień większy niż promień freza.",
-      "**Wiór** — zostaje w kieszeni i może być przecinany drugi raz. Chłodziwo albo nadmuch musi go wypłukać.",
+      "**Wejście w materiał.** Frez musi osiągnąć głębokość kieszeni w pełnym materiale.",
+      "**Naroża.** Frez nie wykona naroża o promieniu mniejszym niż jego własny promień.",
+      "**Usuwanie wiórów.** Wióry zostają między ścianami i ostrza mogą przecinać je ponownie. Usuwa je strumień chłodziwa albo powietrza.",
     ] },
 
     { t: "h", x: "Wejście po rampie", id: "rampa" },
-    { t: "p", x: "Zamiast wejścia pionowego frez schodzi ukośnie, skrawając obwodem. Kąt rampy podaje katalog narzędzia — dla frezów VHM zwykle kilka stopni. W kieszeni płytki frez zjeżdża o 1 mm na każde 14 mm drogi, wahadłowo po osi kieszeni." },
+    { t: "p", x: "[[Wejście po rampie|Rampa]] to ruch, w którym frez przesuwa się w bok i jednocześnie schodzi w osi Z. Pracują wtedy ostrza na obwodzie, a czoło freza jest mniej obciążone niż podczas wejścia pionowego. Kąt rampy obliczasz z głębokości i długości jednego odcinka:" },
+    { t: "wzor", f: "\\alpha = \\arctan\\frac{h}{L}", legend: "\\alpha — kąt rampy; h — zejście w osi Z na jednym odcinku [mm]; L — długość odcinka w płaszczyźnie XY [mm]", caption: "Kąt rampy" },
+    { t: "wzor", f: "\\alpha = \\arctan\\frac{1}{14} \\approx 4,1^{\\circ}", caption: "Kieszeń płytki", kind: "obliczenie" },
+    { t: "p", x: "W kieszeni płytki frez schodzi o 1 mm na każde 14 mm drogi. Porusza się wzdłuż osi kieszeni raz w jedną, raz w drugą stronę." },
     { t: "diagram", id: "f62-ramp" },
+    { t: "note", kind: "warn", x: "Dopuszczalny kąt rampy podaje katalog freza. Helical Solutions zaleca dla stali 1–3° na początek, a rampa w tym programie jest bardziej stroma. Zanim użyjesz takiego kąta na maszynie, sprawdź dane swojego narzędzia." },
 
-    { t: "h", x: "Zgrubnie i na gotowo", id: "kolejnosc" },
-    { t: "p", x: "Obróbka zgrubna usuwa materiał z wnętrza i zostawia na ścianach naddatek — tu 1 mm. Obróbka wykańczająca zbiera ten naddatek jednym przejściem z korekcją promienia, dzięki czemu ściany wychodzą w wymiarze i z dobrą powierzchnią." },
-    { t: "table", head: ["Etap", "Tor środka freza", "Uwagi"], rows: [
-      ["rampa i oś", "X23…X37, Y25", "pierwsze przejście to pełny rowek: ae = 100% D, ap = 4 mm"],
-      ["pętla zgrubna", "X23…X37, Y21…Y29", "ściana − promień 5 − naddatek 1"],
-      ["wykończenie", "kontur z rysunku z G41 D1", "obieg przeciwnie do zegara = współbieżnie w kieszeni"],
+    { t: "h", x: "Obróbka zgrubna i wykańczająca", id: "kolejnosc" },
+    { t: "p", x: "Obróbka zgrubna usuwa materiał z wnętrza kieszeni i zostawia na ścianach [[naddatek]]. W tej lekcji naddatek wynosi 1 mm. Obróbka wykańczająca usuwa go jednym przejściem z korekcją promienia. Warstwa ma wtedy stałą grubość, więc frez ugina się podobnie na całej długości ściany." },
+    { t: "table", head: ["Etap", "Tor", "Warunki"], rows: [
+      ["Rampa", "środek freza: X23…X37, Y25", "pełny rowek, szerokość skrawania równa średnicy freza"],
+      ["Przejście zgrubne po obwodzie", "środek freza: X23…X37, Y21…Y29", "na ścianach zostaje 1 mm"],
+      ["Wykończenie ścian", "kontur z rysunku z G41 D1", "obieg przeciwny do ruchu wskazówek zegara"],
     ] },
-    { t: "note", kind: "info", x: "W kieszeni kierunki się odwracają: przy obróbce zewnętrznej współbieżnie jedzie się zgodnie z zegarem (F4.2), wewnątrz — przeciwnie. Frez zawsze ma ścianę po prawej stronie, patrząc w kierunku ruchu." },
+    { t: "note", kind: "info", x: "W kieszeni kierunek obiegu jest odwrotny niż na konturze zewnętrznym z lekcji F4.2. Przy obrotach w prawo [[frezowanie współbieżne]] wymaga tu obiegu przeciwnego do ruchu wskazówek zegara. W obu przypadkach ściana leży po prawej stronie freza, patrząc w kierunku ruchu." },
 
-    { t: "h", x: "Naroża kieszeni", id: "naroza" },
-    { t: "p", x: "Naroże R6 przy frezie R5 zostawia środkowi freza łuk o promieniu 1 mm — frez przechodzi płynnie. Gdy promień naroża jest równy promieniowi freza, frez w narożu obejmuje ścianę ćwiartką obwodu naraz: rośnie obciążenie i pojawiają się drgania. Konstruktorom zaleca się naroża kieszeni o promieniu wyraźnie większym niż promień przewidywanego freza." },
+    { t: "h", x: "Promień naroża", id: "naroza" },
+    { t: "p", x: "Naroża kieszeni mają promień 6 mm, a frez 5 mm. Środek freza porusza się w narożu po łuku o promieniu 1 mm, więc ruch jest ciągły." },
+    { t: "p", x: "Gdy oba promienie są równe, środek freza zatrzymuje się w narożu i zmienia kierunek o 90°. Ostrza obejmują wtedy dużą część ściany naraz. Siły rosną, a narzędzie łatwiej wpada w drgania. Dlatego na rysunku przedmiotu warto przewidzieć naroża o promieniu większym niż promień freza." },
   ],
 
   worked: {
-    title: "Tor pętli zgrubnej",
-    intro: "Sytuacja: w płytce trzeba zgrubnie wybrać kieszeń o ścianach X17…X43 i Y15…Y35 (26 × 20) frezem ⌀10, zostawiając 1 mm naddatku na ściany dla przejścia wykańczającego. Jaki tor ma środek freza? Na rysunku zielona pętla to tor zgrubny, niebieski kontur — przejście na gotowo.",
+    title: "Tor przejścia zgrubnego",
+    intro: "Kieszeń ma wymiary 26 × 20 mm. Przejście zgrubne ma zostawić 1 mm naddatku na każdej ścianie. Oblicz, po jakim torze porusza się środek freza. Na rysunku tor zgrubny jest zielony, a kontur wykańczany niebieski.",
+    data: [
+      ["Ściany kieszeni", "X17 i X43, Y15 i Y35, naroża R6"],
+      ["Głębokość", "4 mm, Z0 na górnej powierzchni płytki"],
+      ["Narzędzie", "frez ⌀10 mm, naddatek 1 mm na stronę"],
+    ],
     fig: "f62-pocket",
     steps: [
-      { x: "Odsunięcie środka freza od ściany: promień + naddatek, 5 + 1.", code: "6 mm" },
-      { x: "X: 17 + 6 i 43 − 6.", code: "X23…X37" },
-      { x: "Y: 15 + 6 i 35 − 6.", code: "Y21…Y29" },
-      { x: "Pętla przeciwnie do zegara z osi kieszeni: w górę, w lewo, w dół, w prawo.", code: "Y29. → X23. → Y21. → X37.", line: 17, lineTo: 20 },
+      { x: "Oblicz odległość środka freza od ściany. To promień freza i naddatek: 5 + 1 = 6 mm.", code: "6 mm" },
+      { x: "Wyznacz zakres w osi X: 17 + 6 = 23 i 43 − 6 = 37.", code: "X23. X37." },
+      { x: "Wyznacz zakres w osi Y: 15 + 6 = 21 i 35 − 6 = 29.", code: "Y21. Y29." },
+      { x: "Zapisz obwód przeciwnie do ruchu wskazówek zegara, zaczynając od osi kieszeni.", code: "Y29. X23. Y21. X37. Y25.", line: 17, lineTo: 21 },
     ],
-    result: "Pętla przykrywa całe wnętrze — frez ⌀10 na torze odsuniętym o 4 mm od osi sięga aż do osi. Na ścianach zostaje dokładnie 1 mm dla przejścia wykańczającego.",
+    result: "Tor biegnie 4 mm od osi kieszeni, a frez ma promień 5 mm. Przejście po obwodzie obejmuje więc całe wnętrze. Na ścianach zostaje 1 mm dla przejścia wykańczającego.",
     story: { program: story, from: 16, part: { x: [17, 43], y: [15, 35], r: 6 }, tool: 10 },
   },
 
   practice: [
     {
       kind: "task",
-      intro: "Rampa i obróbka zgrubna są gotowe. Dopisz wykończenie ścian z korekcją promienia.",
+      intro: "Rampa i przejście zgrubne są już zapisane. Dopisz wykończenie ścian z korekcją promienia.",
       starter,
       checks: [
         { t: "cut", reference: `G90\nG00 Z50.\n${rough}\n${finish}\nG00 Z5.`, tolerance: 0.05 },
         { t: "require", codes: ["G41", "G40", "G03"] },
       ],
-      hints: ["Najazd: G41 D1 G01 X24. Y21., potem G03 X30. Y15. R6.", "Ściany przeciwnie do zegara: X37 → G03 X43. Y21. R6. → Y29 → G03 X37. Y35. R6. → X23 → G03 X17. Y29. R6. → Y21 → G03 X23. Y15. R6. → X30.", "Odjazd: G03 X36. Y21. R6., potem G40 G01 X30. Y25."],
+      hints: ["Najazd to dwa bloki: `G41 D1 G01 X24. Y21.` i `G03 X30. Y15. R6.`.", "Przednia i prawa ściana: `G01 X37.`, `G03 X43. Y21. R6.`, `G01 Y29.`, `G03 X37. Y35. R6.`. Tylną i lewą ścianę zapisz w ten sam sposób, aż do `G01 X30.`.", "Odjazd: `G03 X36. Y21. R6.` i `G40 G01 X30. Y25.`."],
       solution,
     },
     {
       kind: "drill",
-      intro: "Geometria kieszeni.",
+      intro: "Oblicz tor freza i dobierz narzędzie do kieszeni.",
       questions: [
-        { kind: "gap", q: "Kieszeń od X10 do X50, frez ⌀12, naddatek 0,5 mm. W jakim zakresie X jedzie środek freza w pętli zgrubnej?", template: "X{0}…X{1}", answers: [["16.5", "16,5"], ["43.5", "43,5"]], why: "Odsunięcie 6 + 0,5 = 6,5: 10 + 6,5 i 50 − 6,5." },
-        { kind: "choice", q: "Do przykładu założono frez ⌀12, a tor pętli zostawiono X23…X37, Y21…Y29. Co zostanie na ścianach?", options: ["zero naddatku — zgrubne przejście obrobi ściany na wymiar", "nadal 1 mm", "2 mm", "frez podetnie ściany o 1 mm"], answer: 0, why: "Pętla jest 6 mm od ścian, a frez ⌀12 ma promień 6. Krawędź dotyka ściany — na wykańczanie nie zostaje materiał, a ściany mają ślad zgrubnego przejścia." },
-        { kind: "choice", q: "Kieszeń z narożami R4. Który frez wykończy naroża?", options: ["⌀6", "⌀8", "⌀10", "każdy"], answer: 0, why: "Promień freza (3) musi być mniejszy niż promień naroża (4)." },
-        { kind: "choice", q: "Wykańczasz ściany kieszeni przy M03 i G41. W którą stronę obiegasz kieszeń?", options: ["przeciwnie do zegara", "zgodnie z zegarem", "bez znaczenia", "zygzakiem"], answer: 0, why: "Wewnątrz współbieżnie znaczy przeciwnie do zegara." },
+        { kind: "gap", q: "Ściany kieszeni leżą na X10 i X50. Frez ma średnicę 12 mm, a naddatek wynosi 0,5 mm na stronę. Podaj zakres X, w którym porusza się środek freza podczas obróbki zgrubnej.", template: "X{0}…X{1}", answers: [["16.5", "16,5"], ["43.5", "43,5"]], why: "Środek freza jest odsunięty od ściany o 6 + 0,5 = 6,5 mm: 10 + 6,5 = 16,5 i 50 − 6,5 = 43,5." },
+        { kind: "choice", q: "W przykładzie użyto freza ⌀12 mm, ale tor przejścia zgrubnego pozostał bez zmian: X23…X37, Y21…Y29. Jaki naddatek zostanie na ścianach?", options: ["0 mm", "1 mm", "2 mm", "0,5 mm"], answer: 0, why: "Tor przebiega 6 mm od ścian, a frez ma promień 6 mm. Krawędź freza dochodzi do ściany i na wykończenie nie zostaje materiał." },
+        { kind: "choice", q: "Naroża kieszeni mają promień 4 mm. Który frez wykona je ruchem po łuku, bez zatrzymania w narożu?", options: ["⌀6 mm", "⌀8 mm", "⌀10 mm", "⌀12 mm"], answer: 0, why: "Promień freza musi być mniejszy niż 4 mm. Frez ⌀8 mm ma promień równy promieniowi naroża." },
+        { kind: "choice", q: "Ściany kieszeni wykańczasz współbieżnie, z obrotami w prawo (M03) i kodem G41. Jaki kierunek ma obieg w widoku z góry?", options: ["przeciwny do ruchu wskazówek zegara", "zgodny z ruchem wskazówek zegara", "zmienny, inny na każdej ścianie", "dowolny, bo decyduje kod G41"], answer: 0, why: "Wewnątrz kieszeni frezowanie współbieżne wymaga obiegu przeciwnego niż na konturze zewnętrznym." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Obieg zgodny z zegarem w kieszeni", x: "Nawyk z konturu zewnętrznego. Z G41 frez znajdzie się po złej stronie ścieżki, a z G42 pojedzie przeciwbieżnie — gorsza ściana i większe ugięcie freza." },
-    { title: "Naroże równe promieniowi freza", x: "Naroże R5 frezem ⌀10: środek freza zatrzymuje się w punkcie, a ostrza obejmują ćwiartkę ściany naraz. Ślad drgań w narożu albo alarm korekcji." },
-    { title: "Zgrubnie od razu na wymiar", x: "Pętla zgrubna dokładnie przy ścianie, bez naddatku. Frez obciążony na pełnym ae ugina się i zostawia ścianę ze stopniem i złą powierzchnią." },
-    { title: "Wiór w kieszeni", x: "Bez chłodziwa albo nadmuchu wiór zostaje na dnie i trafia pod ostrza przy wykańczaniu — rysy na ścianie i dnie." },
+    { title: "Obieg kieszeni zgodny z ruchem wskazówek zegara", danger: true, x: "Z kodem G41 frez znajdzie się wtedy po zewnętrznej stronie ściany i wetnie się w przedmiot. Z kodem G42 obrobi ścianę przeciwbieżnie, a powierzchnia będzie zwykle gorsza." },
+    { title: "Promień naroża równy promieniowi freza", x: "Naroże R5 obrabiasz frezem ⌀10 mm. Środek freza zatrzymuje się w narożu, a siły rosną. W narożu może zostać ślad drgań." },
+    { title: "Obróbka zgrubna bez naddatku", x: "Przejście zgrubne dochodzi do samej ściany. Frez pracuje pod dużym obciążeniem i się ugina, dlatego ściana ma błąd kształtu, którego nie ma już z czego poprawić." },
+    { title: "Wióry w kieszeni", x: "Bez strumienia chłodziwa albo powietrza wióry zostają na dnie. Podczas wykańczania trafiają pod ostrza i rysują ścianę oraz dno." },
   ],
 
   controllers: {
     rows: [
-      ["Kieszeń prostokątna", "ręcznie albo Manual Guide i / CAM", "`POCKET3(…)`"],
-      ["Wejście w materiał", "programowane: rampa albo spirala", "parametr cyklu: pionowo, rampa, spirala"],
-      ["Naddatek na wykończenie", "osobna pętla i przejście z G41", "parametr cyklu i drugie wywołanie w trybie wykańczania"],
+      ["Kieszeń prostokątna", "ruchy zapisane ręcznie, Manual Guide i albo CAM", "cykl `POCKET3(…)`"],
+      ["Wejście w materiał", "zapisane w programie: rampa albo spirala", "parametr cyklu: pionowo, po rampie albo po spirali"],
+      ["Naddatek na wykończenie", "osobne przejście z G41", "parametr cyklu i drugie wywołanie w trybie wykańczania"],
     ],
-    note: "POCKET3 liczy przejścia, rampę i naddatki sam. Ręczny program z tej lekcji pokazuje, co cykl robi pod spodem — i przydaje się tam, gdzie cyklu nie ma.",
+    note: "Cykl POCKET3 sam oblicza przejścia, wejście w materiał i naddatki. Program z tej lekcji pokazuje te same etapy zapisane ręcznie.",
   },
 
   quiz: [
-    { kind: "gap", review: "F6.1", q: "Głowica ⌀63, odstęp 8,5 mm od detalu, który zaczyna się w X0. Z jakiego X startuje środek głowicy?", template: "X{0}", answers: [["-40"]], why: "−(31,5 + 8,5)." },
-    { kind: "choice", q: "Po co rampa zamiast wejścia pionowego?", options: ["frez skrawa obwodem, a nie samym czołem", "rampa jest krótsza", "tak wymaga G41", "żeby zmniejszyć obroty"], answer: 0, why: "Ostrza na obwodzie są do tego przeznaczone." },
-    { kind: "gap", q: "Rampa schodzi 1 mm na 20 mm drogi. Jaki to kąt (stopnie, w przybliżeniu)?", template: "{0}°", answers: [["3", "2.9", "2,9"]], why: "atan(1/20) ≈ 2,9°." },
-    { kind: "choice", q: "Jaki powinien być promień naroża kieszeni w porównaniu z promieniem freza?", options: ["większy", "równy", "mniejszy", "bez znaczenia"], answer: 0, why: "Przy równym promieniu frez opasa naroże całym obwodem i obciążenie gwałtownie rośnie. Mniejszy frez przechodzi naroże łukiem." },
-    { kind: "choice", q: "Po co naddatek po obróbce zgrubnej?", options: ["żeby przejście wykańczające zdjęło równą, cienką warstwę", "żeby skrócić program", "bo G41 tego wymaga", "żeby oszczędzić chłodziwo"], answer: 0, why: "Małe, stałe obciążenie daje dokładną ścianę." },
-    { kind: "order", q: "Ułóż etapy kieszeni.", items: ["wykończenie ścian z G41", "pętla zgrubna z naddatkiem", "rampa do głębokości", "przejście po osi"], answer: [2, 3, 1, 0], why: "Wejście, oś, pętla, wykończenie." },
+    { kind: "gap", review: "F6.1", q: "Przedmiot zaczyna się na X0. Głowica ⌀63 mm ma się znaleźć 8,5 mm przed nim. Jakie X ma jej oś?", template: "X{0}", answers: [["-40", "−40"]], why: "Oś leży w odległości promienia głowicy i odstępu: 31,5 + 8,5 = 40 mm przed krawędzią." },
+    { kind: "choice", q: "Dlaczego w pełnym materiale stosuje się rampę zamiast wejścia pionowego?", options: ["czoło freza jest mniej obciążone", "korekcja G41 wymaga ruchu ukośnego", "rampa zawsze skraca czas obróbki", "frez może mieć mniejsze obroty"], answer: 0, why: "Podczas rampy materiał usuwają głównie ostrza na obwodzie freza." },
+    { kind: "gap", q: "Frez schodzi o 1 mm na każde 20 mm drogi. Oblicz kąt rampy z dokładnością do 0,1°.", template: "{0}°", answers: [["2.9", "2,9"]], why: "\\(\\alpha = \\arctan\\frac{1}{20} \\approx 2,9^{\\circ}\\)." },
+    { kind: "choice", q: "Jaki powinien być promień naroża kieszeni w porównaniu z promieniem freza?", options: ["większy", "równy", "mniejszy", "dwa razy mniejszy"], answer: 0, why: "Środek freza porusza się wtedy w narożu po łuku i nie zatrzymuje się." },
+    { kind: "choice", q: "Po co zostawia się naddatek po obróbce zgrubnej?", options: ["żeby ostatnie przejście usunęło cienką, równą warstwę", "żeby korekcja promienia miała miejsce na włączenie", "żeby wióry łatwiej wypływały z dna kieszeni", "żeby frez mógł zejść po krótszej rampie"], answer: 0, why: "Małe i stałe obciążenie oznacza małe ugięcie freza, a więc dokładniejszą ścianę." },
+    { kind: "order", q: "Ułóż etapy obróbki kieszeni.", items: ["wykończenie ścian z G41", "przejście zgrubne po obwodzie", "rampa do pełnej głębokości", "wyrównanie dna na osi kieszeni"], answer: [2, 3, 1, 0], why: "Najpierw wejście i wyrównanie dna po rampie, potem obwód z naddatkiem, na końcu ściany na wymiar." },
   ],
 
   summary: [
-    "Kieszeń: rampa albo spirala, zgrubnie z naddatkiem, na gotowo z korekcją.",
-    "Wewnątrz współbieżnie = przeciwnie do zegara przy M03.",
-    "Naroże kieszeni ma promień większy niż promień freza.",
-    "Tor zgrubny: ściana − (promień + naddatek).",
+    "Kieszeń obrabiasz w trzech etapach: wejście w materiał, przejście zgrubne z naddatkiem i wykończenie ścian.",
+    "Kąt rampy obliczasz z zejścia i długości odcinka, a dopuszczalną wartość sprawdzasz w katalogu freza.",
+    "Tor zgrubny jest odsunięty od ściany o promień freza i naddatek.",
+    "Przy obrotach w prawo frezowanie współbieżne w kieszeni wymaga obiegu przeciwnego do ruchu wskazówek zegara.",
+    "Promień naroża powinien być większy niż promień freza.",
   ],
 
   sources: [
-    { id: "sandvik", where: "frezowanie kieszeni, wejście po rampie, promienie naroży" },
-    { id: "sinumerik", where: "POCKET3" },
+    { id: "sandvik", where: "frezowanie kieszeni, promienie naroży" },
+    { id: "sandvik-rampa", where: "wejście po rampie, kąt zależny od narzędzia, rampa w obu kierunkach" },
+    { id: "helical-guidebook", where: "kąt rampy na początek: 1–3° dla stali" },
+    { id: "sinumerik-cycles", where: "POCKET3: wejście w materiał, naddatki" },
     { id: "fanuc", where: "korekcja promienia na konturach wewnętrznych", loc: "rozdz. 3.1, tab. 3.1, s. 72; rozdz. 4, s. 84" },
   ],
 };

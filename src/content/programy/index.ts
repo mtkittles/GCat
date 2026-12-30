@@ -24,10 +24,10 @@ export const PROGRAMS: LibProgram[] = [
     stock: { x: 90, y: 60, z: 21, ox: 5, oy: 5, oz: 20 },
     lesson: L("frezowanie", "F7.1"),
     ops: [
-      { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica ⌀63, G01 na Z0" },
+      { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica ⌀63, jedno przejście na Z0, oś głowicy na Y28" },
       { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03; współrzędne to kontur detalu (R10), środek freza odsuwa sterowanie. Pokaz na stronie głównej zapisuje ten sam kontur bez korekcji: torem środka, z łukami R15" },
-      { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa wahadłowa, zygzak, obwiednia z G41" },
-      { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "spirala: podprogram O2000 M98 P2000 L4" },
+      { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa w obu kierunkach, obwód zgrubny z naddatkiem 1 mm, ściany z G41" },
+      { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "spirala z podprogramu O2000 (M98 P2000 L4), ściana z G41" },
       { t: 2, op: "Nawiercanie otworów", how: "G82 z postojem" },
       { t: 3, op: "Wiercenie ⌀5 pod gwint M6", how: "G83 Q4" },
       { t: 4, op: "Gwintowanie M6×1", how: "G84" },
@@ -50,7 +50,7 @@ T5 M06 (GLOWICA FI63 5Z 45ST)
 G00 G43 H5 Z50.
 S500 M03
 M08
-G00 X-40. Y25.
+G00 X-40. Y28.
 G00 Z5.
 G01 Z0. F200
 G01 X120. F400
@@ -105,11 +105,11 @@ G03 X36. Y21. R6.
 G40 G01 X30. Y25.
 G00 Z5.
 (KIESZEN OKRAGLA FI20 GL.4, SRODEK X60 Y25)
-G00 X63. Y25.
+G00 X64. Y25.
 G01 Z0. F200
 M98 P2000 L4
-G03 I-3. F400
-G41 D1 G01 Y18.
+G03 I-4. F400
+G41 D1 G01 X63. Y18.
 G03 X70. Y25. R7.
 G03 I-10.
 G03 X63. Y32. R7.
@@ -155,7 +155,7 @@ G91 G28 Z0.
 G90
 M30
 O2000 (ZWOJ SPIRALI 1 MM)
-G91 G03 I-3. Z-1.
+G91 G03 I-4. Z-1.
 G90
 M99`,
   },

@@ -72,6 +72,9 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | góra, dół w płaszczyźnie XY | kierunek Y+, Y− |
 | detal wychodzi mniejszy | przedmiot jest o 10 mm mniejszy |
 | pole tolerancji (przy wymiarze) | przedział tolerancji |
+| pętla zgrubna | przejście zgrubne po obwodzie |
+| przebieg podprogramu | wykonanie podprogramu |
+| na Fanucu, na Sinumeriku | na sterowaniu Fanuc, na sterowaniu SINUMERIK |
 
 ## Liczby i zapis
 

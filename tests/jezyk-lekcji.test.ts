@@ -12,7 +12,7 @@ import type { LessonDoc } from "@/lib/lesson";
   Język lekcji (audyt 2026-12-25, paczka 8, zasady w docs/jezyk.md). Test pilnuje modułów już przepisanych;
   po przepisaniu kolejnego dopisuje się go do GOTOWE.
 */
-const GOTOWE = ["P", "F0", "F1", "F2", "F3", "F4", "F5"];
+const GOTOWE = ["P", "F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"];
 
 /** pola, które nie są zdaniami: adresy, programy, wzorce sprawdzania, identyfikatory, legenda wzoru („symbol — znaczenie; …”) */
 const POMIN = new Set(["id", "slug", "code", "src", "program", "starter", "solution", "checks", "template", "answers", "answer", "kind", "t", "review", "loc", "url", "f", "fig", "mode", "story", "line", "stock", "legend"]);
@@ -20,8 +20,8 @@ function teksty(x: unknown, sciezka = ""): [string, string][] {
   if (typeof x === "string") return [[sciezka, x]];
   if (Array.isArray(x)) return x.flatMap((v, i) => teksty(v, `${sciezka}[${i}]`));
   // podpis zestawu wzorów ma średniki jako separatory: „Wiertło 118°; Wiertło 135°”
-  const wzor = (x as { t?: string } | null)?.t === "wzor";
-  if (x && typeof x === "object") return Object.entries(x).flatMap(([k, v]) => (POMIN.has(k) || (wzor && k === "caption") ? [] : teksty(v, `${sciezka}.${k}`)));
+  const wzor = (x as { t?: string } | null)?.t === "wzor", kod = (x as { t?: string } | null)?.t === "code"; // blok kodu: średnik zaczyna komentarz SINUMERIK
+  if (x && typeof x === "object") return Object.entries(x).flatMap(([k, v]) => (POMIN.has(k) || (wzor && k === "caption") || (kod && k === "x") ? [] : teksty(v, `${sciezka}.${k}`)));
   return [];
 }
 const czysto = (s: string) => s.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2").replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/`[^`]*`/g, "KOD").replace(/\*\*/g, "");

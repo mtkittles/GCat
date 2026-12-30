@@ -2,7 +2,7 @@ import type { LessonDoc } from "@/lib/lesson";
 
 /*
   Zadanie końcowe ścieżki frezowania: ten sam typ operacji co w płytce 80 × 50,
-  ale inny wymiar, zero na środku detalu i inny promień narzędzia.
+  ale inny wymiar, punkt zerowy na środku przedmiotu i inny promień narzędzia.
   Uczeń pisze cały program, a nie uzupełnia gotowy szablon.
 */
 
@@ -51,120 +51,134 @@ const story = solution;
 export const f8_1: LessonDoc = {
   programArchive: true,
   id: "F8.1",
+  seoOpis: "Zadanie końcowe z frezowania CNC: samodzielny program konturu płytki 60 × 40 mm z punktem zerowym na środku, frezem ⌀12 i korekcją promienia G41.",
   slug: "f8-1-zadanie-koncowe-plytka",
   title: "Zadanie końcowe: nowa płytka",
   minutes: 25,
-  goal: "Samodzielnie napiszesz program konturu detalu o innym wymiarze, innym położeniu zera i innym promieniu narzędzia niż płytka z kursu.",
+  goal: "Napiszesz samodzielnie program konturu nowego przedmiotu. Ma on inne wymiary, inne położenie punktu zerowego i jest obrabiany innym frezem niż płytka z kursu.",
 
   theory: [
-    { t: "h", x: "Co się zmienia", id: "zmiany" },
-    { t: "p", x: "Program płytki 80 × 50 powstawał po kawałku, z podpowiedziami w każdej lekcji. Tu dostajesz nowy rysunek i piszesz program od pustej strony. Rodzaj operacji jest ten sam: kontur zewnętrzny z korekcją promienia. Inne niż w kursie są trzy rzeczy." },
-    { t: "table", head: ["", "Płytka z kursu", "Nowy detal"], rows: [
-      ["Wymiar", "80 × 50, naroża R10", "60 × 40, naroża R6"],
-      ["Zero W", "lewy dolny narożnik", "środek górnej powierzchni"],
-      ["Narzędzie", "frez ⌀10, r = 5", "frez ⌀12, r = 6"],
+    { t: "h", x: "Nowe dane", id: "zmiany" },
+    { t: "p", x: "Program płytki 80 × 50 mm powstawał fragment po fragmencie. Teraz otrzymujesz nowy rysunek i piszesz cały program od początku. Operacja jest znana: kontur zewnętrzny z korekcją promienia. Zmieniają się wymiary, punkt zerowy i narzędzie." },
+    { t: "table", head: ["", "Płytka z kursu", "Nowa płytka"], rows: [
+      ["Wymiary", "80 × 50 mm, naroża R10", "60 × 40 mm, naroża R6"],
+      ["Punkt zerowy W", "lewy przedni narożnik", "środek górnej powierzchni"],
+      ["Narzędzie", "frez ⌀10 mm, promień 5 mm", "frez ⌀12 mm, promień 6 mm"],
       ["Głębokość konturu", "5 mm", "4 mm"],
     ] },
     { t: "diagram", id: "f81-part" },
 
     { t: "h", x: "Współrzędne od środka", id: "srodek" },
-    { t: "p", x: "Przy zerze na środku krawędzie leżą symetrycznie: X−30 i X30, Y−20 i Y20. Łuk naroża R6 zaczyna się 6 mm przed narożnikiem, więc odcinki proste kończą się w X±24 albo Y±14. Zero na środku ustawia się zwykle przez pomiar dwóch przeciwległych krawędzi i wzięcie środka — sposób zależy od sondy i cyklu pomiarowego maszyny (lekcja F0.3)." },
-    { t: "note", kind: "info", x: "Promień naroża równy promieniowi freza (R6 przy ⌀12) nie przeszkadza: naroże jest **wypukłe**, frez obchodzi je z zewnątrz. Na narożu wklęsłym frez nie wykona promienia mniejszego niż własny." },
+    { t: "p", x: "Gdy punkt zerowy leży na środku, krawędzie są rozłożone symetrycznie: X−30 i X30 oraz Y−20 i Y20. Łuk naroża R6 zaczyna się 6 mm przed narożnikiem. Odcinki proste kończą się więc na X−24 i X24 oraz na Y−14 i Y14." },
+    { t: "p", x: "Taki punkt zerowy wyznaczasz przez pomiar dwóch przeciwległych krawędzi. Środek leży w połowie odległości między nimi. Sposób pomiaru zależy od sondy i sterowania (lekcja F0.3)." },
+    { t: "note", kind: "info", x: "Naroże R6 można obrobić frezem o promieniu 6 mm, bo jest **wypukłe** i frez obchodzi je z zewnątrz. Ograniczenie z lekcji F6.2 dotyczy naroży wklęsłych, takich jak w kieszeni." },
 
     { t: "h", x: "Plan programu", id: "plan" },
-    { t: "ul", items: [
-      "Blok startowy: jednostki, wymiary absolutne, posuw na minutę, płaszczyzna, kasowanie korekcji, G54 (lekcja F1.5).",
-      "Narzędzie i korekcja długości: `T1 M06`, `G43 H1` (lekcja F4.1).",
-      "Obroty i chłodziwo: `S2000 M03`, `M08` (lekcje F2.2 i F2.4).",
-      "Dojazd szybki obok detalu i zejście na głębokość posuwem dla wejścia (lekcja F3.2).",
-      "Najazd z korekcją G41 po łuku stycznym, obieg, odjazd i G40 (lekcja F4.3).",
-      "Odjazd w Z, wyłączenie chłodziwa i wrzeciona, koniec programu.",
+    { t: "ol", items: [
+      "Blok startowy i punkt zerowy przedmiotu G54 (lekcja F1.5).",
+      "Wymiana narzędzia i korekcja długości: `T1 M06`, `G43 H1` (lekcje F2.1 i F4.1).",
+      "Prędkość obrotowa i chłodziwo: `S2000 M03`, `M08` (lekcje F2.2 i F2.4).",
+      "Ruch szybki obok przedmiotu i zejście na głębokość z posuwem roboczym (lekcja F3.2).",
+      "Najazd z kodem G41 po łuku stycznym, kontur, odjazd i G40 (lekcja F4.3).",
+      "Odjazd w osi Z, wyłączenie chłodziwa i wrzeciona, koniec programu (lekcja F1.5).",
     ] },
-    { t: "diagram", id: "f81-path" },
-    { t: "p", x: "Łuk najazdu musi mieć promień większy niż frez. Przy frezie ⌀12 łuk R8 zostawia 2 mm zapasu. Odcinek z G41 przed łukiem ma 8 mm — więcej niż promień 6, więc sterowanie zdąży odsunąć środek freza." },
+    { t: "h", x: "Najazd na kontur", id: "najazd" },
+    { t: "p", x: "Promień łuku najazdu musi być większy niż promień freza. Dla freza o promieniu 6 mm wybierz łuk R8. Odcinek przed łukiem, na którym włączasz korekcję, ma 8 mm. Jest dłuższy niż promień freza, więc środek narzędzia ma miejsce na przesunięcie w bok." },
   ],
 
   worked: {
     title: "Najazd i pierwsze naroże",
-    intro: "Sytuacja: frez ⌀12 ma zejść obok płytki w X−46 Y−8, wejść na środek lewej krawędzi łukiem R8 i obejść kontur zgodnie z zegarem. Policz punkty najazdu i pierwszego naroża. Numery na rysunku to numery kroków.",
+    intro: "Frez schodzi obok płytki, dochodzi po łuku do środka lewej krawędzi i obchodzi kontur zgodnie z ruchem wskazówek zegara. Oblicz punkty najazdu i pierwszego naroża. Numery na rysunku odpowiadają krokom.",
+    data: [
+      ["Płytka", "60 × 40 mm, naroża R6, W na środku górnej powierzchni"],
+      ["Narzędzie", "frez ⌀12 mm, w rejestrze D1 promień 6,0 mm"],
+      ["Łuki najazdu i odjazdu", "promień 8 mm, wspólny środek X−38 Y0"],
+    ],
     fig: "f81-path",
     steps: [
-      { x: "Zejście obok detalu: X−46 leży 16 mm od krawędzi X−30, czyli 10 mm poza zasięgiem freza o promieniu 6.", code: "G00 X-46. Y-8.  G00 Z5.  G01 Z-4. F150", line: 10, lineTo: 12 },
-      { x: "Odcinek w powietrzu z włączeniem korekcji. Łuk R8 kończy się w X−30 Y0, więc jego środek leży 8 mm na lewo od krawędzi, w X−38 Y0. Łuk zaczyna się 8 mm pod środkiem — w X−38 Y−8.", code: "G41 D1 G01 X-38. F400", line: 13 },
-      { x: "Łuk styczny do lewej krawędzi — na jej środku frez porusza się już w kierunku +Y.", code: "G03 X-30. Y0. R8.", line: 14 },
-      { x: "Lewa krawędź do początku naroża i naroże R6 do górnej krawędzi.", code: "G01 Y14.  G02 X-24. Y20. R6.", line: 15, lineTo: 16 },
-      { x: "Po obiegu powrót do Y0, odjazd lustrzanym łukiem i wyłączenie korekcji w powietrzu.", code: "G03 X-38. Y8. R8.  G40 G01 X-46.", line: 24, lineTo: 25 },
+      { x: "Zejdź na głębokość obok płytki. Punkt X−46 leży 16 mm od lewej krawędzi, a frez ma promień 6 mm. Zostaje 10 mm odstępu.", code: "G01 Z-4. F150", line: 10, lineTo: 12 },
+      { x: "Włącz korekcję na odcinku prostym do X−38 Y−8. Środek łuku leży 8 mm przed krawędzią, na X−38 Y0. Łuk zaczyna się 8 mm od niego w kierunku Y−.", code: "G41 D1 G01 X-38. F400", line: 13 },
+      { x: "Dojdź do lewej krawędzi łukiem stycznym. Na jego końcu frez porusza się w kierunku Y+.", code: "G03 X-30. Y0. R8.", line: 14 },
+      { x: "Obrób lewą krawędź do początku naroża i lewe tylne naroże R6.", code: "G02 X-24. Y20. R6.", line: 15, lineTo: 16 },
+      { x: "Po obejściu konturu wróć do Y0. Odsuń frez łukiem R8 i wyłącz korekcję poza materiałem.", code: "G03 X-38. Y8. R8.", line: 23, lineTo: 25 },
     ],
-    result: "Pozostałe naroża liczy się tak samo: odcinek kończy się 6 mm przed narożnikiem, łuk G02 R6 dochodzi do kolejnej krawędzi. Każda liczba w programie jest wymiarem z rysunku albo różnicą dwóch wymiarów.",
+    result: "Pozostałe naroża obliczasz tak samo. Odcinek prosty kończy się 6 mm przed narożnikiem, a łuk G02 R6 prowadzi do następnej krawędzi. Każda współrzędna wynika z wymiarów na rysunku.",
     story: { program: story, from: 9, part: { x: [-30, 30], y: [-20, 20], r: 6 }, tool: 12 },
   },
 
   practice: [
     {
       kind: "drill",
-      intro: "Zanim napiszesz program — przewiduj.",
+      intro: "Zanim napiszesz program, sprawdź, czy przewidzisz skutki typowych błędów.",
       questions: [
-        { kind: "choice", q: "Program jest liczony od środka płytki, ale operator ustawił G54 w lewym dolnym narożniku, jak w kursie. Co się stanie po starcie?", options: ["zejście wypadnie w powietrzu, ale obieg przetnie płytkę — cały tor jest przesunięty o 30 mm w X i 20 mm w Y", "frez obrobi kontur poprawnie, bo G41 sam znajdzie krawędź", "sterowanie zgłosi alarm braku zera", "frez obrobi tylko lewą połowę konturu"], answer: 0, why: "Sterowanie liczy współrzędne od ustawionego zera. Prostokąt X−30…30, Y−20…20 trafi wtedy na X−30…30, Y−20…20 od narożnika — jego prawa i górna część przechodzi przez materiał płytki." },
-        { kind: "gap", q: "Górna krawędź prowadzi w prawo do początku prawego górnego naroża R6. Jaki X kończy ten odcinek?", template: "X{0}", answers: [["24"]], why: "Krawędź X30 minus promień naroża 6." },
-        { kind: "choice", q: "Ktoś zmienił łuk najazdu na R5, zostawiając frez ⌀12. Czego się spodziewasz?", options: ["frez nie zmieści się w łuku mniejszym niż jego promień — sterowanie zwykle zgłosi alarm korekcji", "łuk zostanie wykonany, tylko szybciej", "nic się nie zmieni", "frez wejdzie na kontur prostopadle"], answer: 0, why: "Przy korekcji środek freza jedzie po łuku o promieniu 8 − 6 = 2 mm. Przy R5 wychodzi promień ujemny. Sterowanie zwykle przerywa wtedy program alarmem korekcji — dokładna reakcja zależy od sterowania." },
+        { kind: "choice", q: "Współrzędne w programie są liczone od środka płytki. Operator ustawił G54 w lewym przednim narożniku. Gdzie przebiegnie tor?", options: ["przesunięty o 30 mm w kierunku X− i 20 mm w kierunku Y−", "przesunięty o 60 mm w kierunku X+ i 40 mm w kierunku Y+", "wzdłuż krawędzi płytki, tak jak na rysunku", "wzdłuż krawędzi płytki, ale 4 mm nad powierzchnią"], answer: 0, why: "Narożnik leży 30 mm i 20 mm od środka. Prawa i tylna strona konturu przebiegają wtedy przez materiał płytki." },
+        { kind: "gap", q: "Frez obrabia tylną krawędź w kierunku X+. Na jakim X kończy się odcinek prosty przed prawym tylnym narożem R6?", template: "X{0}", answers: [["24"]], why: "Prawa krawędź leży na X30, a łuk zaczyna się 6 mm wcześniej: 30 − 6 = 24." },
+        { kind: "choice", q: "Promień łuku najazdu zmieniono na 5 mm, a frez ⌀12 mm pozostał. Jakiej reakcji sterowania należy się spodziewać?", options: ["alarmu korekcji promienia", "wykonania łuku bez zmian", "najazdu prostopadłego do ściany", "samoczynnej zmiany promienia na 8 mm"], answer: 0, why: "Środek freza porusza się po łuku mniejszym o promień narzędzia. Dla R8 jest to 8 − 6 = 2 mm, a dla R5 taki łuk nie istnieje." },
       ],
     },
     {
       kind: "task",
-      intro: "Napisz cały program konturu płytki 60 × 40 z rysunku, na głębokość 4 mm. Dane: frez ⌀12 jako T1 z korekcjami H1 i D1, S2000 M03, chłodziwo. Zejście z Z5 na Z−4 w punkcie X−46 Y−8 z F150. Najazd: G41 na odcinku w kierunku +X, potem łuk R8 stycznie do środka lewej krawędzi. Kontur zgodnie z ruchem wskazówek zegara z F400. Odjazd: lustrzany łuk R8 i G40 do X−46. Sprawdzanie porównuje tor roboczy z wymaganym konturem.",
+      intro: "Napisz cały program konturu płytki z rysunku. Program sprawdza tor roboczy, dojazd, posuwy i chłodziwo.",
+      brief: [
+        "Narzędzie: frez ⌀12 mm jako T1, korekcje H1 i D1, S2000 M03, chłodziwo.",
+        "Zejście: w punkcie X−46 Y−8, z Z5 na Z−4, z posuwem F150.",
+        "Najazd: G41 na odcinku w kierunku X+, potem łuk R8 styczny do środka lewej krawędzi.",
+        "Kontur: zgodnie z ruchem wskazówek zegara, z posuwem F400.",
+        "Odjazd: łuk R8 i odcinek z G40 do X−46.",
+      ],
       starter,
       mode: "mill",
       checks: [
         { t: "cut", reference: solution, tolerance: 0.05 },
-        { t: "approach", x: -46, y: -8, z: 5, label: "Ruch szybki nad X−46 Y−8, potem w dół na Z5" },
-        { t: "feed", on: "plunge", f: 150, label: "Zejście w Z z F150" },
-        { t: "feed", on: "xy", f: 400, label: "Kontur z F400" },
-        { t: "coolant", label: "Chłodziwo na ruchach roboczych", offBeforeStop: true },
+        { t: "approach", x: -46, y: -8, z: 5, label: "Ruch szybki nad X−46 Y−8, potem zjazd na Z5" },
+        { t: "feed", on: "plunge", f: 150, label: "Zejście w osi Z z posuwem F150" },
+        { t: "feed", on: "xy", f: 400, label: "Kontur z posuwem F400" },
+        { t: "coolant", label: "Chłodziwo włączone podczas skrawania", offBeforeStop: true },
         { t: "require", codes: ["G43", "G41", "G40", "M03"] },
       ],
       hints: [
-        "Krawędzie: X±30 i Y±20. Odcinki proste kończą się 6 mm przed narożnikiem — w X±24 albo Y±14.",
-        "Najazd: `G41 D1 G01 X-38. F400`, potem `G03 X-30. Y0. R8.`",
-        "Obieg: `G01 Y14.`, `G02 X-24. Y20. R6.`, `G01 X24.`, `G02 X30. Y14. R6.` — dalej tak samo do `G01 Y0.`",
-        "Odjazd: `G03 X-38. Y8. R8.`, `G40 G01 X-46.`, potem `G00 Z50.`",
+        "Krawędzie leżą na X−30 i X30 oraz Y−20 i Y20. Odcinki proste kończą się 6 mm przed narożnikiem, czyli na X−24 i X24 albo Y−14 i Y14.",
+        "Najazd: `G41 D1 G01 X-38. F400` i `G03 X-30. Y0. R8.`.",
+        "Początek konturu: `G01 Y14.`, `G02 X-24. Y20. R6.`, `G01 X24.`, `G02 X30. Y14. R6.`. Pozostałe krawędzie zapisz tak samo, aż do `G01 Y0.`.",
+        "Odjazd: `G03 X-38. Y8. R8.` i `G40 G01 X-46.`, a potem `G00 Z50.`.",
       ],
       solution,
     },
   ],
 
   pitfalls: [
-    { title: "Program od środka, zero w narożniku", danger: true, x: "Najczęstszy błąd przy zmianie detalu: program liczony od środka, a G54 ustawione jak w poprzednim zleceniu. Tor przesuwa się o połowę wymiarów i przechodzi przez materiał. Przed startem porównaj komentarz z zerem w programie z tym, co jest w G54." },
-    { title: "Stare liczby z poprzedniego detalu", x: "Program przerobiony z płytki 80 × 50: zostały `R10.` w jednym narożu albo `X80.` w jednej krawędzi. Symulacja pokazuje wtedy kontur z wyraźnym schodkiem. Pisząc od nowa, bierz każdą liczbę z nowego rysunku." },
-    { title: "Łuk najazdu dobrany do starego freza", danger: true, x: "Łuk R6 był dobry przy frezie ⌀10, a przy ⌀12 jest równy promieniowi narzędzia. Środek freza nie ma po czym jechać — sterowanie przerywa program albo frez zatrzymuje się na ścianie. Promień łuku najazdu dobieraj do narzędzia, które naprawdę jest w programie." },
+    { title: "Punkt zerowy z poprzedniego przedmiotu", danger: true, x: "Program jest liczony od środka, a G54 nadal wskazuje narożnik. Tor przesuwa się o połowę wymiarów płytki i przecina materiał. Przed uruchomieniem porównaj komentarz w programie z ustawieniem G54." },
+    { title: "Współrzędne ze starego programu", x: "W programie przerobionym z płytki 80 × 50 mm zostało `X80.` albo `R10.`. Kontur ma wtedy uskok. Sprawdź każdą współrzędną z nowym rysunkiem i obejrzyj tor w symulatorze." },
+    { title: "Łuk najazdu dobrany do poprzedniego freza", danger: true, x: "Łuk R6 jest poprawny dla freza ⌀10 mm. Dla freza ⌀12 mm ma promień równy promieniowi narzędzia i środek freza nie ma po czym się poruszać. Po zmianie freza sprawdź promień łuku." },
   ],
 
   controllers: {
     rows: [
-      ["Zero na środku detalu", "`G54` ustawione na środku, pomiar dwóch krawędzi", "`G54` — przesunięcie nastawne, pomiar w JOG"],
+      ["Punkt zerowy na środku", "`G54` po pomiarze dwóch par krawędzi", "`G54`, pomiar w trybie JOG"],
       ["Korekcja promienia", "`G41 D1`", "`G41` z aktywnym `D1` narzędzia T1"],
       ["Łuk z promieniem", "`G03 X-30. Y0. R8.`", "`G3 X-30 Y0 CR=8`"],
       ["Koniec programu", "`M30`", "`M30`"],
     ],
-    note: "Plan programu jest taki sam na obu sterowaniach. Różni się zapis łuku z promieniem i sposób pomiaru zera.",
+    note: "Plan programu jest taki sam na obu sterowaniach. Różni się zapis łuku i sposób pomiaru punktu zerowego.",
   },
 
   quiz: [
-    { kind: "choice", review: "F0.3", q: "Gdzie operator ustawia przesunięcie G54 dla programu z tej lekcji?", options: ["na środku górnej powierzchni płytki", "w lewym dolnym narożniku", "na stole maszyny", "w punkcie wymiany narzędzia"], answer: 0, why: "Zero w programie i zero w G54 muszą leżeć w tym samym punkcie detalu." },
-    { kind: "choice", review: "F4.2", q: "Co trzeba zmienić, gdy zamiast freza ⌀12 użyjesz ⌀10?", options: ["wartość w rejestrze D (i sprawdzić łuk najazdu)", "wszystkie współrzędne konturu", "G41 na G42", "nic"], answer: 0, why: "Kontur jest zapisany wymiarami z rysunku, promień narzędzia siedzi w rejestrze D. Łuk R8 przy r = 5 nadal jest poprawny." },
-    { kind: "gap", q: "Prawa krawędź prowadzi w dół do początku prawego dolnego naroża. Jaki Y kończy ten odcinek?", template: "Y{0}", answers: [["-14", "−14"]], why: "Krawędź Y−20 plus promień naroża 6." },
-    { kind: "choice", q: "Dlaczego zejście na głębokość jest w X−46, a nie w X−36?", options: ["w X−36 frez o promieniu 6 sięgałby do X−30 i zszedłby na krawędź detalu", "bo G41 wymaga X−46", "bo tak było w płytce z kursu", "bez znaczenia"], answer: 0, why: "Zejście robi się w powietrzu: odległość od krawędzi musi być większa niż promień freza, z zapasem." },
-    { kind: "choice", q: "Który kierunek obiegu daje frezowanie współbieżne przy M03 i konturze zewnętrznym?", options: ["zgodnie z zegarem", "przeciwnie do zegara", "oba tak samo", "zależy od G54"], answer: 0, why: "Jak w płytce z kursu: kontur zewnętrzny, obroty w prawo, obieg zgodnie z zegarem." },
+    { kind: "choice", review: "F0.3", q: "Gdzie operator ustawia punkt zerowy G54 dla programu z tej lekcji?", options: ["na środku górnej powierzchni płytki", "w lewym przednim narożniku płytki", "na środku stołu maszyny", "w punkcie wymiany narzędzia"], answer: 0, why: "Punkt zerowy ustawiony na maszynie musi leżeć w tym samym miejscu co punkt, od którego liczysz współrzędne." },
+    { kind: "choice", review: "F4.2", q: "Zamiast freza ⌀12 mm użyjesz freza ⌀10 mm. Łuki najazdu mają promień 8 mm. Co trzeba zmienić, żeby kontur zachował wymiary?", options: ["wartość w rejestrze D1", "współrzędne konturu", "kod G41 na G42", "punkt zerowy G54"], answer: 0, why: "Współrzędne opisują kontur z rysunku, a promień freza jest zapisany w rejestrze D1. Łuk R8 jest nadal większy niż promień freza." },
+    { kind: "gap", q: "Frez obrabia prawą krawędź w kierunku Y−. Na jakim Y kończy się odcinek prosty przed prawym przednim narożem R6?", template: "Y{0}", answers: [["-14", "−14"]], why: "Przednia krawędź leży na Y−20, a łuk zaczyna się 6 mm wcześniej: −20 + 6 = −14." },
+    { kind: "choice", q: "Dlaczego frez ⌀12 mm schodzi na głębokość na X−46, a nie na X−36?", options: ["na X−36 krawędź freza dotyka już płytki", "na X−36 korekcja G41 nie działa", "na X−36 posuw F150 jest za duży", "na X−36 kończy się zakres osi X"], answer: 0, why: "Promień freza to 6 mm, więc jego krawędź sięga do X−30. Zejście musi odbywać się poza materiałem, z zapasem." },
+    { kind: "choice", q: "Wrzeciono obraca się w prawo (M03). W którym kierunku obejdziesz kontur zewnętrzny, żeby frezować współbieżnie?", options: ["zgodnie z ruchem wskazówek zegara", "przeciwnie do ruchu wskazówek zegara", "najpierw w jedną, potem w drugą stronę", "dowolnie, bo kierunek nie ma znaczenia"], answer: 0, why: "Na konturze zewnętrznym obieg zgodny z ruchem wskazówek zegara daje frezowanie współbieżne. W kieszeni jest odwrotnie." },
   ],
 
   summary: [
-    "Nowy detal: każda liczba z nowego rysunku, zero w programie zgodne z G54.",
-    "Przy zerze na środku krawędzie leżą symetrycznie, np. X±30 i Y±20.",
-    "Promień narzędzia siedzi w rejestrze D; łuk najazdu dobiera się do niego.",
-    "Plan programu jest stały: start, narzędzie, obroty, zejście, najazd, kontur, odjazd, koniec.",
+    "Każda współrzędna wynika z nowego rysunku, a punkt zerowy w programie zgadza się z G54.",
+    "Przy punkcie zerowym na środku krawędzie leżą symetrycznie względem osi X i Y.",
+    "Promień freza zapisujesz w rejestrze D. Promień łuku najazdu dobierasz do freza.",
+    "Plan programu się nie zmienia: blok startowy, narzędzie, zejście, najazd, kontur, odjazd i koniec.",
   ],
 
   sources: [
-    { id: "fanuc", where: "korekcja promienia G41/G40, interpolacja kołowa z R", loc: "rozdz. 3.1, tab. 3.1, s. 71–72; rozdz. 4, s. 79 i 84" },
-    { id: "sinumerik", where: "G41 z D narzędzia, łuk z promieniem CR=" },
+    { id: "fanuc", where: "korekcja promienia G41 i G40, interpolacja kołowa z adresem R", loc: "rozdz. 3.1, tab. 3.1, s. 71–72; rozdz. 4, s. 79 i 84" },
+    { id: "sinumerik", where: "G41 z rejestrem D narzędzia, łuk z promieniem CR=" },
   ],
 };

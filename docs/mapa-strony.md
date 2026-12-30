@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 587 |
+| Źródła w rejestrze | 593 |
 
 ## Drzewko
 
@@ -184,13 +184,13 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   │   ├── F5.2 G83, G73: wiercenie z wycofaniem  →  /nauka/frezowanie/f5-2-g83-g73
 │   │   │   ├── F5.3 G84: gwintowanie  →  /nauka/frezowanie/f5-3-g84-gwintowanie
 │   │   │   └── F5.4 G98, G99, G80: powrót i koniec cyklu  →  /nauka/frezowanie/f5-4-g98-g99-g80
-│   │   ├── F6. Kieszenie i kontury
-│   │   │   ├── F6.1 Planowanie  →  /nauka/frezowanie/f6-1-planowanie
+│   │   ├── F6. Planowanie i kieszenie
+│   │   │   ├── F6.1 Planowanie głowicą  →  /nauka/frezowanie/f6-1-planowanie
 │   │   │   ├── F6.2 Kieszeń prostokątna  →  /nauka/frezowanie/f6-2-kieszen-prostokatna
 │   │   │   └── F6.3 Kieszeń okrągła  →  /nauka/frezowanie/f6-3-kieszen-okragla
 │   │   ├── F7. Podprogramy
-│   │   │   ├── F7.1 M98 i M99  →  /nauka/frezowanie/f7-1-m98-m99
-│   │   │   └── F7.2 Podprogramy w Sinumeriku  →  /nauka/frezowanie/f7-2-podprogramy-sinumerik
+│   │   │   ├── F7.1 M98, M99: podprogram  →  /nauka/frezowanie/f7-1-m98-m99
+│   │   │   └── F7.2 SINUMERIK: podprogramy i parametry  →  /nauka/frezowanie/f7-2-podprogramy-sinumerik
 │   │   └── F8. Zadanie końcowe
 │   │       └── F8.1 Zadanie końcowe: nowa płytka  →  /nauka/frezowanie/f8-1-zadanie-koncowe-plytka
 │   └── Toczenie (26 z 26 lekcji)  →  /nauka/toczenie
@@ -572,7 +572,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 | [Rodzaje frezów](https://gcat.pl/technologia/narzedzia/rodzaje-frezow) | 479 | 3 | 0 | 0 | 15 | podstawy | szkic |
 | [Frez palcowy walcowo-czołowy](https://gcat.pl/technologia/narzedzia/frez-trzpieniowy-walcowy) | 1041 | 4 | 1 | 0 | 7 | podstawy | szkic |
 | [Frez kulisty i frez z promieniem naroża](https://gcat.pl/technologia/narzedzia/frez-kulisty-i-z-narozem) | 984 | 4 | 1 | 1 | 6 | średni | szkic |
-| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 771 | 4 | 1 | 0 | 11 | średni | szkic |
+| [Głowica frezowa](https://gcat.pl/technologia/narzedzia/glowica-frezowa) | 816 | 4 | 1 | 0 | 15 | średni | szkic |
 | [Frez tarczowy i frez do rowków teowych](https://gcat.pl/technologia/narzedzia/frez-tarczowy-i-teowy) | 880 | 3 | 0 | 0 | 5 | średni | szkic |
 | [Frez do fazowania](https://gcat.pl/technologia/narzedzia/frez-fazowy) | 898 | 3 | 1 | 0 | 4 | podstawy | szkic |
 | [Wiertło kręte](https://gcat.pl/technologia/narzedzia/wiertlo-krete) | 907 | 5 | 1 | 0 | 4 | podstawy | szkic |

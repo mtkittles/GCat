@@ -1,6 +1,6 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
 
-/* F8.1 — zadanie końcowe: płytka 60 × 40, naroża R6, zero na środku, frez ⌀12. */
+/* F8.1, zadanie końcowe: płytka 60 × 40, naroża R6, punkt zerowy na środku, frez ⌀12. */
 
 type M = ReturnType<typeof mapper>;
 const R: [number, number, number, number] = [-52, 40, -30, 30];
@@ -19,9 +19,9 @@ function outline(m: M) {
 export function F81Part() {
   const m = mapper(R, [10, 8, 340, 236]);
   return (
-    <Fig id="f81pt" code="XY" title="Nowy detal: płytka 60 × 40, zero na środku" h={256} legend={["con", "dim", "acc"]}
-      notes={<><Code k="con">X −30…30</Code><Code k="con">Y −20…20</Code><Code k="con">naroża R6</Code><Code k="acc">kontur gł. 4 · frez ⌀12</Code></>}
-      caption={<>Zero <b>W</b> leży na środku górnej powierzchni, krawędzie w X±30 i Y±20. Łuk naroża zaczyna się 6 mm przed narożnikiem — w X±24 albo Y±14.</>}>
+    <Fig id="f81pt" code="XY" title="Nowa płytka 60 × 40 mm" h={256} legend={["con", "dim", "acc"]}
+      notes={<><Code k="con">naroża R6</Code><Code k="con">głębokość konturu 4 mm</Code></>}
+      caption={<>Punkt zerowy <b>W</b> leży na środku górnej powierzchni. Łuk naroża zaczyna się i kończy 6 mm od narożnika.</>}>
       {(c) => (
         <g>
           <path d={outline(m)} className="p-con plyta" />
@@ -43,9 +43,9 @@ export function F81Part() {
 export function F81Path() {
   const m = mapper(R, [10, 8, 340, 236]);
   return (
-    <Fig id="f81pa" code="G41" title="Tor programu: zejście, najazd, obieg, odjazd" h={256} legend={["rap", "cut", "arc", "con"]}
+    <Fig id="f81pa" code="G41" title="Najazd, kontur i odjazd" h={256} legend={["cut", "arc", "con"]}
       notes={<><Code k="rap">G00 X-46. Y-8.</Code><Code k="cut">G41 D1 G01 X-38.</Code><Code k="arc">G03 X-30. Y0. R8.</Code><Code k="arc">G03 X-38. Y8. R8.</Code></>}
-      caption={<>Program opisuje kontur z rysunku, a odsunięcie o promień 6 mm robi korekcja G41; łuk najazdu R8 jest większy niż promień freza. Numery to kroki przykładu.</>}>
+      caption={<>Program zawiera współrzędne konturu, a sterowanie z kodem G41 odsuwa środek freza o 6 mm. Numery odpowiadają krokom przykładu.</>}>
       {(c) => (
         <g>
           <path d={outline(m)} className="p-con plyta" />
@@ -61,7 +61,8 @@ export function F81Path() {
           <Step x={m.X(-30) + 13} y={m.Y(0) + 3} n={3} />
           <Step x={m.X(-24) + 6} y={m.Y(20) - 13} n={4} />
           <Step x={m.X(-42)} y={m.Y(8) - 14} n={5} />
-          <T x={m.X(6)} y={m.Y(-10) + 4} anchor="middle" cls="t-mut t-sm">obieg zgodnie z zegarem</T>
+          <T x={m.X(4)} y={m.Y(-9)} anchor="middle" cls="t-mut t-sm">obieg zgodny z ruchem</T>
+          <T x={m.X(4)} y={m.Y(-9) + 14} anchor="middle" cls="t-mut t-sm">wskazówek zegara</T>
         </g>
       )}
     </Fig>
