@@ -123,16 +123,16 @@ export const tracks: Record<Track, TrackDef> = {
         L("F5.3", "G84: gwintowanie", f5_3),
         L("F5.4", "G98, G99, G80: powrót i koniec cyklu", f5_4),
       ] },
-      { id: "F6", title: "Kieszenie i kontury", skill: "Splanujesz powierzchnię i wyfrezujesz kieszeń prostokątną i okrągłą.", lessons: [
-        L("F6.1", "Planowanie", f6_1),
+      { id: "F6", title: "Planowanie i kieszenie", skill: "Splanujesz powierzchnię głowicą i obrobisz kieszeń prostokątną oraz okrągłą.", lessons: [
+        L("F6.1", "Planowanie głowicą", f6_1),
         L("F6.2", "Kieszeń prostokątna", f6_2),
         L("F6.3", "Kieszeń okrągła", f6_3),
       ] },
-      { id: "F7", title: "Podprogramy", skill: "Przeniesiesz powtarzalny fragment do podprogramu — M98/M99 i w Sinumeriku.", lessons: [
-        L("F7.1", "M98 i M99", f7_1),
-        L("F7.2", "Podprogramy w Sinumeriku", f7_2),
+      { id: "F7", title: "Podprogramy", skill: "Zapiszesz powtarzalny fragment jako podprogram na sterowaniu Fanuc i SINUMERIK.", lessons: [
+        L("F7.1", "M98, M99: podprogram", f7_1),
+        L("F7.2", "SINUMERIK: podprogramy i parametry", f7_2),
       ] },
-      { id: "F8", title: "Zadanie końcowe", skill: "Napiszesz od pustej strony program konturu nowego detalu — z innym wymiarem, zerem i narzędziem.", lessons: [
+      { id: "F8", title: "Zadanie końcowe", skill: "Napiszesz samodzielnie program konturu nowego przedmiotu, z innymi wymiarami, punktem zerowym i narzędziem.", lessons: [
         L("F8.1", "Zadanie końcowe: nowa płytka", f8_1),
       ] },
     ],

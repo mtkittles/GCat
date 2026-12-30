@@ -105,12 +105,20 @@ export const sources: Record<string, Source> = {
     note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
     internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70.",
   },
+  "fanuc-0if-opis": {
+    id: "fanuc-0if-opis", short: "FANUC 0i-F Plus — opis funkcji", author: "FANUC",
+    title: "Series 0i-MODEL F Plus — Descriptions",
+    url: "https://cnc360.ru/files/995/series-0i-f-cn-3.pdf", accessed: "12/2026",
+    poznane: "fragmenty",
+    note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
+    internal: "Potwierdzone wynikiem wyszukiwarki (30.12.2026), rozdz. 5.30, s. 168: podprogram wywołany raz może się powtarzać, liczbę powtórzeń podaje adres L. Całego dokumentu nie otwarto.",
+  },
   "emco-fanuc-21mb": {
     id: "emco-fanuc-21mb", short: "EMCO WinNC GE Series Fanuc 21MB", author: "EMCO Maier",
     title: "EMCO WinNC GE Series Fanuc 21MB — Software description", edition: "C2003-7", number: "EN 1901",
     url: "https://studylib.net/doc/26054340/fanuc21mb-en-c", accessed: "12/2026",
     note: "Opis oprogramowania EMCO odwzorowującego sterowanie Fanuc 21MB; kopia w serwisie zewnętrznym.",
-    internal: "Potwierdzone WebFetch (19.12.2026), s. D23, G76 Fine Drilling Cycle: zorientowane zatrzymanie, odsunięcie o Q, wyjazd ruchem szybkim na płaszczyznę wycofania (G99) albo startu (G98), powrót o Q do położenia wyjściowego. Ponownego startu wrzeciona i modalności Q ten opis nie podaje — Q: fanuc-0i-d-frezarka, s. 44.",
+    internal: "M98 i M99, s. D30 (WebFetch 30.12.2026): cztery ostatnie cyfry P to numer podprogramu, cyfry przed nimi to liczba powtórzeń, dwa poziomy zagnieżdżenia; M99 w programie głównym skacze na jego początek. Potwierdzone WebFetch (19.12.2026), s. D23, G76 Fine Drilling Cycle: zorientowane zatrzymanie, odsunięcie o Q, wyjazd ruchem szybkim na płaszczyznę wycofania (G99) albo startu (G98), powrót o Q do położenia wyjściowego. Ponownego startu wrzeciona i modalności Q ten opis nie podaje — Q: fanuc-0i-d-frezarka, s. 44.",
   },
   "fanuc-6t-b": {
     id: "fanuc-6t-b", short: "FANUC System 6T Model B, B-54024E/01", author: "FANUC",
@@ -144,6 +152,14 @@ export const sources: Record<string, Source> = {
     title: "SINUMERIK 840D sl / 828D — Programming Manual, Fundamentals",
     edition: "10/2015", number: "6FC5398-1BP40-5BA3",
     control: "język natywny Siemensa; inne wersje sterowania mogą się różnić",
+  },
+  "sinumerik-pga": {
+    id: "sinumerik-pga", short: "SINUMERIK — Job Planning", author: "Siemens",
+    title: "SINUMERIK 840D sl / 828D — Job Planning, Programming Manual",
+    edition: "03/2013, oprogramowanie 4.5 SP2", number: "6FC5398-2BP40-3BA1",
+    control: "język natywny Siemensa; inne wersje sterowania mogą się różnić",
+    url: "https://cache.industry.siemens.com/dl/files/038/70265038/att_80019/v1/PGAsl_0313_en_en-US.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (30.12.2026), rozdz. 1.24: nazwa podprogramu (dwa pierwsze znaki to litery, do 31 znaków), s. 155; 15 poziomów podprogramów poniżej programu głównego, s. 156–157; kolejność katalogów: bieżący, /_N_SPF_DIR/, cykle użytkownika, producenta i standardowe, s. 157–158; SAVE, s. 166; M17, s. 176; RET, s. 177; powtórzenia P od 1 do 9999.",
   },
   "sinumerik-iso-t": {
     id: "sinumerik-iso-t", short: "SINUMERIK — ISO Turning", author: "Siemens",
