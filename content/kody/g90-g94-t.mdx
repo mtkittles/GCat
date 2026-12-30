@@ -25,10 +25,10 @@ desc: >-
   szybki do punktu startu.
 
 
-  **G90 X_ Z_ F_** toczy do średnicy X na długości Z, z adresem **R** robi
-  stożek. Cykl jest modalny: kolejne bloki mogą mieć samo X. **G92 X_ Z_ F_**
-  robi jedno przejście gwintu o skoku F; każde kolejne X to następna głębokość.
-  **G94 X_ Z_ F_** planuje czoło do Z.
+  **G90 X_ Z_ F_** toczy na średnicę X do współrzędnej końcowej Z, z adresem
+  **R** robi stożek. Cykl jest modalny: kolejne bloki mogą mieć samo X. **G92 X_
+  Z_ F_** robi jedno przejście gwintu o skoku F; każde kolejne X to następna
+  głębokość. **G94 X_ Z_ F_** planuje czoło do Z.
 
 
   W systemie A wymiary przyrostowe pisze się adresami **U** i **W**, nie G91. Na
@@ -66,14 +66,20 @@ pitfalls:
     Program z tokarki w systemie A przeniesiony na frezarkę albo tokarkę w
     systemie B/C zrobi coś innego.
   - >-
-    W G92 obroty muszą być stałe (G97). Przy G96 obroty zmieniałyby się między
-    przejściami i nóż nie trafiałby w ten sam zwój.
+    W G92 obroty muszą być stałe (G97) i takie same we wszystkich przejściach.
+    Przy G96 zmieniałyby się ze średnicą i skok byłby niewłaściwy.
 sources:
   - id: fanuc
     where: G90, G92, G94 na tokarce — format i odpowiedniki w systemach B i C
     loc: >-
       rozdz. 3.2, tab. 3.2, s. 78 (B — G77/G78/G79, C — G20/G21/G24); rozdz. 4,
       s. 90; parametry 5130–5131 — rozdz. 7.2.22, s. 238
+  - id: fanuc-0if-tokarka
+    where: >-
+      G32: te same obroty od pierwszego do ostatniego przejścia, niedokładny
+      skok na początku i na końcu, bez stałej prędkości skrawania podczas
+      gwintowania
+    loc: rozdz. 3.2, s. 24–27
 example:
   src: |-
     G18 G21 G40 G80 G99

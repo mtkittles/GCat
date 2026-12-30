@@ -6,7 +6,8 @@ import { Walek } from "@/components/fig-narzedzia";
   Rysunki detali do zadań (paczka UB2). Jeden styl z fig.tsx: rysunek 360 jednostek szerokości,
   po lewej widok z góry (frezarka) albo profil (tokarka, Z w prawo, X w górę jako promień),
   po prawej przekrój z głębokością. Półfabrykat przerywaną, kontur gotowy białą linią z kreskowaniem,
-  wymiary szare, punkt zera W. Rysunek pokazuje wymiary detalu — nie tor narzędzia, ten pisze uczący się.
+  wymiary szare, punkt zera W. Rysunek pokazuje wymiary detalu, a nie tor narzędzia, ten pisze uczący się.
+  Wyjątek: zadania 1, 2 i 16, w których poleceniem jest tor osi freza (`TorOsi`, raport o języku 2026-12-30).
 */
 
 type M = ReturnType<typeof mapper>;
@@ -37,7 +38,7 @@ function Stock({ m, x0, y0, w, h, dy = -4 }: { m: M; x0: number; y0: number; w: 
 
 /* ---------- przekrój: grubość, głębokości, strefa ubytku ---------- */
 /** `cuts`: głębokości od góry (strefa ubytku, `x` — ułamek szerokości); `marks`: płaszczyzny odniesienia (np. R). */
-interface Cut { z: number; label: string; x?: [number, number] }
+interface Cut { z: number; label?: string; x?: [number, number] }
 function Section({ c, z, top = 0, cuts, marks = [] }: { c: Ctx; z: number; top?: number; cuts: Cut[]; marks?: { z: number; label: string }[] }) {
   const zMin = top - z;
   const m = mapper([0, 30, zMin - 2, top + 8], SIDE);
@@ -53,12 +54,12 @@ function Section({ c, z, top = 0, cuts, marks = [] }: { c: Ctx; z: number; top?:
           <g key={i}>
             <rect x={m.X(a)} y={m.Y(top)} width={(b - a) * m.u} height={(top - k.z) * m.u} className="cut-zone" />
             <line x1={m.X(a)} y1={m.Y(k.z)} x2={m.X(b)} y2={m.Y(k.z)} className="p-cons" />
-            {(top - k.z) * m.u >= 20
+            {k.label && ((top - k.z) * m.u >= 20
               ? <Dim x1={m.X(left ? x0 : x1)} y1={m.Y(top)} x2={m.X(left ? x0 : x1)} y2={m.Y(k.z)} off={left ? 8 + Math.floor(i / 2) * 12 : -(8 + Math.floor(i / 2) * 12)} label={k.label} c={c} lside={left ? 1 : -1} />
               : <g>
                   <line x1={m.X(left ? x0 : x1)} y1={m.Y(k.z)} x2={m.X(left ? x0 : x1) + (left ? -10 : 10)} y2={m.Y(k.z)} className="p-ext" />
                   <T x={m.X(left ? x0 : x1) + (left ? -12 : 12)} y={m.Y(k.z) + 4} anchor={left ? "end" : "start"} cls="t-mono t-dim">{k.label}</T>
-                </g>}
+                </g>)}
           </g>
         );
       })}
@@ -86,19 +87,31 @@ function MillFig({ id, title, caption, legend, range, children }: { id: string; 
 /** Punkt zera detalu. */
 const W = ({ m, pos = "sw" }: { m: M; pos?: "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw" }) => <Pt x={m.X(0)} y={m.Y(0)} label="W" pos={pos} cls="t-b" />;
 
+/** Zadania 1, 2 i 16: podany prostokąt to tor osi freza ⌀10, a nie kontur części. Zielona linia to oś, pas to rowek szerokości freza. */
+const LEG_OS: LegendItem[] = [["cut", "tor osi freza"], ["rowek", "rowek po frezie ⌀10"], ["stock", "materiał"], ["dim", "wymiar toru"]];
+const TorOsi = ({ m, d }: { m: M; d: string }) => (
+  <g>
+    <path d={d} className="rowek-osi" strokeWidth={10 * m.u} />
+    <path d={d} className="p-cut" />
+  </g>
+);
+/** przekrój przez oba boki toru: dwa rowki szerokości freza (10 ze 100 mm półfabrykatu), pierwszy od `od` szerokości */
+const rowki = (z: number, label: string, od: number): Cut[] => [{ z, label, x: [od, od + 0.1] }, { z, x: [0.9 - od, 1 - od] }];
+const prostokat = (m: M, x1: number, y1: number) => `M ${m.X(0)} ${m.Y(0)} L ${m.X(x1)} ${m.Y(0)} L ${m.X(x1)} ${m.Y(y1)} L ${m.X(0)} ${m.Y(y1)} Z`;
+
 /* ================= 1. prostokąt 80 × 50 ================= */
 export function ProstokatFig() {
   return (
-    <MillFig id="z01" title="Prostokąt 80 × 50, głębokość 3" range={[-22, 98, -24, 64]}
-      caption={<>Kontur zaczyna się i kończy w punkcie zera W. Oś freza biegnie po konturze, więc rowek ma szerokość freza.</>}>
+    <MillFig id="z01" title="Tor po prostokącie 80 × 50, głębokość 3" range={[-22, 98, -24, 64]} legend={LEG_OS}
+      caption={<>Tor zaczyna się i kończy w punkcie W. Prostokąt 80 × 50 to droga osi freza, a rowek ma szerokość freza.</>}>
       {(m, c) => (
         <g>
           <Stock m={m} x0={-10} y0={-10} w={100} h={70} />
-          <rect x={m.X(0)} y={m.Y(50)} width={80 * m.u} height={50 * m.u} className="p-con plyta" />
+          <TorOsi m={m} d={prostokat(m, 80, 50)} />
           <Dim x1={m.X(0)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(50)} off={-14} label="80" c={c} lside={1} />
           <Dim x1={m.X(80)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(0)} off={-14} label="50" c={c} lside={-1} />
           <W m={m} />
-          <Section c={c} z={20} cuts={[{ z: -3, label: "3" }]} />
+          <Section c={c} z={20} cuts={rowki(-3, "3", 0.05)} />
         </g>
       )}
     </MillFig>
@@ -108,19 +121,19 @@ export function ProstokatFig() {
 /* ================= 2. prostokąt R10 ================= */
 export function ProstokatR10Fig() {
   return (
-    <MillFig id="z02" title="Prostokąt 80 × 50, naroża R10, głębokość 3" range={[-22, 98, -24, 64]}
-      caption={<>Cztery naroża zaokrąglone promieniem 10. Kontur zaczyna się w punkcie S (X10 Y0), więc pierwszy odcinek prosty kończy się tam, gdzie zaczyna się łuk.</>}>
+    <MillFig id="z02" title="Tor po prostokącie 80 × 50 z łukami R10, głębokość 3" range={[-22, 98, -24, 64]} legend={LEG_OS}
+      caption={<>R10 to promień toru osi freza. Tor zaczyna się w punkcie S (X10 Y0), a pierwszy odcinek prosty kończy się tam, gdzie zaczyna się łuk.</>}>
       {(m, c) => (
         <g>
           <Stock m={m} x0={-10} y0={-10} w={100} h={70} />
-          <path d={rr(m, 0, 0, 80, 50, 10)} className="p-con plyta" />
+          <TorOsi m={m} d={rr(m, 0, 0, 80, 50, 10)} />
           <Dim x1={m.X(0)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(50)} off={-14} label="80" c={c} lside={1} />
           <Dim x1={m.X(80)} y1={m.Y(50)} x2={m.X(80)} y2={m.Y(0)} off={-14} label="50" c={c} lside={-1} />
           <line x1={m.X(70)} y1={m.Y(40)} x2={m.X(77.1)} y2={m.Y(47.1)} className="p-dim" markerEnd={c.a("dim")} />
           <T x={m.X(66)} y={m.Y(36)} anchor="end" cls="t-mono t-dim">4 × R10</T>
           <Pt x={m.X(10)} y={m.Y(0)} label="S  X10 Y0" pos="s" cls="t-mono t-sm t-b" dot="pt-acc" />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="w" cls="t-b" />
-          <Section c={c} z={20} cuts={[{ z: -3, label: "3" }]} />
+          <Section c={c} z={20} cuts={rowki(-3, "3", 0.05)} />
         </g>
       )}
     </MillFig>
@@ -481,22 +494,22 @@ export function ToczenieZgrubneFig() {
 /* ================= 16. kontur + 2 otwory ================= */
 export function ProgramPelnyFig() {
   return (
-    <MillFig id="z16" title="Kontur 90 × 55 (głębokość 5) i dwa otwory ⌀8 na 22" range={[-28, 108, -30, 70]}
-      caption={<>T1: kontur 90 × 55 od W, dojazd i odjazd przez S (X−10 Y−10). T2: dwa otwory ⌀8 w X25 Y27 i X65 Y27 cyklem G81.</>}>
+    <MillFig id="z16" title="Tor po prostokącie 90 × 55 (głębokość 5) i dwa otwory ⌀8 na 22" range={[-28, 108, -30, 70]} legend={LEG_OS}
+      caption={<>T1: oś freza po prostokącie 90 × 55 od W, dojazd i odjazd przez S (X−10 Y−10). T2: dwa otwory ⌀8 w X25 Y27 i X65 Y27 cyklem G81.</>}>
       {(m, c) => (
         <g>
           <Stock m={m} x0={-5} y0={-5} w={100} h={65} dy={-22} />
-          <rect x={m.X(0)} y={m.Y(55)} width={90 * m.u} height={55 * m.u} className="p-con plyta" />
+          <TorOsi m={m} d={prostokat(m, 90, 55)} />
           {[25, 65].map((x) => <Hole key={x} m={m} x={x} y={27} d={8} label={x === 65 ? "2 × ⌀8" : undefined} />)}
           <Dim x1={m.X(0)} y1={m.Y(55)} x2={m.X(90)} y2={m.Y(55)} off={-14} label="90" c={c} lside={1} />
-          <Dim x1={m.X(90)} y1={m.Y(55)} x2={m.X(90)} y2={m.Y(0)} off={-14} label="55" c={c} lside={-1} />
+          <Dim x1={m.X(0)} y1={m.Y(55)} x2={m.X(0)} y2={m.Y(0)} off={26} label="55" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(0)} x2={m.X(25)} y2={m.Y(0)} off={20} label="25" c={c} lside={-1} />
           <Dim x1={m.X(25)} y1={m.Y(0)} x2={m.X(65)} y2={m.Y(0)} off={20} label="40" c={c} lside={-1} />
-          <Dim x1={m.X(90)} y1={m.Y(27)} x2={m.X(90)} y2={m.Y(0)} off={-30} label="27" c={c} lside={-1} />
+          <Dim x1={m.X(90)} y1={m.Y(27)} x2={m.X(90)} y2={m.Y(0)} off={-14} label="27" c={c} lside={-1} />
           <line x1={m.X(-10)} y1={m.Y(-10)} x2={m.X(-1.5)} y2={m.Y(-1.5)} className="p-cons" />
           <Pt x={m.X(-10)} y={m.Y(-10)} label="S" pos="sw" cls="t-mono t-sm t-b" dot="pt-acc" />
           <W m={m} pos="nw" />
-          <Section c={c} z={25} cuts={[{ z: -5, label: "5" }, { z: -22, label: "22", x: [0.38, 0.62] }]} marks={[{ z: 2, label: "R2" }]} />
+          <Section c={c} z={25} cuts={[rowki(-5, "5", 0)[0], { z: -22, label: "22", x: [0.66, 0.74] }, rowki(-5, "5", 0)[1], { z: -22, x: [0.26, 0.34] }]} marks={[{ z: 2, label: "R2" }]} />
         </g>
       )}
     </MillFig>

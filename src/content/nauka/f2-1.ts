@@ -89,7 +89,7 @@ export const f2_1: LessonDoc = {
   pitfalls: [
     { title: "T bez M06", danger: true, x: "W programie zapisano `T2` zamiast `T2 M06`. Magazyn przygotował wiertło, ale we wrzecionie pozostał frez. Dalsza część programu wykona więc frezem ruchy przeznaczone dla wiertła." },
     { title: "Inny spis narzędzi na maszynie", danger: true, x: "W programie T3 oznacza wiertło ⌀6,8 mm, a w magazynie pod tym numerem znajduje się frez ⌀20 mm. Przed uruchomieniem porównaj spis narzędzi z nagłówka programu z tabelą na maszynie." },
-    { title: "Brak włączenia obrotów po wymianie", danger: true, x: "Po `M06` wrzeciono jest zatrzymane. Ruch roboczy bez `M03` kończy się alarmem albo wejściem nieruchomego narzędzia w materiał." },
+    { title: "Brak włączenia obrotów po wymianie", danger: true, x: "Po wymianie narzędzia wrzeciono zwykle pozostaje zatrzymane. Ruch roboczy bez `M03` kończy się alarmem albo wejściem nieruchomego narzędzia w materiał." },
   ],
 
   controllers: {

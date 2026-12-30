@@ -72,6 +72,10 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | góra, dół w płaszczyźnie XY | kierunek Y+, Y− |
 | detal wychodzi mniejszy | przedmiot jest o 10 mm mniejszy |
 | pole tolerancji (przy wymiarze) | przedział tolerancji |
+| klasa IT7, tolerancja normalna IT7 (o oznaczeniu) | IT7 to stopień tolerancji normalnej, a tolerancja normalna to jego wartość w µm dla danego wymiaru |
+| zero maszyny jako punkt referencyjny | punkt zerowy maszyny M i punkt referencyjny R to dwa punkty; mogą, ale nie muszą się pokrywać |
+| przesunięcie na obrót L, liczba zaczynów, zaczepów | skok Ph i krotność gwintu z |
+| gwint jednochodowy, jednozwojny | gwint jednokrotny, wielokrotny |
 | pętla zgrubna | przejście zgrubne po obwodzie |
 | przebieg podprogramu | wykonanie podprogramu |
 | na Fanucu, na Sinumeriku | na sterowaniu Fanuc, na sterowaniu SINUMERIK |

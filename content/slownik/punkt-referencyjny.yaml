@@ -1,0 +1,23 @@
+term: Punkt referencyjny
+anchor: punkt-referencyjny
+order: 585
+aliases:
+  - reference point
+  - punkt R maszyny
+def: >-
+  Punkt R o położeniu ustalonym przez producenta obrabiarki. Przy przyrostowym
+  układzie pomiarowym osie dojeżdżają do niego podczas bazowania i dopiero wtedy
+  sterowanie zna ich położenie w układzie maszynowym. Z programu prowadzi do
+  niego G28 (Fanuc) albo G74 (Sinumerik). Punkt R nie musi pokrywać się z
+  punktem zerowym maszyny M.
+formulas: []
+see:
+  - g28
+  - g27-g30
+diagram: ''
+sources:
+  - id: sinumerik
+    where: punkty M, R i W, bazowanie osi, G74
+  - id: fanuc
+    where: powrót do punktu referencyjnego, G28
+    loc: rozdz. 3.1, tab. 3.1, s. 71; rozdz. 4, s. 83

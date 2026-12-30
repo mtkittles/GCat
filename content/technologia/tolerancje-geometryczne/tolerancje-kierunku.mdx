@@ -55,7 +55,7 @@ tagi:
   - pomiar
   - tolerancje
 ---
-Tolerancja kierunku mówi, pod jakim kątem element ma leżeć względem bazy. Kąt jest dokładny: 0° przy równoległości, 90° przy prostopadłości i dowolny, zapisany w ramce, przy nachyleniu. Wynik podaje się w milimetrach, a nie w stopniach.
+Tolerancja kierunku mówi, pod jakim kątem element ma leżeć względem bazy. Kąt jest teoretycznie dokładny: 0° przy równoległości, 90° przy prostopadłości, a przy nachyleniu taki, jaki podaje rysunek. Tolerancję i wynik podaje się w milimetrach, a nie w stopniach.
 
 ## Teoria \{#teoria}
 
@@ -89,7 +89,7 @@ Dla ścianki pole to dwie płaszczyzny prostopadłe do bazy. Dla osi czopa albo 
 
 ## Nachylenie \{#nachylenie}
 
-Kąt na rysunku stoi w ramce, więc nie ma własnej tolerancji. Całe dopuszczalne odchylenie opisuje ramka ze znakiem nachylenia. Pole ma stałą szerokość na całej długości, inaczej niż przy kącie z tolerancją w stopniach, gdzie rozszerza się jak klin.
+Kąt nachylenia jest wymiarem teoretycznie dokładnym. Podaje się go na rysunku w prostokątnym obramowaniu i nie ma on własnej tolerancji. Dopuszczalne odchylenie określa osobno ramka tolerancji ze znakiem nachylenia. Wartość w tej ramce to szerokość pola w milimetrach, a nie kąt. Pole ma stałą szerokość na całej długości. Przy kącie z tolerancją w stopniach rozszerza się jak klin.
 
 <Diagram id="tech-tol-nachylenie" />
 

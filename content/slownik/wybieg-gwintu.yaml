@@ -5,12 +5,19 @@ aliases:
   - wybieg
   - rozbieg
 def: >-
-  Odcinek przed gwintem i za nim, potrzebny osiom na rozpędzenie się i
-  wyhamowanie przy ruchu zsynchronizowanym z wrzecionem. Zasada: co najmniej dwa
-  skoki przed początkiem gwintu. Bez rozbiegu pierwsze zwoje mają zaniżony skok.
+  Odcinek za gwintem, na którym oś hamuje, a nóż wychodzi z materiału. Przed
+  gwintem potrzebny jest rozbieg: oś Z musi osiągnąć prędkość wynikającą ze
+  skoku i obrotów, zanim nóż zacznie skrawać. Za krótki daje niedokładny skok
+  pierwszych zwojów. Długość zależy od skoku, obrotów i dynamiki osi. W kursie
+  rozbieg ma co najmniej dwa skoki, ale to założenie przykładów, a nie reguła.
 formulas: []
 see:
   - g76
   - g33
 diagram: runout
-sources: []
+sources:
+  - id: fanuc-0if-tokarka
+    where: >-
+      opóźnienie serwonapędu zniekształca skok na początku i na końcu gwintu,
+      więc długość gwintowania programuje się większą od wymaganej
+    loc: rozdz. 3.2, s. 25–26

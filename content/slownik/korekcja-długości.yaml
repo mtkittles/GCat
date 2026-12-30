@@ -5,11 +5,20 @@ aliases:
   - korektor długości
   - H
 def: >-
-  Wartość dodawana do współrzędnej Z, uwzględniająca długość aktualnego
-  narzędzia. Aktywowana przez G43 z numerem rejestru H. Bez niej sterowanie
-  liczy pozycję od czoła wrzeciona.
+  Funkcja, która uwzględnia długość narzędzia w ruchach osi Z. W programie
+  podajesz położenie końca narzędzia, a sterowanie wyznacza położenie wrzeciona.
+  Na frezarce Fanuc włącza ją G43 z numerem rejestru H, a wyłącza G49. Po
+  wymianie bez nowego G43 może nadal działać długość poprzedniego narzędzia. Na
+  Sinumeriku długość działa razem z numerem ostrza D, a na tokarce Fanuc włącza
+  ją słowo T.
 formulas: []
 see:
   - g43-g49
+  - m06
 diagram: ''
-sources: []
+sources:
+  - id: fanuc
+    where: G43, G44 i G49, rejestr H
+    loc: rozdz. 3.1, tab. 3.1, s. 72; rozdz. 4, s. 85
+  - id: sinumerik
+    where: korekcja długości aktywowana przez T i D

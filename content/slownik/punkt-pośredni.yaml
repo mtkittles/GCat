@@ -4,9 +4,11 @@ order: 580
 aliases:
   - intermediate point
 def: >-
-  Punkt podany w bloku G28/G30, przez który narzędzie przejeżdża w drodze do
-  punktu referencyjnego. W G91 współrzędne są przyrostami od bieżącej pozycji
-  (G91 G28 Z0 — od razu do bazy w Z), w G90 — pozycją w układzie detalu.
+  Punkt podany w bloku G28 albo G30, przez który narzędzie przejeżdża w drodze
+  do punktu referencyjnego. W G91 współrzędne są przyrostami, więc po G91 G28 Z0
+  oś Z przesuwa się od razu do punktu referencyjnego. W G90 są położeniem w
+  układzie przedmiotu: G90 G28 Z0 prowadzi najpierw na Z0, czyli zwykle na
+  powierzchnię przedmiotu.
 formulas: []
 see:
   - g28

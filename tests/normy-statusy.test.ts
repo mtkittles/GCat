@@ -26,7 +26,7 @@ describe("normy wycofane", () => {
     expect(zle).toEqual([]);
   });
   it("wpis mówi, czym ją zastąpiono, i podaje adres potwierdzenia", () => {
-    for (const n of NORMY_WYCOFANE) { expect(n.zastapiona, n.nr).not.toBe(""); expect(n.dowod, n.nr).toMatch(/^https:\/\/(www\.)?(iso\.org|dinmedia\.de|digitalsurf\.com|eli\.gov\.pl)\//); }
+    for (const n of NORMY_WYCOFANE) { expect(n.zastapiona, n.nr).not.toBe(""); expect(n.dowod, n.nr).toMatch(/^https:\/\/(www\.)?(iso\.org|din\.de|dinmedia\.de|digitalsurf\.com|eli\.gov\.pl)\//); }
   });
 });
 

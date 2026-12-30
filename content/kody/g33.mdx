@@ -15,10 +15,11 @@ short: >-
   rowek śrubowy. G76 wykonuje kolejne przejścia w jednym cyklu.
 seoTitle: 'G32 G33: toczenie gwintu jednym przejściem'
 desc: >-
-  G32 (tokarka Fanuc w systemie A) / G33 (Fanuc w systemach B i C, Sinumerik)
-  prowadzi narzędzie ze skokiem F na obrót, startując za każdym razem od tego
-  samego położenia kątowego wrzeciona — dzięki temu kolejne przejścia trafiają w
-  tę samą nitkę. Głębokość dobierasz sam w każdym przejściu.
+  G32 (tokarka Fanuc w systemie A) albo G33 (Fanuc w systemach B i C, Sinumerik)
+  wykonuje jedno przejście gwintu. Na każdy obrót nóż przesuwa się o skok, a
+  każde przejście zaczyna przy tym samym położeniu kątowym wrzeciona, więc
+  trafia w ten sam zwój. Skok podaje adres F w Fanucu, a w Sinumeriku adres K
+  dla gwintu wzdłuż osi Z. Głębokość każdego przejścia dobierasz sam.
 syntax:
   fanuc: |-
     G00 X23.2
@@ -31,20 +32,37 @@ syntax:
 sinumerik: 'G33 z K (skok w Z). Cykl wieloprzejściowy: CYCLE97.'
 params:
   - key: F / K
-    desc: Skok gwintu
+    desc: >-
+      Skok gwintu: F w Fanucu, K w Sinumeriku (gwint wzdłuż osi Z). W gwincie
+      wielokrotnym skok Ph, a nie podziałka P
   - key: Z
     desc: Koniec gwintu
 pitfalls:
   - >-
-    Gwint toczy się przy stałych obrotach (G97). Przy G96 obroty zmieniają się
-    ze średnicą i kolejne przejścia nie trafiałyby w ten sam zwój.
-  - Rozbieg przed gwintem ≥ 2× skok, inaczej pierwsze zwoje są zniekształcone.
+    Gwint toczy się przy stałych obrotach (G97), takich samych we wszystkich
+    przejściach. Przy G96 obroty zmieniają się ze średnicą. Według instrukcji
+    Fanuc skok jest wtedy niewłaściwy.
+  - >-
+    Za krótki rozbieg: oś Z nie osiąga prędkości przed gwintem i pierwsze zwoje
+    mają niedokładny skok. Potrzebna długość zależy od skoku, obrotów i dynamiki
+    osi.
+  - >-
+    Fanuc i Sinumerik podają skok innym adresem. W bloku G33 dla Sinumerika skok
+    to K, a nie F.
 sources:
   - id: fanuc
     where: >-
       G32 (tokarka, system A) i G33 (systemy B i C) — gwintowanie ze stałym
       skokiem
     loc: rozdz. 3.2, tab. 3.2, s. 75; rozdz. 4, s. 84
+  - id: fanuc-0if-tokarka
+    where: >-
+      G32: te same obroty od pierwszego do ostatniego przejścia, niedokładny
+      skok na początku i na końcu, bez stałej prędkości skrawania podczas
+      gwintowania
+    loc: rozdz. 3.2, s. 24–27; gwint wielokrotny — rozdz. 3.6, s. 32–33
+  - id: sinumerik
+    where: G33, skok w adresie K dla gwintu wzdłuż osi Z
 example:
   src: |-
     G18 G21 G40 G80 G99
@@ -76,7 +94,7 @@ example:
   stock:
     discriminant: false
 ---
-**G32** (tokarka Fanuc w systemie A; w systemach B i C oraz w Sinumeriku **G33**) wykonuje **jedno przejście gwintu**. Narzędzie jedzie ze skokiem zsynchronizowanym z obrotami wrzeciona. Podział na przejścia i głębokości dobiera programista; cykl G76 robi to sam.
+**G32** (tokarka Fanuc w systemie A; w systemach B i C oraz w Sinumeriku **G33**) wykonuje **jedno przejście gwintu**. Posuw jest zsynchronizowany z obrotami wrzeciona: na jeden obrót nóż przesuwa się o \[\[skok gwintu]]. Podział na przejścia i głębokości dobiera programista; cykl G76 robi to sam.
 
 ## Na czym polega synchronizacja \{#na-czym-polega-synchronizacja}
 
@@ -85,12 +103,14 @@ Sterowanie odczytuje sygnał z enkodera wrzeciona i startuje ruch osi zawsze **w
 <Diagram id="t72-g32" />
 
 <Note kind="warn">
-  Z tego samego powodu gwint toczy się przy **G97**, czyli stałych obrotach. Przy G96 obroty zmieniałyby się między przejściami i nóż nie trafiałby w ten sam zwój. Skok się nie zmienia, bo jest zadany na obrót.
+  Gwint toczy się przy **G97**, czyli stałych obrotach. Instrukcja Fanuc wymaga tych samych obrotów od pierwszego do ostatniego przejścia, bo inaczej skok jest niewłaściwy. Przy G96 obroty zmieniałyby się ze średnicą, dlatego nie stosuje się go podczas gwintowania.
 </Note>
 
 ## Rozbieg i wybieg \{#rozbieg-i-wybieg}
 
-Osie potrzebują drogi na rozpędzenie się do prędkości odpowiadającej skokowi. Zasada: **rozbieg ≥ 2 × skok**, a przy dużych skokach i obrotach nawet 4 × skok. Bez tego pierwsze zwoje mają zaniżony skok. Na końcu potrzebny jest wybieg albo rowek podcięcia.
+Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Serwonapęd działa z opóźnieniem, więc na początku i na końcu przejścia skok jest niedokładny. Dlatego drogę gwintowania programuje się dłuższą od gwintu.
+
+Potrzebna długość rozbiegu zależy od skoku, obrotów i dynamiki osi. W przykładach instrukcji Fanuc jest to 3 mm przy skoku 4 mm i 2 mm przy skoku 3,5 mm. W programach na tej stronie rozbieg ma co najmniej dwa skoki. To założenie przykładów, a nie reguła. Na maszynie kieruj się jej dokumentacją i sprawdź pierwsze zwoje. Na końcu potrzebny jest wybieg albo rowek wybiegowy.
 
 ## Zapis bloku \{#składnia}
 
@@ -109,6 +129,8 @@ Osie potrzebują drogi na rozpędzenie się do prędkości odpowiadającej skoko
   G0 Z5
   ```
 </Code>
+
+**Gwint wielokrotny.** W bloku podaje się skok Ph, a nie podziałkę P. Dla M20 × Ph3P1,5 w Fanucu jest to `F3.`, a w Sinumeriku `K3`. Każdy zwój toczy się osobno i zaczyna pod innym kątem wrzeciona. Przy gwincie dwukrotnym różnica wynosi 180°. Fanuc 0i-F podaje ten kąt adresem `Q` w tysięcznych stopnia (`Q180000`), a Sinumerik adresem `SF`.
 
 <Sim mode="lathe" caption="Cztery przejścia gwintu M24×1,5 blokami G32. Wejścia na stronę: 0,35 / 0,25 / 0,2 / 0,12 mm, razem 0,92 mm, do średnicy rdzenia 22,16.">
   ```
@@ -145,4 +167,4 @@ Osie potrzebują drogi na rozpędzenie się do prędkości odpowiadającej skoko
 | Podział na przejścia           | Ręczny                                   | Automatyczny                   |
 | Kontrola nad każdym przejściem | Pełna                                    | Ograniczona parametrami        |
 | Długość zapisu                 | Kilka bloków na przejście                | Dwa bloki na cały gwint        |
-| Zastosowanie                   | Gwinty nietypowe, wielozwojne, naprawcze | Standardowe gwinty produkcyjne |
+| Zastosowanie                   | Gwinty nietypowe, wielokrotne, naprawcze | Standardowe gwinty produkcyjne |

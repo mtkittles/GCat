@@ -26,7 +26,13 @@ desc: >-
 
 
   Na Fanucu M29 z obrotami S stoi w bloku przed cyklem G84 (albo G74 dla gwintu
-  lewego). Bez M29 cykl zakłada oprawkę kompensacyjną.
+  lewego). Czy jest potrzebny, zależy od parametru 5200#0. Przy jednym
+  ustawieniu tryb sztywny włącza kod M, przy drugim G84 zawsze gwintuje sztywno.
+  Na frezarkach Haas G84 też nie wymaga M29.
+
+
+  Gwintowanie bez synchronizacji wymaga oprawki kompensacyjnej. Zanim usuniesz
+  albo dopiszesz M29, sprawdź dokumentację swojej maszyny.
 syntax:
   fanuc: |-
     M29 S_

@@ -16,6 +16,7 @@ export const NORMY_WYCOFANE: NormaWycofana[] = [
   { nr: "ISO/TR 11255", zastapiona: "ISO 513:2004, dziś ISO 513:2012", dowod: "https://www.iso.org/standard/19233.html" },
   { nr: "ISO 8062:1994", zastapiona: "ISO 8062-3:2023 i ISO 8062-4:2023", dowod: "https://www.iso.org/standard/15083.html" },
   { nr: "ISO 1938-1:2015", zastapiona: "ISO 1938-1:2026", dowod: "https://www.iso.org/standard/87858.html" },
+  { nr: "ISO 965-1:1998", zastapiona: "ISO 965-1:2013, dziś ISO 965-1:2026", dowod: "https://www.din.de/de/mitwirken/normenausschuesse/natg/veroeffentlichungen/wdc-beuth:din21:402056858/toc-3695372/download" },
   { nr: "ISO 965-2:1998", zastapiona: "ISO 965-2:2024", dowod: "https://www.iso.org/standard/87890.html" },
   { nr: "DIN 69871", zastapiona: "DIN ISO 7388-1:2014", dowod: "https://www.dinmedia.de/en/standard/din-69871-1/2620243" },
   { nr: "DIN 69893-1", zastapiona: "ISO 12164-1:2023", dowod: "https://www.dinmedia.de/de/norm/din-69893-1/139746118" },

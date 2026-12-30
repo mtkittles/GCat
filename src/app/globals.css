@@ -1123,7 +1123,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
   .is-app > .wb-main > .m-hud { order: 4; }
   .is-app > .wb-main > .sim-controls { order: 5; }
   .is-app > .wb-main > .sim-state { order: 6; }
-  .is-app > .wb-main > .m-sim.wb-aside-inline { order: 7; }
+  .is-app > .wb-main > .m-sim.wb-aside-inline, .is-app > .wb-main > .sim-granice { order: 7; }
   .is-app > .wb-main > .m-tools { order: 8; }
   .is-app > .wb-main > .m-settings { order: 9; }
 
@@ -1328,6 +1328,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .lg-rap { border-color: var(--amber) !important; border-top-style: dashed !important; } .lg-cut { border-color: var(--green) !important; }
 .lg-arc { border-color: var(--blue) !important; } .lg-con { border-color: var(--ink) !important; } .lg-bad { border-color: var(--red) !important; border-top-style: dashed !important; }
 .lg-s2 { border-color: var(--s2) !important; } .lg-s3 { border-color: var(--s3) !important; } .lg-fc { border-color: var(--red-ink) !important; }
+.lg-rowek { height: 9px !important; border: 0 !important; background: color-mix(in srgb, var(--green) 22%, transparent); }
 .lg-dim { border-color: var(--ink-2) !important; border-top-width: 1px !important; } .lg-acc { border-color: var(--accent) !important; }
 .lg-allow { height: 9px !important; border: 1px dashed var(--accent) !important; background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .lg-stock { height: 9px !important; border: 1px solid var(--ink) !important; background: repeating-linear-gradient(45deg, var(--line-strong) 0 1.5px, transparent 1.5px 5px); }
@@ -1359,6 +1360,7 @@ h2[id], section[id] { scroll-margin-top: 84px; }
 .rel code { font: 700 var(--fs-small)/1.2 var(--font-mono); color: var(--accent-ink); }
 .rel span { font-size: var(--fs-small); color: var(--ink-2); }
 .fig .cut-zone { fill: color-mix(in srgb, var(--green) 16%, transparent); stroke: none; }
+.fig .rowek-osi { fill: none; stroke: color-mix(in srgb, var(--green) 16%, transparent); stroke-linejoin: round; }   /* rowek szerokości freza wokół toru jego osi */
 .fig .break { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
 .lg-cons { border-color: var(--muted) !important; border-top-style: dashed !important; border-top-width: 1px !important; }
 .lg-tool { height: 9px !important; border: 1px dashed var(--ink-2) !important; border-radius: 999px; }

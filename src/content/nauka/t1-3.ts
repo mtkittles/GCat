@@ -50,7 +50,7 @@ export const t1_3: LessonDoc = {
     { t: "p", x: "Po toczeniu zewnętrznym ostrze może dotykać powierzchni przedmiotu. Ruch w osi Z przeciągnąłby je po obrobionej średnicy. W rowku doprowadziłby do zderzenia z jego ścianką." },
     { t: "p", x: "Dlatego najpierw odsuwasz nóż w osi X, ponad największą średnicę na jego drodze. Dopiero potem przesuwasz go w osi Z." },
     { t: "code", x: "G28 U0.   (NAJPIERW OS X)\nG28 W0.   (POTEM OS Z)\nM30", caption: "Kod G28 prowadzi przez punkt pośredni. Przyrosty U0. i W0. umieszczają go w bieżącym położeniu, więc oś przesuwa się wprost do punktu referencyjnego." },
-    { t: "note", kind: "warn", x: "Narzędzie pracujące w otworze, na przykład wiertło albo nóż wewnętrzny, wycofujesz odwrotnie. Najpierw wychodzi z otworu w osi Z, a dopiero potem przesuwa się w osi X." },
+    { t: "note", kind: "warn", x: "Z otworu narzędzie wychodzi w osi Z. Wiertło pracuje w osi przedmiotu, więc wycofujesz je od razu. Wytaczak, czyli nóż do toczenia wewnętrznego, dotyka ścianki. Najpierw odsuwasz go o niewielką wartość w stronę osi, na przykład o 0,5 mm, a potem wycofujesz w osi Z. Sprawdź, czy trzonek nie dotknie wtedy przeciwległej ścianki. Do pozycji wymiany narzędzie rusza w osi X dopiero przed czołem przedmiotu." },
     { t: "note", kind: "info", x: "Zamiast punktu referencyjnego program może korzystać ze stałego punktu wymiany, na przykład `G00 X200.` i `G00 Z150.`. Kolejność osi pozostaje taka sama. Uwzględnij też konik, jeżeli podpiera przedmiot." },
 
     { t: "h", x: "Koniec programu", id: "koniec" },
@@ -126,6 +126,7 @@ export const t1_3: LessonDoc = {
     { kind: "choice", q: "Którą płaszczyznę wybiera blok startowy tokarki?", options: ["G17, czyli XY", "G18, czyli ZX", "G19, czyli YZ", "żadną z nich"], answer: 1, why: "Toczenie odbywa się w płaszczyźnie ZX." },
     { kind: "choice", q: "Dlaczego po toczeniu zewnętrznym nóż odjeżdża najpierw w osi X?", options: ["odsuwa się od powierzchni przed ruchem wzdłuż osi", "oś X porusza się szybciej niż oś Z", "kod G28 działa tylko w osi X", "korekcja noża działa tylko w osi X"], answer: 0, why: "Ruch w osi Z przy powierzchni przedmiotu grozi porysowaniem średnicy, a w rowku zderzeniem ze ścianką." },
     { kind: "choice", q: "Wiertło znajduje się w otworze w osi wałka. Jak je wycofujesz?", options: ["najpierw w osi Z, potem w osi X", "najpierw w osi X, potem w osi Z", "w obu osiach jednocześnie", "tylko w osi X"], answer: 0, why: "Ruch w osi X z wiertłem w otworze prowadziłby je w ściankę." },
+    { kind: "choice", q: "Wytaczak skończył przejście w otworze ⌀26 i dotyka ścianki. W którym kierunku wykonujesz pierwszy ruch odjazdu?", options: ["X−, w stronę osi otworu", "X+, od osi otworu", "Z+, wzdłuż ścianki", "Z−, w stronę dna"], answer: 0, why: "Mały ruch w kierunku X− odsuwa ostrze od ścianki. Dopiero potem wycofujesz nóż w osi Z, więc nie rysuje on gotowej powierzchni." },
     { kind: "choice", q: "Na tokarce Fanuc w systemie A działa `G98`. Co oznacza `F0.2`?", options: ["0,2 mm/min", "0,2 mm/obr", "0,2 m/min", "20 mm/min"], answer: 0, why: "Kod G98 wybiera posuw minutowy." },
     { kind: "token", q: "Wskaż kod, który **wyłącza korekcję promienia ostrza**.", block: "G18 G21 G40 G80 G99", answer: 2, why: "Robi to kod G40." },
     { kind: "choice", q: "Co wykonuje blok `G28 U0.`?", options: ["przejazd osi X do punktu referencyjnego", "przejazd osi X do współrzędnej X0", "zapis bieżącej średnicy jako zero", "postój przed odjazdem w osi Z"], answer: 0, why: "Przyrost U0. umieszcza punkt pośredni w bieżącym położeniu, więc oś X przesuwa się wprost do punktu referencyjnego." },
@@ -134,7 +135,7 @@ export const t1_3: LessonDoc = {
   summary: [
     "Blok startowy tokarki to `G18 G21 G40 G80 G99`, a po nim `G54`.",
     "Kod G99 wybiera posuw na obrót. Bez niego F0.2 może oznaczać 0,2 mm/min.",
-    "Po toczeniu zewnętrznym odjeżdżasz najpierw w osi X, potem w osi Z. Narzędzie w otworze wycofujesz odwrotnie.",
+    "Po toczeniu zewnętrznym odjeżdżasz najpierw w osi X, potem w osi Z. Z otworu narzędzie wychodzi w osi Z, a wytaczak wcześniej odsuwa się od ścianki w stronę osi.",
     "Na końcu wyłączasz chłodziwo, zatrzymujesz wrzeciono, odsuwasz nóż i zapisujesz M30.",
   ],
 

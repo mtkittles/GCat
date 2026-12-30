@@ -113,7 +113,7 @@ describe("grafiki", () => {
     const e = render(createElement(PrzecinanieTulei)); expect(e.textContent).toContain("Z−43"); expect(e.textContent).toContain("⌀1,00 · R 0,50");
     klik(e, "Prawe naroże"); expect(e.textContent).toContain("Z−40");
     act(() => root!.unmount()); el!.remove();
-    const g = render(createElement(SynchronizacjaG32)); expect(g.textContent).toContain("1200 mm/min"); klik(g, "2 (L = 3)"); expect(g.textContent).toContain("2400 mm/min");
+    const g = render(createElement(SynchronizacjaG32)); expect(g.textContent).toContain("1200 mm/min"); klik(g, "2 (skok 3)"); expect(g.textContent).toContain("2400 mm/min");
     act(() => root!.unmount()); el!.remove();
     const d = render(createElement(DosuwGwintu)); expect(d.textContent).toContain("0,94 mm"); klik(d, "2"); expect(d.textContent).toContain("0,19 mm");
   });

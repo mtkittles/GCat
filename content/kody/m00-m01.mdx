@@ -38,6 +38,10 @@ sinumerik: 'Te same funkcje: **M0** i **M1**.'
 params: []
 pitfalls:
   - >-
+    M00 nie zabezpiecza maszyny przed uruchomieniem: CYCLE START od razu wznawia
+    program. Zanim sięgniesz do strefy obróbki, wykonaj czynności z instrukcji
+    obrabiarki i zasad zakładu.
+  - >-
     Po M00 i ręcznym przesunięciu osi program wznowi się z miejsca, w którym
     stoi narzędzie. Pierwszy ruch może pójść inną drogą niż zwykle.
   - M01 przy wyłączonym przełączniku na pulpicie nic nie robi.

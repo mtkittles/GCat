@@ -246,9 +246,9 @@ export function SynchronizacjaG32() {
   return (
     <Fig id="tsg" code="G32" title="G32: posuw zsynchronizowany z obrotem wrzeciona" h={196}
       legend={[["acc", "znacznik na wrzecionie"], ["cut", "przejście G32"], ["cons", "rozbieg 5 mm"], "walek", "noz"]}
-      caption={<>Pokaz zwolniony: jeden obrót wrzeciona to przesunięcie noża o L = z · P. Program tulei ma gwint jednokrotny, więc L = P = 1,5 mm.</>}
+      caption={<>Pokaz zwolniony: jeden obrót wrzeciona to przesunięcie noża o skok P<sub>h</sub> = z · P. Program tulei ma gwint jednokrotny, więc skok jest równy podziałce: 1,5 mm.</>}
       notes={<div className="wzor-suwaki fig-ws">
-        <Przyciski label="Liczba zaczynów z" radio v={zac} set={setZac} items={[["1", "1 (L = 1,5)"], ["2", "2 (L = 3)"]]} />
+        <Przyciski label="Krotność gwintu z" radio v={zac} set={setZac} items={[["1", "1 (skok 1,5)"], ["2", "2 (skok 3)"]]} />
         <dl className="mht-dl" aria-live="polite">
           <div><dt>Obroty od startu</dt><dd>{pl(obr)}</dd></div>
           <div><dt>Z</dt><dd>{pl(zPos)}</dd></div>

@@ -46,16 +46,16 @@
     "title": "Prostokąt 80×50",
     "level": 1,
     "mode": "mill",
-    "brief": "Wyfrezuj kontur prostokąta o wymiarach 80 × 50 mm, z narożnikiem w punkcie X0 Y0, na głębokości 3 mm. Zacznij i skończ w punkcie X0 Y0.",
-    "goal": "Kontur prostokąta 80 × 50 mm na głębokości 3 mm.",
+    "brief": "Poprowadź oś freza ⌀10 po prostokącie 80 × 50 mm z narożnikiem w punkcie X0 Y0, na głębokości 3 mm. Powstanie rowek szerokości 10 mm. Zacznij i skończ w punkcie X0 Y0, bez korekcji promienia.",
+    "goal": "Tor osi freza po prostokącie 80 × 50 mm na głębokości 3 mm.",
     "steps": [
-      "Prostokąt 80 × 50 mm, narożnik w punkcie X0 Y0.",
+      "Oś freza przesuwa się po prostokącie 80 × 50 mm z narożnikiem w punkcie X0 Y0.",
       "Głębokość 3 mm.",
-      "Początek i koniec konturu w punkcie X0 Y0."
+      "Początek i koniec toru w punkcie X0 Y0, bez korekcji promienia."
     ],
     "hints": [
       "Zejdź na głębokość ruchem G01, nie G00.",
-      "Kontur musi się domknąć — wróć do punktu startu.",
+      "Tor musi się domknąć: wróć do punktu początkowego.",
       "Pamiętaj o M03 i posuwie F."
     ],
     "lessons": [
@@ -89,13 +89,13 @@
     "title": "Prostokąt z zaokrąglonymi narożnikami",
     "level": 2,
     "mode": "mill",
-    "brief": "Ten sam prostokąt 80 × 50 mm od X0 Y0, ale wszystkie cztery narożniki zaokrąglone promieniem R10. Głębokość 3 mm. Zacznij w punkcie X10 Y0.",
-    "goal": "Prostokąt 80 × 50 mm z narożnikami R10, głębokość 3 mm.",
+    "brief": "Poprowadź oś freza ⌀10 po tym samym prostokącie 80 × 50 mm od X0 Y0, ale z czterema narożnikami zaokrąglonymi promieniem R10. Głębokość 3 mm, bez korekcji promienia. Zacznij w punkcie X10 Y0.",
+    "goal": "Tor osi freza po prostokącie 80 × 50 mm z narożnikami R10, głębokość 3 mm.",
     "steps": [
-      "Prostokąt 80 × 50 mm od X0 Y0, jak w zadaniu 1.",
-      "Wszystkie cztery narożniki zaokrąglone promieniem R10.",
+      "Oś freza przesuwa się po prostokącie 80 × 50 mm od X0 Y0, jak w zadaniu 1.",
+      "Łuki w czterech narożnikach mają promień R10. To promień toru osi freza.",
       "Głębokość 3 mm.",
-      "Początek konturu w punkcie X10 Y0."
+      "Początek toru w punkcie X10 Y0, bez korekcji promienia."
     ],
     "hints": [
       "Narożnik zewnętrzny obrabiany w kierunku przeciwnym do wskazówek zegara to G03.",
@@ -720,10 +720,10 @@
     "title": "Kompletny program wielonarzędziowy",
     "level": 3,
     "mode": "mill",
-    "brief": "Napisz kompletny program: T1 frezuje kontur prostokąta 90 × 55 mm od X0 Y0 na głębokość 5 mm (dojazd i odjazd przez X-10 Y-10), T2 wierci dwa otwory ⌀8 na głębokość 22 mm w punktach X25 Y27 i X65 Y27 cyklem G81. Każde narzędzie ma mieć wymianę, korekcję długości G43, obroty, chłodziwo i odjazd na Z50.",
-    "goal": "Kompletny program na dwa narzędzia: kontur i dwa otwory.",
+    "brief": "Napisz kompletny program: T1 prowadzi oś freza ⌀10 po prostokącie 90 × 55 mm od X0 Y0 na głębokości 5 mm, bez korekcji promienia (dojazd i odjazd przez X-10 Y-10), T2 wierci dwa otwory ⌀8 na głębokość 22 mm w punktach X25 Y27 i X65 Y27 cyklem G81. Każde narzędzie ma mieć wymianę, korekcję długości G43, obroty, chłodziwo i odjazd na Z50.",
+    "goal": "Kompletny program na dwa narzędzia: obieg po prostokącie i dwa otwory.",
     "steps": [
-      "T1: kontur prostokąta 90 × 55 mm od X0 Y0, głębokość 5 mm, dojazd i odjazd przez X-10 Y-10.",
+      "T1: oś freza ⌀10 po prostokącie 90 × 55 mm od X0 Y0, głębokość 5 mm, bez korekcji promienia, dojazd i odjazd przez X-10 Y-10.",
       "T2: dwa otwory ⌀8 na głębokość 22 mm w punktach X25 Y27 i X65 Y27, cykl G81.",
       "Każde narzędzie: wymiana, korekcja długości G43, obroty, chłodziwo i odjazd na Z50."
     ],

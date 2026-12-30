@@ -2,14 +2,17 @@ term: Zero maszyny
 anchor: zero-maszyny
 order: 770
 aliases:
-  - punkt referencyjny
-  - baza
+  - punkt zerowy maszyny
 def: >-
-  Stały punkt wyznaczony przy bazowaniu osi, niezależny od detalu. Wszystkie
-  przesunięcia układów współrzędnych liczone są od niego. Dojazd do niego
-  realizuje G28.
+  Punkt M, czyli początek układu maszynowego. Jego położenie ustala producent
+  obrabiarki i nie zależy ono od przedmiotu. Od niego liczy się przesunięcia
+  G54–G59. Nie jest to to samo co punkt referencyjny R, do którego osie
+  dojeżdżają podczas bazowania: oba punkty mogą się pokrywać, ale nie muszą.
 formulas: []
 see:
+  - g52-g53
   - g28
 diagram: ''
-sources: []
+sources:
+  - id: sinumerik
+    where: punkty M, R i W, bazowanie osi
