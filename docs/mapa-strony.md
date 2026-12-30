@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 92, 227 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 593 |
+| Źródła w rejestrze | 596 |
 
 ## Drzewko
 
@@ -201,19 +201,19 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │       ├── T0. Maszyna
 │       │   ├── T0.1 Układ współrzędnych tokarki  →  /nauka/toczenie/t0-1-uklad-wspolrzednych-tokarki
 │       │   ├── T0.2 Programowanie średnicowe  →  /nauka/toczenie/t0-2-programowanie-srednicowe
-│       │   └── T0.3 Zero przedmiotu i położenie głowicy  →  /nauka/toczenie/t0-3-zero-przedmiotu-glowica
+│       │   └── T0.3 Punkt zerowy przedmiotu i położenie głowicy  →  /nauka/toczenie/t0-3-zero-przedmiotu-glowica
 │       ├── T1. Struktura programu
 │       │   ├── T1.1 Blok, adres i modalność  →  /nauka/toczenie/t1-1-blok-adres-modalnosc
-│       │   ├── T1.2 Wymiary absolutne i przyrostowe: X Z oraz U W  →  /nauka/toczenie/t1-2-g90-g91-u-w
-│       │   └── T1.3 Blok startowy tokarki  →  /nauka/toczenie/t1-3-blok-startowy-tokarki
+│       │   ├── T1.2 X, Z, U, W: wymiary absolutne i przyrostowe  →  /nauka/toczenie/t1-2-g90-g91-u-w
+│       │   └── T1.3 Blok startowy tokarki i koniec programu  →  /nauka/toczenie/t1-3-blok-startowy-tokarki
 │       ├── T2. Wrzeciono i narzędzie
-│       │   ├── T2.1 Narzędzie: T0101 i T/D  →  /nauka/toczenie/t2-1-narzedzie-t0101
-│       │   ├── T2.2 G96, G97 i limit obrotów  →  /nauka/toczenie/t2-2-g96-g97-limit-obrotow
-│       │   └── T2.3 Posuw na obrót: G99 i G95  →  /nauka/toczenie/t2-3-posuw-na-obrot
+│       │   ├── T2.1 T0101: nóż i jego korekcja  →  /nauka/toczenie/t2-1-narzedzie-t0101
+│       │   ├── T2.2 G96, G97, G50: obroty wrzeciona  →  /nauka/toczenie/t2-2-g96-g97-limit-obrotow
+│       │   └── T2.3 G99, G95: posuw na obrót  →  /nauka/toczenie/t2-3-posuw-na-obrot
 │       ├── T3. Ruchy
-│       │   ├── T3.1 G00 — ruch szybki  →  /nauka/toczenie/t3-1-g00-ruch-szybki
-│       │   ├── T3.2 G01, fazy i promienie  →  /nauka/toczenie/t3-2-g01-fazy-promienie
-│       │   └── T3.3 G02 i G03 a położenie głowicy  →  /nauka/toczenie/t3-3-g02-g03-glowica
+│       │   ├── T3.1 G00: ruch szybki na tokarce  →  /nauka/toczenie/t3-1-g00-ruch-szybki
+│       │   ├── T3.2 G01: przejścia zgrubne i kontur z fazami  →  /nauka/toczenie/t3-2-g01-fazy-promienie
+│       │   └── T3.3 G02, G03: łuki na tokarce  →  /nauka/toczenie/t3-3-g02-g03-glowica
 │       ├── T4. Korekcja promienia płytki
 │       │   ├── T4.1 G41 i G42 na tokarce  →  /nauka/toczenie/t4-1-g41-g42-tokarka
 │       │   └── T4.2 Kierunek ostrza  →  /nauka/toczenie/t4-2-kierunek-ostrza

@@ -51,8 +51,8 @@ export function LatheMachine() {
 export function LatheAxes() {
   const m = mapper([-98, 46, -34, 64], [8, 8, 344, 236]);
   return (
-    <Fig id="t01ax" code="X Z" title="Osie tokarki — widok z boku, głowica tylna" h={252} legend={["acc", "walek", "noz"]}
-      caption={<>+Z biegnie w osi wrzeciona od uchwytu w stronę konika, +X — promieniowo od osi obrotu. Obie osie dodatnie oddalają nóż od detalu, tak samo jak na frezarce.</>}>
+    <Fig id="t01ax" code="X Z" title="Osie X i Z na tokarce, widok z boku" h={252} legend={[["acc", "kierunki X+ i Z+"], "walek", "noz"]}
+      caption={<>Kierunek Z+ prowadzi od uchwytu w stronę konika, a X+ od osi obrotu na zewnątrz. Głowica z nożem znajduje się za osią obrotu.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={PRET(-98)} urwany />
@@ -61,10 +61,10 @@ export function LatheAxes() {
           <Noz typ="zgrubny" tip={[m.X(12), m.Y(24)]} s={m.u} dl={36} kraw={0} />
           <line x1={m.X(0)} y1={m.Y(0)} x2={m.X(38)} y2={m.Y(0)} className="p-acc thick" markerEnd={c.a("acc")} />
           <line x1={m.X(0)} y1={m.Y(0)} x2={m.X(0)} y2={m.Y(46)} className="p-acc thick" markerEnd={c.a("acc")} />
-          <T x={m.X(38)} y={m.Y(0) + 16} anchor="end" cls="t-acc t-b">+Z</T>
-          <T x={m.X(0) - 6} y={m.Y(46) + 10} anchor="end" cls="t-acc t-b">+X</T>
+          <T x={m.X(38)} y={m.Y(0) + 16} anchor="end" cls="t-acc t-b">Z+</T>
+          <T x={m.X(0) - 6} y={m.Y(46) + 10} anchor="end" cls="t-acc t-b">X+</T>
           <line x1={m.X(-4)} y1={m.Y(-26)} x2={m.X(-40)} y2={m.Y(-26)} className="p-dim" markerEnd={c.a("dim")} />
-          <T x={m.X(-22)} y={m.Y(-26) + 16} anchor="middle" cls="t-mut">−Z w stronę uchwytu</T>
+          <T x={m.X(-22)} y={m.Y(-26) + 16} anchor="middle" cls="t-mut">Z− w stronę uchwytu</T>
           <T x={m.X(31.5)} y={m.Y(52)} anchor="middle" cls="t-sm">nóż</T>
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="sw" cls="t-acc t-b" dot="pt-acc" />
           <T x={m.X(-36)} y={m.Y(10) + 4} anchor="middle" cls="t-b">pręt ⌀40</T>
@@ -78,8 +78,8 @@ export function LatheAxes() {
 
 /* ================= T0.1: detal przewodni ================= */
 export function LathePart() {
-  const R: [number, number, number, number] = [-66, 10, -34, 26];
-  const m = mapper(R, [10, 6, 340, 226]);
+  const R: [number, number, number, number] = [-66, 10, -39, 26];
+  const m = mapper(R, [10, 6, 340, 250]);
   const vd = (z: number, r: number, label: string) => (
     <g key={label}>
       <line x1={m.X(z)} y1={m.Y(r)} x2={m.X(z)} y2={m.Y(-r)} className="p-dim" markerStart={`url(#t01pt-a-dim)`} markerEnd={`url(#t01pt-a-dim)`} />
@@ -87,9 +87,9 @@ export function LathePart() {
     </g>
   );
   return (
-    <Fig id="t01pt" code="⌀" title="Wałek stopniowany — detal przewodni ścieżki" h={250} legend={["acc", "dim", "walek"]}
+    <Fig id="t01pt" code="⌀" title="Wałek stopniowany z tej ścieżki" h={272} legend={[["acc", "średnice i punkt W"], "dim", "walek"]}
       notes={<><Code k="con">⌀20 × 20</Code><Code k="con">⌀30 × 20</Code><Code k="con">⌀36 × 15</Code><Code k="con">fazy 1 × 45°</Code></>}
-      caption={<>Pełny wałek rysuje się w widoku, bez kreskowania, a średnice wymiaruje się przez oś. Zero W leży na osi, na czole detalu; linia przerywana to pręt ⌀40.</>}>
+      caption={<>Punkt zerowy W leży na osi obrotu i na czole wałka. Linia przerywana to pręt ⌀40, z którego powstaje przedmiot.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-62)} y={m.Y(20)} width={62 * m.u} height={40 * m.u} className="stock-out" />
@@ -98,6 +98,7 @@ export function LathePart() {
           {vd(-10, 10, "⌀20")}{vd(-30, 15, "⌀30")}{vd(-48, 18, "⌀36")}
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-20)} y2={m.Y(-20)} off={-14} label="20" c={c} lside={1} />
           <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-40)} y2={m.Y(-20)} off={-34} label="40" c={c} lside={1} />
+          <Dim x1={m.X(0)} y1={m.Y(-20)} x2={m.X(-55)} y2={m.Y(-20)} off={-54} label="55" c={c} lside={1} />
           <Pt x={m.X(0)} y={m.Y(0)} label="W" pos="ne" cls="t-acc t-b" dot="pt-acc" />
         </g>
       )}
@@ -112,9 +113,9 @@ export function ContourPoints() {
   const m = mapper(R, [10, 8, 340, 240]);
   const pts = PROFILE.slice(0, 7);
   return (
-    <Fig id="t01cp" code="X Z" title="Punkty konturu — górna połowa wałka" h={258} legend={["con", "walek"]}
+    <Fig id="t01cp" code="X Z" title="Punkty konturu, górna połowa wałka" h={258} legend={[["con", "kontur wałka"], "walek"]}
       notes={<><Code k="con">X0 Z0 · X18 Z0 → X20 Z-1</Code><Code k="con">X20 Z-20 · X28 Z-20 → X30 Z-21</Code></>}
-      caption={<>Przy punktach — średnica X i odległość Z od czoła (Z w prawo, X w górę). Numery to kroki przykładu.</>}>
+      caption={<>Przy każdym punkcie podano średnicę X i współrzędną Z. Oś Z jest skierowana w prawo, a X w górę.</>}>
       {() => (
         <g>
           <line x1={m.X(-44)} y1={m.Y(20)} x2={m.X(4)} y2={m.Y(20)} className="stock-out" />
@@ -125,7 +126,7 @@ export function ContourPoints() {
           <Step x={m.X(4)} y={m.Y(3)} n={1} />
           <Pt x={m.X(0)} y={m.Y(9)} label="X18 Z0" pos="e" cls="t-mono t-sm" />
           <Pt x={m.X(-1)} y={m.Y(10)} label="X20 Z−1" pos="n" cls="t-mono t-b t-sm" />
-          <Step x={m.X(4)} y={m.Y(12)} n={2} />
+          <Step x={m.X(5)} y={m.Y(12.6)} n={2} />
           <Pt x={m.X(-20)} y={m.Y(10)} label="X20 Z−20" pos="se" cls="t-mono t-b t-sm" />
           <Step x={m.X(-12)} y={m.Y(5)} n={3} />
           <Pt x={m.X(-20)} y={m.Y(14)} label="X28 Z−20" pos="e" cls="t-mono t-sm" />
@@ -142,9 +143,9 @@ export function DiaRadius() {
   const m = mapper([-46, 34, -23, 44], [8, 8, 344, 236]);
   const nad = (y: number) => <rect x={m.X(-30)} y={m.Y(y)} width={30 * m.u} height={5 * m.u} className="allow" />;
   return (
-    <Fig id="t02dr" code="⌀ / r" title="X w programie to średnica" h={252} legend={["acc", "cut", "allow", "walek", "noz"]}
+    <Fig id="t02dr" code="⌀ / r" title="Współrzędna X jest średnicą" h={252} legend={[["acc", "promień i krawędź skrawająca"], ["cut", "tor ostrza"], "allow", "walek", "noz"]}
       notes={<><Code k="acc">X30 → promień 15</Code><Code k="cut">ap = (40 − 30) / 2 = 5</Code></>}
-      caption={<>Nóż w X30 stoi 15 mm od osi. Z ⌀40 na ⌀30 schodzi 5 mm materiału na stronę — głębokość skrawania to połowa różnicy średnic.</>}>
+      caption={<>Na X30 ostrze znajduje się 15 mm od osi obrotu. Przejście z ⌀40 na ⌀30 ma głębokość skrawania 5 mm.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 15], [-30, 15], [-30, 20], [-46, 20]]} urwany />
@@ -170,8 +171,8 @@ export function TwoPasses() {
   const m = mapper(R, [10, 8, 340, 214]);
   return (
     <Fig id="t02tp" code="ap" title="Z ⌀40 na ⌀30 w dwóch przejściach" h={232} legend={["cut", "allow", "walek"]}
-      notes={<><Code k="cut">1. przejście X35. — ap 2,5</Code><Code k="cut">2. przejście X30. — ap 2,5</Code></>}
-      caption={<>Górna krawędź pręta w powiększeniu: 5 mm na stronę w dwóch pasach po 2,5 mm. W programie X zmienia się w każdym przejściu o 5, bo X to średnica.</>}>
+      notes={<><Code k="cut">1. przejście: X35., ap 2,5</Code><Code k="cut">2. przejście: X30., ap 2,5</Code></>}
+      caption={<>Powiększony fragment pręta przy jego powierzchni. Każde przejście ma głębokość 2,5 mm i zmniejsza średnicę o 5 mm.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 15], [-20, 15], [-20, 20], [-25, 20]]} polowa od={9} urwany />
@@ -204,7 +205,7 @@ export function DiaChamfer() {
   return (
     <Fig id="t02ch" code="1×45°" title="Faza 1 × 45° w zapisie średnicowym" h={220} legend={["cut", "walek"]}
       notes={<><Code k="cut">X18. Z0. → X20. Z-1.</Code></>}
-      caption={<>Faza zjada 1 mm w osi Z i 1 mm promieniowo. Promień rośnie z 9 do 10, więc średnica z 18 do 20: przy 45° X zmienia się o dwa razy więcej niż Z.</>}>
+      caption={<>Faza ma 1 mm długości i 1 mm w kierunku promieniowym. Średnica rośnie na niej z 18 do 20 mm.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[0, 9], [-1, 10], [-5, 10]]} polowa od={6.5} urwany />
@@ -227,8 +228,8 @@ export function DiaChamfer() {
 export function LatheZero() {
   const m = mapper([-206, 46, -80, 66], [8, 8, 344, 212]);
   return (
-    <Fig id="t03zr" code="M W" title="Zero maszyny na wrzecionie, zero detalu na czole" h={228} legend={["acc", "walek", "noz"]}
-      caption={<>X0 leży na osi obrotu, więc operator ustala tylko Z: dotyka nożem czoła detalu i zapisuje tę pozycję jako Z0. Odległość od M do W zależy od wysięgu pręta z uchwytu.</>}>
+    <Fig id="t03zr" code="M W" title="Punkt zerowy maszyny i przedmiotu" h={228} legend={[["acc", "punkty zerowe i przesunięcie"], "walek", "noz"]}
+      caption={<>Oba punkty leżą na osi obrotu. Odległość między nimi w osi Z zależy od wysięgu pręta z uchwytu.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={PRET(-112)} />
@@ -255,9 +256,10 @@ export function FaceTouch() {
   const m = mapper([-44, 36, -9, 43], [8, 8, 344, 224]);
   const raw = [-9, -5, -1, 2].map((r, i) => `${m.X(i % 2 ? 0.9 : 0.4)},${m.Y(r)}`).join(" ");
   return (
-    <Fig id="t03ft" code="Z0" title="Planowanie czoła i zapis Z0" h={240} legend={["cut", "acc", "walek", "noz"]}
-      notes={<><Code k="acc">G54 Z = −312,4 (pozycja maszynowa ostrza)</Code></>}
-      caption={<>Nóż zbiera ok. 0,5 mm z nierównego czoła i ta pozycja maszynowa staje się Z0. Liczba −312,4 jest przykładowa, numery to kroki przykładu.</>}>
+    <Fig id="t03ft" code="Z0" title="Zapis Z0 na splanowanym czole" h={240} legend={[["cut", "ruch planowania"], ["acc", "wartość zapisana w G54"], "walek", "noz"]}
+      znak="przykład" znakOpis="Położenie maszynowe −312,4 jest przykładowe. Na innej maszynie i przy innym wysięgu pręta wartość będzie inna."
+      notes={<><Code k="acc">G54 Z = −312,4 (położenie maszynowe)</Code></>}
+      caption={<>Nóż usuwa z czoła nierówną warstwę. Współrzędna Z, na której ją usunął, staje się punktem Z0.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={PRET(-44)} polowa od={-9} urwany />
@@ -267,7 +269,7 @@ export function FaceTouch() {
           <Noz typ="zgrubny" tip={[m.X(0), m.Y(2)]} s={m.u} dl={38} kraw={2} />
           <line x1={m.X(0)} y1={m.Y(27)} x2={m.X(0)} y2={m.Y(2) - 3} className="p-cut thick" markerEnd={c.a("cut")} />
           <Step x={m.X(-4)} y={m.Y(23)} n={1} />
-          <T x={m.X(3)} y={m.Y(-5)} cls="t-mut t-sm">zostało ok. 0,5</T>
+          <T x={m.X(3)} y={m.Y(-5)} cls="t-mut t-sm">naddatek ok. 0,5</T>
           <Step x={m.X(-41)} y={m.Y(33)} n={2} />
           <T x={m.X(-38)} y={m.Y(33) + 4} cls="t-mono t-sm">Z masz. −312,4</T>
           <Step x={m.X(-41)} y={m.Y(27)} n={3} />
@@ -293,7 +295,7 @@ function Turret({ x0, rear }: { x0: number; rear: boolean }) {
       <line x1={m.X(-72)} y1={m.Y(0)} x2={m.X(40)} y2={m.Y(0)} className="axis-c" />
       <Noz typ="zgrubny" tip={[m.X(4), m.Y(v * 22)]} s={u} dl={42} kraw={0} przod={!rear} />
       <line x1={m.X(-14)} y1={m.Y(0)} x2={m.X(-14)} y2={m.Y(v * 46)} className="p-acc thick" markerEnd="url(#t03tu-a-acc)" />
-      <T x={m.X(-18)} y={m.Y(v * 42) + 4} anchor="end" cls="t-acc t-b">+X</T>
+      <T x={m.X(-18)} y={m.Y(v * 42) + 4} anchor="end" cls="t-acc t-b">X+</T>
       <T x={x0 + 84} y={18} anchor="middle" cls="t-b">{rear ? "głowica tylna" : "głowica przednia"}</T>
       <T x={x0 + 84} y={222} anchor="middle" cls="t-mut">{rear ? "nóż za osią" : "nóż po stronie operatora"}</T>
     </g>
@@ -301,9 +303,9 @@ function Turret({ x0, rear }: { x0: number; rear: boolean }) {
 }
 export function TurretPosition() {
   return (
-    <Fig id="t03tu" code="X±" title="Widok z góry: gdzie jest nóż, tam jest +X" h={232} legend={["acc", "walek", "noz"]}
-      notes={<Code k="con">operator stoi na dole rysunku</Code>}
-      caption={<>+X prowadzi od osi w stronę noża: przy głowicy tylnej (typowe tokarki ze skośnym łożem) od operatora, przy przedniej — do operatora. Program jest ten sam, zmienia się tylko widok z miejsca operatora.</>}>
+    <Fig id="t03tu" code="X±" title="Głowica przednia i tylna, widok z góry" h={232} legend={[["acc", "kierunek X+"], "walek", "noz"]}
+      notes={<Code k="con">operator znajduje się u dołu rysunku</Code>}
+      caption={<>Kierunek X+ prowadzi od osi obrotu w stronę noża. Przy głowicy przedniej jest skierowany do operatora, a przy tylnej od operatora.</>}>
       {() => <g><Turret x0={4} rear={false} /><Turret x0={184} rear /></g>}
     </Fig>
   );

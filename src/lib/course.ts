@@ -145,25 +145,25 @@ export const tracks: Record<Track, TrackDef> = {
     banner: "/img/banner-turn.jpg",
     modules: [
       { id: "P", title: "Podstawy", skill: "Rozpoznasz ruchy obrabiarki, nazwiesz elementy zespołu narzędziowego i wymienisz czynności przed pierwszym uruchomieniem programu.", lessons: podstawy("T").map((d) => L(d.id, d.title, d)) },
-      { id: "T0", title: "Maszyna", skill: "Odczytasz X jako średnicę i ustawisz zero Z na splanowanym czole.", lessons: [
+      { id: "T0", title: "Maszyna", skill: "Odczytasz X jako średnicę, wyznaczysz punkt zerowy na splanowanym czole i zmierzysz nóż.", lessons: [
         L("T0.1", "Układ współrzędnych tokarki", t0_1),
         L("T0.2", "Programowanie średnicowe", t0_2),
-        L("T0.3", "Zero przedmiotu i położenie głowicy", t0_3),
+        L("T0.3", "Punkt zerowy przedmiotu i położenie głowicy", t0_3),
       ] },
-      { id: "T1", title: "Struktura programu", skill: "Napiszesz blok startowy tokarki i użyjesz przyrostów U i W.", lessons: [
+      { id: "T1", title: "Struktura programu", skill: "Odczytasz blok programu, użyjesz przyrostów U i W oraz napiszesz początek i koniec programu.", lessons: [
         L("T1.1", "Blok, adres i modalność", t1_1),
-        L("T1.2", "Wymiary absolutne i przyrostowe: X Z oraz U W", t1_2),
-        L("T1.3", "Blok startowy tokarki", t1_3),
+        L("T1.2", "X, Z, U, W: wymiary absolutne i przyrostowe", t1_2),
+        L("T1.3", "Blok startowy tokarki i koniec programu", t1_3),
       ] },
-      { id: "T2", title: "Wrzeciono i narzędzie", skill: "Wywołasz nóż z korekcją, ustawisz G96 z limitem obrotów albo G97 i posuw na obrót.", lessons: [
-        L("T2.1", "Narzędzie: T0101 i T/D", t2_1),
-        L("T2.2", "G96, G97 i limit obrotów", t2_2),
-        L("T2.3", "Posuw na obrót: G99 i G95", t2_3),
+      { id: "T2", title: "Wrzeciono i narzędzie", skill: "Wywołasz nóż z korekcją, ustawisz prędkość skrawania z ograniczeniem obrotów i posuw na obrót.", lessons: [
+        L("T2.1", "T0101: nóż i jego korekcja", t2_1),
+        L("T2.2", "G96, G97, G50: obroty wrzeciona", t2_2),
+        L("T2.3", "G99, G95: posuw na obrót", t2_3),
       ] },
-      { id: "T3", title: "Ruchy", skill: "Zaprogramujesz kontur wałka z fazami i łukami, z właściwym G02 albo G03.", lessons: [
-        L("T3.1", "G00 — ruch szybki", t3_1),
-        L("T3.2", "G01, fazy i promienie", t3_2),
-        L("T3.3", "G02 i G03 a położenie głowicy", t3_3),
+      { id: "T3", title: "Ruchy", skill: "Zaprogramujesz przejścia zgrubne i kontur wałka z fazami oraz łukami.", lessons: [
+        L("T3.1", "G00: ruch szybki na tokarce", t3_1),
+        L("T3.2", "G01: przejścia zgrubne i kontur z fazami", t3_2),
+        L("T3.3", "G02, G03: łuki na tokarce", t3_3),
       ] },
       { id: "T4", title: "Korekcja promienia płytki", skill: "Włączysz korekcję promienia płytki i dobierzesz kierunek ostrza.", lessons: [
         L("T4.1", "G41 i G42 na tokarce", t4_1),

@@ -139,7 +139,7 @@ export const sources: Record<string, Source> = {
     title: "SINUMERIK 840D sl / 840DE sl — NC programming, Programming Manual", edition: "12/2019",
     url: "https://cache.industry.siemens.com/dl/files/937/109777937/att_1014249/v1/840Dsl_ncprogramming_progr_man_1219_en-US.pdf?download=true", accessed: "12/2026",
     poznane: "fragmenty",
-    internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026), 2.6.3: bez nowego S po G97 zostają ostatnie obroty ustawione przez G96 (G961, G962). To samo w ISO Turning 02/2012.",
+    internal: "Potwierdzone wynikiem wyszukiwarki (19.12.2026), 2.6.3: bez nowego S po G97 zostają ostatnie obroty ustawione przez G96 (G961, G962). To samo w ISO Turning 02/2012. 30.12.2026: rozdz. 2.9.6, przykład toczenia (ManualsLib, s. 191): z punktu X40 łuk `I-3.335 K-29.25` jest tym samym co `I=AC(33.33) K=AC(-54.25)`, czyli I przyrostowo jest promieniem, a absolutnie średnicą.",
   },
   "sinumerik-808d-toczenie": {
     id: "sinumerik-808d-toczenie", short: "SINUMERIK 808D — toczenie, programowanie", author: "Siemens",
@@ -1139,6 +1139,28 @@ export const sources: Record<string, Source> = {
     title: "Drgania w procesie skrawania (prezentacja)",
     url: "https://citt.pollub.pl/fcp/BPREgARcJNScXKxEMUA9DAGltVyVUFDFqUVJWazkALV96cypSPhRaWXI0D1ZUShtGPlY7MRk8VhIgXFdYVmsjBzRWenMzQDUBJwo0ZllWTllBB1kVNg/_users/code_uMh07BgoCIwQTGxQEB1dPRyc/prezentaje_rid/drgania_w_procesie_skrawania-1.pdf", accessed: "12/2026",
     internal: "Treść potwierdzona WebFetch (12/2026): grubość dynamiczna wióra h_dyn = x(t − τ) − x(t), τ — opóźnienie między przejściami ostrzy; wykres z obszarem stabilnym i niestabilnym; wpływ szerokości skrawania i liczby ostrzy (2, 4, 6; a/D 0,25 i 0,75); metody aktywne: sterowanie położeniem narzędzia, skrawanie wibracyjne, aktywne tłumienie, modulacja prędkości obrotowej; bierne: zmiana struktury obrabiarki, selektywny dobór parametrów, wyłączenie posuwu przy drganiach, narzędzia niesymetryczne.",
+  },
+  "haas-pomiar-srednicy": {
+    id: "haas-pomiar-srednicy", short: "Haas — pomiar średnicy i korekcja X noża", author: "Haas Automation",
+    title: "Lathe — Automatic Tool Presetter (ATP): Alignment, Test, and Calibration — przetoczenie średnicy i funkcja X Diameter Measure",
+    url: "https://haascnc.com/service/troubleshooting-and-how-to/how-to/-automatic-tool-presetter--atp-----alignment--test--and-calibrat.html", accessed: "12/2026",
+    poznane: "fragmenty",
+    control: "Haas; nazwy klawiszy na innych sterowaniach są inne",
+    internal: "Potwierdzone wynikiem wyszukiwarki (30.12.2026): przetoczyć średnicę w kierunku Z−, odsunąć nóż klawiszem +Z, zatrzymać wrzeciono, zmierzyć średnicę, nacisnąć X Diameter Measure i wpisać wynik. Tę samą kolejność podaje instrukcja szkoleniowa Fanuc 0-T (odjazd w +Z, stop, pomiar średnicy).",
+  },
+  "mms-korekcje-tokarka": {
+    id: "mms-korekcje-tokarka", short: "MMS — korekcja geometrii i zużycia na tokarce", author: "Modern Machine Shop (felieton)",
+    title: "Taking Full Advantage Of Geometry And Wear Offsets",
+    url: "https://www.mmsonline.com/columns/taking-full-advantage-of-geometry-and-wear-offsets", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Potwierdzone wynikiem wyszukiwarki (30.12.2026): średnica za duża o 0,002 cala — poprawka −0,002 w rejestrze zużycia X; całkowita korekcja to suma geometrii i zużycia (−12,0272 i −0,0020 daje −12,0292); T0303 wywołuje stację 3 z korekcjami nr 3.",
+  },
+  "childs-chropowatosc": {
+    id: "childs-chropowatosc", short: "Childs i in. — chropowatość po toczeniu nożem z zaokrąglonym narożem", author: "T. H. C. Childs, K. Sekiya, R. Tezuka i in.",
+    title: "Surface finishes from turning and facing with round nosed tools, CIRP Annals 57 (2008)",
+    url: "https://escholarship.org/uc/item/9mp099gw", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Potwierdzone wynikiem wyszukiwarki (30.12.2026): wysokość nierówności Rz przy posuwie f i narożu rn zwykle równa wartości kinematycznej f²/(8rn) albo od niej większa. DOI 10.1016/j.cirp.2008.03.121.",
   },
   "mms-noz-prawy-lewy": {
     id: "mms-noz-prawy-lewy", short: "MMS — noże prawe i lewe na tokarce", author: "Modern Machine Shop (felieton)",

@@ -195,4 +195,6 @@ export const TorG00 = dynamic(() => import("./lesson/TorG00"));
 export const RejestrD = dynamic(() => import("./lesson/RejestrD"));
 export const GlebokoscGwintu = dynamic(() => import("./lesson/GlebokoscGwintu"));
 export const KatSpirali = dynamic(() => import("./lesson/KatSpirali"));
+export const KierunekLuku = dynamic(() => import("./lesson/KierunekLuku"));
+export const SladNoza = dynamic(() => import("./lesson/SladNoza"));
 export const SprawdzianDecyzja = dynamic(() => import("./technologia/interaktywne-sprawdziany").then((m) => m.SprawdzianDecyzja));

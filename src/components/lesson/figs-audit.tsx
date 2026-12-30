@@ -95,8 +95,8 @@ export function DiaTaper() {
   const R: [number, number, number, number] = [-9, 3, 12, 17.5];
   const m = mapper(R, [10, 8, 340, 232]);
   return (
-    <Fig id="t02tap" code="ΔX ΔZ" title="Faza 45° a ΔX = 1 przy ΔZ = 1 (zapis średnicowy)" h={250} legend={["cut", "bad", "dim"]}
-      caption={<>Faza 1 × 45° (u góry) zmienia promień o 1, więc <b>|ΔX| = 2</b>; |ΔX| = 1 przy |ΔZ| = 1 (u dołu) daje stożek o półkącie ok. 26,6°, a nie fazę. Znaki ΔX i ΔZ zależą od kierunku ruchu, wzory dotyczą wartości bezwzględnych.</>}>
+    <Fig id="t02tap" code="ΔX ΔZ" title="Faza 45° i skutek błędnej zmiany X" h={250} legend={[["cut", "tor ostrza na fazie"], ["bad", "tor ostrza na stożku"], "dim"]}
+      caption={<>U góry średnica zmienia się o 2 mm na 1 mm długości i powstaje faza 45°. U dołu zmienia się tylko o 1 mm, więc powstaje stożek o półkącie ok. 26,6°.</>}>
       {(c) => (
         <g>
           {/* górny wariant: ⌀28 → ⌀30 na 1 mm, poziom r 14..15 */}

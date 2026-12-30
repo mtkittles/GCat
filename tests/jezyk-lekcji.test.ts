@@ -12,7 +12,7 @@ import type { LessonDoc } from "@/lib/lesson";
   Język lekcji (audyt 2026-12-25, paczka 8, zasady w docs/jezyk.md). Test pilnuje modułów już przepisanych;
   po przepisaniu kolejnego dopisuje się go do GOTOWE.
 */
-const GOTOWE = ["P", "F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"];
+const GOTOWE = ["P", "F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "T0", "T1", "T2", "T3"];
 
 /** pola, które nie są zdaniami: adresy, programy, wzorce sprawdzania, identyfikatory, legenda wzoru („symbol — znaczenie; …”) */
 const POMIN = new Set(["id", "slug", "code", "src", "program", "starter", "solution", "checks", "template", "answers", "answer", "kind", "t", "review", "loc", "url", "f", "fig", "mode", "story", "line", "stock", "legend"]);
@@ -41,7 +41,7 @@ const liczba = (s: string) => Number(s.replace(",", ".").replace("−", "-"));
 const pytania = lekcje.flatMap((d) => [...d.quiz, ...d.practice.flatMap((p) => (p.kind === "drill" ? p.questions : []))].map((q) => ({ id: d.id, q })));
 
 describe("język przepisanych modułów", () => {
-  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(30); });
+  it("jest co sprawdzać", () => { expect(lekcje.length).toBeGreaterThanOrEqual(42); });
   it.each(ZLE)("lekcje: bez błędu „%s”", (_, re) => {
     expect(lekcje.flatMap((d) => teksty(d).filter(([, s]) => re.test(czysto(s))).map(([k, s]) => `${d.id}${k}: ${s}`))).toEqual([]);
   });
@@ -61,8 +61,9 @@ describe("język przepisanych modułów", () => {
     expect(zle).toEqual([]);
   });
   it("pytanie o współrzędną szczęk podaje położenie Z0, a wynik zgadza się z rachunkiem", () => {
-    const szczeki = pytania.filter(({ q }) => q.kind === "gap" && /szczęk/.test(q.q));
-    expect(szczeki.length).toBeGreaterThan(0);
+    const luka = pytania.filter(({ q }) => q.kind === "gap" && /szczęk/.test(q.q)), szczeki = luka.filter(({ q }) => /płytk/.test(q.q)), pret = luka.filter(({ q }) => /Pręt/.test(q.q));
+    expect(szczeki.length).toBeGreaterThan(0); expect(szczeki.length + pret.length).toBe(luka.length);
+    for (const { id, q } of pret) expect(q.q, id).toMatch(/Z0/);
     for (const { id, q } of szczeki) {
       if (q.kind !== "gap") continue;
       expect(q.q, id).toContain("Z0 znajduje się na górnej powierzchni płytki");

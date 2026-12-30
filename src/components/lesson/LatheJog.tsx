@@ -32,7 +32,8 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
 
   const r = pos.d / 2;
   const inMat = pos.z < -0.001 && r < 20 - 0.001 && pos.z > -70;
-  const onSurface = !inMat && ((Math.abs(pos.z) < 0.001 && r <= 20) || (Math.abs(r - 20) < 0.001 && pos.z <= 0 && pos.z >= -70));
+  const naCzole = Math.abs(pos.z) < 0.001 && r <= 20;
+  const onSurface = !inMat && (naCzole || (Math.abs(r - 20) < 0.001 && pos.z <= 0 && pos.z >= -70));
 
   const hit = (g: LatheGoal, p: typeof pos, zs: boolean) => {
     if (g.kind === "setz") return zs;
@@ -49,7 +50,7 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
     setPos(next); advance(next, zSet);
   };
   const measure = () => {
-    if (Math.abs(pos.z) > 0.001) return;
+    if (!naCzole) return;
     setZSet(true); advance(pos, true);
   };
 
@@ -57,19 +58,19 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
   const tip = { x: SX(pos.z), y: SY(r) };
   const zShown = zSet ? f3(pos.z) : f3(FACE_M + pos.z);
 
-  const items = goals.map((g) => ({ code: g.kind === "setz" ? "Z0 ← czoło" : `X${g.x} Z${g.z}`, label: g.label }));
+  const items = goals.map((g) => ({ code: g.kind === "setz" ? "Z0 na czole" : `X${g.x} Z${g.z}`, label: g.label }));
   return (
     <div className="jog lj">
       <div className="jog-view">
-        <svg viewBox="0 0 360 236" role="img" aria-label={`Nóż w X${pos.d} Z${pos.z}`}>
+        <svg viewBox="0 0 360 236" role="img" aria-label={`Nóż w położeniu X${pos.d} Z${pos.z}`}>
           <Walek m={M} pts={[[0, 20], [ZMIN, 20]]} urwany />
           <Uchwyt m={M} z={-70} r={20} rMax={40} lewo={ZMIN} />
           <line x1={SX(-92)} y1={AXIS} x2={SX(28)} y2={AXIS} className="lj-axis" />
           <T x={SX(26)} y={AXIS - 5} anchor="end" cls="lj-lab">oś</T>
           <line x1={SX(0)} y1={AXIS} x2={SX(24)} y2={AXIS} className="lj-ax" markerEnd="url(#lj-a)" />
           <line x1={SX(0)} y1={AXIS} x2={SX(0)} y2={SY(30)} className="lj-ax" markerEnd="url(#lj-a)" />
-          <T x={SX(24) + 3} y={AXIS + 14} cls="lj-axl">+Z</T>
-          <T x={SX(0) + 5} y={SY(30) + 4} cls="lj-axl">+X</T>
+          <T x={SX(24) + 3} y={AXIS + 14} cls="lj-axl">Z+</T>
+          <T x={SX(0) + 5} y={SY(30) + 4} cls="lj-axl">X+</T>
           <circle cx={SX(0)} cy={AXIS} r={3.4} className="lj-w" />
           <T x={SX(0) - 6} y={AXIS + 14} anchor="end" cls="lj-axl">{zSet ? "W" : "W ?"}</T>
           <defs>
@@ -115,12 +116,12 @@ export default function LatheJog({ goals, setZ = false }: { goals: LatheGoal[]; 
 
       <div className="oj-regs">
         <button type="button" className="btn ghost" aria-pressed={radius} onClick={() => setRadius(!radius)}>{radius ? "Pokaż średnicę" : "Pokaż promień"}</button>
-        {setZ && !zSet && <button type="button" className="btn" disabled={Math.abs(pos.z) > 0.001 && !onSurface} onClick={measure}>Zapisz Z0 tutaj</button>}
+        {setZ && !zSet && <button type="button" className="btn" disabled={!naCzole} onClick={measure}>Zapisz Z0 tutaj</button>}
       </div>
 
       <p className={`jog-status${inMat ? " is-bad" : ""}`}>
-        {inMat ? "Ostrze jest w materiale: Z ujemne i średnica mniejsza niż ⌀40." :
-          setZ && !zSet ? "Dotknij ostrzem czoła pręta i zapisz tę pozycję jako Z0." :
+        {inMat ? "Ostrze znajduje się w materiale: Z jest ujemne, a średnica mniejsza niż 40 mm." :
+          setZ && !zSet ? "Dosuń ostrze do czoła pręta, a potem zapisz to położenie jako Z0." :
             onSurface ? "Ostrze dotyka powierzchni pręta." : "Naciśnij + albo − przy wybranej osi."}
       </p>
 

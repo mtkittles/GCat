@@ -1,69 +1,80 @@
 import type { LessonDoc } from "@/lib/lesson";
+import { T1_TOOL } from "./t1-common";
 
-const motion = `G97 S1000 M03
-G00 X44. Z2.
+const motion = `${T1_TOOL}
 G01 X36. F0.2
 Z-55.
 X42.
 G00 Z2.
+M09
 M05`;
 
 const starter = `O2003 (BLOK STARTOWY)
-(DOPISZ BLOK STARTOWY I ZERO DETALU)
+(DOPISZ BLOK STARTOWY I PUNKT ZEROWY)
 
 ${motion}
-(DOPISZ ODJAZD: NAJPIERW X, POTEM Z, I KONIEC PROGRAMU)
+(DOPISZ ODJAZD W X, ODJAZD W Z I KONIEC)
 `;
 
 const solution = starter
-        .replace("(DOPISZ BLOK STARTOWY I ZERO DETALU)\n", "G18 G21 G40 G80 G99\nG54\n")
-        .replace("(DOPISZ ODJAZD: NAJPIERW X, POTEM Z, I KONIEC PROGRAMU)\n", "G28 U0.\nG28 W0.\nM30\n");
+        .replace("(DOPISZ BLOK STARTOWY I PUNKT ZEROWY)\n\n", "G18 G21 G40 G80 G99\nG54\n")
+        .replace("(DOPISZ ODJAZD W X, ODJAZD W Z I KONIEC)\n", "G28 U0.\nG28 W0.\nM30\n");
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
 
 export const t1_3: LessonDoc = {
   id: "T1.3",
+  seoOpis: "Blok startowy tokarki Fanuc G18 G21 G40 G80 G99, odjazd G28 najpierw w osi X, potem w osi Z, oraz bezpieczne zakończenie programu.",
   slug: "t1-3-blok-startowy-tokarki",
-  title: "Blok startowy tokarki",
+  title: "Blok startowy tokarki i koniec programu",
   minutes: 12,
-  goal: "Napiszesz bezpieczny początek i koniec programu tokarskiego i uzasadnisz kolejność odjazdu: najpierw X, potem Z.",
+  goal: "Napiszesz początek i koniec programu tokarskiego. Wyjaśnisz, dlaczego po toczeniu zewnętrznym nóż odjeżdża najpierw w osi X.",
 
   theory: [
-    { t: "h", x: "Co ustawia blok startowy", id: "start" },
-    { t: "p", x: "Stan modalny przechodzi z programu na program, więc każdy program tokarski zaczyna od ustawienia trybów i skasowania tego, co mogło zostać. Typowy [[blok bezpiecznego startu]] na tokarce Fanuc:" },
-    { t: "table", head: ["Kod", "Co robi", "Przed czym chroni"], rows: [
-      ["`G18`", "płaszczyzna ZX", "łukami i korekcją w złej płaszczyźnie"],
-      ["`G21`", "milimetry", "odczytem wymiarów jako calowych, gdy po poprzednim programie zostało G20"],
-      ["`G40`", "wyłącza korekcję promienia ostrza", "przesuniętym torem z poprzedniego programu"],
-      ["`G80`", "kasuje cykl wiercenia", "wierceniem przy pierwszym ruchu"],
-      ["`G99`", "posuw w mm/obr", "posuwem minutowym, 0,2 mm/min zamiast 0,2 mm/obr"],
+    { t: "h", x: "Zadanie bloku startowego", id: "start" },
+    { t: "p", x: "Funkcje modalne mogą pozostać aktywne po poprzednim programie. [[Blok bezpiecznego startu]] ustawia tryby, z których korzysta program, i wyłącza korekcję promienia oraz cykl wiercenia." },
+    { t: "table", head: ["Kod", "Działanie", "Skutek pominięcia"], rows: [
+      ["`G18`", "płaszczyzna ZX", "łuki są wykonywane w innej płaszczyźnie albo wywołują alarm"],
+      ["`G21`", "wymiary w milimetrach", "po programie w calach `X36.` oznacza 36 cali"],
+      ["`G40`", "wyłączenie korekcji promienia ostrza", "tor jest przesunięty o promień naroża płytki"],
+      ["`G80`", "wyłączenie cyklu wiercenia", "przejazd bez kodu ruchu może uruchomić cykl"],
+      ["`G99`", "posuw w mm/obr", "po G98 `F0.2` oznacza 0,2 mm/min"],
     ] },
-    { t: "p", x: "Po nim `G54` — zero detalu z lekcji T0.3. Wybór narzędzia i obrotów to moduł T2. Który z tych trybów maszyna ma aktywny zaraz po włączeniu, ustawiają parametry — dlatego program nie zakłada stanu domyślnego, tylko ustawia go sam." },
-    { t: "p", x: "G40 wyłącza tylko korekcję promienia ostrza (lekcja T4.1). Korekcja geometrii noża, czyli jego wymiary w X i Z, wchodzi z wywołaniem `T0101`. Czy maszyna wykonuje to przesunięcie od razu, czy przy pierwszym ruchu po wywołaniu, zależy od parametru sterowania (lekcja T2.1)." },
+    { t: "p", x: "Po bloku startowym wywołujesz `G54`, czyli punkt zerowy przedmiotu z lekcji T0.3. Stan sterowania po włączeniu maszyny zależy od parametrów, dlatego program sam ustawia potrzebne tryby." },
+    { t: "p", x: "Kod G40 wyłącza tylko korekcję promienia ostrza (lekcja T4.1). Wymiary noża w osiach X i Z włącza słowo `T0101`, które omawia lekcja T2.1." },
     { t: "diagram", id: "t13-skeleton" },
+    { t: "note", kind: "info", x: "Kurs dotyczy tokarki dwuosiowej ze sterowaniem Fanuc w systemie kodów A i programów w milimetrach. Producent obrabiarki może wymagać innych kodów albo innej kolejności. Sprawdź to w instrukcji." },
 
-    { t: "h", x: "Odjazd: najpierw X", id: "odjazd" },
-    { t: "p", x: "Po obróbce nóż stoi blisko detalu, często przy stopniu albo w rowku. Ruch w Z od razu mógłby przeciągnąć ostrze po ściance albo uderzyć w wyższy stopień. Dlatego przy obróbce zewnętrznej odjazd zaczyna się od X: nóż wychodzi promieniowo ponad detal, a dopiero potem jedzie w Z." },
-    { t: "note", kind: "warn", x: "Przy narzędziu wewnętrznym (wytaczaku, wiertle) kolejność jest odwrotna: najpierw wyjście z otworu w Z, potem X. Ruch w X z ostrzem w otworze wbiłby je w ściankę." },
-    { t: "code", x: "G28 U0.   (NAJPIERW X DO PUNKTU REFERENCYJNEGO)\nG28 W0.   (POTEM Z)\nM30", caption: "U0 i W0 to przyrost zero — sterowanie jedzie do punktu referencyjnego bez punktu pośredniego (lekcja T1.2)." },
-    { t: "note", kind: "info", x: "Wiele zakładów zamiast G28 używa odjazdu do stałego punktu wymiany narzędzia, np. `G00 X200. Z150.`. Zasada kolejności jest ta sama: jeśli jest ryzyko kolizji w Z, najpierw X." },
+    { t: "h", x: "Odjazd: najpierw X, potem Z", id: "odjazd" },
+    { t: "p", x: "Po toczeniu zewnętrznym ostrze może dotykać powierzchni przedmiotu. Ruch w osi Z przeciągnąłby je po obrobionej średnicy. W rowku doprowadziłby do zderzenia z jego ścianką." },
+    { t: "p", x: "Dlatego najpierw odsuwasz nóż w osi X, ponad największą średnicę na jego drodze. Dopiero potem przesuwasz go w osi Z." },
+    { t: "code", x: "G28 U0.   (NAJPIERW OS X)\nG28 W0.   (POTEM OS Z)\nM30", caption: "Kod G28 prowadzi przez punkt pośredni. Przyrosty U0. i W0. umieszczają go w bieżącym położeniu, więc oś przesuwa się wprost do punktu referencyjnego." },
+    { t: "note", kind: "warn", x: "Narzędzie pracujące w otworze, na przykład wiertło albo nóż wewnętrzny, wycofujesz odwrotnie. Najpierw wychodzi z otworu w osi Z, a dopiero potem przesuwa się w osi X." },
+    { t: "note", kind: "info", x: "Zamiast punktu referencyjnego program może korzystać ze stałego punktu wymiany, na przykład `G00 X200.` i `G00 Z150.`. Kolejność osi pozostaje taka sama. Uwzględnij też konik, jeżeli podpiera przedmiot." },
 
-    { t: "h", x: "Stop i koniec", id: "koniec" },
-    { t: "p", x: "Przed końcem programu wrzeciono zatrzymuje `M05`, chłodziwo `M09`. `M30` kończy program i przewija go na początek. `M00` i `M01` działają jak na frezarce: stop bezwarunkowy i stop przy włączonym Optional Stop." },
+    { t: "h", x: "Koniec programu", id: "koniec" },
+    { t: "p", x: "Po obróbce wyłączasz chłodziwo kodem `M09` i zatrzymujesz wrzeciono kodem `M05`. Kod `M30` kończy program i zwykle wraca na jego początek." },
+    { t: "p", x: "Kod `M00` zatrzymuje program zawsze, a `M01` tylko przy włączonej funkcji [[Optional Stop]]. Po obu operator wznawia pracę przyciskiem CYCLE START." },
   ],
 
   worked: {
-    title: "Początek i koniec programu wałka",
-    intro: "Sytuacja: program wałka ma już komentarze z zerem i surówką, obroty i jedno przejście na ⌀36. Brakuje trybów na starcie, zera detalu i zakończenia. Numery na rysunku to numery kroków — kroki 1 i 2 nie ruszają osiami, więc na rysunku są tylko 3 i 4.",
+    title: "Dopisz początek i koniec programu wałka",
+    intro: "Program zawiera wywołanie noża, jedno przejście na ⌀36 i zatrzymanie wrzeciona. Brakuje bloku startowego, punktu zerowego i zakończenia. Na rysunku są kroki 3 i 4, bo dwa pierwsze nie wykonują ruchu.",
+    data: [
+      ["Maszyna", "tokarka dwuosiowa, sterowanie Fanuc, system kodów A"],
+      ["Przedmiot", "pręt ⌀40 mm, W na osi obrotu i na czole"],
+      ["Położenie noża", "po przejściu X42 Z2, czyli przed czołem i ponad prętem"],
+      ["Stan początkowy", "nieznany, zależny od poprzedniego programu"],
+    ],
     fig: "t13-exit",
     steps: [
-      { x: "Tryby: płaszczyzna, jednostki, kasowanie korekcji i cykli, posuw na obrót.", code: "G18 G21 G40 G80 G99", line: 2 },
-      { x: "Zero detalu.", code: "G54", line: 3 },
-      { x: "Na końcu: odjazd w X, potem w Z.", code: "G28 U0. → G28 W0.", line: 12, lineTo: 13 },
-      { x: "Koniec z przewinięciem. `M05` stoi już w programie przed odjazdem, więc wrzeciono jest zatrzymane.", code: "M30", line: 14 },
+      { x: "Ustaw płaszczyznę, milimetry i posuw na obrót. Wyłącz korekcję promienia i cykl wiercenia.", code: "G18 G21 G40 G80 G99", line: 2 },
+      { x: "Wywołaj punkt zerowy przedmiotu.", code: "G54", line: 3 },
+      { x: "Na końcu odsuń nóż do punktu referencyjnego: najpierw w osi X, potem w osi Z.", code: "G28 U0. → G28 W0.", line: 15, lineTo: 16 },
+      { x: "Zakończ program. Kody M09 i M05 są już zapisane przed odjazdem.", code: "M30", line: 17 },
     ],
-    result: "Program wałka ma komplet początku i końca. Moduł T2 doda wybór narzędzia, obroty zależne od średnicy i posuw.",
+    result: "Program sam ustawia tryby z tabeli, więc pod tym względem nie zależy od poprzedniego programu. Po zakończeniu nóż znajduje się daleko od uchwytu, a operator może wyjąć przedmiot.",
     story: { program: story, bar: { d: 40, z: [-70, 0] } },
   },
 
@@ -71,7 +82,7 @@ export const t1_3: LessonDoc = {
     {
       kind: "task",
       mode: "lathe",
-      intro: "Dopisz blok startowy z zerem detalu i zakończenie programu. Sprawdzane są kody startu, kolejność odjazdu i niezmieniony tor.",
+      intro: "Dopisz blok startowy z punktem zerowym oraz zakończenie programu. Sprawdzane są kody na początku i kolejność odjazdu. Tor obróbki ma pozostać bez zmian.",
       starter,
       checks: [
         { t: "cut", reference: `G18 G21 G40 G80 G99\nG54\n${motion}`, tolerance: 0.05 },
@@ -79,50 +90,52 @@ export const t1_3: LessonDoc = {
         { t: "require", codes: ["G28", "M30"] },
         { t: "order", first: "G28 U", then: "G28 W", label: "Odjazd najpierw w X (G28 U), potem w Z (G28 W)" },
       ],
-      hints: ["Start: G18 G21 G40 G80 G99, potem G54.", "Koniec: G28 U0., G28 W0., M30."],
+      hints: ["Początek to `G18 G21 G40 G80 G99`, a w następnej linii `G54`.", "Koniec to `G28 U0.`, `G28 W0.` i `M30`."],
       solution,
     },
     {
       kind: "drill",
-      intro: "Kolejność i znaczenie kodów startowych.",
+      intro: "Sprawdź kolejność ruchów i znaczenie kodów startowych.",
       questions: [
-        { kind: "order", q: "Ułóż zakończenie programu tokarskiego.", items: ["M30", "G28 W0.", "M05", "G28 U0."], answer: [2, 3, 1, 0], why: "Stop wrzeciona, odjazd X, odjazd Z, koniec." },
-        { kind: "gap", q: "Poprzedni program zostawił `G98` (posuw na minutę), a w bloku startowym brakuje `G99`. Ile razy wolniej niż zakładano pojedzie `G01 X36. F0.2` przy `G97 S1000`?", template: "{0} razy", answers: [["1000"]], why: "Zakładano 0,2 mm/obr przy 1000 obr/min, czyli \\(0,2 \\cdot 1000 = 200\\) mm/min. Przy G98 F0.2 to 0,2 mm/min — tysiąc razy wolniej. Nóż prawie stoi w materiale i go grzeje." },
-        { kind: "choice", q: "Po co `G99` w bloku startowym tokarki Fanuc?", options: ["ustawia posuw w mm/obr", "kasuje cykl", "wybiera płaszczyznę", "kończy program"], answer: 0, why: "F0.2 ma znaczyć 0,2 mm na obrót." },
+        { kind: "order", q: "Ułóż zakończenie programu po ostatnim przejściu zewnętrznym.", items: ["`M30`", "`G28 W0.`", "wyjście noża z materiału w osi X", "`G28 U0.`"], answer: [2, 3, 1, 0], why: "Nóż najpierw wychodzi z materiału, potem odjeżdża w osi X i w osi Z. Na końcu zapisujesz M30." },
+        { kind: "choice", q: "Nóż skończył toczyć ⌀30 przy stopniu ⌀36, który leży od strony uchwytu. Odjazd zaczyna się od `G28 W0.`. Co się stanie?", options: ["ostrze przesunie się po obrobionej średnicy", "ostrze uderzy w stopień ⌀36", "nóż przesunie się w stronę szczęk", "nóż pozostanie w miejscu"], answer: 0, why: "Punkt referencyjny leży po stronie konika, więc nóż oddala się od stopnia. Ostrze cały czas dotyka jednak powierzchni ⌀30 i może ją porysować." },
+        { kind: "gap", q: "Po poprzednim programie działa `G98`, a w bloku startowym brakuje `G99`. Wrzeciono ma 1500 obr/min. Ile razy wolniej, niż zaplanowano, nóż wykona ruch z `F0.2`?", template: "{0} razy", answers: [["1500"]], why: "Zaplanowany posuw to \\(0,2 \\cdot 1500 = 300\\) mm/min. Przy G98 sterowanie odczyta 0,2 mm/min." },
+        { kind: "choice", q: "Co ustawia kod `G99` na tokarce Fanuc w systemie A?", options: ["posuw w mm/obr", "posuw w mm/min", "płaszczyznę ZX", "prędkość skrawania"], answer: 0, why: "Przy G99 zapis F0.2 oznacza 0,2 mm na jeden obrót wrzeciona." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Odjazd w Z przy stopniu", danger: true, x: "Nóż kończy toczenie ⌀30 tuż przy stopniu ⌀36 i program jedzie `G28 W0.` jako pierwszy. Ostrze trze po czole stopnia albo w nie uderza. Najpierw X." },
-    { title: "Brak G99", x: "Poprzedni program zostawił G98 (mm/min). `F0.2` to wtedy 0,2 mm na minutę — nóż prawie stoi w materiale i go grzeje, a obróbka trwa godziny." },
-    { title: "G17 z frezarki", x: "Blok startowy przepisany z programu frezarskiego: `G17` zamiast `G18`. Łuki i korekcja ostrza trafiają do złej płaszczyzny." },
+    { title: "Odjazd zaczęty od osi Z", danger: true, x: "Nóż po toczeniu ⌀30 wykonuje blok `G28 W0.`. Ostrze przesuwa się po obrobionej powierzchni i może ją porysować. W rowku ten sam blok kończy się zderzeniem ze ścianką." },
+    { title: "Brak kodu G99", x: "Po poprzednim programie działa G98, czyli posuw w mm/min. Słowo `F0.2` oznacza wtedy 0,2 mm/min. Nóż prawie się nie przesuwa i trze o materiał." },
+    { title: "Kod G17 z programu frezarskiego", x: "Blok startowy przepisano z frezarki razem z `G17`. Łuki i korekcja promienia dotyczą wtedy niewłaściwej płaszczyzny. Na tokarce zapisz `G18`." },
   ],
 
   controllers: {
     rows: [
       ["Płaszczyzna", "`G18`", "`G18`"],
-      ["Posuw na obrót", "`G99` (system A)", "`G95`"],
-      ["Odjazd do punktu referencyjnego", "`G28 U0.` / `G28 W0.`", "`G74 X1=0 Z1=0` albo punkt wymiany"],
-      ["Koniec", "`M30`", "`M30`"],
+      ["Posuw na obrót", "`G99` (system A), `G95` (B i C)", "`G95`"],
+      ["Przejazd do punktu referencyjnego", "`G28 U0.`, potem `G28 W0.`", "`G74 X1=0`, potem `G74 Z1=0`"],
+      ["Koniec programu", "`M30`", "`M30`"],
     ],
-    note: "Kody posuwu różnią się najbardziej: Fanuc w systemie A to G98/G99, Sinumerik i Fanuc w systemach B/C — G94/G95.",
+    note: "Kod G99 ma to znaczenie tylko w systemie A. W systemach B i C oraz na sterowaniu SINUMERIK posuw na obrót wybiera kod G95.",
   },
 
   quiz: [
-    { kind: "gap", review: "T1.2", q: "Nóż w X40. Zapisz przyrost do ⌀34.", template: "U{0}", answers: [["-6", "-6."]], why: "34 − 40 = −6." },
-    { kind: "choice", q: "Którą płaszczyznę ustawia blok startowy tokarki?", options: ["G18", "G17", "G19", "żadną"], answer: 0, why: "Tokarka pracuje w płaszczyźnie ZX." },
-    { kind: "choice", q: "Dlaczego po toczeniu zewnętrznym odjazd zaczyna się od X?", options: ["nóż wychodzi ponad detal, zanim pojedzie wzdłuż osi", "X jest szybsze", "tak wymaga G28", "bez powodu"], answer: 0, why: "Ruch w Z przy detalu grozi kolizją ze stopniem. Przy narzędziu wewnętrznym (wytaczak, wiertło) kolejność jest inna — najpierw wyjście z otworu w Z." },
-    { kind: "choice", q: "Co znaczy `F0.2` przy aktywnym `G98` na tokarce Fanuc?", options: ["0,2 mm/min", "0,2 mm/obr", "20 mm/min", "alarm"], answer: 0, why: "G98 — posuw minutowy." },
-    { kind: "token", q: "Wskaż kod, który **kasuje korekcję promienia ostrza**.", block: "G18 G21 G40 G80 G99", answer: 2, why: "G40." },
-    { kind: "choice", q: "Co oznacza `G28 U0.`?", options: ["odjazd do punktu referencyjnego w X bez punktu pośredniego", "ruch do X0", "postój", "zerowanie U"], answer: 0, why: "Przyrost zero jako punkt pośredni." },
+    { kind: "gap", review: "T1.2", q: "Nóż znajduje się na średnicy 40 mm i ma przejść na 34 mm. Podaj przyrost.", template: "U{0}", answers: [["-6", "-6."]], why: "Średnica maleje o 40 − 34 = 6 mm." },
+    { kind: "choice", q: "Którą płaszczyznę wybiera blok startowy tokarki?", options: ["G17, czyli XY", "G18, czyli ZX", "G19, czyli YZ", "żadną z nich"], answer: 1, why: "Toczenie odbywa się w płaszczyźnie ZX." },
+    { kind: "choice", q: "Dlaczego po toczeniu zewnętrznym nóż odjeżdża najpierw w osi X?", options: ["odsuwa się od powierzchni przed ruchem wzdłuż osi", "oś X porusza się szybciej niż oś Z", "kod G28 działa tylko w osi X", "korekcja noża działa tylko w osi X"], answer: 0, why: "Ruch w osi Z przy powierzchni przedmiotu grozi porysowaniem średnicy, a w rowku zderzeniem ze ścianką." },
+    { kind: "choice", q: "Wiertło znajduje się w otworze w osi wałka. Jak je wycofujesz?", options: ["najpierw w osi Z, potem w osi X", "najpierw w osi X, potem w osi Z", "w obu osiach jednocześnie", "tylko w osi X"], answer: 0, why: "Ruch w osi X z wiertłem w otworze prowadziłby je w ściankę." },
+    { kind: "choice", q: "Na tokarce Fanuc w systemie A działa `G98`. Co oznacza `F0.2`?", options: ["0,2 mm/min", "0,2 mm/obr", "0,2 m/min", "20 mm/min"], answer: 0, why: "Kod G98 wybiera posuw minutowy." },
+    { kind: "token", q: "Wskaż kod, który **wyłącza korekcję promienia ostrza**.", block: "G18 G21 G40 G80 G99", answer: 2, why: "Robi to kod G40." },
+    { kind: "choice", q: "Co wykonuje blok `G28 U0.`?", options: ["przejazd osi X do punktu referencyjnego", "przejazd osi X do współrzędnej X0", "zapis bieżącej średnicy jako zero", "postój przed odjazdem w osi Z"], answer: 0, why: "Przyrost U0. umieszcza punkt pośredni w bieżącym położeniu, więc oś X przesuwa się wprost do punktu referencyjnego." },
   ],
 
   summary: [
-    "Start tokarki Fanuc: G18 G21 G40 G80 G99, potem G54.",
-    "G99 — posuw na obrót. Bez niego F0.2 może znaczyć mm/min.",
-    "Odjazd: najpierw X (G28 U0.), potem Z (G28 W0.).",
-    "Koniec: M05, M09, M30.",
+    "Blok startowy tokarki to `G18 G21 G40 G80 G99`, a po nim `G54`.",
+    "Kod G99 wybiera posuw na obrót. Bez niego F0.2 może oznaczać 0,2 mm/min.",
+    "Po toczeniu zewnętrznym odjeżdżasz najpierw w osi X, potem w osi Z. Narzędzie w otworze wycofujesz odwrotnie.",
+    "Na końcu wyłączasz chłodziwo, zatrzymujesz wrzeciono, odsuwasz nóż i zapisujesz M30.",
   ],
 
   sources: [

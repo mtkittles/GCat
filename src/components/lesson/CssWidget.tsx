@@ -28,9 +28,9 @@ function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number
   const ptsL = Array.from({ length: 80 }, (_, i) => { const dd = 1 + (i / 79) * (DMAX - 1); return `${X(dd)},${Y(Math.min(limit, (1000 * vc) / (Math.PI * dd)))}`; }).join(" ");
   return (
     <figure className="fig css">
-      <PasekRysunku code="G96" title="Obroty przy stałej prędkości skrawania" />
+      <PasekRysunku code="G96" title="Prędkość obrotowa przy stałej prędkości skrawania" />
       <div className="fz">
-        <svg viewBox={`0 0 ${W + 20} ${H + 12}`} role="img" aria-label={`Obroty ${Math.round(n)} przy średnicy ${d}`}>
+        <svg viewBox={`0 0 ${W + 20} ${H + 12}`} role="img" aria-label={`Prędkość obrotowa ${Math.round(n)} obr/min na średnicy ${pl(d)} mm`}>
           <line x1={L} y1={B} x2={R} y2={B} className="css-ax" />
           <line x1={L} y1={B} x2={L} y2={T} className="css-ax" />
           {[0, 20, 40, 60, 80].map((v) => <text key={v} x={X(v)} y={B + 14} textAnchor="middle" className="css-t">{v}</text>)}
@@ -48,15 +48,15 @@ function CssWidget({ vc0 = 200, limit0 = 3000 }: { vc0?: number; limit0?: number
       <div className="fig-notes"><div className="wzor-suwaki fig-ws">
         <div className="ws-rows">
           <Suwak id={`${id}d`} n="Średnica toczenia" sym="D" min={1} max={DMAX} step={0.5} v={d} set={setD} txt={`${pl(d)} mm`} />
-          <Suwak id={`${id}v`} n="Prędkość G96 S" sym="v_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
-          <Suwak id={`${id}l`} n="Limit G50 S" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
+          <Suwak id={`${id}v`} n="Prędkość skrawania (G96)" sym="v_c" min={20} max={500} step={5} v={vc} set={setVc} txt={`${vc} m/min`} />
+          <Suwak id={`${id}l`} n="Ograniczenie obrotów (G50)" min={500} max={4500} step={100} v={limit} set={setLimit} txt={`${limit} obr/min`} />
         </div>
         <div className="ia-akcje"><Przywroc zmienione={d !== 40 || vc !== vc0 || limit !== limit0} onClick={() => { setD(40); setVc(vc0); setLimit(limit0); }} /></div>
         <div className="ws-wynik" aria-live="polite"><span>n = <b>{Math.round(n)}</b> obr/min</span></div>
         <p className={`t83-dna${clamped ? " t-bad" : ""}`}>
         {clamped
-          ? `Limit G50: sterowanie trzyma ${limit} obr/min. Prędkość skrawania spada poniżej ${vc} m/min — poniżej ⌀${pl(Number(dLimit.toFixed(1)))}.`
-          : <><span dangerouslySetInnerHTML={{ __html: tex(String.raw`n = \frac{1000 \cdot ${vc}}{\pi \cdot ${String(d).replace(".", ",")}} \approx ${Math.round(raw)}\ \text{obr/min}`, false) }} />. Prędkość skrawania stała: {vc} m/min.</>}
+          ? `Działa ograniczenie G50, więc wrzeciono utrzymuje ${limit} obr/min. Poniżej ⌀${pl(Number(dLimit.toFixed(1)))} prędkość skrawania jest mniejsza niż ${vc} m/min.`
+          : <><span dangerouslySetInnerHTML={{ __html: tex(String.raw`n = \frac{1000 \cdot ${vc}}{\pi \cdot ${String(d).replace(".", ",")}} \approx ${Math.round(raw)}\ \text{obr/min}`, false) }} />. Prędkość skrawania wynosi {vc} m/min.</>}
         </p>
       </div></div>
     </figure>
