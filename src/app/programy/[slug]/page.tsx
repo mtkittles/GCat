@@ -1,9 +1,11 @@
+import { programHref } from "@/lib/simLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Chip from "@/components/ui/Chip";
 import ProgramPreview from "@/components/ProgramPreview";
 import { PROGRAMS, programBySlug } from "@/content/programy";
+import { podobneProgramy } from "@/lib/podobne-programy";
 import { parseProgram } from "@/lib/parser";
 import { TOOL_LABEL } from "@/components/simulator/setup";
 import Shared, { vtName } from "@/components/ui/Shared";
@@ -30,7 +32,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   const prog = parseProgram(p.src, { diameterX: p.mode === "lathe" });
   const mins = Math.max(1, Math.round(prog.seconds / 60));
   const lines = p.src.split("\n");
-  const same = PROGRAMS.filter((x) => x.mode === p.mode && x.category === p.category && x.slug !== p.slug).slice(0, 4);
+  const { lista: same, kategoria } = podobneProgramy(p, PROGRAMS);
   return (
     <div className="grid gap-6 pg-detail">
       <Breadcrumbs items={[{ href: "/", label: "GCat" }, { href: "/programy", label: "Gotowe programy" }, { label: p.title }]} />
@@ -49,7 +51,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             {p.ops && <div><dt>Zabiegi</dt><dd>{p.ops.length}</dd></div>}
           </dl>
           <div className="pg-actions">
-            <Link href={`/symulator?program=${p.slug}`} className="btn">Otwórz w symulatorze</Link>
+            <Link href={programHref(p.slug)} className="btn">Otwórz w symulatorze</Link>
             {p.lesson && <Link href={p.lesson.href} className="btn ghost">Lekcja: {p.lesson.label}</Link>}
           </div>
         </div>
@@ -90,7 +92,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
       </div>
       {same.length > 0 && (
         <section className="grid gap-3">
-          <h2 className="pg-h">Inne programy — {p.category}</h2>
+          <h2 className="pg-h">Inne programy: {kategoria ? p.category.charAt(0).toLowerCase() + p.category.slice(1) : p.mode === "mill" ? "frezowanie" : "toczenie"}</h2>
           <ul className="pg-mini">
             {same.map((x) => <li key={x.slug}><Link href={`/programy/${x.slug}`}><ProgramPreview p={x} id={`pv-o-${x.slug}`} /><span>{x.title}</span></Link></li>)}
           </ul>

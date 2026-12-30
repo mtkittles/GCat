@@ -21,8 +21,9 @@ export default function BrandLogo({
   height = 34,
   variant = "horizontal",
   forceDark,
-}: { height?: number; variant?: "horizontal" | "lockup" | "mark"; forceDark?: boolean }) {
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  priority = false,
+}: { height?: number; variant?: "horizontal" | "lockup" | "mark"; forceDark?: boolean; /** tylko logo w górnym pasku: pobierane z wyprzedzeniem */ priority?: boolean }) {
+  const dark = useSyncExternalStore(subscribe, isDark, () => true); // HTML z serwera: motyw domyślny jest ciemny
   const theme = (forceDark ?? dark) ? "dark" : "light";
   const kind = variant;
   const file = { mark: "gcat-znak", horizontal: "gcat-poziomy", lockup: "gcat-poziomy-pelny" }[kind];
@@ -37,7 +38,7 @@ export default function BrandLogo({
       className="brand-logo"
       style={{ height, width: "auto" }}
       unoptimized
-      priority
+      priority={priority}
     />
   );
 }

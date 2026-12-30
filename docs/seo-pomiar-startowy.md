@@ -84,3 +84,23 @@ Od 14 grudnia waga wróciła do poziomu sprzed podziału: każda nowa grafika in
 Żeby nie wróciło: `tests/figs-lazy.test.ts` przechodzi importy sześciu tras i zgłasza drogę, którą ciężki moduł trafia do przeglądarki. Strona z modelem 3D dociąga swój fragment po wejściu, więc na niej łączny transfer jest większy niż w tabeli.
 
 Zostaje: `/symulator` i `/zadania/*` (1,2 MiB), `/kalkulator` (1060 KiB), HTML galerii programów (`/programy` 2,2 MB).
+
+## Pomiar 2026-12-30
+
+PageSpeed strony głównej (gcat.pl, przed poprawką): telefon 80, FCP 1,8 s, LCP 4,8 s, TBT 10 ms, CLS 0; komputer 97, LCP 1,0 s. Ułatwienia dostępu, sprawdzone metody i SEO: 100.
+
+Przyczyna spadku ze 100: od paczki 7a hasło (H1, element LCP) wchodziło animacją od `opacity: 0`.
+
+Lighthouse 13 lokalnie, telefon, ta sama maszyna przed i po (wynik ogólny niższy niż w PageSpeed, bo TBT na tej maszynie jest wyższy):
+
+| Strona | LCP przed | LCP po | Wynik przed | Wynik po |
+|---|---|---|---|---|
+| `/` | 8,3 s | 2,0 s | 62–63 | 86–90 |
+| `/symulator` | 7,7 s | 2,3 s | 56 | 77–82 |
+| `/kody/g01` | 1,8 s | 1,8 s | 84 | 85–87 |
+
+Kroje: Inter 103 → 42 KB, Sora 33 → 27 KB, JetBrains Mono 42 → 38 KB. Adresy znajdowane przez robota: 612 → 447 (165 adresów `/symulator?kod=` i `?program=` zastąpiły linki z `#`).
+
+Search Console (stan danych 25.12): 408 zindeksowanych, 79 niezindeksowanych: 46 stron alternatywnych z kanonicznym (najpewniej warianty `/symulator?…`), 15 wykrytych i 15 zeskanowanych bez indeksu, 2 noindex, 1 przekierowanie.
+
+Rezerwa: arkusze stylów ok. 123 KiB na każdej stronie, z czego strona główna używa ok. jednej ósmej (podział według działów, wymaga porównania wyglądu wszystkich stron).

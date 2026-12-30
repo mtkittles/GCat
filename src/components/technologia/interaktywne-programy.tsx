@@ -1,5 +1,6 @@
 "use client";
 
+import { programHref } from "@/lib/simLink";
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { Dim, Fig, T } from "@/components/fig";
@@ -27,7 +28,7 @@ export function ProgramyDemo({ programy, tytul, widok }: { programy: DemoProgram
       <Przyciski label="Program" radio v={slug} set={setSlug} items={programy.map((x) => [x.slug, x.title])} />
       <p className="prd-patrz" aria-live="polite"><b>Na co patrzeć.</b> {p.patrz}</p>
       <SimClient key={p.slug} initial={p.src} mode={p.mode} stock={p.stock} showcase autoplay="wide" controls editable={false} view={widok} />
-      <p className="sim-open"><Link className="btn ghost" href={`/symulator?program=${p.slug}`}>Otwórz w symulatorze <span aria-hidden>↗</span></Link><span>edycja, widok 3D, narzędzia i materiał</span></p>
+      <p className="sim-open"><Link className="btn ghost" href={programHref(p.slug)}>Otwórz w symulatorze <span aria-hidden>↗</span></Link><span>edycja, widok 3D, narzędzia i materiał</span></p>
     </figure>
   );
 }

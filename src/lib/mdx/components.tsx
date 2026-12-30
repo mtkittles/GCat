@@ -94,7 +94,7 @@ export function Wzor({ f, legend, caption, kind }: { f: string; legend?: string;
   return <WzorView f={f} legend={legend} caption={caption} kind={kind} />;
 }
 
-/** Przycisk „Otwórz w symulatorze” pod animacją — ten sam program w pełnym warsztacie (`/symulator?kod=…`). */
+/** Przycisk „Otwórz w symulatorze” pod animacją — ten sam program w pełnym warsztacie (`/symulator#kod=…`). */
 export function OpenInSim({ name, ...p }: SimLink) {
   return (
     <p className="sim-open">

@@ -137,6 +137,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   const setView = (v: SimView) => (appLayout ? setLayout({ view: v }) : setLocalView(v));
   const show3d = view !== "2d";
   const [mTab, setMTab] = useState<MTab>("sim");
+  const [przelaczone, setPrzelaczone] = useState(false); // sekcje wtapiają się dopiero po przełączeniu, nie przy wczytaniu strony (LCP)
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -1733,7 +1734,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
   );
 
   return (
-    <div ref={rootRef} data-mtab={appLayout && !compact ? mTab : undefined} tabIndex={-1}
+    <div ref={rootRef} data-mtab={appLayout && !compact ? mTab : undefined} data-przelaczone={przelaczone || undefined} tabIndex={-1}
       onKeyDown={(e) => {
         const el = e.target as HTMLElement;
         if (el.closest("input, textarea, select, [contenteditable=\"true\"], .cm-editor, button, a, summary")) return;
@@ -1998,7 +1999,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
           {MTABS.map((t) => (
             <button key={t.id} type="button" aria-pressed={mTab === t.id}
               onClick={() => {
-                setMTab(t.id);
+                setMTab(t.id); setPrzelaczone(true);
                 // Na telefonie sekcja wypełnia ekran — przewijamy tak, żeby stanowisko zaczynało się pod nagłówkiem.
                 // Pozycję liczymy w następnej klatce: po zmianie zakładki znika wybór programu nad stanowiskiem.
                 requestAnimationFrame(() => {
@@ -2018,7 +2019,7 @@ export default function Simulator({ source, mode = "mill", editable = true, onSo
         <StatusCapsule id={capId} target={stageRef} active={playing || held} playing={playing} held={held}
           block={blockLabel} elapsed={secondsAt(progress, lengths, cumSecs)} total={cumSecs[cumSecs.length - 1] ?? 0}
           tool={tSlowo} mode={runMode} feed={feed} onToggle={togglePlay}
-          onBack={appLayout ? () => setMTab("sim") : undefined} />
+          onBack={appLayout ? () => { setMTab("sim"); setPrzelaczone(true); } : undefined} />
       )}
     </div>
   );

@@ -24,7 +24,7 @@ describe("droga detalu", () => {
     const o = pts(1); expect(max(o.map(([x, y]) => Math.hypot(x - KIESZEN.x, y - KIESZEN.y))) + r).toBeCloseTo(KIESZEN.d / 2, 2); expect(min(o.map((p) => p[2]))).toBe(-KIESZEN.g);
     for (const [x, y] of ROWKI.xy) { const w = pts(2).filter((p) => Math.abs(p[0] - (x + ROWKI.w / 2)) <= ROWKI.w / 2); expect([min(w.map((p) => p[0])) - r, max(w.map((p) => p[0])) + r, w[0][1] - r, w[0][2]]).toEqual([x, x + ROWKI.w, y, -ROWKI.g]); }
     const h = d.segs.filter((s) => s.op === 3 && s.hole); expect(h.map((s) => s.hole!.slice(0, 2))).toEqual(OTWORY.xy.map((p) => [...p])); expect(h.every((s) => s.pts.at(-1)![2] < -PODST.g)).toBe(true);
-    expect(TEO).toEqual({ x: 17, dx: 56, y: 15, dy: 30 }); expect(readSimLink(d.simHref.split("?")[1])!.stock).toEqual({ x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 });
+    expect(TEO).toEqual({ x: 17, dx: 56, y: 15, dy: 30 }); expect(readSimLink({ hash: d.simHref.slice(d.simHref.indexOf("#")), search: "" })!.stock).toEqual({ x: 90, y: 60, z: 12, ox: 5, oy: 5, oz: 12 });
   });
   it("frez zbiera całą półkę wokół stopnia: w narożach podstawy nic nie zostaje", () => {
     const [d] = heroDetale(), k = d.segs.filter((s) => s.op === 0 && s.cut), odl = (x: number, y: number) => Math.min(...k.flatMap((s) => s.pts.slice(1).map((b, i) => { const a = s.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy); })));

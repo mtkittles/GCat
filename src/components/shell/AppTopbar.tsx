@@ -30,7 +30,7 @@ export default function AppTopbar() {
     <header className="site-header topbar">
       <i id="postep-strony" aria-hidden />
       <div className="wrap topbar-in">
-        <Link href="/" className="topbar-brand" aria-label="GCat — pulpit"><BrandLogo height={34} /></Link>
+        <Link href="/" className="topbar-brand" aria-label="GCat — pulpit"><BrandLogo height={34} priority /></Link>
         <div className="topbar-sec">
           {Icon && <Icon aria-hidden />}
           <span>{sec?.label ?? "GCat"}</span>
