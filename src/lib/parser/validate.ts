@@ -170,7 +170,8 @@ export function validate(program: Program, dialect: "fanuc" | "sinumerik" = "fan
             out.push({ line: l.index, level: "error", msg: `Blok dojazdowy ma ${fmt(len)} mm, a promień narzędzia to ${fmt(rC)} mm. Dojazd musi być dłuższy niż promień, inaczej sterownik zgłosi przecięcie toru.` });
           }
         }
-        if (l.words.some((w) => w.letter === "Z") && !l.words.some((w) => w.letter === "X" || w.letter === "Y")) {
+        // Na tokarce (G18) oś Z leży w płaszczyźnie obróbki; kontur G72 zaczyna się ruchem tylko w Z.
+        if (l.state.plane !== 18 && l.words.some((w) => w.letter === "Z") && !l.words.some((w) => w.letter === "X" || w.letter === "Y")) {
           out.push({ line: l.index, level: "warn", msg: "Kompensacji nie da się włączyć ruchem wyłącznie w osi Z — potrzebny jest ruch w płaszczyźnie obróbki." });
         }
       }

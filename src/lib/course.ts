@@ -165,27 +165,27 @@ export const tracks: Record<Track, TrackDef> = {
         L("T3.2", "G01: przejścia zgrubne i kontur z fazami", t3_2),
         L("T3.3", "G02, G03: łuki na tokarce", t3_3),
       ] },
-      { id: "T4", title: "Korekcja promienia płytki", skill: "Włączysz korekcję promienia płytki i dobierzesz kierunek ostrza.", lessons: [
-        L("T4.1", "G41 i G42 na tokarce", t4_1),
-        L("T4.2", "Kierunek ostrza", t4_2),
+      { id: "T4", title: "Korekcja promienia ostrza", skill: "Włączysz korekcję promienia ostrza i ustalisz kierunek ostrza w tabeli.", lessons: [
+        L("T4.1", "G41, G42, G40: korekcja promienia ostrza", t4_1),
+        L("T4.2", "Kierunek ostrza: R i T w tabeli korekcji", t4_2),
       ] },
-      { id: "T5", title: "Cykle zgrubne", skill: "Stoczysz kontur zgrubnie i na gotowo cyklem G71/G70, G72 albo CYCLE95.", lessons: [
-        L("T5.1", "G71 i G70", t5_1),
-        L("T5.2", "G72 — planowanie", t5_2),
-        L("T5.3", "CYCLE95 w Sinumeriku", t5_3),
+      { id: "T5", title: "Cykle zgrubne", skill: "Zaprogramujesz obróbkę zgrubną i wykańczającą cyklami G71, G72 i G70 albo CYCLE95.", lessons: [
+        L("T5.1", "G71, G70: cykl zgrubny i wykańczający", t5_1),
+        L("T5.2", "G72: przejścia poprzeczne", t5_2),
+        L("T5.3", "CYCLE95: obróbka konturu na SINUMERIK", t5_3),
       ] },
-      { id: "T6", title: "Rowki i wiercenie osiowe", skill: "Wytoczysz rowek cyklem G75 i wywiercisz otwór osiowy cyklem G74.", lessons: [
-        L("T6.1", "G75 — rowki", t6_1),
-        L("T6.2", "G74 — wiercenie osiowe", t6_2),
+      { id: "T6", title: "Rowki i wiercenie osiowe", skill: "Zaprogramujesz rowek cyklem G75 i otwór w osi przedmiotu cyklem G74.", lessons: [
+        L("T6.1", "G75: toczenie rowków", t6_1),
+        L("T6.2", "G74: wiercenie w osi", t6_2),
       ] },
-      { id: "T7", title: "Gwintowanie", skill: "Nagwintujesz czop cyklem G76 albo przejściami G32.", lessons: [
-        L("T7.1", "G76 — cykl gwintowania", t7_1),
-        L("T7.2", "G32 i G33", t7_2),
+      { id: "T7", title: "Toczenie gwintu", skill: "Wykonasz gwint zewnętrzny cyklem G76 albo przejściami G32.", lessons: [
+        L("T7.1", "G76: cykl toczenia gwintu", t7_1),
+        L("T7.2", "G32, G33: jedno przejście gwintu", t7_2),
       ] },
       { id: "T8", title: "Podprogramy", skill: "Przeniesiesz powtarzalny fragment programu tokarskiego do podprogramu.", lessons: [
-        L("T8.1", "Podprogramy na tokarce", t8_1),
+        L("T8.1", "M98, M99: podprogram na tokarce", t8_1),
       ] },
-      { id: "T9", title: "Zadanie końcowe", skill: "Napiszesz od pustej strony program toczenia nowego wałka — z innymi średnicami i nożem o innym promieniu ostrza.", lessons: [
+      { id: "T9", title: "Zadanie końcowe", skill: "Napiszesz cały program toczenia wałka o nowych średnicach, z nożami o innym promieniu naroża.", lessons: [
         L("T9.1", "Zadanie końcowe: nowy wałek", t9_1),
       ] },
     ],

@@ -766,7 +766,7 @@ M99`,
     202: { kind: "turning", name: "Nóż wykańczający VBMT 160404", d: 0.4, angle: 93, shape: "V" },
     303: { kind: "grooving", name: "Nóż do rowków 3 mm", d: 3 },
     404: { kind: "threading", name: "Nóż do gwintów 60°", angle: 60 },
-    505: { kind: "drill", name: "Wiertło ⌀8", d: 8 }
+    505: { kind: "drill", name: "Wiertło ⌀8 HSS-E", d: 8 }
     },
     src: `O2001 (WALEK STOPNIOWANY - GCAT)
 (PUNKT W: OS OBROTU I CZOLO WALKA)
@@ -828,8 +828,8 @@ G00 X44.
 (OTWOR OSIOWY FI8 GL.15)
 G28 U0.
 G28 W0.
-T0505 (WIERTLO FI8)
-G97 S1200 M03
+T0505 (WIERTLO FI8 HSS-E)
+G97 S600 M03
 G00 X0. Z2.
 G74 R0.5
 G74 Z-15. Q3000 F0.08
@@ -1140,7 +1140,7 @@ M30`,
     lesson: L("toczenie", "T5.2"),
     ops: [
       { t: 101, op: "Planowanie i piasta ⌀30 zgrubnie", how: "G72 W2 R0,5 — przejścia poprzeczne" },
-      { t: 202, op: "Piasta na gotowo", how: "G70 P10 Q20" },
+      { t: 202, op: "Piasta na gotowo", how: "G41 + G70 P10 Q20" },
       { t: 505, op: "Otwór ⌀16 przez piastę", how: "G74 Q4000" },
       { t: 606, op: "Wytaczanie ⌀20 z fazą 1 × 45°", how: "G71 wewnętrzny (U−0,3) i G70" },
       { t: 303, op: "Odcięcie kołnierza", how: "G01 X18 — do otworu" },
@@ -1174,8 +1174,9 @@ G28 U0.
 G28 W0.
 T0202 (NOZ WYKANCZAJACY VBMT 160404)
 G96 S220 M03
-G00 X64. Z2.
+G41 G00 X64. Z2.
 G70 P10 Q20
+G40 G00 X66. Z5.
 G28 U0.
 G28 W0.
 (OTWOR FI16 PRZEZ PIASTE)

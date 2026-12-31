@@ -44,7 +44,7 @@ function MillState({ lessonId }: { lessonId: string }) {
   return (
     <Fig bezOpisow id={`ps-${lessonId}`} code="XY" title={`Stan płytki po lekcji ${lessonId}, widok z góry`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
-      caption={<>Na pomarańczowo jest to, co program obrabia od tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
+      caption={<>Na pomarańczowo jest to, co program obrabia od tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obejmuje już całą obróbkę."}</>}>
       {(c) => (
         <g>
           {has("contour")
@@ -95,7 +95,7 @@ function LatheState({ lessonId }: { lessonId: string }) {
   return (
     <Fig bezOpisow id={`ps-${lessonId}`} code="⌀" title={`Stan wałka po lekcji ${lessonId}, widok z boku`} h={224}
       notes={<Notes done={done} lessonId={lessonId} />}
-      caption={<>{has("hole") ? "Wałek w widoku, przy otworze przekrój cząstkowy. " : "Wałek w widoku. "}Linia przerywana to pręt ⌀40, pomarańczowa to kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obrabia już cały detal."}</>}>
+      caption={<>{has("hole") ? "Wałek w widoku, przy otworze przekrój cząstkowy. " : "Wałek w widoku. "}Linia przerywana to pręt ⌀40, pomarańczowa to kontur po tej lekcji. {next ? <>Następny element: {next.label} (lekcja {next.since}).</> : "Program obejmuje już całą obróbkę."}</>}>
       {(c) => (
         <g>
           <rect x={m.X(-62)} y={m.Y(20)} width={62 * m.u} height={40 * m.u} className="stock-out" />

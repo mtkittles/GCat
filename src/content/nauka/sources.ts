@@ -61,7 +61,7 @@ export const sources: Record<string, Source> = {
     edition: "01", number: "B-64604EN-1/01", control: "Fanuc 0i-TF, kody ISO, system A",
     url: "https://www.vmclathe.com/wp-content/uploads/2024/06/Fanuc-controller-%E5%8F%91%E9%82%A3%E7%A7%91%E8%8B%B1%E6%96%87.pdf", accessed: "12/2026",
     note: "Kopia instrukcji w serwisie dostawcy maszyn, nie na stronie FANUC.",
-    internal: "Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L.",
+    internal: "Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L. WebFetch (30.12.2026), kopia drivesul.com.br: typ konturu z pierwszego bloku s. 55–56 (alarmy PS0064, PS0329), F, S, T w G70 s. 53 i 74, korekcja poza blokami P–Q s. 62–63, G74 i G75 s. 78–81 (Δi, Δk bez kropki), zatrzymanie posuwu w G76 s. 86–87, brak korekcji w G74–G76 i G92 s. 89 i 164, kierunki ostrza s. 155–156 (bez wzmianki o położeniu głowicy), strona G41 i G42 s. 157, łuk przy włączaniu korekcji: PS0034, s. 166.",
   },
   "haas-g76-tokarka": {
     id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
@@ -91,6 +91,25 @@ export const sources: Record<string, Source> = {
     title: "Pomiary gwintów — instrukcja do ćwiczeń laboratoryjnych, Zachodniopomorski Uniwersytet Technologiczny w Szczecinie", edition: "2019",
     url: "https://pmajda.zut.edu.pl/fileadmin/insrtukcje_dyd/Pomiary_gwintow_2019.pdf", accessed: "12/2026",
     internal: "Potwierdzone WebFetch (30.12.2026): s. 4 — „literami Ph i wartością skoku, literą P i wartością podziałki”, przykład M20xPh3P1,5 (gwint dwuzwojny, skok 3, podziałka 1,5); s. 5 — podziałka P to odległość między wierzchołkami gwintu, dla gwintu jednokrotnego równa skokowi.",
+  },
+  "sandvik-toczenie-poradnik": {
+    id: "sandvik-toczenie-poradnik", short: "Sandvik Coromant — poradnik toczenia", author: "Sandvik Coromant",
+    title: "General turning — poradnik techniczny C-1020:18", number: "C-1020:18",
+    url: "https://coromantstrgprod.blob.core.windows.net/files/sitecollectiondocuments%2Fdownloads%2Fglobal%2Ftechnical%20guides%2Fen-gb%2Fc-1020-18.pdf", accessed: "12/2026",
+    internal: "Potwierdzone WebFetch (30.12.2026), s. 6: ap nie mniejsze niż 2/3 promienia naroża; największy posuw dla RE 0,4: 0,25–0,35 mm/obr, dla 0,8: 0,4–0,7 mm/obr.",
+  },
+  "sandvik-rowki-zewnetrzne": {
+    id: "sandvik-rowki-zewnetrzne", short: "Sandvik Coromant — rowki zewnętrzne", author: "Sandvik Coromant",
+    title: "External grooving — wcięcia wielokrotne, toczenie wgłębne i po rampie (strona producenta)",
+    url: "https://www.sandvik.coromant.com/en-us/knowledge/parting-and-grooving/external-grooving", accessed: "12/2026",
+    poznane: "fragmenty",
+    internal: "Wynik wyszukiwarki (30.12.2026): grzbiety zostawione na ostatnie wcięcia mają być węższe niż płytka, CW − 2 × promień naroża.",
+  },
+  "hoffmann-hsse-8": {
+    id: "hoffmann-hsse-8", short: "Hoffmann Group — wiertło HSS-E ⌀8", author: "Hoffmann Group",
+    title: "HSS-E jobber drill, TiAlN, ⌀8 mm (karta produktu)", number: "114580 8",
+    url: "https://hoffmann-group.com/p/114580-8", accessed: "12/2026",
+    internal: "Wynik wyszukiwarki (30.12.2026): kąt 118°, DIN 338, stal < 900 N/mm²: 35, stal < 1100 N/mm²: 16; jednostka m/min z karty PDF tego samego typu ⌀8,4 (zoro.com). Posuw 0,09 mm/obr podany dla stali nierdzewnej powyżej 900 N/mm².",
   },
   "patent-mns-wior": {
     id: "patent-mns-wior", short: "US 6 764 645 — wtrącenia MnS a łamanie wióra", author: "USPTO",
@@ -194,6 +213,7 @@ export const sources: Record<string, Source> = {
     title: "SINUMERIK 840D/840Di/810D/FM-NC — Programming Guide, Cycles (PGZ)",
     edition: "04/2000",
     control: "cykle języka natywnego (starsza składnia)",
+    internal: "MID w promieniu albo średnicy: _ZSD[0] = 1 lub 2, wynik wyszukiwarki (30.12.2026) z tej instrukcji; strona 4-212 z indeksu dokumentu. FALX: tylko „bez znaku”, promień czy średnica nierozstrzygnięte.",
     url: "https://cache.industry.siemens.com/dl/files/500/109439500/att_829866/v1/PGZ_0400_en.pdf",
     accessed: "10/2026",
   },

@@ -36,10 +36,34 @@ Definicji z paczki 1 pilnuje `tests/raport-jezyk-p0.test.ts`.
 | M05 | `tolerancje-polozenia` | „położenie nigdy nie wychodzi mniejsze od kierunku” | tylko dla tych samych punktów, baz i kształtu pola; podwojenie przy polu symetrycznym | źródła artykułu | zrobione |
 | 6.2 | `dokladnosc-obrobki` | „Frez nie zrobi otworu H7” | zależy od procesu i dokładności potwierdzonej pomiarami | źródła artykułu | zrobione |
 | sekcja 8, Labs | `labs/wiertlo-pod-gwint` | średnica wiertła jako D₁ gotowego gwintu | D₁ zależy od rzeczywistego otworu i materiału, gotowy gwint ocenia pomiar | iso965-1, rozdz. 5.2 | zrobione |
-| T20, T21, T23 | T7.1, T7.2, T9.1 | rozbieg i G96, „skok F”, „o 2·rε za oś” | | | w paczce 2 |
+| T20, T21, T23 | T7.1, T7.2, T9.1 | rozbieg i G96, „skok F”, „o 2·rε za oś” | tabela paczki 2 | | zrobione w paczce 2 |
 
 Poza raportem poprawione przy okazji: karta `g71-g70` („warstwami wzdłuż konturu”, a warstwy G71 są równoległe do osi Z)
 i opis F6.2 w `CLAUDE.md` (rampa ma ok. 2°, nie 4°).
+
+## Paczka 2: toczenie T4–T9 (11 lekcji)
+
+Lekcje przepisane w całości według `docs/jezyk.md`, rachunków i programów pilnuje `tests/lekcje-t4-t9.test.ts`.
+
+| ID | Plik | Przed | Po | Źródło | Status |
+|---|---|---|---|---|---|
+| T13 | `nauka/t4-1.ts` | punkt P „jedzie”, kształt „wychodzi przesunięty” | program podaje położenie teoretycznego wierzchołka P, a naroże dotyka fazy w innym miejscu: odchyłka kształtu 0,414 · rε | fanuc-0if-tokarka, rozdz. 5 | zrobione |
+| T14 | `nauka/t4-2.ts` | numer kierunku bez warunku, skutki błędnych wpisów opisowo | T określa położenie P względem środka naroża w przyjętym układzie; skutki policzone (T2 zamiast T3 przy R0,4: średnice większe o 1,6 mm) | fanuc-0if-tokarka, rozdz. 5.2.2, s. 155–156 | zrobione |
+| T15 | `nauka/t5-1.ts` | „cykl sam robi”, „pierwsza warstwa ma głębokość U” | zapis dwublokowy, typ I i II, F i S w konturze dopiero w G70, korekcja poza blokami P–Q; warstwy liczone od punktu początkowego, więc z X42 pierwsza ma 1 mm | fanuc-0if-tokarka, rozdz. 4.2.1, s. 53–63 | zrobione |
+| T16 | `nauka/t5-2.ts` | „materiał długi i płytki” | naddatek rozłożony wzdłuż osi albo na promieniu, liczba przejść z założeniami; przed G70 korekcja G41, bo kontur biegnie w stronę czoła | fanuc-0if-tokarka, rozdz. 4.2.2 i 5.2.4 | zrobione |
+| T17 | `nauka/t5-3.ts` | MID i FALX zawsze w promieniu, kontur w podprogramie od Z0 | dla MID decyduje `_ZSD[0]`, promień jest założeniem przykładu; kontur od Z2, jak w G71 | sinumerik-cycles (z fragmentu) | zrobione, FALX do weryfikacji |
+| T18 | `nauka/t6-1.ts` | „wycofanie R łamie wiór”, krawędź noża bez nazwy | naroże odniesienia, rowek wybiegowy, wycofanie „ma ułatwić łamanie wióra” | fanuc-0if-tokarka, rozdz. 4.2.6; sandvik-rowki-zewnetrzne (z fragmentu) | zrobione |
+| T19 | `nauka/t6-2.ts`, program wałka | wiertło „stoi”, „czubek”, S1200 (30 m/min) bez materiału wiertła | wiertło nieruchome obrotowo, wierzchołek, stożek ok. 0,3 · D; wiertło HSS-E ⌀8, S600 F0.08 (ok. 15 m/min) | hoffmann-hsse-8: 16 m/min dla stali do 1100 N/mm² | zrobione |
+| T20 | `nauka/t7-1.ts` | gwint „nie da się” wykonać jednym przejściem, każde przejście zaczyna się w Z5, nóż przy G96 „nie trafi w zwój” | gwint jednokrotny, zwykle kilka przejść; początek przesuwa się z głębokością; przy zmiennych obrotach skok jest niewłaściwy; rozbieg 5 mm jako założenie; zatrzymanie posuwu zależy od sterowania | fanuc-0if-tokarka, rozdz. 4.2.7, s. 82–87 | zrobione |
+| T21 | `nauka/t7-2.ts` | „skok F” dla G32 i G33, pięć przejść: drugie i trzecie z przekrojem 2,4 i 2,9 razy większym od pierwszego | Fanuc F, SINUMERIK K; sześć przejść z rozkładu producenta płytek; gwint wielokrotny Ph = z · P i kąt Q | sandvik-wzory-gwinty, fanuc-0if-tokarka, rozdz. 3.2 i 3.6 | zrobione |
+| T22 | `nauka/t8-1.ts` | „L razy”, „przebieg” | wykonanie podprogramu, `M98 P3000 L3` albo `M98 P33000` zależnie od sterowania, końcowe położenie i kod modalny po powrocie | emco-fanuc-21mb, fanuc-0if-opis | zrobione |
+| T23 | `nauka/t9-1.ts` | „przejechać za oś o 2 · rε” | punkt P mija oś o rε, w średnicy X = −2 · rε, przy kierunku ostrza 3 i wyłączonej korekcji; średnica w konturze typu I nie maleje | fanuc-0if-tokarka, rozdz. 4.2.1 | zrobione |
+
+Decyzje Łukasza (2026-12-30): wiertło HSS-E ⌀8 z S600; sześć przejść G32 według Sandvik; naddatek 0,2 mm na stronę przy R0,4 zostaje,
+a T5.1 podaje zalecenie producenta (co najmniej 2/3 promienia naroża); grafiki T5.1 (warstwy G71), T6.1 (naroże odniesienia), T7.1 (przejścia G76).
+
+Przy okazji: walidator nie zgłasza już na tokarce uwagi o korekcji włączanej ruchem tylko w osi Z (w płaszczyźnie G18 to poprawny ruch),
+program `kolnierz-g72` w galerii wykańcza piastę z G41, a karta G76 ma nową grafikę przejść.
 
 ## Odstępstwa od raportu
 
@@ -53,6 +77,7 @@ i opis F6.2 w `CLAUDE.md` (rampa ma ok. 2°, nie 4°).
 ## Do weryfikacji
 
 - Karty bez żadnego źródła (paczka 4): g15-g16, g22-g23, g31, g34, g43-4, g68-g69, g68-2-g53-1, m19, m41-m44, m48-m49, cycle800, traori.
-- T17 (CYCLE95 i CYCLE952, wersja cyklu), M01 (wydanie normy przy Rz i λc).
+- T17: FALX w CYCLE95 (promień czy średnica) i parametry CYCLE952 w danej wersji; M01 (wydanie normy przy Rz i λc).
 - `/kalkulator/czas-obrobki`: czy dojazd po wymianie narzędzia nie jest liczony dwa razy (paczka 8).
-- Źródło `haas-g43`: potwierdzone fragmentami, strony nie otwarto w całości.
+- Źródła znane z fragmentów, nieotwarte w całości: `haas-g43`, `sandvik-rowki-zewnetrzne`, `_ZSD[0]` w `sinumerik-cycles`, jednostka prędkości w `hoffmann-hsse-8`.
+- Wytaczanie w programie `kolnierz-g72` nadal bez korekcji promienia (paczka 8).

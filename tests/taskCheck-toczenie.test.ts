@@ -60,7 +60,7 @@ describe("zaliczanie zadań toczenia — kontrprzykłady z audytu (R7–R16)", (
     expect(failed("T5.1", src)).toContain("Wykańczanie G70 nożem T0202");
   });
   it("R14 T6.2: wiercenie przy G96", () => {
-    expect(failed("T6.2", swap(sol("T6.2"), "G97 S1200 M03", "G50 S3000\nG96 S200 M03"))).toContain("Wiercenie G74 przy stałych obrotach (G97)");
+    expect(failed("T6.2", swap(sol("T6.2"), "G97 S600 M03", "G50 S3000\nG96 S200 M03"))).toContain("Wiercenie G74 przy stałych obrotach (G97)");
   });
   it("R15 T7.1: gwint przy G96", () => {
     expect(failed("T7.1", swap(sol("T7.1"), "G97 S1200 M03", "G50 S3000\nG96 S120 M03"))).toContain("Gwint G76 przy stałych obrotach (G97)");

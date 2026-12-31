@@ -1,4 +1,5 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { NarozeRowka } from "@/components/figs-lazy";
 import { Noz, Walek, Wiertlo } from "@/components/fig-narzedzia";
 import { Urwanie } from "@/components/fig-tokarka";
 
@@ -12,9 +13,8 @@ export function ReliefGroove() {
   const R: [number, number, number, number] = [-25, -11, 6.5, 17.5];
   const m = mapper(R, [14, 6, 332, 214]);
   return (
-    <Fig id="t61gr" code="G75" title="Podcięcie 4 × ⌀17 nożem szerokim na 3 mm" h={240} legend={["walek", "noz", ["cons", "nóż w drugim wcięciu"]]}
-      notes={<><Code k="acc">1. wcięcie: Z−19</Code><Code k="acc">2. wcięcie: Z−20</Code><Code k="con">P — lewe naroże</Code></>}
-      caption={<>Nóż zmierzony na lewym narożu, więc Z w programie to położenie jego lewej krawędzi. Rowek jest szerszy niż nóż: wcięcie w Z−19 obrabia Z−19…−16, drugie w Z−20 dochodzi do stopnia.</>}>
+    <Fig id="t61gr" code="G75" title="Podcięcie 4 × ⌀17 nożem o szerokości 3 mm" h={240} legend={["walek", ["noz", "nóż w pierwszym wcięciu"], ["cons", "nóż w drugim wcięciu"], "rap"]}
+      caption={<>Punkt P to lewe naroże noża, którego położenie podaje Z. Pierwsze wcięcie sięga do Z−16, a drugie do czoła stopnia.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={[[-11, 10], [-16, 10], [-16, 8.5], [-20, 8.5], [-20, 14], [-21, 15], [-25, 15]]} polowa od={6.5} urwany />
@@ -24,12 +24,15 @@ export function ReliefGroove() {
           <Dim x1={m.X(-20)} y1={m.Y(10)} x2={m.X(-16)} y2={m.Y(10)} off={-m.u * 0.6} label="4" c={c} cls="t-mono" />
           <Dim x1={m.X(-14)} y1={m.Y(8.5)} x2={m.X(-14)} y2={m.Y(10)} label="1,5" c={c} lside={1} cls="t-mono" />
           <line x1={m.X(-16)} y1={m.Y(8.5)} x2={m.X(-13)} y2={m.Y(8.5)} className="p-cons" />
-          <T x={m.X(-15.6)} y={m.Y(11.6)} cls="t-mut">⌀20 pod gwint</T>
+          <T x={m.X(-14.6)} y={m.Y(10) - 8} cls="t-mut">czop ⌀20</T>
           <T x={m.X(-18)} y={m.Y(7.3)} anchor="middle" cls="t-mono t-b">⌀17</T>
           <T x={m.X(-24.6)} y={m.Y(16)} cls="t-mut">stopień ⌀30</T>
           <Step x={m.X(-17.5)} y={m.Y(14)} n={1} />
           <Step x={m.X(-17.5)} y={m.Y(9.4)} n={2} />
-          <Step x={m.X(-19.5)} y={m.Y(16.6)} n={3} />
+          <Step x={m.X(-19.5)} y={m.Y(15.6)} n={3} />
+          <line x1={m.X(-15.4)} y1={m.Y(13)} x2={m.X(-15.4)} y2={m.Y(17.2)} className="p-rap thick" markerEnd={c.a("rap")} />
+          <Step x={m.X(-15.4) + 14} y={m.Y(15)} n={4} />
+          <T x={m.X(-15.4) + 26} y={m.Y(15) + 4} cls="t-rap t-mono t-sm">X44</T>
         </g>
       )}
     </Fig>
@@ -40,9 +43,10 @@ export function ReliefGroove() {
 export function GroovePeck() {
   const X = (z: number) => 90 + z * 30, Y = (r: number) => 30 + (11 - r) * 55;
   return (
-    <Fig id="t61pk" code="P R" title="Jedno wcięcie G75 — schemat, skala powiększona" h={200} legend={["cut", "rap"]}
-      notes={<><Code k="cut">P1500 — 1,5 mm na stronę</Code><Code k="rap">R0.5 — wycofanie</Code></>}
-      caption={<>Nóż wcina się o P i cofa o R, żeby złamać wiór, a na dnie wraca szybko do średnicy startowej i przesuwa się o Q. P i Q podaje się bez kropki, w mikrometrach (system 0,001 mm): P1500 = 1,5 mm.</>}>
+    <Fig id="t61pk" code="P R" title="Jedno wcięcie cyklu G75" h={200} legend={["cut", "rap"]}
+      znak="bez skali" znakOpis="Kolejne ruchy są odsunięte od siebie, aby było je widać. W rzeczywistości nóż porusza się po jednej linii w osi X."
+      notes={<><Code k="cut">P1500: wejście 1,5 mm na stronę</Code><Code k="rap">R0.5: wycofanie 0,5 mm</Code></>}
+      caption={<>Po każdym wejściu nóż wycofuje się o R. Z dna wraca do średnicy początkowej i przesuwa się o Q do następnego wcięcia.</>}>
       {() => (
         <g>
           <line x1={X(0)} y1={Y(11)} x2={X(0)} y2={Y(9.5) - 3} className="p-cut thick" markerEnd="url(#t61pk-a-cut)" />
@@ -50,10 +54,10 @@ export function GroovePeck() {
           <line x1={X(0) + 16} y1={Y(10)} x2={X(0) + 16} y2={Y(8.5) - 3} className="p-cut thick" markerEnd="url(#t61pk-a-cut)" />
           <line x1={X(0) + 24} y1={Y(8.5)} x2={X(0) + 24} y2={Y(11) + 3} className="p-rap" markerEnd="url(#t61pk-a-rap)" />
           {[11, 10, 9.5, 8.5].map((r) => <line key={r} x1={X(0) - 30} y1={Y(r)} x2={X(0) + 60} y2={Y(r)} className="p-ext" />)}
-          <T x={X(0) + 66} y={Y(11) + 4} cls="t-mono">⌀22 — start</T>
-          <T x={X(0) + 66} y={Y(10) + 4} cls="t-mono t-rap">⌀20 — po wycofaniu</T>
-          <T x={X(0) + 66} y={Y(9.5) + 4} cls="t-mono t-cut">⌀19 — 1. wejście</T>
-          <T x={X(0) + 66} y={Y(8.5) + 4} cls="t-mono t-cut t-b">⌀17 — dno</T>
+          <T x={X(0) + 66} y={Y(11) + 4} cls="t-mono">⌀22: początek</T>
+          <T x={X(0) + 66} y={Y(10) + 4} cls="t-mono t-rap">⌀20: po wycofaniu</T>
+          <T x={X(0) + 66} y={Y(9.5) + 4} cls="t-mono t-cut">⌀19: 1. wejście</T>
+          <T x={X(0) + 66} y={Y(8.5) + 4} cls="t-mono t-cut t-b">⌀17: dno</T>
         </g>
       )}
     </Fig>
@@ -66,9 +70,8 @@ export function AxialDrill() {
   const m = mapper(R, [12, 6, 336, 196]);
   const st = 4 / Math.tan((59 * Math.PI) / 180);          // stożek wiertła ⌀8 o kącie 118°
   return (
-    <Fig id="t62dr" code="G74" title="Wiercenie w osi: G74 z wejściami po 3 mm" h={212} legend={["dim", ["stock", "przekrój przez otwór"], ["noz", "wiertło"]]}
-      notes={<><Code k="cut">G74 Z-15. Q3000 F0.08</Code><Code k="con">G97 S1200</Code></>}
-      caption={<>Wiertło stoi w osi (X0), a G74 wchodzi po Q = 3 mm, cofa się o R i wchodzi dalej, aż czubek dojdzie do Z−15. Obroty stałe (G97), bo w osi średnica jest zerowa.</>}>
+    <Fig id="t62dr" code="G74" title="Otwór ⌀8 w osi wałka" h={212} legend={["dim", ["stock", "przekrój przez otwór"], ["noz", "wiertło"]]}
+      caption={<>Oś wiertła pokrywa się z osią obrotu, czyli z X0. Z−15 to położenie wierzchołka, a pełna średnica kończy się wcześniej.</>}>
       {(c) => (
         <g>
           <path d={`M ${m.X(-20)} ${m.Y(10)} H ${m.X(0)} V ${m.Y(-10)} H ${m.X(-20)}`} fill={c.hatch} className="p-con" />
@@ -95,9 +98,9 @@ export function DrillPecks() {
   const X = (z: number) => 318 - (2 - z) * 16, row = (i: number) => 52 + i * 24;
   const ends = [-1, -4, -7, -10, -13, -15];
   return (
-    <Fig id="t62pk" code="Q R" title="G74 Z-15. Q3000: wejścia od Z2 do Z−15" h={236} legend={["cut", "rap"]}
-      notes={<><Code k="con">1  G97 S1200 M03</Code><Code k="rap">2  G00 X0. Z2.</Code><Code k="acc">3  G74 R0.5 · 4  G74 Z-15. Q3000 F0.08</Code></>}
-      caption={<>Każdy wiersz to jedno wejście czubka od Z2: po 3 mm z wycofaniem o 0,5 mm, ostatnie krótsze — do Z−15. Na końcu powrót ruchem szybkim do Z2.</>}>
+    <Fig id="t62pk" code="Q R" title="Wejścia cyklu G74 od Z2 do Z−15" h={236} legend={["cut", "rap"]}
+      znak="bez skali" znakOpis="Kolejne wejścia są narysowane jedno pod drugim, aby było je widać. Wiertło porusza się cały czas w osi X0."
+      caption={<>Jeden wiersz to jedno wejście wierzchołka wiertła. Ostatnie jest krótsze, bo do dna zostają 2 mm.</>}>
       {(c) => (
         <g>
           <line x1={X(0)} y1={34} x2={X(0)} y2={row(5) + 12} className="p-cons" />
@@ -120,7 +123,7 @@ export function DrillPecks() {
           <Step x={X(-4) + 2} y={row(1) + 16} n={3} />
           <Step x={X(-15) + 14} y={row(5) + 24} n={4} />
           <Step x={X(2)} y={row(5) + 24} n={1} />
-          <T x={X(2) - 12} y={row(5) + 28} anchor="end" cls="t-mono t-sm">G97 S1200</T>
+          <T x={X(2) - 12} y={row(5) + 28} anchor="end" cls="t-mono t-sm">G97 S600</T>
         </g>
       )}
     </Fig>
@@ -129,6 +132,7 @@ export function DrillPecks() {
 
 export const t6Figs = {
   "t61-groove": () => <ReliefGroove />,
+  "t61-naroze": () => <NarozeRowka />,
   "t61-peck": () => <GroovePeck />,
   "t62-drill": () => <AxialDrill />,
   "t62-pecks": () => <DrillPecks />,

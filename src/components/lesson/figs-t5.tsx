@@ -1,11 +1,12 @@
-import { Code, Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { Fig, mapper, Pt, Step, T } from "@/components/fig";
+import { WarstwyG71 } from "@/components/figs-lazy";
 import { Walek, type Profil } from "@/components/fig-narzedzia";
+import { KONTUR, warstwy } from "@/lib/warstwy-g71";
 
 /* Rysunki modułu T5 — cykle zgrubne. Z w prawo, X (promień) w górę. */
 
 type M = ReturnType<typeof mapper>;
 const P = (m: M, z: number, r: number) => `${m.X(z)},${m.Y(r)}`;
-const PROF: [number, number][] = [[2, 7], [-1, 10], [-20, 10], [-20, 14], [-21, 15], [-40, 15], [-40, 18], [-55, 18], [-55, 21]];
 
 /** kołnierz ⌀60 z piastą ⌀30 */
 const KOLNIERZ: Profil = [[0, 14], [-1, 15], [-15, 15], [-15, 30], [-18, 30]];
@@ -13,20 +14,16 @@ const KOLNIERZ: Profil = [[0, 14], [-1, 15], [-15, 15], [-15, 30], [-18, 30]];
 /* ================= T5.1: przebieg G71 ================= */
 export function G71Passes() {
   const R: [number, number, number, number] = [-60, 6, -1, 23];
-  const m = mapper(R, [10, 6, 340, 206]);
-  const levels = [19, 17, 15, 13, 11, 9];
-  const zEnd = (r: number) => (r > 18.2 ? -54.9 : r > 15.2 ? -39.9 : r > 10.2 ? -19.9 : -0.9);
+  const m = mapper(R, [10, 10, 340, 134]);
   return (
-    <Fig id="t51gp" code="G71" title="G71: przejścia wzdłużne aż do konturu z naddatkiem" h={232} legend={["rap", "cut", "acc", "walek"]}
-      notes={<><Code k="acc">G71 U2. R0.5</Code><Code k="acc">G71 P10 Q20 U0.4 W0.1 F0.3</Code></>}
-      caption={<>Z punktu A cykl schodzi warstwami po U = 2 mm, wycofuje się pod 45° o R = 0,5, a na końcu przechodzi raz po konturze z naddatkiem (pomarańczowy). Kontur gotowy wykona G70 nożem wykańczającym.</>}>
+    <Fig id="t51gp" code="G71" title="Przejścia cyklu G71 na wałku" h={156} legend={["rap", "cut", ["acc", "kontur z naddatkiem"], "walek"]}
+      caption={<>Każda warstwa kończy się na konturze z naddatkiem. Nóż wycofuje się o 0,5 mm i wraca przed czoło.</>}>
       {() => (
         <g>
           <path d={`M ${m.X(-60)} ${m.Y(20)} H ${m.X(0)} V ${m.Y(0)}`} className="stock-out" />
-          <Walek m={m} pts={[[0, 9], ...PROF.slice(1, 7), [-60, 18]]} polowa urwany />
+          <Walek m={m} pts={[[0, 9], ...KONTUR.slice(1, 9), [-60, 18]]} polowa urwany />
           <line x1={m.X(-60)} y1={m.Y(0)} x2={m.X(6)} y2={m.Y(0)} className="axis-c" />
-          {levels.map((r) => {
-            const ze = zEnd(r);
+          {warstwy(2, 42).map(({ r, z: ze }) => {
             return (
               <g key={r}>
                 <line x1={m.X(2)} y1={m.Y(r)} x2={m.X(ze)} y2={m.Y(r)} className="p-cut" />
@@ -35,7 +32,7 @@ export function G71Passes() {
               </g>
             );
           })}
-          <polyline points={PROF.map(([z, r]) => P(m, z + 0.1, r + 0.2)).join(" ")} className="p-acc" style={{ fill: "none" }} />
+          <polyline points={KONTUR.map(([z, r]) => P(m, z + 0.1, r + 0.2)).join(" ")} className="p-acc" style={{ fill: "none" }} />
           <Pt x={m.X(2)} y={m.Y(21)} label="A" pos="nw" cls="t-mono t-b" dot="pt-acc" />
           <T x={m.X(-57)} y={m.Y(21.4)} cls="t-mut t-sm">pręt ⌀40</T>
           <Step x={m.X(5)} y={m.Y(23)} n={1} />
@@ -61,8 +58,8 @@ export function CycleLayout() {
   let y = 10;
   const boxes = rows.map((r) => { const h = 12 + r.l.length * 15; const b = { ...r, y, h }; y += h + 6; return b; });
   return (
-    <Fig id="t51ly" code="P Q" title="Kontur zapisany raz, użyty dwa razy" h={y + 6}
-      caption={<>G71 odczytuje kontur z bloków N10–N20, ale ich nie wykonuje — program po cyklu przechodzi od razu za N20. G70 wykonuje te same bloki na gotowo, z posuwem F0.1 zapisanym w konturze.</>}>
+    <Fig id="t51ly" code="P Q" title="Budowa programu z cyklami G71 i G70" h={y + 6}
+      caption={<>Kontur N10–N20 jest zapisany raz, a korzystają z niego oba cykle. Po cyklu G71 program przechodzi do bloku za N20.</>}>
       {() => (
         <g>
           {boxes.map((b) => (
@@ -85,9 +82,8 @@ export function G72Passes() {
   const m = mapper(R, [30, 6, 300, 210]);
   const levels = [0, -2, -4, -6, -8, -10, -12, -14];
   return (
-    <Fig id="t52gp" code="G72" title="G72: przejścia poprzeczne — kołnierz z pręta ⌀60" h={232} legend={["rap", "cut", "acc", "walek"]}
-      notes={<><Code k="acc">G72 W2. R0.5</Code><Code k="acc">G72 P10 Q20 U0.4 W0.1 F0.25</Code></>}
-      caption={<>Piasta ⌀30 długa na 15 mm i kołnierz ⌀60: G72 schodzi warstwami w Z po W = 2 mm, a każdą warstwę toczy poprzecznie do konturu piasty. Przy detalu krótkim i szerokim to wydajniejsze niż długie, płytkie przejścia G71.</>}>
+    <Fig id="t52gp" code="G72" title="Przejścia cyklu G72 na kołnierzu" h={232} legend={["rap", "cut", ["acc", "kontur z naddatkiem"], "walek"]}
+      caption={<>Kolejne przejścia są oddalone o 2 mm w osi Z. W każdym nóż przesuwa się od zewnątrz do piasty ⌀30.</>}>
       {() => (
         <g>
           <path d={`M ${m.X(-15)} ${m.Y(30)} H ${m.X(0)} V ${m.Y(14)}`} className="stock-out" />
@@ -101,7 +97,7 @@ export function G72Passes() {
             </g>
           ))}
           <polyline points={`${P(m, -14.9, 32.2)} ${P(m, -14.9, 15.2)} ${P(m, -0.9, 15.2)} ${P(m, 0.1, 14.2)}`} className="p-acc" style={{ fill: "none" }} />
-          <Pt x={m.X(2)} y={m.Y(32)} label="A — X64 Z2" pos="ne" cls="t-mono t-b" dot="pt-acc" />
+          <Pt x={m.X(2)} y={m.Y(32)} label="A: X64 Z2" pos="ne" cls="t-mono t-b" dot="pt-acc" />
           <T x={m.X(-17.5)} y={m.Y(26)} cls="t-mut t-sm">kołnierz</T>
           <T x={m.X(-7)} y={m.Y(8)} anchor="middle" cls="t-mut t-sm">piasta ⌀30</T>
         </g>
@@ -117,9 +113,8 @@ export function G72Layers() {
   const m = mapper(R, [30, 6, 300, 214]);
   const layers = [0, -2, -4, -6, -8, -10, -12, -14];
   return (
-    <Fig id="t52ly" code="G72" title="Kołnierz: kontur od głębi do czoła i warstwy w Z" h={236} legend={["rap", "cut", "acc", "walek"]}
-      notes={<><Code k="rap">1  N10 G00 Z-15.</Code><Code k="cut">2  G01 X30. F0.1 → Z-1.</Code><Code k="cut">3  N20 X28. Z0.</Code><Code k="acc">4  G72 W2. R0.5 / G72 P10 Q20 U0.4 W0.1 F0.25</Code></>}
-      caption={<>Pasy to warstwy po 2 mm w Z, a linia przy nich to kontur z naddatkiem na nóż wykańczający. Kontur biegnie od głębi kołnierza do czoła Z0, numery to kroki przykładu.</>}>
+    <Fig id="t52ly" code="G72" title="Kontur dla G72 i warstwy w osi Z" h={236} legend={["rap", "cut", ["acc", "kontur z naddatkiem"], ["allow", "warstwy po 2 mm"], "walek"]}
+      caption={<>Kontur zaczyna się na czole kołnierza, od strony uchwytu, a kończy na czole przedmiotu.</>}>
       {(c) => (
         <g>
           <Walek m={m} pts={KOLNIERZ} polowa />
@@ -132,7 +127,7 @@ export function G72Layers() {
           <Step x={m.X(-17.4)} y={m.Y(22)} n={2} />
           <Step x={m.X(-1.8)} y={m.Y(11.5)} n={3} />
           <Step x={m.X(-7)} y={m.Y(26)} n={4} />
-          <Pt x={m.X(2)} y={m.Y(32)} label="A — X64 Z2" pos="e" cls="t-mono t-sm" dot="pt-acc" />
+          <Pt x={m.X(2)} y={m.Y(32)} label="A: X64 Z2" pos="e" cls="t-mono t-sm" dot="pt-acc" />
           <Pt x={m.X(0)} y={m.Y(14)} label="X28 Z0" pos="e" cls="t-mono t-sm" />
           <T x={m.X(-8)} y={m.Y(7) + 4} anchor="middle" cls="t-mut t-sm">piasta ⌀30</T>
         </g>
@@ -144,8 +139,8 @@ export function G72Layers() {
 /* ================= T5.3: CYCLE95 ================= */
 export function Cycle95Layout() {
   return (
-    <Fig id="t53cy" code="CYCLE95" title="Sinumerik: kontur jako podprogram, cykl jako wywołanie" h={214}
-      caption={<>Kontur leży w osobnym podprogramie albo między etykietami w programie głównym. CYCLE95 dostaje jego nazwę, głębokość skrawania, naddatki, posuwy i rodzaj obróbki — wykonuje zgrubnie, na gotowo albo oba etapy naraz.</>}>
+    <Fig id="t53cy" code="CYCLE95" title="Program główny i podprogram z konturem" h={214}
+      caption={<>Pierwszym parametrem cyklu CYCLE95 jest nazwa podprogramu. Cykl odczytuje z niego kontur.</>}>
       {() => (
         <g>
           <rect x={10} y={20} width={176} height={176} rx={8} className="panel-bg" />
@@ -155,7 +150,7 @@ export function Cycle95Layout() {
           ))}
           <rect x={206} y={40} width={144} height={136} rx={8} className="panel-bg" style={{ stroke: "var(--cm-t)" }} />
           <T x={216} y={58} cls="t-b">KONTUR.SPF</T>
-          {["G1 X14 Z0", "G1 X20 Z-1", "Z-20", "…", "RET"].map((l, i) => <T key={i} x={216} y={82 + i * 19} cls="t-mono">{l}</T>)}
+          {["G1 X14 Z2", "X20 Z-1", "Z-20", "…", "RET"].map((l, i) => <T key={i} x={216} y={82 + i * 19} cls="t-mono">{l}</T>)}
           <path d="M 176 118 C 190 118, 192 70, 204 70" className="p-acc thick" markerEnd="url(#t53cy-a-acc)" />
         </g>
       )}
@@ -167,15 +162,15 @@ export function Cycle95Layout() {
 /* ================= T5.3: przykład — G71 → CYCLE95 ================= */
 export function ParamMap() {
   const rows: [string, string, string][] = [
-    ["U0.4 (średnica)", "÷ 2", "FALX = 0.2"],
+    ["U0.4 (średnica)", ": 2", "FALX = 0.2"],
     ["W0.1", "bez zmian", "FALZ = 0.1"],
     ["F0.3", "bez zmian", "FF1 = 0.3"],
-    ["G71 U2. (1. blok)", "głębokość", "MID = 2"],
+    ["U2. (na stronę)", "bez zmian", "MID = 2"],
   ];
   return (
-    <Fig id="t53pm" code="FALX" title="Przeniesienie wartości z G71 do CYCLE95" h={214} legend={["acc"]}
-      notes={<><Code k="con">CYCLE95(NPP, MID, FALZ, FALX, FAL, FF1, FF2, FF3, VARI, DT, DAM, _VRT)</Code></>}
-      caption={<>Lewa kolumna — Fanuc, prawa — parametr cyklu CYCLE95 Sinumerika w starszej składni. Przeliczenie FALX zakłada naddatek w X w promieniu — sprawdź to w instrukcji cykli swojej wersji sterowania.</>}>
+    <Fig id="t53pm" code="FALX" title="Wartości z G71 w cyklu CYCLE95" h={214}
+      znak="przykład" znakOpis="Przeliczenie zakłada, że MID i FALX są podane w promieniu. Zależy to od ustawień cykli i wersji sterowania, dlatego sprawdź instrukcję cykli."
+      caption={<>Po lewej adresy obu bloków G71, po prawej parametry cyklu CYCLE95 w starszej składni.</>}>
       {(c) => (
         <g>
           <T x={70} y={22} anchor="middle" cls="t-mut t-sm">Fanuc G71</T>
@@ -202,6 +197,7 @@ export function ParamMap() {
 
 export const t5Figs = {
   "t51-g71": () => <G71Passes />,
+  "t51-warstwy": () => <WarstwyG71 />,
   "t51-layout": () => <CycleLayout />,
   "t52-g72": () => <G72Passes />,
   "t52-layers": () => <G72Layers />,
