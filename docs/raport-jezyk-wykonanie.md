@@ -22,7 +22,7 @@ Definicji z paczki 1 pilnuje `tests/raport-jezyk-p0.test.ts`.
 | g28 | `kody/g28`, `slownik/punkt-pośredni` | brak zapisu tokarkowego | `G28 U0.` i `G28 W0.` w systemie A, ostrzeżenie o `G28 X0.` | fanuc | zrobione |
 | S04 | `slownik/blok-bezpiecznego-startu` | „kasuje wszystkie funkcje modalne” | zmienia tylko wymienione funkcje, zestaw zależy od sterowania, nie zastępuje sprawdzenia programu | bez nowego twierdzenia | zrobione |
 | F18, S05, g43-g49, m06 | `nauka/f4-1.ts`, `slownik/korekcja-długości`, `kody/g43-g49`, `kody/m06` | „bez G43 sterowanie nie dolicza długości” | korekcja jest modalna: po wymianie może działać rejestr poprzedniego narzędzia, po G49 żaden; Haas NGC od 100.21.000.1100 jako wyjątek | haas-g43, fanuc | zrobione |
-| F09 | `nauka/f2-1.ts` | po M06 wrzeciono „jest zatrzymane” | „zwykle pozostaje zatrzymane” | bez nowego twierdzenia | część P0 zrobiona, reszta w paczce 3 |
+| F09 | `nauka/f2-1.ts` | po M06 wrzeciono „jest zatrzymane” | „zwykle pozostaje zatrzymane” | bez nowego twierdzenia | zrobione, reszta poprawiona w paczce 3 |
 | T06 | `nauka/t1-3.ts` | narzędzie z otworu najpierw w osi Z | wytaczak najpierw odsuwa się od ścianki w stronę osi, potem wychodzi w osi Z; wiertło od razu w osi Z | karta wytaczaka w Technologii | zrobione |
 | S11, F23, g33, g76 | `slownik/skok-gwintu`, `nauka/f5-3.ts`, `kody/g33`, `kody/g76` | skok i podziałka jako jedno pojęcie, F w G33 dla obu sterowań | Ph = z · P; Fanuc podaje skok adresem F, SINUMERIK w G33 adresem K (gwint wzdłuż Z); G76 Haas ma inny zapis | iso965-1, zut-pomiary-gwintow, fanuc-0if-tokarka, sinumerik, haas-g76-tokarka | zrobione |
 | 6.1 | `narzedzia/noz-do-gwintow`, `narzedzia/gwintownik`, grafiki `SynchronizacjaG32` i posuwu G84 | „przesunięcie na obrót L”, „zaczepy”, „gwint jednochodowy” | skok Ph, krotność z, gwint jednokrotny i wielokrotny | jak wyżej | zrobione |
@@ -65,6 +65,34 @@ a T5.1 podaje zalecenie producenta (co najmniej 2/3 promienia naroża); grafiki 
 Przy okazji: walidator nie zgłasza już na tokarce uwagi o korekcji włączanej ruchem tylko w osi Z (w płaszczyźnie G18 to poprawny ruch),
 program `kolnierz-g72` w galerii wykańcza piastę z G41, a karta G76 ma nową grafikę przejść.
 
+## Paczka 3: P1 w gotowych lekcjach P, F0–F8, T0–T3
+
+Poprawki punktowe, bez przepisywania lekcji. Pilnuje ich `tests/lekcje-p1.test.ts`.
+
+| ID | Plik | Przed | Po | Źródło | Status |
+|---|---|---|---|---|---|
+| poza raportem | `nauka/f2-1.ts` | nawiertak T2: S1800 F100 (vc 34 m/min), a w F3.5, F5.1 i programie płytki S600 F36 | S600 F36 (11 m/min na fazce ⌀6), także w kontroli zadania | hoffmann-nawiertak-10, program płytki | zrobione |
+| poza raportem | `nauka/podstawy.ts`, `nauka/f4-1.ts`, rysunki F4.1, `G43Side.tsx` | wiertło jako T2 i H2, a w programie płytki T2 to nawiertak | T3 i H3 (decyzja Łukasza) | program płytki | zrobione |
+| P-02 | `nauka/podstawy.ts` | „wpisz go do rejestru” | do rejestru wpisuje się przesunięcie, położenie punktu W | bez nowego twierdzenia | zrobione |
+| F01 | `nauka/f0-1.ts` | „odległość jest zawsze dodatnia”, wszystkie punkty mają dodatnie X i Y | odległość nie ma znaku; żaden punkt nie ma ujemnej współrzędnej | bez nowego twierdzenia | zrobione |
+| F03 | `nauka/f0-3.ts` | brak przesunięcia wspólnego w tekście | uwaga o EXT, w kursie równym 0 | fanuc, rozdz. 1.6.3–1.6.4 | zrobione |
+| F06 | `nauka/f1-3.ts` | „każda wartość jest przyrostem” | współrzędne X, Y, Z; F, S i numery rejestrów bez zmian | bez nowego twierdzenia | zrobione |
+| F09 | `nauka/f2-1.ts`, `nauka/f2-2.ts` | po M06 wrzeciono „jest zatrzymane” | „zwykle pozostaje zatrzymane” | bez nowego twierdzenia | zrobione |
+| F10 | `nauka/f2-2.ts` | „więcej obrotów” | większa prędkość obrotowa; vc na średnicy, na której narzędzie skrawa | hoffmann-nawiertak-10 | zrobione |
+| F11 | `nauka/f2-3.ts`, rysunek `f23-fz` | h = fz w kierunku posuwu bez warunku | tylko przy kącie przystawienia 90°; nowa grafika ae i h | sandvik-kat-frezowanie, tungaloy-grubosc-wiora | zrobione |
+| F12 | `nauka/f2-4.ts` | M09 „wyłącza chłodziwo” | wyłącza jego podawanie | bez nowego twierdzenia | zrobione, pęknięcia cieplne bez zmian |
+| F14 | `nauka/f2-3.ts`, `f3-2.ts`, rysunki F1–F3 | „krawędź freza” o położeniu i o skrawaniu | obwód freza (położenie), ostrza (skrawanie) | bez nowego twierdzenia | zrobione |
+| F16 | `nauka/f3-4.ts`, `f6-3.ts` | I, J jako „odległość” | różnica współrzędnych środka i punktu początkowego, ze znakiem | fanuc | zrobione |
+| F19 | `nauka/f4-2.ts` | „ten sam program” frezem ⌀12 bez warunku | naroża wewnętrzne, łuk najazdu i parametry dla nowego freza | bez nowego twierdzenia | zrobione, strona G41 bez zmian |
+| F20 | `nauka/f4-3.ts` | wejście dalej od naroża niż promień łuku | promień łuku i naddatek na sąsiedniej ścianie razem; nowa grafika | rachunek `src/lib/najazd-naroze.ts` | zrobione |
+| F21 | `nauka/f5-1.ts` | „zawsze z tych samych ruchów” | proste wiercenie, cykl G81 | bez nowego twierdzenia | zrobione |
+| F27, F28 | `nauka/f6-2.ts`, `f6-3.ts`, `f7-1.ts`, `f7-2.ts`, `buildup.ts`, rysunki F6 i F7 | spirala, kąt i promień spirali | linia śrubowa, kąt wejścia, promień toru, zwój; „spirala” raz jako nazwa warsztatowa i w programach; G90 przed M99, gdy program główny pracuje w G90 | decyzja Łukasza | zrobione |
+| F30 | `nauka/f8-1.ts` | promień łuku większy niż promień freza | większy niż wartość w rejestrze D, z powodem | bez nowego twierdzenia | zrobione |
+| T03 | `nauka/t0-3.ts` | „pomiar średnicy noża” w opisie strony, M i R bez rozróżnienia | korekcja X noża; R nie musi leżeć w M | sinumerik | zrobione |
+| T07 | `nauka/t2-1.ts` | korekcja X „zwykle” jako średnica | zależy od ustawienia sterowania, sprawdzić przed poprawką | bez nowego twierdzenia | zrobione |
+| T09 | `nauka/t2-3.ts` | grubość wióra przy G96 stała | przy stałym kącie przystawienia | bez nowego twierdzenia | zrobione |
+| T12 | `nauka/t0-2.ts` | „R zawsze podaje promień” | w bloku łuku | bez nowego twierdzenia | zrobione |
+
 ## Odstępstwa od raportu
 
 | ID | Uwaga z raportu | Decyzja | Powód |
@@ -80,4 +108,5 @@ program `kolnierz-g72` w galerii wykańcza piastę z G41, a karta G76 ma nową g
 - T17: FALX w CYCLE95 (promień czy średnica) i parametry CYCLE952 w danej wersji; M01 (wydanie normy przy Rz i λc).
 - `/kalkulator/czas-obrobki`: czy dojazd po wymianie narzędzia nie jest liczony dwa razy (paczka 8).
 - Źródła znane z fragmentów, nieotwarte w całości: `haas-g43`, `sandvik-rowki-zewnetrzne`, `_ZSD[0]` w `sinumerik-cycles`, jednostka prędkości w `hoffmann-hsse-8`.
+- „Spirala” w opisach innych programów galerii, kart, haseł i Technologii: paczki 4–6 i 8.
 - Wytaczanie w programie `kolnierz-g72` nadal bez korekcji promienia (paczka 8).

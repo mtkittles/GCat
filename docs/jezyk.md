@@ -76,6 +76,8 @@ W definicjach, nagłówkach i opisach parametrów wybieramy pełny termin.
 | zero maszyny jako punkt referencyjny | punkt zerowy maszyny M i punkt referencyjny R to dwa punkty; mogą, ale nie muszą się pokrywać |
 | przesunięcie na obrót L, liczba zaczynów, zaczepów | skok Ph i krotność gwintu z |
 | gwint jednochodowy, jednozwojny | gwint jednokrotny, wielokrotny |
+| spirala, kąt spirali, promień spirali (ruch G02/G03 z osią Z) | linia śrubowa, kąt wejścia, promień toru, zwój; „spirala” raz jako nazwa warsztatowa i w komentarzach programów |
+| krawędź freza (o położeniu) | obwód freza; krawędź skrawająca i ostrza, gdy mowa o skrawaniu |
 | pętla zgrubna | przejście zgrubne po obwodzie |
 | przebieg podprogramu | wykonanie podprogramu |
 | na Fanucu, na Sinumeriku | na sterowaniu Fanuc, na sterowaniu SINUMERIK |
