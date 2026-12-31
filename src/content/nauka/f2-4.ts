@@ -15,7 +15,7 @@ export const f2_4: LessonDoc = {
 
   theory: [
     { t: "h", x: "Kody chłodziwa", id: "kody" },
-    { t: "p", x: "**Chłodziwo** to potoczna nazwa cieczy chłodząco-smarującej. Kod [[M08]] włącza zwykle chłodzenie zalewowe, czyli strumień z dyszy ustawionej obok narzędzia. Kod [[M09]] wyłącza chłodziwo." },
+    { t: "p", x: "**Chłodziwo** to potoczna nazwa cieczy chłodząco-smarującej. Kod [[M08]] włącza zwykle chłodzenie zalewowe, czyli strumień z dyszy ustawionej obok narzędzia. Kod [[M09]] wyłącza jego podawanie." },
     { t: "p", x: "Kod `M07` włącza na części maszyn mgłę albo inny dodatkowy sposób chłodzenia. Jego znaczenie określa producent obrabiarki. Tak samo jest z kodami chłodzenia przez wrzeciono i nadmuchu powietrza. Sprawdzisz je w dokumentacji maszyny." },
     { t: "diagram", id: "f24-coolant" },
 

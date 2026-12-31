@@ -16,7 +16,7 @@ export const f1_3: LessonDoc = {
   theory: [
     { t: "h", x: "Dwa sposoby podawania położenia docelowego", id: "dwa-sposoby" },
     { t: "p", x: "Przy **wymiarach absolutnych**, czyli po wywołaniu [[G90]], każda współrzędna określa położenie docelowe względem punktu zerowego przedmiotu W." },
-    { t: "p", x: "Przy **wymiarach przyrostowych**, czyli po wywołaniu [[G91]], każda wartość określa przemieszczenie względem bieżącego położenia narzędzia. Znak minus oznacza ruch w kierunku ujemnym osi." },
+    { t: "p", x: "Przy **wymiarach przyrostowych**, czyli po wywołaniu [[G91]], współrzędne X, Y i Z określają przemieszczenie względem bieżącego położenia narzędzia. Posuw F, prędkość S i numery rejestrów zapisujesz tak samo jak przy G90. Znak minus oznacza ruch w kierunku ujemnym osi." },
     { t: "p", x: "Można to porównać do podawania drogi. „Polna 80” prowadzi w to samo miejsce niezależnie od punktu wyjścia, jak G90. „Idź 80 m prosto” prowadzi w miejsce zależne od punktu wyjścia, jak G91." },
     { t: "diagram", id: "f13-absinc" },
     { t: "table", head: ["Odcinek", "G90, położenie docelowe", "G91, przyrost"], rows: [
@@ -71,7 +71,7 @@ export const f1_3: LessonDoc = {
       brief: ["Położenia docelowe względem punktu W: X20 Y0, X20 Y30, X50 Y30, X50 Y0. Położenie początkowe: X0 Y0.", "Zapisz je w trybie G91 jako przyrosty od poprzedniego punktu."],
       starter: "O1000 (PLYTKA)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2500 M03\nM08\nG00 X0. Y0.\nG00 Z5.\nG01 Z-3. F150\n(TU TOR W G91)\nG90\nG00 Z50.\nM09\nM05\nM30",
       checks: [{"t":"cut","reference":"G90\nG00 X0. Y0.\nG00 Z5.\nG01 Z-3. F150\nG01 X20. F400\nY30.\nX50.\nY0.\nG00 Z50.","tolerance":0.05},{"t":"state","on":"xy","abs":false,"label":"Ruchy konturu wykonane przy aktywnym G91"},{"t":"end","x":50,"y":0,"z":50,"label":"Koniec w położeniu X50 Y0 Z50"}],
-      hints: ["Po wywołaniu `G91` każda wartość jest przyrostem od bieżącego położenia. Zapis X20. oznacza przemieszczenie o 20 mm w kierunku X+.", "Kolejne bloki to `G01 X20. F400`, `Y30.`, `X30.` i `Y-30.`. Blok `G90` pod komentarzem przywraca wymiary absolutne przed odjazdem."],
+      hints: ["Po wywołaniu `G91` wartości X i Y są przyrostami od bieżącego położenia. Zapis X20. oznacza przemieszczenie o 20 mm w kierunku X+.", "Kolejne bloki to `G01 X20. F400`, `Y30.`, `X30.` i `Y-30.`. Blok `G90` pod komentarzem przywraca wymiary absolutne przed odjazdem."],
       solution,
     },
     {
@@ -82,7 +82,7 @@ export const f1_3: LessonDoc = {
         { kind: "gap", q: "Frez znajduje się w położeniu X10 Y10 i ma dojechać do X60 Y10. Zapisz ruch w trybie G91.", template: "G91 X{0}", answers: [["50"]], why: "Przyrost w osi X wynosi 60 − 10 = 50. Współrzędna Y się nie zmienia, więc możesz ją pominąć." },
         { kind: "gap", q: "Frez znajduje się w położeniu X60 Y40 i ma dojechać do X20 Y15. Zapisz ruch w trybie G91.", template: "G91 X{0} Y{1}", answers: [["-40"], ["-25"]], why: "Przyrosty wynoszą 20 − 60 = −40 oraz 15 − 40 = −25." },
         { kind: "gap", q: "Frez znajduje się w położeniu X30 Y20 i wykonuje blok `G91 X-15. Y25.`. Jakie współrzędne absolutne osiągnie?", template: "X{0} Y{1}", answers: [["15"], ["45"]], why: "Do bieżącego położenia dodajesz przyrosty: 30 − 15 = 15 oraz 20 + 25 = 45." },
-        { kind: "choice", q: "Przyrosty z przykładu przepisano bez kodu `G91`, więc sterowanie pracuje w trybie G90. Kolejne bloki to `X20.`, `Y30.`, `X30.` i `Y-30.`, a początek jest w X0 Y0. Gdzie zakończy ruch frez?", options: ["w położeniu X30 Y−30", "w położeniu X50 Y0", "w położeniu X0 Y0", "w położeniu X50 Y30"], answer: 0, why: "W trybie G90 każda wartość jest położeniem docelowym: X20 Y0, X20 Y30, X30 Y30 i X30 Y−30. Pierwsze dwa punkty są zgodne z konturem, więc błąd widać dopiero na trzecim odcinku." },
+        { kind: "choice", q: "Przyrosty z przykładu przepisano bez kodu `G91`, więc sterowanie pracuje w trybie G90. Kolejne bloki to `X20.`, `Y30.`, `X30.` i `Y-30.`, a początek jest w X0 Y0. Gdzie zakończy ruch frez?", options: ["w położeniu X30 Y−30", "w położeniu X50 Y0", "w położeniu X0 Y0", "w położeniu X50 Y30"], answer: 0, why: "W trybie G90 każda współrzędna jest położeniem docelowym: X20 Y0, X20 Y30, X30 Y30 i X30 Y−30. Pierwsze dwa punkty są zgodne z konturem, więc błąd widać dopiero na trzecim odcinku." },
         { kind: "choice", q: "Frez znajduje się w położeniu X0. Po kodzie `G91` program trzy razy wykonuje blok `X10.`. Jaką współrzędną X osiągnie frez?", options: ["X10", "X30", "X0", "X20"], answer: 1, why: "Każdy blok przemieszcza frez o 10 mm od bieżącego położenia, razem o 30 mm." },
       ],
     },

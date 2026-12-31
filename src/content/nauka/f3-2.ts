@@ -45,7 +45,7 @@ export const f3_2: LessonDoc = {
 
     { t: "h", x: "Zejście na głębokość i wejście w materiał", id: "wejscie" },
     { t: "p", x: "W programie płytki frez schodzi na głębokość obok półfabrykatu, w położeniu X−20. Blok `G01 Z-5. F150` nie skrawa żadnego materiału, a posuw 150 mm/min przyjęto w lekcji F2.3." },
-    { t: "p", x: "Skrawanie zaczyna się w następnym bloku, `G01 X-5. F400`. Na ostatnich 2 mm drogi krawędź freza wchodzi z boku w naddatek." },
+    { t: "p", x: "Skrawanie zaczyna się w następnym bloku, `G01 X-5. F400`. Na ostatnich 2 mm drogi ostrza na obwodzie freza skrawają naddatek." },
     { t: "p", x: "Pionowe zejście w materiał wymaga freza z ostrzami sięgającymi do środka czoła i posuwu wgłębnego z katalogu. Lekcja F6.2 pokazuje łagodniejsze wejście po rampie." },
 
     { t: "h", x: "Tor środka freza", id: "tor-srodka" },
@@ -132,7 +132,7 @@ export const f3_2: LessonDoc = {
     { kind: "gap", q: "Frez ⌀12 mm obrabia z zewnątrz prawą krawędź przedmiotu na X60. Oblicz współrzędną X środka freza.", template: "X{0}", answers: [["66"]], why: "Środek leży o promień na zewnątrz: 60 + 6 = 66." },
     { kind: "choice", q: "Kontur wewnętrzny kieszeni, obroty M03. Który kierunek obiegu daje frezowanie współbieżne?", options: ["przeciwny do ruchu wskazówek zegara", "zgodny z ruchem wskazówek zegara", "dowolny, jeśli posuw jest stały", "zależny od głębokości kieszeni"], answer: 0, why: "W kieszeni materiał znajduje się na zewnątrz toru, odwrotnie niż przy konturze zewnętrznym. Odwrotny jest więc także kierunek obiegu." },
     { kind: "choice", q: "Kontur zewnętrzny, obieg zgodny z ruchem wskazówek zegara, obroty M03. Jaki to rodzaj frezowania?", options: ["współbieżne", "przeciwbieżne", "wgłębne", "czołowe"], answer: 0, why: "Ostrze zaczyna skrawać przy największej grubości wióra, a kończy przy najmniejszej." },
-    { kind: "token", q: "Wskaż blok, w którym frez zaczyna **skrawać** naddatek. Półfabrykat zaczyna się od X−2, frez ma średnicę 10 mm i znajduje się na X−20.", block: "G00 Z5. | G01 Z-5. F150 | G01 X-5. F400", answer: 2, why: "Zejście na Z−5 odbywa się obok materiału. Podczas dojazdu do X−5 krawędź freza dochodzi do X0 i na ostatnich 2 mm wchodzi w naddatek." },
+    { kind: "token", q: "Wskaż blok, w którym frez zaczyna **skrawać** naddatek. Półfabrykat zaczyna się od X−2, frez ma średnicę 10 mm i znajduje się na X−20.", block: "G00 Z5. | G01 Z-5. F150 | G01 X-5. F400", answer: 2, why: "Zejście na Z−5 odbywa się obok materiału. Podczas dojazdu do X−5 obwód freza dochodzi do X0, a na ostatnich 2 mm ostrza skrawają naddatek." },
     { kind: "choice", q: "Środek freza ⌀10 mm przebiega po samym konturze, od X0 do X80. Jaką długość będzie miał przedmiot?", options: ["70 mm", "75 mm", "80 mm", "90 mm"], answer: 0, why: "Frez usuwa z każdej strony dodatkowy promień: 80 − 10 = 70 mm." },
   ],
 

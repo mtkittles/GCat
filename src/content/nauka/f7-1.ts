@@ -43,10 +43,10 @@ export const f7_1: LessonDoc = {
 
   theory: [
     { t: "h", x: "Do czego służy podprogram", id: "po-co" },
-    { t: "p", x: "[[Podprogram]] to osobny program, który wywołujesz z programu głównego. Zapisujesz w nim fragment, który powtarza się w obróbce. W lekcji F6.3 cztery bloki spirali różniły się tylko wartością Z. Zamiast nich wystarczy jeden podprogram wywołany cztery razy." },
+    { t: "p", x: "[[Podprogram]] to osobny program, który wywołujesz z programu głównego. Zapisujesz w nim fragment, który powtarza się w obróbce. W lekcji F6.3 cztery zwoje linii śrubowej różniły się tylko wartością Z. Zamiast nich wystarczy jeden podprogram wywołany cztery razy." },
     { t: "p", x: "Podprogram przydaje się w trzech sytuacjach:" },
     { t: "ul", items: [
-      "Ten sam ruch powtarza się na kolejnych głębokościach, na przykład zwoje spirali.",
+      "Ten sam ruch powtarza się na kolejnych głębokościach, na przykład zwoje linii śrubowej.",
       "Ten sam kształt występuje w kilku miejscach przedmiotu, na przykład rowki co 15 mm.",
       "Dwa takie same przedmioty są zamocowane obok siebie i mają punkty zerowe G54 i G55.",
     ] },
@@ -65,7 +65,7 @@ export const f7_1: LessonDoc = {
 
     { t: "h", x: "Ruchy przyrostowe w podprogramie", id: "g91" },
     { t: "p", x: "Każde wykonanie podprogramu ma zacząć się tam, gdzie skończyło się poprzednie. Dlatego ruchy zapisujesz w wymiarach przyrostowych, z kodem [[G91]]. Zwój `G91 G03 I-4. Z-1.` wykonany cztery razy przesuwa frez z Z0 na Z−4." },
-    { t: "note", kind: "warn", x: "Kody modalne nie wracają same do poprzedniego stanu po zakończeniu podprogramu. Jeżeli podprogram włącza G91, przed M99 zapisz G90. W przeciwnym razie sterowanie odczyta następne współrzędne w programie głównym jako przyrosty." },
+    { t: "note", kind: "warn", x: "Kody modalne nie wracają same do poprzedniego stanu po zakończeniu podprogramu. Jeżeli program główny pracuje w G90, a podprogram włącza G91, przed M99 zapisz G90. W przeciwnym razie sterowanie odczyta następne współrzędne w programie głównym jako przyrosty." },
 
     { t: "h", x: "Ten sam kontur na dwóch przedmiotach", id: "dwa" },
     { t: "p", x: "Podprogram z wymiarami absolutnymi też jest użyteczny. Przed każdym wywołaniem zmieniasz wtedy punkt zerowy przedmiotu, a współrzędne w podprogramie pozostają takie same." },
@@ -76,8 +76,8 @@ export const f7_1: LessonDoc = {
   ],
 
   worked: {
-    title: "Spirala z lekcji F6.3 jako podprogram",
-    intro: "W programie kieszeni okrągłej cztery bloki spirali mają zostać zastąpione jednym wywołaniem. Podprogram ma wykonać jeden zwój i przygotować sterowanie do następnego.",
+    title: "Zwoje z lekcji F6.3 jako podprogram",
+    intro: "W programie kieszeni okrągłej cztery bloki ze zwojami mają zostać zastąpione jednym wywołaniem. Podprogram ma wykonać jeden zwój i przygotować sterowanie do następnego.",
     data: [
       ["Położenie freza przed wywołaniem", "X64 Y25 Z0, środek kieszeni X60 Y25"],
       ["Jeden zwój", "promień 4 mm, zejście 1 mm"],
@@ -90,13 +90,13 @@ export const f7_1: LessonDoc = {
       { x: "Zakończ podprogram.", code: "M99" },
       { x: "W programie głównym wywołaj podprogram cztery razy.", code: "M98 P2000 L4" },
     ],
-    result: "Jedno wywołanie zastępuje cztery bloki spirali, a tor freza się nie zmienia. Dla kieszeni o głębokości 6 mm wystarczy zmienić L4 na L6.",
+    result: "Jedno wywołanie zastępuje cztery bloki, a tor freza się nie zmienia. Dla kieszeni o głębokości 6 mm wystarczy zmienić L4 na L6.",
   },
 
   practice: [
     {
       kind: "task",
-      intro: "Dopisz wywołanie spirali i podprogram O2000 pod blokiem M30. Tor ma być taki sam jak w lekcji F6.3, a program musi zawierać kody M98, M99 i G91.",
+      intro: "Dopisz wywołanie i podprogram O2000 pod blokiem M30. Tor ma być taki sam jak w lekcji F6.3, a program musi zawierać kody M98, M99 i G91.",
       starter,
       checks: [
         { t: "cut", reference: `G90\nG00 Z50.\nG00 X64. Y25.\nG00 Z5.\nG01 Z0. F200\nG03 I-4. Z-1.\nG03 I-4. Z-2.\nG03 I-4. Z-3.\nG03 I-4. Z-4.\n${tail}`, tolerance: 0.05 },
@@ -113,7 +113,7 @@ export const f7_1: LessonDoc = {
       questions: [
         { kind: "gap", q: "W bloku `M98 P31500` numer podprogramu ma cztery cyfry. Ile razy wykona się podprogram i jaki ma numer?", template: "{0} × O{1}", answers: [["3"], ["1500"]], why: "Ostatnie cztery cyfry to numer podprogramu, a cyfry przed nimi to liczba powtórzeń." },
         { kind: "choice", q: "Z podprogramu z przykładu usunięto `G90` przed `M99`. Jak sterowanie odczyta następne współrzędne w programie głównym?", options: ["jako przyrosty od bieżącego położenia", "jako współrzędne absolutne od W", "jako współrzędne od punktu referencyjnego", "jako wartości dla następnego wywołania"], answer: 0, why: "Kod G91 jest modalny i działa dalej po powrocie z podprogramu." },
-        { kind: "order", q: "Ułóż podprogram, który wykonuje jeden zwój spirali.", items: ["M99", "O2000", "G90", "G91 G03 I-4. Z-1."], answer: [1, 3, 2, 0], why: "Numer podprogramu, ruch przyrostowy, powrót do wymiarów absolutnych i koniec." },
+        { kind: "order", q: "Ułóż podprogram, który wykonuje jeden zwój linii śrubowej.", items: ["M99", "O2000", "G90", "G91 G03 I-4. Z-1."], answer: [1, 3, 2, 0], why: "Numer podprogramu, ruch przyrostowy, powrót do wymiarów absolutnych i koniec." },
         { kind: "choice", q: "Frez znajduje się na Z0. Podprogram zawiera blok `G90 G03 I-4. Z-1.` i zostaje wywołany cztery razy. Na jakiej głębokości kończy się obróbka?", options: ["Z−1", "Z−4", "Z−3", "Z0"], answer: 0, why: "Z kodem G90 zapis Z−1 oznacza położenie, a nie zejście. Każde wykonanie kończy się na tej samej głębokości." },
       ],
     },
@@ -137,11 +137,11 @@ export const f7_1: LessonDoc = {
   },
 
   quiz: [
-    { kind: "choice", review: "F6.3", q: "Spirala ma promień 4 mm, a frez promień 5 mm. Do jakiego promienia od środka kieszeni frez usunie materiał?", options: ["9 mm", "4 mm", "5 mm", "1 mm"], answer: 0, why: "Środek freza porusza się po promieniu 4 mm, a krawędź sięga 5 mm dalej." },
+    { kind: "choice", review: "F6.3", q: "Środek freza porusza się po linii śrubowej o promieniu 4 mm, a frez ma promień 5 mm. Do jakiego promienia od środka kieszeni frez usunie materiał?", options: ["9 mm", "4 mm", "5 mm", "1 mm"], answer: 0, why: "Środek freza porusza się po promieniu 4 mm, a krawędź sięga 5 mm dalej." },
     { kind: "choice", q: "Co robi kod `M99` na końcu podprogramu?", options: ["wraca do bloku po wywołaniu", "kończy cały program", "wraca na początek podprogramu", "zatrzymuje wrzeciono"], answer: 0, why: "Program główny jest wykonywany dalej od bloku zapisanego po M98." },
     { kind: "gap", q: "Zapisz pięć wykonań podprogramu O1002. Liczbę powtórzeń podaj w adresie L.", template: "M98 P{0} L{1}", answers: [["1002"], ["5"]], why: "Adres P podaje numer podprogramu, a adres L liczbę powtórzeń." },
     { kind: "choice", q: "Dlaczego ruch powtarzany w podprogramie zapisujesz z kodem G91?", options: ["każde wykonanie zaczyna się w miejscu, gdzie skończyło się poprzednie", "kod M98 działa tylko z wymiarami przyrostowymi", "sterowanie szybciej odczytuje wymiary przyrostowe", "kod M99 przywraca wtedy wymiary absolutne"], answer: 0, why: "Przyrost jest liczony od bieżącego położenia, więc kolejne zwoje leżą jeden pod drugim." },
-    { kind: "choice", q: "Podprogram włącza kod G91. Który kod zapiszesz przed M99?", options: ["G90", "G80", "G40", "M30"], answer: 0, why: "G90 przywraca wymiary absolutne, których używa program główny." },
+    { kind: "choice", q: "Program główny pracuje w G90, a podprogram włącza G91. Który kod zapiszesz przed M99?", options: ["G90", "G80", "G40", "M30"], answer: 0, why: "G90 przywraca wymiary absolutne, których używa program główny." },
     { kind: "choice", q: "Program główny na sterowaniu Fanuc kończy się kodem M99 zamiast M30. Co się stanie po ostatnim bloku?", options: ["program zacznie się od początku", "program zatrzyma się na końcu", "sterowanie wyłączy wrzeciono", "sterowanie wybierze podprogram O99"], answer: 0, why: "M99 w programie głównym powoduje skok na jego początek." },
     { kind: "token", q: "Wskaż słowo, które podaje **numer podprogramu**.", block: "M98 P2000 L4", answer: 1, why: "P2000 oznacza podprogram O2000." },
   ],
@@ -149,7 +149,7 @@ export const f7_1: LessonDoc = {
   summary: [
     "Kod M98 wywołuje podprogram, a M99 wraca do bloku po wywołaniu.",
     "Liczbę powtórzeń zapisujesz przed numerem (P42000) albo w adresie L, zależnie od sterowania.",
-    "Powtarzany ruch zapisujesz z kodem G91, a przed M99 przywracasz G90.",
+    "Powtarzany ruch zapisujesz z kodem G91, a przed M99 przywracasz tryb programu głównego, w kursie G90.",
     "Program główny kończysz kodem M30. Kod M99 uruchomiłby go od początku.",
   ],
 

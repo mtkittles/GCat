@@ -21,7 +21,7 @@ export const t0_2: LessonDoc = {
       ["**X**", "średnica", "`X30.` ustawia ostrze 15 mm od osi"],
       ["**U**", "przyrost średnicy", "`U-2.` przesuwa nóż o 1 mm w stronę osi (lekcja T1.2)"],
       ["**Z**, **W**", "długość wzdłuż osi", "bez przeliczania"],
-      ["**R**", "promień łuku", "zawsze promień, także gdy X jest średnicą"],
+      ["**R**", "promień łuku", "bez przeliczania, także gdy X jest średnicą"],
       ["**I**", "położenie środka łuku w osi X", "na sterowaniu Fanuc podawane promieniowo"],
     ], caption: "X i U podajesz jako średnicę, a R oraz I promieniowo." },
 
@@ -94,7 +94,7 @@ export const t0_2: LessonDoc = {
     { kind: "choice", q: "Co oznacza `X30.`, gdy X jest średnicą?", options: ["ostrze 30 mm od osi obrotu", "ostrze 15 mm od osi obrotu", "ostrze 30 mm od czoła", "ostrze 60 mm od osi obrotu"], answer: 1, why: "Średnica 30 mm odpowiada odległości 15 mm od osi." },
     { kind: "gap", q: "Nóż zmniejsza średnicę z 50 na 42 mm jednym przejściem. Oblicz głębokość skrawania ap.", template: "{0} mm", answers: [["4"]], why: "Różnica średnic to 50 − 42 = 8 mm, a połowa to 4 mm." },
     { kind: "gap", q: "Faza 1 × 45° zaczyna się na czole stopnia w Z−20, a kończy na ⌀30 w Z−21. Na jakiej średnicy się zaczyna?", template: "X{0}", answers: [["28"]], why: "\\(30 - 2 \\cdot 1 = 28\\)." },
-    { kind: "choice", q: "Łuk na przedmiocie ma promień 2 mm. Jak zapiszesz adres R, gdy X jest średnicą?", options: ["`R1.`", "`R2.`", "`R4.`", "`R-4.`"], answer: 1, why: "Adres R zawsze podaje promień łuku." },
+    { kind: "choice", q: "Łuk na przedmiocie ma promień 2 mm. Jak zapiszesz adres R, gdy X jest średnicą?", options: ["`R1.`", "`R2.`", "`R4.`", "`R-4.`"], answer: 1, why: "W bloku łuku adres R podaje promień, a nie średnicę." },
     { kind: "choice", q: "Dlaczego w programie tokarskim wygodnie jest podawać średnice?", options: ["podaje je rysunek i pokazuje mikrometr", "wymaga tego płaszczyzna pracy G18", "promienia nie można zaprogramować", "sterowanie szybciej oblicza tor noża"], answer: 0, why: "Wartości z rysunku i z pomiaru trafiają do programu bez przeliczania." },
   ],
 

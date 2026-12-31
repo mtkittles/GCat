@@ -146,7 +146,7 @@ export const f6_2: LessonDoc = {
   controllers: {
     rows: [
       ["Kieszeń prostokątna", "ruchy zapisane ręcznie, Manual Guide i albo CAM", "cykl `POCKET3(…)`"],
-      ["Wejście w materiał", "zapisane w programie: rampa albo spirala", "parametr cyklu: pionowo, po rampie albo po spirali"],
+      ["Wejście w materiał", "zapisane w programie: rampa albo linia śrubowa", "parametr cyklu: pionowo, po rampie albo po linii śrubowej"],
       ["Naddatek na wykończenie", "osobne przejście z G41", "parametr cyklu i drugie wywołanie w trybie wykańczania"],
     ],
     note: "Cykl POCKET3 sam oblicza przejścia, wejście w materiał i naddatki. Program z tej lekcji pokazuje te same etapy zapisane ręcznie.",

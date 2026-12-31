@@ -131,7 +131,7 @@ export function PlatePath() {
   return (
     <Fig id="f32pp" code="G01" title="Kontur gotowy 80 × 50 i tor środka freza ⌀10" h={232} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">Y55. → X85. → Y-5. → X-5. → Y10.</Code></>}
-      caption={<>Tor środka leży 5 mm na zewnątrz konturu gotowego, więc krawędź freza przebiega po konturze i usuwa naddatek. Numery odpowiadają krokom przykładu.</>}>
+      caption={<>Tor środka leży 5 mm na zewnątrz konturu gotowego, więc obwód freza przebiega po konturze, a ostrza usuwają naddatek. Numery odpowiadają krokom przykładu.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />

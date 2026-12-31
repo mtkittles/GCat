@@ -36,7 +36,7 @@ export const f5_1: LessonDoc = {
 
   theory: [
     { t: "h", x: "Jeden otwór to cztery ruchy", id: "po-co" },
-    { t: "p", x: "Wiercenie otworu składa się zawsze z tych samych ruchów. Narzędzie dojeżdża nad otwór, zbliża się do materiału, wierci z posuwem i wraca do góry. Cztery otwory wymagają więc szesnastu bloków." },
+    { t: "p", x: "Proste wiercenie otworu składa się z czterech powtarzalnych ruchów. Narzędzie dojeżdża nad otwór, zbliża się do materiału, wierci z posuwem i wraca do góry. Zapisane osobno, cztery otwory wymagają więc szesnastu bloków." },
     { t: "p", x: "[[cykl stały|Cykl wiercenia]] zapisuje całą sekwencję w jednym bloku. Dla każdego następnego otworu podajesz tylko współrzędne, które się zmieniają." },
     { t: "code", x: "G00 X10. Y10.\nG00 Z2.\nG01 Z-10. F120\nG00 Z50.", caption: "Jeden otwór bez cyklu." },
     { t: "code", x: "G81 X10. Y10. Z-10. R2. F120\nX70.\nY40.\nX10.\nG80", caption: "Cztery otwory z cyklem [[G81]]." },
@@ -132,7 +132,7 @@ export const f5_1: LessonDoc = {
   quiz: [
     { kind: "choice", review: "F4.1", q: "Po bloku `T2 M06` program zawiera `G00 G43 H2 Z50.`. Co robi ten blok?", options: ["włącza korekcję długości z rejestru 2 i przemieszcza narzędzie na Z50", "włącza korekcję promienia z rejestru 2 i przemieszcza narzędzie na Z50", "wybiera drugi układ współrzędnych i ustawia w nim Z50", "wyłącza cykl wiercenia i przemieszcza narzędzie na Z50"], answer: 0, why: "Dzięki korekcji wartości Z50, R2 i Z−3 odnoszą się do wierzchołka narzędzia." },
     { kind: "choice", q: "Na jakiej wysokości cykl G81 przechodzi z ruchu szybkiego na posuw?", options: ["na płaszczyźnie R", "na poziomie początkowym", "na powierzchni Z0", "na dnie otworu"], answer: 0, why: "Do płaszczyzny R narzędzie przemieszcza się ruchem szybkim, a dalej z posuwem." },
-    { kind: "order", q: "Ułóż ruchy cyklu G81 od pierwszego do ostatniego.", items: ["posuw do położenia Z", "ruch szybki nad otwór", "ruch szybki do góry", "ruch szybki do płaszczyzny R"], answer: [1, 3, 0, 2], why: "Cykl zawsze wykonuje: dojazd w X i Y, zbliżenie do R, wiercenie i powrót." },
+    { kind: "order", q: "Ułóż ruchy cyklu G81 od pierwszego do ostatniego.", items: ["posuw do położenia Z", "ruch szybki nad otwór", "ruch szybki do góry", "ruch szybki do płaszczyzny R"], answer: [1, 3, 0, 2], why: "Cykl G81 wykonuje kolejno: dojazd w X i Y, zbliżenie do R, wiercenie i powrót." },
     { kind: "choice", q: "Po bloku `G81 X10. Y10. Z-10. R2. F120` zapisano blok `X40.`. Co zrobi sterowanie?", options: ["wykona otwór w położeniu X40 Y10", "przemieści narzędzie na X40 bez wiercenia", "zgłosi alarm z powodu braku współrzędnej Z", "przefrezuje rowek od X10 do X40"], answer: 0, why: "Cykl nadal jest aktywny, więc każda nowa współrzędna X albo Y wykonuje następny otwór." },
     { kind: "gap", q: "Nawiertak ma kąt 90°, a fazka ma mieć średnicę 10 mm. Z0 leży na powierzchni przedmiotu. Oblicz współrzędną Z wierzchołka nawiertaka.", template: "Z{0}", answers: [["-5"]], why: "Przy kącie 90° głębokość jest równa promieniowi fazki: 10 / 2 = 5 mm." },
     { kind: "token", q: "Wskaż słowo, które podaje **postój na dnie**.", block: "G82 X10. Y10. Z-3. R2. P300 F36", answer: 5, why: "Słowo P300 oznacza postój trwający 300 ms, czyli 0,3 s." },
