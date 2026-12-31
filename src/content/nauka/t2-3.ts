@@ -35,7 +35,7 @@ export const t2_3: LessonDoc = {
   theory: [
     { t: "h", x: "Posuw na obrót", id: "posuw" },
     { t: "p", x: "Na tokarce posuw podaje się zwykle na jeden obrót wrzeciona. Zapis `F0.2` oznacza, że podczas obrotu nóż przesuwa się o 0,2 mm. Na sterowaniu Fanuc w systemie A włącza to kod [[G99]]. W systemach B i C oraz na sterowaniu SINUMERIK robi to kod `G95`." },
-    { t: "p", x: "Posuw na obrót nie zależy od prędkości obrotowej. Przy G96 wrzeciono zmienia obroty, a grubość wióra pozostaje taka sama. Do obliczenia czasu potrzebny jest posuw minutowy:" },
+    { t: "p", x: "Posuw na obrót nie zależy od prędkości obrotowej. Przy G96 wrzeciono zmienia obroty, ale droga noża na jeden obrót się nie zmienia. Jeżeli kąt przystawienia też jest stały, grubość wióra pozostaje taka sama. Do obliczenia czasu potrzebny jest posuw minutowy:" },
     { t: "wzor", f: "v_f = f \\cdot n \\\\ v_f = 0,2 \\cdot 1592 \\approx 318\\ \\text{mm/min}", legend: "v_f — posuw minutowy [mm/min]; f — posuw na obrót [mm/obr]; n — prędkość obrotowa [obr/min]", caption: "Posuw minutowy; F0.2 na ⌀40 przy G96 S200" },
 
     { t: "h", x: "Posuw a chropowatość", id: "chropowatosc" },

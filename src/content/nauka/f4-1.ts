@@ -33,19 +33,19 @@ export const f4_1: LessonDoc = {
 
   worked: {
     title: "Położenie wrzeciona dla dwóch narzędzi",
-    intro: "Na jednej płytce pracują frez T1 i wiertło T2. Każde z nich ma się znaleźć 5 mm nad powierzchnią przedmiotu, na Z5. Oblicz położenie czoła wrzeciona w układzie maszynowym. Rysunek pokazuje oba narzędzia obok siebie.",
+    intro: "Na jednej płytce pracują frez T1 i wiertło T3. Każde z nich ma się znaleźć 5 mm nad powierzchnią przedmiotu, na Z5. Oblicz położenie czoła wrzeciona w układzie maszynowym. Rysunek pokazuje oba narzędzia obok siebie.",
     data: [
       ["Rejestr G54", "Z = −400,0 mm"],
       ["T1", "frez, H1 = 85,2 mm"],
-      ["T2", "wiertło, H2 = 102,7 mm"],
+      ["T3", "wiertło, H3 = 102,7 mm"],
       ["Pomiar długości", "od czoła wrzeciona N do punktu programowanego"],
     ],
     fig: "f41-two",
     steps: [
       { x: "Dla freza sterowanie dodaje wartość z rejestru H1: −400 + 5 + 85,2.", code: "G43 H1 Z5.   (N −309,8)" },
-      { x: "Dla wiertła współrzędna Z5 jest taka sama, ale rejestr inny: −400 + 5 + 102,7.", code: "G43 H2 Z5.   (N −292,3)" },
+      { x: "Dla wiertła współrzędna Z5 jest taka sama, ale rejestr inny: −400 + 5 + 102,7.", code: "G43 H3 Z5.   (N −292,3)" },
       { x: "Oba narzędzia kończą się na wysokości Z5, a czoło wrzeciona zajmuje dwa różne położenia. Różnica jest równa różnicy długości: 102,7 − 85,2.", code: "17,5 mm" },
-      { x: "Sprawdź skutek pomyłki. We wrzecionie jest wiertło T2, a w programie zapisano H1. Czoło wrzeciona zatrzymuje się na −309,8, a wierzchołek wiertła 102,7 mm niżej, na −412,5.", code: "G43 H1 Z5. z T2 → Z−12,5" },
+      { x: "Sprawdź skutek pomyłki. We wrzecionie jest wiertło T3, a w programie zapisano H1. Czoło wrzeciona zatrzymuje się na −309,8, a wierzchołek wiertła 102,7 mm niżej, na −412,5.", code: "G43 H1 Z5. z T3 → Z−12,5" },
     ],
     result: "W programie zmienia się tylko numer rejestru, a obliczenia wykonuje sterowanie. Rejestr innego narzędzia przesuwa punkt programowany o różnicę długości. Tutaj wierzchołek wiertła znalazłby się 12,5 mm pod powierzchnią przedmiotu.",
   },
@@ -67,17 +67,17 @@ export const f4_1: LessonDoc = {
       questions: [
         { kind: "gap", q: "Rejestr G54 zawiera Z = −380, a H3 = 92,5. Oblicz współrzędną maszynową Z czoła wrzeciona po bloku `G43 H3 Z10.`.", template: "Z{0}", answers: [["-277.5", "-277,5"]], why: "Do −380 dodajesz 10 i 92,5. Wynik to −277,5." },
         { kind: "token", q: "Wskaż słowo, które podaje numer **rejestru długości**.", block: "G43 H1 Z50.", answer: 1, why: "Słowo H1 wskazuje rejestr korekcji nr 1." },
-        { kind: "choice", q: "We wrzecionie jest narzędzie T2, a program zawiera `G43 H1`. Co zrobi sterowanie w podstawowej konfiguracji?", options: ["zastosuje długość z rejestru 1", "zastosuje długość z rejestru 2", "zmierzy długość przed ruchem", "pominie korekcję długości"], answer: 0, why: "Sterowanie nie porównuje numeru H z numerem narzędzia. Taka kontrola bywa dodatkową funkcją maszyny." },
-        { kind: "choice", q: "We wrzecionie jest frez o długości 85,2 mm. Program zawiera `G43 H2 Z5.`, a H2 = 102,7 mm. Gdzie znajdzie się czoło freza?", options: ["na Z22,5, czyli za wysoko", "na Z−12,5, czyli w materiale", "na Z5, zgodnie z programem", "na Z17,5, czyli za wysoko"], answer: 0, why: "Rejestr podaje długość większą o 17,5 mm, więc sterowanie ustawia wrzeciono o tyle wyżej. Czoło freza jest na wysokości 5 + 17,5 = 22,5 mm. Rejestr ze zbyt małą długością działa odwrotnie i prowadzi do kolizji." },
-        { kind: "choice", q: "Frez T1 pracował z `G43 H1`. Program wykonuje `T2 M06`, a potem `G00 Z5.`, bez kodów G43 i G49. Na tej maszynie wymiana nie zmienia korekcji. Którą długość zastosuje sterowanie?", options: ["z rejestru 1", "z rejestru 2", "żadną, do czasu G43", "zmierzoną podczas wymiany"], answer: 0, why: "Korekcja długości jest modalna. Do nowego bloku G43 albo G49 działa rejestr H1, choć we wrzecionie jest już wiertło T2." },
+        { kind: "choice", q: "We wrzecionie jest narzędzie T3, a program zawiera `G43 H1`. Co zrobi sterowanie w podstawowej konfiguracji?", options: ["zastosuje długość z rejestru 1", "zastosuje długość z rejestru 3", "zmierzy długość przed ruchem", "pominie korekcję długości"], answer: 0, why: "Sterowanie nie porównuje numeru H z numerem narzędzia. Taka kontrola bywa dodatkową funkcją maszyny." },
+        { kind: "choice", q: "We wrzecionie jest frez o długości 85,2 mm. Program zawiera `G43 H3 Z5.`, a H3 = 102,7 mm. Gdzie znajdzie się czoło freza?", options: ["na Z22,5, czyli za wysoko", "na Z−12,5, czyli w materiale", "na Z5, zgodnie z programem", "na Z17,5, czyli za wysoko"], answer: 0, why: "Rejestr podaje długość większą o 17,5 mm, więc sterowanie ustawia wrzeciono o tyle wyżej. Czoło freza jest na wysokości 5 + 17,5 = 22,5 mm. Rejestr ze zbyt małą długością działa odwrotnie i prowadzi do kolizji." },
+        { kind: "choice", q: "Frez T1 pracował z `G43 H1`. Program wykonuje `T3 M06`, a potem `G00 Z5.`, bez kodów G43 i G49. Na tej maszynie wymiana nie zmienia korekcji. Którą długość zastosuje sterowanie?", options: ["z rejestru 1", "z rejestru 3", "żadną, do czasu G43", "zmierzoną podczas wymiany"], answer: 0, why: "Korekcja długości jest modalna. Do nowego bloku G43 albo G49 działa rejestr H1, choć we wrzecionie jest już wiertło T3." },
         { kind: "order", q: "Ułóż bloki, które rozpoczynają pracę narzędzia w programie płytki.", items: ["S2500 M03", "G00 G43 H1 Z50.", "T1 M06", "G00 X-20. Y10."], answer: [2, 1, 0, 3], why: "Najpierw wymiana, potem korekcja długości z ruchem na wysokość bezpieczną, prędkość obrotowa i najazd." },
       ],
     },
   ],
 
   pitfalls: [
-    { title: "Rejestr H innego narzędzia", danger: true, x: "Po bloku `T2 M06` zapisano `G43 H1`. Wiertło jest o 17,5 mm dłuższe od freza, więc zejdzie o tyle niżej, niż zakłada program. Równe numery T i H to umowa przyjęta w kursie, a nie wymaganie sterowania. Sprawdzaj je po każdej wymianie." },
-    { title: "Brak kodu G43 po wymianie", danger: true, x: "Sterowanie może nadal stosować rejestr poprzedniego narzędzia. Po frezie T1 dłuższe wiertło T2 zejdzie wtedy o 17,5 mm niżej, niż zakłada program. Jeżeli wcześniej zadziałał kod `G49`, żadna korekcja nie jest aktywna. Współrzędna Z odnosi się wtedy do czoła wrzeciona, a narzędzie zderza się z przedmiotem." },
+    { title: "Rejestr H innego narzędzia", danger: true, x: "Po bloku `T3 M06` zapisano `G43 H1`. Wiertło jest o 17,5 mm dłuższe od freza, więc zejdzie o tyle niżej, niż zakłada program. Równe numery T i H to umowa przyjęta w kursie, a nie wymaganie sterowania. Sprawdzaj je po każdej wymianie." },
+    { title: "Brak kodu G43 po wymianie", danger: true, x: "Sterowanie może nadal stosować rejestr poprzedniego narzędzia. Po frezie T1 dłuższe wiertło T3 zejdzie wtedy o 17,5 mm niżej, niż zakłada program. Jeżeli wcześniej zadziałał kod `G49`, żadna korekcja nie jest aktywna. Współrzędna Z odnosi się wtedy do czoła wrzeciona, a narzędzie zderza się z przedmiotem." },
     { title: "Kod G49 w trakcie obróbki", danger: true, x: "Kod `G49` wyłącza korekcję długości. Następna współrzędna Z w trybie G90 odnosi się do czoła wrzeciona. Frez T1 zejdzie więc o 85,2 mm niżej, niż zakłada program, i może dojść do kolizji." },
     { title: "Długość nieaktualna po zmianie narzędzia", x: "Wymiana płytki skrawającej albo ponowne zamocowanie narzędzia w oprawce zmienia jego długość. Dawna wartość w rejestrze H powoduje błąd głębokości równy różnicy długości." },
   ],

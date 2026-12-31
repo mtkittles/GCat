@@ -1,6 +1,6 @@
 import type { LessonDoc } from "@/lib/lesson";
 
-const solution = "O1000 (PLYTKA)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2500 M03\nM08\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nM09\nM05\nT2 M06 (NAWIERTAK)\nG00 G43 H2 Z50.\nS1800 M03\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F100\nG00 Z50.\nM05\nM30";
+const solution = "O1000 (PLYTKA)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2500 M03\nM08\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nM09\nM05\nT2 M06 (NAWIERTAK)\nG00 G43 H2 Z50.\nS600 M03\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F36\nG00 Z50.\nM05\nM30";
 
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution.replace("T1 M06 (FREZ FI10)\n", "T1 M06 (FREZ FI10)\nT2\n");
@@ -22,7 +22,7 @@ export const f2_1: LessonDoc = {
 
     { t: "h", x: "Przebieg wymiany", id: "przebieg" },
     { t: "p", x: "Przebieg wymiany określa producent obrabiarki. Zwykle oś Z odjeżdża do pozycji wymiany, a wrzeciono zatrzymuje się w określonym położeniu kątowym. Następnie podajnik zamienia narzędzia." },
-    { t: "p", x: "Po wymianie wrzeciono jest **zatrzymane**. Obroty włączasz ponownie dla nowego narzędzia, co omawia lekcja F2.2." },
+    { t: "p", x: "Po wymianie wrzeciono zwykle pozostaje **zatrzymane**. Obroty włączasz ponownie dla nowego narzędzia, co omawia lekcja F2.2." },
     { t: "note", kind: "warn", x: "Na części maszyn kod `M06` nie wykonuje odjazdu w osi Z. Program musi wtedy przed wymianą przemieścić oś Z do właściwej pozycji, na przykład blokiem `G91 G28 Z0.`. Sprawdź to w dokumentacji maszyny." },
 
     { t: "h", x: "Numer narzędzia, gniazdo i rejestr", id: "tabela" },
@@ -67,10 +67,10 @@ export const f2_1: LessonDoc = {
     {
       kind: "task", mode: "mill",
       intro: "Po frezowaniu program ma przejść na wiertło do punktowania T2. Dopisz wymianę narzędzia i bloki, które muszą jej towarzyszyć.",
-      brief: ["Zatrzymanie wrzeciona.", "Wymiana na T2.", "Korekcja długości z rejestru H2 i przejazd na Z50.", "Prędkość obrotowa 1800 obr/min, obroty w prawo."],
-      starter: "O1000 (PLYTKA)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2500 M03\nM08\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nM09\n(TU WYMIANA NA T2)\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F100\nG00 Z50.\nM05\nM30",
-      checks: [{"t":"state","at":{"x":12,"y":10},"tool":2,"h":2,"s":1800,"dir":"cw","label":"Otwór w X12 Y10 wykonuje T2 z korekcją H2 i obrotami S1800 w prawo"},{"t":"stopBeforeChange","label":"Wymiana narzędzia przy zatrzymanym wrzecionie (M05 przed M06)"},{"t":"cut","reference":"G90\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F100\nG00 Z50.","tolerance":0.05}],
-      hints: ["Kolejność bloków to `M05`, `T2 M06`, `G00 G43 H2 Z50.` i `S1800 M03`.", "W kursie numer rejestru H jest równy numerowi narzędzia, więc dla T2 zapisujesz H2."],
+      brief: ["Zatrzymanie wrzeciona.", "Wymiana na T2.", "Korekcja długości z rejestru H2 i przejazd na Z50.", "Prędkość obrotowa 600 obr/min, obroty w prawo."],
+      starter: "O1000 (PLYTKA)\nG21 G90 G94 G17\nG40 G49 G80\nG54\nT1 M06 (FREZ FI10)\nG00 G43 H1 Z50.\nS2500 M03\nM08\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nM09\n(TU WYMIANA NA T2)\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F36\nG00 Z50.\nM05\nM30",
+      checks: [{"t":"state","at":{"x":12,"y":10},"tool":2,"h":2,"s":600,"dir":"cw","label":"Otwór w X12 Y10 wykonuje T2 z korekcją H2 i obrotami S600 w prawo"},{"t":"stopBeforeChange","label":"Wymiana narzędzia przy zatrzymanym wrzecionie (M05 przed M06)"},{"t":"cut","reference":"G90\nG00 X-20. Y10.\nG00 Z5.\nG01 Z-5. F150\nG01 X-5. F400\nG01 Y55.\nG00 Z50.\nG00 X12. Y10.\nG00 Z2.\nG01 Z-3. F36\nG00 Z50.","tolerance":0.05}],
+      hints: ["Kolejność bloków to `M05`, `T2 M06`, `G00 G43 H2 Z50.` i `S600 M03`.", "W kursie numer rejestru H jest równy numerowi narzędzia, więc dla T2 zapisujesz H2."],
       solution,
     },
     {
@@ -81,7 +81,7 @@ export const f2_1: LessonDoc = {
         { kind: "gap", q: "Zapisz wymianę na narzędzie nr 5.", template: "T{0} M{1}", answers: [["5"], ["06", "6"]], why: "T5 wybiera narzędzie, a M06 wykonuje wymianę." },
         { kind: "choice", q: "Maszyna ma magazyn z preselekcją, a we wrzecionie jest T1. Program wykonuje blok `T4`, a potem ruch roboczy. Które narzędzie skrawa?", options: ["T1", "T4", "żadne, wrzeciono jest puste", "to, które ma większy numer H"], answer: 0, why: "Samo słowo T4 tylko przygotowuje narzędzie w magazynie. Bez M06 we wrzecionie pozostaje T1." },
         { kind: "choice", q: "W programie z przykładu usunięto samodzielny blok `T2` po `T1 M06`. Wymiana `T2 M06` po obróbce pozostała. Co się zmieni?", options: ["wymiana potrwa dłużej", "do wrzeciona trafi ponownie T1", "sterowanie zgłosi alarm przy M06", "korekcja H2 nie zostanie włączona"], answer: 0, why: "Magazyn zacznie szukać T2 dopiero przy wymianie, a maszyna będzie na nie czekać. Program działa poprawnie, tylko wolniej." },
-        { kind: "order", q: "Na maszynie z przykładu kod M06 sam wykonuje odjazd do pozycji wymiany. Ułóż bloki zmiany z T1 na T2.", items: ["S1800 M03", "M05", "T2 M06", "G00 Z50."], answer: [3, 1, 2, 0], why: "Najpierw odsuwasz narzędzie od przedmiotu i zatrzymujesz wrzeciono. Potem wykonujesz wymianę i włączasz obroty dla nowego narzędzia. Na innej maszynie przed M06 może być potrzebny blok `G91 G28 Z0.`." },
+        { kind: "order", q: "Na maszynie z przykładu kod M06 sam wykonuje odjazd do pozycji wymiany. Ułóż bloki zmiany z T1 na T2.", items: ["S600 M03", "M05", "T2 M06", "G00 Z50."], answer: [3, 1, 2, 0], why: "Najpierw odsuwasz narzędzie od przedmiotu i zatrzymujesz wrzeciono. Potem wykonujesz wymianę i włączasz obroty dla nowego narzędzia. Na innej maszynie przed M06 może być potrzebny blok `G91 G28 Z0.`." },
       ],
     },
   ],
@@ -106,7 +106,7 @@ export const f2_1: LessonDoc = {
     { kind: "choice", review: "F1.5", q: "Który zestaw kodów tworzy w kursie blok startowy?", options: ["`G21 G90 G94 G17 G40 G49 G80`", "`T1 M06 S2500 M03 M08`", "`G00 G43 H1 Z50.`", "`M09 M05 M30`"], answer: 0, why: "Blok startowy ustawia tryby oraz wyłącza korekcje i cykl wiercenia." },
     { kind: "choice", q: "Co robi samo słowo `T2` na maszynie, której magazyn ma preselekcję?", options: ["wymienia narzędzie we wrzecionie na T2", "ustawia T2 w pozycji wymiany", "włącza korekcję długości H2", "zatrzymuje wrzeciono przed wymianą"], answer: 1, why: "Wymianę wykonuje dopiero kod M06, a korekcję długości włącza G43 z adresem H." },
     { kind: "token", q: "Wskaż słowo, które **wybiera** narzędzie.", block: "N40 M06 T7", answer: 2, why: "Słowo T7 wybiera narzędzie nr 7." },
-    { kind: "choice", q: "W jakim stanie jest wrzeciono bezpośrednio po `M06`?", options: ["obraca się tak jak przed wymianą", "jest zatrzymane", "obraca się w lewo", "obraca się z prędkością S1"], answer: 1, why: "Wymiana wymaga zatrzymanego wrzeciona. Obroty włączasz ponownie dla nowego narzędzia." },
+    { kind: "choice", q: "W jakim stanie jest zwykle wrzeciono bezpośrednio po `M06`?", options: ["obraca się tak jak przed wymianą", "jest zatrzymane", "obraca się w lewo", "obraca się z prędkością S1"], answer: 1, why: "Wymiana wymaga zatrzymanego wrzeciona. Obroty włączasz ponownie dla nowego narzędzia." },
     { kind: "gap", q: "Zapisz wymianę na narzędzie nr 12.", template: "T{0} M{1}", answers: [["12"], ["06", "6"]], why: "T12 wybiera narzędzie, a M06 wykonuje wymianę." },
     { kind: "choice", q: "Po co wybiera się następne narzędzie zaraz po wymianie poprzedniego?", options: ["aby skrócić czas następnej wymiany", "aby włączyć korekcję następnego narzędzia", "aby zmienić kierunek obrotów wrzeciona", "aby zapisać długość narzędzia w tabeli"], answer: 0, why: "Magazyn ustawia narzędzie podczas obróbki, więc przy M06 nie trzeba na nie czekać." },
     { kind: "choice", q: "Gdzie operator sprawdzi, które narzędzie ma w programie numer T3?", options: ["w nagłówku programu i tabeli narzędzi", "w rejestrze przesunięcia G54", "w ustawieniach płaszczyzny G17", "na ekranie położenia MACHINE"], answer: 0, why: "Numer T wskazuje pozycję w spisie narzędzi, który musi zgadzać się z tabelą na maszynie." },
@@ -115,7 +115,7 @@ export const f2_1: LessonDoc = {
   summary: [
     "Słowo T wybiera narzędzie, a kod M06 je wymienia. Przy preselekcji samo T przygotowuje narzędzie w magazynie.",
     "Numer narzędzia T, numer gniazda i numer rejestru H to trzy różne rzeczy.",
-    "Po M06 wrzeciono jest zatrzymane, więc obroty włączasz ponownie.",
+    "Po M06 wrzeciono zwykle pozostaje zatrzymane, dlatego obroty włączasz ponownie.",
     "Spis narzędzi z nagłówka programu musi zgadzać się z tabelą na maszynie.",
   ],
 

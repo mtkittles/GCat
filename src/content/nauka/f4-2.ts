@@ -45,7 +45,7 @@ export const f4_2: LessonDoc = {
   theory: [
     { t: "h", x: "Program opisuje kontur przedmiotu", id: "idea" },
     { t: "p", x: "W lekcjach F3.2 i F3.3 tor środka freza trzeba było obliczyć: X−5, Y55 i łuki R15. Korekcja promienia zmienia ten podział pracy. Program podaje kontur z rysunku, a sterowanie odsuwa środek freza o promień zapisany w rejestrze **D**." },
-    { t: "p", x: "Ten sam program można więc wykonać frezem ⌀10 mm albo ⌀12 mm. Zmienia się wartość w rejestrze, a współrzędne pozostają bez zmian." },
+    { t: "p", x: "Ten sam program można więc wykonać frezem ⌀10 mm albo ⌀12 mm. Zmienia się wartość w rejestrze, a współrzędne pozostają bez zmian. Nowy frez musi zmieścić się w narożach wewnętrznych i na łuku najazdu. Posuw i prędkość obrotową obliczasz dla niego od nowa." },
 
     { t: "h", x: "Frez po lewej albo po prawej stronie konturu", id: "strona" },
     { t: "p", x: "Kod [[G41]] ustawia frez po **lewej** stronie konturu, gdy patrzysz w kierunku ruchu. Kod [[G42]] ustawia go po **prawej** stronie. Kod [[G40]] wyłącza korekcję." },
