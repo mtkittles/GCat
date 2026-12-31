@@ -57,7 +57,8 @@ export const f4_3: LessonDoc = {
     ] },
 
     { t: "h", x: "Wybór punktu wejścia", id: "punkt" },
-    { t: "p", x: "Na konturze zamkniętym punkt wejścia jest zwykle także punktem wyjścia. Wybierz go tam, gdzie łuk najazdu ma dość miejsca, a ewentualny ślad nie przecina ważnej powierzchni. Dobrym miejscem jest odcinek prosty z dala od naroży wewnętrznych." },
+    { t: "p", x: "Na konturze zamkniętym punkt wejścia jest zwykle także punktem wyjścia. Wybierz go tam, gdzie łuk najazdu ma dość miejsca, a ewentualny ślad nie przecina ważnej powierzchni. Dobrym miejscem jest odcinek prosty z dala od naroży wewnętrznych. Na początku łuku frez sięga w stronę naroża na odległość równą promieniowi łuku. Odstęp od sąsiedniej ściany ma więc być większy niż promień łuku i naddatek na tej ścianie razem." },
+    { t: "diagram", id: "f43-naroze" },
     { t: "p", x: "W programie płytki punktem wejścia jest X0 Y10. Kończy się tam łuk naroża, a zaczyna prosty odcinek lewej krawędzi." },
   ],
 
@@ -97,6 +98,7 @@ export const f4_3: LessonDoc = {
       intro: "Sprawdź warunki poprawnego najazdu.",
       questions: [
         { kind: "choice", q: "Kontur jest obrabiany frezem ⌀16 mm z korekcją promienia. Który promień łuku najazdu jest za mały?", options: ["6 mm", "10 mm", "12 mm", "20 mm"], answer: 0, why: "Promień łuku musi być większy niż promień freza, który wynosi 8 mm." },
+        { kind: "gap", q: "Łuk najazdu ma promień 8 mm, a na sąsiedniej ścianie jest 0,5 mm naddatku. Przy jakiej odległości punktu wejścia od gotowej ściany frez tylko dotknie naddatku? W programie dodasz do niej zapas.", template: "{0} mm", answers: [["8.5", "8,5"]], why: "Na początku łuku frez sięga w stronę naroża na 8 mm. Do tego dodajesz naddatek: 8 + 0,5 = 8,5 mm." },
         { kind: "choice", q: "Z programu usunięto łuki. Frez dojeżdża do ściany prostopadle blokiem `G41 D1 G01 X0. Y10.`. Co może być widoczne na lewej ścianie w okolicy Y10?", options: ["ślad w miejscu zmiany kierunku", "równomierne podcięcie całej ściany", "zaokrąglenie o promieniu freza", "naddatek o grubości promienia freza"], answer: 0, why: "Frez zwalnia przy ścianie i zmienia kierunek o 90°. Siły i ugięcie narzędzia są tam inne niż na reszcie konturu." },
         { kind: "choice", q: "W którym miejscu konturu najlepiej zaplanować wejście freza?", options: ["na odcinku prostym", "w narożu wewnętrznym", "na krótkim łuku wewnętrznym", "tuż przed narożem wewnętrznym"], answer: 0, why: "Na odcinku prostym jest miejsce na łuk styczny, a frez nie zbliża się do sąsiedniej ściany." },
       ],
@@ -106,7 +108,7 @@ export const f4_3: LessonDoc = {
   pitfalls: [
     { title: "Korekcja włączana w bloku z łukiem", x: "Kod `G41` zapisano w bloku `G03`. Sterowanie Fanuc zgłasza alarm. Najpierw potrzebny jest odcinek prosty z kodem G41, a dopiero potem łuk." },
     { title: "Łuk najazdu mniejszy od promienia freza", x: "Przy kodzie G41 środek freza porusza się po wewnętrznej stronie łuku najazdu. Gdy łuk ma promień 4 mm, a frez 5 mm, taki tor nie istnieje i sterowanie zgłasza alarm." },
-    { title: "Wejście w narożu wewnętrznym", danger: true, x: "Podczas najazdu frez może wciąć się w sąsiednią ścianę. Wybierz punkt wejścia na odcinku prostym, w odległości większej niż promień łuku od naroża." },
+    { title: "Wejście w narożu wewnętrznym", danger: true, x: "Podczas najazdu frez może wciąć się w sąsiednią ścianę. Wybierz punkt wejścia na odcinku prostym. Jego odległość od sąsiedniej ściany ma być większa niż promień łuku i naddatek razem." },
   ],
 
   controllers: {

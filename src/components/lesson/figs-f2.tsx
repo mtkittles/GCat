@@ -1,6 +1,6 @@
 import { Code, Fig, mapper, Step, T } from "@/components/fig";
 import { Ostrza, Zespol } from "@/components/fig-narzedzia";
-import { ObrotyFreza } from "@/components/figs-lazy";
+import { GruboscWiora, ObrotyFreza } from "@/components/figs-lazy";
 
 /* Rysunki modułu F2 — wrzeciono i narzędzie. Styl i kolory z fig.tsx. */
 
@@ -90,7 +90,7 @@ export function ToothFeed() {
   return (
     <Fig id="f23fz" code="fz" znak="bez skali" znakOpis="Posuw na ostrze jest powiększony, aby było widać różnicę. Tor ostrza jest uproszczony do okręgu." title="Posuw na ostrze fz i grubość wióra h" h={262} legend={["cut", "acc"]}
       notes={<Code k="acc">vf = fz · z · n</Code>}
-      caption={<>Punkty 1 i 2 to położenia środka freza podczas pracy dwóch kolejnych ostrzy, odległe o <b>fz</b>. Grubość wióra <b>h</b> jest równa fz w kierunku posuwu i maleje do zera przy boku freza.</>}>
+      caption={<>Punkty 1 i 2 to położenia środka freza podczas pracy dwóch kolejnych ostrzy, odległe o <b>fz</b>. Dla freza 90° grubość wióra <b>h</b> jest równa fz w kierunku posuwu i maleje do zera przy boku freza.</>}>
       {(c) => (
         <g>
           <path d={`M ${ix} ${c1.y - iy} A ${r} ${r} 0 1 1 ${ix} ${c1.y + iy} A ${r} ${r} 0 0 0 ${ix} ${c1.y - iy} Z`} className="p-fill-acc" />
@@ -158,7 +158,7 @@ export function PlateFeeds() {
     <Fig id="f23pf" code="F" title="Posuwy przy obróbce boku płytki, widok z góry" h={240} legend={["cut", "plyta", "allow"]}
       notes={<><Code k="cut">1  G01 Z-5. F150</Code><Code k="cut">2  G01 X-5. F400</Code><Code k="cut">3  G01 Y55.</Code></>}
       caption={<>Półfabrykat 84 × 54 mm ma po 2 mm naddatku na każdy bok konturu gotowego 80 × 50 mm. Punkt W leży w narożniku konturu gotowego.</>}
-      marks={[<>zejście na Z−5 obok półfabrykatu z posuwem F150, frez nie skrawa</>, <>dojazd do X−5 z posuwem F400, na ostatnich 2 mm krawędź freza wchodzi w naddatek</>, <>ruch wzdłuż osi Y usuwa pas naddatku o szerokości 2 mm, nadal z posuwem F400</>]}>
+      marks={[<>zejście na Z−5 obok półfabrykatu z posuwem F150, frez nie skrawa</>, <>dojazd do X−5 z posuwem F400, na ostatnich 2 mm ostrza skrawają naddatek</>, <>ruch wzdłuż osi Y usuwa pas naddatku o szerokości 2 mm, nadal z posuwem F400</>]}>
       {(c) => (
         <g>
           <rect x={m.X(-2)} y={m.Y(52)} width={84 * m.u} height={54 * m.u} className="allow" />
@@ -268,6 +268,7 @@ export const f2Figs = {
   "f21-change": () => <ToolChange />,
   "f22-dir": () => <SpindleDir />,
   "f23-fz": () => <ToothFeed />,
+  "f23-wior": () => <GruboscWiora />,
   "f23-feeds": () => <PlateFeeds />,
   "f24-coolant": () => <Coolant />,
   "f21-time": () => <ToolTimeline />,
