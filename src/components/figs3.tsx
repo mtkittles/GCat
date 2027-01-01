@@ -28,10 +28,10 @@ export function CornerStop() {
     [0, 0], [4, 1], [36, 1], [40, 0], [44, 1], [66, 1], [70, 0], [74, 1], [106, 1], [110, 0.55], [114, 1], [136, 1], [140, 0],
   ];
   return (
-    <Fig id="g61c" code="G09 G61 G64" title="Naroże z zatrzymaniem i bez" h={268}
+    <Fig id="g61c" code="G09 G61 G64" title="Naroże z zatrzymaniem i bez" h={268} znak="uproszczony" znakOpis="Łuk przy G64 jest powiększony. Jego wielkość zależy od posuwu i sterowania. Wykres posuwu bez skali."
       legend={[["cut", "tor i posuw (G01)"], ["cons", "naroże z programu"]]}
       notes={<><Code>G61</Code><Code>G64</Code></>}
-      caption={<>Przy <b>G61</b> oś hamuje do zera na końcu bloków X40. i Y30., więc naroża są ostre; po <b>G64</b> sterowanie przechodzi do Y0. bez zatrzymania i zaokrągla naroże. Łuk jest powiększony — jego wielkość zależy od posuwu i sterowania.</>}>
+      caption={<>Przy <b>G61</b> oś hamuje na końcu bloków X40. i Y30., więc naroża toru są ostre. Po <b>G64</b> sterowanie przechodzi do Y0. bez zatrzymania i zaokrągla naroże.</>}>
       {(c) => (
         <g>
           <rect x={m.X(0)} y={m.Y(30)} width={40 * m.u} height={30 * m.u} className="panel-bg" />
@@ -125,7 +125,7 @@ export function RotationG68() {
     <Fig id="g68r" code="G68" title="Ten sam rowek przy R0., R60. i R120." h={250}
       legend={[["cut", "rowek G01 X35. (od X15.)"], ["acc", "kąt obrotu R"], ["cons", "oś X′ układu obróconego"]]}
       notes={<Code k="acc">G68 X0. Y0. R60.</Code>}
-      caption={<>Ten sam blok G01 X35. daje rowek wzdłuż obróconej osi X′. Kąt <b>R</b> liczy się od osi X (dodatni — przeciwnie do wskazówek zegara), a środek obrotu to X0. Y0. z bloku G68.</>}>
+      caption={<>Ten sam blok G01 X35. daje rowek wzdłuż obróconej osi X′. Kąt <b>R</b> liczy się od osi X, dodatni przeciwnie do ruchu wskazówek zegara.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
@@ -210,7 +210,7 @@ export function G92vsG54() {
     <Fig id="g92s" code="G92" title="Zero z rejestru a zero od narzędzia" h={272}
       legend={[["acc", "G54: wektor z rejestru"], ["cut", "rowek tam, gdzie ma być"], ["bad", "rowek przesunięty"], "plyta"]}
       notes={<Code k="acc">G92 X0. Y0.</Code>}
-      caption={<><b>G54</b> to wektor od zera maszyny M zapisany w rejestrze, niezależny od tego, gdzie stoi narzędzie. <b>G92 X0. Y0.</b> ustawia zero tam, gdzie narzędzie stoi w chwili tego bloku.</>}>
+      caption={<><b>G54</b> to zapisany w rejestrze wektor od punktu zerowego maszyny M, niezależny od położenia narzędzia. <b>G92 X0. Y0.</b> ustawia zero tam, gdzie jest narzędzie w chwili tego bloku.</>}>
       {(c) => (
         <g>
           {/* panel G54 */}
@@ -234,7 +234,7 @@ export function G92vsG54() {
           <circle cx={190} cy={230} r={7} className="tool" style={{ stroke: "var(--red)" }} />
           <Pt x={190} y={230} dot="pt" />
           <line x1={185} y1={224} x2={150} y2={196} className="p-ext" />
-          <T x={14} y={186} cls="t-bad t-b">narzędzie stało obok:</T>
+          <T x={14} y={186} cls="t-bad t-b">narzędzie było obok:</T>
           <T x={14} y={200} cls="t-bad">zero i rowek przesunięte</T>
           <T x={14} y={232} cls="t-mut">narzędzie w narożniku:</T>
           <T x={14} y={246} cls="t-mut">rowek na miejscu</T>

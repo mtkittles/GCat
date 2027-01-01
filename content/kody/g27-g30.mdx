@@ -15,22 +15,25 @@ related:
   - g52-g53
   - m06
 short: >-
-  G30 jedzie do drugiego punktu referencyjnego (np. wymiany narzędzia), G27
-  sprawdza powrót do punktu referencyjnego, G29 wraca z niego do wskazanego
+  G30 prowadzi do drugiego punktu referencyjnego (np. wymiany narzędzia), G27
+  sprawdza położenie w punkcie referencyjnym, G29 wraca z niego do wskazanego
   punktu.
 seoTitle: 'G27 G29 G30 Fanuc: punkty referencyjne maszyny'
 desc: >-
   **G30** działa jak **G28**: najpierw ruch szybki do punktu pośredniego z
-  bloku, potem do punktu referencyjnego. **G30 P2** jedzie do drugiego punktu
-  (P2 można pominąć), **P3** i **P4** do trzeciego i czwartego. Ich położenie
-  ustawia producent w parametrach. Często to pozycja wymiany narzędzia albo
-  zmiany palety.
+  bloku, potem do punktu referencyjnego. **G30 P2** oznacza drugi punkt (P2
+  można pominąć), **P3** i **P4** trzeci i czwarty. Ich położenie ustawia
+  producent w parametrach. Często to pozycja wymiany narzędzia albo zmiany
+  palety.
 
 
-  **G27** nie ma punktu pośredniego: jedzie wprost do pozycji z bloku i
-  sprawdza, czy to punkt referencyjny; jeśli nie, zgłasza alarm. **G29** wraca z
-  punktu referencyjnego przez punkt pośredni zapamiętany przy G28/G30 do pozycji
-  z bloku.
+  **G27** nie ma punktu pośredniego. Osie przesuwają się ruchem szybkim do
+  pozycji z bloku, a sterowanie sprawdza, czy to punkt referencyjny. Jeśli nie,
+  zgłasza alarm. Przed G27 wyłącz korekcje, bo wpływają na sprawdzaną pozycję.
+
+
+  **G29** na frezarce wraca z punktu referencyjnego do pozycji z bloku. Prowadzi
+  przez punkt pośredni zapamiętany przy ostatnim G28 albo G30.
 syntax:
   fanuc: |-
     G91 G30 P2 Z0.
@@ -52,8 +55,9 @@ params:
     desc: punkt pośredni (G30) albo pozycja docelowa (G27, G29)
 pitfalls:
   - >-
-    Jak przy G28: w G90 punkt pośredni Z0 to zero detalu. Jeśli leży poniżej
-    narzędzia, pierwszy etap schodzi na detal. G91 … Z0 pomija ten etap.
+    Jak przy G28: w G90 punkt pośredni Z0 to punkt zerowy przedmiotu. Jeśli leży
+    poniżej narzędzia, pierwszy etap prowadzi ruchem szybkim na przedmiot. Zapis
+    G91 G30 P2 Z0. pomija ten etap.
   - >-
     Położenie drugiego punktu ustawia producent maszyny. Sprawdź je, zanim
     użyjesz G30 w programie.
@@ -66,6 +70,9 @@ sources:
     loc: >-
       rozdz. 3.1, tab. 3.1, s. 71; rozdz. 4, s. 83; współrzędne punktów —
       parametry 1240–1243, rozdz. 7.2.8, s. 168
+  - id: fanuc-30i-programowanie
+    where: G27 bez punktu pośredniego i alarm PS0092, G29 na frezarce, G30 P2–P4
+    loc: rozdz. 6.1, s. 69–72
 example:
   src: |-
     G21 G90 G94 G17

@@ -1,7 +1,7 @@
 ---
 code: G10
 slug: g10
-name: Wpisywanie korekt i baz z programu
+name: Zapis przesunięć i korekcji z programu
 order: 70
 group: Ustawienia
 level: 3
@@ -16,25 +16,28 @@ related:
   - g40-g42
   - g52-g53
 short: >-
-  Zapisuje z programu wartości do tabel sterowania: przesunięcia baz G54–G59 i
-  korekcje narzędzi.
+  Zapisuje z programu wartości do tabel sterowania: przesunięcia układów G54–G59
+  i korekcje narzędzi.
 seoTitle: 'G10 Fanuc: wpisywanie korekt i baz z programu'
 seoDescription: >-
-  G10 wpisuje z programu przesunięcia baz G54–G59 i korekcje narzędzi do tabel
-  sterowania. Zapis G10 L2, L10 i L12 oraz odpowiednik w Sinumeriku.
+  G10 wpisuje z programu przesunięcia układów G54–G59 i korekcje narzędzi do
+  tabel sterowania. Zapis G10 L2, L10 i L12 oraz odpowiednik w Sinumeriku.
 desc: >-
-  **G10 L2 P1** wpisuje przesunięcie układu G54 (P1 = G54 … P6 = G59). Na
-  frezarce **G10 L10** i **L11** zapisują długość narzędzia (geometria i
-  zużycie), a **L12** i **L13** promień.
+  **G10 L2 P1** wpisuje przesunięcie układu G54 (P1 = G54 … P6 = G59). P0 to
+  przesunięcie wspólne dla wszystkich układów. Na frezarce z osobnymi rejestrami
+  długości i promienia **G10 L10** i **L11** zapisują długość narzędzia
+  (geometria i zużycie), a **L12** i **L13** promień.
 
 
-  Z **G90** wartość jest nadpisywana, z **G91** dodawana do obecnej. Na tokarce
-  składnia to G10 P_ X_ Z_ R_ Q_: numer korekcji, wartości w X i Z, promień
-  ostrza i jego położenie.
+  Z **G90** nowa wartość zastępuje poprzednią, z **G91** jest do niej dodawana.
+  Na tokarce zapis ma postać G10 P_ X_ Z_ R_ Q_: numer korekcji, wartości w X i
+  Z, promień naroża płytki i kierunek ostrza.
 
 
-  Przydaje się przy kilku detalach na jednej płycie i w programach pomiarowych,
-  które same korygują przesunięcie zera.
+  G10 zmienia dane maszyny, a nie tylko bieżący program. Wpisana wartość
+  obowiązuje także po jego zakończeniu. Stosuje się go przy kilku przedmiotach
+  na jednej płycie i w programach pomiarowych, które same poprawiają
+  przesunięcie.
 syntax:
   fanuc: |-
     G10 L2 P_ X_ Y_ Z_
@@ -49,9 +52,9 @@ sinumerik: >-
   wywołać ponownie (np. G54).
 params:
   - key: L2
-    desc: przesunięcie zera detalu
+    desc: przesunięcie układu współrzędnych przedmiotu
   - key: P
-    desc: numer układu (1 = G54 … 6 = G59) albo numer korektora
+    desc: numer układu (0 = wspólne, 1 = G54 … 6 = G59) albo numer rejestru korekcji
   - key: X Y Z
     desc: wartości przesunięcia
   - key: R
@@ -62,17 +65,35 @@ params:
     desc: 'promień: geometria / zużycie'
 pitfalls:
   - >-
-    Pomyłka G90/G91 przy G10: zamiast dodać −0,02 do zużycia nadpiszesz je
-    wartością −0,02.
-  - P w G10 L2 to numer układu, nie numer narzędzia.
+    Pomyłka G90 i G91: zamiast dodać −0,02 do zużycia, zastąpisz je wartością
+    −0,02.
+  - P w G10 L2 to numer układu, a nie numer narzędzia.
+  - >-
+    Liczby z przykładu pasują tylko do jednego zamocowania. Wpisane na innej
+    maszynie przesuną obróbkę i mogą doprowadzić do kolizji.
+  - >-
+    Na sterowaniu Fanuc z jedną tabelą korekcji numery D i H wskazują te same
+    rejestry. Wartość wpisuje wtedy G10 L11, bez podziału na geometrię i
+    zużycie.
 sources:
   - id: fanuc
     where: >-
       G10 — wprowadzanie danych z programu; format dla korekcji geometrii i
       zużycia na tokarce
     loc: rozdz. 3.1, tab. 3.1, s. 71; rozdz. 4, s. 81 (tokarka, G10 P_ X_ Z_ R_ Q_)
+  - id: fanuc-30i-programowanie
+    where: >-
+      G10 L2: P0 przesunięcie wspólne, P1–P6 układy G54–G59; wartość absolutna
+      zastępuje poprzednią, przyrostowa jest dodawana
+    loc: rozdz. 7.2, s. 79–80
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      G10 L10–L13: geometria i zużycie długości i promienia; tabela wspólna i
+      rozdzielona; G90 i G91
+    loc: rozdz. 6.8, s. 212–214
 example:
   src: |-
+    (WARTOSCI TYLKO JAKO PRZYKLAD ZAPISU)
     G90 G10 L2 P1 X-250. Y-180. Z-310. (G54)
     G90 G10 L2 P2 X-150. Y-180. Z-310. (G55)
     G90 G10 L10 P1 R125.37 (H1 geometria)

@@ -135,16 +135,17 @@ export const sources: Record<string, Source> = {
   "fanuc-30i-programowanie": {
     id: "fanuc-30i-programowanie", short: "FANUC — programowanie, B-64304EN/03", author: "FANUC",
     title: "CNC Programming manual — część wspólna dla tokarek i frezarek", edition: "03", number: "B-64304EN/03",
+    control: "Fanuc 0i-D i 0i Mate-D; nowsze serie mogą się różnić",
     url: "https://cnchospital.com.tr/wp-content/uploads/2021/12/B-64304EN_03.pdf#page=127", accessed: "12/2026",
     note: "Kopia instrukcji w serwisie naprawczym, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — rozstrzygają to B-54024E/01 i B-62564E/02 (obroty z bloku przed G97). Seria sterowania do wpisania.",
+    internal: "Potwierdzone WebFetch (1.01.2027): G31 i alarm PS0035 rozdz. 4.6, s. 46–47; G93 rozdz. 5.3, s. 58–59; G09, G61–G64 rozdz. 5.4, s. 60–62; G27–G30 rozdz. 6.1, s. 69–72; G53 rozdz. 7.1, s. 74–76; G92, G10 L2, G54–G59 rozdz. 7.2, s. 76–81; G52 rozdz. 7.3, s. 87–89; G17–G19 rozdz. 7.4, s. 89; G20 i G21 rozdz. 8.2, s. 92–94; G22 i G23 rozdz. 6.3, s. 437–441. Potwierdzone WebFetch (19.12.2026), rozdz. 9.3, s. 98–101: G97 bez S — zapisana prędkość skrawania przeliczona na obroty; G96 bez S — zapisana prędkość, a gdy jej nie ma, 0; G00 — obroty dla punktu końcowego; limit G92 S / G50 S. Średnicy przyjętej do przeliczenia instrukcja w odczytanym fragmencie nie podaje — rozstrzygają to B-54024E/01 i B-62564E/02 (obroty z bloku przed G97). Serię potwierdza numer: B-64304EN to instrukcja wspólna dla 0i-D i 0i Mate-D.",
   },
   "fanuc-0i-d-frezarka": {
     id: "fanuc-0i-d-frezarka", short: "FANUC 0i-D — frezarka, B-64304EN-2/01", author: "FANUC",
     title: "Operator's Manual (For Machining Center System)", edition: "01", number: "B-64304EN-2/01",
     url: "https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf", accessed: "12/2026",
     note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70. Potwierdzone WebFetch (1.01.2027): G15 i G16 rozdz. 4.1, s. 25–27; G10 L10–L13 rozdz. 6.8, s. 212–214; G68 i G69 rozdz. 6.10, s. 224–230.",
   },
   "fanuc-0if-opis": {
     id: "fanuc-0if-opis", short: "FANUC 0i-F Plus — opis funkcji", author: "FANUC",
@@ -226,6 +227,21 @@ export const sources: Record<string, Source> = {
     accessed: "10/2026",
     note: "Link prowadzi do wersji francuskiej.",
     internal: "W audycie sprawdzono spis treści (istnienie funkcji), nie treść rozdziałów. Rozdz. 3.4.1–3.4.2 (w trybie Siemensa T i D, w trybie ISO długość pod H i promień pod D, G43, G44, G49) przeczytane 30.12.2026 w wydaniu 06/09, 6FC5398-7BP10-1BA0 (ManualsLib, s. 54).",
+  },
+  "sinumerik-frames": {
+    id: "sinumerik-frames", short: "SINUMERIK — przesunięcia i obroty układu", author: "Siemens",
+    title: "SINUMERIK Handbook MT101 — Programmable Frames: TRANS, ROT, MIRROR & SCALE",
+    control: "język natywny Siemensa: 802D sl, 808D, 810D, 828D, 840D i SINUMERIK ONE",
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:045090a2-3aa7-4b9d-a37f-4ab3ada31750/1-M101-Programmable-Frame.pdf", accessed: "1/2027",
+    internal: "Potwierdzone WebFetch (1.01.2027): TRANS i ATRANS s. 4–5; ROT, AROT, RPL s. 7–8 (obrót względem aktualnego zera G54–G599, ROT bez parametrów wyłącza obrót, osobny blok). Daty wydania dokument nie podaje.",
+  },
+  "sinumerik-a3": {
+    id: "sinumerik-a3", short: "SINUMERIK — ograniczenie obszaru roboczego", author: "Siemens",
+    title: "SINUMERIK 840Di — Function Manual: Axis Monitoring, Protection Zones (A3)",
+    control: "język natywny Siemensa; działanie po resecie zależy od danych maszynowych",
+    url: "https://manualslib.com/manual/1637959/Siemens-Sinumerik-840di.html?page=99", accessed: "1/2027",
+    poznane: "fragmenty",
+    internal: "Wynik wyszukiwarki (1.01.2027), s. 99: WALIMON, WALIMOF, granice w układzie bazowym, zmiana przez G25 i G26 działa od razu. Opis funkcji SINUMERIK ONE (mall.industry.siemens.com) mówi to samo i dodaje, że kontrolowany jest koniec narzędzia z uwzględnieniem promienia.",
   },
   "sinumerik-cycles-2006": {
     id: "sinumerik-cycles-2006", short: "SINUMERIK — Cykle (2006)", author: "Siemens",

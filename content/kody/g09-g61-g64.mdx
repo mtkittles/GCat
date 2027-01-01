@@ -15,20 +15,27 @@ related:
   - g04
   - g40-g42
 short: >-
-  G09 i G61 każą osiom wyhamować do zera na końcu bloku, więc naroża wychodzą
-  ostre. G64 pozwala przejść płynnie do następnego ruchu.
+  G09 i G61 każą osiom wyhamować na końcu bloku, więc tor w narożu pozostaje
+  ostry. G64 pozwala przejść płynnie do następnego ruchu.
 desc: >-
-  W trybie **G64** (domyślnym) sterowanie nie zatrzymuje osi między blokami.
-  Obróbka jest szybsza, ale naroża toru są lekko zaokrąglone.
+  W trybie **G64** sterowanie nie zatrzymuje osi między blokami. Obróbka jest
+  szybsza, ale naroża toru są lekko zaokrąglone. W Fanuc ten tryb jest aktywny
+  po włączeniu zasilania.
 
 
-  **G61** włącza dokładne zatrzymanie modalnie: każdy blok kończy się pełnym
-  wyhamowaniem i sprawdzeniem pozycji. **G09** robi to samo tylko w bloku, w
-  którym stoi. Wstawia się go w blok kończący się w narożu, które ma być ostre.
+  **G61** włącza dokładne zatrzymanie modalnie: na końcu każdego bloku osie
+  hamują, a sterowanie sprawdza, czy osiągnęły położenie docelowe. **G09** robi
+  to samo tylko w swoim bloku. Wstawia się go w blok, który kończy się w ostrym
+  narożu.
 
 
-  **G62** automatycznie zmniejsza posuw w narożach wewnętrznych przy włączonej
-  korekcji promienia, żeby frez nie wbijał się w materiał.
+  Dokładne zatrzymanie dotyczy toru narzędzia, a nie gotowego kształtu. W narożu
+  wewnętrznym i tak zostaje promień freza. Na wymiar wpływa też ugięcie
+  narzędzia.
+
+
+  **G62** na frezarce zmniejsza posuw w narożach wewnętrznych przy włączonej
+  korekcji promienia. Ostrza obejmują tam dłuższy łuk materiału i siły rosną.
 syntax:
   fanuc: |-
     G09 G01 X_ Y_ F_
@@ -46,14 +53,22 @@ params: []
 pitfalls:
   - >-
     G61 zostawione na cały program wydłuża obróbkę konturów z wieloma krótkimi
-    odcinkami, bo oś hamuje w każdym punkcie.
+    odcinkami, bo oś hamuje w każdym punkcie. G61, G62, G63 i G64 zastępują się
+    nawzajem, więc do pracy ciągłej wraca się przez G64.
   - >-
-    Ostre naroże z rysunku przy G64 wyjdzie lekko zaokrąglone. Dodaj G09 w bloku
-    kończącym się w tym narożu.
+    Przy G64 ostre naroże zewnętrzne z rysunku może wyjść lekko zaokrąglone.
+    Dodaj G09 w bloku kończącym się w tym narożu.
 sources:
   - id: fanuc
     where: G61 i G64 — tryb dokładnego zatrzymania i tryb skrawania (grupa 15)
     loc: rozdz. 3.1, tab. 3.1, s. 72
+  - id: fanuc-30i-programowanie
+    where: >-
+      G09 w jednym bloku; G61, G62, G63 i G64 modalne i zastępują się nawzajem;
+      G64 po włączeniu zasilania; G62 działa z korekcją promienia
+    loc: rozdz. 5.4, s. 60–62
+  - id: sinumerik
+    where: G9, G60, G64 oraz kryteria G601 i G602
 example:
   src: |-
     G21 G90 G94 G17

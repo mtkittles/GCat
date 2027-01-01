@@ -16,9 +16,10 @@ seoDescription: >-
   G20 i G21: jednostki programu CNC, cale albo milimetry. G70 i G71 w Sinumeriku
   i w Fanucu, skutki pomyłki, G21 w bloku startowym.
 desc: >-
-  Ustawia jednostkę dla wszystkich współrzędnych i posuwu. Dlatego G21 (albo
-  G20) wpisuje się w bloku startowym. Program nie zależy wtedy od trybu, w
-  którym zostawiono maszynę.
+  Ustawia jednostkę współrzędnych liniowych i posuwu w programie. Kątów osi
+  obrotowych nie zmienia, zostają w stopniach. G21 (albo G20) wpisuje się w
+  bloku startowym. Program nie zależy wtedy od trybu, w którym zostawiono
+  maszynę.
 syntax:
   fanuc: G20 | G21
   sinumerik: G70 | G71
@@ -28,7 +29,9 @@ sinumerik: >-
   jednostki). Na to trzeba uważać przy przenoszeniu programów.
 params: []
 pitfalls:
-  - Program calowy uruchomiony w trybie metrycznym → detal 25,4 raza mniejszy.
+  - >-
+    Program calowy uruchomiony w trybie metrycznym: detal jest 25,4 raza
+    mniejszy.
 sources:
   - id: fanuc
     where: G20 i G21 — jednostki programu
@@ -41,6 +44,11 @@ sources:
   - id: haas-workbook
     where: Setting 9 — jednostki maszyny a G20/G21 programu
     loc: s. 44
+  - id: fanuc-30i-programowanie
+    where: >-
+      G20 i G21: osobny blok na początku programu, zakaz zmiany w trakcie,
+      jednostka posuwu, położeń, przesunięć i korekcji, stopnie bez zmian
+    loc: rozdz. 8.2, s. 92–94
 example:
   src: |-
     G21 G90 G94 G17
@@ -62,13 +70,13 @@ example:
   stock:
     discriminant: false
 ---
-**G21** ustawia milimetry, a **G20** cale. Wybór dotyczy liczb w programie: współrzędnych, posuwu, promieni. Jak po przełączeniu są traktowane wartości w rejestrach przesunięć i korekcji, zależy od sterowania i jego parametrów.
+**G21** ustawia milimetry, a **G20** cale. Wybór dotyczy liczb w programie: współrzędnych liniowych, posuwu i promieni. Kąty osi obrotowych zostają w stopniach. W Fanuc zmienia się też jednostka przesunięć punktu zerowego i korekcji narzędzi. Czy sterowanie przeliczy wartości w tych rejestrach, zależy od jego parametrów.
 
 <Diagram id="f14-units" />
 
 ## Co robi sterowanie \{#co-dokładnie-robi-sterownik}
 
-Sterowanie przelicza wartości wymiarowe z programu na swoją jednostkę wewnętrzną. Jednostki ustawia się **raz, na początku programu, zanim padnie pierwsza współrzędna**. Zmiana w środku programu dotyczy wszystkich dalszych liczb w programie. Jak traktowane są wtedy rejestry przesunięć i korekcji, zależy od sterowania. Na maszynach Haas jednostki ustawienia maszyny (Setting 9) mają być zgodne z G20/G21 programu (lekcja F1.4).
+Sterowanie przelicza wartości wymiarowe z programu na swoją jednostkę wewnętrzną. Jednostki ustawia się **raz, na początku programu, przed pierwszą współrzędną**. Instrukcja Fanuc podaje G20 i G21 w osobnym bloku i nie pozwala zmieniać ich w trakcie programu. W przykładach kursu G21 jest w jednej linii z G90, G94 i G17. Jeśli Twoje sterowanie tego nie przyjmuje, zapisz G21 osobno. Na maszynach Haas jednostki ustawienia maszyny (Setting 9) mają być zgodne z G20/G21 programu (lekcja F1.4).
 
 Przy G20 jeden cal to 25,4 mm. Tak przelicza się wymiar i posuw z programu calowego:
 
@@ -95,7 +103,7 @@ Przy G20 jeden cal to 25,4 mm. Tak przelicza się wymiar i posuw z programu calo
 * program metryczny w trybie calowym: ruchy 25,4 raza za duże, zwykle alarm krańcówki albo kolizja,
 * posuw: F200 w calach to 5080 mm/min.
 
-<Sim mode="mill" caption="Prostokąt 1,5 × 0,75 cala zapisany w milimetrach (38,1 × 19,05). Przeliczenie raz, w programie — maszyna pracuje w jednym systemie.">
+<Sim mode="mill" caption="Prostokąt 1,5 × 0,75 cala zapisany w milimetrach (38,1 × 19,05). Wymiary przeliczono raz, w programie, więc maszyna pracuje w jednej jednostce.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -125,6 +133,6 @@ Przy G20 jeden cal to 25,4 mm. Tak przelicza się wymiar i posuw z programu calo
 ## Typowe błędy \{#typowe-błędy}
 
 * **Brak G21 w programie.** Obowiązują jednostki zostawione przez poprzednią pracę.
-* **Zmiana jednostek w połowie programu.** Dalsze liczby są czytane w innej jednostce. Co dzieje się z rejestrami korekcji i przesunięć, zależy od sterowania.
+* **Zmiana jednostek w połowie programu.** Dalsze liczby są czytane w innej jednostce. Instrukcja Fanuc tego zabrania, bo zmienia się też jednostka przesunięć i korekcji.
 * **G71 z Sinumerika na tokarce Fanuc.** Zamiast milimetrów uruchamia się cykl zgrubny.
 * **Posuw nieprzeliczony.** Współrzędne w mm, posuw z rysunku w calach na minutę.

@@ -144,8 +144,8 @@ export function WorkOffset() {
   const m = mapper(R, [14, 8, 332, 230]);
   const W1 = { x: -250, y: -180 }, W2 = { x: -140, y: -180 };
   return (
-    <Fig id="wo" code="G54 G55" title="Zero maszyny i zera detali" h={250} legend={["acc", "dim", "plyta"]}
-      caption={<><b>M</b> to stałe zero maszyny, a <b>G54</b> i <b>G55</b> przechowują wektory od M do zera każdego detalu. Program pisany od zera detalu działa w obu miejscach bez zmian.</>}>
+    <Fig id="wo" code="G54 G55" title="Punkt zerowy maszyny i przedmiotów" h={250} legend={["acc", "dim", "plyta"]}
+      caption={<>Rejestry <b>G54</b> i <b>G55</b> zawierają przesunięcia od punktu zerowego maszyny <b>M</b> do punktu zerowego każdego przedmiotu. Ten sam program działa w obu miejscach.</>}>
       {(c) => (
         <g>
           <rect x={m.X(-290)} y={m.Y(-40)} width={270 * m.u} height={190 * m.u} className="panel-bg" />
@@ -260,19 +260,19 @@ export function Zone() {
   const m = mapper(R, [26, 10, 322, 220]);
   return (
     <Fig id="g22" code="G22" title="Strefa zabroniona wokół uchwytu" h={244} legend={["rap", "bad"]}
-      notes={<Code k="acc">G22 X20. Y40. Z-50. I55. J65. K20.</Code>}
-      caption={<>Dwa naroża prostopadłościanu (<b>X Y Z</b> i <b>I J K</b>, układ maszyny) wyznaczają obszar, do którego punkt narzędzia nie może wjechać. Ruch zatrzymuje się z alarmem na granicy.</>}>
+      notes={<Code k="acc">G22 X55. Y65. Z20. I20. J40. K-50.</Code>}
+      caption={<>Dwa naroża prostopadłościanu (<b>X Y Z</b> i <b>I J K</b>, układ maszyny) wyznaczają strefę, do której nie może wejść sprawdzany punkt narzędzia. X Y Z to naroże o większych współrzędnych.</>}>
       {(c) => (
         <g>
           <Grid m={m} range={R} c={c} ticks={false} />
           <rect x={m.X(20)} y={m.Y(65)} width={35 * m.u} height={25 * m.u} className="p-fill-bad" />
           <T x={m.X(37.5)} y={m.Y(52) + 4} anchor="middle" cls="t-bad t-b">uchwyt</T>
-          <Pt x={m.X(20)} y={m.Y(40)} label="X Y Z" pos="sw" cls="t-mono t-acc t-b" dot="pt-acc" />
-          <Pt x={m.X(55)} y={m.Y(65)} label="I J K" pos="ne" cls="t-mono t-acc t-b" dot="pt-acc" />
+          <Pt x={m.X(20)} y={m.Y(40)} label="I J K" pos="sw" cls="t-mono t-acc t-b" dot="pt-acc" />
+          <Pt x={m.X(55)} y={m.Y(65)} label="X Y Z" pos="ne" cls="t-mono t-acc t-b" dot="pt-acc" />
           <line x1={m.X(90)} y1={m.Y(10)} x2={m.X(55)} y2={m.Y(45)} className="p-rap thick" />
           <line x1={m.X(55)} y1={m.Y(45)} x2={m.X(40)} y2={m.Y(60)} className="p-bad" />
           <path d={`M ${m.X(55) - 6} ${m.Y(45) - 6} l 12 12 M ${m.X(55) + 6} ${m.Y(45) - 6} l -12 12`} className="p-bad thick" />
-          <T x={m.X(58)} y={m.Y(45) + 14} cls="t-bad t-b">alarm — stop</T>
+          <T x={m.X(58)} y={m.Y(45) + 14} cls="t-bad t-b">alarm, stop</T>
           <Pt x={m.X(90)} y={m.Y(10)} label="narzędzie" pos="s" />
         </g>
       )}

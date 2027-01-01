@@ -10,15 +10,16 @@ machines:
   - frezowanie
 star: false
 related: []
-short: Obraca cały układ o kąt R wokół punktu X Y. G69 wyłącza.
+short: Obraca układ współrzędnych o kąt R wokół punktu X Y. G69 wyłącza obrót.
 seoTitle: 'G68 G69 Fanuc: obrót układu współrzędnych'
 seoDescription: >-
   G68 i G69 na frezarce: obrót układu współrzędnych o kąt R wokół punktu X Y.
   Zapis bloku, przykład programu, ROT i AROT w Sinumeriku.
 desc: >-
-  Po G68 X_ Y_ R_ wszystkie kolejne współrzędne są interpretowane w układzie
-  obróconym o R stopni wokół punktu (X, Y). Idealne do detali zamocowanych pod
-  kątem i do powtarzania kieszeni co 60°.
+  Po G68 X_ Y_ R_ sterowanie liczy kolejne współrzędne w układzie obróconym o R
+  stopni wokół punktu (X, Y). Bez X i Y środkiem obrotu jest bieżąca pozycja
+  narzędzia. Stosuje się go przy przedmiotach zamocowanych pod kątem i przy
+  elementach powtarzanych po okręgu.
 syntax:
   fanuc: |-
     G68 X0. Y0. R30.
@@ -29,16 +30,37 @@ syntax:
     ...
     ROT
 sinumerik: >-
-  ROT / AROT (przyrostowo). Samo ROT bez parametrów kasuje obrót. Podobnie TRANS
-  (przesunięcie) i SCALE.
+  ROT i AROT obracają układ wokół jego aktualnego zera, a nie wokół punktu
+  podanego w bloku. Inny środek obrotu ustawia wcześniej TRANS. Samo ROT bez
+  parametrów wyłącza obrót.
 params:
   - key: X Y
-    desc: Środek obrotu
+    desc: Środek obrotu, absolutnie; pominięty oznacza bieżącą pozycję narzędzia
   - key: R
-    desc: Kąt (dodatni = przeciwnie do wskazówek zegara)
+    desc: Kąt w stopniach, dodatni przeciwnie do ruchu wskazówek zegara
 pitfalls:
-  - Zapomniane G69 → następne narzędzie pracuje w obróconym układzie.
-sources: []
+  - 'Brak G69: kolejne narzędzie pracuje w obróconym układzie.'
+  - >-
+    G68 bez X i Y: środkiem obrotu staje się miejsce, w którym jest narzędzie, a
+    nie zero układu.
+  - >-
+    Pierwszy ruch po G69 musi być absolutny (G90). Ruch przyrostowy nie
+    doprowadzi do właściwego punktu.
+  - >-
+    Między G68 i G69 nie zmienia się płaszczyzny ani układu. G27–G30, G52–G59 i
+    G92 wywołują w Fanuc alarm PS0412.
+sources:
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      G68 i G69: środek absolutny, bez X i Y bieżąca pozycja, R co 0,001° i jego
+      znak, korekcje liczone po obrocie, ruch absolutny po G69, zakaz G17–G19,
+      G27–G30, G52–G59 i G92 (PS0412)
+    loc: rozdz. 6.10, s. 224–230
+  - id: sinumerik-frames
+    where: >-
+      ROT i AROT: obrót wokół aktualnego zera układu, ROT bez parametrów wyłącza
+      obrót, TRANS i ATRANS
+    loc: s. 4–8
 example:
   src: |-
     G21 G90 G94 G17
@@ -77,13 +99,13 @@ example:
   stock:
     discriminant: false
 ---
-**G68** obraca układ współrzędnych o zadany kąt wokół wskazanego punktu. Kolejne współrzędne sterowanie liczy w układzie obróconym, aż do **G69**.
+**G68** obraca układ współrzędnych o podany kąt wokół wskazanego punktu. Kolejne współrzędne sterowanie liczy w układzie obróconym, aż do **G69**.
 
 ## Do czego to służy \{#do-czego-to-służy}
 
 * Detal zamocowany pod kątem: zamiast przeliczać cały kontur, obracasz układ o kąt zamocowania.
-* Elementy powtarzane po okręgu: sześć kieszeni co 60° to jeden podprogram wywołany sześć razy z różnym kątem.
-* Rysunek wymiarowany pod kątem: przepisujesz wymiary wprost, bez trygonometrii.
+* Elementy powtarzane po okręgu: sześć kieszeni co 60° to jeden podprogram wywołany sześć razy z innym kątem.
+* Rysunek wymiarowany pod kątem: przepisujesz wymiary wprost, bez obliczeń z sinusem i cosinusem.
 
 ## Zapis bloku \{#składnia}
 
@@ -91,14 +113,20 @@ example:
   ```
   G68 X0. Y0. R30. (obrót o 30° wokół 0,0)
   M98 P1002 (obrabiany element)
-  G69 (kasowanie obrotu)
+  G69 (wyłączenie obrotu)
   ```
 </Code>
 
-| Adres | Znaczenie                                                                      |
-| ----- | ------------------------------------------------------------------------------ |
-| X, Y  | Środek obrotu, w aktywnej płaszczyźnie                                         |
-| R     | Kąt w stopniach; wartość dodatnia oznacza obrót przeciwnie do wskazówek zegara |
+| Adres | Znaczenie                                                                                      |
+| ----- | ---------------------------------------------------------------------------------------------- |
+| X, Y  | Środek obrotu w aktywnej płaszczyźnie, absolutnie. Pominięty oznacza bieżącą pozycję narzędzia |
+| R     | Kąt w stopniach, dodatni przeciwnie do ruchu wskazówek zegara                                  |
+
+**Środek obrotu.** Ten sam kontur i ten sam kąt dają inne położenie, gdy zmieni się środek. Dlatego X i Y podaje się w bloku G68 jawnie, także wtedy, gdy środek leży w zerze układu.
+
+<Diagram id="g68-srodek" />
+
+Korekcję długości i promienia sterowanie dolicza po obrocie, więc wartości w rejestrach H i D się nie zmieniają. Płaszczyzna obrotu musi być taka jak płaszczyzna korekcji promienia.
 
 <Code caption="Trzy jednakowe elementy rozmieszczone co 60° wokół środka detalu.">
   ```
@@ -118,10 +146,10 @@ example:
 <Diagram id="g68-g69" />
 
 <Note kind="warn">
-  Bez **G69** obrót zostaje aktywny dla kolejnych narzędzi i reszta programu wykona się w obróconym układzie. Dlatego G69 można dopisać też do bloku startowego po każdej wymianie narzędzia.
+  Bez **G69** obrót zostaje aktywny i reszta programu wykona się w obróconym układzie. Dlatego G69 można dopisać też do bloku startowego po każdej wymianie narzędzia. Pierwszy ruch po G69 zapisz absolutnie, w G90.
 </Note>
 
-<Sim mode="mill" caption="Ten sam rowek X15–X35 zapisany trzy razy, z obrotem układu o 0°, 60° i 120° wokół zera detalu. Współrzędne w blokach ruchu się nie zmieniają.">
+<Sim mode="mill" caption="Ten sam rowek X15–X35 zapisany trzy razy, z obrotem układu o 0°, 60° i 120° wokół punktu zerowego przedmiotu. Współrzędne w blokach ruchu się nie zmieniają.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -158,4 +186,14 @@ example:
 
 ## Fanuc i Sinumerik \{#sinumerik}
 
-Odpowiedniki to **`ROT RPL=30`** (obrót bezwzględny w płaszczyźnie) i **`AROT RPL=30`** (obrót dodawany do już aktywnego). Samo `ROT` bez parametrów kasuje obrót, tak jak G69.
+Odpowiedniki to **`ROT RPL=30`** (obrót liczony od układu G54–G599) i **`AROT RPL=30`** (obrót dodawany do już aktywnego). Samo `ROT` bez parametrów wyłącza obrót, tak jak G69.
+
+Różni się środek obrotu. W Fanuc podaje się go w bloku G68, a w Sinumeriku układ obraca się wokół swojego aktualnego zera. Inny środek ustawia wcześniej przesunięcie:
+
+<Code caption="Zero układu leży teraz w środku obrotu, więc dalsze współrzędne liczy się od niego.">
+  ```
+  ; środek obrotu X20 Y10, kąt 30 stopni
+  TRANS X20 Y10
+  AROT RPL=30
+  ```
+</Code>
