@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 93, 228 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 604 |
+| Źródła w rejestrze | 605 |
 
 ## Drzewko
 
@@ -258,8 +258,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   └── G94 G95: Jednostka posuwu  →  /kody/g94-g95
 │   ├── Cykle
 │   │   ├── G33 G32: Toczenie gwintu jednym przejściem  →  /kody/g33
-│   │   ├── G34: Gwintowanie ze zmiennym skokiem (karta krótka)  →  /kody/g34
-│   │   ├── G71 G70: Cykl zgrubnego i wykańczającego toczenia  →  /kody/g71-g70
+│   │   ├── G34: Toczenie gwintu o zmiennym skoku (karta krótka)  →  /kody/g34
+│   │   ├── G71 G70: Cykle toczenia zgrubnego i wykańczającego  →  /kody/g71-g70
 │   │   ├── G72: Cykl zgrubny planowania (tokarka) (karta krótka)  →  /kody/g72
 │   │   ├── G73: Wiercenie z łamaniem wióra  →  /kody/g73
 │   │   ├── G74: Gwintowanie lewe (frezarka) / cykl czołowy (tokarka) (karta krótka)  →  /kody/g74
@@ -267,7 +267,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   ├── G76 G87 G88 G89: Wytaczanie dokładne i specjalne (frezarka) (karta krótka)  →  /kody/g76-g89
 │   │   ├── G76: Cykl toczenia gwintu (tokarka)  →  /kody/g76
 │   │   ├── G80 G81 G83: Cykle wiercenia  →  /kody/g81-g83
-│   │   ├── G82: Wiercenie z postojem w dnie  →  /kody/g82
+│   │   ├── G82: Wiercenie z postojem na dnie  →  /kody/g82
 │   │   ├── G84: Gwintowanie gwintownikiem  →  /kody/g84
 │   │   ├── G85 G86: Cykle wytaczania  →  /kody/g85-g86
 │   │   ├── G90 G92 G94 (tokarka): Proste cykle tokarskie (system A) (karta krótka)  →  /kody/g90-g94-t
@@ -722,7 +722,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 - [G22 G23: Strefy zabronione](https://gcat.pl/kody/g22-g23)
 - [G27 G29 G30: Punkty referencyjne: sprawdzenie, powrót, drugi punkt](https://gcat.pl/kody/g27-g30)
 - [G31: Pomiar sondą (skip)](https://gcat.pl/kody/g31)
-- [G34: Gwintowanie ze zmiennym skokiem](https://gcat.pl/kody/g34)
+- [G34: Toczenie gwintu o zmiennym skoku](https://gcat.pl/kody/g34)
 - [G65 G66 G67: Wywołanie makra](https://gcat.pl/kody/g65-g67)
 - [G72: Cykl zgrubny planowania (tokarka)](https://gcat.pl/kody/g72)
 - [G74: Gwintowanie lewe (frezarka) / cykl czołowy (tokarka)](https://gcat.pl/kody/g74)

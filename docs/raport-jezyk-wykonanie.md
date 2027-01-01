@@ -115,6 +115,24 @@ Piętnaście kart z 42. Pilnuje ich `tests/karty-uklady.test.ts`. Kolejne częś
 | g92 | `kody/g92`, rysunek | „nie ufaj wartościom G54”, tylko aktywny układ | przesunięcie dostają wszystkie układy G54–G59 | fanuc-30i-programowanie, rozdz. 7.2 | zrobione |
 | g93 | `kody/g93` | „ile razy na minutę blok może się wykonać” | F = 1/t dla ruchu prostoliniowego, przy łuku posuw dzielony przez promień | fanuc-30i-programowanie, rozdz. 5.3 | zrobione |
 
+## Paczka 4, część 2: karty korekcji i cykli
+
+Dziesięć kart. Pilnuje ich `tests/karty-cykle.test.ts`.
+
+| ID | Plik | Przed | Po | Źródło | Status |
+|---|---|---|---|---|---|
+| g33 | `kody/g33` | „gwintowanie”, start ruchu osi, „w Fanucu” | toczenie gwintu, rozpoczęcie ruchu w tym samym położeniu kątowym | bez nowego twierdzenia | zrobione |
+| g34 | `kody/g34` | „gwintowanie ze zmiennym skokiem”, bez źródła | toczenie gwintu o zmiennym skoku, K ze znakiem, skok końcowy F + K · n, alarm PS0313; w SINUMERIK zamienione F i K | fanuc-0if-tokarka, rozdz. 3.3, s. 27–28; sinumerik-v1, s. 1321 | zrobione |
+| g40-g42 | `kody/g40-g42` | G41 = współbieżne bez warunku, „dwa–trzy bloki do przodu”, „1,5 raza”, „lepsza powierzchnia, domyślny wybór” | warunek M03 i freza prawotnącego, zwykle trzy bloki (do ośmiu), ruch włączający dłuższy niż promień, PS0034 przy łuku, zmiana G41 na G42, kiedy pasuje inna średnica freza | fanuc-0i-d-frezarka, rozdz. 6.5–6.6; fanuc-0if-tokarka, rozdz. 5.2 | zrobione |
+| g43-g49 | `kody/g43-g49` | brak informacji o G28, G30 i G53; G43 bez Z „nic nie zmienia” | te ruchy wyłączają korekcję w osi Z, działanie G43 bez Z zależy od parametru | fanuc-0i-d-frezarka, rozdz. 6.1, s. 119–127 | zrobione |
+| g71-g70 | `kody/g71-g70` | opis „warstwami wzdłuż konturu”; przykład ze stożkiem bez korekcji promienia; G76 jako gwintowanie | warstwy równoległe do osi Z; G42 przed G70 jak w T5.1; typ I i II z pierwszego bloku konturu | fanuc-0if-tokarka, rozdz. 4.2, s. 53–63 | zrobione |
+| g76 | `kody/g76` | cykl gwintowania, „0,1–0,2 mm mniejsza” średnica czopa bez źródła | cykl toczenia gwintu, podziałka i skok rozdzielone, średnice według klasy tolerancji | iso965-1 w lekcji T7.1 | zrobione |
+| g81-g83 | `kody/g81-g83` | „wycofanie wiórów”, „anulowanie”, G99 „domyślnie” | wycofanie wiertła, wyłączenie cyklu, G99 tam, gdzie nie ma przeszkód | bez nowego twierdzenia | zrobione |
+| g82 | `kody/g82` | nawiertak S1800 F150, postój 9 obrotów | S600 F36 i P300 = trzy obroty, jak w F3.5 i w programie płytki; postój nie zmienia kształtu dna | fanuc-0i-d-frezarka, rozdz. 5.1, s. 47–48 | zrobione |
+| g85-g86 | `kody/g85-g86`, rysunek | przykład karty G85 z ruchem G01 zamiast cyklu; naddatek 0,2–0,4 mm i posuw 0,05–0,12 mm/obr bez źródła; CYCLE86 jako odpowiednik G86 | przykład z cyklem G85; wartości z katalogu głowicy; CYCLE86 bliższy G76 | fanuc-0i-d-frezarka, rozdz. 5.1, s. 60–64 i 69–70 | zrobione |
+| g90-g94-t | `kody/g90-g94-t` | stożek „różnica promieni” bez znaku, „koniec w Z” | R ze znakiem: promień na początku minus promień na końcu, współrzędna końcowa | bez nowego twierdzenia | zrobione |
+| tabela kodów | `reference.json` | G82 prowadził do karty G81–G83; „gwintowanie” przy G32–G34 i G76 | G82 prowadzi do swojej karty; toczenie gwintu, korekcja promienia, wyłączenie cyklu | bez nowego twierdzenia | zrobione |
+
 ## Odstępstwa od raportu
 
 | ID | Uwaga z raportu | Decyzja | Powód |
@@ -126,11 +144,14 @@ Piętnaście kart z 42. Pilnuje ich `tests/karty-uklady.test.ts`. Kolejne częś
 
 ## Do weryfikacji
 
-- Karty bez żadnego źródła (dalsze części paczki 4): g31, g34, g43-4, g68-2-g53-1, m00-m01, m19, m41-m44, m48-m49, cycle800, traori.
+- Karty bez żadnego źródła (dalsze części paczki 4): g31, g43-4, g68-2-g53-1, m00-m01, m19, m41-m44, m48-m49, cycle800, traori.
 - Nagłówek kursu ma G21 w jednej linii z G90, G94 i G17, a instrukcja Fanuc (B-64304EN/03, rozdz. 8.2) podaje G20 i G21 w osobnym bloku. Karta G20/G21 o tym mówi, zmiana nagłówka w lekcjach wymaga decyzji.
 - `sinumerik-a3` znane z fragmentów, strony nie otwarto.
 - T17: FALX w CYCLE95 (promień czy średnica) i parametry CYCLE952 w danej wersji; M01 (wydanie normy przy Rz i λc).
 - `/kalkulator/czas-obrobki`: czy dojazd po wymianie narzędzia nie jest liczony dwa razy (paczka 8).
 - Źródła znane z fragmentów, nieotwarte w całości: `haas-g43`, `sandvik-rowki-zewnetrzne`, `_ZSD[0]` w `sinumerik-cycles`, jednostka prędkości w `hoffmann-hsse-8`.
 - „Spirala” w opisach innych programów galerii, kart, haseł i Technologii: paczki 4–6 i 8.
+- `sinumerik-v1` (G34, G35) znane z fragmentów.
+- Nawiertaki w galerii programów mają S1900–S2500 i F150, a kurs S600 F36 dla 1.4301: sprawdzić materiał każdego programu (paczka 8).
+- Symulator nie ma wytaczadła na frezarce: w programach z G85 i G76 pokazuje frez walcowy (osobna decyzja, zmiana w symulatorze).
 - Wytaczanie w programie `kolnierz-g72` nadal bez korekcji promienia (paczka 8).
