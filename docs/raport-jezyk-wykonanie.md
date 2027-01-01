@@ -93,6 +93,28 @@ Poprawki punktowe, bez przepisywania lekcji. Pilnuje ich `tests/lekcje-p1.test.t
 | T09 | `nauka/t2-3.ts` | grubość wióra przy G96 stała | przy stałym kącie przystawienia | bez nowego twierdzenia | zrobione |
 | T12 | `nauka/t0-2.ts` | „R zawsze podaje promień” | w bloku łuku | bez nowego twierdzenia | zrobione |
 
+## Paczka 4, część 1: karty układów współrzędnych, ustawień i ruchu
+
+Piętnaście kart z 42. Pilnuje ich `tests/karty-uklady.test.ts`. Kolejne części: korekcje i cykle, wrzeciono i funkcje M, pięć osi.
+
+| ID | Plik | Przed | Po | Źródło | Status |
+|---|---|---|---|---|---|
+| g01 | `kody/g01` | rampa 2–5° dla stali, do 15° dla aluminium; posuw zagłębiania 30–50% i zakresy posuwu w toczeniu bez źródła | 1–3° i 3–10° jak w F6.2 i w artykule o wejściu w materiał; wartości z katalogu i kalkulatora | helical-guidebook, s. 4–7 | zrobione |
+| g02 | `kody/g02` | punkt startu, helisa, kąt rozwarcia, „obiega łuk” | punkt początkowy, linia śrubowa, kąt środkowy, ruch po łuku | bez nowego twierdzenia | zrobione |
+| g09-g61-g64 | `kody/g09-g61-g64`, rysunek | „naroża wychodzą ostre” | ostry jest tor; promień freza i ugięcie zostają; G61–G64 zastępują się nawzajem | fanuc-30i-programowanie, rozdz. 5.4 | zrobione |
+| g10 | `kody/g10` | „korekty i bazy”, przykład bez zastrzeżenia | przesunięcia i korekcje, G10 zmienia dane maszyny, P0 to przesunięcie wspólne, tabela wspólna i rozdzielona | fanuc-30i-programowanie, rozdz. 7.2; fanuc-0i-d-frezarka, rozdz. 6.8 | zrobione |
+| g15-g16 | `kody/g15-g16` | bez źródła | biegun przy G90, G91 i G52, łuki z R | fanuc-0i-d-frezarka, rozdz. 4.1; sinumerik | zrobione |
+| g17-g19 | `kody/g17-g19` | „domyślnie”, oś spirali, powtórzone słowo | stan po włączeniu zależny od sterowania, oś linii śrubowej | fanuc-30i-programowanie, rozdz. 7.4 | zrobione |
+| g20-g21 | `kody/g20-g21` | „wszystkie współrzędne” | współrzędne liniowe i posuw, kąty w stopniach, jednostka przesunięć i korekcji, zapis w osobnym bloku | fanuc-30i-programowanie, rozdz. 8.2 | zrobione |
+| g22-g23 | `kody/g22-g23`, rysunek | przykład z X < I, Y < J, Z < K; strefa „chroni uchwyt” | X > I, Y > J, Z > K; sprawdzany jest jeden punkt, zakaz wewnątrz albo na zewnątrz, alarm przed wejściem albo po nim | fanuc-30i-programowanie, rozdz. 6.3; sinumerik-a3 | zrobione |
+| g27-g30, g28 | `kody/g27-g30`, `kody/g28` | „jedzie”, „odsyła”, zero detalu | przesuwa się, punkt zerowy przedmiotu; G29 na frezarce, wyłączenie korekcji przed G27 | fanuc-30i-programowanie, rozdz. 6.1 | zrobione |
+| g52-g53 | `kody/g52-g53`, nowa grafika `g52-uklady` | G53 „tylko z G00 lub G01” | ruch szybki, wymiarowanie absolutne, wcześniej wyłączone korekcje; G52 działa w każdym układzie G54–G59, reset zależy od parametru | fanuc-30i-programowanie, rozdz. 7.1 i 7.3 | zrobione |
+| g54-g59 | `kody/g54-g59`, rysunek | układy współrzędnych detalu, „załatwia rejestr” | układy współrzędnych przedmiotu, przesunięcie od M do W (nazwa: decyzja Łukasza, adres i tytuł w wyszukiwarce bez zmian) | fanuc-30i-programowanie, rozdz. 7.2 | zrobione |
+| g68-g69 | `kody/g68-g69`, nowa grafika `g68-srodek` | bez źródła; ROT jako prosty odpowiednik | bez X i Y środkiem jest bieżąca pozycja, ruch absolutny po G69, zakazane kody (PS0412), inny środek obrotu w SINUMERIK | fanuc-0i-d-frezarka, rozdz. 6.10; sinumerik-frames | zrobione |
+| g68-g69 | `src/lib/parser` | G68 bez X i Y obracał wokół zera, a w G55 wokół zera G54 | obrót w układzie przedmiotu, bez X i Y wokół bieżącej pozycji; 311 programów serwisu bez zmiany toru | jak wyżej, s. 224–225 | zrobione |
+| g92 | `kody/g92`, rysunek | „nie ufaj wartościom G54”, tylko aktywny układ | przesunięcie dostają wszystkie układy G54–G59 | fanuc-30i-programowanie, rozdz. 7.2 | zrobione |
+| g93 | `kody/g93` | „ile razy na minutę blok może się wykonać” | F = 1/t dla ruchu prostoliniowego, przy łuku posuw dzielony przez promień | fanuc-30i-programowanie, rozdz. 5.3 | zrobione |
+
 ## Odstępstwa od raportu
 
 | ID | Uwaga z raportu | Decyzja | Powód |
@@ -104,7 +126,9 @@ Poprawki punktowe, bez przepisywania lekcji. Pilnuje ich `tests/lekcje-p1.test.t
 
 ## Do weryfikacji
 
-- Karty bez żadnego źródła (paczka 4): g15-g16, g22-g23, g31, g34, g43-4, g68-g69, g68-2-g53-1, m19, m41-m44, m48-m49, cycle800, traori.
+- Karty bez żadnego źródła (dalsze części paczki 4): g31, g34, g43-4, g68-2-g53-1, m00-m01, m19, m41-m44, m48-m49, cycle800, traori.
+- Nagłówek kursu ma G21 w jednej linii z G90, G94 i G17, a instrukcja Fanuc (B-64304EN/03, rozdz. 8.2) podaje G20 i G21 w osobnym bloku. Karta G20/G21 o tym mówi, zmiana nagłówka w lekcjach wymaga decyzji.
+- `sinumerik-a3` znane z fragmentów, strony nie otwarto.
 - T17: FALX w CYCLE95 (promień czy średnica) i parametry CYCLE952 w danej wersji; M01 (wydanie normy przy Rz i λc).
 - `/kalkulator/czas-obrobki`: czy dojazd po wymianie narzędzia nie jest liczony dwa razy (paczka 8).
 - Źródła znane z fragmentów, nieotwarte w całości: `haas-g43`, `sandvik-rowki-zewnetrzne`, `_ZSD[0]` w `sinumerik-cycles`, jednostka prędkości w `hoffmann-hsse-8`.

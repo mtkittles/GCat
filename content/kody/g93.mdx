@@ -13,17 +13,23 @@ related:
   - g94-g95
   - g01
 short: >-
-  F oznacza, ile razy na minutę blok może się wykonać: czas bloku = 1/F minuty.
+  F podaje odwrotność czasu bloku w 1/min: ruch prostoliniowy trwa 1/F minuty.
   Stosowany przy osiach obrotowych.
 seoTitle: 'G93 Fanuc: posuw w odwrotności czasu'
 desc: >-
-  W **G93** posuw nie jest prędkością, tylko odwrotnością czasu: **F2** oznacza,
-  że blok ma trwać pół minuty, niezależnie od długości ruchu.
+  W **G93** adres F nie podaje prędkości, tylko odwrotność czasu wykonania
+  bloku: F = 1 / t, gdzie t to czas w minutach. **F2** oznacza blok trwający pół
+  minuty, niezależnie od długości ruchu prostoliniowego.
 
 
-  Przy jednoczesnym ruchu osi liniowych i obrotowej (A, B, C) sterowanie nie
-  musi wtedy przeliczać stopni na minutę na prędkość na ostrzu — robi to CAM.
-  **F** trzeba podać w każdym bloku ruchu roboczego. Wraca się przez **G94**.
+  Przy łuku G02 albo G03 Fanuc liczy F inaczej: posuw dzieli się przez promień
+  łuku, a nie przez jego długość. Blok z łukiem nie trwa więc 1/F minuty.
+
+
+  Tryb stosuje się, gdy w jednym bloku poruszają się osie liniowe i obrotowa (A,
+  B, C). Czas każdego bloku wylicza wtedy CAM, tak żeby posuw na ostrzu był
+  właściwy. **F** podaje się w każdym bloku ruchu roboczego. Do posuwu w mm/min
+  wraca się przez **G94**.
 syntax:
   fanuc: G93 G01 X_ A_ F_
   sinumerik: G93 G1 X_ A_ F_
@@ -34,9 +40,16 @@ params:
   - key: F
     desc: 'odwrotność czasu bloku [1/min]: F4 = blok trwa 15 s'
 pitfalls:
-  - W G93 F nie jest modalne. Blok ruchu roboczego bez F daje alarm.
+  - >-
+    W G93 F nie jest modalne. Blok ruchu roboczego bez F daje alarm (w Fanuc
+    PS0011).
   - Po G93 wróć do G94, zanim użyjesz zwykłego F w mm/min.
-sources: []
+sources:
+  - id: fanuc-30i-programowanie
+    where: >-
+      G93: F w 1/min jako posuw podzielony przez drogę, przy łuku przez promień;
+      G93 modalne, F podawane w każdym bloku, alarm PS0011
+    loc: rozdz. 5.3, s. 58–59
 example:
   src: |-
     G21 G90 G94 G17

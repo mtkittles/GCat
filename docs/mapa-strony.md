@@ -15,7 +15,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 | Zadania, gotowe programy | 17, 42 |
 | Hasła słownika, fiszki | 93, 228 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 602 |
+| Źródła w rejestrze | 604 |
 
 ## Drzewko
 
@@ -245,15 +245,15 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   └── G31: Pomiar sondą (skip) (karta krótka)  →  /kody/g31
 │   ├── Ustawienia
 │   │   ├── G09 G61 G64: Dokładne zatrzymanie i tryb ciągły (karta krótka)  →  /kody/g09-g61-g64
-│   │   ├── G10: Wpisywanie korekt i baz z programu (karta krótka)  →  /kody/g10
+│   │   ├── G10: Zapis przesunięć i korekcji z programu (karta krótka)  →  /kody/g10
 │   │   ├── G15 G16: Współrzędne biegunowe (karta krótka)  →  /kody/g15-g16
 │   │   ├── G17 G18 G19: Wybór płaszczyzny  →  /kody/g17-g19
 │   │   ├── G20 G21: Cale / milimetry  →  /kody/g20-g21
 │   │   ├── G52 G53: Układ lokalny i współrzędne maszynowe  →  /kody/g52-g53
-│   │   ├── G54–G59: Układy współrzędnych detalu  →  /kody/g54-g59
+│   │   ├── G54–G59: Układy współrzędnych przedmiotu  →  /kody/g54-g59
 │   │   ├── G68 G69: Obrót układu współrzędnych  →  /kody/g68-g69
 │   │   ├── G90 G91: Wymiarowanie absolutne / przyrostowe  →  /kody/g90-g91
-│   │   ├── G92: Tymczasowe ustawienie zera / limit obrotów  →  /kody/g92
+│   │   ├── G92: Ustawienie układu współrzędnych / limit obrotów  →  /kody/g92
 │   │   ├── G93: Posuw w odwrotności czasu (karta krótka)  →  /kody/g93
 │   │   └── G94 G95: Jednostka posuwu  →  /kody/g94-g95
 │   ├── Cykle
@@ -717,7 +717,7 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 ## Karty kodów bez pełnego artykułu
 
 - [G09 G61 G64: Dokładne zatrzymanie i tryb ciągły](https://gcat.pl/kody/g09-g61-g64)
-- [G10: Wpisywanie korekt i baz z programu](https://gcat.pl/kody/g10)
+- [G10: Zapis przesunięć i korekcji z programu](https://gcat.pl/kody/g10)
 - [G15 G16: Współrzędne biegunowe](https://gcat.pl/kody/g15-g16)
 - [G22 G23: Strefy zabronione](https://gcat.pl/kody/g22-g23)
 - [G27 G29 G30: Punkty referencyjne: sprawdzenie, powrót, drugi punkt](https://gcat.pl/kody/g27-g30)

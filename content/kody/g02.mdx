@@ -16,10 +16,9 @@ seoDescription: >-
   G02 i G03 (G2, G3): łuk CW i CCW przez I, J, K albo promień R (CR= w
   Sinumeriku), pełny okrąg, interpolacja śrubowa i kalkulator R ↔ I, J.
 desc: >-
-  G02 prowadzi narzędzie po łuku zgodnie z ruchem wskazówek zegara, G03
-  przeciwnie (patrząc od strony dodatniej osi prostopadłej do płaszczyzny).
-  Środek łuku podaje się przyrostowo od punktu startu przez I, J, K albo
-  promieniem R.
+  G02 określa ruch po łuku zgodnie z ruchem wskazówek zegara, G03 przeciwnie
+  (patrząc od strony dodatniej osi prostopadłej do płaszczyzny). Środek łuku
+  podaje się przyrostowo od punktu początkowego przez I, J, K albo promieniem R.
 syntax:
   fanuc: |-
     G02 X_ Y_ I_ J_ F_
@@ -32,23 +31,25 @@ syntax:
     G3 X_ Y_ I_ J_ F_
     G3 X_ Y_ CR=_ F_
 sinumerik: >-
-  Zapis G2 i G3, a promień adresem CR= zamiast R. I/J/K są domyślnie
-  przyrostowe; zapis AC() przełącza je na absolutne. Pełne koło tylko przez I/J,
-  nie przez CR.
+  Zapis G2 i G3, a promień adresem CR= zamiast R. I, J, K są domyślnie
+  przyrostowe; zapis AC() przełącza je na absolutne. Pełny okrąg tylko przez I i
+  J, nie przez CR.
 params:
   - key: X Y
     desc: Punkt końcowy łuku
   - key: I J K
-    desc: Odległość od punktu startu do środka łuku (przyrostowo)
+    desc: Składowe wektora od punktu początkowego do środka łuku, ze znakiem
   - key: R
     desc: Promień; R ujemne = łuk > 180°
 pitfalls:
-  - Pełne koło (start = koniec) nie zadziała z R. Użyj I/J.
+  - Pełny okrąg (początek = koniec) nie zadziała z R. Użyj I i J.
   - >-
     Kierunek łuku ocenia się z dodatniej strony osi prostopadłej do płaszczyzny
     (G17/G18/G19). Na tokarce z głowicą przednią łuk widziany z miejsca
     operatora wygląda na przeciwny.
-  - I/J liczy się od punktu startu łuku, nie od zera detalu.
+  - >-
+    I i J liczy się od punktu początkowego łuku, a nie od punktu zerowego
+    przedmiotu.
   - >-
     Przy dodatnim R sterowanie wykonuje krótszy łuk (≤ 180°). Dłuższy łuk wymaga
     R ujemnego.
@@ -85,21 +86,21 @@ example:
   stock:
     discriminant: false
 ---
-**G02** i **G03** prowadzą narzędzie po **łuku okręgu** z aktualnego położenia do zadanego punktu, z prędkością zadaną adresem F. **G02** obiega łuk **zgodnie z ruchem wskazówek zegara**, **G03** **przeciwnie**. Składnia i adresy są te same, różni je tylko kierunek. To interpolacja kołowa: nią wykonuje się zaokrąglenia, promienie i otwory frezowane po okręgu.
+**G02** i **G03** określają ruch po **łuku okręgu** z bieżącego położenia do podanego punktu, z posuwem z adresu F. **G02** to ruch **zgodny z ruchem wskazówek zegara**, **G03** **przeciwny**. Składnia i adresy są te same, różni je tylko kierunek. To interpolacja kołowa: wykonuje się nią zaokrąglenia i otwory frezowane po okręgu.
 
 ## Jak sterowanie ustala kierunek \{#jak-sterownik-ustala-kierunek}
 
-Kierunek określa się, **patrząc na płaszczyznę roboczą od strony dodatniej osi do niej prostopadłej**. Dla płaszczyzny XY (\[\[G17]]) patrzysz z góry, wzdłuż osi Z w kierunku ujemnym, tak jak stojąc przy frezarce patrzysz na stół. Dla płaszczyzny ZX (\[\[G18]]), typowej dla tokarki, patrzysz od strony dodatniej osi Y: na rysunku programu oś X idzie w górę, a Z w prawo. Czy ten widok pokrywa się z widokiem z miejsca operatora, zależy od budowy tokarki (głowica przed osią czy za nią), więc kierunek łuku oceniaj na rysunku, nie z miejsca przy maszynie.
+Kierunek określa się, **patrząc na płaszczyznę roboczą od strony dodatniej osi do niej prostopadłej**. Dla płaszczyzny XY (\[\[G17]]) patrzysz od strony Z+ w kierunku Z−. Na frezarce pionowej to widok z góry na stół. Dla płaszczyzny ZX (\[\[G18]]), typowej dla tokarki, patrzysz od strony dodatniej osi Y: na rysunku programu oś X idzie w górę, a Z w prawo. Czy ten widok pokrywa się z widokiem z miejsca operatora, zależy od budowy tokarki (głowica przed osią czy za nią), więc kierunek łuku oceniaj na rysunku, nie z miejsca przy maszynie.
 
 <Note kind="warn">
-  Na tokarce nie ma reguły „wklęsłe = G02, wypukłe = G03”. Kierunek wynika z czterech rzeczy: **płaszczyzny** (tokarka: ZX, G18), **kierunku patrzenia**, **punktu początkowego i końcowego** oraz **kierunku przejścia po konturze**. Patrzy się od strony dodatniej osi Y. Na rysunku programu to widok z osią X w górę i Z w prawo, niezależnie od tego, czy głowica stoi przed osią, czy za nią. Ten sam łuk przejechany w drugą stronę zmienia G02 na G03. Przykład: zaokrąglenie R1 w narożu stopnia z ⌀30 na ⌀32, przechodzone od czoła w stronę uchwytu (od Z−39 do Z−40), to łuk zgodny z ruchem wskazówek zegara, czyli G02. Ten sam łuk przechodzony od uchwytu w stronę czoła to G03.
+  Na tokarce nie ma reguły „wklęsłe = G02, wypukłe = G03”. Kierunek wynika z czterech rzeczy: **płaszczyzny** (tokarka: ZX, G18), **kierunku patrzenia**, **punktu początkowego i końcowego** oraz **kierunku przejścia po konturze**. Patrzy się od strony dodatniej osi Y. Na rysunku programu to widok z osią X w górę i Z w prawo, niezależnie od tego, czy głowica jest przed osią, czy za nią. Ten sam łuk przejechany w drugą stronę zmienia G02 na G03. Przykład: zaokrąglenie R1 w narożu stopnia z ⌀30 na ⌀32, przechodzone od czoła w stronę uchwytu (od Z−39 do Z−40), to łuk zgodny z ruchem wskazówek zegara, czyli G02. Ten sam łuk przechodzony od uchwytu w stronę czoła to G03.
 </Note>
 
 ## Trzy rzeczy, które trzeba podać \{#trzy-rzeczy-które-trzeba-podać}
 
-Łuk jest jednoznacznie opisany przez kierunek, punkt końcowy i środek. Punkt początkowy sterowanie zna: to miejsce, w którym stoi narzędzie. Środek podaje się na dwa sposoby: wektorem **I, J, K** albo promieniem **R**.
+Łuk jest jednoznacznie opisany przez kierunek, punkt końcowy i środek. Punkt początkowy sterowanie zna, bo jest nim bieżące położenie narzędzia. Środek podaje się na dwa sposoby: wektorem **I, J, K** albo promieniem **R**.
 
-<Code caption="Obie postacie są równoważne dla łuków do 180°; powyżej różnią się jednoznacznością.">
+<Code caption="Dla łuku do 180° oba zapisy dają ten sam tor. Łuk większy niż 180° wymaga ujemnego R.">
   ```
   (wektor I, J: środek względem startu)
   G02 X_ Y_ I_ J_ F_
@@ -111,30 +112,30 @@ Kierunek określa się, **patrząc na płaszczyznę roboczą od strony dodatniej
 
 | Adres   | Znaczenie                                                                                                                               |
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| X, Y, Z | Punkt końcowy łuku (\[\[G90]] — bezwzględnie, \[\[G91]] — przyrostowo)                                                                  |
+| X, Y, Z | Punkt końcowy łuku (\[\[G90]]: bezwzględnie, \[\[G91]]: przyrostowo)                                                                    |
 | I, J, K | Składowe **wektora od punktu początkowego łuku do jego środka**, odpowiednio wzdłuż X, Y i Z. Domyślnie przyrostowe, także w trybie G90 |
-| R       | Promień łuku. Wartość dodatnia wybiera łuk krótszy (≤180°), ujemna — dłuższy (>180°)                                                    |
+| R       | Promień łuku. Wartość dodatnia wybiera łuk krótszy (≤ 180°), ujemna dłuższy (> 180°)                                                    |
 | F       | Posuw mierzony wzdłuż łuku                                                                                                              |
 
 <Note kind="warn">
-  Adresy I, J, K liczy się od **punktu startu łuku**, a nie od zera detalu. To częsta pomyłka przy przepisywaniu wymiarów z rysunku, na którym środek okręgu jest zwymiarowany od bazy.
+  Adresy I, J, K liczy się od **punktu początkowego łuku**, a nie od punktu zerowego przedmiotu. To częsta pomyłka przy przepisywaniu wymiarów z rysunku, na którym środek okręgu jest zwymiarowany od bazy.
 </Note>
 
 ## Które litery w której płaszczyźnie \{#które-litery-w-której-płaszczyźnie}
 
 <Table caption="Litera spoza aktywnej płaszczyzny, np. J przy G18, kończy się alarmem albo innym torem niż zamierzony.">
-  | Płaszczyzna                     | Osie ruchu | Adresy środka |
-  | ------------------------------- | ---------- | ------------- |
-  | **\[\[G17]]** — XY (frezowanie) | X, Y       | I, J          |
-  | **\[\[G18]]** — ZX (toczenie)   | X, Z       | I, K          |
-  | **\[\[G19]]** — YZ              | Y, Z       | J, K          |
+  | Płaszczyzna                    | Osie ruchu | Adresy środka |
+  | ------------------------------ | ---------- | ------------- |
+  | **\[\[G17]]**, XY (frezowanie) | X, Y       | I, J          |
+  | **\[\[G18]]**, ZX (toczenie)   | X, Z       | I, K          |
+  | **\[\[G19]]**, YZ              | Y, Z       | J, K          |
 </Table>
 
 <Diagram id="g02" />
 
 <Diagram id="g03" />
 
-## Przykład 1 — zapis wektorowy I/J \{#przykład-1-zapis-wektorowy-i-j}
+## Przykład 1: zapis wektorowy I, J \{#przykład-1-zapis-wektorowy-i-j}
 
 <Demo mode="mill" title="G02 z wektorem I, J" caption="Narzędzie startuje w punkcie (20, 20) i kończy w (50, 50). Wektor I30 J0 wskazuje środek w punkcie (50, 20), więc promień ma 30 mm. Na torze pojawiają się podpisy współrzędnych.">
   ```
@@ -174,7 +175,7 @@ Ten sam start i koniec, ale **G03**: łuk biegnie w drugą stronę, więc środe
   ```
 </Demo>
 
-## Przykład 2 — zapis promieniowy R \{#przykład-2-zapis-promieniowy-r}
+## Przykład 2: zapis promieniowy R \{#przykład-2-zapis-promieniowy-r}
 
 <Demo mode="mill" title="G02 z promieniem R" caption="Ten sam łuk zapisany krócej. Sterowanie samo liczy środek i wybiera łuk krótszy niż półokrąg. Ograniczenie tego zapisu pokazuje następny przykład.">
   ```
@@ -194,11 +195,11 @@ Ten sam start i koniec, ale **G03**: łuk biegnie w drugą stronę, więc środe
   ```
 </Demo>
 
-## Przykład 3 — łuk dłuższy niż 180° \{#przykład-3-łuk-dłuższy-niż-180}
+## Przykład 3: łuk dłuższy niż 180° \{#przykład-3-łuk-dłuższy-niż-180}
 
 Przez dwa punkty i zadany promień przechodzą **dwa różne łuki** w tym samym kierunku obiegu: krótszy i dłuższy. Znak przy R decyduje, który łuk wybierze sterowanie. W Fanucu (R) i Sinumeriku (CR=) **dodatnie R** wybiera łuk do 180°, a **ujemne R** łuk większy niż 180°.
 
-<Demo mode="mill" title="G02 z promieniem ujemnym" caption="Te same punkty i promień, ale R ujemne: narzędzie obiega detal drugą stroną.">
+<Demo mode="mill" title="G02 z promieniem ujemnym" caption="Te same punkty i ten sam promień, ale R ujemne: narzędzie porusza się po dłuższym z dwóch łuków.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -216,11 +217,11 @@ Przez dwa punkty i zadany promień przechodzą **dwa różne łuki** w tym samym
   ```
 </Demo>
 
-## Przykład 4 — pełny okrąg \{#przykład-4-pełny-okrąg}
+## Przykład 4: pełny okrąg \{#przykład-4-pełny-okrąg}
 
 Gdy punkt początkowy pokrywa się z końcowym, sam promień nie wystarcza: takich okręgów jest nieskończenie wiele. Dlatego **pełny okrąg zapisuje się środkiem I/J/K, a nie samym R**, bez współrzędnych końcowych.
 
-<Demo mode="mill" title="Pełny okrąg jednym blokiem" caption="Blok łuku bez X i Y kończy się w punkcie startu. Pierwsze dwa okręgi o promieniu 20 mm wykonują dwa przejścia na różnych głębokościach, trzeci o promieniu 12 mm pokazuje ten sam zapis w innym miejscu detalu.">
+<Demo mode="mill" title="Pełny okrąg jednym blokiem" caption="Blok łuku bez X i Y kończy się w punkcie początkowym. Pierwsze dwa okręgi o promieniu 20 mm to przejścia na dwóch głębokościach. Trzeci, o promieniu 12 mm, pokazuje ten sam zapis w innym miejscu detalu.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -246,33 +247,33 @@ Gdy punkt początkowy pokrywa się z końcowym, sam promień nie wystarcza: taki
 
 ## Kalkulator zamiany R ↔ I, J \{#kalkulator-zamiany-r-i-j}
 
-Wpisz punkty i promień, a zobaczysz gotowe I, J wraz z geometrią łuku: położenie środka, kąt rozwarcia, długość łuku, cięciwę i strzałkę. Kalkulator ostrzega też, gdy promień jest za mały, żeby łuk istniał.
+Wpisz punkty i promień, a zobaczysz gotowe I, J wraz z geometrią łuku: położenie środka, kąt środkowy, długość łuku, cięciwę i strzałkę. Kalkulator ostrzega też, gdy promień jest za mały, żeby łuk istniał.
 
 <Widget id="arc" />
 
 ## Skąd biorą się te wzory \{#skąd-biorą-się-te-wzory}
 
-Mając punkt startu (X₁, Y₁), punkt końcowy (X₂, Y₂) i promień R, środek wyznacza się w trzech krokach. Łuk istnieje tylko wtedy, gdy |R| jest co najmniej połową cięciwy.
+Z punktu początkowego (X₁, Y₁), punktu końcowego (X₂, Y₂) i promienia R środek wyznacza się w trzech krokach. Łuk istnieje tylko wtedy, gdy |R| jest co najmniej połową cięciwy.
 
-<Wzor f="M_x = \frac{X_1 + X_2}{2}, \quad M_y = \frac{Y_1 + Y_2}{2} \\ d = \sqrt{(X_2 - X_1)^2 + (Y_2 - Y_1)^2} \\ h = \sqrt{R^2 - \left(\frac{d}{2}\right)^2}" legend="X_1, Y_1 — punkt startu; X_2, Y_2 — punkt końcowy; R — promień łuku; M_x, M_y — środek cięciwy; d — długość cięciwy; h — odległość środka okręgu od środka cięciwy" caption="1. Środek cięciwy; 2. Długość cięciwy; 3. Odległość środka okręgu od środka cięciwy" />
+<Wzor f="M_x = \frac{X_1 + X_2}{2}, \quad M_y = \frac{Y_1 + Y_2}{2} \\ d = \sqrt{(X_2 - X_1)^2 + (Y_2 - Y_1)^2} \\ h = \sqrt{R^2 - \left(\frac{d}{2}\right)^2}" legend="X_1, Y_1 — punkt początkowy; X_2, Y_2 — punkt końcowy; R — promień łuku; M_x, M_y — środek cięciwy; d — długość cięciwy; h — odległość środka okręgu od środka cięciwy" caption="1. Środek cięciwy; 2. Długość cięciwy; 3. Odległość środka okręgu od środka cięciwy" />
 
 Środek leży na prostopadłej do cięciwy, w odległości h od jej środka. Stronę wyznacza kierunek obiegu i znak R. Na koniec przelicza się go na wektor przyrostowy I, J. W drugą stronę jest prościej:
 
-<Wzor f="I = X_S - X_1, \quad J = Y_S - Y_1 \\ R = \sqrt{I^2 + J^2}" legend="I, J — wektor od punktu startu do środka okręgu; X_S, Y_S — środek okręgu; X_1, Y_1 — punkt startu; R — promień łuku" caption="Wektor do środka; Promień z I i J" />
+<Wzor f="I = X_S - X_1, \quad J = Y_S - Y_1 \\ R = \sqrt{I^2 + J^2}" legend="I, J — wektor od punktu początkowego do środka okręgu; X_S, Y_S — środek okręgu; X_1, Y_1 — punkt początkowy; R — promień łuku" caption="Wektor do środka; Promień z I i J" />
 
-Przy dobieraniu narzędzia przydają się jeszcze dwie wielkości: **kąt rozwarcia** łuku i **strzałkę**, czyli największą odległość łuku od cięciwy. Strzałka mówi, ile materiału zostaje w narożniku, jeśli zamiast łuku wykonasz prosty odcinek.
+Przydają się jeszcze dwie wielkości: **kąt środkowy** łuku i **strzałka**, czyli największa odległość łuku od cięciwy. Strzałka mówi, ile materiału zostaje w narożniku, jeśli zamiast łuku wykonasz prosty odcinek.
 
 ## Interpolacja śrubowa \{#interpolacja-śrubowa}
 
-Jeśli oprócz łuku w płaszczyźnie roboczej podasz przesunięcie w osi prostopadłej, sterowanie wykona **ruch po helisie**: łuk z jednoczesnym zagłębianiem. Stosuje się go przy:
+Jeśli oprócz łuku w płaszczyźnie roboczej podasz przesunięcie w osi prostopadłej, sterowanie wykona **ruch po linii śrubowej**: łuk z jednoczesnym ruchem w trzeciej osi. Stosuje się go przy:
 
-* łagodnym wejściu w materiał zamiast zagłębiania pionowego: narzędzie stopniowo nabiera głębokości po okręgu,
+* stopniowym wejściu w materiał zamiast zagłębiania pionowego,
 * frezowaniu gwintów frezem do gwintów: jeden pełny obrót z przesunięciem w Z równym skokowi,
-* wytaczaniu otworów frezem o średnicy mniejszej niż otwór.
+* frezowaniu otworów frezem o średnicy mniejszej niż otwór.
 
 <Diagram id="helix-z" />
 
-<Demo mode="mill" title="Wejście po helisie" caption="Trzy pełne obroty, każdy o 2 mm głębiej. Z góry widać okrąg, a w widoku 3D rowek kołowy.">
+<Demo mode="mill" title="Wejście po linii śrubowej" caption="Trzy pełne obroty, każdy o 2 mm głębiej. Z góry widać okrąg, a w widoku 3D rowek kołowy.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -296,21 +297,21 @@ Jeśli oprócz łuku w płaszczyźnie roboczej podasz przesunięcie w osi prosto
 
 * Zaokrąglaj naroża konturu, jak opisuje karta \[\[G01]].
 * Wchodź w materiał po łuku. Wejście styczne zamiast prostopadłego dojazdu nie zostawia śladu na powierzchni obrobionej.
-* Uważaj na luzy przy przejściu przez ćwiartki. Pełny okrąg ma cztery zmiany kierunku osi i luz w śrubie widać na nim jako uskok. Dlatego okrąg służy też do sprawdzania dokładności maszyny.
-* Sprawdź promień narzędzia przy łukach wewnętrznych. Łuku wklęsłego o promieniu mniejszym niż promień freza nie da się wykonać: z aktywną \[\[korekcja promienia|korekcją promienia]] skończy się alarmem, bez niej podcięciem konturu.
-* Na małych łukach wewnętrznych zmniejsz posuw. Przy zaokrągleniu wklęsłym środek narzędzia pokonuje krótszą drogę niż jego krawędź, więc rzeczywista grubość wióra rośnie.
+* Sprawdź miejsca, w których oś zmienia kierunek. Na pełnym okręgu są cztery takie miejsca i luz w napędzie osi daje tam uskok. Dlatego okrąg służy też do sprawdzania dokładności maszyny.
+* Sprawdź promień freza przy łukach wewnętrznych. Łuku wklęsłego o promieniu mniejszym niż promień freza nie da się wykonać. Z aktywną \[\[korekcja promienia|korekcją promienia]] sterowanie zgłosi alarm, a bez niej frez podetnie kontur.
+* Na małych łukach wewnętrznych zmniejsz posuw. Przy zaokrągleniu wklęsłym środek freza pokonuje krótszą drogę niż jego obwód przy konturze, więc posuw na ostrzu i grubość wióra rosną.
 
 ## Fanuc i Sinumerik \{#różnice-między-sterownikami}
 
-| Zagadnienie              | Fanuc                            | Sinumerik                                        |
-| ------------------------ | -------------------------------- | ------------------------------------------------ |
-| Kod                      | `G02` / `G03`                    | `G2` / `G3`                                      |
-| Promień                  | `R`                              | `CR=`                                            |
-| Środek                   | I, J, K przyrostowo              | I, J, K przyrostowo; `AC()` wymusza bezwzględnie |
-| Pełny okrąg              | tylko I/J/K                      | tylko I/J/K                                      |
-| Łuk przez punkt pośredni | brak                             | `CIP` z `I1= J1=`                                |
-| Łuk przez kąt rozwarcia  | brak                             | `AR=`                                            |
-| Zaokrąglenie naroża      | `R` w bloku G01 (część sterowań) | `RND=`                                           |
+| Zagadnienie              | Fanuc                            | Sinumerik                                           |
+| ------------------------ | -------------------------------- | --------------------------------------------------- |
+| Kod                      | `G02` / `G03`                    | `G2` / `G3`                                         |
+| Promień                  | `R`                              | `CR=`                                               |
+| Środek                   | I, J, K przyrostowo              | I, J, K przyrostowo; `AC()` oznacza zapis absolutny |
+| Pełny okrąg              | tylko I/J/K                      | tylko I/J/K                                         |
+| Łuk przez punkt pośredni | brak                             | `CIP` z `I1= J1=`                                   |
+| Łuk przez kąt środkowy   | brak                             | `AR=`                                               |
+| Zaokrąglenie naroża      | `R` w bloku G01 (część sterowań) | `RND=`                                              |
 
 <Note kind="warn">
   Jeśli w jednym bloku podasz **jednocześnie R oraz I/J**, wiele sterowań przyjmie R i bez alarmu pominie I/J. Symulacja może wtedy pokazać inny tor niż maszyna.
@@ -318,10 +319,10 @@ Jeśli oprócz łuku w płaszczyźnie roboczej podasz przesunięcie w osi prosto
 
 ## Typowe błędy \{#typowe-błędy}
 
-* **I/J liczone od zera detalu zamiast od startu łuku.** Tor odjeżdża w inne miejsce.
+* **I, J liczone od punktu zerowego zamiast od początku łuku.** Łuk powstaje w innym miejscu.
 * **Próba pełnego okręgu przez R.** Alarm albo brak ruchu.
-* **Zły znak przy R.** Zamiast małego zaokrąglenia powstaje prawie pełne koło.
+* **Zły znak przy R.** Zamiast małego zaokrąglenia powstaje prawie pełny okrąg.
 * **Litera środka niezgodna z płaszczyzną.** J przy G18 albo K przy G17.
 * **Włączenie \[\[G41]] lub \[\[G42]] w bloku z łukiem.** Korekcję promienia można włączyć tylko w ruchu prostoliniowym.
 * **Promień mniejszy niż połowa cięciwy.** Łuk geometrycznie nie istnieje, sterowanie zgłasza błąd.
-* **Zaokrąglenie wewnętrzne mniejsze od promienia freza.** Narzędzie fizycznie nie wejdzie w naroże.
+* **Zaokrąglenie wewnętrzne mniejsze od promienia freza.** Frez nie mieści się w narożu.

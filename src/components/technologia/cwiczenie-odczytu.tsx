@@ -21,6 +21,14 @@ export function Lapka({ x, y, w, h, start, rusz, pion }: { x: number; y: number;
     onPointerMove={(e) => { if (!d.current) return; const [px, py] = wRys(e); rusz(px - d.current[0], py - d.current[1], d.current[2]); }}
     onPointerUp={() => { d.current = null; }} onPointerCancel={() => { d.current = null; }} />;
 }
+/** Pole do przeciągania w dwóch kierunkach naraz: `rusz` dostaje przesunięcie od chwycenia i położenie z chwili chwycenia. */
+export function LapkaXY({ x, y, w, h, start, rusz }: { x: number; y: number; w: number; h: number; start: readonly [number, number]; rusz: (dx: number, dy: number, p0: readonly [number, number]) => void }) {
+  const d = useRef<{ w: [number, number]; p: readonly [number, number] } | null>(null);
+  return <rect ref={chwyt} x={x} y={y} width={w} height={h} className="prz-lapka is-obrot"
+    onPointerDown={(e) => { (e.target as Element).setPointerCapture(e.pointerId); d.current = { w: wRys(e), p: start }; }}
+    onPointerMove={(e) => { const o = d.current; if (!o) return; const [px, py] = wRys(e); rusz(px - o.w[0], py - o.w[1], o.p); }}
+    onPointerUp={() => { d.current = null; }} onPointerCancel={() => { d.current = null; }} />;
+}
 /** Pole do obracania wskazówki: `rusz` dostaje kąt od chwycenia w stopniach, także ponad jeden obrót, i wartość z chwili chwycenia. */
 export function LapkaObrotu({ cx, cy, r, start, rusz }: { cx: number; cy: number; r: number; start: number; rusz: (kat: number, v0: number) => void }) {
   const d = useRef<{ a: number; suma: number; v0: number } | null>(null);

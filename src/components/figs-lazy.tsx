@@ -199,6 +199,8 @@ export const KierunekLuku = dynamic(() => import("./lesson/KierunekLuku"));
 export const SladNoza = dynamic(() => import("./lesson/SladNoza"));
 export const GruboscWiora = dynamic(() => import("./lesson/GruboscWiora"));
 export const NajazdNaroze = dynamic(() => import("./lesson/NajazdNaroze"));
+export const SrodekObrotu = dynamic(() => import("./karta/SrodekObrotu"));
+export const UkladLokalny = dynamic(() => import("./karta/UkladLokalny"));
 export const WarstwyG71 = dynamic(() => import("./lesson/WarstwyG71"));
 export const NarozeRowka = dynamic(() => import("./lesson/NarozeRowka"));
 export const PrzejsciaG76 = dynamic(() => import("./lesson/PrzejsciaG76"));

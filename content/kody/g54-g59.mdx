@@ -1,7 +1,7 @@
 ---
 code: G54–G59
 slug: g54-g59
-name: Układy współrzędnych detalu
+name: Układy współrzędnych przedmiotu
 order: 210
 group: Ustawienia
 level: 1
@@ -11,15 +11,15 @@ machines:
   - toczenie
 star: true
 related: []
-short: Wybór przesunięcia zera detalu (6 układów).
+short: Wybór przesunięcia punktu zerowego przedmiotu (6 układów).
 seoTitle: 'G54–G59 Fanuc: układy współrzędnych detalu'
 seoDescription: >-
   G54–G59: układy współrzędnych detalu. Ustawianie zera, gdzie je postawić,
   kilka detali w jednym programie, G54.1 w Fanucu i G505 w Sinumeriku.
 desc: >-
-  Sterowanie pamięta odległość między zerem maszyny a zerem detalu w rejestrach
-  G54–G59. W programie wybierasz, którego użyć. Kilka zamocowań na stole = kilka
-  układów.
+  Sterowanie przechowuje w rejestrach G54–G59 przesunięcia od punktu zerowego
+  maszyny do punktu zerowego przedmiotu. W programie wybierasz, którego użyć.
+  Kilka zamocowań na stole to kilka układów.
 syntax:
   fanuc: |-
     G54 ... G59
@@ -31,8 +31,8 @@ sinumerik: >-
 params: []
 pitfalls:
   - >-
-    Pusty rejestr: układ pokrywa się z zerem maszyny, a pierwszy G00 kończy się
-    kolizją albo alarmem krańcówki.
+    Rejestr bez wpisanych wartości: układ pokrywa się z punktem zerowym maszyny,
+    a pierwszy G00 kończy się kolizją albo alarmem krańcówki.
 sources:
   - id: fanuc
     where: G54–G59 — układy współrzędnych detalu
@@ -40,6 +40,11 @@ sources:
   - id: sinumerik
     where: przesunięcia nastawne G54–G57 i G505–G599, G500; TRANS i ATRANS
     loc: rozdz. 9.1, s. 135
+  - id: fanuc-30i-programowanie
+    where: >-
+      przesunięcie wspólne (G10 L2 P0), G92 przesuwa jednakowo wszystkie układy
+      G54–G59
+    loc: rozdz. 7.2, s. 76–81
 example:
   src: |-
     G21 G90 G94 G17
@@ -66,15 +71,15 @@ example:
   stock:
     discriminant: false
 ---
-**G54–G59** wybierają jeden z sześciu **układów współrzędnych detalu**. W każdym rejestrze sterowanie trzyma przesunięcie od zera maszyny do zera detalu. Program pisze się względem detalu, a to, gdzie detal leży na stole, załatwia rejestr.
+**G54–G59** wybierają jeden z sześciu **układów współrzędnych przedmiotu**. Każdy rejestr zawiera przesunięcie od punktu zerowego maszyny M do punktu zerowego przedmiotu W. Program pisze się względem przedmiotu, a jego położenie na stole opisuje rejestr.
 
 ## Co robi sterowanie \{#co-dokładnie-robi-sterownik}
 
-Pozycja, do której jedzie maszyna, to suma przesunięcia z aktywnego rejestru i współrzędnej z programu. Zmiana `G54` na `G55` nie zmienia ani jednego bloku programu. Zmienia tylko to, do którego przesunięcia sterowanie go dolicza.
+Położenie docelowe w układzie maszyny to suma przesunięcia z aktywnego rejestru i współrzędnej z programu. Zmiana `G54` na `G55` nie zmienia pozostałych bloków programu. Zmienia się tylko przesunięcie, które sterowanie do nich dolicza.
 
 <Diagram id="f02-points" />
 
-<Code caption="Ekran pozycji pokazuje obie wartości: „Maszynowe” i „Absolutne” (w układzie detalu).">
+<Code caption="Ekran pozycji pokazuje obie wartości: „Maszynowe” i „Absolutne” (w układzie przedmiotu).">
   ```
   X maszynowe = X rejestru G54 + X programu
               = −320,000 + 40,000
@@ -82,15 +87,15 @@ Pozycja, do której jedzie maszyna, to suma przesunięcia z aktywnego rejestru i
   ```
 </Code>
 
-| Punkt                | Kto go ustala                               | Zmienia się?                  |
-| -------------------- | ------------------------------------------- | ----------------------------- |
-| **M** — zero maszyny | producent, przy bazowaniu osi               | stałe dla maszyny             |
-| **W** — zero detalu  | programista / operator, w rejestrze G54–G59 | przy każdym nowym zamocowaniu |
-| zero programu        | zwykle równe W                              | —                             |
+| Punkt                          | Kto go ustala                               | Zmienia się?                  |
+| ------------------------------ | ------------------------------------------- | ----------------------------- |
+| **M**, punkt zerowy maszyny    | producent maszyny                           | stały dla maszyny             |
+| **W**, punkt zerowy przedmiotu | programista i operator, w rejestrze G54–G59 | przy każdym nowym zamocowaniu |
+| punkt zerowy programu          | programista, zwykle przyjmuje go w W        | razem z programem             |
 
 ## Ustawianie zera \{#ustawianie-zera}
 
-Na frezarce operator dojeżdża do krawędzi czujnikiem krawędziowym albo sondą i zapisuje pozycję do rejestru, uwzględniając promień końcówki. Z ustala się na górnej powierzchni, dotykiem narzędzia wzorcowego albo sondą.
+Na frezarce operator najeżdża na krawędź czujnikiem krawędziowym albo sondą. Do rejestru wpisuje położenie krawędzi, czyli odczyt z uwzględnionym promieniem końcówki. Położenie Z ustala się na górnej powierzchni, narzędziem wzorcowym albo sondą.
 
 <Diagram id="f03-edge" />
 
@@ -103,13 +108,13 @@ Na frezarce operator dojeżdża do krawędzi czujnikiem krawędziowym albo sond�
   ```
 </Code>
 
-Na tokarce X0 leży na osi obrotu, więc ustala się tylko Z, dotykiem noża na splanowanym czole.
+Na tokarce X0 leży na osi obrotu, więc ustala się tylko Z, nożem na splanowanym czole.
 
 <Diagram id="t03-zero" />
 
-## Gdzie postawić zero detalu \{#gdzie-postawić-zero-detalu}
+## Gdzie ustawić punkt zerowy przedmiotu \{#gdzie-postawić-zero-detalu}
 
-* Detal prostokątny: narożnik, od którego wymiarowany jest rysunek; Z na górnej powierzchni. Współrzędne w XY dodatnie, głębokości ujemne.
+* Detal prostokątny: narożnik, od którego wymiarowany jest rysunek, a Z na górnej powierzchni. Współrzędne X i Y są wtedy dodatnie, a głębokości ujemne.
 * Detal symetryczny: środek, jeśli rysunek wymiaruje od osi symetrii.
 * Toczenie: oś obrotu i czoło gotowego detalu.
 * Zasada ogólna: tam, skąd wymiaruje rysunek. Każde przeliczenie wymiaru to miejsce na błąd.
@@ -130,7 +135,7 @@ Na tokarce X0 leży na osi obrotu, więc ustala się tylko Z, dotykiem noża na 
   ```
 </Code>
 
-<Sim mode="mill" caption="Kontur względem zera detalu. Ten sam program z G55 zamiast G54 frezuje w innym miejscu stołu, bez zmiany żadnej współrzędnej.">
+<Sim mode="mill" caption="Kontur względem punktu zerowego przedmiotu. Ten sam program z G55 zamiast G54 frezuje w innym miejscu stołu, bez zmiany żadnej współrzędnej.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -152,31 +157,31 @@ Na tokarce X0 leży na osi obrotu, więc ustala się tylko Z, dotykiem noża na 
 </Sim>
 
 <Note kind="info">
-  Sześciu układów za mało? Fanuc ma rozszerzenie **G54.1 P1…P48** (w nowszych seriach do P300), a Sinumerik **G505…G599** obok G54–G57.
+  Gdy sześć układów nie wystarcza, Fanuc ma rozszerzenie **G54.1 P1…P48** (w nowszych seriach do P300), a Sinumerik **G505…G599** obok G54–G57.
 </Note>
 
 ## Powiązane funkcje \{#powiązane-funkcje}
 
-| Kod         | Działanie                                                               |
-| ----------- | ----------------------------------------------------------------------- |
-| `G52`       | układ lokalny — dodatkowe przesunięcie względem aktywnego G54–G59       |
-| `G53`       | jednorazowy ruch we współrzędnych maszynowych (np. do wymiany)          |
-| `G92`       | przypisanie bieżącej pozycji zadanych współrzędnych — metoda sprzed G54 |
-| `G10 L2 P_` | wpis przesunięcia do rejestru z programu                                |
+| Kod         | Działanie                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `G52`       | układ lokalny: dodatkowe przesunięcie w każdym układzie G54–G59                             |
+| `G53`       | jednorazowy ruch we współrzędnych maszynowych (np. do wymiany)                              |
+| `G92`       | podane współrzędne dla bieżącej pozycji; przesuwa wszystkie układy G54–G59                  |
+| `G10 L2 P_` | wpis przesunięcia do rejestru z programu; P0 to przesunięcie wspólne dla wszystkich układów |
 
 ## Fanuc i Sinumerik \{#fanuc-kontra-sinumerik}
 
-| Zagadnienie            | Fanuc       | Sinumerik                                                                      |
-| ---------------------- | ----------- | ------------------------------------------------------------------------------ |
-| Podstawowe układy      | `G54`–`G59` | `G54`–`G57`                                                                    |
-| Rozszerzone            | `G54.1 P_`  | `G505`–`G599`                                                                  |
-| Wyłączenie             | —           | `G500` — wyłącza przesunięcie nastawne; frame bazowy może zostać (lekcja F0.3) |
-| Przesunięcie dodatkowe | `G52`       | `TRANS` / `ATRANS`                                                             |
+| Zagadnienie            | Fanuc       | Sinumerik                                                                    |
+| ---------------------- | ----------- | ---------------------------------------------------------------------------- |
+| Podstawowe układy      | `G54`–`G59` | `G54`–`G57`                                                                  |
+| Rozszerzone            | `G54.1 P_`  | `G505`–`G599`                                                                |
+| Wyłączenie             | —           | `G500` wyłącza przesunięcie nastawne; frame bazowy może zostać (lekcja F0.3) |
+| Przesunięcie dodatkowe | `G52`       | `TRANS` / `ATRANS`                                                           |
 
 ## Typowe błędy \{#typowe-błędy}
 
-* **Pusty rejestr.** Układ pokrywa się z zerem maszyny; pierwszy dojazd kończy się kolizją albo alarmem krańcówki.
+* **Rejestr bez wartości.** Układ pokrywa się z punktem zerowym maszyny. Pierwszy dojazd kończy się kolizją albo alarmem krańcówki.
 * **Brak G54 w programie.** Obowiązuje układ zostawiony przez poprzednią pracę.
-* **Zero na surowej powierzchni.** Nierówny naddatek: pierwsze przejście miejscami nie dotyka materiału, miejscami bierze podwójnie.
+* **Zero na surowej powierzchni.** Naddatek jest nierówny: pierwsze przejście miejscami nie dotyka materiału, a miejscami skrawa głębiej, niż zakładano.
 * **Promień czujnika dodany w złą stronę.** Cały detal przesunięty o średnicę końcówki.
-* **Przełożony detal, stare zero.** Nawet w tym samym imadle przesunięcie o dziesiąte części milimetra.
+* **Przełożony detal, stare zero.** Nawet w tym samym imadle położenie może się zmienić o dziesiąte części milimetra.

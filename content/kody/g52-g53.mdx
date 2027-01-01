@@ -12,17 +12,18 @@ machines:
 star: false
 related: []
 short: >-
-  G52 przesuwa zero tymczasowo względem G54. G53 jedzie w układzie maszyny
-  (jednorazowo).
+  G52 przesuwa zero tymczasowo względem G54–G59. G53 podaje położenie w układzie
+  maszyny, tylko w jednym bloku.
 seoTitle: 'G52 G53 Fanuc: układ lokalny i maszynowy'
 seoDescription: >-
   G52 przesuwa zero tymczasowo względem G54–G59, G53 podaje współrzędne
   maszynowe w jednym bloku. Przykłady oraz TRANS i SUPA w Sinumeriku.
 desc: >-
-  G52 X_ Y_ ustawia lokalne zero przesunięte o podane wartości od aktualnego
-  G54–G59. Przydaje się przy kilku identycznych kieszeniach. G52 X0 Y0 kasuje.
-  G53 działa tylko w bloku, w którym jest, i interpretuje współrzędne jako
-  maszynowe. Służy do dojazdu do pozycji wymiany narzędzia lub wyładunku.
+  G52 X_ Y_ ustawia układ lokalny, czyli zero przesunięte o podane wartości od
+  punktu zerowego przedmiotu. Przesunięcie działa w każdym układzie G54–G59. G52
+  X0. Y0. je wyłącza. G53 działa tylko w swoim bloku: współrzędne oznaczają
+  wtedy położenie w układzie maszyny. Służy do dojazdu do pozycji wymiany
+  narzędzia albo załadunku.
 syntax:
   fanuc: |-
     G52 X50. Y0.
@@ -37,10 +38,17 @@ sinumerik: >-
   zakres przesunięć.
 params:
   - key: X Y Z
-    desc: Przesunięcie (G52) lub pozycja maszynowa (G53)
+    desc: Przesunięcie (G52) albo położenie w układzie maszyny (G53)
 pitfalls:
-  - G53 tylko z G90 i tylko w jednym bloku.
-  - G52 nie kasuje się samo po M30 na części sterowań.
+  - >-
+    G53 wymaga wymiarowania absolutnego. Blok zapisany w G91 sterowanie Fanuc
+    pomija.
+  - >-
+    Przed G53 wyłącz korekcję promienia i długości narzędzia. Tak podaje
+    instrukcja Fanuc.
+  - >-
+    G52 może zostać aktywne po resecie i po M30. W Fanuc decyduje o tym
+    parametr.
 sources:
   - id: fanuc
     where: G52 — lokalny układ współrzędnych; G53 — ruch w układzie maszynowym
@@ -48,6 +56,12 @@ sources:
   - id: sinumerik
     where: TRANS, ATRANS; G53, G153 i SUPA
     loc: G53, G153, SUPA — rozdz. 13.10, s. 334
+  - id: fanuc-30i-programowanie
+    where: >-
+      G53: wymiarowanie absolutne, jeden blok, ruch szybki, wcześniejsze
+      wyłączenie korekcji; G52: działanie w każdym układzie G54–G59, wyłączenie
+      przez G52 z zerami, przez G92 i po resecie (1202#3)
+    loc: rozdz. 7.1, s. 74–76; rozdz. 7.3, s. 87–89
 example:
   src: |-
     G21 G90 G94 G17
@@ -77,11 +91,11 @@ example:
   stock:
     discriminant: false
 ---
-**G52** ustawia **układ lokalny**, czyli dodatkowe przesunięcie nakładane na aktywny G54–G59. **G53** działa odwrotnie: na jeden blok wyłącza wszystkie przesunięcia i każe interpretować współrzędne jako **maszynowe**.
+**G52** ustawia **układ lokalny**, czyli dodatkowe przesunięcie względem punktu zerowego przedmiotu. **G53** na jeden blok przełącza współrzędne na **układ maszyny**. Przesunięcia G54–G59 i G52 nie mają wtedy wpływu na położenie docelowe.
 
 ## G52: układ lokalny \{#g52-układ-lokalny}
 
-Przydaje się, gdy detal ma kilka identycznych elementów rozmieszczonych w znanych odległościach. Zamiast przeliczać współrzędne każdego, przesuwasz zero i wywołujesz ten sam fragment programu.
+Przydaje się, gdy detal ma kilka jednakowych elementów rozmieszczonych w znanych odległościach. Zamiast przeliczać współrzędne każdego, przesuwasz zero i wywołujesz ten sam fragment programu.
 
 <Code>
   ```
@@ -92,25 +106,31 @@ Przydaje się, gdy detal ma kilka identycznych elementów rozmieszczonych w znan
   M98 P1001
   G52 X60. Y40. (trzeci)
   M98 P1001
-  G52 X0. Y0.  (skasowanie układu lokalnego)
+  G52 X0. Y0.  (wyłączenie układu lokalnego)
   ```
 </Code>
 
 <Diagram id="g52-g53" />
 
+**Przesunięcie działa w każdym układzie.** G52 nie należy do układu, w którym go zapisano. Po zmianie G54 na G55 zero jest przesunięte o te same wartości, tym razem od punktu W drugiego przedmiotu.
+
+<Diagram id="g52-uklady" />
+
 <Note kind="warn">
-  G52 **nie kasuje się samo** po zakończeniu programu na części sterowań. Zapomniane `G52 X60` zostaje aktywne i przesuwa obróbkę następnego detalu. Dlatego kończ program blokiem `G52 X0 Y0 Z0`.
+  G52 **może zostać aktywne** po resecie i po zakończeniu programu. W Fanuc decyduje o tym parametr 1202#3. Pozostawione `G52 X60.` przesuwa obróbkę następnego detalu. Dlatego kończ program blokiem `G52 X0. Y0. Z0.`. Blok G92 także wyłącza układ lokalny w osiach, które podaje.
 </Note>
 
 ## G53: współrzędne maszynowe \{#g53-współrzędne-maszynowe}
 
-G53 obowiązuje **wyłącznie w bloku, w którym stoi**. Współrzędne odnoszą się do zera maszyny, więc pozycja jest niezależna od tego, jak ustawione są rejestry detalu. Stosuje się to do:
+G53 obowiązuje **tylko w bloku, w którym jest zapisany**. Współrzędne odnoszą się do punktu zerowego maszyny, więc położenie nie zależy od rejestrów G54–G59. Stosuje się go do:
 
 * dojazdu do pozycji wymiany narzędzia,
-* odjazdu na pozycję załadunku i wyładunku detalu,
+* odjazdu do pozycji załadunku i wyładunku detalu,
 * przejazdu ponad przeszkodami o znanym położeniu na stole.
 
-<Code caption="G53 wymaga trybu G90 i działa tylko z G00 lub G01.">
+Instrukcja Fanuc podaje trzy warunki. Wymiarowanie jest absolutne, bo blok w G91 sterowanie pomija. Korekcję promienia i długości wyłącza się wcześniej. Sam ruch jest szybki, więc droga do podanego położenia musi być wolna.
+
+<Code caption="Położenia z przykładu. Na innej maszynie te same liczby oznaczają inne miejsce.">
   ```
   G53 G00 Z0. (Z w górę, niezależnie od G54)
   G53 G00 X-500. Y0. (stół do operatora)
@@ -119,9 +139,9 @@ G53 obowiązuje **wyłącznie w bloku, w którym stoi**. Współrzędne odnoszą
 
 ## Fanuc i Sinumerik \{#sinumerik}
 
-| Funkcja               | Fanuc       | Sinumerik                                                                    |
-| --------------------- | ----------- | ---------------------------------------------------------------------------- |
-| Układ lokalny         | G52         | `TRANS` (bezwzględnie), `ATRANS` (przyrostowo)                               |
-| Współrzędne maszynowe | G53         | `G53`, `G153` lub `SUPA` — każdy pomija inny zakres przesunięć (lekcja F0.2) |
-| Skalowanie            | G50/G51     | `SCALE`, `ASCALE`                                                            |
-| Odbicie lustrzane     | G50.1/G51.1 | `MIRROR`, `AMIRROR`                                                          |
+| Funkcja               | Fanuc       | Sinumerik                                                                   |
+| --------------------- | ----------- | --------------------------------------------------------------------------- |
+| Układ lokalny         | G52         | `TRANS` (bezwzględnie), `ATRANS` (przyrostowo)                              |
+| Współrzędne maszynowe | G53         | `G53`, `G153` lub `SUPA`; każdy pomija inny zakres przesunięć (lekcja F0.2) |
+| Skalowanie            | G50/G51     | `SCALE`, `ASCALE`                                                           |
+| Odbicie lustrzane     | G50.1/G51.1 | `MIRROR`, `AMIRROR`                                                         |

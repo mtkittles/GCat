@@ -9,6 +9,7 @@ import {
 } from "./figs2";
 import { ChipAreaDiag, FeedsDiag, HelixFeedDiag, KappaDiag, PitchDiag, RampDiag, TapChamferDiag } from "./figs-slownik";
 import { BoreExit, CornerStop, G92vsG54, LocalZero, RotaryAxes, RotationG68, TcpC90, TiltPlane } from "./figs3";
+import { SrodekObrotu, UkladLokalny } from "./figs-lazy";
 import { f0Figs } from "./lesson/figs-f0";
 import { pFigs } from "./lesson/figs-p";
 import { f1Figs } from "./lesson/figs-f1";
@@ -120,4 +121,7 @@ export const diagrams: Record<string, () => ReactNode> = {
   "osie-abc": () => <RotaryAxes />,
   "g68-2-g53-1": () => <TiltPlane />,
   "g43-4": () => <TcpC90 />,
+  // grafiki z przeciąganiem na kartach (raport o języku, paczka 4)
+  "g68-srodek": () => <SrodekObrotu />,
+  "g52-uklady": () => <UkladLokalny />,
 };

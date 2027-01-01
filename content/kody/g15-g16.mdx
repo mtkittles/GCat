@@ -14,19 +14,21 @@ related:
   - g68-g69
   - g17-g19
 short: >-
-  Po G16 pierwsza oś płaszczyzny to promień, druga to kąt. G15 wraca do zwykłych
-  współrzędnych.
+  Po G16 pierwsza oś płaszczyzny podaje promień, a druga kąt. G15 wraca do
+  współrzędnych prostokątnych.
 desc: >-
-  W **G17** po **G16** adres **X** oznacza promień, a **Y** kąt w stopniach,
-  liczony od osi +X przeciwnie do ruchu wskazówek zegara.
+  W **G17** po **G16** adres **X** oznacza promień w milimetrach, a **Y** kąt w
+  stopniach. Kąt liczy się od osi +X, dodatni przeciwnie do ruchu wskazówek
+  zegara. Obie wartości opisują położenie punktu względem bieguna.
 
 
-  Biegunem jest zero układu współrzędnych, jeśli G16 stoi w bloku z **G90**,
-  albo bieżąca pozycja narzędzia przy **G91**.
+  Biegunem jest zero układu współrzędnych, jeśli G16 jest w bloku z **G90**,
+  albo bieżąca pozycja narzędzia przy **G91**. Z aktywnym **G52** biegunem jest
+  zero układu lokalnego.
 
 
-  Najczęstsze zastosowanie to otwory na okręgu podziałowym: cykl **G81** i
-  kolejne bloki z samym kątem Y.
+  Typowe zastosowanie to otwory na okręgu podziałowym: cykl **G81** i kolejne
+  bloki z samym kątem Y.
 syntax:
   fanuc: |-
     G17 G90 G16
@@ -46,12 +48,23 @@ params:
     desc: kąt [°] od osi +X, dodatni przeciwnie do ruchu wskazówek zegara
 pitfalls:
   - >-
-    Brak G15 po cyklu: następny blok X50 Y0 zostanie odczytany jako promień i
+    Brak G15 po cyklu: następny blok X50. Y0. sterowanie odczyta jako promień i
     kąt.
   - >-
-    Biegun zależy od G90/G91 w bloku z G16. Sprawdź, gdzie stoi narzędzie przed
-    włączeniem.
-sources: []
+    Biegun zależy od G90 albo G91 w bloku z G16. Przy G91 sprawdź najpierw,
+    gdzie jest narzędzie.
+  - W trybie biegunowym promień łuku G02 i G03 podaje się adresem R.
+sources:
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      G15 i G16: biegun przy G90 i G91, biegun przy G52, kąt w stopniach i jego
+      znak, łuki z adresem R
+    loc: rozdz. 4.1, s. 25–27
+  - id: sinumerik
+    where: >-
+      G110, G111 i G112: biegun względem ostatniego położenia, zera układu i
+      poprzedniego bieguna
+    loc: tabela funkcji G (w wydaniu 01/2015 s. 400)
 example:
   src: |-
     G21 G90 G94 G17

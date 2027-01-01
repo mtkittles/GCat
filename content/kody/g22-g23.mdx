@@ -15,18 +15,25 @@ related:
   - g28
   - g27-g30
 short: >-
-  G22 włącza obszar zapisany w programie, do którego narzędzie nie może wjechać.
+  G22 włącza strefę zapisaną w programie, do której narzędzie nie może wejść.
   G23 wyłącza tę kontrolę.
 seoTitle: 'G22 G23 Fanuc: strefy zabronione'
 desc: >-
-  **G22 X_ Y_ Z_ I_ J_ K_** definiuje prostopadłościan przez dwa przeciwległe
-  naroża. Sterowanie zatrzymuje ruch z alarmem, zanim punkt narzędzia wejdzie do
-  środka (albo wyjdzie na zewnątrz, zależnie od parametru).
+  **G22 X_ Y_ Z_ I_ J_ K_** wyznacza prostopadłościan przez dwa przeciwległe
+  naroża w układzie maszyny. X Y Z to naroże o większych współrzędnych, a I J K
+  o mniejszych: **X > I, Y > J, Z > K**. Parametr sterowania decyduje, czy
+  zakazane jest wnętrze, czy zewnętrze strefy. Inny parametr ustala, czy alarm
+  pojawia się przed wejściem w strefę, czy tuż po nim.
 
 
-  Chroni uchwyt, konik, podzielnicę. Współrzędne podaje się w układzie maszyny.
-  **G23** wyłącza kontrolę tej strefy; granice programowe ustawione w
-  parametrach działają niezależnie od G23, zwykle od chwili bazowania osi.
+  Strefa może chronić uchwyt, konik albo podzielnicę, ale sterowanie sprawdza
+  jeden punkt. Zależnie od ustawienia jest to koniec narzędzia albo punkt na
+  oprawce. Pozostałe części mogą wejść w strefę bez alarmu. Dlatego przy
+  wyznaczaniu granic przyjmuje się największą długość i średnicę narzędzia.
+
+
+  Kontrola działa dopiero po najeździe na punkt referencyjny. **G23** wyłącza
+  strefę z programu. Granice programowe osi działają niezależnie od G23.
 syntax:
   fanuc: |-
     G22 X_ Y_ Z_ I_ J_ K_
@@ -37,23 +44,39 @@ syntax:
     WALIMON / WALIMOF
 sinumerik: >-
   Obszar roboczy ograniczają **G25** (dolna granica) i **G26** (górna), kontrolę
-  włącza **WALIMON**, wyłącza **WALIMOF**. Uwaga: G25/G26 z adresem S
-  ograniczają obroty wrzeciona.
+  włącza **WALIMON**, a wyłącza **WALIMOF**. Granice odnoszą się do układu
+  bazowego. G25 i G26 z adresem S ograniczają obroty wrzeciona.
 params:
   - key: X Y Z
-    desc: pierwsze naroże strefy (układ maszyny)
+    desc: naroże o większych współrzędnych (układ maszyny)
   - key: I J K
-    desc: drugie naroże strefy
+    desc: naroże o mniejszych współrzędnych
 pitfalls:
-  - Współrzędne strefy są w układzie maszyny, nie w G54.
+  - Współrzędne strefy są w układzie maszyny, a nie w G54.
   - >-
-    Sprawdzany jest punkt odniesienia narzędzia, nie jego obrys. Zostaw zapas na
-    średnicę i wysięg.
-sources: []
+    Strefa nie obejmuje całego narzędzia i oprawki. Zostaw zapas na średnicę,
+    wysięg i oprawkę. Program sprawdź przed obróbką także wtedy, gdy strefa jest
+    włączona.
+  - >-
+    Dwa jednakowe naroża wyłączają ochronę: sterowanie Fanuc nie sprawdza wtedy
+    strefy z programu.
+  - G22 i G23 zapisuje się w osobnych blokach.
+sources:
+  - id: fanuc-30i-programowanie
+    where: >-
+      G22 i G23: naroża X > I, Y > J, Z > K, układ maszyny, zakaz wewnątrz albo
+      na zewnątrz (1300#0), alarm przed wejściem albo po nim (1300#7), punkt
+      kontrolowany, działanie po najeździe na punkt referencyjny
+    loc: rozdz. 6.3, s. 437–441
+  - id: sinumerik-a3
+    where: >-
+      WALIMON i WALIMOF, zmiana granic przez G25 i G26, granice w układzie
+      bazowym
+    loc: s. 99
 example:
   src: |-
     (strefa zabroniona: uchwyt)
-    G22 X-400. Y-300. Z-200. I-250. J-150. K0.
+    G22 X-250. Y-150. Z0. I-400. J-300. K-200.
     (... obrobka ...)
     G23
     M30

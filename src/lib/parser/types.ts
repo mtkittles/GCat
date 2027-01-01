@@ -60,7 +60,7 @@ export interface MachineState {
   frame: Vec3;
   /**
    * Pozycja maszynowa — używana do rysowania toru.
-   * pos = prog + offsets[wcs] + local (G52) + shift (G92) + frame (TRANS), potem obrót G68.
+   * pos = obrót G68 w układzie przedmiotu(prog) + offsets[wcs] + local (G52) + shift (G92) + frame (TRANS).
    */
   pos: Vec3;
   /** Pozycja w układzie programu, przed przesunięciem i obrotem. */

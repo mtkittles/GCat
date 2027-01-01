@@ -1,7 +1,7 @@
 ---
 code: G92
 slug: g92
-name: Tymczasowe ustawienie zera / limit obrotów
+name: Ustawienie układu współrzędnych / limit obrotów
 order: 370
 group: Ustawienia
 level: 3
@@ -17,29 +17,30 @@ related:
   - g90-g94-t
 variesBy: system kodów
 short: >-
-  Frezarka: „tu jest teraz X_ Y_ Z_” (ustawienie układu). Tokarka Fanuc:
-  znaczenie zależy od systemu kodów.
+  Frezarka: nadaje bieżącej pozycji podane współrzędne. Tokarka Fanuc: znaczenie
+  zależy od systemu kodów.
 seoTitle: 'G92 Fanuc: ustawienie zera i limit obrotów'
 seoDescription: >-
   G92 na frezarce nadaje bieżącemu położeniu nowe współrzędne. Na tokarce Fanuc
-  znaczenie zależy od systemu kodów: gwintowanie albo limit obrotów.
+  znaczenie zależy od systemu kodów: toczenie gwintu albo limit obrotów.
 desc: >-
-  **Frezarka.** G92 X0 Y0 nie rusza maszyną — mówi sterowaniu, że bieżące
-  miejsce ma od teraz podane współrzędne. To starszy sposób ustawiania zera
-  sprzed G54; spotykany w programach z konwerterów i na starszych maszynach.
+  **Frezarka.** G92 X0. Y0. nie wywołuje ruchu. Sterowanie przyjmuje, że bieżąca
+  pozycja ma od teraz podane współrzędne. W Fanuc to samo przesunięcie dostają
+  wszystkie układy G54–G59, a nie tylko aktywny. To starszy sposób ustawiania
+  zera, spotykany w programach z konwerterów i na starszych maszynach.
 
 
-  **Tokarka Fanuc.** Znaczenie zależy od systemu kodów G: w systemie A G92 to
-  cykl gwintowania, a ustawienie układu i limit obrotów przy G96 realizuje G50;
-  w systemach B i C rolę G50 przejmuje G92. Przed użyciem sprawdź system kodów
-  swojej maszyny.
+  **Tokarka Fanuc.** Znaczenie zależy od systemu kodów G. W systemie A G92 to
+  cykl toczenia gwintu, a układ i limit obrotów przy G96 ustawia G50. W
+  systemach B i C robi to G92. Przed użyciem sprawdź system kodów swojej
+  maszyny.
 syntax:
   fanuc: |-
     G92 X0. Y0. Z100.
     G92 S2500 (tokarka, systemy B i C: limit)
   sinumerik: brak (TRANS / LIMS=)
 sinumerik: >-
-  Sinumerik nie ma G92 w tym znaczeniu. Przesunięcie zapisuje się przez TRANS,
+  Sinumerik nie ma G92 w tym znaczeniu. Przesunięcie zapisuje się przez TRANS, a
   limit obrotów przez LIMS=.
 params:
   - key: X Y Z
@@ -48,11 +49,13 @@ params:
     desc: Limit obrotów (tokarka, systemy B i C)
 pitfalls:
   - >-
-    G92 przesuwa układ względem aktualnej pozycji. Uruchomienie programu z
-    innego miejsca przesuwa cały detal.
-  - Po G92 nie ufaj wartościom G54 na ekranie, dopóki nie zresetujesz.
+    G92 liczy przesunięcie od bieżącej pozycji. Program uruchomiony z innego
+    miejsca przesuwa całą obróbkę.
   - >-
-    Na tokarce w systemie A G92 to cykl gwintowania jednym przejściem, a nie
+    Po G92 przesunięte są wszystkie układy G54–G59. Przed obróbką w innym
+    układzie przywróć poprzednie położenie zera.
+  - >-
+    Na tokarce w systemie A G92 to cykl toczenia gwintu jednym przejściem, a nie
     ustawienie układu.
 sources:
   - id: fanuc
@@ -60,6 +63,11 @@ sources:
       G92 — ustawienie układu współrzędnych albo ograniczenie prędkości; na
       tokarce w systemie A cykl gwintowania
     loc: rozdz. 3.1, tab. 3.1, s. 73; rozdz. 3.2, tab. 3.2, s. 76 i 78
+  - id: fanuc-30i-programowanie
+    where: >-
+      G92 (G50 na tokarce w systemie A) nadaje współrzędne bieżącej pozycji;
+      przesunięcie dostają wszystkie układy G54–G59
+    loc: rozdz. 7.2, s. 76–81
 example:
   src: |-
     G21 G90 G94 G17
@@ -74,7 +82,7 @@ example:
     G01 X20. F200
     G00 Z5.
     G00 X50. Y0.
-    G92 X0. Y0. (tu jest teraz X0 Y0)
+    G92 X0. Y0. (ta pozycja to teraz X0 Y0)
     G01 Z-1. F100
     G01 X20. F200
     G00 Z5.
@@ -88,21 +96,23 @@ example:
   stock:
     discriminant: false
 ---
-**G92** przypisuje aktualnemu położeniu narzędzia zadane współrzędne. Maszyna się nie porusza, zmienia się tylko sposób liczenia współrzędnych. To starsza metoda ustawiania zera niż rejestry G54. Spotyka się ją w starszych programach i na prostych sterowaniach.
+**G92** nadaje bieżącemu położeniu narzędzia podane współrzędne. Osie się nie poruszają, zmienia się tylko sposób liczenia współrzędnych. To starsza metoda ustawiania zera niż rejestry G54. Spotyka się ją w starszych programach i na prostych sterowaniach.
 
 ## Jak to działa \{#jak-to-działa}
 
-Ustawiasz narzędzie w narożniku detalu i piszesz `G92 X0 Y0 Z0`. Od tej chwili sterowanie uznaje to miejsce za zero. Działa to podobnie do G54, z jedną różnicą: **przesunięcie liczy się od miejsca, w którym maszyna akurat stoi**, a nie z wartości zapisanej w rejestrze.
+Ustawiasz narzędzie w narożniku detalu i piszesz `G92 X0. Y0. Z0.`. Od tej chwili sterowanie przyjmuje to miejsce za zero. G54 korzysta z wartości zapisanej w rejestrze. G92 **liczy przesunięcie od miejsca, w którym narzędzie jest w tej chwili**.
+
+W Fanuc przesunięcie z G92 dotyczy jednakowo wszystkich układów G54–G59. Po zmianie G54 na G55 zero też jest przesunięte.
 
 <Note kind="warn">
-  Jeśli uruchomisz program z G92, gdy narzędzie stoi gdzie indziej niż za pierwszym razem, **cała obróbka przesunie się o tę różnicę**. Programu z G54 to nie dotyczy, bo rejestr pamięta położenie w układzie maszyny.
+  Jeśli uruchomisz program z G92, gdy narzędzie jest w innym miejscu niż za pierwszym razem, **cała obróbka przesunie się o tę różnicę**. Programu z G54 to nie dotyczy, bo rejestr zawiera położenie w układzie maszyny.
 </Note>
 
 <Diagram id="g92" />
 
 ## G92 na tokarce \{#g92-na-tokarce}
 
-Na tokarce Fanuc znaczenie G92 zależy od **systemu kodów G**. W systemie A G92 to cykl gwintowania, a limit obrotów przy stałej prędkości skrawania G96 i ustawienie układu zapisuje G50: `G50 S2500`. W systemach B i C tę rolę ma G92: `G92 S2500` **ogranicza maksymalne obroty**. Przed przeniesieniem programu sprawdź, w którym systemie kodów pracuje maszyna.
+Na tokarce Fanuc znaczenie G92 zależy od **systemu kodów G**. W systemie A G92 to cykl toczenia gwintu, a limit obrotów przy stałej prędkości skrawania G96 i ustawienie układu zapisuje się przez G50, np. `G50 S2500`. W systemach B i C służy do tego G92: `G92 S2500` **ogranicza maksymalne obroty**. Przed przeniesieniem programu sprawdź, w którym systemie kodów pracuje maszyna.
 
 ## Zastosowanie \{#kiedy-jeszcze-się-przydaje}
 
