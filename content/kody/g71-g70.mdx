@@ -1,7 +1,7 @@
 ---
 code: G71 G70
 slug: g71-g70
-name: Cykl zgrubnego i wykańczającego toczenia
+name: Cykle toczenia zgrubnego i wykańczającego
 order: 240
 group: Cykle
 level: 3
@@ -15,11 +15,11 @@ short: >-
   wykańczające po konturze.
 seoTitle: 'G71 G70 Fanuc: toczenie zgrubne i wykańczające'
 seoDescription: >-
-  G71 na tokarce Fanuc zdejmuje naddatek warstwami wzdłuż konturu, G70 wykonuje
-  przejście wykańczające. Zapis bloków, schemat i CYCLE95.
+  G71 na tokarce Fanuc zdejmuje naddatek warstwami wzdłuż osi Z, G70 wykonuje
+  przejście wykańczające po konturze. Zapis bloków, schemat i CYCLE95.
 desc: >-
-  Podajesz gotowy kontur (bloki P–Q), a G71 sam rozpisuje przejścia zgrubne o
-  głębokości U z naddatkiem U/W na wykańczanie. Potem G70 P_ Q_ wykonuje
+  Podajesz kontur w blokach P–Q, a G71 dzieli naddatek na przejścia zgrubne o
+  głębokości U i zostawia naddatek U/W na wykańczanie. Potem G70 P_ Q_ wykonuje
   przejście wykańczające po konturze.
 syntax:
   fanuc: |-
@@ -31,9 +31,9 @@ syntax:
   sinumerik: CYCLE95("KONTUR", 2, 0.1, 0.25, ...)
 sinumerik: >-
   Odpowiednikiem jest CYCLE95 z konturem w podprogramie. Kolejność parametrów to
-  NPP, MID, FALZ, FALX: naddatek w Z stoi przed naddatkiem w X, odwrotnie niż U
-  i W. Czy FALX podaje się w promieniu, czy w średnicy, zależy od wersji cyklu
-  (w składni powyżej: promień, U0.5 → 0,25). G71 w Sinumeriku oznacza milimetry.
+  NPP, MID, FALZ, FALX: najpierw naddatek w Z, potem w X, odwrotnie niż U i W.
+  Czy FALX podaje się w promieniu, czy w średnicy, zależy od wersji cyklu (w
+  składni powyżej: promień, U0.5 → 0,25). G71 w Sinumeriku oznacza milimetry.
 params:
   - key: U (1. blok)
     desc: Głębokość jednego przejścia
@@ -44,8 +44,15 @@ params:
   - key: U W (2. blok)
     desc: Naddatek na X (średnicowo) i Z
 pitfalls:
-  - Kontur musi być monotoniczny w obu osiach (Fanuc typ I).
-  - Pierwszy blok konturu (N P) może zawierać tylko ruch w X.
+  - >-
+    W typie I kontur musi być monotoniczny w obu osiach. Typ II dopuszcza
+    zagłębienia w osi X.
+  - >-
+    W typie I pierwszy blok konturu (N P) zawiera tylko ruch w X. Blok z X i Z
+    sterowanie Fanuc odczytuje jako typ II.
+  - >-
+    Stożki, fazy i łuki wykończone bez korekcji promienia mają błąd kształtu.
+    G41 albo G42 włącza się przed G70, poza blokami P–Q.
 sources:
   - id: sinumerik-iso-t
     where: G70–G76 w trybie ISO, typy G71
@@ -58,11 +65,16 @@ sources:
   - id: sinumerik-cycles
     where: CYCLE93 (rowki), CYCLE94 (podcięcia), CYCLE95 (kontur), CYCLE97 (gwint)
     loc: rozdz. 4 — cykle tokarskie
+  - id: fanuc-0if-tokarka
+    where: >-
+      typ konturu z pierwszego bloku, F, S i T z bloków konturu w G70, korekcja
+      promienia poza blokami P–Q
+    loc: rozdz. 4.2, s. 53–63
 example:
   src: |-
     G18 G21 G40 G80 G99
     G54
-    T0101
+    T0101 (NOZ R0.8, KIERUNEK OSTRZA 3)
     G50 S2500
     G96 S200 M03
     G00 X62. Z2.
@@ -74,8 +86,10 @@ example:
     Z-55.
     X50.
     N200 X62.
+    G00 X64. Z4.
+    G42 G00 X62. Z2.
     G70 P100 Q200
-    G00 X100. Z50.
+    G40 G00 X100. Z50.
     M05
     M30
   simulate: true
@@ -84,13 +98,13 @@ example:
   stock:
     discriminant: false
 ---
-**G71** to cykl **zgrubnego toczenia wzdłużnego**. Podajesz kontur gotowego detalu i głębokość jednego przejścia, a sterowanie samo rozpisuje przejścia zgrubne i zostawia zadany naddatek. **G70** wykonuje potem przejście wykańczające po tym samym konturze.
+**G71** to cykl **zgrubnego toczenia wzdłużnego**. Podajesz kontur gotowego przedmiotu i głębokość jednego przejścia, a sterowanie wyznacza przejścia zgrubne i zostawia podany naddatek. **G70** wykonuje potem przejście wykańczające po tym samym konturze.
 
 ## Zastosowanie \{#dlaczego-warto}
 
-Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść (15 mm na stronę), każde po kilka bloków do przeliczenia. W cyklu G71 to dwa bloki cyklu i opis konturu. Zmiana naddatku albo głębokości przejścia sprowadza się do poprawienia jednej liczby.
+Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść (15 mm na stronę), a każde z nich to kilka bloków do przeliczenia. W cyklu G71 to dwa bloki cyklu i opis konturu. Aby zmienić naddatek albo głębokość przejścia, poprawiasz jedną liczbę.
 
-## Zapis w Fanucu \{#składnia-fanuc}
+## Zapis w Fanuc \{#składnia-fanuc}
 
 <Code>
   ```
@@ -102,7 +116,10 @@ Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść 
   Z-55.
   X50.
   N200 X62. (ostatni blok konturu)
+  G00 X64. Z4.
+  G42 G00 X62. Z2. (korekcja promienia)
   G70 P100 Q200 (przejście wykańczające)
+  G40 G00 X100. Z50.
   ```
 </Code>
 
@@ -116,14 +133,16 @@ Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść 
 | **F**          | Posuw zgrubny. F zapisane w blokach konturu działa dopiero w G70 |
 
 <Note kind="warn">
-  W typie I blok wskazany przez **P zawiera tylko ruch w osi X**, bez współrzędnej Z. Złamanie tej zasady to częsta przyczyna alarmu przy G71. Kontur musi też być **monotoniczny**: średnica może tylko rosnąć albo tylko maleć wzdłuż Z (typ I). Kontury z podcięciami wymagają typu II lub cyklu G73.
+  W typie I blok wskazany przez **P zawiera tylko ruch w osi X**, bez współrzędnej Z. Kontur jest wtedy **monotoniczny**: wzdłuż Z średnica tylko rośnie albo tylko maleje. Gdy pierwszy blok ma X i Z, sterowanie Fanuc traktuje kontur jako typ II, który dopuszcza zagłębienia. Czy typ II jest dostępny, zależy od sterowania.
 </Note>
 
-<Sim mode="lathe" caption="Ten sam program co wyżej, z nagłówkiem. Siedem przejść zgrubnych po 2 mm na stronę, przejście po konturze z naddatkiem i wykończenie G70.">
+Kontur z przykładu ma stożek z ⌀30 na ⌀40. Dlatego przed G70 program włącza korekcję promienia naroża. Kontur biegnie w stronę uchwytu, więc właściwy jest kod \[\[G42]].
+
+<Sim mode="lathe" caption="Ten sam program co wyżej, z nagłówkiem. Siedem przejść zgrubnych po 2 mm na stronę, przejście po konturze z naddatkiem i wykończenie G70 z korekcją G42.">
   ```
   G18 G21 G40 G80 G99
   G54
-  T0101
+  T0101 (NOZ R0.8, KIERUNEK OSTRZA 3)
   G50 S2500
   G96 S200 M03
   G00 X62. Z2.
@@ -135,8 +154,10 @@ Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść 
   Z-55.
   X50.
   N200 X62.
+  G00 X64. Z4.
+  G42 G00 X62. Z2.
   G70 P100 Q200
-  G00 X100. Z50.
+  G40 G00 X100. Z50.
   M05
   M30
   ```
@@ -144,15 +165,15 @@ Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść 
 
 ## Pozostałe cykle tokarskie \{#pozostałe-cykle-tokarskie}
 
-| Kod     | Cykl                                | Zastosowanie                                       |
-| ------- | ----------------------------------- | -------------------------------------------------- |
-| **G70** | Wykańczanie po konturze P–Q         | Ostatnie przejście na wymiar                       |
-| **G71** | Zgrubne toczenie wzdłużne           | Wałki, zdejmowanie naddatku wzdłuż osi             |
-| **G72** | Zgrubne toczenie poprzeczne         | Tarcze, planowanie dużych czół                     |
-| **G73** | Powtarzanie konturu z przesunięciem | Odkuwki i odlewy o kształcie zbliżonym do gotowego |
-| **G74** | Wiercenie z przerwami (wzdłuż Z)    | Otwory głębokie w osi                              |
-| **G75** | Rowkowanie (wzdłuż X)               | Rowki na pierścienie osadcze, podcięcia            |
-| **G76** | Gwintowanie wieloprzejściowe        | Gwinty zewnętrzne i wewnętrzne                     |
+| Kod     | Cykl                                                     | Zastosowanie                                       |
+| ------- | -------------------------------------------------------- | -------------------------------------------------- |
+| **G70** | Wykańczanie po konturze P–Q                              | Ostatnie przejście na wymiar                       |
+| **G71** | Zgrubne toczenie wzdłużne                                | Wałki, zdejmowanie naddatku wzdłuż osi             |
+| **G72** | Zgrubne toczenie poprzeczne                              | Tarcze, planowanie dużych czół                     |
+| **G73** | Powtarzanie konturu z przesunięciem                      | Odkuwki i odlewy o kształcie zbliżonym do gotowego |
+| **G74** | Wiercenie albo rowkowanie czołowe z przerwami (wzdłuż Z) | Otwory głębokie w osi                              |
+| **G75** | Rowkowanie (wzdłuż X)                                    | Rowki na pierścienie osadcze, podcięcia            |
+| **G76** | Toczenie gwintu w wielu przejściach                      | Gwinty zewnętrzne i wewnętrzne                     |
 
 ## Fanuc i Sinumerik \{#sinumerik}
 

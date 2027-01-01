@@ -61,7 +61,7 @@ export const sources: Record<string, Source> = {
     edition: "01", number: "B-64604EN-1/01", control: "Fanuc 0i-TF, kody ISO, system A",
     url: "https://www.vmclathe.com/wp-content/uploads/2024/06/Fanuc-controller-%E5%8F%91%E9%82%A3%E7%A7%91%E8%8B%B1%E6%96%87.pdf", accessed: "12/2026",
     note: "Kopia instrukcji w serwisie dostawcy maszyn, nie na stronie FANUC.",
-    internal: "Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L. WebFetch (30.12.2026), kopia drivesul.com.br: typ konturu z pierwszego bloku s. 55–56 (alarmy PS0064, PS0329), F, S, T w G70 s. 53 i 74, korekcja poza blokami P–Q s. 62–63, G74 i G75 s. 78–81 (Δi, Δk bez kropki), zatrzymanie posuwu w G76 s. 86–87, brak korekcji w G74–G76 i G92 s. 89 i 164, kierunki ostrza s. 155–156 (bez wzmianki o położeniu głowicy), strona G41 i G42 s. 157, łuk przy włączaniu korekcji: PS0034, s. 166.",
+    internal: "Wynik wyszukiwarki (1.01.2027), rozdz. 3.3, s. 27: G34 IP_ F_ K_ Q_, K to przyrost albo ubytek skoku na obrót, alarm PS0313. Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L. WebFetch (30.12.2026), kopia drivesul.com.br: typ konturu z pierwszego bloku s. 55–56 (alarmy PS0064, PS0329), F, S, T w G70 s. 53 i 74, korekcja poza blokami P–Q s. 62–63, G74 i G75 s. 78–81 (Δi, Δk bez kropki), zatrzymanie posuwu w G76 s. 86–87, brak korekcji w G74–G76 i G92 s. 89 i 164, kierunki ostrza s. 155–156 (bez wzmianki o położeniu głowicy), strona G41 i G42 s. 157, łuk przy włączaniu korekcji: PS0034, s. 166.",
   },
   "haas-g76-tokarka": {
     id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
@@ -145,7 +145,7 @@ export const sources: Record<string, Source> = {
     title: "Operator's Manual (For Machining Center System)", edition: "01", number: "B-64304EN-2/01",
     url: "https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf", accessed: "12/2026",
     note: "Kopia w serwisie zewnętrznym, nie na stronie FANUC.",
-    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70. Potwierdzone WebFetch (1.01.2027): G15 i G16 rozdz. 4.1, s. 25–27; G10 L10–L13 rozdz. 6.8, s. 212–214; G68 i G69 rozdz. 6.10, s. 224–230.",
+    internal: "Potwierdzone WebFetch (19.12.2026), rozdz. 5.1: G73 s. 34 (parametr 5114), G76 s. 43–44 (orientacja, odsunięcie q, kierunek — parametr 5148, P postój; Q modalne, wspólne z krokiem G73 i G83, znak pomijany), dane cyklu modalne s. 31, kod z grupy 01 odwołuje cykl s. 14, 33 i 35, wiercenie tylko w bloku z X, Y, Z albo R s. 35, G98 — poziom początkowy bez zmian przy G99 s. 32, Z w G91 od płaszczyzny R s. 34, G80 kasuje R, Z i pozostałe dane s. 71, G82 s. 47–48 (postój P na dnie), G83 s. 49–50 (krok Q, parametr 5115), G84 s. 57–59 (nawrót na dnie), G85 s. 60–61 (powrót do R posuwem, potem z G98 do poziomu początkowego), G86 s. 62–64, G89 s. 69–70. Potwierdzone WebFetch (1.01.2027): G15 i G16 rozdz. 4.1, s. 25–27; G10 L10–L13 rozdz. 6.8, s. 212–214; G68 i G69 rozdz. 6.10, s. 224–230; G43, G44, G49 rozdz. 6.1, s. 119–127 (str. 120 i 127 różnie opisują G43 bez ruchu w Z: zależy od typu przesunięcia); korekcja promienia rozdz. 6.5–6.6, s. 146–194.",
   },
   "fanuc-0if-opis": {
     id: "fanuc-0if-opis", short: "FANUC 0i-F Plus — opis funkcji", author: "FANUC",
@@ -227,6 +227,15 @@ export const sources: Record<string, Source> = {
     accessed: "10/2026",
     note: "Link prowadzi do wersji francuskiej.",
     internal: "W audycie sprawdzono spis treści (istnienie funkcji), nie treść rozdziałów. Rozdz. 3.4.1–3.4.2 (w trybie Siemensa T i D, w trybie ISO długość pod H i promień pod D, G43, G44, G49) przeczytane 30.12.2026 w wydaniu 06/09, 6FC5398-7BP10-1BA0 (ManualsLib, s. 54).",
+  },
+  "sinumerik-v1": {
+    id: "sinumerik-v1", short: "SINUMERIK — posuwy i gwinty (V1)", author: "Siemens",
+    title: "SINUMERIK 840D sl — Basic Functions, Function Manual: Feedrates (V1)",
+    edition: "01/2015", number: "6FC5397-0BP40-5BA2",
+    control: "język natywny Siemensa",
+    url: "https://manualslib.com/manual/1636342/Siemens-Sinumerik-840d-Sl.html?page=1321", accessed: "1/2027",
+    poznane: "fragmenty",
+    internal: "Wynik wyszukiwarki (1.01.2027): G34 i G35, zmiana skoku F, skok początkowy K, alarmy 10604, 10605 i 22275; przykład `G35 Z-220 K100 F17.045455` ze skokiem malejącym z 100 do 50 mm (wydanie 11/2006, ManualsLib 1917926, s. 1740).",
   },
   "sinumerik-frames": {
     id: "sinumerik-frames", short: "SINUMERIK — przesunięcia i obroty układu", author: "Siemens",

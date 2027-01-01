@@ -148,7 +148,7 @@
 "g76m": {"k":"g76-g89","t":"Wytaczanie z orientacją i odsunięciem ostrza"},
 "g76n": {"k":"tech-wytaczadlo-nastawa","t":"Nastawa średnicy: skala z 50 działkami"},
 "g84dep": {"k":"g84-depths","t":"Cztery różne głębokości (M10×1,5)"},
-"g85x": {"k":"g85-g86","t":"Dwa sposoby wyjścia z otworu"},
+"g85x": {"k":"g85-g86","t":"G85 i G86: wycofanie z otworu uproszczony"},
 "g90t": {"k":"g90-g94-t","t":"Jeden blok cyklu — cztery ruchy"},
 "g92s": {"k":"g92","t":"Zero z rejestru a zero od narzędzia"},
 "go1": {"k":"tech-klin","t":"Klin ostrza w płaszczyźnie ortogonalnej Po"},
