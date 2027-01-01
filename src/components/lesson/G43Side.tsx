@@ -4,13 +4,13 @@ import { useMemo } from "react";
 /*
   Przekrój z boku do zadania G43 (F4.1): wrzeciono, oprawka, narzędzie i płytka w osi Z.
   Liczy z programu w edytorze położenie punktu programowanego przy dojeździe i w najniższym ruchu.
-  Dane jak w przykładzie lekcji: G54 Z −400, rejestr H1 = 85,2 (frez T1), H2 = 102,7.
+  Dane jak w przykładzie lekcji: G54 Z −400, rejestr H1 = 85,2 (frez T1), H3 = 102,7 (wiertło T3).
   Punkt programowany = Z programu + wartość z rejestru H − rzeczywista długość narzędzia we wrzecionie
   (bez G43: Z programu − długość, bo sterowanie ustawia na Z czoło wrzeciona).
 */
 
 const G54Z = -400;
-const REG: Record<number, number> = { 1: 85.2, 2: 102.7 };
+const REG: Record<number, number> = { 1: 85.2, 3: 102.7 };
 const PART = 20;
 
 type Rec = { line: number; z: number; comp: boolean; h: number | null };
@@ -87,7 +87,7 @@ export default function G43Side({ src }: { src: string }) {
       <figcaption className="g43s-cap">
         <span className="g43s-reg"><b>G54</b> Z {f1(G54Z)}</span>
         <span className="g43s-reg"><b>T{tool ?? 1}</b> we wrzecionie, długość {f1(L)} mm</span>
-        <span className="g43s-reg"><b>rejestr H1</b> = 85,2, <b>H2</b> = 102,7</span>
+        <span className="g43s-reg"><b>rejestr H1</b> = 85,2, <b>H3</b> = 102,7</span>
         {cases.length === 0 && <span>Brak ruchu w Z po wymianie narzędzia.</span>}
         {cases.map((c) => {
           const { tip, nose, add } = tipOf(c.r, L);

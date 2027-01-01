@@ -119,9 +119,9 @@ export function CirclePocket() {
   const m = mapper(R, [10, 6, 340, 226]);
   const C = { x: 60, y: 25 };
   return (
-    <Fig id="f63cp" code="⌀20" title="Kieszeń ⌀20: spirala i wykończenie ściany" h={250} legend={[["acc", "spirala i odcinek z G41"], ["arc", "ruch po łukach i ścianie"], "plyta"]}
+    <Fig id="f63cp" code="⌀20" title="Kieszeń ⌀20: wejście i wykończenie ściany" h={250} legend={[["acc", "linia śrubowa i odcinek z G41"], ["arc", "ruch po łukach i ścianie"], "plyta"]}
       notes={<><Code k="acc">G03 I-4. Z-1.</Code><Code k="arc">G03 X70. Y25. R7.</Code><Code k="arc">G03 I-10.</Code></>}
-      caption={<>Spirala pokazuje tor środka freza. Najazd, okrąg i odjazd to współrzędne z programu, które sterowanie odsuwa o promień freza.</>}>
+      caption={<>Linia śrubowa, w tym widoku okrąg, pokazuje tor środka freza. Najazd, okrąg i odjazd to współrzędne z programu, które sterowanie odsuwa o promień freza.</>}>
       {(c) => (
         <g>
           <rect x={m.X(44)} y={m.Y(41)} width={32 * m.u} height={32 * m.u} className="p-con plyta" />

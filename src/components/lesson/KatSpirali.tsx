@@ -6,7 +6,7 @@ import { FrezPion } from "@/components/fig-narzedzia";
 import { Odtworz, Przyciski, Przywroc, Suwak, useClock, zPrzykladem } from "@/components/sterowanie";
 import { glebokoscSpirali, KIESZEN_OKR, koniecSpirali, przekrojSpirali, spirala, SPIRALA_PLYTKI } from "@/lib/spirala";
 
-/* Lekcja F6.3: promień i skok spirali a kąt wejścia, naddatek na ścianie i rdzeń. Rachunek: lib/spirala.ts. */
+/* Lekcja F6.3: promień toru i zejście na zwój a kąt wejścia, naddatek na ścianie i rdzeń. Rachunek: lib/spirala.ts. */
 const K = 6.2, CX = 92, CY = 100, SX = 268, SZ = 118, RK = KIESZEN_OKR.d / 2, U0 = 16, UY = 222, UK = 6.6;
 const r1 = (x: number) => Math.round(x * 10) / 10, pl = (x: number, n = 1) => x.toFixed(n).replace(/\.0$/, "").replace(".", ",").replace("-", "−");
 const adres = (x: number) => (Number.isInteger(x) ? `${x}.` : String(x));
@@ -23,25 +23,25 @@ function Kat() {
   const px = r1(CX + r * Math.cos(fi) * K), py = r1(CY - r * Math.sin(fi) * K), xs = probki([s.zasieg, s.rdzen / 2]), dno = przekrojSpirali({ r, P, D: d }, fi, xs), X = (x: number) => r1(SX + x * K), Z = (h: number) => r1(SZ + h * K);
   const pow = `M${X(-13)} ${Z(0)}${xs.map((x, i) => `L${X(x)} ${Z(dno[i])}`).join("")}L${X(13)} ${Z(0)}`, L = r1(s.obwod * UK), H = r1(P * UK), ux = r1(U0 + ((fi % (2 * Math.PI)) / (2 * Math.PI)) * L);
   return (
-    <Fig id="f63spi" code="G03" title="Promień i zejście spirali" h={262} legend={[["arc", "tor środka freza"], ["acc", "ściana kieszeni ⌀20"], ["stock", "materiał"]]}
+    <Fig id="f63spi" code="G03" title="Wejście po linii śrubowej: promień toru i kąt" h={262} legend={[["arc", "tor środka freza"], ["acc", "ściana kieszeni ⌀20"], ["stock", "materiał"]]}
       znak="uproszczony" znakOpis="Kieszeń ma średnicę 20 mm i głębokość 4 mm, jak w programie płytki. Czoło freza narysowano jako płaskie. Dopuszczalny kąt wejścia i najmniejszą średnicę otworu podaje katalog freza."
       caption={<>U góry widok kieszeni z góry i przekrój przez jej środek. Na dole jeden zwój rozwinięty na prostą, w tej samej skali w obu kierunkach.</>}
       notes={<div className="wzor-suwaki fig-ws">
         <Przyciski label="Średnica freza" v={D} set={setD} items={[["8", "⌀8"], ["10", "⌀10"], ["12", "⌀12"]]} />
         <div className="ws-rows">
-          <Suwak id={`${id}-r`} n="Promień spirali" sym="r" min={2} max={7} step={0.5} v={r} set={setR} txt={`${pl(r)} mm`} />
+          <Suwak id={`${id}-r`} n="Promień toru środka freza" sym="r" min={2} max={7} step={0.5} v={r} set={setR} txt={`${pl(r)} mm`} />
           <Suwak id={`${id}-p`} n="Zejście na jeden zwój" sym="P" min={0.5} max={3} step={0.5} v={P} set={setP} txt={`${pl(P)} mm`} />
         </div>
         <dl className="mht-dl">
           <div><dt>Pierwszy zwój</dt><dd><code>G03 I-{adres(r)} Z-{adres(P)}</code></dd></div>
-          <div><dt>Kąt spirali</dt><dd><b>{pl(s.kat)}°</b></dd></div>
+          <div><dt>Kąt wejścia</dt><dd><b>{pl(s.kat)}°</b></dd></div>
           <div><dt>Wybrana średnica</dt><dd className={s.stan === "sciana" ? "t-bad" : undefined}><b>{pl(s.wybrana)} mm</b></dd></div>
           <div><dt>Naddatek na stronę</dt><dd className={s.naddatek < 0 ? "t-bad" : undefined}>{s.naddatek < 0 ? "brak" : `${pl(s.naddatek)} mm`}</dd></div>
           <div><dt>Posuw krawędzi przy F{SPIRALA_PLYTKI.F}</dt><dd>{Math.round(s.vfm)} mm/min</dd></div>
         </dl>
-        <p className={`t83-dna${zle ? " t-bad" : ""}`} aria-live="polite">{s.stan === "sciana" ? `Frez wcina się w ścianę o ${pl(-s.naddatek)} mm na stronę. Zmniejsz promień spirali albo średnicę freza.`
-          : s.stan === "rdzen" ? `Promień spirali jest większy niż promień freza. Na środku zostaje rdzeń o średnicy ${pl(s.rdzen)} mm.`
-          : s.stan === "bez-naddatku" ? "Spirala dochodzi do samej ściany. Na wykończenie nie zostaje materiał."
+        <p className={`t83-dna${zle ? " t-bad" : ""}`} aria-live="polite">{s.stan === "sciana" ? `Frez wcina się w ścianę o ${pl(-s.naddatek)} mm na stronę. Zmniejsz promień toru albo średnicę freza.`
+          : s.stan === "rdzen" ? `Promień toru jest większy niż promień freza. Na środku zostaje rdzeń o średnicy ${pl(s.rdzen)} mm.`
+          : s.stan === "bez-naddatku" ? "Frez dochodzi do samej ściany. Na wykończenie nie zostaje materiał."
           : `Do głębokości ${KIESZEN_OKR.gl} mm potrzeba ${s.zwoje} zwojów i pełnego okręgu na dnie. Kąt porównaj z katalogiem freza.`}</p>
         <div className="ia-akcje"><Odtworz play={play} set={(v) => { if (v) setT0(t); setPlay(v); }} /><Przywroc /></div>
       </div>}>

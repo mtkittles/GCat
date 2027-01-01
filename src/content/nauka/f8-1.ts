@@ -83,7 +83,7 @@ export const f8_1: LessonDoc = {
       "Odjazd w osi Z, wyłączenie chłodziwa i wrzeciona, koniec programu (lekcja F1.5).",
     ] },
     { t: "h", x: "Najazd na kontur", id: "najazd" },
-    { t: "p", x: "Promień łuku najazdu musi być większy niż promień freza. Dla freza o promieniu 6 mm wybierz łuk R8. Odcinek przed łukiem, na którym włączasz korekcję, ma 8 mm. Jest dłuższy niż promień freza, więc środek narzędzia ma miejsce na przesunięcie w bok." },
+    { t: "p", x: "Przy kodzie G41 środek freza porusza się po wewnętrznej stronie łuku najazdu, dlatego promień łuku musi być większy niż wartość w rejestrze D. Dla freza o promieniu 6 mm wybierz łuk R8. Odcinek przed łukiem, na którym włączasz korekcję, ma 8 mm. Jest dłuższy niż promień freza, więc środek narzędzia ma miejsce na przesunięcie w bok." },
   ],
 
   worked: {
@@ -166,7 +166,7 @@ export const f8_1: LessonDoc = {
     { kind: "choice", review: "F0.3", q: "Gdzie operator ustawia punkt zerowy G54 dla programu z tej lekcji?", options: ["na środku górnej powierzchni płytki", "w lewym przednim narożniku płytki", "na środku stołu maszyny", "w punkcie wymiany narzędzia"], answer: 0, why: "Punkt zerowy ustawiony na maszynie musi leżeć w tym samym miejscu co punkt, od którego liczysz współrzędne." },
     { kind: "choice", review: "F4.2", q: "Zamiast freza ⌀12 mm użyjesz freza ⌀10 mm. Łuki najazdu mają promień 8 mm. Co trzeba zmienić, żeby kontur zachował wymiary?", options: ["wartość w rejestrze D1", "współrzędne konturu", "kod G41 na G42", "punkt zerowy G54"], answer: 0, why: "Współrzędne opisują kontur z rysunku, a promień freza jest zapisany w rejestrze D1. Łuk R8 jest nadal większy niż promień freza." },
     { kind: "gap", q: "Frez obrabia prawą krawędź w kierunku Y−. Na jakim Y kończy się odcinek prosty przed prawym przednim narożem R6?", template: "Y{0}", answers: [["-14", "−14"]], why: "Przednia krawędź leży na Y−20, a łuk zaczyna się 6 mm wcześniej: −20 + 6 = −14." },
-    { kind: "choice", q: "Dlaczego frez ⌀12 mm schodzi na głębokość na X−46, a nie na X−36?", options: ["na X−36 krawędź freza dotyka już płytki", "na X−36 korekcja G41 nie działa", "na X−36 posuw F150 jest za duży", "na X−36 kończy się zakres osi X"], answer: 0, why: "Promień freza to 6 mm, więc jego krawędź sięga do X−30. Zejście musi odbywać się poza materiałem, z zapasem." },
+    { kind: "choice", q: "Dlaczego frez ⌀12 mm schodzi na głębokość na X−46, a nie na X−36?", options: ["na X−36 obwód freza dotyka już płytki", "na X−36 korekcja G41 nie działa", "na X−36 posuw F150 jest za duży", "na X−36 kończy się zakres osi X"], answer: 0, why: "Promień freza to 6 mm, więc jego krawędź sięga do X−30. Zejście musi odbywać się poza materiałem, z zapasem." },
     { kind: "choice", q: "Wrzeciono obraca się w prawo (M03). W którym kierunku obejdziesz kontur zewnętrzny, żeby frezować współbieżnie?", options: ["zgodnie z ruchem wskazówek zegara", "przeciwnie do ruchu wskazówek zegara", "najpierw w jedną, potem w drugą stronę", "dowolnie, bo kierunek nie ma znaczenia"], answer: 0, why: "Na konturze zewnętrznym obieg zgodny z ruchem wskazówek zegara daje frezowanie współbieżne. W kieszeni jest odwrotnie." },
   ],
 

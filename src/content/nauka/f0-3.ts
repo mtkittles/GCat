@@ -17,6 +17,7 @@ export const f0_3: LessonDoc = {
       ["`G56`–`G59`", "0.000", "0.000"],
     ], caption: "Tablica przesunięć z przykładu. Na maszynie ma ona też kolumnę Z, którą omawia lekcja F4.1." },
     { t: "p", x: "Kod `G54` jest [[funkcja modalna|modalny]]: działa do chwili wywołania innego rejestru z tej grupy." },
+    { t: "note", kind: "info", x: "Sterowanie Fanuc dodaje do każdego rejestru przesunięcie wspólne EXT z wiersza 00 tablicy. W kursie wszystkie jego wartości są równe 0. Na maszynie sprawdź je przed pomiarem." },
 
     { t: "h", x: "Wyznaczanie punktu zerowego w osiach X i Y", id: "pomiar" },
     { t: "p", x: "Przy pomiarze ręcznym operator dosuwa do krawędzi przedmiotu przyrząd o znanej średnicy, na przykład czujnik krawędziowy albo trzpień. W chwili styku odczytuje położenie w układzie maszynowym. Odczyt dotyczy osi przyrządu, a ta znajduje się w odległości promienia r od krawędzi. Dlatego promień trzeba uwzględnić w obliczeniu:" },

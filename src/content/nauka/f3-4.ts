@@ -54,7 +54,7 @@ export const f3_4: LessonDoc = {
 
   theory: [
     { t: "h", x: "Położenie środka zamiast promienia", id: "srodek" },
-    { t: "p", x: "Zamiast promienia możesz podać położenie środka łuku. Adresy **I** oraz **J** opisują odległość od punktu początkowego łuku do jego środka: I w osi X, a J w osi Y. Wartość jest ujemna, gdy środek leży po stronie ujemnej osi." },
+    { t: "p", x: "Zamiast promienia możesz podać położenie środka łuku. Adresy **I** oraz **J** podają położenie środka względem punktu początkowego łuku: I w osi X, a J w osi Y. Są to różnice współrzędnych ze znakiem. Wartość jest ujemna, gdy środek leży od punktu początkowego w kierunku ujemnym osi." },
     { t: "p", x: "Na frezarce ze sterowaniem Fanuc adresy I i J są przyrostowe także przy aktywnym kodzie G90. Niektóre sterowania pozwalają dodatkowo podać środek we współrzędnych absolutnych." },
     { t: "code", x: "I = X środka − X punktu początkowego\nJ = Y środka − Y punktu początkowego" },
     { t: "diagram", id: "g03" },
@@ -116,7 +116,7 @@ export const f3_4: LessonDoc = {
   ],
 
   pitfalls: [
-    { title: "I oraz J liczone od punktu zerowego", x: "Zapisano współrzędne środka, `I40. J25.`, zamiast odległości od punktu początkowego, `I-10. J0.`. Środek wypada wtedy daleko od przedmiotu. Sterowanie zgłasza alarm albo wykonuje łuk o zbyt dużym promieniu." },
+    { title: "I oraz J liczone od punktu zerowego", x: "Zapisano współrzędne środka, `I40. J25.`, zamiast różnic względem punktu początkowego, `I-10. J0.`. Środek wypada wtedy daleko od przedmiotu. Sterowanie zgłasza alarm albo wykonuje łuk o zbyt dużym promieniu." },
     { title: "Pominięty znak minus", danger: true, x: "Środek leży od punktu początkowego w kierunku X−, więc wartość I powinna być ujemna. Bez minusa środek pełnego okręgu wypada po przeciwnej stronie i frez usuwa materiał w niewłaściwym miejscu." },
     { title: "Punkt końcowy poza okręgiem", x: "Współrzędne punktu końcowego zaokrąglono tak, że nie leży on na okręgu o podanym środku. Małą różnicę sterowanie przyjmuje, a przy większej zgłasza alarm. Granicę ustawia parametr." },
   ],
@@ -136,11 +136,11 @@ export const f3_4: LessonDoc = {
     { kind: "gap", q: "Łuk zaczyna się w położeniu X30 Y20, a jego środek to X30 Y5. Oblicz I oraz J.", template: "I{0} J{1}", answers: [["0"], ["-15"]], why: "I = 30 − 30 = 0, a J to 5 − 20, czyli −15." },
     { kind: "choice", q: "Frez znajduje się w położeniu X50 Y25. Który blok wykona pełny okrąg o promieniu 10 mm?", options: ["`G02 X50. Y25. R10.`", "`G02 I-10.`", "`G01 I-10.`", "`G02 R-10.`"], answer: 1, why: "Blok z adresem I, ale bez X i Y, kończy łuk w punkcie początkowym." },
     { kind: "choice", q: "Kiedy zapis z I oraz J jest dokładniejszy niż zapis z R?", options: ["przy łukach bliskich 180°", "przy łukach krótszych niż 90°", "przy ruchu w płaszczyźnie G17", "przy aktywnym kodzie G91"], answer: 0, why: "Położenie środka obliczone z R bardzo mocno zależy wtedy od zaokrąglenia punktu końcowego." },
-    { kind: "token", q: "Wskaż słowo, które podaje odległość środka od punktu początkowego **w osi Y**.", block: "G03 X20. Y40. I-10. J5.", answer: 4, why: "Adres J opisuje położenie środka w osi Y względem punktu początkowego." },
+    { kind: "token", q: "Wskaż słowo, które podaje położenie środka względem punktu początkowego **w osi Y**.", block: "G03 X20. Y40. I-10. J5.", answer: 4, why: "Adres J opisuje położenie środka w osi Y względem punktu początkowego." },
   ],
 
   summary: [
-    "Adresy I oraz J podają odległość od punktu początkowego łuku do jego środka w osiach X i Y.",
+    "Adresy I oraz J podają położenie środka względem punktu początkowego łuku w osiach X i Y.",
     "Na frezarce ze sterowaniem Fanuc są przyrostowe także przy aktywnym kodzie G90.",
     "Pełny okrąg zapisujesz kodem G02 albo G03 z adresami I oraz J, bez X i Y.",
     "Promień R łatwo porównać z rysunkiem, a I oraz J są dokładniejsze przy łukach bliskich 180°.",

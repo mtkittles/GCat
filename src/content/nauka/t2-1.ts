@@ -46,7 +46,7 @@ export const t2_1: LessonDoc = {
     { t: "p", x: "W tym samym wierszu tabeli zapisuje się promień naroża płytki R i kierunek ostrza. Potrzebuje ich korekcja promienia ostrza, którą omawia moduł T4." },
 
     { t: "h", x: "Poprawka średnicy po pomiarze", id: "zuzycie" },
-    { t: "p", x: "Korekcja X jest zwykle podawana jako średnica. Poprawka to różnica między średnicą z rysunku a zmierzoną. Nie dzielisz jej przez dwa." },
+    { t: "p", x: "Korekcja X jest zwykle podawana jako średnica, ale zależy to od ustawienia sterowania. Sprawdź je przed pierwszą poprawką. W zapisie średnicowym poprawka to różnica między średnicą z rysunku a zmierzoną. Nie dzielisz jej przez dwa." },
     { t: "wzor", f: "\\Delta X = D_{rys} - D_{zm} \\\\ \\Delta X = 30,00 - 30,04 = -0,04\\ \\text{mm}", legend: "\\Delta X — poprawka zużycia w osi X [mm]; D_{rys} — średnica z rysunku [mm]; D_{zm} — średnica zmierzona [mm]", caption: "Poprawka zużycia; Czop za duży o 0,04 mm" },
     { t: "p", x: "Poprawkę **dodajesz** do wartości, która już jest w tabeli. Gdyby ją zastąpiła, przepadłyby wcześniejsze poprawki." },
     { t: "table", head: ["Sztuka", "Pomiar", "Poprawka", "Zużycie X przed", "Zużycie X po"], rows: [

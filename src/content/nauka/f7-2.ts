@@ -36,8 +36,8 @@ export const f7_2: LessonDoc = {
   ],
 
   worked: {
-    title: "Spirala płytki na sterowaniu SINUMERIK",
-    intro: "Podprogram spirali z lekcji F7.1 ma działać na sterowaniu SINUMERIK w języku natywnym. Rysunek pokazuje program główny, plik podprogramu oraz kolejność wywołania i powrotu.",
+    title: "Zwoje z płytki na sterowaniu SINUMERIK",
+    intro: "Podprogram z jednym zwojem z lekcji F7.1 ma działać na sterowaniu SINUMERIK w języku natywnym. Rysunek pokazuje program główny, plik podprogramu oraz kolejność wywołania i powrotu.",
     data: [
       ["Program główny", "plik PLYTKA.MPF"],
       ["Podprogram", "plik SPIRALA.SPF w tym samym katalogu"],
@@ -61,7 +61,7 @@ export const f7_2: LessonDoc = {
         { kind: "token", q: "Wskaż blok, który **wywołuje podprogram** trzy razy.", block: "G0 X10 Y10 | KIESZEN P3 | RET", answer: 1, why: "Blok zawiera nazwę podprogramu i liczbę wykonań w adresie P." },
         { kind: "order", q: "Ułóż plik podprogramu z parametrami.", items: ["RET", "PROC OTWOR(REAL XP, REAL YP)", "G0 X=XP Y=YP"], answer: [1, 2, 0], why: "Deklaracja parametrów stoi w pierwszym bloku, a podprogram kończy RET." },
         { kind: "choice", q: "Czym zakończysz podprogram w języku natywnym SINUMERIK?", options: ["RET albo M17", "M99 albo M98", "G80 albo G90", "MCALL albo PROC"], answer: 0, why: "Kod M99 należy do zapisu ISO i działa tylko w trybie ISO." },
-        { kind: "choice", q: "W programie z przykładu wywołanie zapisano jako `SPIRALA`, bez `P4`. Jeden zwój schodzi o 1 mm. Jaką głębokość osiągnie spirala?", options: ["1 mm", "4 mm", "2 mm", "0 mm"], answer: 0, why: "Bez adresu P podprogram wykonuje się jeden raz." },
+        { kind: "choice", q: "W programie z przykładu wywołanie zapisano jako `SPIRALA`, bez `P4`. Jeden zwój schodzi o 1 mm. Jaką głębokość osiągnie frez?", options: ["1 mm", "4 mm", "2 mm", "0 mm"], answer: 0, why: "Bez adresu P podprogram wykonuje się jeden raz." },
         { kind: "gap", q: "Zapisz sześć wykonań podprogramu ROWEK.", template: "ROWEK P{0}", answers: [["6"]], why: "Adres P podaje liczbę wykonań." },
       ],
     },

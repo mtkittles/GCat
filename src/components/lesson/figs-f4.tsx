@@ -1,13 +1,13 @@
 import { Code, Dim, Fig, mapper, Pt, Step, T } from "@/components/fig";
 import { Zespol } from "@/components/fig-narzedzia";
-import { RejestrD } from "@/components/figs-lazy";
+import { NajazdNaroze, RejestrD } from "@/components/figs-lazy";
 
 /* Rysunki modułu F4: korekcje. Styl i kolory z fig.tsx. */
 
 /* ================= F4.1: długość narzędzia ================= */
 export function ToolLength() {
   const top = 176;
-  const tools = [{ x: 90, L: 85.2, n: 1, h: "85.200" }, { x: 250, L: 102.7, n: 2, h: "102.700" }];
+  const tools = [{ x: 90, L: 85.2, n: 1, h: "85.200" }, { x: 250, L: 102.7, n: 3, h: "102.700" }];
   return (
     <Fig id="f41tl" code="G43 H" title="Dwa narzędzia na wysokości Z5" h={246} legend={["acc", "dim", "plyta"]}
       notes={<><Code k="acc">N = Z z programu + wartość z rejestru H</Code><Code k="dim">H1: numer rejestru, 85,2 mm: zapisana w nim długość</Code></>}
@@ -107,19 +107,19 @@ export function LeadInOut({ ostre = false }: { ostre?: boolean }) {
 
 /* ================= F4.1: dwa narzędzia, ten sam Z5 =================
    Współrzędne maszynowe Z (pionowo). G54 Z = −400 (pozycja N, gdy czoło wrzeciona leżałoby
-   na górnej powierzchni przedmiotu), H1 = 85,2 (frez), H2 = 102,7 (wiertło): długości od N do punktu programowanego. Program: G43 Hn Z5. dla obu narzędzi. */
+   na górnej powierzchni przedmiotu), H1 = 85,2 (frez), H3 = 102,7 (wiertło): długości od N do punktu programowanego. Program: G43 Hn Z5. dla obu narzędzi. */
 export function TwoLengths() {
   const R: [number, number, number, number] = [0, 200, -418, -268];
   const m = mapper(R, [8, 8, 344, 250]);
   const g54 = -400, z5 = g54 + 5;
   const tools = [
     { x: 55, h: 85.2, name: "T1 frez", reg: "H1", n: g54 + 5 + 85.2, w: 10 },
-    { x: 150, h: 102.7, name: "T2 wiertło", reg: "H2", n: g54 + 5 + 102.7, w: 6 },
+    { x: 150, h: 102.7, name: "T3 wiertło", reg: "H3", n: g54 + 5 + 102.7, w: 6 },
   ];
   const fmt = (v: number) => v.toFixed(1).replace(".", ",").replace("-", "−");
   return (
     <Fig id="f41tw" code="G43" title="Ta sama wysokość Z5, dwa położenia wrzeciona" h={268} legend={["dim", "plyta"]}
-      notes={<><Code k="acc">N = Z z G54 + Z z programu + wartość H</Code><Code k="dim">H1 = 85,2 · H2 = 102,7</Code></>}
+      notes={<><Code k="acc">N = Z z G54 + Z z programu + wartość H</Code><Code k="dim">H1 = 85,2 · H3 = 102,7</Code></>}
       caption={<>W osi pionowej są współrzędne maszynowe. Czoło wrzeciona zajmuje dwa położenia, a różnica 17,5 mm jest równa różnicy długości narzędzi.</>}>
       {(c) => (
         <g>
@@ -150,5 +150,6 @@ export const f4Figs = {
   "f42-comp": () => <CompPath />,
   "f42-rejestr": () => <RejestrD />,
   "f43-najazd": () => <LeadInOut />,
+  "f43-naroze": () => <NajazdNaroze />,
   "f43-leadin": () => <LeadInOut ostre />,
 };

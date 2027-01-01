@@ -16,7 +16,7 @@ export const f2_2: LessonDoc = {
     { t: "p", x: "Większość frezów i wierteł jest prawotnąca i pracuje przy `M03`. Kod `M04` stosuje się do narzędzi lewotnących i w niektórych operacjach, na przykład przy wytaczaniu wstecznym." },
 
     { t: "h", x: "Prędkość skrawania i średnica", id: "obliczanie" },
-    { t: "p", x: "Producent narzędzia podaje zalecaną [[vc|prędkość skrawania vc]] w m/min. Jest to prędkość ostrza względem materiału. Prędkość obrotowa n zależy od niej i od średnicy narzędzia D. Im mniejsza średnica, tym więcej obrotów potrzeba, aby ostrze osiągnęło tę samą prędkość." },
+    { t: "p", x: "Producent narzędzia podaje zalecaną [[vc|prędkość skrawania vc]] w m/min. Jest to prędkość ostrza względem materiału na średnicy D. Prędkość obrotowa n zależy od niej i od średnicy narzędzia D. Im mniejsza średnica, tym większej prędkości obrotowej potrzeba, aby ostrze osiągnęło tę samą prędkość skrawania. Dla nawiertaka wstawiasz średnicę, na której rzeczywiście skrawa." },
     { t: "wzor", f: "n = \\frac{1000 \\cdot v_c}{\\pi \\cdot D}", legend: "n — prędkość obrotowa [obr/min]; v_c — prędkość skrawania [m/min]; D — średnica narzędzia [mm]", caption: "Prędkość obrotowa wrzeciona (1000 zamienia metry na milimetry)" },
     { t: "diagram", id: "vc" },
     { t: "p", x: "W kursie wynik zaokrąglamy w dół do pełnych setek. Rzeczywista prędkość skrawania jest więc nieco mniejsza od przyjętej." },
@@ -91,7 +91,7 @@ export const f2_2: LessonDoc = {
   },
 
   quiz: [
-    { kind: "choice", review: "F2.1", q: "Co trzeba zrobić po `M06`, zanim nowe narzędzie zacznie skrawać?", options: ["włączyć obroty wrzeciona", "ponownie wykonać bazowanie osi", "wywołać kod M06 drugi raz", "zmienić płaszczyznę na G18"], answer: 0, why: "Po wymianie wrzeciono jest zatrzymane, więc zapisujesz S i M03 dla nowego narzędzia." },
+    { kind: "choice", review: "F2.1", q: "Co trzeba zrobić po `M06`, zanim nowe narzędzie zacznie skrawać?", options: ["włączyć obroty wrzeciona", "ponownie wykonać bazowanie osi", "wywołać kod M06 drugi raz", "zmienić płaszczyznę na G18"], answer: 0, why: "Po wymianie wrzeciono zwykle pozostaje zatrzymane, więc zapisujesz S i M03 dla nowego narzędzia." },
     { kind: "choice", q: "Wrzeciono jest zatrzymane. Co robi samo słowo `S2000`?", options: ["włącza obroty w prawo", "zapamiętuje prędkość obrotową", "włącza obroty w lewo", "wywołuje alarm"], answer: 1, why: "Wrzeciono rusza dopiero po kodzie M03 albo M04." },
     { kind: "gap", q: "Frez ma średnicę 12 mm, a vc = 90 m/min. Oblicz prędkość obrotową n w pełnych obr/min.", template: "n = {0}", answers: [["2387", "2386", "2388"]], why: "\\(n = \\frac{1000 \\cdot 90}{\\pi \\cdot 12} \\approx 2387\\) obr/min." },
     { kind: "choice", q: "Skąd patrzysz, gdy oceniasz kierunek obrotów M03?", options: ["od strony wrzeciona na przedmiot", "od strony przedmiotu na wrzeciono", "od przodu maszyny na stojak", "od strony magazynu na stół"], answer: 0, why: "Na frezarce pionowej jest to widok z góry. Obroty w prawo są wtedy zgodne z ruchem wskazówek zegara." },
@@ -102,13 +102,14 @@ export const f2_2: LessonDoc = {
 
   summary: [
     "Adres S podaje prędkość obrotową, kody M03 i M04 włączają obroty, a M05 zatrzymuje wrzeciono.",
-    "Prędkość obrotową obliczasz ze wzoru \\(n = \\frac{1000 \\cdot v_c}{\\pi \\cdot D}\\). Mniejsza średnica wymaga większych obrotów.",
+    "Prędkość obrotową obliczasz ze wzoru \\(n = \\frac{1000 \\cdot v_c}{\\pi \\cdot D}\\). Mniejsza średnica wymaga większej prędkości obrotowej.",
     "Wynik ograniczasz do wartości dopuszczalnej dla wrzeciona, oprawki i narzędzia. Prędkość skrawania jest wtedy mniejsza, a posuw trzeba przeliczyć.",
     "Obroty włączasz po każdej wymianie narzędzia, przed dojazdem do przedmiotu.",
   ],
 
   sources: [
     { id: "jemielniak", where: "prędkość skrawania i prędkość obrotowa wrzeciona" },
+    { id: "hoffmann-nawiertak-10", where: "prędkość nawiertaka liczona dla rzeczywistej średnicy" },
     { id: "kuryjanski", where: "wzór n = 1000 · vc / (π · D)", loc: "s. 53" },
     { id: "iscar-vc-frezowanie", where: "prędkość skrawania 60–110 m/min dla stali nierdzewnej austenitycznej (grupa 14)" },
     { id: "iscar-vc-frezy-vhm", where: "prędkość skrawania 800–900 m/min dla stopów aluminium, frezy z węglika", loc: "s. 86" },

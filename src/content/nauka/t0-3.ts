@@ -2,7 +2,7 @@ import type { LessonDoc } from "@/lib/lesson";
 
 export const t0_3: LessonDoc = {
   id: "T0.3",
-  seoOpis: "Punkt zerowy przedmiotu na tokarce: pomiar Z0 na splanowanym czole, pomiar średnicy noża i kierunek osi X przy głowicy przedniej i tylnej.",
+  seoOpis: "Punkt zerowy przedmiotu na tokarce: pomiar Z0 na splanowanym czole, korekcja X noża i kierunek osi X przy głowicy przedniej i tylnej.",
   slug: "t0-3-zero-przedmiotu-glowica",
   title: "Punkt zerowy przedmiotu i położenie głowicy",
   minutes: 13,
@@ -11,7 +11,7 @@ export const t0_3: LessonDoc = {
   theory: [
     { t: "h", x: "Punkt zerowy maszyny i przedmiotu", id: "punkty" },
     { t: "p", x: "Na schematach punkt zerowy maszyny M rysuje się zwykle na osi wrzeciona, na powierzchni, do której mocuje się uchwyt. Punkt zerowy przedmiotu W leży na tej samej osi, na czole wałka. Oba punkty różnią się więc tylko położeniem w osi Z." },
-    { t: "note", kind: "info", x: "Początek współrzędnych maszynowych ustala producent. Na wielu tokarkach liczy się je od punktu referencyjnego na końcu zakresu ruchu, więc ekran pokazuje wartości ujemne, na przykład Z−312,4. Sposób pomiaru pozostaje taki sam." },
+    { t: "note", kind: "info", x: "Początek współrzędnych maszynowych ustala producent. Na wielu tokarkach liczy się je od punktu referencyjnego R na końcu zakresu ruchu, więc ekran pokazuje wartości ujemne, na przykład Z−312,4. Punkt R służy do bazowania osi i nie musi leżeć w punkcie M. Sposób pomiaru pozostaje taki sam." },
     { t: "diagram", id: "t03-zero" },
     { t: "p", x: "Położenie X0 wyznacza oś obrotu, dlatego punkt zerowy przedmiotu ustalasz tylko w osi Z. Położenie czoła zależy od wysięgu pręta z uchwytu, więc po każdej zmianie zamocowania trzeba je zmierzyć ponownie." },
     { t: "p", x: "Osobno mierzysz każdy nóż. Jego wymiary w osiach X i Z trafiają do tabeli korekcji (lekcja T2.1)." },

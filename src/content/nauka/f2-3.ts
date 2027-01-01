@@ -25,8 +25,9 @@ export const f2_3: LessonDoc = {
     { t: "diagram", id: "f23-fz" },
 
     { t: "h", x: "Posuw na ostrze a grubość wióra", id: "grubosc-wiora" },
-    { t: "p", x: "Grubość wióra h nie jest tym samym co fz. Zależy od miejsca na obwodzie freza, w którym pracuje ostrze. W kierunku posuwu h jest równe fz, a przy boku freza maleje do zera." },
+    { t: "p", x: "Grubość wióra h nie jest tym samym co fz. Zależy od miejsca na obwodzie freza, w którym pracuje ostrze. Gdy krawędź skrawająca jest równoległa do osi freza ([[kąt przystawienia]] 90°), h w kierunku posuwu jest równe fz. Przy boku freza maleje do zera. Głowica 45° daje cieńszy wiór przy tym samym fz." },
     { t: "p", x: "Przy szerokości skrawania mniejszej niż połowa średnicy ostrza pracują tylko blisko boku. Największa grubość wióra jest wtedy mniejsza od fz. To zjawisko nazywa się [[pocienianie wióra|pocienianiem wióra]], a katalogi podają dla niego większe wartości fz. Zbyt cienki wiór sprawia, że ostrze zaczyna trzeć zamiast skrawać. Granica zależy od narzędzia i materiału." },
+    { t: "diagram", id: "f23-wior" },
 
     { t: "h", x: "Głębokość ap i szerokość ae", id: "ap-ae" },
     { t: "p", x: "Ilość usuwanego materiału opisują dwa wymiary. **Głębokość skrawania ap** mierzy się wzdłuż osi freza. **Szerokość skrawania ae** mierzy się prostopadle do kierunku posuwu." },
@@ -35,7 +36,7 @@ export const f2_3: LessonDoc = {
 
     { t: "h", x: "Osobny posuw dla zejścia w osi Z", id: "dwa-posuwy" },
     { t: "p", x: "Gdy frez zagłębia się pionowo w materiał, skrawają ostrza na jego czole. Przy osi freza prędkość skrawania maleje do zera, a wióry trudno odprowadzić. Posuw wgłębny jest więc mniejszy od konturowego. Jego wartość podaje producent, a frez musi mieć ostrza sięgające do środka czoła." },
-    { t: "p", x: "W programie płytki frez schodzi w położeniu X−20. Jego krawędź znajduje się 13 mm od półfabrykatu, więc podczas zejścia niczego nie skrawa. Wartość `F150` jest przyjęta w kursie, aby pokazać dwa posuwy w jednym programie. Wynosi ok. 40% posuwu konturowego." },
+    { t: "p", x: "W programie płytki frez schodzi w położeniu X−20. Jego obwód znajduje się 13 mm od półfabrykatu, więc podczas zejścia niczego nie skrawa. Wartość `F150` jest przyjęta w kursie, aby pokazać dwa posuwy w jednym programie. Wynosi ok. 40% posuwu konturowego." },
     { t: "p", x: "Gdy frez schodzi nad materiałem, posuw wgłębny bierzesz z katalogu. Łagodniejsze wejście po rampie omawia lekcja F6.2." },
     { t: "note", kind: "info", x: "Ruch szybki `G00` nie korzysta z wartości F. Posuw ruchów roboczych operator może zmieniać pokrętłem korektora. Ustawienie 100% odpowiada wartości zapisanej w programie." },
   ],
@@ -55,7 +56,7 @@ export const f2_3: LessonDoc = {
     steps: [
       { x: "Oblicz posuw konturowy: \\(v_f = 0,04 \\cdot 4 \\cdot 2500 = 400\\) mm/min.", code: "F400" },
       { x: "Krok 1: zejście na Z−5 obok półfabrykatu. Frez nie skrawa, a posuw wynosi ok. 40% konturowego. To umowa przyjęta w kursie, a nie wartość z katalogu.", code: "G01 Z-5. F150", line: 12 },
-      { x: "Krok 2: dojazd do X−5. Półfabrykat zaczyna się od X−2, więc na ostatnich 2 mm krawędź freza wchodzi w naddatek. Ten ruch już skrawa i dlatego ma posuw F400.", code: "G01 X-5. F400", line: 13 },
+      { x: "Krok 2: dojazd do X−5. Półfabrykat zaczyna się od X−2, więc na ostatnich 2 mm ostrza skrawają naddatek. Ten ruch już skrawa i dlatego ma posuw F400.", code: "G01 X-5. F400", line: 13 },
       { x: "Krok 3: ruch wzdłuż boku usuwa obwodem freza pas materiału o szerokości 2 mm i głębokości 5 mm. Wartość F400 nadal obowiązuje.", code: "G01 Y55.", line: 14 },
     ],
     result: "Zejście ma posuw 150 mm/min, a kontur 400 mm/min. Po zmianie narzędzia obliczasz posuw od nowa, bo zmieniają się n, z i fz. Gdyby frez zagłębiał się pionowo w materiał, posuw zejścia trzeba by wziąć z katalogu.",
@@ -79,7 +80,7 @@ export const f2_3: LessonDoc = {
         { kind: "gap", q: "Dane: fz = 0,05 mm, z = 3, n = 3000 obr/min. Oblicz posuw minutowy.", template: "F{0}", answers: [["450"]], why: "\\(v_f = 0,05 \\cdot 3 \\cdot 3000 = 450\\) mm/min." },
         { kind: "gap", q: "Program zawiera F600 i S3000, a frez ma 4 ostrza. Oblicz posuw na ostrze w milimetrach.", template: "fz = {0}", answers: [["0.05", "0,05", ".05"]], why: "\\(f_z = \\frac{600}{4 \\cdot 3000} = 0,05\\) mm." },
         { kind: "token", q: "Wskaż słowo, które ustawia **posuw**.", block: "G01 X80. Y0. F400", answer: 3, why: "Adres F podaje posuw, tutaj 400 mm/min." },
-        { kind: "choice", q: "Po bloku `G01 X-5. F400` krawędź freza ⌀10 mm leży na konturze gotowym X0, a półfabrykat zaczyna się od X−2. Następny blok to `G01 Y55.`. Co zrobi frez?", options: ["usunie 2 mm naddatku z posuwem 400 mm/min", "przejedzie obok materiału z posuwem 400 mm/min", "usunie 2 mm naddatku z posuwem 150 mm/min", "zatrzyma się, bo w bloku brakuje wartości F"], answer: 0, why: "Wartość F400 nadal obowiązuje. Między X−2 a X0 jest naddatek, więc frez usuwa go obwodem podczas ruchu wzdłuż osi Y." },
+        { kind: "choice", q: "Po bloku `G01 X-5. F400` obwód freza ⌀10 mm leży na konturze gotowym X0, a półfabrykat zaczyna się od X−2. Następny blok to `G01 Y55.`. Co zrobi frez?", options: ["usunie 2 mm naddatku z posuwem 400 mm/min", "przejedzie obok materiału z posuwem 400 mm/min", "usunie 2 mm naddatku z posuwem 150 mm/min", "zatrzyma się, bo w bloku brakuje wartości F"], answer: 0, why: "Wartość F400 nadal obowiązuje. Między X−2 a X0 jest naddatek, więc frez usuwa go obwodem podczas ruchu wzdłuż osi Y." },
         { kind: "choice", q: "Frez 4-ostrzowy zastąpiono 2-ostrzowym, a fz i prędkość obrotowa się nie zmieniły. Jak zmieni się posuw minutowy?", options: ["pozostanie taki sam", "zmniejszy się o połowę", "zwiększy się dwukrotnie", "zmniejszy się czterokrotnie"], answer: 1, why: "Posuw minutowy jest proporcjonalny do liczby ostrzy." },
       ],
     },
@@ -123,6 +124,8 @@ export const f2_3: LessonDoc = {
 
   sources: [
     { id: "sandvik", where: "posuw na ostrze, pocienianie wióra, wzór na posuw minutowy" },
+    { id: "sandvik-kat-frezowanie", where: "przy kącie przystawienia 90° h = fz w kierunku posuwu, mniejszy kąt daje cieńszy wiór, h mniejsze od fz przy ae poniżej połowy średnicy" },
+    { id: "tungaloy-grubosc-wiora", where: "największa grubość wióra przy frezowaniu obwodowym: 2 · fz · √(ae/D · (1 − ae/D))" },
     { id: "kuryjanski", where: "posuw na ostrze, posuw minutowy, głębokość i szerokość skrawania", loc: "s. 54" },
     { id: "jemielniak", where: "parametry skrawania przy frezowaniu" },
     { id: "iscar-vc-frezowanie", where: "posuw na ostrze od 0,002 do 0,007 średnicy freza dla stali nierdzewnej austenitycznej (grupa 14)" },

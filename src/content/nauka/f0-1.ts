@@ -33,10 +33,10 @@ export const f0_1: LessonDoc = {
     { t: "diagram", id: "f01-relative" },
 
     { t: "h", x: "Współrzędne punktu", id: "wspolrzedne" },
-    { t: "p", x: "Położenie punktu określają trzy liczby ze znakiem: współrzędne X, Y i Z. Liczysz je od [[zero detalu|punktu zerowego przedmiotu]], oznaczanego literą W. Odległość jest zawsze dodatnia, a znak współrzędnej mówi, po której stronie punktu zerowego leży dany punkt." },
+    { t: "p", x: "Położenie punktu określają trzy liczby ze znakiem: współrzędne X, Y i Z. Liczysz je od [[zero detalu|punktu zerowego przedmiotu]], oznaczanego literą W. Odległość nie ma znaku. Znak współrzędnej mówi, po której stronie punktu zerowego leży dany punkt." },
     { t: "p", x: "Przy punkcie zerowym w lewym przednim narożniku płytki zapis `X60 Y20 Z5` oznacza położenie 60 mm w prawo, 20 mm w głąb i 5 mm nad górną powierzchnią. Na rysunku w widoku z góry lewy przedni narożnik jest lewym dolnym." },
     { t: "diagram", id: "f01-zero" },
-    { t: "p", x: "Miejsce punktu zerowego wybiera programista. W narożniku wszystkie punkty płytki mają dodatnie X i Y, co ułatwia czytanie programu. Punkt zerowy na środku jest wygodny przy przedmiotach symetrycznych i okrągłych, ale część współrzędnych jest wtedy ujemna. Wyznaczanie punktu zerowego na maszynie omawia lekcja F0.3." },
+    { t: "p", x: "Miejsce punktu zerowego wybiera programista. Gdy leży w narożniku, żaden punkt płytki nie ma ujemnej współrzędnej X ani Y. Ułatwia to czytanie programu. Punkt zerowy na środku jest wygodny przy przedmiotach symetrycznych i okrągłych, ale część współrzędnych jest wtedy ujemna. Wyznaczanie punktu zerowego na maszynie omawia lekcja F0.3." },
     { t: "note", kind: "info", x: "Obroty wokół osi X, Y i Z to osie obrotowe **A**, **B** i **C**. Mają je na przykład frezarki 4- i 5-osiowe. Ten kurs obejmuje trzy osie liniowe." },
   ],
 

@@ -175,18 +175,18 @@ const p2 = (k: P): LessonDoc => ({
 
   worked: {
     title: "Dwa narzędzia o różnej długości na wysokości Z5",
-    intro: `${wg(k, "", "Przykład z frezarki. ")}Frez T1 ma długość L = 85,2 mm, a wiertło T2 ma długość L = 102,7 mm. Punkt programowany każdego z nich ma znaleźć się 5 mm nad górną powierzchnią przedmiotu, czyli na Z5. Na jakiej wysokości będzie wtedy czoło wrzeciona?`,
+    intro: `${wg(k, "", "Przykład z frezarki. ")}Frez T1 ma długość L = 85,2 mm, a wiertło T3 ma długość L = 102,7 mm. Punkt programowany każdego z nich ma znaleźć się 5 mm nad górną powierzchnią przedmiotu, czyli na Z5. Na jakiej wysokości będzie wtedy czoło wrzeciona?`,
     data: [
       ["Płaszczyzna odniesienia", "czoło wrzeciona N, zgodnie z umową przyjętą w kursie"],
       ["T1", "frez walcowo-czołowy, L = 85,2 mm, punkt programowany na osi, w płaszczyźnie czoła"],
-      ["T2", "wiertło, L = 102,7 mm, punkt programowany w wierzchołku"],
+      ["T3", "wiertło, L = 102,7 mm, punkt programowany w wierzchołku"],
       ["Punkt zerowy", "Z0 na górnej powierzchni przedmiotu"],
       ["Obliczenie", "N = Z punktu programowanego + L"],
     ],
     steps: [
       { x: "W programie zapisujesz dla obu narzędzi tę samą współrzędną.", code: "Z5." },
       { x: "Po zamocowaniu freza T1 czoło wrzeciona znajdzie się 5 + 85,2 = 90,2 mm nad powierzchnią Z0." },
-      { x: "Po zamocowaniu wiertła T2 znajdzie się 5 + 102,7 = 107,7 mm nad powierzchnią Z0, czyli o 17,5 mm wyżej." },
+      { x: "Po zamocowaniu wiertła T3 znajdzie się 5 + 102,7 = 107,7 mm nad powierzchnią Z0, czyli o 17,5 mm wyżej." },
       { x: "Obie wysokości są obliczone w układzie współrzędnych przedmiotu. Nie są to wartości, które zobaczysz na ekranie układu maszynowego." },
       { x: "Sterowanie wykonuje te obliczenia samo, jeżeli długości są wpisane do tabeli korekcji, a korekcja długości jest włączona." },
     ],
@@ -319,7 +319,7 @@ const p3 = (k: P): LessonDoc => ({
       intro: "Oblicz położenie szczęk i ułóż czynności w kolejności.",
       questions: [
         { kind: "gap", q: "Płytka ma wysokość 25 mm, a szczęki imadła obejmują jej dolne 18 mm. Z0 znajduje się na górnej powierzchni płytki. Jaką współrzędną Z ma górna powierzchnia szczęk?", template: "Z{0}", answers: [["-7", "−7"]], why: "Płytka wystaje ponad szczęki o 25 − 18 = 7 mm. Z0 znajduje się na jej górnej powierzchni, więc górna powierzchnia szczęk ma współrzędną Z−7." },
-        { kind: "order", q: "Ułóż czynności w kolejności, od zamocowania przedmiotu do pierwszego uruchomienia programu.", items: ["wyznacz punkt zerowy przedmiotu i wpisz go do rejestru", "przeprowadź kontrolowane pierwsze uruchomienie", "zamocuj przedmiot", "sprawdź program, korekcje narzędzi, mocowanie i drogi przejazdów"], answer: [2, 0, 3, 1], why: "Punkt zerowy wyznaczasz na zamocowanym przedmiocie. Dane, program i drogi przejazdów sprawdzasz, gdy wszystko jest już wpisane. Dopiero potem prowadzisz kontrolowane uruchomienie, zgodnie z instrukcją obrabiarki i procedurami zakładu." },
+        { kind: "order", q: "Ułóż czynności w kolejności, od zamocowania przedmiotu do pierwszego uruchomienia programu.", items: ["wyznacz punkt zerowy przedmiotu i wpisz przesunięcie do rejestru", "przeprowadź kontrolowane pierwsze uruchomienie", "zamocuj przedmiot", "sprawdź program, korekcje narzędzi, mocowanie i drogi przejazdów"], answer: [2, 0, 3, 1], why: "Punkt zerowy wyznaczasz na zamocowanym przedmiocie. Dane, program i drogi przejazdów sprawdzasz, gdy wszystko jest już wpisane. Dopiero potem prowadzisz kontrolowane uruchomienie, zgodnie z instrukcją obrabiarki i procedurami zakładu." },
         wg<Question>(k,
           { kind: "choice", q: "Przedmiot leży w imadle na podkładkach równoległych. Który element wyznacza jego wysokość i podpiera go od dołu?", options: ["podkładki równoległe", "szczęka ruchoma", "zderzak boczny", "śruba imadła"], answer: 0, why: "Podkładki podpierają przedmiot i wyznaczają jego wysokość. Szczęka ruchoma wywiera siłę mocującą, a zderzak boczny ustala położenie wzdłuż szczęk." },
           { kind: "choice", q: "Wałek jest zamocowany w uchwycie samocentrującym. Co ustala położenie jego osi?", options: ["szczęki uchwytu", "zderzak w uchwycie", "głowica narzędziowa", "suport"], answer: 0, why: "Szczęki centrują wałek i jednocześnie go mocują. Zderzak ustala położenie wzdłuż osi Z." }),
@@ -344,7 +344,7 @@ const p3 = (k: P): LessonDoc => ({
   ],
 
   summary: [
-    "Punkt zerowy W to początek układu współrzędnych przedmiotu. Wybierasz go w powiązaniu z bazami wymiarowymi, wyznaczasz po zamocowaniu i wpisujesz do rejestru przesunięcia.",
+    "Punkt zerowy W to początek układu współrzędnych przedmiotu. Wybierasz go w powiązaniu z bazami wymiarowymi, a jego położenie wyznaczasz po zamocowaniu i wpisujesz do rejestru przesunięcia.",
     "Ustalenie określa położenie przedmiotu, podparcie przejmuje obciążenie, a mocowanie utrzymuje przedmiot w ustalonym położeniu.",
     wg(k, "Głębokość obróbki i przejazdy sprawdzasz względem szczęk, docisków i całego zespołu narzędziowego.", "Położenie noża i przejazdy sprawdzasz względem szczęk uchwytu, przedmiotu i konika."),
     "Pierwsze uruchomienie poprzedza sprawdzenie programu, korekcji i mocowania. Praca blok po bloku nie zastępuje tej kontroli.",

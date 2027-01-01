@@ -19,7 +19,7 @@ function L(track: Track, id: string) {
 export const PROGRAMS: LibProgram[] = [
   {
     slug: "plytka-gcat", title: "Płytka przewodnia GCat", mode: "mill", category: "Płyty i korpusy", level: "zaawansowany",
-    summary: "Program płytki z całej ścieżki frezowania: planowanie, kontur z korekcją, dwie kieszenie, nawiercanie, wiercenie i gwintowanie M6, spirala z podprogramu.",
+    summary: "Program płytki z całej ścieżki frezowania: planowanie, kontur z korekcją, dwie kieszenie, nawiercanie, wiercenie, gwintowanie M6 i podprogram.",
     features: ["G41", "G02/G03", "G82", "G83", "G84", "M98"],
     stock: { x: 90, y: 60, z: 21, ox: 5, oy: 5, oz: 20 },
     lesson: L("frezowanie", "F7.1"),
@@ -27,7 +27,7 @@ export const PROGRAMS: LibProgram[] = [
       { t: 5, op: "Planowanie górnej powierzchni (naddatek 1 mm)", how: "głowica ⌀63, jedno przejście na Z0, oś głowicy na Y28" },
       { t: 1, op: "Kontur 80 × 50 z promieniami R10, gł. 5", how: "G41 D1, wejście i wyjście po łuku G03; współrzędne to kontur detalu (R10), środek freza odsuwa sterowanie. Pokaz na stronie głównej zapisuje ten sam kontur bez korekcji: torem środka, z łukami R15" },
       { t: 1, op: "Kieszeń 26 × 20 R6, gł. 4", how: "rampa 2° w obu kierunkach, obwód zgrubny z naddatkiem 1 mm, ściany z G41" },
-      { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "spirala z podprogramu O2000 (M98 P2000 L4), ściana z G41" },
+      { t: 1, op: "Kieszeń okrągła ⌀20, gł. 4", how: "linia śrubowa z podprogramu O2000 (M98 P2000 L4), ściana z G41" },
       { t: 2, op: "Nawiercanie otworów", how: "G82 z postojem" },
       { t: 3, op: "Wiercenie ⌀5 pod gwint M6", how: "G83 Q4" },
       { t: 4, op: "Gwintowanie M6×1", how: "G84" },
