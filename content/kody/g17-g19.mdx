@@ -13,16 +13,17 @@ star: true
 related: []
 short: 'Płaszczyzna dla łuków i korekcji promienia: XY (G17), ZX (G18), YZ (G19).'
 desc: >-
-  Decyduje, w jakiej płaszczyźnie interpretowane są G02/G03, korekcja promienia
-  promienia G41/G42 i cykle. Frezarka: domyślnie G17. Tokarka: domyślnie G18.
+  Płaszczyzna ustala, jak sterowanie odczytuje łuki G02 i G03, korekcję
+  promienia G41 i G42 oraz cykle. Po włączeniu zasilania na tokarce aktywna jest
+  G18, a na frezarce zwykle G17.
 syntax:
   fanuc: G17 | G18 | G19
   sinumerik: G17 | G18 | G19
-sinumerik: Te same kody. Na tokarce Sinumerik G18 jest domyślne po włączeniu.
+sinumerik: Te same kody. Na tokarce po włączeniu sterowania aktywna jest G18.
 params: []
 pitfalls:
   - >-
-    Łuk w G18 z podanymi I J (zamiast I K) → alarm albo łuk w innym miejscu niż
+    Łuk w G18 z adresami I i J zamiast I i K: alarm albo łuk w innym miejscu niż
     zamierzony.
 sources:
   - id: fanuc
@@ -32,6 +33,11 @@ sources:
       75 (grupa 16)
   - id: sinumerik
     where: G17, G18, G19 — wybór płaszczyzny
+  - id: fanuc-30i-programowanie
+    where: >-
+      płaszczyzna zostaje aktywna do następnego G17–G19; stan początkowy:
+      tokarka G18, frezarka według parametru 3402
+    loc: rozdz. 7.4, s. 89
 example:
   src: |-
     G18 G21 G40 G80 G99
@@ -51,29 +57,29 @@ example:
   stock:
     discriminant: false
 ---
-**G17, G18 i G19** wybierają **płaszczyznę pracy**. Od niej zależą trzy rzeczy: w której płaszczyźnie idą łuki G02/G03, w której działa korekcja promienia G41/G42 i wzdłuż której osi pracują cykle wiertarskie.
+**G17, G18 i G19** wybierają **płaszczyznę pracy**. Od niej zależą trzy rzeczy: w której płaszczyźnie leżą łuki G02 i G03, w której działa korekcja promienia G41 i G42 oraz wzdłuż której osi pracują cykle wiertarskie.
 
 <Diagram id="g17-g19" />
 
-| Kod   | Płaszczyzna | Środek łuku | Oś cykli wiertarskich | Gdzie domyślnie |
-| ----- | ----------- | ----------- | --------------------- | --------------- |
-| `G17` | XY          | I, J        | Z                     | frezarka        |
-| `G18` | ZX          | I, K        | Y                     | tokarka         |
-| `G19` | YZ          | J, K        | X                     | —               |
+| Kod   | Płaszczyzna | Środek łuku | Oś cykli wiertarskich | Stan po włączeniu |
+| ----- | ----------- | ----------- | --------------------- | ----------------- |
+| `G17` | XY          | I, J        | Z                     | frezarka, zwykle  |
+| `G18` | ZX          | I, K        | Y                     | tokarka           |
+| `G19` | YZ          | J, K        | X                     | —                 |
 
 ## Co robi sterowanie \{#co-dokładnie-robi-sterownik}
 
 Płaszczyzna to modalny wybór, który sterowanie stosuje do każdego łuku i do korekcji. Kierunek G02 (zgodnie z zegarem) ocenia się, **patrząc z dodatniej strony osi prostopadłej do płaszczyzny**: w G17 z góry (+Z), w G18 od strony +Y, w G19 od strony +X.
 
 <Note kind="info">
-  Dlatego na tokarce kierunek łuku odczytuje się z rysunku z osią X w górę i Z w prawo, a nie z tego, co widać przez szybę. Przy głowicy przedniej łuk G02 wygląda z miejsca operatora na przeciwny, choć program jest ten sam.
+  Dlatego na tokarce kierunek łuku odczytuje się z rysunku z osią X w górę i Z w prawo, a nie z widoku z miejsca operatora. Przy głowicy przedniej łuk G02 wygląda z miejsca operatora na przeciwny, choć program jest ten sam.
 </Note>
 
 ## Kiedy inna płaszczyzna niż domyślna \{#kiedy-inna-płaszczyzna-niż-domyślna}
 
 * frezarka, łuk w ścianie bocznej: G18 lub G19, np. zaokrąglenie krawędzi frezem kulistym w przekroju,
 * głowica kątowa, obróbka z boku: cykle wiertarskie wzdłuż X lub Y,
-* interpolacja śrubowa: płaszczyzna określa, która oś jest osią spirali (w G17 to Z).
+* interpolacja śrubowa: płaszczyzna określa, która oś jest osią linii śrubowej (w G17 to Z).
 
 <Sim mode="mill" caption="Łuk w płaszczyźnie XZ na frezarce: po `G18` blok G02 łączy ruch w X i Z, a środek łuku leży w tej płaszczyźnie.">
   ```
@@ -96,7 +102,7 @@ Płaszczyzna to modalny wybór, który sterowanie stosuje do każdego łuku i do
   ```
 </Sim>
 
-<Sim mode="lathe" caption="Na tokarce G18 jest domyślne. Przy zapisie środka łuku używa się I (w X) i K (w Z) — nie I i J.">
+<Sim mode="lathe" caption="Na tokarce G18 jest domyślne. Przy zapisie środka łuku używa się I (w X) oraz K (w Z), a nie I oraz J.">
   ```
   G18 G21 G40 G80 G99
   G54
@@ -116,12 +122,12 @@ Płaszczyzna to modalny wybór, który sterowanie stosuje do każdego łuku i do
 
 ## Fanuc i Sinumerik \{#fanuc-kontra-sinumerik}
 
-Kody są takie same na obu sterowaniach. Różnice dotyczą zapisu łuku: Sinumerik przyjmuje promień jako `CR=`, a pełne zwoje spirali jako `TURN=`.
+Kody są takie same na obu sterowaniach. Różnice dotyczą zapisu łuku: Sinumerik przyjmuje promień jako `CR=`, a liczbę pełnych zwojów linii śrubowej jako `TURN=`.
 
 ## Typowe błędy \{#typowe-błędy}
 
 * **J w płaszczyźnie G18.** Alarm albo łuk w innym miejscu niż zamierzony.
 * **Korekcja promienia w złej płaszczyźnie.** Odsunięcie w innej osi niż kontur.
-* **Cykl wiertarski po G18 na frezarce.** Wiercenie w osi Y, prosto w bok detalu.
+* **Cykl wiertarski po G18 na frezarce.** Wiertło przesuwa się w osi Y, czyli w bok detalu.
 * **G17 przepisane do programu tokarskiego.** Łuki i korekcja ostrza w złej płaszczyźnie.
-* **Brak powrotu do G17** po fragmencie w G18. Kolejne łuki idą w płaszczyźnie XZ.
+* **Brak powrotu do G17** po fragmencie w G18. Kolejne łuki leżą w płaszczyźnie XZ.
