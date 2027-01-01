@@ -382,9 +382,10 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
           s.shift = { ...ZERO }; frameChanged = true; desc.push("Kasowanie przesunięcia G92 (G92.1)"); break;
         }
         case 68: {
-          const deg = get("R") ?? 0; frameChanged = true;
-          s.rot = { deg, cx: get("X") ?? 0, cy: get("Y") ?? 0 };
-          desc.push(`Obrót układu o ${fmt(deg)}° wokół X${fmt(s.rot.cx)} Y${fmt(s.rot.cy)} (G68)`);
+          // Bez X i Y środkiem jest bieżąca pozycja narzędzia, we współrzędnych aktywnego układu (FANUC B-64304EN-2/01, s. 225).
+          const deg = get("R") ?? 0, tu = toProg(state.pos, { ...s, rot: null }), bezSrodka = get("X") === undefined && get("Y") === undefined; frameChanged = true;
+          s.rot = { deg, cx: get("X") ?? tu.x, cy: get("Y") ?? tu.y };
+          desc.push(`Obrót układu o ${fmt(deg)}° wokół ${bezSrodka ? "bieżącej pozycji " : ""}X${fmt(s.rot.cx)} Y${fmt(s.rot.cy)} (G68)`);
           break;
         }
         case 69:
@@ -1111,30 +1112,26 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   return { lines, segments: allSegments, bounds, seconds, final: state };
 }
 
+/** Obrót G68 wokół środka podanego we współrzędnych aktywnego układu. */
+function obrocG68(p: Vec3, s: MachineState, znak: 1 | -1) {
+  if (!s.rot || Math.abs(s.rot.deg) <= 1e-9) return;
+  const a = (znak * s.rot.deg * Math.PI) / 180, dx = p.x - s.rot.cx, dy = p.y - s.rot.cy;
+  p.x = s.rot.cx + dx * Math.cos(a) - dy * Math.sin(a);
+  p.y = s.rot.cy + dx * Math.sin(a) + dy * Math.cos(a);
+}
+
 /** Odwrotność applyFrames — przelicza pozycję maszynową na współrzędne programu. */
 export function inverseFrames(p: Vec3, s: MachineState): Vec3 {
-  const q = { ...p };
-  if (s.rot && Math.abs(s.rot.deg) > 1e-9) {
-    const a = (-s.rot.deg * Math.PI) / 180;
-    const dx = q.x - s.rot.cx, dy = q.y - s.rot.cy;
-    q.x = s.rot.cx + dx * Math.cos(a) - dy * Math.sin(a);
-    q.y = s.rot.cy + dx * Math.sin(a) + dy * Math.cos(a);
-  }
-  const f = frameShift(s);
-  q.x -= f.x; q.y -= f.y; q.z -= f.z;
+  const f = frameShift(s), q = { x: p.x - f.x, y: p.y - f.y, z: p.z - f.z };
+  obrocG68(q, s, -1);
   return q;
 }
 
-/** Program → maszyna: przesunięcie układu (G54–G59/G54.1/G505), G52, G92, TRANS, potem obrót G68. */
+/** Program → maszyna: obrót G68 w układzie przedmiotu, potem przesunięcia (G54–G59/G54.1/G505, G52, G92, TRANS). */
 export function applyFrames(p: Vec3, s: MachineState) {
+  obrocG68(p, s, 1);
   const f = frameShift(s);
   p.x += f.x; p.y += f.y; p.z += f.z;
-  if (s.rot && Math.abs(s.rot.deg) > 1e-9) {
-    const a = (s.rot.deg * Math.PI) / 180;
-    const dx = p.x - s.rot.cx, dy = p.y - s.rot.cy;
-    p.x = s.rot.cx + dx * Math.cos(a) - dy * Math.sin(a);
-    p.y = s.rot.cy + dx * Math.sin(a) + dy * Math.cos(a);
-  }
 }
 
 /**

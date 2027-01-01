@@ -3,7 +3,7 @@ import { activeOffset, frameShift, parseProgram, wcsLabel } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 
 /*
-  Model przesunięć: pos (maszyna) = prog + offsets[wcs] + G52 + G92 + TRANS, potem G68.
+  Model przesunięć: obrót G68 w układzie przedmiotu, potem pos (maszyna) = prog + offsets[wcs] + G52 + G92 + TRANS.
   Tabela układów jest domyślnie zerowa, więc programy bez G10/G92/G52 rysują się jak dotąd.
 */
 const P = (src: string, opts?: Parameters<typeof parseProgram>[1]) => parseProgram(src, opts);
@@ -129,12 +129,24 @@ describe("Sinumerik: TRANS/ATRANS, G500, G505", () => {
 });
 
 describe("wzór pozycji i G68", () => {
-  it("pos = prog + offsets[wcs] + G52 + G92 + TRANS, potem obrót", () => {
+  it("pos = obrót w układzie przedmiotu, potem offsets[wcs] + G52 + G92 + TRANS", () => {
     const s = lastState("G90 G10 L2 P2 X10 Y0 Z0\nG55\nG52 X5 Y0\nG00 X0 Y0 Z0\nG92 X-1 Y0\nTRANS Y3\nG68 X0 Y0 R90\nG01 X10 Y0 F100");
-    // frameShift = 10+5+1 w X, 3 w Y → punkt (10,0) programu → (26,3) → obrót o 90° wokół (0,0) → (-3,26)
+    // frameShift = 10+5+1 w X, 3 w Y; punkt (10,0) programu → obrót o 90° wokół (0,0) układu przedmiotu → (0,10) → (16,13)
     expect(frameShift(s)).toEqual(V(16, 3, 0));
-    expect(s.pos.x).toBeCloseTo(-3, 9); expect(s.pos.y).toBeCloseTo(26, 9);
+    expect(s.pos.x).toBeCloseTo(16, 9); expect(s.pos.y).toBeCloseTo(13, 9);
     expect(s.prog).toEqual(V(10, 0, 0));
+  });
+  it("G68 w układzie G55 obraca wokół zera G55, a nie G54", () => {
+    const s = lastState("G90 G10 L2 P2 X100 Y50 Z0\nG55\nG00 X0 Y0 Z0\nG68 X20. Y0. R90.\nG01 X30. Y0. F100");
+    expect(s.pos.x).toBeCloseTo(120, 9); expect(s.pos.y).toBeCloseTo(60, 9);
+  });
+  it("G68 bez X i Y obraca wokół bieżącej pozycji narzędzia (B-64304EN-2/01, s. 225)", () => {
+    const p = P("G90 G00 X20. Y20. Z0\nG68 R90.\nG01 X30. Y20. F100\nG69\nG01 X0. Y0."), [, obrot, ruch, , powrot] = p.lines;
+    expect(obrot.state.rot).toMatchObject({ deg: 90 }); expect(obrot.state.rot!.cx).toBeCloseTo(20, 9); expect(obrot.state.rot!.cy).toBeCloseTo(20, 9); expect(obrot.segments).toHaveLength(0);
+    expect(ruch.state.pos.x).toBeCloseTo(20, 9); expect(ruch.state.pos.y).toBeCloseTo(30, 9);
+    expect(powrot.state.pos.x).toBeCloseTo(0, 9); expect(powrot.state.pos.y).toBeCloseTo(0, 9);
+    const g55 = lastState("G90 G10 L2 P2 X100 Y50 Z0\nG55\nG00 X20. Y20. Z0\nG68 R90.\nG01 X30. Y20. F100");
+    expect(g55.rot!.cx).toBeCloseTo(20, 9); expect(g55.pos.x).toBeCloseTo(120, 9); expect(g55.pos.y).toBeCloseTo(80, 9);
   });
   it("program bez przesunięć: stan początkowy ma zerową tabelę i etykietę G54", () => {
     const s = lastState("G90 G00 X1 Y2 Z3");
