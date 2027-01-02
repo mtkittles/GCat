@@ -63,6 +63,28 @@ export const sources: Record<string, Source> = {
     note: "Kopia instrukcji w serwisie dostawcy maszyn, nie na stronie FANUC.",
     internal: "Wynik wyszukiwarki (2.01.2027), kopie drivesul.com.br i manualmachine.com: rozdz. 4.2.1, ns i nf to numery pierwszego i ostatniego bloku konturu, znaki Δu i Δw w czterech układach; rozdz. 4.2.8, numery z P i Q nie mogą wystąpić w programie dwa razy. To samo w B-64304EN-1 (0i-TD), s. 61–64: znaczenie U zależy od obecności P i Q (uwaga 1, s. 62), G00 albo G01 w bloku ns (PS0065), G40–G42 w cyklu to PS0325 (s. 71–72). Wynik wyszukiwarki (1.01.2027), rozdz. 3.3, s. 27: G34 IP_ F_ K_ Q_, K to przyrost albo ubytek skoku na obrót, alarm PS0313. Wynik wyszukiwarki (22.12.2026): przy korekcji promienia naroża G41/G42 podaje się przed cyklem wielokrotnym (np. G70), a G40 po nim, poza blokami P–Q konturu (przykład G42; G70 P10 Q20; G40). Potwierdzone WebFetch (18.12.2026), rozdz. 4.2.7, s. 82–87: X, Z w drugim bloku to współrzędne punktu końcowego skrawania D; posuw ze skokiem tylko między C i D, reszta ruchem szybkim; głębokość n-tego przejścia Δd√n; skrawanie jedną krawędzią; fazowanie wyjścia r w jednostkach 0,1L. WebFetch (30.12.2026), kopia drivesul.com.br: typ konturu z pierwszego bloku s. 55–56 (alarmy PS0064, PS0329), F, S, T w G70 s. 53 i 74, korekcja poza blokami P–Q s. 62–63, G74 i G75 s. 78–81 (Δi, Δk bez kropki), zatrzymanie posuwu w G76 s. 86–87, brak korekcji w G74–G76 i G92 s. 89 i 164, kierunki ostrza s. 155–156 (bez wzmianki o położeniu głowicy), strona G41 i G42 s. 157, łuk przy włączaniu korekcji: PS0034, s. 166.",
   },
+  "fanuc-0itd-tokarka": {
+    id: "fanuc-0itd-tokarka", short: "FANUC — proste cykle tokarskie i G72, 0i-TD", author: "FANUC",
+    title: "Series 0i-MODEL D, 0i Mate-MODEL D — USER'S MANUAL, For Lathe System", edition: "01", number: "B-64304EN-1/01", control: "Fanuc 0i-TD, kody ISO, system A",
+    url: "https://www.slideshare.net/slideshow/fanuc-0itd-users-manualpdf/259106078", accessed: "1/2027",
+    note: "Kopia instrukcji w serwisie Slideshare, nie na stronie FANUC.",
+    internal: "Potwierdzone WebFetch (2.01.2027), tekst kończy się na s. 76: rozdz. 4.1, s. 38–58: cztery ruchy G90, G92, G94, R dodane do X punktu początkowego, znaki R s. 42 i warunek |R| ≤ |U/2| (G94: |R| ≤ |W|), fazowanie końca gwintu parametry 5130 i 5131, X(U), Z(W) i R modalne i wspólne s. 57, cykl wyłącza inny kod grupy 01 (oprócz G04) s. 40, bez korekcji promienia w G92 s. 55, blok bez ruchu też wykonuje cykl s. 58. G72: rozdz. 4.2.2, s. 75–76, W(Δd) R(e), parametry 5132 i 5133, G00 albo G01 między A i A′, przejścia równoległe do osi X, poza tym jak G71.",
+  },
+  "fanuc-0itc-tokarka": {
+    id: "fanuc-0itc-tokarka", short: "FANUC — cykl G73 na tokarce, 0i-TC", author: "FANUC",
+    title: "Series 0i-TC — OPERATOR'S MANUAL, rozdz. 13 Functions to Simplify Programming", edition: "01", number: "B-64114EN/01", control: "Fanuc 0i-TC, kody ISO, system A",
+    url: "https://www.scribd.com/document/717441061/Fanuc-Oi-tc-Canned-Cycle", accessed: "1/2027",
+    note: "Kopia rozdziału w serwisie Scribd, nie na stronie FANUC.",
+    poznane: "fragmenty",
+    internal: "Wynik wyszukiwarki (2.01.2027), także poprawiony rozdz. 13.2.3 w scribd 621785813: G73 U(Δi) W(Δk) R(d), G73 P Q U(Δu) W(Δw) F; Δi w promieniu, modalne, parametry 5135 i 5136, d to liczba podziałów; pierwsze przejście odsunięte o Δi + Δu/2; znaczenie U i W zależy od P i Q; po cyklu powrót do punktu A; przeznaczenie: odlewy, odkuwki i przedmioty obrobione wstępnie.",
+  },
+  "haas-g73-tokarka": {
+    id: "haas-g73-tokarka", short: "Haas — G73 na tokarce", author: "Haas Automation",
+    title: "G73 Irregular Path Stock Removal Cycle (Group 00) — opis kodu G tokarki",
+    url: "https://www.haascnc.com/service/codes-settings.type=gcode.machine=lathe.value=G73.html", accessed: "1/2027",
+    poznane: "fragmenty",
+    internal: "Wynik wyszukiwarki (2.01.2027): do materiału wstępnie ukształtowanego, np. odlewów; I i K to odległość od pierwszego do ostatniego przejścia (I w promieniu), D liczba przejść; każde następne przejście przybliża się o I/(D−1) i K/(D−1).",
+  },
   "haas-g76-tokarka": {
     id: "haas-g76-tokarka", short: "Haas — G76 na tokarce", author: "Haas Automation",
     title: "G76 Threading Cycle, Multiple Pass (Group 00) — opis kodu G tokarki",

@@ -46,6 +46,21 @@ Na stronie (paczka W1, `src/app/kody/[slug]/page.tsx`):
 - **Pola frontmattera są widoczne zawsze.** Karta bez artykułu: Przykład → Sinumerik → Na co uważać. Karta z artykułem: pod artykułem sekcja „W skrócie” z `pitfalls`, `sinumerik` i przykładem z `example`; przykład pomijamy, gdy artykuł zawiera ten sam program. Te pola podlegają tym samym zasadom redakcyjnym (§3a) co artykuł.
 - **Źródła** na telefonie są zwinięte (lista skrótów + „pokaż wydania…”), od 768 px rozwinięte.
 
+### 1a. Karta kodu z adresami (standard od 2027-01-02)
+
+Decyzja Łukasza po przebudowie karty G71/G70: kody z adresami opracowujemy w tym samym układzie. Kody proste (np. M30, M08)
+mają krótkie wyjaśnienie i przykład. Karta tłumaczy, skąd biorą się liczby w bloku, a nie tylko co znaczą litery:
+
+1. Kiedy użyć tego kodu, a kiedy innego. Co zapisuje programista, a co oblicza sterowanie.
+2. Zapis na przykładzie z liczbami i grafika „Co znaczą adresy”: dotknięty adres zaznacza się w programie i na przedmiocie, „Odtwórz” pokazuje cały cykl.
+3. Tabela adresów. Adres z dwoma znaczeniami dostaje własną sekcję.
+4. Skąd wziąć liczby: kroki z rachunkiem na przykładzie i druga grafika, w której rachunek można zmieniać.
+5. Dwa albo trzy pełne programy `<Sim>`, od najprostszego. Potem zasady, typowe błędy, Fanuc i Sinumerik.
+
+Dane grafik, bloki i programy powstają z jednego pliku w `src/lib/` (wzory: `kontur-g71.ts`, `kontur-g72.ts`, `powtarzanie-g73.ts`, `cykle-proste.ts`),
+ruchy noża i ubytek materiału z parsera (`material-toczenia.ts`), a test sprawdza, że karta ma te same programy i liczby. Wspólne grafiki:
+`components/karta/AdresyCyklu.tsx` i `KonturCyklu.tsx`. Na telefonie tabela ma najwyżej trzy krótkie kolumny.
+
 ## 2. Kontekst zamiast uogólnień — pytania do każdego kodu
 
 - Czy jest modalny? Co go odwołuje lub zastępuje?
@@ -187,6 +202,7 @@ To lista tematów do sprawdzenia, nie stwierdzenie istniejących błędów.
 | ★ G73, G82, G98/G99 (grupa „Wiercenie”, cz. 2, 2026-11-18) | artykuły od zera: kroki cyklu, G73 czy G83 (ruch szybki w Z policzony dla przykładu karty: 6 mm wobec 162 mm), postój w obrotach i fazka nawiertaka 90°, gdzie wstawić G98, tokarka system A/B/C | ★; usunięte liczby bez źródła („d zwykle 0,1–1 mm”, „do 3–4 średnic”); rysunek `g73` (Peck): Q liczone od R (było od Z0), dno −16; G81–G83: Haas — ustawienie 22 to cofnięcie G73 i odstęp G83, 52 przesuwa powrót G83 ponad R | Haas G73 (I, J, K) i ustawienie 22; Siemens PGZ 04.00, rozdz. 2.1.2–2.1.4; Fanuc B-64607EN jak dotąd |
 | raport o języku, paczka 4, część 1 (2027-01-01) | G01, G02, G09/G61/G64, G10, G15/G16, G17–G19, G20/G21, G22/G23, G27/G29/G30, G28, G52/G53, G54–G59, G68/G69, G92, G93 | poprawione według `docs/raport-jezyk-wykonanie.md`; „przedmiot” w nazwach i definicjach, „detal” w poradach; grafiki z przeciąganiem `g68-srodek` i `g52-uklady` | Fanuc B-64304EN/03 i B-64304EN-2/01, Siemens MT101 |
 | raport o języku, paczka 4, część 2 (2027-01-02) | G33, G34, G40–G42, G43/G44/G49, G71/G70, G76 (tok.), G81–G83, G82, G85/G86, G90/G92/G94 (tok.) | poprawione według `docs/raport-jezyk-wykonanie.md`; przykłady G82 (S600 F36 P300) i G71/G70 (G42 przed G70) zgodne z lekcjami F3.5 i T5.1, przykład G85 używa cyklu | Fanuc B-64304EN-2/01 i B-64604EN-1/01, Siemens V1 (G34, G35) |
+| cykle tokarskie, PR 1 z 2 (2027-01-02) | G72, G73 na tokarce (nowa karta `g73-t`), G90/G92/G94 (tok.) | opracowane w układzie z §1a: sześć grafik, siedem programów, rachunek U, W i R dla odkuwki, rachunek R dla stożka; G73 dodany do symulatora; następne: G74, G75, G76 | FANUC B-64304EN-1/01 i B-64114EN/01, Haas G73 |
 | pozostałe | — | nie audytowano źródłowo | — |
 
 Kontrolne przypadki kalkulatora łuku (start X20 Y20, koniec X50 Y50, R30, G03):

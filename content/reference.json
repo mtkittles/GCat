@@ -317,9 +317,16 @@
     ],
     [
       "G73",
-      "Frezarka: wiercenie głębokie z krótkim wycofaniem / Tokarka: cykl powtarzania konturu",
+      "Frezarka: wiercenie głębokie z krótkim wycofaniem",
       "g73",
       1,
+      0
+    ],
+    [
+      "G73",
+      "Tokarka: cykl powtarzania konturu (odkuwki, odlewy)",
+      "g73-t",
+      0,
       1
     ],
     [
@@ -421,6 +428,13 @@
       1
     ],
     [
+      "G90",
+      "Tokarka, system A: prosty cykl toczenia wzdłużnego",
+      "g90-g94-t",
+      0,
+      1
+    ],
+    [
       "G91",
       "Wymiarowanie przyrostowe",
       "g90-g91",
@@ -435,6 +449,13 @@
       1
     ],
     [
+      "G92",
+      "Tokarka, system A: jedno przejście gwintu",
+      "g90-g94-t",
+      0,
+      1
+    ],
+    [
       "G93",
       "Posuw odwrotny do czasu (1/min)",
       "g93",
@@ -446,6 +467,13 @@
       "Posuw w mm/min",
       "g94-g95",
       1,
+      1
+    ],
+    [
+      "G94",
+      "Tokarka, system A: prosty cykl toczenia poprzecznego",
+      "g90-g94-t",
+      0,
       1
     ],
     [

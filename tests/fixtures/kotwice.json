@@ -141,7 +141,25 @@
    "pozostałe-cykle-tokarskie",
    "sinumerik"
   ],
-  "g72": [],
+  "g72": [
+   "g72-czy-g71",
+   "zapis-fanuc",
+   "dwa-w",
+   "budowa-konturu",
+   "przyklad-stopnie",
+   "przyklad-promienie",
+   "zasady-konturu",
+   "sinumerik"
+  ],
+  "g73-t": [
+   "kiedy-g73",
+   "zapis-fanuc",
+   "skad-u-w-r",
+   "przyklad-stopnie",
+   "przyklad-promienie",
+   "frezarka",
+   "sinumerik"
+  ],
   "g73": [
    "co-robi-sterowanie",
    "g73-czy-g83",
@@ -194,7 +212,18 @@
    "fanuc-kontra-sinumerik",
    "typowe-błędy"
   ],
-  "g90-g94-t": [],
+  "g90-g94-t": [
+   "cztery-ruchy",
+   "zapis-bloku",
+   "nastepne-przejscia",
+   "stozek",
+   "przyklad-walek",
+   "przyklad-stozek",
+   "przyklad-gwint",
+   "prosty-cykl-czy-g71",
+   "systemy-kodow",
+   "sinumerik"
+  ],
   "g92": [
    "jak-to-działa",
    "g92-na-tokarce",

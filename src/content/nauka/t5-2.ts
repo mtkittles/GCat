@@ -41,7 +41,7 @@ export const t5_2: LessonDoc = {
   seoOpis: "Cykl G72 na tokarce Fanuc: obróbka zgrubna przejściami poprzecznymi, zapis dwublokowy, kontur od uchwytu do czoła i wybór między G71 a G72.",
   slug: "t5-2-g72-planowanie",
   title: "G72: przejścia poprzeczne",
-  minutes: 13,
+  minutes: 14,
   goal: "Rozpoznasz przedmiot, dla którego przejścia poprzeczne są lepsze niż wzdłużne. Zaprogramujesz go cyklem G72.",
 
   theory: [
@@ -67,6 +67,8 @@ export const t5_2: LessonDoc = {
       "Kontur biegnie od uchwytu w stronę czoła. Współrzędna Z nie może wracać w stronę uchwytu.",
       "Punkt początkowy leży nad prętem i przed czołem, tak jak w cyklu G71.",
     ] },
+    { t: "p", x: "Na rysunku wybierz przykład i przechodź blok po bloku. Każdy punkt z rysunku przedmiotu to jeden blok konturu." },
+    { t: "diagram", id: "g72-kontur" },
     { t: "note", kind: "info", x: "Kontur wykańczasz tu w stronę czoła, więc nóż znajduje się po lewej stronie kierunku ruchu. Dlatego przed G70 włączasz korekcję kodem G41, a nie G42 (lekcja T4.1)." },
   ],
 
@@ -145,6 +147,7 @@ export const t5_2: LessonDoc = {
 
   sources: [
     { id: "fanuc", where: "cykl wielokrotny G72", loc: "rozdz. 3.2, tab. 3.2, s. 77; rozdz. 4, s. 90; parametry 5132–5134: rozdz. 7.2.22, s. 238" },
+    { id: "fanuc-0itd-tokarka", where: "zapis G72, przejścia równoległe do osi X, pierwszy blok konturu", loc: "rozdz. 4.2.2, s. 75–76" },
     { id: "fanuc-0if-tokarka", where: "cykl G72, strona korekcji G41 i G42", loc: "rozdz. 4.2.2; rozdz. 5.2.4, s. 157" },
     { id: "sandvik", where: "planowanie i toczenie poprzeczne" },
   ],

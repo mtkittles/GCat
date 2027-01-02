@@ -308,8 +308,8 @@ export function remarkGcat(opts: GcatRemarkOptions) {
       // <Table uklad="liczby"> — tabela liczb: na telefonie zostaje tabelą (mniejsza czcionka, przewijanie w bok, stała 1. kolumna)
       const pt = parent as unknown as MdxJsxFlowElement | undefined;
       const uklad = pt?.type === "mdxJsxFlowElement" && pt.name === "Table" ? strAttr(pt, "uklad") : undefined;
-      const kind = uklad === "liczby" ? "tbl-num" : tableClass(cols, t.children.slice(1).map((r) => r.children.map((c) => plain(c))));
-      t.data = { ...t.data, hProperties: { ...(t.data?.hProperties ?? {}), className: ["code-table", kind] } };
+      const kind = uklad === "liczby" ? "tbl-num" : tableClass(cols, t.children.slice(1).map((r) => r.children.map((c) => (c.children.length === 1 && c.children[0].type === "inlineCode" ? `\`${c.children[0].value}\`` : plain(c)))));
+      t.data = { ...t.data, hProperties: { ...(t.data?.hProperties ?? {}), className: ["code-table", ...kind.split(" ")] } };
       // data-label = surowy tekst nagłówka bez ** i ` (jak `head.replace(/\*\*|`/g, "")`); escape'y Markdown (\[ \| …,
       // zapis Keystatic) zdjęte jak w treści komórki
       const head = t.children[0]?.children.map((c) => {

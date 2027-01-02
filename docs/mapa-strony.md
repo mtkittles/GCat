@@ -6,16 +6,16 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 
 | Co | Ile |
 |---|---|
-| Strony publiczne w drzewku | 443 |
+| Strony publiczne w drzewku | 444 |
 | Lekcje | 33 frezowanie, 26 toczenie |
-| Karty kodów | 55, w tym 25 krótkich (bez pełnego artykułu) |
+| Karty kodów | 56, w tym 23 krótkich (bez pełnego artykułu) |
 | Artykuły Technologii | 76 w 9 działach |
 | Artykuły Pomiaru i jakości | 16 w 4 działach |
 | Artykuły ze stanem „szkic” | 92 z 92 |
 | Zadania, gotowe programy | 17, 42 |
-| Hasła słownika, fiszki | 93, 228 |
+| Hasła słownika, fiszki | 93, 230 |
 | Wpisy Labs | 2 i doświadczenie R10 |
-| Źródła w rejestrze | 605 |
+| Źródła w rejestrze | 608 |
 
 ## Drzewko
 
@@ -133,7 +133,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   ├── Kąt przyłożenia  →  /slownik/kat-przylozenia
 │   ├── Mc — moment skrawania  →  /slownik/mc-moment-skrawania
 │   └── De — średnica efektywna  →  /slownik/de-srednica-efektywna
-├── Fiszki (228 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
+├── Fiszki (230 kart: Słownik, Wzory, Kody G i M)  →  /fiszki
 ├── Wyszukiwarka  →  /szukaj
 ├── GCat Labs  →  /labs
 │   ├── Toczenie stali nierdzewnej 1.4301: co się zmienia względem stali konstrukcyjnej  →  /labs/toczenie-stali-nierdzewnej
@@ -232,7 +232,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │       │   └── T8.1 M98, M99: podprogram na tokarce  →  /nauka/toczenie/t8-1-podprogramy-tokarka
 │       └── T9. Zadanie końcowe
 │           └── T9.1 Zadanie końcowe: nowy wałek  →  /nauka/toczenie/t9-1-zadanie-koncowe-walek
-├── Kody G i M (55 kart)  →  /kody
+├── Kody G i M (56 kart)  →  /kody
 │   ├── Ruch
 │   │   ├── G00: Ruch szybki (pozycjonowanie)  →  /kody/g00
 │   │   ├── G01: Interpolacja liniowa  →  /kody/g01
@@ -260,7 +260,8 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   ├── G33 G32: Toczenie gwintu jednym przejściem  →  /kody/g33
 │   │   ├── G34: Toczenie gwintu o zmiennym skoku (karta krótka)  →  /kody/g34
 │   │   ├── G71 G70: Cykle toczenia zgrubnego i wykańczającego  →  /kody/g71-g70
-│   │   ├── G72: Cykl zgrubny planowania (tokarka) (karta krótka)  →  /kody/g72
+│   │   ├── G72: Toczenie zgrubne poprzeczne  →  /kody/g72
+│   │   ├── G73 (tokarka): Cykl powtarzania konturu  →  /kody/g73-t
 │   │   ├── G73: Wiercenie z łamaniem wióra  →  /kody/g73
 │   │   ├── G74: Gwintowanie lewe (frezarka) / cykl czołowy (tokarka) (karta krótka)  →  /kody/g74
 │   │   ├── G75: Cykl rowkowania (tokarka) (karta krótka)  →  /kody/g75
@@ -270,7 +271,7 @@ Plik generowany poleceniem `npm run mapa` (skrypt `scripts/mapa-strony.ts`). Nie
 │   │   ├── G82: Wiercenie z postojem na dnie  →  /kody/g82
 │   │   ├── G84: Gwintowanie gwintownikiem  →  /kody/g84
 │   │   ├── G85 G86: Cykle wytaczania  →  /kody/g85-g86
-│   │   ├── G90 G92 G94 (tokarka): Proste cykle tokarskie (system A) (karta krótka)  →  /kody/g90-g94-t
+│   │   ├── G90 G92 G94 (tokarka): Proste cykle tokarskie (system A)  →  /kody/g90-g94-t
 │   │   └── G98 G99: Poziom powrotu w cyklu (frezarka) / jednostka posuwu (tokarka)  →  /kody/g98-g99
 │   ├── Korekcje
 │   │   ├── G40 G41 G42: Korekcja promienia narzędzia  →  /kody/g40-g42
@@ -724,11 +725,9 @@ Słowa liczone z treści MDX bez znaczników, więc wynik różni się trochę o
 - [G31: Pomiar sondą (skip)](https://gcat.pl/kody/g31)
 - [G34: Toczenie gwintu o zmiennym skoku](https://gcat.pl/kody/g34)
 - [G65 G66 G67: Wywołanie makra](https://gcat.pl/kody/g65-g67)
-- [G72: Cykl zgrubny planowania (tokarka)](https://gcat.pl/kody/g72)
 - [G74: Gwintowanie lewe (frezarka) / cykl czołowy (tokarka)](https://gcat.pl/kody/g74)
 - [G75: Cykl rowkowania (tokarka)](https://gcat.pl/kody/g75)
 - [G76 G87 G88 G89: Wytaczanie dokładne i specjalne (frezarka)](https://gcat.pl/kody/g76-g89)
-- [G90 G92 G94 (tokarka): Proste cykle tokarskie (system A)](https://gcat.pl/kody/g90-g94-t)
 - [G93: Posuw w odwrotności czasu](https://gcat.pl/kody/g93)
 - [M00 M01: Zatrzymanie programu i zatrzymanie warunkowe](https://gcat.pl/kody/m00-m01)
 - [M06: Zmiana narzędzia](https://gcat.pl/kody/m06)

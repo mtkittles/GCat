@@ -17,4 +17,8 @@ describe("tableClass", () => {
   it("znaczniki [[…]], ** i ` nie liczą się do długości", () => {
     expect(tableClass(3, [["a", `[[korekcja promienia|${"k".repeat(30)}]]`, "**b**"]])).toBe("tbl-pair");
   });
+  it("druga kolumna z krótkim blokiem programu nie łamie się, dłuższe bloki i tekst mogą", () => {
+    expect(tableClass(2, [["1. Czoło kołnierza", "`N100 G00 Z-16.`"], ["2. Walec", "`Z-8.`"]])).toBe("tbl-2 tbl-blok");
+    expect(tableClass(2, [["a", "`G72 P100 Q200 U0.5 W0.1 F0.25`"]])).toBe("tbl-2"); expect(tableClass(2, [["a", "`G90`"], ["b", "tekst"]])).toBe("tbl-2");
+  });
 });

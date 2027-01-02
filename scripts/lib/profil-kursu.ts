@@ -75,8 +75,10 @@ export function profil({ src, mode, dialect = "fanuc", kind }: ProfilInput): str
   });
   {
     // współrzędne z kropką — także we fragmentach (karta G00 ostrzega przed brakiem kropki); na frezarce także Q
-    // w cyklach (F5.2: Q4 bez kropki to 0,004 mm). Na tokarce P i Q cykli są w mikrometrach albo numerami bloków — bez kropki.
-    const bad = lines.map((l, i) => [i, dial[i] && !textLine(l) ? words(l).filter((w) => (mode === "mill" ? /^[XYZIJKRUWQ]-?\d+$/ : /^[XYZIJKRUW]-?\d+$/).test(w)) : []] as const).filter(([, w]) => w.length);
+    // w cyklach (F5.2: Q4 bez kropki to 0,004 mm). Na tokarce P i Q cykli są w mikrometrach albo numerami bloków — bez kropki,
+    // a R w pierwszym bloku G73 to liczba przejść.
+    const liczbaPrzejsc = (l: string, w: string) => mode !== "mill" && /^\s*(?:N\d+\s+)?G73\b/.test(l) && w[0] === "R";
+    const bad = lines.map((l, i) => [i, dial[i] && !textLine(l) ? words(l).filter((w) => (mode === "mill" ? /^[XYZIJKRUWQ]-?\d+$/ : /^[XYZIJKRUW]-?\d+$/).test(w) && !liczbaPrzejsc(l, w)) : []] as const).filter(([, w]) => w.length);
     if (bad.length) out.push(`współrzędne bez kropki: ${bad.slice(0, 4).map(([i, w]) => `L${i + 1} ${w.join(" ")}`).join(", ")}${bad.length > 4 ? " …" : ""}`);
   }
   if (kind === "fragment" || !fanuc) return out;

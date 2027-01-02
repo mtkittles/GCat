@@ -54,7 +54,8 @@ const style = HighlightStyle.define([
 
 // --- podpowiedzi
 const gDesc = new Map<string, string>();
-for (const [code, desc] of reference.g) for (const c of code.split(/\s*[\/–]\s*/)) gDesc.set(c.toUpperCase(), desc);
+// kod z dwoma znaczeniami (G73, G90, G92, G94) ma w tabeli osobny wiersz dla tokarki, podpowiedź pokazuje oba
+for (const [code, desc] of reference.g) for (const c of code.split(/\s*[\/–]\s*/)) { const k = c.toUpperCase(), jest = gDesc.get(k); gDesc.set(k, jest ? `${jest} / ${desc}` : desc); }
 for (const [code, desc] of reference.m) for (const c of code.split(/\s*[\/–]\s*/)) gDesc.set(c.toUpperCase(), desc);
 for (const g of gcodes) for (const c of g.code.split(" ")) if (!gDesc.has(c)) gDesc.set(c, g.short);
 const letterDesc = new Map(reference.letters.flatMap(([k, d]) => k.split(" ").map((x) => [x, d] as [string, string])));
