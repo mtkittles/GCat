@@ -1,7 +1,7 @@
 ---
 code: G82
 slug: g82
-name: Wiercenie z postojem w dnie
+name: Wiercenie z postojem na dnie
 order: 320
 group: Cykle
 level: 2
@@ -14,15 +14,16 @@ related:
   - g73
   - g04
 short: >-
-  Jak G81, ale z postojem P w dnie otworu. Do pogłębień, nakiełków i fazowania
+  Jak G81, ale z postojem P na dnie otworu. Do pogłębień, nawierceń i fazowania
   otworów.
 desc: >-
-  Narzędzie schodzi na posuwie do **Z**, czeka **P** milisekund i wraca szybko
-  do płaszczyzny **R** (**G99**) albo poziomu początkowego (**G98**).
+  Narzędzie zagłębia się z posuwem do **Z**, zatrzymuje posuw na **P**
+  milisekund i wraca ruchem szybkim do płaszczyzny **R** (**G99**) albo do
+  poziomu początkowego (**G98**).
 
 
-  Postój pozwala ostrzu wykonać w dnie kilka obrotów bez posuwu, co wyrównuje
-  dno i fazę. Czas postoju dobiera się do operacji i liczy z liczby obrotów
+  W czasie postoju wrzeciono się obraca, więc ostrza wykonują na dnie kilka
+  obrotów bez posuwu. Czas postoju dobiera się do operacji i liczy z obrotów
   wrzeciona (lekcja F3.5).
 syntax:
   fanuc: G98/G99 G82 X_ Y_ Z_ R_ P_ F_
@@ -30,17 +31,17 @@ syntax:
     CYCLE82(RTP, RFP, SDIS, DP, DPR, DTB)
     MCALL CYCLE82(…) / MCALL
 sinumerik: >-
-  **CYCLE82**: postój w dnie to parametr **DTB** w sekundach. Pozostałe
+  **CYCLE82**: postój na dnie to parametr **DTB** w sekundach. Pozostałe
   parametry jak w CYCLE81.
 params:
   - key: X Y
-    desc: pozycja otworu [mm]
+    desc: położenie otworu [mm]
   - key: Z
-    desc: dno otworu [mm]; przy nawiertaku — czubek
+    desc: dno otworu [mm]; przy nawiertaku położenie wierzchołka
   - key: R
-    desc: płaszczyzna startu posuwu [mm]
+    desc: płaszczyzna początku posuwu [mm]
   - key: P
-    desc: 'postój w dnie [ms], bez kropki: P300 = 0,3 s'
+    desc: 'postój na dnie [ms], bez kropki: P300 = 0,3 s'
   - key: F
     desc: posuw [mm/min]
 pitfalls:
@@ -48,9 +49,8 @@ pitfalls:
     P w cyklu to milisekundy bez kropki. P0.3 zostanie odczytane inaczej albo da
     alarm, zależnie od sterowania.
   - >-
-    Niepotrzebnie długi postój może zwiększać nagrzewanie i zostawiać ślady.
-    Policz go z obrotów: przy S1800 trzy obroty to 0,1 s (P100); przykład stoi
-    0,3 s, czyli 9 obrotów.
+    Zbyt długi postój może zwiększać nagrzewanie i zostawiać ślady. Policz go z
+    obrotów: przy S600 trzy obroty trwają 0,3 s (P300).
 sources:
   - id: fanuc
     where: G82 — wiercenie z postojem
@@ -58,17 +58,20 @@ sources:
   - id: sinumerik-cycles
     where: CYCLE82 — postój DTB w sekundach
     loc: rozdz. 2.1.3, s. 2-55–2-56
+  - id: fanuc-0i-d-frezarka
+    where: 'G82: postój na dnie, w przykładzie P1000 to 1 s'
+    loc: rozdz. 5.1, s. 47–48
 example:
   src: |-
     G21 G90 G94 G17
     G40 G49 G80
     G54
-    T2 M06 (nawiertak 90)
+    T2 M06 (NAWIERTAK NC 90ST)
     G00 G43 H2 Z50.
-    S1800 M03
+    S600 M03
     G00 X15. Y15.
     G00 Z20.
-    G99 G82 Z-3. R2. P300 F150
+    G99 G82 Z-3. R2. P300 F36
     X45.
     X75.
     G80
@@ -81,16 +84,16 @@ example:
   stock:
     discriminant: false
 ---
-**G82** działa jak \[\[G81]], ale na dnie zatrzymuje posuw na czas P. Wrzeciono obraca się dalej, więc ostrze wykonuje w dnie kilka obrotów bez zagłębiania.
+**G82** działa jak \[\[G81]], ale na dnie zatrzymuje posuw na czas P. Wrzeciono obraca się dalej, więc ostrza wykonują na dnie kilka obrotów bez zagłębiania.
 
 ## Co robi sterowanie \{#co-robi-sterowanie}
 
-1. Ruch szybki nad otwór (X, Y), potem w dół do płaszczyzny R.
-2. Posuw F do dna Z.
-3. Postój: osie stoją przez czas P, wrzeciono pracuje.
+1. Ruch szybki nad otwór (X, Y), potem w osi Z do płaszczyzny R.
+2. Ruch z posuwem F do dna Z.
+3. Postój: osie pozostają nieruchome przez czas P, a wrzeciono się obraca.
 4. Powrót ruchem szybkim do R (\[\[G99]]) albo do poziomu początkowego (\[\[G98]]).
 
-Postój działa jak \[\[G04]] wstawione w dno otworu. W cyklu Fanuc P podaje się w milisekundach, bez kropki: `P300` to 0,3 s.
+Postój działa jak \[\[G04]] zapisane na dnie otworu. W cyklu Fanuc P podaje się w milisekundach, bez kropki: `P300` to 0,3 s.
 
 ## Ile czekać \{#ile-czekać}
 
@@ -98,21 +101,21 @@ Czas postoju dobiera się do operacji i liczy z liczby obrotów wrzeciona (lekcj
 
 <Code caption="Postój na trzy obroty przy obrotach z przykładu tej karty.">
   ```
-  (S1800: 1 obrot = 60 / 1800 = 0,033 s)
-  (3 obroty = 0,1 s, czyli P100)
-  G99 G82 Z-3. R2. P100 F150
+  (S600: 1 obrot = 60 / 600 = 0,1 s)
+  (3 obroty = 0,3 s, czyli P300)
+  G99 G82 Z-3. R2. P300 F36
   ```
 </Code>
 
-Przykład karty stoi 0,3 s, czyli 9 obrotów przy S1800. Dłuższy postój wydłuża cykl przy każdym otworze i może zwiększać nagrzewanie dna.
+Obroty i posuw są takie jak w kursie: nawiertak ze stali szybkotnącej w stali nierdzewnej 1.4301. Dłuższy postój wydłuża cykl przy każdym otworze i może zwiększać nagrzewanie dna.
 
 ## Nawiercanie i fazka \{#nawiercanie-i-fazka}
 
-Nawiertak zostawia stożek, w który trafia potem wiertło, i od razu fazkę na krawędzi otworu. Z w bloku cyklu to położenie czubka nawiertaka. Przy kącie 90° ścianka stożka biegnie pod 45°, więc głębokość równa się połowie średnicy fazki.
+Nawiertak wykonuje stożek, w którym prowadzi się potem wiertło. Jeśli stożek jest szerszy od otworu, na krawędzi zostaje fazka. Z w bloku cyklu to położenie wierzchołka nawiertaka. Przy kącie 90° ścianka stożka biegnie pod 45°, więc głębokość równa się połowie średnicy fazki.
 
 <Diagram id="f51-spot" />
 
-Przykład karty schodzi do Z−3, czyli zostawia fazkę ⌀6. Przy innym kącie nawiertaka zależność jest inna i trzeba ją policzyć z kąta. Postój wyrównuje powierzchnię stożka, tak jak dno przy pogłębianiu czołowym.
+W przykładzie wierzchołek dochodzi do Z−3, więc stożek ma na powierzchni ⌀6. Przy innym kącie nawiertaka zależność jest inna i trzeba ją policzyć z kąta. Postój usuwa ślad ostatniego zagłębienia. Kształtu dna nie zmienia, bo wynika on z geometrii narzędzia.
 
 ## Fanuc i Sinumerik \{#fanuc-i-sinumerik}
 

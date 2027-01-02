@@ -15,16 +15,18 @@ related:
   - g98-g99
   - g84
   - g85-g86
-short: G81 wiercenie proste, G83 wiercenie z wycofaniem wiórów, G80 anuluje.
+short: >-
+  G81 wierci w jednym zagłębieniu, G83 z okresowym wycofaniem wiertła, G80
+  wyłącza cykl.
 seoTitle: 'G81 i G83 Fanuc: cykle wiercenia, G80'
 seoDescription: >-
-  G81 i G83: cykle wiercenia na frezarce. Wycofanie G98 i G99, wiercenie
-  głębokie z krokiem Q, kasowanie G80, CYCLE81 i CYCLE83 w Sinumeriku.
+  G81 i G83: cykle wiercenia na frezarce. Powrót G98 i G99, wiercenie głębokie z
+  krokiem Q, wyłączenie G80, CYCLE81 i CYCLE83 w Sinumeriku.
 desc: >-
-  Cykl stały wykonuje w jednym bloku: dojazd, wiercenie na Z, wycofanie do R
-  (G99) lub do punktu początkowego (G98). Kolejne bloki z samymi X Y powtarzają
-  cykl w nowych punktach. G83 dodatkowo wycofuje wiertło co Q milimetrów, żeby
-  wyrzucić wióry.
+  Cykl stały wykonuje w jednym bloku: dojazd, wiercenie na Z i powrót do R (G99)
+  albo do poziomu początkowego (G98). Kolejne bloki z samymi X Y powtarzają cykl
+  w nowych punktach. G83 dodatkowo wycofuje wiertło co Q milimetrów, żeby usunąć
+  wióry z otworu.
 syntax:
   fanuc: |-
     G99 G81 X_ Y_ Z_ R_ F_
@@ -36,15 +38,15 @@ syntax:
       FDPR, DAM, DTB, DTS, FRF, VARI)
     MCALL CYCLE81(…) / MCALL
 sinumerik: >-
-  Zamiast G81/G83 są cykle CYCLE81 i CYCLE83 z parametrami w nawiasie. Głębokość
-  podaje DP (absolutnie) albo DPR (od płaszczyzny odniesienia RFP, bez znaku). W
-  kolejnych punktach cykl powtarza się po MCALL; samo MCALL wyłącza wywołanie
-  modalne.
+  Zamiast G81 i G83 są cykle CYCLE81 i CYCLE83 z parametrami w nawiasie.
+  Głębokość podaje DP (absolutnie) albo DPR (od płaszczyzny odniesienia RFP, bez
+  znaku). W kolejnych punktach cykl powtarza się po MCALL. Samo MCALL wyłącza
+  wywołanie modalne.
 params:
   - key: X Y
     desc: Położenie otworu [mm]
   - key: Z
-    desc: Dno otworu [mm]; w G90 współrzędna w układzie detalu
+    desc: Dno otworu [mm], w G90 współrzędna w układzie przedmiotu
   - key: R
     desc: 'Płaszczyzna R: początek posuwu [mm]'
   - key: Q
@@ -53,15 +55,13 @@ params:
     desc: Posuw wiercenia [mm/min] w G94
   - key: K
     desc: >-
-      Liczba powtórzeń (Fanuc 0i; na części maszyn L); z G91 kolejne otwory w
+      Liczba powtórzeń (Fanuc 0i, na części maszyn L). Z G91 kolejne otwory są w
       równych odstępach
 pitfalls:
+  - 'Brak G80: następny blok z X Y zapisany bez G00 albo G01 też wywierci otwór.'
   - >-
-    Zapomniane G80 → następny blok z X Y zapisany bez G00/G01 też wywierci
-    otwór.
-  - >-
-    Przy zaciskach między otworami G99 (powrót tylko do R) może uderzyć w
-    zacisk. Wtedy G98.
+    Zacisk między otworami: przy G99 wiertło wraca tylko do R i może w niego
+    uderzyć. Wtedy użyj G98.
 sources:
   - id: haas
     where: >-
@@ -110,28 +110,28 @@ example:
 ## Przebieg cyklu wiercenia \{#anatomia-cyklu-wiercenia}
 
 1. Ruch szybki do punktu X, Y.
-2. Ruch szybki w dół do **płaszczyzny R**, czyli poziomu, od którego zaczyna się posuw roboczy (typowo 2–5 mm nad materiałem).
+2. Ruch szybki w osi Z do **płaszczyzny R**, czyli poziomu, od którego zaczyna się posuw roboczy. W przykładach kursu jest to 2–5 mm nad materiałem.
 3. Wiercenie z posuwem F do współrzędnej **Z** (dno otworu).
-4. Ewentualny postój na dnie albo wycofania z odprowadzeniem wióra.
+4. W niektórych cyklach postój na dnie albo okresowe wycofanie wiertła.
 5. Powrót do płaszczyzny R (**G99**) albo do punktu początkowego (**G98**).
 
 <Diagram id="f51-cycle" />
 
 ## Cykle wiercenia \{#najważniejsze-cykle}
 
-| Kod     | Cykl                                            | Kiedy stosować                                        |
-| ------- | ----------------------------------------------- | ----------------------------------------------------- |
-| **G81** | Wiercenie proste: w dół i z powrotem            | Otwory płytkie, z których wiór wychodzi sam           |
-| **G82** | Wiercenie z postojem na dnie (adres P)          | Nawiercanie, pogłębianie czołowe; postój wygładza dno |
-| **G83** | Wiercenie głębokie z **pełnym wycofaniem** co Q | Otwory głębokie, materiały z długim wiórem            |
-| **G73** | Wiercenie głębokie z **krótkim wycofaniem**     | Szybsze niż G83, ale wiór zostaje w otworze           |
-| **G84** | Gwintowanie gwintownikiem                       | Posuw sprzężony z obrotami                            |
-| **G85** | Wytaczanie z wyjściem na posuwie                | Otwory dokładne; bez śladu przy wyjściu               |
-| **G80** | Anulowanie cyklu                                | Po ostatnim otworze i w bloku startowym               |
+| Kod     | Cykl                                            | Kiedy stosować                                                             |
+| ------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| **G81** | Wiercenie w jednym zagłębieniu                  | Otwory płytkie, z których wióry wychodzą bez wycofania                     |
+| **G82** | Wiercenie z postojem na dnie (adres P)          | Nawiercanie, pogłębianie; na dnie ostrza wykonują kilka obrotów bez posuwu |
+| **G83** | Wiercenie głębokie z **pełnym wycofaniem** co Q | Otwory głębokie, materiały z długim wiórem                                 |
+| **G73** | Wiercenie głębokie z **krótkim wycofaniem**     | Szybsze niż G83, ale wiór zostaje w otworze                                |
+| **G84** | Gwintowanie gwintownikiem                       | Posuw sprzężony z obrotami                                                 |
+| **G85** | Wytaczanie z wycofaniem z posuwem               | Wytaczanie i rozwiercanie                                                  |
+| **G80** | Wyłączenie cyklu                                | Po ostatnim otworze i w bloku startowym                                    |
 
 ## Zapis bloku \{#składnia}
 
-<Code caption="Cztery otwory w pięciu blokach. Bez cyklu każdy otwór to co najmniej cztery bloki: dojazd, zjazd, wiercenie, wycofanie.">
+<Code caption="Cztery otwory w pięciu blokach. Bez cyklu każdy otwór to co najmniej cztery bloki: dojazd w XY, dojazd w Z, wiercenie, wycofanie.">
   ```
   (pierwszy otwór: definicja i wykonanie)
   G99 G81 X20. Y20. Z-15. R2. F120
@@ -146,7 +146,7 @@ example:
 | Adres   | Znaczenie                                                  |
 | ------- | ---------------------------------------------------------- |
 | X, Y    | Położenie otworu, mm                                       |
-| Z       | Dno otworu, mm; w G90 współrzędna w układzie detalu        |
+| Z       | Dno otworu, mm (w G90 współrzędna w układzie przedmiotu)   |
 | R       | Płaszczyzna początku posuwu roboczego, mm                  |
 | Q       | Krok w G83 i G73, mm, bez znaku                            |
 | P       | Postój na dnie, ms (G82, G89)                              |
@@ -155,7 +155,7 @@ example:
 
 ## G98 kontra G99 \{#g98-kontra-g99}
 
-Te dwie funkcje decydują, dokąd narzędzie wraca po każdym otworze. **G99** wraca tylko do płaszczyzny R; to szybsze, więc stosuje się je domyślnie. **G98** wraca do wysokości, na której narzędzie było przed cyklem. Jest potrzebne, gdy między otworami stoi przeszkoda: zacisk, żebro odlewu, wcześniej obrobiony stopień.
+Te dwie funkcje decydują, dokąd narzędzie wraca po każdym otworze. **G99** wraca tylko do płaszczyzny R. Przejazdy są krótsze, więc ten tryb stosuje się, gdy między otworami nie ma przeszkód. **G98** wraca do wysokości, na której narzędzie było przed cyklem. Ten tryb jest potrzebny, gdy między otworami jest przeszkoda: zacisk, żebro odlewu, wcześniej obrobiony stopień.
 
 <Diagram id="g98-g99" />
 
@@ -165,9 +165,9 @@ Te dwie funkcje decydują, dokąd narzędzie wraca po każdym otworze. **G99** w
 
 ## Wiercenie głębokie \{#wiercenie-głębokie}
 
-W głębokim otworze wiór przestaje sam wychodzić: zakleszcza się, rosną opory i temperatura. Głębokość, od której potrzebne są wycofania, podaje producent wiertła. **G83** wycofuje wiertło **całkowicie do płaszczyzny R** po każdym zagłębieniu o Q. Wiór się łamie i wychodzi, a chłodziwo dociera do dna, ale cykl trwa dłużej. **G73** wycofuje tylko o niewielką wartość d z parametru sterowania. Jest szybszy, ale wiór zostaje w otworze.
+W głębokim otworze wióry trudniej się wydostają. Mogą się zakleszczyć, a wtedy rosną moment i temperatura. Czy i od jakiej głębokości potrzebne są wycofania, podaje producent wiertła. Zależy to też od materiału i sposobu chłodzenia. **G83** wycofuje wiertło **całkowicie do płaszczyzny R** po każdym zagłębieniu o Q. Wióry wychodzą z otworu, a ciecz dociera do dna, ale cykl trwa dłużej. **G73** wycofuje wiertło tylko o niewielką wartość d z parametru sterowania. Jest szybszy i łamie wiór, ale wióry zostają w otworze.
 
-<Sim mode="mill" caption="Dwa otwory cyklem G83 z Q6. Krok liczy się od płaszczyzny R, więc głębokości to Z−4, Z−10, Z−16 i Z−18. Po każdym kroku wiertło wraca do R, a potem zjeżdża ruchem szybkim tuż nad poprzednią głębokość. Odstęp ustawia parametr sterowania." widok="3d">
+<Sim mode="mill" caption="Dwa otwory cyklem G83 z Q6. Krok liczy się od płaszczyzny R, więc głębokości to Z−4, Z−10, Z−16 i Z−18. Po każdym kroku wiertło wycofuje się do R, a potem wraca ruchem szybkim tuż nad poprzednią głębokość. Odstęp ustawia parametr sterowania." widok="3d">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -189,7 +189,7 @@ W głębokim otworze wiór przestaje sam wychodzić: zakleszcza się, rosną opo
 
 ## Fanuc i Sinumerik \{#sinumerik-cykle-parametryczne}
 
-W języku natywnym Sinumerika zamiast G81–G89 są wywołania z listą parametrów: `CYCLE81`, `CYCLE82`, `CYCLE83`, `CYCLE84` (gwintowanie), `CYCLE85`. W trybie ISO sterowanie rozumie także zapis G81–G89; zakres zależy od wersji.
+W języku natywnym Sinumerika zamiast G81–G89 są wywołania z listą parametrów: `CYCLE81`, `CYCLE82`, `CYCLE83`, `CYCLE84` (gwintowanie), `CYCLE85`. W trybie ISO sterowanie rozumie także zapis G81–G89. Zakres zależy od wersji.
 
 <Table caption="Te same pojęcia w obu zapisach. Fanuc wg serii 0i-F, Sinumerik wg instrukcji cykli 840D (wydanie 04.00).">
   | Cecha             | Fanuc                                                         | Sinumerik                                                                    |
@@ -230,8 +230,8 @@ Na maszynach Haas G83 przyjmuje zamiast Q trzy adresy: I (pierwszy krok), J (o i
 
 ## Typowe błędy \{#typowe-błędy}
 
-* **Brak G80 na końcu.** Kolejny blok z X Y zapisany bez kodu ruchu wykona jeszcze jeden otwór. Jawne G00 albo G01 kasuje cykl na Fanucu 0i-F, ale program nie powinien na tym polegać. G80 stoi po ostatnim otworze i w bloku startowym.
-* **Płaszczyzna R poniżej powierzchni materiału.** Wiertło wjeżdża wtedy w detal ruchem szybkim.
-* **G99 przy zaciskach między otworami.** Narzędzie wraca tylko 2 mm nad materiał i uderza w zacisk.
-* **Q bez kropki.** Przy wprowadzaniu bez kropki dziesiętnej Fanuc czyta `Q6` w najmniejszej jednostce, czyli 0,006 mm, i wierci tysiącami krótkich kroków. Zależy to od parametru wprowadzania; zapis `Q6.` jest jednoznaczny.
+* **Brak G80 na końcu.** Kolejny blok z X Y zapisany bez kodu ruchu wykona jeszcze jeden otwór. Jawne G00 albo G01 wyłącza cykl na sterowaniu Fanuc 0i-F, ale program nie powinien na tym polegać. G80 zapisuje się po ostatnim otworze i w bloku startowym.
+* **Płaszczyzna R poniżej powierzchni materiału.** Wiertło uderza wtedy w detal ruchem szybkim.
+* **G99 przy zaciskach między otworami.** Narzędzie wraca tylko do płaszczyzny R, np. 2 mm nad materiał, i uderza w zacisk.
+* **Q bez kropki.** Przy wprowadzaniu bez kropki dziesiętnej Fanuc czyta `Q6` w najmniejszej jednostce, czyli 0,006 mm, i wierci tysiącami krótkich kroków. Zależy to od parametru wprowadzania. Zapis `Q6.` jest jednoznaczny.
 * **Cykl w trybie G91 pisany jak w G90.** W G91 R to odległość od poziomu początkowego do płaszczyzny R, a Z to odległość od R do dna. `R2. Z-15.` przepisane z G90 daje inne głębokości.

@@ -149,42 +149,42 @@
     ],
     [
       "G32 / G33",
-      "Gwintowanie ze stałym skokiem (jedno przejście)",
+      "Toczenie gwintu o stałym skoku (jedno przejście)",
       "g33",
       0,
       1
     ],
     [
       "G34",
-      "Gwintowanie ze zmiennym skokiem",
+      "Toczenie gwintu o zmiennym skoku",
       "g34",
       0,
       1
     ],
     [
       "G40",
-      "Kompensacja promienia — wyłącz",
+      "Korekcja promienia: wyłączenie",
       "g40-g42",
       1,
       1
     ],
     [
       "G41",
-      "Kompensacja promienia — narzędzie z lewej strony konturu",
+      "Korekcja promienia: narzędzie po lewej stronie konturu",
       "g40-g42",
       1,
       1
     ],
     [
       "G42",
-      "Kompensacja promienia — narzędzie z prawej strony konturu",
+      "Korekcja promienia: narzędzie po prawej stronie konturu",
       "g40-g42",
       1,
       1
     ],
     [
       "G43",
-      "Korekcja długości narzędzia (+)",
+      "Korekcja długości narzędzia: dodawanie",
       "g43-g49",
       1,
       0
@@ -198,14 +198,14 @@
     ],
     [
       "G44",
-      "Korekcja długości narzędzia (−)",
+      "Korekcja długości narzędzia: odejmowanie",
       "g43-g49",
       1,
       0
     ],
     [
       "G49",
-      "Korekcja długości — wyłącz",
+      "Korekcja długości narzędzia: wyłączenie",
       "g43-g49",
       1,
       0
@@ -338,14 +338,14 @@
     ],
     [
       "G76",
-      "Tokarka: cykl gwintowania / Frezarka: wytaczanie dokładne",
+      "Tokarka: cykl toczenia gwintu / Frezarka: wytaczanie dokładne",
       "g76",
       1,
       1
     ],
     [
       "G80",
-      "Anulowanie cyklu stałego",
+      "Wyłączenie cyklu stałego",
       "g81-g83",
       1,
       1
@@ -360,7 +360,7 @@
     [
       "G82",
       "Wiercenie z postojem na dnie",
-      "g81-g83",
+      "g82",
       1,
       0
     ],
@@ -380,14 +380,14 @@
     ],
     [
       "G85",
-      "Wytaczanie, wyjście na posuwie",
+      "Wytaczanie, wycofanie z posuwem",
       "g85-g86",
       1,
       0
     ],
     [
       "G86",
-      "Wytaczanie, stop wrzeciona, wyjście szybkie",
+      "Wytaczanie, zatrzymanie wrzeciona, wycofanie ruchem szybkim",
       "g85-g86",
       1,
       0

@@ -12,17 +12,18 @@ machines:
 star: true
 related: []
 short: >-
-  Przesunięcie toru o promień freza: G41 w lewo od konturu, G42 w prawo, G40
-  wyłącza.
+  Przesunięcie toru o promień freza: G41 w lewo od konturu, G42 w prawo, patrząc
+  w kierunku ruchu. G40 wyłącza.
 seoTitle: 'G40 G41 G42 CNC: korekcja promienia narzędzia'
 seoDescription: >-
   G41 odsuwa tor freza w lewo od konturu, G42 w prawo, G40 wyłącza korekcję.
   Rejestr D, włączenie w bloku dojazdowym, przykład i typowe błędy.
 desc: >-
-  Programujesz kontur detalu, a sterowanie samo odsuwa tor o promień narzędzia z
-  rejestru D. Stojąc za narzędziem i patrząc w kierunku ruchu: G41 = narzędzie
-  po lewej stronie konturu (frezowanie współbieżne przy prawych obrotach), G42 =
-  po prawej. Włącza się w bloku dojazdowym (G01), nie w łuku.
+  Programujesz kontur przedmiotu, a sterowanie odsuwa tor o promień narzędzia z
+  rejestru D. Patrząc w kierunku ruchu narzędzia: G41 oznacza narzędzie po lewej
+  stronie konturu, G42 po prawej. Dla freza prawotnącego i M03 strona lewa daje
+  frezowanie współbieżne. Korekcję włącza się w ruchu prostoliniowym (G00 albo
+  G01), nie w łuku.
 syntax:
   fanuc: |-
     G41 D_ X_ Y_
@@ -33,15 +34,16 @@ syntax:
     ...
     G40 X_ Y_
 sinumerik: >-
-  Te same G40/G41/G42, ale numer korektora bierze się z narzędzia (T1 D1), nie z
-  bloku G41.
+  Te same G40/G41/G42, ale numer korektora pochodzi z wywołania narzędzia (T1
+  D1), a nie z bloku G41.
 params:
   - key: D
     desc: Numer rejestru korekcji promienia
 pitfalls:
-  - Włączenie korekcji w bloku G02/G03 → alarm.
-  - Blok dojazdowy krótszy niż promień → alarm „przecięcie”.
-  - Wewnętrzny łuk mniejszy niż promień freza → podcięcie lub alarm.
+  - 'Włączenie korekcji w bloku G02 albo G03: alarm (w Fanuc PS0034).'
+  - 'Blok włączający krótszy niż promień freza: alarm albo podcięcie naroża.'
+  - 'Wewnętrzny łuk mniejszy niż promień freza: podcięcie albo alarm.'
+  - 'Ujemna wartość w rejestrze D zamienia w Fanuc strony: G41 działa jak G42.'
 sources:
   - id: fanuc
     where: G40, G41, G42 — korekcja promienia, włączanie i wyłączanie
@@ -50,6 +52,15 @@ sources:
       parametry 5003#0/#1 SUP/SUV — rozdz. 7.2.21, s. 233
   - id: sinumerik
     where: G40, G41, G42 z korektorem D narzędzia
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      włączenie w G00 albo G01, łuk przy włączaniu i wyłączaniu: PS0034; liczba
+      bloków czytanych do przodu; bloki bez ruchu; zmiana G41 na G42; rowek
+      węższy od freza; ujemna wartość D
+    loc: rozdz. 6.5–6.6, s. 146–194
+  - id: fanuc-0if-tokarka
+    where: 'korekcja promienia naroża na tokarce: kierunki ostrza, strona G41 i G42'
+    loc: rozdz. 5.2, s. 155–157
 example:
   src: |-
     G21 G90 G94 G17
@@ -76,59 +87,59 @@ example:
   stock:
     discriminant: false
 ---
-**Korekcja promienia** pozwala programować **kontur z rysunku**, a nie tor środka narzędzia. Sterowanie samo odsuwa narzędzie o promień zapisany w rejestrze **D**. Ten sam program pasuje wtedy do freza ⌀10 i ⌀12, a wymiar detalu koryguje się w rejestrze, bez zmiany programu.
+**Korekcja promienia** pozwala programować **kontur z rysunku**, a nie tor środka narzędzia. Sterowanie odsuwa narzędzie o promień zapisany w rejestrze **D**. Wymiar detalu poprawia się w rejestrze, bez zmiany programu. Ten sam program może pracować frezem o innej średnicy, jeśli nowy frez mieści się w narożach wewnętrznych i w łuku najazdu, a parametry skrawania do niego pasują.
 
 ## Co robi sterowanie \{#co-dokładnie-robi-sterownik}
 
-Z aktywnym G41 albo G42 sterowanie czyta program **o dwa–trzy bloki do przodu**. Dla każdego elementu konturu liczy tor przesunięty w bok o promień, a w narożach szuka punktu, w którym przesunięte tory się spotykają. Dlatego korekcja musi „widzieć” następny ruch. Blok bez ruchu w płaszczyźnie (np. sam ruch w Z) w środku konturu może zaburzyć naroże.
+Z aktywnym G41 albo G42 sterowanie czyta program **kilka bloków do przodu**. W Fanuc 0i-D są to zwykle trzy bloki, a parametr pozwala zwiększyć tę liczbę do ośmiu. Dla każdego elementu konturu sterowanie liczy tor przesunięty w bok o promień, a w narożach szuka punktu, w którym przesunięte tory się spotykają. Potrzebuje do tego następnego ruchu w płaszczyźnie. Kilka kolejnych bloków bez takiego ruchu, np. postój albo sam ruch w Z, może zaburzyć naroże.
 
 <Diagram id="f42-comp" />
 
 * Odcinek: tor równoległy, odsunięty o promień.
 * Łuk: łuk współśrodkowy o promieniu większym albo mniejszym o promień narzędzia, zależnie od tego, czy frez jest na zewnątrz, czy wewnątrz łuku.
-* Naroże zewnętrzne: sterowanie domyka tor łukiem albo przedłuża odcinki do przecięcia (zależnie od parametru; Sinumerik: `G450` / `G451`).
+* Naroże zewnętrzne: sterowanie łączy odcinki łukiem albo przedłuża je do przecięcia. W Fanuc zależy to od parametru, w Sinumeriku od kodu `G450` albo `G451`.
 * Naroże wewnętrzne: tor kończy się w przecięciu odsuniętych elementów, frez nie wchodzi w ściankę.
 
 ## Po której stronie konturu \{#po-której-stronie-konturu}
 
-Reguła jest jedna: **stań za narzędziem i patrz w kierunku ruchu**. Narzędzie po lewej stronie konturu to **G41**, po prawej **G42**. **G40** korekcję wyłącza.
+Patrz **w kierunku ruchu narzędzia**. Narzędzie po lewej stronie konturu to **G41**, po prawej **G42**. **G40** korekcję wyłącza.
 
 <Diagram id="g40-g42" />
 
-<Table caption="Współbieżne daje lepszą powierzchnię i mniejsze zużycie ostrzy na maszynach ze śrubą kulową — to domyślny wybór.">
-  | Obróbka (M03, frez prawotnący) | Kierunek obiegu      | Kod   | Rodzaj frezowania |
-  | ------------------------------ | -------------------- | ----- | ----------------- |
-  | kontur zewnętrzny              | zgodnie z zegarem    | `G41` | współbieżne       |
-  | kontur zewnętrzny              | przeciwnie do zegara | `G42` | przeciwbieżne     |
-  | kieszeń, otwór                 | przeciwnie do zegara | `G41` | współbieżne       |
+<Table caption="Frez prawotnący, obroty M03. Przy M04 i frezie lewotnącym rodzaj frezowania jest odwrotny.">
+  | Obróbka           | Kierunek obiegu konturu | Kod   | Rodzaj frezowania |
+  | ----------------- | ----------------------- | ----- | ----------------- |
+  | kontur zewnętrzny | zgodnie z zegarem       | `G41` | współbieżne       |
+  | kontur zewnętrzny | przeciwnie do zegara    | `G42` | przeciwbieżne     |
+  | kieszeń, otwór    | przeciwnie do zegara    | `G41` | współbieżne       |
 </Table>
 
 ## Rejestr D: geometria i zużycie \{#rejestr-d-geometria-i-zużycie}
 
-W tabeli korekcji każdy numer D ma dwie wartości: **geometrię** (promień freza, np. 5,000 dla ⌀10) i **zużycie** (drobna poprawka). Sterowanie sumuje obie. Na Fanucu rejestr przechowuje zwykle promień; część maszyn jest ustawiona na średnicę. Trzeba to sprawdzić przed pierwszym uruchomieniem.
+W tabeli korekcji każdy numer D ma dwie wartości: **geometrię** (promień freza, np. 5,000 dla ⌀10) i **zużycie** (drobna poprawka). Sterowanie sumuje obie. W Fanuc rejestr zawiera zwykle promień, ale maszyna może być ustawiona na średnicę. Sprawdź to przed pierwszym uruchomieniem.
 
-Korekcja działa po obu stronach detalu naraz, więc zmiana D o x zmienia wymiar zewnętrzny o 2x. Przykład: kontur zewnętrzny 80 × 50, zmierzono 80,04 × 50,04.
+Korekcja działa po obu stronach detalu, więc zmiana D o x zmienia wymiar zewnętrzny o 2x. Przykład: kontur zewnętrzny 80 × 50, zmierzono 80,04 × 50,04.
 
 <Wzor f="\frac{80,04 - 80}{2} = \frac{0,04}{2} = 0,02\ \text{mm}" caption="Nadwymiar na stronę" kind="obliczenie" />
 
 W zużycie D1 wpisuje się −0,020. Frez podejdzie wtedy 0,02 mm bliżej ściany.
 
 <Note kind="tip">
-  Przed pierwszym przebiegiem z korekcją wpisz do rejestru **zero** i przejedź program nad detalem. Tor pokryje się z konturem z rysunku, co łatwo sprawdzić z rysunkiem. Dopiero potem wpisz rzeczywisty promień.
+  Przed pierwszym uruchomieniem z korekcją możesz wpisać do rejestru **zero** i wykonać program nad detalem. Środek freza porusza się wtedy po konturze z rysunku, więc łatwo porównać współrzędne. Dopiero potem wpisz rzeczywisty promień.
 </Note>
 
 ## Włączenie i wyłączenie \{#włączenie-i-wyłączenie}
 
-Korekcji nie da się włączyć w miejscu. Sterowanie potrzebuje **ruchu prostoliniowego**, w trakcie którego przesunie narzędzie z punktu nieskompensowanego na tor odsunięty o promień.
+Korekcja wymaga ruchu. Sterowanie potrzebuje **ruchu prostoliniowego**, w którym przesunie środek freza z punktu bez korekcji na tor odsunięty o promień.
 
-* blok włączający to **G00 albo G01**; blok z łukiem przy włączaniu kończy się na wielu sterowaniach alarmem,
-* jego długość musi być **większa niż promień** narzędzia, najlepiej co najmniej 1,5 raza,
-* ruch prowadzi **z zewnątrz materiału** do początku konturu,
+* blok włączający to **G00 albo G01** (łuk w tym bloku wywołuje w Fanuc alarm PS0034),
+* ruch włączający jest **dłuższy niż promień** freza, bo w nim środek odsuwa się o promień,
+* ruch zaczyna się **poza materiałem** i prowadzi do początku konturu,
 * wyłączenie `G40` też wymaga ruchu: odjazdu od detalu.
 
 <Diagram id="comp-entry" />
 
-<Sim mode="mill" caption="Program opisuje prostokąt 60 × 40 z rysunku. Linia ciągła to tor środka freza odsunięty o 5 mm (G41), linia przerywana — kontur z programu.">
+<Sim mode="mill" caption="Program opisuje prostokąt 60 × 40 z rysunku. Linia ciągła to tor środka freza odsunięty o 5 mm (G41), a przerywana to kontur z programu.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -153,11 +164,11 @@ Korekcji nie da się włączyć w miejscu. Sterowanie potrzebuje **ruchu prostol
 
 ## Wejście styczne \{#wejście-styczne}
 
-Dojazd prostopadły zostawia na ściance ślad w miejscu wejścia. Lepiej włączyć korekcję na odcinku, a potem wejść na kontur **łukiem stycznym** o promieniu większym niż promień freza. Wyjście tak samo.
+Dojazd prostopadły zostawia na ściance ślad w miejscu wejścia. Dlatego korekcję włącza się na odcinku prostym, a na kontur wchodzi **łukiem stycznym** o promieniu większym niż promień freza. Zejście z konturu wygląda tak samo.
 
 <Diagram id="f43-leadin" />
 
-<Sim mode="mill" caption="Łuk R10 wprowadza frez stycznie do ścianki i wyprowadza go tak samo — bez uskoku na powierzchni.">
+<Sim mode="mill" caption="Łuk R10 wprowadza frez stycznie do ścianki i tak samo go wyprowadza.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -185,14 +196,14 @@ Dojazd prostopadły zostawia na ściance ślad w miejscu wejścia. Lepiej włąc
 
 ## Ograniczenia geometrii \{#ograniczenia-geometrii}
 
-* Naroże wewnętrzne o promieniu mniejszym niż promień freza: niewykonalne. Frez ⌀12 nie zrobi naroża R4; sterowanie zgłosi alarm albo zostawi materiał.
-* Rowek węższy niż średnica freza: tor po jednej ścianie przecina tor po drugiej, alarm przecięcia.
-* Bardzo krótki element konturu przy zmianie kierunku: możliwe podcięcie; sterowanie ostrzega, gdy wykryje przecięcie w buforze.
-* Zmiana G41 na G42 bez G40: zachowanie zależy od sterowania, lepiej wyłączyć i włączyć od nowa.
+* Naroże wewnętrzne o promieniu mniejszym niż promień freza jest niewykonalne. Frez ⌀12 nie wykona naroża R4: sterowanie zgłosi alarm albo zostanie materiał.
+* Rowek węższy niż średnica freza: tor po jednej ścianie przecina tor po drugiej i sterowanie zgłasza alarm.
+* Stopień konturu mniejszy niż promień freza: możliwe podcięcie.
+* Zmiana G41 na G42 bez G40: Fanuc 0i-D pozwala na nią poza blokiem włączającym i następnym. Na innym sterowaniu sprawdź instrukcję albo wyłącz korekcję i włącz ją od nowa.
 
 ## Na tokarce \{#na-tokarce}
 
-Na tokarce promieniem korekcji jest **promień naroża płytki rε**. Nóż mierzy się do teoretycznego wierzchołka P, więc bez korekcji fazy, stożki i łuki wychodzą z błędem kształtu: na fazie 45° około **0,414 · rε**. Oprócz promienia sterowanie potrzebuje **kierunku ostrza T** (0–9).
+Na tokarce promieniem korekcji jest **promień naroża płytki rε**. Nóż mierzy się do teoretycznego wierzchołka P, więc bez korekcji fazy, stożki i łuki mają błąd kształtu: na fazie 45° około **0,414 · rε** w osi X albo Z. Oprócz promienia sterowanie potrzebuje **kierunku ostrza T** (0–9).
 
 <Diagram id="t41-sides" />
 
@@ -201,7 +212,7 @@ Na tokarce promieniem korekcji jest **promień naroża płytki rε**. Nóż mier
 | zewnętrzna, w stronę uchwytu              | `G42` |
 | wewnętrzna (wytaczanie), w stronę uchwytu | `G41` |
 
-<Demo mode="lathe" title="G42 na tokarce — faza i promienie" caption="Szeroki pas to ślad naroża płytki. Z G42 przylega do konturu z programu także na fazie i promieniach.">
+<Demo mode="lathe" title="G42 na tokarce: faza i promienie" caption="Szeroki pas to ślad naroża płytki. Z G42 przylega do konturu z programu także na fazie i promieniach.">
   ```
   G18 G21 G40 G80 G99
   G54
@@ -223,26 +234,25 @@ Na tokarce promieniem korekcji jest **promień naroża płytki rε**. Nóż mier
 
 ## Wskazówki \{#dobre-praktyki}
 
-* **Numer D = numer narzędzia** (T1 → D1). Pomyłkę widać wtedy od razu.
-* **G40 w bloku bezpiecznego startu** i przed każdą wymianą narzędzia.
-* **Kontur wykańczający z korekcją, zgrubny bez niej**, z naddatkiem: przy obróbce zgrubnej liczy się materiał, nie wymiar.
-* Wymiar koryguj w zużyciu, nie w geometrii: geometria to zmierzony promień, zużycie to poprawka.
+* Numer D taki jak numer narzędzia (T1 i D1) ułatwia zauważenie pomyłki.
+* G40 zapisuj w bloku startowym i przed każdą wymianą narzędzia.
+* Wymiar poprawiaj w zużyciu, a nie w geometrii. Geometria to zmierzony promień, zużycie to poprawka.
 
 ## Fanuc i Sinumerik \{#fanuc-kontra-sinumerik}
 
-| Zagadnienie       | Fanuc                                | Sinumerik                                                           |
-| ----------------- | ------------------------------------ | ------------------------------------------------------------------- |
-| Włączenie         | `G41 D1`                             | `G41` — korektor z `T1 D1`                                          |
-| Rejestr           | tabela korekcji: geometria i zużycie | dane narzędzia: promień i zużycie promienia                         |
-| Sposób najazdu    | ruch prostoliniowy                   | prostoliniowy; `NORM` / `KONT` / `KONTC` / `KONTT` sterują najazdem |
-| Naroża zewnętrzne | łuk albo przecięcie — parametr       | `G450` — łuk, `G451` — przecięcie                                   |
-| Najazd miękki     | programowany ręcznie (łuk)           | gotowe funkcje `G147`/`G148`, `G247`/`G248`, `G347`/`G348`          |
+| Zagadnienie       | Fanuc                                      | Sinumerik                                                           |
+| ----------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| Włączenie         | `G41 D1`                                   | `G41`, korektor z `T1 D1`                                           |
+| Rejestr           | tabela korekcji: geometria i zużycie       | dane narzędzia: promień i zużycie promienia                         |
+| Sposób najazdu    | ruch prostoliniowy                         | prostoliniowy; `NORM` / `KONT` / `KONTC` / `KONTT` sterują najazdem |
+| Naroża zewnętrzne | łuk albo przecięcie, zależnie od parametru | `G450`: łuk, `G451`: przecięcie                                     |
+| Najazd miękki     | programowany ręcznie (łuk)                 | gotowe funkcje `G147`/`G148`, `G247`/`G248`, `G347`/`G348`          |
 
 ## Typowe błędy \{#typowe-błędy}
 
 * **Włączenie korekcji w bloku z łukiem.** Alarm.
 * **Blok włączający krótszy niż promień.** Alarm przecięcia albo podcięcie naroża.
 * **Zapomniane G40** przed wymianą narzędzia. Następne narzędzie pracuje z korekcją poprzedniego.
-* **D pomylone z H.** H to rejestr długości. Długość wpisana jako promień odsuwa tor o kilkadziesiąt milimetrów.
+* **D pomylone z H.** H to rejestr długości. Długość użyta jako promień odsuwa tor o kilkadziesiąt milimetrów.
 * **Zła strona.** G42 zamiast G41 na konturze zewnętrznym prowadzi frez po wewnętrznej stronie. Dla prostokąta z narożami R ≥ promień freza każda krawędź przesuwa się do środka o średnicę freza, więc każdy wymiar zewnętrzny maleje o dwie średnice (⌀10: 80 × 50 → 60 × 30). Przy innych kształtach skutek zależy od geometrii: naroża wewnętrzne mniejsze od promienia dają alarm albo podcięcie.
 * **Zmiana wymiaru o całą odchyłkę.** Przy konturze zewnętrznym korekcję D zmienia się o połowę odchyłki wymiaru.

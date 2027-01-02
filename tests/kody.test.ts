@@ -45,7 +45,7 @@ describe("karty i słownik z content/", () => {
       const all = [...src.matchAll(/^#{2,6} /gm)].length;
       expect(explicit.length, k.file).toBe(all);
     }
-    expect(Object.values(now).flat().length).toBe(161); // +14: artykuły G73, G82, G98/G99 (grupa Wiercenie); +1: G50 — obroty przy G96 (standard treści)
+    expect(Object.values(now).flat().length).toBe(168); // +14: artykuły G73, G82, G98/G99 (grupa Wiercenie); +1: G50 — obroty przy G96 (standard treści); +7: G71, budowanie konturu
   });
 
   it("kotwice słownika = migawka; plik = <kotwica>.yaml", async () => {
@@ -61,7 +61,7 @@ describe("karty i słownik z content/", () => {
       expect(mdxPrograms(readFileSync(k.file, "utf8")), k.file).toEqual(k.meta.programs);
       n += k.meta.programs.length;
     }
-    expect(n).toBe(33); // 36 bloków sim/demo z dawnych artykułów + Sim z G68 (paczka T); W2: G03 w karcie G02 (−5 +1)
+    expect(n).toBe(35); // 36 bloków sim/demo z dawnych artykułów + Sim z G68 (paczka T); W2: G03 w karcie G02 (−5 +1); G71: trzy przykłady zamiast jednego (+2)
   });
 
   it("artykuły wszystkich kart renderują się: kotwice h2 = spis treści, bez surowych markerów", async () => {

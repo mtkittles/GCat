@@ -18,8 +18,8 @@ desc: >-
   G32 (tokarka Fanuc w systemie A) albo G33 (Fanuc w systemach B i C, Sinumerik)
   wykonuje jedno przejście gwintu. Na każdy obrót nóż przesuwa się o skok, a
   każde przejście zaczyna przy tym samym położeniu kątowym wrzeciona, więc
-  trafia w ten sam zwój. Skok podaje adres F w Fanucu, a w Sinumeriku adres K
-  dla gwintu wzdłuż osi Z. Głębokość każdego przejścia dobierasz sam.
+  trafia w ten sam zwój. Skok podaje w Fanuc adres F, a w Sinumeriku adres K dla
+  gwintu wzdłuż osi Z. Głębokość każdego przejścia dobierasz sam.
 syntax:
   fanuc: |-
     G00 X23.2
@@ -33,7 +33,7 @@ sinumerik: 'G33 z K (skok w Z). Cykl wieloprzejściowy: CYCLE97.'
 params:
   - key: F / K
     desc: >-
-      Skok gwintu: F w Fanucu, K w Sinumeriku (gwint wzdłuż osi Z). W gwincie
+      Skok gwintu: F w Fanuc, K w Sinumeriku (gwint wzdłuż osi Z). W gwincie
       wielokrotnym skok Ph, a nie podziałka P
   - key: Z
     desc: Koniec gwintu
@@ -94,21 +94,21 @@ example:
   stock:
     discriminant: false
 ---
-**G32** (tokarka Fanuc w systemie A; w systemach B i C oraz w Sinumeriku **G33**) wykonuje **jedno przejście gwintu**. Posuw jest zsynchronizowany z obrotami wrzeciona: na jeden obrót nóż przesuwa się o \[\[skok gwintu]]. Podział na przejścia i głębokości dobiera programista; cykl G76 robi to sam.
+**G32** (tokarka Fanuc w systemie A; w systemach B i C oraz w Sinumeriku **G33**) wykonuje **jedno przejście gwintu**. Posuw jest zsynchronizowany z obrotami wrzeciona: na jeden obrót nóż przesuwa się o \[\[skok gwintu]]. Podział na przejścia i ich głębokości dobiera programista. W cyklu G76 wyznacza je sterowanie.
 
 ## Na czym polega synchronizacja \{#na-czym-polega-synchronizacja}
 
-Sterowanie odczytuje sygnał z enkodera wrzeciona i startuje ruch osi zawsze **w tym samym położeniu kątowym**. Dzięki temu kolejne przejścia trafiają w ten sam zwój. Gdyby start nie był zsynchronizowany, każde przejście nacinałoby gwint w innym miejscu obwodu.
+Sterowanie odczytuje sygnał z enkodera wrzeciona i rozpoczyna ruch osi **w tym samym położeniu kątowym**. Dzięki temu kolejne przejścia trafiają w ten sam zwój. Bez synchronizacji każde przejście zaczynałoby się w innym miejscu obwodu i niszczyło poprzedni zwój.
 
 <Diagram id="t72-g32" />
 
 <Note kind="warn">
-  Gwint toczy się przy **G97**, czyli stałych obrotach. Instrukcja Fanuc wymaga tych samych obrotów od pierwszego do ostatniego przejścia, bo inaczej skok jest niewłaściwy. Przy G96 obroty zmieniałyby się ze średnicą, dlatego nie stosuje się go podczas gwintowania.
+  Gwint toczy się przy **G97**, czyli stałych obrotach. Instrukcja Fanuc wymaga tych samych obrotów od pierwszego do ostatniego przejścia, bo inaczej skok jest niewłaściwy. Przy G96 obroty zmieniałyby się ze średnicą, dlatego nie stosuje się go przy toczeniu gwintu.
 </Note>
 
 ## Rozbieg i wybieg \{#rozbieg-i-wybieg}
 
-Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Serwonapęd działa z opóźnieniem, więc na początku i na końcu przejścia skok jest niedokładny. Dlatego drogę gwintowania programuje się dłuższą od gwintu.
+Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Serwonapęd działa z opóźnieniem, więc na początku i na końcu przejścia skok jest niedokładny. Dlatego programuje się drogę dłuższą od gwintu.
 
 Potrzebna długość rozbiegu zależy od skoku, obrotów i dynamiki osi. W przykładach instrukcji Fanuc jest to 3 mm przy skoku 4 mm i 2 mm przy skoku 3,5 mm. W programach na tej stronie rozbieg ma co najmniej dwa skoki. To założenie przykładów, a nie reguła. Na maszynie kieruj się jej dokumentacją i sprawdź pierwsze zwoje. Na końcu potrzebny jest wybieg albo rowek wybiegowy.
 
@@ -130,7 +130,7 @@ Potrzebna długość rozbiegu zależy od skoku, obrotów i dynamiki osi. W przyk
   ```
 </Code>
 
-**Gwint wielokrotny.** W bloku podaje się skok Ph, a nie podziałkę P. Dla M20 × Ph3P1,5 w Fanucu jest to `F3.`, a w Sinumeriku `K3`. Każdy zwój toczy się osobno i zaczyna pod innym kątem wrzeciona. Przy gwincie dwukrotnym różnica wynosi 180°. Fanuc 0i-F podaje ten kąt adresem `Q` w tysięcznych stopnia (`Q180000`), a Sinumerik adresem `SF`.
+**Gwint wielokrotny.** W bloku podaje się skok Ph, a nie podziałkę P. Dla M20 × Ph3P1,5 w Fanuc jest to `F3.`, a w Sinumeriku `K3`. Każdy zwój toczy się osobno i zaczyna pod innym kątem wrzeciona. Przy gwincie dwukrotnym różnica wynosi 180°. Fanuc 0i-F podaje ten kąt adresem `Q` w tysięcznych stopnia (`Q180000`), a Sinumerik adresem `SF`.
 
 <Sim mode="lathe" caption="Cztery przejścia gwintu M24×1,5 blokami G32. Wejścia na stronę: 0,35 / 0,25 / 0,2 / 0,12 mm, razem 0,92 mm, do średnicy rdzenia 22,16.">
   ```

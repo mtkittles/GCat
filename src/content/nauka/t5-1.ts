@@ -1,3 +1,4 @@
+import { bloki, KONTURY, program } from "@/lib/kontur-g71";
 import type { LessonDoc } from "@/lib/lesson";
 
 const head = `O2001 (WALEK)
@@ -51,6 +52,10 @@ const solution = starter
         .replace("(DOPISZ DWA BLOKI G71: GLEBOKOSC 2, WYCOFANIE 0.5)\n(KONTUR N10-N20, NADDATEK 0.4 NA SREDNICY I 0.1 W Z, F0.3)\n", "G71 U2. R0.5\nG71 P10 Q20 U0.4 W0.1 F0.3\n")
         .replace("(DOPISZ G70 DLA KONTURU N10-N20)\n", "G70 P10 Q20\n");
 
+/** Drugie ćwiczenie: cykle są gotowe, a kontur trzeba zapisać z rysunku (ten sam wałek co w grafice i na karcie G71). */
+const WALEK2 = program(KONTURY.stopnie), KONTUR2 = bloki(KONTURY.stopnie).join("\n");
+const starter2 = WALEK2.replace(KONTUR2, "(DOPISZ KONTUR OD N100 DO N200)");
+
 /** Program przykładu przewijanego (Etap 12, B3) — kroki wskazują jego linie. */
 const story = solution;
 
@@ -59,7 +64,7 @@ export const t5_1: LessonDoc = {
   seoOpis: "Cykl zgrubny G71 i wykańczający G70 na tokarce Fanuc: adresy U, R, P, Q, W, wymagania dla konturu i punkt początkowy cyklu.",
   slug: "t5-1-g71-g70",
   title: "G71, G70: cykl zgrubny i wykańczający",
-  minutes: 18,
+  minutes: 24,
   goal: "Zastąpisz ręczne przejścia zgrubne cyklem G71, a kontur wykończysz cyklem G70. Kontur zapiszesz tylko raz.",
 
   theory: [
@@ -78,10 +83,26 @@ export const t5_1: LessonDoc = {
     ], caption: "Adres U ma w każdym bloku inne znaczenie: głębokość na stronę albo naddatek w średnicy." },
     { t: "note", kind: "info", x: "Kurs używa zapisu dwublokowego dla sterowania Fanuc w systemie A. Starsze sterowania mogą wymagać jednego bloku z głębokością w adresie D. Zapisu z kursu nie przenosi się na nie wprost." },
 
+    { t: "h", x: "P i Q to numery bloków", id: "p-q" },
+    { t: "p", x: "Adresy P i Q nie są wymiarami. `P10` oznacza, że kontur zaczyna się w bloku `N10`, a `Q20`, że kończy się w bloku `N20`. Cykl G70 z tymi samymi adresami wraca do tych samych bloków. Numery wybierasz sam, ale w jednym programie nie mogą się powtórzyć." },
+    { t: "p", x: "Dotknij adresu w programie i sprawdź, co oznacza. Grafika używa numerów N100 i N200." },
+    { t: "diagram", id: "g71-adresy" },
+
     { t: "h", x: "Punkt początkowy cyklu", id: "start" },
     { t: "p", x: "Przed cyklem nóż zajmuje punkt początkowy A przed czołem i nad prętem, w kursie X42 Z2. Od niego cykl odlicza kolejne warstwy i do niego wraca. Średnicy pręta cykl nie zna." },
     { t: "p", x: "Zmień punkt początkowy i głębokość U. Sprawdź, ile materiału usuwa pierwsza warstwa." },
     { t: "diagram", id: "t51-warstwy" },
+
+    { t: "h", x: "Jak zbudować kontur", id: "budowa" },
+    { t: "p", x: "Kontur to droga noża po gotowym kształcie, zapisana punkt po punkcie od czoła w stronę uchwytu." },
+    { t: "ul", items: [
+      "**Punkty:** zaznacz na rysunku miejsca, w których kończy się walec, czoło, faza albo łuk. Wypisz ich średnice X i odległości Z od czoła.",
+      "**Pierwszy blok** ma numer z adresu P i sam X pierwszej średnicy. Nóż jest wtedy jeszcze przed czołem.",
+      "**Następne bloki** prowadzą do kolejnych punktów. Zapisujesz tylko współrzędną, która się zmienia. Faza i stożek mają obie.",
+      "**Ostatni blok** ma numer z adresu Q i odsuwa nóż na średnicę punktu początkowego.",
+    ] },
+    { t: "p", x: "Wybierz przykład i przejdź kontur blok po bloku. Porównaj wymiary na rysunku z zapisem." },
+    { t: "diagram", id: "g71-kontur" },
 
     { t: "h", x: "Wymagania dla konturu", id: "kontur" },
     { t: "ul", items: [
@@ -143,6 +164,23 @@ export const t5_1: LessonDoc = {
         { kind: "choice", q: "Sterowanie Fanuc 0i-F ma cykl G71 z typem I i II. Pierwszy blok konturu to `N10 G01 X14. Z0.`. Jak odczyta go sterowanie?", options: ["jako kontur typu II", "jako kontur typu I", "jako blok bez ruchu", "jako naddatek w osi Z"], answer: 0, why: "Blok zawiera obie osie, a po tym sterowanie rozpoznaje typ II. W typie I pierwszy blok ma ruch tylko w osi X." },
       ],
     },
+    {
+      kind: "task",
+      mode: "lathe",
+      intro: "Teraz cykle są gotowe, a kontur zapisujesz z wymiarów. Sprawdzany jest tor, więc możesz powtórzyć G01 w każdym bloku.",
+      brief: [
+        "Stopień ⌀30 o długości 20 mm od czoła.",
+        "Stopień ⌀48, koniec 40 mm od czoła.",
+        "Pręt ⌀60, punkt początkowy X62 Z2, posuw wykańczający 0,15 mm/obr.",
+      ],
+      starter: starter2,
+      checks: [
+        { t: "cut", reference: WALEK2, tolerance: 0.05 },
+        { t: "require", codes: ["G71", "G70"] },
+      ],
+      hints: ["Pierwszy blok to `N100 G00 X30.`, bez współrzędnej Z.", "Dalej `G01 Z-20. F0.15`, `X48.` i `Z-40.`.", "Ostatni blok odsuwa nóż nad pręt: `N200 X62.`."],
+      solution: WALEK2,
+    },
   ],
 
   pitfalls: [
@@ -171,7 +209,8 @@ export const t5_1: LessonDoc = {
   ],
 
   summary: [
-    "Pierwszy blok G71 podaje głębokość U na stronę i wycofanie R. Drugi podaje kontur P–Q, naddatki U i W oraz posuw F.",
+    "Pierwszy blok G71 podaje głębokość U na stronę i wycofanie R. Drugi podaje numery bloków konturu P i Q, naddatki U i W oraz posuw F.",
+    "Kontur zapisujesz punkt po punkcie od czoła w stronę uchwytu. W bloku podajesz tylko współrzędną, która się zmienia.",
     "Cykl odlicza warstwy od punktu początkowego. Punkt ten powinien leżeć nad prętem i przed czołem.",
     "W konturze typu I pierwszy blok ma ruch tylko w osi X, średnica nie maleje, a Z nie wraca w stronę czoła.",
     "Cykl G70 wykonuje ten sam kontur jeden raz, z posuwem zapisanym w konturze.",

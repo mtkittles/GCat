@@ -20,29 +20,34 @@ seoDescription: >-
   Jak działa G43 H w Fanuc? Korekcja długości narzędzia, rejestr H, G44 i G49,
   przykład programu i typowe błędy.
 desc: >-
-  Po wymianie narzędzia trzeba wskazać sterowaniu rejestr z długością nowego.
-  G43 H_ włącza korekcję dodatnią: wartość z rejestru H dodaje się do
-  współrzędnej Z. Kod zapisuje się w pierwszym ruchu osi Z po wymianie.
+  Po wymianie narzędzia trzeba wskazać sterowaniu rejestr z jego długością. G43
+  H_ włącza korekcję dodatnią: wartość z rejestru H dodaje się do położenia Z z
+  programu. Kod zapisuje się w pierwszym ruchu osi Z po wymianie.
 
 
-  **G44** odejmuje wartość korekcji zamiast ją dodawać. Dziś używa się go
-  rzadko; standardem jest G43.
+  **G44** odejmuje wartość korekcji zamiast ją dodawać. Używa się go rzadko.
+  Korekcję wyłącza **G49** albo **H0**.
 syntax:
   fanuc: G43 H_ Z_
   sinumerik: (automatycznie z T_ D_)
-sinumerik: Nie ma G43 — długość jest aktywowana automatycznie przez T i D (np. T1 D1).
+sinumerik: Nie ma G43. Długość jest aktywna od wywołania T i D (np. T1 D1).
 params:
   - key: H
     desc: Numer rejestru długości
 pitfalls:
-  - Zły numer H (np. H2 przy T1) to typowa przyczyna wbicia narzędzia w stół.
+  - >-
+    Zły numer H (np. H2 przy T1): narzędzie dojeżdża na niewłaściwą wysokość i
+    może uderzyć w przedmiot albo w stół.
   - >-
     Brak G43 po wymianie: może nadal działać rejestr poprzedniego narzędzia, a
     po G49 żaden. Haas NGC od wersji 100.21.000.1100 sam przechodzi na korekcję
     nowego narzędzia. Na innych maszynach na to nie licz.
   - >-
-    G43 bez ruchu Z w tym samym bloku: na części sterowań nic się nie stanie aż
-    do następnego Z.
+    G43 bez ruchu Z w tym samym bloku: zależnie od parametru oś porusza się
+    dopiero przy następnym Z albo od razu o wartość korekcji.
+  - >-
+    G28, G30 i G53 w osi Z wyłączają w Fanuc korekcję długości. Przed dalszą
+    obróbką podaj G43 H_ jeszcze raz.
 sources:
   - id: fanuc
     where: G43, G44, G49 — korekcja długości z rejestru H
@@ -53,6 +58,12 @@ sources:
     where: >-
       od NGC 100.21.000.1100 korekcja długości na frezarce po wymianie sama
       przechodzi na nowe narzędzie, wyłącza ją G49 albo H00
+  - id: fanuc-0i-d-frezarka
+    where: >-
+      G43 dodaje, a G44 odejmuje wartość z rejestru H; G49 i H0 wyłączają; nowe
+      H zastępuje poprzednie; G43 bez ruchu w Z; G53, G28 i G30 wyłączają
+      korekcję w swojej osi (5001#6)
+    loc: rozdz. 6.1, s. 119–127
 example:
   src: |-
     G21 G90 G94 G17
@@ -74,15 +85,15 @@ example:
   stock:
     discriminant: false
 ---
-**G43** włącza **korekcję długości narzędzia**: sterowanie dodaje do Z długość zapisaną w rejestrze **H**. Dzięki temu Z w programie opisuje koniec narzędzia względem zera detalu, niezależnie od długości narzędzia.
+**G43** włącza **korekcję długości narzędzia**: sterowanie dodaje do Z długość zapisaną w rejestrze **H**. Dzięki temu Z w programie opisuje położenie końca narzędzia względem punktu zerowego przedmiotu, niezależnie od długości narzędzia.
 
 ## Co robi sterowanie \{#co-dokładnie-robi-sterownik}
 
-Pozycja maszynowa **czoła wrzeciona N** (płaszczyzny, od której mierzy się długość narzędzia) to suma trzech składników: przesunięcia zera detalu w Z, współrzędnej Z z programu i długości narzędzia z rejestru H. Po G43 sterowanie przelicza wszystkie kolejne ruchy w Z tak, żeby w zaprogramowane Z trafiał **koniec narzędzia**, a nie czoło wrzeciona.
+Pozycja maszynowa **czoła wrzeciona N** (płaszczyzny, od której mierzy się długość narzędzia) to suma trzech składników: przesunięcia punktu zerowego przedmiotu w Z, współrzędnej Z z programu i długości narzędzia z rejestru H. Po G43 sterowanie przelicza wszystkie kolejne ruchy w Z tak, żeby w zaprogramowane Z trafiał **koniec narzędzia**, a nie czoło wrzeciona.
 
 <Diagram id="f41-length" />
 
-<Code caption="Model z długością mierzoną od czoła wrzeciona. Dłuższe narzędzie (większe H) zatrzymuje wrzeciono wyżej — koniec narzędzia i tak trafia w Z−5.">
+<Code caption="Model z długością mierzoną od czoła wrzeciona. Przy dłuższym narzędziu (większe H) wrzeciono zatrzymuje się wyżej, a koniec narzędzia jest na tym samym Z−5.">
   ```
   Z maszynowe N = Z przesunięcia (G54)
                 + Z z programu + H
@@ -97,10 +108,10 @@ Pozycja maszynowa **czoła wrzeciona N** (płaszczyzny, od której mierzy się d
 | ----------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | dotyk na detalu   | koniec narzędzia sprowadzony na powierzchnię (papier, czujnik), pozycja zapisana do rejestru | pojedyncze sztuki, brak przedustawiacza                   |
 | przedustawiacz    | pomiar poza maszyną, wynik wpisany do rejestru                                               | narzędzia używane wielokrotnie w tych samych oprawkach    |
-| sonda narzędziowa | maszyna sama mierzy długość na stole                                                         | produkcja, pomiar po każdej wymianie lub kontrola zużycia |
+| sonda narzędziowa | cykl pomiarowy mierzy długość na stole                                                       | produkcja, pomiar po każdej wymianie lub kontrola zużycia |
 
 <Note kind="warn">
-  **Numer H = numer narzędzia.** Aktywne H3 przy narzędziu T5 znaczy, że maszyna liczy Z dla innej długości. Jeśli T5 jest dłuższe, wchodzi w detal albo w stół ruchem szybkim.
+  **Numer H = numer narzędzia.** Aktywne H3 przy narzędziu T5 znaczy, że sterowanie liczy Z dla innej długości. Jeśli T5 jest dłuższe, uderzy ruchem szybkim w detal albo w stół.
 </Note>
 
 Przy dotyku na detalu rejestr H zawiera położenie osi Z, a nie długość narzędzia. Rachunek z poprzedniej sekcji dotyczy długości mierzonej od czoła wrzeciona. Wartości z dwóch metod nie wpisuje się do jednej tabeli.
@@ -111,13 +122,13 @@ Przy dotyku na detalu rejestr H zawiera położenie osi Z, a nie długość narz
 | ----- | ---------------------------------------------- |
 | `G43` | korekcja dodatnia: dodaje wartość z rejestru H |
 | `G44` | korekcja ujemna: odejmuje ją, stosowana rzadko |
-| `G49` | wyłącza korekcję długości                      |
+| `G49` | wyłącza korekcję długości, tak samo jak `H0`   |
 | `H`   | numer rejestru długości                        |
 
 <Code>
   ```
   T2 M06
-  (korekcja razem z ruchem na Z bezpieczne)
+  (korekcja razem z ruchem w osi Z)
   G00 G43 H2 Z50.
   S2000 M03
   …
@@ -128,9 +139,11 @@ Przy dotyku na detalu rejestr H zawiera położenie osi Z, a nie długość narz
 
 ## Włączenie razem z ruchem w Z \{#włączenie-razem-z-ruchem-w-z}
 
-Samo `G43 H2` bez Z na wielu sterowaniach nic nie zmienia aż do następnego ruchu w Z. Wtedy narzędzie przeskakuje o całą różnicę długości. Dlatego G43 pisze się **w bloku z dojazdem na wysokość bezpieczną**, np. `G00 G43 H2 Z50.`. Tryb ruchu jest modalny: bez `G00` w tym bloku obowiązuje ten, który został aktywny wcześniej, np. G01 z ostatniego ruchu poprzedniego narzędzia. Z `G00` ruch idzie z prędkością szybką, więc wysokość musi być bezpieczna także dla najdłuższego narzędzia w magazynie.
+Samo `G43 H2` bez Z działa różnie, zależnie od parametru. Oś porusza się dopiero przy następnym Z, od razu o całą różnicę długości, albo przesuwa się już w tym bloku. Dlatego G43 pisze się **w bloku z dojazdem na bezpieczną wysokość**, np. `G00 G43 H2 Z50.`. Tryb ruchu jest modalny: bez `G00` w tym bloku obowiązuje ten, który został aktywny wcześniej, np. G01 z ostatniego ruchu poprzedniego narzędzia. Z `G00` ruch jest szybki, więc wysokość dobiera się do przeszkód na stole i do najdłuższego narzędzia.
 
-<Sim mode="mill" caption="Szkielet obróbki jednym narzędziem: wymiana, korekcja długości z ruchem na Z50, obróbka i odjazd na referencję.">
+W Fanuc powrót `G28` albo `G30` i ruch `G53` w osi Z wyłączają korekcję długości. Czy wróci ona sama, zależy od parametru, dlatego po takim ruchu podaj `G43 H_` jeszcze raz.
+
+<Sim mode="mill" caption="Szkielet obróbki jednym narzędziem: wymiana, korekcja długości z ruchem na Z50, obróbka i odjazd do punktu referencyjnego.">
   ```
   G21 G90 G94 G17
   G40 G49 G80
@@ -155,15 +168,15 @@ Samo `G43 H2` bez Z na wielu sterowaniach nic nie zmienia aż do następnego ruc
 
 ## Zużycie długości \{#zużycie-długości}
 
-Tak jak przy promieniu, rejestr H ma **geometrię** i **zużycie**. Głębokość wyszła 5,03 zamiast 5,00? Frez wszedł za głęboko, więc zużycie długości zmieniasz o **+0,03**, a program zostaje bez zmian.
+Tak jak przy promieniu, rejestr H ma **geometrię** i **zużycie**. Przykład: zmierzona głębokość to 5,03 mm zamiast 5,00 mm. Frez pracował za głęboko, więc zużycie długości zmieniasz o **+0,03**, a program zostaje bez zmian.
 
 ## Na tokarce \{#na-tokarce}
 
-Tokarki nie używają G43. Długość noża w Z i jego położenie w X zapisane są w **korekcji geometrii**, którą włącza słowo T: `T0101` to nóż z pozycji 1 z korekcją 1. `T0100` wyłącza korekcję. Zasada jest ta sama: program pisze się względem zera detalu, różnice między nożami bierze na siebie tabela.
+Na tokarce Fanuc wymiary noża w osiach X i Z są zapisane w **korekcji geometrii**, a włącza ją słowo T, nie G43. `T0101` to nóż z pozycji 1 z korekcją 1, a `T0100` wyłącza korekcję. Zasada jest ta sama: program pisze się względem punktu zerowego przedmiotu, a różnice między nożami uwzględnia tabela korekcji.
 
 ## Fanuc i Sinumerik \{#fanuc-kontra-sinumerik}
 
-<Table caption="Sinumerik nie ma G43 — długość jest częścią danych ostrza D i działa od chwili jego wybrania.">
+<Table caption="W Sinumeriku długość jest częścią danych ostrza D i działa od chwili jego wybrania.">
   | Zagadnienie | Fanuc                                 | Sinumerik                             |
   | ----------- | ------------------------------------- | ------------------------------------- |
   | Włączenie   | `G43 H_` z ruchem w Z                 | samo wywołanie `T_ D_` (po wymianie)  |
@@ -173,15 +186,15 @@ Tokarki nie używają G43. Długość noża w Z i jego położenie w X zapisane 
 
 ## Wskazówki \{#dobre-praktyki}
 
-* `G49` w bloku bezpiecznego startu: żadna korekcja nie zostaje z poprzedniego programu.
-* `G00 G43 H_ Z_` w pierwszym ruchu w Z po wymianie, na wysokość bezpieczną, z jawnym trybem ruchu.
+* `G49` w bloku startowym: żadna korekcja nie zostaje z poprzedniego programu.
+* `G00 G43 H_ Z_` w pierwszym ruchu w Z po wymianie, na bezpieczną wysokość, z jawnym trybem ruchu.
 * Po przełożeniu narzędzia w oprawce: nowy pomiar długości.
-* Przy pierwszym przebiegu zmniejsz korektor ruchu szybkiego i sprawdź odczyt „pozostało do przejechania” przed zejściem w Z.
+* Przy pierwszym uruchomieniu zmniejsz korektor ruchu szybkiego i sprawdź odczyt „pozostało do przejechania” przed zejściem w Z.
 
 ## Typowe błędy \{#typowe-błędy}
 
-* **H niezgodne z T.** Typowa przyczyna uderzenia narzędzia w stół.
+* **H niezgodne z T.** Narzędzie dojeżdża na wysokość liczoną dla innej długości.
 * **Brak G43 po wymianie.** Może nadal działać rejestr poprzedniego narzędzia i nowe zejdzie za nisko o różnicę długości. Po G49 Z odnosi się do czoła wrzeciona, więc koniec narzędzia jest niżej o całą długość.
-* **G43 bez ruchu w Z.** Skok o różnicę długości przy pierwszym ruchu w Z, często już blisko detalu.
+* **G43 bez ruchu w Z.** Oś przesuwa się o różnicę długości przy następnym ruchu w Z, często już blisko detalu.
 * **Pomiar przy innym wysięgu.** Narzędzie przełożone w oprawce, rejestr stary.
-* **Korekta głębokości w programie zamiast w zużyciu.** Każda wymiana narzędzia wymaga wtedy poprawiania programu.
+* **Korekta głębokości w programie zamiast w zużyciu.** Po każdej wymianie narzędzia trzeba wtedy poprawiać program.

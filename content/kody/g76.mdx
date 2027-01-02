@@ -14,13 +14,13 @@ related:
   - g92
   - g90-g94-t
   - g76-g89
-short: Wielokrotne przejścia gwintu w jednym cyklu.
+short: Toczenie gwintu w kilku przejściach jednym cyklem.
 seoTitle: 'G76 Fanuc: cykl gwintowania na tokarce'
 seoDescription: >-
-  G76 na tokarce Fanuc: cykl gwintowania w dwóch blokach, malejąca głębokość
+  G76 na tokarce Fanuc: cykl toczenia gwintu w dwóch blokach, malejąca głębokość
   przejść, obliczenia gwintu metrycznego, rozbieg i wybieg, CYCLE97.
 desc: >-
-  G76 nacina gwint w kilku przejściach o malejącej głębokości. W dwóch blokach
+  G76 toczy gwint w kilku przejściach o malejącej głębokości. W dwóch blokach
   podaje się: liczbę przejść wykańczających, kąt zarysu, głębokość całkowitą,
   głębokość pierwszego przejścia i skok.
 syntax:
@@ -30,7 +30,7 @@ syntax:
   sinumerik: CYCLE97(...)
 sinumerik: >-
   CYCLE97: parametry podaje się w formularzu cyklu, a nie w adresie P jak w
-  Fanucu.
+  Fanuc.
 params:
   - key: F
     desc: Skok gwintu
@@ -40,16 +40,16 @@ params:
     desc: Głębokość pierwszego przejścia (μm)
 pitfalls:
   - >-
-    P010060 to trzy liczby sklejone: 01 przejście wykańczające, 00 wybieg, 60°
-    kąt.
+    P010060 to trzy liczby zapisane razem: 01 przejście wykańczające, 00 wybieg,
+    60° kąt zarysu.
   - >-
-    Posuw osi przy gwintowaniu to obroty × skok (700 obr/min × 1,5 mm = 1050
+    Posuw osi przy toczeniu gwintu to obroty × skok (700 obr/min × 1,5 mm = 1050
     mm/min). Rozbieg musi wystarczyć na osiągnięcie tej prędkości. Jego długość
     zależy od skoku, obrotów i dynamiki osi.
   - >-
-    Zapis w dwóch blokach dotyczy Fanuca. Haas ma G76 w jednym bloku i z innymi
-    adresami: K to wysokość zwoju, D pierwsze przejście, A kąt. Programu nie
-    przenosi się wprost.
+    Zapis w dwóch blokach dotyczy sterowania Fanuc. Haas ma G76 w jednym bloku i
+    z innymi adresami: K to wysokość zwoju, D pierwsze przejście, A kąt.
+    Programu nie przenosi się wprost.
   - Na frezarce G76 to cykl wytaczania dokładnego z orientacją wrzeciona.
 sources:
   - id: sinumerik-iso-t
@@ -90,11 +90,11 @@ example:
 
 ## Dlaczego przejścia mają malejącą głębokość \{#dlaczego-przejścia-mają-malejącą-głębokość}
 
-Gdyby każde przejście schodziło o tyle samo, przekrój wióra rósłby z każdym przejściem, bo trójkątny zarys gwintu jest coraz szerszy w głębi. Cykl dobiera przyrosty tak, aby **pole przekroju wióra było w przybliżeniu stałe**: pierwsze przejście jest głębokie, kolejne coraz płytsze.
+Gdyby każde przejście miało tę samą głębokość, przekrój wióra rósłby z każdym z nich, bo ostrze pracuje coraz dłuższą częścią krawędzi. Cykl dobiera przyrosty tak, aby **pole przekroju wióra było w przybliżeniu stałe**: pierwsze przejście jest głębokie, kolejne coraz płytsze.
 
 <Diagram id="t71-przejscia" />
 
-## Zapis w Fanucu (dwa bloki) \{#składnia-fanuc-dwa-bloki}
+## Zapis w Fanuc (dwa bloki) \{#składnia-fanuc-dwa-bloki}
 
 <Code>
   ```
@@ -119,13 +119,13 @@ Gdyby każde przejście schodziło o tyle samo, przekrój wióra rósłby z każ
 
 ## Obliczenia dla gwintu metrycznego \{#obliczenia-dla-gwintu-metrycznego}
 
-Dla gwintu zewnętrznego o skoku p wysokość zarysu wynosi **h ≈ 0,613 × p**, a średnica dna **d₃ ≈ d − 1,227 × p**. Dla M24×3: h ≈ 1,84 mm (w cyklu `P1840`), średnica dna ≈ 20,3 mm. Średnicę zewnętrzną przed gwintowaniem toczy się zwykle o 0,1–0,2 mm mniejszą od nominalnej, żeby wierzchołki nie wychodziły ostre.
+Dla gwintu zewnętrznego o podziałce P wysokość zarysu wynosi **h ≈ 0,613 · P**, a średnica dna **d₃ ≈ d − 1,227 · P**. Przy gwincie jednokrotnym podziałka równa się skokowi. Dla M24 × 3: h ≈ 1,84 mm (w cyklu `P1840`), średnica dna ok. 20,3 mm. Dla klasy 6g średnice są trochę mniejsze od podstawowych, także średnica czopa przed toczeniem gwintu. Przedziały podaje norma.
 
 ## Rozbieg i wybieg \{#rozbieg-i-wybieg}
 
-Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Potrzebna długość rozbiegu zależy też od dynamiki osi. W programach na tej stronie punkt początkowy leży co najmniej dwa skoki przed gwintem. To założenie przykładów, a nie reguła (karta \[\[G33]]). Wybieg na końcu (druga para cyfr w P) pozwala płynnie wyprowadzić ostrze bez uskoku.
+Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż dotknie materiału. Potrzebna długość rozbiegu zależy też od dynamiki osi. W programach na tej stronie punkt początkowy leży co najmniej dwa skoki przed gwintem. To założenie przykładów, a nie reguła (karta \[\[G33]]). Wybieg na końcu (druga para cyfr w P) wyprowadza ostrze stopniowo, na podanej długości.
 
-<Sim mode="lathe" caption="Gwint M24×1,5 cyklem G76: rdzeń ⌀22,16, wysokość zwoju 0,92 mm (P920), pierwsze wejście 0,3 mm (Q300). Symulator rozkłada wejścia według opisu G76 w instrukcji Fanuc; liczbę przejść na maszynie sprawdź w symulacji sterowania.">
+<Sim mode="lathe" caption="Gwint M24×1,5 cyklem G76: rdzeń ⌀22,16, wysokość zwoju 0,92 mm (P920), pierwsze wejście 0,3 mm (Q300). Symulator rozkłada wejścia według opisu G76 w instrukcji Fanuc. Liczbę przejść na maszynie sprawdź w symulacji sterowania.">
   ```
   G18 G21 G40 G80 G99
   G54
@@ -146,4 +146,4 @@ Oś Z musi osiągnąć prędkość wynikającą ze skoku i obrotów, zanim nóż
 
 ## Fanuc i Sinumerik \{#sinumerik}
 
-Odpowiednikiem jest **CYCLE97** z parametrami podawanymi opisowo (skok, głębokość, liczba przejść, kąt, wybieg). Pojedyncze przejście gwintu realizuje **G33** z adresem `K` określającym skok.
+Odpowiednikiem jest **CYCLE97** z parametrami podawanymi opisowo (skok, głębokość, liczba przejść, kąt, wybieg). Pojedyncze przejście gwintu wykonuje **G33**, a skok podaje adres `K`.
