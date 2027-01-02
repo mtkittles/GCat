@@ -151,3 +151,17 @@ html[data-rys-pelny] { overflow: hidden; }
 }
 .op-szukaj { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; } .op-szukaj .ed-search { flex: 1 1 18rem; min-height: 44px; }
 a.fig-nb { text-decoration: none; }
+
+/* ── program pod rysunkiem: adresy albo całe bloki jako przyciski (karta G71 G70, lekcja T5.1) ── */
+.kg-prog { display: grid; gap: 1px; margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font: 500 var(--fs-aux)/1.3 var(--font-mono); color: var(--ink); }
+.kg-prog li { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; min-height: 2.3rem; padding: 0 .45rem; border-left: 3px solid transparent; border-radius: var(--radius-sm); }
+.kg-prog li.is-on { border-left-color: var(--accent); background: var(--accent-soft); }
+.kg-prog button { min-height: 2rem; padding: .1rem .4rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: 600 var(--fs-aux)/1.3 var(--font-mono); cursor: pointer; touch-action: manipulation; }
+.kg-prog button:hover { border-color: var(--ink-2); }
+.kg-prog button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.kg-prog.is-bloki li { padding: 0; }
+.kg-prog.is-bloki button { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; align-items: center; gap: .5rem; width: 100%; min-height: 2.3rem; padding: .1rem .5rem; border: 0; background: none; color: inherit; text-align: left; }
+.kg-prog.is-bloki code { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.kg-prog.is-bloki small { color: var(--ink-2); font: 500 var(--fs-label)/1.3 var(--font-sans); }
+.kg-nr { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border: 1px solid var(--line-strong); border-radius: 50%; font-size: var(--fs-label); }
+.is-on > button > .kg-nr { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }

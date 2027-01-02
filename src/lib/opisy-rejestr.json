@@ -141,6 +141,8 @@
 "g68r": {"k":"g68-g69","t":"Ten sam rowek przy R0., R60. i R120."},
 "g68s": {"k":"g68-srodek","t":"Środek obrotu układu przykład"},
 "g71": {"k":"g71-g70","t":"Toczenie zgrubne warstwami wzdłuż osi Z"},
+"g71ad": {"k":"g71-adresy","t":"Co znaczą adresy w blokach G71 uproszczony"},
+"g71ko": {"k":"g71-kontur","t":"Kontur blok po bloku uproszczony"},
 "g72": {"k":"g72","t":"Planowanie zgrubne warstwami wzdłuż osi X"},
 "g75": {"k":"g75","t":"Rowek kilkoma wgłębieniami z łamaniem wióra"},
 "g76e": {"k":"tech-wytaczadlo-g76","t":"G76 na frezarce: orientacja, odsunięcie Q, powrót G98"},

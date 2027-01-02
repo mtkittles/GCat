@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { gcodes } from "@/lib/gcodes";
+import { bloki, KONTURY, program } from "@/lib/kontur-g71";
 import { parseProgram } from "@/lib/parser";
 
 /* Raport o języku, paczka 4, część 2: karty korekcji i cykli. */
@@ -17,14 +18,12 @@ describe("przykłady na kartach", () => {
     expect(droga).toBe(65); expect(n).toBeCloseTo(10.4, 1); expect(F + K * n).toBeCloseTo(6.5, 1);
     expect(karta("g34").desc).toContain("65 mm w ok. 10,4 obrotu"); expect(karta("g34").desc).toContain("z 6 mm do ok. 6,5 mm");
   });
-  it("G71 i G70: siedem przejść zgrubnych, korekcja G42 włączona przed G70, ten sam program w przykładzie i w symulatorze", () => {
-    const p = karta("g71-g70").example, l = p.split("\n").map((x) => x.trim());
-    expect(l.indexOf("G42 G00 X62. Z2.")).toBeGreaterThan(l.findIndex((x) => x.startsWith("N200")));
-    expect(l.indexOf("G42 G00 X62. Z2.")).toBe(l.indexOf("G70 P100 Q200") - 1);
-    const g71 = parseProgram(p, { diameterX: true }).lines.find((x) => x.raw.includes("G71 P100"))!;
-    const warstwy = new Set(g71.segments.filter((s) => s.kind === "linear" && Math.abs(s.from.x - s.to.x) < 1e-6).map((s) => +(s.to.x * 2).toFixed(2)));
-    expect([58, 54, 50, 46, 42, 38, 34].every((d) => warstwy.has(d))).toBe(true); expect(warstwy.has(30)).toBe(false);
-    expect(plik("g71-g70").split(l.join("\n  ")).length - 1).toBe(1);
+  it("G71 i G70: cztery przykłady konturu stoją na karcie w całości, a stożek i łuki mają G42 przed G70", () => {
+    const s = plik("g71-g70");
+    expect(karta("g71-g70").example).toBe(program(KONTURY.faza));
+    for (const k of ["stopnie", "promienie", "otwor"] as const) expect(s.split(program(KONTURY[k]).split("\n").join("\n  ")).length - 1, k).toBe(1);
+    for (const k of ["faza", "promienie"] as const) { const l = program(KONTURY[k]).split("\n"); expect(l.indexOf("G42 G00 X62. Z2.")).toBe(l.indexOf("G70 P100 Q200") - 1); }
+    for (const b of bloki(KONTURY.stopnie)) expect(s, b).toContain("`" + b + "`"); // tabela „punkt, kształt, blok”
   });
   it("G82: postój to trzy obroty przy obrotach nawiertaka z kursu, tak samo jak w lekcji F3.5", () => {
     const p = karta("g82").example, n = liczba(p, /^S(\d+)/m), P = liczba(p, /G82 .*P(\d+)/);

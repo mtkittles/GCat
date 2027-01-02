@@ -11,23 +11,28 @@ machines:
 star: false
 related: []
 short: >-
-  G71 zdejmuje naddatek warstwami równoległymi do osi Z, G70 wykonuje przejście
-  wykańczające po konturze.
+  Podajesz kontur gotowego przedmiotu, a G71 sam dzieli materiał na warstwy. G70
+  wykańcza ten sam kontur na wymiar.
 seoTitle: 'G71 G70 Fanuc: toczenie zgrubne i wykańczające'
 seoDescription: >-
-  G71 na tokarce Fanuc zdejmuje naddatek warstwami wzdłuż osi Z, G70 wykonuje
-  przejście wykańczające po konturze. Zapis bloków, schemat i CYCLE95.
+  Jak zbudować kontur dla G71 i G70 na tokarce Fanuc: co znaczą P, Q, U i W,
+  kontur blok po bloku, trzy przykłady programów i CYCLE95.
 desc: >-
-  Podajesz kontur w blokach P–Q, a G71 dzieli naddatek na przejścia zgrubne o
-  głębokości U i zostawia naddatek U/W na wykańczanie. Potem G70 P_ Q_ wykonuje
-  przejście wykańczające po konturze.
+  W blokach od N100 do N200 zapisujesz kontur gotowego przedmiotu. **G71**
+  dzieli na jego podstawie materiał na warstwy i zostawia naddatek. **G70**
+  wykonuje ten sam kontur raz, na wymiar.
+
+
+  **P** i **Q** to numery bloków, w których kontur się zaczyna i kończy. **U** w
+  pierwszym bloku to głębokość warstwy, a w drugim naddatek na średnicy.
 syntax:
   fanuc: |-
     G71 U2. R1.
-    G71 P10 Q20 U0.5 W0.1 F0.3
-    N10 ...kontur...
-    N20 ...
-    G70 P10 Q20
+    G71 P100 Q200 U0.5 W0.1 F0.3
+    N100 ... (początek konturu)
+    ...
+    N200 ... (koniec konturu)
+    G70 P100 Q200
   sinumerik: CYCLE95("KONTUR", 2, 0.1, 0.25, ...)
 sinumerik: >-
   Odpowiednikiem jest CYCLE95 z konturem w podprogramie. Kolejność parametrów to
@@ -36,20 +41,29 @@ sinumerik: >-
   składni powyżej: promień, U0.5 → 0,25). G71 w Sinumeriku oznacza milimetry.
 params:
   - key: U (1. blok)
-    desc: Głębokość jednego przejścia
+    desc: Głębokość jednej warstwy, na stronę
   - key: R
-    desc: Wycofanie po przejściu
-  - key: P Q
-    desc: Numery bloków początku i końca konturu
-  - key: U W (2. blok)
-    desc: Naddatek na X (średnicowo) i Z
+    desc: Wycofanie noża po każdym przejściu
+  - key: P
+    desc: Numer bloku N, w którym kontur się zaczyna
+  - key: Q
+    desc: Numer bloku N, w którym kontur się kończy
+  - key: U (2. blok)
+    desc: Naddatek na wykończenie w osi X, na średnicy. W otworze ze znakiem minus
+  - key: W
+    desc: Naddatek na wykończenie w osi Z
+  - key: F
+    desc: Posuw przejść zgrubnych
 pitfalls:
   - >-
-    W typie I kontur musi być monotoniczny w obu osiach. Typ II dopuszcza
-    zagłębienia w osi X.
+    Pomylone adresy U. U0.5 w pierwszym bloku oznacza warstwy po 0,5 mm, a U2. w
+    drugim zostawia 2 mm naddatku na średnicy.
   - >-
-    W typie I pierwszy blok konturu (N P) zawiera tylko ruch w X. Blok z X i Z
-    sterowanie Fanuc odczytuje jako typ II.
+    Blok N100 z X i Z. Sterowanie Fanuc odczytuje wtedy kontur jako typ II. W
+    typie I pierwszy blok ma tylko X.
+  - >-
+    Otwór z naddatkiem bez minusa. Zapis U0.4 zamiast U-0.4 powiększa otwór
+    ponad wymiar już w obróbce zgrubnej.
   - >-
     Stożki, fazy i łuki wykończone bez korekcji promienia mają błąd kształtu.
     G41 albo G42 włącza się przed G70, poza blokami P–Q.
@@ -67,24 +81,28 @@ sources:
     loc: rozdz. 4 — cykle tokarskie
   - id: fanuc-0if-tokarka
     where: >-
-      typ konturu z pierwszego bloku, F, S i T z bloków konturu w G70, korekcja
-      promienia poza blokami P–Q
-    loc: rozdz. 4.2, s. 53–63
+      P i Q jako numery pierwszego i ostatniego bloku konturu, znaczenie U
+      zależne od P i Q w bloku, znaki naddatków, typ konturu z pierwszego bloku,
+      G00 albo G01 w bloku P, F, S i T w G70, korekcja promienia poza blokami
+      P–Q, numery P i Q raz w programie
+    loc: rozdz. 4.2, s. 53–64; ograniczenia rozdz. 4.2.8
 example:
   src: |-
+    (SUROWKA: PRET FI60)
     G18 G21 G40 G80 G99
     G54
-    T0101 (NOZ R0.8, KIERUNEK OSTRZA 3)
+    T0101 (NOZ R0.8)
     G50 S2500
     G96 S200 M03
     G00 X62. Z2.
     G71 U2. R1.
     G71 P100 Q200 U0.5 W0.1 F0.3
-    N100 G00 X30.
-    G01 Z-25. F0.15
-    X40. Z-35.
-    Z-55.
-    X50.
+    N100 G00 X22.
+    G01 X30. Z-2. F0.15
+    Z-20.
+    X36.
+    X48. Z-32.
+    Z-40.
     N200 X62.
     G00 X64. Z4.
     G42 G00 X62. Z2.
@@ -98,61 +116,136 @@ example:
   stock:
     discriminant: false
 ---
-**G71** to cykl **zgrubnego toczenia wzdłużnego**. Podajesz kontur gotowego przedmiotu i głębokość jednego przejścia, a sterowanie wyznacza przejścia zgrubne i zostawia podany naddatek. **G70** wykonuje potem przejście wykańczające po tym samym konturze.
+Bez cyklu każde przejście zgrubne zapisujesz osobno. Z cyklem **G71** zapisujesz tylko **kontur**, czyli kształt gotowego przedmiotu. Sterowanie samo dzieli materiał na warstwy i wyznacza przejścia zgrubne. Potem **G70** prowadzi nóż raz po tym samym konturze, na wymiar z rysunku.
 
-## Zastosowanie \{#dlaczego-warto}
+## Co zapisujesz, a co oblicza sterowanie \{#dlaczego-warto}
 
-Toczenie zgrubne wałka z ⌀60 na ⌀30 przy głębokości 2 mm to 8 przejść (15 mm na stronę), a każde z nich to kilka bloków do przeliczenia. W cyklu G71 to dwa bloki cyklu i opis konturu. Aby zmienić naddatek albo głębokość przejścia, poprawiasz jedną liczbę.
+| Zapisujesz                                 | Sterowanie oblicza                     |
+| ------------------------------------------ | -------------------------------------- |
+| punkt początkowy nad prętem i przed czołem | liczbę przejść i średnicę każdego      |
+| głębokość jednej warstwy i wycofanie       | miejsce, w którym kończy się przejście |
+| kontur gotowego przedmiotu                 | powroty przed czoło                    |
+| naddatek na wykończenie                    | kontur powiększony o naddatek          |
+
+Wałek z przykładu ma stopnie ⌀30 i ⌀48, a pręt ma ⌀60. Cykl wykonuje siedem przejść zgrubnych i jedno przejście po konturze z naddatkiem. Gdy zmienisz głębokość warstwy, poprawiasz jedną liczbę.
 
 ## Zapis w Fanuc \{#składnia-fanuc}
 
 <Code>
   ```
-  G71 U2. R1. (głębokość i wycofanie)
-  G71 P100 Q200 U0.5 W0.1 F0.3
-  N100 G00 X30. (pierwszy blok: tylko X)
-  G01 Z-25. F0.15 (posuw dla G70)
-  X40. Z-35.
-  Z-55.
-  X50.
-  N200 X62. (ostatni blok konturu)
-  G00 X64. Z4.
-  G42 G00 X62. Z2. (korekcja promienia)
-  G70 P100 Q200 (przejście wykańczające)
-  G40 G00 X100. Z50.
+  G00 X62. Z2. (punkt początkowy)
+  G71 U2. R1. (jak skrawać)
+  G71 P100 Q200 U0.5 W0.1 F0.3 (co skrawać)
+  N100 G00 X30. (początek konturu)
+  G01 Z-20. F0.15
+  X48.
+  Z-40.
+  N200 X62. (koniec konturu)
+  G70 P100 Q200 (wykończenie)
   ```
 </Code>
 
+Cykl zajmuje dwa bloki G71. Pierwszy mówi, **jak** skrawać: jaka warstwa i jakie wycofanie. Drugi mówi, **co** skrawać: gdzie w programie jest kontur i ile zostawić na wykończenie. Dotknij adresu, aby zobaczyć, co oznacza.
+
+<Diagram id="g71-adresy" />
+
 | Adres          | Znaczenie                                                        |
 | -------------- | ---------------------------------------------------------------- |
-| **U** (blok 1) | Głębokość skrawania jednego przejścia, promieniowo               |
-| **R** (blok 1) | Wycofanie narzędzia po każdym przejściu                          |
-| **P, Q**       | Numery pierwszego i ostatniego bloku opisu konturu               |
-| **U** (blok 2) | Naddatek na wykańczanie w osi X, **średnicowo**                  |
-| **W** (blok 2) | Naddatek na wykańczanie w osi Z                                  |
-| **F**          | Posuw zgrubny. F zapisane w blokach konturu działa dopiero w G70 |
+| **U** (blok 1) | Głębokość jednej warstwy, na stronę                              |
+| **R** (blok 1) | Wycofanie noża po każdym przejściu                               |
+| **P**          | Numer bloku, w którym kontur się zaczyna                         |
+| **Q**          | Numer bloku, w którym kontur się kończy                          |
+| **U** (blok 2) | Naddatek na wykończenie w osi X, **na średnicy**                 |
+| **W** (blok 2) | Naddatek na wykończenie w osi Z                                  |
+| **F** (blok 2) | Posuw zgrubny. F zapisane w blokach konturu działa dopiero w G70 |
 
-<Note kind="warn">
-  W typie I blok wskazany przez **P zawiera tylko ruch w osi X**, bez współrzędnej Z. Kontur jest wtedy **monotoniczny**: wzdłuż Z średnica tylko rośnie albo tylko maleje. Gdy pierwszy blok ma X i Z, sterowanie Fanuc traktuje kontur jako typ II, który dopuszcza zagłębienia. Czy typ II jest dostępny, zależy od sterowania.
-</Note>
+## P i Q: od którego do którego bloku \{#p-i-q}
 
-Kontur z przykładu ma stożek z ⌀30 na ⌀40. Dlatego przed G70 program włącza korekcję promienia naroża. Kontur biegnie w stronę uchwytu, więc właściwy jest kod \[\[G42]].
+P i Q nie są wymiarami. To **numery bloków**, które ograniczają opis kształtu:
 
-<Sim mode="lathe" caption="Ten sam program co wyżej, z nagłówkiem. Siedem przejść zgrubnych po 2 mm na stronę, przejście po konturze z naddatkiem i wykończenie G70 z korekcją G42.">
+* `P100` oznacza, że kontur zaczyna się w bloku `N100`,
+* `Q200` oznacza, że kontur kończy się w bloku `N200`,
+* `G70 P100 Q200` wraca do tych samych bloków i wykonuje je raz, na gotowo.
+
+Numery wybierasz sam. Zapis `P10 Q20` z blokami `N10` i `N20` działa tak samo. W jednym programie tych numerów nie wolno powtórzyć. Przy drugim nożu, na przykład do otworu, użyj innej pary.
+
+## Dwa adresy U \{#dwa-u}
+
+Adres U występuje w obu blokach i za każdym razem oznacza coś innego. Sterowanie rozpoznaje znaczenie po tym, czy w bloku są adresy P i Q.
+
+| Zapis                | Znaczenie         | Przykład z liczbami                                       |
+| -------------------- | ----------------- | --------------------------------------------------------- |
+| `G71 U2. R1.`        | głębokość warstwy | 2 mm na stronę, więc średnica maleje o 4 mm: 58, 54, 50…  |
+| `G71 P100 Q200 U0.5` | naddatek w osi X  | 0,5 mm na średnicy, więc stopień ⌀30 ma po zgrubnej ⌀30,5 |
+
+## Jak zbudować kontur \{#budowa-konturu}
+
+Kontur to droga noża po gotowym kształcie, zapisana punkt po punkcie:
+
+1. Zaznacz na rysunku punkty, w których zmienia się kierunek. Zacznij od czoła, a skończ przy uchwycie.
+2. Do każdego punktu wypisz średnicę X i odległość Z od czoła.
+3. Zapisz blok `N100` z samym X pierwszego punktu. Nóż jest wtedy jeszcze przed czołem.
+4. Każdy następny punkt to jeden blok. Zapisuj tylko tę współrzędną, która się zmienia.
+5. Zakończ blokiem `N200`, który odsuwa nóż na średnicę punktu początkowego.
+
+| Kształt na rysunku                  | Blok              |
+| ----------------------------------- | ----------------- |
+| 1. Pierwsza średnica, ⌀30           | `N100 G00 X30.`   |
+| 2. Walec ⌀30 o długości 20 mm       | `G01 Z-20. F0.15` |
+| 3. Czoło stopnia, z ⌀30 na ⌀48      | `X48.`            |
+| 4. Walec ⌀48, koniec 40 mm od czoła | `Z-40.`           |
+| 5. Odsunięcie od przedmiotu, na ⌀62 | `N200 X62.`       |
+
+Na rysunku wybierz przykład i przechodź blok po bloku. Faza i stożek mają w bloku obie współrzędne, a promień wymaga kodu \[\[G02]] albo \[\[G03]].
+
+<Diagram id="g71-kontur" />
+
+## Przykład 1: wałek ze stopniami \{#przyklad-stopnie}
+
+<Sim mode="lathe" caption="Kontur z tabeli w całym programie. Najpierw siedem przejść zgrubnych, potem przejście z naddatkiem i G70 na wymiar.">
   ```
+  (SUROWKA: PRET FI60)
   G18 G21 G40 G80 G99
   G54
-  T0101 (NOZ R0.8, KIERUNEK OSTRZA 3)
+  T0101 (NOZ R0.8)
   G50 S2500
   G96 S200 M03
   G00 X62. Z2.
   G71 U2. R1.
   G71 P100 Q200 U0.5 W0.1 F0.3
   N100 G00 X30.
-  G01 Z-25. F0.15
-  X40. Z-35.
-  Z-55.
-  X50.
+  G01 Z-20. F0.15
+  X48.
+  Z-40.
+  N200 X62.
+  G70 P100 Q200
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Przykład 2: wałek z promieniami \{#przyklad-promienie}
+
+Kontur ma promień R3 w narożu i na krawędzi stopnia. Blok z łukiem podaje punkt końcowy i promień, a po łuku wraca kod G01. Na łukach, fazach i stożkach potrzebna jest korekcja promienia naroża, dlatego przed G70 program włącza \[\[G42]].
+
+<Sim mode="lathe" caption="Kontur z dwoma promieniami R3. Korekcję G42 włącza blok przed G70, a wyłącza ją G40 po cyklu.">
+  ```
+  (SUROWKA: PRET FI60)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S200 M03
+  G00 X62. Z2.
+  G71 U2. R1.
+  G71 P100 Q200 U0.5 W0.1 F0.3
+  N100 G00 X30.
+  G01 Z-17. F0.15
+  G02 X36. Z-20. R3.
+  G01 X42.
+  G03 X48. Z-23. R3.
+  G01 Z-40.
   N200 X62.
   G00 X64. Z4.
   G42 G00 X62. Z2.
@@ -162,6 +255,54 @@ Kontur z przykładu ma stożek z ⌀30 na ⌀40. Dlatego przed G70 program włą
   M30
   ```
 </Sim>
+
+## Przykład 3: otwór \{#przyklad-otwor}
+
+Przy wytaczaniu kontur powstaje tak samo, ale zmieniają się trzy rzeczy:
+
+* punkt początkowy leży wewnątrz otworu po wiertle, tutaj X22 w otworze ⌀24,
+* kontur zaczyna się od **największej** średnicy, a potem średnice maleją,
+* naddatek U w drugim bloku ma **znak minus**, bo otwór po obróbce zgrubnej jest mniejszy: `U-0.4`.
+
+<Sim mode="lathe" caption="Wiertło ⌀24, a potem wytaczak: stopień ⌀40 do Z−15 i otwór ⌀30 do Z−35.">
+  ```
+  (SUROWKA: PRET FI60)
+  G18 G21 G40 G80 G99
+  G54
+  T0202 (WIERTLO FI24)
+  G97 S350 M03
+  G00 X0. Z5.
+  G01 Z-45. F0.15
+  G00 Z5.
+  G00 X100. Z50.
+  T0303 (WYTACZAK R0.4)
+  G50 S2500
+  G96 S180 M03
+  G00 X22. Z2.
+  G71 U1.5 R0.5
+  G71 P100 Q200 U-0.4 W0.1 F0.2
+  N100 G00 X40.
+  G01 Z-15. F0.1
+  X30.
+  Z-35.
+  N200 X22.
+  G70 P100 Q200
+  G00 Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Zasady dla konturu \{#zasady-konturu}
+
+* Blok `N100` zawiera kod G00 albo G01. W typie I ma tylko współrzędną X. Gdy zapiszesz w nim X i Z, sterowanie Fanuc odczyta kontur jako typ II.
+* W typie I średnica zmienia się w jedną stronę: na wałku rośnie, a w otworze maleje. Typ II dopuszcza zagłębienia, ale jego dostępność zależy od sterowania.
+* Kody G40, G41 i G42 zapisuje się poza blokami od N100 do N200.
+* Blok z numerem podanym w Q musi istnieć, inaczej sterowanie zgłosi alarm.
+
+<Note kind="warn">
+  Kontur to opis kształtu. Podczas obróbki zgrubnej nóż nie wykonuje bloków od N100 do N200 po kolei, tylko warstwy obliczone przez cykl. Po ostatnim przejściu program przechodzi do bloku za `N200`.
+</Note>
 
 ## Pozostałe cykle tokarskie \{#pozostałe-cykle-tokarskie}
 
