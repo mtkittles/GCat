@@ -1,0 +1,250 @@
+---
+code: G73 (tokarka)
+slug: g73-t
+name: Cykl powtarzania konturu
+order: 255
+group: Cykle
+level: 3
+modal: false
+machines:
+  - toczenie
+star: false
+related:
+  - g71-g70
+  - g72
+  - g73
+short: >-
+  Nóż powtarza cały kontur kilka razy, za każdym razem bliżej wymiaru. Cykl do
+  odkuwek i odlewów.
+seoTitle: 'G73 na tokarce Fanuc: powtarzanie konturu'
+seoDescription: >-
+  G73 na tokarce Fanuc krok po kroku: jak policzyć U, W i R z naddatku odkuwki,
+  kontur P–Q, dwa programy i porównanie drogi noża w G73 i G71.
+desc: >-
+  Odkuwka i odlew mają już kształt zbliżony do gotowego przedmiotu. **G73**
+  prowadzi nóż po całym konturze kilka razy i za każdym razem przybliża go do
+  wymiaru. Kontur wykańcza **G70**.
+
+
+  **U** i **W** w pierwszym bloku mówią, ile materiału zostaje po pierwszym
+  przejściu, a **R** podaje liczbę przejść. Na frezarce ten sam numer ma inny
+  cykl: wiercenie z łamaniem wióra.
+syntax:
+  fanuc: |-
+    G73 U4. W2. R3
+    G73 P100 Q200 U0.5 W0.1 F0.25
+    N100 ... (początek konturu)
+    ...
+    N200 ... (koniec konturu)
+    G70 P100 Q200
+  sinumerik: |-
+    CYCLE95(...)    ; kontur, warstwy
+    CYCLE952(...)   ; nowsze sterowania
+sinumerik: >-
+  W języku SINUMERIK kontur obrabia CYCLE95 albo CYCLE952. Cykl o zapisie G73
+  jest dostępny w trybie ISO.
+params:
+  - key: U (1. blok)
+    desc: Odsunięcie pierwszego przejścia w osi X, na stronę
+  - key: W (1. blok)
+    desc: Odsunięcie pierwszego przejścia w osi Z
+  - key: R
+    desc: Liczba przejść po konturze
+  - key: P
+    desc: Numer bloku N, w którym kontur się zaczyna
+  - key: Q
+    desc: Numer bloku N, w którym kontur się kończy
+  - key: U (2. blok)
+    desc: Naddatek na wykończenie w osi X, na średnicy
+  - key: W (2. blok)
+    desc: Naddatek na wykończenie w osi Z
+  - key: F
+    desc: Posuw przejść zgrubnych
+pitfalls:
+  - >-
+    G73 użyty na pełnym pręcie. Pierwsze przejście biegnie od razu po konturze,
+    więc na małych średnicach nóż skrawa cały nadmiar materiału naraz.
+  - >-
+    Cały naddatek wpisany w U. Przy 6 mm na stronę i U6. pierwsze przejście
+    tylko dotyka odkuwki. Od naddatku odejmuje się jedno przejście.
+  - >-
+    U podane na średnicy. W pierwszym bloku U jest wartością na stronę, a w
+    drugim na średnicy.
+  - >-
+    Odkuwka z mimośrodem albo nierównym naddatkiem. Pierwsze przejście skrawa
+    wtedy więcej, niż wynika z rachunku, więc naddatek mierzy się w kilku
+    miejscach.
+sources:
+  - id: fanuc-0itc-tokarka
+    where: >-
+      G73 U(Δi) W(Δk) R(d) i drugi blok z P i Q, Δi w promieniu, d jako liczba
+      przejść, odsunięcie pierwszego przejścia Δi + Δu/2, przeznaczenie do
+      odkuwek i odlewów, parametry 5135 i 5136
+    loc: rozdz. 13.2.3
+  - id: haas-g73-tokarka
+    where: >-
+      materiał wstępnie ukształtowany, równe przybliżanie kolejnych przejść
+      I/(D−1) i K/(D−1)
+  - id: sinumerik-iso-t
+    where: G70–G76 w trybie ISO, w tym G73
+    loc: rozdz. 4.1.2, s. 79–85
+  - id: fanuc-0if-tokarka
+    where: numery P i Q, korekcja promienia poza blokami P–Q, cykl G70
+    loc: rozdz. 4.2, s. 53–74
+example:
+  src: |-
+    (SUROWKA: ODKUWKA FI60, CZOLO SPLANOWANE)
+    G18 G21 G40 G80 G99
+    G54
+    T0101 (NOZ R0.8)
+    G50 S2500
+    G96 S200 M03
+    G00 X62. Z2.
+    G73 U4. W2. R3
+    G73 P100 Q200 U0.5 W0.1 F0.25
+    N100 G00 X30.
+    G01 Z-20. F0.15
+    X48.
+    Z-40.
+    N200 X62.
+    G70 P100 Q200
+    G00 X100. Z50.
+    M05
+    M30
+  simulate: true
+  mode: ''
+  dialect: ''
+  stock:
+    discriminant: false
+---
+Odkuwka ma prawie gotowy kształt, a naddatek otacza ją równą warstwą. Cykl G71 dzieliłby cały obszar na warstwy równoległe do osi, więc nóż często poruszałby się poza materiałem. Cykl **G73** prowadzi nóż **po całym konturze** i powtarza ten ruch kilka razy, za każdym razem bliżej wymiaru.
+
+## Kiedy G73, a kiedy G71 \{#kiedy-g73}
+
+* Odkuwka, odlew albo przedmiot po wcześniejszym toczeniu: **G73**, bo naddatek jest podobny na całym konturze.
+* Pełny pręt: **G71** albo **G72**, bo na małych średnicach naddatek jest wielokrotnie większy.
+
+<Note kind="warn">
+  Nie używaj G73 na pełnym pręcie. Przy wałku ⌀30 z pręta ⌀60 i zapisie `U4.` pierwsze przejście skrawa na stronę 15 − 4 − 0,25 = 10,75 mm.
+</Note>
+
+## Zapis w Fanuc \{#zapis-fanuc}
+
+<Code>
+  ```
+  G00 X62. Z2. (punkt początkowy)
+  G73 U4. W2. R3 (podział naddatku)
+  G73 P100 Q200 U0.5 W0.1 F0.25 (kontur)
+  N100 G00 X30. (początek konturu)
+  G01 Z-20. F0.15
+  X48.
+  Z-40.
+  N200 X62. (koniec konturu)
+  G70 P100 Q200 (wykończenie)
+  ```
+</Code>
+
+Kontur jest taki sam jak na karcie [G71 i G70](/kody/g71-g70#budowa-konturu), tam znajdziesz też jego budowę krok po kroku. Nowy jest pierwszy blok. Dotknij adresu, aby zobaczyć, co oznacza.
+
+<Diagram id="g73t-adresy" />
+
+| Adres          | Znaczenie                                          |
+| -------------- | -------------------------------------------------- |
+| **U** (blok 1) | Odsunięcie pierwszego przejścia w osi X, na stronę |
+| **W** (blok 1) | Odsunięcie pierwszego przejścia w osi Z            |
+| **R** (blok 1) | Liczba przejść                                     |
+| **P**, **Q**   | Numery pierwszego i ostatniego bloku konturu       |
+| **U** (blok 2) | Naddatek na wykończenie w osi X, na średnicy       |
+| **W** (blok 2) | Naddatek na wykończenie w osi Z                    |
+| **F** (blok 2) | Posuw przejść zgrubnych                            |
+
+## Skąd wziąć U, W i R \{#skad-u-w-r}
+
+Zacznij od odkuwki. Wałek z przykładu ma 6 mm naddatku na stronę i 3 mm na czołach stopni:
+
+1. Wybierz liczbę przejść. Trzy przejścia to `R3`.
+2. Podziel naddatek: 6 : 3 = 2 mm na stronę i 3 : 3 = 1 mm w osi Z. Tyle przypada na jedno przejście.
+3. Odejmij jedno przejście, bo U i W mówią, ile zostaje **po pierwszym**: 6 − 2 = 4 i 3 − 1 = 2.
+4. Zapisz blok: `G73 U4. W2. R3`.
+
+Sterowanie samo zmniejsza to odsunięcie w następnych przejściach:
+
+| Przejście | Oś X, na stronę | Oś Z |
+| --------- | --------------- | ---- |
+| 1         | 4 mm            | 2 mm |
+| 2         | 2 mm            | 1 mm |
+| 3         | 0 mm            | 0 mm |
+
+Do każdej wartości sterowanie dodaje jeszcze naddatek na wykończenie z drugiego bloku. Po trzecim przejściu zostaje więc 0,25 mm na stronę i 0,1 mm na czołach.
+
+Na rysunku zmień naddatek i liczbę przejść. Przełącznik pokazuje tę samą odkuwkę w cyklu G71.
+
+<Diagram id="g73t-naddatek" />
+
+Dla odkuwki z przykładu nóż przechodzi z posuwem 174 mm w G73 i 281 mm w G71. Im mniejszy naddatek, tym większa różnica.
+
+## Przykład 1: wałek z odkuwki \{#przyklad-stopnie}
+
+Symulator nie zna kształtu odkuwki i pokazuje pełny pręt ⌀60. Obserwuj tor noża: trzy razy ten sam kontur, a potem G70.
+
+<Sim mode="lathe" caption="Trzy przejścia zgrubne po konturze, każde bliżej wymiaru, i G70 na wymiar z rysunku.">
+  ```
+  (SUROWKA: ODKUWKA FI60, CZOLO SPLANOWANE)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S200 M03
+  G00 X62. Z2.
+  G73 U4. W2. R3
+  G73 P100 Q200 U0.5 W0.1 F0.25
+  N100 G00 X30.
+  G01 Z-20. F0.15
+  X48.
+  Z-40.
+  N200 X62.
+  G70 P100 Q200
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Przykład 2: odkuwka z promieniami \{#przyklad-promienie}
+
+Łuki zapisuje się w konturze tak samo jak w G71. Przed G70 program włącza \[\[G42]], bo na łukach potrzebna jest korekcja promienia naroża.
+
+<Sim mode="lathe" caption="Kontur z promieniami R3 powtórzony trzy razy. Korekcję G42 włącza blok przed G70.">
+  ```
+  (SUROWKA: ODKUWKA FI60, CZOLO SPLANOWANE)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S200 M03
+  G00 X62. Z2.
+  G73 U4. W2. R3
+  G73 P100 Q200 U0.5 W0.1 F0.25
+  N100 G00 X30.
+  G01 Z-17. F0.15
+  G02 X36. Z-20. R3.
+  G01 X42.
+  G03 X48. Z-23. R3.
+  G01 Z-40.
+  N200 X62.
+  G00 X64. Z4.
+  G42 G00 X62. Z2.
+  G70 P100 Q200
+  G40 G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Ten sam numer na frezarce \{#frezarka}
+
+Na frezarce kod \[\[G73]] to cykl wiercenia z łamaniem wióra i adresem Q. Numer jest ten sam, ale cykle nie mają ze sobą nic wspólnego.
+
+## Fanuc i Sinumerik \{#sinumerik}
+
+Na sterowaniu Haas ten cykl zapisuje się w jednym bloku: I i K zastępują U i W z pierwszego bloku, a D podaje liczbę przejść. W języku SINUMERIK kontur obrabia **CYCLE95** albo **CYCLE952**, a zapis G73 jest dostępny w trybie ISO.

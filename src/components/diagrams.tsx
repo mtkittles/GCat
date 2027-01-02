@@ -9,7 +9,7 @@ import {
 } from "./figs2";
 import { ChipAreaDiag, FeedsDiag, HelixFeedDiag, KappaDiag, PitchDiag, RampDiag, TapChamferDiag } from "./figs-slownik";
 import { BoreExit, CornerStop, G92vsG54, LocalZero, RotaryAxes, RotationG68, TcpC90, TiltPlane } from "./figs3";
-import { AdresyG71, KonturG71, SrodekObrotu, UkladLokalny } from "./figs-lazy";
+import { AdresyG71, AdresyG72, AdresyG73, CyklProsty, DoborG73, KonturG71, KonturG72, SrodekObrotu, StozekR, UkladLokalny } from "./figs-lazy";
 import { f0Figs } from "./lesson/figs-f0";
 import { pFigs } from "./lesson/figs-p";
 import { f1Figs } from "./lesson/figs-f1";
@@ -126,4 +126,10 @@ export const diagrams: Record<string, () => ReactNode> = {
   "g52-uklady": () => <UkladLokalny />,
   "g71-adresy": () => <AdresyG71 />,
   "g71-kontur": () => <KonturG71 />,
+  "g72-adresy": () => <AdresyG72 />,
+  "g72-kontur": () => <KonturG72 />,
+  "g73t-adresy": () => <AdresyG73 />,
+  "g73t-naddatek": () => <DoborG73 />,
+  "g90t-cykl": () => <CyklProsty />,
+  "g90t-stozek": () => <StozekR />,
 };

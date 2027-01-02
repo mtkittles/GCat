@@ -134,6 +134,19 @@ Dziesięć kart. Pilnuje ich `tests/karty-cykle.test.ts`.
 | g90-g94-t | `kody/g90-g94-t` | stożek „różnica promieni” bez znaku, „koniec w Z” | R ze znakiem: promień na początku minus promień na końcu, współrzędna końcowa | bez nowego twierdzenia | zrobione |
 | tabela kodów | `reference.json` | G82 prowadził do karty G81–G83; „gwintowanie” przy G32–G34 i G76 | G82 prowadzi do swojej karty; toczenie gwintu, korekcja promienia, wyłączenie cyklu | bez nowego twierdzenia | zrobione |
 
+## Cykle tokarskie, PR 1 z 2: G72, G73, G90, G92, G94
+
+Układ kart jak w G71/G70 (`docs/karty-kodow.md` §1a). Pilnują ich `tests/cykle-g72-g73.test.ts`, `tests/cykle-proste.test.ts` i `tests/g73-tokarka.test.ts`.
+
+| ID | Plik | Przed | Po | Źródło | Status |
+|---|---|---|---|---|---|
+| g72 | `kody/g72`, lekcja T5.2 | opis i tabela adresów, bez artykułu; stożek w przykładzie bez korekcji promienia | dwa adresy W, kontur od uchwytu do czoła w czterech krokach, G41 przed G70, wybór między G71 a G72, trzy programy, dwie grafiki; w T5.2 grafika „Kontur blok po bloku” | fanuc-0itd-tokarka, rozdz. 4.2.2, s. 75–76 | zrobione |
+| g73-t | nowa karta `kody/g73-t` | G73 na tokarce miał jedno zdanie na karcie frezarskiej | rachunek U, W i R z naddatku odkuwki, porównanie drogi noża z G71, ostrzeżenie przed pełnym prętem, dwa programy, dwie grafiki | fanuc-0itc-tokarka, rozdz. 13.2.3; haas-g73-tokarka | zrobione |
+| g90-g94-t | `kody/g90-g94-t` | opis i tabela adresów, bez artykułu | jeden blok jako cztery ruchy, wartości modalne, rachunek R od punktu początkowego, gwint M30 × 1,5 w sześciu przejściach, trzy programy, dwie grafiki | fanuc-0itd-tokarka, rozdz. 4.1, s. 38–58; sandvik-wzory-gwinty | zrobione |
+| symulator, G73 | `src/lib/parser` | na tokarce G73 był czytany jako wiercenie i zgłaszał brak Z i R | cykl powtarzania konturu: kolejne przejścia przybliżają się o U/(R − 1) i W/(R − 1) | fanuc-0itc-tokarka; haas-g73-tokarka | zrobione |
+| symulator, R w G90, G92, G94 | `src/lib/parser` | R znikało w następnych blokach, więc drugie przejście stożka było walcem | X, Z i R są modalne do zmiany kodu ruchu; tory dotychczasowych programów tokarskich bez zmiany | fanuc-0itd-tokarka, s. 57 | zrobione |
+| tabela kodów | `reference.json`, podpowiedzi edytora | G73, G90, G92 i G94 bez znaczenia tokarskiego albo w jednym wierszu | osobny wiersz dla tokarki z odnośnikiem do właściwej karty | bez nowego twierdzenia | zrobione |
+
 ## Odstępstwa od raportu
 
 | ID | Uwaga z raportu | Decyzja | Powód |
@@ -146,13 +159,14 @@ Dziesięć kart. Pilnuje ich `tests/karty-cykle.test.ts`.
 ## Do weryfikacji
 
 - Karty bez żadnego źródła (dalsze części paczki 4): g31, g43-4, g68-2-g53-1, m00-m01, m19, m41-m44, m48-m49, cycle800, traori.
-- Nagłówek kursu ma G21 w jednej linii z G90, G94 i G17, a instrukcja Fanuc (B-64304EN/03, rozdz. 8.2) podaje G20 i G21 w osobnym bloku. Karta G20/G21 o tym mówi, zmiana nagłówka w lekcjach wymaga decyzji.
+- Nagłówek kursu zostaje jako `G21 G90 G94 G17` w jednej linii (decyzja Łukasza z 2.01.2027). Karta G20/G21 mówi, że instrukcja Fanuc podaje G20 i G21 w osobnym bloku.
 - `sinumerik-a3` znane z fragmentów, strony nie otwarto.
 - T17: FALX w CYCLE95 (promień czy średnica) i parametry CYCLE952 w danej wersji; M01 (wydanie normy przy Rz i λc).
 - `/kalkulator/czas-obrobki`: czy dojazd po wymianie narzędzia nie jest liczony dwa razy (paczka 8).
 - Źródła znane z fragmentów, nieotwarte w całości: `haas-g43`, `sandvik-rowki-zewnetrzne`, `_ZSD[0]` w `sinumerik-cycles`, jednostka prędkości w `hoffmann-hsse-8`.
 - „Spirala” w opisach innych programów galerii, kart, haseł i Technologii: paczki 4–6 i 8.
-- `sinumerik-v1` (G34, G35) znane z fragmentów.
+- `sinumerik-v1` (G34, G35), `fanuc-0itc-tokarka` i `haas-g73-tokarka` (G73 na tokarce) znane z fragmentów.
+- Symulator nie ma półfabrykatu o kształcie odkuwki, karta G73 pokazuje pełny pręt i mówi o tym w tekście.
 - Nawiertaki w galerii programów mają S1900–S2500 i F150, a kurs S600 F36 dla 1.4301: sprawdzić materiał każdego programu (paczka 8).
 - Symulator nie ma wytaczadła na frezarce: w programach z G85 i G76 pokazuje frez walcowy (osobna decyzja, zmiana w symulatorze).
 - Wytaczanie w programie `kolnierz-g72` nadal bez korekcji promienia (paczka 8).

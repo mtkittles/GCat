@@ -21,7 +21,7 @@ export default function RefTables() {
         <div className="overflow-x-auto"><table className="code-table">
           <thead><tr><th>Kod</th><th>Działanie</th><th className="text-center">Frez</th><th className="text-center">Tok</th></tr></thead>
           <tbody>{reference.g.map(([code, desc, slug, mill, lathe]) => (
-            <tr key={code}><td><Code code={code} slug={slug} /></td><td>{desc}</td><td className="text-center">{mill ? "●" : "–"}</td><td className="text-center">{lathe ? "●" : "–"}</td></tr>
+            <tr key={code + slug}><td><Code code={code} slug={slug} /></td><td>{desc}</td><td className="text-center">{mill ? "●" : "–"}</td><td className="text-center">{lathe ? "●" : "–"}</td></tr>
           ))}</tbody>
         </table></div>
       </section>

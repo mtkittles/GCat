@@ -17,63 +17,72 @@ related:
   - g76
 variesBy: system kodów
 short: >-
-  Na tokarce Fanuc w systemie A: G90 wykonuje jedno przejście wzdłużne, G92
-  jedno przejście gwintu, G94 jedno przejście poprzeczne.
+  Jeden blok zamiast czterech: G90 toczy wzdłużnie, G94 poprzecznie, a G92
+  wykonuje jedno przejście gwintu. Dotyczy tokarek Fanuc w systemie A.
 seoTitle: G90 G92 G94 — proste cykle tokarskie Fanuc (system A)
+seoDescription: >-
+  G90, G92 i G94 na tokarce Fanuc krok po kroku: cztery ruchy w jednym bloku,
+  kolejne przejścia, rachunek R dla stożka, gwint i trzy programy.
 desc: >-
-  Każdy blok to cztery ruchy: dojazd na średnicę, skrawanie, wyjście i powrót
-  ruchem szybkim do punktu początkowego.
+  Każdy blok to cztery ruchy: dojazd, skrawanie, wyjście z materiału i powrót do
+  punktu początkowego. **G90** toczy wzdłużnie, **G94** poprzecznie, a **G92**
+  wykonuje jedno przejście gwintu o skoku F.
 
 
-  **G90 X_ Z_ F_** toczy na średnicę X do współrzędnej końcowej Z, a z adresem
-  **R** toczy stożek. Cykl jest modalny: kolejne bloki mogą mieć samo X. **G92
-  X_ Z_ F_** wykonuje jedno przejście gwintu o skoku F, a każde kolejne X to
-  następna głębokość. **G94 X_ Z_ F_** planuje czoło do Z.
+  Cykle są modalne. W następnych blokach wystarczy nowa średnica albo nowe Z.
 
 
-  W systemie A wymiary przyrostowe zapisuje się adresami **U** i **W**, a nie
-  kodem G91. Na frezarce te same numery znaczą co innego: G90 to wymiarowanie
-  absolutne, G92 ustawienie układu, G94 posuw na minutę.
-
-
-  W systemie B te same cykle mają numery **G77** (toczenie), **G78** (gwint) i
-  **G79** (planowanie), a w systemie C **G20**, **G21** i **G24**. Numer systemu
-  ustala parametr sterowania. Sprawdź go w instrukcji konkretnej serii, zanim
-  przeniesiesz program między maszynami.
+  Na frezarce te same numery znaczą co innego: G90 to wymiarowanie absolutne,
+  G92 ustawienie układu, a G94 posuw na minutę.
 syntax:
   fanuc: |-
     G90 X_ Z_ (R_) F_
-    G92 X_ Z_ (R_) F_
     G94 X_ Z_ (R_) F_
+    G92 X_ Z_ (R_) F_
   sinumerik: |-
     brak bezpośrednich odpowiedników:
     CYCLE95 (toczenie), CYCLE97 (gwint)
 sinumerik: >-
-  Sinumerik nie ma prostych cykli jednoprzejściowych. Toczenie wykonuje
-  **CYCLE95**, toczenie gwintu **CYCLE97** (nowsze: CYCLE99), albo zapisuje się
+  Język SINUMERIK nie ma prostych cykli jednoprzejściowych. Toczenie wykonuje
+  CYCLE95, toczenie gwintu CYCLE97 (nowsze: CYCLE99), albo zapisuje się
   przejścia blokami G1.
 params:
   - key: X
-    desc: średnica końcowa przejścia
+    desc: Średnica na końcu przejścia. W zapisie przyrostowym U
   - key: Z
-    desc: współrzędna końcowa przejścia w osi Z
+    desc: Współrzędna Z na końcu przejścia. W zapisie przyrostowym W
   - key: R
-    desc: 'stożek: promień na początku minus promień na końcu przejścia, ze znakiem'
+    desc: >-
+      Stożek. W G90 i G92 promień na początku przejścia minus promień na końcu,
+      w G94 różnica w osi Z
   - key: F
-    desc: posuw [mm/obr], a w G92 skok gwintu
+    desc: Posuw [mm/obr], a w G92 skok gwintu
 pitfalls:
+  - >-
+    R stożka policzone tylko z rysunku. Przejście zaczyna się przed czołem, więc
+    stożek jest zbyt płaski.
+  - >-
+    Cykl bez wyłączenia. Dopóki działa G90, G92 albo G94, każdy blok z nowym X
+    lub Z wykonuje całe przejście. Cykl wyłącza kod G00.
   - >-
     Program z tokarki w systemie A na frezarce albo na tokarce w systemie B lub
     C wywoła inne funkcje.
   - >-
-    W G92 obroty muszą być stałe (G97) i takie same we wszystkich przejściach.
-    Przy G96 zmieniałyby się ze średnicą i skok byłby niewłaściwy.
+    G92 z G96. Obroty muszą być stałe (G97) i takie same we wszystkich
+    przejściach, inaczej skok będzie niewłaściwy.
 sources:
+  - id: fanuc-0itd-tokarka
+    where: >-
+      cztery ruchy G90, G92 i G94, znaki i zakres R, adresy modalne X, Z i R,
+      wyłączenie cyklu, brak korekcji promienia w G92, fazowanie końca gwintu
+    loc: rozdz. 4.1, s. 38–58; parametry 5130 i 5131
   - id: fanuc
     where: G90, G92, G94 na tokarce — format i odpowiedniki w systemach B i C
     loc: >-
       rozdz. 3.2, tab. 3.2, s. 78 (B — G77/G78/G79, C — G20/G21/G24); rozdz. 4,
       s. 90; parametry 5130–5131 — rozdz. 7.2.22, s. 238
+  - id: sandvik-wzory-gwinty
+    where: rozkład głębokości przejść, przykład dla skoku 1,5 mm i sześciu przejść
   - id: fanuc-0if-tokarka
     where: >-
       G32: te same obroty od pierwszego do ostatniego przejścia, niedokładny
@@ -82,18 +91,20 @@ sources:
     loc: rozdz. 3.2, s. 24–27
 example:
   src: |-
+    (SUROWKA: PRET FI60)
     G18 G21 G40 G80 G99
     G54
-    T0101
-    G97 S1200 M03
-    G00 X52. Z2.
-    G90 X46. Z-40. F0.25
-    X42.
-    X38.
-    G00 X54. Z2.
-    G94 X20. Z-1. F0.2
-    Z-2.
-    G00 X100. Z100.
+    T0101 (NOZ R0.8)
+    G50 S2500
+    G96 S200 M03
+    G00 X62. Z2.
+    G94 X-1.6 Z0. F0.2
+    G90 X56. Z-40. F0.25
+    X52.
+    X48.
+    X44. Z-20.
+    X40.
+    G00 X100. Z50.
     M05
     M30
   simulate: true
@@ -102,3 +113,182 @@ example:
   stock:
     discriminant: false
 ---
+Jedno przejście tokarskie to zwykle cztery bloki: dojazd na średnicę, skrawanie, wyjście z materiału i powrót. Proste cykle zapisują je w **jednym bloku**. Przydają się tam, gdzie wystarczy kilka przejść i nie opłaca się opisywać konturu dla G71.
+
+## Jeden blok, cztery ruchy \{#cztery-ruchy}
+
+Te dwa zapisy dają ten sam tor noża:
+
+<Code>
+  ```
+  G00 X56. (1. dojazd na średnicę)
+  G01 Z-40. F0.25 (2. skrawanie)
+  X62. (3. wyjście z materiału)
+  G00 Z2. (4. powrót)
+  ```
+</Code>
+
+<Code>
+  ```
+  G90 X56. Z-40. F0.25 (cztery ruchy)
+  ```
+</Code>
+
+Punkt, w którym nóż jest przed cyklem, to **punkt początkowy**. Po każdym bloku nóż wraca właśnie tam. Na rysunku wybierz cykl i blok, a potem włącz „Odtwórz”.
+
+<Diagram id="g90t-cykl" />
+
+Cykle różnią się kierunkiem skrawania i jednym ruchem:
+
+* **G90** skrawa wzdłuż osi Z, a **G94** w osi X, w stronę osi obrotu. Oba wychodzą z materiału z posuwem.
+* **G92** skrawa wzdłuż osi Z z posuwem równym skokowi gwintu, a z materiału wychodzi **ruchem szybkim**.
+
+## Co zapisujesz w bloku \{#zapis-bloku}
+
+| Adres | Znaczenie                                                                              |
+| ----- | -------------------------------------------------------------------------------------- |
+| **X** | Średnica, na której kończy się przejście                                               |
+| **Z** | Współrzędna Z, na której kończy się przejście                                          |
+| **R** | Tylko dla stożka: różnica promieni na początku i na końcu przejścia. W G94 różnica w Z |
+| **F** | Posuw na obrót, a w G92 skok gwintu                                                    |
+
+W systemie A wymiary przyrostowe zapisuje się adresami **U** i **W**. Z punktu X62 Z2 zapis `G90 U-6. W-42.` oznacza to samo co `G90 X56. Z-40.`
+
+## Następne przejścia \{#nastepne-przejscia}
+
+Cykl jest modalny, a razem z nim wartości X, Z i R. W następnym bloku zapisujesz tylko to, co się zmienia:
+
+<Code>
+  ```
+  G00 X62. Z2. (punkt początkowy)
+  G90 X56. Z-40. F0.25 (przejście 1)
+  X52. (przejście 2)
+  X48. (przejście 3)
+  G00 X100. Z50. (koniec cyklu)
+  ```
+</Code>
+
+Każdy z bloków `X52.` i `X48.` wykonuje pełne cztery ruchy. Cykl wyłącza inny kod ruchu, tutaj G00. Bez G00 blok `X100. Z50.` byłby jeszcze jednym przejściem G90.
+
+## Stożek: skąd wziąć R \{#stozek}
+
+R to promień na początku przejścia minus promień na jego końcu. Przejście zaczyna się na Z punktu początkowego, czyli **przed czołem**, dlatego nie wystarczy różnica z rysunku. Stożek z przykładu ma ⌀40 na czole i ⌀48 na Z−20:
+
+1. Różnica promieni z rysunku: (40 − 48) : 2 = −4 mm na długości 20 mm.
+2. Przejście z Z2 do Z−20 ma 22 mm długości.
+3. Na tej długości promień zmienia się proporcjonalnie więcej: −4 · 22 : 20 = −4,4 mm.
+4. Zapisz blok: `G90 X48. Z-20. R-4.4`. Adres X to średnica na **końcu** przejścia.
+
+| Kształt zewnętrzny           | Znak R |
+| ---------------------------- | ------ |
+| średnica rośnie ku uchwytowi | minus  |
+| średnica maleje ku uchwytowi | plus   |
+
+Z wartością −4 stożek byłby zbyt płaski, a na czole miałby ⌀40,73 zamiast ⌀40. Sprawdź to na rysunku, zmieniając punkt początkowy.
+
+<Diagram id="g90t-stozek" />
+
+## Przykład 1: wałek ze stopniem \{#przyklad-walek}
+
+Najpierw G94 planuje czoło, a potem G90 toczy dwa stopnie. Przy zmianie długości w bloku pojawia się nowe Z.
+
+<Sim mode="lathe" caption="Planowanie czoła cyklem G94, trzy przejścia G90 na długości 40 mm i dwa na długości 20 mm.">
+  ```
+  (SUROWKA: PRET FI60)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S200 M03
+  G00 X62. Z2.
+  G94 X-1.6 Z0. F0.2
+  G90 X56. Z-40. F0.25
+  X52.
+  X48.
+  X44. Z-20.
+  X40.
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Przykład 2: stożek \{#przyklad-stozek}
+
+Wartość R zostaje w następnych blokach, więc wszystkie przejścia mają tę samą pochyłość. Zmienia się tylko średnica na końcu: 54, 50 i 48 mm.
+
+<Sim mode="lathe" caption="Trzy przejścia z R−4,4. Ostatnie daje stożek od ⌀40 na czole do ⌀48 na Z−20.">
+  ```
+  (SUROWKA: PRET FI50)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S200 M03
+  G00 X56. Z2.
+  G90 X54. Z-20. R-4.4 F0.25
+  X50.
+  X48.
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Przykład 3: gwint M30 × 1,5 \{#przyklad-gwint}
+
+W G92 każdy blok to jedno przejście gwintu. Średnice maleją coraz wolniej, żeby przekrój wióra był podobny. Nóż kończy przejście w rowku wybiegowym, a obroty są stałe (\[\[G97]]).
+
+<Sim mode="lathe" caption="Rowek wybiegowy, a potem sześć przejść gwintu o skoku 1,5 mm, od ⌀29,55 do ⌀28,16.">
+  ```
+  (SUROWKA: PRET FI30)
+  G18 G21 G40 G80 G99
+  G54
+  T0303 (NOZ DO ROWKOW 3MM)
+  G97 S600 M03
+  G00 X34. Z-25.
+  G01 X26. F0.08
+  G00 X34.
+  Z-23.
+  G01 X26.
+  G00 X34.
+  T0404 (NOZ DO GWINTU 60 ST.)
+  G97 S800 M03
+  G00 X34. Z5.
+  G92 X29.55 Z-22. F1.5
+  X29.18
+  X28.84
+  X28.57
+  X28.35
+  X28.16
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+W G92 nie stosuje się korekcji promienia naroża. Gdy chcesz, żeby sterowanie samo podzieliło głębokość na przejścia, użyj cyklu [G76](/kody/g76).
+
+## Prosty cykl czy G71 \{#prosty-cykl-czy-g71}
+
+| Sytuacja                               | Lepszy wybór |
+| -------------------------------------- | ------------ |
+| jeden stopień, dwa albo trzy przejścia | G90          |
+| planowanie czoła w kilku przejściach   | G94          |
+| kilka stopni, fazy i promienie         | G71 z G70    |
+
+## System kodów A, B i C \{#systemy-kodow}
+
+Numery zależą od systemu kodów ustawionego w parametrze sterowania:
+
+| System | Toczenie wzdłużne, gwint, toczenie poprzeczne |
+| ------ | --------------------------------------------- |
+| **A**  | G90, G92, G94                                 |
+| **B**  | G77, G78, G79                                 |
+| **C**  | G20, G21, G24                                 |
+
+Sprawdź system w instrukcji konkretnej maszyny, zanim przeniesiesz program.
+
+## Fanuc i Sinumerik \{#sinumerik}
+
+Język SINUMERIK nie ma prostych cykli jednoprzejściowych. Kilka przejść zapisuje się blokami `G0` i `G1`, kontur obrabia **CYCLE95**, a gwint **CYCLE97** albo nowszy **CYCLE99**.

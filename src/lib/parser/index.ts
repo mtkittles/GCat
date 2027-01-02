@@ -268,6 +268,8 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       desc.push(`Układ współrzędnych ${wcsLabel(s)}${isZero(off) ? "" : ` — zero w ${vec(off)} maszyny`}`);
     };
 
+    const prosty = (code: 90 | 92 | 94) => ({ code, end: s.lcycle?.end ?? { ...state.prog }, r: s.lcycle?.r ?? 0 });
+
     for (const g of gs) {
       switch (g) {
         case 0: case 1: case 2: case 3:
@@ -396,20 +398,24 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         // Tokarka Fanuc (system kodów A): G98 — posuw mm/min, G99 — posuw mm/obr.
         case 98: cycleRetract = 98; if (s.cycle) s.cycle = { ...s.cycle, retract: 98 }; if (dia) { s.feedMode = 94; desc.push("Posuw w mm/min (G98, tokarka)"); } else desc.push("Powrót do punktu początkowego w cyklu (G98)"); break;
         case 99: cycleRetract = 99; if (s.cycle) s.cycle = { ...s.cycle, retract: 99 }; if (dia) { s.feedMode = 95; desc.push("Posuw w mm/obr (G99, tokarka)"); } else desc.push("Powrót do płaszczyzny R w cyklu (G99)"); break;
-        case 73: case 81: case 82: case 83: case 84: case 85: case 86: case 89: cycleCode = g; break;
+        case 73:
+          if (dia) desc.push(words.some((w) => w.letter === "P") ? "Cykl powtarzania konturu G73 — kontur i naddatki" : "Cykl powtarzania konturu G73 — odsunięcie pierwszego przejścia i liczba przejść");
+          else cycleCode = g;
+          break;
+        case 81: case 82: case 83: case 84: case 85: case 86: case 89: cycleCode = g; break;
         // G87 (wytaczanie wsteczne) i G88 (z ręcznym wycofaniem) — tor jak G86: posuw w dół, wycofanie szybkie
         case 87: case 88: cycleCode = 86; desc.push(`Cykl wytaczania G${g} — tor pokazany jak G86`); break;
         case 90:
-          if (latheA) { s.lcycle = { code: 90, end: { ...state.prog }, r: 0 }; desc.push("Cykl toczenia wzdłużnego G90 (system A)"); }
+          if (latheA) { s.lcycle = prosty(90); desc.push("Cykl toczenia wzdłużnego G90 (system A)"); }
           else { s.absolute = true; desc.push("Wymiarowanie absolutne (G90)"); }
           break;
         case 92:
-          if (latheA) { s.lcycle = { code: 92, end: { ...state.prog }, r: 0 }; desc.push("Cykl gwintowania G92 — jedno przejście na blok"); }
+          if (latheA) { s.lcycle = prosty(92); desc.push("Cykl gwintowania G92 — jedno przejście na blok"); }
           else desc.push("Ustawienie układu współrzędnych w bieżącym punkcie (G92)");
           break;
         case 91: s.absolute = false; desc.push("Wymiarowanie przyrostowe (G91)"); break;
         case 94:
-          if (latheA) { s.lcycle = { code: 94, end: { ...state.prog }, r: 0 }; desc.push("Cykl toczenia poprzecznego (planowania) G94"); }
+          if (latheA) { s.lcycle = prosty(94); desc.push("Cykl toczenia poprzecznego (planowania) G94"); }
           else { s.feedMode = 94; desc.push("Posuw w mm/min (G94)"); }
           break;
         case 95: s.feedMode = 95; desc.push("Posuw w mm/obr (G95)"); break;
@@ -617,7 +623,8 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     };
 
     // Tokarka, system A: cykl pojedynczy G90 / G92 / G94 — każdy blok z adresem osi to cały cykl
-    // (dojazd, skrawanie, wycofanie, powrót do punktu startu). Pominięte osie biorą wartość z poprzedniego cyklu.
+    // (dojazd, skrawanie, wycofanie, powrót do punktu startu). Pominięte osie i R biorą wartość z poprzedniego cyklu:
+    // X(U), Z(W) i R są modalne i wspólne dla G90, G92 i G94, aż do G00–G03 (FANUC B-64304EN-1/01, 4.1, s. 57).
     const lc = s.lcycle;
     const lcAxis = ["X", "Z", "U", "W"].some((l) => get(l) !== undefined);
     if (latheA && lc && lcAxis) {
@@ -626,7 +633,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       const X = get("X"), Z = get("Z"), U = get("U"), W = get("W");
       if (X !== undefined) progEnd.x = s.absolute ? X : state.prog.x + X; else if (U !== undefined) progEnd.x = state.prog.x + U;
       if (Z !== undefined) progEnd.z = s.absolute ? Z : state.prog.z + Z; else if (W !== undefined) progEnd.z = state.prog.z + W;
-      const R = get("R") ?? (X === undefined && Z === undefined && U === undefined && W === undefined ? lc.r : 0);
+      const R = get("R") ?? lc.r;
       const end: Vec3 = { ...progEnd }; applyFrames(end, s);
       const P = (x: number, z: number): Vec3 => ({ ...st0, x, z });
       if (s.feed === null) errors.push(`Cykl G${lc.code} bez posuwu F.`);
@@ -721,7 +728,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
 
     // Bloki ustawiające układ współrzędnych albo rejestry nie wykonują ruchu,
     // mimo że zawierają adresy osi. W G04 adres X to czas postoju, nie oś.
-    const noMotion = !!kwTrans || !!kwOther || !!c800 || gs.some((g) => g === 4 || g === 52 || g === 68 || g === 68.2 || g === 53.1 || g === 10 || g === 92 || g === 65 || g === 22 || (dia && g >= 70 && g <= 76 && g !== 73));
+    const noMotion = !!kwTrans || !!kwOther || !!c800 || gs.some((g) => g === 4 || g === 52 || g === 68 || g === 68.2 || g === 53.1 || g === 10 || g === 92 || g === 65 || g === 22 || (dia && g >= 70 && g <= 76));
 
     // Ruch
     // Pełny okrąg zapisuje się samym wektorem I/J/K, bez współrzędnych końcowych —
@@ -834,7 +841,7 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
   const src = source.split(/\r?\n/);
   const clean = (l: string) => l.replace(/\([^)]*\)/g, "").replace(/;.*$/, "").toUpperCase();
   const isCall = (c: string) => /M0*98(?!\d)/.test(c);
-  const latheCycle = (c: string) => c.match(/G0*(7[012456])(?!\d)/);
+  const latheCycle = (c: string) => c.match(/G0*(7[0-6])(?!\d)/);
   const hasLatheCycle = dia && src.some((l) => latheCycle(clean(l)));
   if (!src.some((l) => isCall(clean(l))) && !hasLatheCycle) {
     src.forEach((raw, i) => step(raw, i));
@@ -851,11 +858,12 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
     const callErrors = new Map<number, string>();
     let guard = 0;
 
-    // ---- Cykle tokarskie Fanuc: G71 (wzdłużny), G72 (poprzeczny), G70 (wykańczający) ----
+    // ---- Cykle tokarskie Fanuc: G71 (wzdłużny), G72 (poprzeczny), G73 (powtarzanie konturu), G70 (wykańczający) ----
     const skip = new Set<number>();
     const nIndex = new Map<number, number>();
     src.forEach((l, i) => { const m = clean(l).match(/^\s*N0*(\d+)/); if (m && !nIndex.has(Number(m[1]))) nIndex.set(Number(m[1]), i); });
     const depth: Record<number, { d: number; e: number }> = {};
+    let powt = { i: 0, k: 0, n: 1 }; // G73, pierwszy blok: odsunięcie w X (promień) i w Z, liczba przejść
     const num = (c: string, L: string) => { const m = c.match(new RegExp(`${L}\\s*(-?\\d*\\.?\\d+)`)); return m ? Number(m[1]) : undefined; };
     const profileRange = (c: string, i: number): [number, number] | null => {
       const pn = num(c, "P"), qn = num(c, "Q");
@@ -961,6 +969,11 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
       const start = { ...state.pos };
       if (code === 74 || code === 75) { peckCycle(code, i, c, start); return; }
       if (code === 76) { threadCycle(i, c, start); return; }
+      if (code === 73 && num(c, "P") === undefined) {
+        // wartości są modalne: pominięty adres zostawia poprzednią (B-64114EN/01, 13.2.3)
+        powt = { i: num(c, "U") ?? powt.i, k: num(c, "W") ?? powt.k, n: Math.max(1, Math.round(num(c, "R") ?? powt.n)) };
+        return;
+      }
       if (code !== 70 && num(c, "P") === undefined) {
         // pierwszy blok: głębokość skrawania (G71 U, G72 W) i wycofanie R
         const d = num(c, code === 71 ? "U" : "W"), e = num(c, "R");
@@ -1019,6 +1032,24 @@ export function parseProgram(source: string, opts: ParseOptions = {}, start?: Ma
         return null;
       };
       let passes = 0;
+      if (code === 73) {
+        // Ten sam kontur n razy, za każdym razem bliżej wymiaru. Pierwsze przejście jest odsunięte o Δi i Δk, ostatnie zostawia
+        // sam naddatek; odsuwa się także punkt początkowy A (FANUC B-64114EN/01, 13.2.3; Haas G73: I, K od pierwszego do ostatniego przejścia).
+        const n = powt.n;
+        for (let j = 0; j < n; j++) {
+          const f = n > 1 ? (n - 1 - j) / (n - 1) : 0, oz = powt.k * f, or = powt.i * f, O = (p: { z: number; r: number }) => P(p.z + oz, p.r + or);
+          const a = P(start.z + dw2 + oz, start.x + du + or);
+          out.push(rap(cur, a), rap(a, O(pts[0])));
+          for (let k = 1; k < pts.length; k++) out.push(lin(O(pts[k - 1]), O(pts[k])));
+          cur = O(pts[pts.length - 1]);
+        }
+        out.push(rap(cur, { ...start }));
+        allSegments.push(...out);
+        const le = lineMap.get(i);
+        if (le) { le.segments.push(...out); le.description += ` · ${n} ${n === 1 ? "przejście" : n < 5 ? "przejścia" : "przejść"} po konturze, ostatnie z naddatkiem`; }
+        state = { ...state, pos: { ...start }, prog: { ...start } };
+        return;
+      }
       if (code === 71) {
         // Wytaczanie: kontur leży dalej od osi niż punkt startowy — warstwy idą na zewnątrz.
         const inner = pts.reduce((a, p) => a + p.r, 0) / pts.length > start.x;

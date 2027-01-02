@@ -24,7 +24,7 @@ const load = async () => (content ??= await loadContent("content"));
 describe("karty i słownik z content/", () => {
   it("cała treść przechodzi walidację (schematy, slugi, kotwice, markery, rysunki)", async () => {
     const c = await load();
-    expect(c.kody.length).toBe(55); // G02 i G03 w jednej karcie (W2)
+    expect(c.kody.length).toBe(56); // G02 i G03 w jednej karcie (W2); +1: G73 na tokarce
     expect(c.slownik.length).toBe(93); // +1 „Punkt referencyjny” (raport o języku, P0), +3 w paczce UE (n, Q, Pc), +3 w UE2 (Tc, wysięg, bicie), +8 w porządku Technologii (HSS, węglik, CVD/PVD, VB, γ, α, Mc, De)
   }, 30_000); // pierwsze wczytanie całej treści (karty, słownik, Technologia, Labs): lokalnie ~4 s, w CI bywa > 5 s
 
@@ -45,7 +45,7 @@ describe("karty i słownik z content/", () => {
       const all = [...src.matchAll(/^#{2,6} /gm)].length;
       expect(explicit.length, k.file).toBe(all);
     }
-    expect(Object.values(now).flat().length).toBe(168); // +14: artykuły G73, G82, G98/G99 (grupa Wiercenie); +1: G50 — obroty przy G96 (standard treści); +7: G71, budowanie konturu
+    expect(Object.values(now).flat().length).toBe(193); // +14: artykuły G73, G82, G98/G99 (grupa Wiercenie); +1: G50 — obroty przy G96 (standard treści); +7: G71, budowanie konturu; +25: G72, G73 na tokarce, G90/G92/G94
   });
 
   it("kotwice słownika = migawka; plik = <kotwica>.yaml", async () => {
@@ -61,7 +61,7 @@ describe("karty i słownik z content/", () => {
       expect(mdxPrograms(readFileSync(k.file, "utf8")), k.file).toEqual(k.meta.programs);
       n += k.meta.programs.length;
     }
-    expect(n).toBe(35); // 36 bloków sim/demo z dawnych artykułów + Sim z G68 (paczka T); W2: G03 w karcie G02 (−5 +1); G71: trzy przykłady zamiast jednego (+2)
+    expect(n).toBe(42); // 36 bloków sim/demo z dawnych artykułów + Sim z G68 (paczka T); W2: G03 w karcie G02 (−5 +1); G71: trzy przykłady zamiast jednego (+2); G72, G73 na tokarce, G90/G92/G94 (+7)
   });
 
   it("artykuły wszystkich kart renderują się: kotwice h2 = spis treści, bez surowych markerów", async () => {
@@ -75,6 +75,6 @@ describe("karty i słownik z content/", () => {
       expect(html, g.slug).not.toMatch(/\[\[|\]\]|\{#/);
       n++;
     }
-    expect(n).toBe(30); // +1: G50 (standard treści — wzór obrotów przy G96)
+    expect(n).toBe(33); // +1: G50 (standard treści — wzór obrotów przy G96); +3: G72, G73 na tokarce, G90/G92/G94
   });
 });

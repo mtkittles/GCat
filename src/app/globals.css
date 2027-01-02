@@ -287,6 +287,7 @@ input[type="range"] { height: 26px; accent-color: var(--accent); }
 .code-table { width: 100%; border-collapse: collapse; font-size: var(--fs-aux); }
 .code-table th { font: 600 var(--fs-label)/1.3 var(--font-mono); text-align: left; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--line-strong); padding: .55rem .4rem; }
 .code-table td { padding: .6rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.code-table.tbl-blok td:last-child code { white-space: nowrap; }
 .code-table td:first-child a { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
 .code-table tbody tr { transition: background-color .12s ease; }
 @media (hover: hover) { .code-table tbody tr:hover { background: var(--card); } }

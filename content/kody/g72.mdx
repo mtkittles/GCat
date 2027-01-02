@@ -1,7 +1,7 @@
 ---
 code: G72
 slug: g72
-name: Cykl zgrubny planowania (tokarka)
+name: Toczenie zgrubne poprzeczne
 order: 250
 group: Cykle
 level: 3
@@ -11,83 +11,108 @@ machines:
 star: false
 related:
   - g71-g70
-  - g50
+  - g73-t
+  - g90-g94-t
   - g96-g97
 short: >-
-  Zgrubne toczenie konturu przejściami poprzecznymi, wzdłuż osi X. Jak G71, ale
-  dla detali krótkich i szerokich.
+  Podajesz kontur gotowego przedmiotu, a G72 usuwa materiał warstwami
+  równoległymi do czoła. Cykl do kołnierzy i tarcz.
+seoTitle: 'G72 Fanuc: cykl toczenia poprzecznego na tokarce'
+seoDescription: >-
+  Cykl G72 na tokarce Fanuc krok po kroku: dwa adresy W, kontur od uchwytu do
+  czoła, G41 przed G70, trzy programy i wybór między G72 a G71.
 desc: >-
-  **G72 W_ R_** ustala głębokość skrawania w Z i cofnięcie. Drugi blok **G72 P_
-  Q_ U_ W_ F_** wskazuje numery bloków N początku (P) i końca (Q) konturu oraz
-  naddatki na wykończenie w X (U, na średnicy) i Z (W).
+  **G72** dzieli naddatek na warstwy równoległe do czoła. W każdej warstwie nóż
+  skrawa w osi X, od zewnątrz w stronę osi obrotu. Ten sam kontur wykańcza potem
+  **G70**.
 
 
-  Nóż zbiera materiał warstwami równoległymi do czoła. Po zgrubieniu kontur
-  wykańcza **G70 P_ Q_**.
-
-
-  G72 pasuje do detali krótkich o dużej różnicy średnic, np. tarcz i kołnierzy.
-  Naddatek jest tam głęboki w X i krótki w Z, więc przejścia poprzeczne są
-  dłuższe i jest ich mniej niż w G71.
+  **W** w pierwszym bloku to głębokość warstwy, a w drugim naddatek w osi Z.
+  Kontur w blokach od **P** do **Q** biegnie od uchwytu w stronę czoła,
+  odwrotnie niż w G71.
 syntax:
   fanuc: |-
-    G72 W_ R_
-    G72 P_ Q_ U_ W_ F_
-    N_ G00 Z_ …
-    …
-    N_ …
-    G70 P_ Q_
+    G72 W2. R1.
+    G72 P100 Q200 U0.5 W0.1 F0.25
+    N100 G00 Z... (początek konturu, tylko Z)
+    ...
+    N200 ... (koniec konturu)
+    G70 P100 Q200
   sinumerik: |-
-    CYCLE95(…)    ; obróbka poprzeczna
-    CYCLE952(…)   ; nowsze sterowania
+    CYCLE95(...)    ; wariant poprzeczny
+    CYCLE952(...)   ; nowsze sterowania
 sinumerik: >-
-  Toczenie zgrubne konturu wykonuje **CYCLE95** (starsze) albo **CYCLE952**
-  (nowsze) z wyborem obróbki poprzecznej.
+  Toczenie zgrubne konturu wykonuje CYCLE95 (starsze sterowania) albo CYCLE952
+  (nowsze) z wyborem obróbki poprzecznej. Kierunek przejść to parametr tego
+  samego cyklu, a nie osobny kod.
 params:
   - key: W (1. blok)
-    desc: głębokość skrawania w Z
+    desc: Głębokość jednej warstwy w osi Z
   - key: R
-    desc: cofnięcie po przejściu
-  - key: P / Q
-    desc: numery N pierwszego i ostatniego bloku konturu
+    desc: Wycofanie noża po każdym przejściu
+  - key: P
+    desc: Numer bloku N, w którym kontur się zaczyna
+  - key: Q
+    desc: Numer bloku N, w którym kontur się kończy
   - key: U
-    desc: naddatek w X (na średnicy)
+    desc: Naddatek na wykończenie w osi X, na średnicy
   - key: W (2. blok)
-    desc: naddatek w Z
+    desc: Naddatek na wykończenie w osi Z
   - key: F
-    desc: posuw zgrubny
+    desc: Posuw przejść zgrubnych
 pitfalls:
   - >-
-    Pierwszy blok konturu (N z adresu P) może mieć ruch tylko w osi Z. Dopisane
-    X daje alarm.
-  - 'Kontur musi być monotoniczny: bez podcięć i zmian kierunku w osi Z.'
+    Kontur przepisany z G71. Zaczyna się ruchem w osi X i biegnie w stronę
+    uchwytu, a w G72 typu I pierwszy blok ma tylko Z.
+  - >-
+    Pomylone adresy W. W0.1 w pierwszym bloku oznacza warstwy po 0,1 mm, a W2. w
+    drugim zostawia 2 mm naddatku na czołach.
+  - >-
+    Korekcja G42 przepisana z wałka. Kontur biegnie w stronę czoła, więc przed
+    G70 potrzebny jest kod G41.
+  - >-
+    Punkt początkowy tuż nad prętem. Nóż przesuwa się nad nim ruchem szybkim do
+    każdej warstwy, więc odległość musi uwzględniać bicie pręta.
 sources:
-  - id: sinumerik-iso-t
-    where: G70–G76 w trybie ISO, w tym G72
-    loc: rozdz. 4.1.2, s. 79–85
+  - id: fanuc-0itd-tokarka
+    where: >-
+      G72 W(Δd) R(e), drugi blok z P i Q, przejścia równoległe do osi X, G00
+      albo G01 w pierwszym bloku konturu, parametry 5132 i 5133
+    loc: rozdz. 4.2.2, s. 75–76
+  - id: fanuc-0if-tokarka
+    where: >-
+      P i Q, znaczenie adresów zależne od P i Q w bloku, korekcja promienia poza
+      blokami P–Q, strona G41 i G42
+    loc: rozdz. 4.2, s. 53–64; rozdz. 5.2.4, s. 157
   - id: fanuc
-    where: G72 — format bloków (system A)
+    where: G72 w systemie A
     loc: >-
       rozdz. 3.2, tab. 3.2, s. 77 (w systemie C — G74); rozdz. 4, s. 90;
       parametry 5132–5134 — rozdz. 7.2.22, s. 238
+  - id: sinumerik-iso-t
+    where: G70–G76 w trybie ISO, w tym G72
+    loc: rozdz. 4.1.2, s. 79–85
 example:
   src: |-
+    (SUROWKA: PRET FI60)
     G18 G21 G40 G80 G99
     G54
-    T0101
+    T0101 (NOZ R0.8)
     G50 S2500
     G96 S180 M03
-    G00 X82.0 Z2.0
-    G72 W2.0 R0.5
-    G72 P10 Q20 U0.4 W0.2 F0.25
-    N10 G00 Z-12.0
-    G01 X60.0 F0.12
-    Z-8.0
-    X30.0 Z-4.0
-    Z0.0
-    N20 X0.0
-    G70 P10 Q20
-    G00 X100.0 Z100.0
+    G00 X64. Z1.
+    G72 W2. R1.
+    G72 P100 Q200 U0.5 W0.1 F0.25
+    N100 G00 Z-16.
+    G01 X44. F0.15
+    X36. Z-8.
+    X24.
+    Z-2.
+    N200 X18. Z1.
+    G00 X66. Z4.
+    G41 G00 X64. Z1.
+    G70 P100 Q200
+    G40 G00 X100. Z50.
     M05
     M30
   simulate: true
@@ -96,3 +121,149 @@ example:
   stock:
     discriminant: false
 ---
+Kołnierz i tarcza mają dużo materiału do usunięcia w promieniu, a mało na długości. Cykl **G72** skrawa je przejściami w osi X, równolegle do czoła. Zapisujesz kontur gotowego przedmiotu, a sterowanie samo dzieli naddatek na warstwy. Na koniec **G70** wykonuje ten sam kontur na wymiar.
+
+## Kiedy G72, a kiedy G71 \{#g72-czy-g71}
+
+Wybierz cykl, który da dłuższe przejścia i mniej powrotów. Porównanie dotyczy tarczy ⌀120 z piastą ⌀40 o długości 20 mm i warstwy 2 mm:
+
+| Cykl                  | Liczba przejść | Długość przejścia |
+| --------------------- | -------------- | ----------------- |
+| **G71**, wzdłuż osi Z | ok. 20         | ok. 20 mm         |
+| **G72**, w stronę osi | ok. 10         | ok. 40 mm         |
+
+Na długim wałku jest odwrotnie i lepszy jest \[\[G71]].
+
+## Zapis w Fanuc \{#zapis-fanuc}
+
+<Code>
+  ```
+  G00 X64. Z1. (punkt początkowy)
+  G72 W2. R1. (jak skrawać)
+  G72 P100 Q200 U0.5 W0.1 F0.25 (co skrawać)
+  N100 G00 Z-16. (początek konturu)
+  G01 X40. F0.15
+  Z-8.
+  X24.
+  N200 Z1. (koniec konturu)
+  G70 P100 Q200 (wykończenie)
+  ```
+</Code>
+
+Układ jest taki jak w G71: pierwszy blok mówi, **jak** skrawać, a drugi, **co** skrawać. Dotknij adresu, aby zobaczyć, co oznacza.
+
+<Diagram id="g72-adresy" />
+
+| Adres          | Znaczenie                                                        |
+| -------------- | ---------------------------------------------------------------- |
+| **W** (blok 1) | Głębokość jednej warstwy, w osi Z                                |
+| **R** (blok 1) | Wycofanie noża po każdym przejściu                               |
+| **P**          | Numer bloku, w którym kontur się zaczyna                         |
+| **Q**          | Numer bloku, w którym kontur się kończy                          |
+| **U** (blok 2) | Naddatek na wykończenie w osi X, **na średnicy**                 |
+| **W** (blok 2) | Naddatek na wykończenie w osi Z                                  |
+| **F** (blok 2) | Posuw zgrubny. F zapisane w blokach konturu działa dopiero w G70 |
+
+P i Q to numery bloków, a nie wymiary. Dokładniej wyjaśnia je karta [G71 i G70](/kody/g71-g70#p-i-q).
+
+## Dwa adresy W \{#dwa-w}
+
+W G71 w obu blokach powtarza się U, a w G72 adres W. Sterowanie rozpoznaje jego znaczenie po tym, czy w bloku są P i Q.
+
+| Zapis                     | Znaczenie         | Przykład z liczbami                                                  |
+| ------------------------- | ----------------- | -------------------------------------------------------------------- |
+| `G72 W2. R1.`             | głębokość warstwy | Cykl zaczyna na Z1, więc przejścia leżą na Z−1, Z−3, Z−5… aż do Z−15 |
+| `G72 P100 Q200 U0.5 W0.1` | naddatek w osi Z  | Czoło kołnierza na Z−16 ma po obróbce zgrubnej Z−15,9                |
+
+Pierwsza warstwa usuwa tu tylko 1 mm materiału, bo cykl odlicza warstwy od punktu początkowego, a nie od czoła.
+
+## Jak zbudować kontur \{#budowa-konturu}
+
+Punkty i wymiary bierzesz z rysunku tak samo jak w G71. Odwrotna jest kolejność:
+
+1. Zacznij przy uchwycie, od najgłębszego czoła. Blok `N100` ma tylko Z, bo nóż jest już nad prętem.
+2. W następnych punktach średnica maleje, a Z zbliża się do czoła. Współrzędna Z nie wraca w stronę uchwytu.
+3. Każdy punkt to jeden blok. Zapisuj tylko tę współrzędną, która się zmienia.
+4. Zakończ blokiem `N200` przed czołem, na Z punktu początkowego.
+
+| Kształt na rysunku                 | Blok             |
+| ---------------------------------- | ---------------- |
+| 1. Czoło kołnierza, Z−16           | `N100 G00 Z-16.` |
+| 2. To samo czoło, do ⌀40           | `G01 X40. F0.15` |
+| 3. Walec ⌀40, do Z−8               | `Z-8.`           |
+| 4. Czoło stopnia, do ⌀24           | `X24.`           |
+| 5. Walec ⌀24 i wyjście przed czoło | `N200 Z1.`       |
+
+Na rysunku wybierz przykład i przechodź blok po bloku.
+
+<Diagram id="g72-kontur" />
+
+## Przykład 1: kołnierz ze stopniami \{#przyklad-stopnie}
+
+<Sim mode="lathe" caption="Osiem przejść w stronę osi, potem przejście po konturze z naddatkiem i G70 na wymiar.">
+  ```
+  (SUROWKA: PRET FI60)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S180 M03
+  G00 X64. Z1.
+  G72 W2. R1.
+  G72 P100 Q200 U0.5 W0.1 F0.25
+  N100 G00 Z-16.
+  G01 X40. F0.15
+  Z-8.
+  X24.
+  N200 Z1.
+  G70 P100 Q200
+  G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Przykład 2: kołnierz z promieniami \{#przyklad-promienie}
+
+Nóż porusza się po konturze w stronę czoła, więc zmieniają się dwie rzeczy:
+
+* naroże wewnętrzne R3, które w G71 miało kod G02, tutaj ma kod \[\[G03]], a krawędź stopnia kod \[\[G02]],
+* przed G70 włączasz korekcję \[\[G41]], a nie G42, bo nóż jest po lewej stronie kierunku ruchu.
+
+<Sim mode="lathe" caption="Kontur z dwoma promieniami R3. Korekcję G41 włącza blok przed G70, a wyłącza ją G40 po cyklu.">
+  ```
+  (SUROWKA: PRET FI60)
+  G18 G21 G40 G80 G99
+  G54
+  T0101 (NOZ R0.8)
+  G50 S2500
+  G96 S180 M03
+  G00 X64. Z1.
+  G72 W2. R1.
+  G72 P100 Q200 U0.5 W0.1 F0.25
+  N100 G00 Z-16.
+  G01 X46. F0.15
+  G03 X40. Z-13. R3.
+  G01 Z-11.
+  G02 X34. Z-8. R3.
+  G01 X24.
+  N200 Z1.
+  G00 X66. Z4.
+  G41 G00 X64. Z1.
+  G70 P100 Q200
+  G40 G00 X100. Z50.
+  M05
+  M30
+  ```
+</Sim>
+
+## Zasady dla konturu \{#zasady-konturu}
+
+* Blok `N100` zawiera kod G00 albo G01. W typie I ma tylko współrzędną Z.
+* Kody G40, G41 i G42 zapisuje się poza blokami od N100 do N200.
+* Numerów z P i Q nie wolno powtórzyć w programie.
+* Jeśli w całym programie działa G96, przy małej średnicy rośnie prędkość obrotowa. Ogranicza ją [G50](/kody/g50) z adresem S.
+
+## Fanuc i Sinumerik \{#sinumerik}
+
+Na sterowaniu SINUMERIK kontur zapisuje się w podprogramie, a cykl **CYCLE95** albo **CYCLE952** dostaje jego nazwę. Przejścia poprzeczne wybiera parametr rodzaju obróbki. W trybie ISO sterowanie SINUMERIK ma G72 w zapisie zgodnym z Fanuc.
