@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 import AdresyG71 from "@/components/karta/AdresyG71";
 import KonturG71 from "@/components/karta/KonturG71";
-import { bloki, KONTURY, program, przebieg, warstwy, type KluczKonturu } from "@/lib/kontur-g71";
+import { bloki, KONTURY, program, warstwy, type KluczKonturu } from "@/lib/kontur-g71";
 import { parseProgram } from "@/lib/parser";
 import { validate } from "@/lib/parser/validate";
 
@@ -39,12 +39,10 @@ describe("kontur dla G71 i G70", () => {
   it("faza zaczyna się na przedłużeniu: 2 mm w Z to 4 mm na średnicy", () => {
     const [a, b] = KONTURY.faza.punkty; expect(b.x - a.x).toBe(2 * (a.z - b.z));
   });
-  it("przejścia i ruch na grafice są takie jak w symulatorze", () => {
+  it("przejścia na grafice są takie jak w symulatorze", () => {
     const g71 = linie("stopnie").find((l) => l.raw.startsWith("G71 P"))!, w = warstwy(KONTURY.stopnie);
     const zSym = g71.segments.filter((s) => s.kind === "linear" && Math.abs(s.from.x - s.to.x) < 1e-6).slice(0, 7).map((s) => [sred(s.to.x), +s.to.z.toFixed(2)]);
     expect(w.map((x) => [x.x, +x.z.toFixed(2)])).toEqual(zSym); expect(w.map((x) => x.x)).toEqual([58, 54, 50, 46, 42, 38, 34]);
-    const ruchy = przebieg(KONTURY.stopnie).filter((r) => r.faza !== "wykonczenie").map((r) => [r.do.x, +r.do.z.toFixed(2), r.roboczy]);
-    expect(ruchy).toEqual(g71.segments.map((s) => [sred(s.to.x), +s.to.z.toFixed(2), s.kind === "linear"]));
   });
 });
 

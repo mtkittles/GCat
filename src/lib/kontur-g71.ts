@@ -10,6 +10,7 @@ export interface Kontur {
   nazwa: string; /** obróbka otworu: średnice maleją, naddatek U ze znakiem minus */ otwor?: boolean;
   /** średnica pręta, a w otworze średnica wiertła */ pret: number; start: { x: number; z: number }; cykl: Cykl; punkty: Punkt[];
   /** stożki, fazy i łuki wymagają korekcji promienia przed G70 */ korekcja?: boolean;
+  /** kontur dla G72: od uchwytu w stronę czoła */ poprzeczny?: boolean;
 }
 export const P = 100, Q = 200, PRET = 60;
 const C: Cykl = { U: 2, R: 1, naddX: 0.5, naddZ: 0.1, F: 0.3, Fwyk: 0.15 };
@@ -108,20 +109,24 @@ export function warstwy(k: Kontur): Warstwa[] {
   }
   return w;
 }
-export type Faza = "zgrubne" | "kontur" | "wykonczenie";
-export interface Ruch { od: { x: number; z: number }; do: { x: number; z: number }; roboczy: boolean; faza: Faza; /** numer warstwy od 0 */ nr: number }
-/** Ruchy noża w G71 i G70 po kolei, bez ruchów o zerowej długości. */
-export function przebieg(k: Kontur): Ruch[] {
-  const r: Ruch[] = [], R = k.cykl.R, s = k.start, w = warstwy(k);
-  let p = { x: s.x, z: s.z };
-  const idz = (x: number, z: number, roboczy: boolean, faza: Faza, nr: number) => { if (x !== p.x || z !== p.z) r.push({ od: p, do: { x, z }, roboczy, faza, nr }); p = { x, z }; };
+
+/* ── geometria konturu na rysunku ── */
+type XZ = { x: number; z: number };
+/** Punkt na odcinku albo ćwiartce łuku, `k` od 0 do 1. Środek: G02 w (Z początku, promień końca), G03 w (Z końca, promień początku). */
+export function naOdcinku(a: XZ, b: Punkt, k: number): XZ {
+  if (!b.luk) return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
+  const s = b.luk.kod === "G02" ? { z: a.z, q: b.x / 2 } : { z: b.z, q: a.x / 2 }, a0 = Math.atan2(a.x / 2 - s.q, a.z - s.z), w = a0 + (b.luk.kod === "G02" ? -1 : 1) * (Math.PI / 2) * k;
+  return { z: s.z + b.luk.r * Math.cos(w), x: 2 * (s.q + b.luk.r * Math.sin(w)) };
+}
+/** Zarys gotowej części od czoła (Z0) w stronę uchwytu, [z, promień]; łuki zastąpione odcinkami. */
+export function zarys(k: Kontur): [number, number][] {
+  const p = k.poprzeczny ? k.punkty.slice(1) : k.punkty.slice(0, -1), w: XZ[] = [p[0]], o: [number, number][] = [];
+  for (let i = 1; i < p.length; i++) for (let j = 1, n = p[i].luk ? 8 : 1; j <= n; j++) w.push(naOdcinku(p[i - 1], p[i], j / n));
+  if (k.poprzeczny) w.reverse();
   w.forEach((q, i) => {
-    idz(q.x, s.z, false, "zgrubne", i); idz(q.x, q.z, true, "zgrubne", i);
-    idz(q.x + 2 * R, q.z + R, true, "zgrubne", i); idz(q.x + 2 * R, s.z, false, "zgrubne", i);
+    if (q.z > 0) return;
+    if (!o.length && q.z < 0 && i) { const a = w[i - 1], t = a.z / (a.z - q.z); o.push([0, (a.x + (q.x - a.x) * t) / 2]); }
+    o.push([q.z, q.x / 2]);
   });
-  k.punkty.forEach((q, i) => idz(q.x + k.cykl.naddX, q.z + k.cykl.naddZ, i > 0, "kontur", w.length));
-  idz(s.x, s.z, false, "kontur", w.length);
-  k.punkty.forEach((q, i) => idz(q.x, q.z, i > 0, "wykonczenie", w.length));
-  idz(s.x, s.z, false, "wykonczenie", w.length);
-  return r;
+  return o;
 }
